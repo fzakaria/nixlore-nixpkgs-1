@@ -1,54 +1,91 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "Joshua Leivenzon" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mimalloc: Fixes and portability improvements
-Date: Sat, 08 Feb 2025 07:51:44 +0000
-Message-ID: <380289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mimalloc: Fixes and portability improvements
+Date: Sat, 08 Feb 2025 07:51:45 +0000
+Message-ID: <380289.patch.a3b71a1ff39a@nixpkgs.nixlore.dev>
+In-Reply-To: <380289@nixpkgs.nixlore.dev>
+References: <380289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380289/commits/a3b71a1ff39ad611839d92138d4f03453f1af561
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-This PR adds a few fixes and portability improvements to the mimalloc derivation.
-
-- Use the `finalAttrs` pattern to allow updating `version` and `doCheck` more effectively
-- Only build the shared library if the host platform supports it
-- Set `MI_LIBC_MUSL` for musl compatibility
-- Allow enabling `MI_LOCAL_DYNAMIC_TLS`, which is useful in some cases for shared libraries
-- Disable `MI_OPT_ARCH`, which is less accurate than Nixpkgs's own platform build flag system
-- Fix the `MIMALLOC_LIBRARY_DIR` and `MIMALLOC_OBJECT_DIR` variables, which are naively based on CMake file locations and reference the wrong output path
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (static, musl)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mi/mimalloc/package.nix | 38 ++++++++++++++++++++--------
+ 1 file changed, 28 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380289
-base-commit: 34e6fb68e5845dd3bbc9eb57e65abae043555682
+diff --git a/pkgs/by-name/mi/mimalloc/package.nix b/pkgs/by-name/mi/mimalloc/package.nix
+index 7a92d86dca13..ca1d67929bff 100644
+--- a/pkgs/by-name/mi/mimalloc/package.nix
++++ b/pkgs/by-name/mi/mimalloc/package.nix
+@@ -5,19 +5,20 @@
+   cmake,
+   ninja,
+   secureBuild ? false,
++  localDynamicTLS ? false,
+ }:
+ 
+ let
+   soext = stdenv.hostPlatform.extensions.sharedLibrary;
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "mimalloc";
+   version = "2.1.8";
+ 
+   src = fetchFromGitHub {
+     owner = "microsoft";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "mimalloc";
++    rev = "v${finalAttrs.version}";
+     sha256 = "sha256-C0cqYiXxx8tW3plUZrfAJYKeY36opGKymkZ/CWrVuEI=";
+   };
+ 
+@@ -34,15 +35,32 @@ stdenv.mkDerivation rec {
+     cmake
+     ninja
+   ];
+-  cmakeFlags =
+-    [ "-DMI_INSTALL_TOPLEVEL=ON" ]
+-    ++ lib.optionals secureBuild [ "-DMI_SECURE=ON" ]
+-    ++ lib.optionals stdenv.hostPlatform.isStatic [ "-DMI_BUILD_SHARED=OFF" ]
+-    ++ lib.optionals (!doCheck) [ "-DMI_BUILD_TESTS=OFF" ];
++  cmakeFlags = [
++    (lib.cmakeBool "MI_INSTALL_TOPLEVEL" true)
++    (lib.cmakeBool "DMI_SECURE" secureBuild)
++    (lib.cmakeBool "MI_BUILD_SHARED" (
++      !stdenv.hostPlatform.isStatic && stdenv.hostPlatform.hasSharedLibraries
++    ))
++    (lib.cmakeBool "MI_LIBC_MUSL" (stdenv.hostPlatform.libc == "musl"))
++    (lib.cmakeBool "MI_LOCAL_DYNAMIC_TLS" localDynamicTLS)
++    (lib.cmakeBool "MI_BUILD_TESTS" finalAttrs.doCheck)
++
++    # MI_OPT_ARCH is inaccurate (e.g. it assumes aarch64 == armv8.1-a).
++    # Nixpkgs's native platform configuration does a better job.
++    (lib.cmakeBool "MI_OPT_ARCH" false)
++  ];
++
++  postPatch = ''
++    substituteInPlace cmake/mimalloc-config.cmake \
++      --replace-fail 'string(REPLACE "/lib/cmake" "/lib" MIMALLOC_LIBRARY_DIR "''${MIMALLOC_CMAKE_DIR}")' \
++                     "set(MIMALLOC_LIBRARY_DIR \"$out/lib\")" \
++      --replace-fail 'string(REPLACE "/lib/cmake/" "/lib/" MIMALLOC_OBJECT_DIR "''${CMAKE_CURRENT_LIST_DIR}")' \
++                     "set(MIMALLOC_OBJECT_DIR \"$out/lib\")"
++  '';
+ 
+   postInstall =
+     let
+-      rel = lib.versions.majorMinor version;
++      rel = lib.versions.majorMinor finalAttrs.version;
+       suffix = if stdenv.hostPlatform.isLinux then "${soext}.${rel}" else ".${rel}${soext}";
+     in
+     ''
+@@ -75,4 +93,4 @@ stdenv.mkDerivation rec {
+       thoughtpolice
+     ];
+   };
+-}
++})

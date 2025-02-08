@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xdis: remove backport patches after update to 6.1.3
-Date: Sat, 08 Feb 2025 21:23:50 +0000
-Message-ID: <380459.merged.1739049830@nixpkgs.nixlore.dev>
-In-Reply-To: <380459@nixpkgs.nixlore.dev>
-References: <380459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordic: fix ERROR: noBrokenSymlink
+Date: Sat, 08 Feb 2025 21:24:00 +0000
+Message-ID: <380464.r2604037624@nixpkgs.nixlore.dev>
+In-Reply-To: <380464@nixpkgs.nixlore.dev>
+References: <380464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380459
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380464#pullrequestreview-2604037624
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da89344e1bf23606da2d65dd90425056e41781d4.
+Is it safe to just remove it? How can we determine it's not a package issue. Or if it's an upstream issue, please report it upstream.

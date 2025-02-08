@@ -1,46 +1,107 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <36977733+linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/speechd: add settings
-Date: Sat, 08 Feb 2025 13:27:08 +0000
-Message-ID: <380361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/speechd: add config
+Date: Sat, 08 Feb 2025 13:27:09 +0000
+Message-ID: <380361.patch.4d23848ad079@nixpkgs.nixlore.dev>
+In-Reply-To: <380361@nixpkgs.nixlore.dev>
+References: <380361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380361/commits/4d23848ad079731a650f663e8a6b1e6b87079938
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/accessibility/speechd.nix        | 61 +++++++++++++++++++
+ 1 file changed, 61 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-@jtojnar
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380361
-base-commit: 6ff4ad3ef7624ff9cddbee962b1d1852e7fa6f40
+diff --git a/nixos/modules/services/accessibility/speechd.nix b/nixos/modules/services/accessibility/speechd.nix
+index ff98c363fc29..fc8920e70820 100644
+--- a/nixos/modules/services/accessibility/speechd.nix
++++ b/nixos/modules/services/accessibility/speechd.nix
+@@ -7,9 +7,11 @@
+ let
+   cfg = config.services.speechd;
+   inherit (lib)
++    mapAttrs'
+     mkEnableOption
+     mkIf
+     mkPackageOption
++    mkOption
+     ;
+ in
+ {
+@@ -17,13 +19,72 @@ in
+     # FIXME: figure out how to deprecate this EXTREMELY CAREFULLY
+     # default guessed conservatively in ../misc/graphical-desktop.nix
+     enable = mkEnableOption "speech-dispatcher speech synthesizer daemon";
++
+     package = mkPackageOption pkgs "speechd" { };
++
++    config = mkOption {
++      type = with lib.types; nullOr lines;
++      default = null;
++      description = ''
++        System wide configuration file for Speech Dispatcher. This will be used if no user configuration file is found.
++      '';
++      example = ''
++        AddModule "module_name" "module_binary" "module_config"
++      '';
++    };
++
++    modules = mkOption {
++      type = with lib.types; submodule { freeformType = attrsOf lines; };
++      default = { };
++      description = ''
++        Configuration files of output modules.
++      '';
++      example = {
++        generic-epos = ''
++          AddVoice        "cs"  "male1"   "kadlec"
++          AddVoice        "sk"  "male1"   "bob"
++        '';
++      };
++    };
++
++    clients = mkOption {
++      type = with lib.types; submodule { freeformType = attrsOf lines; };
++      default = { };
++      description = ''
++        Client specific configuration.
++      '';
++      example = {
++        emacs = ''
++          BeginClient "emacs:*"
++          # Example:
++          #   DefaultPunctuationMode "some"
++          EndClient
++        '';
++      };
++    };
+   };
+ 
+   config = mkIf cfg.enable {
+     environment = {
+       systemPackages = [ cfg.package ];
++
++      etc =
++        if cfg.config == null then
++          { speech-dispatcher.source = "${cfg.package}/etc/speech-dispatcher"; }
++        else
++          {
++            "speech-dispatcher/speechd.conf".text = cfg.config;
++          }
++          // (mapAttrs' (name: value: {
++            name = "speech-dispatcher/modules/${name}.conf";
++            value.text = value;
++          }) cfg.modules)
++          // (mapAttrs' (name: value: {
++            name = "speech-dispatcher/clients/${name}.conf";
++            value.text = value;
++          }) cfg.clients);
+     };
++
+     systemd.packages = [ cfg.package ];
+     # have to set `wantedBy` since `systemd.packages` ignores `[Install]`
+     systemd.user.sockets.speech-dispatcher.wantedBy = [ "sockets.target" ];

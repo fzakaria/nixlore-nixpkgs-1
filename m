@@ -1,47 +1,48 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sage: fix relevant broken symlinks, ignore others
-Date: Sat, 08 Feb 2025 20:11:50 +0000
-Message-ID: <380444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sage: fix relevant broken symlinks, ignore others
+Date: Sat, 08 Feb 2025 20:11:51 +0000
+Message-ID: <380444.patch.b003be32a43c@nixpkgs.nixlore.dev>
+In-Reply-To: <380444@nixpkgs.nixlore.dev>
+References: <380444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380444/commits/b003be32a43c2b08f4858d612b7ea874765f9cd4
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually fixing the Sage build also requires #380425 to be merged, but I want the maintainer's opinion there.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sa/sage/package.nix  | 4 ++--
+ pkgs/by-name/sa/sage/sage-src.nix | 3 +++
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380444
-base-commit: 81b20cbe4e9ba08b296c369e1b1cbe0788fc4a3e
+diff --git a/pkgs/by-name/sa/sage/package.nix b/pkgs/by-name/sa/sage/package.nix
+index a3f06f4a9e45..b8888c50e8af 100644
+--- a/pkgs/by-name/sa/sage/package.nix
++++ b/pkgs/by-name/sa/sage/package.nix
+@@ -48,8 +48,8 @@ let
+     ];
+     language = "sage";
+     # just one 16x16 logo is available
+-    logo32 = "${sage-src}/src/doc/common/themes/sage/static/sageicon.png";
+-    logo64 = "${sage-src}/src/doc/common/themes/sage/static/sageicon.png";
++    logo32 = "${sage-src}/src/doc/common/static/sageicon.png";
++    logo64 = "${sage-src}/src/doc/common/static/sageicon.png";
+   };
+ 
+   jupyter-kernel-specs = pkgs.jupyter-kernel.create {
+diff --git a/pkgs/by-name/sa/sage/sage-src.nix b/pkgs/by-name/sa/sage/sage-src.nix
+index 16ff02bcafa5..749999e2ce2a 100644
+--- a/pkgs/by-name/sa/sage/sage-src.nix
++++ b/pkgs/by-name/sa/sage/sage-src.nix
+@@ -99,6 +99,9 @@ stdenv.mkDerivation rec {
+     "-p1"
+   ];
+ 
++  # harmless broken symlinks to (not) generated files used by sage-the-distro
++  dontCheckForBrokenSymlinks = true;
++
+   postPatch = ''
+     # Make sure sage can at least be imported without setting any environment
+     # variables. It won't be close to feature complete though.

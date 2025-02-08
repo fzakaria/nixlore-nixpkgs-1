@@ -1,47 +1,25 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_python312Packages.h3:_4.1.2_=E2=86=92_4.2.1,_fi?= =?utf-8?q?x_build?=
-Date: Sat, 08 Feb 2025 16:00:34 +0000
-Message-ID: <380382.c2645806405@nixpkgs.nixlore.dev>
-In-Reply-To: <380382@nixpkgs.nixlore.dev>
-References: <380382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.zodb: refactor, add missing zope-testing
+Date: Sat, 08 Feb 2025 16:01:09 +0000
+Message-ID: <380059.rc1947856314@nixpkgs.nixlore.dev>
+In-Reply-To: <380059.patch.bbc378d20ee3@nixpkgs.nixlore.dev>
+References: <380059@nixpkgs.nixlore.dev> <380059.patch.bbc378d20ee3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380382#issuecomment-2645806405
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380059#discussion_r1947856314
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/zodb/default.nix b/pkgs/development/python-modules/zodb/default.nix
+> @@ -18,6 +19,7 @@
+>  buildPythonPackage rec {
+>    pname = "zodb";
+>    version = "6.0";
+> +  pyproject = true;
+>  
+>    src = fetchPypi {
+>      pname = "ZODB";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380382`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 22 packages built:
-
-- h3
-- h3.dev
-- h3_4
-- h3_4.dev
-- postgresql13JitPackages.h3-pg
-- postgresql13Packages.h3-pg
-- postgresql14JitPackages.h3-pg
-- postgresql14Packages.h3-pg
-- postgresql15JitPackages.h3-pg
-- postgresql15Packages.h3-pg
-- postgresql16JitPackages.h3-pg
-- postgresql16Packages.h3-pg
-- postgresql17JitPackages.h3-pg
-- postgresql17Packages.h3-pg
-- python312Packages.h3
-- python312Packages.h3.dist
-- python312Packages.timezonefinder
-- python312Packages.timezonefinder.dist
-- python313Packages.h3
-- python313Packages.h3.dist
-- python313Packages.timezonefinder
-- python313Packages.timezonefinder.dist
+can you use fetchFromGitHub/GitLab/whever instead? I believe it is preferred now

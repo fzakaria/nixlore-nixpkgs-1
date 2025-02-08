@@ -1,15 +1,15 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bump armTrustedFirmware and use upstream source for the RK3588 platform
-Date: Sat, 08 Feb 2025 12:51:51 +0000
-Message-ID: <378215.c2645452646@nixpkgs.nixlore.dev>
-In-Reply-To: <378215@nixpkgs.nixlore.dev>
-References: <378215@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome-shell-extensions:_47.3_=E2=86=92_47.4?=
+Date: Sat, 08 Feb 2025 14:18:17 +0000
+Message-ID: <378137.merged.1739024297@nixpkgs.nixlore.dev>
+In-Reply-To: <378137@nixpkgs.nixlore.dev>
+References: <378137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378215#issuecomment-2645452646
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378137
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping to prevent inactivity
+Merged into master as 26132774271e620685170cc6ce4b669822f1b355.

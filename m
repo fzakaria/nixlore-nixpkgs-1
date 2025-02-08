@@ -1,17 +1,29 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.evosax: cleanup
-Date: Sat, 08 Feb 2025 15:59:26 +0000
-Message-ID: <380302.r2603890452@nixpkgs.nixlore.dev>
-In-Reply-To: <380302@nixpkgs.nixlore.dev>
-References: <380302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Improve gradle section
+Date: Sat, 08 Feb 2025 16:00:21 +0000
+Message-ID: <380165.rc1947856057@nixpkgs.nixlore.dev>
+In-Reply-To: <380165.patch.7cf1e81bf127@nixpkgs.nixlore.dev>
+References: <380165@nixpkgs.nixlore.dev> <380165.patch.7cf1e81bf127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380302#pullrequestreview-2603890452
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380165#discussion_r1947856057
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/languages-frameworks/gradle.section.md b/doc/languages-frameworks/gradle.section.md
+> @@ -87,30 +88,28 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  ```nix
+> -let self = stdenv.mkDerivation {
+> +{ lib
+> +, stdenv
+> +, gradle
+> +# ...
+> +}:
+> +
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+this additions seems beside the point?
+```suggestion
+```

@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-whiteboard-server: 1.0.4 -> 1.0.5
-Date: Sat, 08 Feb 2025 18:04:30 +0000
-Message-ID: <375570.merged.1739037870@nixpkgs.nixlore.dev>
-In-Reply-To: <375570@nixpkgs.nixlore.dev>
-References: <375570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luminance-hdr: switch to openexr_3
+Date: Sat, 08 Feb 2025 18:55:23 +0000
+Message-ID: <375839.c2645902668@nixpkgs.nixlore.dev>
+In-Reply-To: <375839@nixpkgs.nixlore.dev>
+References: <375839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375570
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375839#issuecomment-2645902668
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f25f31e3e5cb5bc41049f39ff2ce2e52cbca63ff.
+In fact, it's not just this patch, gentoo maintains 10 (!) patches, and arch 4, and upstream has no active fork. It's more effort that I'm willing to put into a software I don't even use 😅 
+
+Closing this one. I'll mark it as broken when openexr2 is removed.

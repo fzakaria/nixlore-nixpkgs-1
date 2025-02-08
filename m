@@ -1,48 +1,106 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rcu: 2024.001q -> 2025.001r
-Date: Sat, 08 Feb 2025 17:52:02 +0000
-Message-ID: <380414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rcu: 2024.001q -> 2025.001r
+Date: Sat, 08 Feb 2025 17:52:03 +0000
+Message-ID: <380414.patch.a89985fde98e@nixpkgs.nixlore.dev>
+In-Reply-To: <380414@nixpkgs.nixlore.dev>
+References: <380414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380414/commits/a89985fde98ee472efe700afd9fa452da728bf89
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://github.com/user-attachments/assets/3a8269fa-e5ce-4c95-a847-bb03556bbcbb)
-![image](https://github.com/user-attachments/assets/30df3a04-31af-4ad1-94af-39ef24dd6d6f)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rc/rcu/package.nix | 34 ++++++++++++++++++++++++++-------
+ 1 file changed, 27 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380414
-base-commit: d811e588ebc6b1306ec8aa3c9129c08ee901680f
+diff --git a/pkgs/by-name/rc/rcu/package.nix b/pkgs/by-name/rc/rcu/package.nix
+index 5fb9220ede66..7722b1c8344f 100644
+--- a/pkgs/by-name/rc/rcu/package.nix
++++ b/pkgs/by-name/rc/rcu/package.nix
+@@ -6,17 +6,21 @@
+   rcu,
+   testers,
+   copyDesktopItems,
++  coreutils,
+   desktopToDarwinBundle,
++  gnutar,
+   libsForQt5,
+   makeDesktopItem,
++  nettools,
+   protobuf,
+   python3Packages,
+   system-config-printer,
++  wget,
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "rcu";
+-  version = "2024.001q";
++  version = "2025.001r";
+ 
+   format = "other";
+ 
+@@ -24,8 +28,8 @@ python3Packages.buildPythonApplication rec {
+     let
+       src-tarball = requireFile {
+         name = "rcu-d${version}-source.tar.gz";
+-        hash = "sha256-Ywk28gJBMSSQL6jEcHE8h253KOsXIGwVOag6PBWs8kg=";
+-        url = "http://www.davisr.me/projects/rcu/";
++        hash = "sha256-3pTfe0ytcvLnO65S0Uqrv/IBoidpEIQXqkcIG354hUU=";
++        url = "https://www.davisr.me/projects/rcu/";
+       };
+     in
+     runCommand "${src-tarball.name}-unpacked" { } ''
+@@ -48,6 +52,10 @@ python3Packages.buildPythonApplication rec {
+     # This must match the protobuf version imported at runtime, regenerate it
+     rm src/model/update_metadata_pb2.py
+     protoc --proto_path src/model src/model/update_metadata.proto --python_out=src/model
++
++    # We don't make it available at this location, wrapping adds it to PATH instead
++    substituteInPlace src/model/document.py \
++      --replace-fail '/sbin/ifconfig' 'ifconfig'
+   '';
+ 
+   nativeBuildInputs =
+@@ -134,9 +142,21 @@ python3Packages.buildPythonApplication rec {
+     ''
+       makeWrapperArgs+=(
+         "''${qtWrapperArgs[@]}"
++        --prefix PATH : ${
++          lib.makeBinPath [
++            coreutils
++            gnutar
++            wget
++          ]
++        }
+     ''
+     + lib.optionalString stdenv.hostPlatform.isLinux ''
+-      --prefix PATH : ${lib.makeBinPath [ system-config-printer ]}
++      --prefix PATH : ${
++        lib.makeBinPath [
++          nettools
++          system-config-printer
++        ]
++      }
+     ''
+     + ''
+       )
+@@ -164,12 +184,12 @@ python3Packages.buildPythonApplication rec {
+     };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     mainProgram = "rcu";
+     description = "All-in-one offline/local management software for reMarkable e-paper tablets";
+     homepage = "http://www.davisr.me/projects/rcu/";
+-    license = licenses.agpl3Plus;
+-    maintainers = with maintainers; [ OPNA2608 ];
++    license = lib.licenses.agpl3Plus;
++    maintainers = with lib.maintainers; [ OPNA2608 ];
+     hydraPlatforms = [ ]; # requireFile used as src
+   };
+ }

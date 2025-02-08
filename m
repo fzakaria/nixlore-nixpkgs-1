@@ -1,84 +1,47 @@
-From: "mtroberts" <mtroberts@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mokuro: AttributeError: module 'numpy' has no attribute 'bool8'. Did you mean: 'bool'?
-Date: Sat, 08 Feb 2025 14:49:46 +0000
-Message-ID: <380380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fplll: 5.4.5 -> 5.5.0
+Date: Sat, 08 Feb 2025 14:51:27 +0000
+Message-ID: <380381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380380
-X-GitHub-Login: mtroberts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380381
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+The second commit in this PR unbreaks fpylll (and thus Sage).
 
-- Unstable (25.05)
+## Things done
 
-### Describe the bug
-
-Attempting to run software gives AttributeError: module 'numpy' has no attribute 'bool8'. Did you mean: 'bool'?
-
-### Steps to reproduce
-
-1. run mokuro /path/to/manga/vol1
-
-### Expected behaviour
-
-Software runs without error
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-Traceback (most recent call last):
-  File "/nix/store/k9vxy4j9alm0dddnvm4wq5hn7d18nkvb-mokuro-0.2.1/bin/.mokuro-wrapped", line 6, in <module>
-    from mokuro.__main__ import main
-  File "/nix/store/k9vxy4j9alm0dddnvm4wq5hn7d18nkvb-mokuro-0.2.1/lib/python3.12/site-packages/mokuro/__init__.py", line 3, in <module>
-    from mokuro.manga_page_ocr import MangaPageOcr as MangaPageOcr
-  File "/nix/store/k9vxy4j9alm0dddnvm4wq5hn7d18nkvb-mokuro-0.2.1/lib/python3.12/site-packages/mokuro/manga_page_ocr.py", line 7, in <module>
-    from comic_text_detector.inference import TextDetector
-  File "/nix/store/k9vxy4j9alm0dddnvm4wq5hn7d18nkvb-mokuro-0.2.1/lib/python3.12/site-packages/comic_text_detector/inference.py", line 14, in <module>
-    from comic_text_detector.utils.io_utils import imread, imwrite, find_all_imgs, NumpyEncoder
-  File "/nix/store/k9vxy4j9alm0dddnvm4wq5hn7d18nkvb-mokuro-0.2.1/lib/python3.12/site-packages/comic_text_detector/utils/io_utils.py", line 11, in <module>
-    NP_BOOL_TYPES = (np.bool_, np.bool8)
-                               ^^^^^^^^
-  File "/nix/store/1g7fmqnc7ashj2m9ary5dr19qax22j4d-python3.12-numpy-2.2.2/lib/python3.12/site-packages/numpy/__init__.py", line 414, in __getattr__
-    raise AttributeError("module {!r} has no attribute "
-AttributeError: module 'numpy' has no attribute 'bool8'. Did you mean: 'bool'?
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.9-xanmod1, NixOS, 25.05 (Warbler), 25.05.20250207.a3eaf5e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.12`
- - nixpkgs: `/nix/store/yw0fhl1cpdi221zhbx2pgi05ykqz636d-source`
-
-### Notify maintainers
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/380380
+GitHub: https://github.com/NixOS/nixpkgs/pull/380381
+base-commit: b89cc00d9cd7b8cffca9692e3f521c4cf28fc70e

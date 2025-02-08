@@ -1,38 +1,74 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nexusmods-app: add release-note for resetting before upgrading
-Date: Sat, 08 Feb 2025 18:35:32 +0000
-Message-ID: <380423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nexusmods-app: add release-note for resetting before upgrading
+Date: Sat, 08 Feb 2025 18:35:33 +0000
+Message-ID: <380423.patch.fcb50b765970@nixpkgs.nixlore.dev>
+In-Reply-To: <380423@nixpkgs.nixlore.dev>
+References: <380423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380423/commits/fcb50b7659701aeb2cacfb708a0a096b1b992cc9
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-24.11 includes nexusmods-app version 0.6.3, while 25.05 currently has version 0.7.3.
+24.11 has nexusmods-app 0.6.3, while 25.05 currently has 0.7.3.
 
-Unfortunately, nexusmods-app is only able to load state from version 0.7.0 and newer. This is because NexusMods.App is still alpha software; until 0.7.1 no method of importing _old_ app state had been implemented.
-
-To clarify, app state includes not only its settings, but also things like "managed" game directories, downloaded mods, etc.
-
-Because 24.11 has a version older than 0.7.0, end-users must be instructed to reset to a clean state themselves, ideally _before_ upgrading. If they do not, the app will crash while attempting to load its state.
-
-Since this is a _breaking change_ for anyone upgrading from 24.11 to 25.05, I've added a "backwards incompatiblity" item to the release notes.
-
-Since the release note explicitly mentions 25.05's nexusmods-app package version, we'll have to remember to update the release notes in future package package updates.
-
+Unfortunately, nexusmods-app is unable to run when any state from a
+version older than 0.7.0 is still present. Therefore users must be
+instructed to reset all state before upgrading.
 ---
+ doc/redirects.json                   |  3 +++
+ doc/release-notes/rl-2505.section.md | 10 ++++++++++
+ nixos/doc/manual/redirects.json      |  3 +++
+ 3 files changed, 16 insertions(+)
 
-I wasn't sure how to use the `redirects add-content` tool correctly, so I ended up adding the redirects manually.
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380423
-base-commit: 81b20cbe4e9ba08b296c369e1b1cbe0788fc4a3e
+diff --git a/doc/redirects.json b/doc/redirects.json
+index e29cb93697f9..ddf3626bbd34 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -86,6 +86,9 @@
+     "index.html#building-a-titanium-app",
+     "index.html#emulating-or-simulating-the-app"
+   ],
++  "sec-nixpkgs-release-25.05-incompatibilities-nexusmods-app-upgraded": [
++    "release-notes.html#sec-nixpkgs-release-25.05-incompatibilities-nexusmods-app-upgraded"
++  ],
+   "sec-nixpkgs-release-25.05-lib": [
+     "release-notes.html#sec-nixpkgs-release-25.05-lib"
+   ],
+diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+index 9c3a264db53e..6e5ad92b4240 100644
+--- a/doc/release-notes/rl-2505.section.md
++++ b/doc/release-notes/rl-2505.section.md
+@@ -18,6 +18,16 @@
+ 
+ - `titaniumenv`, `titanium`, and `titanium-alloy` have been removed due to lack of maintenance in Nixpkgs.
+ 
++### NexusMods.App upgraded {#sec-nixpkgs-release-25.05-incompatibilities-nexusmods-app-upgraded}
++
++- `nexusmods-app` has been upgraded from version 0.6.3 to 0.7.3.
++
++  - Before upgrading, you **must reset all app state** (mods, games, settings, etc). NexusMods.App will crash if any state from a version older than 0.7.0 is still present.
++
++  - Typically, you can can reset to a clean state by running `NexusMods.App uninstall-app`. See Nexus Mod's [how to uninstall the app](https://nexus-mods.github.io/NexusMods.App/users/Uninstall) documentation for more detail and alternative methods.
++
++  - This should not be necessary going forward, because loading app state from 0.7.0 or newer is now supported. This is documented in the [0.7.1 changelog](https://github.com/Nexus-Mods/NexusMods.App/releases/tag/v0.7.1).
++
+ ## Nixpkgs Library {#sec-nixpkgs-release-25.05-lib}
+ 
+ ### Breaking changes {#sec-nixpkgs-release-25.05-lib-breaking}
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index a103e8bd5cff..e8eb5a3058f7 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -1922,6 +1922,9 @@
+     "index.html#building-a-titanium-app",
+     "index.html#emulating-or-simulating-the-app"
+   ],
++  "sec-nixpkgs-release-25.05-incompatibilities-nexusmods-app-upgraded": [
++    "release-notes.html#sec-nixpkgs-release-25.05-incompatibilities-nexusmods-app-upgraded"
++  ],
+   "sec-nixpkgs-release-25.05-lib": [
+     "release-notes.html#sec-nixpkgs-release-25.05-lib"
+   ],

@@ -1,28 +1,15 @@
 From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ungoogled-chromium: 132.0.6834.159-1 -> 133.0.6943.53-1
-Date: Sat, 08 Feb 2025 12:48:50 +0000
-Message-ID: <380222.c2645433534@nixpkgs.nixlore.dev>
+Date: Sat, 08 Feb 2025 12:48:59 +0000
+Message-ID: <380222.merged.1739018939@nixpkgs.nixlore.dev>
 In-Reply-To: <380222@nixpkgs.nixlore.dev>
 References: <380222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380222#issuecomment-2645433534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380222
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380222`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- ungoogled-chromium
-- ungoogled-chromium.sandbox
-- vscode-extensions.yzane.markdown-pdf
+Merged into master as d0603a58cbb03f175f88e45eb84776bcdd26363c.

@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "DocBrown101" <DocBrown101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grafana-to-ntfy: init at 0-unstable-2024-10-04
-Date: Sun, 02 Feb 2025 23:54:43 +0000
-Message-ID: <346731.closed.1738540483@nixpkgs.nixlore.dev>
-In-Reply-To: <346731@nixpkgs.nixlore.dev>
-References: <346731@nixpkgs.nixlore.dev>
+Subject: Re: Mediathekview does not start correctly
+Date: Sat, 08 Feb 2025 16:02:25 +0000
+Message-ID: <346892.c2645807595@nixpkgs.nixlore.dev>
+In-Reply-To: <346892@nixpkgs.nixlore.dev>
+References: <346892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346731
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346892#issuecomment-2645807595
+X-GitHub-Login: DocBrown101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is there a workaround for this?

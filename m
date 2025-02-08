@@ -1,26 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uncover: 1.0.9 -> 1.0.10
-Date: Sat, 08 Feb 2025 14:21:03 +0000
-Message-ID: <380375.c2645734741@nixpkgs.nixlore.dev>
-In-Reply-To: <380375@nixpkgs.nixlore.dev>
-References: <380375@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: basedpyright
+Date: Sat, 08 Feb 2025 14:21:32 +0000
+Message-ID: <380079.c2645734963@nixpkgs.nixlore.dev>
+In-Reply-To: <380079@nixpkgs.nixlore.dev>
+References: <380079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380375#issuecomment-2645734741
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380079#issuecomment-2645734963
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380375`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- uncover
+https://discourse.nixos.org/t/nixpkgs-overlay-for-mpd-discord-rpc-is-no-longer-working/59982/1

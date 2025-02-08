@@ -1,29 +1,55 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pkgs/top-level: make package sets composable (platform override approach)
-Date: Sat, 08 Feb 2025 19:15:43 +0000
-Message-ID: <380342.r2604011082@nixpkgs.nixlore.dev>
-In-Reply-To: <380342@nixpkgs.nixlore.dev>
-References: <380342@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_wivrn_0.22_=E2=86=92_0.23?=
+Date: Sat, 08 Feb 2025 19:16:07 +0000
+Message-ID: <380432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380342#pullrequestreview-2604011082
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380432
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-I can't sign this off, as much of it is beyond my understanding. But the bits I do understand look good to me.
+- Unstable (25.05)
 
-> It would be good to double check that this PR works fine for nix-darwin and nixvim (although there is no reason at all to believe it shouldn't). @MattSturgeon can you confirm?
+### Package name
 
-I agree, I don't see any reason why this would affect downstream users.
+wivrn
 
-Just to be safe, I ran some tests in https://github.com/nix-community/nixvim/pull/2993. When backporting this PR to a nixpkgs rev that passes nixvim's test suite, this PR also passes nixvim's test suite.
+### Upstream version
 
-I tested this both with and without the [previously recommended changes](https://github.com/nix-community/nixvim/pull/2993/commits/b692d1670d871d5cdbd2fccf58a5a76b8b06e9c8) to the nixpkgs module.
+0.23
 
-Also: some of nixvim's test suite tests integration with nix-darwin and home-manager, so to a (very) limited extend this also covers those projects.
+### Nixpkgs version
 
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+0.22
+
+### Changelog
+
+https://github.com/WiVRn/WiVRn/releases/tag/v0.23
+
+### Notify maintainers
+
+@PassiveLemon 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/380432

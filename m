@@ -1,24 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseaudio: disable pthread_setaffinity_np test
-Date: Sat, 08 Feb 2025 19:59:47 +0000
-Message-ID: <380253.rc1947938557@nixpkgs.nixlore.dev>
-In-Reply-To: <380253.patch.18f8faa9a749@nixpkgs.nixlore.dev>
-References: <380253@nixpkgs.nixlore.dev> <380253.patch.18f8faa9a749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.pyannote-audio: 3.1.1 -> 3.1.2; python312Packages.gpytorch: 1.13 -> 1.14; python312Packages.botorch: 0.12.0 -> 0.13.0: python312Packages.optuna: 4.1.0 -> 4.2.0
+Date: Sat, 08 Feb 2025 20:04:27 +0000
+Message-ID: <380409.c2645923124@nixpkgs.nixlore.dev>
+In-Reply-To: <380409@nixpkgs.nixlore.dev>
+References: <380409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380253#discussion_r1947938557
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380409#issuecomment-2645923124
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
-> @@ -95,6 +95,11 @@ stdenv.mkDerivation rec {
->      })
->    ];
->  
-> +  postPatch = ''
-> +    # Fails in LXC containers where not all cores are enabled, where this setaffinity call will return EINVAL
-> +    sed -i "/fail_unless(pthread_setaffinity_np/d" src/tests/once-test.c
+Wow, what a rabbit hole.
 
-Is it fine for the test to carry on, or would it be better to just skip the test case?
+Looks like some darwin builds are failing due to sandboxing being enabled during remote builds.

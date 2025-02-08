@@ -1,48 +1,214 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcosmicAppHook: init
-Date: Sat, 08 Feb 2025 10:42:00 +0000
-Message-ID: <380312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcosmicAppHook: init
+Date: Sat, 08 Feb 2025 10:42:01 +0000
+Message-ID: <380312.patch.5f411a7f057e@nixpkgs.nixlore.dev>
+In-Reply-To: <380312@nixpkgs.nixlore.dev>
+References: <380312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380312/commits/5f411a7f057ef7a12dcf2b54ca57279a5311a2aa
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #369113
-cc: @nyabinary
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../li/libcosmicAppHook/libcosmic-app-hook.sh | 96 +++++++++++++++++++
+ pkgs/by-name/li/libcosmicAppHook/package.nix  | 85 ++++++++++++++++
+ 2 files changed, 181 insertions(+)
+ create mode 100644 pkgs/by-name/li/libcosmicAppHook/libcosmic-app-hook.sh
+ create mode 100644 pkgs/by-name/li/libcosmicAppHook/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380312
-base-commit: 3411a4ae3b2769f41d22ab45e88ff306c72b24a8
+diff --git a/pkgs/by-name/li/libcosmicAppHook/libcosmic-app-hook.sh b/pkgs/by-name/li/libcosmicAppHook/libcosmic-app-hook.sh
+new file mode 100644
+index 000000000000..e6a523191956
+--- /dev/null
++++ b/pkgs/by-name/li/libcosmicAppHook/libcosmic-app-hook.sh
+@@ -0,0 +1,96 @@
++# SPDX-License-Identifier: MIT
++# SPDX-FileCopyrightText: Lily Foster <lily@lily.flowers>
++# Portions of this code are adapted from nixos-cosmic
++# https://github.com/lilyinstarlight/nixos-cosmic
++
++# shellcheck shell=bash
++libcosmicAppWrapperArgs=()
++
++libcosmicAppVergenHook() {
++  if [ -z "${VERGEN_GIT_COMMIT_DATE-}" ]; then
++    # shellcheck disable=SC2155
++    export VERGEN_GIT_COMMIT_DATE="$(date --utc --date=@"$SOURCE_DATE_EPOCH" '+%Y-%m-%d')"
++  fi
++}
++
++libcosmicAppLinkerArgsHook() {
++  # Force linking to certain libraries like libEGL, which are always dlopen()ed
++  local flags="CARGO_TARGET_@cargoLinkerVar@_RUSTFLAGS"
++
++  export "$flags"="${!flags-} -C link-arg=-Wl,--push-state,--no-as-needed"
++  # shellcheck disable=SC2043
++  for lib in @cargoLinkLibs@; do
++      export "$flags"="${!flags} -C link-arg=-l${lib}"
++  done
++  export "$flags"="${!flags} -C link-arg=-Wl,--pop-state"
++}
++
++preConfigurePhases+=" libcosmicAppVergenHook libcosmicAppLinkerArgsHook"
++
++# Add shell hook for use in dev shells
++if [ -n "${IN_NIX_SHELL-}" ] && [ -z "${shellHook-}" ]; then
++    shellHook="libcosmicAppLinkerArgsHook && export RUSTFLAGS=\$CARGO_TARGET_@cargoLinkerVar@_RUSTFLAGS CARGO_TARGET_@cargoLinkerVar@_RUSTFLAGS="
++fi
++
++libcosmicAppWrapperArgsHook() {
++    if [ -d "${prefix:?}/share" ]; then
++        libcosmicAppWrapperArgs+=(--suffix XDG_DATA_DIRS : "$prefix/share")
++    fi
++
++    # add fallback schemas, icons, and settings paths
++    libcosmicAppWrapperArgs+=(--suffix XDG_DATA_DIRS : "@fallbackXdgDirs@")
++}
++
++preFixupPhases+=" libcosmicAppWrapperArgsHook"
++
++wrapLibcosmicApp() {
++    local program="$1"
++    shift 1
++    wrapProgram "$program" "${libcosmicAppWrapperArgs[@]}" "$@"
++}
++
++# Note: $libcosmicAppWrapperArgs still gets defined even if ${dontWrapLibcosmicApp-} is set
++libcosmicAppWrapHook() {
++    # guard against running multiple times (e.g. due to propagation)
++    [ -z "$libcosmicAppWrapHookHasRun" ] || return 0
++    libcosmicAppWrapHookHasRun=1
++
++    if [[ -z "${dontWrapLibcosmicApp:-}" ]]; then
++        targetDirsThatExist=()
++        targetDirsRealPath=()
++
++        # wrap binaries
++        targetDirs=("${prefix}/bin" "${prefix}/libexec")
++        for targetDir in "${targetDirs[@]}"; do
++            if [[ -d "${targetDir}" ]]; then
++                targetDirsThatExist+=("${targetDir}")
++                targetDirsRealPath+=("$(realpath "${targetDir}")/")
++                find "${targetDir}" -type f -executable -print0 |
++                    while IFS= read -r -d '' file; do
++                        echo "Wrapping program '${file}'"
++                        wrapLibcosmicApp "${file}"
++                    done
++            fi
++        done
++
++        # wrap links to binaries that point outside targetDirs
++        # Note: links to binaries within targetDirs do not need
++        #       to be wrapped as the binaries have already been wrapped
++        if [[ ${#targetDirsThatExist[@]} -ne 0 ]]; then
++            find "${targetDirsThatExist[@]}" -type l -xtype f -executable -print0 |
++                while IFS= read -r -d '' linkPath; do
++                    linkPathReal=$(realpath "${linkPath}")
++                    for targetPath in "${targetDirsRealPath[@]}"; do
++                        if [[ "$linkPathReal" == "$targetPath"* ]]; then
++                            echo "Not wrapping link: '$linkPath' (already wrapped)"
++                            continue 2
++                        fi
++                    done
++                    echo "Wrapping link: '$linkPath'"
++                    wrapLibcosmicApp "${linkPath}"
++                done
++        fi
++    fi
++}
++
++fixupOutputHooks+=(libcosmicAppWrapHook)
+diff --git a/pkgs/by-name/li/libcosmicAppHook/package.nix b/pkgs/by-name/li/libcosmicAppHook/package.nix
+new file mode 100644
+index 000000000000..d7e177c42cf3
+--- /dev/null
++++ b/pkgs/by-name/li/libcosmicAppHook/package.nix
+@@ -0,0 +1,85 @@
++# SPDX-License-Identifier: MIT
++# SPDX-FileCopyrightText: Lily Foster <lily@lily.flowers>
++# Portions of this code are adapted from nixos-cosmic
++# https://github.com/lilyinstarlight/nixos-cosmic
++
++{
++  lib,
++  stdenv,
++  makeSetupHook,
++  makeBinaryWrapper,
++  pkg-config,
++  targetPackages,
++  libGL,
++  libxkbcommon,
++  xorg,
++  wayland,
++  vulkan-loader,
++
++  includeSettings ? true,
++}:
++
++makeSetupHook {
++  name = "libcosmic-app-hook";
++
++  propagatedBuildInputs = [
++    makeBinaryWrapper
++    pkg-config
++  ];
++
++  # ensure deps for linking below are available
++  depsTargetTargetPropagated =
++    assert (lib.assertMsg (!targetPackages ? raw) "libcosmicAppHook must be in nativeBuildInputs");
++    [
++      libGL
++      libxkbcommon
++      xorg.libX11
++      xorg.libXcursor
++      xorg.libXi
++      xorg.libxcb
++    ]
++    ++ lib.optionals (!stdenv.isDarwin) [
++      wayland
++      vulkan-loader
++    ];
++
++  substitutions = {
++    fallbackXdgDirs = "${lib.optionalString includeSettings "${targetPackages.cosmic-settings}/share:"}${targetPackages.cosmic-icons}/share";
++
++    cargoLinkerVar = stdenv.hostPlatform.rust.cargoEnvVarTarget;
++    # force linking for all libraries that may be dlopen'd by libcosmic/iced apps
++    cargoLinkLibs = lib.escapeShellArgs (
++      [
++        # for wgpu-hal
++        "EGL"
++        # for xkbcommon-dl
++        "xkbcommon"
++        # for x11-dl, tiny-xlib, wgpu-hal
++        "X11"
++        # for x11-dl, tiny-xlib
++        "X11-xcb"
++        # for x11-dl
++        "Xcursor"
++        "Xi"
++        # for x11rb
++        "xcb"
++      ]
++      ++ lib.optionals (!stdenv.isDarwin) [
++        # for wgpu-hal, wayland-sys
++        "wayland-client"
++        # for wgpu-hal
++        "wayland-egl"
++        "vulkan"
++      ]
++    );
++  };
++
++  meta = {
++    description = "Setup hook for configuring and wrapping applications based on libcosmic";
++    maintainers = with lib.maintainers; [
++      HeitorAugustoLN
++      nyabinary
++      thefossguy
++    ];
++  };
++} ./libcosmic-app-hook.sh

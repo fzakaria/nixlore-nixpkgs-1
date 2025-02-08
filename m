@@ -1,15 +1,51 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tuic: build failure due to bad doc tests
-Date: Sat, 08 Feb 2025 00:04:01 +0000
-Message-ID: <380062.c2644350910@nixpkgs.nixlore.dev>
-In-Reply-To: <380062@nixpkgs.nixlore.dev>
-References: <380062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-node-client: create binary in $out/bin
+Date: Sat, 08 Feb 2025 00:04:46 +0000
+Message-ID: <380235.c2644351491@nixpkgs.nixlore.dev>
+In-Reply-To: <380235@nixpkgs.nixlore.dev>
+References: <380235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380062#issuecomment-2644350910
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380235#issuecomment-2644351491
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could either cherry-pick this commit to the current latest stable version, or update rev to the latest unstable commit. Usually how to deal with it depends on the package maintainer, you may ask he/she/it/they for help.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380235`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- lunarvim
+- neovim-node-client
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- lunarvim
+- neovim-node-client
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- lunarvim
+- neovim-node-client
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- lunarvim
+- neovim-node-client

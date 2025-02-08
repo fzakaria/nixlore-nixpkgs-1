@@ -1,19 +1,33 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] turn-rs: 3.2.0 -> 3.3.3
-Date: Sat, 08 Feb 2025 09:54:57 +0000
-Message-ID: <373731.r2603406264@nixpkgs.nixlore.dev>
+Date: Sat, 08 Feb 2025 10:03:00 +0000
+Message-ID: <373731.c2644800379@nixpkgs.nixlore.dev>
 In-Reply-To: <373731@nixpkgs.nixlore.dev>
 References: <373731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373731#pullrequestreview-2603406264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373731#issuecomment-2644800379
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Made a few additions.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Command: `nixpkgs-review pr 373731`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- turn-rs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- turn-rs

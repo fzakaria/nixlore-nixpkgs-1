@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: replace substituteAll with replaceVars (the end)
-Date: Sat, 08 Feb 2025 15:11:14 +0000
-Message-ID: <376800.c2645774249@nixpkgs.nixlore.dev>
-In-Reply-To: <376800@nixpkgs.nixlore.dev>
-References: <376800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPython*: make name-related attributes overridable via overrideAttrs
+Date: Sat, 08 Feb 2025 17:07:59 +0000
+Message-ID: <376714.merged.1739034479@nixpkgs.nixlore.dev>
+In-Reply-To: <376714@nixpkgs.nixlore.dev>
+References: <376714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376800#issuecomment-2645774249
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376714
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, `substitute --replace-fail` and `replaceVars` are now fixed for this case. `build-replace-vars` gave me another 8 packages, which I had to fix for that after switching to replaceVars. I left those as fixup for now, for you to see @philiptaron.
-
-`tests.replaceVars` is still building, it needs quite some stuff. This probably also makes the whole PR not really feasible to build through anymore.
+Merged into staging as d15ca73b5585212590caa3433947fe96b03f6835.

@@ -1,41 +1,32 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_15/20]_mutter:_47.4_=E2=86=92_47.5?=
-Date: Sat, 08 Feb 2025 22:00:27 +0000
-Message-ID: <380474.patch.3605057cf21f@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/20] zenity.updateScript: Fix version policy
+Date: Sat, 08 Feb 2025 22:00:28 +0000
+Message-ID: <380474.patch.0e7841732545@nixpkgs.nixlore.dev>
 In-Reply-To: <380474@nixpkgs.nixlore.dev>
 References: <380474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380474/commits/3605057cf21fd9f7d5ca248a3e44bbc689b7242b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380474/commits/0e7841732545cd0c2781090a6b702876025ee7fc
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/mutter/-/compare/47.4...47.5
+Zenity 4.1.90 is the first alpha release of Zenity for the 4.2 release cycle:
+https://gitlab.gnome.org/GNOME/zenity/-/blob/4.1.90/NEWS
 ---
- pkgs/by-name/mu/mutter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ze/zenity/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/mu/mutter/package.nix b/pkgs/by-name/mu/mutter/package.nix
-index 074b1cccb387..8480c9095b94 100644
---- a/pkgs/by-name/mu/mutter/package.nix
-+++ b/pkgs/by-name/mu/mutter/package.nix
-@@ -69,7 +69,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mutter";
--  version = "47.4";
-+  version = "47.5";
- 
-   outputs = [
-     "out"
-@@ -80,7 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
--    hash = "sha256-9TH8AObsbbtXCzv5QrZJD3qT35HEwmepGLTSr+khG9o=";
-+    hash = "sha256-ZVGjPOiH5oQVsTlSr21rQw6VMG+Sl63IwRGVPplcUVs=";
+diff --git a/pkgs/by-name/ze/zenity/package.nix b/pkgs/by-name/ze/zenity/package.nix
+index e4c6f275e205..251838fede6e 100644
+--- a/pkgs/by-name/ze/zenity/package.nix
++++ b/pkgs/by-name/ze/zenity/package.nix
+@@ -43,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru = {
+     updateScript = gnome.updateScript {
+       packageName = "zenity";
++      versionPolicy = "odd-unstable";
+     };
    };
  
-   mesonFlags = [

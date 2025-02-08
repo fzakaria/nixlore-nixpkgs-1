@@ -1,30 +1,15 @@
-From: "hacker1024" <hacker1024@users.sourceforge.net>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] llvmPackages.openmp: Build static libraries when appropriate
-Date: Sat, 08 Feb 2025 09:25:43 +0000
-Message-ID: <380299.patch.d882cebdd695@nixpkgs.nixlore.dev>
-In-Reply-To: <380299@nixpkgs.nixlore.dev>
-References: <380299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepalived add meta.mainProgram
+Date: Sat, 08 Feb 2025 09:26:04 +0000
+Message-ID: <380296.merged.1739006764@nixpkgs.nixlore.dev>
+In-Reply-To: <380296@nixpkgs.nixlore.dev>
+References: <380296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380299/commits/d882cebdd6956a7c994359f5aec6d634c3be660f
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380296
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/common/openmp/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/compilers/llvm/common/openmp/default.nix b/pkgs/development/compilers/llvm/common/openmp/default.nix
-index 8b1218c1ba67..d6e176192b95 100644
---- a/pkgs/development/compilers/llvm/common/openmp/default.nix
-+++ b/pkgs/development/compilers/llvm/common/openmp/default.nix
-@@ -64,6 +64,7 @@ stdenv.mkDerivation (rec {
-   ];
- 
-   cmakeFlags = [
-+    (lib.cmakeBool "LIBOMP_ENABLE_SHARED" (!stdenv.hostPlatform.isStatic && stdenv.hostPlatform.hasSharedLibraries))
-     (lib.cmakeBool "LIBOMP_OMPD_SUPPORT" ompdSupport)
-     (lib.cmakeBool "LIBOMP_OMPD_GDB_SUPPORT" ompdGdbSupport)
-   ] ++ lib.optionals (lib.versions.major release_version == "13") [
+Merged into master as 531ad30ac71e77582bb1870086e871c2afb74f7b.

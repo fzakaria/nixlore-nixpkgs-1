@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mihomo-party: refactor
-Date: Sat, 08 Feb 2025 21:42:36 +0000
-Message-ID: <378344.c2645954472@nixpkgs.nixlore.dev>
-In-Reply-To: <378344@nixpkgs.nixlore.dev>
-References: <378344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hiddify-app: refactor
+Date: Sat, 08 Feb 2025 21:42:37 +0000
+Message-ID: <378420.c2645954485@nixpkgs.nixlore.dev>
+In-Reply-To: <378420@nixpkgs.nixlore.dev>
+References: <378420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378344#issuecomment-2645954472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378420#issuecomment-2645954485
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

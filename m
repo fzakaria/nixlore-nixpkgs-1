@@ -1,37 +1,52 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_01/20]_epiphany:_47.2_=E2=86=92_47.3.1?=
-Date: Sat, 08 Feb 2025 22:00:13 +0000
-Message-ID: <380474.patch.a58d808136a2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_02/20]_gcr=5F4:_4.3.0_=E2=86=92_4.3.1?=
+Date: Sat, 08 Feb 2025 22:00:14 +0000
+Message-ID: <380474.patch.00704a3957f2@nixpkgs.nixlore.dev>
 In-Reply-To: <380474@nixpkgs.nixlore.dev>
 References: <380474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380474/commits/a58d808136a25cd71312c0b888d7d24a6c0ee90d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380474/commits/00704a3957f2a8f430592be0d1b58ddc3217aee8
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/epiphany/-/compare/47.2...47.3.1
+https://gitlab.gnome.org/GNOME/gcr/-/compare/4.3.0...4.3.1
 ---
- pkgs/by-name/ep/epiphany/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gcr/4.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ep/epiphany/package.nix b/pkgs/by-name/ep/epiphany/package.nix
-index af5c0efec061..c9033f6030da 100644
---- a/pkgs/by-name/ep/epiphany/package.nix
-+++ b/pkgs/by-name/ep/epiphany/package.nix
-@@ -37,11 +37,11 @@
+diff --git a/pkgs/development/libraries/gcr/4.nix b/pkgs/development/libraries/gcr/4.nix
+index 7b3cd9a0f96b..ab8768e576f3 100644
+--- a/pkgs/development/libraries/gcr/4.nix
++++ b/pkgs/development/libraries/gcr/4.nix
+@@ -26,9 +26,9 @@
+   systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "epiphany";
--  version = "47.2";
-+  version = "47.3.1";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gcr";
+-  version = "4.3.0";
++  version = "4.3.1";
+ 
+   outputs = [
+     "out"
+@@ -38,8 +38,8 @@ stdenv.mkDerivation rec {
+   ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/epiphany/${lib.versions.major finalAttrs.version}/epiphany-${finalAttrs.version}.tar.xz";
--    hash = "sha256-NNr9g2OgmLRNR24umCO0y+puZq+tM7uhDtehP/GpZPE=";
-+    hash = "sha256-eV17gfGLdIfZ6b/Ayy1oqJPSIA9F+Tl81CyzOSsggak=";
+-    url = "mirror://gnome/sources/gcr/${lib.versions.majorMinor version}/gcr-${version}.tar.xz";
+-    hash = "sha256-w+6HKOQ2SwOX9DX6IPkvkBqxOdKyZPTgWdZ7PA9DzTY=";
++    url = "mirror://gnome/sources/gcr/${lib.versions.majorMinor finalAttrs.version}/gcr-${finalAttrs.version}.tar.xz";
++    hash = "sha256-svBw//GEDu9wVGoovoAjVCfBFqrcWTtbaMzIab46oJ0=";
    };
  
-   nativeBuildInputs = [
+   strictDeps = true;
+@@ -125,4 +125,4 @@ stdenv.mkDerivation rec {
+       (G)object oriented way.
+     '';
+   };
+-}
++})

@@ -1,19 +1,26 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-update: Mistakenly alters `tag` when called via bulk update script
-Date: Sat, 08 Feb 2025 01:57:02 +0000
-Message-ID: <379898.c2644424263@nixpkgs.nixlore.dev>
-In-Reply-To: <379898@nixpkgs.nixlore.dev>
-References: <379898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sonarr: upgrade to dotnet 8 and 4.0.11.2680 -> 4.0.12.2823
+Date: Sat, 08 Feb 2025 02:03:25 +0000
+Message-ID: <380045.c2644428413@nixpkgs.nixlore.dev>
+In-Reply-To: <380045@nixpkgs.nixlore.dev>
+References: <380045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379898#issuecomment-2644424263
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380045#issuecomment-2644428413
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This affects packages that use a git fetcher for monorepos. I would assume they're not many beyond langchain, langgraph.
+## `nixpkgs-review` result
 
-I'll write a bit of python to manage the update then. Thank you for the explanation.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Close this if you desire since it's mainly my issue. (@natsukium identified one more package that was affected, but I can't recall which it was.)
+Command: `nixpkgs-review pr 380045 --checkout commit`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sonarr

@@ -1,15 +1,33 @@
-From: "MonkieeBoi" <MonkieeBoi@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waywall: init at 0-unstable-2025-02-07
-Date: Sat, 08 Feb 2025 13:05:49 +0000
-Message-ID: <380318.c2645524711@nixpkgs.nixlore.dev>
-In-Reply-To: <380318@nixpkgs.nixlore.dev>
-References: <380318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pkgs/top-level: make package sets composable (platform override approach)
+Date: Sat, 08 Feb 2025 13:06:55 +0000
+Message-ID: <380342.rc1947781341@nixpkgs.nixlore.dev>
+In-Reply-To: <380342.patch.3d17de9242d0@nixpkgs.nixlore.dev>
+References: <380342@nixpkgs.nixlore.dev> <380342.patch.3d17de9242d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380318#issuecomment-2645524711
-X-GitHub-Login: MonkieeBoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380342#discussion_r1947781341
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you so much for the quick and indepth review
+> diff --git a/pkgs/test/top-level/stage.nix b/pkgs/test/top-level/stage.nix
+> @@ -0,0 +1,120 @@
+> [...]
+> +  },
+> +}:
+> +
+> +with import ../../top-level { inherit localSystem; };
+> +
+> +let
+> +  # To silence platform specific evaluation errors
+> +  discardEvaluationErrors = e: (builtins.tryEval e).success -> e;
+
+This can be simplified to:
+
+```suggestion
+  discardEvaluationErrors = e: (builtins.tryEval e).value;
+```
+
+Since `value` is `false` when unsuccessful, or `e` when successful.

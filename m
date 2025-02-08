@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turn-rs: 3.2.0 -> 3.3.3
-Date: Sat, 08 Feb 2025 10:07:16 +0000
-Message-ID: <373731.merged.1739009236@nixpkgs.nixlore.dev>
-In-Reply-To: <373731@nixpkgs.nixlore.dev>
-References: <373731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite, sqlite-analyzer: 3.47.2 -> 3.48.0
+Date: Sat, 08 Feb 2025 13:22:19 +0000
+Message-ID: <373944.c2645588732@nixpkgs.nixlore.dev>
+In-Reply-To: <373944@nixpkgs.nixlore.dev>
+References: <373944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373731
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373944#issuecomment-2645588732
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70fa10816dd66970891fd528df3f4d2349346243.
+3.49.0 released: https://www.sqlite.org/releaselog/3_49_0.html

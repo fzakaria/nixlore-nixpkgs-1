@@ -1,40 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsurf: init at 1.2.6
-Date: Sat, 08 Feb 2025 11:39:59 +0000
-Message-ID: <380288.c2645131688@nixpkgs.nixlore.dev>
-In-Reply-To: <380288@nixpkgs.nixlore.dev>
-References: <380288@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.12-certbot-dns-cloudflare-3.1.0
+Date: Sat, 08 Feb 2025 11:40:24 +0000
+Message-ID: <380202.c2645134252@nixpkgs.nixlore.dev>
+In-Reply-To: <380202@nixpkgs.nixlore.dev>
+References: <380202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380288#issuecomment-2645131688
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380202#issuecomment-2645134252
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380288`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- windsurf
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- windsurf
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- windsurf
+`certbot-dns-cloudflare` doesn't support [later](https://github.com/certbot/certbot/blob/main/certbot-dns-cloudflare/setup.py#L9-L13) `cloudflare` releases yet .

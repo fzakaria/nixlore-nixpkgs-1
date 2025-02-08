@@ -1,25 +1,30 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waywall: init at 0-unstable-2025-02-07
-Date: Sat, 08 Feb 2025 12:05:07 +0000
-Message-ID: <380318.rc1947697675@nixpkgs.nixlore.dev>
-In-Reply-To: <380318.r2603605510@nixpkgs.nixlore.dev>
-References: <380318@nixpkgs.nixlore.dev> <380318.r2603605510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aioelectricitymaps: 1.0.0 -> 1.1.0
+Date: Sat, 08 Feb 2025 12:05:45 +0000
+Message-ID: <380328.c2645256985@nixpkgs.nixlore.dev>
+In-Reply-To: <380328@nixpkgs.nixlore.dev>
+References: <380328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380318#discussion_r1947697675
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380328#issuecomment-2645256985
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -15639,6 +15639,8 @@ with pkgs;
->      plugins = with wayfirePlugins; [ wcm wf-shell ];
->    };
->  
-> +  waywall = callPackage ../by-name/wa/waywall/package.nix { };
-> +
+## `nixpkgs-review` result
 
-```suggestion
-```
-Not needed for new packages
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380328`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.co2signal
+- python312Packages.aioelectricitymaps
+- python312Packages.aioelectricitymaps.dist
+- python313Packages.aioelectricitymaps
+- python313Packages.aioelectricitymaps.dist

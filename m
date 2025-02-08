@@ -1,87 +1,38 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] netcdfcxx4: fix build
-Date: Sat, 08 Feb 2025 15:57:34 +0000
-Message-ID: <380393.patch.7554eb0f2257@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] minc_tools: fix build
+Date: Sat, 08 Feb 2025 15:57:35 +0000
+Message-ID: <380393.patch.81677e696e9f@nixpkgs.nixlore.dev>
 In-Reply-To: <380393@nixpkgs.nixlore.dev>
 References: <380393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380393/commits/7554eb0f2257887dc4418f4a5a30f764f198ffd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380393/commits/81677e696e9fdf7cd21939c430abe61805c233a9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/netcdfcxx4/netcdf.patch | 49 +++++++++++++++++++++++++
- pkgs/by-name/ne/netcdfcxx4/package.nix  |  1 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/ne/netcdfcxx4/netcdf.patch
+ pkgs/applications/science/biology/minc-tools/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/ne/netcdfcxx4/netcdf.patch b/pkgs/by-name/ne/netcdfcxx4/netcdf.patch
-new file mode 100644
-index 000000000000..ad1d65a5da77
---- /dev/null
-+++ b/pkgs/by-name/ne/netcdfcxx4/netcdf.patch
-@@ -0,0 +1,49 @@
-+From b819b3616b96352d23cdf0840df9e6674437948c Mon Sep 17 00:00:00 2001
-+From: Orion Poplawski <orion@nwra.com>
-+Date: Mon, 17 Feb 2025 15:17:28 -0700
-+Subject: [PATCH] Use HAVE_NC_SET_LOG_LEVEL to determine usage of
-+ nc_set_log_level (fixes #161)
-+
-+---
-+ cxx4/test_filter.cpp                | 2 ++
-+ examples/pres_temp_4D_plugin_wr.cpp | 4 ++++
-+ 2 files changed, 6 insertions(+)
-+
-+diff --git a/cxx4/test_filter.cpp b/cxx4/test_filter.cpp
-+index 879ba71..f442c64 100644
-+--- a/cxx4/test_filter.cpp
-++++ b/cxx4/test_filter.cpp
-+@@ -30,7 +30,9 @@ int main()
-+   try
-+     {
-+       NcFile test("pres_temp_plugin_4D.nc", NcFile::replace);
-++#ifdef HAVE_NC_SET_LOG_LEVEL
-+       nc_set_log_level(5);
-++#endif
-+       // Define the dimensions. NetCDF will hand back an ncDim object for
-+       // each.
-+       NcDim latDim = test.addDim(LAT_NAME, NLAT);
-+diff --git a/examples/pres_temp_4D_plugin_wr.cpp b/examples/pres_temp_4D_plugin_wr.cpp
-+index 832d2a6..584e8be 100644
-+--- a/examples/pres_temp_4D_plugin_wr.cpp
-++++ b/examples/pres_temp_4D_plugin_wr.cpp
-+@@ -71,7 +71,9 @@ string LON_UNITS = "degrees_east";
-+ 
-+ int main()
-+ {
-++#ifdef HAVE_NC_SET_LOG_LEVEL
-+   nc_set_log_level(5);
-++#endif
-+   // We will write latitude and longitude fields.
-+    float lats[NLAT],lons[NLON];
-+ 
-+@@ -103,7 +105,9 @@ int main()
-+ 
-+       // Create the file.
-+       NcFile test(FILE_NAME, NcFile::replace);
-++#ifdef HAVE_NC_SET_LOG_LEVEL
-+       nc_set_log_level(5);
-++#endif
-+       // Define the dimensions. NetCDF will hand back an ncDim object for
-+       // each.
-+       NcDim lvlDim = test.addDim(LVL_NAME, NLVL);
-diff --git a/pkgs/by-name/ne/netcdfcxx4/package.nix b/pkgs/by-name/ne/netcdfcxx4/package.nix
-index a94c3bde5624..b96c8f89f6ed 100644
---- a/pkgs/by-name/ne/netcdfcxx4/package.nix
-+++ b/pkgs/by-name/ne/netcdfcxx4/package.nix
-@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
-   patches = [
-     # This fix is included upstream, remove with next upgrade
-     ./cmake-h5free.patch
-+    ./netcdf.patch
+diff --git a/pkgs/applications/science/biology/minc-tools/default.nix b/pkgs/applications/science/biology/minc-tools/default.nix
+index d4b98fce8719..8cd3cf2b81ad 100644
+--- a/pkgs/applications/science/biology/minc-tools/default.nix
++++ b/pkgs/applications/science/biology/minc-tools/default.nix
+@@ -50,6 +50,8 @@ stdenv.mkDerivation rec {
+     "-DNIFTI_INCLUDE_DIR=${nifticlib}/include/nifti"
    ];
  
-   preConfigure = ''
++  env.NIX_CFLAGS_COMPILE = "-D_FillValue=NC_FillValue";
++
+   postFixup = ''
+     for prog in minccomplete minchistory mincpik; do
+       wrapProgram $out/bin/$prog --prefix PERL5LIB : $PERL5LIB
+@@ -62,5 +64,6 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ bcdarwin ];
+     platforms = platforms.unix;
+     license = licenses.free;
++    broken = stdenv.hostPlatform.isDarwin;
+   };
+ }

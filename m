@@ -1,23 +1,27 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sonarr: upgrade to dotnet 8 and 4.0.11.2680 -> 4.0.12.2823
-Date: Sat, 08 Feb 2025 16:05:04 +0000
-Message-ID: <380045.rc1947860475@nixpkgs.nixlore.dev>
-In-Reply-To: <380045.rc1947847733@nixpkgs.nixlore.dev>
-References: <380045@nixpkgs.nixlore.dev> <380045.rc1947847733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] julec: init at 0.1.3
+Date: Sat, 08 Feb 2025 16:06:37 +0000
+Message-ID: <379891.rc1947860868@nixpkgs.nixlore.dev>
+In-Reply-To: <379891@nixpkgs.nixlore.dev>
+References: <379891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380045#discussion_r1947860475
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379891#discussion_r1947860868
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/sonarr/package.nix b/pkgs/by-name/so/sonarr/package.nix
-> @@ -69,8 +100,8 @@ buildDotnetModule {
->  
->    runtimeDeps = [ sqlite ];
->  
-> -  dotnet-sdk = dotnetCorePackages.sdk_6_0-bin;
-> -  dotnet-runtime = dotnetCorePackages.aspnetcore_6_0-bin;
+> diff --git a/pkgs/build-support/julec/package.nix b/pkgs/build-support/julec/package.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +    cp -R std $out/lib/jule/std
+> +    cp -R bin $out/lib/jule/bin
+> +    ln -s $out/lib/jule/bin/${finalAttrs.pname} $out/bin/${finalAttrs.pname}
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
 
-Will give it a shot
+remove with lib;

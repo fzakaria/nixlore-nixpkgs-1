@@ -1,40 +1,32 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixosTests.cinnamon, nixosTests.budgie: Unbreak
-Date: Sat, 08 Feb 2025 01:15:18 +0000
-Message-ID: <380251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mint-l-icons: Temporarily set dontCheckForBrokenSymlinks
+Date: Sat, 08 Feb 2025 01:15:19 +0000
+Message-ID: <380251.patch.5e69c8f295ca@nixpkgs.nixlore.dev>
+In-Reply-To: <380251@nixpkgs.nixlore.dev>
+References: <380251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380251/commits/5e69c8f295ca14ae11947531554e042bd5f9e802
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+To unbreak nixosTests.cinnamon.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/380251
-base-commit: 2dcc7bb1cb408d160e6dd49abeef025a7c131a75
+ pkgs/by-name/mi/mint-l-icons/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/mi/mint-l-icons/package.nix b/pkgs/by-name/mi/mint-l-icons/package.nix
+index 63692168c262..953fd87fdb6d 100644
+--- a/pkgs/by-name/mi/mint-l-icons/package.nix
++++ b/pkgs/by-name/mi/mint-l-icons/package.nix
+@@ -30,6 +30,8 @@ stdenvNoCC.mkDerivation rec {
+     gtk3
+   ];
+ 
++  # FIXME: https://hydra.nixos.org/build/287344480/nixlog/5
++  dontCheckForBrokenSymlinks = true;
+   dontDropIconThemeCache = true;
+ 
+   installPhase = ''

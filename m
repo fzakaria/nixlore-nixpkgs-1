@@ -1,115 +1,29 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webcamoid: 9.1.1 -> 9.2.3
-Date: Sat, 08 Feb 2025 14:44:39 +0000
-Message-ID: <380379.patch.9e77b9f22709@nixpkgs.nixlore.dev>
-In-Reply-To: <380379@nixpkgs.nixlore.dev>
-References: <380379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pkgs/top-level: make package sets composable (platform override approach)
+Date: Sat, 08 Feb 2025 14:44:54 +0000
+Message-ID: <380342.rc1947837871@nixpkgs.nixlore.dev>
+In-Reply-To: <380342.rc1947836296@nixpkgs.nixlore.dev>
+References: <380342@nixpkgs.nixlore.dev> <380342.rc1947836296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380379/commits/9e77b9f227097a584e6b63edd1eb445c595c6c04
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380342#discussion_r1947837871
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/webcamoid/default.nix | 38 ++++++++-----------
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 16 insertions(+), 24 deletions(-)
+> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+> @@ -421,6 +421,8 @@ let
+>            isNoStdTarget =
+>              any (t: hasInfix t final.rust.rustcTarget) ["-none" "nvptx" "switch" "-uefi"];
+>          };
+> +      } // {
+> +        override = allArgs.override or (newArgs: elaborate (allArgs // newArgs));
 
-diff --git a/pkgs/applications/video/webcamoid/default.nix b/pkgs/applications/video/webcamoid/default.nix
-index 3ee2f0db92e9..615881abbe88 100644
---- a/pkgs/applications/video/webcamoid/default.nix
-+++ b/pkgs/applications/video/webcamoid/default.nix
-@@ -1,15 +1,14 @@
- {
-   lib,
-+  stdenv,
-   fetchFromGitHub,
--  fetchpatch2,
-   pkg-config,
-   libxcb,
--  mkDerivation,
-   cmake,
-   qtbase,
-   qtdeclarative,
--  qtquickcontrols,
--  qtquickcontrols2,
-+  wrapQtAppsHook,
-+  qtsvg,
-   ffmpeg,
-   gst_all_1,
-   libpulseaudio,
-@@ -17,31 +16,23 @@
-   jack2,
-   v4l-utils,
- }:
--mkDerivation rec {
-+
-+stdenv.mkDerivation rec {
-   pname = "webcamoid";
--  version = "9.1.1";
-+  version = "9.2.3";
- 
-   src = fetchFromGitHub {
--    sha256 = "sha256-E2hHFrksJtdDLWiX7wL1z9LBbBKT04a853V8u+WiwbA=";
--    rev = version;
--    repo = "webcamoid";
-     owner = "webcamoid";
-+    repo = "webcamoid";
-+    tag = version;
-+    hash = "sha256-j4FiRQeFsrZD48P1CUESFytz9l/64Lz1EuOZp0ZSEmI=";
-   };
- 
--  patches = [
--    # Update mediawriterffmpeg.cpp for ffmpeg-7.0
--    (fetchpatch2 {
--      url = "https://github.com/webcamoid/webcamoid/commit/b4864f13ec8c2ec93ebb5c13d9293cf9c02c93fd.patch?full_index=1";
--      hash = "sha256-QasfVocxAzRMME03JFRfz7QQYXQGq4TSFiBsKL1g/wU=";
--    })
--  ];
--
-   buildInputs = [
-     libxcb
-     qtbase
-     qtdeclarative
--    qtquickcontrols
--    qtquickcontrols2
-+    qtsvg
-     ffmpeg
-     gst_all_1.gstreamer
-     gst_all_1.gst-plugins-base
-@@ -54,15 +45,16 @@ mkDerivation rec {
-   nativeBuildInputs = [
-     pkg-config
-     cmake
-+    wrapQtAppsHook
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Webcam Capture Software";
-     longDescription = "Webcamoid is a full featured and multiplatform webcam suite.";
-     homepage = "https://github.com/webcamoid/webcamoid/";
--    license = [ licenses.gpl3Plus ];
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ robaca ];
-+    license = with lib.licenses; [ gpl3Plus ];
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ robaca ];
-     mainProgram = "webcamoid";
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f625b4590645..63e76d7b041c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15639,7 +15639,7 @@ with pkgs;
-     plugins = with wayfirePlugins; [ wcm wf-shell ];
-   };
- 
--  webcamoid = libsForQt5.callPackage ../applications/video/webcamoid { };
-+  webcamoid = qt6Packages.callPackage ../applications/video/webcamoid { };
- 
-   webcord = callPackage ../by-name/we/webcord/package.nix { electron = electron_33; };
- 
+Hm. Interesting. Here's my thoughts:
+- I don't really like the "magic" that's involved here, because we rely on override being overwritten via `args`, but that's just not clear at all. Being explicit is better here, I think.
+- Earlier, I resisted the temptation to do the exact opposite: I think we seriously need to consider moving `canExecute` (and all other functions) way down, **after** `// args`.
+
+There is actually a number of things that can be done that way, where `args` should never "win". All those "read only" fields, that we discussed earlier. We'd just... hit the end of the road at some point, before we can fix all of that, because of the `libc` example I gave in https://github.com/NixOS/nixpkgs/pull/379411#discussion_r1941906156.
+
+So indeed, I would like to keep it in that place, and also explicitly add the `equals` and `nonEquals` just like you do in #380005.

@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: windsurf-editor
-Date: Sat, 08 Feb 2025 12:26:53 +0000
-Message-ID: <378115.closed.1739017613@nixpkgs.nixlore.dev>
-In-Reply-To: <378115@nixpkgs.nixlore.dev>
-References: <378115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bump armTrustedFirmware and use upstream source for the RK3588 platform
+Date: Sat, 08 Feb 2025 12:51:51 +0000
+Message-ID: <378215.c2645452646@nixpkgs.nixlore.dev>
+In-Reply-To: <378215@nixpkgs.nixlore.dev>
+References: <378215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378115
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378215#issuecomment-2645452646
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+ping to prevent inactivity

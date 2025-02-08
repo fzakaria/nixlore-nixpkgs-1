@@ -1,43 +1,77 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] python313Packages.dateparser: 1.2.0 -> 1.2.1
-Date: Sat, 08 Feb 2025 12:35:36 +0000
-Message-ID: <380346.patch.f69ae5339de7@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] python312Packages.secure: refactor
+Date: Sat, 08 Feb 2025 12:35:37 +0000
+Message-ID: <380346.patch.179571d830f3@nixpkgs.nixlore.dev>
 In-Reply-To: <380346@nixpkgs.nixlore.dev>
 References: <380346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380346/commits/f69ae5339de7d0438fdfcae6d2bd49fc1faf38fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380346/commits/179571d830f3461121212982cb83fdbce5acf82b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/scrapinghub/dateparser/compare/refs/tags/v1.2.0...v1.2.1
-
-Changelog: https://github.com/scrapinghub/dateparser/blob/refs/tags/v1.2.1/HISTORY.rst
+- enable tests
+- update disabled
+- update build-system
+- add changelog to meta
 ---
- pkgs/development/python-modules/dateparser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/secure/default.nix         | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dateparser/default.nix b/pkgs/development/python-modules/dateparser/default.nix
-index 2ee14891dbda..87f08f29a55f 100644
---- a/pkgs/development/python-modules/dateparser/default.nix
-+++ b/pkgs/development/python-modules/dateparser/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/development/python-modules/secure/default.nix b/pkgs/development/python-modules/secure/default.nix
+index 1e4cd09e58b1..982e53783f92 100644
+--- a/pkgs/development/python-modules/secure/default.nix
++++ b/pkgs/development/python-modules/secure/default.nix
+@@ -2,37 +2,42 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  isPy27,
+   maya,
++  pythonOlder,
+   requests,
++  pytestCheckHook,
++  setuptools,
+ }:
  
  buildPythonPackage rec {
-   pname = "dateparser";
--  version = "1.2.0";
-+  version = "1.2.1";
+-  version = "1.0.1";
+-  format = "setuptools";
+   pname = "secure";
+-  disabled = isPy27;
++  version = "1.0.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.10";
  
-   disabled = pythonOlder "3.7";
- 
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "scrapinghub";
-     repo = "dateparser";
+   src = fetchFromGitHub {
+     owner = "typeerror";
+     repo = "secure.py";
      tag = "v${version}";
--    hash = "sha256-mnL44hojebOwP6qtEBHs5QM4uRmLuGlVNr+sM3jZEKE=";
-+    hash = "sha256-O0FsLWbH0kGjwGCTklBMVVqosxXlXRyS9aAcggtBLsA=";
+-    sha256 = "sha256-lyosOejztFEINGKO0wAYv3PWBL7vpmAq+eQunwP9h5I=";
++    hash = "sha256-lyosOejztFEINGKO0wAYv3PWBL7vpmAq+eQunwP9h5I=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     maya
+     requests
+   ];
+ 
+-  # no tests in release
+-  doCheck = false;
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "secure" ];
+ 
+   meta = with lib; {
+     description = "Adds optional security headers and cookie attributes for Python web frameworks";
+     homepage = "https://github.com/TypeError/secure.py";
++    changelog = "https://github.com/TypeError/secure/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = [ ];
+   };

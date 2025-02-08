@@ -1,47 +1,67 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpsl: backport pkg-config static fix
-Date: Sat, 08 Feb 2025 11:31:55 +0000
-Message-ID: <380323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpsl: backport pkg-config static fix
+Date: Sat, 08 Feb 2025 11:31:56 +0000
+Message-ID: <380323.patch.9040833b3f88@nixpkgs.nixlore.dev>
+In-Reply-To: <380323@nixpkgs.nixlore.dev>
+References: <380323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380323/commits/9040833b3f88f47fd3d92470f0e1ea8e95acee5d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was merged 9 months ago, and still no release, so let's backport it, because the alternative is adding the same hack as curl in other packages, like libsoup.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This was merged 9 months ago, and still no release, so let's backport
+it, because the alternative is adding the same hack as curl in other
+packages, like libsoup.
 ---
+ pkgs/by-name/cu/curlMinimal/package.nix |  5 -----
+ pkgs/by-name/li/libpsl/package.nix      | 11 +++++++++++
+ 2 files changed, 11 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380323
-base-commit: 50d556038378505d339e96cc842d37d959670448
+diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
+index 1c58c12f9860..90eb467c4df7 100644
+--- a/pkgs/by-name/cu/curlMinimal/package.nix
++++ b/pkgs/by-name/cu/curlMinimal/package.nix
+@@ -123,11 +123,6 @@ stdenv.mkDerivation (finalAttrs: {
+   preConfigure = ''
+     sed -e 's|/usr/bin|/no-such-path|g' -i.bak configure
+     rm src/tool_hugehelp.c
+-  '' + lib.optionalString (pslSupport && stdenv.hostPlatform.isStatic) ''
+-    # curl doesn't understand that libpsl2 has deps because it doesn't use
+-    # pkg-config.
+-    # https://github.com/curl/curl/pull/12919
+-    configureFlagsArray+=("LIBS=-lidn2 -lunistring")
+   '';
+ 
+   configureFlags = [
+diff --git a/pkgs/by-name/li/libpsl/package.nix b/pkgs/by-name/li/libpsl/package.nix
+index 15cfedbdae89..81dd87ded09c 100644
+--- a/pkgs/by-name/li/libpsl/package.nix
++++ b/pkgs/by-name/li/libpsl/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   autoreconfHook,
+   docbook_xsl,
+   docbook_xml_dtd_43,
+@@ -25,6 +26,16 @@ stdenv.mkDerivation rec {
+     hash = "sha256-mp9qjG7bplDPnqVUdc0XLdKEhzFoBOnHMgLZdXLNOi0=";
+   };
+ 
++  patches = [
++    # Can be dropped on next release, or if we switch to Meson for
++    # this package.  Test pkgsStatic.curl still builds.
++    (fetchpatch {
++      name = "static.patch";
++      url = "https://github.com/rockdaboot/libpsl/commit/490bd6f98a2addcade55028ea60c36cce07e21e4.patch";
++      hash = "sha256-7Uu9gaVuA9Aly2mmnhUVgv2BYQTSBODJ2rDl5xp0uVY=";
++    })
++  ];
++
+   outputs =
+     [
+       "out"

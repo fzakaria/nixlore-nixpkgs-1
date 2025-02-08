@@ -1,51 +1,56 @@
-From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
+From: "Louis Thevenet" <louis.tvnt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yek: 0.16.0 -> 0.21.0
-Date: Sat, 08 Feb 2025 08:20:48 +0000
-Message-ID: <380294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yek: 0.16.0 -> 0.21.0
+Date: Sat, 08 Feb 2025 08:20:49 +0000
+Message-ID: <380294.patch.40f194271e81@nixpkgs.nixlore.dev>
+In-Reply-To: <380294@nixpkgs.nixlore.dev>
+References: <380294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380294/commits/40f194271e81a290b7cd2a4bfb4f2f3d700ddfbe
 X-GitHub-Login: louis-thevenet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-- https://github.com/bodo-run/yek/releases/tag/v0.17.0
-- https://github.com/bodo-run/yek/releases/tag/v0.18.0
-
-Diff: https://github.com/bodo-run/yek/compare/v0.16.0...v0.18.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ye/yek/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380294
-base-commit: e7de44d62a13ba9e45ea5586912d1af16533ec59
+diff --git a/pkgs/by-name/ye/yek/package.nix b/pkgs/by-name/ye/yek/package.nix
+index 6c23ee43b4f7..1f5ae2ee42a2 100644
+--- a/pkgs/by-name/ye/yek/package.nix
++++ b/pkgs/by-name/ye/yek/package.nix
+@@ -8,7 +8,7 @@
+   versionCheckHook,
+ }:
+ let
+-  version = "0.16.0";
++  version = "0.21.0";
+ in
+ rustPlatform.buildRustPackage {
+   pname = "yek";
+@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage {
+     owner = "bodo-run";
+     repo = "yek";
+     tag = "v${version}";
+-    hash = "sha256-dboKZuY6mlFZu/xCoLXFJ4ARXyYs5/yOYeGkAnUKRX4=";
++    hash = "sha256-GAG5SCcxWL0JbngE2oOadVhOt2ppep6rIbYjIF2y3jI=";
+   };
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-/J+11PRCWn0rzq3nILJYd3V8cxmwDegArUDp8i5rsTY=";
++  cargoHash = "sha256-uShKrH4fdLDJX4ZX0TWXCyFctEH0C98B/STY9j6aH8A=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ];
+@@ -43,6 +43,11 @@ rustPlatform.buildRustPackage {
+   doInstallCheck = true;
+   passthru.updateScript = nix-update-script { };
+ 
++  # error: linker `aarch64-linux-gnu-gcc` not found
++  postPatch = ''
++    rm .cargo/config.toml
++  '';
++
+   meta = {
+     description = "Serialize text files for LLM consumption";
+     longDescription = ''

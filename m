@@ -1,10 +1,10 @@
 From: "kapsikkum" <kapsikkum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: nixos/stash: multiple bugs in module
-Date: Sat, 08 Feb 2025 06:43:43 +0000
-Message-ID: <380282@nixpkgs.nixlore.dev>
+Date: Sat, 08 Feb 2025 06:43:44 +0000
+Message-ID: <380283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380283
 X-GitHub-Login: kapsikkum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -63,7 +63,6 @@ _No response_
 ### Notify maintainers
 
 @DrakeTDL 
-
 ---
 
 **Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
@@ -83,4 +82,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/380282
+GitHub: https://github.com/NixOS/nixpkgs/issues/380283

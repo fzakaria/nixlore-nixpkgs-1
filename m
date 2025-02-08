@@ -1,52 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_12/20]_gtk-vnc:_1.4.0_=E2=86=92_1.5.0?=
-Date: Sat, 08 Feb 2025 22:00:24 +0000
-Message-ID: <380474.patch.45ec196909ee@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_13/20]_libshumate:_1.3.1_=E2=86=92_1.3.2?=
+Date: Sat, 08 Feb 2025 22:00:25 +0000
+Message-ID: <380474.patch.a4cef2e0faae@nixpkgs.nixlore.dev>
 In-Reply-To: <380474@nixpkgs.nixlore.dev>
 References: <380474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380474/commits/45ec196909ee6d05b863db92bea0de3d0e540be7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380474/commits/a4cef2e0faae0bfc7f96e12aa22c96dd504467e8
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gtk-vnc/-/compare/1.4.0...1.5.0
+https://gitlab.gnome.org/GNOME/libshumate/-/compare/1.3.1...1.3.2
 ---
- pkgs/by-name/gt/gtk-vnc/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/li/libshumate/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gt/gtk-vnc/package.nix b/pkgs/by-name/gt/gtk-vnc/package.nix
-index d50ef04a53fa..3732c0d94f9b 100644
---- a/pkgs/by-name/gt/gtk-vnc/package.nix
-+++ b/pkgs/by-name/gt/gtk-vnc/package.nix
-@@ -24,9 +24,9 @@
-   zlib,
- }:
+diff --git a/pkgs/by-name/li/libshumate/package.nix b/pkgs/by-name/li/libshumate/package.nix
+index 0c4e1f3af4d4..97f2051a1c32 100644
+--- a/pkgs/by-name/li/libshumate/package.nix
++++ b/pkgs/by-name/li/libshumate/package.nix
+@@ -23,7 +23,7 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "gtk-vnc";
--  version = "1.4.0";
-+  version = "1.5.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libshumate";
+-  version = "1.3.1";
++  version = "1.3.2";
  
    outputs = [
      "out"
-@@ -37,8 +37,8 @@ stdenv.mkDerivation rec {
-   ];
+@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
--    url = "mirror://gnome/sources/gtk-vnc/${lib.versions.majorMinor version}/gtk-vnc-${version}.tar.xz";
--    sha256 = "G+ZMTkdgxSs+wzBnKQ0e+kCtTOyrbGc4E4BOPFWdloM=";
-+    url = "mirror://gnome/sources/gtk-vnc/${lib.versions.majorMinor finalAttrs.version}/gtk-vnc-${finalAttrs.version}.tar.xz";
-+    sha256 = "wL60dHUorZMdpDrMVnxqAZD3/GJEZVce2czs4Cw03SM=";
+     url = "mirror://gnome/sources/libshumate/${lib.versions.majorMinor finalAttrs.version}/libshumate-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-bv6TUtkXRIItQerUcUoqtLN4SBqGoiBLe+xAgt/8G4s=";
++    hash = "sha256-+HYrvG4pbXi+H4Qi9W2kxAvI0Sr8cAKjJBcqkZju7Vw=";
    };
  
-   nativeBuildInputs = [
-@@ -95,4 +95,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.unix;
-     mainProgram = "gvnccapture";
-   };
--}
-+})
+   depsBuildBuild = [

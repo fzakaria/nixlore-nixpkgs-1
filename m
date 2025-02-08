@@ -1,43 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.heatzypy: 2.5.6 -> 2.5.7
-Date: Sat, 08 Feb 2025 19:30:04 +0000
-Message-ID: <380434.patch.4b2f23fb1fd2@nixpkgs.nixlore.dev>
-In-Reply-To: <380434@nixpkgs.nixlore.dev>
-References: <380434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maxima: don't create dangling symlink
+Date: Sat, 08 Feb 2025 19:31:23 +0000
+Message-ID: <380404.c2645913581@nixpkgs.nixlore.dev>
+In-Reply-To: <380404@nixpkgs.nixlore.dev>
+References: <380404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380434/commits/4b2f23fb1fd2e9842a510043cbc58c839d90c4d8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380404#issuecomment-2645913581
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Cyr-ius/heatzypy/compare/refs/tags/2.5.6...2.5.7
+> While running nixpkgs-review on this, I get:
+> 
+> ```
+>        > ERROR: noBrokenSymlinks: the symlink /nix/store/6ivxkxp95xfmgyihwvcmf7zjmghd386i-gap-4.14.0/share/gap/tst/mockpkg/Makefile.gappkg points to a missing target /nix/store/6ivxkxp95xfmgyihwvcmf7zjmghd386i-gap-4.14.0/share/gap/etc/Makefile.gappkg
+>        > ERROR: noBrokenSymlinks: found 1 dangling symlinks and 0 reflexive symlinks
+>        For full logs, run 'nix log /nix/store/07h7qkpkwpfmqcayyn9rki60m3hd577h-gap-4.14.0.drv'.
+> ```
 
-Changelog: https://github.com/cyr-ius/heatzypy/releases/tag/2.5.7
----
- pkgs/development/python-modules/heatzypy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/heatzypy/default.nix b/pkgs/development/python-modules/heatzypy/default.nix
-index b734951c15c0..3b250e4d32e5 100644
---- a/pkgs/development/python-modules/heatzypy/default.nix
-+++ b/pkgs/development/python-modules/heatzypy/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "heatzypy";
--  version = "2.5.6";
-+  version = "2.5.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "Cyr-ius";
-     repo = "heatzypy";
-     tag = version;
--    hash = "sha256-+iT3lE54xt7usz9v9JZqwQa0Xf1eLlN5VuQrjzmWo6Y=";
-+    hash = "sha256-MPieUg5p8j1OTWDwV/IY3dKz8bKcPrRy9tK2iKleEoM=";
-   };
- 
-   build-system = [
+The changes here look good to me, but now I checked, and I don't understand how `giac` or `gap` are related to this PR.

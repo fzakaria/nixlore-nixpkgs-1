@@ -1,84 +1,42 @@
 From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.sacrebleu: refactor, add missing setuptools-scm
-Date: Sat, 08 Feb 2025 08:25:55 +0000
-Message-ID: <380295.patch.f51384492939@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.sacrebleu: 2.5.0 -> 2.5.1
+Date: Sat, 08 Feb 2025 08:25:56 +0000
+Message-ID: <380295.patch.22b3d78d9f8a@nixpkgs.nixlore.dev>
 In-Reply-To: <380295@nixpkgs.nixlore.dev>
 References: <380295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380295/commits/f51384492939c906342c96cbac0b352309d685a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380295/commits/22b3d78d9f8a68bcbc8a4de2fe9aae21fe80187c
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/mjpost/sacrebleu/blob/v2.5.1/CHANGELOG.md
+https://github.com/mjpost/sacrebleu/compare/refs/tags/v2.5.0...refs/tags/v2.5.1
 ---
- .../python-modules/sacrebleu/default.nix      | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/sacrebleu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/sacrebleu/default.nix b/pkgs/development/python-modules/sacrebleu/default.nix
-index c9f167bbf2ee..01cd4961d213 100644
+index 01cd4961d213..72ea5077cd80 100644
 --- a/pkgs/development/python-modules/sacrebleu/default.nix
 +++ b/pkgs/development/python-modules/sacrebleu/default.nix
-@@ -3,6 +3,9 @@
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-+  # build-system
-+  setuptools-scm,
-+
-   # Propagated build inputs
-   portalocker,
-   regex,
-@@ -20,21 +23,18 @@ let
+@@ -19,7 +19,7 @@
+ }:
+ let
+   pname = "sacrebleu";
+-  version = "2.5.0";
++  version = "2.5.1";
  in
  buildPythonPackage {
    inherit pname version;
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
+@@ -29,7 +29,7 @@ buildPythonPackage {
      owner = "mjpost";
--    repo = pname;
-+    repo = "sacrebleu";
+     repo = "sacrebleu";
      tag = "v${version}";
-     hash = "sha256-ErssNc8X376E26maGJo/P19CA7FDxZ4/h6mgRB+YNZc=";
+-    hash = "sha256-ErssNc8X376E26maGJo/P19CA7FDxZ4/h6mgRB+YNZc=";
++    hash = "sha256-nLZotWQLrN9hB1fBuDJkvGr4SMvQz8Ucl8ybpNhf9Ic=";
    };
  
--  # postPatch = ''
--  #   substituteInPlace setup.py \
--  #     --replace "portalocker==" "portalocker>="
--  # '';
-+  build-system = [ setuptools-scm ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     portalocker
-     regex
-     tabulate
-@@ -43,7 +43,7 @@ buildPythonPackage {
-     lxml
-   ];
- 
--  checkInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   disabledTestPaths = [
-     # require network access
-@@ -57,12 +57,12 @@ buildPythonPackage {
- 
-   pythonImportsCheck = [ "sacrebleu" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Hassle-free computation of shareable, comparable, and reproducible BLEU, chrF, and TER scores";
-     mainProgram = "sacrebleu";
-     homepage = "https://github.com/mjpost/sacrebleu";
--    changelog = "https://github.com/mjpost/sacrebleu/blob/v{version}/CHANGELOG.md";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ happysalada ];
-+    changelog = "https://github.com/mjpost/sacrebleu/blob/v${version}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ happysalada ];
-   };
- }
+   build-system = [ setuptools-scm ];

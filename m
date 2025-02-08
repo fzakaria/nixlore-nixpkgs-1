@@ -1,40 +1,15 @@
-From: "linsui" <36977733+linsui@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fdroidserver: 2.3.4 -> 2.3.5
-Date: Sat, 08 Feb 2025 04:27:33 +0000
-Message-ID: <380277.patch.4bf131c9f154@nixpkgs.nixlore.dev>
-In-Reply-To: <380277@nixpkgs.nixlore.dev>
-References: <380277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests.cinnamon, nixosTests.budgie: Unbreak
+Date: Sat, 08 Feb 2025 04:30:15 +0000
+Message-ID: <380251.merged.1738989015@nixpkgs.nixlore.dev>
+In-Reply-To: <380251@nixpkgs.nixlore.dev>
+References: <380251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380277/commits/4bf131c9f154033c24ca6c83bb188224e2095fd6
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380251
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fd/fdroidserver/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fd/fdroidserver/package.nix b/pkgs/by-name/fd/fdroidserver/package.nix
-index d5216d9d0138..c894d37d1798 100644
---- a/pkgs/by-name/fd/fdroidserver/package.nix
-+++ b/pkgs/by-name/fd/fdroidserver/package.nix
-@@ -10,7 +10,7 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "fdroidserver";
--  version = "2.3.4";
-+  version = "2.3.5";
- 
-   pyproject = true;
- 
-@@ -18,7 +18,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "fdroid";
-     repo = "fdroidserver";
-     tag = version;
--    hash = "sha256-NsILbFirIFz2zZxTSRFV1D2WeMN2lsvAwsZy7ie5ZJE=";
-+    hash = "sha256-ESSjC44tdWpmtB+VhEDnUTQz+ZJVQ4jLBjj+0hMSAQA=";
-   };
- 
-   pythonRelaxDeps = [
+Merged into master as 2ffa0d97407c194c852fece273215230db1df4cf.

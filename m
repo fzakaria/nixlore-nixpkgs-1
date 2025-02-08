@@ -1,31 +1,53 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] sonarr: add niklaskorz to maintainers
-Date: Sat, 08 Feb 2025 22:43:48 +0000
-Message-ID: <380482.patch.ad936481eda4@nixpkgs.nixlore.dev>
-In-Reply-To: <380482@nixpkgs.nixlore.dev>
-References: <380482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.pyannote-audio: 3.1.1 -> 3.1.2; python312Packages.gpytorch: 1.13 -> 1.14; python312Packages.botorch: 0.12.0 -> 0.13.0: python312Packages.optuna: 4.1.0 -> 4.2.0
+Date: Sat, 08 Feb 2025 22:45:17 +0000
+Message-ID: <380409.c2645970953@nixpkgs.nixlore.dev>
+In-Reply-To: <380409@nixpkgs.nixlore.dev>
+References: <380409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380482/commits/ad936481eda4bf2d3d7a1331356d722a7ddf4484
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380409#issuecomment-2645970953
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e16a609fa71d4c8a5263e9d34f952b48b347fa69)
----
- pkgs/by-name/so/sonarr/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/so/sonarr/package.nix b/pkgs/by-name/so/sonarr/package.nix
-index da731ccd7626..d0b3293a494f 100644
---- a/pkgs/by-name/so/sonarr/package.nix
-+++ b/pkgs/by-name/so/sonarr/package.nix
-@@ -199,6 +199,7 @@ buildDotnetModule {
-       fadenb
-       purcell
-       tie
-+      niklaskorz
-     ];
-     mainProgram = "Sonarr";
-     # platforms inherited from dotnet-sdk.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380409`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- python312Packages.ax-platform
+- python312Packages.ax-platform.dist
+- python312Packages.botorch
+- python312Packages.botorch.dist
+- python312Packages.gpytorch
+- python312Packages.gpytorch.dist
+- python312Packages.optuna
+- python312Packages.optuna.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pyannote-pipeline
+- python312Packages.pyannote-pipeline.dist
+- python312Packages.synergy
+- python312Packages.synergy.dist
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
+- python313Packages.botorch
+- python313Packages.botorch.dist
+- python313Packages.gpytorch
+- python313Packages.gpytorch.dist
+- python313Packages.optuna
+- python313Packages.optuna.dist
+- python313Packages.pyannote-pipeline
+- python313Packages.pyannote-pipeline.dist
+- python313Packages.synergy
+- python313Packages.synergy.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist

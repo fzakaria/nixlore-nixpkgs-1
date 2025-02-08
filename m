@@ -1,19 +1,174 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yazi: quote paths, use `lib.getExe'`
-Date: Sat, 08 Feb 2025 17:59:28 +0000
-Message-ID: <380092.c2645877959@nixpkgs.nixlore.dev>
-In-Reply-To: <380092@nixpkgs.nixlore.dev>
-References: <380092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python313Packages.dateparser: 1.2.0 -> 1.2.1
+Date: Sat, 08 Feb 2025 17:59:34 +0000
+Message-ID: <380346.c2645878359@nixpkgs.nixlore.dev>
+In-Reply-To: <380346@nixpkgs.nixlore.dev>
+References: <380346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380092#issuecomment-2645877959
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380346#issuecomment-2645878359
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know Nix well, so I might be wrong, but `initLua` seems to refer to the user's own `init.lua` file, i.e., `~/.config/yazi/init.lua`, not the plugin's `init.lua` like `~/.config/yazi/plugins/foo.yazi/init.lua`.
-> 
-> [sxyazi/yazi#2168](https://github.com/sxyazi/yazi/pull/2168) only changes the plugin's entry file, not the user's.
+## `nixpkgs-review` result
 
-Okay so I was right originally. Started doubting myself lol
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380346`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 12 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+- krr
+- krr.dist
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+- python312Packages.prometrix
+- python312Packages.prometrix.dist
+- python313Packages.parsedmarc
+- python313Packages.parsedmarc.dist
+- python313Packages.prometrix
+- python313Packages.prometrix.dist
+
+  :x: 2 packages failed to build:
+
+- parsedmarc
+- parsedmarc.dist
+
+  :white_check_mark: 129 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- csvs-to-sqlite
+- csvs-to-sqlite.dist
+- gruut (python312Packages.gruut)
+- gruut.dist (python312Packages.gruut.dist)
+- home-assistant-cli
+- home-assistant-cli.dist
+- home-assistant-component-tests.gdacs
+- home-assistant-component-tests.geo_rss_events
+- home-assistant-component-tests.ign_sismologia
+- home-assistant-component-tests.qld_bushfire
+- home-assistant-component-tests.renault
+- home-assistant-component-tests.unifiprotect
+- hydrus
+- hydrus.doc
+- invoice2data
+- invoice2data.dist
+- komikku
+- lacus
+- lacus.dist
+- marge-bot
+- marge-bot.dist
+- paperless-ngx
+- python312Packages.aio-georss-client
+- python312Packages.aio-georss-client.dist
+- python312Packages.aio-georss-gdacs
+- python312Packages.aio-georss-gdacs.dist
+- python312Packages.asf-search
+- python312Packages.asf-search.dist
+- python312Packages.dateparser
+- python312Packages.dateparser.dist
+- python312Packages.georss-client
+- python312Packages.georss-client.dist
+- python312Packages.georss-generic-client
+- python312Packages.georss-generic-client.dist
+- python312Packages.georss-ign-sismologia-client
+- python312Packages.georss-ign-sismologia-client.dist
+- python312Packages.georss-ingv-centro-nazionale-terremoti-client
+- python312Packages.georss-ingv-centro-nazionale-terremoti-client.dist
+- python312Packages.georss-nrcan-earthquakes-client
+- python312Packages.georss-nrcan-earthquakes-client.dist
+- python312Packages.georss-qld-bushfire-alert-client
+- python312Packages.georss-qld-bushfire-alert-client.dist
+- python312Packages.georss-tfs-incidents-client
+- python312Packages.georss-tfs-incidents-client.dist
+- python312Packages.georss-wa-dfes-client
+- python312Packages.georss-wa-dfes-client.dist
+- python312Packages.htmldate
+- python312Packages.htmldate.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.maya
+- python312Packages.maya.dist
+- python312Packages.playwrightcapture
+- python312Packages.playwrightcapture.dist
+- python312Packages.prometheus-api-client
+- python312Packages.prometheus-api-client.dist
+- python312Packages.python-binance
+- python312Packages.python-binance.dist
+- python312Packages.renault-api
+- python312Packages.renault-api.dist
+- python312Packages.secure
+- python312Packages.secure.dist
+- python312Packages.trafilatura
+- python312Packages.trafilatura.dist
+- python312Packages.uiprotect
+- python312Packages.uiprotect.dist
+- python312Packages.wktutils
+- python312Packages.wktutils.dist
+- python313Packages.aio-georss-client
+- python313Packages.aio-georss-client.dist
+- python313Packages.aio-georss-gdacs
+- python313Packages.aio-georss-gdacs.dist
+- python313Packages.asf-search
+- python313Packages.asf-search.dist
+- python313Packages.dateparser
+- python313Packages.dateparser.dist
+- python313Packages.georss-client
+- python313Packages.georss-client.dist
+- python313Packages.georss-generic-client
+- python313Packages.georss-generic-client.dist
+- python313Packages.georss-ign-sismologia-client
+- python313Packages.georss-ign-sismologia-client.dist
+- python313Packages.georss-ingv-centro-nazionale-terremoti-client
+- python313Packages.georss-ingv-centro-nazionale-terremoti-client.dist
+- python313Packages.georss-nrcan-earthquakes-client
+- python313Packages.georss-nrcan-earthquakes-client.dist
+- python313Packages.georss-qld-bushfire-alert-client
+- python313Packages.georss-qld-bushfire-alert-client.dist
+- python313Packages.georss-tfs-incidents-client
+- python313Packages.georss-tfs-incidents-client.dist
+- python313Packages.georss-wa-dfes-client
+- python313Packages.georss-wa-dfes-client.dist
+- python313Packages.gruut
+- python313Packages.gruut.dist
+- python313Packages.htmldate
+- python313Packages.htmldate.dist
+- python313Packages.lacuscore
+- python313Packages.lacuscore.dist
+- python313Packages.maya
+- python313Packages.maya.dist
+- python313Packages.playwrightcapture
+- python313Packages.playwrightcapture.dist
+- python313Packages.prometheus-api-client
+- python313Packages.prometheus-api-client.dist
+- python313Packages.python-binance
+- python313Packages.python-binance.dist
+- python313Packages.renault-api
+- python313Packages.renault-api.dist
+- python313Packages.secure
+- python313Packages.secure.dist
+- python313Packages.trafilatura
+- python313Packages.trafilatura.dist
+- python313Packages.uiprotect
+- python313Packages.uiprotect.dist
+- python313Packages.wktutils
+- python313Packages.wktutils.dist
+- tts
+- tts.dist
+- undertime
+- undertime.dist
+- unifi-protect-backup
+- unifi-protect-backup.dist
+- weblate
+- weblate.dist
+- weblate.static
+- webmacs
+- webmacs.dist

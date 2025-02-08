@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang_26: 26.2.5.6 -> 26.2.5.7
-Date: Sat, 08 Feb 2025 21:22:16 +0000
-Message-ID: <379385.merged.1739049736@nixpkgs.nixlore.dev>
-In-Reply-To: <379385@nixpkgs.nixlore.dev>
-References: <379385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.lsp-bridge: 0-unstable-2025-01-22 -> 0-unstable-2025-02-03
+Date: Sat, 08 Feb 2025 23:08:51 +0000
+Message-ID: <379509.r2604067771@nixpkgs.nixlore.dev>
+In-Reply-To: <379509@nixpkgs.nixlore.dev>
+References: <379509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379385
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379509#pullrequestreview-2604067771
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d23d740aad4e1f94ba163b78fa9299b5340e887.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

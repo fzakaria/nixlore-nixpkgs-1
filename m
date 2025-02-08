@@ -1,17 +1,27 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-24.11] z3_4_12: 4.12.5 -> 4.12.6; z3_4_13: init at 4.13.4; fix Z3 builds
-Date: Sat, 08 Feb 2025 20:47:22 +0000
-Message-ID: <374875.c2645935827@nixpkgs.nixlore.dev>
-In-Reply-To: <374875@nixpkgs.nixlore.dev>
-References: <374875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] warp: 0.7.0 -> 0.8.1
+Date: Sat, 08 Feb 2025 20:49:37 +0000
+Message-ID: <374892.rc1947946058@nixpkgs.nixlore.dev>
+In-Reply-To: <374892.patch.d7bdd13dc39f@nixpkgs.nixlore.dev>
+References: <374892@nixpkgs.nixlore.dev> <374892.patch.d7bdd13dc39f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374875#issuecomment-2645935827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374892#discussion_r1947946058
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of adding a separate commit to reverse the default version change, could you amend this to the commit that did the bump? This will give a clean history, and no matter which commit you'll end up checking out in the future - there will be no temporary version bump here.
+> diff --git a/pkgs/applications/networking/warp/default.nix b/pkgs/applications/networking/warp/default.nix
+> @@ -68,22 +57,16 @@ stdenv.mkDerivation rec {
+> [...]
+> +    gtk4
+> +    libadwaita
+> +    zbar
+> +  ] ++ (with gst_all_1; [
+> +    gstreamer
+> +    gst-plugins-base
+> +    gst-plugins-bad
+> +  ]);
 
-This will cause the cherry-pick job to fail, but that's fine - the CI output of that job will let us know exactly how you deviated from the cherry-pick to confirm.
+Was this formatting change intended? This breaks both the nixfmt job and the cherry-pick job.

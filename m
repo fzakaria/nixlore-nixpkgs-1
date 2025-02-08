@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgloader: build and install man pages (#377042)
-Date: Sat, 08 Feb 2025 14:18:25 +0000
-Message-ID: <377781.merged.1739024305@nixpkgs.nixlore.dev>
-In-Reply-To: <377781@nixpkgs.nixlore.dev>
-References: <377781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions: auto-update
+Date: Sat, 08 Feb 2025 15:16:44 +0000
+Message-ID: <377717.c2645777778@nixpkgs.nixlore.dev>
+In-Reply-To: <377717@nixpkgs.nixlore.dev>
+References: <377717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377781
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377717#issuecomment-2645777778
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ba74a23c7ec7569c7bd536fa0f9a36c84ecccda.
+Looks like ding is broken.

@@ -1,26 +1,54 @@
-From: "Rhys-T" <Rhys-T@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] timidity: fix symlink permissions for Darwin build
-Date: Sat, 08 Feb 2025 19:55:27 +0000
-Message-ID: <380440.rc1947938039@nixpkgs.nixlore.dev>
-In-Reply-To: <380440.patch.31f561c0cc1b@nixpkgs.nixlore.dev>
-References: <380440@nixpkgs.nixlore.dev> <380440.patch.31f561c0cc1b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.itemadapter: 0.10.0 -> 0.11.0
+Date: Sat, 08 Feb 2025 19:56:26 +0000
+Message-ID: <380435.c2645920741@nixpkgs.nixlore.dev>
+In-Reply-To: <380435@nixpkgs.nixlore.dev>
+References: <380435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380440#discussion_r1947938039
-X-GitHub-Login: Rhys-T
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380435#issuecomment-2645920741
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/timidity/default.nix b/pkgs/tools/misc/timidity/default.nix
-> @@ -114,9 +114,10 @@ stdenv.mkDerivation rec {
->      cp ${./timidity.cfg} $out/share/timidity/timidity.cfg
->      substituteAllInPlace $out/share/timidity/timidity.cfg
->      tar --strip-components=1 -xf $instruments -C $out/share/timidity/
-> +    # All but one of the symlinks in the instruments tarball have their permissions set to 0000.
-> +    # This causes problems on systems like Darwin that actually use symlink permissions.
-> +    chmod -Rh u+rwX $out/share/timidity/
+## `nixpkgs-review` result
 
-Should I limit this change to Darwin? It doesn't hurt anything on Linux, but it does cause rebuilds.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Might also be necessary on at least FreeBSD, if that's still supported at all.
+Command: `nixpkgs-review pr 380435`
+
+---
+### `x86_64-linux`
+
+  :x: 8 packages failed to build:
+
+- python312Packages.scrapy-deltafetch
+- python312Packages.scrapy-deltafetch.dist
+- python312Packages.scrapy-splash
+- python312Packages.scrapy-splash.dist
+- python313Packages.scrapy-deltafetch
+- python313Packages.scrapy-deltafetch.dist
+- python313Packages.scrapy-splash
+- python313Packages.scrapy-splash.dist
+
+  :white_check_mark: 18 packages built:
+
+- cewler
+- cewler.dist
+- python312Packages.itemadapter
+- python312Packages.itemadapter.dist
+- python312Packages.itemloaders
+- python312Packages.itemloaders.dist
+- python312Packages.scrapy
+- python312Packages.scrapy-fake-useragent
+- python312Packages.scrapy-fake-useragent.dist
+- python312Packages.scrapy.dist
+- python313Packages.itemadapter
+- python313Packages.itemadapter.dist
+- python313Packages.itemloaders
+- python313Packages.itemloaders.dist
+- python313Packages.scrapy
+- python313Packages.scrapy-fake-useragent
+- python313Packages.scrapy-fake-useragent.dist
+- python313Packages.scrapy.dist

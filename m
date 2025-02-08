@@ -1,10 +1,10 @@
 From: "sumchans" <sumchans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Package request: PACKAGENAME
-Date: Sat, 08 Feb 2025 03:14:48 +0000
-Message-ID: <380270@nixpkgs.nixlore.dev>
+Date: Sat, 08 Feb 2025 03:15:09 +0000
+Message-ID: <380271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380271
 X-GitHub-Login: sumchans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,7 +12,7 @@ Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-Please select a version.
+- Stable (24.11)
 
 ### Describe the package
 
@@ -57,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/380270
+GitHub: https://github.com/NixOS/nixpkgs/issues/380271

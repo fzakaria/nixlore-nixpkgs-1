@@ -1,20 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "pca006132" <pca006132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: imhex: Does not build with wayland support
-Date: Sat, 08 Feb 2025 16:57:48 +0000
-Message-ID: <380352.c2645843561@nixpkgs.nixlore.dev>
-In-Reply-To: <380352@nixpkgs.nixlore.dev>
-References: <380352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscad-unstable: 2025-01-05 -> 2025-02-07
+Date: Sat, 08 Feb 2025 16:58:05 +0000
+Message-ID: <380394.r2603944225@nixpkgs.nixlore.dev>
+In-Reply-To: <380394@nixpkgs.nixlore.dev>
+References: <380394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380352#issuecomment-2645843561
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380394#pullrequestreview-2603944225
+X-GitHub-Login: pca006132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When run on Hyprland, imhex does not support fractional scaling, indicating that it is using Xwayland.
+Approved.
 
-That's not what that means. Did you actually check if it's running under xwayland or not?
-On my system it runs under native wayland.
-
-And as https://github.com/WerWolv/ImHex/issues/1941#issuecomment-2446252019 mentioned, glfw 3.4 (which is the version on unstable) supports both x and wayland.
+Reviewed-by: pca006132 <pca006132@users.noreply.github.com>

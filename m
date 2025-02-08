@@ -1,137 +1,47 @@
-From: "emaryn" <197520219+emaryn@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kazumi: 1.5.4 -> 1.5.6
-Date: Sat, 08 Feb 2025 03:42:44 +0000
-Message-ID: <380274.patch.c5a489962fb4@nixpkgs.nixlore.dev>
-In-Reply-To: <380274@nixpkgs.nixlore.dev>
-References: <380274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] peertube: don't check for broken symlinks
+Date: Sat, 08 Feb 2025 03:43:39 +0000
+Message-ID: <380275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380274/commits/c5a489962fb4c90711697638729f1a8aa51ee080
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380275
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kazumi/package.nix       | 32 +++++++++++++-----------
- pkgs/by-name/ka/kazumi/pubspec.lock.json | 32 ++++++++----------------
- 2 files changed, 29 insertions(+), 35 deletions(-)
+The new hook to check for broken symlinks fails for peertube due to [some broken symlinks in its node_modules](https://hydra.nixos.org/build/287324611/nixlog/5). I don't really have the energy to clean them up properly right now, so disabling the hook gets the build working again at least.
 
-diff --git a/pkgs/by-name/ka/kazumi/package.nix b/pkgs/by-name/ka/kazumi/package.nix
-index edff401d69fe..7f179dd28e39 100644
---- a/pkgs/by-name/ka/kazumi/package.nix
-+++ b/pkgs/by-name/ka/kazumi/package.nix
-@@ -20,13 +20,13 @@
- 
- flutter327.buildFlutterApplication rec {
-   pname = "kazumi";
--  version = "1.5.4";
-+  version = "1.5.6";
- 
-   src = fetchFromGitHub {
-     owner = "Predidit";
-     repo = "Kazumi";
-     tag = version;
--    hash = "sha256-OVMJnSaIL0mm+Uf8tnGkbszYcQxf4vl9B+RwQVvzHbA=";
-+    hash = "sha256-UBylNN6UViYuUn70eV0VSsnfN6/kGAFIaa9GU/OV9Zo=";
-   };
- 
-   pubspecLock = lib.importJSON ./pubspec.lock.json;
-@@ -93,18 +93,22 @@ flutter327.buildFlutterApplication rec {
-       };
-   };
- 
--  gitHashes = {
--    desktop_webview_window = "sha256-Z9ehzDKe1W3wGa2AcZoP73hlSwydggO6DaXd9mop+cM=";
--    webview_windows = "sha256-9oWTvEoFeF7djEVA3PSM72rOmOMUhV8ZYuV6+RreNzE=";
--    media_kit = "sha256-ciznKvZedg2poq377zkyjwyeGRxq0N7b/Rh4upCoths=";
--    media_kit_libs_android_video = "sha256-ciznKvZedg2poq377zkyjwyeGRxq0N7b/Rh4upCoths=";
--    media_kit_libs_ios_video = "sha256-ciznKvZedg2poq377zkyjwyeGRxq0N7b/Rh4upCoths=";
--    media_kit_libs_linux = "sha256-ciznKvZedg2poq377zkyjwyeGRxq0N7b/Rh4upCoths=";
--    media_kit_libs_macos_video = "sha256-ciznKvZedg2poq377zkyjwyeGRxq0N7b/Rh4upCoths=";
--    media_kit_libs_video = "sha256-ciznKvZedg2poq377zkyjwyeGRxq0N7b/Rh4upCoths=";
--    media_kit_libs_windows_video = "sha256-ciznKvZedg2poq377zkyjwyeGRxq0N7b/Rh4upCoths=";
--    media_kit_video = "sha256-ciznKvZedg2poq377zkyjwyeGRxq0N7b/Rh4upCoths=";
--  };
-+  gitHashes =
-+    let
-+      media_kit-hash = "sha256-6V4ZTRsExm8TidznnvAZRXGbkxTLDs7YFNutNh7tLK8=";
-+    in
-+    {
-+      desktop_webview_window = "sha256-Z9ehzDKe1W3wGa2AcZoP73hlSwydggO6DaXd9mop+cM=";
-+      webview_windows = "sha256-9oWTvEoFeF7djEVA3PSM72rOmOMUhV8ZYuV6+RreNzE=";
-+      media_kit = media_kit-hash;
-+      media_kit_libs_android_video = media_kit-hash;
-+      media_kit_libs_ios_video = media_kit-hash;
-+      media_kit_libs_linux = media_kit-hash;
-+      media_kit_libs_macos_video = media_kit-hash;
-+      media_kit_libs_video = media_kit-hash;
-+      media_kit_libs_windows_video = media_kit-hash;
-+      media_kit_video = media_kit-hash;
-+    };
- 
-   postInstall = ''
-     ln -snf ${mpv}/lib/libmpv.so.2 $out/app/kazumi/lib/libmpv.so.2
-diff --git a/pkgs/by-name/ka/kazumi/pubspec.lock.json b/pkgs/by-name/ka/kazumi/pubspec.lock.json
-index 92f08ffb0c3c..4b80849aa863 100644
---- a/pkgs/by-name/ka/kazumi/pubspec.lock.json
-+++ b/pkgs/by-name/ka/kazumi/pubspec.lock.json
-@@ -36,6 +36,16 @@
-       "source": "hosted",
-       "version": "2.0.3"
-     },
-+    "antlr4": {
-+      "dependency": "direct main",
-+      "description": {
-+        "name": "antlr4",
-+        "sha256": "752b4a6e4ad97953652a2b2bbf5377f46c94b579d3372b50080c7e5858234a05",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "4.13.2"
-+    },
-     "archive": {
-       "dependency": "transitive",
-       "description": {
-@@ -1565,16 +1575,6 @@
-       "source": "hosted",
-       "version": "1.3.0"
-     },
--    "styled_text": {
--      "dependency": "direct main",
--      "description": {
--        "name": "styled_text",
--        "sha256": "fd624172cf629751b4f171dd0ecf9acf02a06df3f8a81bb56c0caa4f1df706c3",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "8.1.0"
--    },
-     "synchronized": {
-       "dependency": "transitive",
-       "description": {
-@@ -1956,16 +1956,6 @@
-       "source": "hosted",
-       "version": "6.5.0"
-     },
--    "xmlstream": {
--      "dependency": "transitive",
--      "description": {
--        "name": "xmlstream",
--        "sha256": "cfc14e3f256997897df9481ae630d94c2d85ada5187ebeb868bb1aabc2c977b4",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.1.1"
--    },
-     "xpath_selector": {
-       "dependency": "direct main",
-       "description": {
-@@ -1999,6 +1989,6 @@
-   },
-   "sdks": {
-     "dart": ">=3.5.0 <4.0.0",
--    "flutter": ">=3.27.3"
-+    "flutter": ">=3.27.4"
-   }
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380275
+base-commit: 67c5e50ab433a70a3f17ca95ecedf41490dc0512

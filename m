@@ -1,21 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.11]_bibata-cursors:_2.0.6_?= =?utf-8?q?=E2=86=92_2.0.7?=
-Date: Sat, 08 Feb 2025 20:54:58 +0000
-Message-ID: <376550.r2604024688@nixpkgs.nixlore.dev>
-In-Reply-To: <376550@nixpkgs.nixlore.dev>
-References: <376550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.scikit-learn: 1.5.2 -> 1.6.1
+Date: Sat, 08 Feb 2025 20:56:58 +0000
+Message-ID: <376175.c2645938478@nixpkgs.nixlore.dev>
+In-Reply-To: <376175@nixpkgs.nixlore.dev>
+References: <376175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376550#pullrequestreview-2604024688
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376175#issuecomment-2645938478
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please cherry-pick each of the commits from both PRs separately via `git cherry-pick -x`.
-
-This will add the correct annotations to the commits, so that the "check cherry-picks" CI job can do it's work.
-
-You can find more details here: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests
+Scikit-learn was updated in https://github.com/NixOS/nixpkgs/pull/377253 . Closing.

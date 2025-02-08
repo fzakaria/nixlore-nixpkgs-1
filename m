@@ -1,32 +1,27 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: euporie (TUI jupyter notebook)
-Date: Sat, 08 Feb 2025 17:45:46 +0000
-Message-ID: <374033.c2645870323@nixpkgs.nixlore.dev>
-In-Reply-To: <374033@nixpkgs.nixlore.dev>
-References: <374033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-conventional-commits: init at 2.7.2
+Date: Sat, 08 Feb 2025 18:58:24 +0000
+Message-ID: <373930.rc1947929461@nixpkgs.nixlore.dev>
+In-Reply-To: <373930.patch.2206f31a0daf@nixpkgs.nixlore.dev>
+References: <373930@nixpkgs.nixlore.dev> <373930.patch.2206f31a0daf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374033#issuecomment-2645870323
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373930#discussion_r1947929461
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quoting Ivan Smoliakov (2025-01-17 18:37 CET):
-> Cool. BTW, what repo is it? Because I mostly work with GitHub PRs.
+> diff --git a/pkgs/by-name/gi/git-conventional-commits/package.nix b/pkgs/by-name/gi/git-conventional-commits/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  dontNpmBuild = true;
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    homepage = "https://github.com/qoomon/git-conventional-commits";
+> +    description = "Generate semantic version, markdown changelogs, and validate commit messages";
 
-Sorry for the late reply.
-I did some cleanup and updated to the latest version;
-Here's the working branch:
-https://codeberg.org/euxane/nixpkgs/compare/master..master-pkgs-euporie
-
-After checking out that branch, the program can be tested with:
-
-```sh
-nix-shell \
-    -I nixpkgs=./ \
-    -p "python3.withPackages(ps: with ps; [ euporie ])" \
-    --command euporie-notebook
-```
-
-Please feel free to resubmit this as a GitHub PR if all looks good!
+Nit: This isn't grammatically correct. Any ideas for a better description?

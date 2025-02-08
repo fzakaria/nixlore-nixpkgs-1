@@ -1,35 +1,34 @@
-From: "Paul Meyer" <katexochen0@gmail.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azure-cli: pin azure-mgmt-redhatopenshift
-Date: Sat, 08 Feb 2025 12:36:59 +0000
-Message-ID: <380349.patch.16e832cd7913@nixpkgs.nixlore.dev>
-In-Reply-To: <380349@nixpkgs.nixlore.dev>
-References: <380349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pkgs/top-level: make package sets composable (platform override approach)
+Date: Sat, 08 Feb 2025 12:38:46 +0000
+Message-ID: <380342.rc1947720782@nixpkgs.nixlore.dev>
+In-Reply-To: <380342.patch.acbabb9bdece@nixpkgs.nixlore.dev>
+References: <380342@nixpkgs.nixlore.dev> <380342.patch.acbabb9bdece@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380349/commits/16e832cd7913fa7a6b03211cfb5196e809ef59f9
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380342#discussion_r1947720782
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <katexochen0@gmail.com>
----
- pkgs/by-name/az/azure-cli/python-packages.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+> @@ -421,6 +421,11 @@ let
+>            isNoStdTarget =
+>              any (t: hasInfix t final.rust.rustcTarget) ["-none" "nvptx" "switch" "-uefi"];
+>          };
+> +      } // {
+> +        _type = "platform";
+> +        override = if allArgs._type or null == "platform" then allArgs.override else (
+> +          newArgs: elaborate (allArgs // newArgs)
+> +        );
 
-diff --git a/pkgs/by-name/az/azure-cli/python-packages.nix b/pkgs/by-name/az/azure-cli/python-packages.nix
-index 86039d680d3f..6f3aeeb3aa56 100644
---- a/pkgs/by-name/az/azure-cli/python-packages.nix
-+++ b/pkgs/by-name/az/azure-cli/python-packages.nix
-@@ -195,6 +195,11 @@ let
-         overrideAzureMgmtPackage super.azure-mgmt-rdbms "10.2.0b17" "tar.gz"
-           "sha256-1nnRkyr4Im79B7DDqGz/FOrPAToFaGhE+a7r5bZMuOQ=";
- 
-+      # ModuleNotFoundError: No module named 'azure.mgmt.redhatopenshift.v2023_11_22'
-+      azure-mgmt-redhatopenshift =
-+        overrideAzureMgmtPackage super.azure-mgmt-redhatopenshift "1.5.0" "tar.gz"
-+          "sha256-Uft0KcOciKzJ+ic9n4nxkwNSBmKZam19jhEiqY9fJSc=";
-+
-       # ImportError: cannot import name 'IPRule' from 'azure.mgmt.signalr.models'
-       azure-mgmt-signalr =
-         overrideAzureMgmtPackage super.azure-mgmt-signalr "2.0.0b2" "tar.gz"
+We don't really _need_ a `_type` tag if we assume that `override` will never be manually supplied by an end-user.
+
+```suggestion
+        override = allArgs.override or (
+          newArgs: elaborate (allArgs // newArgs)
+        );
+```
+
+Whether this is better or not, I'm unsure. Just putting the idea out there for discussion.

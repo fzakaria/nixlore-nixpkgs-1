@@ -1,51 +1,239 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php84Packages.psalm: 6.0.0 -> 6.5.0
-Date: Sat, 08 Feb 2025 13:18:35 +0000
-Message-ID: <380359.patch.4952640fce85@nixpkgs.nixlore.dev>
-In-Reply-To: <380359@nixpkgs.nixlore.dev>
-References: <380359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.azure-storage-blob: 12.24.0 -> 12.24.1
+Date: Sat, 08 Feb 2025 13:18:52 +0000
+Message-ID: <380345.c2645572880@nixpkgs.nixlore.dev>
+In-Reply-To: <380345@nixpkgs.nixlore.dev>
+References: <380345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380359/commits/4952640fce85326fd2f0aee91f1155f9fef8331a
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380345#issuecomment-2645572880
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/psalm/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/php-packages/psalm/default.nix b/pkgs/development/php-packages/psalm/default.nix
-index fe9669bd44d9..5ebc7414fece 100644
---- a/pkgs/development/php-packages/psalm/default.nix
-+++ b/pkgs/development/php-packages/psalm/default.nix
-@@ -2,11 +2,12 @@
-   lib,
-   fetchFromGitHub,
-   php,
-+  versionCheckHook,
- }:
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "psalm";
--  version = "6.0.0";
-+  version = "6.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "vimeo";
-@@ -18,7 +19,13 @@ php.buildComposerProject2 (finalAttrs: {
-   # Missing `composer.lock` from the repository.
-   # Issue open at https://github.com/vimeo/psalm/issues/10446
-   composerLock = ./composer.lock;
--  vendorHash = "sha256-WdWlG4tX/wLB2nj4iiqkIhEe2coYfG3q+0JoXescWbM=";
-+  vendorHash = "sha256-6eGj0gTXktm1zGHjHKKsMnudb9RfmAFgwcmDV/QMV5Y=";
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = [ "--version" ];
-+  doInstallCheck = true;
- 
-   meta = {
-     changelog = "https://github.com/vimeo/psalm/releases/tag/${finalAttrs.version}";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380345`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- baserow
+- baserow.dist
+- froide
+- froide.dist
+- python312Packages.froide
+- python312Packages.froide.dist
+
+  :x: 38 packages failed to build:
+
+- authentik
+- browsr
+- browsr.dist
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- private-gpt
+- private-gpt.dist
+- prowler
+- prowler.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index.dist
+- python312Packages.pathy
+- python312Packages.pathy.dist
+- python312Packages.pins
+- python312Packages.pins.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python313Packages.django-health-check
+- python313Packages.django-health-check.dist
+- python313Packages.pathy
+- python313Packages.pathy.dist
+- python313Packages.pins
+- python313Packages.pins.dist
+- tandoor-recipes
+
+  :white_check_mark: 164 packages built:
+
+- azure-cli-extensions.azure-iot
+- azure-cli-extensions.azure-iot.dist
+- barman
+- barman.dist
+- home-assistant-component-tests.azure_data_explorer
+- python312Packages.adlfs
+- python312Packages.adlfs.dist
+- python312Packages.azure-kusto-ingest
+- python312Packages.azure-kusto-ingest.dist
+- python312Packages.azure-storage-blob
+- python312Packages.azure-storage-blob.dist
+- python312Packages.azure-storage-file-datalake
+- python312Packages.azure-storage-file-datalake.dist
+- python312Packages.bash-kernel
+- python312Packages.bash-kernel.dist
+- python312Packages.cloudpathlib
+- python312Packages.cloudpathlib.dist
+- python312Packages.deltalake
+- python312Packages.deltalake.dist
+- python312Packages.django-health-check
+- python312Packages.django-health-check.dist
+- python312Packages.django-storages
+- python312Packages.django-storages.dist
+- python312Packages.dvc-azure
+- python312Packages.dvc-azure.dist
+- python312Packages.fastai
+- python312Packages.fastai.dist
+- python312Packages.fnllm
+- python312Packages.fnllm.dist
+- python312Packages.k-diffusion
+- python312Packages.k-diffusion.dist
+- python312Packages.kbcstorage
+- python312Packages.kbcstorage.dist
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.llama-index-agent-openai
+- python312Packages.llama-index-agent-openai.dist
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-core
+- python312Packages.llama-index-core.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-embeddings-openai.dist
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-nebula.dist
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neo4j.dist
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-graph-stores-neptune.dist
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-indices-managed-llama-cloud.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-program-openai
+- python312Packages.llama-index-program-openai.dist
+- python312Packages.llama-index-question-gen-openai
+- python312Packages.llama-index-question-gen-openai.dist
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-database.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-twitter.dist
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-txtai.dist
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-readers-weather.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist
+- python312Packages.papermill
+- python312Packages.papermill.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.smart-open
+- python312Packages.smart-open.dist
+- snakemake (python312Packages.snakemake)
+- python312Packages.snakemake-storage-plugin-s3
+- python312Packages.snakemake-storage-plugin-s3.dist
+- python312Packages.snakemake-storage-plugin-xrootd
+- python312Packages.snakemake-storage-plugin-xrootd.dist
+- snakemake.dist (python312Packages.snakemake.dist)
+- python312Packages.spacy
+- python312Packages.spacy-loggers
+- python312Packages.spacy-loggers.dist
+- python312Packages.spacy-lookups-data
+- python312Packages.spacy-lookups-data.dist
+- python312Packages.spacy-transformers
+- python312Packages.spacy-transformers.dist
+- python312Packages.spacy.dist
+- python312Packages.textacy
+- python312Packages.textacy.dist
+- python312Packages.textnets
+- python312Packages.textnets.dist
+- python312Packages.wandb
+- python312Packages.wandb.dist
+- python312Packages.weasel
+- python312Packages.weasel.dist
+- python313Packages.adlfs
+- python313Packages.adlfs.dist
+- python313Packages.azure-kusto-ingest
+- python313Packages.azure-kusto-ingest.dist
+- python313Packages.azure-storage-blob
+- python313Packages.azure-storage-blob.dist
+- python313Packages.azure-storage-file-datalake
+- python313Packages.azure-storage-file-datalake.dist
+- python313Packages.bash-kernel
+- python313Packages.bash-kernel.dist
+- python313Packages.cloudpathlib
+- python313Packages.cloudpathlib.dist
+- python313Packages.deltalake
+- python313Packages.deltalake.dist
+- python313Packages.django-storages
+- python313Packages.django-storages.dist
+- python313Packages.dvc-azure
+- python313Packages.dvc-azure.dist
+- python313Packages.fnllm
+- python313Packages.fnllm.dist
+- python313Packages.k-diffusion
+- python313Packages.k-diffusion.dist
+- python313Packages.kbcstorage
+- python313Packages.kbcstorage.dist
+- python313Packages.papermill
+- python313Packages.papermill.dist
+- python313Packages.smart-open
+- python313Packages.smart-open.dist
+- python313Packages.snakemake
+- python313Packages.snakemake-storage-plugin-s3
+- python313Packages.snakemake-storage-plugin-s3.dist
+- python313Packages.snakemake-storage-plugin-xrootd
+- python313Packages.snakemake-storage-plugin-xrootd.dist
+- python313Packages.snakemake.dist
+- python313Packages.spacy-loggers
+- python313Packages.spacy-loggers.dist
+- python313Packages.wandb
+- python313Packages.wandb.dist
+- tts
+- tts.dist
+- xeus-cling

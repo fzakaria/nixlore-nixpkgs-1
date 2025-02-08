@@ -1,18 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpuinfo: disable tests
-Date: Sat, 08 Feb 2025 22:50:32 +0000
-Message-ID: <380285.c2645972313@nixpkgs.nixlore.dev>
-In-Reply-To: <380285@nixpkgs.nixlore.dev>
-References: <380285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] pdns: 4.9.3 -> 4.9.4
+Date: Sat, 08 Feb 2025 22:51:03 +0000
+Message-ID: <380378.merged.1739055063@nixpkgs.nixlore.dev>
+In-Reply-To: <380378@nixpkgs.nixlore.dev>
+References: <380378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380285#issuecomment-2645972313
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380378
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`cpuinfo` is currently broken on darwin ([logs](https://paste.glepage.com/raw/duck)).
-I would be in favor of merging this right now as a quick fix.
-
-Of course, we should then open a follow-up issue/PR.
+Merged into release-24.11 as 1ad0d18c66cf727e927d4af4c9c3444da5dd215b.

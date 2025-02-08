@@ -1,45 +1,31 @@
 From: =?utf-8?q?=E0=B9=82=E0=B8=97=E0=B8=AA=E0=B8=BA=E0=B8=95=E0=B8=B1=E0=B8=A5?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] h2o: remove rec in favor of finalAttrs
-Date: Sat, 08 Feb 2025 09:38:32 +0000
-Message-ID: <380301.patch.618ad680d8da@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] h2o: update description to match upstream with HTTP/3 support
+Date: Sat, 08 Feb 2025 09:38:33 +0000
+Message-ID: <380301.patch.6aafef7f94b1@nixpkgs.nixlore.dev>
 In-Reply-To: <380301@nixpkgs.nixlore.dev>
 References: <380301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380301/commits/618ad680d8da56b12be4f684e79330c89be972a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380301/commits/6aafef7f94b1758fa94b6c280dbc57120aec275f
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/h2/h2o/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/h2/h2o/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/h2/h2o/package.nix b/pkgs/by-name/h2/h2o/package.nix
-index 3fafadb333f8..77575c525afe 100644
+index 77575c525afe..8dc95aa0d938 100644
 --- a/pkgs/by-name/h2/h2o/package.nix
 +++ b/pkgs/by-name/h2/h2o/package.nix
-@@ -10,14 +10,14 @@
-   zlib,
- }:
+@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "h2o";
-   version = "2.3.0-beta2";
- 
-   src = fetchFromGitHub {
-     owner = "h2o";
-     repo = "h2o";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     sha256 = "0lwg5sfsr7fw7cfy0hrhadgixm35b5cgcvlhwhbk89j72y1bqi6n";
-   };
- 
-@@ -46,4 +46,4 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+-    description = "Optimized HTTP/1 and HTTP/2 server";
++    description = "Optimized HTTP/1.x, HTTP/2, HTTP/3 server";
+     homepage = "https://h2o.examp1e.net";
+     license = licenses.mit;
      maintainers = with maintainers; [ thoughtpolice ];
-     platforms = platforms.linux;
-   };
--}
-+})

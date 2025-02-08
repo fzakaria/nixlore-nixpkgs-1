@@ -1,17 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "tuxiqae" <tuxiqae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.systems: deprecate `==` comparison between elaborated platforms
-Date: Sat, 08 Feb 2025 15:20:42 +0000
-Message-ID: <380005.r2603874202@nixpkgs.nixlore.dev>
-In-Reply-To: <380005@nixpkgs.nixlore.dev>
-References: <380005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-screen-recorder-gtk: 5.0.0 -> 5.1.2
+Date: Sat, 08 Feb 2025 15:23:00 +0000
+Message-ID: <379722.c2645781455@nixpkgs.nixlore.dev>
+In-Reply-To: <379722@nixpkgs.nixlore.dev>
+References: <379722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380005#pullrequestreview-2603874202
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379722#issuecomment-2645781455
+X-GitHub-Login: tuxiqae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+v5.1.4 is out, we should consider bumping straight to it
+https://git.dec05eba.com/gpu-screen-recorder-gtk/tag/?h=5.1.4

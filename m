@@ -1,49 +1,201 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-24.11] sonarr: upgrade to dotnet 8 and 4.0.11.2680 -> 4.0.12.2823
-Date: Sat, 08 Feb 2025 22:43:43 +0000
-Message-ID: <380482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] sonarr: format
+Date: Sat, 08 Feb 2025 22:43:44 +0000
+Message-ID: <380482.patch.4688953e695b@nixpkgs.nixlore.dev>
+In-Reply-To: <380482@nixpkgs.nixlore.dev>
+References: <380482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380482/commits/4688953e695bed1247e77f360f3a904114be4f1b
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #380045 with resolved conflicts. See also #360592.
-
-Apparently changes from commit https://github.com/NixOS/nixpkgs/pull/380045/commits/16e717892acca7f7782e46021e7c9af2c8d83464 are already in release branch (but were not present in unstable).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 8a73d99096c927dd9baae07f27c02b55c33e48fd)
 ---
+ pkgs/by-name/so/sonarr/package.nix | 139 ++++++++++++++++-------------
+ 1 file changed, 77 insertions(+), 62 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380482
-base-commit: 5caaea78a7653a30c000920c25d42cd5d7b6581e
+diff --git a/pkgs/by-name/so/sonarr/package.nix b/pkgs/by-name/so/sonarr/package.nix
+index c4a7cf65d357..44562cef46b6 100644
+--- a/pkgs/by-name/so/sonarr/package.nix
++++ b/pkgs/by-name/so/sonarr/package.nix
+@@ -1,21 +1,22 @@
+-{ lib
+-, stdenvNoCC
+-, fetchFromGitHub
+-, buildDotnetModule
+-, dotnetCorePackages
+-, sqlite
+-, withFFmpeg ? true # replace bundled ffprobe binary with symlink to ffmpeg package.
+-, ffmpeg
+-, fetchYarnDeps
+-, yarn
+-, fixup-yarn-lock
+-, nodejs
+-, nixosTests
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  buildDotnetModule,
++  dotnetCorePackages,
++  sqlite,
++  withFFmpeg ? true, # replace bundled ffprobe binary with symlink to ffmpeg package.
++  ffmpeg,
++  fetchYarnDeps,
++  yarn,
++  fixup-yarn-lock,
++  nodejs,
++  nixosTests,
+   # update script
+-, writers
+-, python3Packages
+-, nix
+-, prefetch-yarn-deps
++  writers,
++  python3Packages,
++  nix,
++  prefetch-yarn-deps,
+ }:
+ let
+   version = "4.0.11.2680";
+@@ -36,7 +37,12 @@ buildDotnetModule {
+   ];
+ 
+   strictDeps = true;
+-  nativeBuildInputs = [ nodejs yarn prefetch-yarn-deps fixup-yarn-lock ];
++  nativeBuildInputs = [
++    nodejs
++    yarn
++    prefetch-yarn-deps
++    fixup-yarn-lock
++  ];
+ 
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = "${src}/yarn.lock";
+@@ -54,12 +60,14 @@ buildDotnetModule {
+   postBuild = ''
+     yarn --offline run build --env production
+   '';
+-  postInstall = lib.optionalString withFFmpeg ''
+-    rm -- "$out/lib/sonarr/ffprobe"
+-    ln -s -- "$ffprobe" "$out/lib/sonarr/ffprobe"
+-  '' + ''
+-    cp -a -- _output/UI "$out/lib/sonarr/UI"
+-  '';
++  postInstall =
++    lib.optionalString withFFmpeg ''
++      rm -- "$out/lib/sonarr/ffprobe"
++      ln -s -- "$ffprobe" "$out/lib/sonarr/ffprobe"
++    ''
++    + ''
++      cp -a -- _output/UI "$out/lib/sonarr/UI"
++    '';
+   # Add an alias for compatibility with Sonarr v3 package.
+   postFixup = ''
+     ln -s -- Sonarr "$out/bin/NzbDrone"
+@@ -107,32 +115,34 @@ buildDotnetModule {
+ 
+   # Skip manual, integration, automation and platform-dependent tests.
+   dotnetTestFlags = [
+-    "--filter:${lib.concatStringsSep "&" [
+-      "TestCategory!=ManualTest"
+-      "TestCategory!=IntegrationTest"
+-      "TestCategory!=AutomationTest"
+-
+-      # setgid tests
+-      "FullyQualifiedName!=NzbDrone.Mono.Test.DiskProviderTests.DiskProviderFixture.should_preserve_setgid_on_set_folder_permissions"
+-      "FullyQualifiedName!=NzbDrone.Mono.Test.DiskProviderTests.DiskProviderFixture.should_clear_setgid_on_set_folder_permissions"
+-
+-      # we do not set application data directory during tests (i.e. XDG data directory)
+-      "FullyQualifiedName!=NzbDrone.Mono.Test.DiskProviderTests.FreeSpaceFixture.should_return_free_disk_space"
+-
+-      # attempts to read /etc/*release and fails since it does not exist
+-      "FullyQualifiedName!=NzbDrone.Mono.Test.EnvironmentInfo.ReleaseFileVersionAdapterFixture.should_get_version_info"
+-
+-      # fails to start test dummy because it cannot locate .NET runtime for some reason
+-      "FullyQualifiedName!=NzbDrone.Common.Test.ProcessProviderFixture.Should_be_able_to_start_process"
+-      "FullyQualifiedName!=NzbDrone.Common.Test.ProcessProviderFixture.kill_all_should_kill_all_process_with_name"
+-
+-      # makes real HTTP requests
+-      "FullyQualifiedName!~NzbDrone.Core.Test.TvTests.RefreshEpisodeServiceFixture"
+-      "FullyQualifiedName!~NzbDrone.Core.Test.UpdateTests.UpdatePackageProviderFixture"
+-
+-      # fails on macOS
+-      "FullyQualifiedName!~NzbDrone.Core.Test.Http.HttpProxySettingsProviderFixture"
+-    ]}"
++    "--filter:${
++      lib.concatStringsSep "&" [
++        "TestCategory!=ManualTest"
++        "TestCategory!=IntegrationTest"
++        "TestCategory!=AutomationTest"
++
++        # setgid tests
++        "FullyQualifiedName!=NzbDrone.Mono.Test.DiskProviderTests.DiskProviderFixture.should_preserve_setgid_on_set_folder_permissions"
++        "FullyQualifiedName!=NzbDrone.Mono.Test.DiskProviderTests.DiskProviderFixture.should_clear_setgid_on_set_folder_permissions"
++
++        # we do not set application data directory during tests (i.e. XDG data directory)
++        "FullyQualifiedName!=NzbDrone.Mono.Test.DiskProviderTests.FreeSpaceFixture.should_return_free_disk_space"
++
++        # attempts to read /etc/*release and fails since it does not exist
++        "FullyQualifiedName!=NzbDrone.Mono.Test.EnvironmentInfo.ReleaseFileVersionAdapterFixture.should_get_version_info"
++
++        # fails to start test dummy because it cannot locate .NET runtime for some reason
++        "FullyQualifiedName!=NzbDrone.Common.Test.ProcessProviderFixture.Should_be_able_to_start_process"
++        "FullyQualifiedName!=NzbDrone.Common.Test.ProcessProviderFixture.kill_all_should_kill_all_process_with_name"
++
++        # makes real HTTP requests
++        "FullyQualifiedName!~NzbDrone.Core.Test.TvTests.RefreshEpisodeServiceFixture"
++        "FullyQualifiedName!~NzbDrone.Core.Test.UpdateTests.UpdatePackageProviderFixture"
++
++        # fails on macOS
++        "FullyQualifiedName!~NzbDrone.Core.Test.Http.HttpProxySettingsProviderFixture"
++      ]
++    }"
+   ];
+ 
+   passthru = {
+@@ -140,24 +150,29 @@ buildDotnetModule {
+       inherit (nixosTests) sonarr;
+     };
+ 
+-    updateScript = writers.writePython3 "sonarr-updater"
+-      {
+-        libraries = with python3Packages; [ requests ];
+-        makeWrapperArgs = [
+-          "--prefix"
+-          "PATH"
+-          ":"
+-          (lib.makeBinPath [ nix prefetch-yarn-deps ])
+-        ];
+-      }
+-      ./update.py;
++    updateScript = writers.writePython3 "sonarr-updater" {
++      libraries = with python3Packages; [ requests ];
++      makeWrapperArgs = [
++        "--prefix"
++        "PATH"
++        ":"
++        (lib.makeBinPath [
++          nix
++          prefetch-yarn-deps
++        ])
++      ];
++    } ./update.py;
+   };
+ 
+   meta = {
+     description = "Smart PVR for newsgroup and bittorrent users";
+     homepage = "https://sonarr.tv";
+     license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ fadenb purcell tie ];
++    maintainers = with lib.maintainers; [
++      fadenb
++      purcell
++      tie
++    ];
+     mainProgram = "Sonarr";
+     # platforms inherited from dotnet-sdk.
+   };

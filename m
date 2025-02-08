@@ -1,27 +1,24 @@
-From: "peret" <peret@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hey-mail: init at 1.2.16
-Date: Sat, 08 Feb 2025 07:09:51 +0000
-Message-ID: <378952.rc1947499954@nixpkgs.nixlore.dev>
-In-Reply-To: <378952.rc1947297049@nixpkgs.nixlore.dev>
-References: <378952@nixpkgs.nixlore.dev> <378952.rc1947297049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc: rework, clean up, and document the cursed symlink hack
+Date: Sat, 08 Feb 2025 08:51:41 +0000
+Message-ID: <378569.c2644728717@nixpkgs.nixlore.dev>
+In-Reply-To: <378569@nixpkgs.nixlore.dev>
+References: <378569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378952#discussion_r1947499954
-X-GitHub-Login: peret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378569#issuecomment-2644728717
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/hey-mail/package.nix b/pkgs/by-name/he/hey-mail/package.nix
-> @@ -0,0 +1,173 @@
-> [...]
-> +    nss
-> +    nspr
-> +    dbus
-> +    expat
-> +    stdenv.cc.cc
-> +  ];
-> +in
-> +stdenv.mkDerivation rec {
+Bisect says c1907fbbf03ca1b775e7391073a1c55872c9d33d `gcc: rework, clean up, and document the cursed symlink hack` broke `libgccjit` build on `staging` as:
 
-Thanks for the hint :+1: Done.
+```
+$ nix build --no-link -f. -L libgccjit
+...
+@nix { "action": "setPhase", "phase": "installPhase" }
+Creating compatibility symlink: lib -> /nix/store/9pi82l0ipx1mr5kcci8gcym5vf6pgv4y-libgccjit-14-20241116/lib32
+Creating compatibility symlink: lib -> /nix/store/9pi82l0ipx1mr5kcci8gcym5vf6pgv4y-libgccjit-14-20241116/lib32
+ln: failed to create symbolic link '/nix/store/9pi82l0ipx1mr5kcci8gcym5vf6pgv4y-libgccjit-14-20241116/lib32': File exists
+```

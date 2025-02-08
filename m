@@ -1,17 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpuinfo: 0-unstable-2025-01-10 -> 0-unstable-2025-02-03
-Date: Sat, 08 Feb 2025 22:44:18 +0000
-Message-ID: <379772.c2645970676@nixpkgs.nixlore.dev>
-In-Reply-To: <379772@nixpkgs.nixlore.dev>
-References: <379772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/gnome/gcr-ssh-agent: init
+Date: Sat, 08 Feb 2025 23:22:58 +0000
+Message-ID: <379731.rc1947972339@nixpkgs.nixlore.dev>
+In-Reply-To: <379731.patch.69534a22570e@nixpkgs.nixlore.dev>
+References: <379731@nixpkgs.nixlore.dev> <379731.patch.69534a22570e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379772#issuecomment-2645970676
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#discussion_r1947972339
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Now broken on darwin :/
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
 
-I believe that's before this update? And also on certain linux system. https://github.com/NixOS/nixpkgs/pull/380285
+It should be enabled in the following desktops where gnome-keyring is currently enabled:
+
+nixos/modules/services/x11/desktop-managers/budgie.nix
+nixos/modules/services/x11/desktop-managers/pantheon.nix
+nixos/modules/services/x11/desktop-managers/cinnamon.nix
+nixos/modules/services/x11/desktop-managers/gnome.nix
+nixos/modules/services/x11/desktop-managers/mate.nix
+nixos/modules/services/x11/desktop-managers/deepin.nix
+
+Maybe also nixos/modules/programs/wayland/niri.nix, cc @getchoo

@@ -1,21 +1,49 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "joyanhui" <joyanhui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plex-desktop: Unable to utilize hardware acceleration for decoding
-Date: Sat, 08 Feb 2025 03:15:55 +0000
-Message-ID: <379807.c2644461767@nixpkgs.nixlore.dev>
-In-Reply-To: <379807@nixpkgs.nixlore.dev>
-References: <379807@nixpkgs.nixlore.dev>
+Subject: Re: Package request: windsurf
+Date: Sat, 08 Feb 2025 04:00:11 +0000
+Message-ID: <380019.c2644483908@nixpkgs.nixlore.dev>
+In-Reply-To: <380019@nixpkgs.nixlore.dev>
+References: <380019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379807#issuecomment-2644461767
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380019#issuecomment-2644483908
+X-GitHub-Login: joyanhui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After some investigation, I'm testing one [change](https://github.com/detroyejr/nixpkgs/commit/fcb7fceac7c00c0f3c0616a9a999ed29e3974126) that seems to improve playback experience. Removing some of the drivers that shipped with the flatpak seems to improve playback performance. 4k playback is noticeably smoother and `nvtop` reports that it's using more system resources. This will probably not fix the issue you're experiencing, but I thought it was worth mentioning. You can give it a try it with:
+my home-manager
+```nix
+{ pkgs, ... }:
+let
+  # https://windsurf-stable.codeiumdata.com/linux-x64/stable/d08b8ea13d580d24be204c76e5dd1651d7234cd2/Windsurf-linux-x64-1.2.6.tar.gz
+  version = "1.2.6"; # "windsurfVersion"
+  urlHash = "d08b8ea13d580d24be204c76e5dd1651d7234cd2"; # "version"
+  hash = "sha256-rXHrArkwLUzxQTwKg3Y/Rf5FXlvnTunhR3vqLoWgLKo=";
 
-```bash
-export LIBGL_DEBUG=verbose
-export NIXPKGS_ALLOW_UNFREE=1
-nix run --impure github:detroyejr/nixpkgs/plex-hw-cleanup#plex-desktop
-````
+  windsurf = pkgs.callPackage (pkgs.path + "/pkgs/applications/editors/vscode/generic.nix") {
+    pname = "windsurf";
+    executableName = "windsurf";
+    longName = "Windsurf";
+    shortName = "windsurf";
+    version = version;
+    src = pkgs.fetchurl {
+      inherit hash;
+      url = "https://windsurf-stable.codeiumdata.com/linux-x64/stable/${urlHash}/Windsurf-linux-x64-${version}.tar.gz";
+    };
+    sourceRoot = "Windsurf";
+    commandLineArgs = "";
+    meta = {
+      description = "The first agentic IDE, and then some";
+    };
+    updateScript = "";
+  };
+in
+{
+  home.packages = with pkgs; [
+    windsurf
+  ];
+}
+
+
+```

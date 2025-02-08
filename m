@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.langgraph*: Ecosystem update 20250207
-Date: Sat, 08 Feb 2025 01:11:59 +0000
-Message-ID: <378968.rc1947391344@nixpkgs.nixlore.dev>
-In-Reply-To: <378968.rc1947387388@nixpkgs.nixlore.dev>
-References: <378968@nixpkgs.nixlore.dev> <378968.rc1947387388@nixpkgs.nixlore.dev>
+Date: Sat, 08 Feb 2025 05:14:24 +0000
+Message-ID: <378968.merged.1738991664@nixpkgs.nixlore.dev>
+In-Reply-To: <378968@nixpkgs.nixlore.dev>
+References: <378968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378968#discussion_r1947391344
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378968
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/langgraph-checkpoint-duckdb/default.nix b/pkgs/development/python-modules/langgraph-checkpoint-duckdb/default.nix
-> @@ -49,10 +46,9 @@ buildPythonPackage rec {
-> [...]
->  
->    passthru = {
-> -    updateScript = langgraph-sdk.updateScript;
-> +    inherit (langgraph-sdk) updateScript;
->  
-> -    # multiple tags confuse the bulk updater
-> -    skipBulkUpdate = true;
-> +    skipBulkUpdate = true; # Broken, see https://github.com/NixOS/nixpkgs/issues/379898
-
-But you're the maintainer, so I don't really care.
+Merged into master as 6c5e3fdb42b323dc5dd2206772985d60925a59ba.

@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gswatcher: 1.7.1 -> 1.7.2
-Date: Sat, 08 Feb 2025 16:29:17 +0000
-Message-ID: <380397.patch.f83f6c13f484@nixpkgs.nixlore.dev>
-In-Reply-To: <380397@nixpkgs.nixlore.dev>
-References: <380397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pkgs/top-level: make package sets composable (platform override approach)
+Date: Sat, 08 Feb 2025 16:32:39 +0000
+Message-ID: <380342.c2645830949@nixpkgs.nixlore.dev>
+In-Reply-To: <380342@nixpkgs.nixlore.dev>
+References: <380342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380397/commits/f83f6c13f4845184d14d035791f7b58a1be390c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380342#issuecomment-2645830949
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gs/gswatcher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gs/gswatcher/package.nix b/pkgs/by-name/gs/gswatcher/package.nix
-index b12a1bfc4a02..02a5c17a29d0 100644
---- a/pkgs/by-name/gs/gswatcher/package.nix
-+++ b/pkgs/by-name/gs/gswatcher/package.nix
-@@ -23,13 +23,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gswatcher";
--  version = "1.7.1";
-+  version = "1.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "lxndr";
-     repo = "gswatcher";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-U09vovOanYmDl5ymFC3bXU8pi8aUq2tPUE5AEoqmfpc=";
-+    hash = "sha256-qohd18bXr7gDSW51tCyslFX54Caux+YrsuJtoLs9Ofk=";
-   };
- 
-   nativeBuildInputs = [
+(I plan to comment on this and https://github.com/NixOS/nixpkgs/pull/380005 in the next few days. Sorry for the placeholder comment, figured it’s better than saying nothing at the tail end of my break! Please ping if I don’t comment again soon; I’ll have a fair amount to catch up on.)

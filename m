@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nb: 7.15.1 -> 7.16.0
-Date: Sat, 08 Feb 2025 16:07:29 +0000
-Message-ID: <380395.patch.0d82bb3adab8@nixpkgs.nixlore.dev>
-In-Reply-To: <380395@nixpkgs.nixlore.dev>
-References: <380395@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_python312Packages.h3:_4.1.2_=E2=86=92_4.2.1,_fi?= =?utf-8?q?x_build?=
+Date: Sat, 08 Feb 2025 16:08:57 +0000
+Message-ID: <380382.c2645811496@nixpkgs.nixlore.dev>
+In-Reply-To: <380382@nixpkgs.nixlore.dev>
+References: <380382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380395/commits/0d82bb3adab8152f671f6d54f917266adcf16535
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380382#issuecomment-2645811496
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nb/nb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nb/nb/package.nix b/pkgs/by-name/nb/nb/package.nix
-index 7880a96faa4d..ecac60b2f592 100644
---- a/pkgs/by-name/nb/nb/package.nix
-+++ b/pkgs/by-name/nb/nb/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nb";
--  version = "7.15.1";
-+  version = "7.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "xwmx";
-     repo = "nb";
-     rev = version;
--    hash = "sha256-ep3EHqYz4xkTQSTSr0gnPqu8f04j2xAVbSpa1VUZJB4=";
-+    hash = "sha256-flUPQ2LioWA3/HtQ6lpCWRTvWlsJ1/aCO+xbseduJTE=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380382`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 26 packages built:
+
+- h3
+- h3.dev
+- h3_4
+- h3_4.dev
+- ledger-live-desktop
+- postgresql13JitPackages.h3-pg
+- postgresql13Packages.h3-pg
+- postgresql14JitPackages.h3-pg
+- postgresql14Packages.h3-pg
+- postgresql15JitPackages.h3-pg
+- postgresql15Packages.h3-pg
+- postgresql16JitPackages.h3-pg
+- postgresql16Packages.h3-pg
+- postgresql17JitPackages.h3-pg
+- postgresql17Packages.h3-pg
+- python312Packages.h3
+- python312Packages.h3.dist
+- python312Packages.timezonefinder
+- python312Packages.timezonefinder.dist
+- python313Packages.h3
+- python313Packages.h3.dist
+- python313Packages.timezonefinder
+- python313Packages.timezonefinder.dist
+- surelog
+- uhdm
+- yosys-synlig

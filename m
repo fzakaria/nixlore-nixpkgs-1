@@ -1,23 +1,20 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yazi: quote paths, use `lib.getExe'`
-Date: Sat, 08 Feb 2025 20:26:28 +0000
-Message-ID: <380092.rc1947942354@nixpkgs.nixlore.dev>
-In-Reply-To: <380092.rc1946543815@nixpkgs.nixlore.dev>
-References: <380092@nixpkgs.nixlore.dev> <380092.rc1946543815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] gnome-graphs: 1.8.2 -> 1.8.4
+Date: Sat, 08 Feb 2025 20:27:05 +0000
+Message-ID: <380448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380092#discussion_r1947942354
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380448
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yazi/package.nix b/pkgs/by-name/ya/yazi/package.nix
-> @@ -37,7 +37,7 @@
->    settings ? { },
->    plugins ? { },
->    flavors ? { },
-> -  initLua ? null,
-> +  mainLua ? null,
+Bot-based backport to `release-24.11`, triggered by a label in #379865.
 
- There’s an entry file ‘init.lua’ for the yazi config and each plugin has its own ‘main.lua’ inside its own folder
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380448
+base-commit: 49cce48e55fb985046a31b1ee7a91a83abb5a326

@@ -1,15 +1,21 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "sinanmohd" <sinanmohd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome-shell-extensions:_47.3_=E2=86=92_47.4?=
-Date: Sat, 08 Feb 2025 00:22:57 +0000
-Message-ID: <378137.c2644366127@nixpkgs.nixlore.dev>
-In-Reply-To: <378137@nixpkgs.nixlore.dev>
-References: <378137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nocodb: init
+Date: Sat, 08 Feb 2025 02:27:48 +0000
+Message-ID: <378544.c2644438963@nixpkgs.nixlore.dev>
+In-Reply-To: <378544@nixpkgs.nixlore.dev>
+References: <378544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378137#issuecomment-2644366127
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378544#issuecomment-2644438963
+X-GitHub-Login: sinanmohd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream released 47.4 with this patch, so I’ve changed this into a simple version upgrade.
+> I tested it by just running the binary, it created a noco.db file and worked right out of the box.
+> 
+> I can't say for sure about if the module works because I didn't test but diff looks good to me.
+> 
+> This thing is 🔥. Only lacks vector database fields for embeddings IMO.
+
+thanks luca, you can try out the module using the [upstream flake](https://github.com/nocodb/nocodb/?tab=readme-ov-file#nixos)

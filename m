@@ -1,15 +1,29 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_h2o:_2.3.0-beta1_=E2=86=92_2.3.0.20250130?=
-Date: Sat, 08 Feb 2025 23:50:40 +0000
-Message-ID: <380301.merged.1739058640@nixpkgs.nixlore.dev>
-In-Reply-To: <380301@nixpkgs.nixlore.dev>
-References: <380301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cassette-framework: init at 0.2.0
+Date: Sat, 08 Feb 2025 23:50:48 +0000
+Message-ID: <380406.rc1947975220@nixpkgs.nixlore.dev>
+In-Reply-To: <380406.patch.1d702cf8cb37@nixpkgs.nixlore.dev>
+References: <380406@nixpkgs.nixlore.dev> <380406.patch.1d702cf8cb37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380301
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380406#discussion_r1947975220
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f9c18f8494c98e1eea779e9b7e4a3af93654f61.
+> diff --git a/pkgs/by-name/ca/cassette-framework/package.nix b/pkgs/by-name/ca/cassette-framework/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "cassette-framework";
+> +  version = "0.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "fraawlen";
+> +    repo = "cassette";
+> +    rev = "${finalAttrs.version}";
+
+```suggestion
+    tag = finalAttrs.version;
+```

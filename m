@@ -1,19 +1,47 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk:_2.46.5_=E2=86=92_2.46.6?=
-Date: Sat, 08 Feb 2025 16:04:09 +0000
-Message-ID: <380390.r2603895779@nixpkgs.nixlore.dev>
-In-Reply-To: <380390@nixpkgs.nixlore.dev>
-References: <380390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flet-client-flutter 0.25.2 -> 0.26.0, better update script
+Date: Sat, 08 Feb 2025 16:04:55 +0000
+Message-ID: <380392.c2645809609@nixpkgs.nixlore.dev>
+In-Reply-To: <380392@nixpkgs.nixlore.dev>
+References: <380392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380390#pullrequestreview-2603895779
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380392#issuecomment-2645809609
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Skimmed upstream diff, looks okay.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Command: `nixpkgs-review pr 380392`
+
+---
+### `x86_64-linux`
+
+  :x: 15 packages failed to build:
+
+- flet-client-flutter
+- flet-client-flutter.debug
+- flet-client-flutter.pubcache
+- python312Packages.flet-cli
+- python312Packages.flet-cli.dist
+- python312Packages.flet-desktop
+- python312Packages.flet-desktop.dist
+- python312Packages.flet-web
+- python312Packages.flet-web.dist
+- python313Packages.flet-cli
+- python313Packages.flet-cli.dist
+- python313Packages.flet-desktop
+- python313Packages.flet-desktop.dist
+- python313Packages.flet-web
+- python313Packages.flet-web.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.flet
+- python312Packages.flet.dist
+- python313Packages.flet
+- python313Packages.flet.dist

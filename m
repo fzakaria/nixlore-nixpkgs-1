@@ -1,63 +1,47 @@
-From: "CaliOn2" <K.T.Kraft@protonmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Addition of the zconway program
-Date: Sat, 08 Feb 2025 13:36:47 +0000
-Message-ID: <380367.patch.d00dfefc4c87@nixpkgs.nixlore.dev>
-In-Reply-To: <380367@nixpkgs.nixlore.dev>
-References: <380367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] duktape: fix static
+Date: Sat, 08 Feb 2025 13:37:16 +0000
+Message-ID: <380368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380367/commits/d00dfefc4c87a25ebd6adbb2fa840572122d44a7
-X-GitHub-Login: CaliOn2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380368
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zconway: a terminal conways game of life written in zig
----
- pkgs/by-name/zc/zconway/package.nix | 37 +++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/zc/zconway/package.nix
+Upstream build system has no way to build a shared library, but having the command line tool is better than nothing.
 
-diff --git a/pkgs/by-name/zc/zconway/package.nix b/pkgs/by-name/zc/zconway/package.nix
-new file mode 100644
-index 000000000000..fe5d87740fae
---- /dev/null
-+++ b/pkgs/by-name/zc/zconway/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  stdenv,
-+  zig,
-+  fetchFromGitHub,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "zconway";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "CaliOn2";
-+    repo = pname;
-+    rev = "6d54221b8ef2e5ba14dabc619908ca3b784ccdc5";
-+    sha256 = "sha256-vlvyfHdSc3BV8m70ozGZLskFwtbYCd02GucYsbDTNdo=";
-+  };
-+
-+  nativeBuildInputs = [
-+    zig.hook
-+  ];
-+
-+  zigBuildFlags = [ "--release=fast" ];
-+
-+  dontUseZigCheck = true;
-+
-+  #installPhase = ''
-+  #  cp -r zig-out/bin $out/
-+  #'';
-+
-+  meta = with lib; {
-+    description = "zConway is a Terminal Conway's game of life simulator written in zig";
-+    homepage = "https://github.com/github-owner/${pname}";
-+    license = licenses.agpl3Plus;
-+    platforms = platforms.unix;
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380368
+base-commit: 508e19e1c32c99d36e8969f030538c6a995d6de6

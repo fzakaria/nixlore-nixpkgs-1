@@ -1,27 +1,15 @@
-From: "jacobkoziej" <jacobkoziej@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.miss-hit: init at 0.9.44
-Date: Sat, 08 Feb 2025 20:55:49 +0000
-Message-ID: <376902.rc1947946816@nixpkgs.nixlore.dev>
-In-Reply-To: <376902.rc1933956463@nixpkgs.nixlore.dev>
-References: <376902@nixpkgs.nixlore.dev> <376902.rc1933956463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [24.11] vst2-sdk: init at 2018-06-11
+Date: Sat, 08 Feb 2025 20:59:05 +0000
+Message-ID: <376760.merged.1739048345@nixpkgs.nixlore.dev>
+In-Reply-To: <376760@nixpkgs.nixlore.dev>
+References: <376760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376902#discussion_r1947946816
-X-GitHub-Login: jacobkoziej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376760
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/miss-hit-core/default.nix b/pkgs/development/python-modules/miss-hit-core/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  build-system = [ setuptools ];
-> +
-> +  configurePhase = ''
-> +    cp setup_gpl.py setup.py
-> +    mkdir -p miss_hit_core/resources/assets
-> +    cp docs/style.css miss_hit_core/resources
-> +    cp docs/assets/* miss_hit_core/resources/assets
-> +  '';
-
-Oops, looks like I missed these! Thanks!
+Merged into release-24.11 as ed83033b2d2832ffdd00c6d8100b0f7eb7ef4e98.

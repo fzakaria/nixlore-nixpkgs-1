@@ -1,43 +1,49 @@
-From: "nikolaizombie1" <fabio.matos999@gmail.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waytrogen: 0.6.7 -> 0.6.8
-Date: Sat, 08 Feb 2025 22:39:37 +0000
-Message-ID: <380481.patch.5c3a9acd716c@nixpkgs.nixlore.dev>
-In-Reply-To: <380481@nixpkgs.nixlore.dev>
-References: <380481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-24.11] sonarr: upgrade to dotnet 8 and 4.0.11.2680 -> 4.0.12.2823
+Date: Sat, 08 Feb 2025 22:43:43 +0000
+Message-ID: <380482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380481/commits/5c3a9acd716cd71cebcd017ed288dea6439f7ba9
-X-GitHub-Login: nikolaizombie1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380482
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/waytrogen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport of #380045 with resolved conflicts. See also #360592.
 
-diff --git a/pkgs/by-name/wa/waytrogen/package.nix b/pkgs/by-name/wa/waytrogen/package.nix
-index 9d364711b59f..95d3746a7820 100644
---- a/pkgs/by-name/wa/waytrogen/package.nix
-+++ b/pkgs/by-name/wa/waytrogen/package.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "waytrogen";
--  version = "0.6.7";
-+  version = "0.6.8";
- 
-   src = fetchFromGitHub {
-     owner = "nikolaizombie1";
-     repo = "waytrogen";
-     tag = version;
--    hash = "sha256-JlqRlB/iMeFp229bF4u7M+Z9m9zlizHgqbfmszNwd9k=";
-+    hash = "sha256-/NvLgC1IB3YrilnuuZFMuDYaUDQ4fDrtYNf1xL8H+Ng=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-S4DPvQ2unFt13eLFS91z7TyfFz7uwMMIgsEQ/JPe0e8=";
-+  cargoHash = "sha256-cdomE3K8T1urvRK1TAm+IvnKC8ZuPgEVnN3TzlJVtBQ=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Apparently changes from commit https://github.com/NixOS/nixpkgs/pull/380045/commits/16e717892acca7f7782e46021e7c9af2c8d83464 are already in release branch (but were not present in unstable).
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380482
+base-commit: 5caaea78a7653a30c000920c25d42cd5d7b6581e

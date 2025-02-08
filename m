@@ -1,25 +1,24 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.libunwind: fix mingw build problem
-Date: Sat, 08 Feb 2025 21:17:11 +0000
-Message-ID: <379996.rc1947950111@nixpkgs.nixlore.dev>
-In-Reply-To: <379996.rc1946282329@nixpkgs.nixlore.dev>
-References: <379996@nixpkgs.nixlore.dev> <379996.rc1946282329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.101.0 -> 0.102.0
+Date: Sat, 08 Feb 2025 21:22:25 +0000
+Message-ID: <379627.c2645946581@nixpkgs.nixlore.dev>
+In-Reply-To: <379627@nixpkgs.nixlore.dev>
+References: <379627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379996#discussion_r1947950111
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379627#issuecomment-2645946581
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/libunwind/default.nix b/pkgs/development/compilers/llvm/common/libunwind/default.nix
-> @@ -44,9 +44,11 @@ let
->      cd ../runtimes
->    '';
->  
-> -  postInstall = lib.optionalString (enableShared && !stdenv.hostPlatform.isDarwin) ''
-> +  postInstall = lib.optionalString (enableShared && !stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isWindows) ''
->      # libcxxabi wants to link to libunwind_shared.so (?).
->      ln -s $out/lib/libunwind.so $out/lib/libunwind_shared.so
+I think this also warrants an update of the formats plugin:
 
-Judging from the comment in the code, as well, I'm going out on a limb and saying this should properly be the stub file that is linked instead of the full shared library. Its libcxxabi that specifically wants a different name for the file at link time.
+``` console
+$ nix build -f. nushellPlugins.formats
+error: hash mismatch in fixed-output derivation '/nix/store/j38j51h00hb61ldv5w20qp6hxmzxa1p9-nushell_plugin_formats-0.102.0-vendor-staging.drv':
+         specified: sha256-88qcDlIukhpaUJ1vl1v8KMzj4XaYvATxlU+BOMZu6tk=
+            got:    sha256-3cmNlCTawMUpr6kSyT/YZzC717FoXkF0uTeE/D8BSFM=
+error: 1 dependencies of derivation '/nix/store/189vgm88k3vyq9a8kmr9h47a0h81l450-nushell_plugin_formats-0.102.0-vendor.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/d9xs22vzydkx37x66vrw22gd9562ydva-nushell_plugin_formats-0.102.0.drv' failed to build
+```

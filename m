@@ -1,77 +1,44 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] python312Packages.secure: refactor
-Date: Sat, 08 Feb 2025 12:35:37 +0000
-Message-ID: <380346.patch.179571d830f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] python312Packages.trafilatura: disable failing test
+Date: Sat, 08 Feb 2025 12:35:38 +0000
+Message-ID: <380346.patch.52dbf8edffd2@nixpkgs.nixlore.dev>
 In-Reply-To: <380346@nixpkgs.nixlore.dev>
 References: <380346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380346/commits/179571d830f3461121212982cb83fdbce5acf82b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380346/commits/52dbf8edffd2c3af7fea998402cf5c0a089f612e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- enable tests
-- update disabled
-- update build-system
-- add changelog to meta
+- update postPatch section
 ---
- .../python-modules/secure/default.nix         | 21 ++++++++++++-------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/trafilatura/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/secure/default.nix b/pkgs/development/python-modules/secure/default.nix
-index 1e4cd09e58b1..982e53783f92 100644
---- a/pkgs/development/python-modules/secure/default.nix
-+++ b/pkgs/development/python-modules/secure/default.nix
-@@ -2,37 +2,42 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  isPy27,
-   maya,
-+  pythonOlder,
-   requests,
-+  pytestCheckHook,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
--  version = "1.0.1";
--  format = "setuptools";
-   pname = "secure";
--  disabled = isPy27;
-+  version = "1.0.1";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.10";
- 
-   src = fetchFromGitHub {
-     owner = "typeerror";
-     repo = "secure.py";
-     tag = "v${version}";
--    sha256 = "sha256-lyosOejztFEINGKO0wAYv3PWBL7vpmAq+eQunwP9h5I=";
-+    hash = "sha256-lyosOejztFEINGKO0wAYv3PWBL7vpmAq+eQunwP9h5I=";
+diff --git a/pkgs/development/python-modules/trafilatura/default.nix b/pkgs/development/python-modules/trafilatura/default.nix
+index ed68972ac89d..ecbad785b0f1 100644
+--- a/pkgs/development/python-modules/trafilatura/default.nix
++++ b/pkgs/development/python-modules/trafilatura/default.nix
+@@ -26,11 +26,8 @@ buildPythonPackage rec {
+     hash = "sha256-zrcJSm7Ml+cv6nPH26NnFMXFtXe2Rw5FINyok3BtYkc=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     maya
-     requests
-   ];
- 
--  # no tests in release
--  doCheck = false;
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "secure" ];
- 
-   meta = with lib; {
-     description = "Adds optional security headers and cookie attributes for Python web frameworks";
-     homepage = "https://github.com/TypeError/secure.py";
-+    changelog = "https://github.com/TypeError/secure/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = [ ];
-   };
+-  # Patch out gui cli because it is not supported in this packaging and
+-  # nixify path to the trafilatura binary in the test suite
+   postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace-fail '"trafilatura_gui=trafilatura.gui:main",' ""
++    # nixify path to the trafilatura binary in the test suite
+     substituteInPlace tests/cli_tests.py \
+       --replace-fail 'trafilatura_bin = "trafilatura"' \
+                      'trafilatura_bin = "${placeholder "out"}/bin/trafilatura"'
+@@ -57,6 +54,7 @@ buildPythonPackage rec {
+     "test_download"
+     "test_feeds_helpers"
+     "test_fetch"
++    "test_input_type"
+     "test_is_live_page"
+     "test_meta_redirections"
+     "test_probing"

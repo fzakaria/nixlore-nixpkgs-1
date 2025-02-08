@@ -1,48 +1,93 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cosmic-idle: init at 1.0.0-alpha.5.1
-Date: Sat, 08 Feb 2025 15:10:09 +0000
-Message-ID: <380386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cosmic-idle: init at 1.0.0-alpha.5.1
+Date: Sat, 08 Feb 2025 15:10:10 +0000
+Message-ID: <380386.patch.1f01c75782d0@nixpkgs.nixlore.dev>
+In-Reply-To: <380386@nixpkgs.nixlore.dev>
+References: <380386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380386/commits/1f01c75782d0c13b63289af994ac77efd0e4bee2
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Depends on #380312
-- Adds [COSMIC Idle](https://github.com/pop-os/cosmic-idle), the idle daemon used in COSMIC Desktop environment
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/co/cosmic-idle/package.nix | 68 +++++++++++++++++++++++++
+ 1 file changed, 68 insertions(+)
+ create mode 100644 pkgs/by-name/co/cosmic-idle/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380386
-base-commit: a47cb5a29de07e955c689c3cbec58d587838a5c3
+diff --git a/pkgs/by-name/co/cosmic-idle/package.nix b/pkgs/by-name/co/cosmic-idle/package.nix
+new file mode 100644
+index 000000000000..ffbab9fb9921
+--- /dev/null
++++ b/pkgs/by-name/co/cosmic-idle/package.nix
+@@ -0,0 +1,68 @@
++# SPDX-License-Identifier: MIT
++# SPDX-FileCopyrightText: Lily Foster <lily@lily.flowers>
++# Portions of this code are adapted from nixos-cosmic
++# https://github.com/lilyinstarlight/nixos-cosmic
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  libcosmicAppHook,
++  just,
++  bash,
++  nix-update-script,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "cosmic-idle";
++  version = "1.0.0-alpha.5.1";
++
++  src = fetchFromGitHub {
++    owner = "pop-os";
++    repo = "cosmic-idle";
++    tag = "epoch-${version}";
++    hash = "sha256-hORU+iMvWA4XMSWmzir9EwjpLK5vOLR8BgMZz+aIZ4U=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-iFR0kFyzawlXrWItzFQbG/tKGd3Snwk/0LYkPzCkJUQ=";
++
++  nativeBuildInputs = [
++    just
++    libcosmicAppHook
++  ];
++
++  dontUseJustBuild = true;
++  dontUseJustCheck = true;
++
++  justFlags = [
++    "--set"
++    "prefix"
++    (placeholder "out")
++    "--set"
++    "bin-src"
++    "target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/cosmic-idle"
++  ];
++
++  postPatch = ''
++    substituteInPlace src/main.rs --replace-fail '"/bin/sh"' '"${lib.getExe' bash "sh"}"'
++  '';
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version"
++      "unstable"
++      "--version-regex"
++      "epoch-(.*)"
++    ];
++  };
++
++  meta = {
++    description = "Idle daemon for the COSMIC Desktop Environment";
++    homepage = "https://github.com/pop-os/cosmic-idle";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "cosmic-idle";
++    maintainers = with lib.maintainers; [ HeitorAugustoLN ];
++    platforms = lib.platforms.linux;
++    sourceProvenance = [ lib.sourceTypes.fromSource ];
++  };
++}

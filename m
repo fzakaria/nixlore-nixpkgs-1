@@ -1,23 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maxima: don't create dangling symlink
-Date: Sat, 08 Feb 2025 18:58:19 +0000
-Message-ID: <380404.c2645903620@nixpkgs.nixlore.dev>
-In-Reply-To: <380404@nixpkgs.nixlore.dev>
-References: <380404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ogre: 14.3.3 -> 14.3.4
+Date: Sat, 08 Feb 2025 18:59:41 +0000
+Message-ID: <380101.merged.1739041181@nixpkgs.nixlore.dev>
+In-Reply-To: <380101@nixpkgs.nixlore.dev>
+References: <380101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380404#issuecomment-2645903620
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380101
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While running nixpkgs-review on this, I get:
-
-```
-       > ERROR: noBrokenSymlinks: the symlink /nix/store/6ivxkxp95xfmgyihwvcmf7zjmghd386i-gap-4.14.0/share/gap/tst/mockpkg/Makefile.gappkg points to a missing target /nix/store/6ivxkxp95xfmgyihwvcmf7zjmghd386i-gap-4.14.0/share/gap/etc/Makefile.gappkg
-       > ERROR: noBrokenSymlinks: found 1 dangling symlinks and 0 reflexive symlinks
-       For full logs, run 'nix log /nix/store/07h7qkpkwpfmqcayyn9rki60m3hd577h-gap-4.14.0.drv'.
-```
-
-as well as the failures for `giac`, but I see you already have a PR open for those.
+Merged into master as 7e38aef6ff3b98069ba18ea8620271d653a4b6e7.

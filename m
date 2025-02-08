@@ -1,48 +1,35 @@
-From: "Mauricio Collares" <mauricio@collares.org>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.fpylll: remove obsolete patches
-Date: Sat, 08 Feb 2025 14:51:29 +0000
-Message-ID: <380381.patch.e686fefbe05a@nixpkgs.nixlore.dev>
-In-Reply-To: <380381@nixpkgs.nixlore.dev>
-References: <380381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pkgs/top-level: make package sets composable (platform override approach)
+Date: Sat, 08 Feb 2025 14:53:33 +0000
+Message-ID: <380342.rc1947838988@nixpkgs.nixlore.dev>
+In-Reply-To: <380342.rc1947836296@nixpkgs.nixlore.dev>
+References: <380342@nixpkgs.nixlore.dev> <380342.rc1947836296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380381/commits/e686fefbe05a951b068ccbe11c56416e2b487a87
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380342#discussion_r1947838988
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fpylll/default.nix | 12 ------------
- 1 file changed, 12 deletions(-)
+> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+> @@ -421,6 +421,8 @@ let
+>            isNoStdTarget =
+>              any (t: hasInfix t final.rust.rustcTarget) ["-none" "nvptx" "switch" "-uefi"];
+>          };
+> +      } // {
+> +        override = allArgs.override or (newArgs: elaborate (allArgs // newArgs));
 
-diff --git a/pkgs/development/python-modules/fpylll/default.nix b/pkgs/development/python-modules/fpylll/default.nix
-index b23a1ce96c2f..30c8db5b0ebc 100644
---- a/pkgs/development/python-modules/fpylll/default.nix
-+++ b/pkgs/development/python-modules/fpylll/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   fetchFromGitHub,
-   buildPythonPackage,
--  fetchpatch,
- 
-   # build-system
-   cysignals,
-@@ -35,17 +34,6 @@ buildPythonPackage rec {
-     hash = "sha256-3+DXfCUuHQG+VSzJGEPa8qP6oxC+nngMa44XyFCJAVY=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/fplll/fpylll/commit/fc432b21fa7e4b9891f5b761b3539989eb958f2b.diff";
--      hash = "sha256-+UidQ5xnlmjeVeVvR4J2zDzAuXP5LUPXCh4RP4o9oGA=";
--    })
--    (fetchpatch {
--      url = "https://github.com/fplll/fpylll/commit/cece9c9b182dc3ac2c9121549cb427ccf4c4a9fe.diff";
--      hash = "sha256-epJb8gorQ7gEEylZ2yZFdM9+EZ4ys9mUUUPiJ2D0VOM=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     cython
-     cysignals
+> I think we seriously need to consider moving `canExecute` (and all other functions) way down, **after** `// args`
+
+Good point. I guess `override` is one of the few(?) attrs where `args` _should_ win.
+
+
+
+> Being explicit is better here, I think.
+
+I figured I'd propose the simpler impl, but I agree with your perspective.
+
+Relying on `//args` could easily be broken by future refactoring; it wouldn't be obvious that `args` preserving its `override` attr was intended; etc.
+
+Therefore I agree. More explicit, more better :grin:

@@ -1,71 +1,37 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/20] libpanel: Fix version policy
-Date: Sat, 08 Feb 2025 22:00:29 +0000
-Message-ID: <380474.patch.8f6ed7577e24@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_18/20]_gnome-mahjongg:_47.1_=E2=86=92_47.2?=
+Date: Sat, 08 Feb 2025 22:00:30 +0000
+Message-ID: <380474.patch.49734ca6cbdf@nixpkgs.nixlore.dev>
 In-Reply-To: <380474@nixpkgs.nixlore.dev>
 References: <380474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380474/commits/8f6ed7577e24fa85328be5c7aeab8c3b8d01af6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380474/commits/49734ca6cbdfd54118c531007507f6efbfcfe0cd
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.9.0 is a beta release for GNOME 48.beta:
-https://gitlab.gnome.org/GNOME/libpanel/-/blob/1.9.0/NEWS
+https://gitlab.gnome.org/GNOME/gnome-mahjongg/-/compare/47.1...47.2
 ---
- pkgs/by-name/li/libpanel/package.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ pkgs/by-name/gn/gnome-mahjongg/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libpanel/package.nix b/pkgs/by-name/li/libpanel/package.nix
-index 3a8a75565418..6006c6b141c7 100644
---- a/pkgs/by-name/li/libpanel/package.nix
-+++ b/pkgs/by-name/li/libpanel/package.nix
-@@ -14,7 +14,7 @@
-   gnome,
- }:
+diff --git a/pkgs/by-name/gn/gnome-mahjongg/package.nix b/pkgs/by-name/gn/gnome-mahjongg/package.nix
+index 9e105ba907e4..0b98ac0182ce 100644
+--- a/pkgs/by-name/gn/gnome-mahjongg/package.nix
++++ b/pkgs/by-name/gn/gnome-mahjongg/package.nix
+@@ -20,11 +20,11 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libpanel";
-   version = "1.8.1";
- 
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-   outputBin = "dev";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-mahjongg";
+-  version = "47.1";
++  version = "47.2";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/libpanel/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    url = "mirror://gnome/sources/libpanel/${lib.versions.majorMinor finalAttrs.version}/libpanel-${finalAttrs.version}.tar.xz";
-     hash = "sha256-uHuPqbeXaMxwQkN5PwFYoECh5G03uYiRiFRaf33Kpvs=";
+     url = "mirror://gnome/sources/gnome-mahjongg/${lib.versions.major finalAttrs.version}/gnome-mahjongg-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-qukK3xw1dBQ3xEOrx34c7WjCDxRS27vXg9y0AMouArA=";
++    hash = "sha256-Nd+SZBnzeCY4CjNGIHVjzYfH6ZoT3r4Ok6FAnYXMYVc=";
    };
  
-@@ -51,7 +51,9 @@ stdenv.mkDerivation rec {
-     libadwaita
-   ];
- 
--  mesonFlags = [ (lib.mesonBool "install-examples" true) ];
-+  mesonFlags = [
-+    (lib.mesonBool "install-examples" true)
-+  ];
- 
-   postFixup = ''
-     # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
-@@ -59,7 +61,10 @@ stdenv.mkDerivation rec {
-   '';
- 
-   passthru = {
--    updateScript = gnome.updateScript { packageName = pname; };
-+    updateScript = gnome.updateScript {
-+      packageName = "libpanel";
-+      versionPolicy = "odd-unstable";
-+    };
-   };
- 
-   meta = with lib; {
-@@ -70,4 +75,4 @@ stdenv.mkDerivation rec {
-     maintainers = teams.gnome.members;
-     platforms = platforms.unix;
-   };
--}
-+})
+   nativeBuildInputs = [

@@ -1,17 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Daru-san" <Daru-san@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waydroid-helper: init at 0.1.2
-Date: Fri, 07 Feb 2025 23:44:13 +0000
-Message-ID: <378653.r2603087132@nixpkgs.nixlore.dev>
-In-Reply-To: <378653@nixpkgs.nixlore.dev>
-References: <378653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtscrcpy: 3.0.1 -> 3.1.0
+Date: Sat, 08 Feb 2025 05:08:56 +0000
+Message-ID: <378921.r2603304772@nixpkgs.nixlore.dev>
+In-Reply-To: <378921@nixpkgs.nixlore.dev>
+References: <378921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378653#pullrequestreview-2603087132
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378921#pullrequestreview-2603304772
+X-GitHub-Login: Daru-san
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Tested, update approved :+1
+
+Reviewed-by: Daru-san <Daru-san@users.noreply.github.com>

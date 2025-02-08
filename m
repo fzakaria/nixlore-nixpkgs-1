@@ -1,50 +1,15 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mullvad-browser: 14.0.4 -> 14.0.5
-Date: Sat, 08 Feb 2025 21:42:42 +0000
-Message-ID: <380471.patch.99f966f511e1@nixpkgs.nixlore.dev>
-In-Reply-To: <380471@nixpkgs.nixlore.dev>
-References: <380471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] giac: fix broken symlink from doc to out
+Date: Sat, 08 Feb 2025 21:43:33 +0000
+Message-ID: <380425.c2645954722@nixpkgs.nixlore.dev>
+In-Reply-To: <380425@nixpkgs.nixlore.dev>
+References: <380425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380471/commits/99f966f511e16510538700b05561bed611cf8ed0
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380425#issuecomment-2645954722
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mullvad/mullvad-browser/releases/tag/14.0.5
----
- pkgs/by-name/mu/mullvad-browser/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/mu/mullvad-browser/package.nix b/pkgs/by-name/mu/mullvad-browser/package.nix
-index b005b693561c..c1fa3e332fce 100644
---- a/pkgs/by-name/mu/mullvad-browser/package.nix
-+++ b/pkgs/by-name/mu/mullvad-browser/package.nix
-@@ -97,7 +97,7 @@ let
-     ++ lib.optionals mediaSupport [ ffmpeg ]
-   );
- 
--  version = "14.0.4";
-+  version = "14.0.5";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -109,7 +109,7 @@ let
-         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-Y1miKLvVagEVyMeDyGMuk2iYqT3d6f9nxm39RGPPzDM=";
-+      hash = "sha256-y98IzCnojbBDDj6PcbxtTPwfHA4wZpw6g1qtmSgkpFA=";
-     };
-   };
- 
-@@ -262,7 +262,7 @@ stdenv.mkDerivation rec {
- 
-     # Easier access to docs
-     mkdir -p $out/share/doc
--    ln -s $MB_IN_STORE/Data/Docs $out/share/doc/mullvad-browser
-+    ln -s $MB_IN_STORE/MullvadBrowser/Docs $out/share/doc/mullvad-browser
- 
-     # Install icons
-     for i in 16 32 48 64 128; do
+The symlink is in the `doc` output and its target is in `out`, so I think the dependency goes the other way. But I'd be happy to just remove the symlink as well.

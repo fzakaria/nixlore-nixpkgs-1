@@ -1,17 +1,15 @@
-From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
+From: "YooLc" <YooLc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] umami: init at 2.19.0; nixos/umami: init
-Date: Sat, 08 Feb 2025 02:52:05 +0000
-Message-ID: <380249.c2644449097@nixpkgs.nixlore.dev>
-In-Reply-To: <380249@nixpkgs.nixlore.dev>
-References: <380249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feishu: fix broken symlink to libcurl.so
+Date: Sat, 08 Feb 2025 03:03:28 +0000
+Message-ID: <380267.c2644454301@nixpkgs.nixlore.dev>
+In-Reply-To: <380267@nixpkgs.nixlore.dev>
+References: <380267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380249#issuecomment-2644449097
-X-GitHub-Login: GiggleSquid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380267#issuecomment-2644454301
+X-GitHub-Login: YooLc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks promising. I'll do some basic funcion testing over the next few days, and report back. 
-
-Great job, very excited!
+Update: I found that the latest `feishu` package (7.32.11) no longer contains `libcurl.so`, I think we can just delete the line that creates the symlink

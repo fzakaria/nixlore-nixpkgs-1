@@ -1,21 +1,43 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pkgs/top-level: make package sets composable (platform override approach)
-Date: Sat, 08 Feb 2025 15:33:10 +0000
-Message-ID: <380342.c2645788722@nixpkgs.nixlore.dev>
-In-Reply-To: <380342@nixpkgs.nixlore.dev>
-References: <380342@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_webkitgtk:_2.46.5_=E2=86=92_2.46.6?=
+Date: Sat, 08 Feb 2025 15:33:38 +0000
+Message-ID: <380390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380342#issuecomment-2645788722
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380390
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested `nix-build nixos/release-small.nix -A nixos.tests.containers-imperative`, which lead to the [first revert](https://github.com/NixOS/nixpkgs/pull/303849#issuecomment-2614240177). Builds fine.
+https://github.com/WebKit/WebKit/compare/webkitgtk-2.46.5...webkitgtk-2.46.6
+https://webkitgtk.org/2025/02/07/webkitgtk2.46.6-released.html
 
-I also built `userborn.tests` successfully, which was the first failure mentioned after the reapply: https://github.com/NixOS/nixpkgs/pull/376988#issuecomment-2629547165. The fix for the test has been [reverted](https://github.com/NixOS/nixpkgs/pull/379802) in the meantime, so we are starting from a clean slate here.
+#380365 also rebuilds webkitgtk so you might want to merge both
 
-@PedroHLC since you mimicked the `top-level/stage.nix` code in https://github.com/chaotic-cx/nyx/blob/894d1db77131a4a449d1993c7ba314ee15dd4e36/shared/make-microarch.nix#L23-L31, you might want to have a look at af0075c13aa0d7d3e2c60bf80abd6afe9dbc1a00. Although, I think you might not even need any adjustments there. You will need to adjust to #380005, though - which is something you can already do with `lib.systems.equals`.
+## Things done
 
-It would be good to double check that this PR works fine for nix-darwin and nixvim (although there is no reason at all to believe it shouldn't). @MattSturgeon can you confirm?
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380390
+base-commit: 272951e9f6c2a99e47d2422d93ed5e6c8a0f5ca6

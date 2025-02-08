@@ -1,47 +1,34 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maxima: don't create dangling symlink
-Date: Sat, 08 Feb 2025 17:03:32 +0000
-Message-ID: <380404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maxima: don't create dangling symlink
+Date: Sat, 08 Feb 2025 17:03:33 +0000
+Message-ID: <380404.patch.f19d42e74214@nixpkgs.nixlore.dev>
+In-Reply-To: <380404@nixpkgs.nixlore.dev>
+References: <380404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380404/commits/f19d42e742147b3b38433cfc969c552d56ae5d24
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sometime in the last 14 years, Maxima started installing elisp files in the correct location, and we don't need to create a symlink anymore. The dangling symlink is a build failure since #370750.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/math/maxima/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380404
-base-commit: d0880ff0af9c76fbd963a5e43bc541d1add51b4d
+diff --git a/pkgs/applications/science/math/maxima/default.nix b/pkgs/applications/science/math/maxima/default.nix
+index cf6f2f3bb25b..632bc9e4d1b3 100644
+--- a/pkgs/applications/science/math/maxima/default.nix
++++ b/pkgs/applications/science/math/maxima/default.nix
+@@ -58,9 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
+       for prog in "$out/bin/"*; do
+         wrapProgram "$prog" --prefix PATH ":" "$out/bin:${searchPath}"
+       done
+-      # Move emacs modules and documentation into the right place.
+-      mkdir -p $out/share/emacs $out/share/doc
+-      ln -s ../maxima/${finalAttrs.version}/emacs $out/share/emacs/site-lisp
++      # Move documentation into the right place.
++      mkdir -p $out/share/doc
+       ln -s ../maxima/${finalAttrs.version}/doc $out/share/doc/maxima
+     ''
+     + (lib.optionalString (lisp-compiler.pname == "ecl") ''

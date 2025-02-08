@@ -1,60 +1,74 @@
-From: "SafariKnight" <SafariKnight@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: some-sass lsp
-Date: Sat, 08 Feb 2025 06:20:58 +0000
-Message-ID: <380280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emscripten: 3.1.73 -> 4.0.8
+Date: Sat, 08 Feb 2025 06:21:12 +0000
+Message-ID: <380263.c2644534288@nixpkgs.nixlore.dev>
+In-Reply-To: <380263@nixpkgs.nixlore.dev>
+References: <380263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380280
-X-GitHub-Login: SafariKnight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380263#issuecomment-2644534288
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the package
-
-A sass LSP server for editing sass & scss
-
-### Upstream homepage
-
-_No response_
-
-### Source URL
-
-https://github.com/wkillerud/some-sass/tree/main/packages/language-server
-
-### License
-
-MIT
-
-### Platforms
-
-x86_64-linux
-
-### Additional context
-
-Link refers to a subdirectory because the repo is a vscode extension
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Command: `nixpkgs-review pr 380263`
 
 ---
+### `aarch64-linux`
 
-Add a :+1: [reaction] to [issues you find important].
+  :fast_forward: 2 packages marked as broken and skipped:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- magnetophonDSP.ConstantDetuneChorus
+- magnetophonDSP.VoiceOfFaust
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/380280
+  :x: 44 packages failed to build:
+
+- binaryen
+- emscripten
+- faust (faust2)
+- faust2alqt
+- faust2alsa
+- faust2csound
+- faust2firefox
+- faust2jack
+- faust2jackrust
+- faust2jaqt
+- faust2ladspa
+- faust2lv2
+- faust2sc
+- faustPhysicalModeling
+- faustlive
+- guitarix
+- kapitonov-plugins-pack
+- lldap
+- lldap-cli
+- magnetophonDSP.CharacterCompressor
+- magnetophonDSP.CompBus
+- magnetophonDSP.LazyLimiter
+- magnetophonDSP.MBdistortion
+- magnetophonDSP.RhythmDelay
+- magnetophonDSP.faustCompressors
+- magnetophonDSP.pluginUtils
+- magnetophonDSP.shelfMultiBand
+- mooSpace
+- open-music-kontrollers.mephisto
+- pagefind
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python313Packages.rerun-sdk
+- python313Packages.rerun-sdk.dist
+- rerun
+- tambura
+- teleport (teleport_16)
+- teleport.client (teleport_16.client)
+- teleport_15
+- teleport_15.client
+- tetrio-plus
+- tinygo
+- tpsecore
+- vlang

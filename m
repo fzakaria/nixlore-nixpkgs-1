@@ -1,41 +1,83 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "sskver" <sskver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.pyannote-audio: 3.1.1 -> 3.1.2; python312Packages.gpytorch: 1.13 -> 1.14; python312Packages.botorch: 0.12.0 -> 0.13.0: python312Packages.optuna: 4.1.0 -> 4.2.0
-Date: Sat, 08 Feb 2025 19:05:54 +0000
-Message-ID: <380409.c2645905958@nixpkgs.nixlore.dev>
-In-Reply-To: <380409@nixpkgs.nixlore.dev>
-References: <380409@nixpkgs.nixlore.dev>
+Subject: vesktop: screenshare degradation
+Date: Sat, 08 Feb 2025 19:07:14 +0000
+Message-ID: <380429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380409#issuecomment-2645905958
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380429
+X-GitHub-Login: sskver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 380409` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+### Nixpkgs version
 
-  16 packages failed to build:
+- Unstable (25.05)
 
-- python312Packages.ax-platform
-- python312Packages.ax-platform.dist
-- python312Packages.botorch
-- python312Packages.botorch.dist
-- python312Packages.optuna
-- python312Packages.optuna.dist
-- python312Packages.pyannote-pipeline
-- python312Packages.pyannote-pipeline.dist
-- python313Packages.ax-platform
-- python313Packages.ax-platform.dist
-- python313Packages.botorch
-- python313Packages.botorch.dist
-- python313Packages.optuna
-- python313Packages.optuna.dist
-- python313Packages.pyannote-pipeline
-- python313Packages.pyannote-pipeline.dist
+### Describe the bug
 
-  4 packages built:
+The electron version that is being used in the vesktop package breaks screenshare functionality on wayland. Desktop portal isn't popping up like it does in electron 32 for example.
 
-- python312Packages.gpytorch
-- python312Packages.gpytorch.dist
-- python313Packages.gpytorch
-- python313Packages.gpytorch.dist
+### Steps to reproduce
+
+- Use the latest vesktop package
+- Try screensharing on any wayland environment
+- Desktop portal picker wont show up, and vesktop will only see certain apps? -> seems to be Xwayland stuff only?
+
+### Expected behaviour
+
+Desktop portal picker for screen/window/region should show up
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+Overriding the electron package with an older version, fixes it.
+```nix
+(vesktop.override {
+   electron = pkgs.electron_32;
+})
+```
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.13.1-zen1, NixOS, 25.05 (Warbler), 25.05.20250207.dd81bdc`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/r9mhkxpkf68y3vk2hyqjpk7s0x9hspqq-source`
+
+### Notify maintainers
+
+@getchoo @Scrumplex @vgskye @pluiedev
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/380429

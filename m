@@ -1,24 +1,23 @@
-From: "Pleune" <Pleune@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseaudio: disable pthread_setaffinity_np test
-Date: Sat, 08 Feb 2025 20:25:10 +0000
-Message-ID: <380253.rc1947942104@nixpkgs.nixlore.dev>
-In-Reply-To: <380253.rc1947938557@nixpkgs.nixlore.dev>
-References: <380253@nixpkgs.nixlore.dev> <380253.rc1947938557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yazi: quote paths, use `lib.getExe'`
+Date: Sat, 08 Feb 2025 20:26:28 +0000
+Message-ID: <380092.rc1947942354@nixpkgs.nixlore.dev>
+In-Reply-To: <380092.rc1946543815@nixpkgs.nixlore.dev>
+References: <380092@nixpkgs.nixlore.dev> <380092.rc1946543815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380253#discussion_r1947942104
-X-GitHub-Login: Pleune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380092#discussion_r1947942354
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
-> @@ -95,6 +95,11 @@ stdenv.mkDerivation rec {
->      })
->    ];
->  
-> +  postPatch = ''
-> +    # Fails in LXC containers where not all cores are enabled, where this setaffinity call will return EINVAL
-> +    sed -i "/fail_unless(pthread_setaffinity_np/d" src/tests/once-test.c
+> diff --git a/pkgs/by-name/ya/yazi/package.nix b/pkgs/by-name/ya/yazi/package.nix
+> @@ -37,7 +37,7 @@
+>    settings ? { },
+>    plugins ? { },
+>    flavors ? { },
+> -  initLua ? null,
+> +  mainLua ? null,
 
-I think it is okay to only remove the fail_unless. The postPatch is cleaner not needing a .path to maintain or something like that. And The rest of the test still works in the same way that pulseaudio running inside LXC would, which is fine but without the thread affinity set as expected.
+ There’s an entry file ‘init.lua’ for the yazi config and each plugin has its own ‘main.lua’ inside its own folder

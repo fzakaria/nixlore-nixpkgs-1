@@ -1,15 +1,25 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepalived add meta.mainProgram
-Date: Sat, 08 Feb 2025 09:26:04 +0000
-Message-ID: <380296.merged.1739006764@nixpkgs.nixlore.dev>
-In-Reply-To: <380296@nixpkgs.nixlore.dev>
-References: <380296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-node-client: add versionCheckHook and updateScript
+Date: Sat, 08 Feb 2025 09:30:12 +0000
+Message-ID: <380243.rc1947551064@nixpkgs.nixlore.dev>
+In-Reply-To: <380243.rc1947387776@nixpkgs.nixlore.dev>
+References: <380243@nixpkgs.nixlore.dev> <380243.rc1947387776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380296
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380243#discussion_r1947551064
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 531ad30ac71e77582bb1870086e871c2afb74f7b.
+> diff --git a/pkgs/by-name/ne/neovim-node-client/package.nix b/pkgs/by-name/ne/neovim-node-client/package.nix
+> @@ -32,12 +34,23 @@ buildNpmPackage rec {
+>      ln -s $out/lib/node_modules/neovim/node_modules/.bin/neovim-node-host $out/bin/neovim-node-host
+>    '';
+>  
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  versionCheckProgram = "${placeholder "out"}/bin/neovim-node-host";
+
+Yes, why?

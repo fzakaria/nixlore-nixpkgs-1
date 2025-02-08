@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPython*: make name-related attributes overridable via overrideAttrs
-Date: Sat, 08 Feb 2025 17:07:59 +0000
-Message-ID: <376714.merged.1739034479@nixpkgs.nixlore.dev>
-In-Reply-To: <376714@nixpkgs.nixlore.dev>
-References: <376714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: replace substituteAll with replaceVars (the end)
+Date: Sat, 08 Feb 2025 18:11:48 +0000
+Message-ID: <376800.rc1947922401@nixpkgs.nixlore.dev>
+In-Reply-To: <376800.patch.2e43b87c62a2@nixpkgs.nixlore.dev>
+References: <376800@nixpkgs.nixlore.dev> <376800.patch.2e43b87c62a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376714
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376800#discussion_r1947922401
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d15ca73b5585212590caa3433947fe96b03f6835.
+> diff --git a/pkgs/build-support/replace-vars/replace-vars-with.nix b/pkgs/build-support/replace-vars/replace-vars-with.nix
+
+Yeah, this implementation works better than the previous one.

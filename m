@@ -1,51 +1,38 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neovim-node-client: create binary in $out/bin
-Date: Sat, 08 Feb 2025 00:04:46 +0000
-Message-ID: <380235.c2644351491@nixpkgs.nixlore.dev>
-In-Reply-To: <380235@nixpkgs.nixlore.dev>
-References: <380235@nixpkgs.nixlore.dev>
+Date: Sat, 08 Feb 2025 00:06:07 +0000
+Message-ID: <380235.rc1947339578@nixpkgs.nixlore.dev>
+In-Reply-To: <380235.patch.503823388fe5@nixpkgs.nixlore.dev>
+References: <380235@nixpkgs.nixlore.dev> <380235.patch.503823388fe5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380235#issuecomment-2644351491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380235#discussion_r1947339578
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ne/neovim-node-client/package.nix b/pkgs/by-name/ne/neovim-node-client/package.nix
+> @@ -27,6 +27,11 @@ buildNpmPackage rec {
+>      runHook postBuild
+>    '';
+>  
+> +  postInstall = ''
+> +    mkdir $out/bin
+> +    ln -s $out/lib/node_modules/neovim/node_modules/.bin/neovim-node-host $out/bin/neovim-node-host
+> +  '';
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
 
-Command: `nixpkgs-review pr 380235`
+  nativeInstallCheckInputs = [
+    versionCheckHook
+  ];
+  versionCheckProgramArg = [ "--version" ];
+  doInstallCheck = true;
+  
+  passthru = {
+    updateScript = nix-update-script { };
+  };
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- lunarvim
-- neovim-node-client
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- lunarvim
-- neovim-node-client
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- lunarvim
-- neovim-node-client
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- lunarvim
-- neovim-node-client
+```

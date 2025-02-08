@@ -1,19 +1,26 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcosmicAppHook: init
-Date: Sat, 08 Feb 2025 15:19:58 +0000
-Message-ID: <380312.r2603874100@nixpkgs.nixlore.dev>
-In-Reply-To: <380312@nixpkgs.nixlore.dev>
-References: <380312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pimsync: 0.1.0 -> 0.2.0
+Date: Sat, 08 Feb 2025 15:20:15 +0000
+Message-ID: <380387.c2645779884@nixpkgs.nixlore.dev>
+In-Reply-To: <380387@nixpkgs.nixlore.dev>
+References: <380387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380312#pullrequestreview-2603874100
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380387#issuecomment-2645779884
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM! Also built `cosmic-idle` package with this hook and it worked as expected.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
+Command: `nixpkgs-review pr 380387`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pimsync

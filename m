@@ -1,19 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "sxyazi" <sxyazi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcl: fix on static architectures
-Date: Sat, 08 Feb 2025 07:24:26 +0000
-Message-ID: <380216.r2603336108@nixpkgs.nixlore.dev>
-In-Reply-To: <380216@nixpkgs.nixlore.dev>
-References: <380216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yazi: quote paths, use `lib.getExe'`
+Date: Sat, 08 Feb 2025 07:42:13 +0000
+Message-ID: <380092.c2644571875@nixpkgs.nixlore.dev>
+In-Reply-To: <380092@nixpkgs.nixlore.dev>
+References: <380092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380216#pullrequestreview-2603336108
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380092#issuecomment-2644571875
+X-GitHub-Login: sxyazi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I don't know Nix well, so I might be wrong, but `initLua` seems to refer to the user's own `init.lua` file, i.e., `~/.config/yazi/init.lua`, not the plugin's `init.lua` like `~/.config/yazi/plugins/foo.yazi/init.lua`. 
 
-Makes sense to me and we do it in more places
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+https://github.com/sxyazi/yazi/pull/2168 only changes the plugin's entry file, not the user's.

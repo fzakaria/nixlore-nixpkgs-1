@@ -1,13 +1,13 @@
-From: "peterablehmann" <peterablehmann@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/routinator: init module
-Date: Sat, 08 Feb 2025 15:45:16 +0000
-Message-ID: <380046.rc1947848452@nixpkgs.nixlore.dev>
+Date: Sat, 08 Feb 2025 15:49:59 +0000
+Message-ID: <380046.rc1947851547@nixpkgs.nixlore.dev>
 In-Reply-To: <380046.rc1947835808@nixpkgs.nixlore.dev>
 References: <380046@nixpkgs.nixlore.dev> <380046.rc1947835808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380046#discussion_r1947848452
-X-GitHub-Login: peterablehmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380046#discussion_r1947851547
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        repository-dir = "/var/lib/routinator/rpki-cache";
 > +        rtr-listen = [ "127.0.0.1:3323" ];
 
-Probably yes. I would personally leave it that way as according to the Routinator Docs it's the default config shipped in other distros packages.
-https://routinator.docs.nlnetlabs.nl/en/stable/configuration.html#setup-when-installed-from-a-package
+Fine with me.

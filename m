@@ -1,27 +1,20 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshuttle: 1.1.2 -> 1.2.0
-Date: Sat, 08 Feb 2025 21:18:02 +0000
-Message-ID: <380452.c2645945023@nixpkgs.nixlore.dev>
-In-Reply-To: <380452@nixpkgs.nixlore.dev>
-References: <380452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] forgejo-lts: 7.0.12 -> 7.0.13, forgejo: 10.0.0 -> 10.0.1
+Date: Sat, 08 Feb 2025 21:18:10 +0000
+Message-ID: <380461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380452#issuecomment-2645945023
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380461
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #380369.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380452`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- sshuttle
-- sshuttle.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/380461
+base-commit: 5e3e1fa76eadb398ec0d333e1240367531df478f

@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtasn1: 4.19.0 -> 4.20.0
-Date: Sat, 08 Feb 2025 10:45:13 +0000
-Message-ID: <379969.c2644877755@nixpkgs.nixlore.dev>
-In-Reply-To: <379969@nixpkgs.nixlore.dev>
-References: <379969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: fix string indentation for preUnpack of melpaBuild
+Date: Sat, 08 Feb 2025 11:04:46 +0000
+Message-ID: <379860.merged.1739012686@nixpkgs.nixlore.dev>
+In-Reply-To: <379860@nixpkgs.nixlore.dev>
+References: <379860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379969#issuecomment-2644877755
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379860
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Server Error
+Merged into staging as 50d556038378505d339e96cc842d37d959670448.

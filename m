@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pymatreader: 0.0.31 -> 1.0.0
-Date: Sat, 08 Feb 2025 09:51:22 +0000
-Message-ID: <378857.merged.1739008282@nixpkgs.nixlore.dev>
-In-Reply-To: <378857@nixpkgs.nixlore.dev>
-References: <378857@nixpkgs.nixlore.dev>
+Subject: Re: CI does not request review on some prs
+Date: Sat, 08 Feb 2025 11:10:32 +0000
+Message-ID: <378595.c2644989939@nixpkgs.nixlore.dev>
+In-Reply-To: <378595@nixpkgs.nixlore.dev>
+References: <378595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378857
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378595#issuecomment-2644989939
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6575e47178ca7b9bf96e9b320a166faf061de076.
+Don't know if I should open a new issue for this, but xanmod maintainers are still not getting pinged (see [latest PR logs](https://github.com/NixOS/nixpkgs/actions/runs/13209876145/job/36881335314?pr=380228)).

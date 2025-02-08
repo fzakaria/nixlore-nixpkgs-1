@@ -1,55 +1,38 @@
-From: "ruro" <ruro@users.noreply.github.com>
+From: "ruro" <ruro.ruro@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.boxx: fix build, remove outdated dependency
-Date: Sat, 08 Feb 2025 17:01:03 +0000
-Message-ID: <380403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.boxx: remove unneeded dependency on fn
+Date: Sat, 08 Feb 2025 17:01:04 +0000
+Message-ID: <380403.patch.25c4d400a450@nixpkgs.nixlore.dev>
+In-Reply-To: <380403@nixpkgs.nixlore.dev>
+References: <380403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380403/commits/25c4d400a450ffd0035c3405f44d23c66d63a273
 X-GitHub-Login: ruro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #379872. Turns out, the problematic dependency on `fn` was removed from `boxx` upstream in one of the updates, but we missed that.
-
-Currently, this branch is based on top of 3a228057f5b6 (a 6 day old `nixos-unstable` commit) instead of master, because `blender` (which is required for running the `bpycv` tests) seems to be broken on the current master.
-
-## Things done
-
-- removed the no longer required dependency on `fn`
-- removed the `fn` package from nixpkgs (it was only used by `boxx` and `fn` itself is currently broken in modern versions of python and hasn't been updated for 11 years)
-- fixed the broken test discovery in `boxx`
-
 ---
+ pkgs/development/python-modules/boxx/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380403
-base-commit: d0880ff0af9c76fbd963a5e43bc541d1add51b4d
+diff --git a/pkgs/development/python-modules/boxx/default.nix b/pkgs/development/python-modules/boxx/default.nix
+index 1a0821f7d5fb..e0a49c0f6ba2 100644
+--- a/pkgs/development/python-modules/boxx/default.nix
++++ b/pkgs/development/python-modules/boxx/default.nix
+@@ -10,7 +10,6 @@
+   pandas,
+   imageio,
+   snakeviz,
+-  fn,
+   pyopengl,
+   seaborn,
+   torch,
+@@ -37,7 +36,6 @@ buildPythonPackage rec {
+     pandas
+     imageio
+     snakeviz
+-    fn
+     pyopengl
+     seaborn
+   ];

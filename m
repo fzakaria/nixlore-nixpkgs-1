@@ -1,17 +1,51 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.langgraph*: Ecosystem update 20250207
-Date: Fri, 07 Feb 2025 23:34:26 +0000
-Message-ID: <378968.c2644324630@nixpkgs.nixlore.dev>
+Date: Sat, 08 Feb 2025 00:55:48 +0000
+Message-ID: <378968.c2644392181@nixpkgs.nixlore.dev>
 In-Reply-To: <378968@nixpkgs.nixlore.dev>
 References: <378968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378968#issuecomment-2644324630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378968#issuecomment-2644392181
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A bunch of these updates were already done on staging-next, which was just merged. However most of them are broken now.
+## `nixpkgs-review` result
 
-I'm rebasing this atop master, fixing the broken updates, and making sure bulk updates are disabled (with a comment pointing to #379898).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378968`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 26 packages built:
+
+- langgraph-cli (python312Packages.langgraph-cli)
+- langgraph-cli.dist (python312Packages.langgraph-cli.dist)
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph-sdk
+- python312Packages.langgraph-sdk.dist
+- python312Packages.langgraph.dist
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-duckdb
+- python313Packages.langgraph-checkpoint-duckdb.dist
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-postgres.dist
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langgraph-checkpoint-sqlite.dist
+- python313Packages.langgraph-checkpoint.dist
+- python313Packages.langgraph-cli
+- python313Packages.langgraph-cli.dist
+- python313Packages.langgraph-sdk
+- python313Packages.langgraph-sdk.dist

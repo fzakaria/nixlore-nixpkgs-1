@@ -1,15 +1,17 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giac: fix broken symlink from doc to out
-Date: Sat, 08 Feb 2025 21:43:33 +0000
-Message-ID: <380425.c2645954722@nixpkgs.nixlore.dev>
-In-Reply-To: <380425@nixpkgs.nixlore.dev>
-References: <380425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordic: fix ERROR: noBrokenSymlink
+Date: Sat, 08 Feb 2025 21:44:03 +0000
+Message-ID: <380464.c2645954853@nixpkgs.nixlore.dev>
+In-Reply-To: <380464@nixpkgs.nixlore.dev>
+References: <380464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380425#issuecomment-2645954722
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380464#issuecomment-2645954853
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The symlink is in the `doc` output and its target is in `out`, so I think the dependency goes the other way. But I'd be happy to just remove the symlink as well.
+> How do we report to upstream?
+
+of course do what https://github.com/NixOS/nixpkgs/pull/380447 and https://github.com/darkomarko42/Marwaita-Icons/issues/3 do

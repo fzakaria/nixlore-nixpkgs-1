@@ -1,52 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] xorg.xkeyboardconfig: 2.43 -> 2.44
-Date: Sun, 09 Feb 2025 17:42:07 +0000
-Message-ID: <380680.patch.c3b1bffd9124@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_078/100]_[staging-next]_separateDebugInfo:_fix_cleanup,_?= =?utf-8?q?refactor_a_little_(#38=E2=80=A6?=
+Date: Sun, 09 Feb 2025 17:42:08 +0000
+Message-ID: <380680.patch.c37a1c917827@nixpkgs.nixlore.dev>
 In-Reply-To: <380680@nixpkgs.nixlore.dev>
 References: <380680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380680/commits/c3b1bffd9124d1ef3bc262b5f390c056cdfdebd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380680/commits/c37a1c917827b9646ce7acba6d240a8095a5485a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/blob/xkeyboard-config-2.44/ChangeLog.md
----
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 83a61ee2529d..3fc2c5b4ae42 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -3883,11 +3883,11 @@ self: with self; {
-   # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xkeyboardconfig = callPackage ({ stdenv, pkg-config, fetchurl, testers }: stdenv.mkDerivation (finalAttrs: {
-     pname = "xkeyboard-config";
--    version = "2.43";
-+    version = "2.44";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = "mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.43.tar.xz";
--      sha256 = "00bcs1yj57jbgw1zcilz6f4rgjaj2k6k87m8kpl4x0rar1ig6468";
-+      url = "mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.44.tar.xz";
-+      sha256 = "0aillh6pmx5ji5jbqviq007vvg69ahz5832rz941s0xvxqzc7ljl";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     strictDeps = true;
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 0c7378869811..fc4c1026b084 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -72,7 +72,7 @@ mirror://xorg/individual/app/xwininfo-1.1.6.tar.xz
- mirror://xorg/individual/app/xwud-1.0.7.tar.xz
- mirror://xorg/individual/data/xbitmaps-1.1.3.tar.xz
- mirror://xorg/individual/data/xcursor-themes-1.0.7.tar.xz
--mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.43.tar.xz
-+mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.44.tar.xz
- mirror://xorg/individual/doc/xorg-docs-1.7.3.tar.xz
- mirror://xorg/individual/doc/xorg-sgml-doctools-1.12.1.tar.xz
- mirror://xorg/individual/driver/xf86-input-evdev-2.11.0.tar.xz
+[nixlore: commit c37a1c917827b9646ce7acba6d240a8095a5485a is a merge and has no patch of its own.]

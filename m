@@ -1,25 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "three" <three@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] haskellPackages.postgrest: 12.0.3 -> 12.2.7; fix static build
-Date: Sun, 09 Feb 2025 14:19:15 +0000
-Message-ID: <380422.rc1948117549@nixpkgs.nixlore.dev>
-In-Reply-To: <380422.patch.8b285d305d8e@nixpkgs.nixlore.dev>
-References: <380422@nixpkgs.nixlore.dev> <380422.patch.8b285d305d8e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hoarder: 0.21.0 -> 0.22.0
+Date: Sun, 09 Feb 2025 14:19:17 +0000
+Message-ID: <380388.c2646324406@nixpkgs.nixlore.dev>
+In-Reply-To: <380388@nixpkgs.nixlore.dev>
+References: <380388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380422#discussion_r1948117549
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380388#issuecomment-2646324406
+X-GitHub-Login: three
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2784,6 +2784,20 @@ self: super: {
->    # https://github.com/brandonchinn178/tasty-autocollect/issues/54
->    tasty-autocollect = dontCheck super.tasty-autocollect;
->  
-> +  # Megaparsec 9.7. merged, but unreleased
-> +  configurator-pg = doJailbreak super.configurator-pg;
-> +
-> +  # Remove one upper bounds for tasty-quickcheck are bumped.
+Thanks @bachp!
 
-There is a section in configuration-common where a lot of these tasty-quickcheck overrides are grouped together. Though, maybe not worth it moving these around since this can be dropped on the next hackage bump IIUIC?
+I would like to convert my config into a module and submit it. I think there's a bunch of changes that need to be made before it's up to that standard, but I'm hoping to start on that soon.

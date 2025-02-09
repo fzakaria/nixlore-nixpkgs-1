@@ -1,15 +1,23 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] justbuild: 1.4.2 -> 1.4.3
-Date: Sun, 09 Feb 2025 06:35:13 +0000
-Message-ID: <380545.c2646093692@nixpkgs.nixlore.dev>
-In-Reply-To: <380545@nixpkgs.nixlore.dev>
-References: <380545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-flutter: 1.3.2 ->1.3.7
+Date: Sun, 09 Feb 2025 06:57:08 +0000
+Message-ID: <380265.rc1948022666@nixpkgs.nixlore.dev>
+In-Reply-To: <380265.patch.8a4fbb958246@nixpkgs.nixlore.dev>
+References: <380265@nixpkgs.nixlore.dev> <380265.patch.8a4fbb958246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380545#issuecomment-2646093692
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380265#discussion_r1948022666
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, I will retry this after they complete. Darwin checks can be ignored.
+> diff --git a/pkgs/by-name/ru/rustdesk-flutter/package.nix b/pkgs/by-name/ru/rustdesk-flutter/package.nix
+> @@ -4,7 +4,7 @@
+>    cargo,
+>    copyDesktopItems,
+>    fetchFromGitHub,
+> -  flutter319,
+> +  flutter,
+
+We should be using a pinned version and not the default version.

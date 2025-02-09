@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] basedpyright: 1.23.1 -> 1.26.0; add misilelab to maintainers
-Date: Sat, 08 Feb 2025 13:41:48 +0000
-Message-ID: <371176.merged.1739022108@nixpkgs.nixlore.dev>
-In-Reply-To: <371176@nixpkgs.nixlore.dev>
-References: <371176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftools: fix cross for riscv64-linux
+Date: Sun, 09 Feb 2025 06:28:59 +0000
+Message-ID: <371240.merged.1739082539@nixpkgs.nixlore.dev>
+In-Reply-To: <371240@nixpkgs.nixlore.dev>
+References: <371240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371176
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371240
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edc98b9a39175a480fe9cbfd81a695b053142fc1.
+Merged into staging as 02e779094affdc9206e9922edbb8d5b44fe28380.

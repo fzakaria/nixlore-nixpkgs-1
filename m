@@ -1,29 +1,27 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] renpy: 8.3.1.24090601 -> 8.3.4.24120703; modernize derivation
-Date: Sun, 09 Feb 2025 13:28:48 +0000
-Message-ID: <378312.rc1948106357@nixpkgs.nixlore.dev>
-In-Reply-To: <378312.patch.e100269019ac@nixpkgs.nixlore.dev>
-References: <378312@nixpkgs.nixlore.dev> <378312.patch.e100269019ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bump armTrustedFirmware and use upstream source for the RK3588 platform
+Date: Sun, 09 Feb 2025 13:30:47 +0000
+Message-ID: <378215.rc1948106798@nixpkgs.nixlore.dev>
+In-Reply-To: <378215.rc1948104402@nixpkgs.nixlore.dev>
+References: <378215@nixpkgs.nixlore.dev> <378215.rc1948104402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378312#discussion_r1948106357
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378215#discussion_r1948106798
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/renpy/package.nix b/pkgs/by-name/re/renpy/package.nix
-> @@ -1,89 +1,84 @@
+> diff --git a/pkgs/misc/arm-trusted-firmware/default.nix b/pkgs/misc/arm-trusted-firmware/default.nix
+> @@ -26,13 +26,13 @@ let
 > [...]
-> +  version = "8.3.4.24120703";
+>      pname = "arm-trusted-firmware${lib.optionalString (platform != null) "-${platform}"}";
+> -    version = "2.10.0";
+> +    version = "2.12.0";
 >  
->    src = fetchFromGitHub {
->      owner = "renpy";
->      repo = "renpy";
-> -    rev = version;
-> -    hash = "sha256-k8mcDzaFngRF3Xl9cinUFU0T9sjxNIVrECUguARJVZ4=";
-> +    tag = "${finalAttrs.version}";
+>      src = fetchFromGitHub {
+>        owner = "ARM-software";
+>        repo = "arm-trusted-firmware";
+>        rev = "v${version}";
 
-```suggestion
-    tag = finalAttrs.version;
-```
+Fixed in https://github.com/NixOS/nixpkgs/pull/378215/commits/2a133560fa1cc447d0f28f3fc053909e624b48e7.

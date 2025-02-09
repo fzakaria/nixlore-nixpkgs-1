@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "rafaelcga" <rafaelcga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hoarder: 0.21.0 -> 0.22.0
-Date: Sun, 09 Feb 2025 10:20:04 +0000
-Message-ID: <380388.merged.1739096404@nixpkgs.nixlore.dev>
-In-Reply-To: <380388@nixpkgs.nixlore.dev>
-References: <380388@nixpkgs.nixlore.dev>
+Subject: Re: asusctl: Thread panic when launching rog-control-center on x86_64-linux
+Date: Sun, 09 Feb 2025 10:20:32 +0000
+Message-ID: <380509.c2646163435@nixpkgs.nixlore.dev>
+In-Reply-To: <380509@nixpkgs.nixlore.dev>
+References: <380509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380388
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380509#issuecomment-2646163435
+X-GitHub-Login: rafaelcga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ca5e4ed5c83d422cd938860e2b03a20aa88c939.
+Thank you. It is crazy that they introduced breaking changes expecting users to install their custom kernel patches, but it is what it is...

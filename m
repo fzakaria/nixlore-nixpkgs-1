@@ -1,27 +1,25 @@
-From: "Buer-Nahida" <Buer-Nahida@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zashboard: init at 1.62.1
-Date: Sun, 09 Feb 2025 15:31:08 +0000
-Message-ID: <380654.rc1948133472@nixpkgs.nixlore.dev>
-In-Reply-To: <380654.rc1948132192@nixpkgs.nixlore.dev>
-References: <380654@nixpkgs.nixlore.dev> <380654.rc1948132192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus: use the non-alias path for dovecot exporter
+Date: Sun, 09 Feb 2025 15:33:09 +0000
+Message-ID: <380619.rc1948133919@nixpkgs.nixlore.dev>
+In-Reply-To: <380619.patch.bb6f723f338b@nixpkgs.nixlore.dev>
+References: <380619@nixpkgs.nixlore.dev> <380619.patch.bb6f723f338b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380654#discussion_r1948133472
-X-GitHub-Login: Buer-Nahida
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380619#discussion_r1948133919
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/za/zashboard/package.nix b/pkgs/by-name/za/zashboard/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "A Dashboard Using Clash API";
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/dovecot.nix b/nixos/modules/services/monitoring/prometheus/exporters/dovecot.nix
+> @@ -89,7 +89,7 @@ in
+>      serviceConfig = {
+>        DynamicUser = false;
+>        ExecStart = ''
+> -        ${pkgs.prometheus-dovecot-exporter}/bin/dovecot_exporter \
+> +        ${pkgs.dovecot_exporter}/bin/dovecot_exporter \
 
-Oh, I know, sorry I read it just now.
+```suggestion
+        ${lib.getExe pkgs.dovecot_exporter} \
+```

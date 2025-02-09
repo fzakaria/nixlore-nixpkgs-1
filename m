@@ -1,15 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "bartman" <bartman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: xrdesktop
-Date: Sun, 09 Feb 2025 17:16:59 +0000
-Message-ID: <380676.closed.1739121419@nixpkgs.nixlore.dev>
-In-Reply-To: <380676@nixpkgs.nixlore.dev>
-References: <380676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silence the noBrokenSymlinks during lldb build
+Date: Sun, 09 Feb 2025 17:17:34 +0000
+Message-ID: <380669.closed.1739121454@nixpkgs.nixlore.dev>
+In-Reply-To: <380669@nixpkgs.nixlore.dev>
+References: <380669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380676
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380669
+X-GitHub-Login: bartman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

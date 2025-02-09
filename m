@@ -1,53 +1,113 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] onnxruntime: Add support for openvino execution provider
-Date: Sun, 09 Feb 2025 05:58:52 +0000
-Message-ID: <380543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] onnxruntime: Add support for openvino execution provider
+Date: Sun, 09 Feb 2025 05:58:53 +0000
+Message-ID: <380543.patch.a77b8c9b488b@nixpkgs.nixlore.dev>
+In-Reply-To: <380543@nixpkgs.nixlore.dev>
+References: <380543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380543/commits/a77b8c9b488bed6b82cef15badeb7217ff833579
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enable the openvino provider for onnxruntime.
-
-<del>Builds on 1.18.1, but breaks on https://github.com/NixOS/nixpkgs/pull/364362, which is imminent.</del>
-```
->>> import onnxruntime as rt
->>> rt.get_available_providers()
-['OpenVINOExecutionProvider', 'CPUExecutionProvider']
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/onnxruntime/default.nix         | 21 ++++++++++++++-----
+ .../python-modules/onnxruntime/default.nix    |  2 ++
+ pkgs/top-level/python-packages.nix            |  1 +
+ 3 files changed, 19 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380543
-base-commit: 6e282518d2a7a44be706b67c176d31a655f88c7a
+diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
+index 1f3c1144d8d3..14cf0c022028 100644
+--- a/pkgs/development/libraries/onnxruntime/default.nix
++++ b/pkgs/development/libraries/onnxruntime/default.nix
+@@ -25,6 +25,9 @@
+ , pythonSupport ? true
+ , cudaSupport ? config.cudaSupport
+ , ncclSupport ? config.cudaSupport
++, openvino
++, openvinoSupport ? stdenv.isLinux
++, onnxruntime
+ , cudaPackages ? {}
+ }@inputs:
+ 
+@@ -146,6 +149,8 @@ effectiveStdenv.mkDerivation rec {
+   ]) ++ lib.optionals effectiveStdenv.hostPlatform.isDarwin [
+     Foundation
+     libiconv
++  ] ++ lib.optionals openvinoSupport [
++    openvino
+   ] ++ lib.optionals cudaSupport (with cudaPackages; [
+     cuda_cccl # cub/cub.cuh
+     libcublas # cublas_v2.h
+@@ -194,6 +199,12 @@ effectiveStdenv.mkDerivation rec {
+     "-Donnxruntime_USE_FULL_PROTOBUF=OFF"
+     (lib.cmakeBool "onnxruntime_USE_CUDA" cudaSupport)
+     (lib.cmakeBool "onnxruntime_USE_NCCL" (cudaSupport && ncclSupport))
++  ] ++ lib.optionals openvinoSupport [
++    (lib.cmakeBool "onnxruntime_USE_OPENVINO" true)
++    (lib.cmakeBool "onnxruntime_USE_OPENVINO_GPU" true)
++    (lib.cmakeBool "onnxruntime_USE_OPENVINO_CPU" (effectiveStdenv.hostPlatform.system == "x86_64-linux"))
++    (lib.cmakeBool "onnxruntime_USE_OPENVINO_NPU" (effectiveStdenv.hostPlatform.system == "x86_64-linux"))
++    (lib.cmakeFeature "OpenVINO_DIR" "${lib.getDev openvino}/runtime/cmake")
+   ] ++ lib.optionals pythonSupport [
+     "-Donnxruntime_ENABLE_PYTHON=ON"
+   ] ++ lib.optionals cudaSupport [
+@@ -203,12 +214,11 @@ effectiveStdenv.mkDerivation rec {
+     (lib.cmakeFeature "onnxruntime_NVCC_THREADS" "1")
+   ];
+ 
+-  env = lib.optionalAttrs effectiveStdenv.cc.isClang {
+-    NIX_CFLAGS_COMPILE = "-Wno-error";
+-  };
++  env.NIX_CFLAGS_COMPILE = "-Wno-error";
+ 
+-  # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox
+-  doCheck = !(cudaSupport || effectiveStdenv.buildPlatform.system == "aarch64-linux");
++  # - aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox
++  # - enoent $out/lib/libonnxruntime_provider_shared.so when built with openvino support
++  doCheck = !(cudaSupport || openvinoSupport || effectiveStdenv.buildPlatform.system == "aarch64-linux");
+ 
+   requiredSystemFeatures = lib.optionals cudaSupport [ "big-parallel" ];
+ 
+@@ -243,6 +253,7 @@ effectiveStdenv.mkDerivation rec {
+     protobuf = protobuf_21;
+     tests = lib.optionalAttrs pythonSupport {
+       python = python3Packages.onnxruntime;
++      withTests = onnxruntime.override { openvinoSupport = false; };
+     };
+   };
+ 
+diff --git a/pkgs/development/python-modules/onnxruntime/default.nix b/pkgs/development/python-modules/onnxruntime/default.nix
+index 1de9d7d92c42..a8e1b1508a70 100644
+--- a/pkgs/development/python-modules/onnxruntime/default.nix
++++ b/pkgs/development/python-modules/onnxruntime/default.nix
+@@ -4,6 +4,7 @@
+   buildPythonPackage,
+   autoPatchelfHook,
+   onnxruntime,
++  openvino,
+   coloredlogs,
+   numpy,
+   packaging,
+@@ -58,6 +59,7 @@ buildPythonPackage {
+       # dependency between the two. Option 2, because onnxruntime takes forever to build with cuda support.
+       onnxruntime
+     ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [ openvino ]
+     ++ lib.optionals onnxruntime.passthru.cudaSupport (
+       with onnxruntime.passthru.cudaPackages;
+       [
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9263045ae0fa..f5dbd60d5f4d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9797,6 +9797,7 @@ self: super: with self; {
+       python3Packages = self;
+       pythonSupport = true;
+     };
++    inherit (pkgs) openvino;
+   };
+ 
+   onnxruntime-tools = callPackage ../development/python-modules/onnxruntime-tools { };

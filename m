@@ -1,12 +1,12 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] darwin.AvailabilityVersions: 143.3 -> 143.6
-Date: Sun, 09 Feb 2025 17:41:52 +0000
-Message-ID: <380680.patch.d5a73874afb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] darwin.ICU: 74221 -> 74222.203
+Date: Sun, 09 Feb 2025 17:41:53 +0000
+Message-ID: <380680.patch.072f8e0c4d36@nixpkgs.nixlore.dev>
 In-Reply-To: <380680@nixpkgs.nixlore.dev>
 References: <380680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380680/commits/d5a73874afb7378343d7d1bf82af542d826518c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380680/commits/072f8e0c4d366343ae3baf7eba9bedd2b90b2731
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,16 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/versions.json b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-index 8a4a26ba956e..fc8bbdb16aa6 100644
+index fc8bbdb16aa6..3c0fe6ea508f 100644
 --- a/pkgs/os-specific/darwin/apple-source-releases/versions.json
 +++ b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-@@ -1,7 +1,7 @@
- {
-   "AvailabilityVersions": {
--    "hash": "sha256-CmFrmbk3XJXhGStc+prNoFTDJiFu4n2wVP3OvMfQwOU=",
--    "version": "143.3"
-+    "hash": "sha256-PT54BPSRkQiIHrpxZCdjo6XvNuWxESabLndCBYjulfs=",
-+    "version": "143.6"
+@@ -8,8 +8,8 @@
+     "version": "88"
    },
-   "Csu": {
-     "hash": "sha256-l8RI8aiin7ovZuoDh54thDmd/b502w+dtjN5ZoISZBg=",
+   "ICU": {
+-    "hash": "sha256-CvpMLFNCEQ05t3nkzDyA9nsm3cmRgXG/QxbyiLpSpIs=",
+-    "version": "74221"
++    "hash": "sha256-7ImBX4SlrFaLnHdQ4bm4F8q9IpHhQMaeVOO6pnnhyzQ=",
++    "version": "74222.203"
+   },
+   "IOKitTools": {
+     "hash": "sha256-Oknsvzn4nv77WU7f0WPS446iwR2BM2q4iw46r/qctAE=",

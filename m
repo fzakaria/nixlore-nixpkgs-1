@@ -1,15 +1,47 @@
-From: "XBagon" <XBagon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] tuxedo-drivers: 4.11.3 -> 4.12.1
-Date: Sun, 09 Feb 2025 21:04:31 +0000
-Message-ID: <379344.c2646600397@nixpkgs.nixlore.dev>
-In-Reply-To: <379344@nixpkgs.nixlore.dev>
-References: <379344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.nvm: init at 2.2.16
+Date: Sun, 09 Feb 2025 23:05:45 +0000
+Message-ID: <379076.c2646643847@nixpkgs.nixlore.dev>
+In-Reply-To: <379076@nixpkgs.nixlore.dev>
+References: <379076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379344#issuecomment-2646600397
-X-GitHub-Login: XBagon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379076#issuecomment-2646643847
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should include https://github.com/NixOS/nixpkgs/pull/377806 as well. Not sure if there's a way to include it here, or if we need to make a new Backport PR.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379076`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fishPlugins.nvm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fishPlugins.nvm
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- fishPlugins.nvm
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- fishPlugins.nvm

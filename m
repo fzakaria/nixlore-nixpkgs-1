@@ -1,17 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "XBagon" <XBagon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apple-sdk-11.0: drop llvm 12
-Date: Sun, 09 Feb 2025 20:35:13 +0000
-Message-ID: <379275.r2604452627@nixpkgs.nixlore.dev>
-In-Reply-To: <379275@nixpkgs.nixlore.dev>
-References: <379275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] tuxedo-drivers: 4.11.3 -> 4.12.1
+Date: Sun, 09 Feb 2025 21:04:31 +0000
+Message-ID: <379344.c2646600397@nixpkgs.nixlore.dev>
+In-Reply-To: <379344@nixpkgs.nixlore.dev>
+References: <379344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379275#pullrequestreview-2604452627
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379344#issuecomment-2646600397
+X-GitHub-Login: XBagon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This is a compatibility stub for users of the legacy `darwin.apple_sdk_11_0.*` API. The `inherit` shouldn’t be removed until `llvmPackages_12` itself is.
+This should include https://github.com/NixOS/nixpkgs/pull/377806 as well. Not sure if there's a way to include it here, or if we need to make a new Backport PR.

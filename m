@@ -1,39 +1,15 @@
-From: "Markus Theil" <theil.markus@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] openssl_3: 3.0.15 -> 3.0.16
-Date: Sun, 09 Feb 2025 17:42:29 +0000
-Message-ID: <380680.patch.9a706eda06d4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_100/100]_openssl=5F3=5F4:_init_at_3.4.1;_openssl=5F3=5F3?= =?utf-8?q?:_remove;_openssl=5F3:_3.0.15_->=E2=80=A6?=
+Date: Sun, 09 Feb 2025 17:42:30 +0000
+Message-ID: <380680.patch.9b8d90a951da@nixpkgs.nixlore.dev>
 In-Reply-To: <380680@nixpkgs.nixlore.dev>
 References: <380680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380680/commits/9a706eda06d4d5848af16359875df4fa1311cfb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380680/commits/9b8d90a951da98d9f00a75cdab413d3b9e5ca7b8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Security Fixes in 3.0.16:
-
-* Fixed timing side-channel in ECDSA signature computation. (CVE-2024-13176)
-* Fixed possible OOB memory access with invalid low-level GF(2^m) elliptic curve parameters. (CVE-2024-9143)
-
-Signed-off-by: Markus Theil <theil.markus@gmail.com>
----
- pkgs/development/libraries/openssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 51e71d15368e..624904c170bb 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -344,8 +344,8 @@ in
-   };
- 
-   openssl_3 = common {
--    version = "3.0.15";
--    hash = "sha256-I8Zm0O3yDxQkmz2PA2isrumrWFsJ4d6CEHxm4fPslTM=";
-+    version = "3.0.16";
-+    hash = "sha256-V+A8UP6rXTGxUq8rdk8QN5rs2O6S8WyYWYPOSpn374Y=";
- 
-     patches = [
-       ./3.0/nix-ssl-cert-file.patch
+[nixlore: commit 9b8d90a951da98d9f00a75cdab413d3b9e5ca7b8 is a merge and has no patch of its own.]

@@ -1,17 +1,25 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roslyn-ls: 4.14.0-1.25060.2 -> 4.14.0-1.25074.7
-Date: Sun, 09 Feb 2025 08:01:31 +0000
-Message-ID: <379787.c2646115376@nixpkgs.nixlore.dev>
-In-Reply-To: <379787@nixpkgs.nixlore.dev>
-References: <379787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] python312Packages.dask: 2024.12.1 -> 2025.1.0
+Date: Sun, 09 Feb 2025 08:15:32 +0000
+Message-ID: <380052.rc1948033698@nixpkgs.nixlore.dev>
+In-Reply-To: <380052.rc1948002604@nixpkgs.nixlore.dev>
+References: <380052@nixpkgs.nixlore.dev> <380052.rc1948002604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379787#issuecomment-2646115376
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380052#discussion_r1948033698
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@konradmalik how do you plan to deal with the issue found in dotnet/vscode-csharp#7981 since it seems to be caused by roslyn-ls?
+> diff --git a/pkgs/development/python-modules/dask-awkward/default.nix b/pkgs/development/python-modules/dask-awkward/default.nix
+> @@ -53,8 +53,8 @@ buildPythonPackage rec {
+>      io = [ pyarrow ];
+>    };
+>  
+> -  checkInputs = [
+> -    dask-histogram
+> +  nativeCheckInputs = [
+> +    # dask-histogram
 
-I believe we probably need a patch for it.
+It causes an infinite recursion. I added a comment.

@@ -1,33 +1,94 @@
-From: "PerchunPak" <git@perchun.it>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vimPlugins: replace generated files with new ones
-Date: Sun, 09 Feb 2025 18:17:28 +0000
-Message-ID: <380691.patch.79237a798afe@nixpkgs.nixlore.dev>
-In-Reply-To: <380691@nixpkgs.nixlore.dev>
-References: <380691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pymilvus: 2.5.3 -> 2.5.4
+Date: Sun, 09 Feb 2025 18:18:31 +0000
+Message-ID: <380690.c2646455354@nixpkgs.nixlore.dev>
+In-Reply-To: <380690@nixpkgs.nixlore.dev>
+References: <380690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691/commits/79237a798afef83dd45d512e03dce0f1dc0840bf
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380690#issuecomment-2646455354
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380690`
+
 ---
- .../editors/vim/plugins/generated.json        | 41064 ++++++++++++++++
- .../editors/vim/plugins/generated.nix         | 23251 ---------
- .../editors/vim/plugins/vim-plugin-names      |  1787 -
- .../editors/vim/plugins/vim-plugin-names.csv  |  1786 +
- 4 files changed, 42850 insertions(+), 25038 deletions(-)
- create mode 100644 pkgs/applications/editors/vim/plugins/generated.json
- delete mode 100644 pkgs/applications/editors/vim/plugins/generated.nix
- delete mode 100644 pkgs/applications/editors/vim/plugins/vim-plugin-names
- create mode 100644 pkgs/applications/editors/vim/plugins/vim-plugin-names.csv
+### `x86_64-linux`
 
-[nixlore: this patch is 2165139 bytes, so its hunks are left out. The file headers below are complete.]
+  :fast_forward: 2 packages marked as broken and skipped:
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.json b/pkgs/applications/editors/vim/plugins/generated.json
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names.csv b/pkgs/applications/editors/vim/plugins/vim-plugin-names.csv
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/79237a798afef83dd45d512e03dce0f1dc0840bf.patch
+  :x: 2 packages failed to build:
+
+- open-webui
+- open-webui.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pymilvus
+- python312Packages.pymilvus.dist
+- python313Packages.pymilvus
+- python313Packages.pymilvus.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pymilvus
+- python312Packages.pymilvus.dist
+- python313Packages.pymilvus
+- python313Packages.pymilvus.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+
+  :x: 2 packages failed to build:
+
+- open-webui
+- open-webui.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pymilvus
+- python312Packages.pymilvus.dist
+- python313Packages.pymilvus
+- python313Packages.pymilvus.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+
+  :x: 2 packages failed to build:
+
+- open-webui
+- open-webui.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pymilvus
+- python312Packages.pymilvus.dist
+- python313Packages.pymilvus
+- python313Packages.pymilvus.dist

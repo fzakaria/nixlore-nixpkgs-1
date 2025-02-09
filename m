@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: scanservjs
-Date: Sun, 09 Feb 2025 14:23:04 +0000
-Message-ID: <371649.closed.1739110984@nixpkgs.nixlore.dev>
-In-Reply-To: <371649@nixpkgs.nixlore.dev>
-References: <371649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git: link git-credential-osxkeychain into standard path
+Date: Sun, 09 Feb 2025 16:02:13 +0000
+Message-ID: <372028.merged.1739116933@nixpkgs.nixlore.dev>
+In-Reply-To: <372028@nixpkgs.nixlore.dev>
+References: <372028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371649
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372028
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as 47fb360dce8ad702035d9b859ad9a27de81f6af5.

@@ -1,15 +1,33 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waytrogen: 0.6.7 -> 0.6.8
-Date: Sun, 09 Feb 2025 07:31:20 +0000
-Message-ID: <380481.c2646107476@nixpkgs.nixlore.dev>
-In-Reply-To: <380481@nixpkgs.nixlore.dev>
-References: <380481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygame-ce: relax meson-python version requirement
+Date: Sun, 09 Feb 2025 07:33:54 +0000
+Message-ID: <380502.c2646108314@nixpkgs.nixlore.dev>
+In-Reply-To: <380502@nixpkgs.nixlore.dev>
+References: <380502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380481#issuecomment-2646107476
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380502#issuecomment-2646108314
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fyi there's a bot that usually checks for updates to packages, it takes a day or two, it can do handle these updates for you and then if there's any major changes you can do them manually.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380502`
+
+---
+### `aarch64-darwin`
+
+  :x: 8 packages failed to build:
+
+- python312Packages.pygame-ce
+- python312Packages.pygame-ce.dist
+- python312Packages.pygame-gui
+- python312Packages.pygame-gui.dist
+- python313Packages.pygame-ce
+- python313Packages.pygame-ce.dist
+- python313Packages.pygame-gui
+- python313Packages.pygame-gui.dist

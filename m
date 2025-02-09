@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.victoriametrics-metrics-datasource: init at 0.13.1
-Date: Sun, 09 Feb 2025 18:48:50 +0000
-Message-ID: <377809.c2646477712@nixpkgs.nixlore.dev>
-In-Reply-To: <377809@nixpkgs.nixlore.dev>
-References: <377809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuicam: init at 0.0.2
+Date: Sun, 09 Feb 2025 19:22:02 +0000
+Message-ID: <377825.merged.1739128922@nixpkgs.nixlore.dev>
+In-Reply-To: <377825@nixpkgs.nixlore.dev>
+References: <377825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377809#issuecomment-2646477712
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377825
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5194
+Merged into master as 41b9d91a495f4714a7b54c7bc838b951f09203a8.

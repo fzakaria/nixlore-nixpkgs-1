@@ -1,46 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vaultwarden: 1.33.1 -> 1.33.2
-Date: Sun, 09 Feb 2025 20:19:49 +0000
-Message-ID: <380716.patch.2ef08ebfecdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/vaultwarden: adapt to new webvault
+Date: Sun, 09 Feb 2025 20:19:50 +0000
+Message-ID: <380716.patch.fcb71bf658d1@nixpkgs.nixlore.dev>
 In-Reply-To: <380716@nixpkgs.nixlore.dev>
 References: <380716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380716/commits/2ef08ebfecdd97a46401cd29959fc1c6fd7dc6f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380716/commits/fcb71bf658d15153b3aff455bae568e0407465ec
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dani-garcia/vaultwarden/compare/1.33.1...1.33.2
-
-Changelog: https://github.com/dani-garcia/vaultwarden/releases/tag/1.33.2
 ---
- pkgs/tools/security/vaultwarden/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/vaultwarden.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/security/vaultwarden/default.nix b/pkgs/tools/security/vaultwarden/default.nix
-index 65604d531349..de0793a6a89c 100644
---- a/pkgs/tools/security/vaultwarden/default.nix
-+++ b/pkgs/tools/security/vaultwarden/default.nix
-@@ -22,17 +22,17 @@ in
+diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
+index 6ddb6161f15c..c656e9ef1a06 100644
+--- a/nixos/tests/vaultwarden.nix
++++ b/nixos/tests/vaultwarden.nix
+@@ -69,14 +69,13 @@ let
  
- rustPlatform.buildRustPackage rec {
-   pname = "vaultwarden";
--  version = "1.33.1";
-+  version = "1.33.2";
+               driver.find_element(By.XPATH, "//button[contains(., 'Continue')]").click()
  
-   src = fetchFromGitHub {
-     owner = "dani-garcia";
-     repo = "vaultwarden";
-     rev = version;
--    hash = "sha256-p5SgXqeafEqPQmSKEtcPCHvxODxrEX4gNmpb2ybmpO4=";
-+    hash = "sha256-Lu3/qVTi5Eedcm+3XlHAAJ1nPHm9hW4HZncQKmzDdoo=";
-   };
+-              driver.find_element(By.CSS_SELECTOR, 'input#login_input_master-password').send_keys(
++              driver.find_element(By.XPATH, '//input[@type="password"]').send_keys(
+                   '${userPassword}'
+               )
+-              driver.find_element(By.XPATH, "//button[contains(., 'Log in')]").click()
++              driver.find_element(By.XPATH, "//button[contains(., 'Log in with master password')]").click()
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-B9RztnkIbYVWdx85p1WEskwTdFrUruD0UJ7qFIg8vy8=";
-+  cargoHash = "sha256-T/ehLSPJmEuQYhotK12iqXQSe5Ke8+dkr9PVDe4Kmis=";
+-              wait.until(EC.title_contains("Vaults"))
+-
+-              driver.find_element(By.XPATH, "//button[contains(., 'New item')]").click()
++              wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, 'button#newItemDropdown'))).click()
++              driver.find_element(By.XPATH, "//button[contains(., 'Item')]").click()
  
-   # used for "Server Installed" version in admin panel
-   env.VW_VERSION = version;
+               driver.find_element(By.CSS_SELECTOR, 'input#name').send_keys(
+                   'secrets'

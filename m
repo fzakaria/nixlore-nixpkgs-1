@@ -1,26 +1,50 @@
-From: "bartman" <bartman@users.noreply.github.com>
+From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silence the noBrokenSymlinks during lldb build
-Date: Sun, 09 Feb 2025 17:03:35 +0000
-Message-ID: <380669.rc1948150210@nixpkgs.nixlore.dev>
-In-Reply-To: <380669.rc1948147688@nixpkgs.nixlore.dev>
-References: <380669@nixpkgs.nixlore.dev> <380669.rc1948147688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wleave: 0.4.1 -> 0.5.1
+Date: Sun, 09 Feb 2025 17:03:38 +0000
+Message-ID: <380673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380669#discussion_r1948150210
-X-GitHub-Login: bartman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380673
+X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/lldb.nix b/pkgs/development/compilers/llvm/common/lldb.nix
-> @@ -149,6 +149,11 @@ stdenv.mkDerivation (rec {
->      ln -s $out/bin/*${if lib.versionAtLeast release_version "18" then vscodeExt.name else "-vscode"} $out/share/vscode/extensions/llvm-org.${vscodeExt.name}-${vscodeExt.version}/bin
->    '';
->  
-> +  fixupPhase = ''
-> +    # fix noBrokenSymlinks ERROR
-> +    rm -v -f $out/lib/python3.12/site-packages/lldb/lldb-argdumper
-> +  '';
-> +
+- Update the package to the latest version
+- Format with nixfmt
 
-I appreciate the feedback.  I was able to build on aarch64-linux, and not prior to this commit.  But maybe I did something else wrong (very new to NixOS).
+Full Changelog: https://github.com/AMNatty/wleave/compare/0.4.1...0.5.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380673
+base-commit: 8f73f996c0e3bbf3c49ab15ee52b731db5d56166

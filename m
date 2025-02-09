@@ -1,59 +1,36 @@
-From: "Buer-Nahida" <Buer-Nahida@users.noreply.github.com>
+From: =?utf-8?q?=E7=BA=B3=E8=A5=BF=E5=A6=B2_=C2=B7_Nahida?= <me@nahida.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zashboard: init at 1.62.1
-Date: Sun, 09 Feb 2025 16:30:32 +0000
-Message-ID: <380665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add Buer-Nahida
+Date: Sun, 09 Feb 2025 16:30:33 +0000
+Message-ID: <380665.patch.f952816b2fee@nixpkgs.nixlore.dev>
+In-Reply-To: <380665@nixpkgs.nixlore.dev>
+References: <380665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380665/commits/f952816b2fee68bcc99f2cab7bb7f04dc643549b
 X-GitHub-Login: Buer-Nahida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same as https://github.com/NixOS/nixpkgs/pull/380654
-
-# Description of changes
-
-Add `zashboard`, a webui of `mihomo`.
-
-Update the description of `services.mihomo.webui`.
-
-Repo: https://github.com/Zephyruso/zashboard
-
-Using:
-```nix
-service.mihomo.webui = pkgs.zashboard
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380665
-base-commit: 24b9ad19e7a74b32103dff17c7592af98bcbd93a
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a4cedbee5d97..78e5fd17894a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3516,6 +3516,13 @@
+     githubId = 2379774;
+     name = "Sean Buckley";
+   };
++  Buer-Nahida = {
++    email = "me@nahida.im";
++    github = "Buer-Nahida";
++    githubId = 139795416;
++    name = "纳西妲 · Nahida";
++    keys = [ { fingerprint = "58E6 9E46 96C3 046A DB4E  314C B7CF AB72 643B 5A6B"; } ];
++  };
+   bugworm = {
+     email = "bugworm@zoho.com";
+     github = "bugworm";

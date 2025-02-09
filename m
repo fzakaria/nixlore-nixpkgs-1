@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retrospy: 6.7 -> 6.8.2
-Date: Sun, 09 Feb 2025 16:21:23 +0000
-Message-ID: <379404.merged.1739118083@nixpkgs.nixlore.dev>
-In-Reply-To: <379404@nixpkgs.nixlore.dev>
-References: <379404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypy310Packages.sure: enable and fix tests
+Date: Sun, 09 Feb 2025 17:06:18 +0000
+Message-ID: <379089.c2646410072@nixpkgs.nixlore.dev>
+In-Reply-To: <379089@nixpkgs.nixlore.dev>
+References: <379089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379404
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379089#issuecomment-2646410072
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d101342c7dd79c0b605ee0c094eea5bf2bcb4051.
+This needs to be rebased on staging

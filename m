@@ -1,269 +1,124 @@
-From: "Emmanuel Rosa" <emmanuelrosa@protonmail.com>
+From: "Tim-Wsm" <Tim-Wsm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sparrow: 2.0.0 -> 2.2.1
-Date: Sun, 09 Feb 2025 23:13:02 +0000
-Message-ID: <380755.patch.d7892a79af43@nixpkgs.nixlore.dev>
-In-Reply-To: <380755@nixpkgs.nixlore.dev>
-References: <380755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glibc_multi: add output "static"
+Date: Sun, 09 Feb 2025 23:17:16 +0000
+Message-ID: <380756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380755/commits/d7892a79af430a887492b0537325c5e93779ba99
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380756
+X-GitHub-Login: Tim-Wsm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../blockchains/sparrow/default.nix           | 41 ++++++++++-------
- .../blockchains/sparrow/fhsenv.nix            | 33 --------------
- .../blockchains/sparrow/openimajgrabber.nix   | 44 -------------------
- pkgs/top-level/all-packages.nix               |  7 +--
- 4 files changed, 25 insertions(+), 100 deletions(-)
- delete mode 100644 pkgs/applications/blockchains/sparrow/fhsenv.nix
- delete mode 100644 pkgs/applications/blockchains/sparrow/openimajgrabber.nix
+This change enables static compilation with glibc in a multilib setup. For building a nix shell the output can now be referenced as follows:
+```
+devShells.default = pkgs.mkShell {
+    packages = [
+        pkgs.glibc_multi.static
+    ];
+};
+```
+In the implementation I was forced to make two design decisions:
+1. The directory `$static/lib64` has to be a "real" directory and not a symlink. Otherwise, the path to this directory is not added to $NIX_LDFLAGS, which in turn causes the files to not be visible to gcc and ld during the build process (for details see `pkgs/build-support/bintools-wrapper/setup-hook.sh` line 16).
+2. The directories `$static/lib` and `$static/lib64` have to contain symlinks to both the files used for static and for dynamic linking (i.e. the outputs of `static` and `out` of the 32 and 64 bit variant of glibc). Without this, dynamic linking still works, however the resulting binaries will segfault.
 
-diff --git a/pkgs/applications/blockchains/sparrow/default.nix b/pkgs/applications/blockchains/sparrow/default.nix
-index e0df2dc7bc6b..0af0f39ae44f 100644
---- a/pkgs/applications/blockchains/sparrow/default.nix
-+++ b/pkgs/applications/blockchains/sparrow/default.nix
-@@ -7,7 +7,7 @@
-   makeDesktopItem,
-   copyDesktopItems,
-   autoPatchelfHook,
--  openjdk,
-+  jdk23,
-   gtk3,
-   gsettings-desktop-schemas,
-   writeScript,
-@@ -15,20 +15,22 @@
-   gnugrep,
-   tor,
-   zlib,
--  openimajgrabber,
--  hwi,
-   imagemagick,
-   gzip,
-   gnupg,
-+  libusb1,
-+  pcsclite,
- }:
- 
- let
-   pname = "sparrow";
--  version = "2.0.0";
-+  version = "2.2.1";
-+
-+  openjdk = jdk23.override { enableJavaFX = true; };
- 
-   src = fetchurl {
--    url = "https://github.com/sparrowwallet/${pname}/releases/download/${version}/${pname}-${version}-x86_64.tar.gz";
--    sha256 = "sha256-Z4rA3KObPAOuJeI+TzyYaXDyptAxBAWzYJDTplUvw50=";
-+    url = "https://github.com/sparrowwallet/${pname}/releases/download/${version}/sparrowwallet-${version}-x86_64.tar.gz";
-+    hash = "sha256-m6FHcz62MbEQFfLeDyW0ziqoB4YVYOOL/IB5AgunXrQ=";
- 
-     # nativeBuildInputs, downloadToTemp, and postFetch are used to verify the signed upstream package.
-     # The signature is not a self-contained file. Instead the SHA256 of the package is added to a manifest file.
-@@ -46,7 +48,7 @@ let
-       mkdir -m 700 -p $GNUPGHOME
-       ln -s ${manifest} ./manifest.txt
-       ln -s ${manifestSignature} ./manifest.txt.asc
--      ln -s $downloadedFile ./${pname}-${version}-x86_64.tar.gz
-+      ln -s $downloadedFile ./sparrowwallet-${version}-x86_64.tar.gz
-       gpg --import ${publicKey}
-       gpg --verify manifest.txt.asc manifest.txt
-       sha256sum -c --ignore-missing manifest.txt
-@@ -57,12 +59,12 @@ let
- 
-   manifest = fetchurl {
-     url = "https://github.com/sparrowwallet/${pname}/releases/download/${version}/${pname}-${version}-manifest.txt";
--    sha256 = "sha256-qjkKw3WmbRBf+yqcSIYVWmYz8M3u2JxnBriR0Ec/C7A=";
-+    hash = "sha256-rbLTZAkqesmS1pg5wbnbTbnTuFnpWuDID0aCAwwM65w=";
-   };
- 
-   manifestSignature = fetchurl {
-     url = "https://github.com/sparrowwallet/${pname}/releases/download/${version}/${pname}-${version}-manifest.txt.asc";
--    sha256 = "sha256-CRrEzWqFVFQGWsh2+rjSuGHuFmf+y6SetCi2G89jZ/0=";
-+    hash = "sha256-Ct2PVjH5WEa+XqJtUNHlmMhlEN/r/Z+Y73vsHfMo5Qg=";
-   };
- 
-   publicKey = ./publickey.asc;
-@@ -70,6 +72,7 @@ let
-   launcher = writeScript "sparrow" ''
-     #! ${bash}/bin/bash
-     params=(
-+      -Dsun.security.smartcardio.library=${pcsclite.lib}/lib/libpcsclite.so.1
-       --module-path @out@/lib:@jdkModules@/modules
-       --add-opens=javafx.graphics/com.sun.javafx.css=org.controlsfx.controls
-       --add-opens=javafx.graphics/javafx.scene=org.controlsfx.controls
-@@ -145,6 +148,7 @@ let
-       autoPatchelfHook
-       (lib.getLib stdenv.cc.cc)
-       zlib
-+      libusb1
-     ];
- 
-     buildPhase = ''
-@@ -177,7 +181,10 @@ let
-       rm -fR com.github.sarxos.webcam.capture/com/github/sarxos/webcam/ds/buildin/lib/linux_armel
-       rm -fR com.github.sarxos.webcam.capture/com/github/sarxos/webcam/ds/buildin/lib/linux_armhf
-       rm -fR com.github.sarxos.webcam.capture/com/github/sarxos/webcam/ds/buildin/lib/linux_x86
--      rm com.github.sarxos.webcam.capture/com/github/sarxos/webcam/ds/buildin/lib/linux_x64/OpenIMAJGrabber.so
-+      rm -fR openpnp.capture.java/darwin-aarch64
-+      rm -fR openpnp.capture.java/darwin-x86-64
-+      rm -fR openpnp.capture.java/linux-aarch64
-+      rm -fR openpnp.capture.java/win32-x86-64
-       rm -fR com.nativelibs4java.bridj/org/bridj/lib/linux_arm32_armel
-       rm -fR com.nativelibs4java.bridj/org/bridj/lib/linux_armel
-       rm -fR com.nativelibs4java.bridj/org/bridj/lib/linux_armhf
-@@ -187,7 +194,9 @@ let
-       rm -fR com.sparrowwallet.merged.module/linux-aarch64
-       rm -fR com.sparrowwallet.merged.module/linux-arm
-       rm -fR com.sparrowwallet.merged.module/linux-x86
--      rm com.sparrowwallet.sparrow/native/linux/x64/hwi
-+      rm -fR com.fazecast.jSerialComm/OpenBSD
-+      rm -fR com.fazecast.jSerialComm/Android
-+      rm -fR com.fazecast.jSerialComm/Solaris
- 
-       ls | xargs -d " " -- echo > ../manifest.txt
-       find . | grep "\.so$" | xargs -- chmod ugo+x
-@@ -196,21 +205,19 @@ let
-       # Replace the embedded Tor binary (which is in a Tar archive)
-       # with one from Nixpkgs.
-       gzip -c ${torWrapper}  > tor.gz
--      cp tor.gz modules/kmp.tor.binary.linuxx64/kmptor/linux/x64/tor.gz
-+      cp tor.gz modules/io.matthewnelson.kmp.tor.resource.exec.tor/io/matthewnelson/kmp/tor/resource/exec/tor/native/linux-libc/x86_64/tor.gz
-     '';
- 
-     installPhase = ''
-       mkdir -p $out
-       cp manifest.txt $out/
-       cp -r modules/ $out/
--      ln -s ${openimajgrabber}/lib/OpenIMAJGrabber.so $out/modules/com.github.sarxos.webcam.capture/com/github/sarxos/webcam/ds/buildin/lib/linux_x64/OpenIMAJGrabber.so
--      ln -s ${hwi}/bin/hwi $out/modules/com.sparrowwallet.sparrow/native/linux/x64/hwi
-     '';
-   };
- in
- stdenvNoCC.mkDerivation rec {
-   inherit version src;
--  pname = "sparrow-unwrapped";
-+  pname = "sparrow";
-   nativeBuildInputs = [
-     makeWrapper
-     copyDesktopItems
-@@ -264,8 +271,8 @@ stdenvNoCC.mkDerivation rec {
-     mkdir -p $out/share/icons
-     ln -s ${sparrow-icons}/hicolor $out/share/icons
- 
--    mkdir -p $out/etc/udev/rules.d
--    cp ${hwi}/lib/python*/site-packages/hwilib/udev/*.rules $out/etc/udev/rules.d
-+    mkdir -p $out/etc/udev/
-+    ln -s ${sparrow-modules}/modules/com.sparrowwallet.lark/udev $out/etc/udev/rules.d
- 
-     runHook postInstall
-   '';
-diff --git a/pkgs/applications/blockchains/sparrow/fhsenv.nix b/pkgs/applications/blockchains/sparrow/fhsenv.nix
-deleted file mode 100644
-index 4d17e8adb1a4..000000000000
---- a/pkgs/applications/blockchains/sparrow/fhsenv.nix
-+++ /dev/null
-@@ -1,33 +0,0 @@
--{
--  buildFHSEnv,
--  sparrow-unwrapped,
--}:
--
--buildFHSEnv {
--  pname = "sparrow-desktop";
--  inherit (sparrow-unwrapped) version;
--
--  runScript = "${sparrow-unwrapped}/bin/sparrow-desktop";
--
--  targetPkgs =
--    pkgs: with pkgs; [
--      sparrow-unwrapped
--      pcsclite
--    ];
--
--  multiPkgs =
--    pkgs: with pkgs; [
--      pcsclite
--    ];
--
--  extraInstallCommands = ''
--    mkdir -p $out/share
--    ln -s ${sparrow-unwrapped}/share/applications $out/share
--    ln -s ${sparrow-unwrapped}/share/icons $out/share
--
--    mkdir -p $out/etc/udev
--    ln -s ${sparrow-unwrapped}/etc/udev/rules.d $out/etc/udev/rules.d
--  '';
--
--  meta = sparrow-unwrapped.meta;
--}
-diff --git a/pkgs/applications/blockchains/sparrow/openimajgrabber.nix b/pkgs/applications/blockchains/sparrow/openimajgrabber.nix
-deleted file mode 100644
-index 7282aa8c305c..000000000000
---- a/pkgs/applications/blockchains/sparrow/openimajgrabber.nix
-+++ /dev/null
-@@ -1,44 +0,0 @@
--{
--  stdenv,
--  lib,
--  fetchFromGitHub,
--  libv4l,
--}:
--stdenv.mkDerivation rec {
--  pname = "openimajgrabber";
--  version = "1.3.10";
--
--  src = fetchFromGitHub {
--    owner = "openimaj";
--    repo = "openimaj";
--    rev = "openimaj-${version}";
--    sha256 = "sha256-Y8707ovE7f6Fk3cJ+PtwvzNpopgH5vlF55m2Xm4hjYM=";
--  };
--
--  buildInputs = [ libv4l ];
--
--  # These build instructions come from build.sh
--  buildPhase = ''
--    pushd hardware/core-video-capture/src-native/linux
--    g++ -fPIC -g -c OpenIMAJGrabber.cpp
--    g++ -fPIC -g -c capture.cpp
--    g++ -shared -Wl,-soname,OpenIMAJGrabber.so -o OpenIMAJGrabber.so OpenIMAJGrabber.o capture.o -lv4l2 -lrt -lv4lconvert
--    popd
--  '';
--
--  installPhase = ''
--    mkdir -p $out/lib
--    cp hardware/core-video-capture/src-native/linux/OpenIMAJGrabber.so $out/lib
--  '';
--
--  meta = with lib; {
--    description = "Collection of libraries and tools for multimedia (images, text, video, audio, etc.) content analysis and content generation. This package only builds the OpenIMAJGrabber for Linux";
--    homepage = "http://www.openimaj.org";
--    license = licenses.bsd0;
--    maintainers = with maintainers; [
--      emmanuelrosa
--      _1000101
--    ];
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7ed2cc6e0e2e..591215bc904d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5117,12 +5117,7 @@ with pkgs;
- 
-   soundkonverter = libsForQt5.soundkonverter;
- 
--  sparrow-unwrapped = callPackage ../applications/blockchains/sparrow {
--    openimajgrabber = callPackage ../applications/blockchains/sparrow/openimajgrabber.nix { };
--    openjdk = jdk23.override { enableJavaFX = true; };
--  };
--
--  sparrow = callPackage ../applications/blockchains/sparrow/fhsenv.nix { };
-+  sparrow = callPackage ../applications/blockchains/sparrow { };
- 
-   steck = callPackage ../servers/pinnwand/steck.nix { };
- 
+(not part of the commit message)
+
+I'm unsure why I've had to add the files for dynamic linking into the output for static linking to prevent the resulting binaries to segfault. However, since this solution works and does not modify/impact any other modules/packages, I'm satisfied with it.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+## Open issues related to this pull request
+
+This is my second attempt at this pr. I've deleted my first attempt, because the test `tests.cc-multilib-clang` failed while running `nixpkgs-review`. However, I'm now confident, that this test does not fail due to any of the changes in this pr and have reported this as a separate issue in https://github.com/NixOS/nixpkgs/issues/380752.
+
+# Snippets for manual testing
+
+I tested the changes manually using the following setup:
+
+hello-world.c
+```.c
+#include <stdio.h>
+
+int main() {
+    printf("Hello World!\n");
+    return 0;
+}
+```
+flake.nix
+```.nix
+{
+  description = "Flake for testing";
+  inputs = {
+    nixpkgs.url = "github:Tim-Wsm/nixpkgs/glibc-multilib-static";
+    flake-utils.url = "github:numtide/flake-utils";
+  };
+  outputs = {
+    nixpkgs,
+    flake-utils,
+    ...
+  }:
+    flake-utils.lib.eachDefaultSystem
+    (
+      system: let
+        pkgs = nixpkgs.legacyPackages.${system};
+      in {
+        devShells.default = pkgs.mkShell {
+          packages = [
+            pkgs.gcc_multi
+            pkgs.clang_multi
+            pkgs.glibc_multi
+            pkgs.glibc_multi.static
+          ];
+        };
+      }
+    );
+}
+```
+Then I've used the following commands for testing.
+```.bash
+# enter the development shell
+$ nix develop .
+# compile all variants of hello world
+$ gcc hello-world.c -o hello-world-64bit-dynamic-gcc
+$ gcc -static hello-world.c -o hello-world-64bit-static-gcc
+$ gcc -m32 hello-world.c -o hello-world-32bit-dynamic-gcc
+$ gcc -static -m32 hello-world.c -o hello-world-32bit-static-gcc
+$ clang hello-world.c -o hello-world-64bit-dynamic-clang
+$ clang -static hello-world.c -o hello-world-64bit-static-clang
+$ clang -m32 hello-world.c -o hello-world-32bit-dynamic-clang
+$ clang -static -m32 hello-world.c -o hello-world-32bit-static-clang
+# run all binaries
+$ ./hello-world-64bit-dynamic-gcc; ./hello-world-64bit-static-gcc; ./hello-world-32bit-dynamic-gcc; ./hello-world-32bit-static-gcc; ./hello-world-64bit-dynamic-clang ; ./hello-world-64bit-static-clang; ./hello-world-32bit-dynamic-clang; ./hello-world-32bit-static-clang
+```
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380756
+base-commit: f780db4505588b541fd472cd1c7ed9cbd9c4b469

@@ -1,22 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mokuro: 0.2.1 -> 0.2.2
-Date: Sun, 09 Feb 2025 14:27:32 +0000
-Message-ID: <380446.rc1948119752@nixpkgs.nixlore.dev>
-In-Reply-To: <380446.patch.01137327f6ca@nixpkgs.nixlore.dev>
-References: <380446@nixpkgs.nixlore.dev> <380446.patch.01137327f6ca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jp-zip-codes: 0-unstable-2025-01-01 -> 0-unstable-2025-02-01
+Date: Sun, 09 Feb 2025 14:28:31 +0000
+Message-ID: <380549.c2646328272@nixpkgs.nixlore.dev>
+In-Reply-To: <380549@nixpkgs.nixlore.dev>
+References: <380549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380446#discussion_r1948119752
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380549#issuecomment-2646328272
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/mokuro/package.nix b/pkgs/by-name/mo/mokuro/package.nix
-> @@ -45,6 +43,7 @@ python3Packages.buildPythonApplication rec {
->    doCheck = false;
->  
->    meta = {
-> +    changelog = "https://github.com/kha-white/mokuro/releases/tag/${src.tag}";
-
-using `src.tag` breaks the override interface, please use `version` directly
+@NixOS/nixpkgs-merge-bot merge

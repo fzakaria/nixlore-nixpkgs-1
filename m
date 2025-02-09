@@ -1,17 +1,18 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fex: fix tests + minimize set of cloned submodules
-Date: Sun, 09 Feb 2025 21:46:51 +0000
-Message-ID: <374694.r2604465570@nixpkgs.nixlore.dev>
-In-Reply-To: <374694@nixpkgs.nixlore.dev>
-References: <374694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.picologging: fix build; python313Packages.psycopg: 3.2.3 -> 3.2.4 ; litestar: build for all python version
+Date: Sun, 09 Feb 2025 22:52:56 +0000
+Message-ID: <374977.c2646637438@nixpkgs.nixlore.dev>
+In-Reply-To: <374977@nixpkgs.nixlore.dev>
+References: <374977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374694#pullrequestreview-2604465570
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374977#issuecomment-2646637438
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: andre4ik3 <andre4ik3@users.noreply.github.com>
+Wouldn't it be better to package `litestar` as a python package and then added as a top-level package by creating `pkgs/by-name/li/litestar/package.nix` containing:
+```nix
+{ python3Packages }: with python3Packages; toPythonApplication litestar
+```

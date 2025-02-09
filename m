@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-c-auth: 0.8.0 -> 0.8.1
-Date: Sun, 09 Feb 2025 06:23:33 +0000
-Message-ID: <376311.merged.1739082213@nixpkgs.nixlore.dev>
-In-Reply-To: <376311@nixpkgs.nixlore.dev>
-References: <376311@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.11]_bibata-cursors:_2.0.6_?= =?utf-8?q?=E2=86=92_2.0.7?=
+Date: Sun, 09 Feb 2025 11:24:19 +0000
+Message-ID: <376550.c2646184991@nixpkgs.nixlore.dev>
+In-Reply-To: <376550@nixpkgs.nixlore.dev>
+References: <376550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376311
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376550#issuecomment-2646184991
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as bdbd86927b6e672d810364915c0d2639511a3275.
+This is about making it review-able. I am not keen on matching the changes in this one commit with two different PRs manually.
+
+Edit: If it's important to not have a broken commit on the release branch, then we could still squash merge afterwards.

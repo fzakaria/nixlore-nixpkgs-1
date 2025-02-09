@@ -1,24 +1,15 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coturn: don't install examples due to broken symlinks
-Date: Sun, 09 Feb 2025 09:46:44 +0000
-Message-ID: <379889.rc1948050217@nixpkgs.nixlore.dev>
-In-Reply-To: <379889.rc1947291403@nixpkgs.nixlore.dev>
-References: <379889@nixpkgs.nixlore.dev> <379889.rc1947291403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn-ls: 4.14.0-1.25060.2 -> 4.14.0-1.25074.7
+Date: Sun, 09 Feb 2025 09:51:03 +0000
+Message-ID: <379787.c2646152725@nixpkgs.nixlore.dev>
+In-Reply-To: <379787@nixpkgs.nixlore.dev>
+References: <379787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379889#discussion_r1948050217
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379787#issuecomment-2646152725
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/coturn/package.nix b/pkgs/by-name/co/coturn/package.nix
-> @@ -42,6 +42,11 @@ stdenv.mkDerivation rec {
->      ./dont-call-setgroups-unconditionally.patch
->    ];
->  
-> +  postPatch = ''
-> +    # contains brocken symlinks
-> +    rm examples/etc/*.pem
-
-also: "brocken". (Have you climbed it recently? ;))
+@GGG-KILLER It's been dealt with in https://github.com/NixOS/nixpkgs/pull/376364

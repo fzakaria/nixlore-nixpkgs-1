@@ -1,115 +1,47 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] ostree: fix static
-Date: Sun, 09 Feb 2025 10:52:59 +0000
-Message-ID: <380595.patch.331767e74717@nixpkgs.nixlore.dev>
-In-Reply-To: <380595@nixpkgs.nixlore.dev>
-References: <380595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docs: mention promotion of `stackclashprotection` hardening flag to default enabled
+Date: Sun, 09 Feb 2025 11:01:37 +0000
+Message-ID: <380596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380595/commits/331767e74717dd34037f82fb36d9a6688646bc86
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380596
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/ostree/package.nix | 32 ++++++++++++++++++++----------
- 1 file changed, 21 insertions(+), 11 deletions(-)
+A followup to #374893, aimed at staging only because that is.
 
-diff --git a/pkgs/by-name/os/ostree/package.nix b/pkgs/by-name/os/ostree/package.nix
-index bab231271d53..b6d1f6edaa37 100644
---- a/pkgs/by-name/os/ostree/package.nix
-+++ b/pkgs/by-name/os/ostree/package.nix
-@@ -3,17 +3,13 @@
- , fetchurl
- , pkg-config
- , gtk-doc
--, gobject-introspection
--, gjs
- , nixosTests
- , pkgsCross
- , curl
- , glib
--, systemd
- , xz
- , e2fsprogs
- , libsoup_2_4
--, glib-networking
- , wrapGAppsNoGuiHook
- , gpgme
- , which
-@@ -33,10 +29,19 @@
- , docbook-xsl-nons
- , docbook_xml_dtd_42
- , python3
--
--  # Optional ComposeFS support
-+, buildPackages
- , withComposefs ? false
- , composefs
-+, withGjs ? lib.meta.availableOn stdenv.hostPlatform gjs
-+, gjs
-+, withGlibNetworking ? lib.meta.availableOn stdenv.hostPlatform glib-networking
-+, glib-networking
-+, withIntrospection ?
-+    lib.meta.availableOn stdenv.hostPlatform gobject-introspection
-+    && stdenv.hostPlatform.emulatorAvailable buildPackages
-+, gobject-introspection
-+, withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
-+, systemd
- }:
- 
- let
-@@ -60,8 +65,8 @@ in stdenv.mkDerivation rec {
-     automake
-     libtool
-     pkg-config
-+    glib
-     gtk-doc
--    gobject-introspection
-     which
-     makeWrapper
-     bison
-@@ -69,15 +74,15 @@ in stdenv.mkDerivation rec {
-     docbook-xsl-nons
-     docbook_xml_dtd_42
-     wrapGAppsNoGuiHook
-+  ] ++ lib.optionals withIntrospection [
-+    gobject-introspection
-   ];
- 
-   buildInputs = [
-     curl
-     glib
--    systemd
-     e2fsprogs
-     libsoup_2_4
--    glib-networking
-     gpgme
-     fuse3
-     libselinux
-@@ -90,9 +95,14 @@ in stdenv.mkDerivation rec {
- 
-     # for installed tests
-     testPython
--    gjs
-   ] ++ lib.optionals withComposefs [
-     (lib.getDev composefs)
-+  ] ++ lib.optionals withGjs [
-+    gjs
-+  ] ++ lib.optionals withGlibNetworking [
-+    glib-networking
-+  ] ++ lib.optionals withSystemd [
-+    systemd
-   ];
- 
-   enableParallelBuilding = true;
-@@ -125,7 +135,7 @@ in stdenv.mkDerivation rec {
-       (placeholder "out")
-       gobject-introspection
-     ];
--  in ''
-+  in lib.optionalString withIntrospection ''
-     for test in $installedTests/libexec/installed-tests/libostree/*.js; do
-       wrapProgram "$test" --prefix GI_TYPELIB_PATH : "${typelibPath}"
-     done
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380596
+base-commit: 27747978dc761a83f7e199ce524a9d642cd58f01

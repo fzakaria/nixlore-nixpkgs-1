@@ -1,27 +1,27 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oscmix: init at 0-unstable-2025-06-01
-Date: Sun, 09 Feb 2025 23:34:27 +0000
-Message-ID: <380677.c2646654852@nixpkgs.nixlore.dev>
-In-Reply-To: <380677@nixpkgs.nixlore.dev>
-References: <380677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zashboard: init at 1.62.1
+Date: Sun, 09 Feb 2025 23:34:28 +0000
+Message-ID: <380665.rc1948268791@nixpkgs.nixlore.dev>
+In-Reply-To: <380665.patch.feaf343ab6f3@nixpkgs.nixlore.dev>
+References: <380665@nixpkgs.nixlore.dev> <380665.patch.feaf343ab6f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380677#issuecomment-2646654852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380665#discussion_r1948268791
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/za/zashboard/package.nix b/pkgs/by-name/za/zashboard/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  lib,
+> +  fetchFromGitHub,
+> +  nix-update-script,
+> +  nodejs,
+> +  pnpm_9,
+> +  stdenv,
+> +}:
+> +stdenv.mkDerivation rec {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380677`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- oscmix
-- oscmix.man
+please use finalAttrs pattern

@@ -1,48 +1,59 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Supergamer1337" <Supergamer1337@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.primp: 0.6.5 -> 0.12.0
-Date: Sun, 09 Feb 2025 15:50:56 +0000
-Message-ID: <379881.c2646367768@nixpkgs.nixlore.dev>
-In-Reply-To: <379881@nixpkgs.nixlore.dev>
-References: <379881@nixpkgs.nixlore.dev>
+Subject: Re: plex-desktop: Unable to utilize hardware acceleration for decoding
+Date: Sun, 09 Feb 2025 16:02:34 +0000
+Message-ID: <379807.c2646373339@nixpkgs.nixlore.dev>
+In-Reply-To: <379807@nixpkgs.nixlore.dev>
+References: <379807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379881#issuecomment-2646367768
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379807#issuecomment-2646373339
+X-GitHub-Login: Supergamer1337
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Good news! I got `python312Packages.primp` to build on `x86_64-linux`.
+Okay, after looking in to this, this may be an issue related to libGL, as it is giving a lot of errors when starting the application in the terminal. This could potentially have to do with unstable causing a misconfiguration on my part, but I am running with the same packages as above, so it shouldn't be a problem (or the wiki does not give all the information yet, as it is unstable).
 
-I wasn't able to replicate this. I got a hash mismatch for the patch:
-
+This is the current output when starting with verbose LIBGL_DEBUG:
+```sh
+libGL: Can't open configuration file /etc/drirc: No such file or directory.
+libGL: Can't open configuration file /home/felbjar/.drirc: No such file or directory.
+libGL: using driver i915 for 11
+libGL: Can't open configuration file /etc/drirc: No such file or directory.
+libGL: Can't open configuration file /home/felbjar/.drirc: No such file or directory.
+libGL: using driver i915 for 11
+libGL: pci id for fd 11: 8086:a7a0, driver iris
+libGL: MESA-LOADER: dlopen(/nix/store/90qdz6gi9qfwz6p55imrjh69mxhnnjw5-plex-desktop-1.101.0/usr/lib/x86_64-linux-gnu/dri/iris_dri.so)
+libGL: Can't open configuration file /etc/drirc: No such file or directory.
+libGL: Can't open configuration file /home/felbjar/.drirc: No such file or directory.
+libGL: Can't open configuration file /etc/drirc: No such file or directory.
+libGL: Can't open configuration file /home/felbjar/.drirc: No such file or directory.
+libGL: Can't open configuration file /etc/drirc: No such file or directory.
+libGL: Can't open configuration file /home/felbjar/.drirc: No such file or directory.
+MESA: warning: Driver does not support the 0xa7a0 PCI ID.
+libGL error: failed to create dri screen
+libGL error: failed to load driver: iris
+libGL: MESA-LOADER: dlopen(/nix/store/90qdz6gi9qfwz6p55imrjh69mxhnnjw5-plex-desktop-1.101.0/usr/lib/x86_64-linux-gnu/dri/swrast_dri.so)
+libGL: Can't open configuration file /etc/drirc: No such file or directory.
+libGL: Can't open configuration file /home/felbjar/.drirc: No such file or directory.
+libGL: Can't open configuration file /etc/drirc: No such file or directory.
+libGL: Can't open configuration file /home/felbjar/.drirc: No such file or directory.
+ALSA lib conf.c:4120:(snd_config_update_r) Cannot access file /usr/share/alsa/alsa.conf
+qt.scenegraph.general: Using QRhi with backend OpenGL
+  Graphics API debug/validation layers: 0
+  QRhi profiling and debug markers: 0
+  Shader/pipeline cache collection: 0
+qt.scenegraph.general: Using QRhi with backend OpenGL
+  Graphics API debug/validation layers: 0
+  QRhi profiling and debug markers: 0
+  Shader/pipeline cache collection: 0
+[4908:7:0209/155322.557121:ERROR:command_buffer_proxy_impl.cc(140)] ContextResult::kTransientFailure: Failed to send GpuChannelMsg_CreateCommandBuffer.
+[4814:4903:0209/155322.941846:ERROR:context_group.cc(146)] ContextResult::kFatalFailure: WebGL1 blocklisted
+[4814:4903:0209/155322.947338:ERROR:context_group.cc(146)] ContextResult::kFatalFailure: WebGL1 blocklisted
+[4814:4903:0209/155323.684069:ERROR:context_group.cc(146)] ContextResult::kFatalFailure: WebGL1 blocklisted
+Dolby, Dolby Digital, Dolby Digital Plus, Dolby TrueHD and the double D symbol are trademarks of Dolby Laboratories.
+ALSA lib conf.c:4120:(snd_config_update_r) Cannot access file /usr/share/alsa/alsa.conf
+ALSA lib conf.c:4120:(snd_config_update_r) Cannot access file /usr/share/alsa/alsa.conf
 ```
-error: hash mismatch in fixed-output derivation '/nix/store/apw5dp8dg7p4xq9r8lx30jpan7c07ydm-boringssl-44b3df6f03d85c901767250329c571db405122d5.patch.drv':
-         specified: sha256-lM+2lLvfDHnxLl+OgZ6R8Y4Z6JfA9AiDqboT1mbxmao=
-            got:    sha256-GPQ4YGj5PIi8YSSFJ1ReqyNdcQidCYebJMIqELarcFA=
-```
 
-After correcting the hash I got a build failure.
-
-```
-python3.12-primp> error[E0425]: cannot find value `TLSEXT_TYPE_application_settings_new` in crate `ffi`
-python3.12-primp>    --> /build/primp-0.12.0-vendor/boring2-4.15.0/src/ssl/mod.rs:572:19
-python3.12-primp>     |
-python3.12-primp> 572 |         Self(ffi::TLSEXT_TYPE_application_settings_new as u16);
-python3.12-primp>     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: a constant with a similar name exists: `TLSEXT_TYPE_application_settings`
-python3.12-primp>     |
-python3.12-primp>    ::: /build/source/target/x86_64-unknown-linux-gnu/release/build/boring-sys2-e56c8ac74d327e1d/out/bindings.rs:3:210396
-python3.12-primp>     |
-python3.12-primp> 3   | ... 34 ; pub const TLSEXT_TYPE_application_settings : i32 = 17513 ; pub const TLSEXT_TYPE_encrypted_client_hello : i32 = 65037 ; pub cons...
-python3.12-primp>     |          ------------------------------------------------ similarly named constant `TLSEXT_TYPE_application_settings` defined here
-python3.12-primp> error: could not evaluate constant pattern
-python3.12-primp>    --> /build/primp-0.12.0-vendor/boring2-4.15.0/src/ssl/mod.rs:636:13
-python3.12-primp>     |
-python3.12-primp> 636 |             ExtensionType::APPLICATION_SETTINGS_NEW => Some(24),
-python3.12-primp>     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-python3.12-primp> For more information about this error, try `rustc --explain E0425`.
-python3.12-primp> error: could not compile `boring2` (lib) due to 2 previous errors
-python3.12-primp> 💥 maturin failed
-```
-
-Perhaps the patch URL is incorrect?
+There could also be more configuration missing, but since it is working for other apps (such as browsers), it might be that it is not linking correctly?

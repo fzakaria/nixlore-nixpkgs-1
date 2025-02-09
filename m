@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] msnake: init at 0.1.1-unstable-2020-02-01
-Date: Sun, 09 Feb 2025 17:54:00 +0000
-Message-ID: <380682.c2646437663@nixpkgs.nixlore.dev>
+Date: Sun, 09 Feb 2025 17:56:42 +0000
+Message-ID: <380682.c2646438632@nixpkgs.nixlore.dev>
 In-Reply-To: <380682@nixpkgs.nixlore.dev>
 References: <380682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380682#issuecomment-2646437663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380682#issuecomment-2646438632
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,7 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 380682`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 

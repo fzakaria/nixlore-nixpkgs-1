@@ -1,12 +1,12 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glances: 4.2.1 -> 4.3.0.6
-Date: Sun, 09 Feb 2025 10:22:34 +0000
-Message-ID: <379810.c2646164082@nixpkgs.nixlore.dev>
+Date: Sun, 09 Feb 2025 10:25:58 +0000
+Message-ID: <379810.c2646165140@nixpkgs.nixlore.dev>
 In-Reply-To: <379810@nixpkgs.nixlore.dev>
 References: <379810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379810#issuecomment-2646164082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379810#issuecomment-2646165140
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,7 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 379810`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
   :white_check_mark: 2 packages built:
 

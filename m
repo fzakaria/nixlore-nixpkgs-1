@@ -1,15 +1,43 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dragmap: fix compilation issue
-Date: Sun, 09 Feb 2025 23:18:34 +0000
-Message-ID: <380749.c2646648418@nixpkgs.nixlore.dev>
-In-Reply-To: <380749@nixpkgs.nixlore.dev>
-References: <380749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.msgraph-core: 1.2.0 -> 1.3.1, python313Packages.msgraph-sdk: 1.18.0 -> 1.20.0
+Date: Sun, 09 Feb 2025 23:20:46 +0000
+Message-ID: <380753.c2646649305@nixpkgs.nixlore.dev>
+In-Reply-To: <380753@nixpkgs.nixlore.dev>
+References: <380753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380749#issuecomment-2646648418
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380753#issuecomment-2646649305
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't look easy to fix... And upstream only tested it on x86_86, so I marked the other architectures as off-target. Also removed `wit lib` :)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380753`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+- python313Packages.parsedmarc
+- python313Packages.parsedmarc.dist
+
+  :white_check_mark: 11 packages built:
+
+- authentik
+- prowler
+- prowler.dist
+- python312Packages.msgraph-core
+- python312Packages.msgraph-core.dist
+- python312Packages.msgraph-sdk
+- python312Packages.msgraph-sdk.dist
+- python313Packages.msgraph-core
+- python313Packages.msgraph-core.dist
+- python313Packages.msgraph-sdk
+- python313Packages.msgraph-sdk.dist

@@ -1,17 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.tailwindcss: drop and replace with alias to pkgs.tailwindcss
-Date: Sun, 09 Feb 2025 14:13:00 +0000
-Message-ID: <364323.c2646321582@nixpkgs.nixlore.dev>
-In-Reply-To: <364323@nixpkgs.nixlore.dev>
-References: <364323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] onnxruntime: 1.18.1 -> 1.20.1; eigen: 3.4.0 -> 3.4.0-unstable-2022-05-19
+Date: Sun, 09 Feb 2025 16:07:44 +0000
+Message-ID: <364362.rc1948140483@nixpkgs.nixlore.dev>
+In-Reply-To: <364362.rc1947912734@nixpkgs.nixlore.dev>
+References: <364362@nixpkgs.nixlore.dev> <364362.rc1947912734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364323#issuecomment-2646321582
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364362#discussion_r1948140483
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened a PR to fix the build for `haskellPackages.tailwind` by restoring the `tailwind` entrypoint in its override of `tailwindcss`. Please take a look.
+> diff --git a/pkgs/development/cuda-modules/cudnn-frontend/default.nix b/pkgs/development/cuda-modules/cudnn-frontend/default.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +      "samples"
+> +      "tests"
+> +    ];
+> +
+> +  nativeBuildInputs = [
+> +    autoAddDriverRunpath # Needed for samples because it links against CUDA::cuda_driver
+> +    cmake
+> +    cuda_cccl
 
-- https://github.com/NixOS/nixpkgs/pull/380641
+Moved into buildInputs before I merged it.

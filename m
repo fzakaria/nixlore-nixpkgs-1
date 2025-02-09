@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.rumps: init at unstable-2025-02-02
-Date: Sun, 09 Feb 2025 02:27:05 +0000
-Message-ID: <378992.c2646032994@nixpkgs.nixlore.dev>
-In-Reply-To: <378992@nixpkgs.nixlore.dev>
-References: <378992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okteta: 0.26.18 -> 0.26.19
+Date: Sun, 09 Feb 2025 16:17:00 +0000
+Message-ID: <378979.merged.1739117820@nixpkgs.nixlore.dev>
+In-Reply-To: <378979@nixpkgs.nixlore.dev>
+References: <378979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378992#issuecomment-2646032994
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378979
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll go ahead and merge tomorrow unless anyone objects?
+Merged into master as 16c6e1968f6217de2635bf48a3f07d04aaf1f87b.

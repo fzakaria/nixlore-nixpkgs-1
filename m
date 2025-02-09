@@ -1,25 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] python312Packages.dask: 2024.12.1 -> 2025.1.0
-Date: Sun, 09 Feb 2025 04:07:52 +0000
-Message-ID: <380052.rc1948002604@nixpkgs.nixlore.dev>
-In-Reply-To: <380052.patch.cb32a8ad1cba@nixpkgs.nixlore.dev>
-References: <380052@nixpkgs.nixlore.dev> <380052.patch.cb32a8ad1cba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/version: validate system.stateVersion
+Date: Sun, 09 Feb 2025 05:46:17 +0000
+Message-ID: <379754.merged.1739079977@nixpkgs.nixlore.dev>
+In-Reply-To: <379754@nixpkgs.nixlore.dev>
+References: <379754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380052#discussion_r1948002604
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379754
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dask-awkward/default.nix b/pkgs/development/python-modules/dask-awkward/default.nix
-> @@ -53,8 +53,8 @@ buildPythonPackage rec {
->      io = [ pyarrow ];
->    };
->  
-> -  checkInputs = [
-> -    dask-histogram
-> +  nativeCheckInputs = [
-> +    # dask-histogram
-
-Because it is marked broken?
+Merged into master as 6f1338e307f917638869b56fa1c2536d6ec2843b.

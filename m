@@ -1,50 +1,59 @@
-From: "interru" <interru@users.noreply.github.com>
+From: "Mathias Koehler" <mail@mathias.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.systems: add znver5 architecture
-Date: Sun, 09 Feb 2025 15:59:55 +0000
-Message-ID: <380659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.systems: add znver5 architecture
+Date: Sun, 09 Feb 2025 15:59:56 +0000
+Message-ID: <380659.patch.844c8dfff889@nixpkgs.nixlore.dev>
+In-Reply-To: <380659@nixpkgs.nixlore.dev>
+References: <380659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380659/commits/844c8dfff8899392697b5b3075f1388060d7ea03
 X-GitHub-Login: interru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds znver5 architecture (e.g. Ryzen 9950x)
-
-GCC Release notes mentioning znver5: https://gcc.gnu.org/gcc-14/changes.html#x86
-LLVM PR: https://github.com/llvm/llvm-project/pull/108816
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/systems/architectures.nix             | 2 ++
+ pkgs/build-support/cc-wrapper/default.nix | 2 ++
+ 2 files changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380659
-base-commit: f348d952056d73901b823facf85c489107c1df63
+diff --git a/lib/systems/architectures.nix b/lib/systems/architectures.nix
+index a31b25772f29..d277ac9ce70f 100644
+--- a/lib/systems/architectures.nix
++++ b/lib/systems/architectures.nix
+@@ -40,6 +40,7 @@ rec {
+     znver2         = [ "sse3" "ssse3" "sse4_1" "sse4_2" "sse4a" "aes" "avx" "avx2"          "fma"        ];
+     znver3         = [ "sse3" "ssse3" "sse4_1" "sse4_2" "sse4a" "aes" "avx" "avx2"          "fma"        ];
+     znver4         = [ "sse3" "ssse3" "sse4_1" "sse4_2" "sse4a" "aes" "avx" "avx2" "avx512" "fma"        ];
++    znver5         = [ "sse3" "ssse3" "sse4_1" "sse4_2" "sse4a" "aes" "avx" "avx2" "avx512" "fma"        ];
+     # other
+     armv5te        = [ ];
+     armv6          = [ ];
+@@ -113,6 +114,7 @@ rec {
+     znver2         = [ "znver1"  ] ++ inferiors.znver1;
+     znver3         = [ "znver2"  ] ++ inferiors.znver2;
+     znver4         = lib.unique ([ "znver3" "x86-64-v4" ] ++ inferiors.znver3 ++ inferiors.x86-64-v4);
++    znver5         = [ "znver4"  ] ++ inferiors.znver4;
+ 
+     # other
+     armv5te        = [ ];
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 54c1158e5dae..134fe3782799 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -172,6 +172,7 @@ let
+         znver2         = versionAtLeast ccVersion "9.0";
+         znver3         = versionAtLeast ccVersion "11.0";
+         znver4         = versionAtLeast ccVersion "13.0";
++        znver5         = versionAtLeast ccVersion "14.0";
+       }.${arch} or true
+     else if isClang then
+       { #Generic
+@@ -193,6 +194,7 @@ let
+         znver2         = versionAtLeast ccVersion "9.0";
+         znver3         = versionAtLeast ccVersion "12.0";
+         znver4         = versionAtLeast ccVersion "16.0";
++        znver5         = versionAtLeast ccVersion "19.1";
+       }.${arch} or true
+     else
+       false;

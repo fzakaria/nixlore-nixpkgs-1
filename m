@@ -1,18 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owntone: init at 28.11
-Date: Sun, 09 Feb 2025 19:44:53 +0000
-Message-ID: <380701.r2604444085@nixpkgs.nixlore.dev>
-In-Reply-To: <380701@nixpkgs.nixlore.dev>
-References: <380701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electrum: add patch for aiorpcx 0.24 compatibility
+Date: Sun, 09 Feb 2025 19:49:49 +0000
+Message-ID: <380708.c2646557936@nixpkgs.nixlore.dev>
+In-Reply-To: <380708@nixpkgs.nixlore.dev>
+References: <380708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380701#pullrequestreview-2604444085
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380708#issuecomment-2646557936
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+posPatches patches contrib/requirements/requirements.txt which you claim does not exist
 
-@hensoko thank you for contributing! usually the PR should be named:
-`owntone: init at 28.11` like `<package>: init at <version>` when adding a package
+is that true?

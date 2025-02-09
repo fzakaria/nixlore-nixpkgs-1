@@ -1,15 +1,17 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stalwart-mail: support adding secrets
-Date: Sun, 09 Feb 2025 16:33:38 +0000
-Message-ID: <380588.r2604309812@nixpkgs.nixlore.dev>
-In-Reply-To: <380588@nixpkgs.nixlore.dev>
-References: <380588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zashboard: init at 1.62.1
+Date: Sun, 09 Feb 2025 16:34:15 +0000
+Message-ID: <380665.r2604309936@nixpkgs.nixlore.dev>
+In-Reply-To: <380665@nixpkgs.nixlore.dev>
+References: <380665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380588#pullrequestreview-2604309812
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380665#pullrequestreview-2604309936
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqitchSqlite: init at 1.5.0
-Date: Sun, 09 Feb 2025 12:42:36 +0000
-Message-ID: <378734.merged.1739104956@nixpkgs.nixlore.dev>
-In-Reply-To: <378734@nixpkgs.nixlore.dev>
-References: <378734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dependency-track: 4.12.2 -> 4.12.4
+Date: Sun, 09 Feb 2025 15:56:23 +0000
+Message-ID: <378560.c2646370094@nixpkgs.nixlore.dev>
+In-Reply-To: <378560@nixpkgs.nixlore.dev>
+References: <378560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378734
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378560#issuecomment-2646370094
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63f99d9b2d940d708701e2d231628d8af90c9154.
+tests are failing

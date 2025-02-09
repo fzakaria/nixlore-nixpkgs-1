@@ -1,41 +1,19 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] pkgsCross.aarch64-darwin.discord-canary: 0.0.692 -> 0.0.696
-Date: Sun, 09 Feb 2025 18:24:31 +0000
-Message-ID: <380693.patch.c60ebd5bce38@nixpkgs.nixlore.dev>
-In-Reply-To: <380693@nixpkgs.nixlore.dev>
-References: <380693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.neo: 0.13.4 -> 0.14.0
+Date: Sun, 09 Feb 2025 18:31:34 +0000
+Message-ID: <380557.r2604330872@nixpkgs.nixlore.dev>
+In-Reply-To: <380557@nixpkgs.nixlore.dev>
+References: <380557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380693/commits/c60ebd5bce38edc14f988093cd40dba51b8f1439
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380557#pullrequestreview-2604330872
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c0cc307ab3303bbcb1d6b3dae6be47522590d959)
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 036257c20521..8a17fadd08bc 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -18,7 +18,7 @@ let
-       {
-         stable = "0.0.335";
-         ptb = "0.0.159";
--        canary = "0.0.692";
-+        canary = "0.0.696";
-         development = "0.0.78";
-       };
-   version = versions.${branch};
-@@ -52,7 +52,7 @@ let
-       };
-       canary = fetchurl {
-         url = "https://canary.dl2.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
--        hash = "sha256-xA9TU6ODC6c8m+dLHxc5ZxD+SmTfXIjXl1wbA5JVay4=";
-+        hash = "sha256-N53fCN9QL1oOavM0m8iofRsCRMaxsafsseBr+XuxfKc=";
-       };
-       development = fetchurl {
-         url = "https://development.dl2.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
+Diff and changelog LGTM, and this PR unbreaks the package due to (mostly) supporting Numpy 2.x.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>

@@ -1,49 +1,130 @@
-From: "joyanhui" <joyanhui@users.noreply.github.com>
+From: "joyanhui" <joyanhui@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] another-redis-desktop-manager: init at 1.7.1
-Date: Sun, 09 Feb 2025 08:46:57 +0000
-Message-ID: <380564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] another-redis-desktop-manager: init at 1.7.1
+Date: Sun, 09 Feb 2025 08:46:58 +0000
+Message-ID: <380564.patch.229bdaba4c66@nixpkgs.nixlore.dev>
+In-Reply-To: <380564@nixpkgs.nixlore.dev>
+References: <380564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380564/commits/229bdaba4c662e2ebd75889bbd6e53a82dadf9b2
 X-GitHub-Login: joyanhui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the Another RedisDesktop Manager  package at 1.7.1. Also adds @joyanhui  as a maintainer of the package.
-
-Another Redis Desktop Manager offers functionalities similar to RedisInsight, yet it provides more user-friendly and convenient management for JSON and other formatted string keys.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix               |  6 ++
+ .../another-redis-desktop-manager/package.nix | 87 +++++++++++++++++++
+ 2 files changed, 93 insertions(+)
+ create mode 100644 pkgs/by-name/an/another-redis-desktop-manager/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380564
-base-commit: 112e26deb4d243f8edc5c76b1cdd77fc9be76c87
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b0baa641afee..2a05c64f333a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11449,6 +11449,12 @@
+     githubId = 3170771;
+     name = "Jo Vandeginste";
+   };
++  joyanhui = {
++    email = "leiyanhui@gmail.com";
++    github = "joyanhui";
++    githubId = 40133116;
++    name = "Lei Yanhui";
++  };
+   jpagex = {
+     name = "Jérémy Pagé";
+     email = "contact@jeremypage.me";
+diff --git a/pkgs/by-name/an/another-redis-desktop-manager/package.nix b/pkgs/by-name/an/another-redis-desktop-manager/package.nix
+new file mode 100644
+index 000000000000..800065a2f985
+--- /dev/null
++++ b/pkgs/by-name/an/another-redis-desktop-manager/package.nix
+@@ -0,0 +1,87 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  undmg,
++  appimageTools,
++  libxshmfence,
++}:
++let
++  pname = "another-redis-desktop-manager";
++  version = "1.7.1";
++  src =
++    fetchurl
++      {
++        x86_64-linux = {
++          url = "https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v${version}/Another-Redis-Desktop-Manager-linux-${version}-x86_64.AppImage";
++          hash = "sha256-XuS4jsbhUproYUE2tncT43R6ErYB9WTg6d7s16OOxFQ=";
++        };
++        aarch64-linux = {
++          url = "https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v${version}/Another-Redis-Desktop-Manager-linux-${version}-arm64.AppImage";
++          hash = "sha256-0WXWl0UAQBqJlvt2MNpNHuqmEAlIlvY0FfHXu4LKkcY=";
++        };
++        x86_64-darwin = {
++          url = "https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v${version}/Another-Redis-Desktop-Manager-mac-${version}-x64.dmg";
++          hash = "sha256-UqwzgxBSZR0itCknKzBClEX3w9aFKFhGIiVUQNYDVEM=";
++        };
++        aarch64-darwin = {
++          url = "https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v${version}/Another-Redis-Desktop-Manager-mac-${version}-arm64.dmg";
++          hash = "sha256-LjmZCauxwk+WP80L9i5JOr12s212fX+p4xveZgCPM7w=";
++        };
++      }
++      .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.system}");
++  meta = {
++    description = "A faster, better and more stable redis desktop manager";
++    longDescription = ''
++      Faster, better, more stable Redis Desktop (GUI) management client, compatible with Windows, Mac, Linux, superior performance, easy to load massive key values.
++      Supports Sentinel, clustering, ssh channels, ssl authentication, stream, subscribe, tree view, command line, and dark mode; A variety of formatting methods, and even the ability to customize formatting scripts,
++    '';
++    homepage = "https://github.com/qishibo/AnotherRedisDesktopManager";
++    changelog = "https://github.com/qishibo/AnotherRedisDesktopManager?tab=readme-ov-file#feature-log";
++    license = lib.licenses.mit;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [
++      joyanhui
++    ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    mainProgram = "another-redis-desktop-manager";
++  };
++  appimageContents = appimageTools.extract { inherit pname version src; };
++in
++if stdenv.hostPlatform.isDarwin then
++  stdenv.mkDerivation {
++    inherit
++      pname
++      version
++      src
++      meta
++      ;
++    sourceRoot = ".";
++    nativeBuildInputs = [ undmg ];
++    installPhase = ''
++      runHook preInstall
++      mkdir -p $out/Applications
++      cp -r *.app $out/Applications/
++      runHook postInstall
++    '';
++  }
++else
++  appimageTools.wrapType2 {
++    inherit
++      pname
++      version
++      src
++      meta
++      ;
++    extraPkgs = pkgs: [
++      libxshmfence
++    ];
++    extraInstallCommands = ''
++      mkdir -p $out/share/${pname}
++      cp -a ${appimageContents}/{locales,resources} $out/share/${pname}
++      cp -a ${appimageContents}/usr/share/icons $out/share/
++      install -Dm 444 ${appimageContents}/${pname}.desktop -t $out/share/applications
++      substituteInPlace $out/share/applications/${pname}.desktop \
++        --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=${pname}'
++    '';
++  }

@@ -1,26 +1,51 @@
-From: "js6pak" <js6pak@users.noreply.github.com>
+From: "BlastboomStrice" <BlastboomStrice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gpu-screen-recorder{,-gtk}: add passthru.updateScript, update
-Date: Sat, 08 Feb 2025 19:30:47 +0000
-Message-ID: <367552.rc1947934349@nixpkgs.nixlore.dev>
-In-Reply-To: <367552.rc1947899082@nixpkgs.nixlore.dev>
-References: <367552@nixpkgs.nixlore.dev> <367552.rc1947899082@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_siril_1.2.4_=E2=86=92_1.2.5?=
+Date: Sun, 09 Feb 2025 10:49:39 +0000
+Message-ID: <367476.c2646173179@nixpkgs.nixlore.dev>
+In-Reply-To: <367476@nixpkgs.nixlore.dev>
+References: <367476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367552#discussion_r1947934349
-X-GitHub-Login: js6pak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367476#issuecomment-2646173179
+X-GitHub-Login: BlastboomStrice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gp/gpu-screen-recorder/package.nix b/pkgs/by-name/gp/gpu-screen-recorder/package.nix
-> @@ -68,6 +68,11 @@ stdenv.mkDerivation (finalAttrs: {
->      (lib.mesonBool "nvidia_suspend_fix" false)
->    ];
->  
-> +  postPatch = ''
-> +    substituteInPlace extra/gpu-screen-recorder.service \
-> +      --replace-fail "ExecStart=gpu-screen-recorder" "ExecStart=$out/bin/gpu-screen-recorder"
-> +  '';
-> +
+Does this work? Cuz it fails building for me:
 
-Nice catch! While we are here, mind reviewing #367548? :)
+```
+building the system configuration...
+error: builder for '/nix/store/qx2vam5x9hv2y52grg2b2pmd4gr7gy88-wcslib-8.4.drv' failed with exit code 1;
+       last 25 log lines:
+       >      /nix/store/wdap4cr3bnm685f27y9bb6q5b6q18msl-coreutils-9.5/bin/install -c -d -m 775 /nix/store/gl85376qan9mwwn6ak4acjk58iv7inj8-wcslib-8.4/share/doc/wcslib ; \
+       >    fi
+       > /nix/store/wdap4cr3bnm685f27y9bb6q5b6q18msl-coreutils-9.5/bin/install -c -m 444 ../wcslib.pdf /nix/store/gl85376qan9mwwn6ak4acjk58iv7inj8-wcslib-8.4/share/doc/wcslib
+       > if [ ! -d "/nix/store/gl85376qan9mwwn6ak4acjk58iv7inj8-wcslib-8.4/share/doc/wcslib/html/search" ] ; then \
+       >      /nix/store/wdap4cr3bnm685f27y9bb6q5b6q18msl-coreutils-9.5/bin/install -c -d -m 775 /nix/store/gl85376qan9mwwn6ak4acjk58iv7inj8-wcslib-8.4/share/doc/wcslib/html/search ; \
+       >    fi
+       > /nix/store/wdap4cr3bnm685f27y9bb6q5b6q18msl-coreutils-9.5/bin/install -c -m 444 ../html/* /nix/store/gl85376qan9mwwn6ak4acjk58iv7inj8-wcslib-8.4/share/doc/wcslib/html
+       > /nix/store/wdap4cr3bnm685f27y9bb6q5b6q18msl-coreutils-9.5/bin/install -c -m 444 ../html/search/* /nix/store/gl85376qan9mwwn6ak4acjk58iv7inj8-wcslib-8.4/share/doc/wcslib/html/search
+       > make[1]: Leaving directory '/build/wcslib-8.4/doxygen'
+       > Running phase: fixupPhase
+       > Patching '/nix/store/gl85376qan9mwwn6ak4acjk58iv7inj8-wcslib-8.4/lib/pkgconfig/wcslib.pc' includedir to output /nix/store/gl85376qan9mwwn6ak4acjk58iv7inj8-wcslib-8.4
+       > shrinking RPATHs of ELF executables and libraries in /nix/store/gl85376qan9mwwn6ak4acjk58iv7inj8-wcslib-8.4
+       > shrinking /nix/store/gl85376qan9mwwn6ak4acjk58iv7inj8-wcslib-8.4/lib/libwcs.so.8.4
+       > shrinking /nix/store/gl85376qan9mwwn6ak4acjk58iv7inj8-wcslib-8.4/bin/fitshdr
+       > shrinking /nix/store/gl85376qan9mwwn6ak4acjk58iv7inj8-wcslib-8.4/bin/sundazel
+       > shrinking /nix/store/gl85376qan9mwwn6ak4acjk58iv7inj8-wcslib-8.4/bin/tofits
+       > checking for references to /build/ in /nix/store/gl85376qan9mwwn6ak4acjk58iv7inj8-wcslib-8.4...
+       > patching script interpreter paths in /nix/store/gl85376qan9mwwn6ak4acjk58iv7inj8-wcslib-8.4
+       > stripping (with command strip and flags -S -p) in  /nix/store/gl85376qan9mwwn6ak4acjk58iv7inj8-wcslib-8.4/lib /nix/store/gl85376qan9mwwn6ak4acjk58iv7inj8-wcslib-8.4/bin
+       > shrinking RPATHs of ELF executables and libraries in /nix/store/h7w87qb8rzjyn8jjrj5wjxh34ckpmrr0-wcslib-8.4-man
+       > checking for references to /build/ in /nix/store/h7w87qb8rzjyn8jjrj5wjxh34ckpmrr0-wcslib-8.4-man...
+       > gzipping man pages under /nix/store/h7w87qb8rzjyn8jjrj5wjxh34ckpmrr0-wcslib-8.4-man/share/man/
+       > patching script interpreter paths in /nix/store/h7w87qb8rzjyn8jjrj5wjxh34ckpmrr0-wcslib-8.4-man
+       > ERROR: noBrokenSymlinks: the symlink /nix/store/gl85376qan9mwwn6ak4acjk58iv7inj8-wcslib-8.4/share/doc/wcslib/wcslib is reflexive /nix/store/gl85376qan9mwwn6ak4acjk58iv7inj8-wcslib-8.4/share/doc/wcslib/wcslib
+       > ERROR: noBrokenSymlinks: found 0 dangling symlinks and 1 reflexive symlinks
+       For full logs, run 'nix log /nix/store/qx2vam5x9hv2y52grg2b2pmd4gr7gy88-wcslib-8.4.drv'.
+error: 1 dependencies of derivation '/nix/store/85yn2ywslm0lms4qclhnn8ilq31435f7-siril-1.2.6.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/4g5v7b469pi3ahbz0fn28367v4nqgrgv-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/xiki0xc8yxcw7zjh6l76dll3i7ac76di-nixos-system-nixos-25.05.20250208.a79cfe0.drv' failed to build
+
+```

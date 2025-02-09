@@ -1,15 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mame: 0.273 -> 0.274
-Date: Sun, 09 Feb 2025 11:28:52 +0000
-Message-ID: <380556.merged.1739100532@nixpkgs.nixlore.dev>
-In-Reply-To: <380556@nixpkgs.nixlore.dev>
-References: <380556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nakama: init at 3.26.0
+Date: Sun, 09 Feb 2025 11:29:55 +0000
+Message-ID: <380606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380556
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380606
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d73bb6e604b2c5a48050b0aeca5b09859d2768aa.
+Bot-based backport to `release-24.11`, triggered by a label in #378552.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380606
+base-commit: be1d96e4019c18a3a144e8b853a847c954e87bde

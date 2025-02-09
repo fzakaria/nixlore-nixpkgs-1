@@ -1,15 +1,15 @@
-From: "KZDKM" <KZDKM@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] hyprlandPlugins: update remaining plugins to 0.47
-Date: Sun, 09 Feb 2025 01:13:44 +0000
-Message-ID: <378756.c2646009746@nixpkgs.nixlore.dev>
-In-Reply-To: <378756@nixpkgs.nixlore.dev>
-References: <378756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memcached: 1.6.34 -> 1.6.35
+Date: Sun, 09 Feb 2025 06:23:58 +0000
+Message-ID: <378804.merged.1739082238@nixpkgs.nixlore.dev>
+In-Reply-To: <378804@nixpkgs.nixlore.dev>
+References: <378804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378756#issuecomment-2646009746
-X-GitHub-Login: KZDKM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378804
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hyprspace maintainer here, its now fixed for hyprland 0.47+, thanks!
+Merged into staging as b730e61a076563337f1854f0ae89b141a21d30a4.

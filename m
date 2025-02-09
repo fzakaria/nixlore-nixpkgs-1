@@ -1,13 +1,13 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] local-ai: try to fix ARM build
-Date: Sun, 09 Feb 2025 14:50:54 +0000
-Message-ID: <377424.rc1948125116@nixpkgs.nixlore.dev>
-In-Reply-To: <377424.patch.c4a2699c28f9@nixpkgs.nixlore.dev>
-References: <377424@nixpkgs.nixlore.dev> <377424.patch.c4a2699c28f9@nixpkgs.nixlore.dev>
+Date: Sun, 09 Feb 2025 14:53:30 +0000
+Message-ID: <377424.rc1948125785@nixpkgs.nixlore.dev>
+In-Reply-To: <377424.rc1948125116@nixpkgs.nixlore.dev>
+References: <377424@nixpkgs.nixlore.dev> <377424.rc1948125116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377424#discussion_r1948125116
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377424#discussion_r1948125785
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -  enable_avx2 ? true,
 > +  enable_avx ? stdenv.hostPlatform.avxSupport,
 
-avxSupport is false on an default stdenv and llama is not usable with avx. We should use the isx86_64 flag.
+If it is not usable at all, there should be an assert and the platform list updated to x86_64-only

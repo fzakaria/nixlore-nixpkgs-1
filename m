@@ -1,17 +1,15 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] addwater: 1.2.2 -> 1.2.5
-Date: Sun, 09 Feb 2025 17:28:26 +0000
-Message-ID: <379115.r2604319996@nixpkgs.nixlore.dev>
+Date: Sun, 09 Feb 2025 17:28:33 +0000
+Message-ID: <379115.merged.1739122113@nixpkgs.nixlore.dev>
 In-Reply-To: <379115@nixpkgs.nixlore.dev>
 References: <379115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379115#pullrequestreview-2604319996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379115
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+Merged into master as c830051350b1634187bf1a0c7f71e9813d15c3ca.

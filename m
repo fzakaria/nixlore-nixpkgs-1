@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python312Packages.w3lib: 2.2.1 -> 2.3.1, python312Packages.playwrightcapture: 1.27.6 -> 1.27.7, python312Packages.lacuscore: 1.12.8 -> 1.12.9
-Date: Sun, 09 Feb 2025 23:38:40 +0000
-Message-ID: <379560.closed.1739144320@nixpkgs.nixlore.dev>
-In-Reply-To: <379560@nixpkgs.nixlore.dev>
-References: <379560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] softflowd: init at 1.1.1
+Date: Sun, 09 Feb 2025 23:42:32 +0000
+Message-ID: <379809.rc1948270382@nixpkgs.nixlore.dev>
+In-Reply-To: <379809.patch.5d6a9de30a5a@nixpkgs.nixlore.dev>
+References: <379809@nixpkgs.nixlore.dev> <379809.patch.5d6a9de30a5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379560
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379809#discussion_r1948270382
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/so/softflowd/package.nix b/pkgs/by-name/so/softflowd/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    autoreconfHook
+> +  ];
+> +
+> +  buildInputs = [
+> +    libpcap
+> +  ];
+> +
+> +  meta = with lib; {
+
+please remove with lib; as it increases nix eval times and is now discouraged

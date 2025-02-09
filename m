@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stalwart-mail: 0.10.7 -> 0.11.1; stalwart-mail.webadmin: 0.1.20 -> 0.1.21
-Date: Sun, 09 Feb 2025 15:11:20 +0000
-Message-ID: <371532.closed.1739113880@nixpkgs.nixlore.dev>
-In-Reply-To: <371532@nixpkgs.nixlore.dev>
-References: <371532@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: postgresql on darwin with tests enabled
+Date: Sun, 09 Feb 2025 17:54:45 +0000
+Message-ID: <371242.c2646437909@nixpkgs.nixlore.dev>
+In-Reply-To: <371242@nixpkgs.nixlore.dev>
+References: <371242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371532
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371242#issuecomment-2646437909
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Seems like those same errors already appeared in 2022: #198495.
+
+Imho this implies that there must be a way to fix this, very likely via some system configuration.

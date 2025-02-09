@@ -1,39 +1,39 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vifm: 0.13 -> 0.14
-Date: Sun, 09 Feb 2025 08:27:52 +0000
-Message-ID: <380559.patch.cc1de63fd1bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vifm: set mainProgram = vifm
+Date: Sun, 09 Feb 2025 08:27:53 +0000
+Message-ID: <380559.patch.9714d4fec2c9@nixpkgs.nixlore.dev>
 In-Reply-To: <380559@nixpkgs.nixlore.dev>
 References: <380559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380559/commits/cc1de63fd1bf028b1e5804d6f27f078a83907f65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380559/commits/9714d4fec2c96d6ff4fd93b899e2710e3c66144b
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that handling of `vifmrc` changed quite a bit.
+Without the change `vifm-full` can't be ran as:
 
-Changes: https://github.com/vifm/vifm/releases/tag/v0.14
+    $ nix run -f. vifm-full
+    error: unable to execute '...-vifm-full-0.14/bin/vifm-full': No such file or directory
+
+With the change both of the above run fine:
+
+    $ nix run -f. vifm
+    $ nix run -f. vifm-full
 ---
- pkgs/by-name/vi/vifm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/vi/vifm/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/vi/vifm/package.nix b/pkgs/by-name/vi/vifm/package.nix
-index 01c841050cad..0a2e023a46d5 100644
+index 0a2e023a46d5..2110a038fd3d 100644
 --- a/pkgs/by-name/vi/vifm/package.nix
 +++ b/pkgs/by-name/vi/vifm/package.nix
-@@ -23,11 +23,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = if isFullPackage then "vifm-full" else "vifm";
--  version = "0.13";
-+  version = "0.14";
+@@ -69,6 +69,7 @@ stdenv.mkDerivation rec {
  
-   src = fetchurl {
-     url = "https://github.com/vifm/vifm/releases/download/v${version}/vifm-${version}.tar.bz2";
--    hash = "sha256-DZKTdJp5QHat6Wfs3EfRQdheRQNwWUdlORvfGpvUUHU=";
-+    hash = "sha256-JxTdTO9OU+eomAroRF6IJ5EE+BXUf0F/oLit/i89G+0=";
-   };
- 
-   nativeBuildInputs = [
+   meta = with lib; {
+     description = "Vi-like file manager${lib.optionalString isFullPackage "; Includes support for optional features"}";
++    mainProgram = "vifm";
+     maintainers = with maintainers; [ raskin ];
+     platforms = if mediaSupport then platforms.linux else platforms.unix;
+     license = licenses.gpl2;

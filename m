@@ -1,17 +1,15 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] firefly-iii: 6.1.25 -> 6.2.4, firefly-iii-data-importer: 1.5.7 -> 1.6.0
-Date: Sun, 09 Feb 2025 10:05:41 +0000
-Message-ID: <380402.r2604171914@nixpkgs.nixlore.dev>
-In-Reply-To: <380402@nixpkgs.nixlore.dev>
-References: <380402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hoarder: 0.21.0 -> 0.22.0
+Date: Sun, 09 Feb 2025 10:19:10 +0000
+Message-ID: <380388.c2646162926@nixpkgs.nixlore.dev>
+In-Reply-To: <380388@nixpkgs.nixlore.dev>
+References: <380388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380402#pullrequestreview-2604171914
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380388#issuecomment-2646162926
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: PatrickDaG <PatrickDaG@users.noreply.github.com>
+@three Thanks, LGTM. Are you thinking submitting your NixOS config as a module?

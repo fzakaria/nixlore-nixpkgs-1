@@ -1,15 +1,15 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] imagemagick: move to openexr_3
-Date: Sat, 08 Feb 2025 22:59:39 +0000
-Message-ID: <375914.merged.1739055579@nixpkgs.nixlore.dev>
-In-Reply-To: <375914@nixpkgs.nixlore.dev>
-References: <375914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.whey: follow contributing guidelines
+Date: Sun, 09 Feb 2025 00:17:17 +0000
+Message-ID: <375956.c2645994533@nixpkgs.nixlore.dev>
+In-Reply-To: <375956@nixpkgs.nixlore.dev>
+References: <375956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375914
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375956#issuecomment-2645994533
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as a45fa362d887f4d4a7157d95c28ca9ce2899b70e.
+Sorry about that. Fixed by https://github.com/NixOS/nixpkgs/pull/380497.

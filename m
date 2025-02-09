@@ -1,51 +1,41 @@
-From: "AaronVerDow" <AaronVerDow@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] python3.pkgs: add new package camset
-Date: Sun, 09 Feb 2025 22:25:44 +0000
-Message-ID: <380742@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] linux/hardened/patches/5.4: v5.4.288-hardened1 -> v5.4.289-hardened1
+Date: Sun, 09 Feb 2025 22:25:45 +0000
+Message-ID: <380742.patch.37e6eb099b20@nixpkgs.nixlore.dev>
+In-Reply-To: <380742@nixpkgs.nixlore.dev>
+References: <380742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380742/commits/37e6eb099b2080002f91369991000100a370ff83
 X-GitHub-Login: AaronVerDow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add package Camset, a GUI for adjusting Video4Linux webcams and capture devices.
-
-https://github.com/azeam/camset
-
-https://github.com/NixOS/nixpkgs/issues/205100
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit f34c39dfdcbdf7996831618cc08f733d05a62eb8)
 ---
+ pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380742
-base-commit: 28dac497f768bc0f73bf5203ee8aacae4bf299cd
+diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
+index 0334b8a99018..a74307024df7 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/patches.json
++++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
+@@ -22,12 +22,12 @@
+     "5.4": {
+         "patch": {
+             "extra": "-hardened1",
+-            "name": "linux-hardened-v5.4.288-hardened1.patch",
+-            "sha256": "0zqc0xblfy2rj1n8mr2q07apcq1rmqshsi15881df4ml5lkq4y62",
+-            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v5.4.288-hardened1/linux-hardened-v5.4.288-hardened1.patch"
++            "name": "linux-hardened-v5.4.289-hardened1.patch",
++            "sha256": "1gg4awiiggks5biyhkqdlxm7xxkpd754lxibflk3nwfj1rs44iwn",
++            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v5.4.289-hardened1/linux-hardened-v5.4.289-hardened1.patch"
+         },
+-        "sha256": "1zhsb6gwhb6cvijzh7s8rnm4b06klyhb2mxb06gcyfvj0givlvw7",
+-        "version": "5.4.288"
++        "sha256": "043dl195h06hs3zdjd6j1m1zgvmky3s0plrpma75zqf8ab05yghy",
++        "version": "5.4.289"
+     },
+     "6.1": {
+         "patch": {

@@ -1,30 +1,53 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] brlaser: Change maintainers
-Date: Sun, 09 Feb 2025 10:30:27 +0000
-Message-ID: <380593.patch.4d376f1f8c2c@nixpkgs.nixlore.dev>
-In-Reply-To: <380593@nixpkgs.nixlore.dev>
-References: <380593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] khal: fix build
+Date: Sun, 09 Feb 2025 10:35:27 +0000
+Message-ID: <380591.c2646168472@nixpkgs.nixlore.dev>
+In-Reply-To: <380591@nixpkgs.nixlore.dev>
+References: <380591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380593/commits/4d376f1f8c2ccf7266875f78a20a9dc24419dbce
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380591#issuecomment-2646168472
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brlaser/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/br/brlaser/package.nix b/pkgs/by-name/br/brlaser/package.nix
-index b7d5e8cf4488..2cc36dd9d4ed 100644
---- a/pkgs/by-name/br/brlaser/package.nix
-+++ b/pkgs/by-name/br/brlaser/package.nix
-@@ -45,6 +45,6 @@ stdenv.mkDerivation rec {
-     changelog = "https://github.com/Owl-Maintain/brlaser/releases/tag/v${version}";
-     license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ StijnDW ];
-+    maintainers = with lib.maintainers; [ onny ];
-   };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 380591`
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/13224802668
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- khal
+- khal.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- khal
+- khal.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- khal
+- khal.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- khal
+- khal.dist

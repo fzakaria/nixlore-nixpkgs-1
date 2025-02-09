@@ -1,49 +1,57 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: "kpbaks" <kristoffer.pbs@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] crates-lsp: init at version 0.4.3
-Date: Sun, 09 Feb 2025 17:12:35 +0000
-Message-ID: <380675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] crates-lsp: init at version 0.4.1
+Date: Sun, 09 Feb 2025 17:12:36 +0000
+Message-ID: <380675.patch.ad2574fdc048@nixpkgs.nixlore.dev>
+In-Reply-To: <380675@nixpkgs.nixlore.dev>
+References: <380675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380675/commits/ad2574fdc0481c89189d9674519198b17b8315b3
 X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR introduces a new package called [crates-lsp](https://github.com/MathiasPius/crates-lsp). It is a language server for the Rust language's `Cargo.toml` project manifest that will use inlay-hints and diagnostics in your editor to notify you about whether there are updates to your listed dependencies.
-
-For reviewers. I have another [PR](https://github.com/NixOS/nixpkgs/pull/378338) under review that I am waiting to be accepted and merged. That PR also adds me `kpbaks` as a maintainer to the maintainers list. Therefore this PR will refer to a maintainers entry that does not exist on this branch. What is the best way to handle this? Is it to have this PR be put on hold until the other one is resolved?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cr/crates-lsp/package.nix | 32 ++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/cr/crates-lsp/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380675
-base-commit: 09a722cdc19ff8ca212f41ba4799e12e0b8e4837
+diff --git a/pkgs/by-name/cr/crates-lsp/package.nix b/pkgs/by-name/cr/crates-lsp/package.nix
+new file mode 100644
+index 000000000000..5e90d0f98306
+--- /dev/null
++++ b/pkgs/by-name/cr/crates-lsp/package.nix
+@@ -0,0 +1,32 @@
++{
++  fetchFromGitHub,
++  lib,
++  nix-update-script,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "crates-lsp";
++  version = "0.4.1";
++
++  src = fetchFromGitHub {
++    owner = "MathiasPius";
++    repo = "crates-lsp";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-9+0qgdUn5l9oQQavbnR6rHe5zp5WHhGuRyOXt2Dv8Tw=";
++  };
++
++  cargoHash = "sha256-oS6xi8BH5vCVOimYWsDoW0Na7eUXzeHKKSOwpK9wbu8=";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Language Server implementation for Cargo.toml";
++    homepage = "https://github.com/MathiasPius/crates-lsp";
++    changelog = "https://github.com/MathiasPius/crates-lsp/blob/v${finalAttrs.version}/CHANGELOG.md";
++    mainProgram = "crates-lsp";
++    license = [ lib.licenses.mit ];
++    maintainers = [ lib.maintainers.kpbaks ];
++    platforms = lib.platforms.all;
++  };
++})

@@ -1,49 +1,64 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.tailwind: fix build
-Date: Sun, 09 Feb 2025 14:11:51 +0000
-Message-ID: <380641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tailwindcss: use finalAttrs, run install hooks
+Date: Sun, 09 Feb 2025 14:11:52 +0000
+Message-ID: <380641.patch.a6621bdf837f@nixpkgs.nixlore.dev>
+In-Reply-To: <380641@nixpkgs.nixlore.dev>
+References: <380641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380641/commits/a6621bdf837f68f9d2b5c9f24d0e98fdb461ab77
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously:
-
-- https://github.com/NixOS/nixpkgs/pull/364323#issuecomment-2628902991
-- https://github.com/srid/tailwind-haskell/issues/21
-
-This PR moves the override which previously was in nodePackages.tailwindcss into the Haskell override.
-
-https://github.com/NixOS/nixpkgs/blob/25fe86dff71eb20ecb175b3112b8c86c9367a37a/pkgs/development/node-packages/overrides.nix#L261-L280
-
-We also run the preInstall and postInstall hooks in installPhase for tailwindcss, since that's needed, and convert it over to fixed-point style.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This allows for overriding this derivation with `postInstall` and better
+supports other sorts of overriding because of referencing `finalAttrs`
+instead of hard-coding the values from the initial derivation.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/380641
-base-commit: 60f45d354d3fa5a70a3eba6abbe93c46418f10a8
+ pkgs/development/tools/tailwindcss/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/tailwindcss/default.nix b/pkgs/development/tools/tailwindcss/default.nix
+index 51e52e1a49b4..f562cabd500f 100644
+--- a/pkgs/development/tools/tailwindcss/default.nix
++++ b/pkgs/development/tools/tailwindcss/default.nix
+@@ -29,12 +29,12 @@ let
+     }
+     .${system} or throwSystem;
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "tailwindcss";
+   version = "3.4.17";
+ 
+   src = fetchurl {
+-    url = "https://github.com/tailwindlabs/tailwindcss/releases/download/v${version}/tailwindcss-${plat}";
++    url = "https://github.com/tailwindlabs/tailwindcss/releases/download/v${finalAttrs.version}/tailwindcss-${plat}";
+     inherit hash;
+   };
+ 
+@@ -44,13 +44,15 @@ stdenv.mkDerivation rec {
+   dontFixup = true;
+ 
+   installPhase = ''
++    runHook preInstall
+     mkdir -p $out/bin
+-    cp ${src} $out/bin/tailwindcss
++    cp ${finalAttrs.src} $out/bin/tailwindcss
+     chmod 755 $out/bin/tailwindcss
++    runHook postInstall
+   '';
+ 
+   passthru.tests.helptext = runCommand "tailwindcss-test-helptext" { } ''
+-    ${tailwindcss}/bin/tailwindcss --help > $out
++    ${lib.getExe finalAttrs.finalPackage} --help > $out
+   '';
+   passthru.updateScript = ./update.sh;
+ 
+@@ -63,4 +65,4 @@ stdenv.mkDerivation rec {
+     mainProgram = "tailwindcss";
+     platforms = platforms.darwin ++ platforms.linux;
+   };
+-}
++})

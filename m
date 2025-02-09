@@ -1,21 +1,31 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jefferson: relax cstruct dependency
-Date: Sun, 09 Feb 2025 23:36:13 +0000
-Message-ID: <380735.c2646655578@nixpkgs.nixlore.dev>
-In-Reply-To: <380735@nixpkgs.nixlore.dev>
-References: <380735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.identify: 2.6.6 -> 2.6.7
+Date: Sun, 09 Feb 2025 23:37:13 +0000
+Message-ID: <380759.c2646655929@nixpkgs.nixlore.dev>
+In-Reply-To: <380759@nixpkgs.nixlore.dev>
+References: <380759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380735#issuecomment-2646655578
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380759#issuecomment-2646655929
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me. I successfully tested basic functionality of jefferson and unblob by extracting an example image.
+## `nixpkgs-review` result
 
-The diffoscope build failure seems to be related to changed import paths between androguard v3.4.0a1 and v4.1.2.
-https://github.com/androguard/androguard/blob/v3.4.0a1/androguard/core/bytecodes/apk.py
-https://github.com/androguard/androguard/blob/v4.1.2/androguard/core/apk/__init__.py
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Androguard was also recently updated in 47c63624b29bdecf74571d082ebb93d6f3de7767 / https://github.com/NixOS/nixpkgs/pull/375144 (same PR you mentioned above)
+Command: `nixpkgs-review pr 380759`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- pre-commit
+- pre-commit.dist
+- python312Packages.identify
+- python312Packages.identify.dist
+- python313Packages.identify
+- python313Packages.identify.dist

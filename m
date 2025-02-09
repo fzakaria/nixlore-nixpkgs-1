@@ -1,73 +1,80 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ut1999: on darwin, move app bundle into Applications folder and add wrapper at bin/ut1999 so `nix run` can start the app
-Date: Sun, 09 Feb 2025 22:02:47 +0000
-Message-ID: <380727.r2604468815@nixpkgs.nixlore.dev>
-In-Reply-To: <380727@nixpkgs.nixlore.dev>
-References: <380727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jefferson: relax cstruct dependency
+Date: Sun, 09 Feb 2025 22:08:01 +0000
+Message-ID: <380735.c2646622185@nixpkgs.nixlore.dev>
+In-Reply-To: <380735@nixpkgs.nixlore.dev>
+References: <380735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380727#pullrequestreview-2604468815
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380735#issuecomment-2646622185
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Thanks for this, @dwt, in order to be able to `nix run` the ut1999  package the following patch below was necessary for me:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-```patch
-diff --git a/pkgs/by-name/ut/ut1999/package.nix b/pkgs/by-name/ut/ut1999/package.nix
-index 033785d715c6..a0d29f7ed9c2 100644
---- a/pkgs/by-name/ut/ut1999/package.nix
-+++ b/pkgs/by-name/ut/ut1999/package.nix
-@@ -6,6 +6,7 @@
-   undmg,
-   fetchurl,
-   makeDesktopItem,
-+  makeWrapper,
-   copyDesktopItems,
-   libarchive,
-   imagemagick,
-@@ -67,7 +68,7 @@ let
-     }
-     .${stdenv.hostPlatform.system} or (throw "unsupported system: ${stdenv.hostPlatform.system}");
- in
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   name = "ut1999";
-   inherit version;
-   sourceRoot = ".";
-@@ -91,6 +92,7 @@ stdenv.mkDerivation {
-       autoPatchelfHook
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      makeWrapper
-       undmg
-     ];
- 
-@@ -104,15 +106,15 @@ stdenv.mkDerivation {
-     in
-     ''
-       runHook preInstall
--      mkdir -p $out
-+      mkdir -p $out/bin
-     ''
-     + lib.optionalString (stdenv.hostPlatform.isLinux) ''
--      mkdir -p $out/bin
-       cp -r "./*" $out
-     ''
-     + lib.optionalString (stdenv.hostPlatform.isDarwin) ''
-       mkdir -p $out/Applications/
-       cp -r "UnrealTournament.app" $out/Applications/
-+      makeWrapper $out/Applications/UnrealTournament.app/Contents/MacOS/UnrealTournament $out/bin/${finalAttrs.meta.mainProgram}
-     ''
-     + ''
-       chmod -R 755 $out
-@@ -188,4 +190,4 @@ stdenv.mkDerivation {
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     mainProgram = "ut1999";
-   };
--}
-+})
-```
+Command: `nixpkgs-review pr 380735`
+
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/13229941204
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- garble
+
+  :white_check_mark: 6 packages built:
+
+- binwalk
+- ghidra-extensions.ghidraninja-ghidra-scripts
+- jefferson
+- jefferson.dist
+- unblob
+- unblob.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- binwalk
+- ghidra-extensions.ghidraninja-ghidra-scripts
+- jefferson
+- jefferson.dist
+- unblob
+- unblob.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- binwalk
+- ghidra-extensions.ghidraninja-ghidra-scripts
+- jefferson
+- jefferson.dist
+- unblob
+- unblob.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- binwalk
+- ghidra-extensions.ghidraninja-ghidra-scripts
+- jefferson
+- jefferson.dist
+- unblob
+- unblob.dist
+
+---
+
+Not sure why and how to fix, I'm going to continue working on this tomorrow evening.

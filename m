@@ -1,15 +1,63 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-ptb: 0.0.128 -> 0.0.130
+Subject: [PATCH 076/100] separateDebugInfo: fix cleanup, refactor a little
 Date: Sun, 09 Feb 2025 17:42:06 +0000
-Message-ID: <380674.closed.1739122926@nixpkgs.nixlore.dev>
-In-Reply-To: <380674@nixpkgs.nixlore.dev>
-References: <380674@nixpkgs.nixlore.dev>
+Message-ID: <380680.patch.61001472b462@nixpkgs.nixlore.dev>
+In-Reply-To: <380680@nixpkgs.nixlore.dev>
+References: <380680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380674
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380680/commits/61001472b462eba319151fbbc5e4fb7fc8ca4327
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+- cleanup with --ignore-fail-on-non-empty
+- extract destDir and destFile variables
+- unnest all the subshells
+---
+ .../setup-hooks/separate-debug-info.sh        | 28 +++++++++++--------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/build-support/setup-hooks/separate-debug-info.sh b/pkgs/build-support/setup-hooks/separate-debug-info.sh
+index 9cec77b9b0cd..4208aa481d0d 100644
+--- a/pkgs/build-support/setup-hooks/separate-debug-info.sh
++++ b/pkgs/build-support/setup-hooks/separate-debug-info.sh
+@@ -33,21 +33,25 @@ _separateDebugInfo() {
+ 
+         # Extract the debug info.
+         echo "separating debug info from $i (build ID $id)"
+-        mkdir -p "$dst/${id:0:2}"
++
++        destDir=$dst/${id:0:2}
++        destFile=$dst/${id:0:2}/${id:2}.debug
++
++        mkdir -p "$destDir"
++
++        if [ -f "$destFile" ]; then
++            echo "separate-debug-info: warning: multiple files with build id $id found, overwriting"
++        fi
+ 
+         # This may fail, e.g. if the binary is for a different
+         # architecture than we're building for.  (This happens with
+         # firmware blobs in QEMU.)
+-        (
+-            if [ -f "$dst/${id:0:2}/${id:2}.debug" ]
+-            then
+-                echo "separate-debug-info: warning: multiple files with build id $id found, overwriting"
+-            fi
+-            (
+-                $OBJCOPY --only-keep-debug "$i" "$dst/${id:0:2}/${id:2}.debug" &&
+-                # Also a create a symlink <original-name>.debug.
+-                ln -sfn ".build-id/${id:0:2}/${id:2}.debug" "$dst/../$(basename "$i")"
+-            )
+-        ) || rmdir -p "$dst/${id:0:2}"
++        if $OBJCOPY --only-keep-debug "$i" "$destFile"; then
++            # If we succeeded, also a create a symlink <original-name>.debug.
++            ln -sfn ".build-id/${id:0:2}/${id:2}.debug" "$dst/../$(basename "$i")"
++        else
++            # If we failed, try to clean up unnecessary directories
++            rmdir -p "$dst/${id:0:2}" --ignore-fail-on-non-empty
++        fi
+     done < <(find "$prefix" -type f -print0 | sort -z)
+ }

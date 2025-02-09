@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] racket: restore output of static lib
-Date: Sun, 09 Feb 2025 14:13:48 +0000
-Message-ID: <379188.c2646321894@nixpkgs.nixlore.dev>
-In-Reply-To: <379188@nixpkgs.nixlore.dev>
-References: <379188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traderepublic-portfolio-downloader: init at 0.18.0
+Date: Sun, 09 Feb 2025 16:14:41 +0000
+Message-ID: <379381.r2604303646@nixpkgs.nixlore.dev>
+In-Reply-To: <379381@nixpkgs.nixlore.dev>
+References: <379381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379188#issuecomment-2646321894
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379381#pullrequestreview-2604303646
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If Racket is all-static build anyway, is there a likely reason for such an override? (Trying to figure out what I should be merging in all that discussion)
+Approved.
+
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>

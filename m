@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "kuruczgy" <kuruczgy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-24.11] z3_4_12: 4.12.5 -> 4.12.6; z3_4_13: init at 4.13.4; fix Z3 builds
-Date: Sun, 09 Feb 2025 17:01:48 +0000
-Message-ID: <374875.merged.1739120508@nixpkgs.nixlore.dev>
-In-Reply-To: <374875@nixpkgs.nixlore.dev>
-References: <374875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fex: fix tests + minimize set of cloned submodules
+Date: Sun, 09 Feb 2025 19:27:24 +0000
+Message-ID: <374694.c2646550322@nixpkgs.nixlore.dev>
+In-Reply-To: <374694@nixpkgs.nixlore.dev>
+References: <374694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374875
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374694#issuecomment-2646550322
+X-GitHub-Login: kuruczgy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as d40f049c01e565b4bff02a2eb82e7e6efc64e2d7.
+Rebased onto #380700, please merge that one first.

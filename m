@@ -1,23 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk-flutter: 1.3.2 ->1.3.7
-Date: Sun, 09 Feb 2025 07:54:24 +0000
-Message-ID: <380265.rc1948030442@nixpkgs.nixlore.dev>
-In-Reply-To: <380265.rc1948022666@nixpkgs.nixlore.dev>
-References: <380265@nixpkgs.nixlore.dev> <380265.rc1948022666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Reapply #380299
+Date: Sun, 09 Feb 2025 07:55:29 +0000
+Message-ID: <380552.merged.1739087729@nixpkgs.nixlore.dev>
+In-Reply-To: <380552@nixpkgs.nixlore.dev>
+References: <380552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380265#discussion_r1948030442
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380552
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rustdesk-flutter/package.nix b/pkgs/by-name/ru/rustdesk-flutter/package.nix
-> @@ -4,7 +4,7 @@
->    cargo,
->    copyDesktopItems,
->    fetchFromGitHub,
-> -  flutter319,
-> +  flutter,
-
-Oh, that's good. I must've not caught that in the diff.
+Merged into staging as d570710367a99267f01a6869f4dc7ed27160bae9.

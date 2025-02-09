@@ -1,32 +1,44 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/32] zsnes2: remove AndersonTorres from maintainers
-Date: Sun, 09 Feb 2025 23:40:22 +0000
-Message-ID: <380760.patch.044555ea34ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/32] {fsuae,fsuae-launcher}: remove AndersonTorres from maintainers
+Date: Sun, 09 Feb 2025 23:40:23 +0000
+Message-ID: <380760.patch.0cca32ecdabf@nixpkgs.nixlore.dev>
 In-Reply-To: <380760@nixpkgs.nixlore.dev>
 References: <380760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380760/commits/044555ea34edc01f80b3ce6d9a70d585ae602f05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380760/commits/0cca32ecdabf528d059c60df6549901985cf94b3
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No time to migrate it to by-name.
 ---
- pkgs/applications/emulators/zsnes/2.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/fs/fsuae-launcher/package.nix | 1 -
+ pkgs/by-name/fs/fsuae/package.nix          | 2 +-
+ 2 files changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/emulators/zsnes/2.x.nix b/pkgs/applications/emulators/zsnes/2.x.nix
-index 58e537c064ee..94cb5ad8e6e0 100644
---- a/pkgs/applications/emulators/zsnes/2.x.nix
-+++ b/pkgs/applications/emulators/zsnes/2.x.nix
-@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/xyproto/zsnes";
-     description = "Maintained fork of zsnes";
+diff --git a/pkgs/by-name/fs/fsuae-launcher/package.nix b/pkgs/by-name/fs/fsuae-launcher/package.nix
+index 8c587ca300f8..7e756e0bc240 100644
+--- a/pkgs/by-name/fs/fsuae-launcher/package.nix
++++ b/pkgs/by-name/fs/fsuae-launcher/package.nix
+@@ -58,7 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "fs-uae-launcher";
+     maintainers = with lib.maintainers; [
+       sander
+-      AndersonTorres
+     ];
+     platforms = with lib.systems.inspect; patternLogicalAnd patterns.isx86 patterns.isLinux;
+   };
+diff --git a/pkgs/by-name/fs/fsuae/package.nix b/pkgs/by-name/fs/fsuae/package.nix
+index 854538295ba1..bffc46e4dab3 100644
+--- a/pkgs/by-name/fs/fsuae/package.nix
++++ b/pkgs/by-name/fs/fsuae/package.nix
+@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
      license = lib.licenses.gpl2Plus;
--    maintainers = [ lib.maintainers.AndersonTorres ];
-+    maintainers = [ ];
-     platforms = lib.intersectLists lib.platforms.linux lib.platforms.x86;
+     mainProgram = "fs-uae";
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
++    maintainers = with lib.maintainers; [ ];
+     platforms = with lib.systems.inspect; patternLogicalAnd patterns.isx86 patterns.isLinux;
    };
  })

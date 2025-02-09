@@ -1,47 +1,60 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] khal: fix build
-Date: Sun, 09 Feb 2025 10:24:56 +0000
-Message-ID: <380591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] khal: fix build
+Date: Sun, 09 Feb 2025 10:24:57 +0000
+Message-ID: <380591.patch.8d5e860a8b53@nixpkgs.nixlore.dev>
+In-Reply-To: <380591@nixpkgs.nixlore.dev>
+References: <380591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380591/commits/8d5e860a8b535745d64e43b9596c9a6eac3ff916
 X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fix #380562
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/kh/khal/intersphinx.patch | 20 ++++++++++++++++++++
+ pkgs/by-name/kh/khal/package.nix       |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/by-name/kh/khal/intersphinx.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380591
-base-commit: 4ca5e4ed5c83d422cd938860e2b03a20aa88c939
+diff --git a/pkgs/by-name/kh/khal/intersphinx.patch b/pkgs/by-name/kh/khal/intersphinx.patch
+new file mode 100644
+index 000000000000..e3dbb3ad5286
+--- /dev/null
++++ b/pkgs/by-name/kh/khal/intersphinx.patch
+@@ -0,0 +1,20 @@
++From bab4648d4b8b33e401c60e5783f7eddbc16a96f6 Mon Sep 17 00:00:00 2001
++From: Martin Stone <martin@d7415.co.uk>
++Date: Thu, 31 Oct 2024 14:43:22 +0000
++Subject: [PATCH] Replace intersphinx_mapping format removed in Sphinx 8.0.0
++
++Fixes #1356
++---
++ doc/source/conf.py | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/doc/source/conf.py b/doc/source/conf.py
++index 2809221fb..6563ea98e 100644
++--- a/doc/source/conf.py
+++++ b/doc/source/conf.py
++@@ -309,4 +309,4 @@ def write_section(specsection, secname, key, comment, output):
++ 
++ 
++ # Example configuration for intersphinx: refer to the Python standard library.
++-intersphinx_mapping = {'http://docs.python.org/': None}
+++intersphinx_mapping = {'python': ('https://docs.python.org/3', None)}
+diff --git a/pkgs/by-name/kh/khal/package.nix b/pkgs/by-name/kh/khal/package.nix
+index b4151a9c5095..e3e6f533eb1b 100644
+--- a/pkgs/by-name/kh/khal/package.nix
++++ b/pkgs/by-name/kh/khal/package.nix
+@@ -41,6 +41,8 @@ python.pkgs.buildPythonApplication rec {
+     hash = "sha256-YP2kQ/qXPDwvFvlHf+A2Ymvk49dmt5tAnTaOhrOV92M=";
+   };
+ 
++  patches = [ ./intersphinx.patch ];
++
+   build-system = with python.pkgs; [
+     setuptools
+     setuptools-scm

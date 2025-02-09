@@ -1,15 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Improve COSMIC support on NixOS
-Date: Sat, 08 Feb 2025 07:58:17 +0000
-Message-ID: <369113.c2644670907@nixpkgs.nixlore.dev>
-In-Reply-To: <369113@nixpkgs.nixlore.dev>
-References: <369113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos-option: rewrite as a nix script, 2nd try
+Date: Sun, 09 Feb 2025 08:48:46 +0000
+Message-ID: <369151.c2646130555@nixpkgs.nixlore.dev>
+In-Reply-To: <369151@nixpkgs.nixlore.dev>
+References: <369151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369113#issuecomment-2644670907
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369151#issuecomment-2646130555
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Individual PRs for each package is probably the best way to go. This will also encourage making your own changes as you go (e.g. changing `ref` to `tag`, using the new cargo fetcher, etc...) and will help avoid you making incorrect changes like removing my patch.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-option-heisenberg-path/60020/3

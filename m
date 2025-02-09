@@ -1,31 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2025-02-09
-Date: Sun, 09 Feb 2025 17:40:50 +0000
-Message-ID: <380680@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] emacsPackages.magit-delta: fix build
+Date: Sun, 09 Feb 2025 17:40:51 +0000
+Message-ID: <380680.patch.ffb911e9c23d@nixpkgs.nixlore.dev>
+In-Reply-To: <380680@nixpkgs.nixlore.dev>
+References: <380680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380680/commits/ffb911e9c23d6443bd1a9969b11599e89b283371
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/377253
-- next staging-next: #386822
-
-##### Important breakages
-_nothing so far_
-
+https://hydra.nix-community.org/build/3134403
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/380680
-base-commit: d3f8c4d4954e956640b5f22d9d494699df7e6b8c
+ .../editors/emacs/elisp-packages/melpa-packages.nix            | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+index 0428b95f013e..62f476dc5440 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+@@ -447,7 +447,8 @@ let
+ 
+         magit-circleci = buildWithGit super.magit-circleci;
+ 
+-        magit-delta = buildWithGit super.magit-delta;
++        # https://github.com/dandavison/magit-delta/issues/30
++        magit-delta = addPackageRequires (buildWithGit super.magit-delta) [ self.dash ];
+ 
+         orgit = buildWithGit super.orgit;
+ 

@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: allow overriding display name in steam
-Date: Sun, 09 Feb 2025 18:44:31 +0000
-Message-ID: <378855.c2646476208@nixpkgs.nixlore.dev>
-In-Reply-To: <378855@nixpkgs.nixlore.dev>
-References: <378855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: add goModules attribute for update script
+Date: Sun, 09 Feb 2025 19:15:35 +0000
+Message-ID: <378667.r2604438988@nixpkgs.nixlore.dev>
+In-Reply-To: <378667@nixpkgs.nixlore.dev>
+References: <378667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378855#issuecomment-2646476208
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378667#pullrequestreview-2604438988
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #380696
+Approved.
+
+![image0](https://github.com/user-attachments/assets/751ed3da-76c1-453d-beba-ea7ecdea50c9)
+
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

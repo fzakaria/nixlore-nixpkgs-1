@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-24.11] z3_4_12: 4.12.5 -> 4.12.6; z3_4_13: init at 4.13.4; fix Z3 builds
-Date: Sun, 09 Feb 2025 00:04:23 +0000
-Message-ID: <374875.c2645990233@nixpkgs.nixlore.dev>
-In-Reply-To: <374875@nixpkgs.nixlore.dev>
-References: <374875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s2n-tls: 1.5.10 -> 1.5.11
+Date: Sun, 09 Feb 2025 06:20:13 +0000
+Message-ID: <374727.merged.1739082013@nixpkgs.nixlore.dev>
+In-Reply-To: <374727@nixpkgs.nixlore.dev>
+References: <374727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374875#issuecomment-2645990233
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374727
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the tip - I feel like this happens with long-running PR series more often. Should be good now!
+Merged into staging as 41340fdefa1c22308c7d17f145603a88dcae4829.

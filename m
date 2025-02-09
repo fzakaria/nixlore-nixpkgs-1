@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nakama
-Date: Sun, 09 Feb 2025 11:29:07 +0000
-Message-ID: <378491.closed.1739100547@nixpkgs.nixlore.dev>
-In-Reply-To: <378491@nixpkgs.nixlore.dev>
-References: <378491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nakama: init at 3.26.0
+Date: Sun, 09 Feb 2025 11:29:11 +0000
+Message-ID: <378552.c2646186599@nixpkgs.nixlore.dev>
+In-Reply-To: <378552@nixpkgs.nixlore.dev>
+References: <378552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378552#issuecomment-2646186599
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+squashed on merge

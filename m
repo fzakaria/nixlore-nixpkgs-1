@@ -1,15 +1,15 @@
-From: "Tobix99" <Tobix99@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-cli: 2024.12.0 -> 2025.1.2
-Date: Sun, 09 Feb 2025 18:35:25 +0000
-Message-ID: <378937.c2646473083@nixpkgs.nixlore.dev>
-In-Reply-To: <378937@nixpkgs.nixlore.dev>
-References: <378937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-ge-bin: allow overriding display name in steam
+Date: Sun, 09 Feb 2025 18:37:51 +0000
+Message-ID: <378855.merged.1739126271@nixpkgs.nixlore.dev>
+In-Reply-To: <378855@nixpkgs.nixlore.dev>
+References: <378855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378937#issuecomment-2646473083
-X-GitHub-Login: Tobix99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378855
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant Ok nice will try it out 👍🏻
+Merged into master as 54fa31b4f947e1a2070c3efadaa9eeae4a4312ae.

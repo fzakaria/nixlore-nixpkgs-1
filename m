@@ -1,81 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.primp: 0.6.5 -> 0.12.0
-Date: Sun, 09 Feb 2025 22:08:10 +0000
-Message-ID: <379881.c2646622241@nixpkgs.nixlore.dev>
-In-Reply-To: <379881@nixpkgs.nixlore.dev>
-References: <379881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeltachat: 1.155.1 -> 1.155.3
+Date: Sun, 09 Feb 2025 22:10:28 +0000
+Message-ID: <380004.merged.1739139028@nixpkgs.nixlore.dev>
+In-Reply-To: <380004@nixpkgs.nixlore.dev>
+References: <380004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379881#issuecomment-2646622241
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380004
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 379881`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- open-webui
-- open-webui.dist
-- python312Packages.duckduckgo-search
-- python312Packages.duckduckgo-search.dist
-- python312Packages.primp
-- python312Packages.primp.dist
-- python313Packages.duckduckgo-search
-- python313Packages.duckduckgo-search.dist
-- python313Packages.primp
-- python313Packages.primp.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.duckduckgo-search
-- python312Packages.duckduckgo-search.dist
-- python312Packages.primp
-- python312Packages.primp.dist
-- python313Packages.duckduckgo-search
-- python313Packages.duckduckgo-search.dist
-- python313Packages.primp
-- python313Packages.primp.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 10 packages built:
-
-- open-webui
-- open-webui.dist
-- python312Packages.duckduckgo-search
-- python312Packages.duckduckgo-search.dist
-- python312Packages.primp
-- python312Packages.primp.dist
-- python313Packages.duckduckgo-search
-- python313Packages.duckduckgo-search.dist
-- python313Packages.primp
-- python313Packages.primp.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 10 packages built:
-
-- open-webui
-- open-webui.dist
-- python312Packages.duckduckgo-search
-- python312Packages.duckduckgo-search.dist
-- python312Packages.primp
-- python312Packages.primp.dist
-- python313Packages.duckduckgo-search
-- python313Packages.duckduckgo-search.dist
-- python313Packages.primp
-- python313Packages.primp.dist
+Merged into master as 28dac497f768bc0f73bf5203ee8aacae4bf299cd.

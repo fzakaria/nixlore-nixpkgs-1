@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strawberry: 1.2.6 -> 1.2.7
-Date: Sun, 09 Feb 2025 15:14:00 +0000
-Message-ID: <380652.patch.05ef225c2740@nixpkgs.nixlore.dev>
-In-Reply-To: <380652@nixpkgs.nixlore.dev>
-References: <380652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asusctl: 6.1.0 -> 6.1.1
+Date: Sun, 09 Feb 2025 15:14:10 +0000
+Message-ID: <380594.rc1948129987@nixpkgs.nixlore.dev>
+In-Reply-To: <380594.rc1948069296@nixpkgs.nixlore.dev>
+References: <380594@nixpkgs.nixlore.dev> <380594.rc1948069296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380652/commits/05ef225c274019cc6d30c461b76cf400e9ced80a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380594#discussion_r1948129987
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/strawberry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/as/asusctl/package.nix b/pkgs/by-name/as/asusctl/package.nix
+> @@ -93,6 +94,8 @@ rustPlatform.buildRustPackage rec {
+>        --add-needed ${lib.getLib libxkbcommon}/lib/libxkbcommon.so.0
+>    '';
+>  
+> +  passthru.updateScript = nix-update-script { };
 
-diff --git a/pkgs/applications/audio/strawberry/default.nix b/pkgs/applications/audio/strawberry/default.nix
-index 64588ad27d93..2480587792a9 100644
---- a/pkgs/applications/audio/strawberry/default.nix
-+++ b/pkgs/applications/audio/strawberry/default.nix
-@@ -40,13 +40,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "strawberry";
--  version = "1.2.6";
-+  version = "1.2.7";
- 
-   src = fetchFromGitHub {
-     owner = "jonaski";
-     repo = pname;
-     rev = version;
--    hash = "sha256-FfyvSNaO8dE6zz/PNKp/2kJHbauJjmQAhTriRE5lXEk=";
-+    hash = "sha256-EJE6GDyXYMjJUQeTRgmjd0HX3hf4ajSRGsv/2s2oItc=";
-   };
- 
-   # the big strawberry shown in the context menu is *very* much in your face, so use the grey version instead
+We shall really mention this in CONTRIBUTING.md, an increasing number of these are popping up.

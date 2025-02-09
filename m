@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.python-on-whales: cleanup
-Date: Sun, 09 Feb 2025 20:12:07 +0000
-Message-ID: <380694.rc1948230001@nixpkgs.nixlore.dev>
+Date: Sun, 09 Feb 2025 20:13:19 +0000
+Message-ID: <380694.rc1948230185@nixpkgs.nixlore.dev>
 In-Reply-To: <380694.rc1948229194@nixpkgs.nixlore.dev>
 References: <380694@nixpkgs.nixlore.dev> <380694.rc1948229194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380694#discussion_r1948230001
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380694#discussion_r1948230185
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    maintainers = with maintainers; [ bcdarwin ];
 > -    mainProgram = "python-on-whales";
 
-No, the CLI has been deprecated.
+Okay

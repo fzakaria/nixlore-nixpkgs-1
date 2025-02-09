@@ -1,50 +1,76 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "Ludovico Piero" <lewdovico@gnuweeb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wleave: 0.4.1 -> 0.5.1
-Date: Sun, 09 Feb 2025 17:03:38 +0000
-Message-ID: <380673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wleave: 0.4.1 -> 0.5.1
+Date: Sun, 09 Feb 2025 17:03:39 +0000
+Message-ID: <380673.patch.105b640ae114@nixpkgs.nixlore.dev>
+In-Reply-To: <380673@nixpkgs.nixlore.dev>
+References: <380673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380673/commits/105b640ae11406c5b6b01552d531e9c64ec8867e
 X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Update the package to the latest version
-- Format with nixfmt
-
 Full Changelog: https://github.com/AMNatty/wleave/compare/0.4.1...0.5.1
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ludovico Piero <lewdovico@gnuweeb.org>
 ---
+ pkgs/by-name/wl/wleave/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380673
-base-commit: 8f73f996c0e3bbf3c49ab15ee52b731db5d56166
+diff --git a/pkgs/by-name/wl/wleave/package.nix b/pkgs/by-name/wl/wleave/package.nix
+index d83e8b399757..9ba22db2ae39 100644
+--- a/pkgs/by-name/wl/wleave/package.nix
++++ b/pkgs/by-name/wl/wleave/package.nix
+@@ -5,25 +5,25 @@
+   at-spi2-atk,
+   pkg-config,
+   glib,
+-  gtk3,
+-  gtk-layer-shell,
++  gtk4,
++  gtk4-layer-shell,
+   installShellFiles,
+   scdoc,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wleave";
+-  version = "0.4.1";
++  version = "0.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "AMNatty";
+     repo = "wleave";
+     rev = version;
+-    hash = "sha256-PkEj0RlSxhxG9qOJkuMTVj6r0lxsm7V8b1AIaCVaXCQ=";
++    hash = "sha256-xl0JOepQDvYdeTv0LFYzp8QdufKXkayJcHklLBjupeA=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-HDlL/tRc60kLW2qoa/TYKe11RbpX0CCmkPiKa7BRK80=";
++  cargoHash = "sha256-csnArsVk/Ifhi3aO3bSG0mkSA81KACxR/xC1L8JJfmc=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -33,8 +33,8 @@ rustPlatform.buildRustPackage rec {
+ 
+   buildInputs = [
+     at-spi2-atk
+-    gtk3
+-    gtk-layer-shell
++    gtk4
++    gtk4-layer-shell
+     glib
+   ];
+ 
+@@ -63,7 +63,7 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "Wayland-native logout script written in GTK3";
++    description = "Wayland-native logout script written in GTK4";
+     homepage = "https://github.com/AMNatty/wleave";
+     license = licenses.mit;
+     mainProgram = "wleave";

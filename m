@@ -1,19 +1,17 @@
-From: "MarkRijckenberg" <MarkRijckenberg@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Prisma
-Date: Sun, 09 Feb 2025 09:54:30 +0000
-Message-ID: <380427.c2646153887@nixpkgs.nixlore.dev>
-In-Reply-To: <380427@nixpkgs.nixlore.dev>
-References: <380427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.cmake-extras: 1.7 -> 1.8
+Date: Sun, 09 Feb 2025 10:03:20 +0000
+Message-ID: <380514.c2646156883@nixpkgs.nixlore.dev>
+In-Reply-To: <380514@nixpkgs.nixlore.dev>
+References: <380514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380427#issuecomment-2646153887
-X-GitHub-Login: MarkRijckenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380514#issuecomment-2646156883
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Likely root cause of issue is here: #370750 (stdenv: add no-broken-symlinks hook #370750)
+Only package build failure I'm seeing on my end is `net-cpp`, which is preexisting and gets addressed separately.
 
-The hook can be disabled by setting dontCheckForBrokenSymlinks , but that is an ugly workaround, not a real fix.
-
-Correct solution is to fix the 115 dangling symlink issue(s) in the Prisma code.
+Added experimental Qt6 support breaks cmake-extras-based QML plugin installation of `lomiri.lomiri-indicator-network`, which breaks `nixosTests.lomiri-system-settings`. Will fix via force-push.

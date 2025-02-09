@@ -1,18 +1,27 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python313Packages.picologging: fix build; python313Packages.psycopg: 3.2.3 -> 3.2.4 ; litestar: build for all python version
-Date: Sun, 09 Feb 2025 22:52:56 +0000
-Message-ID: <374977.c2646637438@nixpkgs.nixlore.dev>
-In-Reply-To: <374977@nixpkgs.nixlore.dev>
-References: <374977@nixpkgs.nixlore.dev>
+Date: Sun, 09 Feb 2025 23:35:48 +0000
+Message-ID: <374977.rc1948268978@nixpkgs.nixlore.dev>
+In-Reply-To: <374977.patch.ab15e3b7e847@nixpkgs.nixlore.dev>
+References: <374977@nixpkgs.nixlore.dev> <374977.patch.ab15e3b7e847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374977#issuecomment-2646637438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374977#discussion_r1948268978
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wouldn't it be better to package `litestar` as a python package and then added as a top-level package by creating `pkgs/by-name/li/litestar/package.nix` containing:
-```nix
-{ python3Packages }: with python3Packages; toPythonApplication litestar
-```
+> diff --git a/pkgs/development/python-modules/litestar/default.nix b/pkgs/development/python-modules/litestar/default.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +  pname = "litestar";
+> +  version = "2.13.0";
+> +  pyproject = true;
+> +
+> +  build-system = [
+> +    hatchling
+> +  ];
+> +
+
+This should go below `src`.

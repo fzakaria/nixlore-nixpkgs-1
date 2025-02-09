@@ -1,15 +1,15 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plex-desktop: Unable to utilize hardware acceleration for decoding
-Date: Sun, 09 Feb 2025 16:13:00 +0000
-Message-ID: <379807.c2646377901@nixpkgs.nixlore.dev>
-In-Reply-To: <379807@nixpkgs.nixlore.dev>
-References: <379807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ganttproject-bin: 3.3.3312 -> 3.3.3316
+Date: Sun, 09 Feb 2025 16:22:57 +0000
+Message-ID: <379598.merged.1739118177@nixpkgs.nixlore.dev>
+In-Reply-To: <379598@nixpkgs.nixlore.dev>
+References: <379598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379807#issuecomment-2646377901
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379598
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working on removing some flatpak dependencies and outdated drivers [here](https://github.com/detroyejr/nixpkgs/tree/plex-desktop-dependency-cleanup). This might be an improvement.
+Merged into master as 16a9ac0b25b9a240458595f65081c1abf51b21c2.

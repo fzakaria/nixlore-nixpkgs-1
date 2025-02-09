@@ -1,28 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "qxrein" <qxrein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: lldb_19
-Date: Sun, 09 Feb 2025 11:38:19 +0000
-Message-ID: <380196.c2646189651@nixpkgs.nixlore.dev>
-In-Reply-To: <380196@nixpkgs.nixlore.dev>
-References: <380196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pimsync: 0.1.0 -> 0.2.0
+Date: Sun, 09 Feb 2025 11:42:19 +0000
+Message-ID: <380387.c2646191113@nixpkgs.nixlore.dev>
+In-Reply-To: <380387@nixpkgs.nixlore.dev>
+References: <380387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380196#issuecomment-2646189651
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380387#issuecomment-2646191113
+X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Conversation aside (though I find it interesting and relevant fwiw), does anyone know how to fix it? lldb is a dependency of jetbrains ides, so they are broken atm.
-
-A workaround for it is to disable the broken symlink checking behavior:
-```nix
-  nixpkgs.overlays = [
-    (final: prev: {
-      lldb = prev.lldb.overrideAttrs {
-       dontCheckForBrokenSymlinks = true;
-      };
-    })
-  ];
-```
-
-(I only tested it for other packages, and lldb is taking a while to build locally)
+@antonmosich pick https://github.com/NixOS/nixpkgs/commit/1973f788467fa1446f62fa43925dae43c601bd1c and squash other in this PR for getting it merged

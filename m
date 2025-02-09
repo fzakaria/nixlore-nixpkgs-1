@@ -1,15 +1,16 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pokerth: add patch to fix build
-Date: Sun, 09 Feb 2025 02:17:48 +0000
-Message-ID: <375710.closed.1739067468@nixpkgs.nixlore.dev>
-In-Reply-To: <375710@nixpkgs.nixlore.dev>
-References: <375710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] sdl2-compat: init at 2.30.51
+Date: Sun, 09 Feb 2025 02:35:42 +0000
+Message-ID: <375938.c2646035650@nixpkgs.nixlore.dev>
+In-Reply-To: <375938@nixpkgs.nixlore.dev>
+References: <375938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375710
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375938#issuecomment-2646035650
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think you merged with wrong branches or didn't delete previous commit, feel free to make new pull request.
+@nadiaholmquist

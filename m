@@ -1,22 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [haskell-updates] haskellPackages: Stackage LTS 23.5 -> 23.8
-Date: Sun, 09 Feb 2025 20:27:12 +0000
-Message-ID: <380707.c2646571999@nixpkgs.nixlore.dev>
-In-Reply-To: <380707@nixpkgs.nixlore.dev>
-References: <380707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pymilvus: 2.5.3 -> 2.5.4
+Date: Sun, 09 Feb 2025 20:27:21 +0000
+Message-ID: <380690.c2646572028@nixpkgs.nixlore.dev>
+In-Reply-To: <380690@nixpkgs.nixlore.dev>
+References: <380690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380707#issuecomment-2646571999
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380690#issuecomment-2646572028
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applied #380422 on top of this, dropping the fixup.
+> Should we move on without packaging milvus-lite?
 
-Making the following changes, I can build postgrest (both dynamic and static :rocket:):
-- Drop override for `psqueues` in `configuration-common.nix`
-- Drop override for `deferred-folds` in `configuration-common.nix`
-- Keep `doJailbreak super.text-builder` from my fixup (the hackage release after my PR didn't happen because of a CI failure)
-
-I can test more packages, seeing which parts in configuration-common can/need to be dropped now. How would you prefer to have the feedback on that?
+It seems to work fine without it...

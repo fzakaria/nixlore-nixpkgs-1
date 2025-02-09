@@ -1,27 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-on-whales: cleanup
-Date: Sun, 09 Feb 2025 20:14:57 +0000
-Message-ID: <380694.rc1948230393@nixpkgs.nixlore.dev>
-In-Reply-To: <380694.rc1948229194@nixpkgs.nixlore.dev>
-References: <380694@nixpkgs.nixlore.dev> <380694.rc1948229194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anarch: init at 1.0-unstable-2023-09-08
+Date: Sun, 09 Feb 2025 20:17:19 +0000
+Message-ID: <380714.c2646567626@nixpkgs.nixlore.dev>
+In-Reply-To: <380714@nixpkgs.nixlore.dev>
+References: <380714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380694#discussion_r1948230393
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380714#issuecomment-2646567626
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-on-whales/default.nix b/pkgs/development/python-modules/python-on-whales/default.nix
-> @@ -37,12 +38,11 @@ buildPythonPackage rec {
-> [...]
-> -  meta = with lib; {
-> +  meta = {
->      description = "Docker client for Python, designed to be fun and intuitive";
->      homepage = "https://github.com/gabrieldemarmiesse/python-on-whales";
-> -    changelog = "https://github.com/gabrieldemarmiesse/python-on-whales/releases/tag/${src.tag}";
-> -    license = licenses.mit;
-> -    maintainers = with maintainers; [ bcdarwin ];
-> -    mainProgram = "python-on-whales";
+`> /nix/store/5h5ghy2qf6l91l52j6m5vx473zi38vc3-binutils-2.43.1/bin/ld: cannot find /nix/store/y0vi3axnpydl85krg5z3202fc9nww60z-SDL2-2.30.11/lib/libSDL2.a: No such file or directory`
 
-~Ah, thanks, somehow I wasn't sure if it was mandatory for this case, but just checked [https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes](the manual) and it is.~ [disregard, didn't see the above]
+Not sure how to approach this

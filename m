@@ -1,27 +1,23 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.{gdsfactory,kfactory,klayout,rectangle-packer,rectpack,ruamel-yaml-string}: init
-Date: Sat, 08 Feb 2025 09:58:15 +0000
-Message-ID: <355506.rc1947554855@nixpkgs.nixlore.dev>
-In-Reply-To: <355506.rc1947554742@nixpkgs.nixlore.dev>
-References: <355506@nixpkgs.nixlore.dev> <355506.rc1947554742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskellPackages: fixes for pkgsCross.aarch64-android-prebuilt
+Date: Sun, 09 Feb 2025 20:04:25 +0000
+Message-ID: <355543.rc1948228568@nixpkgs.nixlore.dev>
+In-Reply-To: <355543.rc1838881007@nixpkgs.nixlore.dev>
+References: <355543@nixpkgs.nixlore.dev> <355543.rc1838881007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355506#discussion_r1947554855
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355543#discussion_r1948228568
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rectangle-packer/default.nix b/pkgs/development/python-modules/rectangle-packer/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +
-> +  postPatch = ''
-> +    substituteInPlace setup.py \
-> +      --replace-fail 'Cython<3.0.0' 'Cython'
-> +  '';
-> +
-> +  pythonImportsCheck = [ "rpack" ];
-> +
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -54,7 +54,7 @@ in
+>  , profilingDetail ? "exported-functions"
+>  # TODO enable shared libs for cross-compiling
+>  , enableSharedExecutables ? false
+> -, enableSharedLibraries ? !stdenv.hostPlatform.isStatic && (ghc.enableShared or false)
+> +, enableSharedLibraries ? !stdenv.hostPlatform.isStatic && (ghc.enableShared or false) && !stdenv.hostPlatform.useAndroidPrebuilt
 
-That you need to remove the source copy of rpack before testing is a know issue with our testing setup.
+I'd actually note that this problem (`/build` leaking into rpaths` exists in a comment next to the default here. This is not really something we'd expect to be the case forever, a bug somewhere even.

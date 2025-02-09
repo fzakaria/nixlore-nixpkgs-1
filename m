@@ -1,29 +1,60 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silence the noBrokenSymlinks during lldb build
-Date: Sun, 09 Feb 2025 17:13:53 +0000
-Message-ID: <380669.rc1948152122@nixpkgs.nixlore.dev>
-In-Reply-To: <380669.rc1948147688@nixpkgs.nixlore.dev>
-References: <380669@nixpkgs.nixlore.dev> <380669.rc1948147688@nixpkgs.nixlore.dev>
+Subject: Package request: xrdesktop
+Date: Sun, 09 Feb 2025 17:15:02 +0000
+Message-ID: <380676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380669#discussion_r1948152122
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380676
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/lldb.nix b/pkgs/development/compilers/llvm/common/lldb.nix
-> @@ -149,6 +149,11 @@ stdenv.mkDerivation (rec {
->      ln -s $out/bin/*${if lib.versionAtLeast release_version "18" then vscodeExt.name else "-vscode"} $out/share/vscode/extensions/llvm-org.${vscodeExt.name}-${vscodeExt.version}/bin
->    '';
->  
-> +  fixupPhase = ''
-> +    # fix noBrokenSymlinks ERROR
-> +    rm -v -f $out/lib/python3.12/site-packages/lldb/lldb-argdumper
-> +  '';
-> +
+### Nixpkgs version
+
+- Unstable (25.05)
+
+### Describe the package
+
+A library for XR interaction with traditional desktop compositors.
+
+### Upstream homepage
+
+https://gitlab.freedesktop.org/xrdesktop/xrdesktop
+
+### Source URL
+
+https://gitlab.freedesktop.org/xrdesktop/xrdesktop
+
+### License
+
+MIT
+
+### Platforms
+
+x86_64-linux, aarch64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
 
 
-> Or do you think this approach is a waste of time?
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-yes
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/380676

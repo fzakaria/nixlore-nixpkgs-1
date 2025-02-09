@@ -1,19 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feishu: fix broken symlink to libcurl.so
-Date: Sun, 09 Feb 2025 16:53:13 +0000
-Message-ID: <380267.c2646402393@nixpkgs.nixlore.dev>
-In-Reply-To: <380267@nixpkgs.nixlore.dev>
-References: <380267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Phoenix & Dove: init at 2025.02.21.1
+Date: Sun, 09 Feb 2025 16:59:40 +0000
+Message-ID: <380398.rc1948149517@nixpkgs.nixlore.dev>
+In-Reply-To: <380398.rc1948133123@nixpkgs.nixlore.dev>
+References: <380398@nixpkgs.nixlore.dev> <380398.rc1948133123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380267#issuecomment-2646402393
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380398#discussion_r1948149517
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Update: I found that the latest `feishu` package (7.32.11) no longer contains `libcurl.so`, I think we can just delete the line that creates the symlink
+> diff --git a/pkgs/by-name/do/dove/package.nix b/pkgs/by-name/do/dove/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  stdenvNoCC,
+> +  nix-update-script,
+> +}:
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "dove";
+> +  version = "2025.02.01.1";
+> +
+> +  src = fetchzip {
 
-Did you maybe even find a commit upstream where it was removed? That would make it crystal-clear.
-
-But yeah, this sounds reasonable.
+It also fetches the zip.

@@ -1,32 +1,31 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] python313Packages.amshan: skip bulk update
-Date: Sun, 09 Feb 2025 21:55:22 +0000
-Message-ID: <380736.patch.24b53d053ecf@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] python313Packages.meross-iot: mark broken with paho-mqtt v2
+Date: Sun, 09 Feb 2025 21:55:23 +0000
+Message-ID: <380736.patch.19f7ed2c2c9e@nixpkgs.nixlore.dev>
 In-Reply-To: <380736@nixpkgs.nixlore.dev>
 References: <380736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380736/commits/24b53d053ecf1bd358328aca8b6d15be1b772734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380736/commits/19f7ed2c2c9ea4268ec2af4b3910ab568d786a5d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/amshan/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/meross-iot/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/amshan/default.nix b/pkgs/development/python-modules/amshan/default.nix
-index 82eaa056d876..f019474e89b4 100644
---- a/pkgs/development/python-modules/amshan/default.nix
-+++ b/pkgs/development/python-modules/amshan/default.nix
-@@ -37,6 +37,9 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/meross-iot/default.nix b/pkgs/development/python-modules/meross-iot/default.nix
+index 5f037426b477..02f953c0ac8a 100644
+--- a/pkgs/development/python-modules/meross-iot/default.nix
++++ b/pkgs/development/python-modules/meross-iot/default.nix
+@@ -41,6 +41,8 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "meross_iot" ];
  
-   pythonImportsCheck = [ "han" ];
- 
-+  # 2021.12.1 is an older version
-+  passthru.skipBulkUpdate = true;
-+
-   meta = {
-     description = "Decode smart power meter data stream of Cosem HDLC frames used by MBUS";
-     longDescription = ''
+   meta = with lib; {
++    # https://github.com/albertogeniola/MerossIot/pull/413
++    broken = lib.versionAtLeast paho-mqtt.version "2";
+     description = "Python library to interact with Meross devices";
+     homepage = "https://github.com/albertogeniola/MerossIot";
+     changelog = "https://github.com/albertogeniola/MerossIot/releases/tag/${version}";

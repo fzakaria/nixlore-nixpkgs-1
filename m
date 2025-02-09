@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxls: 1.6.2 -> 1.6.3
-Date: Thu, 30 Jan 2025 22:46:07 +0000
-Message-ID: <369072.c2625771244@nixpkgs.nixlore.dev>
-In-Reply-To: <369072@nixpkgs.nixlore.dev>
-References: <369072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-extension-manager: 0.5.1 -> 0.6.0
+Date: Sun, 09 Feb 2025 12:45:07 +0000
+Message-ID: <369069.merged.1739105107@nixpkgs.nixlore.dev>
+In-Reply-To: <369069@nixpkgs.nixlore.dev>
+References: <369069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369072#issuecomment-2625771244
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369069
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #378147
+Merged into master as a6183c57a630f8720b20a431838417dae98f72d4.

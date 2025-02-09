@@ -1,17 +1,20 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.neotest: mark unbroken
-Date: Sun, 09 Feb 2025 16:49:22 +0000
-Message-ID: <380660.r2604312886@nixpkgs.nixlore.dev>
-In-Reply-To: <380660@nixpkgs.nixlore.dev>
-References: <380660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] warp-terminal: 0.2025.01.22.08.02.stable_05 -> 0.2025.02.05.08.02.stable_03
+Date: Sun, 09 Feb 2025 16:50:04 +0000
+Message-ID: <380670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380660#pullrequestreview-2604312886
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380670
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #380465.
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380670
+base-commit: 2260e0a9ff5fc6e2f260566ec09e51a802b19441

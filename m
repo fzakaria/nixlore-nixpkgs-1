@@ -1,15 +1,47 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/starship: doesn't put binary in PATH
-Date: Sun, 09 Feb 2025 18:09:46 +0000
-Message-ID: <380540.c2646444066@nixpkgs.nixlore.dev>
-In-Reply-To: <380540@nixpkgs.nixlore.dev>
-References: <380540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stylelint-lsp: fix build with noBrokenSymlinks
+Date: Sun, 09 Feb 2025 18:15:35 +0000
+Message-ID: <380319.c2646450425@nixpkgs.nixlore.dev>
+In-Reply-To: <380319@nixpkgs.nixlore.dev>
+References: <380319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380540#issuecomment-2646444066
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380319#issuecomment-2646450425
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this can be seen as a bug or feature ? if the module works without polluting PATH, it might be seen as a better solution than adding one. It's easier to add the program than remove it in your nix code. Just add it to packages IMO.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380319`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stylelint-lsp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stylelint-lsp
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- stylelint-lsp
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- stylelint-lsp

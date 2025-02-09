@@ -1,57 +1,40 @@
-From: "datMaffin" <datMaffin@users.noreply.github.com>
+From: "Marvin Dostal" <maffinmaffinmaffinmaffin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rubyPackages: Add debug
-Date: Sun, 09 Feb 2025 21:48:51 +0000
-Message-ID: <380733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rubyPackages: Add debug
+Date: Sun, 09 Feb 2025 21:48:52 +0000
+Message-ID: <380733.patch.10f62108bca9@nixpkgs.nixlore.dev>
+In-Reply-To: <380733@nixpkgs.nixlore.dev>
+References: <380733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380733/commits/10f62108bca9a922814815d4313f08dc93a5b8e5
 X-GitHub-Login: datMaffin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the ruby debug gem.
-
-This gem is the "official" debug gem, but for some reason not bundled in the ruby directly.
-https://rubygems.org/gems/debug
-https://github.com/ruby/debug
-
-## Things done
-
-I tried it out with all the Ruby versions that are supported with 24.11. (3.1, 3.2, 3.3, 3.4).
-
-I am not sure how I could try this out with JRuby, or whether that is something that would need to be checked.
-
-I deleted the sha, and let nix-build tell me the sha. For some reason nix-build did not complain if an incorrect sha was provided. (It only provided the correct sha in case of deleting it.)
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/ruby-packages.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380733
-base-commit: bbfb4914a193f0d0b7ead6ea4f40811f0840508b
+diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
+index 49fd9c7ece37..59ff3ec3f7d9 100644
+--- a/pkgs/top-level/ruby-packages.nix
++++ b/pkgs/top-level/ruby-packages.nix
+@@ -788,6 +788,17 @@
+     };
+     version = "3.3.4";
+   };
++  debug = {
++    dependencies = ["irb" "reline"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "sha256-EeKMp0h1l55hJEQQTzlyvV/7nnkXmQfXrUbbpEvS56Q=";
++      type = "gem";
++    };
++    version = "1.10.0";
++  };
+   dentaku = {
+     dependencies = ["concurrent-ruby"];
+     groups = ["default"];

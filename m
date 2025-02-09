@@ -1,24 +1,44 @@
-From: "coonce" <coonce@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyseerr: fix noBrokenSymlinks
-Date: Sun, 09 Feb 2025 22:35:50 +0000
-Message-ID: <380532.rc1948256301@nixpkgs.nixlore.dev>
-In-Reply-To: <380532.rc1948146932@nixpkgs.nixlore.dev>
-References: <380532@nixpkgs.nixlore.dev> <380532.rc1948146932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flet-client-flutter 0.25.2 -> 0.26.0, better update script
+Date: Sun, 09 Feb 2025 22:47:26 +0000
+Message-ID: <380392.c2646635537@nixpkgs.nixlore.dev>
+In-Reply-To: <380392@nixpkgs.nixlore.dev>
+References: <380392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380532#discussion_r1948256301
-X-GitHub-Login: coonce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380392#issuecomment-2646635537
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/je/jellyseerr/package.nix b/pkgs/by-name/je/jellyseerr/package.nix
-> @@ -54,6 +54,11 @@ stdenv.mkDerivation (finalAttrs: {
->      runHook postBuild
->    '';
->  
-> +  postBuild = ''
-> +    # Clean up broken symlinks left behind by `pnpm prune`
-> +    find node_modules -type l ! -exec test -e {} \; -delete
+## `nixpkgs-review` result
 
-Looks good to me. I'm not sure about the pnpm issue... I tried without the `prune` command and didn't see the `noBrokenSymlinks` error, so it must be leaving something behind.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380392`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 19 packages built:
+
+- flet-client-flutter
+- flet-client-flutter.debug
+- flet-client-flutter.pubcache
+- python312Packages.flet
+- python312Packages.flet-cli
+- python312Packages.flet-cli.dist
+- python312Packages.flet-desktop
+- python312Packages.flet-desktop.dist
+- python312Packages.flet-web
+- python312Packages.flet-web.dist
+- python312Packages.flet.dist
+- python313Packages.flet
+- python313Packages.flet-cli
+- python313Packages.flet-cli.dist
+- python313Packages.flet-desktop
+- python313Packages.flet-desktop.dist
+- python313Packages.flet-web
+- python313Packages.flet-web.dist
+- python313Packages.flet.dist

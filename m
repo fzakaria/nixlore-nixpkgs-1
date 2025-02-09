@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.androguard: fix 4.1.2
-Date: Sun, 09 Feb 2025 12:38:54 +0000
-Message-ID: <380276.merged.1739104734@nixpkgs.nixlore.dev>
-In-Reply-To: <380276@nixpkgs.nixlore.dev>
-References: <380276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oscavmgr: 0.4.3 -> 0.4.4
+Date: Sun, 09 Feb 2025 12:45:25 +0000
+Message-ID: <380541.merged.1739105125@nixpkgs.nixlore.dev>
+In-Reply-To: <380541@nixpkgs.nixlore.dev>
+References: <380541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380276
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380541
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e58bfa1234b1fa0f5c920213f863e9b5c6aff95e.
+Merged into master as aae1e0d07fec5dbfcfb9f49c95790c29a9884876.

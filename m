@@ -1,25 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus: use the non-alias path for dovecot exporter
-Date: Sun, 09 Feb 2025 15:33:09 +0000
-Message-ID: <380619.rc1948133919@nixpkgs.nixlore.dev>
-In-Reply-To: <380619.patch.bb6f723f338b@nixpkgs.nixlore.dev>
-References: <380619@nixpkgs.nixlore.dev> <380619.patch.bb6f723f338b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strawberry: 1.2.6 -> 1.2.7
+Date: Sun, 09 Feb 2025 15:33:59 +0000
+Message-ID: <380652.r2604294506@nixpkgs.nixlore.dev>
+In-Reply-To: <380652@nixpkgs.nixlore.dev>
+References: <380652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380619#discussion_r1948133919
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380652#pullrequestreview-2604294506
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/dovecot.nix b/nixos/modules/services/monitoring/prometheus/exporters/dovecot.nix
-> @@ -89,7 +89,7 @@ in
->      serviceConfig = {
->        DynamicUser = false;
->        ExecStart = ''
-> -        ${pkgs.prometheus-dovecot-exporter}/bin/dovecot_exporter \
-> +        ${pkgs.dovecot_exporter}/bin/dovecot_exporter \
+Approved.
 
-```suggestion
-        ${lib.getExe pkgs.dovecot_exporter} \
-```
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

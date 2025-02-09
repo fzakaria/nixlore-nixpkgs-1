@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] waf: 2.1.4 -> 2.1.5
-Date: Sun, 09 Feb 2025 17:41:07 +0000
-Message-ID: <380680.patch.fe08a6f87bc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] [staging-next] Get util-linux building on Darwin again (#380821)
+Date: Sun, 09 Feb 2025 17:41:08 +0000
+Message-ID: <380680.patch.c823f7add53b@nixpkgs.nixlore.dev>
 In-Reply-To: <380680@nixpkgs.nixlore.dev>
 References: <380680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380680/commits/fe08a6f87bc866fed6dc25edf7b762a7295bc21f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380680/commits/c823f7add53bccee8e3e4658d9e6384b569a6ac3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/waf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/wa/waf/package.nix b/pkgs/by-name/wa/waf/package.nix
-index 77423091ed7a..7a2e4298a0d8 100644
---- a/pkgs/by-name/wa/waf/package.nix
-+++ b/pkgs/by-name/wa/waf/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "waf";
--  version = "2.1.4";
-+  version = "2.1.5";
- 
-   src = fetchFromGitLab {
-     owner = "ita1024";
-     repo = "waf";
-     rev = "waf-${finalAttrs.version}";
--    hash = "sha256-Dt8eo/rY6JRu6teTQM0y7bjMzQjOv3WSL6bcF9g0B8o=";
-+    hash = "sha256-cZ8tt17m1KUGxYPJf+cHf9j8rzNCrGyY8rcZcSvebyY=";
-   };
- 
-   nativeBuildInputs = [
+[nixlore: commit c823f7add53bccee8e3e4658d9e6384b569a6ac3 is a merge and has no patch of its own.]

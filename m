@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jawiki-all-titles-in-ns0: 0-unstable-2025-01-01 -> 0-unstable-2025-02-01
-Date: Sun, 09 Feb 2025 13:35:36 +0000
-Message-ID: <380548.c2646306596@nixpkgs.nixlore.dev>
-In-Reply-To: <380548@nixpkgs.nixlore.dev>
-References: <380548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acr: 2.1.4 -> 2.2.0
+Date: Sun, 09 Feb 2025 13:36:51 +0000
+Message-ID: <380239.c2646307183@nixpkgs.nixlore.dev>
+In-Reply-To: <380239@nixpkgs.nixlore.dev>
+References: <380239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380548#issuecomment-2646306596
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380239#issuecomment-2646307183
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@NixOS/nixpkgs-merge-bot merge

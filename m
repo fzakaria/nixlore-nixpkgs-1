@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] python3Packages.xdis: 6.1.1 -> 6.1.3
-Date: Sun, 09 Feb 2025 21:36:43 +0000
-Message-ID: <380517.merged.1739137003@nixpkgs.nixlore.dev>
-In-Reply-To: <380517@nixpkgs.nixlore.dev>
-References: <380517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pikepdf: 9.5.1 -> 9.5.2
+Date: Sun, 09 Feb 2025 22:09:54 +0000
+Message-ID: <380238.merged.1739138994@nixpkgs.nixlore.dev>
+In-Reply-To: <380238@nixpkgs.nixlore.dev>
+References: <380238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380517
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380238
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 3f1f76f193388c4bbaac4c26dfb0b37a5eab60a4.
+Merged into staging-next as 9bf29b248dcd9c53495df1fc83a3d9463d9d9c2c.

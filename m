@@ -1,27 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vifm: 0.13 -> 0.14
-Date: Sun, 09 Feb 2025 08:35:09 +0000
-Message-ID: <380559.c2646126423@nixpkgs.nixlore.dev>
-In-Reply-To: <380559@nixpkgs.nixlore.dev>
-References: <380559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "perl: 5.40.0 -> 5.40.1; perl538: 5.38.2 -> 5.38.3"
+Date: Sun, 09 Feb 2025 08:35:16 +0000
+Message-ID: <380561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380559#issuecomment-2646126423
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380561
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Reverts NixOS/nixpkgs#375815
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380559`
+Needs more changes to make cross work, discussed in #staging.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vifm
-- vifm-full
+GitHub: https://github.com/NixOS/nixpkgs/pull/380561
+base-commit: fb70653cda9f5f1fad2cd518517bfa1fd12bad55

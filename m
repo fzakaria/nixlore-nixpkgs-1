@@ -1,40 +1,31 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python313Packages.weconnect-mqtt: unpin paho-mqtt
-Date: Sun, 09 Feb 2025 21:55:16 +0000
-Message-ID: <380736.patch.369074d4bd2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] mqtt-exporter: unpin paho-mqtt
+Date: Sun, 09 Feb 2025 21:55:17 +0000
+Message-ID: <380736.patch.f37ff3af3ea3@nixpkgs.nixlore.dev>
 In-Reply-To: <380736@nixpkgs.nixlore.dev>
 References: <380736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380736/commits/369074d4bd2f601fc6ea1ea5eeaf1a1aeb147bca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380736/commits/f37ff3af3ea38672553f40070a433d82563d4345
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/weconnect-mqtt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mq/mqtt-exporter/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/weconnect-mqtt/default.nix b/pkgs/development/python-modules/weconnect-mqtt/default.nix
-index 19a2cd2fb32b..2c7b5045cf83 100644
---- a/pkgs/development/python-modules/weconnect-mqtt/default.nix
-+++ b/pkgs/development/python-modules/weconnect-mqtt/default.nix
-@@ -2,7 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  paho-mqtt_2,
-+  paho-mqtt,
-   pytest-cov-stub,
-   pytestCheckHook,
-   python-dateutil,
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-   build-system = [ setuptools ];
+diff --git a/pkgs/by-name/mq/mqtt-exporter/package.nix b/pkgs/by-name/mq/mqtt-exporter/package.nix
+index 01715b67d838..47464ffe1f9a 100644
+--- a/pkgs/by-name/mq/mqtt-exporter/package.nix
++++ b/pkgs/by-name/mq/mqtt-exporter/package.nix
+@@ -21,7 +21,7 @@ python3.pkgs.buildPythonApplication rec {
+   build-system = with python3.pkgs; [ setuptools ];
  
-   dependencies = [
+   dependencies = with python3.pkgs; [
 -    paho-mqtt_2
 +    paho-mqtt
-     python-dateutil
-     weconnect
-   ] ++ weconnect.optional-dependencies.Images;
+     prometheus-client
+   ];
+ 

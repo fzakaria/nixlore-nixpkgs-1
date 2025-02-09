@@ -1,15 +1,15 @@
-From: "bew" <bew@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rofi-file-browser: Fix build error & warnings
-Date: Sat, 08 Feb 2025 10:58:33 +0000
-Message-ID: <372856.c2644929974@nixpkgs.nixlore.dev>
-In-Reply-To: <372856@nixpkgs.nixlore.dev>
-References: <372856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bc: 1.07.1 -> 1.08.1
+Date: Sun, 09 Feb 2025 06:16:03 +0000
+Message-ID: <372853.merged.1739081763@nixpkgs.nixlore.dev>
+In-Reply-To: <372853@nixpkgs.nixlore.dev>
+References: <372853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372856#issuecomment-2644929974
-X-GitHub-Login: bew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372853
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, thanks!
+Merged into staging as f29019de849c565fd2cf7ee68e68fd743b0d6979.

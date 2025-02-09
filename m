@@ -1,27 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.tailwind: fix build
-Date: Sun, 09 Feb 2025 14:38:16 +0000
-Message-ID: <380641.rc1948122026@nixpkgs.nixlore.dev>
-In-Reply-To: <380641.patch.ec820a8d452a@nixpkgs.nixlore.dev>
-References: <380641@nixpkgs.nixlore.dev> <380641.patch.ec820a8d452a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mini-calc: 3.3.5 -> 3.4.1
+Date: Sun, 09 Feb 2025 14:41:55 +0000
+Message-ID: <380638.r2604274680@nixpkgs.nixlore.dev>
+In-Reply-To: <380638@nixpkgs.nixlore.dev>
+References: <380638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380641#discussion_r1948122026
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380638#pullrequestreview-2604274680
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -1426,6 +1426,16 @@ self: super: builtins.intersectAttrs super {
-> [...]
-> +        # Added a shim for the `tailwindcss` CLI entry point
-> +        nativeBuildInputs = (oa.nativeBuildInputs or []) ++ [ pkgs.buildPackages.makeBinaryWrapper ];
-> +        postInstall = (oa.postInstall or "") + ''
-> +          nodePath=""
-> +          for p in "$out" "${pkgs.nodePackages.postcss}" $plugins; do
-> +            nodePath="$nodePath''${nodePath:+:}$p/lib/node_modules"
-> +          done
-> +          makeWrapper "$out/bin/tailwind" "$out/bin/tailwindcss" --prefix NODE_PATH : "$nodePath"
+Approved.
 
-Shouldn't it be `"$out/bin/tailwindcss" "$out/bin/tailwind" `?
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

@@ -1,47 +1,61 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: llvmPackages.compiler-rt-nolibc
-Date: Sun, 09 Feb 2025 11:24:07 +0000
-Message-ID: <380604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] lib: init lib.fallback
+Date: Sun, 09 Feb 2025 11:27:48 +0000
+Message-ID: <380605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380604
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380605
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`llvmPackages.compiler-rt-nolibc` seems to be broken in different ways on both the `aarch64-android` and `aarch64-android-prebuilt` example platforms. This is especially problematic as it is part of `stdenv`, so these platforms are pretty much unusable.
+Reasoning behind this:
 
-`aarch64-android`:
-```
-$ nix-build '<nixpkgs>' -A pkgsCross.aarch64-android.llvmPackages.compiler-rt-no-libc
+- `if foo == [ ] then foo else something` is verbose to type. I especially dont like to type `foo` twice since it can be very long in some cases (`some.options.path.nested.attrs`)
 
-...
-/build/compiler-rt-src-19.1.7/compiler-rt/lib/builtins/os_version_check.c:287:10: fatal error: 'pthread.h' file not found
-  287 | #include <pthread.h>
-      |          ^~~~~~~~~~~
-1 error generated.
-...
-```
-`aarch64-android-prebuilt`:
-```
-$ nix-build '<nixpkgs>' -A pkgsCross.aarch64-android-prebuilt.llvmPackages.compiler-rt-no-libc
+Some quick grep on gitub yielded this where it could be used:
 
-(The configurePhase seems a little broken too, but is too large to include in this post)
+- https://github.com/NixOS/nixpkgs/blob/7a4c8e8d0d6db84561750f21039153d6ca06400e/nixos/modules/services/web-servers/nginx/default.nix#L317
+- [SameFile]#L324
+- https://github.com/NixOS/nixpkgs/blob/27f79a9daa9ca35b20f25a8effb5e5a75eebc164/lib/options.nix#L327C14-L327C123
+- https://github.com/vinceliuice/grub2-themes/blob/f6ab2438e124f60a340a526543e498e5e33b3c53/flake.nix#L20
+- https://github.com/eamsden/nixos-urbit/blob/b58ce4f19c3be7d5461ef36d022e5f7753e380b9/overlay.nix#L3
 
-...
-Running phase: buildPhase
-build flags: -j16
-ninja: no work to do.
-Running phase: installPhase
-install flags: -j16 install
-[0/1] Install the project...
--- Install configuration: "Release"
-Running phase: fixupPhase
-find: '/nix/store/15nq8gb6fsj4hk18q3kgkskv1nyqy24j-compiler-rt-aarch64-unknown-linux-android-19.1.7-dev': No such file or directory
-error: builder for '/nix/store/1qz3qds4kkra8v190ymkxyk4gk730yh9-compiler-rt-aarch64-unknown-linux-android-19.1.7.drv' failed to produce output path for output 'out' at '/nix/store/1qz3qds4kkra8v190ymkxyk4gk730yh9-compiler-rt-aarch64-unknown-linux-android-19.1.7.drv.chroot/root/nix/store/dx3ix6fh7mwi7g826ngz6qn4gkg4hwcd-compiler-rt-aarch64-unknown-linux-android-19.1.7'
-```
-cc @NixOS/llvm
+I also found that
+
+`lib.fallback a b (a: a)` might make sense instead.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/380604
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380605
+base-commit: f89effcb21cd92848b97f5b109233413eebcd118

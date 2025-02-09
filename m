@@ -1,15 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "chrisheib" <chrisheib@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Init deno language support
-Date: Fri, 07 Feb 2025 16:36:48 +0000
-Message-ID: <326003.c2643429414@nixpkgs.nixlore.dev>
-In-Reply-To: <326003@nixpkgs.nixlore.dev>
-References: <326003@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cura
+Date: Sun, 09 Feb 2025 15:49:42 +0000
+Message-ID: <325896.c2646367262@nixpkgs.nixlore.dev>
+In-Reply-To: <325896@nixpkgs.nixlore.dev>
+References: <325896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326003#issuecomment-2643429414
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325896#issuecomment-2646367262
+X-GitHub-Login: chrisheib
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes there could be a builder that uses the hook but is there any real need for a builder?
+@FliegendeWurst sorry for my noobism, but I couldn't find a tutorial on how to get that working. Is the appimage version installable per nixos config? What do i need to add to get it running? I'm a bit desperate, because all other slicers ive tried so far (orca, bbl studio, prusa) are segfaulting on me... maybe an nvidia bug with the slic3r-engine?

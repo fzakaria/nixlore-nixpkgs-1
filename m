@@ -1,31 +1,19 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mastodon-modules: build failure
-Date: Sun, 09 Feb 2025 10:37:58 +0000
-Message-ID: <380366.c2646169311@nixpkgs.nixlore.dev>
-In-Reply-To: <380366@nixpkgs.nixlore.dev>
-References: <380366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mokuro: 0.2.1 -> 0.2.2
+Date: Sun, 09 Feb 2025 10:39:54 +0000
+Message-ID: <380446.c2646169991@nixpkgs.nixlore.dev>
+In-Reply-To: <380446@nixpkgs.nixlore.dev>
+References: <380446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380366#issuecomment-2646169311
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380446#issuecomment-2646169991
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The symlink causing the failure is created by yarn for the `streaming` workspace. I'm not quite sure why that is, the root workspace doesn't depend on `streaming` directly.
+The file that is fetched is the pytorch model.
 
-But even if its intended by upstream in some way the link would be useless in our build, it can be removed safely. A fix could look like this
+I tried to prefetch it, but the model itself wants to load some extra metadata from the huggingface repo that was not part of the model file.
 
-```nix
-services.mastodon.package = pkgs.mastodon.overrideAttrs (old: {
-  mastodonModules = old.mastodonModules.overrideAttrs (old: {
-    # FIXME: Remove once fixed in nixpkgs. See https://github.com/NixOS/nixpkgs/issues/380366
-    postBuild = ''
-      # Remove workspace "package" as it contains broken symlinks
-      rm -r ~/node_modules/@mastodon
-    '';
-  });
-});
-```
-
-Ideally we could just tell yarn to not create the link though
+There might be a way to do this, but I don't know enough to actually do it.

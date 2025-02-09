@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leocad: 21.03 -> 23.03
-Date: Sun, 09 Feb 2025 21:12:04 +0000
-Message-ID: <375033.merged.1739135524@nixpkgs.nixlore.dev>
-In-Reply-To: <375033@nixpkgs.nixlore.dev>
-References: <375033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fex: fix tests + minimize set of cloned submodules
+Date: Sun, 09 Feb 2025 21:37:29 +0000
+Message-ID: <374694.c2646611813@nixpkgs.nixlore.dev>
+In-Reply-To: <374694@nixpkgs.nixlore.dev>
+References: <374694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375033
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374694#issuecomment-2646611813
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44c4da69ae4e40580c7ee2ec3de3567db502dc25.
+Unfortunately no, but I put it in nixpkgs review requests on Matrix, hopefully it'll get picked up there.

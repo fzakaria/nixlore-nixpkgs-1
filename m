@@ -1,27 +1,17 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Phoenix & Dove: init at 2025.02.21.1
-Date: Sun, 09 Feb 2025 15:38:37 +0000
-Message-ID: <380398.rc1948135030@nixpkgs.nixlore.dev>
-In-Reply-To: <380398.patch.4cc6935210a5@nixpkgs.nixlore.dev>
-References: <380398@nixpkgs.nixlore.dev> <380398.patch.4cc6935210a5@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: lldb_19
+Date: Sun, 09 Feb 2025 15:42:15 +0000
+Message-ID: <380196.c2646363319@nixpkgs.nixlore.dev>
+In-Reply-To: <380196@nixpkgs.nixlore.dev>
+References: <380196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380398#discussion_r1948135030
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380196#issuecomment-2646363319
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dove/package.nix b/pkgs/by-name/do/dove/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  '';
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "A suite of configurations & advanced modifications for Mozilla Thunderbird with a focus on privacy, security, freedom, & usability";
-> +    homepage = "https://dove.celenity.dev/";
-> +    license = lib.licenses.gpl3Plus;
+> I think the fix which would make sense is to patch this: [#380196 (comment)](https://github.com/NixOS/nixpkgs/issues/380196#issuecomment-2644180361)
 
-Why is this gpl3Plus instead of gpl3Only?
+disagree given the added maintenance  burden for pretty much zero benefit, not to mention that it doesn't work given it creates a cycle which breaks the build.

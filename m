@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redmine: 5.1.5 -> 5.1.6
-Date: Sat, 08 Feb 2025 23:24:10 +0000
-Message-ID: <379476.c2645980059@nixpkgs.nixlore.dev>
-In-Reply-To: <379476@nixpkgs.nixlore.dev>
-References: <379476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.lsp-bridge: 0-unstable-2025-01-22 -> 0-unstable-2025-02-03
+Date: Sun, 09 Feb 2025 01:13:17 +0000
+Message-ID: <379509.merged.1739063597@nixpkgs.nixlore.dev>
+In-Reply-To: <379509@nixpkgs.nixlore.dev>
+References: <379509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379476#issuecomment-2645980059
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379509
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the Ruby gems weren't updated.
+Merged into master as ba5da9dadb8a6d37a0329a3ca8042d10c9b5a637.

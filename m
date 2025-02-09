@@ -1,29 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "lschuermann" <lschuermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] postfixadmin: 3.3.13 -> 3.3.15
-Date: Sun, 09 Feb 2025 12:35:05 +0000
-Message-ID: <362517.rc1948081279@nixpkgs.nixlore.dev>
-In-Reply-To: <362517.rc1889325616@nixpkgs.nixlore.dev>
-References: <362517@nixpkgs.nixlore.dev> <362517.rc1889325616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: don't add extra names to ::1
+Date: Sun, 09 Feb 2025 15:30:48 +0000
+Message-ID: <362132.c2646358069@nixpkgs.nixlore.dev>
+In-Reply-To: <362132@nixpkgs.nixlore.dev>
+References: <362132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362517#discussion_r1948081279
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362132#issuecomment-2646358069
+X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/postfixadmin/package.nix b/pkgs/by-name/po/postfixadmin/package.nix
-> @@ -1,30 +1,48 @@
-> [...]
->    src = fetchFromGitHub {
-> -    owner = pname;
-> -    repo = pname;
-> -    rev = "${pname}-${version}";
-> -    sha256 = "sha256-46bc34goAcRvaiyW7z0AvIcd8n61TL6vgLQ+y7nNKBQ=";
-> +    owner = "postfixadmin";
-> +    repo = "postfixadmin";
-> +    rev = "refs/tags/postfixadmin-${finalAttrs.version}";
+@alyssais Let me know how to proceed here---should I open a PR to (by default) mimic the behavior of Fedora / AlmaLinux?
 
-```suggestion
-    tag = "postfixadmin-${finalAttrs.version}";
-```
+I can imagine putting this behind a switch, where its default value depends on whether `systemd-resolved` is used or not, as this clearly breaks expected functionality when using it.

@@ -1,10 +1,12 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "Alexis Praga" <alexis@praga.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dragmap: fix compilation issue
-Date: Sun, 09 Feb 2025 22:48:28 +0000
-Message-ID: <380749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dragmap: fix compilation issue
+Date: Sun, 09 Feb 2025 22:48:29 +0000
+Message-ID: <380749.patch.da0531911b69@nixpkgs.nixlore.dev>
+In-Reply-To: <380749@nixpkgs.nixlore.dev>
+References: <380749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380749/commits/da0531911b6922d1cd5e9bded0ee9882eb58bb9c
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,65 @@ Content-Transfer-Encoding: 8bit
 
 Missing include for Boost.
 Upstream PR: https://github.com/Illumina/DRAGMAP/pull/66
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/dr/dragmap/boost-iterator-range.patch | 12 ++++++++++++
+ pkgs/by-name/dr/dragmap/package.nix                | 14 ++++++++++----
+ 2 files changed, 22 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/dr/dragmap/boost-iterator-range.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380749
-base-commit: 9b901d3a0541dcdfe16a55f2310704e9c7e664f9
+diff --git a/pkgs/by-name/dr/dragmap/boost-iterator-range.patch b/pkgs/by-name/dr/dragmap/boost-iterator-range.patch
+new file mode 100644
+index 000000000000..bd70eab43f49
+--- /dev/null
++++ b/pkgs/by-name/dr/dragmap/boost-iterator-range.patch
+@@ -0,0 +1,12 @@
++diff --git a/src/lib/map/Mapper.cpp b/src/lib/map/Mapper.cpp
++index 6eaa2c5..781988c 100644
++--- a/src/lib/map/Mapper.cpp
+++++ b/src/lib/map/Mapper.cpp
++@@ -22,6 +22,7 @@
++ //#include "common/Crc32Hw.hpp"
++ #include "common/DragenLogger.hpp"
++ #include "map/Mapper.hpp"
+++#include <boost/range/iterator_range.hpp>
++ 
++ namespace dragenos {
++ namespace map {
+diff --git a/pkgs/by-name/dr/dragmap/package.nix b/pkgs/by-name/dr/dragmap/package.nix
+index 9f61cbb3e5e4..2408b01be91d 100644
+--- a/pkgs/by-name/dr/dragmap/package.nix
++++ b/pkgs/by-name/dr/dragmap/package.nix
+@@ -33,6 +33,10 @@ stdenv.mkDerivation (finalAttrs: {
+     # Add missing include cstdint.  Upstream does not accept PR. Issue opened at
+     # https://github.com/Illumina/DRAGMAP/issues/63
+     ./cstdint.patch
++
++    # Missing import in Mapper.cpp
++    # Issue opened upstream https://github.com/Illumina/DRAGMAP/pull/66
++    ./boost-iterator-range.patch
+   ];
+ 
+   env = {
+@@ -53,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # Tests are launched by default from makefile
+   doCheck = false;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Open Source version of Dragen mapper for genomics";
+     mainProgram = "dragen-os";
+     longDescription = ''
+@@ -61,8 +65,10 @@ stdenv.mkDerivation (finalAttrs: {
+       which the Illumina team created to procude the same results as their
+       proprietary DRAGEN hardware.
+     '';
+-    license = licenses.gpl3;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ apraga ];
++    homepage = "https://github.com/Illumina/DRAGMAP";
++    changelog = "https://github.com/Illumina/DRAGMAP/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.gpl3;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with lib.maintainers; [ apraga ];
+   };
+ })

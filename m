@@ -1,17 +1,31 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] posting: init at 2.3.0
-Date: Sun, 09 Feb 2025 22:03:07 +0000
-Message-ID: <353386.r2604468908@nixpkgs.nixlore.dev>
-In-Reply-To: <353386@nixpkgs.nixlore.dev>
-References: <353386@nixpkgs.nixlore.dev>
+Date: Sun, 09 Feb 2025 22:09:51 +0000
+Message-ID: <353386.rc1948251062@nixpkgs.nixlore.dev>
+In-Reply-To: <353386.patch.8fa08cdc675e@nixpkgs.nixlore.dev>
+References: <353386@nixpkgs.nixlore.dev> <353386.patch.8fa08cdc675e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353386#pullrequestreview-2604468908
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353386#discussion_r1948251062
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/po/posting/package.nix b/pkgs/by-name/po/posting/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    repo = "posting";
+> +    tag = version;
+> +    sha256 = "sha256-lL85gJxFw8/e8Js+UCE9VxBMcmWRUkHh8Cq5wTC93KA=";
+> +  };
+> +
+> +  pythonRelaxDeps = true;
+> +
+> +  nativeBuildInputs = [ python3Packages.hatchling ];
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+```suggestion
+  build-system = with python3Packages; [
+    hatchling
+  ];
+```

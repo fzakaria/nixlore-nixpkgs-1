@@ -1,88 +1,44 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bicep: 0.32.4 -> 0.33.93
-Date: Sun, 09 Feb 2025 16:32:47 +0000
-Message-ID: <376909.c2646389116@nixpkgs.nixlore.dev>
+Date: Sun, 09 Feb 2025 16:35:55 +0000
+Message-ID: <376909.c2646392338@nixpkgs.nixlore.dev>
 In-Reply-To: <376909@nixpkgs.nixlore.dev>
 References: <376909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376909#issuecomment-2646389116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376909#issuecomment-2646392338
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 376909`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bicep
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- bicep
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- bicep
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- bicep
-```bash
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-Running phase: configurePhase
-Executing dotnetConfigureHook
-  Determining projects to restore...
-  Restored /build/source/src/Bicep.Local.Extension/Bicep.Local.Extension.csproj (in 526 ms).
-  Restored /build/source/src/Bicep.IO/Bicep.IO.csproj (in 526 ms).
-  Restored /build/source/src/Bicep.Core/Bicep.Core.csproj (in 934 ms).
-  Restored /build/source/src/Bicep.Decompiler/Bicep.Decompiler.csproj (in 939 ms).
-  Restored /build/source/src/Bicep.Local.Deploy/Bicep.Local.Deploy.csproj (in 976 ms).
-  Restored /build/source/src/Bicep.Cli/Bicep.Cli.csproj (in 992 ms).
-  Determining projects to restore...
-  Restored /build/source/src/Bicep.Cli.UnitTests/Bicep.Cli.UnitTests.csproj (in 1.52 sec).
-  6 of 7 projects are up-to-date for restore.
-Finished dotnetConfigureHook
-Running phase: buildPhase
-Executing dotnetBuildHook
-/build/nuget.O6T4GE/fallback/grpc.tools/2.69.0/build/_protobuf/Google.Protobuf.Tools.targets(291,5): error MSB6006: "/build/nuget.O6T4GE/fallback/grpc.tools/2.69.0/tools/linux_arm64/protoc" exited >
-/build/nuget.O6T4GE/fallback/microsoft.build.tasks.git/8.0.0/build/Microsoft.Build.Tasks.Git.targets(25,5): warning : Unable to locate repository with working directory that contains directory '/bu>
-/build/nuget.O6T4GE/fallback/microsoft.sourcelink.common/8.0.0/build/Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is >
-  Bicep.IO -> /build/source/src/Bicep.IO/bin/Release/net8.0/linux-arm64/Azure.Bicep.IO.dll
-/build/nuget.O6T4GE/fallback/microsoft.build.tasks.git/8.0.0/build/Microsoft.Build.Tasks.Git.targets(25,5): warning : Unable to locate repository with working directory that contains directory '/bu>
-/build/nuget.O6T4GE/fallback/microsoft.sourcelink.common/8.0.0/build/Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is >
-  Bicep.Core -> /build/source/src/Bicep.Core/bin/Release/net8.0/linux-arm64/Azure.Bicep.Core.dll
-/build/nuget.O6T4GE/fallback/microsoft.build.tasks.git/8.0.0/build/Microsoft.Build.Tasks.Git.targets(25,5): warning : Unable to locate repository with working directory that contains directory '/bu>
-/build/nuget.O6T4GE/fallback/microsoft.sourcelink.common/8.0.0/build/Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is >
-  Bicep.Decompiler -> /build/source/src/Bicep.Decompiler/bin/Release/net8.0/linux-arm64/Azure.Bicep.Decompiler.dll
-
-Build FAILED.
-
-/build/nuget.O6T4GE/fallback/microsoft.build.tasks.git/8.0.0/build/Microsoft.Build.Tasks.Git.targets(25,5): warning : Unable to locate repository with working directory that contains directory '/bu>
-/build/nuget.O6T4GE/fallback/microsoft.sourcelink.common/8.0.0/build/Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is >
-/build/nuget.O6T4GE/fallback/microsoft.build.tasks.git/8.0.0/build/Microsoft.Build.Tasks.Git.targets(25,5): warning : Unable to locate repository with working directory that contains directory '/bu>
-/build/nuget.O6T4GE/fallback/microsoft.sourcelink.common/8.0.0/build/Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is >
-/build/nuget.O6T4GE/fallback/microsoft.build.tasks.git/8.0.0/build/Microsoft.Build.Tasks.Git.targets(25,5): warning : Unable to locate repository with working directory that contains directory '/bu>
-/build/nuget.O6T4GE/fallback/microsoft.sourcelink.common/8.0.0/build/Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is >
-/build/nuget.O6T4GE/fallback/grpc.tools/2.69.0/build/_protobuf/Google.Protobuf.Tools.targets(291,5): error MSB6006: "/build/nuget.O6T4GE/fallback/grpc.tools/2.69.0/tools/linux_arm64/protoc" exited >
-    6 Warning(s)
-    1 Error(s)
-
-Time Elapsed 00:00:24.36
+```
+hydra-check -c master -a x86_64-darwin bicep
+Build Status for bicep.x86_64-darwin on jobset nixpkgs/trunk
+https://hydra.nixos.org/job/nixpkgs/trunk/bicep.x86_64-darwin
+✔  bicep-0.32.4   2025-02-07  https://hydra.nixos.org/build/287888887
+✔  bicep-0.32.4   2025-01-20  https://hydra.nixos.org/build/285841235
+✔  bicep-0.32.4   2025-01-17  https://hydra.nixos.org/build/285583780
+✔  bicep-0.32.4   2024-12-23  https://hydra.nixos.org/build/282723739
+✔  bicep-0.32.4   2024-12-15  https://hydra.nixos.org/build/282077416
+✔  bicep-0.31.92  2024-12-09  https://hydra.nixos.org/build/281476591
+✔  bicep-0.31.92  2024-12-03  https://hydra.nixos.org/build/280921535
+✔  bicep-0.31.92  2024-11-26  https://hydra.nixos.org/build/279942573
+✔  bicep-0.30.23  2024-11-20  https://hydra.nixos.org/build/279513616
+✔  bicep-0.30.23  2024-11-14  https://hydra.nixos.org/build/278564203
+```
+```
+hydra-check -c master -a aarch64-linux bicep
+Build Status for bicep.aarch64-linux on jobset nixpkgs/trunk
+https://hydra.nixos.org/job/nixpkgs/trunk/bicep.aarch64-linux
+✔  bicep-0.32.4   2025-02-07  https://hydra.nixos.org/build/287992320
+✔  bicep-0.32.4   2025-01-29  https://hydra.nixos.org/build/287241221
+✔  bicep-0.32.4   2025-01-19  https://hydra.nixos.org/build/285874470
+✔  bicep-0.32.4   2025-01-17  https://hydra.nixos.org/build/285585600
+✔  bicep-0.32.4   2024-12-23  https://hydra.nixos.org/build/282913700
+✔  bicep-0.32.4   2024-12-15  https://hydra.nixos.org/build/282077742
+✔  bicep-0.31.92  2024-12-09  https://hydra.nixos.org/build/281548102
+✔  bicep-0.31.92  2024-12-08  https://hydra.nixos.org/build/281474928
+✔  bicep-0.31.92  2024-12-03  https://hydra.nixos.org/build/280997898
+✔  bicep-0.31.92  2024-11-26  https://hydra.nixos.org/build/279977651
+```

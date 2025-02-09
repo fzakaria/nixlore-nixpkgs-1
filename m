@@ -1,123 +1,48 @@
-From: "Nadia Holmquist Pedersen" <nadia@nhp.sh>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdl2-compat: init at 2.30.52
-Date: Sun, 09 Feb 2025 02:45:05 +0000
-Message-ID: <380523.patch.65f3e6c9b368@nixpkgs.nixlore.dev>
-In-Reply-To: <380523@nixpkgs.nixlore.dev>
-References: <380523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Revert "python3Packages.qtile(-extras)" upgrades
+Date: Sun, 09 Feb 2025 03:04:03 +0000
+Message-ID: <380524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380523/commits/65f3e6c9b368ea1754fdcb925b9bb102e90639a7
-X-GitHub-Login: nadiaholmquist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380524
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sdl2-compat/package.nix | 98 +++++++++++++++++++++++++
- 1 file changed, 98 insertions(+)
- create mode 100644 pkgs/by-name/sd/sdl2-compat/package.nix
+qtile was updated but this seems to break xwayland support if running with the wayland backend.
+The real update should be: https://github.com/NixOS/nixpkgs/pull/371737
 
-diff --git a/pkgs/by-name/sd/sdl2-compat/package.nix b/pkgs/by-name/sd/sdl2-compat/package.nix
-new file mode 100644
-index 000000000000..d64f5435a65d
---- /dev/null
-+++ b/pkgs/by-name/sd/sdl2-compat/package.nix
-@@ -0,0 +1,98 @@
-+{
-+  cmake,
-+  lib,
-+  fetchFromGitHub,
-+  monado,
-+  ninja,
-+  nix-update-script,
-+  SDL2_ttf,
-+  SDL2_net,
-+  SDL2_gfx,
-+  SDL2_sound,
-+  SDL2_mixer,
-+  SDL2_image,
-+  sdl3,
-+  stdenv,
-+  testers,
-+  testSupport ? true,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "sdl2-compat";
-+  version = "2.30.52";
-+
-+  src = fetchFromGitHub {
-+    owner = "libsdl-org";
-+    repo = "sdl2-compat";
-+    tag = "release-${finalAttrs.version}";
-+    hash = "sha256-pdY+yrLWIjMTjmKdYvX4DjzXy2cKaw6P90BPu8K163k";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+  ];
-+
-+  buildInputs = [
-+    sdl3
-+  ];
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-+  outputBin = "dev";
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "SDL2COMPAT_TESTS" finalAttrs.finalPackage.doCheck)
-+  ];
-+
-+  doCheck = testSupport && stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+
-+  postFixup =
-+    if stdenv.hostPlatform.isDarwin then
-+      ''
-+        install_name_tool -add_rpath ${lib.makeLibraryPath [ sdl3 ]} $out/lib/libSDL2.dylib
-+      ''
-+    else
-+      ''
-+        patchelf --add-rpath ${lib.makeLibraryPath [ sdl3 ]} $out/lib/libSDL2.so
-+      '';
-+
-+  passthru = {
-+    tests =
-+      let
-+        replaceSDL2 = drv: drv.override { SDL2 = finalAttrs.finalPackage; };
-+      in
-+      {
-+        pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
-+        SDL2_ttf = replaceSDL2 SDL2_ttf;
-+        SDL2_net = replaceSDL2 SDL2_net;
-+        SDL2_gfx = replaceSDL2 SDL2_gfx;
-+        SDL2_sound = replaceSDL2 SDL2_sound;
-+        SDL2_mixer = replaceSDL2 SDL2_mixer;
-+        SDL2_image = replaceSDL2 SDL2_image;
-+      }
-+      // lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+        monado = replaceSDL2 monado;
-+      };
-+
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version-regex"
-+        "release-(.*)"
-+      ];
-+    };
-+  };
-+
-+  meta = {
-+    description = "SDL2 compatibility layer that uses SDL3 behind the scenes";
-+    homepage = "https://libsdl.org";
-+    changelog = "https://github.com/libsdl-org/sdl2-compat/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.zlib;
-+    maintainers = with lib.maintainers; [ nadiaholmquist ];
-+    platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "sdl2_compat" ];
-+  };
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380524
+base-commit: 830fdc986d90a262acc7a8d54886cefea284b760

@@ -1,26 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support: add new hooks
-Date: Sat, 08 Feb 2025 20:15:57 +0000
-Message-ID: <370869.rc1947940653@nixpkgs.nixlore.dev>
-In-Reply-To: <370869.rc1947939618@nixpkgs.nixlore.dev>
-References: <370869@nixpkgs.nixlore.dev> <370869.rc1947939618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] usbutils: 017 -> 018; add darwin support
+Date: Sun, 09 Feb 2025 06:12:07 +0000
+Message-ID: <370911.merged.1739081527@nixpkgs.nixlore.dev>
+In-Reply-To: <370911@nixpkgs.nixlore.dev>
+References: <370911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370869#discussion_r1947940653
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370911
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/writable-tmpdir-as-home.sh b/pkgs/build-support/setup-hooks/writable-tmpdir-as-home.sh
-> @@ -0,0 +1,15 @@
-> +# shellcheck shell=bash
-> +# This setup hook set the HOME environment variable to a writable directory.
-> +
-> +export HOME
-> +
-> +writableTmpDirAsHome () {
-> +    if [ ! -w "$HOME" ]; then
-> +        HOME="$NIX_BUILD_TOP/.home"
-
-Well, break nix-shell _and_ use of the `keepBuildTree` setup hook, as per the linked issue above.
+Merged into staging as 5ee2cc5d40961e1ad6e4daaad6badcf9d52b884a.

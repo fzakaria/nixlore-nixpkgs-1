@@ -1,52 +1,105 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "Alexis Praga" <alexis@praga.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Bwa-mem2: fix compilation issue
-Date: Sun, 09 Feb 2025 21:03:50 +0000
-Message-ID: <380725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] safestringlib: init at 1.2.0-unstable-2024-10-21
+Date: Sun, 09 Feb 2025 21:03:51 +0000
+Message-ID: <380725.patch.d6f2566ca967@nixpkgs.nixlore.dev>
+In-Reply-To: <380725@nixpkgs.nixlore.dev>
+References: <380725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380725/commits/d6f2566ca9670f67419f6bfaa8dc078073be32d0
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- On latest unstable, there are several implicit function declarations in safestrlib, which are new errors instead of warnings.
-safestrlib was not a seperate package but simply a submodule in this nix packages.
-
-I have separated it into a library and updated it to latest unstable, which essentially fixes the issue.
-
-Also, there are no tests upstream (the `test` folder is for benchmarking).
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+To fix compilation issues in bwa-mem2, an update of this library is required.
+Latest, unstable version compiles more easily than the last stable release.
 ---
+ pkgs/by-name/sa/safestringlib/package.nix | 78 +++++++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+ create mode 100644 pkgs/by-name/sa/safestringlib/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380725
-base-commit: d43f1cc1fd189e0d07f8527d790b5882cc1a1231
+diff --git a/pkgs/by-name/sa/safestringlib/package.nix b/pkgs/by-name/sa/safestringlib/package.nix
+new file mode 100644
+index 000000000000..ac049eb4a97c
+--- /dev/null
++++ b/pkgs/by-name/sa/safestringlib/package.nix
+@@ -0,0 +1,78 @@
++{
++  lib,
++  stdenv,
++  cmake,
++  fetchFromGitHub,
++  fetchpatch,
++}:
++
++stdenv.mkDerivation {
++  pname = "safestringlib";
++  # Latest release is 1.2.0 and has compilation issues
++  version = "1.2.0-unstable-2024-10-21";
++
++  src = fetchFromGitHub {
++    owner = "intel";
++    repo = "safestringlib";
++    rev = "e99c03cfafdce5311c4dbf1fd3f916ccc6e300be";
++    hash = "sha256-d+6YDtMtdaS2eW0eIfuwzdQRiExsoexL3fKj7C2zENM=";
++  };
++
++  outputs = [
++    "out"
++  ];
++
++  nativeBuildInputs = [ cmake ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_UNITTESTS" true)
++  ];
++
++  patches = [
++    # https://github.com/intel/safestringlib/issues/74
++    (fetchpatch {
++      name = "darwin-fix";
++      url = "https://github.com/intel/safestringlib/pull/75/commits/3ff9c6234be7dd4ee1dd5cdc2ccbb2c7541adfec.patch";
++      hash = "sha256-4HS7XyKPQSmKczaMCi1s6NxgTNzRZXTds2CXBTbpuAM=";
++    })
++  ];
++
++  # see https://github.com/bwa-mem2/bwa-mem2/issues/93
++  # Skip wmemset too
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    sed -i 's/memset_s/memset8_s/g' include/safe_mem_lib.h
++    sed -i 's/memset_s/memset8_s/g' safeclib/memset16_s.c
++    sed -i 's/memset_s/memset8_s/g' safeclib/memset32_s.c
++    sed -i 's/memset_s/memset8_s/g' safeclib/memset_s.c
++    sed -i 's/memset_s/memset8_s/g' safeclib/wmemset_s.c
++    sed -i 's/ memset_s/ memset8_s/g' unittests/*.c
++    sed -i 's/ wmemset_s/ wmemset8_s/g' unittests/*.c
++  '';
++
++  checkPhase = ''
++    runHook preCheck
++    cd unittests
++    ./safestring_test
++    runHook postCheck
++  '';
++  doCheck = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib
++    cp ../libsafestring_static.a $out/lib/libsafestring.a
++    mkdir -p $out/
++    cp -r ../../include  $out/
++
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://github.com/intel/safestringlib";
++    description = "Safer replacements for C library functions that prevent serious security vulnerabilities";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ apraga ];
++  };
++}

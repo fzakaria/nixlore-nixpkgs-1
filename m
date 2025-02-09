@@ -1,15 +1,15 @@
-From: "zane-weissman" <zane-weissman@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update kanata (v1.7.0 -> v1.8.0-prerelease-1)
-Date: Sun, 09 Feb 2025 16:29:50 +0000
-Message-ID: <380454.closed.1739118590@nixpkgs.nixlore.dev>
-In-Reply-To: <380454@nixpkgs.nixlore.dev>
-References: <380454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ciscoPacketTracer8: fix build with noBrokenSymlinks
+Date: Sun, 09 Feb 2025 16:32:14 +0000
+Message-ID: <380309.c2646388907@nixpkgs.nixlore.dev>
+In-Reply-To: <380309@nixpkgs.nixlore.dev>
+References: <380309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380454
-X-GitHub-Login: zane-weissman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380309#issuecomment-2646388907
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Could you give a few words of explanation why this is the right change to make?

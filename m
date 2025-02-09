@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-displays: update to python3Packages
-Date: Sun, 09 Feb 2025 15:05:11 +0000
-Message-ID: <380573.merged.1739113511@nixpkgs.nixlore.dev>
-In-Reply-To: <380573@nixpkgs.nixlore.dev>
-References: <380573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediamtx: 1.11.2 -> 1.11.3
+Date: Sun, 09 Feb 2025 15:05:47 +0000
+Message-ID: <380569.r2604286392@nixpkgs.nixlore.dev>
+In-Reply-To: <380569@nixpkgs.nixlore.dev>
+References: <380569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380569#pullrequestreview-2604286392
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66e7dd2c38a60d7813a5b2c7d9834f26b3bcd027.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

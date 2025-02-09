@@ -1,44 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flet-client-flutter 0.25.2 -> 0.26.0, better update script
-Date: Sun, 09 Feb 2025 22:47:26 +0000
-Message-ID: <380392.c2646635537@nixpkgs.nixlore.dev>
-In-Reply-To: <380392@nixpkgs.nixlore.dev>
-References: <380392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python313Packages.dateparser: 1.2.0 -> 1.2.1
+Date: Sun, 09 Feb 2025 23:02:07 +0000
+Message-ID: <380346.merged.1739142127@nixpkgs.nixlore.dev>
+In-Reply-To: <380346@nixpkgs.nixlore.dev>
+References: <380346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380392#issuecomment-2646635537
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380346
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380392`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 19 packages built:
-
-- flet-client-flutter
-- flet-client-flutter.debug
-- flet-client-flutter.pubcache
-- python312Packages.flet
-- python312Packages.flet-cli
-- python312Packages.flet-cli.dist
-- python312Packages.flet-desktop
-- python312Packages.flet-desktop.dist
-- python312Packages.flet-web
-- python312Packages.flet-web.dist
-- python312Packages.flet.dist
-- python313Packages.flet
-- python313Packages.flet-cli
-- python313Packages.flet-cli.dist
-- python313Packages.flet-desktop
-- python313Packages.flet-desktop.dist
-- python313Packages.flet-web
-- python313Packages.flet-web.dist
-- python313Packages.flet.dist
+Merged into master as 21aaf7ef9a7b0db667dbd75e8ab72cdcae583ed2.

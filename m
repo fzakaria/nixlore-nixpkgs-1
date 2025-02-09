@@ -1,46 +1,83 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "vfosnar" <vfosnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon-bin: 33.5.1 -> 33.6.0
-Date: Sun, 09 Feb 2025 14:50:00 +0000
-Message-ID: <380647.patch.47d0c5a20cae@nixpkgs.nixlore.dev>
-In-Reply-To: <380647@nixpkgs.nixlore.dev>
-References: <380647@nixpkgs.nixlore.dev>
+Subject: stalwart-mail: WebUI crashes on successful log-in
+Date: Sun, 09 Feb 2025 14:52:52 +0000
+Message-ID: <380648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380647/commits/47d0c5a20cae9ce00da84b56d7008ae3868e7373
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380648
+X-GitHub-Login: vfosnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 598a79d58b2ea0d7d080c4eadeded981e32ffdad)
----
- pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
-index a6f5ef942fa0..3f736802f614 100644
---- a/pkgs/applications/networking/browsers/palemoon/bin.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
-@@ -21,7 +21,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "palemoon-bin";
--  version = "33.5.1";
-+  version = "33.6.0";
- 
-   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
- 
-@@ -172,11 +172,11 @@ stdenv.mkDerivation (finalAttrs: {
-       {
-         gtk3 = fetchzip {
-           urls = urlRegionVariants "gtk3";
--          hash = "sha256-N3z03c4DsEG/L3T4BjOSx7XOGT988ZDshYhgl9TuOQM=";
-+          hash = "sha256-fOha0D8drFbKtfl/UA4MqzBhhBrvS3T81XP09RZQc9c=";
-         };
-         gtk2 = fetchzip {
-           urls = urlRegionVariants "gtk2";
--          hash = "sha256-L+SgmjzilFFK8FcutINVac4MCAPvgJ3OqpwBaQqNlCI=";
-+          hash = "sha256-r8sAkQ7XiYs39VZjvegVgx7KrfB8WyZfcl/XgGV/kwA=";
-         };
-       };
- 
+- Stable (24.11)
+
+### Describe the bug
+
+Loading admin page after authentication fails. Probably a frontend/backend API mismatch.
+
+```
+Failed to deserialize response
+
+data did not match any variant of untagged enum Response
+```
+
+### Steps to reproduce
+
+- Clean install using `stalwart-mail` module
+- Set fallback admin password
+- Log in
+
+### Expected behaviour
+
+Successful log in
+
+### Screenshots
+
+![Image](https://github.com/user-attachments/assets/e084d896-83ad-49cb-b2b4-1df234b6e5c0)
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.6.75, NixOS, 24.11 (Vicuna), 24.11.20250206.f5a32fa`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/nix/store/5bni29qxcvbqygs8asgzd7gf5vvrs6ay-source`
+
+
+### Notify maintainers
+
+@happysalada @onny @oddlama @Pandapip1
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/380648

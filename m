@@ -1,30 +1,27 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/32] clevis: remove AndersonTorres from maintainers
-Date: Sun, 09 Feb 2025 23:40:42 +0000
-Message-ID: <380760.patch.fc8233ba5dbc@nixpkgs.nixlore.dev>
-In-Reply-To: <380760@nixpkgs.nixlore.dev>
-References: <380760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
+Date: Sun, 09 Feb 2025 23:40:48 +0000
+Message-ID: <380691.rc1948270038@nixpkgs.nixlore.dev>
+In-Reply-To: <380691.rc1948167338@nixpkgs.nixlore.dev>
+References: <380691@nixpkgs.nixlore.dev> <380691.rc1948167338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380760/commits/fc8233ba5dbc6f36b2289460e6cd904078b6b411
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r1948270038
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clevis/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+> @@ -153,55 +170,63 @@ Some plugins require overrides in order to function properly. Overrides are plac
+> [...]
+> -## How to maintain an out-of-tree overlay of vim plugins ? {#vim-out-of-tree-overlays}
+> -
+> -You can use the updater script to generate basic packages out of a custom vim
+> -plugin list:
+> -
+> -```
+> -nix-shell -p vimPluginsUpdater --run vim-plugins-updater -i vim-plugin-names -o generated.nix --no-commit
+> +nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater update "https://github.com/folke/lazy.nvim"'
 
-diff --git a/pkgs/by-name/cl/clevis/package.nix b/pkgs/by-name/cl/clevis/package.nix
-index 4dc89fa2acd5..61c85751299d 100644
---- a/pkgs/by-name/cl/clevis/package.nix
-+++ b/pkgs/by-name/cl/clevis/package.nix
-@@ -125,6 +125,6 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     changelog = "https://github.com/latchset/clevis/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    maintainers = with lib.maintainers; [ ];
-   };
- })
+It uses the same system as `add` command. I plan to remove `https://github.com/` that is required for every plugin in the near future

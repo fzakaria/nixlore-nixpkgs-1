@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marwaita-icons: temporarily set dontCheckForBrokenSymlinks
-Date: Sun, 09 Feb 2025 14:43:05 +0000
-Message-ID: <380447.merged.1739112185@nixpkgs.nixlore.dev>
-In-Reply-To: <380447@nixpkgs.nixlore.dev>
-References: <380447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.itemadapter: 0.10.0 -> 0.11.0
+Date: Sun, 09 Feb 2025 14:43:48 +0000
+Message-ID: <380435.r2604275158@nixpkgs.nixlore.dev>
+In-Reply-To: <380435@nixpkgs.nixlore.dev>
+References: <380435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380447
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380435#pullrequestreview-2604275158
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe21d2bdb0147b436018e929afb8a03f6317286f.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

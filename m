@@ -1,43 +1,15 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.polyfactory: 2.18.1-unstable-2024-12-22 -> 2.19.0
-Date: Sun, 09 Feb 2025 14:02:08 +0000
-Message-ID: <380528.c2646316905@nixpkgs.nixlore.dev>
-In-Reply-To: <380528@nixpkgs.nixlore.dev>
-References: <380528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsoncons: 1.1.0 -> 1.2.0
+Date: Sun, 09 Feb 2025 14:03:23 +0000
+Message-ID: <380515.merged.1739109803@nixpkgs.nixlore.dev>
+In-Reply-To: <380515@nixpkgs.nixlore.dev>
+References: <380515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380528#issuecomment-2646316905
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380515
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380528`
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- chatgpt-retrieval-plugin
-- chatgpt-retrieval-plugin.dist
-
-  :x: 4 packages failed to build:
-
-- python312Packages.weaviate-client
-- python312Packages.weaviate-client.dist
-- python313Packages.weaviate-client
-- python313Packages.weaviate-client.dist
-
-  :white_check_mark: 6 packages built:
-
-- litestar
-- litestar.dist
-- python312Packages.polyfactory
-- python312Packages.polyfactory.dist
-- python313Packages.polyfactory
-- python313Packages.polyfactory.dist
+Merged into master as 6bd9ccb61df885c6bd54b530e9ad7f9e803df3e3.

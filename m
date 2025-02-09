@@ -1,21 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/mobilizon: update nginx config, mobilizon: fix media proxy
-Date: Sat, 08 Feb 2025 21:06:45 +0000
-Message-ID: <374273.r2604023738@nixpkgs.nixlore.dev>
-In-Reply-To: <374273@nixpkgs.nixlore.dev>
-References: <374273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv: 4.9.0 -> 4.11.0
+Date: Sun, 09 Feb 2025 06:14:02 +0000
+Message-ID: <374246.merged.1739081642@nixpkgs.nixlore.dev>
+In-Reply-To: <374246@nixpkgs.nixlore.dev>
+References: <374246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374273#pullrequestreview-2604023738
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374246
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-deployed to my instance. Things now work better but not fully but that could also be because of our old instance and maybe our DB is inconsistent or so
-
-LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into staging as e8d711a57e82e21afc70718932f370f72fe43a86.

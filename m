@@ -1,17 +1,15 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `cargo-semver-checks`
-Date: Sat, 08 Feb 2025 15:55:51 +0000
-Message-ID: <368659.c2645803555@nixpkgs.nixlore.dev>
-In-Reply-To: <368659@nixpkgs.nixlore.dev>
-References: <368659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temurin-bin: minor updates
+Date: Sun, 09 Feb 2025 06:18:22 +0000
+Message-ID: <368601.merged.1739081902@nixpkgs.nixlore.dev>
+In-Reply-To: <368601@nixpkgs.nixlore.dev>
+References: <368601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368659#issuecomment-2645803555
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368601
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note that the error results in `check` phase and we can skip it if we want.
-
-Stupid question. How can we skip it?
+Merged into staging as 40495f3b5e5a3108d9928d6c27369906be59b0dd.

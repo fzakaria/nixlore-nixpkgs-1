@@ -1,23 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk-flutter: 1.3.2 ->1.3.7
-Date: Sun, 09 Feb 2025 12:35:22 +0000
-Message-ID: <380265.rc1948081315@nixpkgs.nixlore.dev>
-In-Reply-To: <380265.rc1948022666@nixpkgs.nixlore.dev>
-References: <380265@nixpkgs.nixlore.dev> <380265.rc1948022666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.androguard: fix 4.1.2
+Date: Sun, 09 Feb 2025 12:38:54 +0000
+Message-ID: <380276.merged.1739104734@nixpkgs.nixlore.dev>
+In-Reply-To: <380276@nixpkgs.nixlore.dev>
+References: <380276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380265#discussion_r1948081315
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380276
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rustdesk-flutter/package.nix b/pkgs/by-name/ru/rustdesk-flutter/package.nix
-> @@ -4,7 +4,7 @@
->    cargo,
->    copyDesktopItems,
->    fetchFromGitHub,
-> -  flutter319,
-> +  flutter,
-
-@dasJ @gepbird  Should we keep it stable for someone who override the package?
+Merged into master as e58bfa1234b1fa0f5c920213f863e9b5c6aff95e.

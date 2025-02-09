@@ -1,17 +1,26 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] electrum: add patch for aiorpcx 0.24 compatibility
-Date: Sun, 09 Feb 2025 19:49:49 +0000
-Message-ID: <380708.c2646557936@nixpkgs.nixlore.dev>
-In-Reply-To: <380708@nixpkgs.nixlore.dev>
-References: <380708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owntone: init at 28.11
+Date: Sun, 09 Feb 2025 19:50:29 +0000
+Message-ID: <380701.c2646558132@nixpkgs.nixlore.dev>
+In-Reply-To: <380701@nixpkgs.nixlore.dev>
+References: <380701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380708#issuecomment-2646557936
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380701#issuecomment-2646558132
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-posPatches patches contrib/requirements/requirements.txt which you claim does not exist
+## `nixpkgs-review` result
 
-is that true?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380701`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- owntone

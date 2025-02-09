@@ -1,40 +1,53 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.xfce4-settings: 4.20.0 -> 4.20.1
-Date: Sun, 09 Feb 2025 11:33:53 +0000
-Message-ID: <380607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfce4-settings: 4.20.0 -> 4.20.1
+Date: Sun, 09 Feb 2025 11:33:54 +0000
+Message-ID: <380607.patch.9f49de26057c@nixpkgs.nixlore.dev>
+In-Reply-To: <380607@nixpkgs.nixlore.dev>
+References: <380607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380607/commits/9f49de26057c35d916d4745dcba546f4355f3336
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/xfce-mirror/xfce4-settings/compare/xfce4-settings-4.20.0..xfce4-settings-4.20.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.xfce.org/xfce/xfce4-settings/-/compare/xfce4-settings-4.20.0..xfce4-settings-4.20.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/380607
-base-commit: 53636984a767bba65dc600993b70584588eee6ee
+ pkgs/desktops/xfce/core/xfce4-settings/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/core/xfce4-settings/default.nix b/pkgs/desktops/xfce/core/xfce4-settings/default.nix
+index 53b026f8be4d..5e3713dc7393 100644
+--- a/pkgs/desktops/xfce/core/xfce4-settings/default.nix
++++ b/pkgs/desktops/xfce/core/xfce4-settings/default.nix
+@@ -7,6 +7,8 @@
+ , gtk-layer-shell
+ , glib
+ , libnotify
++, libX11
++, libXext
+ , libxfce4ui
+ , libxfce4util
+ , libxklavier
+@@ -24,9 +26,9 @@
+ mkXfceDerivation {
+   category = "xfce";
+   pname = "xfce4-settings";
+-  version = "4.20.0";
++  version = "4.20.1";
+ 
+-  sha256 = "sha256-0fMuAucyxLr2VzQqAB0CL+HgkHNJctiVNZmUmTNzaPc=";
++  sha256 = "sha256-9BFO1cN0etDHJzkGHl5GKL2qzJTlpaP/qfvfz6KWaMI=";
+ 
+   nativeBuildInputs = [
+     wayland-scanner
+@@ -39,6 +41,8 @@ mkXfceDerivation {
+     gtk3
+     gtk-layer-shell
+     libnotify
++    libX11
++    libXext
+     libxfce4ui
+     libxfce4util
+     libxklavier

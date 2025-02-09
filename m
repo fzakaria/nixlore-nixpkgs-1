@@ -1,17 +1,19 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waytrogen: 0.6.7 -> 0.6.8
-Date: Sun, 09 Feb 2025 07:28:32 +0000
-Message-ID: <380481.r2604137169@nixpkgs.nixlore.dev>
-In-Reply-To: <380481@nixpkgs.nixlore.dev>
-References: <380481@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vim-language-server
+Date: Sun, 09 Feb 2025 07:30:17 +0000
+Message-ID: <380470.c2646107167@nixpkgs.nixlore.dev>
+In-Reply-To: <380470@nixpkgs.nixlore.dev>
+References: <380470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380481#pullrequestreview-2604137169
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380470#issuecomment-2646107167
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I don't know enough about home-manager to help you, but I believe you should be able tell it to use a certain fork / branch of Nixpkgs. Use the branch of my PR. If you use flakes, you should be able to do something like this:
 
-Reviewed-by: genga898 <genga898@users.noreply.github.com>
+```
+--override-input nixpkgs github:doronbehar/pkg/vim-language-server
+```

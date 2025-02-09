@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traderepublic-portfolio-downloader: init at 0.18.0
-Date: Sun, 09 Feb 2025 16:17:15 +0000
-Message-ID: <379381.r2604304152@nixpkgs.nixlore.dev>
-In-Reply-To: <379381@nixpkgs.nixlore.dev>
-References: <379381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pioneer: 20240710 -> 20250203
+Date: Sun, 09 Feb 2025 16:19:19 +0000
+Message-ID: <379235.merged.1739117959@nixpkgs.nixlore.dev>
+In-Reply-To: <379235@nixpkgs.nixlore.dev>
+References: <379235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379381#pullrequestreview-2604304152
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379235
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Merged into master as 29d52243445de68353d51d627390ab6300eb1236.

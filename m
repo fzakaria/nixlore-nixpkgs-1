@@ -1,49 +1,34 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvino: 2024.6.0 -> 2025.0.0
+Subject: [PATCH 0/1] bpftools: fix build
 Date: Sun, 09 Feb 2025 21:22:22 +0000
-Message-ID: <380728.patch.a21f682b66c6@nixpkgs.nixlore.dev>
-In-Reply-To: <380728@nixpkgs.nixlore.dev>
-References: <380728@nixpkgs.nixlore.dev>
+Message-ID: <380729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380728/commits/a21f682b66c6c9b05a5c736cc856fbbc3a347fb5
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380729
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openvinotoolkit/openvino/releases/tag/2025.0.0
-https://github.com/openvinotoolkit/openvino/compare/refs/tags/2024.6.0...2025.0.0
----
- pkgs/by-name/op/openvino/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+As mentioned in https://github.com/NixOS/nixpkgs/pull/371240#issuecomment-2646602413.
 
-diff --git a/pkgs/by-name/op/openvino/package.nix b/pkgs/by-name/op/openvino/package.nix
-index 2e81c9d1d8aa..5cf19cc781cb 100644
---- a/pkgs/by-name/op/openvino/package.nix
-+++ b/pkgs/by-name/op/openvino/package.nix
-@@ -58,14 +58,14 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "openvino";
--  version = "2024.6.0";
-+  version = "2025.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "openvinotoolkit";
-     repo = "openvino";
-     tag = version;
-     fetchSubmodules = true;
--    hash = "sha256-GmbRuFM5L60vQNJLCkva1NzBWWKXK674xjMUpME4o4c=";
-+    hash = "sha256-+LXOX5ChfVbD2dbQYuIp9unz6v3OIpH5YUpdhn2okbM=";
-   };
- 
-   outputs = [
-@@ -172,6 +172,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
-+    changelog = "https://github.com/openvinotoolkit/openvino/releases/tag/${src.tag}";
-     description = "OpenVINO™ Toolkit repository";
-     longDescription = ''
-       This toolkit allows developers to deploy pre-trained deep learning models through a high-level C++ Inference Engine API integrated with application logic.
+## Things done
+
+Still building...
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux (cross)
+  - [x] riscv64-linux (cross)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380729
+base-commit: 2beec940c134d20fc918ecbb991636ad253b9787

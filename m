@@ -1,219 +1,70 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] haskell.packages: adjust to (latest) version bumps in latest hackage
-Date: Sun, 09 Feb 2025 19:42:33 +0000
-Message-ID: <380707.patch.f3a238d5366c@nixpkgs.nixlore.dev>
-In-Reply-To: <380707@nixpkgs.nixlore.dev>
-References: <380707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] electrum: add patch for aiorpcx 0.24 compatibility
+Date: Sun, 09 Feb 2025 19:44:14 +0000
+Message-ID: <380708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380707/commits/f3a238d5366cf1437de7ab376e115e8eec09f9ff
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380708
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix   | 6 +++---
- .../haskell-modules/configuration-ghc-8.10.x.nix            | 2 +-
- .../development/haskell-modules/configuration-ghc-8.6.x.nix | 2 +-
- .../development/haskell-modules/configuration-ghc-9.0.x.nix | 2 +-
- .../haskell-modules/configuration-ghc-9.10.x.nix            | 2 +-
- .../haskell-modules/configuration-ghc-9.12.x.nix            | 2 +-
- .../haskell-modules/configuration-ghc-9.14.x.nix            | 2 +-
- .../development/haskell-modules/configuration-ghc-9.2.x.nix | 2 +-
- .../development/haskell-modules/configuration-ghc-9.4.x.nix | 2 +-
- .../development/haskell-modules/configuration-ghc-9.6.x.nix | 2 +-
- .../development/haskell-modules/configuration-ghc-9.8.x.nix | 5 +----
- pkgs/development/haskell-modules/configuration-nix.nix      | 6 +++---
- 12 files changed, 16 insertions(+), 19 deletions(-)
+`electrum` build [broke](https://hydra.nixos.org/build/287723280) due to the `aiorpcx` update in https://github.com/NixOS/nixpkgs/commit/4bbf5300d44ee9420a59650ba668f70e3f101bde via https://github.com/NixOS/nixpkgs/pull/375144 .
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index d93f22a795e0..f0316eefb365 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -166,7 +166,7 @@ self: super: {
- 
-   # jacinda needs latest version of alex and happy
-   jacinda = super.jacinda.override {
--    happy = self.happy_2_1_4;
-+    happy = self.happy_2_1_5;
-   };
- 
-   # Test suite hangs on 32bit. Unclear if this is a bug or not, but if so, then
-@@ -1717,7 +1717,7 @@ self: super: {
-   # Fails with encoding problems, likely needs locale data.
-   # Test can be executed by adding which to testToolDepends and
-   # $PWD/dist/build/haskeline-examples-Test to $PATH.
--  haskeline_0_8_2_1 = doDistribute (dontCheck super.haskeline_0_8_2_1);
-+  haskeline_0_8_3_0 = doDistribute (dontCheck super.haskeline_0_8_3_0);
- 
-   # Too strict upper bound on HTF
-   # https://github.com/nikita-volkov/stm-containers/issues/29
-@@ -1881,7 +1881,7 @@ self: super: {
-   # 2022-03-19: strict upper bounds https://github.com/poscat0x04/hinit/issues/2
-   hinit = doJailbreak
-     (self.generateOptparseApplicativeCompletions [ "hi" ]
--      (super.hinit.override { haskeline = self.haskeline_0_8_2_1; }));
-+      super.hinit);
- 
-   # 2020-11-23: https://github.com/Rufflewind/blas-hs/issues/8
-   blas-hs = dontCheck super.blas-hs;
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-index f5d378ca84cf..0da6d8bee34f 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-@@ -46,7 +46,7 @@ self: super: {
-     if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then
-       null
-     else
--      doDistribute self.terminfo_0_4_1_6;
-+      doDistribute self.terminfo_0_4_1_7;
-   text = null;
-   time = null;
-   transformers = null;
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-index 6c0ee4bd1bd7..2ebf62893674 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-@@ -47,7 +47,7 @@ self: super: {
-     if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then
-       null
-     else
--      doDistribute self.terminfo_0_4_1_6;
-+      doDistribute self.terminfo_0_4_1_7;
-   text = null;
-   time = null;
-   transformers = null;
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-index e9b2eb225fa0..33f2896a479e 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-@@ -45,7 +45,7 @@ self: super: {
-     if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then
-       null
-     else
--      doDistribute self.terminfo_0_4_1_6;
-+      doDistribute self.terminfo_0_4_1_7;
-   text = null;
-   time = null;
-   transformers = null;
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-index 0fa2484f54f5..e9ad517e651e 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-@@ -47,7 +47,7 @@ self: super: {
-   system-cxx-std-lib = null;
-   template-haskell = null;
-   # GHC only builds terminfo if it is a native compiler
--  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else doDistribute self.terminfo_0_4_1_6;
-+  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else doDistribute self.terminfo_0_4_1_7;
-   text = null;
-   time = null;
-   transformers = null;
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
-index 6506e980aa5a..0b91bb367f0d 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
-@@ -50,7 +50,7 @@ self: super: {
-     if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then
-       null
-     else
--      haskellLib.doDistribute self.terminfo_0_4_1_6;
-+      haskellLib.doDistribute self.terminfo_0_4_1_7;
-   text = null;
-   time = null;
-   transformers = null;
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-index 6d45b7041f1b..2e743b996f6c 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-@@ -52,7 +52,7 @@ self: super: {
-     if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then
-       null
-     else
--      haskellLib.doDistribute self.terminfo_0_4_1_6;
-+      haskellLib.doDistribute self.terminfo_0_4_1_7;
-   text = null;
-   time = null;
-   transformers = null;
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-index 16589106ddd1..da062fd5876b 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-@@ -45,7 +45,7 @@ self: super: {
-     if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then
-       null
-     else
--      doDistribute self.terminfo_0_4_1_6;
-+      doDistribute self.terminfo_0_4_1_7;
-   text = null;
-   time = null;
-   transformers = null;
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-index a5292954ac2e..8ec81a3fb90d 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-@@ -54,7 +54,7 @@ in
-     if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then
-       null
-     else
--      doDistribute self.terminfo_0_4_1_6;
-+      doDistribute self.terminfo_0_4_1_7;
-   text = null;
-   time = null;
-   transformers = null;
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-index c812ee5cd363..57ec1c81159a 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-@@ -62,7 +62,7 @@ self: super:
-     if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then
-       null
-     else
--      doDistribute self.terminfo_0_4_1_6;
-+      doDistribute self.terminfo_0_4_1_7;
-   text = null;
-   time = null;
-   transformers = null;
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-index 5472ea55f551..7d5fbb9be0d5 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-@@ -44,7 +44,7 @@ self: super: {
-   system-cxx-std-lib = null;
-   template-haskell = null;
-   # GHC only builds terminfo if it is a native compiler
--  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else doDistribute self.terminfo_0_4_1_6;
-+  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else doDistribute self.terminfo_0_4_1_7;
-   text = null;
-   time = null;
-   transformers = null;
-@@ -78,9 +78,6 @@ self: super: {
-   newtype-generics = doJailbreak super.newtype-generics; # base < 4.19
-   hw-prim = doJailbreak super.hw-prim; # doctest < 0.22, ghc-prim < 0.11, hedgehog < 1.4
-   svg-builder = doJailbreak super.svg-builder; # base <4.19, bytestring <0.12, text <2.1
--  # Too strict bound on base, believe it or not.
--  # https://github.com/judah/terminfo/pull/55#issuecomment-1876894232
--  terminfo_0_4_1_6 = doJailbreak super.terminfo_0_4_1_6;
-   HaskellNet-SSL = doJailbreak super.HaskellNet-SSL; # bytestring >=0.9 && <0.12
-   raven-haskell = doJailbreak super.raven-haskell; # aeson <2.2
-   saltine = doJailbreak super.saltine; # bytestring  && <0.12, deepseq <1.5, text > 1.2 && <1.3 || >=2.0 && <2.1
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 922618b37d84..f1de609ccb1d 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1310,11 +1310,11 @@ self: super: builtins.intersectAttrs super {
-       '';
-     })) {
-       inherit (super) happy;
--      happy_2_1_4 = super.happy_2_1_4.override {
--        happy-lib = self.happy-lib_2_1_4;
-+      happy_2_1_5 = super.happy_2_1_5.override {
-+        happy-lib = self.happy-lib_2_1_5;
-       };
-     })
--    happy_2_1_4
-+    happy_2_1_5
-     happy
-     ;
- 
+Upstream already has [a patch](https://github.com/spesmilo/electrum/commit/171aa5ee5ad4e25b9da10f757d9d398e905b4945), however, it&#39;s not so easy to apply:
+
+*   the patch patches the file `/run_electrum` in the source repo
+*   in the source repo, there is a symlink `/electrum/electrum` pointing to `../run_electrum`, i.e., to the file that is patched
+*   in the source distribution tarball used by nixpkgs, `/electrum/electrum` is a simple copy of `/run_electrum` (probably the result of whatever process generates the tarball)
+*   the file `/electrum/electrum` is used as executable in the package output
+*   besides, the patch also attempts to patch the file `requirements.txt`, but fails with conflicts
+
+Hence, although the patch will likely fix the next electrum release, just applying it to our source does not fix the issue.  To work around that, this pull request ~~also adds a copy command to the `postFixup` section to copy the patched `/run_electrum` over the unpatched `/electrum/electrum`.  This is also explained in a comment near the `fetchpatch` line, so whoever removes the patch when it is no longer needed is also reminded of removing the copy command below.~~ applies the changes from the patch file "by hand", with `substituteInPlace`.  Additionally, it converts existing `substituteInPlace` invocations to `--replace-fail` and drop two unneeded replacements (see the commits for details).
+
+Note: https://github.com/NixOS/nixpkgs/pull/309576 also adds a (also temporary) patch for `aiorpcx` compatibility and experienced the same problem described above, ~~and employed the same solution~~.
+
+Notifying maintainers: @joachifm @np @prusnak @chewblacka
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+More: Tested few `electrum` functionality
+
+- [x] `electrum` starts
+- [x] `electrum` lists known transaction
+- [x] `electrum` lists known addresses
+- [x] "Electrum" shows up in the Xfce start menu, which starts `electrum` as expected
+
+`nixpkgs-review` tries to rebuild 2820 packages and was therefore skipped.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380708
+base-commit: fd2451f9a5f957b9dfc1c110d7054f7086511698

@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dracula-theme: 4.0.0-unstable-2025-01-10 -> 4.0.0-unstable-2025-02-05
-Date: Sun, 09 Feb 2025 13:50:56 +0000
-Message-ID: <377044.merged.1739109056@nixpkgs.nixlore.dev>
-In-Reply-To: <377044@nixpkgs.nixlore.dev>
-References: <377044@nixpkgs.nixlore.dev>
+Subject: Re: veracrypt: fails to open an encryted file
+Date: Sun, 09 Feb 2025 15:11:44 +0000
+Message-ID: <376743.closed.1739113904@nixpkgs.nixlore.dev>
+In-Reply-To: <376743@nixpkgs.nixlore.dev>
+References: <376743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376743
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9db6efeb6b3d05d516353db5dfafb5986694a480.
+Closed.

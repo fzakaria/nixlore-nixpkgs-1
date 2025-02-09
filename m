@@ -1,39 +1,25 @@
-From: "Defelo" <mail@defelo.de>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] git-sim: fix build
-Date: Sun, 09 Feb 2025 03:26:45 +0000
-Message-ID: <380526.patch.dc9228345284@nixpkgs.nixlore.dev>
-In-Reply-To: <380526@nixpkgs.nixlore.dev>
-References: <380526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Improve gradle section
+Date: Sun, 09 Feb 2025 03:27:06 +0000
+Message-ID: <380165.rc1947997994@nixpkgs.nixlore.dev>
+In-Reply-To: <380165.rc1947992497@nixpkgs.nixlore.dev>
+References: <380165@nixpkgs.nixlore.dev> <380165.rc1947992497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380526/commits/dc922834528434d84680e43712199d3ac1e2467f
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380165#discussion_r1947997994
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-sim/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/doc/languages-frameworks/gradle.section.md b/doc/languages-frameworks/gradle.section.md
+> @@ -87,30 +88,22 @@ stdenv.mkDerivation (finalAttrs: {
+>  })
+>  ```
+>  
+> -This allows you to `override` any arguments of the `pkg` used for
+> -the update script (for example, `pkg = pdftk.override { enableSomeFlag =
+> -true };`), so this is the preferred way.
+> +This allows you to `override` any arguments of the `pkg` used for the update script (for example, `pkg = pdftk.override { enableSomeFlag = true };)`,
 
-diff --git a/pkgs/by-name/gi/git-sim/package.nix b/pkgs/by-name/gi/git-sim/package.nix
-index 2cae12371b63..bf9bc52b782b 100644
---- a/pkgs/by-name/gi/git-sim/package.nix
-+++ b/pkgs/by-name/gi/git-sim/package.nix
-@@ -8,6 +8,7 @@
- let
-   inherit (python3Packages)
-     buildPythonApplication
-+    setuptools
-     gitpython
-     manim
-     opencv4
-@@ -35,7 +36,7 @@ buildPythonApplication {
- 
-   patches = [ ./tests.patch ];
- 
--  build-system = [ ];
-+  build-system = [ setuptools ];
- 
-   pythonRemoveDeps = [ "opencv-python-headless" ];
- 
+Oops

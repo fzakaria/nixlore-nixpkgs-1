@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixVersions.nix_2_26: init at 2.26.1
-Date: Sun, 09 Feb 2025 10:49:14 +0000
-Message-ID: <375856.c2646173030@nixpkgs.nixlore.dev>
-In-Reply-To: <375856@nixpkgs.nixlore.dev>
-References: <375856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sweethome3d: add darwin support
+Date: Sun, 09 Feb 2025 12:49:03 +0000
+Message-ID: <375760.c2646247620@nixpkgs.nixlore.dev>
+In-Reply-To: <375760@nixpkgs.nixlore.dev>
+References: <375760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375856#issuecomment-2646173030
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375760#issuecomment-2646247620
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Suggestions applied @SuperSandro2000
 
-https://discourse.nixos.org/t/nix-2-26-released/59211/24
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375760`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- sweethome3d.application
+- sweethome3d.furniture-editor
+- sweethome3d.textures-editor

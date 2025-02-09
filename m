@@ -1,45 +1,27 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proton-ge-bin: allow overriding display name in steam
-Date: Sun, 09 Feb 2025 18:44:31 +0000
-Message-ID: <380696.patch.f3070a32ff8e@nixpkgs.nixlore.dev>
-In-Reply-To: <380696@nixpkgs.nixlore.dev>
-References: <380696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
+Date: Sun, 09 Feb 2025 18:45:04 +0000
+Message-ID: <380691.rc1948167932@nixpkgs.nixlore.dev>
+In-Reply-To: <380691@nixpkgs.nixlore.dev>
+References: <380691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380696/commits/f3070a32ff8e4323d61c188f6ea14107c14edac0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r1948167932
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 930725442efd7864c46d47154919f12bb5f0f43c)
----
- pkgs/by-name/pr/proton-ge-bin/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/update.py b/pkgs/applications/editors/vim/plugins/update.py
+> @@ -1,181 +1,176 @@
+> [...]
+> -                final: prev:
+> -                {
+> -                """
+> -                )
+> +@define
+> +class MyImpl(ABCBase[MyEntry, MyEntryInfo]):
+> +    _default_input_file: Path = field(init=False, default=ROOT / "input.csv")
+> +    _default_output_file: Path = field(init=False, default=ROOT / "output.json")
 
-diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-index f532a8511d5e..0108c96130d0 100644
---- a/pkgs/by-name/pr/proton-ge-bin/package.nix
-+++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
-@@ -3,6 +3,9 @@
-   stdenvNoCC,
-   fetchzip,
-   writeScript,
-+  # Can be overriden to alter the display name in steam
-+  # This could be useful if multiple versions should be installed together
-+  steamDisplayName ? "GE-Proton",
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "proton-ge-bin";
-@@ -39,9 +42,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   preFixup = ''
-     substituteInPlace "$steamcompattool/compatibilitytool.vdf" \
--      --replace-fail "${finalAttrs.version}" "GE-Proton"
-+      --replace-fail "${finalAttrs.version}" "${steamDisplayName}"
-     substituteInPlace "$steamcompattool/proton" \
--      --replace-fail "${finalAttrs.version}" "GE-Proton"
-+      --replace-fail "${finalAttrs.version}" "${steamDisplayName}"
-   '';
- 
-   /*
+Can we use better names than input/output

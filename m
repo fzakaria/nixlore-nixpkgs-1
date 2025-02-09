@@ -1,27 +1,26 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ostree: fix static
-Date: Sun, 09 Feb 2025 17:52:51 +0000
-Message-ID: <380595.rc1948158979@nixpkgs.nixlore.dev>
-In-Reply-To: <380595.rc1948080077@nixpkgs.nixlore.dev>
-References: <380595@nixpkgs.nixlore.dev> <380595.rc1948080077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msnake: init at 0.1.1-unstable-2020-02-01
+Date: Sun, 09 Feb 2025 17:53:08 +0000
+Message-ID: <380682.c2646437333@nixpkgs.nixlore.dev>
+In-Reply-To: <380682@nixpkgs.nixlore.dev>
+References: <380682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380595#discussion_r1948158979
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380682#issuecomment-2646437333
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/os/ostree/package.nix b/pkgs/by-name/os/ostree/package.nix
-> @@ -33,10 +28,20 @@
-> [...]
-> +, withGjs ? lib.meta.availableOn stdenv.hostPlatform gjs
-> +, gjs
-> +, withGlibNetworking ? lib.meta.availableOn stdenv.hostPlatform glib-networking
-> +, glib-networking
-> +, withIntrospection ?
-> +    lib.meta.availableOn stdenv.hostPlatform gobject-introspection
-> +    && stdenv.hostPlatform.emulatorAvailable buildPackages
-> +, gtk-doc
+## `nixpkgs-review` result
 
-Ah right — I was expecting it to become a conditional input, but it turns out it's needed unconditionally for the autoconf macros.  I've moved it back now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380682`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- msnake

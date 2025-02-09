@@ -1,15 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trunk: 0.21.5 -> 0.21.7
-Date: Sun, 09 Feb 2025 12:57:45 +0000
-Message-ID: <376736.c2646277848@nixpkgs.nixlore.dev>
-In-Reply-To: <376736@nixpkgs.nixlore.dev>
-References: <376736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] varia: 2024.11.7-1 -> 2025.1.24
+Date: Sun, 09 Feb 2025 13:46:05 +0000
+Message-ID: <376869.merged.1739108765@nixpkgs.nixlore.dev>
+In-Reply-To: <376869@nixpkgs.nixlore.dev>
+References: <376869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376736#issuecomment-2646277848
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376869
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to resolve conflict. Seems like @r-ryantm won't pick this up now because there is this open PR (https://nixpkgs-update-logs.nix-community.org/trunk/2025-02-02.log). So we can't use the merge by maintainer functionality sadly.
+Merged into master as 5ec33c4d3251d1b432247f7a9f79fbcd6706bca2.

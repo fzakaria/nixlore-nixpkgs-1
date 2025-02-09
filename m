@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.miss-hit: init at 0.9.44
-Date: Sun, 09 Feb 2025 19:25:02 +0000
-Message-ID: <376902.r2604440598@nixpkgs.nixlore.dev>
-In-Reply-To: <376902@nixpkgs.nixlore.dev>
-References: <376902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: replace substituteAll with replaceVars (the end)
+Date: Sun, 09 Feb 2025 21:14:56 +0000
+Message-ID: <376800.c2646604057@nixpkgs.nixlore.dev>
+In-Reply-To: <376800@nixpkgs.nixlore.dev>
+References: <376800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376902#pullrequestreview-2604440598
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376800#issuecomment-2646604057
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I'm doing a big build overnight to get a sense of whether this builds successfully
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+There is a merge conflict right now, but I will wait with fixing it until the report from your build is back. Fixing a single merge conflict shouldn't need to delay merging later.

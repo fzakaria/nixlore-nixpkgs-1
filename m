@@ -1,19 +1,24 @@
-From: "dwarfmaster" <dwarfmaster@users.noreply.github.com>
+From: "jcaesar" <jcaesar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fanficfare: 4.41.0 -> 4.42.0
-Date: Sun, 09 Feb 2025 09:38:34 +0000
-Message-ID: <379584.r2604164121@nixpkgs.nixlore.dev>
-In-Reply-To: <379584@nixpkgs.nixlore.dev>
-References: <379584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coturn: don't install examples due to broken symlinks
+Date: Sun, 09 Feb 2025 09:46:44 +0000
+Message-ID: <379889.rc1948050217@nixpkgs.nixlore.dev>
+In-Reply-To: <379889.rc1947291403@nixpkgs.nixlore.dev>
+References: <379889@nixpkgs.nixlore.dev> <379889.rc1947291403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379584#pullrequestreview-2604164121
-X-GitHub-Login: dwarfmaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379889#discussion_r1948050217
+X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/coturn/package.nix b/pkgs/by-name/co/coturn/package.nix
+> @@ -42,6 +42,11 @@ stdenv.mkDerivation rec {
+>      ./dont-call-setgroups-unconditionally.patch
+>    ];
+>  
+> +  postPatch = ''
+> +    # contains brocken symlinks
+> +    rm examples/etc/*.pem
 
-LGTM, tested it on a few websites.
-
-Reviewed-by: dwarfmaster <dwarfmaster@users.noreply.github.com>
+also: "brocken". (Have you climbed it recently? ;))

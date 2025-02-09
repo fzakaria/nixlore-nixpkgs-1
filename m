@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refine: 0.4.2 -> 0.4.3
-Date: Sun, 09 Feb 2025 15:42:55 +0000
-Message-ID: <378031.c2646363591@nixpkgs.nixlore.dev>
-In-Reply-To: <378031@nixpkgs.nixlore.dev>
-References: <378031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.victoriametrics-metrics-datasource: init at 0.13.1
+Date: Sun, 09 Feb 2025 18:48:50 +0000
+Message-ID: <377809.c2646477712@nixpkgs.nixlore.dev>
+In-Reply-To: <377809@nixpkgs.nixlore.dev>
+References: <377809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378031#issuecomment-2646363591
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377809#issuecomment-2646477712
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #380657
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5194

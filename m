@@ -1,15 +1,51 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ne: 3.3.3 -> 3.3.4
-Date: Sun, 09 Feb 2025 18:28:04 +0000
-Message-ID: <380081.merged.1739125684@nixpkgs.nixlore.dev>
-In-Reply-To: <380081@nixpkgs.nixlore.dev>
-References: <380081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: fix build with noBrokenSymlinks
+Date: Sun, 09 Feb 2025 18:39:06 +0000
+Message-ID: <380354.c2646474337@nixpkgs.nixlore.dev>
+In-Reply-To: <380354@nixpkgs.nixlore.dev>
+References: <380354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380081
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380354#issuecomment-2646474337
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cf4fec1655b1e30166309f4347bfe2832aa3e23.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380354`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- n8n
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- n8n
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- n8n
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- n8n
+
+---
+
+IIRC, those build failures on darwin were either already on master or happening due to the sandbox. In any case the build can't be more broken than right now.

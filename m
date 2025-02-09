@@ -1,24 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyseerr: fix noBrokenSymlinks
-Date: Sun, 09 Feb 2025 16:44:12 +0000
-Message-ID: <380532.rc1948146998@nixpkgs.nixlore.dev>
-In-Reply-To: <380532.rc1948146932@nixpkgs.nixlore.dev>
-References: <380532@nixpkgs.nixlore.dev> <380532.rc1948146932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pimsync: 0.1.0 -> 0.2.0
+Date: Sun, 09 Feb 2025 16:44:54 +0000
+Message-ID: <380387.c2646397187@nixpkgs.nixlore.dev>
+In-Reply-To: <380387@nixpkgs.nixlore.dev>
+References: <380387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380532#discussion_r1948146998
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380387#issuecomment-2646397187
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/je/jellyseerr/package.nix b/pkgs/by-name/je/jellyseerr/package.nix
-> @@ -54,6 +54,11 @@ stdenv.mkDerivation (finalAttrs: {
->      runHook postBuild
->    '';
->  
-> +  postBuild = ''
-> +    # Clean up broken symlinks left behind by `pnpm prune`
-> +    find node_modules -type l ! -exec test -e {} \; -delete
-
-(is this the same issue?)
+Looks ok now ? shall I merge ?

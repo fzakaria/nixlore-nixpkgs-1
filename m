@@ -1,34 +1,30 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/32] ares: remove AndersonTorres from maintainers
-Date: Sun, 09 Feb 2025 23:40:11 +0000
-Message-ID: <380760.patch.44d90a4b0fe5@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/32] brogue-ce: remove AndersonTorres from maintainers
+Date: Sun, 09 Feb 2025 23:40:12 +0000
+Message-ID: <380760.patch.df5190669cd7@nixpkgs.nixlore.dev>
 In-Reply-To: <380760@nixpkgs.nixlore.dev>
 References: <380760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380760/commits/44d90a4b0fe551b1477d8b7611a3ebd4d0dd6fdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380760/commits/df5190669cd71361450b6a4e6275eff933d16db7
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/ares/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/by-name/br/brogue-ce/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/ar/ares/package.nix b/pkgs/by-name/ar/ares/package.nix
-index f712b24feb9d..88eb15d2c6ff 100644
---- a/pkgs/by-name/ar/ares/package.nix
-+++ b/pkgs/by-name/ar/ares/package.nix
-@@ -101,11 +101,8 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "ares";
-     maintainers = with lib.maintainers; [
-       Madouura
+diff --git a/pkgs/by-name/br/brogue-ce/package.nix b/pkgs/by-name/br/brogue-ce/package.nix
+index 09f2ac7c7d94..72e06aab80be 100644
+--- a/pkgs/by-name/br/brogue-ce/package.nix
++++ b/pkgs/by-name/br/brogue-ce/package.nix
+@@ -65,7 +65,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/tmewett/BrogueCE";
+     license = licenses.agpl3Plus;
+     maintainers = with maintainers; [
 -      AndersonTorres
+       fgaz
      ];
-     platforms = lib.platforms.unix;
-     broken = stdenv.hostPlatform.isDarwin;
-   };
- })
--# TODO: select between Qt and GTK3
--# TODO: call Darwin hackers to deal with specific errors
+     platforms = platforms.all;

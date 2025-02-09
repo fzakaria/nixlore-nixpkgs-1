@@ -1,59 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.drms: 0.8.0 -> 0.9.0
-Date: Sun, 09 Feb 2025 13:26:36 +0000
-Message-ID: <380064.c2646302977@nixpkgs.nixlore.dev>
-In-Reply-To: <380064@nixpkgs.nixlore.dev>
-References: <380064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton9-23 -> GE-Proton9-24
+Date: Sun, 09 Feb 2025 13:27:40 +0000
+Message-ID: <380412.r2604248302@nixpkgs.nixlore.dev>
+In-Reply-To: <380412@nixpkgs.nixlore.dev>
+References: <380412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380064#issuecomment-2646302977
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380412#pullrequestreview-2604248302
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Played fh4 for an hour using this and seems to work fine
 
-Command: `nixpkgs-review pr 380064`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.drms
-- python312Packages.drms.dist
-- python313Packages.drms
-- python313Packages.drms.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.drms
-- python312Packages.drms.dist
-- python313Packages.drms
-- python313Packages.drms.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.drms
-- python312Packages.drms.dist
-- python313Packages.drms
-- python313Packages.drms.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.drms
-- python312Packages.drms.dist
-- python313Packages.drms
-- python313Packages.drms.dist
+Reviewed-by: surfaceflinger <surfaceflinger@users.noreply.github.com>

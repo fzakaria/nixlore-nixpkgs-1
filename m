@@ -1,43 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo-runner: 6.2.0 -> 6.2.2
-Date: Sun, 09 Feb 2025 20:07:55 +0000
-Message-ID: <380713.patch.1b0c666e99f7@nixpkgs.nixlore.dev>
-In-Reply-To: <380713@nixpkgs.nixlore.dev>
-References: <380713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-on-whales: cleanup
+Date: Sun, 09 Feb 2025 20:08:05 +0000
+Message-ID: <380694.rc1948229194@nixpkgs.nixlore.dev>
+In-Reply-To: <380694.patch.705adede7de2@nixpkgs.nixlore.dev>
+References: <380694@nixpkgs.nixlore.dev> <380694.patch.705adede7de2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380713/commits/1b0c666e99f71e14241258d900c3f2920e1ec1d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380694#discussion_r1948229194
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/forgejo-runner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/python-on-whales/default.nix b/pkgs/development/python-modules/python-on-whales/default.nix
+> @@ -37,12 +38,11 @@ buildPythonPackage rec {
+> [...]
+> -  meta = with lib; {
+> +  meta = {
+>      description = "Docker client for Python, designed to be fun and intuitive";
+>      homepage = "https://github.com/gabrieldemarmiesse/python-on-whales";
+> -    changelog = "https://github.com/gabrieldemarmiesse/python-on-whales/releases/tag/${src.tag}";
+> -    license = licenses.mit;
+> -    maintainers = with maintainers; [ bcdarwin ];
+> -    mainProgram = "python-on-whales";
 
-diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
-index ee846eadd863..eaa5ae612c62 100644
---- a/pkgs/by-name/fo/forgejo-runner/package.nix
-+++ b/pkgs/by-name/fo/forgejo-runner/package.nix
-@@ -17,17 +17,17 @@ let
- in
- buildGoModule rec {
-   pname = "forgejo-runner";
--  version = "6.2.0";
-+  version = "6.2.2";
- 
-   src = fetchFromGitea {
-     domain = "code.forgejo.org";
-     owner = "forgejo";
-     repo = "runner";
-     rev = "v${version}";
--    hash = "sha256-2+/PJZPqKbxeWbIVx2647/xK5CqVUUvsdd67YFwjhms=";
-+    hash = "sha256-vyJ5Fr38YvR8jjw/Tnih6c+GoctnVpgiaX7Bl+YNti0=";
-   };
- 
--  vendorHash = "sha256-wvvzD2lD1TPXEriNaI6nzNGR/Kg94zC58pAR42/DlMA=";
-+  vendorHash = "sha256-KITZV8U4Hhdg9nXYd83p0joYOXulCsJ0sakiP2Q8gi0=";
- 
-   ldflags = [
-     "-s"
+No more `mainProgram` ?

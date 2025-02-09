@@ -1,30 +1,49 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eslint: 9.10.0 -> 9.20.0
-Date: Sun, 09 Feb 2025 10:15:59 +0000
-Message-ID: <380585.c2646161782@nixpkgs.nixlore.dev>
-In-Reply-To: <380585@nixpkgs.nixlore.dev>
-References: <380585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages: remove per-package LD=$CC workarounds
+Date: Sun, 09 Feb 2025 10:16:57 +0000
+Message-ID: <380586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380585#issuecomment-2646161782
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380586
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently build fails with 
-```
-       > \\\Installing dependencies
-       > npm error code ENOTCACHED
-       > npm error request to https://registry.npmjs.org/@arethetypeswrong%2fcli failed: cache mode is 'only-if-cached' but no cached response is available.
-       > npm error Log files were not written due to an error writing to the directory: /nix/store/15dw5b9adm1k07hjnnmd8gfldywhk484-eslint-9.12.0-npm-deps/_logs
-       > npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal
-       >
-       > ERROR: npm failed to install dependencies
-       >
-       > Here are a few things you can try, depending on the error:
-       > 1. Set `makeCacheWritable = true`
-       >   Note that this won't help if npm is complaining about not being able to write to the logs directory -- look above that for the actual error.
-       > 2. Set `npmFlags = [ "--legacy-peer-deps" ]`
-       >
-```
+Obsoleted by #374962.
+
+CC @stigo @RossComputerGuy
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380586
+base-commit: af757cb7511d684ca0967abe6c95822f814b6b17

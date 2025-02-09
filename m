@@ -1,15 +1,15 @@
-From: "sedlund" <sedlund@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: yazi plugins
-Date: Sun, 09 Feb 2025 04:23:45 +0000
-Message-ID: <360867.c2646062121@nixpkgs.nixlore.dev>
-In-Reply-To: <360867@nixpkgs.nixlore.dev>
-References: <360867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxigraph: 0.3.22 -> 0.4.7
+Date: Sun, 09 Feb 2025 12:34:24 +0000
+Message-ID: <360911.c2646210544@nixpkgs.nixlore.dev>
+In-Reply-To: <360911@nixpkgs.nixlore.dev>
+References: <360911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360867#issuecomment-2646062121
-X-GitHub-Login: sedlund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360911#issuecomment-2646210544
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/lordkekz/nix-yazi-plugins
+This has a merge conflict which needs to be resolved.

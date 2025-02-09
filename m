@@ -1,15 +1,15 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pimsync: 0.1.0 -> 0.2.0
-Date: Sun, 09 Feb 2025 11:46:45 +0000
-Message-ID: <380387.c2646192784@nixpkgs.nixlore.dev>
-In-Reply-To: <380387@nixpkgs.nixlore.dev>
-References: <380387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] haskellPackages.postgrest: 12.0.3 -> 12.2.7; fix static build
+Date: Sun, 09 Feb 2025 12:01:07 +0000
+Message-ID: <380422.c2646197802@nixpkgs.nixlore.dev>
+In-Reply-To: <380422@nixpkgs.nixlore.dev>
+References: <380422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380387#issuecomment-2646192784
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380422#issuecomment-2646197802
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, something went wrong while rebasing apparently
+I think we need a Hackage bump again for a number of things. I'm happy to do it when it suits you, i.e. let me know when is a good time w.r.t. configurator-pg.

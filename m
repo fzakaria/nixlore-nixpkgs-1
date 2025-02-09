@@ -1,31 +1,27 @@
-From: "NotAShelf" <raf@notashelf.dev>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/prometheus: use the non-alias path for dovecot exporter
-Date: Sun, 09 Feb 2025 12:26:03 +0000
-Message-ID: <380619.patch.bb6f723f338b@nixpkgs.nixlore.dev>
-In-Reply-To: <380619@nixpkgs.nixlore.dev>
-References: <380619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ostree: fix static
+Date: Sun, 09 Feb 2025 12:28:41 +0000
+Message-ID: <380595.rc1948080077@nixpkgs.nixlore.dev>
+In-Reply-To: <380595.patch.331767e74717@nixpkgs.nixlore.dev>
+References: <380595@nixpkgs.nixlore.dev> <380595.patch.331767e74717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380619/commits/bb6f723f338bacacb166921af047128cf16466bd
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380595#discussion_r1948080077
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/monitoring/prometheus/exporters/dovecot.nix        | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/os/ostree/package.nix b/pkgs/by-name/os/ostree/package.nix
+> @@ -33,10 +28,20 @@
+> [...]
+> +, withGjs ? lib.meta.availableOn stdenv.hostPlatform gjs
+> +, gjs
+> +, withGlibNetworking ? lib.meta.availableOn stdenv.hostPlatform glib-networking
+> +, glib-networking
+> +, withIntrospection ?
+> +    lib.meta.availableOn stdenv.hostPlatform gobject-introspection
+> +    && stdenv.hostPlatform.emulatorAvailable buildPackages
+> +, gtk-doc
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/dovecot.nix b/nixos/modules/services/monitoring/prometheus/exporters/dovecot.nix
-index 701bf800d718..d2e51dc9ef62 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/dovecot.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/dovecot.nix
-@@ -89,7 +89,7 @@ in
-     serviceConfig = {
-       DynamicUser = false;
-       ExecStart = ''
--        ${pkgs.prometheus-dovecot-exporter}/bin/dovecot_exporter \
-+        ${lib.getExe pkgs.dovecot_exporter} \
-           --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
-           --web.telemetry-path ${cfg.telemetryPath} \
-           --dovecot.socket-path ${escapeShellArg cfg.socketPath} \
+Why is gtk-doc in this section with the conditional packages? It doesn't appear to be conditionally included.

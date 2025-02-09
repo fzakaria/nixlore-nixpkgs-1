@@ -1,15 +1,19 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] containeryard: init at 0.3.12
-Date: Sun, 09 Feb 2025 18:10:03 +0000
-Message-ID: <371544.c2646444619@nixpkgs.nixlore.dev>
-In-Reply-To: <371544@nixpkgs.nixlore.dev>
-References: <371544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftools: fix cross for riscv64-linux
+Date: Sun, 09 Feb 2025 21:10:36 +0000
+Message-ID: <371240.c2646602413@nixpkgs.nixlore.dev>
+In-Reply-To: <371240@nixpkgs.nixlore.dev>
+References: <371240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371544#issuecomment-2646444619
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371240#issuecomment-2646602413
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is best practice to upload the `Cargo.lock` file upstream so that there is a fixed reference point, that is easier since you're the maintainer upstream. Doing that also mean you can shift to using `useFetchCargoVendor` and `cargoHash` removing the need to commit a whole `Cargo.lock` file.
+Seems like the patches in here don't apply anymore after #369357 was merged a while ago.
+
+At least I can only get past `bpftools`'s patch phase by removing all 4 patches, the 3 added here and `include-asm-types-for-ppc64le.patch` as well.
+
+I am currently trying to build it both native and cross.

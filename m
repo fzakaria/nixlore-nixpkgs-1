@@ -1,25 +1,23 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: lldb_19
-Date: Sun, 09 Feb 2025 13:13:13 +0000
-Message-ID: <380196.c2646297994@nixpkgs.nixlore.dev>
-In-Reply-To: <380196@nixpkgs.nixlore.dev>
-References: <380196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-flutter: 1.3.2 ->1.3.7
+Date: Sun, 09 Feb 2025 13:24:21 +0000
+Message-ID: <380265.rc1948105457@nixpkgs.nixlore.dev>
+In-Reply-To: <380265.rc1948022666@nixpkgs.nixlore.dev>
+References: <380265@nixpkgs.nixlore.dev> <380265.rc1948022666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380196#issuecomment-2646297994
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380265#discussion_r1948105457
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> you're welcome to help with the staging process
+> diff --git a/pkgs/by-name/ru/rustdesk-flutter/package.nix b/pkgs/by-name/ru/rustdesk-flutter/package.nix
+> @@ -4,7 +4,7 @@
+>    cargo,
+>    copyDesktopItems,
+>    fetchFromGitHub,
+> -  flutter319,
+> +  flutter,
 
-i'd love to help, but i have too many commitments right now and if i take on more i'll just end up doing none of them. but besides manpower, i (looking from outside) feel like there might be a tooling problem? if it was easy to query "what did noBrokenSymlinks break", then someone probably would have done that.
-
-> A workaround for it is to disable the broken symlink checking behavior:
-
-if you do this, make sure you override the right one. for me it was `lldb_14` used by the vscode lldb extension :/
-
-> I believe that's been done before and it resulted in a lot of emails
-
-did it send an email each time a drv was rebuilt? then i can imagine it being super annoying. maybe it's possible to do something smarter? or maybe manually? e.g. when devs feel staging is mature enough, they can trigger emails to be sent for remaining broken drvs.
+Anyway. It is discussed in https://github.com/NixOS/nixpkgs/issues/273534. No absolute way is provied. I just want to keep it like this.

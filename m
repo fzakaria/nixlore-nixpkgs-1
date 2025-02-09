@@ -1,32 +1,30 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naps2: 7.4.3 -> 7.5.3 and use non-EOL dotnet
-Date: Sun, 09 Feb 2025 16:25:22 +0000
-Message-ID: <378332.r2604306691@nixpkgs.nixlore.dev>
-In-Reply-To: <378332@nixpkgs.nixlore.dev>
-References: <378332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flips: unstable-2023-03-15 -> 196
+Date: Sun, 09 Feb 2025 22:16:28 +0000
+Message-ID: <378411.r2604472025@nixpkgs.nixlore.dev>
+In-Reply-To: <378411@nixpkgs.nixlore.dev>
+References: <378411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378332#pullrequestreview-2604306691
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378411#pullrequestreview-2604472025
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Changes LGTM, tested the binary
-
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 378332`
+Command: `nixpkgs-review pr 378411`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- naps2
+- flips
 
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

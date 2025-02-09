@@ -1,47 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fishPlugins.nvm: init at 2.2.16
-Date: Sun, 09 Feb 2025 23:05:45 +0000
-Message-ID: <379076.c2646643847@nixpkgs.nixlore.dev>
+Date: Sun, 09 Feb 2025 23:06:06 +0000
+Message-ID: <379076.r2604486015@nixpkgs.nixlore.dev>
 In-Reply-To: <379076@nixpkgs.nixlore.dev>
 References: <379076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379076#issuecomment-2646643847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379076#pullrequestreview-2604486015
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 379076`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fishPlugins.nvm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fishPlugins.nvm
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- fishPlugins.nvm
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- fishPlugins.nvm
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

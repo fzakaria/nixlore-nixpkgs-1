@@ -1,26 +1,40 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authelia: move web to arguments
-Date: Sun, 09 Feb 2025 11:42:01 +0000
-Message-ID: <380576.c2646190996@nixpkgs.nixlore.dev>
-In-Reply-To: <380576@nixpkgs.nixlore.dev>
-References: <380576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cinnamon-common: 6.4.6 -> 6.4.7
+Date: Sun, 09 Feb 2025 11:44:21 +0000
+Message-ID: <380610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380576#issuecomment-2646190996
-X-GitHub-Login: nicomem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380610
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thanks for the PR!
+https://github.com/linuxmint/cinnamon/compare/6.4.6...6.4.7
 
-I just tried a few things to make the overriding easier than what you proposed, but it either did not work or had other problems.
-The most promising one was to move `web` as a custom attribute of `buildGoModule`:
-- Pros: Allow overriding the default value of `web` (with `pkgs.authelia.overrideAttrs(old: { web = old.web.overrideAttrs(...); })`)
-- Cons: As per [the overriding documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/using/overrides.chapter.md?plain=1#L120), the reference to `web` in `postPatch` will not point to the overriden package, so one would need to also override `postPatch`
+## Things done
 
-So, even though your solution does not allow using the default value, I think it would be preferred compared to requiring one to override all usages of `web`.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-The only change I would do is renaming `web` to something like `authelia-web`:
-Because, if I understand correctly, as nixpkgs packages are passed as arguments if their name match, I fear that if one day a `web` package is created, it may break this one as the default argument would then not be used but the new package.
-While, by having a `authelia-web` argument, we would be pretty sure this would never happen.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380610
+base-commit: 57eeea13be1064e24f2a41b57ff1224861ae1747

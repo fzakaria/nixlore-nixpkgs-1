@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] butler: init at 15.24.0
-Date: Sun, 09 Feb 2025 19:24:33 +0000
-Message-ID: <379452.r2604440502@nixpkgs.nixlore.dev>
-In-Reply-To: <379452@nixpkgs.nixlore.dev>
-References: <379452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tinygrad: 0.10.0 -> 0.10.2
+Date: Sun, 09 Feb 2025 20:10:30 +0000
+Message-ID: <379553.c2646565260@nixpkgs.nixlore.dev>
+In-Reply-To: <379553@nixpkgs.nixlore.dev>
+References: <379553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379452#pullrequestreview-2604440502
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379553#issuecomment-2646565260
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Oops, looks like tests are broken.

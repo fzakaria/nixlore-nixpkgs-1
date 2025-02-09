@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] haskellPackages.postgrest: 12.0.3 -> 12.2.7; fix static build
-Date: Sun, 09 Feb 2025 14:21:29 +0000
-Message-ID: <380422.c2646325691@nixpkgs.nixlore.dev>
-In-Reply-To: <380422@nixpkgs.nixlore.dev>
-References: <380422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lomiri.lomiri-thumbnailer: Raise default extraction timeout
+Date: Sun, 09 Feb 2025 14:21:56 +0000
+Message-ID: <380214.merged.1739110916@nixpkgs.nixlore.dev>
+In-Reply-To: <380214@nixpkgs.nixlore.dev>
+References: <380214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380422#issuecomment-2646325691
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380214
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Obviously, we should deal with the !fixup commit one way or the other before merging.
+Merged into master as f90c36c77133bd082f28c8516c7c8ec00bdb1cec.

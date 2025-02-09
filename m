@@ -1,27 +1,34 @@
-From: "mastermines1" <mastermines1@users.noreply.github.com>
+From: "Mastermines1" <85805049+mastermines1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add Mastermines1
-Date: Sun, 09 Feb 2025 13:47:00 +0000
-Message-ID: <380635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add Mastermines1
+Date: Sun, 09 Feb 2025 13:47:01 +0000
+Message-ID: <380635.patch.5cfd51d2a209@nixpkgs.nixlore.dev>
+In-Reply-To: <380635@nixpkgs.nixlore.dev>
+References: <380635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380635/commits/5cfd51d2a209f033dee23f1ab47042f3c1c061cb
 X-GitHub-Login: mastermines1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add Mastermines1 (myself) to maintainers.nix
-
-
-
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380635
-base-commit: c0df549c8842ab21ea2f249ea97c1777651cc476
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a4cedbee5d97..237ae274d59c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14347,6 +14347,11 @@
+     githubId = 36074738;
+     name = "MasterEvarior";
+   };
++  Mastermines1 = {
++    github = "Mastermines1";
++    githubID = 85805049;
++    name = "Mastermines";
++  };
+   matdibu = {
+     email = "contact@mateidibu.dev";
+     github = "matdibu";

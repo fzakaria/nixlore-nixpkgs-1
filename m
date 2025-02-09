@@ -1,62 +1,32 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] proton-ge-bin: refactor
-Date: Sun, 09 Feb 2025 18:20:59 +0000
-Message-ID: <380692.patch.ec58cf302a89@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] proton-ge-bin: add Scrumplex as maintainer
+Date: Sun, 09 Feb 2025 18:21:00 +0000
+Message-ID: <380692.patch.ed726c2bdc2a@nixpkgs.nixlore.dev>
 In-Reply-To: <380692@nixpkgs.nixlore.dev>
 References: <380692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380692/commits/ec58cf302a89045c25c7e38db5b4816f123a3d63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380692/commits/ed726c2bdc2af1f417bd4155ca94d671f809c2e8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit c2918476e43dab5295704840a167592c6e7b2ebd)
+(cherry picked from commit a94bd68c17172818c7c1d8bcbdf3248cc25ebe7c)
 ---
- pkgs/by-name/pr/proton-ge-bin/package.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ pkgs/by-name/pr/proton-ge-bin/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-index c9d54ff40787..ff016cf471d6 100644
+index ff016cf471d6..f532a8511d5e 100644
 --- a/pkgs/by-name/pr/proton-ge-bin/package.nix
 +++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
-@@ -13,13 +13,17 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     hash = "sha256-1twCv81KO1fcRcIb4H7VtAjtcKrX+DymsYdf885eOWo=";
-   };
- 
-+  dontUnpack = true;
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-   outputs = [
-     "out"
-     "steamcompattool"
-   ];
- 
--  buildCommand = ''
--    runHook preBuild
-+  installPhase = ''
-+    runHook preInstall
- 
-     # Make it impossible to add to an environment. You should use the appropriate NixOS option.
-     # Also leave some breadcrumbs in the file.
-@@ -30,10 +34,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     rm $steamcompattool/{compatibilitytool.vdf,proton,version}
-     cp $src/{compatibilitytool.vdf,proton,version} $steamcompattool
- 
--    sed -i -r 's|GE-Proton[0-9]*-[0-9]*|GE-Proton|' $steamcompattool/compatibilitytool.vdf
--    sed -i -r 's|GE-Proton[0-9]*-[0-9]*|GE-Proton|' $steamcompattool/proton
-+    runHook postInstall
-+  '';
- 
--    runHook postBuild
-+  preFixup = ''
-+    substituteInPlace "$steamcompattool/compatibilitytool.vdf" \
-+      --replace-fail "${finalAttrs.version}" "GE-Proton"
-+    substituteInPlace "$steamcompattool/proton" \
-+      --replace-fail "${finalAttrs.version}" "GE-Proton"
-   '';
- 
-   /*
+@@ -70,6 +70,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [
+       NotAShelf
++      Scrumplex
+       shawn8901
+     ];
+     platforms = [ "x86_64-linux" ];

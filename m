@@ -1,16 +1,23 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] narsil: f5ec6bd6b8013f2a2b74fc45b6f4c53744590ec5 -> 7c20b01e055491e86a44201504e8d36873ef1822
-Date: Sun, 09 Feb 2025 07:51:27 +0000
-Message-ID: <380484.c2646112654@nixpkgs.nixlore.dev>
-In-Reply-To: <380484@nixpkgs.nixlore.dev>
-References: <380484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-flutter: 1.3.2 ->1.3.7
+Date: Sun, 09 Feb 2025 07:53:01 +0000
+Message-ID: <380265.rc1948030252@nixpkgs.nixlore.dev>
+In-Reply-To: <380265.rc1948022666@nixpkgs.nixlore.dev>
+References: <380265@nixpkgs.nixlore.dev> <380265.rc1948022666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380484#issuecomment-2646112654
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380265#discussion_r1948030252
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@x123 merge not possible, check suite failed: 
-Check suite GitHub Actions has the state: failure
+> diff --git a/pkgs/by-name/ru/rustdesk-flutter/package.nix b/pkgs/by-name/ru/rustdesk-flutter/package.nix
+> @@ -4,7 +4,7 @@
+>    cargo,
+>    copyDesktopItems,
+>    fetchFromGitHub,
+> -  flutter319,
+> +  flutter,
+
+it is pinned in pkgs/top-level/all-packages.nix

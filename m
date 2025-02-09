@@ -1,23 +1,28 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk-flutter: 1.3.2 ->1.3.7
-Date: Sun, 09 Feb 2025 11:24:52 +0000
-Message-ID: <380265.rc1948067924@nixpkgs.nixlore.dev>
-In-Reply-To: <380265.rc1948022666@nixpkgs.nixlore.dev>
-References: <380265@nixpkgs.nixlore.dev> <380265.rc1948022666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] net-cpp: Fix FTBFS
+Date: Sun, 09 Feb 2025 11:28:02 +0000
+Message-ID: <380547.c2646186168@nixpkgs.nixlore.dev>
+In-Reply-To: <380547@nixpkgs.nixlore.dev>
+References: <380547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380265#discussion_r1948067924
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380547#issuecomment-2646186168
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rustdesk-flutter/package.nix b/pkgs/by-name/ru/rustdesk-flutter/package.nix
-> @@ -4,7 +4,7 @@
->    cargo,
->    copyDesktopItems,
->    fetchFromGitHub,
-> -  flutter319,
-> +  flutter,
+## `nixpkgs-review` result
 
-But why? We could just take `flutter324` as an input and not bother with `all-packages.nix` at all.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380547`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- net-cpp
+- net-cpp.dev
+- net-cpp.doc

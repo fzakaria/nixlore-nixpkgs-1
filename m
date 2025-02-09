@@ -1,29 +1,24 @@
 From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] megatools: 1.11.1 -> 1.11.4
-Date: Sun, 09 Feb 2025 13:58:22 +0000
-Message-ID: <380603.c2646315342@nixpkgs.nixlore.dev>
-In-Reply-To: <380603@nixpkgs.nixlore.dev>
-References: <380603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add Mastermines1
+Date: Sun, 09 Feb 2025 13:59:35 +0000
+Message-ID: <380635.rc1948112998@nixpkgs.nixlore.dev>
+In-Reply-To: <380635.patch.5cfd51d2a209@nixpkgs.nixlore.dev>
+References: <380635@nixpkgs.nixlore.dev> <380635.patch.5cfd51d2a209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380603#issuecomment-2646315342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380635#discussion_r1948112998
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It failed in my aarch64-darwin environment.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -14347,6 +14347,11 @@
+>      githubId = 36074738;
+>      name = "MasterEvarior";
+>    };
+> +  Mastermines1 = {
+> +    github = "Mastermines1";
+> +    githubID = 85805049;
 
-```
-error: builder for '/nix/store/h9c281w2aagfj14p1yivdpbzy7qgb189-megatools.drv' failed with exit code 1;
-       last 7 log lines:
-       > exporting https://xff.cz/git/megatools (rev 1.11.3) into /nix/store/4bmgm2zv80lk3hcvw3g8717bqxrqwy88-megatools
-       > Initialized empty Git repository in /nix/store/4bmgm2zv80lk3hcvw3g8717bqxrqwy88-megatools/.git/
-       > fatal: unable to access 'https://xff.cz/git/megatools/': TLS connect error: error:80000002:system library::No such file or directory
-       > fatal: unable to access 'https://xff.cz/git/megatools/': TLS connect error: error:80000002:system library::No such file or directory
-       > fatal: unable to access 'https://xff.cz/git/megatools/': TLS connect error: error:80000002:system library::No such file or directory
-       > fatal: unable to access 'https://xff.cz/git/megatools/': TLS connect error: error:80000002:system library::No such file or directory
-       > Unable to checkout refs/tags/1.11.3 from https://xff.cz/git/megatools.
-       For full logs, run 'nix-store -l /nix/store/h9c281w2aagfj14p1yivdpbzy7qgb189-megatools.drv'.
-error: 1 dependencies of derivation '/nix/store/0xpdp84bb5jrsqi5lznmrpvyvrdijjfz-megatools-1.11.3.drv' failed to b
-```
+Sorry, I overlooked it.

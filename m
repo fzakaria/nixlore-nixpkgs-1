@@ -1,61 +1,30 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.python-on-whales: cleanup
-Date: Sun, 09 Feb 2025 18:33:07 +0000
-Message-ID: <380694.patch.705adede7de2@nixpkgs.nixlore.dev>
-In-Reply-To: <380694@nixpkgs.nixlore.dev>
-References: <380694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msnake: init at 0.1.1-unstable-2020-02-01
+Date: Sun, 09 Feb 2025 18:36:28 +0000
+Message-ID: <380682.rc1948166443@nixpkgs.nixlore.dev>
+In-Reply-To: <380682.patch.44f6a48030bb@nixpkgs.nixlore.dev>
+References: <380682@nixpkgs.nixlore.dev> <380682.patch.44f6a48030bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380694/commits/705adede7de25e74a9092e8b8a947499c8e20780
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380682#discussion_r1948166443
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-on-whales/default.nix  | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/by-name/ms/msnake/package.nix b/pkgs/by-name/ms/msnake/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  cmake,
+> +  ncurses,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "msnake";
+> +  # last release tag was 13 years ago
+> +  version = "unstable-2025-02-09";
 
-diff --git a/pkgs/development/python-modules/python-on-whales/default.nix b/pkgs/development/python-modules/python-on-whales/default.nix
-index 083c511df6ff..bbe238cde817 100644
---- a/pkgs/development/python-modules/python-on-whales/default.nix
-+++ b/pkgs/development/python-modules/python-on-whales/default.nix
-@@ -2,8 +2,11 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+
-+  # build-system
-   setuptools,
--  pythonOlder,
-+
-+  # dependencies
-   pydantic,
-   requests,
-   tqdm,
-@@ -15,8 +18,6 @@ buildPythonPackage rec {
-   version = "0.75.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "gabrieldemarmiesse";
-     repo = "python-on-whales";
-@@ -37,12 +38,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "python_on_whales" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Docker client for Python, designed to be fun and intuitive";
-     homepage = "https://github.com/gabrieldemarmiesse/python-on-whales";
--    changelog = "https://github.com/gabrieldemarmiesse/python-on-whales/releases/tag/${src.tag}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ bcdarwin ];
--    mainProgram = "python-on-whales";
-+    changelog = "https://github.com/gabrieldemarmiesse/python-on-whales/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ bcdarwin ];
-   };
- }
+```suggestion
+  version = "0.1.1-unstable-2025-02-09";
+```
+See https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning

@@ -1,17 +1,22 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: obs-vkcapture: fails to launch on x86_64-linux
-Date: Sun, 09 Feb 2025 14:26:40 +0000
-Message-ID: <380512.c2646327633@nixpkgs.nixlore.dev>
-In-Reply-To: <380512@nixpkgs.nixlore.dev>
-References: <380512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mokuro: 0.2.1 -> 0.2.2
+Date: Sun, 09 Feb 2025 14:27:32 +0000
+Message-ID: <380446.rc1948119752@nixpkgs.nixlore.dev>
+In-Reply-To: <380446.patch.01137327f6ca@nixpkgs.nixlore.dev>
+References: <380446@nixpkgs.nixlore.dev> <380446.patch.01137327f6ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380512#issuecomment-2646327633
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380446#discussion_r1948119752
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still working fine for me at `a79cfe0ebd24952b580b1cf08cd906354996d547`:
+> diff --git a/pkgs/by-name/mo/mokuro/package.nix b/pkgs/by-name/mo/mokuro/package.nix
+> @@ -45,6 +43,7 @@ python3Packages.buildPythonApplication rec {
+>    doCheck = false;
+>  
+>    meta = {
+> +    changelog = "https://github.com/kha-white/mokuro/releases/tag/${src.tag}";
 
-![Image](https://github.com/user-attachments/assets/6b2583b8-cac8-4e50-94af-468fa49f3c9a)
+using `src.tag` breaks the override interface, please use `version` directly

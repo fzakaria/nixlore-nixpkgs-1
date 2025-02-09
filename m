@@ -1,28 +1,19 @@
-From: "Panakotta00" <Panakotta00@users.noreply.github.com>
+From: "jslay88" <jslay88@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrplay: 3.07.1 -> 3.15.2
-Date: Sat, 08 Feb 2025 14:46:24 +0000
-Message-ID: <334459.rc1947838057@nixpkgs.nixlore.dev>
-In-Reply-To: <334459.rc1873014473@nixpkgs.nixlore.dev>
-References: <334459@nixpkgs.nixlore.dev> <334459.rc1873014473@nixpkgs.nixlore.dev>
+Subject: Re: Chromium applications have EGL errors and graphical glitches when using Ozone Wayland
+Date: Sun, 09 Feb 2025 15:04:38 +0000
+Message-ID: <334175.c2646347220@nixpkgs.nixlore.dev>
+In-Reply-To: <334175@nixpkgs.nixlore.dev>
+References: <334175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334459#discussion_r1947838057
-X-GitHub-Login: Panakotta00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334175#issuecomment-2646347220
+X-GitHub-Login: jslay88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/sdrplay/default.nix b/pkgs/applications/radio/sdrplay/default.nix
-> @@ -1,32 +1,32 @@
-> [...]
-> -    x86_64 = {
-> -      url = "https://www.sdrplay.com/software/SDRplay_RSP_API-Linux-${version}.run";
-> -      sha256 = "1a25c7rsdkcjxr7ffvx2lwj7fxdbslg9qhr8ghaq1r53rcrqgzmf";
-> -    };
-> -
-> -    i686 = x86_64;
-> -  };
-> +  udev_rules = writeText "66-sdrplay.rules" ''
+I have this same issue with an NVIDIA 4090, 13900K on arch. Strangely enough, only in Brave. Chromium and Chrome both work and have hardware acceleration working.
 
-https://www.sdrplay.com/software/SDRplay_RSP_API-Linux-3.15.2.run
-Within  `./install_lib.sh` there is a section containing those udev rules.
+EDIT:
+
+Was able to solve this by removing `--enable-features=UseOzonePlatform --ozone-platform=wayland` from `~/.config/brave-flags.conf`. I cannot recall if I had added this or if it was added by an older version of the binary.  Had noticed this when comparing command line field on `chrome://gpu`/`brave://gpu` between Chromium and Brave.

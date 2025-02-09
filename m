@@ -1,40 +1,21 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "bartman" <bartman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Revert "python3Packages.qtile(-extras)" upgrades
-Date: Sun, 09 Feb 2025 12:55:52 +0000
-Message-ID: <380524.c2646271390@nixpkgs.nixlore.dev>
-In-Reply-To: <380524@nixpkgs.nixlore.dev>
-References: <380524@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vim-language-server
+Date: Sun, 09 Feb 2025 12:58:43 +0000
+Message-ID: <380470.c2646281039@nixpkgs.nixlore.dev>
+In-Reply-To: <380470@nixpkgs.nixlore.dev>
+References: <380470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380524#issuecomment-2646271390
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380470#issuecomment-2646281039
+X-GitHub-Login: bartman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+you were very close. I had to add the following to my `home-manager switch` command...
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+--override-input nixpkgs github:doronbehar/nixpkgs/pkg/vim-language-server
+```
 
-Command: `nixpkgs-review pr 380524`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.qtile-extras
-- python313Packages.qtile-extras.dist
-
-  :white_check_mark: 10 packages built:
-
-- python312Packages.qtile
-- python312Packages.qtile-bonsai
-- python312Packages.qtile-bonsai.dist
-- python312Packages.qtile-extras
-- python312Packages.qtile-extras.dist
-- python312Packages.qtile.dist
-- python313Packages.qtile
-- python313Packages.qtile-bonsai
-- python313Packages.qtile-bonsai.dist
-- python313Packages.qtile.dist
+I have a similar issue with `vscode-extensions.vadimcn.vscode-lldb` package.  Given your patch I might be able to work out a way to fix that one.  Is there a way for me to kick off builds on Hydra, or is that for devs?

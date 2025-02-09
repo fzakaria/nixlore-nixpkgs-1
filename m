@@ -1,24 +1,17 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add Mastermines1
-Date: Sun, 09 Feb 2025 13:59:35 +0000
-Message-ID: <380635.rc1948112998@nixpkgs.nixlore.dev>
-In-Reply-To: <380635.patch.5cfd51d2a209@nixpkgs.nixlore.dev>
-References: <380635@nixpkgs.nixlore.dev> <380635.patch.5cfd51d2a209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mini-calc: 3.3.5 -> 3.4.1
+Date: Sun, 09 Feb 2025 14:04:33 +0000
+Message-ID: <380638.r2604262762@nixpkgs.nixlore.dev>
+In-Reply-To: <380638@nixpkgs.nixlore.dev>
+References: <380638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380635#discussion_r1948112998
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380638#pullrequestreview-2604262762
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -14347,6 +14347,11 @@
->      githubId = 36074738;
->      name = "MasterEvarior";
->    };
-> +  Mastermines1 = {
-> +    github = "Mastermines1";
-> +    githubID = 85805049;
+Approved.
 
-Sorry, I overlooked it.
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>

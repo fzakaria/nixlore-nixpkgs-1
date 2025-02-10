@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.magic: 0.7.3 -> 0.7.4, remove myself from maintainer
-Date: Mon, 10 Feb 2025 06:01:42 +0000
-Message-ID: <379026.merged.1739167302@nixpkgs.nixlore.dev>
-In-Reply-To: <379026@nixpkgs.nixlore.dev>
-References: <379026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirrord: add support for MacOS platform
+Date: Mon, 10 Feb 2025 11:39:26 +0000
+Message-ID: <379042.r2605505969@nixpkgs.nixlore.dev>
+In-Reply-To: <379042@nixpkgs.nixlore.dev>
+References: <379042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379026
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379042#pullrequestreview-2605505969
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f780db4505588b541fd472cd1c7ed9cbd9c4b469.
+Approved.
+
+LGTM :)
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

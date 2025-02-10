@@ -1,15 +1,16 @@
-From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
+From: "0atman" <0atman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llm-anthropic: init at 0.11
-Date: Mon, 10 Feb 2025 13:05:17 +0000
-Message-ID: <373495.c2647931375@nixpkgs.nixlore.dev>
-In-Reply-To: <373495@nixpkgs.nixlore.dev>
-References: <373495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mermaid-cli: 10.9.0 -> 11.4.2
+Date: Mon, 10 Feb 2025 17:04:03 +0000
+Message-ID: <373315.c2648689740@nixpkgs.nixlore.dev>
+In-Reply-To: <373315@nixpkgs.nixlore.dev>
+References: <373315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373495#issuecomment-2647931375
-X-GitHub-Login: ShaddyDC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373315#issuecomment-2648689740
+X-GitHub-Login: 0atman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos-unstable is now on anthropic v0.45.2. you may need to rebase the branch
+Thanks very much for working on this, would love the updated version, as there's some breaking mermaid syntax that works in my editor (obsidian) but not when compiled by the old version of this cli.
+Thanks in advance to maintainers too!

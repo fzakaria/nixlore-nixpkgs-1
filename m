@@ -1,27 +1,22 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] haskellPackages: clean up overrides (part 1)
-Date: Mon, 10 Feb 2025 23:22:56 +0000
-Message-ID: <381006.rc1950035716@nixpkgs.nixlore.dev>
-In-Reply-To: <381006.rc1950011195@nixpkgs.nixlore.dev>
-References: <381006@nixpkgs.nixlore.dev> <381006.rc1950011195@nixpkgs.nixlore.dev>
+Date: Mon, 10 Feb 2025 23:24:24 +0000
+Message-ID: <381006.rc1950036869@nixpkgs.nixlore.dev>
+In-Reply-To: <381006.rc1949971528@nixpkgs.nixlore.dev>
+References: <381006@nixpkgs.nixlore.dev> <381006.rc1949971528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381006#discussion_r1950035716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381006#discussion_r1950036869
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -144767,14 +144767,14 @@ self: {
-> [...]
->       , postgresql-libpq, QuickCheck, text
->       }:
->       mkDerivation {
->         pname = "hasql-notifications";
-> -       version = "0.2.2.0";
-> -       sha256 = "060fz6mwnb7q68v8aah455wmzfgk03a7bnr57zq5dm4wfm8cycaz";
-> +       version = "0.2.2.2";
-> +       sha256 = "1978z8wxx91dp36gqymr8ncl7yvnmy3l2fm1b2v46llhn339zrfv";
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -405,6 +381,7 @@ self: super: {
+>    ] super.gitit;
+>  
+>    # 2024-03-10: Maintainance stalled, fixes unmerged: https://github.com/haskell/ThreadScope/pull/130
+> +  # TODO: Confirm whether this can be removed once gtk is fixed on staging.
 
-Right, can confirm.
+We can also merge such a fix (if appropriate) into staging directly at the cost of having to solve a merge conflict, potentially.

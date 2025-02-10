@@ -1,23 +1,17 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleport_17: init at 17.2.1; teleport: Use fetchCargoVendor
-Date: Mon, 10 Feb 2025 14:53:34 +0000
-Message-ID: <380613.rc1949227107@nixpkgs.nixlore.dev>
-In-Reply-To: <380613.rc1949129434@nixpkgs.nixlore.dev>
-References: <380613@nixpkgs.nixlore.dev> <380613.rc1949129434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] h2o: add mainProgram
+Date: Mon, 10 Feb 2025 14:56:17 +0000
+Message-ID: <380836.r2606088517@nixpkgs.nixlore.dev>
+In-Reply-To: <380836@nixpkgs.nixlore.dev>
+References: <380836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380613#discussion_r1949227107
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380836#pullrequestreview-2606088517
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/teleport/generic.nix b/pkgs/servers/teleport/generic.nix
-> @@ -165,6 +169,8 @@ let
->        cp -R webassets/. $out
->      '';
->    };
-> +
-> +  buildGoModule = if (lib.versionAtLeast version "17") then buildGo123Module else buildGo122Module;
+Approved.
 
-Looks good to my eyes, given that it builds :slightly_smiling_face:
+Reviewed-by: momeemt <momeemt@users.noreply.github.com>

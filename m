@@ -1,17 +1,46 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch: 2.35.0 -> 2.36.0
-Date: Mon, 10 Feb 2025 21:10:26 +0000
-Message-ID: <380994.r2607180004@nixpkgs.nixlore.dev>
-In-Reply-To: <380994@nixpkgs.nixlore.dev>
-References: <380994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bidsschematools: 1.0.0 -> 1.0.2
+Date: Mon, 10 Feb 2025 21:12:04 +0000
+Message-ID: <380971.c2649250882@nixpkgs.nixlore.dev>
+In-Reply-To: <380971@nixpkgs.nixlore.dev>
+References: <380971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380994#pullrequestreview-2607180004
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380971#issuecomment-2649250882
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380971`
+
+---
+### `aarch64-darwin`
+
+  :x: 10 packages failed to build:
+
+- python312Packages.niworkflows
+- python312Packages.niworkflows.dist
+- python312Packages.pybids
+- python312Packages.pybids.dist
+- python312Packages.templateflow
+- python312Packages.templateflow.dist
+- python313Packages.pybids
+- python313Packages.pybids.dist
+- python313Packages.templateflow
+- python313Packages.templateflow.dist
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.bids-validator
+- python312Packages.bids-validator.dist
+- python312Packages.bidsschematools
+- python312Packages.bidsschematools.dist
+- python313Packages.bids-validator
+- python313Packages.bids-validator.dist
+- python313Packages.bidsschematools
+- python313Packages.bidsschematools.dist

@@ -1,28 +1,17 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq: align rocq-core version on overrides
-Date: Mon, 10 Feb 2025 12:26:09 +0000
-Message-ID: <380871.rc1948967126@nixpkgs.nixlore.dev>
-In-Reply-To: <380871.patch.4221c236f296@nixpkgs.nixlore.dev>
-References: <380871@nixpkgs.nixlore.dev> <380871.patch.4221c236f296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: 6.2.0 -> 6.2.2
+Date: Mon, 10 Feb 2025 12:27:29 +0000
+Message-ID: <380713.r2605612437@nixpkgs.nixlore.dev>
+In-Reply-To: <380713@nixpkgs.nixlore.dev>
+References: <380713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380871#discussion_r1948967126
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380713#pullrequestreview-2605612437
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-> @@ -233,7 +234,8 @@ self = stdenv.mkDerivation {
->  }; in
->  if coqAtLeast "8.21" then self.overrideAttrs(o: {
->    # coq-core is now a shim for rocq
-> -  propagatedBuildInputs = o.propagatedBuildInputs ++ [ rocq-core ];
-> +  propagatedBuildInputs = o.propagatedBuildInputs
-> +    ++ [ (rocq-core.override { version = o.exact-version; }) ];
+Approved.
 
-Why can't we just specify
-```suggestion
-    ++ [ (rocq-core.override { inherit version; }) ];
-```
-here?
+Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>

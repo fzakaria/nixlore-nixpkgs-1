@@ -1,61 +1,25 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xrsh: init at 0.143
-Date: Mon, 10 Feb 2025 22:06:59 +0000
-Message-ID: <375328.r2607146568@nixpkgs.nixlore.dev>
-In-Reply-To: <375328@nixpkgs.nixlore.dev>
-References: <375328@nixpkgs.nixlore.dev>
+Date: Mon, 10 Feb 2025 22:15:06 +0000
+Message-ID: <375328.rc1949974939@nixpkgs.nixlore.dev>
+In-Reply-To: <375328.rc1923297467@nixpkgs.nixlore.dev>
+References: <375328@nixpkgs.nixlore.dev> <375328.rc1923297467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375328#pullrequestreview-2607146568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375328#discussion_r1949974939
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -1,68 +1,68 @@
+>  /*
+>    List of NixOS maintainers.
+> -   ```nix
 
-Maybe a small tool could be installed into `$out/bin` to make it more straight-forward to launch this? `thttpd` is currently borked, so maybe smth like:
+Running `nixfmt` on the file from master, both before & after adding the attribute with your data, doesn't result in such a large diff for me.
 
-```nix
-stdenv.mkDerivation {
+Try rebasing on master, dropping these changes to this, re-adding your attribute, and committing it as a separate commit that precedes the package init: https://github.com/NixOS/nixpkgs/blob/773e1bd8f733a4ea63a247754e24cb5844cc3f30/CONTRIBUTING.md#commit-conventions
 
-  # other stuff
-
-  nativeBuildInputs = [
-    makeWrapper
-  ];
-
-  installPhase = let
-    launcher = writeShellApplication {
-      name = "xrsh-launcher";
-      runtimeInputs = [ python3Packages.twisted ];
-      text = ''
-        XRSH_ROOT="''${1}"
-        XRSH_PORT="''${XRSH_PORT-8080}"
-
-        exec twistd -n web --listen "tcp:''${XRSH_PORT}" --path "''${XRSH_ROOT}"
-      '';
-    };
-  in ''
-    runHook preInstall
-
-    mkdir -p $out/{bin,share/xrsh}
-    cp -r -t $out/share/xrsh index.html src xrsh.ico xrsh.svg
-
-    makeWrapper ${lib.getExe launcher} $out/bin/xrsh
-      --add-flags "${placeholder "out"}/share/xrsh"
-    # ^ could also be "${placeholder "out"}/share/xrsh/src" to skip the initial page w/ a broken download button and launch straight into the application
-
-    runHook postInstall
-  '';
-
-  meta = {
-    # other attrs
-    mainProgram = "xrsh";
-  };
-}
-```
-
-(No promise that `nixfmt` will be happy with this code style, haven't nailed that down quite yet.)
-
-Also, change the package-initting commit's title to `xrsh: init at 0.142` please.
+> When adding yourself as maintainer in the same pull request, make a separate commit with the message `maintainers: add <handle>`. Add the commit before those making changes to the package or module. See [Nixpkgs Maintainers](https://github.com/NixOS/nixpkgs/blob/773e1bd8f733a4ea63a247754e24cb5844cc3f30/maintainers/README.md) for details.

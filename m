@@ -1,15 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxManualConfig: add rustfmt to avoid warnings during build
-Date: Mon, 10 Feb 2025 12:18:59 +0000
-Message-ID: <380880.c2647824241@nixpkgs.nixlore.dev>
-In-Reply-To: <380880@nixpkgs.nixlore.dev>
-References: <380880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [haskell-updates] haskellPackages: Stackage LTS 23.5 -> 23.8
+Date: Mon, 10 Feb 2025 12:23:45 +0000
+Message-ID: <380707.c2647835441@nixpkgs.nixlore.dev>
+In-Reply-To: <380707@nixpkgs.nixlore.dev>
+References: <380707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380880#issuecomment-2647824241
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380707#issuecomment-2647835441
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh ok. The warnings are annoying though, but fair point about the closure size, I didn't check how much it would add.
+> Keep `doJailbreak super.text-builder` from my fixup (the hackage release after my PR didn't happen because of a CI failure)
+
+This has now been released, if you could pull hackage once more we'd have that, too. I can also keep the jailbreak for a while, though.

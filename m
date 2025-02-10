@@ -1,23 +1,47 @@
-From: "luksquaresma" <luksquaresma@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.duckduckgo-search
-Date: Mon, 10 Feb 2025 23:25:21 +0000
-Message-ID: <380636.c2649482021@nixpkgs.nixlore.dev>
-In-Reply-To: <380636@nixpkgs.nixlore.dev>
-References: <380636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arc-browser: 1.79.1-58230 -> 1.81.0-58533
+Date: Mon, 10 Feb 2025 23:28:11 +0000
+Message-ID: <381021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380636#issuecomment-2649482021
-X-GitHub-Login: luksquaresma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381021
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm having the same exact issue when trying to make a rebuild and still couldn't figure out to that dependency it's related.
+Changelog: https://arc.net/e/DC6EB581-A8A6-4E17-80E8-010EF9CEB696
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-EDIT:
+Add a :+1: [reaction] to [pull requests you find important].
 
-I've ran some tests with `--show-trace` on the nixos rebuild commands and was able to find the related dependency issue.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-In my case it had to do with the package `open-webui` (commonly used with ollama). I was using it from the unstable branch and switching to stable (`24.11`) seem to have solved the issue for me (at least for the rebuild, still need to test the functionalities of this older package, `v.0.3.35`, and the newest one in `v.0.5.9`).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381021
+base-commit: ba4ca7f603ef577e16e76900e6be48329339d50e

@@ -1,27 +1,15 @@
 From: "asappia" <asappia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vwifi: init at 6.3-unstable-2025-02-04
-Date: Mon, 10 Feb 2025 08:52:39 +0000
-Message-ID: <375260.rc1948620310@nixpkgs.nixlore.dev>
-In-Reply-To: <375260.rc1948534353@nixpkgs.nixlore.dev>
-References: <375260@nixpkgs.nixlore.dev> <375260.rc1948534353@nixpkgs.nixlore.dev>
+Date: Mon, 10 Feb 2025 08:54:41 +0000
+Message-ID: <375260.c2647319608@nixpkgs.nixlore.dev>
+In-Reply-To: <375260@nixpkgs.nixlore.dev>
+References: <375260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375260#discussion_r1948620310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375260#issuecomment-2647319608
 X-GitHub-Login: asappia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vw/vwifi/makefile.patch b/pkgs/by-name/vw/vwifi/makefile.patch
-> @@ -0,0 +1,39 @@
-> [...]
-> + THREAD_LIBS := -lpthread
-> + 
-> +@@ -101,7 +101,7 @@ gitversion: .git
-> + 	@sed -i "s/^\(VERSION.[^\-]*\)\(-.*\)\?/\1-$(shell git log --pretty=format:"%h" -n 1)/g" Makefile
-> + 
-> + install : build
-> +-ifneq ($(EUID),0)
-> ++ifneq (1,1)
-
-Done
+Rebases to latest master. waiting for review approvals and merge. Thanks

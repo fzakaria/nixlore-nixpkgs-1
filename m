@@ -1,33 +1,60 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "sashaluda2" <sashaluda2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.async_ssl: fix build of version 0.16.1
-Date: Mon, 10 Feb 2025 06:23:41 +0000
-Message-ID: <380824.patch.46370dd47a04@nixpkgs.nixlore.dev>
-In-Reply-To: <380824@nixpkgs.nixlore.dev>
-References: <380824@nixpkgs.nixlore.dev>
+Subject: Package request: opensong
+Date: Mon, 10 Feb 2025 06:31:02 +0000
+Message-ID: <380825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380824/commits/46370dd47a04c07bc173574a467edd12113c08ac
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380825
+X-GitHub-Login: sashaluda2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/janestreet/0.16.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/0.16.nix b/pkgs/development/ocaml-modules/janestreet/0.16.nix
-index 30aa920fff24..74e8b2c9a62a 100644
---- a/pkgs/development/ocaml-modules/janestreet/0.16.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/0.16.nix
-@@ -191,6 +191,10 @@ with self;
-     version = "0.16.1";
-     pname = "async_ssl";
-     hash = "sha256-83YKxvVb/JwBnQG4R/R1Ztik9T/hO4cbiNTfFnErpG4=";
-+    patches = fetchpatch {
-+      url = "https://raw.githubusercontent.com/ocaml/opam-source-archives/d7f046579bfc7cfe77ce12f57fd11c206e7e9f30/patches/async_ssl/no-incompatible-pointer-types-0161.patch";
-+      hash = "sha256-NcQX9eZ97kaQCOVAuYgR8NlFD3ZrGbT/2QqCjYf9Xnw=";
-+    };
-     meta.description = "Async wrappers for SSL";
-     buildInputs = [ dune-configurator ];
-     propagatedBuildInputs = [
+- Stable (24.11)
+
+### Describe the package
+
+OpenSong is a free software application for managing chords and lyrics sheets (lead sheets), presenting lyrics (and custom slides) using a projector, and much more! Great for worship leaders and musicians!
+
+### Upstream homepage
+
+_No response_
+
+### Source URL
+
+https://master.dl.sourceforge.net/project/opensong/OpenSong/V3.4.8%20Beta/opensong_3.4.8-source.tar.gz
+
+### License
+
+GNU GENERAL PUBLIC LICENSE Version 2
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+It also has a MAC OS and Windows version.
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/380825

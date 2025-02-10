@@ -1,10 +1,12 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] librsvg: fix cross
-Date: Mon, 10 Feb 2025 14:39:05 +0000
-Message-ID: <380913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librsvg: fix cross
+Date: Mon, 10 Feb 2025 14:39:06 +0000
+Message-ID: <380913.patch.227ee089f6f5@nixpkgs.nixlore.dev>
+In-Reply-To: <380913@nixpkgs.nixlore.dev>
+References: <380913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380913/commits/227ee089f6f50f0e021155874031d345590df582
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,89 @@ Content-Transfer-Encoding: 8bit
 
 Some things have changed with the switch to Meson:
 
-- The pixbuf stuff is only generated when build = host, even if an emulator would be available.
-- -Dtriplet needs to be passed when cross compiling.
-- This version of librsvg does not allow gobject-introspection to be enabled when cross compiling.  Backport the fix for that.
+• The pixbuf stuff is only generated when build = host, even if an
+  emulator would be available.
+• -Dtriplet needs to be passed when cross compiling.
+• This version of librsvg does not allow gobject-introspection to be
+  enabled when cross compiling.  Backport the fix for that.
 
 Fixes: c202e21f6445 ("librsvg: 2.58.3 → 2.59.2")
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/libraries/librsvg/default.nix | 21 ++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380913
-base-commit: 1cf383347c9bac70e37ef64a89446ee013e7d70b
+diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
+index 4f6e93674408..d78cac09cb41 100644
+--- a/pkgs/development/libraries/librsvg/default.nix
++++ b/pkgs/development/libraries/librsvg/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   pkg-config,
+   meson,
+   ninja,
+@@ -31,6 +32,7 @@
+     && stdenv.hostPlatform.emulatorAvailable buildPackages,
+   buildPackages,
+   gobject-introspection,
++  mesonEmulatorHook,
+   _experimental-update-script-combinators,
+   common-updater-scripts,
+   jq,
+@@ -65,6 +67,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-7NKT+wzDOMFwFxu8e8++pnJdBByV8xOF3JNUCZM+RZc=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "cross-introspection.patch";
++      url = "https://gitlab.gnome.org/GNOME/librsvg/-/commit/84f24b1f5767f807f8d0442bbf3f149a0defcf78.patch";
++      hash = "sha256-FRyAYCCP3eu7YDUS6g7sKCdbq2nU8yQdbdVaQwLrlhE=";
++    })
++  ];
++
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src;
+     name = "librsvg-deps-${finalAttrs.version}";
+@@ -95,6 +105,9 @@ stdenv.mkDerivation (finalAttrs: {
+       gobject-introspection
+       gi-docgen
+       vala # vala bindings require GObject introspection
++    ]
++    ++ lib.optionals (withIntrospection && !stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++      mesonEmulatorHook
+     ];
+ 
+   buildInputs =
+@@ -119,6 +132,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   mesonFlags = [
++    "-Dtriplet=${stdenv.hostPlatform.rust.rustcTarget}"
+     (lib.mesonEnable "introspection" withIntrospection)
+     (lib.mesonEnable "vala" withIntrospection)
+     (lib.mesonBool "tests" finalAttrs.finalPackage.doCheck)
+@@ -156,17 +170,18 @@ stdenv.mkDerivation (finalAttrs: {
+     export XDG_DATA_DIRS=${shared-mime-info}/share:$XDG_DATA_DIRS
+   '';
+ 
+-  # Not generated when cross compiling.
+   postInstall =
+     let
+       emulator = stdenv.hostPlatform.emulator buildPackages;
+     in
+-    lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
++    # Not generated when cross compiling.
++    lib.optionalString (lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) ''
+       # Merge gdkpixbuf and librsvg loaders
+       GDK_PIXBUF=$out/${gdk-pixbuf.binaryDir}
+       cat ${lib.getLib gdk-pixbuf}/${gdk-pixbuf.binaryDir}/loaders.cache $GDK_PIXBUF/loaders.cache > $GDK_PIXBUF/loaders.cache.tmp
+       mv $GDK_PIXBUF/loaders.cache.tmp $GDK_PIXBUF/loaders.cache
+-
++    ''
++    + lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
+       installShellCompletion --cmd rsvg-convert \
+         --bash <(${emulator} $out/bin/rsvg-convert --completion bash) \
+         --fish <(${emulator} $out/bin/rsvg-convert --completion fish) \

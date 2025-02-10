@@ -1,30 +1,26 @@
-From: "Nico Felbinger" <nico@felbinger.eu>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/profiles/hardened: add to module list
-Date: Mon, 10 Feb 2025 20:17:47 +0000
-Message-ID: <380985.patch.01296c3907f0@nixpkgs.nixlore.dev>
-In-Reply-To: <380985@nixpkgs.nixlore.dev>
-References: <380985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ut1999: on darwin, move app bundle into Applications folder and add wrapper at bin/ut1999 so `nix run` can start the app
+Date: Mon, 10 Feb 2025 20:17:51 +0000
+Message-ID: <380727.c2649141816@nixpkgs.nixlore.dev>
+In-Reply-To: <380727@nixpkgs.nixlore.dev>
+References: <380727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380985/commits/01296c3907f044bacf5fbfec7e67af622469d298
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380727#issuecomment-2649141816
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 6408c97d222f..8c1e6f32c277 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -144,6 +144,7 @@
-   ./misc/passthru.nix
-   ./misc/version.nix
-   ./misc/wordlist.nix
-+  ./profiles/hardened.nix
-   ./programs/_1password-gui.nix
-   ./programs/_1password.nix
-   ./programs/adb.nix
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380727`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ut1999

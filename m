@@ -1,23 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages: small fixes for GCC 14
-Date: Mon, 10 Feb 2025 07:37:36 +0000
-Message-ID: <380824.rc1948524099@nixpkgs.nixlore.dev>
-In-Reply-To: <380824.rc1948479281@nixpkgs.nixlore.dev>
-References: <380824@nixpkgs.nixlore.dev> <380824.rc1948479281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.10.4 -> 0.10.6
+Date: Mon, 10 Feb 2025 07:42:34 +0000
+Message-ID: <380763.rc1948529829@nixpkgs.nixlore.dev>
+In-Reply-To: <380763.rc1948369165@nixpkgs.nixlore.dev>
+References: <380763@nixpkgs.nixlore.dev> <380763.rc1948369165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380824#discussion_r1948524099
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380763#discussion_r1948529829
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/janestreet/0.16.nix b/pkgs/development/ocaml-modules/janestreet/0.16.nix
-> @@ -191,6 +191,10 @@ with self;
->      version = "0.16.1";
->      pname = "async_ssl";
->      hash = "sha256-83YKxvVb/JwBnQG4R/R1Ztik9T/hO4cbiNTfFnErpG4=";
-> +    patches = fetchpatch {
-> +      url = "https://raw.githubusercontent.com/ocaml/opam-source-archives/main/patches/async_ssl/no-incompatible-pointer-types-0161.patch";
+> diff --git a/pkgs/by-name/te/television/package.nix b/pkgs/by-name/te/television/package.nix
+> @@ -1,24 +1,36 @@
+> [...]
+> +
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  versionCheckProgram = "${placeholder "out"}/bin/tv";
+> +  versionCheckProgramArg = [ "--version" ];
+> +  # Fails on darwin with 'Error: Operation not permitted (os error 1)'
+> +  doInstallCheck = !stdenv.hostPlatform.isDarwin;
 
-Indeed. Thanks.
+I removed it :)

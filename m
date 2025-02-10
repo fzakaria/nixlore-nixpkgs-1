@@ -1,52 +1,87 @@
-From: "maskudo" <maskudo@users.noreply.github.com>
+From: "maskudo" <manujkarki101@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] iwe: Add iwe, markdown writing assistant and lsp
-Date: Mon, 10 Feb 2025 10:40:43 +0000
-Message-ID: <380863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] feat: add iwe package
+Date: Mon, 10 Feb 2025 10:40:44 +0000
+Message-ID: <380863.patch.a36fbbd264fe@nixpkgs.nixlore.dev>
+In-Reply-To: <380863@nixpkgs.nixlore.dev>
+References: <380863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380863/commits/a36fbbd264fe68846a07fd11995654f114f3a17d
 X-GitHub-Login: maskudo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Added new package iwe.
-It is a markdown writing assistant with lsp capabilities.
-https://iwe.md/
-
-## Things done
-
-- added package: iwe with two binaries, iwe and iwes
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/iw/iwe/package.nix | 48 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/iw/iwe/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380863
-base-commit: 4ae67c716e56ba9e5dea42d91aae780b488dd254
+diff --git a/pkgs/by-name/iw/iwe/package.nix b/pkgs/by-name/iw/iwe/package.nix
+new file mode 100644
+index 000000000000..3c7306a1a8be
+--- /dev/null
++++ b/pkgs/by-name/iw/iwe/package.nix
+@@ -0,0 +1,48 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, installShellFiles
++,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "iwe";
++  version = "0.0.17";
++
++  src = fetchFromGitHub {
++    owner = "iwe-org";
++    repo = "iwe";
++    tag = "iwe-v${version}";
++    hash = "sha256-eE84KzYJTJ39UDQt3VZpSIba/P+7VFR9K6+MSMlg0Wc=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-K8RxVYHh0pStQyHMiLLeUakAoK1IMoUtCNg70/NfDiI=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  buildPhase = ''
++    cargo build --release
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    cp -r target/release/iwe target/release/iwes $out/bin
++    runHook postInstall
++  '';
++
++  postInstall = ''
++    installShellCompletion --cmd iwe --cmd iwes
++  '';
++
++  meta = with lib; {
++    description = "IWE - Markdown notes assistant";
++    homepage = "https://iwe.md/";
++    maintainers = [
++    ];
++    license = with licenses; [
++      asl20
++    ];
++    mainProgram = "iwe";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0a58cf1edb0c..55d7e370803a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13979,6 +13979,8 @@ with pkgs;
+ 
+   ir.lv2 = callPackage ../applications/audio/ir.lv2 { };
+ 
++  iwe = callPackage ../by-name/iw/iwe/package.nix {};
++
+   jabcode = callPackage ../development/libraries/jabcode { };
+ 
+   jabcode-writer = callPackage ../development/libraries/jabcode {

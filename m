@@ -1,47 +1,36 @@
-From: "Paul Meyer" <katexochen0@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xeol: 0.10.3 -> 0.10.4
-Date: Mon, 10 Feb 2025 09:30:29 +0000
-Message-ID: <380846.patch.083811ef4f1a@nixpkgs.nixlore.dev>
-In-Reply-To: <380846@nixpkgs.nixlore.dev>
-References: <380846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.microsoft-kiota-serialization-multipart: 1.9.1 -> 1.9.2
+Date: Mon, 10 Feb 2025 09:30:44 +0000
+Message-ID: <380829.c2647420443@nixpkgs.nixlore.dev>
+In-Reply-To: <380829@nixpkgs.nixlore.dev>
+References: <380829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380846/commits/083811ef4f1afadbdced814207a37fbf087552ff
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380829#issuecomment-2647420443
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <katexochen0@gmail.com>
----
- pkgs/by-name/xe/xeol/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xe/xeol/package.nix b/pkgs/by-name/xe/xeol/package.nix
-index 787a9bd778bf..086b30c9c6d9 100644
---- a/pkgs/by-name/xe/xeol/package.nix
-+++ b/pkgs/by-name/xe/xeol/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "xeol";
--  version = "0.10.3";
-+  version = "0.10.4";
- 
-   src = fetchFromGitHub {
-     owner = "xeol-io";
-     repo = "xeol";
-     tag = "v${version}";
--    hash = "sha256-zpggEl1tyzuxo/EcHMeupEVJ5/ALY51wYrw7eKEaMEw=";
-+    hash = "sha256-zm8PIYWFLEiWuZGt5Fev35d8EYOfzduIXX6SmJZ27o0=";
-   };
- 
-   vendorHash = "sha256-hPWjXTxk/jRkzvLYNgVlgj0hjzfikwel1bxSqWquVhk=";
-@@ -22,7 +22,6 @@ buildGoModule rec {
-   subPackages = [ "cmd/xeol/" ];
- 
-   ldflags = [
--    "-w"
-     "-s"
-     "-X=main.version=${version}"
-     "-X=main.gitCommit=${src.rev}"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380829`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- authentik
+- prowler
+- prowler.dist
+- python312Packages.microsoft-kiota-serialization-multipart
+- python312Packages.microsoft-kiota-serialization-multipart.dist
+- python312Packages.msgraph-sdk
+- python312Packages.msgraph-sdk.dist
+- python313Packages.microsoft-kiota-serialization-multipart
+- python313Packages.microsoft-kiota-serialization-multipart.dist
+- python313Packages.msgraph-sdk
+- python313Packages.msgraph-sdk.dist

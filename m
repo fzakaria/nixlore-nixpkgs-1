@@ -1,24 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "71rd" <71rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-filters: Fix cross compilation
-Date: Mon, 10 Feb 2025 11:53:44 +0000
-Message-ID: <378297.c2647768004@nixpkgs.nixlore.dev>
-In-Reply-To: <378297@nixpkgs.nixlore.dev>
-References: <378297@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxKernel.packages.linux_6_13.facetimehd
+Date: Mon, 10 Feb 2025 14:34:10 +0000
+Message-ID: <378198.c2648180313@nixpkgs.nixlore.dev>
+In-Reply-To: <378198@nixpkgs.nixlore.dev>
+References: <378198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378297#issuecomment-2647768004
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378198#issuecomment-2648180313
+X-GitHub-Login: 71rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+Please consider changing the title so it refers to the specific kernel module `linuxKernel.packages.linux_6_13`
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-378297-to-release-24.11 origin/release-24.11
-cd .worktree/backport-378297-to-release-24.11
-git switch --create backport-378297-to-release-24.11
-git cherry-pick -x e342803c2204bd5c7ca29bee30d53f26312565ac
-```
+This is a problem with the upstream facetimehd package being not compatible with linux 6.13 yet. The kernel module needs to explicitly import an additional header, as the interface changed. The 6.12 and prior are not affected by this and can still be used
+
+See https://github.com/patjak/facetimehd/pull/304
+
+Although similiar, this is not the same problem as #280306, which should probably be considered resolved as 6.7 is EOL either way.

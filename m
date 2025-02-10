@@ -1,34 +1,31 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] util-linux: declare whether we have col
-Date: Mon, 10 Feb 2025 05:44:55 +0000
-Message-ID: <380821.patch.3cb939f7350f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] man-db: only build --with-col if we have col
+Date: Mon, 10 Feb 2025 05:44:56 +0000
+Message-ID: <380821.patch.e1e171fde859@nixpkgs.nixlore.dev>
 In-Reply-To: <380821@nixpkgs.nixlore.dev>
 References: <380821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380821/commits/3cb939f7350ffff9ef0e67eb99fde224a4d49912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380821/commits/e1e171fde85913f7b3850b0bb7327b24bf48574b
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/util-linux/util-linux/commit/8886d84e25a457702b45194d69a47313f76dc6bc
 ---
- pkgs/by-name/ut/util-linux/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/ma/man-db/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
-index 5917e2909be5..076c9316c158 100644
---- a/pkgs/by-name/ut/util-linux/package.nix
-+++ b/pkgs/by-name/ut/util-linux/package.nix
-@@ -168,6 +168,10 @@ stdenv.mkDerivation rec {
-       rev-prefix = "v";
-       ignoredVersions = "(-rc).*";
-     };
-+
-+    # encode upstream assumption to be used in man-db
-+    # https://github.com/util-linux/util-linux/commit/8886d84e25a457702b45194d69a47313f76dc6bc
-+    hasCol = stdenv.hostPlatform.libc == "glibc";
-   };
- 
-   meta = with lib; {
+diff --git a/pkgs/by-name/ma/man-db/package.nix b/pkgs/by-name/ma/man-db/package.nix
+index 29be3e9e87bf..d8d645113287 100644
+--- a/pkgs/by-name/ma/man-db/package.nix
++++ b/pkgs/by-name/ma/man-db/package.nix
+@@ -75,6 +75,8 @@ stdenv.mkDerivation rec {
+       "--with-systemdtmpfilesdir=${placeholder "out"}/lib/tmpfiles.d"
+       "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
+       "--with-pager=less"
++    ]
++    ++ lib.optionals util-linuxMinimal.hasCol [
+       "--with-col=${util-linuxMinimal}/bin/col"
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [

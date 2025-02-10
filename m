@@ -1,15 +1,39 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vimPlugins.rocks-nvim:_add_initLua_for_a_workin?= =?utf-8?q?g_out_of_the_box_exper=E2=80=A6?=
-Date: Mon, 10 Feb 2025 16:41:54 +0000
-Message-ID: <375083.merged.1739205714@nixpkgs.nixlore.dev>
-In-Reply-To: <375083@nixpkgs.nixlore.dev>
-References: <375083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boxflat: init at 1.27.1
+Date: Mon, 10 Feb 2025 16:44:56 +0000
+Message-ID: <375229.rc1949500534@nixpkgs.nixlore.dev>
+In-Reply-To: <375229.patch.214f6bd2bb6b@nixpkgs.nixlore.dev>
+References: <375229@nixpkgs.nixlore.dev> <375229.patch.214f6bd2bb6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375083
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375229#discussion_r1949500534
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7408d31489c6e19d165f15ca0a988618df9df65.
+> diff --git a/pkgs/by-name/bo/boxflat/package.nix b/pkgs/by-name/bo/boxflat/package.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Lawstorant";
+> +    repo = "boxflat";
+> +    tag = "v${version}";
+> +    hash = "sha256-W+pnoSyTJS+ORb8vHX4QXOxkDskTb7X2cv6WyU3ctGQ=";
+> +  };
+> +
+> +  format = "setuptools";
+
+```suggestion
+  version = "1.27.1";
+  pyproject = true;
+
+  src = fetchFromGitHub {
+    owner = "Lawstorant";
+    repo = "boxflat";
+    tag = "v${version}";
+    hash = "sha256-W+pnoSyTJS+ORb8vHX4QXOxkDskTb7X2cv6WyU3ctGQ=";
+  };
+
+  build-system = [ setuptools ];
+```

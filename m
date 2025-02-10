@@ -1,12 +1,12 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/17] criterion: remove "v" prefix from version of test derivation
-Date: Mon, 10 Feb 2025 21:28:32 +0000
-Message-ID: <380998.patch.c4ea434f1bc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/17] gnomeExtensions.pano: remove "v" prefix in version
+Date: Mon, 10 Feb 2025 21:28:33 +0000
+Message-ID: <380998.patch.9a9523f75e04@nixpkgs.nixlore.dev>
 In-Reply-To: <380998@nixpkgs.nixlore.dev>
 References: <380998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380998/commits/c4ea434f1bc038dce4764841f2bce65b23bf9e26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380998/commits/9a9523f75e046db42e33a730d2c90cf17144d83a
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 The version string must start with a digit per nixpkgs versioning guideline.
 ---
- pkgs/by-name/cr/criterion/tests/001-version.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/desktops/gnome/extensions/extensionOverrides.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cr/criterion/tests/001-version.nix b/pkgs/by-name/cr/criterion/tests/001-version.nix
-index 25a98b5a0c30..e9cf7278a370 100644
---- a/pkgs/by-name/cr/criterion/tests/001-version.nix
-+++ b/pkgs/by-name/cr/criterion/tests/001-version.nix
-@@ -5,7 +5,7 @@
- }:
- stdenv.mkDerivation rec {
-   name = "version-tester";
--  version = "v${criterion.version}";
-+  inherit (criterion) version;
-   src = ./test_dummy.c;
+diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+index b3f1929c3cef..9b3ca5cd3c5a 100644
+--- a/pkgs/desktops/gnome/extensions/extensionOverrides.nix
++++ b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+@@ -144,9 +144,9 @@ super: lib.trivial.pipe super [
+   }))
  
-   dontUnpack = true;
+   (patchExtension "pano@elhan.io" (final: prev: {
+-    version = "v23-alpha3";
++    version = "23-alpha3";
+     src = fetchzip {
+-      url = "https://github.com/oae/gnome-shell-pano/releases/download/${final.version}/pano@elhan.io.zip";
++      url = "https://github.com/oae/gnome-shell-pano/releases/download/v${final.version}/pano@elhan.io.zip";
+       hash = "sha256-LYpxsl/PC8hwz0ZdH5cDdSZPRmkniBPUCqHQxB4KNhc=";
+       stripRoot = false;
+     };

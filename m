@@ -1,17 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-d2: 0.3.1 -> 0.3.2
-Date: Mon, 10 Feb 2025 18:24:22 +0000
-Message-ID: <380783.c2648886447@nixpkgs.nixlore.dev>
-In-Reply-To: <380783@nixpkgs.nixlore.dev>
-References: <380783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-zigbuild: 0.19.7 -> 0.19.8
+Date: Mon, 10 Feb 2025 18:25:19 +0000
+Message-ID: <380778.r2606800471@nixpkgs.nixlore.dev>
+In-Reply-To: <380778@nixpkgs.nixlore.dev>
+References: <380778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380783#issuecomment-2648886447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380778#pullrequestreview-2606800471
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NixOS/nixpkgs-merge-bot merge
+Approved.
 
-No idea why the bot isn't working for you, maybe it has to be a separate comment not part of an approval?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

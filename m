@@ -1,15 +1,15 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Bwa-mem2: fix compilation issue
-Date: Mon, 10 Feb 2025 22:27:55 +0000
-Message-ID: <380725.c2649394824@nixpkgs.nixlore.dev>
-In-Reply-To: <380725@nixpkgs.nixlore.dev>
-References: <380725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redpanda-client: 24.3.4 -> 24.3.5
+Date: Mon, 10 Feb 2025 22:31:25 +0000
+Message-ID: <380967.merged.1739226685@nixpkgs.nixlore.dev>
+In-Reply-To: <380967@nixpkgs.nixlore.dev>
+References: <380967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380725#issuecomment-2649394824
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380967
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the tests weren't there initially.... Here's a patch (untested).
+Merged into master as 19ad225139764181948ab0234e988f69aeeb23c1.

@@ -1,34 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/28] haskellPackages: clean up overrides (part 1)
-Date: Mon, 10 Feb 2025 22:09:57 +0000
-Message-ID: <381006@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/28] haskellPackages.extensions: update jailbreak comment
+Date: Mon, 10 Feb 2025 22:09:58 +0000
+Message-ID: <381006.patch.84e7d5e0856d@nixpkgs.nixlore.dev>
+In-Reply-To: <381006@nixpkgs.nixlore.dev>
+References: <381006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381006/commits/84e7d5e0856d96bd607bf76653356954bd9df521
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Going through `configuration-common.nix`, checking issues, testing builds.
-
-Let me know whether I should split things up more or less or what suits you best for reviewing.
-
-## Things done
-
-I only tested on `haskellPackages`, default compiler.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381006
-base-commit: 7baf979a931da0a8c1289003d18c5da430e8b378
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 126d5fa57a5e..2ac3ec9f3def 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -87,7 +87,7 @@ self: super: {
+ 
+   # Extensions wants the latest version of Cabal for its list of Haskell
+   # language extensions.
+-  # 2024-01-15: jailbreak to allow hspec-hedgehog 0.1.1.0 https://github.com/kowainik/extensions/pull/92
++  # 2025-02-10: jailbreak to allow hspec-hedgehog 0.3.0.0 and hedgehog 1.5
+   extensions = doJailbreak (super.extensions.override {
+     Cabal =
+       if versionOlder self.ghc.version "9.6"

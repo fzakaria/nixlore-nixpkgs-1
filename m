@@ -1,46 +1,39 @@
-From: "laalsaas" <laalsaas@users.noreply.github.com>
+From: "laalsaas" <laalsaas@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Matomo: various fixes
-Date: Mon, 10 Feb 2025 15:41:07 +0000
-Message-ID: <380924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] matomo: update patch
+Date: Mon, 10 Feb 2025 15:41:08 +0000
+Message-ID: <380924.patch.c7cfdadc2e2f@nixpkgs.nixlore.dev>
+In-Reply-To: <380924@nixpkgs.nixlore.dev>
+References: <380924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380924/commits/c7cfdadc2e2f424a814f0d9f7e338e32b9fdade8
 X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes ensure that matomo passes its own integrity check
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ma/matomo/make-localhost-default-database-host.patch    | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380924
-base-commit: a4aadaa4743cac2b6f3e19aa0d7ea3b00622d8c1
+diff --git a/pkgs/by-name/ma/matomo/make-localhost-default-database-host.patch b/pkgs/by-name/ma/matomo/make-localhost-default-database-host.patch
+index 5af8ef860b2f..a716586bcf4e 100644
+--- a/pkgs/by-name/ma/matomo/make-localhost-default-database-host.patch
++++ b/pkgs/by-name/ma/matomo/make-localhost-default-database-host.patch
+@@ -1,8 +1,8 @@
+ diff --git a/plugins/Installation/FormDatabaseSetup.php b/plugins/Installation/FormDatabaseSetup.php
+-index 74de2535b4..bc172ad0eb 100644
++index 97c7e74460..d70e83d155 100644
+ --- a/plugins/Installation/FormDatabaseSetup.php
+ +++ b/plugins/Installation/FormDatabaseSetup.php
+-@@ -82,7 +82,7 @@ class FormDatabaseSetup extends QuickForm2
++@@ -96,7 +96,7 @@ class FormDatabaseSetup extends QuickForm2
+  
+  
+          $defaults = array(
+@@ -10,4 +10,4 @@ index 74de2535b4..bc172ad0eb 100644
+ +            'host'          => 'localhost',
+              'type'          => $defaultDatabaseType,
+              'tables_prefix' => 'matomo_',
+-         );
++             'schema'        => 'Mysql',

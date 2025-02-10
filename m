@@ -1,44 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "TimEnglart" <TimEnglart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] treewide: remove "v" prefix in version
-Date: Mon, 10 Feb 2025 22:10:43 +0000
-Message-ID: <380998.c2649358561@nixpkgs.nixlore.dev>
-In-Reply-To: <380998@nixpkgs.nixlore.dev>
-References: <380998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/autobrr: update service configuration
+Date: Mon, 10 Feb 2025 22:11:09 +0000
+Message-ID: <380826.c2649359341@nixpkgs.nixlore.dev>
+In-Reply-To: <380826@nixpkgs.nixlore.dev>
+References: <380826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380998#issuecomment-2649358561
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380826#issuecomment-2649359341
+X-GitHub-Login: TimEnglart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380998`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 19 packages built:
-
-- docker-init
-- gede
-- git-together
-- gnomeExtensions.pano
-- hullcaster
-- influxdb2
-- influxdb2-server
-- lora
-- msgraph-cli
-- ncps
-- php81Extensions.uuid
-- php82Extensions.uuid
-- php83Extensions.uuid
-- php84Extensions.uuid
-- python312Packages.falconpy
-- python312Packages.falconpy.dist
-- python313Packages.falconpy
-- python313Packages.falconpy.dist
-- vmctl
+Thanks for the feedback @ambroisie, I'll be sure to split out the commits per specific change next time!

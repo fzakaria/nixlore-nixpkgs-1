@@ -1,15 +1,17 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-conventional-commits: init at 2.7.2
-Date: Mon, 10 Feb 2025 05:28:12 +0000
-Message-ID: <373930.c2646954479@nixpkgs.nixlore.dev>
-In-Reply-To: <373930@nixpkgs.nixlore.dev>
-References: <373930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bigpemu: 1.17 -> 1.18, fix metadata
+Date: Mon, 10 Feb 2025 11:42:11 +0000
+Message-ID: <373863.c2647742159@nixpkgs.nixlore.dev>
+In-Reply-To: <373863@nixpkgs.nixlore.dev>
+References: <373863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373930#issuecomment-2646954479
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373863#issuecomment-2647742159
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have updated the `meta.description` with correct grammar and added a simple test using `testers.testVersion`. @donovanglover, could you review it again?
+Finally took some time to figure this out. It turned out to be https://github.com/rafaelrc7/wayland-pipewire-idle-inhibit. Stopping the service allows bigpemu to run as intended. Odd.
+
+Thanks for assisting me!

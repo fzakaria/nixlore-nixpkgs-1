@@ -1,15 +1,15 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "cch000" <cch000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Whitesur-icon-theme
-Date: Mon, 10 Feb 2025 17:10:27 +0000
-Message-ID: <380279.c2648707260@nixpkgs.nixlore.dev>
-In-Reply-To: <380279@nixpkgs.nixlore.dev>
-References: <380279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildLinux: allows overriding the default defconfig file
+Date: Mon, 10 Feb 2025 17:23:40 +0000
+Message-ID: <380281.c2648739913@nixpkgs.nixlore.dev>
+In-Reply-To: <380281@nixpkgs.nixlore.dev>
+References: <380281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380279#issuecomment-2648707260
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380281#issuecomment-2648739913
+X-GitHub-Login: cch000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That was the test of the latest release, by the way. (notice the `....-Whitesur-icon-theme-2025-02-10/share/...`)
+It errors out with `error: unused option: ASUS_ARMOURY` . Which should be used, because is an option for one of the patches

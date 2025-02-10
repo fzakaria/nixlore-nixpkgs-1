@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: windsurf
-Date: Sat, 08 Feb 2025 12:27:00 +0000
-Message-ID: <360073.c2645349938@nixpkgs.nixlore.dev>
-In-Reply-To: <360073@nixpkgs.nixlore.dev>
-References: <360073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bun: add musl packages and update
+Date: Mon, 10 Feb 2025 14:35:14 +0000
+Message-ID: <360548.c2648184277@nixpkgs.nixlore.dev>
+In-Reply-To: <360548@nixpkgs.nixlore.dev>
+References: <360548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360073#issuecomment-2645349938
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360548#issuecomment-2648184277
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed by #380288
+Welcome to nixpkgs! Closing since stale.

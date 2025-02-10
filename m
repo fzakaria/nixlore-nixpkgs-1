@@ -1,17 +1,25 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Bradley-Cooley" <Bradley-Cooley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Whitesur-icon-theme
-Date: Mon, 10 Feb 2025 22:02:33 +0000
-Message-ID: <380279.c2649343856@nixpkgs.nixlore.dev>
-In-Reply-To: <380279@nixpkgs.nixlore.dev>
-References: <380279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.marus25.cortex-debug: init at 1.6.10
+Date: Mon, 10 Feb 2025 22:03:42 +0000
+Message-ID: <380416.c2649345913@nixpkgs.nixlore.dev>
+In-Reply-To: <380416@nixpkgs.nixlore.dev>
+References: <380416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380279#issuecomment-2649343856
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380416#issuecomment-2649345913
+X-GitHub-Login: Bradley-Cooley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Icy-Thought FOD moment, you need to set the hash to `""` every time you want to change something about the FOD. See https://nix.dev/manual/nix/2.24/language/advanced-attributes#adv-attr-outputHash:
+@drupol Sounds good - it seems like that would be a better default for most packages rather than not being picked up by the updater bot. The docs say 
 
-> For fixed-output derivations ... the name of the output path only depends on the `outputHash*` and `name` attributes, while all other attributes are ignored for the purpose of computing the output path.
+"Move extension to a discrete directory whenever the extension needs extra parameters/packages (at top of the file) or other files (such as patches, update script, components). Global index file parameters/packages should be utilities shared by many extensions. Extension specific parameters/packages should not be in the global index page."
+
+which implies to me that the default method to add a vscode-extension is to put it in the global index file (default.nix I assume?) and to only create a separate dir if you're doing something special.
+
+Would it make sense to update the docs to say the default way to add a vscode-extension is by putting it into its own directory so that the update bot picks it up? Is there a good reason to add an extension into default.nix at all? It seems like the reason would have to be that both:
+1. The package is not doing anything special, i.e. no extra dependencies or overrides or additional config. AND
+2. The package should not be picked up by the update bot.
+
+This seems like a minority of cases. Thoughts?

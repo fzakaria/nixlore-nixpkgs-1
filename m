@@ -1,28 +1,19 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "fccapria" <fccapria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Whitesur-icon-theme
-Date: Mon, 10 Feb 2025 15:08:29 +0000
-Message-ID: <380279.c2648309728@nixpkgs.nixlore.dev>
-In-Reply-To: <380279@nixpkgs.nixlore.dev>
-References: <380279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cassette-framework: init at 0.2.0
+Date: Mon, 10 Feb 2025 15:19:06 +0000
+Message-ID: <380406.c2648352485@nixpkgs.nixlore.dev>
+In-Reply-To: <380406@nixpkgs.nixlore.dev>
+References: <380406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380279#issuecomment-2648309728
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380406#issuecomment-2648352485
+X-GitHub-Login: fccapria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently whitesur-icon-theme still has dangling symlinks. Wonder what is the better approach here, maybe I should contribute to the package and see if we can get it somewhere. (faster) I assume you don't use nix vince, right?
+> > @ethancedwards8 try this one. Unfortunately I don't own a Darwin-based machine, so if you can help me testing it you would do me a great favor. Otherwise I will temporarily put Darwin among the platforms on which I do not build and we will see in the future.
+> 
+> I think it would be best to just leave it to Linux. If I ever find time, I'll come back and add Darwin support
 
-New:
-```
-ERROR: noBrokenSymlinks: the symlink /nix/store/q54r5n363m6s6330k2mffp6amc5yd68c-Whitesur-icon-theme-2025-02-10/share/icons/WhiteSur-dark/actions/32/open-menu-symbolic.svg points to a missing target /nix/store/q54r5n363m6s6330k2mffp6amc5yd68c-Whitesur-icon-theme-2025-02-10/share/icons/WhiteSur-dark/actions/32/open-menu.svg
-ERROR: noBrokenSymlinks: the symlink /nix/store/q54r5n363m6s6330k2mffp6amc5yd68c-Whitesur-icon-theme-2025-02-10/share/icons/WhiteSur/mimes/16/stock_new-template.svg points to a missing target /nix/store/q54r5n363m6s6330k2mffp6amc5yd68c-Whitesur-icon-theme-2025-02-10/share/icons/WhiteSur/mimes/16/text-x-preview.svg
-ERROR: noBrokenSymlinks: the symlink /nix/store/q54r5n363m6s6330k2mffp6amc5yd68c-Whitesur-icon-theme-2025-02-10/share/icons/WhiteSur/mimes/16/application-vnd.cups-pdf-banner.svg points to a missing target /nix/store/q54r5n363m6s6330k2mffp6amc5yd68c-Whitesur-icon-theme-2025-02-10/share/icons/WhiteSur/mimes/16/text-x-preview.svg
-ERROR: noBrokenSymlinks: the symlink /nix/store/q54r5n363m6s6330k2mffp6amc5yd68c-Whitesur-icon-theme-2025-02-10/share/icons/WhiteSur/mimes/16/text-x-preview.svg points to a missing target /nix/store/q54r5n363m6s6330k2mffp6amc5yd68c-Whitesur-icon-theme-2025-02-10/share/icons/WhiteSur/mimes/16/empty.svg
-ERROR: noBrokenSymlinks: the symlink /nix/store/q54r5n363m6s6330k2mffp6amc5yd68c-Whitesur-icon-theme-2025-02-10/share/icons/WhiteSur/mimes/16/gtk-file.svg points to a missing target /nix/store/q54r5n363m6s6330k2mffp6amc5yd68c-Whitesur-icon-theme-2025-02-10/share/icons/WhiteSur/mimes/16/empty.svg
-ERROR: noBrokenSymlinks: the symlink /nix/store/q54r5n363m6s6330k2mffp6amc5yd68c-Whitesur-icon-theme-2025-02-10/share/icons/WhiteSur/mimes/16/gnome-fs-regular.svg points to a missing target /nix/store/q54r5n363m6s6330k2mffp6amc5yd68c-Whitesur-icon-theme-2025-02-10/share/icons/WhiteSur/mimes/16/empty.svg
-ERROR: noBrokenSymlinks: the symlink /nix/store/q54r5n363m6s6330k2mffp6amc5yd68c-Whitesur-icon-theme-2025-02-10/share/icons/WhiteSur/apps/scalable/lutris_dota-2.svg points to a missing target /nix/store/q54r5n363m6s6330k2mffp6amc5yd68c-Whitesur-icon-theme-2025-02-10/share/icons/WhiteSur/apps/scalable/dota2.svg
-ERROR: noBrokenSymlinks: the symlink /nix/store/q54r5n363m6s6330k2mffp6amc5yd68c-Whitesur-icon-theme-2025-02-10/share/icons/WhiteSur/devices/scalable/device-notifier.svg points to a missing target /nix/store/q54r5n363m6s6330k2mffp6amc5yd68c-Whitesur-icon-theme-2025-02-10/share/icons/WhiteSur/devices/scalable/drive-removable-media-usb.svg
-ERROR: noBrokenSymlinks: the symlink /nix/store/q54r5n363m6s6330k2mffp6amc5yd68c-Whitesur-icon-theme-2025-02-10/share/icons/WhiteSur/actions/32/open-menu-symbolic.svg points to a missing target /nix/store/q54r5n363m6s6330k2mffp6amc5yd68c-Whitesur-icon-theme-2025-02-10/share/icons/WhiteSur/actions/32/open-menu.svg
-ERROR: noBrokenSymlinks: found 9 dangling symlinks and 0 reflexive symlinks
+Okay, perfect. So I'll add Darwin to badPlatforms.

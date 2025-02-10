@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] dovecot-fts-flatcurve: init at 1.0.5
-Date: Mon, 10 Feb 2025 22:20:28 +0000
-Message-ID: <380480.merged.1739226028@nixpkgs.nixlore.dev>
-In-Reply-To: <380480@nixpkgs.nixlore.dev>
-References: <380480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.pyannote-audio: 3.1.1 -> 3.1.2; python312Packages.gpytorch: 1.13 -> 1.14; python312Packages.botorch: 0.12.0 -> 0.13.0: python312Packages.optuna: 4.1.0 -> 4.2.0
+Date: Mon, 10 Feb 2025 22:21:01 +0000
+Message-ID: <380409.merged.1739226061@nixpkgs.nixlore.dev>
+In-Reply-To: <380409@nixpkgs.nixlore.dev>
+References: <380409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380480
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380409
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 117fcf7e058ea2bf4e20dbd59f5d5c5336bf80e8.
+Merged into master as 79808f49d7b125bcdb79de21446958ecbc4f2f06.

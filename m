@@ -1,29 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
-Date: Mon, 10 Feb 2025 12:59:41 +0000
-Message-ID: <380691.rc1949013481@nixpkgs.nixlore.dev>
-In-Reply-To: <380691.rc1949010200@nixpkgs.nixlore.dev>
-References: <380691@nixpkgs.nixlore.dev> <380691.rc1949010200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shards: 0.17.4 -> 0.19.1; migrate to pkgs/by-name
+Date: Mon, 10 Feb 2025 12:59:54 +0000
+Message-ID: <380841.c2647918954@nixpkgs.nixlore.dev>
+In-Reply-To: <380841@nixpkgs.nixlore.dev>
+References: <380841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r1949013481
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380841#issuecomment-2647918954
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/redirects.json b/doc/redirects.json
-> @@ -3833,9 +3833,6 @@
->    "updating-plugins-in-nixpkgs": [
->      "index.html#updating-plugins-in-nixpkgs"
->    ],
-> -  "vim-out-of-tree-overlays": [
-> -    "index.html#vim-out-of-tree-overlays"
+Not sure why there are multiple shards versions when no packages use older versions. Maybe leftover cruft from the Crystal 0.x days?
 
-I tried, it errored anyway. The section was not helpful tbh
-
-```json
-  "vim-out-of-tree-overlays": [
-    "index.html#vim"
-```
-How to redirect it? This doesn't work
+@peterhoeg Does this comment still apply? https://github.com/NixOS/nixpkgs/pull/166069#issuecomment-1081436567

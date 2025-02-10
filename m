@@ -1,15 +1,45 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.picologging: fix build; python313Packages.psycopg: 3.2.3 -> 3.2.4 ; litestar: build for all python version
-Date: Mon, 10 Feb 2025 10:08:59 +0000
-Message-ID: <374977.merged.1739182139@nixpkgs.nixlore.dev>
-In-Reply-To: <374977@nixpkgs.nixlore.dev>
-References: <374977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.jaconv + python312Packages.macfsevents: fix data_files conflict
+Date: Mon, 10 Feb 2025 12:45:05 +0000
+Message-ID: <375046.c2647883576@nixpkgs.nixlore.dev>
+In-Reply-To: <375046@nixpkgs.nixlore.dev>
+References: <375046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374977
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375046#issuecomment-2647883576
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a76ef51905c827cdc357c0c0672060f818789bec.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375046`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- calibre
+- mokuro
+- mokuro.dist
+- python312Packages.jaconv
+- python312Packages.jaconv.dist
+- python312Packages.manga-ocr
+- python312Packages.manga-ocr.dist
+- python312Packages.pykakasi
+- python312Packages.pykakasi.dist
+- python312Packages.python-escpos
+- python312Packages.python-escpos.dist
+- python313Packages.jaconv
+- python313Packages.jaconv.dist
+- python313Packages.pykakasi
+- python313Packages.pykakasi.dist
+- python313Packages.python-escpos
+- python313Packages.python-escpos.dist
+- spotdl
+- spotdl.dist
+- unbook

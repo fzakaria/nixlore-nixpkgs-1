@@ -1,21 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types: init mergeTypes
-Date: Mon, 10 Feb 2025 14:24:36 +0000
-Message-ID: <364620.r2605948755@nixpkgs.nixlore.dev>
-In-Reply-To: <364620@nixpkgs.nixlore.dev>
-References: <364620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Add newdawn pkgs
+Date: Mon, 10 Feb 2025 14:26:39 +0000
+Message-ID: <364975.c2648159771@nixpkgs.nixlore.dev>
+In-Reply-To: <364975@nixpkgs.nixlore.dev>
+References: <364975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364620#pullrequestreview-2605948755
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364975#issuecomment-2648159771
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for contributing! Unfortunately there are too many issues to move forward with this PR. 
 
-Reviewed together with @hsjobeki in a meeting, looking good now!
+If you are still interested in contributing, please make 1 PR per package to reduce the review burden for maintainers. Also try to get one PR merged first before creating more PRs.
 
-We'll need some guidelines/utilities for error handling in Nix at some point, for now we used `setType "merge-error" { error = "..."; }`
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+We welcome new software in nixpkgs, however packages are much more likely to be accepted if they meet our [contributing guidelines](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package). Projects that show proven popularity, are sufficiently complex, and solve a problem that other software don't are more likely to be added to nixpkgs.

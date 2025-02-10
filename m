@@ -1,27 +1,26 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtbase: unconditionally enable Vulkan and libGL support
-Date: Mon, 10 Feb 2025 15:50:54 +0000
-Message-ID: <380739.rc1949377699@nixpkgs.nixlore.dev>
-In-Reply-To: <380739.rc1948279003@nixpkgs.nixlore.dev>
-References: <380739@nixpkgs.nixlore.dev> <380739.rc1948279003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ut1999: on darwin, move app bundle into Applications folder and add wrapper at bin/ut1999 so `nix run` can start the app
+Date: Mon, 10 Feb 2025 15:52:26 +0000
+Message-ID: <380727.c2648471353@nixpkgs.nixlore.dev>
+In-Reply-To: <380727@nixpkgs.nixlore.dev>
+References: <380727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380739#discussion_r1949377699
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380727#issuecomment-2648471353
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
-> @@ -163,10 +164,13 @@ stdenv.mkDerivation rec {
-> [...]
-> -    ++ lib.optionals stdenv.hostPlatform.isMinGW [
-> +    ++ lib.optionals vulkanSupport [
->        vulkan-headers
->        vulkan-loader
->      ]
-> +    ++ lib.optionals (vulkanSupport && stdenv.hostPlatform.isDarwin) [
-> +      moltenvk
-> +    ]
+## `nixpkgs-review` result
 
-I think we should be fine, yes. MoltenVK needs to stay conditional on Darwin though.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380727`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- ut1999

@@ -1,15 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bartman" <bartman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nixpkgs-updaters-library: 1.0.2 -> 1.1.0
-Date: Mon, 10 Feb 2025 13:32:21 +0000
-Message-ID: <380898.merged.1739194341@nixpkgs.nixlore.dev>
-In-Reply-To: <380898@nixpkgs.nixlore.dev>
-References: <380898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silence the noBrokenSymlinks during lldb build
+Date: Mon, 10 Feb 2025 13:32:39 +0000
+Message-ID: <380669.c2648001519@nixpkgs.nixlore.dev>
+In-Reply-To: <380669@nixpkgs.nixlore.dev>
+References: <380669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380898
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380669#issuecomment-2648001519
+X-GitHub-Login: bartman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a798fcf0130554d8282597772eb5e2b9830a65d.
+> @bartman why did you close this?
+
+Based on this feedback...
+https://github.com/NixOS/nixpkgs/pull/380669#discussion_r1948152122

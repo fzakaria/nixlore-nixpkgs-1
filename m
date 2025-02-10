@@ -1,27 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stalwart-mail: support adding secrets
-Date: Mon, 10 Feb 2025 09:49:09 +0000
-Message-ID: <380588.rc1948737608@nixpkgs.nixlore.dev>
-In-Reply-To: <380588.rc1948147447@nixpkgs.nixlore.dev>
-References: <380588@nixpkgs.nixlore.dev> <380588.rc1948147447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.gto: fix build; set SSL_CERT_FILE
+Date: Mon, 10 Feb 2025 09:49:25 +0000
+Message-ID: <380720.r2605232076@nixpkgs.nixlore.dev>
+In-Reply-To: <380720@nixpkgs.nixlore.dev>
+References: <380720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380588#discussion_r1948737608
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380720#pullrequestreview-2605232076
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/stalwart-mail.nix b/nixos/modules/services/mail/stalwart-mail.nix
-> @@ -53,6 +53,16 @@ in
-> [...]
->      };
-> +
-> +    secrets = lib.mkOption {
-> +      type = with lib.types; listOf path;
-> +      description = ''
-> +        A list of files containing the various secrets. Should be in the format
-> +        expected by systemd's `EnvironmentFile` directory. Secrets can be
-> +        referenced in the format `{env:VAR}`.
+Approved.
 
-Thank you! Interesting, didn't know this format yet. Changed it but didn't test it yet
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

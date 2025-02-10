@@ -1,17 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whitesur-icon-theme: 2024-09-07 -> 2025-02-10
-Date: Mon, 10 Feb 2025 20:59:35 +0000
-Message-ID: <380982.r2607155756@nixpkgs.nixlore.dev>
-In-Reply-To: <380982@nixpkgs.nixlore.dev>
-References: <380982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squid: fix invalid url
+Date: Mon, 10 Feb 2025 21:01:33 +0000
+Message-ID: <380981.merged.1739221293@nixpkgs.nixlore.dev>
+In-Reply-To: <380981@nixpkgs.nixlore.dev>
+References: <380981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380982#pullrequestreview-2607155756
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380981
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
+Merged into master as c29ec3d50d1f06e26e58f6a359896496a36e1ec7.

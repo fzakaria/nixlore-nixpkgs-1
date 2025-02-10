@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacedrive: fix darwin binary symlink
-Date: Sun, 09 Feb 2025 13:18:32 +0000
-Message-ID: <373271.merged.1739107112@nixpkgs.nixlore.dev>
-In-Reply-To: <373271@nixpkgs.nixlore.dev>
-References: <373271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llm-anthropic: init at 0.11
+Date: Mon, 10 Feb 2025 13:05:17 +0000
+Message-ID: <373495.c2647931375@nixpkgs.nixlore.dev>
+In-Reply-To: <373495@nixpkgs.nixlore.dev>
+References: <373495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373271
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373495#issuecomment-2647931375
+X-GitHub-Login: ShaddyDC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e0f5caaa2144bc781b285ff64f591b379fb3278.
+nixos-unstable is now on anthropic v0.45.2. you may need to rebase the branch

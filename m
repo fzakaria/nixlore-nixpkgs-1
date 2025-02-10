@@ -1,30 +1,26 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/python-modules/ghome-foyer-api/default.nix
-Date: Mon, 10 Feb 2025 02:09:15 +0000
-Message-ID: <380790.patch.9dd096c8076b@nixpkgs.nixlore.dev>
-In-Reply-To: <380790@nixpkgs.nixlore.dev>
-References: <380790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anarch: init at 1.0-unstable-2023-09-08
+Date: Mon, 10 Feb 2025 02:11:29 +0000
+Message-ID: <380714.c2646769149@nixpkgs.nixlore.dev>
+In-Reply-To: <380714@nixpkgs.nixlore.dev>
+References: <380714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380790/commits/9dd096c8076badf6ddd56f7e2ec0ab8ea76cd067
-X-GitHub-Login: hensoko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380714#issuecomment-2646769149
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ghome-foyer-api/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/ghome-foyer-api/default.nix b/pkgs/development/python-modules/ghome-foyer-api/default.nix
-index d208b52d850b..d171953e2983 100644
---- a/pkgs/development/python-modules/ghome-foyer-api/default.nix
-+++ b/pkgs/development/python-modules/ghome-foyer-api/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--
-   grpcio,
-   hatchling,
-   hatch-vcs,
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380714`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- anarch

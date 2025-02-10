@@ -1,40 +1,40 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "Brenton Horne" <brentonhorne77@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_whitesur-icon-theme:_2024-09-07=E2=86=922025-02-10?=
-Date: Mon, 10 Feb 2025 22:08:42 +0000
-Message-ID: <381005@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_whitesur-icon-theme:_2024-09-07=E2=86=922025-02-10?=
+Date: Mon, 10 Feb 2025 22:08:43 +0000
+Message-ID: <381005.patch.1a87ca7b159d@nixpkgs.nixlore.dev>
+In-Reply-To: <381005@nixpkgs.nixlore.dev>
+References: <381005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381005/commits/1a87ca7b159dcfb984256e9270a9812704b74964
 X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update serves two purposes: first, it just makes the package up-to-date; second, it fixes a broken symlink build issue that occurs on NixOS unstable. 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Updating to 2025-02-10, partly just because it's the latest release, but also partly because 2024-09-07 is broken on the unstable branch of NixOS due to broken symlinks.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/381005
-base-commit: 773e1bd8f733a4ea63a247754e24cb5844cc3f30
+ pkgs/by-name/wh/whitesur-icon-theme/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wh/whitesur-icon-theme/package.nix b/pkgs/by-name/wh/whitesur-icon-theme/package.nix
+index 4eae52fabac3..033b2f8739ca 100644
+--- a/pkgs/by-name/wh/whitesur-icon-theme/package.nix
++++ b/pkgs/by-name/wh/whitesur-icon-theme/package.nix
+@@ -32,13 +32,13 @@ lib.checkListOfEnum "${pname}: theme variants"
+   stdenvNoCC.mkDerivation
+   rec {
+     inherit pname;
+-    version = "2024-09-07";
++    version = "2025-02-10";
+ 
+     src = fetchFromGitHub {
+       owner = "vinceliuice";
+       repo = pname;
+-      rev = version;
+-      hash = "sha256-/cW/ymT9MjB07Sw7ifpr6x8oaaeI4PSyaOdLci7AncY=";
++      rev = "v${version}";
++      hash = "sha256-spTmS9Cn/HAnbgf6HppwME63cxWEbcKwWYMMj8ajFyY=";
+     };
+ 
+     nativeBuildInputs = [

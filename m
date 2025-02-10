@@ -1,19 +1,17 @@
-From: "justDeeevin" <justDeeevin@users.noreply.github.com>
+From: "saltymedic" <saltymedic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydralauncher: init at 3.2.3
-Date: Mon, 03 Feb 2025 13:07:02 +0000
-Message-ID: <347781.r2589860378@nixpkgs.nixlore.dev>
-In-Reply-To: <347781@nixpkgs.nixlore.dev>
-References: <347781@nixpkgs.nixlore.dev>
+Subject: Re: KMyMoney: webview broken under Wayland
+Date: Mon, 10 Feb 2025 03:15:12 +0000
+Message-ID: <347963.c2646827241@nixpkgs.nixlore.dev>
+In-Reply-To: <347963@nixpkgs.nixlore.dev>
+References: <347963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347781#pullrequestreview-2589860378
-X-GitHub-Login: justDeeevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347963#issuecomment-2646827241
+X-GitHub-Login: saltymedic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I just switched from X11 to Wayland using NVIDIA proprietary driver. It was working on X11, but on switch to Wayland, the Home page is blank now.
 
-Looks good! :)
-
-Reviewed-by: justDeeevin <justDeeevin@users.noreply.github.com>
+![Image](https://github.com/user-attachments/assets/c2d50755-6249-4065-b37d-37b9a6282a2f)

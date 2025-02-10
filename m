@@ -1,17 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] electrum: add patch for aiorpcx 0.24 compatibility
-Date: Mon, 10 Feb 2025 15:55:54 +0000
-Message-ID: <380708.r2606330957@nixpkgs.nixlore.dev>
-In-Reply-To: <380708@nixpkgs.nixlore.dev>
-References: <380708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ut1999: on darwin, move app bundle into Applications folder and add wrapper at bin/ut1999 so `nix run` can start the app
+Date: Mon, 10 Feb 2025 15:57:56 +0000
+Message-ID: <380727.rc1949391864@nixpkgs.nixlore.dev>
+In-Reply-To: <380727.rc1949382334@nixpkgs.nixlore.dev>
+References: <380727@nixpkgs.nixlore.dev> <380727.rc1949382334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380708#pullrequestreview-2606330957
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380727#discussion_r1949391864
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ut/ut1999/package.nix b/pkgs/by-name/ut/ut1999/package.nix
+> @@ -91,23 +92,32 @@ stdenv.mkDerivation {
+> [...]
+>      ''
+>        runHook preInstall
+> -      mkdir -p $out
+> +      mkdir -p $out/bin
+>      ''
+>      + lib.optionalString (stdenv.hostPlatform.isLinux) ''
+> -      mkdir -p $out/bin
+> +      cp -r "./*" $out
 
-all good except one more fix in the desktop file
+Oh yeah, moving it out of the nix expression, it should have lost the quotes. Thanks!

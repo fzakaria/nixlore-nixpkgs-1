@@ -1,17 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "MrFreezeex" <MrFreezeex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
-Date: Mon, 10 Feb 2025 15:00:43 +0000
-Message-ID: <380691.c2648279162@nixpkgs.nixlore.dev>
-In-Reply-To: <380691@nixpkgs.nixlore.dev>
-References: <380691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-bridge: 3.16.0 -> 3.17.0
+Date: Mon, 10 Feb 2025 15:02:46 +0000
+Message-ID: <380905.r2606130721@nixpkgs.nixlore.dev>
+In-Reply-To: <380905@nixpkgs.nixlore.dev>
+References: <380905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#issuecomment-2648279162
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380905#pullrequestreview-2606130721
+X-GitHub-Login: MrFreezeex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What are all the failures from ? First one I checked doesn't fail on master. 
+Approved.
 
-I'm seeing hash mismatches on a couple so far in a nixpkgs review.
+Reviewed-by: MrFreezeex <MrFreezeex@users.noreply.github.com>

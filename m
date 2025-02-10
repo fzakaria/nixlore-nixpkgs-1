@@ -1,15 +1,17 @@
-From: "Al2Klimov" <Al2Klimov@users.noreply.github.com>
+From: "fccapria" <fccapria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icingaweb2: include schema dir in $out/
-Date: Mon, 10 Feb 2025 14:50:26 +0000
-Message-ID: <380065.c2648235610@nixpkgs.nixlore.dev>
-In-Reply-To: <380065@nixpkgs.nixlore.dev>
-References: <380065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cassette-framework: init at 0.2.0
+Date: Mon, 10 Feb 2025 14:51:13 +0000
+Message-ID: <380406.c2648237874@nixpkgs.nixlore.dev>
+In-Reply-To: <380406@nixpkgs.nixlore.dev>
+References: <380406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380065#issuecomment-2648235610
-X-GitHub-Login: Al2Klimov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380406#issuecomment-2648237874
+X-GitHub-Login: fccapria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does anyone mind if I put schema/ directly below $out/ instead? Just discovered that Icinga Web's DB migration hook expects schema/ directly in /nix/store/\*-icingaweb2-\*/
+@ethancedwards8 try this one.
+Unfortunately I don't own a Darwin-based machine, so if you can help me testing it you would do me a great favor.
+Otherwise I will temporarily put Darwin among the platforms on which I do not build and we will see in the future.

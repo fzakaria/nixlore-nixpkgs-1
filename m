@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_librsvg:_2.58.3_=E2=86=92_2.59.2?=
-Date: Mon, 10 Feb 2025 14:39:38 +0000
-Message-ID: <377446.c2648198708@nixpkgs.nixlore.dev>
-In-Reply-To: <377446@nixpkgs.nixlore.dev>
-References: <377446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] penpot-desktop: init at 0.10.0
+Date: Mon, 10 Feb 2025 16:43:42 +0000
+Message-ID: <377064.r2606517433@nixpkgs.nixlore.dev>
+In-Reply-To: <377064@nixpkgs.nixlore.dev>
+References: <377064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377446#issuecomment-2648198708
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377064#pullrequestreview-2606517433
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I didn't review this earlier.  Fix for cross: https://github.com/NixOS/nixpkgs/pull/380913
+Approved.
+
+Reviewed-by: Tert0 <Tert0@users.noreply.github.com>

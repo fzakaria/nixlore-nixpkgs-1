@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.nixpkgs-updaters-library: 1.0.2 -> 1.1.0
-Date: Mon, 10 Feb 2025 13:31:34 +0000
-Message-ID: <380898.c2647998731@nixpkgs.nixlore.dev>
+Date: Mon, 10 Feb 2025 13:31:36 +0000
+Message-ID: <380898.c2647998789@nixpkgs.nixlore.dev>
 In-Reply-To: <380898@nixpkgs.nixlore.dev>
 References: <380898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380898#issuecomment-2647998731
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380898#issuecomment-2647998789
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

@@ -1,57 +1,185 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librsvg: fix static
-Date: Mon, 10 Feb 2025 15:11:01 +0000
-Message-ID: <380917.patch.3964fde0b0ca@nixpkgs.nixlore.dev>
-In-Reply-To: <380917@nixpkgs.nixlore.dev>
-References: <380917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
+Date: Mon, 10 Feb 2025 15:12:43 +0000
+Message-ID: <380691.c2648322576@nixpkgs.nixlore.dev>
+In-Reply-To: <380691@nixpkgs.nixlore.dev>
+References: <380691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380917/commits/3964fde0b0ca73637f4e9499de04faa84737a7b7
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#issuecomment-2648322576
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/librsvg/default.nix | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index d78cac09cb41..fcd46738c997 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -27,6 +27,8 @@
-   vala,
-   writeShellScript,
-   shared-mime-info,
-+  # Requires building a cdylib.
-+  withPixbufLoader ? !stdenv.hostPlatform.isStatic,
-   withIntrospection ?
-     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
-     && stdenv.hostPlatform.emulatorAvailable buildPackages,
-@@ -134,12 +136,23 @@ stdenv.mkDerivation (finalAttrs: {
-   mesonFlags = [
-     "-Dtriplet=${stdenv.hostPlatform.rust.rustcTarget}"
-     (lib.mesonEnable "introspection" withIntrospection)
-+    (lib.mesonEnable "pixbuf-loader" withPixbufLoader)
-     (lib.mesonEnable "vala" withIntrospection)
-     (lib.mesonBool "tests" finalAttrs.finalPackage.doCheck)
-   ];
- 
--  # Probably broken MIME type detection.
--  doCheck = !stdenv.isDarwin;
-+  doCheck =
-+    # Probably broken MIME type detection.
-+    !stdenv.isDarwin
-+    &&
-+      # Could be made to work, but requires the C API test to be linked
-+      # with a C++ linker because
-+      # librsvg -> gdk-pixbuf -> libtiff -> lerc (C++).
-+      #
-+      # Doesn't make sense to pursue this upstream until gdk-pixbuf
-+      # itself is fixed:
-+      # https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/merge_requests/181
-+      !stdenv.hostPlatform.isStatic;
- 
-   env = {
-     PKG_CONFIG_GDK_PIXBUF_2_0_GDK_PIXBUF_QUERY_LOADERS = writeShellScript "gdk-pixbuf-loader-loaders-wrapped" ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380691`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- vimPlugins.one-nvim
+
+  :x: 2 packages failed to build:
+
+- astroid
+- vimPlugins.YouCompleteMe
+
+  :white_check_mark: 26 packages built:
+
+- nixpkgs-manual
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- tests.vim.test_vim_with_vim_nix_using_plug
+- vim-full
+- vim-full.xxd
+- vimPlugins.avante-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.bufresize-nvim
+- vimPlugins.corePlugins
+- vimPlugins.deoplete-khard
+- vimPlugins.fcitx-vim
+- vimPlugins.jedi-vim
+- vimPlugins.lspecho-nvim
+- vimPlugins.sved
+- vimPlugins.syntax-tree-surfer
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.vCoolor-vim
+- vimPlugins.vim-hexokinase
+- vimPlugins.vim-textobj-entire
+- vimPlugins.vim2nix
+- vimPlugins.vimacs
+- vimPlugins.vimsence
+- vimPluginsUpdater
+- vimacs
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- vimPlugins.one-nvim
+
+  :x: 2 packages failed to build:
+
+- astroid
+- vimPlugins.YouCompleteMe
+
+  :white_check_mark: 26 packages built:
+
+- nixpkgs-manual
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- tests.vim.test_vim_with_vim_nix_using_plug
+- vim-full
+- vim-full.xxd
+- vimPlugins.avante-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.bufresize-nvim
+- vimPlugins.corePlugins
+- vimPlugins.deoplete-khard
+- vimPlugins.fcitx-vim
+- vimPlugins.jedi-vim
+- vimPlugins.lspecho-nvim
+- vimPlugins.sved
+- vimPlugins.syntax-tree-surfer
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.vCoolor-vim
+- vimPlugins.vim-hexokinase
+- vimPlugins.vim-textobj-entire
+- vimPlugins.vim2nix
+- vimPlugins.vimacs
+- vimPlugins.vimsence
+- vimPluginsUpdater
+- vimacs
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- vimPlugins.one-nvim
+
+  :x: 2 packages failed to build:
+
+- vimPlugins.YouCompleteMe
+- vimacs
+
+  :white_check_mark: 27 packages built:
+
+- nixpkgs-manual
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- tests.vim.test_vim_with_vim_nix_using_plug
+- vim-darwin
+- vim-darwin.xxd
+- vim-full
+- vim-full.xxd
+- vimPlugins.avante-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.bufresize-nvim
+- vimPlugins.corePlugins
+- vimPlugins.deoplete-khard
+- vimPlugins.fcitx-vim
+- vimPlugins.jedi-vim
+- vimPlugins.lspecho-nvim
+- vimPlugins.sved
+- vimPlugins.syntax-tree-surfer
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.vCoolor-vim
+- vimPlugins.vim-hexokinase
+- vimPlugins.vim-textobj-entire
+- vimPlugins.vim2nix
+- vimPlugins.vimacs
+- vimPlugins.vimsence
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- vimPlugins.one-nvim
+
+  :x: 2 packages failed to build:
+
+- vimPlugins.YouCompleteMe
+- vimacs
+
+  :white_check_mark: 27 packages built:
+
+- nixpkgs-manual
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- tests.vim.test_vim_with_vim_nix_using_plug
+- vim-darwin
+- vim-darwin.xxd
+- vim-full
+- vim-full.xxd
+- vimPlugins.avante-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.bufresize-nvim
+- vimPlugins.corePlugins
+- vimPlugins.deoplete-khard
+- vimPlugins.fcitx-vim
+- vimPlugins.jedi-vim
+- vimPlugins.lspecho-nvim
+- vimPlugins.sved
+- vimPlugins.syntax-tree-surfer
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.vCoolor-vim
+- vimPlugins.vim-hexokinase
+- vimPlugins.vim-textobj-entire
+- vimPlugins.vim2nix
+- vimPlugins.vimacs
+- vimPlugins.vimsence
+- vimPluginsUpdater

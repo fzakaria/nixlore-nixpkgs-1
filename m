@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fusuma: 3.5.0 -> 3.7.0
-Date: Mon, 10 Feb 2025 18:18:47 +0000
-Message-ID: <376477.c2648873913@nixpkgs.nixlore.dev>
-In-Reply-To: <376477@nixpkgs.nixlore.dev>
-References: <376477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonar-scanner-cli: 6.2.1.4610 -> 7.0.1.4817
+Date: Mon, 10 Feb 2025 18:23:43 +0000
+Message-ID: <376355.merged.1739211823@nixpkgs.nixlore.dev>
+In-Reply-To: <376355@nixpkgs.nixlore.dev>
+References: <376355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376477#issuecomment-2648873913
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376355
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to nixpkgs, and welcome :)
+Merged into master as 2ea8ff84ae5c7a5b8eddc210af8c259b3ea33d74.

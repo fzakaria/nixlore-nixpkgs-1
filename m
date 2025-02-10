@@ -1,17 +1,17 @@
-From: "mgdbbrt" <mgdbbrt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Whitesur-icon-theme
-Date: Mon, 10 Feb 2025 13:01:15 +0000
-Message-ID: <380279.c2647922106@nixpkgs.nixlore.dev>
-In-Reply-To: <380279@nixpkgs.nixlore.dev>
-References: <380279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flet-client-flutter 0.25.2 -> 0.26.0, better update script
+Date: Mon, 10 Feb 2025 13:33:49 +0000
+Message-ID: <380392.c2648004480@nixpkgs.nixlore.dev>
+In-Reply-To: <380392@nixpkgs.nixlore.dev>
+References: <380392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380279#issuecomment-2647922106
-X-GitHub-Login: mgdbbrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380392#issuecomment-2648004480
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What about now ? [@levnikmyskin](https://github.com/levnikmyskin) [@mgdbbrt](https://github.com/mgdbbrt)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Fluent-icon-theme builds now if I build from master, 2025-02-10 doesn't work.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5196

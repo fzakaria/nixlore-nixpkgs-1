@@ -1,15 +1,20 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton9-24 -> GE-Proton9-25
-Date: Mon, 10 Feb 2025 10:19:46 +0000
-Message-ID: <380801.merged.1739182786@nixpkgs.nixlore.dev>
-In-Reply-To: <380801@nixpkgs.nixlore.dev>
-References: <380801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] proton-ge-bin: remove uneeded changes
+Date: Mon, 10 Feb 2025 10:20:22 +0000
+Message-ID: <380860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380801
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380860
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5168db408888db34667e8e7dccfe85e568c4349c.
+Bot-based backport to `release-24.11`, triggered by a label in #379467.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/380860
+base-commit: 94792ab2a6beaec81424445bf917ca2556fbeade

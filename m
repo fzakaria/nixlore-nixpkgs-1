@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-runner: 6.2.0 -> 6.2.2
-Date: Mon, 10 Feb 2025 12:27:44 +0000
-Message-ID: <380713.c2647844152@nixpkgs.nixlore.dev>
-In-Reply-To: <380713@nixpkgs.nixlore.dev>
-References: <380713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] roslyn-ls: fix read-only cache dir
+Date: Mon, 10 Feb 2025 12:32:33 +0000
+Message-ID: <380882.r2605623788@nixpkgs.nixlore.dev>
+In-Reply-To: <380882@nixpkgs.nixlore.dev>
+References: <380882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380713#issuecomment-2647844152
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380882#pullrequestreview-2605623788
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>

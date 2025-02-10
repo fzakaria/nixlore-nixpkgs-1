@@ -1,43 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mogery" <mogery@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.tencentcloud-sdk-python: 3.0.1314 -> 3.0.1315
-Date: Mon, 10 Feb 2025 08:27:01 +0000
-Message-ID: <380838.patch.064b13dc8c36@nixpkgs.nixlore.dev>
-In-Reply-To: <380838@nixpkgs.nixlore.dev>
-References: <380838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: pin electron to 33
+Date: Mon, 10 Feb 2025 08:27:33 +0000
+Message-ID: <380617.c2647255227@nixpkgs.nixlore.dev>
+In-Reply-To: <380617@nixpkgs.nixlore.dev>
+References: <380617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380838/commits/064b13dc8c36935a42e6b38726c3b66e90d6944d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380617#issuecomment-2647255227
+X-GitHub-Login: mogery
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1314...3.0.1315
-
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1315/CHANGELOG.md
----
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index ad8640a4af49..dc0cf2c020be 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1314";
-+  version = "3.0.1315";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = version;
--    hash = "sha256-8fcKPSkE+yZa8wm7tuyXuWdCWgKBRsxzTpcTcCVVE1M=";
-+    hash = "sha256-rnrBlKeBY/D2Z+EQbUVg7zT6ZAwbxOmMbkV8Ig0qj6I=";
-   };
- 
-   build-system = [ setuptools ];
+Tried this on aarch64-linux (M1 MacBook Air) and it works wonderfully!

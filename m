@@ -1,15 +1,19 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nats: make config validation friendly to cross compilation
-Date: Mon, 10 Feb 2025 18:13:38 +0000
-Message-ID: <379405.merged.1739211218@nixpkgs.nixlore.dev>
-In-Reply-To: <379405@nixpkgs.nixlore.dev>
-References: <379405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lcevcdec: only enable avx2 when supported in hostPlatform: ffmpeg-full: renable lcevcdec
+Date: Mon, 10 Feb 2025 18:17:43 +0000
+Message-ID: <379413.r2606782920@nixpkgs.nixlore.dev>
+In-Reply-To: <379413@nixpkgs.nixlore.dev>
+References: <379413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379405
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379413#pullrequestreview-2606782920
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bf51f5ddf70a7e34b9ed672c4077664b1dcdc9f.
+Crashes on my non-AVX CPU.
+
+Note that this CPU has no AVX at all; it might be enabling AVX (1).
+
+It should also not do that though.

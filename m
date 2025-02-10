@@ -1,15 +1,15 @@
-From: "vinceliuice" <vinceliuice@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Whitesur-icon-theme
-Date: Mon, 10 Feb 2025 11:52:06 +0000
-Message-ID: <380279.c2647764556@nixpkgs.nixlore.dev>
-In-Reply-To: <380279@nixpkgs.nixlore.dev>
-References: <380279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.11] Extra nextcloud apps
+Date: Mon, 10 Feb 2025 11:52:50 +0000
+Message-ID: <380137.merged.1739188370@nixpkgs.nixlore.dev>
+In-Reply-To: <380137@nixpkgs.nixlore.dev>
+References: <380137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380279#issuecomment-2647764556
-X-GitHub-Login: vinceliuice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380137
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about now ? @levnikmyskin  @mgdbbrt
+Merged into release-24.11 as 8ae4ee7978617d3af98721a62f14f25befc0beef.

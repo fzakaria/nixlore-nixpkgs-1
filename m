@@ -1,31 +1,17 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whitesur-icon-theme: 2024-09-07 -> 2025-02-10
-Date: Mon, 10 Feb 2025 20:34:12 +0000
-Message-ID: <380982.rc1949842042@nixpkgs.nixlore.dev>
-In-Reply-To: <380982.patch.b8613fec1e8a@nixpkgs.nixlore.dev>
-References: <380982@nixpkgs.nixlore.dev> <380982.patch.b8613fec1e8a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limbo: 0.0.13 -> 0.0.14
+Date: Mon, 10 Feb 2025 20:35:00 +0000
+Message-ID: <380977.r2607096648@nixpkgs.nixlore.dev>
+In-Reply-To: <380977@nixpkgs.nixlore.dev>
+References: <380977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380982#discussion_r1949842042
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380977#pullrequestreview-2607096648
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wh/whitesur-icon-theme/package.nix b/pkgs/by-name/wh/whitesur-icon-theme/package.nix
-> @@ -32,13 +32,13 @@ lib.checkListOfEnum "${pname}: theme variants"
-> [...]
->      inherit pname;
-> -    version = "2024-09-07";
-> +    version = "v2025-02-10";
->  
->      src = fetchFromGitHub {
->        owner = "vinceliuice";
->        repo = pname;
->        rev = version;
+Approved.
 
-Because of the above
-
-```suggestion
-      tag = "v${version}";
-```
+Reviewed-by: nartsisss <nartsisss@users.noreply.github.com>

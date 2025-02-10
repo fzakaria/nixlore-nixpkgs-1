@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.aiounittest: 1.4.2 -> 1.4.3
-Date: Mon, 10 Feb 2025 23:43:17 +0000
-Message-ID: <381025.patch.c4abc9c0f729@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.aiounittest: refactor
+Date: Mon, 10 Feb 2025 23:43:18 +0000
+Message-ID: <381025.patch.b1c823e56b3d@nixpkgs.nixlore.dev>
 In-Reply-To: <381025@nixpkgs.nixlore.dev>
 References: <381025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381025/commits/c4abc9c0f729bf55cebf1cb3cd8abf8001d40791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381025/commits/b1c823e56b3dad11e2b8958815d2fedd55c2cd35
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiounittest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiounittest/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aiounittest/default.nix b/pkgs/development/python-modules/aiounittest/default.nix
-index ca5fbc50dc47..050c95f5ae14 100644
+index 050c95f5ae14..2a7003eca8d9 100644
 --- a/pkgs/development/python-modules/aiounittest/default.nix
 +++ b/pkgs/development/python-modules/aiounittest/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiounittest";
--  version = "1.4.2";
-+  version = "1.4.3";
-   pyproject = true;
+@@ -14,20 +14,21 @@ buildPythonPackage rec {
  
    src = fetchFromGitHub {
      owner = "kwarunek";
-     repo = pname;
+-    repo = pname;
++    repo = "aiounittest";
      tag = version;
--    hash = "sha256-7lDOI1SHPpRZLTHRTmfbKlZH18T73poJdFyVmb+HKms=";
-+    hash = "sha256-hcfcB2SMduTopqdRdMi63UTTD7BWc5g2opAfahWXjlw=";
+     hash = "sha256-hcfcB2SMduTopqdRdMi63UTTD7BWc5g2opAfahWXjlw=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [ wrapt ];
++  dependencies = [ wrapt ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "aiounittest" ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/kwarunek/aiounittest/releases/tag/${src.tag}";
+     description = "Test asyncio code more easily";
+     homepage = "https://github.com/kwarunek/aiounittest";
+     license = licenses.mit;

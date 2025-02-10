@@ -1,36 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.microsoft-kiota-serialization-multipart: 1.9.1 -> 1.9.2
-Date: Mon, 10 Feb 2025 09:30:44 +0000
-Message-ID: <380829.c2647420443@nixpkgs.nixlore.dev>
-In-Reply-To: <380829@nixpkgs.nixlore.dev>
-References: <380829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xeol: 0.10.3 -> 0.10.4
+Date: Mon, 10 Feb 2025 09:30:53 +0000
+Message-ID: <380846.rc1948708486@nixpkgs.nixlore.dev>
+In-Reply-To: <380846.patch.083811ef4f1a@nixpkgs.nixlore.dev>
+References: <380846@nixpkgs.nixlore.dev> <380846.patch.083811ef4f1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380829#issuecomment-2647420443
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380846#discussion_r1948708486
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/xe/xeol/package.nix b/pkgs/by-name/xe/xeol/package.nix
+> @@ -22,7 +22,6 @@ buildGoModule rec {
+>    subPackages = [ "cmd/xeol/" ];
+>  
+>    ldflags = [
+> -    "-w"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380829`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- authentik
-- prowler
-- prowler.dist
-- python312Packages.microsoft-kiota-serialization-multipart
-- python312Packages.microsoft-kiota-serialization-multipart.dist
-- python312Packages.msgraph-sdk
-- python312Packages.msgraph-sdk.dist
-- python313Packages.microsoft-kiota-serialization-multipart
-- python313Packages.microsoft-kiota-serialization-multipart.dist
-- python313Packages.msgraph-sdk
-- python313Packages.msgraph-sdk.dist
+-s implies -w

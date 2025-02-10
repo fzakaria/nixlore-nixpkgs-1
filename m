@@ -1,15 +1,60 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.databricks-sdk: 0.41.0 -> 0.43.0
-Date: Mon, 10 Feb 2025 20:44:30 +0000
-Message-ID: <380426.merged.1739220270@nixpkgs.nixlore.dev>
-In-Reply-To: <380426@nixpkgs.nixlore.dev>
-References: <380426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 287 -> 288
+Date: Mon, 10 Feb 2025 20:50:00 +0000
+Message-ID: <380217.c2649205514@nixpkgs.nixlore.dev>
+In-Reply-To: <380217@nixpkgs.nixlore.dev>
+References: <380217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380426
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380217#issuecomment-2649205514
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6e7bbb317c7cf24efa0e8d6b6b42d51787b6b6f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380217`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- tests.testers.testEqualContents.unequalExe
+
+  :white_check_mark: 31 packages built:
+
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- diffoscopeMinimal
+- diffoscopeMinimal.dist
+- diffoscopeMinimal.man
+- garble
+- tests.dotnet.final-attrs.check-output
+- tests.dotnet.final-attrs.output-matches-const
+- tests.dotnet.final-attrs.override-has-no-effect
+- tests.dotnet.final-attrs.override-modifies-output
+- tests.dotnet.structured-attrs.check-output
+- tests.dotnet.use-dotnet-from-env.fallback
+- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
+- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
+- tests.replaceVars.replaceVars.succeeds
+- tests.replaceVars.replaceVars.succeeds-with-exemption
+- tests.replaceVars.replaceVarsWith.succeeds
+- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
+- tests.substitute.legacySingleArg
+- tests.substitute.legacySingleReplace
+- tests.substitute.legacyString
+- tests.substitute.legacyVar
+- tests.substitute.substitutions
+- tests.testers.testEqualContents.emptyFileAndDir
+- tests.testers.testEqualContents.equalDir
+- tests.testers.testEqualContents.equalExe
+- tests.testers.testEqualContents.fileDiff
+- tests.testers.testEqualContents.fileMissing
+- tests.testers.testEqualContents.nonExistentPath
+- tests.testers.testEqualContents.unequalExeInDir

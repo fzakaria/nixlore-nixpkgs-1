@@ -1,27 +1,17 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] steel: init at 0.6.0-unstable-2025-02-27
-Date: Mon, 10 Feb 2025 12:54:49 +0000
-Message-ID: <380503.rc1949006618@nixpkgs.nixlore.dev>
-In-Reply-To: <380503.rc1948269094@nixpkgs.nixlore.dev>
-References: <380503@nixpkgs.nixlore.dev> <380503.rc1948269094@nixpkgs.nixlore.dev>
+Date: Mon, 10 Feb 2025 12:55:10 +0000
+Message-ID: <380503.r2605675101@nixpkgs.nixlore.dev>
+In-Reply-To: <380503@nixpkgs.nixlore.dev>
+References: <380503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380503#discussion_r1949006618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380503#pullrequestreview-2605675101
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/steel/package.nix b/pkgs/by-name/st/steel/package.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +
-> +  env = {
-> +    OPENSSL_NO_VENDOR = true;
-> +    RUSTONIG_SYSTEM_LIBONIG = true;
-> +    STEEL_HOME = "${placeholder "out"}/lib/steel";
-> +  };
-> +
-> +  passthru.updateScript = ./update.sh;
+Approved.
 
-Yeah, I meant that. I dunno. It may be fine
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

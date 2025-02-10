@@ -1,47 +1,41 @@
-From: "astral303" <astral303@users.noreply.github.com>
+From: "Oleg Rekutin" <github@36hz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mongodb-ce: Restore version check on Linux with a workaround
-Date: Mon, 10 Feb 2025 06:51:50 +0000
-Message-ID: <380827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Restore version check on Linux
+Date: Mon, 10 Feb 2025 06:51:51 +0000
+Message-ID: <380827.patch.57482bbea6b3@nixpkgs.nixlore.dev>
+In-Reply-To: <380827@nixpkgs.nixlore.dev>
+References: <380827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380827/commits/57482bbea6b3a75e119789761b165e1e91eed7fd
 X-GitHub-Login: astral303
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Set a MALLOC_CONF environment variable to bypass the new tcmalloc using per-cpu caches. This will avoid making the problematic /sys read.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mo/mongodb-ce/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380827
-base-commit: 045fcccd895990c13f8df282eb2d035ffe957696
+diff --git a/pkgs/by-name/mo/mongodb-ce/package.nix b/pkgs/by-name/mo/mongodb-ce/package.nix
+index 1e9e4d04739d..c29879d16b59 100644
+--- a/pkgs/by-name/mo/mongodb-ce/package.nix
++++ b/pkgs/by-name/mo/mongodb-ce/package.nix
+@@ -66,11 +66,15 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgram = "${placeholder "out"}/bin/mongod";
+   versionCheckProgramArg = [ "--version" ];
+-  # Only enable the version install check on darwin.
++
+   # On Linux, this would fail as mongod relies on tcmalloc, which
+   # requires access to `/sys/devices/system/cpu/possible`.
+   # See https://github.com/NixOS/nixpkgs/issues/377016
+-  doInstallCheck = stdenv.hostPlatform.isDarwin;
++
++  # This workaround allows us to run the version check on Linux 
++  # with MongoDB 8+ and the new tcmalloc. This will be set as an
++  # environment variable at build time.
++  MALLOC_CONF = "percpu_arena:disabled";
+ 
+   passthru = {
+ 

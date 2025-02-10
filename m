@@ -1,49 +1,108 @@
-From: "hensoko" <hensoko@users.noreply.github.com>
+From: "Hendrik Sokolowski" <hensoko@gssws.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.glocaltokens: init at 0.7.3
-Date: Mon, 10 Feb 2025 20:14:31 +0000
-Message-ID: <380984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.glocaltokens: init at 0.7.3
+Date: Mon, 10 Feb 2025 20:14:32 +0000
+Message-ID: <380984.patch.53abb1196c52@nixpkgs.nixlore.dev>
+In-Reply-To: <380984@nixpkgs.nixlore.dev>
+References: <380984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380984/commits/53abb1196c528de024a08d6d71f3411252dd6c57
 X-GitHub-Login: hensoko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add python3Packages.glocaltokens
-
-https://github.com/leikoilja/glocaltokens
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/glocaltokens/default.nix   | 69 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/development/python-modules/glocaltokens/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380984
-base-commit: 69155ec978e9ee67f5e745d15e254c07e96ce74c
+diff --git a/pkgs/development/python-modules/glocaltokens/default.nix b/pkgs/development/python-modules/glocaltokens/default.nix
+new file mode 100644
+index 000000000000..35fd6808add1
+--- /dev/null
++++ b/pkgs/development/python-modules/glocaltokens/default.nix
+@@ -0,0 +1,69 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build system
++  hatchling,
++  hatch-vcs,
++
++  # dependencies
++  ghome-foyer-api,
++  gpsoauth,
++  grpcio,
++  requests,
++  simplejson,
++  zeroconf,
++
++  # test dependencies
++  pytestCheckHook,
++  faker,
++}:
++
++buildPythonPackage rec {
++  pname = "glocaltokens";
++  version = "0.7.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "leikoilja";
++    repo = "glocaltokens";
++    tag = "v${version}";
++    hash = "sha256-wX0L9sNjPbd5lXtFs5B3DG3gtZKhlZG9bnnBKV32rSE=";
++  };
++
++  build-system = [
++    hatchling
++    hatch-vcs
++  ];
++
++  dependencies = [
++    ghome-foyer-api
++    gpsoauth
++    grpcio
++    requests
++    simplejson
++    zeroconf
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    faker
++  ];
++
++  pythonImportsCheck = [
++    "glocaltokens"
++    "glocaltokens.client"
++    "glocaltokens.scanner"
++  ];
++
++  meta = {
++    description = "Library to extract google home devices local authentication tokens from google servers";
++    homepage = "https://github.com/leikoilja/glocaltokens";
++    changelog = "https://github.com/leikoilja/glocaltokens/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      hensoko
++    ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index aa133fa125bc..0846e8de6741 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5360,6 +5360,8 @@ self: super: with self; {
+ 
+   globus-sdk = callPackage ../development/python-modules/globus-sdk { };
+ 
++  glocaltokens = callPackage ../development/python-modules/glocaltokens { };
++
+   glom = callPackage ../development/python-modules/glom { };
+ 
+   glueviz = callPackage ../development/python-modules/glueviz { };

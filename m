@@ -1,29 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubernetes-controller-tools: 0.17.1 -> 0.17.2
-Date: Mon, 10 Feb 2025 16:38:42 +0000
-Message-ID: <380899.rc1949487771@nixpkgs.nixlore.dev>
-In-Reply-To: <380899.patch.c4a4c795a257@nixpkgs.nixlore.dev>
-References: <380899@nixpkgs.nixlore.dev> <380899.patch.c4a4c795a257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ghome-foyer-api: init at 1.1.1
+Date: Mon, 10 Feb 2025 16:39:05 +0000
+Message-ID: <380790.c2648621138@nixpkgs.nixlore.dev>
+In-Reply-To: <380790@nixpkgs.nixlore.dev>
+References: <380790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380899#discussion_r1949487771
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380790#issuecomment-2648621138
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ku/kubernetes-controller-tools/package.nix b/pkgs/by-name/ku/kubernetes-controller-tools/package.nix
-> @@ -6,16 +6,16 @@
-> [...]
->    pname = "controller-tools";
-> -  version = "0.17.1";
-> +  version = "0.17.2";
->  
->    src = fetchFromGitHub {
->      owner = "kubernetes-sigs";
->      repo = pname;
->      rev = "v${version}";
+## `nixpkgs-review` result
 
-```suggestion
-    tag = "v${version}";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380790`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ghome-foyer-api
+- python312Packages.ghome-foyer-api.dist
+- python313Packages.ghome-foyer-api
+- python313Packages.ghome-foyer-api.dist

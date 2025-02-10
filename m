@@ -1,19 +1,23 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] umami: init at 2.19.0; nixos/umami: init
-Date: Mon, 10 Feb 2025 00:30:11 +0000
-Message-ID: <380249.c2646685579@nixpkgs.nixlore.dev>
-In-Reply-To: <380249@nixpkgs.nixlore.dev>
-References: <380249@nixpkgs.nixlore.dev>
+Subject: Re: python3{9,10}: build python3{9,10}-doc error
+Date: Mon, 10 Feb 2025 00:57:48 +0000
+Message-ID: <380291.c2646707570@nixpkgs.nixlore.dev>
+In-Reply-To: <380291@nixpkgs.nixlore.dev>
+References: <380291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380249#issuecomment-2646685579
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380291#issuecomment-2646707570
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've manage to fix the breakage when rebasing over master by pinning `prisma-engines`. Should be ready :)
+Can repro/bisect with:
 
-I have also finished a NixOS module that I'll push in a sec after I finalize some testing.
+```console
+nix build .#python310.doc
+```
 
-EDIT: I'll keep the fixup commits for now so that changes can be easily tracked. I'll squash them when an approving review is given.
+The `doc` property comes from here: https://github.com/NixOS/nixpkgs/blob/a79cfe0ebd24952b580b1cf08cd906354996d547/pkgs/development/interpreters/python/cpython/default.nix#L620
+
+Think this might be what broke it (maybe the Sphinx update): https://github.com/NixOS/nixpkgs/pull/375144

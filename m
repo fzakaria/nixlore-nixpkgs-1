@@ -1,19 +1,185 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/autobrr: update service configuration
-Date: Mon, 10 Feb 2025 14:18:46 +0000
-Message-ID: <380826.r2605926183@nixpkgs.nixlore.dev>
-In-Reply-To: <380826@nixpkgs.nixlore.dev>
-References: <380826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
+Date: Mon, 10 Feb 2025 14:21:59 +0000
+Message-ID: <380691.c2648146141@nixpkgs.nixlore.dev>
+In-Reply-To: <380691@nixpkgs.nixlore.dev>
+References: <380691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380826#pullrequestreview-2605926183
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#issuecomment-2648146141
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+No new regressions
 
-Nit: I'd have split those changes into individual commits, but that's not really necessary.
+## `nixpkgs-review` result
 
-Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380691`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- vimPlugins.one-nvim
+
+  :x: 1 package failed to build:
+
+- astroid
+
+  :white_check_mark: 27 packages built:
+
+- nixpkgs-manual
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- tests.vim.test_vim_with_vim_nix_using_plug
+- vim-full
+- vim-full.xxd
+- vimPlugins.YouCompleteMe
+- vimPlugins.avante-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.bufresize-nvim
+- vimPlugins.corePlugins
+- vimPlugins.deoplete-khard
+- vimPlugins.fcitx-vim
+- vimPlugins.jedi-vim
+- vimPlugins.lspecho-nvim
+- vimPlugins.sved
+- vimPlugins.syntax-tree-surfer
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.vCoolor-vim
+- vimPlugins.vim-hexokinase
+- vimPlugins.vim-textobj-entire
+- vimPlugins.vim2nix
+- vimPlugins.vimacs
+- vimPlugins.vimsence
+- vimPluginsUpdater
+- vimacs
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- vimPlugins.one-nvim
+
+  :x: 1 package failed to build:
+
+- astroid
+
+  :white_check_mark: 27 packages built:
+
+- nixpkgs-manual
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- tests.vim.test_vim_with_vim_nix_using_plug
+- vim-full
+- vim-full.xxd
+- vimPlugins.YouCompleteMe
+- vimPlugins.avante-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.bufresize-nvim
+- vimPlugins.corePlugins
+- vimPlugins.deoplete-khard
+- vimPlugins.fcitx-vim
+- vimPlugins.jedi-vim
+- vimPlugins.lspecho-nvim
+- vimPlugins.sved
+- vimPlugins.syntax-tree-surfer
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.vCoolor-vim
+- vimPlugins.vim-hexokinase
+- vimPlugins.vim-textobj-entire
+- vimPlugins.vim2nix
+- vimPlugins.vimacs
+- vimPlugins.vimsence
+- vimPluginsUpdater
+- vimacs
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- vimPlugins.one-nvim
+
+  :x: 1 packages failed to build:
+
+- vimacs
+
+  :white_check_mark: 27 packages built:
+
+- nixpkgs-manual
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- tests.vim.test_vim_with_vim_nix_using_plug
+- vim-darwin
+- vim-darwin.xxd
+- vim-full
+- vim-full.xxd
+- vimPlugins.avante-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.bufresize-nvim
+- vimPlugins.corePlugins
+- vimPlugins.deoplete-khard
+- vimPlugins.fcitx-vim
+- vimPlugins.jedi-vim
+- vimPlugins.lspecho-nvim
+- vimPlugins.sved
+- vimPlugins.syntax-tree-surfer
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.vCoolor-vim
+- vimPlugins.vim-hexokinase
+- vimPlugins.vim-textobj-entire
+- vimPlugins.vim2nix
+- vimPlugins.vimacs
+- vimPlugins.vimsence
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- vimPlugins.one-nvim
+
+  :x: 1 packages failed to build:
+
+- vimacs
+
+  :white_check_mark: 27 packages built:
+
+- nixpkgs-manual
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- tests.vim.test_vim_with_vim_nix_using_plug
+- vim-darwin
+- vim-darwin.xxd
+- vim-full
+- vim-full.xxd
+- vimPlugins.avante-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.bufresize-nvim
+- vimPlugins.corePlugins
+- vimPlugins.deoplete-khard
+- vimPlugins.fcitx-vim
+- vimPlugins.jedi-vim
+- vimPlugins.lspecho-nvim
+- vimPlugins.sved
+- vimPlugins.syntax-tree-surfer
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.vCoolor-vim
+- vimPlugins.vim-hexokinase
+- vimPlugins.vim-textobj-entire
+- vimPlugins.vim2nix
+- vimPlugins.vimacs
+- vimPlugins.vimsence
+- vimPluginsUpdater

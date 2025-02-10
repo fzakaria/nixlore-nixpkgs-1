@@ -1,19 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.primp: 0.6.5 -> 0.12.0
-Date: Mon, 10 Feb 2025 08:59:48 +0000
-Message-ID: <379881.r2605089190@nixpkgs.nixlore.dev>
-In-Reply-To: <379881@nixpkgs.nixlore.dev>
-References: <379881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spatialite_tools: adopt package under geospatial team
+Date: Mon, 10 Feb 2025 09:04:16 +0000
+Message-ID: <379845.rc1948667283@nixpkgs.nixlore.dev>
+In-Reply-To: <379845.patch.c59f85e660f3@nixpkgs.nixlore.dev>
+References: <379845@nixpkgs.nixlore.dev> <379845.patch.c59f85e660f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379881#pullrequestreview-2605089190
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379845#discussion_r1948667283
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1287,6 +1287,7 @@ mapAliases {
+>    SPAdes = spades; # Added 2024-06-12
+>    spark2014 = gnatprove; # Added 2024-02-25
+>    spatialite_gui = throw "spatialite_gui has been renamed to spatialite-gui"; # Added 2025-01-12
+> +  spatialite_tools = throw "spatialite_tools has been renamed to spatialite-tools"; # Added 2025-02-06
 
-Well done guys!
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+It's a general policy to use _ instead of -?

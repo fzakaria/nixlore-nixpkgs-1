@@ -1,22 +1,19 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "Minion3665" <Minion3665@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add Collabora Online
-Date: Sun, 09 Feb 2025 22:47:07 +0000
-Message-ID: <330708.c2646635422@nixpkgs.nixlore.dev>
+Date: Mon, 10 Feb 2025 10:47:21 +0000
+Message-ID: <330708.c2647612151@nixpkgs.nixlore.dev>
 In-Reply-To: <330708@nixpkgs.nixlore.dev>
 References: <330708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330708#issuecomment-2646635422
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330708#issuecomment-2647612151
+X-GitHub-Login: Minion3665
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xzfc , thank you for implementing this. I tried to use the alias groups, but it did not work. I just wanted to know if it worked for you. Since from the docs these environment vars should only work for the docker image.
+> @/xzfc , thank you for implementing this. I tried to use the alias groups, but it did not work. I just wanted to know if it worked for you. Since from the docs these environment vars should only work for the docker image.
 
-https://sdk.collaboraonline.com/docs/installation/CODE_Docker_image.html?highlight=aliasgroup1
+@beardhatcode - The docs are correct in that for regular manual installations of Collabora Online the alias groups would not work ... however that's controlled by the `--use-env-vars` flag which is present in `ExecStart`, so the environment variables should be respected here.
 
-Instead I think this part should actually be filled in:
-https://github.com/CollaboraOnline/online/blob/96c54a4e7a066ca8a5787fa310632b8dbb9e6185/coolwsd.xml.in#L269C10-L289
-
-Could you let me know if you are certain the alias groups work in your config, If not I'll likely start drawing up a PR to fill in the config file. :slightly_smiling_face:
+Relevant PRs are maybe https://github.com/CollaboraOnline/online/pull/7160/files and https://github.com/CollaboraOnline/online/pull/10379

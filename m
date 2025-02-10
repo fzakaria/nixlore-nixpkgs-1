@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "diamond-deluxe" <diamond-deluxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-cli: 2024.12.0 -> 2025.1.2
-Date: Mon, 10 Feb 2025 01:42:54 +0000
-Message-ID: <378937.r2604547796@nixpkgs.nixlore.dev>
-In-Reply-To: <378937@nixpkgs.nixlore.dev>
-References: <378937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yafc-ce: 2.6.0 -> 2.7.0
+Date: Mon, 10 Feb 2025 01:53:45 +0000
+Message-ID: <378873.c2646751934@nixpkgs.nixlore.dev>
+In-Reply-To: <378873@nixpkgs.nixlore.dev>
+References: <378873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378937#pullrequestreview-2604547796
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378873#issuecomment-2646751934
+X-GitHub-Login: diamond-deluxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Builds successfully, everything seems to work.
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

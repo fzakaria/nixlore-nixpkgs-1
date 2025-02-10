@@ -1,19 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mcmah309" <mcmah309@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftools: fix cross for riscv64-linux
-Date: Sun, 09 Feb 2025 21:10:36 +0000
-Message-ID: <371240.c2646602413@nixpkgs.nixlore.dev>
-In-Reply-To: <371240@nixpkgs.nixlore.dev>
-References: <371240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] containeryard: init at 0.3.12
+Date: Mon, 10 Feb 2025 16:30:03 +0000
+Message-ID: <371544.c2648596269@nixpkgs.nixlore.dev>
+In-Reply-To: <371544@nixpkgs.nixlore.dev>
+References: <371544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371240#issuecomment-2646602413
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371544#issuecomment-2648596269
+X-GitHub-Login: mcmah309
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the patches in here don't apply anymore after #369357 was merged a while ago.
-
-At least I can only get past `bpftools`'s patch phase by removing all 4 patches, the 3 added here and `include-asm-types-for-ppc64le.patch` as well.
-
-I am currently trying to build it both native and cross.
+Good to know for the future thank you. I'll make sure to make that change when a new version is released.

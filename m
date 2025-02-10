@@ -1,35 +1,58 @@
 From: "dandedotdev" <contact@dande.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] add dandedotdev as maintainer
-Date: Mon, 10 Feb 2025 14:36:40 +0000
-Message-ID: <380912.patch.3fc521e8f7e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] yew-fmt: init at 0.5.3
+Date: Mon, 10 Feb 2025 14:36:41 +0000
+Message-ID: <380912.patch.ae7d0f89fa47@nixpkgs.nixlore.dev>
 In-Reply-To: <380912@nixpkgs.nixlore.dev>
 References: <380912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380912/commits/3fc521e8f7e2face0a22834724181c863958c0b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380912/commits/ae7d0f89fa4714b3e519937705dd2fea00c18f78
 X-GitHub-Login: dandedotdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ye/yew-fmt/package.nix | 33 +++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/ye/yew-fmt/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index dda73802e1e0..7982cf990c7e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5107,6 +5107,12 @@
-     githubId = 245394;
-     name = "Hannu Hartikainen";
-   };
-+  dandedotdev = {
-+    email = "contact@dande.dev";
-+    github = "dandedotdev";
-+    githubId = 106054083;
-+    name = "Dandelion Huang";
+diff --git a/pkgs/by-name/ye/yew-fmt/package.nix b/pkgs/by-name/ye/yew-fmt/package.nix
+new file mode 100644
+index 000000000000..6605936287e2
+--- /dev/null
++++ b/pkgs/by-name/ye/yew-fmt/package.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  rustfmt,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "yew-fmt";
++  version = "0.5.3";
++
++  src = fetchFromGitHub {
++    owner = "its-the-shrimp";
++    repo = "yew-fmt";
++    tag = "v${version}";
++    hash = "sha256-Ck6WA6ROm8APTsgoxbVGUqoblc5awW+hmmzcy4ZFoBM=";
 +  };
-   dandellion = {
-     email = "daniel@dodsorf.as";
-     matrix = "@dandellion:dodsorf.as";
++
++  cargoHash = "sha256-Fp8MT1LJ1EpqwEZ+SpOomqZ7we47w2S5ExkB966Z3r0=";
++  nativeCheckInputs = [ rustfmt ];
++  passthru.updateScript = nix-update-script { };
++  useFetchCargoVendor = true;
++
++  meta = {
++    description = "Code formatter for the Yew framework";
++    mainProgram = "yew-fmt";
++    homepage = "https://github.com/its-the-shrimp/yew-fmt";
++    changelog = "https://github.com/its-the-shrimp/yew-fmt/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.dandedotdev ];
++  };
++}

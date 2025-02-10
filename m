@@ -1,19 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.sniprun: 1.3.16 -> 1.3.17
-Date: Mon, 10 Feb 2025 21:36:48 +0000
-Message-ID: <380992.r2607229073@nixpkgs.nixlore.dev>
-In-Reply-To: <380992@nixpkgs.nixlore.dev>
-References: <380992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/php: use buildComposerProject2
+Date: Mon, 10 Feb 2025 21:37:24 +0000
+Message-ID: <380989.r2607230327@nixpkgs.nixlore.dev>
+In-Reply-To: <380989@nixpkgs.nixlore.dev>
+References: <380989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380992#pullrequestreview-2607229073
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380989#pullrequestreview-2607230327
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM overall, would have preferred 2 commits at least for the version bump and the derivation cleanup / tweaks.
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Shouldn't we wait a bit? First deprecate v1? then make the switch transparently so that when calling `buildComposerProject` it points to `buildComposerProject2` instead of the old version.

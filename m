@@ -1,15 +1,17 @@
-From: "QinCai-rui" <QinCai-rui@users.noreply.github.com>
+From: "71rd" <71rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: facetimehd
-Date: Fri, 31 Jan 2025 05:19:46 +0000
-Message-ID: <280306.c2626326869@nixpkgs.nixlore.dev>
+Date: Mon, 10 Feb 2025 14:46:28 +0000
+Message-ID: <280306.c2648219748@nixpkgs.nixlore.dev>
 In-Reply-To: <280306@nixpkgs.nixlore.dev>
 References: <280306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280306#issuecomment-2626326869
-X-GitHub-Login: QinCai-rui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280306#issuecomment-2648219748
+X-GitHub-Login: 71rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Linux 6.13: <https://github.com/NixOS/nixpkgs/issues/378198>
+Closing this issue since it is about facetimehd breaking with linux 6.7, which has been EOL for some time, so it has been effectively resolved either way
+
+The facetimehd kernel module not working with linux 6.13 is tracked in #378198

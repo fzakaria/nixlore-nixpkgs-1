@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk-flutter: 1.3.2 ->1.3.7
-Date: Mon, 10 Feb 2025 01:00:25 +0000
-Message-ID: <380265.r2604525064@nixpkgs.nixlore.dev>
-In-Reply-To: <380265@nixpkgs.nixlore.dev>
-References: <380265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_xanmod, linux_xanmod_latest: 2025-02-08 updates
+Date: Mon, 10 Feb 2025 01:13:10 +0000
+Message-ID: <380228.r2604531397@nixpkgs.nixlore.dev>
+In-Reply-To: <380228@nixpkgs.nixlore.dev>
+References: <380228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380265#pullrequestreview-2604525064
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380228#pullrequestreview-2604531397
+X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Reviewed-by: zzzsyyy <zzzsyyy@users.noreply.github.com>

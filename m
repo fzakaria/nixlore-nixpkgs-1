@@ -1,33 +1,61 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xrsh: init at 0.143
-Date: Mon, 10 Feb 2025 21:15:31 +0000
-Message-ID: <375328.rc1949903293@nixpkgs.nixlore.dev>
-In-Reply-To: <375328.patch.75507ec6f8c4@nixpkgs.nixlore.dev>
-References: <375328@nixpkgs.nixlore.dev> <375328.patch.75507ec6f8c4@nixpkgs.nixlore.dev>
+Date: Mon, 10 Feb 2025 22:06:59 +0000
+Message-ID: <375328.r2607146568@nixpkgs.nixlore.dev>
+In-Reply-To: <375328@nixpkgs.nixlore.dev>
+References: <375328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375328#discussion_r1949903293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375328#pullrequestreview-2607146568
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xr/xrsh/package.nix b/pkgs/by-name/xr/xrsh/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    sha256 = "sha256-0MBBlqL2TWgN94ErI2Joub0Aub5XBxGWXILPDAfiNpc=";
-> +  };
-> +
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    mkdir $out
-> +    cp -r $src/{index.html,src,xrsh.ico,xrsh.svg} $out/.
+Changes requested.
 
-1. Please don't just dump everything straight into `$out`.
-2. The CWD is already within a version of `$src`.
+Maybe a small tool could be installed into `$out/bin` to make it more straight-forward to launch this? `thttpd` is currently borked, so maybe smth like:
 
-```suggestion
-    mkdir -p $out/share/xrsh
+```nix
+stdenv.mkDerivation {
+
+  # other stuff
+
+  nativeBuildInputs = [
+    makeWrapper
+  ];
+
+  installPhase = let
+    launcher = writeShellApplication {
+      name = "xrsh-launcher";
+      runtimeInputs = [ python3Packages.twisted ];
+      text = ''
+        XRSH_ROOT="''${1}"
+        XRSH_PORT="''${XRSH_PORT-8080}"
+
+        exec twistd -n web --listen "tcp:''${XRSH_PORT}" --path "''${XRSH_ROOT}"
+      '';
+    };
+  in ''
+    runHook preInstall
+
+    mkdir -p $out/{bin,share/xrsh}
     cp -r -t $out/share/xrsh index.html src xrsh.ico xrsh.svg
+
+    makeWrapper ${lib.getExe launcher} $out/bin/xrsh
+      --add-flags "${placeholder "out"}/share/xrsh"
+    # ^ could also be "${placeholder "out"}/share/xrsh/src" to skip the initial page w/ a broken download button and launch straight into the application
+
+    runHook postInstall
+  '';
+
+  meta = {
+    # other attrs
+    mainProgram = "xrsh";
+  };
+}
 ```
+
+(No promise that `nixfmt` will be happy with this code style, haven't nailed that down quite yet.)
+
+Also, change the package-initting commit's title to `xrsh: init at 0.142` please.

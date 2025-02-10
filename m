@@ -1,34 +1,71 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich-cli: fix broken symlink
-Date: Mon, 10 Feb 2025 02:29:18 +0000
-Message-ID: <380796.patch.e3f4510f63e8@nixpkgs.nixlore.dev>
-In-Reply-To: <380796@nixpkgs.nixlore.dev>
-References: <380796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lldb: Fix dependency cycle between `out` and `lib` outputs
+Date: Mon, 10 Feb 2025 02:33:56 +0000
+Message-ID: <380775.c2646789480@nixpkgs.nixlore.dev>
+In-Reply-To: <380775@nixpkgs.nixlore.dev>
+References: <380775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380796/commits/e3f4510f63e840d7541bdcd0b83c230653f356b4
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380775#issuecomment-2646789480
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this change, the build failed with
+## `nixpkgs-review` result
 
-    ERROR: noBrokenSymlinks: the symlink /nix/store/wgqby3gmmfld3ywkdmcpcmprzj64lk0p-immich-cli-2.2.48/node_modules/@oazapfts points to a missing target /nix/store/wgqby3gmmfld3ywkdmcpcmprzj64lk0p-immich-cli-2.2.48/node_modules/node_modules/@immich/sdk/node_modules/@oazapfts
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380775`
+
 ---
- pkgs/by-name/im/immich/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-index 06839ba36e60..50cdafbc71a3 100644
---- a/pkgs/by-name/im/immich/package.nix
-+++ b/pkgs/by-name/im/immich/package.nix
-@@ -115,8 +115,6 @@ let
-     preBuild = ''
-       rm node_modules/@immich/sdk
-       ln -s ${openapi} node_modules/@immich/sdk
--      # Rollup does not find the dependency otherwise
--      ln -s node_modules/@immich/sdk/node_modules/@oazapfts node_modules/
-     '';
- 
-     installPhase = ''
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- lldb_12
+- lldb_12.dev
+- lldb_13
+- lldb_13.dev
+- llvmPackages_12.lldb
+- llvmPackages_12.lldb.dev
+- llvmPackages_12.lldbPlugins.llef
+- llvmPackages_13.lldb
+- llvmPackages_13.lldb.dev
+- llvmPackages_13.lldbPlugins.llef
+
+  :x: 22 packages failed to build:
+
+- jetbrains.aqua
+- jetbrains.idea-ultimate
+- lldb (lldb_19, llvmPackages.lldb, llvmPackages_19.lldb, vscode-extensions.llvm-org.lldb-vscode)
+- lldb.dev (lldb_19.dev, llvmPackages.lldb.dev, llvmPackages_19.lldb.dev, vscode-extensions.llvm-org.lldb-vscode.dev)
+- lldb_14 (llvmPackages_14.lldb)
+- lldb_14.dev (llvmPackages_14.lldb.dev)
+- lldb_15 (llvmPackages_15.lldb)
+- lldb_15.dev (llvmPackages_15.lldb.dev)
+- lldb_16 (llvmPackages_16.lldb)
+- lldb_16.dev (llvmPackages_16.lldb.dev)
+- lldb_17 (llvmPackages_17.lldb)
+- lldb_17.dev (llvmPackages_17.lldb.dev)
+- lldb_20 (llvmPackages_20.lldb)
+- lldb_20.dev (llvmPackages_20.lldb.dev)
+- llvmPackages.lldbPlugins.llef (llvmPackages_19.lldbPlugins.llef)
+- llvmPackages_14.lldbPlugins.llef
+- llvmPackages_15.lldbPlugins.llef
+- llvmPackages_16.lldbPlugins.llef
+- llvmPackages_17.lldb-manpages
+- llvmPackages_17.lldbPlugins.llef
+- llvmPackages_20.lldbPlugins.llef
+- vscode-extensions.vadimcn.vscode-lldb
+
+  :white_check_mark: 8 packages built:
+
+- lldb_18 (llvmPackages_18.lldb)
+- lldb_18.dev (llvmPackages_18.lldb.dev)
+- llvmPackages.lldb-manpages (llvmPackages_19.lldb-manpages)
+- llvmPackages_15.lldb-manpages
+- llvmPackages_16.lldb-manpages
+- llvmPackages_18.lldb-manpages
+- llvmPackages_18.lldbPlugins.llef
+- llvmPackages_20.lldb-manpages

@@ -1,23 +1,15 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] {envision-unwrapped, envision}: add txkyel as maintainer
-Date: Mon, 10 Feb 2025 20:56:55 +0000
-Message-ID: <374602.rc1949877823@nixpkgs.nixlore.dev>
-In-Reply-To: <374602.rc1949291957@nixpkgs.nixlore.dev>
-References: <374602@nixpkgs.nixlore.dev> <374602.rc1949291957@nixpkgs.nixlore.dev>
+Date: Mon, 10 Feb 2025 20:57:22 +0000
+Message-ID: <374602.c2649218676@nixpkgs.nixlore.dev>
+In-Reply-To: <374602@nixpkgs.nixlore.dev>
+References: <374602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374602#discussion_r1949877823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374602#issuecomment-2649218676
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -23652,6 +23652,12 @@
->      githubId = 1215104;
->      keys = [ { fingerprint = "B1FD 4E2A 84B2 2379 F4BF  2EF5 FE33 A228 2371 E831"; } ];
->    };
-> +  txkyel = {
-> +    email = "56144092+txkyel@users.noreply.github.com";
-
-Is email not a required field?
+Approval was initially given https://github.com/NixOS/nixpkgs/pull/374404#issuecomment-2597234173

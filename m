@@ -1,27 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
-Date: Mon, 10 Feb 2025 09:25:00 +0000
-Message-ID: <380691.rc1948699015@nixpkgs.nixlore.dev>
-In-Reply-To: <380691.rc1948167932@nixpkgs.nixlore.dev>
-References: <380691@nixpkgs.nixlore.dev> <380691.rc1948167932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.bring-api: 1.0.1 -> 1.0.2
+Date: Mon, 10 Feb 2025 09:25:16 +0000
+Message-ID: <380757.merged.1739179516@nixpkgs.nixlore.dev>
+In-Reply-To: <380757@nixpkgs.nixlore.dev>
+References: <380757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r1948699015
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380757
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/update.py b/pkgs/applications/editors/vim/plugins/update.py
-> @@ -1,181 +1,176 @@
-> [...]
-> -                final: prev:
-> -                {
-> -                """
-> -                )
-> +@define
-> +class MyImpl(ABCBase[MyEntry, MyEntryInfo]):
-> +    _default_input_file: Path = field(init=False, default=ROOT / "input.csv")
-> +    _default_output_file: Path = field(init=False, default=ROOT / "output.json")
-
-Changed to `generated-input.csv` and `generated.json`
+Merged into master as 82f08f1e9a3690055c94380936b2d380aa0dc16f.

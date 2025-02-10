@@ -1,37 +1,17 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] libsemanage: 3.7 -> 3.8
-Date: Mon, 10 Feb 2025 23:00:55 +0000
-Message-ID: <381014.patch.96a4ec895325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] selinux: package bumps
+Date: Mon, 10 Feb 2025 23:02:40 +0000
+Message-ID: <381014.c2649452005@nixpkgs.nixlore.dev>
 In-Reply-To: <381014@nixpkgs.nixlore.dev>
 References: <381014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381014/commits/96a4ec895325fc8ee4a436e294205aa522465b7e
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381014#issuecomment-2649452005
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/libsemanage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I’m afraid I also don’t know anything about the SELinux package set :)
 
-diff --git a/pkgs/os-specific/linux/libsemanage/default.nix b/pkgs/os-specific/linux/libsemanage/default.nix
-index f5b3a71b9545..105eb5ac43e1 100644
---- a/pkgs/os-specific/linux/libsemanage/default.nix
-+++ b/pkgs/os-specific/linux/libsemanage/default.nix
-@@ -16,12 +16,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libsemanage";
--  version = "3.7";
-+  version = "3.8";
-   inherit (libsepol) se_url;
- 
-   src = fetchurl {
-     url = "${se_url}/${version}/libsemanage-${version}.tar.gz";
--    sha256 = "sha256-4WbK4ppBfasAjbnKCHQCPzU6MBewdpOgNu2XSH7aNbE=";
-+    sha256 = "sha256-qslZiKVyzIl6GsG+d9NgvhFx/AstfGYZWnRWAbryW+8=";
-   };
- 
-   outputs = [
+Did I touch these packages at some point and forget about it?

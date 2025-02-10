@@ -1,27 +1,27 @@
 From: "sellout" <sellout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mas: 1.8.6 -> 1.9.0
-Date: Mon, 10 Feb 2025 05:19:10 +0000
-Message-ID: <379858.rc1948408369@nixpkgs.nixlore.dev>
-In-Reply-To: <379858.rc1948258502@nixpkgs.nixlore.dev>
-References: <379858@nixpkgs.nixlore.dev> <379858.rc1948258502@nixpkgs.nixlore.dev>
+Date: Mon, 10 Feb 2025 05:22:20 +0000
+Message-ID: <379858.rc1948410278@nixpkgs.nixlore.dev>
+In-Reply-To: <379858.rc1948275779@nixpkgs.nixlore.dev>
+References: <379858@nixpkgs.nixlore.dev> <379858.rc1948275779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379858#discussion_r1948408369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379858#discussion_r1948410278
 X-GitHub-Login: sellout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ma/mas/package.nix b/pkgs/by-name/ma/mas/package.nix
-> @@ -36,13 +35,7 @@ stdenvNoCC.mkDerivation rec {
+> @@ -1,28 +1,27 @@
 > [...]
-> -      zachcoyle
-> -    ];
-> -    platforms = [
-> -      "x86_64-darwin"
-> -      "aarch64-darwin"
-> -    ];
-> +    maintainers = with maintainers; [ steinybot zachcoyle ];
-> +    platforms = [ "x86_64-darwin" "aarch64-darwin" ];
+> +  dontBuild = true;
+>  
+>    installPhase = ''
+> -    install -D './${version}/bin/mas' "$out/bin/mas"
+> -    installShellCompletion --cmd mas --bash './${version}/etc/bash_completion.d/mas'
+> +    mkdir -p $out/bin
+> +    cp mas $out/bin
+>    '';
 
-I considered this, but it was changed _from_ `lib.platforms.darwin` in https://github.com/NixOS/nixpkgs/commit/e55eb3d376c05d2bc902506aa0c42c8eb8c06bcb#diff-e9cddb1ec8d2c67121f7529df3f0326832437dea4108f3640057e02053ad5227L36. I assumed it was because the other `-darwin` systems aren’t supported.
+Unfortunately, no. As I mention in the description, the pkg doesn’t contain any completion files. It looks like the project has never included the completions in the .pkg files, and the tarballs aren’t produced for newer versions. So it looks like we’d wait until this is built from source.

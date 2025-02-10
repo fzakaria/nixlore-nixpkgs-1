@@ -1,60 +1,22 @@
-From: "bbuske" <bbuske@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: blisk-browser
-Date: Mon, 10 Feb 2025 07:12:30 +0000
-Message-ID: <380831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {python3Packages.}pwndbg: remove
+Date: Mon, 10 Feb 2025 07:27:16 +0000
+Message-ID: <380600.rc1948513431@nixpkgs.nixlore.dev>
+In-Reply-To: <380600.patch.4f0353c207a8@nixpkgs.nixlore.dev>
+References: <380600@nixpkgs.nixlore.dev> <380600.patch.4f0353c207a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380831
-X-GitHub-Login: bbuske
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380600#discussion_r1948513431
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1164,6 +1164,7 @@ mapAliases {
+>    protonvpn-gui_legacy = throw "protonvpn-gui_legacy source code was removed from upstream. Use protonvpn-gui instead."; # Added 2024-10-12
+>    proxmark3-rrg = proxmark3; # Added 2023-07-25
+>    psensor = throw "'psensor' has been removed due to lack of maintenance upstream. Consider using 'mission-center', 'resources' or 'monitorets' instead"; # Added 2024-09-14
+> +  pwndbg = throw "'pwndbg' has been removed due to dependency version incompatibilities that are infeasible to maintain in nixpkgs. Use the downstream flake that pwndbg provides instead"; # Added 2025-02-09
 
-Please select a version.
-
-### Describe the package
-
-Blisk is a webbrowser for web developers and web designers, I use a lot for my work. It's not available for NixOS.
-
-### Upstream homepage
-
-https://blisk.io
-
-### Source URL
-
-https://blisk.io/download/linux-rpm
-
-### License
-
-unfree
-
-### Platforms
-
-x86_64-linux
-
-### Additional context
-
-It is available for Windows, MacOS, as well as for Linux (rpm and deb). I made an AUR package for Arch. 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/380831
+Maybe providing a link to the downstream flake would be useful to users.

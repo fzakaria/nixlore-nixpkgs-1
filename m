@@ -1,19 +1,29 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jefferson: relax cstruct dependency
-Date: Mon, 10 Feb 2025 04:02:22 +0000
-Message-ID: <380735.r2604648623@nixpkgs.nixlore.dev>
-In-Reply-To: <380735@nixpkgs.nixlore.dev>
-References: <380735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.10.4 -> 0.10.6
+Date: Mon, 10 Feb 2025 04:03:51 +0000
+Message-ID: <380763.rc1948369165@nixpkgs.nixlore.dev>
+In-Reply-To: <380763.patch.4758c02fc271@nixpkgs.nixlore.dev>
+References: <380763@nixpkgs.nixlore.dev> <380763.patch.4758c02fc271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380735#pullrequestreview-2604648623
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380763#discussion_r1948369165
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/te/television/package.nix b/pkgs/by-name/te/television/package.nix
+> @@ -1,24 +1,36 @@
+> [...]
+> +
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  versionCheckProgram = "${placeholder "out"}/bin/tv";
+> +  versionCheckProgramArg = [ "--version" ];
+> +  # Fails on darwin with 'Error: Operation not permitted (os error 1)'
+> +  doInstallCheck = !stdenv.hostPlatform.isDarwin;
 
-LGTM! BTW, I reported this upstream: https://github.com/onekey-sec/jefferson/pull/20
-
-Reviewed-by: al3xtjames <al3xtjames@users.noreply.github.com>
+```suggestion
+```
+This is completely unnecessary. We already use `testers.testVersion`, and this doesn't even support Darwin

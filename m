@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: roundcube
-Date: Mon, 10 Feb 2025 12:08:19 +0000
-Message-ID: <380642.closed.1739189299@nixpkgs.nixlore.dev>
-In-Reply-To: <380642@nixpkgs.nixlore.dev>
-References: <380642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.miso-examples: build with js backend
+Date: Mon, 10 Feb 2025 12:13:04 +0000
+Message-ID: <380737.c2647810694@nixpkgs.nixlore.dev>
+In-Reply-To: <380737@nixpkgs.nixlore.dev>
+References: <380737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380642
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380737#issuecomment-2647810694
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I suppose we bump hackage a little again? https://github.com/dmjio/miso/pull/740#issuecomment-2646902188

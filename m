@@ -1,27 +1,27 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "Shavyn" <Shavyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ut1999: on darwin, move app bundle into Applications folder and add wrapper at bin/ut1999 so `nix run` can start the app
-Date: Mon, 10 Feb 2025 15:57:56 +0000
-Message-ID: <380727.rc1949391864@nixpkgs.nixlore.dev>
-In-Reply-To: <380727.rc1949382334@nixpkgs.nixlore.dev>
-References: <380727@nixpkgs.nixlore.dev> <380727.rc1949382334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snx-rs: 2.9.0 -> 3.0.3
+Date: Mon, 10 Feb 2025 15:58:50 +0000
+Message-ID: <380867.rc1949393435@nixpkgs.nixlore.dev>
+In-Reply-To: <380867.rc1949257993@nixpkgs.nixlore.dev>
+References: <380867@nixpkgs.nixlore.dev> <380867.rc1949257993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380727#discussion_r1949391864
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380867#discussion_r1949393435
+X-GitHub-Login: Shavyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ut/ut1999/package.nix b/pkgs/by-name/ut/ut1999/package.nix
-> @@ -91,23 +92,32 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/by-name/sn/snx-rs/package.nix b/pkgs/by-name/sn/snx-rs/package.nix
+> @@ -18,13 +18,13 @@
 > [...]
->      ''
->        runHook preInstall
-> -      mkdir -p $out
-> +      mkdir -p $out/bin
->      ''
->      + lib.optionalString (stdenv.hostPlatform.isLinux) ''
-> -      mkdir -p $out/bin
-> +      cp -r "./*" $out
+> +  version = "3.0.3";
+>  
+>    src = fetchFromGitHub {
+>      owner = "ancwrd1";
+>      repo = "snx-rs";
+> -    rev = "v2.9.0";
+> -    hash = "sha256-9uTawt9Lk3YJbw8hzrP91bEaPGT1wZehrmCWDKYrw5w=";
+> +    rev = "v3.0.3";
 
-Oh yeah, moving it out of the nix expression, it should have lost the quotes. Thanks!
+Thanks for your insight. Latest push addresses this.

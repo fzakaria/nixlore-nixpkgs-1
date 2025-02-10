@@ -1,15 +1,60 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "heitorPB" <heitorPB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `pkgsCross.loongarch64-linux.stdenv` broken
-Date: Mon, 10 Feb 2025 19:14:49 +0000
-Message-ID: <380901.c2648999817@nixpkgs.nixlore.dev>
-In-Reply-To: <380901@nixpkgs.nixlore.dev>
-References: <380901@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_darktable_5.0.0_=E2=86=92_5.0.1?=
+Date: Mon, 10 Feb 2025 19:17:37 +0000
+Message-ID: <380973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380901#issuecomment-2648999817
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380973
+X-GitHub-Login: heitorPB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Started from 2113dc2020181400045527fac221a30d42100a64 `gcc: gcc13 -> gcc14`. Probably a missing dependency against `loongarch-multilib.h` after https://gcc.gnu.org/git/?p=gcc.git;a=commitdiff;h=3c23183652b5de791ba56fd1d7c14a529dc8ef0d . I'll poke a bit more locally to see if it's an upstream bug or `nixpkgs` deficiency.
+### Nixpkgs version
+
+- Unstable (25.05)
+
+### Package name
+
+darktable
+
+### Upstream version
+
+5.0.1
+
+### Nixpkgs version
+
+5.0.0
+
+### Changelog
+
+_No response_
+
+### Notify maintainers
+
+@flosse 
+@mrVanDalo 
+@paperdigits 
+@freyacodes 
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/380973

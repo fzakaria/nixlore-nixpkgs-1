@@ -1,15 +1,15 @@
-From: "Levizor" <Levizor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hyprland-workspaces-tui: 1.0.2 -> 1.1.0
-Date: Mon, 10 Feb 2025 14:25:26 +0000
-Message-ID: <380903.closed.1739197526@nixpkgs.nixlore.dev>
-In-Reply-To: <380903@nixpkgs.nixlore.dev>
-References: <380903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitmproxy: relax some dependencies to fix build
+Date: Mon, 10 Feb 2025 14:25:33 +0000
+Message-ID: <380668.merged.1739197533@nixpkgs.nixlore.dev>
+In-Reply-To: <380668@nixpkgs.nixlore.dev>
+References: <380668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380903
-X-GitHub-Login: Levizor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380668
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 04757606e597e26183eda1c631fa049e569bb548.

@@ -1,17 +1,15 @@
-From: "ntninja" <ntninja@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.django-ckeditor: Add known vulnerability description following its formal deprecation in Feburary 2024
-Date: Mon, 10 Feb 2025 18:51:50 +0000
-Message-ID: <380051.c2648945805@nixpkgs.nixlore.dev>
-In-Reply-To: <380051@nixpkgs.nixlore.dev>
-References: <380051@nixpkgs.nixlore.dev>
+Subject: Re: nix-update: Mistakenly alters `tag` when called via bulk update script
+Date: Mon, 10 Feb 2025 19:40:04 +0000
+Message-ID: <379898.c2649061375@nixpkgs.nixlore.dev>
+In-Reply-To: <379898@nixpkgs.nixlore.dev>
+References: <379898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380051#issuecomment-2648945805
-X-GitHub-Login: ntninja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379898#issuecomment-2649061375
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging!
-
-If it didn’t happen yet, please make sure this also is merged to `nixos-24.11` as it affects all versions of the package.
+Closing since we have a root cause and it's limited a very narrow scope (with a decent workaround).

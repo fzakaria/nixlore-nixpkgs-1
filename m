@@ -1,113 +1,113 @@
 From: "Leon Schuermann" <leon@is.currently.online>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/tests/systemd-resolved: test resolving A and AAAA of own FQDN
-Date: Mon, 10 Feb 2025 20:32:57 +0000
-Message-ID: <380987.patch.4c4658b65466@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/networking: don't add hostname / FQDN entires to `/etc/hosts`
+Date: Mon, 10 Feb 2025 20:32:58 +0000
+Message-ID: <380987.patch.ac9cc5a39ae5@nixpkgs.nixlore.dev>
 In-Reply-To: <380987@nixpkgs.nixlore.dev>
 References: <380987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380987/commits/4c4658b65466d87a3bd3dab21a3524b7e4474d81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380987/commits/ac9cc5a39ae58e4f9f1c73ba634c554828b31274
 X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a test that ensures that hosts can resolve their own v4 and
-v6 addresses as encoded in A and AAAA records of their upstream DNS
-server or resolver respectively.
+PR #362132 [1] removed multiple `/etc/hosts` entires mapping to the
+same IPv6 loopback address (`::1`). However, a mapping from a
+machine's hostname and FQDN still exists for a second IPv4 loopback
+address (`127.0.0.2`).
 
-This test fails on this commit with a regular NixOS install, which
-contains an `/etc/hosts` mapping for FQDN to 127.0.0.2, but no such
-mapping for an IPv6 loopback IP (as there are no multiple loopback v6
-IPs, and each address must only be listed once [1]). While for NixOS
-test configurations this test passes, this is only because the test
-networking module adds additional entries to `networking.extraHosts`
-which are not present in a regular NixOS configuration.
+This causes issues when using systemd's resolved: when any
+`/etc/hosts` entry exists for a domain name being queried,
+systemd-resolved only returns entires from the `/etc/hosts` database,
+and no other records that can be obtained from DNS. In practice, this
+means that a host trying to resolve its own FQDN (which is further
+configured in the system's NixOS configuration through the
+`networking.hostName` and `networking.domain` settings) will only
+return its IPv4 loopback IP (`127.0.0.2`), but _no_ IPv6 address,
+regardless of whether a AAAA-record exists.
+
+    [root@myserver:~]# cat /etc/hosts
+    127.0.0.1 localhost
+    ::1 localhost
+    127.0.0.2 myserver.example.org
+
+    [root@myserver:~]# resolvectl query myserver.example.org
+    myserver.example.org: 127.0.0.2
+
+    -- Information acquired via protocol DNS in 6.1ms.
+    -- Data is authenticated: yes; Data was acquired via local or encrypted transport: yes
+    -- Data from: synthetic
+
+This pull request removes such default hostname or FQDN hosts-entries
+entirely. This is similar to the default configurations on AlmaLinux
+or Fedora systems:
+
+    root@myserver:~# cat /etc/hosts
+    # Loopback entries; do not change.
+    # For historical reasons, localhost precedes localhost.localdomain:
+    127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
+    ::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
+    # See hosts(5) for proper format and other examples:
+    # 192.168.1.10 foo.example.org foo
+    # 192.168.1.13 bar.example.org bar
+
+It does not prevent users from defining any custom such entires for
+the machine's public IPs, similar to the comment in the file above. We
+don't have a good idea to determine what the proper public IPv4 and
+IPv6 addresses are for a machine's FQDN, and as such this decision and
+responsibility should be on the user.
 
 [1]: https://github.com/NixOS/nixpkgs/pull/362132
 ---
- nixos/tests/systemd-resolved.nix | 38 +++++++++++++++++++++++++++-----
- 1 file changed, 32 insertions(+), 6 deletions(-)
+ nixos/modules/config/networking.nix | 11 +----------
+ nixos/tests/hostname.nix            |  7 -------
+ 2 files changed, 1 insertion(+), 17 deletions(-)
 
-diff --git a/nixos/tests/systemd-resolved.nix b/nixos/tests/systemd-resolved.nix
-index 6256b7f2e675..b927b0a620a6 100644
---- a/nixos/tests/systemd-resolved.nix
-+++ b/nixos/tests/systemd-resolved.nix
-@@ -5,12 +5,19 @@ import ./make-test-python.nix (
-     meta.maintainers = [ lib.maintainers.elvishjerricco ];
+diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
+index cde3e99fe90f..84e55da472e3 100644
+--- a/nixos/modules/config/networking.nix
++++ b/nixos/modules/config/networking.nix
+@@ -24,6 +24,7 @@ in
+           "192.168.0.2" = [ "fileserver.local" "nameserver.local" ];
+         };
+       '';
++      default = {};
+       description = ''
+         Locally defined maps of hostnames to IP addresses.
+       '';
+@@ -155,16 +156,6 @@ in
+       '';
+     }];
  
-     nodes.server =
--      { lib, config, ... }:
-+      {
-+        lib,
-+        config,
-+        nodes,
-+        ...
-+      }:
-       let
-         exampleZone = pkgs.writeTextDir "example.com.zone" ''
-           @ SOA ns.example.com. noc.example.com. 2019031301 86400 7200 3600000 172800
-           @       A       ${(lib.head config.networking.interfaces.eth1.ipv4.addresses).address}
-           @       AAAA    ${(lib.head config.networking.interfaces.eth1.ipv6.addresses).address}
-+          client  A       ${(lib.head nodes.client.networking.interfaces.eth1.ipv4.addresses).address}
-+          client  AAAA    ${(lib.head nodes.client.networking.interfaces.eth1.ipv6.addresses).address}
-         '';
-       in
-       {
-@@ -38,11 +45,20 @@ import ./make-test-python.nix (
-       };
+-    # These entries are required for "hostname -f" and to resolve both the
+-    # hostname and FQDN correctly:
+-    networking.hosts = let
+-      hostnames = # Note: The FQDN (canonical hostname) has to come first:
+-        lib.optional (cfg.hostName != "" && cfg.domain != null) "${cfg.hostName}.${cfg.domain}"
+-        ++ lib.optional (cfg.hostName != "") cfg.hostName; # Then the hostname (without the domain)
+-    in {
+-      "127.0.0.2" = hostnames;
+-    };
+-
+     networking.hostFiles = let
+       # Note: localhostHosts has to appear first in /etc/hosts so that 127.0.0.1
+       # resolves back to "localhost" (as some applications assume) instead of
+diff --git a/nixos/tests/hostname.nix b/nixos/tests/hostname.nix
+index ddb894cfe522..f1d09b92b96e 100644
+--- a/nixos/tests/hostname.nix
++++ b/nixos/tests/hostname.nix
+@@ -56,13 +56,6 @@ let
+         )
+         assert "localhost" == machine.succeed("getent hosts ::1 | awk '{print $2}'").strip()
  
-     nodes.client =
--      { nodes, ... }:
-+      { lib, nodes, ... }:
-       let
-         inherit (lib.head nodes.server.networking.interfaces.eth1.ipv4.addresses) address;
-       in
-       {
-+        networking.hostName = "client";
-+        networking.domain = "example.com";
-+
-+        # The NixOS testing framework automatically generates host entries for
-+        # the `hostName` and FQDN settings pointing to the nodes' primary
-+        # IP. Instead, we want to test how a real, unmodified NixOS system will
-+        # behave. Override the `extraHosts` setting accordingly:
-+        networking.extraHosts = lib.mkForce "";
-+
-         networking.nameservers = [ address ];
-         networking.interfaces.eth1.ipv6.addresses = lib.mkForce [
-           {
-@@ -68,8 +84,10 @@ import ./make-test-python.nix (
-     testScript =
-       { nodes, ... }:
-       let
--        address4 = (lib.head nodes.server.networking.interfaces.eth1.ipv4.addresses).address;
--        address6 = (lib.head nodes.server.networking.interfaces.eth1.ipv6.addresses).address;
-+        serverAddress4 = (lib.head nodes.server.networking.interfaces.eth1.ipv4.addresses).address;
-+        serverAddress6 = (lib.head nodes.server.networking.interfaces.eth1.ipv6.addresses).address;
-+        clientAddress4 = (lib.head nodes.client.networking.interfaces.eth1.ipv4.addresses).address;
-+        clientAddress6 = (lib.head nodes.client.networking.interfaces.eth1.ipv6.addresses).address;
-       in
-       ''
-         start_all()
-@@ -77,11 +95,19 @@ import ./make-test-python.nix (
- 
-         def test_client():
-             query = client.succeed("resolvectl query example.com")
--            assert "${address4}" in query
--            assert "${address6}" in query
-+            assert "${serverAddress4}" in query
-+            assert "${serverAddress6}" in query
-             client.succeed("ping -4 -c 1 example.com")
-             client.succeed("ping -6 -c 1 example.com")
- 
-+            # Ensure that the client can resolve its own FQDN and retreive both
-+            # A and AAAA records:
-+            query = client.succeed("resolvectl query client.example.com")
-+            assert "${clientAddress4}" in query
-+            assert "${clientAddress6}" in query
-+            client.succeed("ping -4 -c 1 client.example.com")
-+            client.succeed("ping -6 -c 1 client.example.com")
-+
-         client.wait_for_unit("initrd.target")
-         test_client()
-         client.switch_root()
+-        # 127.0.0.2 should resolve back to the FQDN and hostname:
+-        fqdn_and_host_name = "${optionalString (domain != null) "${hostName}.${domain} "}${hostName}"
+-        assert (
+-            fqdn_and_host_name
+-            == machine.succeed("getent hosts 127.0.0.2 | awk '{print $2,$3}'").strip()
+-        )
+-
+         assert "${fqdn}" == machine.succeed("getent hosts ${hostName} | awk '{print $2}'").strip()
+       '';
+     };

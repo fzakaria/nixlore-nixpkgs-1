@@ -1,19 +1,64 @@
-From: "Burtannia" <Burtannia@users.noreply.github.com>
+From: "FraGag" <FraGag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: semaphore-compat-1.0.0
-Date: Mon, 10 Feb 2025 05:23:04 +0000
-Message-ID: <380815.c2646948547@nixpkgs.nixlore.dev>
-In-Reply-To: <380815@nixpkgs.nixlore.dev>
-References: <380815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lldb: Fix dependency cycle between `out` and `lib` outputs
+Date: Mon, 10 Feb 2025 05:30:04 +0000
+Message-ID: <380775.c2646956525@nixpkgs.nixlore.dev>
+In-Reply-To: <380775@nixpkgs.nixlore.dev>
+References: <380775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380815#issuecomment-2646948547
-X-GitHub-Login: Burtannia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380775#issuecomment-2646956525
+X-GitHub-Login: FraGag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just realised that 9.4.x isn't even considered a current stable release of GHC anymore so idk whether it's even worth taking the time to fix this.
+## `nixpkgs-review` result
 
-For those that are new to Hix and find this issue, you can update the version of GHC used by Hix for the default environment by adding the following to your flake outputs:
-`compiler = ghc96`
-or whatever version you prefer.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- lldb_12
+- lldb_12.dev
+- lldb_13
+- lldb_13.dev
+- llvmPackages_12.lldbPlugins.llef
+- llvmPackages_13.lldbPlugins.llef
+
+  :white_check_mark: 30 packages built:
+
+- jetbrains.aqua
+- jetbrains.idea-ultimate
+- lldb
+- lldb.dev
+- lldb_14
+- lldb_14.dev
+- lldb_15
+- lldb_15.dev
+- lldb_16
+- lldb_16.dev
+- lldb_17
+- lldb_17.dev
+- lldb_18
+- lldb_18.dev
+- lldb_20
+- lldb_20.dev
+- llvmPackages.lldb-manpages
+- llvmPackages.lldbPlugins.llef
+- llvmPackages_14.lldbPlugins.llef
+- llvmPackages_15.lldb-manpages
+- llvmPackages_15.lldbPlugins.llef
+- llvmPackages_16.lldb-manpages
+- llvmPackages_16.lldbPlugins.llef
+- llvmPackages_17.lldb-manpages
+- llvmPackages_17.lldbPlugins.llef
+- llvmPackages_18.lldb-manpages
+- llvmPackages_18.lldbPlugins.llef
+- llvmPackages_20.lldb-manpages
+- llvmPackages_20.lldbPlugins.llef
+- vscode-extensions.vadimcn.vscode-lldb

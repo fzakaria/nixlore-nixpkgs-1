@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] selenium-manager: disable telemetry
-Date: Mon, 10 Feb 2025 03:03:43 +0000
-Message-ID: <380726.merged.1739156623@nixpkgs.nixlore.dev>
-In-Reply-To: <380726@nixpkgs.nixlore.dev>
-References: <380726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopher64: init at 1.0.16
+Date: Mon, 10 Feb 2025 03:03:45 +0000
+Message-ID: <380761.r2604607737@nixpkgs.nixlore.dev>
+In-Reply-To: <380761@nixpkgs.nixlore.dev>
+References: <380761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380726
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380761#pullrequestreview-2604607737
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as fad9a03d5952833415ee29bf5648b4816a68f0e7.
+Approved.
+
+![image](https://github.com/user-attachments/assets/6e57a633-c3bf-4f58-8e67-7e3077243bf9)
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

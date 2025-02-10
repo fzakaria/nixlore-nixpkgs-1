@@ -1,15 +1,15 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "butterthebuddha" <butterthebuddha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] goverlay: move to `pkgs/by-name`, link libGL, and distro info fix
-Date: Mon, 10 Feb 2025 15:26:55 +0000
-Message-ID: <379786.reopened.1739201215@nixpkgs.nixlore.dev>
-In-Reply-To: <379786@nixpkgs.nixlore.dev>
-References: <379786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stats: 2.11.26 -> 2.11.30
+Date: Mon, 10 Feb 2025 15:57:29 +0000
+Message-ID: <379601.c2648486981@nixpkgs.nixlore.dev>
+In-Reply-To: <379601@nixpkgs.nixlore.dev>
+References: <379601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379786
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379601#issuecomment-2648486981
+X-GitHub-Login: butterthebuddha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I've updated the PR to upgrade the package to the newest version (2.11.30). Please take a look, thanks!

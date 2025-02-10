@@ -1,34 +1,34 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/28] haskellPackages.config-value: remove jailbreak
-Date: Mon, 10 Feb 2025 22:10:08 +0000
-Message-ID: <381006.patch.62cedbc6fa6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/28] haskellPackages.brick: enable test
+Date: Mon, 10 Feb 2025 22:10:09 +0000
+Message-ID: <381006.patch.8a335a825156@nixpkgs.nixlore.dev>
 In-Reply-To: <381006@nixpkgs.nixlore.dev>
 References: <381006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381006/commits/62cedbc6fa6d34967d6d3c0b1d863909ef74930d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381006/commits/8a335a8251566de0a1d60162d156f5e23011103a
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have alex 3.5 by now.
+Upstream issue is resolved.
 ---
  pkgs/development/haskell-modules/configuration-common.nix | 4 ----
  1 file changed, 4 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 1a848398262d..7d69a325d1a5 100644
+index 7d69a325d1a5..28f1d7993637 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -297,10 +297,6 @@ self: super: {
-   # successfully with recent versions of the compiler).
-   bin-package-db = null;
+@@ -309,10 +309,6 @@ self: super: {
  
--  # Unnecessarily requires alex >= 3.3
--  # https://github.com/glguy/config-value/commit/c5558c8258598fab686c259bff510cc1b19a0c50#commitcomment-119514821
--  config-value = doJailbreak super.config-value;
+   ghc-debug-client = doJailbreak super.ghc-debug-client;
+ 
+-  # Test failure.  Tests also disabled in Stackage:
+-  # https://github.com/jtdaugherty/brick/issues/499
+-  brick = dontCheck super.brick;
 -
-   # path-io bound is adjusted in 0.6.1 release
-   # https://github.com/tek/hix/commit/019426f6a3db256e4c96558ffe6fa2114e2f19a0
-   hix = doJailbreak super.hix;
+   # Needs older QuickCheck version
+   attoparsec-varword = dontCheck super.attoparsec-varword;
+ 

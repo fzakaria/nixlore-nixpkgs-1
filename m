@@ -1,38 +1,31 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] lora: remove "v" prefix from version
-Date: Mon, 10 Feb 2025 21:28:20 +0000
-Message-ID: <380998.patch.c70b85d5e045@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] lora: use `tag` in fetchFromGitHub
+Date: Mon, 10 Feb 2025 21:28:21 +0000
+Message-ID: <380998.patch.41d706f5e228@nixpkgs.nixlore.dev>
 In-Reply-To: <380998@nixpkgs.nixlore.dev>
 References: <380998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380998/commits/c70b85d5e045c065ce0de0e603f3e4a8623ff859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380998/commits/41d706f5e2289c2465e9b4d4a3f4ef69ccfe1d88
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The version string must start with a digit per nixpkgs versioning guidelines
 ---
- pkgs/by-name/lo/lora/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/lo/lora/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/lo/lora/package.nix b/pkgs/by-name/lo/lora/package.nix
-index a062c11e04d0..fa2389de0f91 100644
+index fa2389de0f91..63bd4b81fa05 100644
 --- a/pkgs/by-name/lo/lora/package.nix
 +++ b/pkgs/by-name/lo/lora/package.nix
-@@ -7,12 +7,12 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "lora";
--  version = "v3.005";
-+  version = "3.005";
- 
+@@ -12,7 +12,7 @@ stdenvNoCC.mkDerivation rec {
    src = fetchFromGitHub {
      owner = "cyrealtype";
      repo = "lora";
--    rev = version;
-+    rev = "v${version}";
+-    rev = "v${version}";
++    tag = "v${version}";
      hash = "sha256-EHa8DUPFRvdYBdCY41gfjKGtTHwGIXCwD9Qc+Npmt1s=";
    };
  

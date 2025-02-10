@@ -1,23 +1,23 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3{9,10}: build python3{9,10}-doc error
-Date: Mon, 10 Feb 2025 00:57:48 +0000
-Message-ID: <380291.c2646707570@nixpkgs.nixlore.dev>
-In-Reply-To: <380291@nixpkgs.nixlore.dev>
-References: <380291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] umami: init at 2.19.0; nixos/umami: init
+Date: Mon, 10 Feb 2025 00:59:57 +0000
+Message-ID: <380249.c2646709275@nixpkgs.nixlore.dev>
+In-Reply-To: <380249@nixpkgs.nixlore.dev>
+References: <380249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380291#issuecomment-2646707570
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380249#issuecomment-2646709275
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can repro/bisect with:
-
-```console
-nix build .#python310.doc
+I've added the module, reviews and other commends are appreciated. It is a bit opinionated when it comes to handling secrets, let me know if anything should be changed to better fit in nixpkgs.
+Hardening might also need some improvement, but the score is pretty good already:
+```
+Overall exposure level for umami.service: 3.0 OK 🙂
 ```
 
-The `doc` property comes from here: https://github.com/NixOS/nixpkgs/blob/a79cfe0ebd24952b580b1cf08cd906354996d547/pkgs/development/interpreters/python/cpython/default.nix#L620
+I'll be adding tests tomorrow and then the PR should be complete.
 
-Think this might be what broke it (maybe the Sphinx update): https://github.com/NixOS/nixpkgs/pull/375144
+PS: just [deployed this to production](https://github.com/diogotcorreia/dotfiles/commit/8ce5f2bf7b14dfa5a82dccabb3849abee135851b), working perfectly! :)

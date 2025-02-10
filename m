@@ -1,16 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_20: 20.18.2 -> 20.18.3
-Date: Mon, 10 Feb 2025 20:42:26 +0000
-Message-ID: <380927.c2649190080@nixpkgs.nixlore.dev>
-In-Reply-To: <380927@nixpkgs.nixlore.dev>
-References: <380927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpclient: decouples from gpauth
+Date: Mon, 10 Feb 2025 20:42:48 +0000
+Message-ID: <380850.rc1949857254@nixpkgs.nixlore.dev>
+In-Reply-To: <380850.patch.23049888e5fe@nixpkgs.nixlore.dev>
+References: <380850@nixpkgs.nixlore.dev> <380850.patch.23049888e5fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380927#issuecomment-2649190080
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380850#discussion_r1949857254
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-24.11`:
-- #380988
+> diff --git a/pkgs/by-name/gp/gpclient/package.nix b/pkgs/by-name/gp/gpclient/package.nix
+> @@ -8,12 +8,21 @@
+> [...]
+>    pkg-config,
+>    vpnc-scripts,
+> +  fetchFromGitHub,
+>  }:
+>  
+> -rustPlatform.buildRustPackage {
+> +rustPlatform.buildRustPackage rec {
+>    pname = "gpclient";
+
+```suggestion
+```

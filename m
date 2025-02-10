@@ -1,30 +1,35 @@
 From: "Devan Carpenter" <git@dvn.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] enable backtrace
-Date: Mon, 10 Feb 2025 18:10:43 +0000
-Message-ID: <380960.patch.23f5eb6458c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] update license and description
+Date: Mon, 10 Feb 2025 18:10:44 +0000
+Message-ID: <380960.patch.d725073e4833@nixpkgs.nixlore.dev>
 In-Reply-To: <380960@nixpkgs.nixlore.dev>
 References: <380960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380960/commits/23f5eb6458c9062f63ffea0f5f0df859ed1b0276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380960/commits/d725073e48339885c92dcb40c96d5e7007083607
 X-GitHub-Login: dvn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/se/sequoia-sq/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/se/sequoia-sq/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/se/sequoia-sq/package.nix b/pkgs/by-name/se/sequoia-sq/package.nix
-index c066d9ddca3a..0e84045df621 100644
+index 0e84045df621..ece428d00557 100644
 --- a/pkgs/by-name/se/sequoia-sq/package.nix
 +++ b/pkgs/by-name/se/sequoia-sq/package.nix
-@@ -54,6 +54,7 @@ rustPlatform.buildRustPackage rec {
-   '';
+@@ -70,10 +70,10 @@ rustPlatform.buildRustPackage rec {
+   passthru.updateScript = nix-update-script { };
  
-   env.ASSET_OUT_DIR = "/tmp/";
-+  env.RUST_BACKTRACE = "full";
- 
-   doCheck = true;
- 
+   meta = {
+-    description = "Cool new OpenPGP implementation";
++    description = "A command line application exposing a useful set of OpenPGP functionality for common tasks.";
+     homepage = "https://sequoia-pgp.org/";
+     changelog = "https://gitlab.com/sequoia-pgp/sequoia-sq/-/blob/v${version}/NEWS";
+-    license = lib.licenses.gpl2Plus;
++    license = lib.licenses.gpl2Only;
+     maintainers = with lib.maintainers; [
+       minijackson
+       doronbehar

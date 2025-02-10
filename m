@@ -1,63 +1,99 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Full treewide Nix format and enforcement [skip treewide]
-Date: Mon, 10 Feb 2025 20:46:50 +0000
-Message-ID: <380990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] shell: Introduce treefmt
+Date: Mon, 10 Feb 2025 20:46:51 +0000
+Message-ID: <380990.patch.398e74f70b6e@nixpkgs.nixlore.dev>
+In-Reply-To: <380990@nixpkgs.nixlore.dev>
+References: <380990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380990/commits/398e74f70b6ef824c3891cb8889dddb851d8bab3
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [!Note]
-> A merge party for final review and merge will be held on 2025-04-01 ~19:00~ 20:00 CEST in [this Jitsi](https://meet.zrh.init7.net/nix-formatting), anybody is free to join! :tada:
-> 
-> See https://discourse.nixos.org/t/nix-formatting-team-full-nixpkgs-reformat/61867 for more info
+Introduces treefmt with a simple nixfmt-rfc-style configuration to
+format all Nix files.
 
-This is a huge step towards the full implementation of NixOS/rfcs#166 (ref https://github.com/NixOS/nixfmt/issues/153)! Highlights:
-- You can now regularly run `treefmt` inside `nix-shell`/`nix develop` or `nix fmt` to get the right formatting on all files, no more "these particular files need to be formatted"
-- You can even hook up your editor's to run `nixfmt` on auto-save or set up a pre commit hook to run `treefmt`
-- CI will enforce this on all PRs going forward, ensuring that from now on, all Nix files consistently use the same formatting
-
-This PR _will_ lead to merge conflicts for a number of PRs, up to an estimated ~1100 (~33%) among the PRs with activity in the past 2 months, but that should be lower than what it would be without the previous partial reformat (https://github.com/NixOS/nixpkgs/pull/322537).
-
-Merge conflicts caused by this commit can now also automatically be resolved while rebasing using the [auto-rebase script](https://github.com/NixOS/nixpkgs/tree/8616af08d915377bd930395f3b700a0e93d08728/maintainers/scripts/auto-rebase).
-
-This PR should be reviewed and approved by the @NixOS/nix-formatting team.
-## Things done
-- [x] Tested `treefmt` in `nix-shell`/`nix develop`
-- [x] Tested `nix fmt`
-- [x] Update/add docs
-- [x] Do the treewide reformat (but needs constant updating as master gets updated)
-- [x] Added the reformat commit to `.git-blame-ignore-revs` (also needs constant updating)
-  - [x] Check that the auto-rebase script works
-  - [x] Check that GitHub ignores the commit (it's highlighted in bold red, a bad sign.. Edit: All good: https://github.com/Nixinova/NovaGrammars/pull/11)
-- [x] Tested the GHA workflow to check Nix formatting: https://github.com/tweag/nixpkgs/pull/109
-- [x] Investigated the causes for the [changed paths](https://github.com/NixOS/nixpkgs/actions/runs/13293497183?pr=380990#summary-37120020657)
-  - Nothing problematic, but I opened https://github.com/NixOS/nixpkgs/pull/382880 for a small orthogonal improvement
-- [x] Confirm it uses the latest treefmt version (relates to https://github.com/NixOS/nixpkgs/pull/387745)
-- [x] Make sure the entire tree gets formatted, even if the commands are run in subdirectories
-- [x] Prepare tooling to help with automated conflict resolution
-  - [x] Implement https://github.com/NixOS/nixfmt/pull/277 -> https://github.com/NixOS/nixfmt/pull/283
-  - [x] Update `pkgs.nixfmt-rfc-style` to include the above: https://github.com/NixOS/nixpkgs/pull/387047
-  - [x] Update CI's nixfmt version: https://github.com/NixOS/nixpkgs/pull/389635
-- [x] Create an issue to describe how to resolve merge conflicts, pin it: https://github.com/NixOS/nixpkgs/issues/395247
-- [x] Announce it on Discourse: https://discourse.nixos.org/t/nix-formatting-team-full-nixpkgs-reformat/61867
-- [x] Prepare for 24.11 backport: https://github.com/NixOS/nixpkgs/pull/395018
-- [x] Make sure staging isn't a problem: Merging will give conflicts, so needs to be done manually, but should be easy with the [mergetool](https://github.com/NixOS/nixfmt?tab=readme-ov-file#git-mergetool) followed by a `treefmt` as an extra check.
-
-Potential follow-up: There are cases where [new files could be committed with the wrong formatting](https://github.com/NixOS/nixpkgs/issues/322520#issuecomment-2576284686). If this becomes a sufficiently annoying problem, we should have some automation to automatically fix this. But let's see about that when we get there.
-
+This is only practically usable with the following commit that formats
+all files accordingly.
 ---
+ ci/default.nix | 35 ++++++++++++++++++++++++++++++++++-
+ shell.nix      |  8 ++++----
+ 2 files changed, 38 insertions(+), 5 deletions(-)
 
-This work is funded by [Tweag](https://tweag.io) and [Antithesis](https://antithesis.com/) :sparkles:
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380990
-base-commit: 02b2743b6a95c8c9aab0782e6166572ada51acc8
+diff --git a/ci/default.nix b/ci/default.nix
+index f5a6cf7d3dd0..64b89f0217d9 100644
+--- a/ci/default.nix
++++ b/ci/default.nix
+@@ -21,9 +21,42 @@ let
+     config = { };
+     overlays = [ ];
+   };
++
++  fmt =
++    let
++      treefmtNixSrc = fetchTarball {
++        # Master at 2025-02-12
++        url = "https://github.com/numtide/treefmt-nix/archive/4f09b473c936d41582dd744e19f34ec27592c5fd.tar.gz";
++        sha256 = "051vh6raskrxw5k6jncm8zbk9fhbzgm1gxpq9gm5xw1b6wgbgcna";
++      };
++      treefmtEval = (import treefmtNixSrc).evalModule pkgs {
++        # Important: The auto-rebase script uses `git filter-branch --tree-filter`,
++        # which creates trees within the Git repository under `.git-rewrite/t`,
++        # notably without having a `.git` themselves.
++        # So if this projectRootFile were the default `.git/config`,
++        # having the auto-rebase script use treefmt on such a tree would make it
++        # format all files in the _parent_ Git tree as well.
++        projectRootFile = ".git-blame-ignore-revs";
++
++        # Be a bit more verbose by default, so we can see progress happening
++        settings.verbose = 1;
++
++        # By default it's info, which is too noisy since we have many unmatched files
++        settings.on-unmatched = "debug";
++
++        # This uses nixfmt-rfc-style underneath,
++        # the default formatter for Nix code.
++        # See https://github.com/NixOS/nixfmt
++        programs.nixfmt.enable = true;
++      };
++    in
++    {
++      shell = treefmtEval.config.build.devShell;
++    };
++
+ in
+ {
+-  inherit pkgs;
++  inherit pkgs fmt;
+   requestReviews = pkgs.callPackage ./request-reviews { };
+   codeownersValidator = pkgs.callPackage ./codeowners-validator { };
+   eval = pkgs.callPackage ./eval { };
+diff --git a/shell.nix b/shell.nix
+index d8235f187559..6de2ff12daac 100644
+--- a/shell.nix
++++ b/shell.nix
+@@ -16,7 +16,7 @@
+   nixpkgs ? null,
+ }:
+ let
+-  inherit (import ./ci { inherit nixpkgs system; }) pkgs;
++  inherit (import ./ci { inherit nixpkgs system; }) pkgs fmt;
+ 
+   # For `nix-shell -A hello`
+   curPkgs = builtins.removeAttrs (import ./. { inherit system; }) [
+@@ -28,10 +28,10 @@ let
+ in
+ curPkgs
+ // pkgs.mkShellNoCC {
++  inputsFrom = [
++    fmt.shell
++  ];
+   packages = with pkgs; [
+-    # The default formatter for Nix code
+-    # See https://github.com/NixOS/nixfmt
+-    nixfmt-rfc-style
+     # Helper to review Nixpkgs PRs
+     # See CONTRIBUTING.md
+     nixpkgs-review

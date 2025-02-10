@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Bradley-Cooley" <Bradley-Cooley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.pyannote-audio: 3.1.1 -> 3.1.2; python312Packages.gpytorch: 1.13 -> 1.14; python312Packages.botorch: 0.12.0 -> 0.13.0: python312Packages.optuna: 4.1.0 -> 4.2.0
-Date: Mon, 10 Feb 2025 22:21:01 +0000
-Message-ID: <380409.merged.1739226061@nixpkgs.nixlore.dev>
-In-Reply-To: <380409@nixpkgs.nixlore.dev>
-References: <380409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.marus25.cortex-debug: init at 1.6.10
+Date: Mon, 10 Feb 2025 22:41:14 +0000
+Message-ID: <380416.c2649420159@nixpkgs.nixlore.dev>
+In-Reply-To: <380416@nixpkgs.nixlore.dev>
+References: <380416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380409
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380416#issuecomment-2649420159
+X-GitHub-Login: Bradley-Cooley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79808f49d7b125bcdb79de21446958ecbc4f2f06.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380416`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.marus25.cortex-debug

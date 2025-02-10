@@ -1,13 +1,13 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "asappia" <asappia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vwifi: init at 6.3-unstable-2025-02-04
-Date: Mon, 10 Feb 2025 07:46:44 +0000
-Message-ID: <375260.rc1948534353@nixpkgs.nixlore.dev>
-In-Reply-To: <375260.patch.3c86adfe01cc@nixpkgs.nixlore.dev>
-References: <375260@nixpkgs.nixlore.dev> <375260.patch.3c86adfe01cc@nixpkgs.nixlore.dev>
+Date: Mon, 10 Feb 2025 08:52:39 +0000
+Message-ID: <375260.rc1948620310@nixpkgs.nixlore.dev>
+In-Reply-To: <375260.rc1948534353@nixpkgs.nixlore.dev>
+References: <375260@nixpkgs.nixlore.dev> <375260.rc1948534353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375260#discussion_r1948534353
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375260#discussion_r1948620310
+X-GitHub-Login: asappia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +-ifneq ($(EUID),0)
 > ++ifneq (1,1)
 
-If this is going to be upstreamed we should just delete this branch and the EUID variable.
+Done

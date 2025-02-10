@@ -1,15 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gat: 0.20.0 -> 0.20.3
-Date: Mon, 10 Feb 2025 18:19:05 +0000
-Message-ID: <380629.merged.1739211545@nixpkgs.nixlore.dev>
-In-Reply-To: <380629@nixpkgs.nixlore.dev>
-References: <380629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312package.metaflow: init at 2.13.9
+Date: Mon, 10 Feb 2025 18:19:17 +0000
+Message-ID: <380873.r2606786093@nixpkgs.nixlore.dev>
+In-Reply-To: <380873@nixpkgs.nixlore.dev>
+References: <380873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380629
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380873#pullrequestreview-2606786093
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c473004425733d8f6dc3ed7b914d247fb6bcff04.
+Approved.
+
+Reviewed-by: nagy <nagy@users.noreply.github.com>

@@ -1,48 +1,57 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aflplusplus: 4.21c -> 4.31c
-Date: Mon, 10 Feb 2025 16:05:07 +0000
-Message-ID: <380929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] aflplusplus: 4.21c -> 4.31c
+Date: Mon, 10 Feb 2025 16:05:08 +0000
+Message-ID: <380929.patch.68e34e6024d8@nixpkgs.nixlore.dev>
+In-Reply-To: <380929@nixpkgs.nixlore.dev>
+References: <380929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380929/commits/68e34e6024d8f99ee563f1815324e02426637522
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog for 4.30c](https://github.com/AFLplusplus/AFLplusplus/releases/tag/v4.30c)
-[Changelog for 4.31c](https://github.com/AFLplusplus/AFLplusplus/releases/tag/v4.31c)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/aflplusplus/default.nix | 4 ++--
+ pkgs/tools/security/aflplusplus/qemu.nix    | 7 ++++---
+ 2 files changed, 6 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380929
-base-commit: f7b6b2c3848357a21323235eb57355b56f02ccb8
+diff --git a/pkgs/tools/security/aflplusplus/default.nix b/pkgs/tools/security/aflplusplus/default.nix
+index 5b4e2e87293d..29eba5d87b63 100644
+--- a/pkgs/tools/security/aflplusplus/default.nix
++++ b/pkgs/tools/security/aflplusplus/default.nix
+@@ -37,13 +37,13 @@ let
+   libtokencap = callPackage ./libtokencap.nix { inherit aflplusplus; };
+   aflplusplus = stdenvNoCC.mkDerivation rec {
+     pname = "aflplusplus";
+-    version = "4.21c";
++    version = "4.31c";
+ 
+     src = fetchFromGitHub {
+       owner = "AFLplusplus";
+       repo = "AFLplusplus";
+       tag = "v${version}";
+-      hash = "sha256-DKwPRxSO+JEJYWLldnfrAYqzwqukNzrbo4R5FzJqzzg=";
++      hash = "sha256-O3NPtQaxcRRFE6H7O6JTsmQsO+iEl8eQxHGKtc+1g8w=";
+     };
+ 
+     enableParallelBuilding = true;
+diff --git a/pkgs/tools/security/aflplusplus/qemu.nix b/pkgs/tools/security/aflplusplus/qemu.nix
+index 950e4eb85cba..5cdf3c04f890 100644
+--- a/pkgs/tools/security/aflplusplus/qemu.nix
++++ b/pkgs/tools/security/aflplusplus/qemu.nix
+@@ -25,9 +25,10 @@ stdenv.mkDerivation {
+   src = fetchFromGitHub {
+     owner = "AFLplusplus";
+     repo = "qemuafl";
+-    # rev origin: https://github.com/AFLplusplus/AFLplusplus/blob/v4.21c/qemu_mode/QEMUAFL_VERSION
+-    rev = "a6f0632a65e101e680dd72643a6128dd180dff72";
+-    sha256 = "sha256-4kaQA5KDUqkK+fbjHg47lxZHRN8JrfSC2zdjrbMbDPo=";
++    # Use a fixed qemuafl version instead of the one in https://github.com/AFLplusplus/AFLplusplus/blob/v4.31c/qemu_mode/QEMUAFL_VERSION.
++    # See: https://github.com/AFLplusplus/AFLplusplus/issues/2296.
++    rev = "ef1cd9a8cb1522c918faab42805216f9a4054dda";
++    hash = "sha256-tbKDnDoBtFhvtE9nbi9XuHPuFuGezUFngnw4pJyKFgY=";
+     fetchSubmodules = true;
+   };
+ 

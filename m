@@ -1,31 +1,23 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "YooLc" <YooLc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk-flutter: 1.3.2 ->1.3.7
-Date: Mon, 10 Feb 2025 14:22:27 +0000
-Message-ID: <380265.rc1949153144@nixpkgs.nixlore.dev>
-In-Reply-To: <380265.patch.8a4fbb958246@nixpkgs.nixlore.dev>
-References: <380265@nixpkgs.nixlore.dev> <380265.patch.8a4fbb958246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feishu: fix broken symlink to libcurl.so
+Date: Mon, 10 Feb 2025 14:26:17 +0000
+Message-ID: <380267.rc1949160246@nixpkgs.nixlore.dev>
+In-Reply-To: <380267.rc1948531695@nixpkgs.nixlore.dev>
+References: <380267@nixpkgs.nixlore.dev> <380267.rc1948531695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380265#discussion_r1949153144
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380267#discussion_r1949160246
+X-GitHub-Login: YooLc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rustdesk-flutter/package.nix b/pkgs/by-name/ru/rustdesk-flutter/package.nix
-> @@ -25,9 +25,13 @@
->    rustfmt,
->    xdotool,
->    pipewire,
-> +  buildDartApplication,
-> +  cargo-expand,
-> +  yq,
-> +  callPackage,
-> +  stdenv,
+> diff --git a/pkgs/by-name/fe/feishu/package.nix b/pkgs/by-name/fe/feishu/package.nix
+> @@ -204,7 +204,7 @@ stdenv.mkDerivation {
+>      # and has many dependencies that are hard to satisfy
+>      # e.g. openldap version 2.4
+>      # so replace it with our own libcurl.so
+> -    ln -sf ${curl}/lib/libcurl.so $out/opt/bytedance/feishu/libcurl.so
+> +    ln -sf ${curl.out}/lib/libcurl.so $out/opt/bytedance/feishu/libcurl.so
 
-Unused
-```suggestion
-  cargo-expand,
-  yq,
-  callPackage,
-```
+done :wink:

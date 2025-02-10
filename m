@@ -1,45 +1,65 @@
-From: "Levizor" <Levizor@users.noreply.github.com>
+From: "Levizor" <levizorri@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyprland-workspaces-tui: 1.0.2 -> 1.1.0
-Date: Mon, 10 Feb 2025 14:50:23 +0000
-Message-ID: <380916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprland-workspaces-tui: 1.0.2 -> 1.1.0
+Date: Mon, 10 Feb 2025 14:50:24 +0000
+Message-ID: <380916.patch.f62d221cda5b@nixpkgs.nixlore.dev>
+In-Reply-To: <380916@nixpkgs.nixlore.dev>
+References: <380916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380916/commits/f62d221cda5b336434b665b9fb9ac276c942476c
 X-GitHub-Login: Levizor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../hy/hyprland-workspaces-tui/package.nix    | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380916
-base-commit: b7cde809652496cfa990744b10f6532808c8f17a
+diff --git a/pkgs/by-name/hy/hyprland-workspaces-tui/package.nix b/pkgs/by-name/hy/hyprland-workspaces-tui/package.nix
+index 7b90e5d252d8..b4ad6f1ad75c 100644
+--- a/pkgs/by-name/hy/hyprland-workspaces-tui/package.nix
++++ b/pkgs/by-name/hy/hyprland-workspaces-tui/package.nix
+@@ -4,27 +4,38 @@
+   fetchFromGitHub,
+   makeWrapper,
+   hyprland-workspaces,
++  installShellFiles,
+   nix-update-script,
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "hyprland-workspaces-tui";
+-  version = "1.0.2";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Levizor";
+     repo = "hyprland-workspaces-tui";
+     tag = version;
+-    hash = "sha256-3QmqoyWmtC4ps8dtIWEoLjzdzKAXOujyz+GgOlo172Q=";
++    hash = "sha256-QMwiBQGAybdL8FaUil6tFzSFg4nN/9mGVoqiDFwGZec=";
+   };
+ 
+   useFetchCargoVendor = true;
+ 
+-  cargoHash = "sha256-VjYLqRXJhR8MZD+qcwqgw36Xh0RafJeAnuHzO+pab4s=";
++  cargoHash = "sha256-aT8LfBVOEVUvzgPlBIOXTgT+WXEt3vHMDyCcl9jT5/E=";
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [
++    makeWrapper
++    installShellFiles
++  ];
+ 
+   buildInputs = [ hyprland-workspaces ];
+ 
++  postInstall = ''
++    installShellCompletion --cmd hyprland-workspaces-tui \
++      --bash <($out/bin/hyprland-workspaces-tui --completions bash) \
++      --zsh <($out/bin/hyprland-workspaces-tui --completions zsh) \
++      --fish <($out/bin/hyprland-workspaces-tui --completions fish)
++  '';
++
+   postFixup = ''
+     wrapProgram $out/bin/hyprland-workspaces-tui \
+       --suffix PATH : ${lib.makeBinPath [ hyprland-workspaces ]}

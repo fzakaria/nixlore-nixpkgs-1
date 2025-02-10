@@ -1,80 +1,15 @@
-From: "bubblepipe" <bubblepipe42@gmail.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] longcat: init at 0.0.12
-Date: Mon, 10 Feb 2025 04:37:58 +0000
-Message-ID: <380813.patch.6b6f42746b5c@nixpkgs.nixlore.dev>
-In-Reply-To: <380813@nixpkgs.nixlore.dev>
-References: <380813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Linux Kernel Hardened Updates for 2025-02-09
+Date: Mon, 10 Feb 2025 04:45:40 +0000
+Message-ID: <380710.c2646909072@nixpkgs.nixlore.dev>
+In-Reply-To: <380710@nixpkgs.nixlore.dev>
+References: <380710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380813/commits/6b6f42746b5ca36fd9b123145450766c0f715cfb
-X-GitHub-Login: bubblepipe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380710#issuecomment-2646909072
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mattn/longcat
----
- maintainers/maintainer-list.nix     |  6 +++++
- pkgs/by-name/lo/longcat/package.nix | 36 +++++++++++++++++++++++++++++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/lo/longcat/package.nix
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4cbe626b108e..d605422569be 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3527,6 +3527,12 @@
-     githubId = 32319131;
-     name = "Brett L";
-   };
-+  bubblepipe = {
-+    email = "bubblepipe42@gmail.com";
-+    github = "bubblepipe";
-+    githubId = 30717258;
-+    name = "bubblepipe";
-+  };
-   buckley310 = {
-     email = "sean.bck@gmail.com";
-     matrix = "@buckley310:matrix.org";
-diff --git a/pkgs/by-name/lo/longcat/package.nix b/pkgs/by-name/lo/longcat/package.nix
-new file mode 100644
-index 000000000000..47d819594717
---- /dev/null
-+++ b/pkgs/by-name/lo/longcat/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+let
-+  version = "0.0.12";
-+in
-+buildGoModule {
-+  pname = "longcat";
-+  inherit version;
-+
-+  src = fetchFromGitHub {
-+    owner = "mattn";
-+    repo = "longcat";
-+    tag = "v${version}";
-+    hash = "sha256-MiUkI7qCN/rDJUkBCyET19CH4iYnl1HwKjRZD2dCTVM=";
-+  };
-+
-+  vendorHash = "sha256-ka58YOoyBKLX8Z9ak2+rERXsY3rPUaOanfIFErCJCdE=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://github.com/mattn/longcat";
-+    description = "Renders a picture of a long cat on the terminal.";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.all;
-+    mainProgram = "longcat";
-+    maintainers = with lib.maintainers; [
-+      bubblepipe
-+    ];
-+  };
-+}
+Built and running 6.12.12 without issues

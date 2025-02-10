@@ -1,49 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Bwa-mem2: fix compilation issue
-Date: Mon, 10 Feb 2025 21:12:17 +0000
-Message-ID: <380725.c2649251292@nixpkgs.nixlore.dev>
-In-Reply-To: <380725@nixpkgs.nixlore.dev>
-References: <380725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bidsschematools: 1.0.0 -> 1.0.2
+Date: Mon, 10 Feb 2025 21:13:13 +0000
+Message-ID: <380971.merged.1739221993@nixpkgs.nixlore.dev>
+In-Reply-To: <380971@nixpkgs.nixlore.dev>
+References: <380971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380725#issuecomment-2649251292
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380971
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380725`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- bwa-mem2
-- safestringlib
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- safestringlib
-
----
-### `x86_64-darwin`
-
-  :x: 2 packages failed to build:
-
-- bwa-mem2
-- safestringlib
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- safestringlib
+Merged into master as 9aed71348bff9c6e142cc3f64206a128388494b9.

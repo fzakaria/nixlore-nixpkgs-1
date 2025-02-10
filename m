@@ -1,19 +1,17 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleport_17: init at 17.2.1; teleport: Use fetchCargoVendor
-Date: Mon, 10 Feb 2025 14:10:47 +0000
-Message-ID: <380613.r2605895984@nixpkgs.nixlore.dev>
-In-Reply-To: <380613@nixpkgs.nixlore.dev>
-References: <380613@nixpkgs.nixlore.dev>
+Subject: Re: `pkgsCross.loongarch64-linux.stdenv` broken
+Date: Mon, 10 Feb 2025 14:10:57 +0000
+Message-ID: <380901.c2648108342@nixpkgs.nixlore.dev>
+In-Reply-To: <380901@nixpkgs.nixlore.dev>
+References: <380901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380613#pullrequestreview-2605895984
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380901#issuecomment-2648108342
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Seemingly recent regression: https://hydra.nixos.org/job/nixpkgs/cross-trunk/loongarch64-linux.gmp.x86_64-linux
 
-Thanks for doing this, looks good! And I'm happy we can get rid of vendored Cargo.lock files.
-
-Reviewed-by: justinas <justinas@users.noreply.github.com>
+Let's see what bisect says.

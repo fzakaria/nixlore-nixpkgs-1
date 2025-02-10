@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lldb: Fix dependency cycle between `out` and `lib` outputs
-Date: Mon, 10 Feb 2025 02:34:40 +0000
-Message-ID: <380775.c2646790177@nixpkgs.nixlore.dev>
-In-Reply-To: <380775@nixpkgs.nixlore.dev>
-References: <380775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.nilearn: fix tests
+Date: Mon, 10 Feb 2025 02:40:42 +0000
+Message-ID: <380787.c2646795564@nixpkgs.nixlore.dev>
+In-Reply-To: <380787@nixpkgs.nixlore.dev>
+References: <380787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380775#issuecomment-2646790177
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380787#issuecomment-2646795564
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems I ran out of memory, will tune the job count and rerun.
+Feel free to add me as a maintainer.

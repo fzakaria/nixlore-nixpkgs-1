@@ -1,47 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vaultwarden: 1.33.1 -> 1.33.2
-Date: Mon, 10 Feb 2025 16:54:40 +0000
-Message-ID: <380938.patch.7db01d256924@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/vaultwarden: adapt to new webvault
+Date: Mon, 10 Feb 2025 16:54:41 +0000
+Message-ID: <380938.patch.633464ba2f34@nixpkgs.nixlore.dev>
 In-Reply-To: <380938@nixpkgs.nixlore.dev>
 References: <380938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380938/commits/7db01d256924846ede47a8f4763b83a17a7f5236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380938/commits/633464ba2f347d95eb2450838a37b7abd4fc02d3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dani-garcia/vaultwarden/compare/1.33.1...1.33.2
-
-Changelog: https://github.com/dani-garcia/vaultwarden/releases/tag/1.33.2
-(cherry picked from commit 2ef08ebfecdd97a46401cd29959fc1c6fd7dc6f5)
+(cherry picked from commit fcb71bf658d15153b3aff455bae568e0407465ec)
 ---
- pkgs/tools/security/vaultwarden/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/vaultwarden.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/security/vaultwarden/default.nix b/pkgs/tools/security/vaultwarden/default.nix
-index 41e02d80b3ae..afcf5c4eae56 100644
---- a/pkgs/tools/security/vaultwarden/default.nix
-+++ b/pkgs/tools/security/vaultwarden/default.nix
-@@ -22,17 +22,17 @@ in
+diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
+index 6ddb6161f15c..c656e9ef1a06 100644
+--- a/nixos/tests/vaultwarden.nix
++++ b/nixos/tests/vaultwarden.nix
+@@ -69,14 +69,13 @@ let
  
- rustPackages_1_83.rustPlatform.buildRustPackage rec {
-   pname = "vaultwarden";
--  version = "1.33.1";
-+  version = "1.33.2";
+               driver.find_element(By.XPATH, "//button[contains(., 'Continue')]").click()
  
-   src = fetchFromGitHub {
-     owner = "dani-garcia";
-     repo = "vaultwarden";
-     rev = version;
--    hash = "sha256-p5SgXqeafEqPQmSKEtcPCHvxODxrEX4gNmpb2ybmpO4=";
-+    hash = "sha256-Lu3/qVTi5Eedcm+3XlHAAJ1nPHm9hW4HZncQKmzDdoo=";
-   };
+-              driver.find_element(By.CSS_SELECTOR, 'input#login_input_master-password').send_keys(
++              driver.find_element(By.XPATH, '//input[@type="password"]').send_keys(
+                   '${userPassword}'
+               )
+-              driver.find_element(By.XPATH, "//button[contains(., 'Log in')]").click()
++              driver.find_element(By.XPATH, "//button[contains(., 'Log in with master password')]").click()
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-B9RztnkIbYVWdx85p1WEskwTdFrUruD0UJ7qFIg8vy8=";
-+  cargoHash = "sha256-T/ehLSPJmEuQYhotK12iqXQSe5Ke8+dkr9PVDe4Kmis=";
+-              wait.until(EC.title_contains("Vaults"))
+-
+-              driver.find_element(By.XPATH, "//button[contains(., 'New item')]").click()
++              wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, 'button#newItemDropdown'))).click()
++              driver.find_element(By.XPATH, "//button[contains(., 'Item')]").click()
  
-   # used for "Server Installed" version in admin panel
-   env.VW_VERSION = version;
+               driver.find_element(By.CSS_SELECTOR, 'input#name').send_keys(
+                   'secrets'

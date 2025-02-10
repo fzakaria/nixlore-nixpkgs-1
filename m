@@ -1,30 +1,27 @@
-From: "chn" <chn@chn.moe>
+From: "nadiaholmquist" <nadiaholmquist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libvirt: fix shutdownTimeout not working, fix #171618
-Date: Mon, 10 Feb 2025 15:44:46 +0000
-Message-ID: <380926.patch.f9ae842f5ab9@nixpkgs.nixlore.dev>
-In-Reply-To: <380926@nixpkgs.nixlore.dev>
-References: <380926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtbase: unconditionally enable Vulkan and libGL support
+Date: Mon, 10 Feb 2025 15:49:45 +0000
+Message-ID: <380739.rc1949375820@nixpkgs.nixlore.dev>
+In-Reply-To: <380739.rc1948279003@nixpkgs.nixlore.dev>
+References: <380739@nixpkgs.nixlore.dev> <380739.rc1948279003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380926/commits/f9ae842f5ab988bea846712d69db797a36581f2b
-X-GitHub-Login: CHN-beta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380739#discussion_r1949375820
+X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libvirt/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
+> @@ -163,10 +164,13 @@ stdenv.mkDerivation rec {
+> [...]
+> -    ++ lib.optionals stdenv.hostPlatform.isMinGW [
+> +    ++ lib.optionals vulkanSupport [
+>        vulkan-headers
+>        vulkan-loader
+>      ]
+> +    ++ lib.optionals (vulkanSupport && stdenv.hostPlatform.isDarwin) [
+> +      moltenvk
+> +    ]
 
-diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
-index 4de3f7887bc8..d5c6f1b6cf17 100644
---- a/pkgs/development/libraries/libvirt/default.nix
-+++ b/pkgs/development/libraries/libvirt/default.nix
-@@ -356,6 +356,7 @@ stdenv.mkDerivation rec {
-       --replace 'ON_BOOT="start"'       'ON_BOOT=''${ON_BOOT:-start}' \
-       --replace 'ON_SHUTDOWN="suspend"' 'ON_SHUTDOWN=''${ON_SHUTDOWN:-suspend}' \
-       --replace 'PARALLEL_SHUTDOWN=0'   'PARALLEL_SHUTDOWN=''${PARALLEL_SHUTDOWN:-0}' \
-+      --replace 'SHUTDOWN_TIMEOUT=300'  'SHUTDOWN_TIMEOUT=''${SHUTDOWN_TIMEOUT:-300}' \
-       --replace "$out/bin"              '${gettext}/bin' \
-       --replace 'lock/subsys'           'lock' \
-       --replace 'gettext.sh'            'gettext.sh
+So would you say I should just go ahead and make both unconditional in this PR?

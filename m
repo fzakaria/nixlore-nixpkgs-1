@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.gurobipy: 12.0.0 -> 12.0.1
-Date: Mon, 10 Feb 2025 21:31:38 +0000
-Message-ID: <380108.merged.1739223098@nixpkgs.nixlore.dev>
-In-Reply-To: <380108@nixpkgs.nixlore.dev>
-References: <380108@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Whitesur-icon-theme
+Date: Mon, 10 Feb 2025 21:39:10 +0000
+Message-ID: <380279.c2649300508@nixpkgs.nixlore.dev>
+In-Reply-To: <380279@nixpkgs.nixlore.dev>
+References: <380279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380108
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380279#issuecomment-2649300508
+X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b3d86c7fb0e099d0fcff61c4c477c4ad2e74798.
+Just update: `version = "2025-02-10";` and `hash = "sha256-O9ieq49ZoxgdR/82lXg+gBCDntwtVA9Hwtgwy3Wc4M0=";`. Wonder why that worked for you but not me...

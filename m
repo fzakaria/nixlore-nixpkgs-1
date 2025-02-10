@@ -1,47 +1,93 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.open-hypergraphs: init at 0.1.2
-Date: Mon, 10 Feb 2025 02:44:23 +0000
-Message-ID: <380798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.open-hypergraphs: init at 0.1.2
+Date: Mon, 10 Feb 2025 02:44:24 +0000
+Message-ID: <380798.patch.7a9191988f86@nixpkgs.nixlore.dev>
+In-Reply-To: <380798@nixpkgs.nixlore.dev>
+References: <380798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380798/commits/7a9191988f86e6fb5f957519eab7d4488fbfa80f
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Init python312Packages.open-hypergraphs, an [implementation of hypergraphs for string diagrams](https://github.com/statusfailed/open-hypergraphs).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [NA] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../open-hypergraphs/default.nix              | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/open-hypergraphs/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380798
-base-commit: e3b62b9f7d62ea2eb4a084e3058bafb7d548cfd8
+diff --git a/pkgs/development/python-modules/open-hypergraphs/default.nix b/pkgs/development/python-modules/open-hypergraphs/default.nix
+new file mode 100644
+index 000000000000..03a336abf818
+--- /dev/null
++++ b/pkgs/development/python-modules/open-hypergraphs/default.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  numpy,
++  scipy,
++  hypothesis,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "open-hypergraphs";
++  version = "0.1.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "statusfailed";
++    repo = "open-hypergraphs";
++    tag = "pypi-${version}";
++    hash = "sha256-ifcQXZDnOvo2XL7WYVFLv2iHWhImUSp3jqAPPYySNjU=";
++  };
++
++  build-system = [
++    hatchling
++  ];
++
++  dependencies = [
++    numpy
++    scipy
++  ];
++
++  pythonRelaxDeps = [
++    "numpy"
++    "scipy"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    hypothesis
++  ];
++
++  pythonImportsCheck = [
++    "open_hypergraphs"
++  ];
++
++  meta = {
++    description = "Implementation of open hypergraphs for string diagrams";
++    homepage = "https://github.com/statusfailed/open-hypergraphs";
++    changelog = "https://github.com/statusfailed/open-hypergraphs/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ bcdarwin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8fa9970c21b2..3827d3121da2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9733,6 +9733,8 @@ self: super: with self; {
+ 
+   open-garage = callPackage ../development/python-modules/open-garage { };
+ 
++  open-hypergraphs = callPackage ../development/python-modules/open-hypergraphs { };
++
+   open-interpreter = callPackage ../development/python-modules/open-interpreter { };
+ 
+   open-meteo = callPackage ../development/python-modules/open-meteo { };

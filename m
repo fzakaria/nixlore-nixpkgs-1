@@ -1,28 +1,25 @@
-From: "fccapria" <fccapria@users.noreply.github.com>
+From: "ca5ua1" <ca5ua1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cassette-framework: init at 0.2.0
-Date: Mon, 10 Feb 2025 12:07:09 +0000
-Message-ID: <380406.rc1948940512@nixpkgs.nixlore.dev>
-In-Reply-To: <380406.rc1948270003@nixpkgs.nixlore.dev>
-References: <380406@nixpkgs.nixlore.dev> <380406.rc1948270003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wivrn: 0.22 -> 0.23
+Date: Mon, 10 Feb 2025 12:07:57 +0000
+Message-ID: <380455.c2647799265@nixpkgs.nixlore.dev>
+In-Reply-To: <380455@nixpkgs.nixlore.dev>
+References: <380455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380406#discussion_r1948940512
-X-GitHub-Login: fccapria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380455#issuecomment-2647799265
+X-GitHub-Login: ca5ua1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cassette-framework/package.nix b/pkgs/by-name/ca/cassette-framework/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    xcbutilwm
-> +    xcbutilkeysyms
-> +  ];
-> +
-> +  makeFlags = [ "PREFIX=$(out)" ];
-> +
-> +  meta = {
-> +    homepage = "https://github.com/fraawlen/cassette";
+Hi! I tried this commit and new dashboard doesn't work for me:
+```
+➤ wivrn-dashboard
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  Failed to load vulkan library!
+[1]    76732 abort      wivrn-dashboard
+```
 
-Changelog just added.
-Regarding the platform I would like to understand if it actually compiles on aarch64 and consequently not specify it (so it should include them all, right?)
+I tried run it with `steam-run`, adding `VK_ICD_FILENAMES`, it doesn't work for me for some reason (Thou I have pretty specific system configuration).
+
+But server seems to work fine.

@@ -1,45 +1,38 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] lora: use `finalAttrs` instead of `rec`
-Date: Mon, 10 Feb 2025 21:28:22 +0000
-Message-ID: <380998.patch.abc4b21161a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] lora: remove `with lib` from meta
+Date: Mon, 10 Feb 2025 21:28:23 +0000
+Message-ID: <380998.patch.4346407a05d2@nixpkgs.nixlore.dev>
 In-Reply-To: <380998@nixpkgs.nixlore.dev>
 References: <380998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380998/commits/abc4b21161a6841d75efbcd65c4573d4023a1f31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380998/commits/4346407a05d2c0b30b1be73edadf722f6a73c652
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lo/lora/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/lo/lora/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/lo/lora/package.nix b/pkgs/by-name/lo/lora/package.nix
-index 63bd4b81fa05..711760bf474d 100644
+index 711760bf474d..590d32405d66 100644
 --- a/pkgs/by-name/lo/lora/package.nix
 +++ b/pkgs/by-name/lo/lora/package.nix
-@@ -5,14 +5,14 @@
-   nix-update-script,
- }:
+@@ -30,11 +30,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
  
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "lora";
-   version = "3.005";
- 
-   src = fetchFromGitHub {
-     owner = "cyrealtype";
-     repo = "lora";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-EHa8DUPFRvdYBdCY41gfjKGtTHwGIXCwD9Qc+Npmt1s=";
+-  meta = with lib; {
++  meta = {
+     description = "Lora is a well-balanced contemporary serif with roots in calligraphy";
+     homepage = "https://github.com/cyrealtype/lora";
+-    license = licenses.ofl;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ ofalvai ];
++    license = lib.licenses.ofl;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ ofalvai ];
    };
- 
-@@ -37,4 +37,4 @@ stdenvNoCC.mkDerivation rec {
-     platforms = platforms.all;
-     maintainers = with maintainers; [ ofalvai ];
-   };
--}
-+})
+ })

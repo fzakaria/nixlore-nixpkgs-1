@@ -1,27 +1,56 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steel: init at 0.6.0-unstable-2025-02-27
-Date: Mon, 10 Feb 2025 08:28:10 +0000
-Message-ID: <380503.rc1948582815@nixpkgs.nixlore.dev>
-In-Reply-To: <380503.rc1948269094@nixpkgs.nixlore.dev>
-References: <380503@nixpkgs.nixlore.dev> <380503.rc1948269094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.BioExtAlign: bug fix and add test
+Date: Mon, 10 Feb 2025 08:57:33 +0000
+Message-ID: <380488.c2647328894@nixpkgs.nixlore.dev>
+In-Reply-To: <380488@nixpkgs.nixlore.dev>
+References: <380488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380503#discussion_r1948582815
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380488#issuecomment-2647328894
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/steel/package.nix b/pkgs/by-name/st/steel/package.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +
-> +  env = {
-> +    OPENSSL_NO_VENDOR = true;
-> +    RUSTONIG_SYSTEM_LIBONIG = true;
-> +    STEEL_HOME = "${placeholder "out"}/lib/steel";
-> +  };
-> +
-> +  passthru.updateScript = ./update.sh;
+## `nixpkgs-review` result
 
-are you talking about `unstableGitUpdater`? I probably can use it but I don't know if I want to, because I would have to write another script for the tagConverter arg, so I could add the version prefix in the version, because there isn't any tags.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380488`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- perl538Packages.BioExtAlign
+- perl540Packages.BioExtAlign
+- vep
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- vep
+
+  :white_check_mark: 2 packages built:
+
+- perl538Packages.BioExtAlign
+- perl540Packages.BioExtAlign
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- perl538Packages.BioExtAlign
+- perl540Packages.BioExtAlign
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- perl538Packages.BioExtAlign
+- perl540Packages.BioExtAlign

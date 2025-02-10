@@ -1,146 +1,47 @@
-From: "Al2Klimov" <Al2Klimov@users.noreply.github.com>
+From: "bstanderline" <bstanderline@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/icingaweb2: icingacli misses class ipl\I18n\GettextTranslator
-Date: Mon, 10 Feb 2025 10:54:50 +0000
-Message-ID: <380864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zabbix70: 7.0.8 -> 7.0.9
+Date: Mon, 10 Feb 2025 10:56:10 +0000
+Message-ID: <380865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380864
-X-GitHub-Login: Al2Klimov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380865
+X-GitHub-Login: bstanderline
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Update zabbix70 to new minor version. Changelog: https://www.zabbix.com/documentation/7.0/en/manual/introduction/whatsnew709
 
-- Unstable (25.05)
+## Things done
 
-### Describe the bug
-
-```
-# /nix/store/lznpzq2yxqjiaaksrlxw267xr469sh1h-icingaweb2-2.12.2/bin/icingacli setup config directory --group icingaweb2;
-
-Fatal error: Uncaught Error: Class "ipl\I18n\GettextTranslator" not found in /nix/store/lznpzq2yxqjiaaksrlxw267xr469sh1h-icingaweb2-2.12.2/library/Icinga/Application/ApplicationBootstrap.php:676
-Stack trace:
-#0 /nix/store/lznpzq2yxqjiaaksrlxw267xr469sh1h-icingaweb2-2.12.2/library/Icinga/Application/Cli.php(44): Icinga\Application\ApplicationBootstrap->prepareInternationalization()
-#1 /nix/store/lznpzq2yxqjiaaksrlxw267xr469sh1h-icingaweb2-2.12.2/library/Icinga/Application/ApplicationBootstrap.php(388): Icinga\Application\Cli->bootstrap()
-#2 /nix/store/lznpzq2yxqjiaaksrlxw267xr469sh1h-icingaweb2-2.12.2/bin/.icingacli-wrapped(7): Icinga\Application\ApplicationBootstrap::start()
-#3 {main}
-  thrown in /nix/store/lznpzq2yxqjiaaksrlxw267xr469sh1h-icingaweb2-2.12.2/library/Icinga/Application/ApplicationBootstrap.php on line 676
-```
-
-### Steps to reproduce
-
-1. Switch to NixOS config below
-2. Open Icinga Web in browser
-3. Follow instructions:
-    * web-based setup-wizard
-    * /nix/store/*-icingaweb2-2.12.2/bin/icingacli setup config directory --group icingaweb2
-
-### NixOS config
-
-Important stuff only:
-
-```
-{ pkgs, ... }: {
-  networking.firewall.enable = false;
-  services.icingaweb2.enable = true;
-}
-```
-
-Full config ex. host name and SSH key:
-
-```
-{ pkgs, ... }: {
-  imports = [
-    ./hardware-configuration.nix
-  ];
-
-  boot.tmp.cleanOnBoot = true;
-  zramSwap.enable = true;
-  services.openssh.enable = true;
-  system.stateVersion = "23.11";
-
-  environment.systemPackages = (with pkgs; [ htop tmux vim ]);
-
-  services.mysql = {
-    enable = true;
-    package = pkgs.mariadb;
-    initialDatabases = [
-      {
-        name = "iw2";
-        schema = "${pkgs.icingaweb2}/share/schema/mysql.schema.sql";
-      }
-    ];
-    ensureUsers = [
-      {
-        name = "icingaweb2";
-        ensurePermissions."iw2.*" = "ALL PRIVILEGES";
-      }
-    ];
-  };
-
-  nixpkgs.overlays = [
-    (_: prev: { icingaweb2 = prev.icingaweb2.overrideAttrs (old: {
-      installPhase = old.installPhase + "\ncp -ra schema $out/share";
-    }); })
-  ];
-
-  networking.firewall.enable = false;
-  services.icingaweb2.enable = true;
-}
-```
-
-### Expected behaviour
-
-`icingacli setup config directory` prints a success message about the created config directory.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-I know that this is not the NixOS way of configuring things. I just want the setup wizard to generate config for me which I can then deploy in a more NixOS manner.
-
-### System metadata
-
-this path will be fetched (0.02 MiB download, 0.06 MiB unpacked):
-  /nix/store/dh9szsq14j2w2dx7pn219n27gwq7w3dn-stdenv-linux
-copying path '/nix/store/dh9szsq14j2w2dx7pn219n27gwq7w3dn-stdenv-linux' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.69, NixOS, 25.05 (Warbler), 25.05beta750629.a79cfe0ebd24`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.12`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/0il3ay315ca17pswq5f145p935iqqj7g-nixos/nixos`
-
-### Notify maintainers
-
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/380864
+GitHub: https://github.com/NixOS/nixpkgs/pull/380865
+base-commit: 58edd1e2acbc9be9fe29964344c6419db013141e

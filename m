@@ -1,15 +1,22 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
-Date: Mon, 10 Feb 2025 14:50:35 +0000
-Message-ID: <380691.c2648236031@nixpkgs.nixlore.dev>
-In-Reply-To: <380691@nixpkgs.nixlore.dev>
-References: <380691@nixpkgs.nixlore.dev>
+Date: Mon, 10 Feb 2025 14:51:36 +0000
+Message-ID: <380691.rc1949212897@nixpkgs.nixlore.dev>
+In-Reply-To: <380691.rc1948167790@nixpkgs.nixlore.dev>
+References: <380691@nixpkgs.nixlore.dev> <380691.rc1948167790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#issuecomment-2648236031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r1949212897
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One thing that really bothered us about the previous updater was inability to pin plugins to releases. Does this allow pinning packages to use release tags? (Completely understand if that was out of scope on initial rewrite, just hoping)
+> diff --git a/pkgs/applications/editors/vim/plugins/aliases.nix b/pkgs/applications/editors/vim/plugins/aliases.nix
+> @@ -70,6 +70,7 @@ mapAliases (
+>      echodoc = echodoc-vim;
+>      eighties = vim-eighties;
+>      extradite = vim-extradite;
+> +    feline-nvim = throw "feline.nvim has been removed: upstream deleted repository. Consider using lualine"; # Added 2025-02-09
+
+looks good to me, thanks

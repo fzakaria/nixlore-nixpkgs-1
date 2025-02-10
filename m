@@ -1,30 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Bwa-mem2: fix compilation issue
-Date: Mon, 10 Feb 2025 08:53:28 +0000
-Message-ID: <380725.rc1948622922@nixpkgs.nixlore.dev>
-In-Reply-To: <380725.patch.d6f2566ca967@nixpkgs.nixlore.dev>
-References: <380725@nixpkgs.nixlore.dev> <380725.patch.d6f2566ca967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mongodb-ce: Restore version check on Linux with a workaround
+Date: Mon, 10 Feb 2025 08:53:48 +0000
+Message-ID: <380827.c2647317352@nixpkgs.nixlore.dev>
+In-Reply-To: <380827@nixpkgs.nixlore.dev>
+References: <380827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380725#discussion_r1948622922
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380827#issuecomment-2647317352
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sa/safestringlib/package.nix b/pkgs/by-name/sa/safestringlib/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  outputs = [
-> +    "out"
-> +  ];
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  cmakeFlags = [
-> +    "-DBUILD_UNITTESTS:BOOL=ON"
-
-```suggestion
-    (lib.cmakeBool "BUILD_UNITTESTS" true)
-```
-maybe?
+I've been testing this out and I couldn't get it working as expected.

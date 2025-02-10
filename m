@@ -1,20 +1,15 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whitesur-icon-theme: 2024-09-07 -> 2025-02-10
-Date: Mon, 10 Feb 2025 21:47:01 +0000
-Message-ID: <380982.r2607252296@nixpkgs.nixlore.dev>
-In-Reply-To: <380982@nixpkgs.nixlore.dev>
-References: <380982@nixpkgs.nixlore.dev>
+Subject: Re: freeipa: ipa-client-automount fails with No module named 'SSSDConfig'
+Date: Mon, 10 Feb 2025 21:47:24 +0000
+Message-ID: <380853.c2649315768@nixpkgs.nixlore.dev>
+In-Reply-To: <380853@nixpkgs.nixlore.dev>
+References: <380853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380982#pullrequestreview-2607252296
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380853#issuecomment-2649315768
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Using the hash you got, it seems to build just fine!
-Thanks for the PR!
-
-Reviewed-by: Icy-Thought <Icy-Thought@users.noreply.github.com>
+I noticed the issue with ipa-client-automount not finding SSSDConfig recently too. Do you happen to know if this tool ever worked in nixos, or has it been broken all along?

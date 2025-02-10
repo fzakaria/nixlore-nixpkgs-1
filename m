@@ -1,29 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xrsh: init at 0.143
-Date: Mon, 10 Feb 2025 20:48:37 +0000
-Message-ID: <375328.rc1949867445@nixpkgs.nixlore.dev>
-In-Reply-To: <375328.rc1923299795@nixpkgs.nixlore.dev>
-References: <375328@nixpkgs.nixlore.dev> <375328.rc1923299795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/build-support/php/builders/v2: copy installer-paths to the output
+Date: Mon, 10 Feb 2025 20:51:36 +0000
+Message-ID: <375311.rc1949871340@nixpkgs.nixlore.dev>
+In-Reply-To: <375311.rc1941793711@nixpkgs.nixlore.dev>
+References: <375311@nixpkgs.nixlore.dev> <375311.rc1941793711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375328#discussion_r1949867445
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375311#discussion_r1949871340
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xr/xrsh/package.nix b/pkgs/by-name/xr/xrsh/package.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/build-support/php/builders/v2/hooks/composer-vendor-hook.sh b/pkgs/build-support/php/builders/v2/hooks/composer-vendor-hook.sh
+> @@ -96,9 +96,23 @@ composerVendorInstallHook() {
 > [...]
-> +    url = "https://codeberg.org/xrsh/xrsh.git";
-> +    rev = "12f84e4cf72bf1e1268a6a4120594a825a8f66a7";
-> +    sha256 = "sha256-0MBBlqL2TWgN94ErI2Joub0Aub5XBxGWXILPDAfiNpc=";
-> +  };
-> +
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
+> +        installer_path="${installer_path/\{\$name\}*/}";
+> +        out_installer_path="$out/${installer_path/\{\$name\}*/}";
+> +        # Copy the installer path if it exists
+> +        if [[ -d "$installer_path" ]]; then
+> +            mkdir -p $(dirname "$out_installer_path")
+> +            cp -ar "$installer_path" "$out_installer_path"
+> +            # Strip out the git repositories
+> +            find $out_installer_path -name .git -type d -prune -print -exec rm -rf {} ";"
 
-https://nixos.org/manual/nixpkgs/stable/#sec-stdenv-phases
-
-> When overriding a phase, for example `installPhase`, it is important to start with `runHook preInstall` and end it with `runHook postInstall`, otherwise `preInstall` and `postInstall` will not be run. Even if you don’t use them directly, it is good practice to do so anyways for downstream users who would want to add a `postInstall` by overriding your derivation.
+allrighty let's keep it.

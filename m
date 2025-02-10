@@ -1,17 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gpu-screen-recorder-ui: init at 1.12.2
-Date: Mon, 10 Feb 2025 03:41:42 +0000
-Message-ID: <369574.r2604635586@nixpkgs.nixlore.dev>
-In-Reply-To: <369574@nixpkgs.nixlore.dev>
-References: <369574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.array-api-compat: 1.9.1 -> 1.10
+Date: Mon, 10 Feb 2025 18:22:39 +0000
+Message-ID: <369587.c2648882867@nixpkgs.nixlore.dev>
+In-Reply-To: <369587@nixpkgs.nixlore.dev>
+References: <369587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369574#pullrequestreview-2604635586
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369587#issuecomment-2648882867
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Already updated in https://github.com/NixOS/nixpkgs/commit/c8195b0211caad293c3f178801e6006d9f0cddee

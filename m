@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boxflat: init at 1.27.1
-Date: Mon, 10 Feb 2025 13:16:41 +0000
-Message-ID: <375229.r2605727492@nixpkgs.nixlore.dev>
-In-Reply-To: <375229@nixpkgs.nixlore.dev>
-References: <375229@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vimPlugins.rocks-nvim:_add_initLua_for_a_workin?= =?utf-8?q?g_out_of_the_box_exper=E2=80=A6?=
+Date: Mon, 10 Feb 2025 13:26:22 +0000
+Message-ID: <375083.c2647986034@nixpkgs.nixlore.dev>
+In-Reply-To: <375083@nixpkgs.nixlore.dev>
+References: <375083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375229#pullrequestreview-2605727492
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375083#issuecomment-2647986034
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Do you know if ofborg autobuild those? does nixpkgs-review look at those ?
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+I can only speculate, but ofborg does run CI where it says it builds `passthru.tests`. `nixpkgs-review` certantly ignores those

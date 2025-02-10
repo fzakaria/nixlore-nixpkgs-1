@@ -1,13 +1,13 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libreoffice-{fresh,still}-unwrapped: update and fix
-Date: Mon, 10 Feb 2025 12:36:06 +0000
-Message-ID: <380428.c2647863078@nixpkgs.nixlore.dev>
-In-Reply-To: <380428@nixpkgs.nixlore.dev>
-References: <380428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cassette-framework: init at 0.2.0
+Date: Mon, 10 Feb 2025 12:51:44 +0000
+Message-ID: <380406.c2647898790@nixpkgs.nixlore.dev>
+In-Reply-To: <380406@nixpkgs.nixlore.dev>
+References: <380406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380428#issuecomment-2647863078
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380406#issuecomment-2647898790
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,37 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 380428`
+Command: `nixpkgs-review pr 380406`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 27 packages built:
+  :x: 1 package failed to build:
 
-- collabora-online
-- gotenberg
-- libreoffice (libreoffice-still)
-- libreoffice-collabora
-- libreoffice-fresh
-- libreoffice-fresh-unwrapped
-- libreoffice-qt (libreoffice-qt-still)
-- libreoffice-qt-fresh
-- libreoffice-qt-fresh-unwrapped
-- libreoffice-qt-unwrapped (libreoffice-qt-still-unwrapped ,libreoffice-qt6-still-unwrapped)
-- libreoffice-qt6 (libreoffice-qt6-still)
-- libreoffice-qt6-fresh
-- libreoffice-qt6-fresh-unwrapped
-- libreoffice-qt6-unwrapped
-- libreoffice-unwrapped (libreoffice-still-unwrapped)
-- lomiri.lomiri-docviewer-app
-- paperwork
-- paperwork.dist
-- python312Packages.paperwork-backend
-- python312Packages.paperwork-backend.dist
-- python312Packages.paperwork-shell
-- python312Packages.paperwork-shell.dist
-- python313Packages.paperwork-backend
-- python313Packages.paperwork-backend.dist
-- python313Packages.paperwork-shell
-- python313Packages.paperwork-shell.dist
-- unoconv
+- cassette-framework

@@ -1,15 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "ntninja" <ntninja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] liborcus: fix cross and enable tests
-Date: Mon, 10 Feb 2025 18:10:27 +0000
-Message-ID: <380041.merged.1739211027@nixpkgs.nixlore.dev>
-In-Reply-To: <380041@nixpkgs.nixlore.dev>
-References: <380041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.django-ckeditor: Add known vulnerability description following its formal deprecation in Feburary 2024
+Date: Mon, 10 Feb 2025 18:51:50 +0000
+Message-ID: <380051.c2648945805@nixpkgs.nixlore.dev>
+In-Reply-To: <380051@nixpkgs.nixlore.dev>
+References: <380051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380041
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380051#issuecomment-2648945805
+X-GitHub-Login: ntninja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 428d680eae4af9ca896b0b300c1dc48f0997d3a4.
+Thanks for merging!
+
+If it didn’t happen yet, please make sure this also is merged to `nixos-24.11` as it affects all versions of the package.

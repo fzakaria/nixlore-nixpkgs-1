@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: migrate packages to pkgs/by-name, again
-Date: Mon, 10 Feb 2025 01:26:30 +0000
-Message-ID: <380695.c2646729547@nixpkgs.nixlore.dev>
-In-Reply-To: <380695@nixpkgs.nixlore.dev>
-References: <380695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python313Packages.paho-mqtt: 1.6.1 -> 2.1.0
+Date: Mon, 10 Feb 2025 01:27:11 +0000
+Message-ID: <380736.merged.1739150831@nixpkgs.nixlore.dev>
+In-Reply-To: <380736@nixpkgs.nixlore.dev>
+References: <380736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380695#issuecomment-2646729547
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380736
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you force push to trigger CI again?
+Merged into master as 2cddee3030c1c29fc93942b95cb3871bbaaaad05.

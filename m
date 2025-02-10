@@ -1,58 +1,44 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] python313Packages.private-gpt: fix dependencies
-Date: Mon, 10 Feb 2025 14:15:55 +0000
-Message-ID: <380908.patch.7ec5e385ef44@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] python313Packages.htmlmin: mark broken on python 3.13
+Date: Mon, 10 Feb 2025 14:15:56 +0000
+Message-ID: <380908.patch.4f4a5b83d7eb@nixpkgs.nixlore.dev>
 In-Reply-To: <380908@nixpkgs.nixlore.dev>
 References: <380908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380908/commits/7ec5e385ef4473f11dc49482d006054fed7d182e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380908/commits/4f4a5b83d7eb1c242a0cbb9b16d8b1a2ba4ad36f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/private-gpt/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/htmlmin/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/private-gpt/default.nix b/pkgs/development/python-modules/private-gpt/default.nix
-index 827c02e36797..d814ad05ab5e 100644
---- a/pkgs/development/python-modules/private-gpt/default.nix
-+++ b/pkgs/development/python-modules/private-gpt/default.nix
-@@ -8,6 +8,7 @@
-   poetry-core,
+diff --git a/pkgs/development/python-modules/htmlmin/default.nix b/pkgs/development/python-modules/htmlmin/default.nix
+index fd19103e41ac..be5f6c485cfa 100644
+--- a/pkgs/development/python-modules/htmlmin/default.nix
++++ b/pkgs/development/python-modules/htmlmin/default.nix
+@@ -2,12 +2,14 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  pythonAtLeast,
+ }:
  
-   # dependencies
-+  cryptography,
-   docx2txt,
-   fastapi,
-   injector,
-@@ -16,7 +17,6 @@
-   python-multipart,
-   pyyaml,
-   transformers,
--  uvicorn,
-   watchdog,
- 
-   # optional-dependencies
-@@ -48,9 +48,11 @@ buildPythonPackage rec {
-     "llama-index-core"
-     "llama-index-readers-file"
-     "python-multipart"
-+    "watchdog"
-   ];
- 
-   dependencies = [
-+    cryptography
-     docx2txt
-     fastapi
-     injector
-@@ -59,7 +61,6 @@ buildPythonPackage rec {
-     python-multipart
-     pyyaml
-     transformers
--    uvicorn
-     watchdog
-   ] ++ lib.flatten (builtins.attrValues optional-dependencies);
- 
+ buildPythonPackage rec {
+   pname = "htmlmin";
+   version = "0.1.12";
+   format = "setuptools";
++
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "50c1ef4630374a5d723900096a961cff426dff46b48f34d194a81bbe14eca178";
+@@ -22,5 +24,6 @@ buildPythonPackage rec {
+     homepage = "https://pypi.python.org/pypi/htmlmin";
+     license = licenses.bsd3;
+     maintainers = [ ];
++    broken = pythonAtLeast "3.13"; # requires removed cgi module
+   };
+ }

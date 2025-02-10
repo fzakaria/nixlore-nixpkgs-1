@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "mgdbbrt" <mgdbbrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steel: init at 0.6.0-unstable-2025-02-27
-Date: Mon, 10 Feb 2025 12:55:10 +0000
-Message-ID: <380503.r2605675101@nixpkgs.nixlore.dev>
-In-Reply-To: <380503@nixpkgs.nixlore.dev>
-References: <380503@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Whitesur-icon-theme
+Date: Mon, 10 Feb 2025 13:01:15 +0000
+Message-ID: <380279.c2647922106@nixpkgs.nixlore.dev>
+In-Reply-To: <380279@nixpkgs.nixlore.dev>
+References: <380279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380503#pullrequestreview-2605675101
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380279#issuecomment-2647922106
+X-GitHub-Login: mgdbbrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> What about now ? [@levnikmyskin](https://github.com/levnikmyskin) [@mgdbbrt](https://github.com/mgdbbrt)
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Fluent-icon-theme builds now if I build from master, 2025-02-10 doesn't work.

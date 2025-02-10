@@ -1,85 +1,73 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "macaquinyho" <macaquinyho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unreproducible Package: jemalloc
-Date: Mon, 10 Feb 2025 09:57:03 +0000
-Message-ID: <380852@nixpkgs.nixlore.dev>
+Subject: freeipa: ipa-client-automount fails with No module named 'SSSDConfig'
+Date: Mon, 10 Feb 2025 09:59:48 +0000
+Message-ID: <380853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380852
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380853
+X-GitHub-Login: macaquinyho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs Revision
+### Nixpkgs version
 
-852ff1d9e153d8875a83602e03fdef8a63f0ecf8
+- Stable (24.11)
 
-### Introduction
+### Describe the bug
 
-Building jemalloc multiple times does not yield bit-by-bit identical
-results, complicating the detection of Continuous Integration (CI) breaches. For
-more information on this issue, visit [reproducible-builds.org](https://reproducible-builds.org/).
+I enrolled the host with `services.ipa` successfully.
 
-Fixing bit-by-bit reproducibility also has additional advantages, such as
-avoiding hard-to-reproduce bugs, making content-addressed storage more effective
-and reducing rebuilds in such systems.
-
-This is particularly relevant because jemalloc ends up in the minimal installation ISO.
+It fails importing SSSDConfig when running `ipa-client-automount`.
 
 ### Steps to reproduce
 
-### 1. Build the package
+When I try to enable the automount like so `ipa-client-automount --location=$LOCATION`
+It fails:
+```
+Traceback (most recent call last):
+  File "/nix/store/w19615qffdyv8nx1vrn1ckcf9q67ln8h-freeipa-4.12.3/bin/.ipa-client-automount-wrapped", line 25, in <module>
+    from ipaclient.install.ipa_client_automount import main
+  File "/nix/store/w19615qffdyv8nx1vrn1ckcf9q67ln8h-freeipa-4.12.3/lib/python3.12/site-packages/ipaclient/install/ipa_client_automount.py", line 33, in <module>
+    import SSSDConfig
+ModuleNotFoundError: No module named 'SSSDConfig'
+```
+### Expected behaviour
 
-This step will build the package. Specific arguments are passed to the command
-to keep the build artifacts so we can compare them in case of differences.
+Successfull enrollment
 
-Execute the following command:
-```
-nix-build '<nixpkgs>' -A jemalloc && nix-build '<nixpkgs>' -A jemalloc --check --keep-failed
-```
-Or using the new command line style:
-```
-nix build nixpkgs#jemalloc && nix build nixpkgs#jemalloc --rebuild --keep-failed
-```
-### 2. Compare the build artifacts
+### Screenshots
 
-If the previous command completes successfully, no differences were found and
-there's nothing to do, builds are reproducible.
-If it terminates with the error message `error: derivation '<X>' may not be
-deterministic: output '<Y>' differs from '<Z>'`, use `diffoscope` to investigate
-the discrepancies between the two build outputs. You may need to add the
-`--exclude-directory-metadata recursive` option to ignore files and directories
-metadata (*e.g. timestamp*) differences.
-```
-nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> <Z>
-```
-### 3. Examine the build log
+_No response_
 
-To examine the build log, use:
-```
-nix-store --read-log $(nix-instantiate '<nixpkgs>' -A jemalloc)
-```
-Or with the new command line style:
-```
-nix log $(nix path-info --derivation nixpkgs#jemalloc)
-```
-### Diffoscope log
+### Relevant log output
+```console
 
-https://reproducible.nixos.org/nixos-iso-minimal-runtime/diff/5ea01c29ae595c8f9b70c61b5a76efb748420f6b6e5ab6feae91a71ad6f8cf4f-a96165486c0b286597838b945d594693ad4ec66316250dc7584e84ab32069177.html
+```
+### Additional context
+
+Is there another way of enrolling automount in NixOS? I couldn't find any documentation.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.76, NixOS, 24.11 (Vicuna), 24.11.20250208.a45fa36`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/nix/store/wlicjyms3s5pnzi3hmsaysn000rmc6ls-source`
 
 ### Notify maintainers
 
-jemalloc is currently unmaintained.
-
-Perhaps a maintainer of a package that depends on jemalloc would like to maintain jemalloc? @globin, @Rucadi @tobim @veprbl @cpcloud @mmahut @figsoda @isabelroses @niklaskorz @sigma @Yureien @luftmensch-luftmensch @dywedir @Ma27 @zowoq @matthiasbeyer @abbradar @pierreis @emilazy @techknowlogick @dasJ @Conni2461 @helsinki-Jo @leenaars @pstn @pimeys @feathecutie @markuskowa @c0bw3b @symphorien @lukegb @yuyuyureka @berdario @adevress @magenbluten @avnik @fpletz @nlewo @GaetanLepage @kupac @Hasnep @dlip @getchoo  (wow, quite a list! hope I didn't over-ping)
-
+@benley @s1341
 ---
 
 **Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
 ### I assert that this issue is relevant for Nixpkgs
 
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%226.topic%3A+reproducible+builds%22).
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
 - [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
 ### Is this issue important to you?
@@ -90,4 +78,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/380852
+GitHub: https://github.com/NixOS/nixpkgs/issues/380853

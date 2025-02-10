@@ -1,47 +1,162 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "misilelab" <misileminecord@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shards: 0.17.4 -> 0.19.1; migrate to pkgs/by-name
-Date: Mon, 10 Feb 2025 08:56:17 +0000
-Message-ID: <380841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shards: 0.17.4 -> 0.19.1; migrate to pkgs/by-name
+Date: Mon, 10 Feb 2025 08:56:18 +0000
+Message-ID: <380841.patch.24f4b08c0bd2@nixpkgs.nixlore.dev>
+In-Reply-To: <380841@nixpkgs.nixlore.dev>
+References: <380841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380841/commits/24f4b08c0bd240636d6bbd35eb10bd51dba6455e
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes https://github.com/NixOS/nixpkgs/pull/299776
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: misilelab <misileminecord@gmail.com>
 ---
+ pkgs/by-name/sh/shards/package.nix            | 33 +++++++++++++
+ pkgs/by-name/sh/shards/shards.nix             |  8 ++++
+ .../tools/build-managers/shards/default.nix   | 47 -------------------
+ .../tools/build-managers/shards/shards.nix    |  8 ----
+ pkgs/top-level/all-packages.nix               |  4 --
+ 5 files changed, 41 insertions(+), 59 deletions(-)
+ create mode 100644 pkgs/by-name/sh/shards/package.nix
+ create mode 100644 pkgs/by-name/sh/shards/shards.nix
+ delete mode 100644 pkgs/development/tools/build-managers/shards/default.nix
+ delete mode 100644 pkgs/development/tools/build-managers/shards/shards.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380841
-base-commit: 69191b1a90442c9c4f766df9ce6334fde2dd915a
+diff --git a/pkgs/by-name/sh/shards/package.nix b/pkgs/by-name/sh/shards/package.nix
+new file mode 100644
+index 000000000000..697dbd38b4a2
+--- /dev/null
++++ b/pkgs/by-name/sh/shards/package.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  fetchFromGitHub,
++  crystal,
++}:
++
++crystal.buildCrystalPackage rec {
++  pname = "shards";
++  version = "0.19.1";
++
++  src = fetchFromGitHub {
++    owner = "crystal-lang";
++    repo = "shards";
++    tag = "v${version}";
++    hash = "sha256-LOdI389nVsFXkKPKco1C+O710kBlWImzCvdBBYEsWQQ=";
++  };
++
++  # we cannot use `make` or `shards` here as it would introduce a cyclical dependency
++  format = "crystal";
++  shardsFile = ./shards.nix;
++  crystalBinaries.shards.src = "./src/shards.cr";
++
++  # tries to execute git which fails spectacularly
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Dependency manager for the Crystal language";
++    mainProgram = "shards";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ peterhoeg ];
++    inherit (crystal.meta) homepage platforms;
++  };
++}
+diff --git a/pkgs/by-name/sh/shards/shards.nix b/pkgs/by-name/sh/shards/shards.nix
+new file mode 100644
+index 000000000000..95250acf1945
+--- /dev/null
++++ b/pkgs/by-name/sh/shards/shards.nix
+@@ -0,0 +1,8 @@
++{
++  molinillo = {
++    owner = "crystal-lang";
++    repo = "crystal-molinillo";
++    rev = "v0.2.0";
++    sha256 = "0pzi8pbrjn03zgk3kbha2kqqq0crmr8gy98dr05kisafvbghzwnh";
++  };
++}
+diff --git a/pkgs/development/tools/build-managers/shards/default.nix b/pkgs/development/tools/build-managers/shards/default.nix
+deleted file mode 100644
+index dd4a75202561..000000000000
+--- a/pkgs/development/tools/build-managers/shards/default.nix
++++ /dev/null
+@@ -1,47 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  crystal,
+-}:
+-
+-let
+-  generic =
+-    { version, hash }:
+-
+-    crystal.buildCrystalPackage {
+-      pname = "shards";
+-      inherit version;
+-
+-      src = fetchFromGitHub {
+-        owner = "crystal-lang";
+-        repo = "shards";
+-        rev = "v${version}";
+-        inherit hash;
+-      };
+-
+-      # we cannot use `make` or `shards` here as it would introduce a cyclical dependency
+-      format = "crystal";
+-      shardsFile = ./shards.nix;
+-      crystalBinaries.shards.src = "./src/shards.cr";
+-
+-      # tries to execute git which fails spectacularly
+-      doCheck = false;
+-
+-      meta = with lib; {
+-        description = "Dependency manager for the Crystal language";
+-        mainProgram = "shards";
+-        license = licenses.asl20;
+-        maintainers = with maintainers; [ peterhoeg ];
+-        inherit (crystal.meta) homepage platforms;
+-      };
+-    };
+-
+-in
+-rec {
+-  shards_0_17 = generic {
+-    version = "0.17.4";
+-    hash = "sha256-DAFKmr57fW2CWiexbP4Mvoqfh9ALpYEZv3NFK4Z4Zo4=";
+-  };
+-
+-  shards = shards_0_17;
+-}
+diff --git a/pkgs/development/tools/build-managers/shards/shards.nix b/pkgs/development/tools/build-managers/shards/shards.nix
+deleted file mode 100644
+index 95250acf1945..000000000000
+--- a/pkgs/development/tools/build-managers/shards/shards.nix
++++ /dev/null
+@@ -1,8 +0,0 @@
+-{
+-  molinillo = {
+-    owner = "crystal-lang";
+-    repo = "crystal-molinillo";
+-    rev = "v0.2.0";
+-    sha256 = "0pzi8pbrjn03zgk3kbha2kqqq0crmr8gy98dr05kisafvbghzwnh";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0a58cf1edb0c..f565959f1ebc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8256,10 +8256,6 @@ with pkgs;
+     (if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64 then lib.id else haskell.lib.compose.justStaticExecutables)
+     haskellPackages.shake;
+ 
+-  inherit (callPackage ../development/tools/build-managers/shards { })
+-    shards_0_17
+-    shards;
+-
+   shellcheck = callPackage ../development/tools/shellcheck {
+     inherit (__splicedPackages.haskellPackages) ShellCheck;
+   };

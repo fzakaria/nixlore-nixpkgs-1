@@ -1,17 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruff: 0.9.5 -> 0.9.6
-Date: Mon, 10 Feb 2025 15:21:17 +0000
-Message-ID: <380893.r2606205298@nixpkgs.nixlore.dev>
-In-Reply-To: <380893@nixpkgs.nixlore.dev>
-References: <380893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] h2o: add mainProgram
+Date: Mon, 10 Feb 2025 15:22:30 +0000
+Message-ID: <380836.merged.1739200950@nixpkgs.nixlore.dev>
+In-Reply-To: <380836@nixpkgs.nixlore.dev>
+References: <380836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380893#pullrequestreview-2606205298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380836
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as db232e39e4f21e1e60b18fe2baf9d0f018f6e921.

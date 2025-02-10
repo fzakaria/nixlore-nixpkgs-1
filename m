@@ -1,17 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cramjam: 2.8.3 -> 2.9.1
-Date: Mon, 10 Feb 2025 05:37:59 +0000
-Message-ID: <378691.c2646965606@nixpkgs.nixlore.dev>
-In-Reply-To: <378691@nixpkgs.nixlore.dev>
-References: <378691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnfc: Use autotools to build, fix broken darwin support
+Date: Mon, 10 Feb 2025 06:18:45 +0000
+Message-ID: <378841.c2647015052@nixpkgs.nixlore.dev>
+In-Reply-To: <378841@nixpkgs.nixlore.dev>
+References: <378841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378691#issuecomment-2646965606
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378841#issuecomment-2647015052
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does cramjam support Python 3.13 now? If not, please set `disabled`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-That is exactly the point of this update (according to #373327)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5195

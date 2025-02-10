@@ -1,47 +1,16 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] autobrr: 1.57.0 -> 1.58.0
-Date: Mon, 10 Feb 2025 14:59:19 +0000
-Message-ID: <379812.c2648271342@nixpkgs.nixlore.dev>
+Date: Mon, 10 Feb 2025 14:59:20 +0000
+Message-ID: <379812.r2606109176@nixpkgs.nixlore.dev>
 In-Reply-To: <379812@nixpkgs.nixlore.dev>
 References: <379812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379812#issuecomment-2648271342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379812#pullrequestreview-2606109176
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 379812`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- autobrr
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- autobrr
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- autobrr
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- autobrr
+Also disable `doInstallCheck` on darwin.
+It gives the same error.

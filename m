@@ -1,10 +1,10 @@
 From: "bbuske" <bbuske@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: blisk
-Date: Mon, 10 Feb 2025 07:12:28 +0000
-Message-ID: <380830@nixpkgs.nixlore.dev>
+Subject: Package request: blisk-browser
+Date: Mon, 10 Feb 2025 07:12:30 +0000
+Message-ID: <380831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380831
 X-GitHub-Login: bbuske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -57,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/380830
+GitHub: https://github.com/NixOS/nixpkgs/issues/380831

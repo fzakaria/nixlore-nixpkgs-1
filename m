@@ -1,40 +1,34 @@
-From: "Brenton Horne" <brentonhorne77@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_whitesur-icon-theme:_2024-09-07=E2=86=922025-02-10?=
-Date: Mon, 10 Feb 2025 22:08:43 +0000
-Message-ID: <381005.patch.1a87ca7b159d@nixpkgs.nixlore.dev>
-In-Reply-To: <381005@nixpkgs.nixlore.dev>
-References: <381005@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/28] haskellPackages: clean up overrides (part 1)
+Date: Mon, 10 Feb 2025 22:09:57 +0000
+Message-ID: <381006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381005/commits/1a87ca7b159dcfb984256e9270a9812704b74964
-X-GitHub-Login: fusion809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381006
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating to 2025-02-10, partly just because it's the latest release, but also partly because 2024-09-07 is broken on the unstable branch of NixOS due to broken symlinks.
----
- pkgs/by-name/wh/whitesur-icon-theme/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Going through `configuration-common.nix`, checking issues, testing builds.
 
-diff --git a/pkgs/by-name/wh/whitesur-icon-theme/package.nix b/pkgs/by-name/wh/whitesur-icon-theme/package.nix
-index 4eae52fabac3..033b2f8739ca 100644
---- a/pkgs/by-name/wh/whitesur-icon-theme/package.nix
-+++ b/pkgs/by-name/wh/whitesur-icon-theme/package.nix
-@@ -32,13 +32,13 @@ lib.checkListOfEnum "${pname}: theme variants"
-   stdenvNoCC.mkDerivation
-   rec {
-     inherit pname;
--    version = "2024-09-07";
-+    version = "2025-02-10";
- 
-     src = fetchFromGitHub {
-       owner = "vinceliuice";
-       repo = pname;
--      rev = version;
--      hash = "sha256-/cW/ymT9MjB07Sw7ifpr6x8oaaeI4PSyaOdLci7AncY=";
-+      rev = "v${version}";
-+      hash = "sha256-spTmS9Cn/HAnbgf6HppwME63cxWEbcKwWYMMj8ajFyY=";
-     };
- 
-     nativeBuildInputs = [
+Let me know whether I should split things up more or less or what suits you best for reviewing.
+
+## Things done
+
+I only tested on `haskellPackages`, default compiler.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381006
+base-commit: 7baf979a931da0a8c1289003d18c5da430e8b378

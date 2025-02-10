@@ -1,39 +1,32 @@
 From: "laalsaas" <laalsaas@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] matomo: update patch
-Date: Mon, 10 Feb 2025 15:41:08 +0000
-Message-ID: <380924.patch.c7cfdadc2e2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] matomo: fix postFixup
+Date: Mon, 10 Feb 2025 15:41:09 +0000
+Message-ID: <380924.patch.abb123fed9aa@nixpkgs.nixlore.dev>
 In-Reply-To: <380924@nixpkgs.nixlore.dev>
 References: <380924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380924/commits/c7cfdadc2e2f424a814f0d9f7e338e32b9fdade8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380924/commits/abb123fed9aa2eeb808b0e879d7cb605c2939dea
 X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+matomo started to use sha265 hashes upstream
 ---
- .../ma/matomo/make-localhost-default-database-host.patch    | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ma/matomo/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ma/matomo/make-localhost-default-database-host.patch b/pkgs/by-name/ma/matomo/make-localhost-default-database-host.patch
-index 5af8ef860b2f..a716586bcf4e 100644
---- a/pkgs/by-name/ma/matomo/make-localhost-default-database-host.patch
-+++ b/pkgs/by-name/ma/matomo/make-localhost-default-database-host.patch
-@@ -1,8 +1,8 @@
- diff --git a/plugins/Installation/FormDatabaseSetup.php b/plugins/Installation/FormDatabaseSetup.php
--index 74de2535b4..bc172ad0eb 100644
-+index 97c7e74460..d70e83d155 100644
- --- a/plugins/Installation/FormDatabaseSetup.php
- +++ b/plugins/Installation/FormDatabaseSetup.php
--@@ -82,7 +82,7 @@ class FormDatabaseSetup extends QuickForm2
-+@@ -96,7 +96,7 @@ class FormDatabaseSetup extends QuickForm2
-  
-  
-          $defaults = array(
-@@ -10,4 +10,4 @@ index 74de2535b4..bc172ad0eb 100644
- +            'host'          => 'localhost',
-              'type'          => $defaultDatabaseType,
-              'tables_prefix' => 'matomo_',
--         );
-+             'schema'        => 'Mysql',
+diff --git a/pkgs/by-name/ma/matomo/package.nix b/pkgs/by-name/ma/matomo/package.nix
+index ba607cbd1c1f..ac0cc2633fc8 100644
+--- a/pkgs/by-name/ma/matomo/package.nix
++++ b/pkgs/by-name/ma/matomo/package.nix
+@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
+     for f in $filesToFix; do
+       if [ -f "$f" ]; then
+         length="$(wc -c "$f" | cut -d' ' -f1)"
+-        hash="$(md5sum "$f" | cut -d' ' -f1)"
++        hash="$(sha256sum "$f" | cut -d' ' -f1)"
+         sed -i "s:\\(\"$f\"[^(]*(\\).*:\\1\"$length\", \"$hash\"),:g" config/manifest.inc.php
+       else
+         echo "INFO(files-to-fix): $f does not exist in this version"

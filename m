@@ -1,39 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDL2: 2.30.12 -> 2.32.0
-Date: Mon, 10 Feb 2025 09:29:19 +0000
-Message-ID: <380845.patch.15e556ff0b96@nixpkgs.nixlore.dev>
-In-Reply-To: <380845@nixpkgs.nixlore.dev>
-References: <380845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1314 -> 3.0.1315
+Date: Mon, 10 Feb 2025 09:30:13 +0000
+Message-ID: <380838.merged.1739179813@nixpkgs.nixlore.dev>
+In-Reply-To: <380838@nixpkgs.nixlore.dev>
+References: <380838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380845/commits/15e556ff0b9686aabb723f1696a65a2445d8906f
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380838
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/libsdl-org/SDL/releases/tag/release-2.32.0
----
- pkgs/development/libraries/SDL2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
-index 4d4b446af742..d88431bca7df 100644
---- a/pkgs/development/libraries/SDL2/default.nix
-+++ b/pkgs/development/libraries/SDL2/default.nix
-@@ -70,13 +70,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "SDL2";
--  version = "2.30.12";
-+  version = "2.32.0";
- 
-   src = fetchFromGitHub {
-     owner = "libsdl-org";
-     repo = "SDL";
-     rev = "release-${finalAttrs.version}";
--    hash = "sha256-9f7V15p8Cso1TVxcd7bEFGO3C3oIhQikyLh4pWXLaiA=";
-+    hash = "sha256-BdyMlttrDwQMoz+bO6bfU3bh0xKnT8yQF6nb6OGRbHw=";
-   };
-   dontDisableStatic = if withStatic then 1 else 0;
-   outputs = [
+Merged into master as e33f9e2a3c29aa6d48259403a3d8659b997bc0fd.

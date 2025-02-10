@@ -1,32 +1,38 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/17] influxdb2: remove "v" prefix from version in libflux
-Date: Mon, 10 Feb 2025 21:28:19 +0000
-Message-ID: <380998.patch.fc024b25c5f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/17] lora: remove "v" prefix from version
+Date: Mon, 10 Feb 2025 21:28:20 +0000
+Message-ID: <380998.patch.c70b85d5e045@nixpkgs.nixlore.dev>
 In-Reply-To: <380998@nixpkgs.nixlore.dev>
 References: <380998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380998/commits/fc024b25c5f0f617aabee11e62cb35359545ec5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380998/commits/c70b85d5e045c065ce0de0e603f3e4a8623ff859
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The version string must start with a digit per nixpkgs versioning guidelines.
+The version string must start with a digit per nixpkgs versioning guidelines
 ---
- pkgs/servers/nosql/influxdb2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/lo/lora/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/nosql/influxdb2/default.nix b/pkgs/servers/nosql/influxdb2/default.nix
-index 7fcb072926f6..c90a77f4af36 100644
---- a/pkgs/servers/nosql/influxdb2/default.nix
-+++ b/pkgs/servers/nosql/influxdb2/default.nix
-@@ -32,7 +32,7 @@ let
+diff --git a/pkgs/by-name/lo/lora/package.nix b/pkgs/by-name/lo/lora/package.nix
+index a062c11e04d0..fa2389de0f91 100644
+--- a/pkgs/by-name/lo/lora/package.nix
++++ b/pkgs/by-name/lo/lora/package.nix
+@@ -7,12 +7,12 @@
  
-   flux = rustPlatform.buildRustPackage {
-     pname = "libflux";
--    version = "v${libflux_version}";
-+    version = libflux_version;
-     src = fetchFromGitHub {
-       owner = "influxdata";
-       repo = "flux";
+ stdenvNoCC.mkDerivation rec {
+   pname = "lora";
+-  version = "v3.005";
++  version = "3.005";
+ 
+   src = fetchFromGitHub {
+     owner = "cyrealtype";
+     repo = "lora";
+-    rev = version;
++    rev = "v${version}";
+     hash = "sha256-EHa8DUPFRvdYBdCY41gfjKGtTHwGIXCwD9Qc+Npmt1s=";
+   };
+ 

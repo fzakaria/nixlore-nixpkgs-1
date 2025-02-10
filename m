@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "TheDenast" <TheDenast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torcheval: init at 0.0.7
-Date: Mon, 10 Feb 2025 15:00:54 +0000
-Message-ID: <376129.rc1949262746@nixpkgs.nixlore.dev>
-In-Reply-To: <376129.rc1948781505@nixpkgs.nixlore.dev>
-References: <376129@nixpkgs.nixlore.dev> <376129.rc1948781505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fusuma: 3.5.0 -> 3.7.0
+Date: Mon, 10 Feb 2025 17:01:46 +0000
+Message-ID: <376477.c2648683872@nixpkgs.nixlore.dev>
+In-Reply-To: <376477@nixpkgs.nixlore.dev>
+References: <376477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376129#discussion_r1949262746
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376477#issuecomment-2648683872
+X-GitHub-Login: TheDenast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torcheval/default.nix b/pkgs/development/python-modules/torcheval/default.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +buildPythonPackage {
-> +  inherit pname version;
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "pytorch";
-> +    repo = "torcheval";
-> +    rev = "f1bc22fc67ec2c77ee519aa4af8079f4fdaa41bb";
+@wolfgangwalther Hi, apparently I was using a legacy formatter which caused the formatting check to fail even after switching the commits around, and `gemset.nix` was already formatted correctly before my changes.
 
-Please, add this comment to give some context.
+This time I've just applied the package update while keeping formatting correct. However now I seem to fail a codeowner check. Is it anything to do with me or something failed on the backend? (I see an HTTP 502 error there)

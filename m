@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] television: 0.10.4 -> 0.10.6
-Date: Mon, 10 Feb 2025 07:42:34 +0000
-Message-ID: <380763.rc1948529829@nixpkgs.nixlore.dev>
-In-Reply-To: <380763.rc1948369165@nixpkgs.nixlore.dev>
-References: <380763@nixpkgs.nixlore.dev> <380763.rc1948369165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rioxarray: drop patch applied upstream
+Date: Mon, 10 Feb 2025 07:43:02 +0000
+Message-ID: <380832.r2604903724@nixpkgs.nixlore.dev>
+In-Reply-To: <380832@nixpkgs.nixlore.dev>
+References: <380832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380763#discussion_r1948529829
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380832#pullrequestreview-2604903724
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/television/package.nix b/pkgs/by-name/te/television/package.nix
-> @@ -1,24 +1,36 @@
-> [...]
-> +
-> +  nativeInstallCheckInputs = [
-> +    versionCheckHook
-> +  ];
-> +  versionCheckProgram = "${placeholder "out"}/bin/tv";
-> +  versionCheckProgramArg = [ "--version" ];
-> +  # Fails on darwin with 'Error: Operation not permitted (os error 1)'
-> +  doInstallCheck = !stdenv.hostPlatform.isDarwin;
+Approved.
 
-I removed it :)
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

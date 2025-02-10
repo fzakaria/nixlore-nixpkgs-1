@@ -1,46 +1,42 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ruff: 0.9.5 -> 0.9.6
-Date: Mon, 10 Feb 2025 13:07:27 +0000
-Message-ID: <380893.patch.c8c2d50415ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.ruff-lsp: 0.0.61 -> 0.0.62
+Date: Mon, 10 Feb 2025 13:07:28 +0000
+Message-ID: <380893.patch.259b7b53f4af@nixpkgs.nixlore.dev>
 In-Reply-To: <380893@nixpkgs.nixlore.dev>
 References: <380893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380893/commits/c8c2d50415ce3531ba55494e8d424d53134c83a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380893/commits/259b7b53f4af3a382840fa4c4057ec935408a555
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/astral-sh/ruff/compare/refs/tags/0.9.5...0.9.6
+Diff: https://github.com/astral-sh/ruff-lsp/compare/refs/tags/v0.0.61...v0.0.62
 
-Changelog: https://github.com/astral-sh/ruff/releases/tag/0.9.6
+Changelog: https://github.com/astral-sh/ruff-lsp/releases/tag/v0.0.62
 ---
- pkgs/by-name/ru/ruff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ru/ruff-lsp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-index e1a6077365c0..86ab891ee860 100644
---- a/pkgs/by-name/ru/ruff/package.nix
-+++ b/pkgs/by-name/ru/ruff/package.nix
-@@ -17,17 +17,17 @@
+diff --git a/pkgs/by-name/ru/ruff-lsp/package.nix b/pkgs/by-name/ru/ruff-lsp/package.nix
+index e29469ca5c82..7b6bdc411aa8 100644
+--- a/pkgs/by-name/ru/ruff-lsp/package.nix
++++ b/pkgs/by-name/ru/ruff-lsp/package.nix
+@@ -12,14 +12,14 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "ruff";
--  version = "0.9.5";
-+  version = "0.9.6";
+ python3Packages.buildPythonApplication rec {
+   pname = "ruff-lsp";
+-  version = "0.0.61";
++  version = "0.0.62";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "astral-sh";
-     repo = "ruff";
-     tag = version;
--    hash = "sha256-VoYV13GsTaAWoLcSfuadLR2l8Xbn0MEd/Uh9EP/DgjE=";
-+    hash = "sha256-xKlvj+8ox5UdkH3s9IOIMOVPCDQMLnGUKDOhKAZZgg4=";
+     repo = "ruff-lsp";
+     tag = "v${version}";
+-    hash = "sha256-gyrmustYJAwjO7YbBl76f/IvcEy2ffb9Se7idcyxsYg=";
++    hash = "sha256-aYhNvT4rcaEzuqwql7TpFkCoyH77uSG7r6uY5aIzhrk=";
    };
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-d6fLVmg7mbCQqDiNeXRwGHc/a0+RYlmqnkyiUJuM8xY=";
-+  cargoHash = "sha256-m9U4OFefSumTT6heNz4qOdRBhsJvP3wcXeZcMVD+NqA=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   build-system = with python3Packages; [ hatchling ];

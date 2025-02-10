@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python313Packages.av: 13.1.0 -> 14.1.0
-Date: Mon, 10 Feb 2025 16:50:12 +0000
-Message-ID: <380750.c2648651588@nixpkgs.nixlore.dev>
-In-Reply-To: <380750@nixpkgs.nixlore.dev>
-References: <380750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vaultwarden: 1.33.1 -> 1.33.2
+Date: Mon, 10 Feb 2025 16:52:21 +0000
+Message-ID: <380716.merged.1739206341@nixpkgs.nixlore.dev>
+In-Reply-To: <380716@nixpkgs.nixlore.dev>
+References: <380716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380750#issuecomment-2648651588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380716
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt This update causes `home-assistant.tests.components.stream` to hang forever. Weird.
+Merged into master as 94a21d8335b4a325f1f21e8c0b2a24cb054e59c6.

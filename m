@@ -1,15 +1,15 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] forgejo-runner: 6.2.0 -> 6.2.2
-Date: Mon, 10 Feb 2025 12:27:34 +0000
-Message-ID: <380713.c2647843761@nixpkgs.nixlore.dev>
+Date: Mon, 10 Feb 2025 12:27:43 +0000
+Message-ID: <380713.merged.1739190463@nixpkgs.nixlore.dev>
 In-Reply-To: <380713@nixpkgs.nixlore.dev>
 References: <380713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380713#issuecomment-2647843761
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380713
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 4ed6f0c2bbd9c5560b049b570fa7f96204224f14.

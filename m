@@ -1,17 +1,24 @@
-From: "earldouglas" <earldouglas@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] jenkins: 2.479.3 -> 2.492.1
-Date: Mon, 10 Feb 2025 12:35:29 +0000
-Message-ID: <380812.r2605630983@nixpkgs.nixlore.dev>
-In-Reply-To: <380812@nixpkgs.nixlore.dev>
-References: <380812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq: align rocq-core version on overrides
+Date: Mon, 10 Feb 2025 12:36:31 +0000
+Message-ID: <380871.rc1948981396@nixpkgs.nixlore.dev>
+In-Reply-To: <380871.rc1948967126@nixpkgs.nixlore.dev>
+References: <380871@nixpkgs.nixlore.dev> <380871.rc1948967126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380812#pullrequestreview-2605630983
-X-GitHub-Login: earldouglas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380871#discussion_r1948981396
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+> @@ -233,7 +234,8 @@ self = stdenv.mkDerivation {
+>  }; in
+>  if coqAtLeast "8.21" then self.overrideAttrs(o: {
+>    # coq-core is now a shim for rocq
+> -  propagatedBuildInputs = o.propagatedBuildInputs ++ [ rocq-core ];
+> +  propagatedBuildInputs = o.propagatedBuildInputs
+> +    ++ [ (rocq-core.override { version = o.exact-version; }) ];
 
-Reviewed-by: earldouglas <earldouglas@users.noreply.github.com>
+Because it doesn't work for anything else than releases, as explained above.

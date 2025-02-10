@@ -1,15 +1,15 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "cch000" <cch000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildLinux: allows overriding the default defconfig file
-Date: Mon, 10 Feb 2025 17:47:22 +0000
-Message-ID: <380281.c2648798083@nixpkgs.nixlore.dev>
+Date: Mon, 10 Feb 2025 18:04:40 +0000
+Message-ID: <380281.c2648840488@nixpkgs.nixlore.dev>
 In-Reply-To: <380281@nixpkgs.nixlore.dev>
 References: <380281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380281#issuecomment-2648798083
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380281#issuecomment-2648840488
+X-GitHub-Login: cch000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what's the output of custom.configFile if ignoreConfigErrors = true;
+How do I check the output? Tried `boot.kernelPackages = pkgs.linuxPackagesFor (builtins.trace custom.configfile custom);` but does not really work

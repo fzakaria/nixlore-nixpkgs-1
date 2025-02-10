@@ -1,49 +1,91 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.dalle-mini: fix build
-Date: Mon, 10 Feb 2025 18:17:23 +0000
-Message-ID: <380962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.dalle-mini: fix build
+Date: Mon, 10 Feb 2025 18:17:24 +0000
+Message-ID: <380962.patch.e4849060bbe7@nixpkgs.nixlore.dev>
+In-Reply-To: <380962@nixpkgs.nixlore.dev>
+References: <380962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380962/commits/e4849060bbe74728d7189312c78378416d26b6ae
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Currently broken on `master` (fails at import check phase because somehow `wandb` requires `pydantic`).
-
-cc @r-burns
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/dalle-mini/default.nix     | 26 +++++++++++++++----
+ 1 file changed, 21 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/380962
-base-commit: b0e7ec2f6d43de11076679acc67d18bb2b1cc365
+diff --git a/pkgs/development/python-modules/dalle-mini/default.nix b/pkgs/development/python-modules/dalle-mini/default.nix
+index 2ea9b0c2d0c1..9c227162d351 100644
+--- a/pkgs/development/python-modules/dalle-mini/default.nix
++++ b/pkgs/development/python-modules/dalle-mini/default.nix
+@@ -3,13 +3,17 @@
+   buildPythonPackage,
+   fetchPypi,
+   fetchpatch,
++
++  # dependencies
+   einops,
+   emoji,
+   flax,
+   ftfy,
+   jax,
+   jaxlib,
++  orbax-checkpoint,
+   pillow,
++  pydantic,
+   transformers,
+   unidecode,
+   wandb,
+@@ -18,7 +22,7 @@
+ buildPythonPackage rec {
+   pname = "dalle-mini";
+   version = "0.1.5";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -34,14 +38,26 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-  propagatedBuildInputs = [
++  pythonRelaxDeps = [
++    "transformers"
++    "jax"
++    "flax"
++  ];
++
++  pythonRemoveDeps = [
++    "orbax"
++  ];
++
++  dependencies = [
+     einops
+     emoji
+     flax
+     ftfy
+     jax
+     jaxlib
++    orbax-checkpoint
+     pillow
++    pydantic
+     transformers
+     unidecode
+     wandb
+@@ -51,10 +67,10 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "dalle_mini" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Generate images from a text prompt";
+     homepage = "https://github.com/borisdayma/dalle-mini";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ r-burns ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ r-burns ];
+   };
+ }

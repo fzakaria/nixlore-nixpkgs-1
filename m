@@ -1,15 +1,23 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-alloydb-auth-proxy: 1.12.0 -> 1.12.1
-Date: Mon, 10 Feb 2025 19:31:22 +0000
-Message-ID: <374953.c2649042625@nixpkgs.nixlore.dev>
-In-Reply-To: <374953@nixpkgs.nixlore.dev>
-References: <374953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {envision-unwrapped, envision}: add txkyel as maintainer
+Date: Mon, 10 Feb 2025 20:56:55 +0000
+Message-ID: <374602.rc1949877823@nixpkgs.nixlore.dev>
+In-Reply-To: <374602.rc1949291957@nixpkgs.nixlore.dev>
+References: <374602@nixpkgs.nixlore.dev> <374602.rc1949291957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374953#issuecomment-2649042625
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374602#discussion_r1949877823
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -23652,6 +23652,12 @@
+>      githubId = 1215104;
+>      keys = [ { fingerprint = "B1FD 4E2A 84B2 2379 F4BF  2EF5 FE33 A228 2371 E831"; } ];
+>    };
+> +  txkyel = {
+> +    email = "56144092+txkyel@users.noreply.github.com";
+
+Is email not a required field?

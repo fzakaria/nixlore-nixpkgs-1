@@ -1,15 +1,17 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfortivpn: 1.22.1 -> 1.23.1
-Date: Mon, 10 Feb 2025 14:58:14 +0000
-Message-ID: <380879.c2648265334@nixpkgs.nixlore.dev>
-In-Reply-To: <380879@nixpkgs.nixlore.dev>
-References: <380879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
+Date: Mon, 10 Feb 2025 14:58:36 +0000
+Message-ID: <380691.c2648267468@nixpkgs.nixlore.dev>
+In-Reply-To: <380691@nixpkgs.nixlore.dev>
+References: <380691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380879#issuecomment-2648265334
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#issuecomment-2648267468
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I concede I don't really know about the UX of merging, as I don't have commit access myself, but what I've seen in nixpkgs is people being asked to get their PRs in a state such that commit history looks clean.
+> One thing that really bothered us about the previous updater was inability to pin plugins to releases. Does this allow pinning packages to use release tags? (Completely understand if that was out of scope on initial rewrite, just hoping)
+
+This was out of scope, but it is simple enought to implement later

@@ -1,15 +1,15 @@
-From: "cageyv" <cageyv@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lprobe: 0.1.4 -> 0.1.5
-Date: Mon, 10 Feb 2025 15:15:39 +0000
-Message-ID: <380900.c2648336109@nixpkgs.nixlore.dev>
+Date: Mon, 10 Feb 2025 15:15:48 +0000
+Message-ID: <380900.merged.1739200548@nixpkgs.nixlore.dev>
 In-Reply-To: <380900@nixpkgs.nixlore.dev>
 References: <380900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380900#issuecomment-2648336109
-X-GitHub-Login: cageyv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380900
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 23fb19340b98f2b9b0ebc67b235ac306f3fb2465.

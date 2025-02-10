@@ -1,37 +1,33 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] libsemanage: 3.7 -> 3.8
-Date: Mon, 10 Feb 2025 22:41:02 +0000
-Message-ID: <381012.patch.535dfda2f5b3@nixpkgs.nixlore.dev>
-In-Reply-To: <381012@nixpkgs.nixlore.dev>
-References: <381012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eslint: 9.10.0 -> 9.20.0
+Date: Mon, 10 Feb 2025 22:41:34 +0000
+Message-ID: <380585.rc1950003765@nixpkgs.nixlore.dev>
+In-Reply-To: <380585.patch.2133ff69f58c@nixpkgs.nixlore.dev>
+References: <380585@nixpkgs.nixlore.dev> <380585.patch.2133ff69f58c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381012/commits/535dfda2f5b3cad1ecb9857ef9add12235d9246d
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380585#discussion_r1950003765
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/libsemanage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/es/eslint/package.nix b/pkgs/by-name/es/eslint/package.nix
+> @@ -30,11 +30,16 @@ buildNpmPackage' rec {
+> [...]
+>    dontNpmBuild = true;
+>    dontNpmPrune = true;
+>  
+> +  postFixup = ''
+> +    # Remove broken symlink
+> +    rm $out/lib/node_modules/eslint/node_modules/eslint-config-eslint
+> +  '';
+> +
 
-diff --git a/pkgs/os-specific/linux/libsemanage/default.nix b/pkgs/os-specific/linux/libsemanage/default.nix
-index f5b3a71b9545..105eb5ac43e1 100644
---- a/pkgs/os-specific/linux/libsemanage/default.nix
-+++ b/pkgs/os-specific/linux/libsemanage/default.nix
-@@ -16,12 +16,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libsemanage";
--  version = "3.7";
-+  version = "3.8";
-   inherit (libsepol) se_url;
- 
-   src = fetchurl {
-     url = "${se_url}/${version}/libsemanage-${version}.tar.gz";
--    sha256 = "sha256-4WbK4ppBfasAjbnKCHQCPzU6MBewdpOgNu2XSH7aNbE=";
-+    sha256 = "sha256-qslZiKVyzIl6GsG+d9NgvhFx/AstfGYZWnRWAbryW+8=";
-   };
- 
-   outputs = [
+```suggestion
+  postInstall = ''
+    mkdir -p $out/lib/node_modules/eslint/packages
+    cp -r $src/packages/eslint-config-eslint $out/lib/node_modules/eslint/packages
+  '';
+```
+this? Don't know if we need to build it as a subproject and include it or can just copy it as-is

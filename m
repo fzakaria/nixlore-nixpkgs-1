@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waf: 2.1.4 -> 2.1.5
-Date: Mon, 10 Feb 2025 12:33:35 +0000
-Message-ID: <380885.patch.fe08a6f87bc8@nixpkgs.nixlore.dev>
-In-Reply-To: <380885@nixpkgs.nixlore.dev>
-References: <380885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq: align rocq-core version on overrides
+Date: Mon, 10 Feb 2025 12:34:57 +0000
+Message-ID: <380871.rc1948979209@nixpkgs.nixlore.dev>
+In-Reply-To: <380871.rc1948966394@nixpkgs.nixlore.dev>
+References: <380871@nixpkgs.nixlore.dev> <380871.rc1948966394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380885/commits/fe08a6f87bc866fed6dc25edf7b762a7295bc21f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380871#discussion_r1948979209
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/waf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+> @@ -95,6 +95,7 @@ let
+>  self = stdenv.mkDerivation {
+>    pname = "coq";
+>    inherit (fetched) version src;
+> +  exact-version = args.version;
 
-diff --git a/pkgs/by-name/wa/waf/package.nix b/pkgs/by-name/wa/waf/package.nix
-index 77423091ed7a..7a2e4298a0d8 100644
---- a/pkgs/by-name/wa/waf/package.nix
-+++ b/pkgs/by-name/wa/waf/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "waf";
--  version = "2.1.4";
-+  version = "2.1.5";
- 
-   src = fetchFromGitLab {
-     owner = "ita1024";
-     repo = "waf";
-     rev = "waf-${finalAttrs.version}";
--    hash = "sha256-Dt8eo/rY6JRu6teTQM0y7bjMzQjOv3WSL6bcF9g0B8o=";
-+    hash = "sha256-cZ8tt17m1KUGxYPJf+cHf9j8rzNCrGyY8rcZcSvebyY=";
-   };
- 
-   nativeBuildInputs = [
+`exact-version` is the actual override (for instance `master` or a precise git ref) whereas version is set above to be the result of the meta-fetch code, so typically it is `dev` and the exact git ref is completely lost.

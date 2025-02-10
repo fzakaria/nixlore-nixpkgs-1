@@ -1,87 +1,50 @@
 From: "maskudo" <manujkarki101@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] feat: add iwe package
-Date: Mon, 10 Feb 2025 10:40:44 +0000
-Message-ID: <380863.patch.a36fbbd264fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] chore: formatting and styling
+Date: Mon, 10 Feb 2025 10:40:45 +0000
+Message-ID: <380863.patch.ac5ce4015a32@nixpkgs.nixlore.dev>
 In-Reply-To: <380863@nixpkgs.nixlore.dev>
 References: <380863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380863/commits/a36fbbd264fe68846a07fd11995654f114f3a17d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380863/commits/ac5ce4015a329252c5fdaed3386c6c8a0c9c173b
 X-GitHub-Login: maskudo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/iw/iwe/package.nix | 48 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/iw/iwe/package.nix
+ pkgs/by-name/iw/iwe/package.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/iw/iwe/package.nix b/pkgs/by-name/iw/iwe/package.nix
-new file mode 100644
-index 000000000000..3c7306a1a8be
---- /dev/null
+index 3c7306a1a8be..17e6e561fe3f 100644
+--- a/pkgs/by-name/iw/iwe/package.nix
 +++ b/pkgs/by-name/iw/iwe/package.nix
-@@ -0,0 +1,48 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, installShellFiles
-+,
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "iwe";
-+  version = "0.0.17";
-+
-+  src = fetchFromGitHub {
-+    owner = "iwe-org";
-+    repo = "iwe";
-+    tag = "iwe-v${version}";
-+    hash = "sha256-eE84KzYJTJ39UDQt3VZpSIba/P+7VFR9K6+MSMlg0Wc=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-K8RxVYHh0pStQyHMiLLeUakAoK1IMoUtCNg70/NfDiI=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  buildPhase = ''
-+    cargo build --release
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    cp -r target/release/iwe target/release/iwes $out/bin
-+    runHook postInstall
-+  '';
-+
-+  postInstall = ''
-+    installShellCompletion --cmd iwe --cmd iwes
-+  '';
-+
-+  meta = with lib; {
-+    description = "IWE - Markdown notes assistant";
-+    homepage = "https://iwe.md/";
-+    maintainers = [
-+    ];
-+    license = with licenses; [
-+      asl20
-+    ];
-+    mainProgram = "iwe";
-+  };
-+}
+@@ -1,8 +1,8 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, installShellFiles
+-,
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  installShellFiles,
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "iwe";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0a58cf1edb0c..55d7e370803a 100644
+index 55d7e370803a..37de461c100e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13979,6 +13979,8 @@ with pkgs;
+@@ -13979,7 +13979,7 @@ with pkgs;
  
    ir.lv2 = callPackage ../applications/audio/ir.lv2 { };
  
-+  iwe = callPackage ../by-name/iw/iwe/package.nix {};
-+
+-  iwe = callPackage ../by-name/iw/iwe/package.nix {};
++  iwe = callPackage ./../by-name/iw/iwe/package.nix { /* ... */ };
+ 
    jabcode = callPackage ../development/libraries/jabcode { };
  
-   jabcode-writer = callPackage ../development/libraries/jabcode {

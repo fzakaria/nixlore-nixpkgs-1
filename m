@@ -1,37 +1,79 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "blackxored" <blackxored@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arc-browser: 1.79.1-58230 -> 1.81.0-58533
-Date: Mon, 10 Feb 2025 23:28:12 +0000
-Message-ID: <381021.patch.3d0db58f9436@nixpkgs.nixlore.dev>
-In-Reply-To: <381021@nixpkgs.nixlore.dev>
-References: <381021@nixpkgs.nixlore.dev>
+Subject: neotest: marked as broken on unstable
+Date: Mon, 10 Feb 2025 23:29:07 +0000
+Message-ID: <381022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381021/commits/3d0db58f9436a9f6a7cb63e8df778718a060aea8
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381022
+X-GitHub-Login: blackxored
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://arc.net/e/DC6EB581-A8A6-4E17-80E8-010EF9CEB696
----
- pkgs/by-name/ar/arc-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
-index 35ddef88b01f..7549aa197695 100644
---- a/pkgs/by-name/ar/arc-browser/package.nix
-+++ b/pkgs/by-name/ar/arc-browser/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "arc-browser";
--  version = "1.79.1-58230";
-+  version = "1.81.0-58533";
- 
-   src = fetchurl {
-     url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
--    hash = "sha256-BYlKiDcgVviKeKI++qjTALRblI+kFNq7gm5EFmaa3sM=";
-+    hash = "sha256-FrgarnGFxaB+R9BGRTAIVr8W8GmNHZeVyBxs2mHpU2I=";
-   };
- 
-   nativeBuildInputs = [ undmg ];
+- Unstable (25.05)
+
+### Describe the bug
+
+Package ‘vimplugin-luajit2.1-neotest-5.8.0-1-unstable-5.8.0-1’ in /nix/store/j33wzkzndh41cyyy7i18bqm1srlv84cq-source/pkgs/development/lua-modules/generated-packages.nix:2813 is marked as broken, refusing to evaluate.
+
+
+### Steps to reproduce
+
+Having neotest as part of your config, in my case through nixvim.
+
+### Expected behaviour
+
+Package builds
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+Package ‘vimplugin-luajit2.1-neotest-5.8.0-1-unstable-5.8.0-1’ in /nix/store/j33wzkzndh41cyyy7i18bqm1srlv84cq-source/pkgs/development/lua-modules/generated-packages.nix:2813 is marked as broken, refusing to evaluate.
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.12, NixOS, 25.05 (Warbler), 25.05.20250204.799ba5b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.91.1
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: [omitted]
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/jz1qwrr907gs507rji43y16ygldpmvsx-lix-2.91.1/share`
+ - nixpkgs: `/nix/store/k8nkf470zpidpa5nh76lh2x6rxfzpwa4-source`
+
+### Notify maintainers
+
+@mrcjkb 
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/381022

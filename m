@@ -1,59 +1,38 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] python313Packages.webtest-aiohttp: general cleanup
-Date: Mon, 10 Feb 2025 14:15:53 +0000
-Message-ID: <380908.patch.b7d2ed75ccff@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] libtorrent-rasterbar-1_2_x: fix build by using older boost
+Date: Mon, 10 Feb 2025 14:15:54 +0000
+Message-ID: <380908.patch.7b0efc17edfb@nixpkgs.nixlore.dev>
 In-Reply-To: <380908@nixpkgs.nixlore.dev>
 References: <380908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380908/commits/b7d2ed75ccff8834f00c6abf5abebe8ad30bd35f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380908/commits/7b0efc17edfb871fcb184a9e8e2cec28ab91fbea
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/webtest-aiohttp/default.nix     | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/webtest-aiohttp/default.nix b/pkgs/development/python-modules/webtest-aiohttp/default.nix
-index 4958b0d53ebc..0f915980724c 100644
---- a/pkgs/development/python-modules/webtest-aiohttp/default.nix
-+++ b/pkgs/development/python-modules/webtest-aiohttp/default.nix
-@@ -6,21 +6,19 @@
-   fetchpatch,
-   pytest-aiohttp,
-   pytestCheckHook,
--  pythonOlder,
-+  setuptools,
-   webtest,
+diff --git a/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix b/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix
+index 9bc236b5ec3c..b04840fb6a95 100644
+--- a/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix
++++ b/pkgs/by-name/li/libtorrent-rasterbar-1_2_x/package.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, pkg-config, autoreconfHook
+-, zlib, boost, openssl, python311, libiconv, ncurses, darwin
++, zlib, boost186, openssl, python311, libiconv, ncurses, darwin
+ , boost-build
  }:
  
- buildPythonPackage rec {
-   pname = "webtest-aiohttp";
-   version = "2.0.0";
--  format = "setuptools";
--
--  disabled = pythonOlder "3.7";
-+  pyproject = true;
+@@ -8,7 +8,7 @@ let
  
-   src = fetchFromGitHub {
-     owner = "sloria";
--    repo = pname;
--    rev = version;
-+    repo = "webtest-aiohttp";
-+    tag = version;
-     hash = "sha256-UuAz/k/Tnumupv3ybFR7PkYHwG3kH7M5oobZykEP+ao=";
-   };
- 
-@@ -38,7 +36,9 @@ buildPythonPackage rec {
-       --replace-fail 'WebTestApp(app, loop=loop)' 'WebTestApp(app, loop=event_loop)'
-   '';
- 
--  propagatedBuildInputs = [ webtest ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ webtest ];
- 
-   nativeCheckInputs = [
-     aiohttp
+   # Make sure we override python, so the correct version is chosen
+   # for the bindings, if overridden
+-  boostPython = boost.override (_: {
++  boostPython = boost186.override (_: {
+     enablePython = true;
+     python = python311;
+     enableStatic = true;

@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: remove uneeded changes
-Date: Mon, 10 Feb 2025 10:20:23 +0000
-Message-ID: <379467.c2647547693@nixpkgs.nixlore.dev>
-In-Reply-To: <379467@nixpkgs.nixlore.dev>
-References: <379467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump actions/create-github-app-token from 1.11.1 to 1.11.2
+Date: Mon, 10 Feb 2025 12:58:57 +0000
+Message-ID: <379080.c2647916732@nixpkgs.nixlore.dev>
+In-Reply-To: <379080@nixpkgs.nixlore.dev>
+References: <379080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379467#issuecomment-2647547693
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379080#issuecomment-2647916732
+X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #380860
+Looks like actions/create-github-app-token is up-to-date now, so this is no longer needed.

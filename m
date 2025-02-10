@@ -1,23 +1,17 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] c3c: hotfix for darwin build
-Date: Mon, 10 Feb 2025 07:06:11 +0000
-Message-ID: <379272.c2647113233@nixpkgs.nixlore.dev>
-In-Reply-To: <379272@nixpkgs.nixlore.dev>
-References: <379272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] racket: restore output of static lib
+Date: Mon, 10 Feb 2025 07:34:04 +0000
+Message-ID: <379188.c2647155956@nixpkgs.nixlore.dev>
+In-Reply-To: <379188@nixpkgs.nixlore.dev>
+References: <379188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379272#issuecomment-2647113233
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379188#issuecomment-2647155956
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your contribution, and welcome to **nixpkgs**!  
+> If Racket is all-static build anyway, is there a likely reason for such an override?
 
-However, after you created the PR, the upstream PR was updated. It seems that upstream intends to fix this issue by modifying `CMakeLists.txt`. Could you please check the current status of the upstream PR?  
-
-A few review comments:  
-- The commit should be **squashed**.  
-- The commit message can match the PR title.  
-
-For more details, please refer to the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions).
+Currently, for CS, no. But the flags are intentionally reserved upstream, and toggling them on happens to be the default behavior of stdenv. So I prefer to keep them for minimal inconsistency and for possible future use (including to build BC, where the shared libraries do exist).

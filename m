@@ -1,17 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Matomo: various fixes
-Date: Tue, 11 Feb 2025 11:40:08 +0000
-Message-ID: <380924.r2608468321@nixpkgs.nixlore.dev>
-In-Reply-To: <380924@nixpkgs.nixlore.dev>
-References: <380924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghcjs810: set up EM_CACHE for emcc
+Date: Tue, 11 Feb 2025 11:48:08 +0000
+Message-ID: <381024.merged.1739274488@nixpkgs.nixlore.dev>
+In-Reply-To: <381024@nixpkgs.nixlore.dev>
+References: <381024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380924#pullrequestreview-2608468321
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381024
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The Python changes appear to be unrelated to Matomo, please clean up your branch history
+Merged into master as 18440f37482abb37fde3b946815e94cba1f81b83.

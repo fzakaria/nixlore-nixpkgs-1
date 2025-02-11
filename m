@@ -1,30 +1,58 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fail GHA eval on non-empty stderr
-Date: Tue, 11 Feb 2025 20:23:22 +0000
-Message-ID: <381266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ci/eval: Refactor to cleanly separate stderr
+Date: Tue, 11 Feb 2025 20:23:23 +0000
+Message-ID: <381266.patch.0344bd7f882b@nixpkgs.nixlore.dev>
+In-Reply-To: <381266@nixpkgs.nixlore.dev>
+References: <381266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381266/commits/0344bd7f882b1c485f025239be420cb50d5b0d86
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes the GHA eval fail when stderr isn't empty, closing https://github.com/NixOS/nixpkgs/issues/371223.
+Previously stderr was mixed with the time stats
 
-## Things done
-
-- [x] Manually tested locally that warnings fail the eval.
-
+This allows checking stderr in the next commit
 ---
+ ci/eval/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-This work is funded by [Tweag](https://tweag.io) and [Antithesis](https://antithesis.com/) :sparkles:
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381266
-base-commit: 3fd6fcf0a896c789573955df6e674e7dad64da67
+diff --git a/ci/eval/default.nix b/ci/eval/default.nix
+index 927dec5a908d..fe4a8027383f 100644
+--- a/ci/eval/default.nix
++++ b/ci/eval/default.nix
+@@ -87,7 +87,8 @@ let
+         export NIX_SHOW_STATS_PATH="$outputDir/stats/$myChunk"
+         echo "Chunk $myChunk on $system start"
+         set +e
+-        command time -f "Chunk $myChunk on $system done [%MKB max resident, %Es elapsed] %C" \
++        command time -o "$outputDir/timestats/$myChunk" \
++          -f "Chunk $myChunk on $system done [%MKB max resident, %Es elapsed] %C" \
+           nix-env -f "${nixpkgs}/pkgs/top-level/release-attrpaths-parallel.nix" \
+           --option restrict-eval true \
+           --option allow-import-from-derivation false \
+@@ -102,9 +103,12 @@ let
+           --arg includeBroken ${lib.boolToString includeBroken} \
+           -I ${nixpkgs} \
+           -I ${attrpathFile} \
+-          > "$outputDir/result/$myChunk"
++          > "$outputDir/result/$myChunk" \
++          2> "$outputDir/stderr/$myChunk"
+         exitCode=$?
+         set -e
++        cat "$outputDir/stderr/$myChunk"
++        cat "$outputDir/timestats/$myChunk"
+         if (( exitCode != 0 )); then
+           echo "Evaluation failed with exit code $exitCode"
+           # This immediately halts all xargs processes
+@@ -164,7 +168,7 @@ let
+         ''}
+ 
+         chunkOutputDir=$(mktemp -d)
+-        mkdir "$chunkOutputDir"/{result,stats}
++        mkdir "$chunkOutputDir"/{result,stats,timestats,stderr}
+ 
+         seq -w 0 "$seq_end" |
+           command time -f "%e" -o "$out/total-time" \

@@ -1,26 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "dandedotdev" <dandedotdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umu-launcher: use steam's FHS profile
-Date: Tue, 11 Feb 2025 06:57:22 +0000
-Message-ID: <381047.c2649968166@nixpkgs.nixlore.dev>
-In-Reply-To: <381047@nixpkgs.nixlore.dev>
-References: <381047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yew-fmt: init at 0.5.3
+Date: Tue, 11 Feb 2025 07:12:05 +0000
+Message-ID: <380912.rc1950339417@nixpkgs.nixlore.dev>
+In-Reply-To: <380912.rc1950137954@nixpkgs.nixlore.dev>
+References: <380912@nixpkgs.nixlore.dev> <380912.rc1950137954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381047#issuecomment-2649968166
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380912#discussion_r1950339417
+X-GitHub-Login: dandedotdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ye/yew-fmt/package.nix b/pkgs/by-name/ye/yew-fmt/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "yew-fmt";
+> +  version = "0.5.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "its-the-shrimp";
+> +    repo = "yew-fmt";
+> +    rev = "v${version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 381047`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- umu-launcher
+Potentially resolved in [4f0cfd4](https://github.com/NixOS/nixpkgs/pull/380912/commits/4f0cfd4f374c86df078dbbdfda6d6285b9612c5e). Thank you.

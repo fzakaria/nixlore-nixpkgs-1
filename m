@@ -1,33 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefly-iii: 6.2.4 -> 6.2.5
-Date: Tue, 11 Feb 2025 21:01:52 +0000
-Message-ID: <380544.c2652059665@nixpkgs.nixlore.dev>
+Date: Tue, 11 Feb 2025 21:03:40 +0000
+Message-ID: <380544.r2610038164@nixpkgs.nixlore.dev>
 In-Reply-To: <380544@nixpkgs.nixlore.dev>
 References: <380544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380544#issuecomment-2652059665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380544#pullrequestreview-2610038164
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff LGTM
 
-Command: `nixpkgs-review pr 380544`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- firefly-iii
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- firefly-iii
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

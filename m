@@ -1,34 +1,32 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/49] haskellPackages.unleash-client-haskell-core: remove jailbreak
-Date: Tue, 11 Feb 2025 20:14:12 +0000
-Message-ID: <381264.patch.bd03e7ce467b@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/49] haskellPackages.lzma: remove jailbreak
+Date: Tue, 11 Feb 2025 20:14:13 +0000
+Message-ID: <381264.patch.aa2e188f6aa7@nixpkgs.nixlore.dev>
 In-Reply-To: <381264@nixpkgs.nixlore.dev>
 References: <381264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381264/commits/bd03e7ce467bf3f4eaa6a4691bf5bc973a278ade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381264/commits/aa2e188f6aa7b83de1ce85e7d44db783f2a6b3b0
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works.
+Works!
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index e043054f1d44..779977c28f63 100644
+index 779977c28f63..75c78c993166 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2714,9 +2714,7 @@ self: super: {
-   unleash-client-haskell = doJailbreak super.unleash-client-haskell;
+@@ -2772,8 +2772,6 @@ self: super: {
+   # https://github.com/isovector/type-errors/issues/9
+   type-errors = dontCheck super.type-errors;
  
-   # Tests rely on (missing) submodule
--  # Too strict bounds on aeson, text and text-show
--  # https://github.com/finn-no/unleash-client-haskell-core/issues/24
--  unleash-client-haskell-core = doJailbreak (dontCheck super.unleash-client-haskell-core);
-+  unleash-client-haskell-core = dontCheck super.unleash-client-haskell-core;
+-  lzma = doJailbreak super.lzma;
+-
+   # Too strict bounds on text. Can be removed after https://github.com/alx741/currencies/pull/3 is merged
+   currencies = doJailbreak super.currencies;
  
-   # Workaround for Cabal failing to find nonexistent SDL2 library?!
-   # https://github.com/NixOS/nixpkgs/issues/260863

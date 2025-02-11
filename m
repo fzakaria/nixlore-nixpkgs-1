@@ -1,45 +1,59 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustPlatform.defaultCrateOverrides: adding native support for PyO3 and mlua-sys
-Date: Tue, 11 Feb 2025 13:16:39 +0000
-Message-ID: <381161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.aocd-example-parser: 2023.12.20 -> 2024.12.25
+Date: Tue, 11 Feb 2025 13:16:40 +0000
+Message-ID: <381160.patch.6fa339862307@nixpkgs.nixlore.dev>
+In-Reply-To: <381160@nixpkgs.nixlore.dev>
+References: <381160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381161
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381160/commits/6fa339862307bc871abd80983db4c817672a0061
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../aocd-example-parser/default.nix             | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381161
-base-commit: cd2939a2a787bc97d25b121c6cb0e50f68dc2c9c
+diff --git a/pkgs/development/python-modules/aocd-example-parser/default.nix b/pkgs/development/python-modules/aocd-example-parser/default.nix
+index a78e66980bcd..3914a8c492f1 100644
+--- a/pkgs/development/python-modules/aocd-example-parser/default.nix
++++ b/pkgs/development/python-modules/aocd-example-parser/default.nix
+@@ -8,7 +8,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aocd-example-parser";
+-  version = "2023.12.20";
++  version = "2024.12.25";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -16,21 +16,18 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "wimglenn";
+     repo = "aocd-example-parser";
+-    rev = "07330183f3e43401444fe17b08d72eb6168504e1";
+-    hash = "sha256-iOxqzZj29aY/xyigir1KOU6GcBBvnlxEOBLHChEQjf4=";
++    rev = "c86bfc714d2f413965a46a2caf3483e823ea9ade";
++    hash = "sha256-1Le1jrLCFRJcUngoq5bt22gM1lpAMBNBRWjOl3yLlsw=";
+   };
+ 
+-  nativeBuildInputs = [ flit-core ];
++  build-system = [ flit-core ];
+ 
+   # Circular dependency with aocd
+-  # pythonImportsCheck = [
+-  #   "aocd_example_parser"
+-  # ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Default implementation of an example parser plugin for advent-of-code-data";
+     homepage = "https://github.com/wimglenn/aocd-example-parser";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ fab ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
+   };
+ }

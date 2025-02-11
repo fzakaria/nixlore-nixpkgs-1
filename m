@@ -1,13 +1,13 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] petsc: refactor and add petsc4py support
-Date: Tue, 11 Feb 2025 11:46:13 +0000
-Message-ID: <379406.rc1950698962@nixpkgs.nixlore.dev>
+Date: Tue, 11 Feb 2025 11:51:40 +0000
+Message-ID: <379406.rc1950706111@nixpkgs.nixlore.dev>
 In-Reply-To: <379406.rc1944404369@nixpkgs.nixlore.dev>
 References: <379406@nixpkgs.nixlore.dev> <379406.rc1944404369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379406#discussion_r1950698962
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379406#discussion_r1950706111
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -  hdf5-support ? false,
 > +  withP4est ? withFullDeps,
 
-They are not enabled  by default in petsc since withFullDeps=false, however withFullDeps=true is set in petsc4py to support fenics/firedrake.  If both petsc_minimal, petsc, and petsc_full are provided what would you like to choose in your projects.
+These options might be used down-stream outside of nixpkgs or in private repos where we can not see them. I think this should always be considered when renaming options or changing defaults.
+I am not opposed to changing it, but I wanted to give a heads-up to the original maintainer. 
+A week has passed now...

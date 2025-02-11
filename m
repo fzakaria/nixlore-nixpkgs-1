@@ -1,121 +1,113 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] python312Packages.dask-glm: fix build
-Date: Tue, 11 Feb 2025 06:46:35 +0000
-Message-ID: <381082.patch.b8ea2990997c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] python312Packages.dask-ml: 2024.4.4 -> 2025.1.0
+Date: Tue, 11 Feb 2025 06:46:36 +0000
+Message-ID: <381082.patch.155a3601cf55@nixpkgs.nixlore.dev>
 In-Reply-To: <381082@nixpkgs.nixlore.dev>
 References: <381082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381082/commits/b8ea2990997c1bf7159b6850fed34e3fa7b148b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381082/commits/155a3601cf556580e0ffb1f1302a59c1067e5ec9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/dask/dask-ml/compare/refs/tags/v2024.4.4...v2025.1.0
 ---
- .../python-modules/dask-glm/default.nix       | 59 ++++++++++---------
- 1 file changed, 32 insertions(+), 27 deletions(-)
+ .../python-modules/dask-ml/default.nix        | 46 ++++---------------
+ 1 file changed, 9 insertions(+), 37 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask-glm/default.nix b/pkgs/development/python-modules/dask-glm/default.nix
-index 7fbb0359e2ca..97cfa6100313 100644
---- a/pkgs/development/python-modules/dask-glm/default.nix
-+++ b/pkgs/development/python-modules/dask-glm/default.nix
-@@ -1,34 +1,46 @@
- {
-   lib,
+diff --git a/pkgs/development/python-modules/dask-ml/default.nix b/pkgs/development/python-modules/dask-ml/default.nix
+index e3949fde678b..f30adb7ff246 100644
+--- a/pkgs/development/python-modules/dask-ml/default.nix
++++ b/pkgs/development/python-modules/dask-ml/default.nix
+@@ -3,14 +3,13 @@
+   stdenv,
    buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools-scm,
-+
-+  # dependencies
-   cloudpickle,
--  dask,
-   distributed,
--  fetchPypi,
-   multipledispatch,
--  pytestCheckHook,
--  pythonOlder,
-   scikit-learn,
-   scipy,
+   fetchFromGitHub,
++  fetchpatch,
+ 
+   # build-system
+   hatch-vcs,
+   hatchling,
 -  setuptools-scm,
-   sparse,
-+  dask,
-+
-+  # tests
-+  pytest-xdist,
-+  pytestCheckHook,
- }:
+ 
+   # dependencies
+-  dask-expr,
+   dask-glm,
+   distributed,
+   multipledispatch,
+@@ -29,25 +28,23 @@
  
  buildPythonPackage rec {
-   pname = "dask-glm";
-   version = "0.3.2";
--  format = "setuptools";
-+  pyproject = true;
+   pname = "dask-ml";
+-  version = "2024.4.4";
++  version = "2025.1.0";
+   pyproject = true;
  
--  disabled = pythonOlder "3.7";
--
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-yUelZoZmmKAdeZeK5zIzy16DitXq1ghRQ1gsXpMLmko=";
-+  src = fetchFromGitHub {
-+    owner = "dask";
-+    repo = "dask-glm";
-+    tag = version;
-+    hash = "sha256-q98QMmw1toashimS16of54cgZgIPqkua3xGD1FZ1nTc=";
+   src = fetchFromGitHub {
+     owner = "dask";
+     repo = "dask-ml";
+     tag = "v${version}";
+-    hash = "sha256-ZiBpCk3b4Tk0Hwb4uapJLEx+Nb/qHFROCnkBTNGDzoU=";
++    hash = "sha256-DHxx0LFuJmGWYuG/WGHj+a5XHAEekBmlHUUb90rl2IY=";
    };
  
--  nativeBuildInputs = [ setuptools-scm ];
-+  # ValueError: The truth value of an empty array is ambiguous. Use `array.size > 0` to check that an array is not empty.
-+  postPatch = ''
-+    substituteInPlace dask_glm/utils.py \
-+      --replace-fail "if arr:" "if (arr is not None) and (arr.size > 0):"
-+  '';
-+
-+  build-system = [ setuptools-scm ];
+   build-system = [
+     hatch-vcs
+     hatchling
+-    setuptools-scm
+   ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     cloudpickle
-     distributed
-     multipledispatch
-@@ -38,31 +50,24 @@ buildPythonPackage rec {
-   ] ++ dask.optional-dependencies.array;
- 
-   nativeCheckInputs = [
--    sparse
-+    pytest-xdist
+   dependencies =
+     [
+-      dask-expr
+       dask-glm
+       distributed
+       multipledispatch
+@@ -73,39 +70,14 @@ buildPythonPackage rec {
      pytestCheckHook
    ];
  
-   pythonImportsCheck = [ "dask_glm" ];
- 
--  disabledTestPaths = [
--    # Circular dependency with dask-ml
--    "dask_glm/tests/test_estimators.py"
--    # Test tries to imort an obsolete method
--    "dask_glm/tests/test_utils.py"
--  ];
+-  disabledTestPaths =
+-    [
+-      # AttributeError: 'csr_matrix' object has no attribute 'A'
+-      # Fixed in https://github.com/dask/dask-ml/pull/996
+-      "tests/test_svd.py"
 -
+-      # Tests fail with dask>=0.11.2
+-      # RuntimeError: Not enough arguments provided
+-      # Reported in https://github.com/dask/dask-ml/issues/1003
+-      "tests/model_selection/test_incremental.py"
+-    ]
+-    ++ lib.optionals stdenv.isDarwin [
+-      # RuntimeError: Not enough arguments provided: missing keys
+-      "tests/model_selection/test_hyperband.py"
+-      "tests/model_selection/test_incremental.py"
+-      "tests/model_selection/test_incremental_warns.py"
+-      "tests/model_selection/test_successive_halving.py"
+-    ];
++  disabledTestPaths = [
++    # AttributeError: module 'numpy' has no attribute 'product'
++    "tests/test_svd.py"
++  ];
+ 
    disabledTests = [
--    # missing fixture with distributed>=2022.8.0
--    "test_determinism_distributed"
-+    # ValueError: <class 'bool'> can be computed for one-element arrays only.
-+    "test_dot_with_sparse"
+-    # Flaky: `Arrays are not almost equal to 3 decimals` (although values do actually match)
+-    "test_whitening"
+-
+-    # Tests fail with dask>=0.11.2
+-    # RuntimeError: Not enough arguments provided
+-    # Reported in https://github.com/dask/dask-ml/issues/1003
+-    "test_basic"
+-    "test_hyperband_patience"
+-    "test_same_random_state_same_params"
+-    "test_search_patience_infeasible_tol"
+-    "test_sha_max_iter_and_metadata"
+-    "test_warns_decay_rate"
+-    "test_warns_decay_rate_wanted"
++    # AssertionError: Regex pattern did not match.
++    "test_unknown_category_transform_array"
    ];
  
    __darwinAllowLocalNetworking = true;
- 
--  meta = with lib; {
-+  meta = {
-     description = "Generalized Linear Models with Dask";
-     homepage = "https://github.com/dask/dask-glm/";
--    license = licenses.bsd3;
--    maintainers = [ ];
--    maintainers = with maintainers; [ GaetanLepage ];
-+    changelog = "https://github.com/dask/dask-glm/releases/tag/${version}";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-   };
- }

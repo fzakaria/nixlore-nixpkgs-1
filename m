@@ -1,75 +1,78 @@
 From: "CodeRadu" <47945947+CodeRadu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] flipperzero-toolchain: init at 39
-Date: Tue, 11 Feb 2025 19:09:08 +0000
-Message-ID: <381255.patch.a9c2521b79fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ufbt: init at 0.2.5
+Date: Tue, 11 Feb 2025 19:09:09 +0000
+Message-ID: <381255.patch.a906a22734bb@nixpkgs.nixlore.dev>
 In-Reply-To: <381255@nixpkgs.nixlore.dev>
 References: <381255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381255/commits/a9c2521b79fd23df9ebf135ae3692459942c1203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381255/commits/a906a22734bb3a413d1cb5573c5ff0ac0529e04c
 X-GitHub-Login: CodeRadu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../fl/flipperzero-toolchain/package.nix      | 50 +++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/fl/flipperzero-toolchain/package.nix
+ pkgs/by-name/uf/ufbt/package.nix | 37 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  4 ++++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/uf/ufbt/package.nix
 
-diff --git a/pkgs/by-name/fl/flipperzero-toolchain/package.nix b/pkgs/by-name/fl/flipperzero-toolchain/package.nix
+diff --git a/pkgs/by-name/uf/ufbt/package.nix b/pkgs/by-name/uf/ufbt/package.nix
 new file mode 100644
-index 000000000000..d101a83d0339
+index 000000000000..736d58045d1a
 --- /dev/null
-+++ b/pkgs/by-name/fl/flipperzero-toolchain/package.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/by-name/uf/ufbt/package.nix
+@@ -0,0 +1,37 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchurl,
-+  autoPatchelfHook,
-+  libgcc,
-+  libnsl,
-+  libxcrypt,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  setuptools-git-versioning,
++  flipperzero-toolchain,
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "flipperzero-toolchain";
-+  version = "39";
++buildPythonPackage rec {
++  pname = "ufbt";
++  version = "0.2.5";
++  format = "pyproject";
 +
-+  src = fetchurl {
-+    url = "https://update.flipperzero.one/builds/toolchain/gcc-arm-none-eabi-12.3-x86_64-linux-flipper-${version}.tar.gz";
-+    hash = "sha256-wETFkjP2b278+FSv/i1eCdutBNaHCdUTvHYLHZiJWFM=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-pQI8pSn5X6ISJ2rlEIfe6je4g7PY8HhKITl1GemMvf8=";
 +  };
 +
-+  nativeBuildInputs = [ autoPatchelfHook ];
-+
-+  buildInputs = [
-+    libgcc
-+    stdenv.cc.cc.lib # for libstdc++.so.6
-+    libnsl
-+    libxcrypt
++  propagatedBuildInputs = [
++    setuptools
++    setuptools-git-versioning
 +  ];
 +
-+  sourceRoot = ".";
-+
-+  shellHook = ''
-+    export FBT_TOOLCHAIN_PATH=$out/opt/flipperzero-toolchain
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/opt/flipperzero-toolchain/toolchain/x86_64-linux
-+    cp -r gcc-arm-none-eabi-12.3-x86_64-linux-flipper/* $out/opt/flipperzero-toolchain/toolchain/x86_64-linux
-+    ln -sf ${libnsl}/lib/libnsl.so.3 $out/opt/flipperzero-toolchain/toolchain/x86_64-linux/lib/libnsl.so.2
-+    ln -sf ${libxcrypt}/lib/libcrypt.so.2 $out/opt/flipperzero-toolchain/toolchain/x86_64-linux/lib/libcrypt.so.1
-+    ln -sf $out/opt/flipperzero-toolchain/toolchain/x86_64-linux $out/opt/flipperzero-toolchain/toolchain/current
-+  '';
++  makeWrapperArgs = [
++    "--set-default FBT_TOOLCHAIN_PATH ${flipperzero-toolchain}/opt/flipperzero-toolchain"
++  ];
 +
 +  meta = {
-+    description = "Toolchain for the flipperzero";
-+    homepage = "https://github.com/flipperdevices/flipperzero-toolchain";
++    description = "Cross-platform tool for building applications for Flipper Zero";
++    mainProgram = "ufbt";
++    homepage = "https://github.com/flipperdevices/flipperzero-ufbt";
 +    license = lib.licenses.gpl3Only;
 +    maintainers = with lib.maintainers; [ CodeRadu ];
 +    platforms = lib.platforms.linux;
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2d787cf1f43a..f062f83a4911 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7420,6 +7420,10 @@ with pkgs;
+     };
+   }));
+ 
++  ufbt = callPackage ../by-name/uf/ufbt/package.nix {
++    inherit (python3Packages) buildPythonPackage setuptools setuptools-git-versioning;
++  };
++
+   ansible-builder = with python3Packages; toPythonApplication ansible-builder;
+ 
+   ansible-doctor = callPackage ../tools/admin/ansible/doctor.nix { };

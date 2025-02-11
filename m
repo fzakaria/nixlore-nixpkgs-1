@@ -1,31 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "abhisheksingh0x558" <abhisheksingh0x558@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/speechd: add settings
-Date: Tue, 11 Feb 2025 02:46:35 +0000
-Message-ID: <380361.rc1950165446@nixpkgs.nixlore.dev>
-In-Reply-To: <380361.patch.4d23848ad079@nixpkgs.nixlore.dev>
-References: <380361@nixpkgs.nixlore.dev> <380361.patch.4d23848ad079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.elpaca: 0-unstable-2025-01-25 -> 0-unstable-2025-02-07
+Date: Tue, 11 Feb 2025 03:14:33 +0000
+Message-ID: <380199.r2607604176@nixpkgs.nixlore.dev>
+In-Reply-To: <380199@nixpkgs.nixlore.dev>
+References: <380199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380361#discussion_r1950165446
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380199#pullrequestreview-2607604176
+X-GitHub-Login: abhisheksingh0x558
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/accessibility/speechd.nix b/nixos/modules/services/accessibility/speechd.nix
-> @@ -8,25 +8,86 @@ let
-> [...]
->    options.services.speechd = {
->      # FIXME: figure out how to deprecate this EXTREMELY CAREFULLY
->      # default guessed conservatively in ../misc/graphical-desktop.nix
->      enable = mkEnableOption "speech-dispatcher speech synthesizer daemon";
-> +
->      package = mkPackageOption pkgs "speechd" { };
-> +
-> +    settings = mkOption {
+Approved.
 
-```suggestion
-    config = mkOption {
-```
-
-Settings is usually in RFC42 format
+Reviewed-by: abhisheksingh0x558 <abhisheksingh0x558@users.noreply.github.com>

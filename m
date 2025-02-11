@@ -1,31 +1,62 @@
-From: =?utf-8?q?Alexander_Aleksandrovi=C4=8D_Klimov?= <alexander.klimov@icinga.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icingaweb2: correct license GPLv2 -> GPLv2+
-Date: Tue, 11 Feb 2025 12:30:35 +0000
-Message-ID: <381145.patch.9a9dcd53972d@nixpkgs.nixlore.dev>
-In-Reply-To: <381145@nixpkgs.nixlore.dev>
-References: <381145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pavolctld: init at 1.0.1
+Date: Tue, 11 Feb 2025 12:34:06 +0000
+Message-ID: <381074.c2650691755@nixpkgs.nixlore.dev>
+In-Reply-To: <381074@nixpkgs.nixlore.dev>
+References: <381074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381145/commits/9a9dcd53972d835561475415d2faf6cc7b1e2c50
-X-GitHub-Login: Al2Klimov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381074#issuecomment-2650691755
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/icingaweb2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Some suggestions:
+```diff
+diff --git a/pkgs/by-name/pa/pavolctld/package.nix b/pkgs/by-name/pa/pavolctld/package.nix
+index 35b0b6850045..89271854ae70 100644
+--- a/pkgs/by-name/pa/pavolctld/package.nix
++++ b/pkgs/by-name/pa/pavolctld/package.nix
+@@ -1,28 +1,30 @@
+ {
+   lib,
+-  fetchzip,
+-  libpulseaudio,
+   stdenv,
++  fetchgit,
++  libpulseaudio,
+ }:
 
-diff --git a/pkgs/servers/icingaweb2/default.nix b/pkgs/servers/icingaweb2/default.nix
-index 20ad08cde1a0..8a948d00c94c 100644
---- a/pkgs/servers/icingaweb2/default.nix
-+++ b/pkgs/servers/icingaweb2/default.nix
-@@ -37,7 +37,7 @@ stdenvNoCC.mkDerivation rec {
-       Analyse problems and act on them.
-     '';
-     homepage = "https://www.icinga.com/products/icinga-web-2/";
--    license = licenses.gpl2Only;
-+    license = licenses.gpl2Plus;
-     maintainers = teams.helsinki-systems.members;
-     mainProgram = "icingacli";
-     platforms = platforms.all;
+ stdenv.mkDerivation rec {
+   pname = "pavolctld";
+   version = "1.0.1";
+
+-  src = fetchzip {
+-    url = "https://git.tjkeller.xyz/${pname}/snapshot/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-nmN8bQKQNGpCGvHQnZK9YQgB80SxRSds0V9Y7h/Guh8=";
++  src = fetchgit {
++    url = "https://git.tjkeller.xyz/pavolctld";
++    tag = "v${version}";
++    hash = "sha256-nmN8bQKQNGpCGvHQnZK9YQgB80SxRSds0V9Y7h/Guh8=";
+   };
+
+   buildInputs = [ libpulseaudio ];
+
+   installFlags = [ "PREFIX=$(out)" ];
+
+-  meta = with lib; {
+-    description = "A minimal volume control/monitoring daemon for PulseAudio and PipeWire";
++  meta = {
++    description = "Minimal volume control/monitoring daemon for PulseAudio and PipeWire";
+     homepage = "https://tjkeller.xyz/projects/pavolctld";
+-    platforms = platforms.linux;
+-    license = licenses.mit;
+-    maintainers = [ maintainers.tjkeller ];
++    platforms = lib.platforms.linux;
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.tjkeller ];
++    mainProgram = "pavolctld";
+   };
+ }
+```

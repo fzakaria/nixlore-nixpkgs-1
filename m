@@ -1,13 +1,13 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/kanidm: add extraJsonFile option
-Date: Tue, 11 Feb 2025 17:46:07 +0000
-Message-ID: <376490.rc1951312387@nixpkgs.nixlore.dev>
+Date: Tue, 11 Feb 2025 18:28:18 +0000
+Message-ID: <376490.rc1951369804@nixpkgs.nixlore.dev>
 In-Reply-To: <376490.rc1941747580@nixpkgs.nixlore.dev>
 References: <376490@nixpkgs.nixlore.dev> <376490.rc1941747580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376490#discussion_r1951312387
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376490#discussion_r1951369804
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +    if cfg.provision.extraJsonFile != null then
 > +      "<(${lib.getExe pkgs.jq} -s '.[0] * .[1]' ${provisionStateJson} ${cfg.provision.extraJsonFile})"
 
-I tried a few things with python but couldn't merge nested types either... Since the accepted JSON scheme doesn't take any nested types (going by https://github.com/oddlama/kanidm-provision#json-schema, @oddlama could you please confirm?), would mentioning this in the option description be an acceptable 'solution'/compromise? @SuperSandro2000
+Yes, kanidm-provision doesn't need nested types in lists. As long as lists of strings can be merged it will work. I also don't anticipate ever having to use such types since from a Nix-centric perspective we can usually express that better as an attribute set anyway.
+
+Personally I think this change is fine, maybe just add a short comment about the theoretical issue.

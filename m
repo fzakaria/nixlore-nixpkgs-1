@@ -1,55 +1,41 @@
 From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] coqPackages.metacoq: 1.3.4-8.20 -> 1.3.4-9.0
-Date: Tue, 11 Feb 2025 16:49:57 +0000
-Message-ID: <381221.patch.e3bb76765f10@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] coqPackages.corn: 8.19 -> 8.20
+Date: Tue, 11 Feb 2025 16:49:58 +0000
+Message-ID: <381221.patch.1a227e18b8d6@nixpkgs.nixlore.dev>
 In-Reply-To: <381221@nixpkgs.nixlore.dev>
 References: <381221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381221/commits/e3bb76765f10006bdb8b409485bd85da2a8f0a2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381221/commits/1a227e18b8d6d6d381ac6aeb2c4592d79455bcb0
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/ElmExtraction/default.nix | 2 +-
- pkgs/development/coq-modules/metacoq/default.nix       | 5 +++++
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/coq-modules/corn/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/coq-modules/ElmExtraction/default.nix b/pkgs/development/coq-modules/ElmExtraction/default.nix
-index 73b526cc0a67..cb4bc717f1d2 100644
---- a/pkgs/development/coq-modules/ElmExtraction/default.nix
-+++ b/pkgs/development/coq-modules/ElmExtraction/default.nix
-@@ -25,7 +25,7 @@ mkCoqDerivation {
-       [
-         {
-           cases = [
--            (range "8.17" "9.0")
-+            (range "8.17" "8.20")
-             (range "1.3.1" "1.3.4")
-           ];
-           out = "0.1.0";
-diff --git a/pkgs/development/coq-modules/metacoq/default.nix b/pkgs/development/coq-modules/metacoq/default.nix
-index ba94bf8c5d1f..ea39fb8f9b38 100644
---- a/pkgs/development/coq-modules/metacoq/default.nix
-+++ b/pkgs/development/coq-modules/metacoq/default.nix
-@@ -49,6 +49,10 @@ let
-       case = "8.20";
-       out = "1.3.4-8.20";
-     }
-+    {
-+      case = "9.0";
-+      out = "1.3.4-9.0";
-+    }
-   ] null;
-   release = {
-     "1.0-beta2-8.11".sha256 = "sha256-I9YNk5Di6Udvq5/xpLSNflfjRyRH8fMnRzbo3uhpXNs=";
-@@ -69,6 +73,7 @@ let
-     "1.3.2-8.20".sha256 = "sha256-4J7Ly4Fc2E/I6YqvzTLntVVls5t94OUOjVMKJyyJdw8=";
-     "1.3.3-8.19".sha256 = "sha256-SBTv49zQXZ+oGvIqWM53hjBKru9prFgZRv8gVgls40k=";
-     "1.3.4-8.20".sha256 = "sha256-ofRP0Uo48G2LBuIy/5ZLyK+iVZXleKiwfMEBD0rX9fQ=";
-+    "1.3.4-9.0".sha256 = "sha256-BiAeuwL6WvDNs+ZGzPWj59kTS69J4kjrS3XIZyzpLOQ=";
+diff --git a/pkgs/development/coq-modules/corn/default.nix b/pkgs/development/coq-modules/corn/default.nix
+index 05da9b148cb5..a6f8ab00d043 100644
+--- a/pkgs/development/coq-modules/corn/default.nix
++++ b/pkgs/development/coq-modules/corn/default.nix
+@@ -14,6 +14,10 @@
+   defaultVersion =
+     with lib.versions;
+     lib.switch coq.coq-version [
++      {
++        case = (range "8.18" "8.20");
++        out = "8.20.0";
++      }
+       {
+         case = (range "8.17" "8.20");
+         out = "8.19.0";
+@@ -42,6 +46,7 @@
+     "8.16.0".sha256 = "sha256-ZE/EEIndxHfo/9Me5NX4ZfcH0ZAQ4sRfZY7LRZfLXBQ=";
+     "8.18.0".sha256 = "sha256-ow3mfarZ1PvBGf5WLnI8LdF3E+8A6fN7cOcXHrZJLo0=";
+     "8.19.0".sha256 = "sha256-h5MlfRuv2hTbxGmpLUEGQO1YqQTwUNEHZzCfvdOU1TA=";
++    "8.20.0".sha256 = "sha256-tl68REU6xTbSOzhPucQPd9A3YnnaMNbSY8gl4Seyp10=";
    };
-   releaseRev = v: "v${v}";
  
+   configureScript = "./configure.sh";

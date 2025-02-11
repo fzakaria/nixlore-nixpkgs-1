@@ -1,27 +1,29 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312package.metaflow: init at 2.13.9
-Date: Tue, 11 Feb 2025 02:07:46 +0000
-Message-ID: <380873.rc1950141887@nixpkgs.nixlore.dev>
-In-Reply-To: <380873.patch.cab22b674f9b@nixpkgs.nixlore.dev>
-References: <380873@nixpkgs.nixlore.dev> <380873.patch.cab22b674f9b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yew-fmt: init at 0.5.3
+Date: Tue, 11 Feb 2025 02:07:52 +0000
+Message-ID: <380912.rc1950141924@nixpkgs.nixlore.dev>
+In-Reply-To: <380912.rc1950137954@nixpkgs.nixlore.dev>
+References: <380912@nixpkgs.nixlore.dev> <380912.rc1950137954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380873#discussion_r1950141887
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380912#discussion_r1950141924
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/metaflow/default.nix b/pkgs/development/python-modules/metaflow/default.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/by-name/ye/yew-fmt/package.nix b/pkgs/by-name/ye/yew-fmt/package.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +  pname = "metaflow";
-> +  version = "2.13.9";
-> +  pyproject = true;
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "yew-fmt";
+> +  version = "0.5.3";
 > +
 > +  src = fetchFromGitHub {
-> +    owner = "Netflix";
-> +    repo = "metaflow";
-> +    rev = version;
+> +    owner = "its-the-shrimp";
+> +    repo = "yew-fmt";
+> +    rev = "v${version}";
 
-please use tag here instead
+```suggestion
+    tag = "v${version}";
+```

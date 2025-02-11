@@ -1,15 +1,26 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ostree: fix static
-Date: Tue, 11 Feb 2025 00:30:34 +0000
-Message-ID: <380595.merged.1739233834@nixpkgs.nixlore.dev>
-In-Reply-To: <380595@nixpkgs.nixlore.dev>
-References: <380595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: 0-unstable-2025-01-24 -> 0-unstable-2025-02-10
+Date: Tue, 11 Feb 2025 00:33:59 +0000
+Message-ID: <381003.c2649562499@nixpkgs.nixlore.dev>
+In-Reply-To: <381003@nixpkgs.nixlore.dev>
+References: <381003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380595
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381003#issuecomment-2649562499
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 87adf3ef9f29f096f9571ed806203c2806fdd638.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381003`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wezterm

@@ -1,17 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refine: 0.4.2 -> 0.4.4
-Date: Tue, 11 Feb 2025 06:44:03 +0000
-Message-ID: <380415.r2607826592@nixpkgs.nixlore.dev>
-In-Reply-To: <380415@nixpkgs.nixlore.dev>
-References: <380415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zerotierone: 1.14.0 -> 1.14.2, migrate to fetchCargoVendor
+Date: Tue, 11 Feb 2025 06:44:23 +0000
+Message-ID: <380453.closed.1739256263@nixpkgs.nixlore.dev>
+In-Reply-To: <380453@nixpkgs.nixlore.dev>
+References: <380453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380415#pullrequestreview-2607826592
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380453
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+Closed without merging.

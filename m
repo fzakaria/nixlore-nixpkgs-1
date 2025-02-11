@@ -1,31 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "myamusashi" <myamusashi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yamlfix: fix build
-Date: Tue, 11 Feb 2025 10:50:33 +0000
-Message-ID: <381031.rc1950624477@nixpkgs.nixlore.dev>
-In-Reply-To: <381031.patch.2a7576547647@nixpkgs.nixlore.dev>
-References: <381031@nixpkgs.nixlore.dev> <381031.patch.2a7576547647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypaper: 2.4 -> 2.5
+Date: Tue, 11 Feb 2025 10:52:01 +0000
+Message-ID: <380855.rc1950626310@nixpkgs.nixlore.dev>
+In-Reply-To: <380855.rc1950473663@nixpkgs.nixlore.dev>
+References: <380855@nixpkgs.nixlore.dev> <380855.rc1950473663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381031#discussion_r1950624477
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380855#discussion_r1950626310
+X-GitHub-Login: myamusashi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/yamlfix/default.nix b/pkgs/development/python-modules/yamlfix/default.nix
-> @@ -12,6 +12,17 @@
+> diff --git a/pkgs/by-name/wa/waypaper/package.nix b/pkgs/by-name/wa/waypaper/package.nix
+> @@ -9,14 +9,14 @@
 > [...]
->  }:
-> +let
-> +  maison143 = maison.overridePythonAttrs (old: rec {
-> +    version = "1.4.3";
-> +    src = fetchFromGitHub {
-> +      owner = "dbatten5";
-> +      repo = "maison";
-> +      tag = "v{version}";
+>    pyproject = true;
+>  
+>    src = fetchFromGitHub {
+>      owner = "anufrievroman";
+>      repo = "waypaper";
+>      tag = version;
+> -    hash = "sha256-bNh8WWSLgCV8PLFvDn/+AEcNOazxMEKEYv7n+L9ABTA=";
+> +    hash = "sha256-g1heJUBVJzRZXcNQCwRcqp6cTUaroKVpcTjG0KldlxU%3D";
 
-```suggestion
-      tag = "v${version}";
-```
-
-Regenerate hash.
+Yeah, didn't realize that one

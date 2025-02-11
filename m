@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.castepxbin: unpin numpy
-Date: Tue, 11 Feb 2025 20:02:39 +0000
-Message-ID: <381060.merged.1739304159@nixpkgs.nixlore.dev>
-In-Reply-To: <381060@nixpkgs.nixlore.dev>
-References: <381060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flac: 1.4.3 -> 1.5.0; modernize derivation
+Date: Tue, 11 Feb 2025 20:08:22 +0000
+Message-ID: <381219.rc1951524846@nixpkgs.nixlore.dev>
+In-Reply-To: <381219.patch.233cd3ff59f2@nixpkgs.nixlore.dev>
+References: <381219@nixpkgs.nixlore.dev> <381219.patch.233cd3ff59f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381060
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381219#discussion_r1951524846
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73583ed8f7c0d0ecba053f40ff1d6af52f54f877.
+> diff --git a/pkgs/by-name/fl/flac/package.nix b/pkgs/by-name/fl/flac/package.nix
+> @@ -1,62 +1,74 @@
+> [...]
+> -    license = licenses.bsd3;
+> -    maintainers = with maintainers; [ ruuda ];
+> +    platforms = lib.platforms.all;
+> +    license = with lib.licenses; [
+> +      bsd3
+> +      fdl13Only
+> +      gpl2Only
+> +      lgpl21Only
+
+In [at least this file](https://github.com/xiph/flac/blob/1507800de4b70e21be71f38caa0d9079d0bc6e45/include/share/grabbag.h#L5-L8), it’s LGPL 2.1 or later.

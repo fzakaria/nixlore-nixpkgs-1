@@ -1,126 +1,99 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] python312Packages.awkward: 2.7.2 -> 2.7.4
-Date: Tue, 11 Feb 2025 06:46:40 +0000
-Message-ID: <381082.patch.de4d55a5971f@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] python312Packages.mplhep: 0.3.55 -> 0.3.56
+Date: Tue, 11 Feb 2025 06:46:41 +0000
+Message-ID: <381082.patch.6034e48ce4c5@nixpkgs.nixlore.dev>
 In-Reply-To: <381082@nixpkgs.nixlore.dev>
 References: <381082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381082/commits/de4d55a5971f83869bbd1fd3f5eab486140e633c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381082/commits/6034e48ce4c5e6e37ce8fecfbd12a461abb9f7a3
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/scikit-hep/awkward/compare/refs/tags/v2.7.2...v2.7.4
-
-Changelog: https://github.com/scikit-hep/awkward/releases/tag/v2.7.4
+Diff: https://github.com/scikit-hep/mplhep/compare/refs/tags/v0.3.55...v0.3.56
 ---
- .../python-modules/awkward/default.nix        | 49 +++++++++++--------
- 1 file changed, 29 insertions(+), 20 deletions(-)
+ .../python-modules/mplhep/default.nix         | 31 ++++++++++++-------
+ 1 file changed, 19 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
-index 8722a72cf635..83dd0ad4cf61 100644
---- a/pkgs/development/python-modules/awkward/default.nix
-+++ b/pkgs/development/python-modules/awkward/default.nix
-@@ -1,7 +1,7 @@
- {
+diff --git a/pkgs/development/python-modules/mplhep/default.nix b/pkgs/development/python-modules/mplhep/default.nix
+index 604eea8a8489..a5c167aa603f 100644
+--- a/pkgs/development/python-modules/mplhep/default.nix
++++ b/pkgs/development/python-modules/mplhep/default.nix
+@@ -2,36 +2,42 @@
    lib,
-+  stdenv,
    buildPythonPackage,
--  pythonOlder,
    fetchFromGitHub,
- 
-   # build-system
-@@ -13,12 +13,9 @@
-   fsspec,
+-  setuptools,
+-  setuptools-scm,
++
++  # build-system
++  hatch-vcs,
++  hatchling,
++
++  # dependencies
+   matplotlib,
+   mplhep-data,
    numpy,
    packaging,
--  typing-extensions,
--  importlib-metadata,
- 
--  # checks
+   uhi,
++
 +  # tests
-   numba,
--  setuptools,
-   numexpr,
-   pandas,
-   pyarrow,
-@@ -28,14 +25,14 @@
++  hist,
++  pytest-mock,
++  pytest-mpl,
+   pytestCheckHook,
+   scipy,
+-  pytest-mpl,
+-  pytest-mock,
+   uproot,
+-  hist,
+ }:
  
  buildPythonPackage rec {
-   pname = "awkward";
--  version = "2.7.2";
-+  version = "2.7.4";
+   pname = "mplhep";
+-  version = "0.3.55";
++  version = "0.3.56";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "scikit-hep";
-     repo = "awkward";
+     repo = "mplhep";
      tag = "v${version}";
--    hash = "sha256-nOKMwAQ5t8tc64bEKz0j8JxxoVQQu39Iu8Zr9cqSx7A=";
-+    hash = "sha256-OXSl+8sfrx+JlLu40wHf+98WVNNwm9uxvsnGXRDztDg=";
+-    hash = "sha256-7YkrrH9Bfn3ctjv+H6TXEDE8yS/wnjO7umuHIXeYTDU=";
++    hash = "sha256-sMJpJUEtIqmu7kCgZp43t9XLy/6nkDgKcxC4nFb+1po=";
    };
  
    build-system = [
-@@ -43,15 +40,12 @@ buildPythonPackage rec {
-     hatchling
-   ];
- 
--  dependencies =
--    [
--      awkward-cpp
--      fsspec
--      numpy
--      packaging
--    ]
--    ++ lib.optionals (pythonOlder "3.11") [ typing-extensions ]
--    ++ lib.optionals (pythonOlder "3.12") [ importlib-metadata ];
-+  dependencies = [
-+    awkward-cpp
-+    fsspec
-+    numpy
-+    packaging
-+  ];
- 
-   dontUseCmakeConfigure = true;
- 
-@@ -60,7 +54,6 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     fsspec
-     numba
 -    setuptools
-     numexpr
-     pandas
-     pyarrow
-@@ -68,11 +61,27 @@ buildPythonPackage rec {
+-    setuptools-scm
++    hatch-vcs
++    hatchling
+   ];
+ 
+   dependencies = [
+@@ -43,12 +49,12 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
++    hist
++    pytest-mock
++    pytest-mpl
      pytestCheckHook
+     scipy
+-    pytest-mpl
+-    pytest-mock
+     uproot
+-    hist
    ];
  
--  disabledTestPaths = [
--    # Need to be run on a GPU platform.
--    "tests-cuda"
-+  disabledTests = [
-+    # pyarrow.lib.ArrowInvalid
-+    "test_recordarray"
-   ];
- 
-+  disabledTestPaths =
-+    [
-+      # Need to be run on a GPU platform.
-+      "tests-cuda"
-+    ]
-+    ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-+      # Fatal Python error: Segmentation fault at:
-+      # numba/typed/typedlist.py", line 344 in append
-+      "tests/test_0118_numba_cpointers.py"
-+      "tests/test_0397_arrays_as_constants_in_numba.py"
-+      "tests/test_1677_array_builder_in_numba.py"
-+      "tests/test_2055_array_builder_check.py"
-+      "tests/test_2349_growablebuffer_in_numba.py"
-+      "tests/test_2408_layoutbuilder_in_numba.py"
-+    ];
-+
+   disabledTests = [
+@@ -62,6 +68,7 @@ buildPythonPackage rec {
    meta = {
-     description = "Manipulate JSON-like data with NumPy-like idioms";
-     homepage = "https://github.com/scikit-hep/awkward";
+     description = "Extended histogram plots on top of matplotlib and HEP compatible styling similar to current collaboration requirements (ROOT)";
+     homepage = "https://github.com/scikit-hep/mplhep";
++    changelog = "https://github.com/scikit-hep/mplhep/releases/tag/v${version}";
+     license = with lib.licenses; [ mit ];
+     maintainers = with lib.maintainers; [ veprbl ];
+   };

@@ -1,8 +1,8 @@
 From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: stremio-service
-Date: Tue, 11 Feb 2025 20:27:46 +0000
-Message-ID: <381267.closed.1739305666@nixpkgs.nixlore.dev>
+Date: Tue, 11 Feb 2025 20:28:00 +0000
+Message-ID: <381267.reopened.1739305680@nixpkgs.nixlore.dev>
 In-Reply-To: <381267@nixpkgs.nixlore.dev>
 References: <381267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.

@@ -1,99 +1,54 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] charmcraft: 3.2.2 -> 3.4.2
-Date: Tue, 11 Feb 2025 22:36:40 +0000
-Message-ID: <381233.c2652218458@nixpkgs.nixlore.dev>
-In-Reply-To: <381233@nixpkgs.nixlore.dev>
-References: <381233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] lomiri-qt6.lomiri-weather-app: init at 6.2.0-unstable-2026-03-21
+Date: Tue, 11 Feb 2025 22:43:49 +0000
+Message-ID: <381300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381233#issuecomment-2652218458
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381300
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Working towards https://github.com/NixOS/nixpkgs/issues/99090.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+[Lomiri Weather App](https://gitlab.com/ubports/development/apps/lomiri-weather-app) is a weather app for the Lomiri DE.
 
-Command: `nixpkgs-review pr 381233`
+![Bildschirmfoto_2025-02-16_01-04-07](https://github.com/user-attachments/assets/f43f24a2-01aa-4cac-af46-f75956290f46)
+![Bildschirmfoto_2025-02-16_01-04-38](https://github.com/user-attachments/assets/6829ef3d-12fb-4444-81e6-7c8da546620b)
 
----
-### `x86_64-linux`
+The VM test can't really test much, but it's better than nothing I suppose.
 
-  :white_check_mark: 34 packages built:
+## Things done
 
-- charmcraft
-- charmcraft.dist
-- python312Packages.craft-application
-- python312Packages.craft-application.dist
-- python312Packages.craft-cli
-- python312Packages.craft-cli.dist
-- python312Packages.craft-parts
-- python312Packages.craft-parts.dist
-- python312Packages.craft-providers
-- python312Packages.craft-providers.dist
-- python312Packages.craft-store
-- python312Packages.craft-store.dist
-- python312Packages.logassert
-- python312Packages.logassert.dist
-- python312Packages.macaroonbakery
-- python312Packages.macaroonbakery.dist
-- python313Packages.craft-application
-- python313Packages.craft-application.dist
-- python313Packages.craft-cli
-- python313Packages.craft-cli.dist
-- python313Packages.craft-parts
-- python313Packages.craft-parts.dist
-- python313Packages.craft-providers
-- python313Packages.craft-providers.dist
-- python313Packages.craft-store
-- python313Packages.craft-store.dist
-- python313Packages.logassert
-- python313Packages.logassert.dist
-- python313Packages.macaroonbakery
-- python313Packages.macaroonbakery.dist
-- rockcraft
-- rockcraft.dist
-- snapcraft
-- snapcraft.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 34 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- charmcraft
-- charmcraft.dist
-- python312Packages.craft-application
-- python312Packages.craft-application.dist
-- python312Packages.craft-cli
-- python312Packages.craft-cli.dist
-- python312Packages.craft-parts
-- python312Packages.craft-parts.dist
-- python312Packages.craft-providers
-- python312Packages.craft-providers.dist
-- python312Packages.craft-store
-- python312Packages.craft-store.dist
-- python312Packages.logassert
-- python312Packages.logassert.dist
-- python312Packages.macaroonbakery
-- python312Packages.macaroonbakery.dist
-- python313Packages.craft-application
-- python313Packages.craft-application.dist
-- python313Packages.craft-cli
-- python313Packages.craft-cli.dist
-- python313Packages.craft-parts
-- python313Packages.craft-parts.dist
-- python313Packages.craft-providers
-- python313Packages.craft-providers.dist
-- python313Packages.craft-store
-- python313Packages.craft-store.dist
-- python313Packages.logassert
-- python313Packages.logassert.dist
-- python313Packages.macaroonbakery
-- python313Packages.macaroonbakery.dist
-- rockcraft
-- rockcraft.dist
-- snapcraft
-- snapcraft.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381300
+base-commit: 5bdf91cd60c1adc920f69a8c1189740c98f1149a

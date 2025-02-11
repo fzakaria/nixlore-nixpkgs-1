@@ -1,12 +1,12 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/49] haskellPackages.shower: update jailbreak comment
-Date: Tue, 11 Feb 2025 20:13:57 +0000
-Message-ID: <381264.patch.ece5e54ecf17@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/49] haskellPackages.ema: update jailbreak comment
+Date: Tue, 11 Feb 2025 20:13:58 +0000
+Message-ID: <381264.patch.0cee96212dbf@nixpkgs.nixlore.dev>
 In-Reply-To: <381264@nixpkgs.nixlore.dev>
 References: <381264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381264/commits/ece5e54ecf176ade1d80c32f4cd4c08e3dbb07c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381264/commits/0cee96212dbf7294673a2cca060f9f46c5cf25e2
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 274a2225725f..088b3697f949 100644
+index 088b3697f949..d6809caef9e0 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2278,7 +2278,7 @@ self: super: {
-   # 2025-02-11: Too strict bounds on hedgehog < 1.5, hspec-hedgehog < 0.2
-   validation-selective = doJailbreak super.validation-selective;
+@@ -2298,7 +2298,7 @@ self: super: {
+     Cabal-syntax = self.Cabal-syntax_3_10_3_0;
+   });
  
--  # 2022-03-16: strict upper bounds https://github.com/monadfix/shower/issues/18
-+  # 2025-02-11: strict upper bounds on base < 4.18
-   shower = doJailbreak super.shower;
+-  # 2023-07-18: https://github.com/srid/ema/issues/156
++  # 2025-02-11: Too strict bounds on base < 4.17
+   ema = doJailbreak super.ema;
  
-   # Test suite isn't supposed to succeed yet, apparently…
+   # Too strict bounds on text and tls

@@ -1,27 +1,60 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] charmcraft: 3.2.2 -> 3.4.2
-Date: Tue, 11 Feb 2025 20:23:28 +0000
-Message-ID: <381233.rc1951542736@nixpkgs.nixlore.dev>
-In-Reply-To: <381233.patch.ae37b7fef5c7@nixpkgs.nixlore.dev>
-References: <381233@nixpkgs.nixlore.dev> <381233.patch.ae37b7fef5c7@nixpkgs.nixlore.dev>
+Subject: Package request: stremio-service
+Date: Tue, 11 Feb 2025 20:25:10 +0000
+Message-ID: <381267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381233#discussion_r1951542736
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381267
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/logassert/default.nix b/pkgs/development/python-modules/logassert/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +  nativeCheckInputs = [
-> +    flake8
-> +    pytestCheckHook
-> +    structlog
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script { };
+### Nixpkgs version
 
-I think this is automatically added, maybe @gaetanlepage will confirm this?
+- Unstable (25.05)
+
+### Describe the package
+
+Stremio (backend/service only)
+
+### Upstream homepage
+
+https://www.stremio.com/download-service
+
+### Source URL
+
+https://github.com/Stremio/stremio-service
+
+### License
+
+GPL-2.0
+
+### Platforms
+
+x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/381267

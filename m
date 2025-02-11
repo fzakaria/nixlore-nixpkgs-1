@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openssl_3_4: init at 3.4.1; openssl_3_3: remove; openssl_3: 3.0.15 -> 3.0.16
-Date: Tue, 11 Feb 2025 15:11:36 +0000
-Message-ID: <372733.merged.1739286696@nixpkgs.nixlore.dev>
-In-Reply-To: <372733@nixpkgs.nixlore.dev>
-References: <372733@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: support bundler 2.6 checksums / make gemset.nix obsolete
+Date: Tue, 11 Feb 2025 16:49:19 +0000
+Message-ID: <372597.c2651427257@nixpkgs.nixlore.dev>
+In-Reply-To: <372597@nixpkgs.nixlore.dev>
+References: <372597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372733
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372597#issuecomment-2651427257
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9b8d90a951da98d9f00a75cdab413d3b9e5ca7b8.
+@amarshall kind reminder to share a snippet, thank you

@@ -1,15 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lzszt" <lzszt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lanzaboote-tool: use tag in src, do not reference src, remove with lib in meta, add update script, 0.3.0 -> 0.4.1
-Date: Sun, 09 Feb 2025 15:20:56 +0000
-Message-ID: <368246.closed.1739114456@nixpkgs.nixlore.dev>
-In-Reply-To: <368246@nixpkgs.nixlore.dev>
-References: <368246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grayjay: init at 5
+Date: Tue, 11 Feb 2025 14:40:16 +0000
+Message-ID: <368427.c2651018933@nixpkgs.nixlore.dev>
+In-Reply-To: <368427@nixpkgs.nixlore.dev>
+References: <368427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368246
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368427#issuecomment-2651018933
+X-GitHub-Login: lzszt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+is there anything preventing this from being merged?

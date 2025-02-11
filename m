@@ -1,47 +1,309 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] python312Packages.dask: 2024.12.1 -> 2025.1.0; various fixes
-Date: Tue, 11 Feb 2025 06:46:29 +0000
-Message-ID: <381082@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] python312Packages.dask: 2024.12.1 -> 2025.1.0
+Date: Tue, 11 Feb 2025 06:46:30 +0000
+Message-ID: <381082.patch.613ad1c292b9@nixpkgs.nixlore.dev>
+In-Reply-To: <381082@nixpkgs.nixlore.dev>
+References: <381082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381082/commits/613ad1c292b9663b0f0ee2ddb194a023fa9bb897
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/dask/dask/compare/refs/tags/2024.12.1...2025.1.0
 
-Follow-up of #380052.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://docs.dask.org/en/latest/changelog.html
 ---
+ .../python-modules/dask/default.nix           | 259 ++++++++----------
+ 1 file changed, 108 insertions(+), 151 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381082
-base-commit: 137bd86c4991a8117a7119ed06f6a3970ee2ec35
+diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
+index 93b38b11b1f7..d151090c4221 100644
+--- a/pkgs/development/python-modules/dask/default.nix
++++ b/pkgs/development/python-modules/dask/default.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+ 
+@@ -27,168 +26,126 @@
+   jinja2,
+ 
+   # tests
+-  arrow-cpp,
+-  dask-expr,
+   hypothesis,
+   pytest-asyncio,
++  pytest-cov-stub,
++  pytest-mock,
+   pytest-rerunfailures,
+   pytest-xdist,
+   pytestCheckHook,
++  versionCheckHook,
+ }:
+ 
+-let
+-  self = buildPythonPackage rec {
+-    pname = "dask";
+-    version = "2024.12.1";
+-    pyproject = true;
+-
+-    src = fetchFromGitHub {
+-      owner = "dask";
+-      repo = "dask";
+-      tag = version;
+-      hash = "sha256-QqvdldAHW2UYt1NXfk3Aa+oe97e+OpRbF8d6eKV3OJ4=";
+-    };
+-
+-    build-system = [ setuptools ];
+-
+-    dependencies = [
+-      click
+-      cloudpickle
+-      fsspec
+-      packaging
+-      partd
+-      pyyaml
+-      importlib-metadata
+-      toolz
+-    ];
+-
+-    optional-dependencies = lib.fix (self: {
+-      array = [ numpy ];
+-      complete =
+-        [
+-          pyarrow
+-          lz4
+-        ]
+-        ++ self.array
+-        ++ self.dataframe
+-        ++ self.distributed
+-        ++ self.diagnostics;
+-      dataframe = [
+-        # dask-expr -> circular dependency with dask-expr
+-        numpy
+-        pandas
+-      ];
+-      distributed = [ distributed ];
+-      diagnostics = [
+-        bokeh
+-        jinja2
+-      ];
+-    });
+-
+-    nativeCheckInputs =
+-      [
+-        dask-expr
+-        pytestCheckHook
+-        pytest-rerunfailures
+-        pytest-xdist
+-        # from panda[test]
+-        hypothesis
+-        pytest-asyncio
+-      ]
+-      ++ self.optional-dependencies.array
+-      ++ self.optional-dependencies.dataframe
+-      ++ lib.optionals (!arrow-cpp.meta.broken) [
+-        # support is sparse on aarch64
+-        pyarrow
+-      ];
++buildPythonPackage rec {
++  pname = "dask";
++  version = "2025.1.0";
++  pyproject = true;
+ 
+-    dontUseSetuptoolsCheck = true;
++  src = fetchFromGitHub {
++    owner = "dask";
++    repo = "dask";
++    tag = version;
++    hash = "sha256-KBqOyf471mNg3L9dYmR7IRSltEtC+VgC+6ptsoKgVmM=";
++  };
+ 
+-    postPatch = ''
+-      # versioneer hack to set version of GitHub package
+-      echo "def get_versions(): return {'dirty': False, 'error': None, 'full-revisionid': None, 'version': '${version}'}" > dask/_version.py
++  postPatch = ''
++    # versioneer hack to set version of GitHub package
++    echo "def get_versions(): return {'dirty': False, 'error': None, 'full-revisionid': None, 'version': '${version}'}" > dask/_version.py
+ 
+-      substituteInPlace setup.py \
+-        --replace-fail "import versioneer" "" \
+-        --replace-fail "version=versioneer.get_version()," "version='${version}'," \
+-        --replace-fail "cmdclass=versioneer.get_cmdclass()," ""
++    substituteInPlace setup.py \
++      --replace-fail "import versioneer" "" \
++      --replace-fail "version=versioneer.get_version()," "version='${version}'," \
++      --replace-fail "cmdclass=versioneer.get_cmdclass()," ""
+ 
+       substituteInPlace pyproject.toml \
+-        --replace-fail ', "versioneer[toml]==0.29"' "" \
+-        --replace-fail " --durations=10" "" \
+-        --replace-fail " --cov-config=pyproject.toml" "" \
+-        --replace-fail "\"-v" "\" "
+-    '';
+-
+-    pytestFlagsArray = [
+-      # Rerun failed tests up to three times
+-      "--reruns 3"
+-      # Don't run tests that require network access
+-      "-m 'not network'"
+-    ];
+-
+-    disabledTests =
+-      lib.optionals stdenv.hostPlatform.isDarwin [
+-        # Test requires features of python3Packages.psutil that are
+-        # blocked in sandboxed-builds
+-        "test_auto_blocksize_csv"
+-        # AttributeError: 'str' object has no attribute 'decode'
+-        "test_read_dir_nometa"
+-      ]
+-      ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
+-        # concurrent.futures.process.BrokenProcessPool: A process in the process pool terminated abpruptly...
+-        "test_foldby_tree_reduction"
+-        "test_to_bag"
++        --replace-fail ', "versioneer[toml]==0.29"' ""
++  '';
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    click
++    cloudpickle
++    fsspec
++    packaging
++    partd
++    pyyaml
++    importlib-metadata
++    toolz
++  ];
++
++  optional-dependencies = lib.fix (self: {
++    array = [ numpy ];
++    complete =
++      [
++        pyarrow
++        lz4
+       ]
+-      ++ [
+-        # https://github.com/dask/dask/issues/10347#issuecomment-1589683941
+-        "test_concat_categorical"
+-        # AttributeError: 'ArrowStringArray' object has no attribute 'tobytes'. Did you mean: 'nbytes'?
+-        "test_dot"
+-        "test_dot_nan"
+-        "test_merge_column_with_nulls"
+-        # FileNotFoundError: [Errno 2] No such file or directory: '/build/tmp301jryv_/createme/0.part'
+-        "test_to_csv_nodir"
+-        "test_to_json_results"
+-        # FutureWarning: Those tests should be working fine when pandas will have been upgraded to 2.1.1
+-        "test_apply"
+-        "test_apply_infer_columns"
+-      ];
+-
+-    __darwinAllowLocalNetworking = true;
+-
+-    pythonImportsCheck = [
+-      "dask"
+-      "dask.bag"
+-      "dask.bytes"
+-      "dask.diagnostics"
++      ++ self.array
++      ++ self.dataframe
++      ++ self.distributed
++      ++ self.diagnostics;
++    dataframe = [
++      pandas
++      pyarrow
++    ] ++ self.array;
++    distributed = [ distributed ];
++    diagnostics = [
++      bokeh
++      jinja2
+     ];
+-
+-    doCheck = false;
+-
+-    # Enable tests via passthru to avoid cyclic dependency with dask-expr.
+-    passthru.tests = {
+-      check = self.overridePythonAttrs (old: {
+-        doCheck = true;
+-        pythonImportsCheck = [
+-          # Requires the `dask.optional-dependencies.array` that are only in `nativeCheckInputs`
+-          "dask.array"
+-          # Requires the `dask.optional-dependencies.dataframe` that are only in `nativeCheckInputs`
+-          "dask.dataframe"
+-          "dask.dataframe.io"
+-          "dask.dataframe.tseries"
+-        ] ++ old.pythonImportsCheck;
+-      });
+-    };
+-
+-    meta = {
+-      description = "Minimal task scheduling abstraction";
+-      mainProgram = "dask";
+-      homepage = "https://dask.org/";
+-      changelog = "https://docs.dask.org/en/latest/changelog.html";
+-      license = lib.licenses.bsd3;
+-      maintainers = with lib.maintainers; [ GaetanLepage ];
+-    };
++  });
++
++  nativeCheckInputs =
++    [
++      hypothesis
++      pyarrow
++      pytest-asyncio
++      pytest-cov-stub
++      pytest-mock
++      pytest-rerunfailures
++      pytest-xdist
++      pytestCheckHook
++      versionCheckHook
++    ]
++    ++ optional-dependencies.array
++    ++ optional-dependencies.dataframe;
++  versionCheckProgramArg = [ "--version" ];
++
++  pytestFlagsArray = [
++    # Rerun failed tests up to three times
++    "--reruns 3"
++    # Don't run tests that require network access
++    "-m 'not network'"
++  ];
++
++  disabledTests = [
++    # UserWarning: Insufficient elements for `head`. 10 elements requested, only 5 elements available. Try passing larger `npartitions` to `head`.
++    "test_set_index_head_nlargest_string"
++  ];
++
++  __darwinAllowLocalNetworking = true;
++
++  pythonImportsCheck = [
++    "dask"
++    "dask.bag"
++    "dask.bytes"
++    "dask.diagnostics"
++
++    # Requires the `dask.optional-dependencies.array` that are only in `nativeCheckInputs`
++    "dask.array"
++    # Requires the `dask.optional-dependencies.dataframe` that are only in `nativeCheckInputs`
++    "dask.dataframe"
++    "dask.dataframe.io"
++    "dask.dataframe.tseries"
++  ];
++
++  meta = {
++    description = "Minimal task scheduling abstraction";
++    mainProgram = "dask";
++    homepage = "https://dask.org/";
++    changelog = "https://docs.dask.org/en/latest/changelog.html";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
+   };
+-in
+-self
++}

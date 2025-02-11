@@ -1,29 +1,26 @@
-From: "drew-dirac" <drew@diracinc.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] formatting
-Date: Tue, 11 Feb 2025 17:01:21 +0000
-Message-ID: <381225.patch.4d368d73726a@nixpkgs.nixlore.dev>
-In-Reply-To: <381225@nixpkgs.nixlore.dev>
-References: <381225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: 2.6.1 -> 2.7.0
+Date: Tue, 11 Feb 2025 17:02:26 +0000
+Message-ID: <381166.c2651472631@nixpkgs.nixlore.dev>
+In-Reply-To: <381166@nixpkgs.nixlore.dev>
+References: <381166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381225/commits/4d368d73726a9d193cf2756e791a7eafb1c57ad1
-X-GitHub-Login: drew-dirac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381166#issuecomment-2651472631
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/CGAL/5.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/CGAL/5.nix b/pkgs/development/libraries/CGAL/5.nix
-index 3cd02b75cb92..2615fc73d02d 100644
---- a/pkgs/development/libraries/CGAL/5.nix
-+++ b/pkgs/development/libraries/CGAL/5.nix
-@@ -40,4 +40,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.all;
-     maintainers = [ maintainers.raskin ];
-   };
--}
-\ No newline at end of file
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381166 --checkout commit`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goreleaser

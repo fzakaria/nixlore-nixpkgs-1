@@ -1,54 +1,49 @@
-From: "Dennis Wuitz" <dennish@wuitz.de>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stalwart-mail: fix package
-Date: Tue, 11 Feb 2025 10:15:30 +0000
-Message-ID: <381121.patch.542644d79bf3@nixpkgs.nixlore.dev>
-In-Reply-To: <381121@nixpkgs.nixlore.dev>
-References: <381121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/k3s: use dynamic networking in multi node test
+Date: Tue, 11 Feb 2025 10:26:16 +0000
+Message-ID: <381122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381121/commits/542644d79bf35bbdb2f1aa24bbe6fc46a58233e4
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381122
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stalwart-mail/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+The dynamic setup requires less network configuration and allows to use features of the nixos testing driver, e.g. port forwarding and SSH access to nodes in interactive mode.
 
-diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
-index 775491f40319..6745c432e1f8 100644
---- a/pkgs/by-name/st/stalwart-mail/package.nix
-+++ b/pkgs/by-name/st/stalwart-mail/package.nix
-@@ -19,14 +19,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "stalwart-mail";
--  version = "0.11.6";
-+  version = "0.11.6-unstable-2025-02-04";
- 
-   src = fetchFromGitHub {
-     owner = "stalwartlabs";
-     repo = "mail-server";
--    tag = "v${version}";
--    hash = "sha256-8xRmAPqIVanGyWoUWb4DyRkhl5djPJD+ie03B3FyZ4w=";
--    fetchSubmodules = true;
-+    # release 0.11.6 broken, see https://github.com/stalwartlabs/mail-server/issues/1150
-+    rev = "fa6483b6df57513582425119027bc4fce8f03d65";
-+    hash = "sha256-mB3Vm07b+eKDlQ95pmVk14Q7jXTBbV1jTbN+6hcFt0s=";
-   };
- 
-   useFetchCargoVendor = true;
-@@ -52,9 +52,9 @@ rustPlatform.buildRustPackage rec {
-       darwin.apple_sdk.frameworks.SystemConfiguration
-     ];
- 
--  # skip defaults on darwin because foundationdb is not available
--  buildNoDefaultFeatures = stdenv.hostPlatform.isDarwin;
--  buildFeatures = lib.optional (stdenv.hostPlatform.isDarwin) [
-+  # Issue: https://github.com/stalwartlabs/mail-server/issues/1104
-+  buildNoDefaultFeatures = true;
-+  buildFeatures = [
-     "sqlite"
-     "postgres"
-     "mysql"
+@NixOS/k3s
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381122
+base-commit: 69155ec978e9ee67f5e745d15e254c07e96ce74c

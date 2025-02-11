@@ -1,27 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/49] haskellPackages: clean up overrides (part 2)
-Date: Tue, 11 Feb 2025 20:38:31 +0000
-Message-ID: <381264.rc1951569086@nixpkgs.nixlore.dev>
-In-Reply-To: <381264.rc1951559191@nixpkgs.nixlore.dev>
-References: <381264@nixpkgs.nixlore.dev> <381264.rc1951559191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] difftastic: 0.62.0 -> 0.63.0 and modernize
+Date: Tue, 11 Feb 2025 20:39:45 +0000
+Message-ID: <381237.rc1951570291@nixpkgs.nixlore.dev>
+In-Reply-To: <381237.rc1951492386@nixpkgs.nixlore.dev>
+References: <381237@nixpkgs.nixlore.dev> <381237.rc1951492386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381264#discussion_r1951569086
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381237#discussion_r1951570291
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2384,15 +2384,7 @@ self: super: {
-> [...]
->    conduit-aeson = overrideCabal (drv: {
-> -    postPatch = ''
-> -      ${drv.postPatch or ""}
-> -      rm Setup.hs
-> -    '';
-> -    # doctest suite uses doctest-parallel which still doesn't work in nixpkgs
-> -    testTargets = [ "tests" ];
->    }) super.conduit-aeson;
+> diff --git a/pkgs/by-name/di/difftastic/package.nix b/pkgs/by-name/di/difftastic/package.nix
+> @@ -5,50 +5,37 @@
+>    fetchFromGitHub,
+>    testers,
+>    difftastic,
+> +  nix-update-script,
+>  }:
+>  
+> -let
+> -  mimallocPatch = fetchpatch {
 
-Done
+Oops. Thought I nixed it before.

@@ -1,27 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/49] haskellPackages: clean up overrides (part 2)
-Date: Tue, 11 Feb 2025 20:32:00 +0000
-Message-ID: <381264.rc1951559191@nixpkgs.nixlore.dev>
-In-Reply-To: <381264.patch.33b132c6557a@nixpkgs.nixlore.dev>
-References: <381264@nixpkgs.nixlore.dev> <381264.patch.33b132c6557a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libguestfs-appliance-debian: init at 1.54.1
+Date: Tue, 11 Feb 2025 20:36:03 +0000
+Message-ID: <381224.c2652011698@nixpkgs.nixlore.dev>
+In-Reply-To: <381224@nixpkgs.nixlore.dev>
+References: <381224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381264#discussion_r1951559191
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381224#issuecomment-2652011698
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2384,15 +2384,7 @@ self: super: {
-> [...]
->    conduit-aeson = overrideCabal (drv: {
-> -    postPatch = ''
-> -      ${drv.postPatch or ""}
-> -      rm Setup.hs
-> -    '';
-> -    # doctest suite uses doctest-parallel which still doesn't work in nixpkgs
-> -    testTargets = [ "tests" ];
->    }) super.conduit-aeson;
+> @malte-v I think it has to do with IFD (Import From Derivation):
+> 
+> the way `vmTools.makeImageFromDebDist` is implemented, it generates a `.nix` file (see [here](https://github.com/NixOS/nixpkgs/blob/5f1bc2af4c1bf189b2c8f2356d4e757c6aa1aaf7/pkgs/build-support/vm/default.nix#L746-L748)) and then imports it ([here](https://github.com/NixOS/nixpkgs/blob/e4059bc756097d819856ddb0f357cce16affac11/pkgs/build-support/vm/default.nix#L771)). This behavior is not allowed in nixpkgs, so I think `vmTools` as a whole is only usable outside of nixpkgs, unfortunately…
 
-Can be dropped altogether now, right?
+Thanks, that was it! I've checked in the generated nix file to get rid of the IFD and expanded the instructions for updating accordingly.

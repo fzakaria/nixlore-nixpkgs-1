@@ -1,19 +1,30 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib: init lib.fallback
-Date: Tue, 11 Feb 2025 20:46:51 +0000
-Message-ID: <380605.r2610005556@nixpkgs.nixlore.dev>
-In-Reply-To: <380605@nixpkgs.nixlore.dev>
-References: <380605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msnake: init at 0.1.1-unstable-2020-02-01
+Date: Tue, 11 Feb 2025 20:52:15 +0000
+Message-ID: <380682.rc1951585193@nixpkgs.nixlore.dev>
+In-Reply-To: <380682.patch.44f6a48030bb@nixpkgs.nixlore.dev>
+References: <380682@nixpkgs.nixlore.dev> <380682.patch.44f6a48030bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380605#pullrequestreview-2610005556
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380682#discussion_r1951585193
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ms/msnake/package.nix b/pkgs/by-name/ms/msnake/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  cmake,
+> +  ncurses,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "msnake";
+> +  # last release tag was 13 years ago
+> +  version = "0.1.1-unstable-2025-02-09";
 
-Can you link to some example code that would benefit from this?
-
-Not a fan of the weak typing, there's no precedent for "truthy/falsy" in `lib`, and I'm not missing it, because it can give confusing results.
+```suggestion
+  version = "0.1.1-unstable-2020-02-01";
+```
+This should be the date of the commit.

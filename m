@@ -1,57 +1,99 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages: remove srid from maintainers
-Date: Tue, 11 Feb 2025 22:29:59 +0000
-Message-ID: <381299.patch.ceaff92431df@nixpkgs.nixlore.dev>
-In-Reply-To: <381299@nixpkgs.nixlore.dev>
-References: <381299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] charmcraft: 3.2.2 -> 3.4.2
+Date: Tue, 11 Feb 2025 22:36:40 +0000
+Message-ID: <381233.c2652218458@nixpkgs.nixlore.dev>
+In-Reply-To: <381233@nixpkgs.nixlore.dev>
+References: <381233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381299/commits/ceaff92431df2c90b74891bc3bf7f3f2294e13ae
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381233#issuecomment-2652218458
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They've been [banned][] so the entries just contribute to noise in the
-reports.
+## `nixpkgs-review` result
 
-[banned]: https://github.com/NixOS/moderation/blob/a1c292a453a93fc5d22dcc4738514d6d636d0d74/moderation-log.md?plain=1#L87
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381233`
+
 ---
- .../haskell-modules/configuration-hackage2nix/main.yaml        | 3 ---
- pkgs/development/haskell-modules/hackage-packages.nix          | 2 --
- 2 files changed, 5 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index d03905b7daa2..440678a904e3 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -466,9 +466,6 @@ package-maintainers:
-     - ttn-client
-     - update-nix-fetchgit
-     - zre
--  srid:
--    - ema
--    - emanote
-   sternenseemann:
-     # also maintain upstream package
-     - cabal2nix
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 593a053fa082..bbb1281f1c05 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -99399,7 +99399,6 @@ self: {
-        ];
-        description = "Static site generator library with hot reload";
-        license = lib.licenses.agpl3Only;
--       maintainers = [ lib.maintainers.srid ];
-      }) {};
- 
-   "ema-extra" = callPackage
-@@ -99718,7 +99717,6 @@ self: {
-        license = lib.licenses.agpl3Only;
-        badPlatforms = [ "x86_64-darwin" ];
-        mainProgram = "emanote";
--       maintainers = [ lib.maintainers.srid ];
-      }) {};
- 
-   "embed-config" = callPackage
+  :white_check_mark: 34 packages built:
+
+- charmcraft
+- charmcraft.dist
+- python312Packages.craft-application
+- python312Packages.craft-application.dist
+- python312Packages.craft-cli
+- python312Packages.craft-cli.dist
+- python312Packages.craft-parts
+- python312Packages.craft-parts.dist
+- python312Packages.craft-providers
+- python312Packages.craft-providers.dist
+- python312Packages.craft-store
+- python312Packages.craft-store.dist
+- python312Packages.logassert
+- python312Packages.logassert.dist
+- python312Packages.macaroonbakery
+- python312Packages.macaroonbakery.dist
+- python313Packages.craft-application
+- python313Packages.craft-application.dist
+- python313Packages.craft-cli
+- python313Packages.craft-cli.dist
+- python313Packages.craft-parts
+- python313Packages.craft-parts.dist
+- python313Packages.craft-providers
+- python313Packages.craft-providers.dist
+- python313Packages.craft-store
+- python313Packages.craft-store.dist
+- python313Packages.logassert
+- python313Packages.logassert.dist
+- python313Packages.macaroonbakery
+- python313Packages.macaroonbakery.dist
+- rockcraft
+- rockcraft.dist
+- snapcraft
+- snapcraft.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 34 packages built:
+
+- charmcraft
+- charmcraft.dist
+- python312Packages.craft-application
+- python312Packages.craft-application.dist
+- python312Packages.craft-cli
+- python312Packages.craft-cli.dist
+- python312Packages.craft-parts
+- python312Packages.craft-parts.dist
+- python312Packages.craft-providers
+- python312Packages.craft-providers.dist
+- python312Packages.craft-store
+- python312Packages.craft-store.dist
+- python312Packages.logassert
+- python312Packages.logassert.dist
+- python312Packages.macaroonbakery
+- python312Packages.macaroonbakery.dist
+- python313Packages.craft-application
+- python313Packages.craft-application.dist
+- python313Packages.craft-cli
+- python313Packages.craft-cli.dist
+- python313Packages.craft-parts
+- python313Packages.craft-parts.dist
+- python313Packages.craft-providers
+- python313Packages.craft-providers.dist
+- python313Packages.craft-store
+- python313Packages.craft-store.dist
+- python313Packages.logassert
+- python313Packages.logassert.dist
+- python313Packages.macaroonbakery
+- python313Packages.macaroonbakery.dist
+- rockcraft
+- rockcraft.dist
+- snapcraft
+- snapcraft.dist

@@ -1,25 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ncApps.recognize: 6.1.0 -> 6.1.1 and add 9.0.0 for nc31
-Date: Tue, 11 Feb 2025 20:29:14 +0000
-Message-ID: <379109.rc1951555888@nixpkgs.nixlore.dev>
-In-Reply-To: <379109.patch.12e168a1e43c@nixpkgs.nixlore.dev>
-References: <379109@nixpkgs.nixlore.dev> <379109.patch.12e168a1e43c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/rss-bridge: fix pool, add package, add webserver + test
+Date: Tue, 11 Feb 2025 20:53:47 +0000
+Message-ID: <379189.rc1951586876@nixpkgs.nixlore.dev>
+In-Reply-To: <379189.patch.3cade1b5aca8@nixpkgs.nixlore.dev>
+References: <379189@nixpkgs.nixlore.dev> <379189.patch.3cade1b5aca8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379109#discussion_r1951555888
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379189#discussion_r1951586876
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/packages/apps/recognize.nix b/pkgs/servers/nextcloud/packages/apps/recognize.nix
-> @@ -29,9 +34,9 @@ let
->      "28" = {
->        # Once this version is no longer supported, we can remove the getAppValue replacements below
->        # The getAppValueString stuff will need to remain
-> -      version = "6.1.0";
-> -      appHash = "sha256-225r2JnDOoURvLmzpmHp/QL6GDx9124/YTywbxH3/rk=";
-> -      modelHash = "sha256-4mhQM/ajpwjqTb8jSbEIdtSRrWZEOaMZQXAwcfSRQ/M=";
-> +      version = "6.1.1";
+> diff --git a/nixos/modules/services/web-apps/rss-bridge.nix b/nixos/modules/services/web-apps/rss-bridge.nix
+> @@ -40,27 +60,30 @@ in
+> [...]
+>  
+>        group = mkOption {
+>          type = types.str;
+> -        default = "nginx";
+> +        default = if cfg.webserver == null then "rss-bridge" else cfg.webserver;
+> +        defaultText = "{option}`config.services.rss-bridge.webserver` or \"rss-bridge\"";
+>          description = ''
+>            Group under which the web-application run.
 
-can't this be removed from master now that 28 is eol?
+```suggestion
+          Group under which the web-application runs.
+```

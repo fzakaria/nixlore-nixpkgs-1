@@ -1,46 +1,24 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harper: 0.19.1 -> 0.20.0
-Date: Tue, 11 Feb 2025 12:39:22 +0000
-Message-ID: <381147.patch.dfa0e1732755@nixpkgs.nixlore.dev>
-In-Reply-To: <381147@nixpkgs.nixlore.dev>
-References: <381147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_22: 22.13.1 -> 22.14.0
+Date: Tue, 11 Feb 2025 12:41:29 +0000
+Message-ID: <381127.c2650709947@nixpkgs.nixlore.dev>
+In-Reply-To: <381127@nixpkgs.nixlore.dev>
+References: <381127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381147/commits/dfa0e1732755e3ebbc57421e486410b1b5d11385
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381127#issuecomment-2650709947
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Automattic/harper/compare/v0.19.1...v0.20.0
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-Changelog: https://github.com/Automattic/harper/releases/tag/v0.20.0
----
- pkgs/by-name/ha/harper/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ha/harper/package.nix b/pkgs/by-name/ha/harper/package.nix
-index 772784a79e42..04459f608807 100644
---- a/pkgs/by-name/ha/harper/package.nix
-+++ b/pkgs/by-name/ha/harper/package.nix
-@@ -6,17 +6,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "harper";
--  version = "0.19.1";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "Automattic";
-     repo = "harper";
-     rev = "v${version}";
--    hash = "sha256-3W/pFtI8G9GOEXt1nCpoy+vp6+59Ya3oqlx2EttGEIk=";
-+    hash = "sha256-8JeF1HxsP+Y+C1g3YJ0B0+JHoRFkBjz4/T8rVr2KgGw=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-xPppf2YRgvGqmFBFLZl8XF5apGUX6kICE0jp2nx++io=";
-+  cargoHash = "sha256-uVjDFo5mJi4Xbq0Z+XOjy5VqXqkm0a+4xu+dVnjWXCU=";
- 
-   meta = {
-     description = "Grammar Checker for Developers";
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-381127-to-release-24.11 origin/release-24.11
+cd .worktree/backport-381127-to-release-24.11
+git switch --create backport-381127-to-release-24.11
+git cherry-pick -x 757d2836919966eef06ed5c4af0647a6f2c297f4
+```

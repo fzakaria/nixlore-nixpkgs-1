@@ -1,12 +1,12 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/49] haskellPackages.tagtree: remove jailbreak
-Date: Tue, 11 Feb 2025 20:14:07 +0000
-Message-ID: <381264.patch.4ad721c65e1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/49] haskellPackages.polysemy: remove jailbreak
+Date: Tue, 11 Feb 2025 20:14:08 +0000
+Message-ID: <381264.patch.964c58f1b5cf@nixpkgs.nixlore.dev>
 In-Reply-To: <381264@nixpkgs.nixlore.dev>
 References: <381264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381264/commits/4ad721c65e1f11981557911e4f64e20484c6c212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381264/commits/964c58f1b5cf0c6eee810ce8dea92a6468f04471
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Works!
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 2c3a4a6bdf1b..7c28b31e1d74 100644
+index 7c28b31e1d74..3cc1b4c84c9a 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2594,7 +2594,6 @@ self: super: {
-   heist-extra = doJailbreak super.heist-extra;  # base <4.18.0.0.0
-   unionmount = doJailbreak super.unionmount;  # base <4.18
-   tailwind = doJailbreak super.tailwind;  # base <=4.17.0.0
--  tagtree = doJailbreak super.tagtree;  # base <=4.17  https://github.com/srid/tagtree/issues/1
-   commonmark-wikilink = doJailbreak super.commonmark-wikilink; # base <4.18.0.0.0
+@@ -2620,9 +2620,6 @@ self: super: {
+   # https://github.com/tweag/webauthn/issues/166
+   webauthn = dontCheck super.webauthn;
  
-   # 2024-03-02: Apply unreleased changes necessary for compatibility
+-  # doctest <0.19
+-  polysemy = doJailbreak super.polysemy;
+-
+   # multiple bounds too strict
+   co-log-polysemy = doJailbreak super.co-log-polysemy;
+   co-log-polysemy-formatting = doJailbreak super.co-log-polysemy-formatting;

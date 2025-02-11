@@ -1,17 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] charmcraft: 3.2.2 -> 3.4.2
-Date: Tue, 11 Feb 2025 21:38:57 +0000
-Message-ID: <381233.r2610113979@nixpkgs.nixlore.dev>
-In-Reply-To: <381233@nixpkgs.nixlore.dev>
-References: <381233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libguestfs-appliance-debian: init at 1.54.1
+Date: Tue, 11 Feb 2025 21:40:12 +0000
+Message-ID: <381224.c2652128673@nixpkgs.nixlore.dev>
+In-Reply-To: <381224@nixpkgs.nixlore.dev>
+References: <381224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381233#pullrequestreview-2610113979
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381224#issuecomment-2652128673
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I was curious to see if this had ever been done before in Nixpkgs and the answer seems to be yes... once.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/368081
+
+It still seems like it's better than the status quo, but it definitely leaves me with a lot of questions. Certainly it has a much lower maintenance burden than basically building the image manually, but it also seems like it is unlikely to be synced with libguestfs very often.
+
+An interesting problem.

@@ -1,27 +1,46 @@
-From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny-{unwrapped,desktop}: 4.2.3 -> 4.3.0
-Date: Tue, 11 Feb 2025 19:13:43 +0000
-Message-ID: <381087.rc1951451792@nixpkgs.nixlore.dev>
-In-Reply-To: <381087.patch.7b58efdeb98c@nixpkgs.nixlore.dev>
-References: <381087@nixpkgs.nixlore.dev> <381087.patch.7b58efdeb98c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freebsd.mount_nullfs: init
+Date: Tue, 11 Feb 2025 19:14:05 +0000
+Message-ID: <381258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381087#discussion_r1951451792
-X-GitHub-Login: hexadecimalDinosaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381258
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
-> @@ -14,26 +13,30 @@
-> [...]
->      tag = "v${version}";
-> -    hash = "sha256-yNGzgkZXz/VroGGnZFqo5n2v3cE6/tvpQv5U4p27row=";
-> +    hash = "sha256-qmgQV5WRb1rFFPIWiI4tLC+CB264y4/qQS5kDwQOaCk=";
->    };
->  
->    sourceRoot = "${src.name}/src-tauri";
->  
-> +  # Temporary hack: https://github.com/cinnyapp/cinny-desktop/issues/415
+## Things done
 
-Should be unnecessary in v4.3.1 if https://github.com/cinnyapp/cinny-desktop/pull/417 works, should test if patch file is unnecessary
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+  - [x] x86_64-freebsd (cross)
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381258
+base-commit: 05c6720a0f56c236d58115f2b82e5570684df2af

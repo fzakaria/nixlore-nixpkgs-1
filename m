@@ -1,35 +1,34 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/49] haskellPackages.persistent-postgresql: enable tests
-Date: Tue, 11 Feb 2025 20:13:36 +0000
-Message-ID: <381264.patch.4c884c786ef9@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/49] haskellPackages.persistent-sqlite: enable tests
+Date: Tue, 11 Feb 2025 20:13:37 +0000
+Message-ID: <381264.patch.b8dc38394d43@nixpkgs.nixlore.dev>
 In-Reply-To: <381264@nixpkgs.nixlore.dev>
 References: <381264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381264/commits/4c884c786ef94565f4141b37b2de24d9a104344f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381264/commits/b8dc38394d436fe773306c111fb4bfe0e5ac3437
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream issue is fixed.
+Issue closed.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 6e9c29b82bf0..c75b46acaf77 100644
+index c75b46acaf77..8d0653946037 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1490,11 +1490,6 @@ self: super: {
-           sed -i test/PgInit.hs \
-             -e s^'host=" <> host <> "'^^
-         '';
--        # https://github.com/commercialhaskell/stackage/issues/6884
--        # persistent-postgresql-2.13.5.1 needs persistent-test >= 2.13.1.3 which
--        # is incompatible with the stackage version of persistent, so the tests
--        # are disabled temporarily.
--        doCheck = false;
-         preCheck = drv.preCheck or "" + ''
-           PGDATABASE=test
-           PGUSER=test
+@@ -1502,10 +1502,6 @@ self: super: {
+       # https://github.com/NixOS/nixpkgs/issues/198495
+       (dontCheckIf (!pkgs.postgresql.doCheck) super.persistent-postgresql);
+ 
+-  # Test suite requires a later version of persistent-test which depends on persistent 2.14
+-  # https://github.com/commercialhaskell/stackage/issues/6884
+-  persistent-sqlite = dontCheck super.persistent-sqlite;
+-
+   # Needs matching lsp-types
+   lsp_2_4_0_0 = super.lsp_2_4_0_0.override {
+     lsp-types = self.lsp-types_2_1_1_0;

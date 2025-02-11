@@ -1,15 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-upstream: 1.2.0 -> 1.5.0
-Date: Tue, 11 Feb 2025 19:41:05 +0000
-Message-ID: <381077.merged.1739302865@nixpkgs.nixlore.dev>
-In-Reply-To: <381077@nixpkgs.nixlore.dev>
-References: <381077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnutls: 3.8.6 -> 3.8.9
+Date: Tue, 11 Feb 2025 19:42:44 +0000
+Message-ID: <381242.c2651898272@nixpkgs.nixlore.dev>
+In-Reply-To: <381242@nixpkgs.nixlore.dev>
+References: <381242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381077
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381242#issuecomment-2651898272
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48ca613d52610f30ae7fd795e9311ac9c9074a2c.
+I've been following their atom feed, but the last version in there is 3.8.4 😠

@@ -1,15 +1,26 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glance: 0.6.4 -> 0.7.1
-Date: Tue, 11 Feb 2025 14:14:44 +0000
-Message-ID: <380848.merged.1739283284@nixpkgs.nixlore.dev>
-In-Reply-To: <380848@nixpkgs.nixlore.dev>
-References: <380848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koboldcpp: 1.82.4 -> 1.83.1
+Date: Tue, 11 Feb 2025 14:19:32 +0000
+Message-ID: <380684.c2650962558@nixpkgs.nixlore.dev>
+In-Reply-To: <380684@nixpkgs.nixlore.dev>
+References: <380684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380848
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380684#issuecomment-2650962558
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as db43d077d2e149e6fa99394405b8412387fdb421.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380684`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- koboldcpp

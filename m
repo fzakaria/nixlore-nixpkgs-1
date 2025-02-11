@@ -1,21 +1,27 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/rss-bridge: fix pool, add package, add webserver + test
-Date: Tue, 11 Feb 2025 20:56:52 +0000
-Message-ID: <379189.r2610018253@nixpkgs.nixlore.dev>
-In-Reply-To: <379189@nixpkgs.nixlore.dev>
-References: <379189@nixpkgs.nixlore.dev>
+Date: Tue, 11 Feb 2025 21:48:33 +0000
+Message-ID: <379189.rc1951656948@nixpkgs.nixlore.dev>
+In-Reply-To: <379189.rc1951586876@nixpkgs.nixlore.dev>
+References: <379189@nixpkgs.nixlore.dev> <379189.rc1951586876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379189#pullrequestreview-2610018253
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379189#discussion_r1951656948
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/rss-bridge.nix b/nixos/modules/services/web-apps/rss-bridge.nix
+> @@ -40,27 +60,30 @@ in
+> [...]
+>  
+>        group = mkOption {
+>          type = types.str;
+> -        default = "nginx";
+> +        default = if cfg.webserver == null then "rss-bridge" else cfg.webserver;
+> +        defaultText = "{option}`config.services.rss-bridge.webserver` or \"rss-bridge\"";
+>          description = ''
+>            Group under which the web-application run.
 
-LGTM
-
-just found a small typo that isn't even in a line of code that this pr changes
-
-Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>
+thanks i even simplified the `default` expression.

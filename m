@@ -1,25 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] charmcraft: 3.2.2 -> 3.4.2
-Date: Tue, 11 Feb 2025 20:56:20 +0000
-Message-ID: <381233.rc1951590166@nixpkgs.nixlore.dev>
-In-Reply-To: <381233.rc1951542004@nixpkgs.nixlore.dev>
-References: <381233@nixpkgs.nixlore.dev> <381233.rc1951542004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/49] haskellPackages: clean up overrides (part 2)
+Date: Tue, 11 Feb 2025 20:57:48 +0000
+Message-ID: <381264.rc1951591915@nixpkgs.nixlore.dev>
+In-Reply-To: <381264.patch.33b132c6557a@nixpkgs.nixlore.dev>
+References: <381264@nixpkgs.nixlore.dev> <381264.patch.33b132c6557a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381233#discussion_r1951590166
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381264#discussion_r1951591915
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/craft-parts/default.nix b/pkgs/development/python-modules/craft-parts/default.nix
-> @@ -94,6 +96,10 @@ buildPythonPackage rec {
->        "tests/unit/packages/test_apt_cache.py"
->        "tests/unit/packages/test_deb.py"
->        "tests/unit/packages/test_chisel.py"
-> +      # Relies upon presence of java binaries
-> +      "tests/unit/plugins/test_ant_plugin.py"
-> +      "tests/unit/plugins/test_java_plugin.py"
-> +      "tests/unit/plugins/test_maven_plugin.py"
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1461,8 +1461,6 @@ self: super: {
+>  
+>    # Chart-tests needs and compiles some modules from Chart itself
+>    Chart-tests = overrideCabal (old: {
+> -    # https://github.com/timbod7/haskell-chart/issues/233
+> -    jailbreak = true;
 
-I understand, but I don't think it adds complexity. In any case, you decide.
+impossible to test at the moment thanks to gtk…

@@ -1,15 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonmail-bridge: 3.16.0 -> 3.17.0
-Date: Tue, 11 Feb 2025 02:20:30 +0000
-Message-ID: <380905.merged.1739240430@nixpkgs.nixlore.dev>
-In-Reply-To: <380905@nixpkgs.nixlore.dev>
-References: <380905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.miso-examples: build with js backend
+Date: Tue, 11 Feb 2025 02:21:44 +0000
+Message-ID: <380737.c2649667478@nixpkgs.nixlore.dev>
+In-Reply-To: <380737@nixpkgs.nixlore.dev>
+References: <380737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380905
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380737#issuecomment-2649667478
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f5198c541172f46867427d4160cc9a2918414a0.
+Confirmed this builds with the 1.8.7 versions. 
+Given `miso-examples` doesn't actually run yet with `pkgsCross.ghcjs` (some linking stuff ?) and it's not a library, I'm drafting until we next bump hackage.

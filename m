@@ -1,26 +1,17 @@
 From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] orchard: 0.26.4 -> 0.27.1
-Date: Tue, 11 Feb 2025 17:17:39 +0000
-Message-ID: <381175.c2651512507@nixpkgs.nixlore.dev>
+Date: Tue, 11 Feb 2025 17:17:45 +0000
+Message-ID: <381175.r2609459923@nixpkgs.nixlore.dev>
 In-Reply-To: <381175@nixpkgs.nixlore.dev>
 References: <381175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381175#issuecomment-2651512507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381175#pullrequestreview-2609459923
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 381175`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- orchard
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>

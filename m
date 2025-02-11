@@ -1,15 +1,17 @@
-From: "ryanseipp" <ryanseipp@users.noreply.github.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: eas-cli: Fails to build due to broken symlink
-Date: Tue, 11 Feb 2025 19:07:45 +0000
-Message-ID: <381253.closed.1739300865@nixpkgs.nixlore.dev>
-In-Reply-To: <381253@nixpkgs.nixlore.dev>
-References: <381253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jefferson: 0.4.5 -> 0.4.6
+Date: Tue, 11 Feb 2025 19:07:49 +0000
+Message-ID: <381213.r2609769180@nixpkgs.nixlore.dev>
+In-Reply-To: <381213@nixpkgs.nixlore.dev>
+References: <381213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381253
-X-GitHub-Login: ryanseipp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381213#pullrequestreview-2609769180
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Approved.
+
+Reviewed-by: tnias <tnias@users.noreply.github.com>

@@ -1,33 +1,31 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/49] haskellPackages.http-client-restricted: remove jailbreak
-Date: Tue, 11 Feb 2025 20:13:43 +0000
-Message-ID: <381264.patch.87b0b5be98b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/49] haskellPackages.vivid-osc: enable tests
+Date: Tue, 11 Feb 2025 20:13:44 +0000
+Message-ID: <381264.patch.a5408d0bfa57@nixpkgs.nixlore.dev>
 In-Reply-To: <381264@nixpkgs.nixlore.dev>
 References: <381264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381264/commits/87b0b5be98b44ce75c529be3be00551f878d033c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381264/commits/a5408d0bfa57e8b09a2f430bc589b526782aff27
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works by now!
+They pass.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 09e2a0abcffe..35a6523a5fc2 100644
+index 35a6523a5fc2..775c1a5e1b32 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1883,9 +1883,6 @@ self: super: {
-   # 2025-02-11: Too strict bounds on hedgehog < 1.5
+@@ -1884,7 +1884,6 @@ self: super: {
    nothunks = doJailbreak super.nothunks;
  
--  # Allow building with older versions of http-client.
--  http-client-restricted = doJailbreak super.http-client-restricted;
--
    # Test suite fails, upstream not reachable for simple fix (not responsive on github)
-   vivid-osc = dontCheck super.vivid-osc;
+-  vivid-osc = dontCheck super.vivid-osc;
    vivid-supercollider = dontCheck super.vivid-supercollider;
+ 
+   # Test suite does not compile.

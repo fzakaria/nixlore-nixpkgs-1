@@ -1,17 +1,17 @@
-From: "xgroleau" <xgroleau@users.noreply.github.com>
+From: "lschuermann" <lschuermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] probe-rs-tools: 0.26.0 -> 0.27.0
-Date: Tue, 11 Feb 2025 14:54:56 +0000
-Message-ID: <381038.r2609015649@nixpkgs.nixlore.dev>
-In-Reply-To: <381038@nixpkgs.nixlore.dev>
-References: <381038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: don't add hostname / FQDN entries to `/etc/hosts`
+Date: Tue, 11 Feb 2025 14:58:25 +0000
+Message-ID: <380987.c2651072092@nixpkgs.nixlore.dev>
+In-Reply-To: <380987@nixpkgs.nixlore.dev>
+References: <380987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381038#pullrequestreview-2609015649
-X-GitHub-Login: xgroleau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380987#issuecomment-2651072092
+X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> If I uncomment the virtualisation.vlans line, the test now fails.
 
-Reviewed-by: xgroleau <xgroleau@users.noreply.github.com>
+@alyssais Put in a different way, with this change your test would always be expected to fail for a regular (non-test) NixOS system that does not have explicit `hosts`-entries or DNS records for its FQDN set up. It only works _because_ its run in the test environment.

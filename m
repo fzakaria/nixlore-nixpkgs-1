@@ -1,37 +1,35 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] azure-cli-extensions.networkcloud: 2.0.0 -> 3.0.0b1
-Date: Tue, 11 Feb 2025 09:24:03 +0000
-Message-ID: <381115.patch.ab755113086c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] azure-cli-extensions.bastion: 1.3.1 -> 1.4.0
+Date: Tue, 11 Feb 2025 09:24:04 +0000
+Message-ID: <381115.patch.38e1a16a5280@nixpkgs.nixlore.dev>
 In-Reply-To: <381115@nixpkgs.nixlore.dev>
 References: <381115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381115/commits/ab755113086cd5561b7d3c2a0a29fdcb3e808fec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381115/commits/38e1a16a5280df87c41d311ddd69b91bcbda70a3
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/az/azure-cli/extensions-generated.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/az/azure-cli/extensions-generated.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 7be9444f9699..61d7b1d6f1d0 100644
+index 61d7b1d6f1d0..4b4b80c83640 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -729,10 +729,10 @@
+@@ -169,9 +169,9 @@
    },
-   "networkcloud": {
-     "pname": "networkcloud",
--    "version": "2.0.0",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/networkcloud-2.0.0-py3-none-any.whl",
--    "hash": "sha256-8ntKTSkGJwdhHJCeClEd7A0cUgRed8sV/l7qP5jAQhQ=",
--    "description": "Support for Azure Operator Nexus network cloud commands based on 2024-07-01 API version"
-+    "version": "3.0.0b1",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/networkcloud-3.0.0b1-py3-none-any.whl",
-+    "hash": "sha256-YGCfBmwvotljUiwopPmRGLx+4T3NOdp8YySgF9ro+KY=",
-+    "description": "Support for Azure Operator Nexus network cloud commands based on 2024-10-01-preview API version"
+   "bastion": {
+     "pname": "bastion",
+-    "version": "1.3.1",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/bastion-1.3.1-py3-none-any.whl",
+-    "hash": "sha256-DMqkBnT8Mp/p+SV/hpwxnGTWyJwChmSm/1NOuu4dxek=",
++    "version": "1.4.0",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/bastion-1.4.0-py3-none-any.whl",
++    "hash": "sha256-G3kYIjI8MiRLO9ug2F6DjzL/V+I13xhIDTDhuq0t3jQ=",
+     "description": "Microsoft Azure Command-Line Tools Bastion Extension"
    },
-   "new-relic": {
-     "pname": "new-relic",
+   "billing-benefits": {

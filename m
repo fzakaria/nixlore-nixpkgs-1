@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Unbork journals audit logs and introduce audit option
-Date: Tue, 11 Feb 2025 21:33:46 +0000
-Message-ID: <379629.c2652117532@nixpkgs.nixlore.dev>
-In-Reply-To: <379629@nixpkgs.nixlore.dev>
-References: <379629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add name for tris203
+Date: Tue, 11 Feb 2025 21:44:52 +0000
+Message-ID: <379894.c2652136230@nixpkgs.nixlore.dev>
+In-Reply-To: <379894@nixpkgs.nixlore.dev>
+References: <379894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379629#issuecomment-2652117532
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379894#issuecomment-2652136230
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #381287
+Fix here: https://github.com/NixOS/nixpkgs/pull/381283

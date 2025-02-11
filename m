@@ -1,80 +1,106 @@
-From: "Pierre-Etienne Meunier" <pe@pijul.org>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustPlatform.defaultCrateOverrides: adding native support for PyO3 and mlua-sys
-Date: Tue, 11 Feb 2025 13:16:40 +0000
-Message-ID: <381161.patch.e20c3fa0a88e@nixpkgs.nixlore.dev>
-In-Reply-To: <381161@nixpkgs.nixlore.dev>
-References: <381161@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.aocd: fix build
+Date: Tue, 11 Feb 2025 13:16:41 +0000
+Message-ID: <381160.patch.320ebb3f9657@nixpkgs.nixlore.dev>
+In-Reply-To: <381160@nixpkgs.nixlore.dev>
+References: <381160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381161/commits/e20c3fa0a88e5a9fabd4e10c8e169362bbe222fc
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381160/commits/320ebb3f96579dfa5bf2a8c8400d98016d94faf7
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../rust/default-crate-overrides.nix          | 37 +++++++++++++++++++
- 1 file changed, 37 insertions(+)
+ .../python-modules/aocd/default.nix           | 53 ++++---------------
+ 1 file changed, 10 insertions(+), 43 deletions(-)
 
-diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
-index 407f7e652c38..87a3cceaa238 100644
---- a/pkgs/build-support/rust/default-crate-overrides.nix
-+++ b/pkgs/build-support/rust/default-crate-overrides.nix
-@@ -30,6 +30,12 @@
- , libtool
- , linux-pam
- , llvmPackages
-+, luajit
-+, luau
-+, lua5_1
-+, lua5_2
-+, lua5_3
-+, lua5_4
- , nettle
- , openssl
- , pango
-@@ -229,6 +235,32 @@ in
-     buildInputs = [ webkitgtk_4_1 ];
+diff --git a/pkgs/development/python-modules/aocd/default.nix b/pkgs/development/python-modules/aocd/default.nix
+index 88aa990fb644..d8a5ffd3cc30 100644
+--- a/pkgs/development/python-modules/aocd/default.nix
++++ b/pkgs/development/python-modules/aocd/default.nix
+@@ -9,6 +9,7 @@
+   pook,
+   pytest-freezegun,
+   pytest-mock,
++  pytest-cov-stub,
+   pytest-raisin,
+   pytest-socket,
+   pytestCheckHook,
+@@ -36,9 +37,9 @@ buildPythonPackage rec {
+     hash = "sha256-xR9CfyOUsKSSA/1zYi6kCK3oAaX6Kd625mKMWI+ZFMA=";
    };
  
-+  mlua-sys = attrs:
-+    let hasLuajit = builtins.elem "luajit" attrs.features;
-+        hasLuau = builtins.elem "luau" attrs.features;
-+        hasLua51 = builtins.elem "lua51" attrs.features;
-+        hasLua52 = builtins.elem "lua52" attrs.features;
-+        hasLua53 = builtins.elem "lua53" attrs.features;
-+        hasLua54 = builtins.elem "lua54" attrs.features;
-+    in
-+      {
-+        # `crate2nix` may enable the "vendored" feature if not run
-+        # with the proper Lua packages in the path. This is especially
-+        # likely to happen on the first run, when we haven't generated
-+        # the Cargo.nix to import these in the scope. Therefore, we
-+        # choose to disable the feature by default, as it can still be
-+        # overriden by consumers of these overrides.
-+        features = lib.lists.filter (k: k != "vendored") attrs.features;
-+        nativeBuildInputs = [ pkg-config ];
-+        buildInputs =
-+          lib.optional hasLuajit luajit ++
-+          lib.optional hasLuau luau ++
-+          lib.optional hasLua51 lua5_1 ++
-+          lib.optional hasLua52 lua5_2 ++
-+          lib.optional hasLua53 lua5_3 ++
-+          lib.optional hasLua54 lua5_4;
-+      };
-+
-   nettle-sys = attrs: {
-     nativeBuildInputs = [ pkg-config ];
-     buildInputs = [ nettle clang ];
-@@ -270,6 +302,11 @@ in
-     nativeBuildInputs = [ protobuf ];
-   };
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
  
-+  pyo3 = attrs: {
-+    nativeBuildInputs = [ pkg-config ];
-+    extraLinkFlags = [ "-L${python3}/lib" "-l${python3.libPrefix}" ];
-+  };
-+
-   rdkafka-sys = attr: {
-     nativeBuildInputs = [ pkg-config ];
-     buildInputs = [ rdkafka ];
+-  propagatedBuildInputs = [
++  dependencies = [
+     aocd-example-parser
+     beautifulsoup4
+     pebble
+@@ -57,56 +58,22 @@ buildPythonPackage rec {
+     pytest-raisin
+     pytest-socket
+     pytestCheckHook
++    pytest-cov-stub
+     requests-mock
+   ];
+ 
+-  # Too many failing tests
+-  preCheck = "rm pytest.ini";
+-
+-  disabledTests = [
+-    "test_results"
+-    "test_results_xmas"
+-    "test_run_error"
+-    "test_run_and_autosubmit"
+-    "test_run_and_no_autosubmit"
+-    "test_load_input_from_file"
+-    "test_examples_cache" # IndexError: list index out of range
+-    "test_example_partial" # ValueError: not enough values to unpack (expected 1, got 0)
+-    "test_run_against_examples" # AssertionError: assert '2022/25 - The Puzzle Title' in ''
+-    "test_aocd_no_examples" # SystemExit: 2
+-    "test_aocd_examples" # SystemExit: 2
+-    "test_aoce" # SystemExit: 1
+-
+-    # TypeError: sequence item 0: expected str instance, bool found
+-    # Likely because they use `pook.get` to get a webpage
+-    "test_submit_prevents_bad_guesses_too_high"
+-    "test_submit_prevents_bad_guesses_too_low"
+-    "test_submit_prevents_bad_guesses_known_incorrect"
+-    "test_submit_correct_answer"
+-    "test_correct_submit_reopens_browser_on_answer_page"
+-    "test_server_error"
+-    "test_submit_when_already_solved"
+-    "test_submitted_too_recently_autoretry"
+-    "test_submitted_too_recently_autoretry_quiet"
+-    "test_submit_when_submitted_too_recently_no_autoretry"
+-    "test_submit_wrong_answer "
+-    "test_correct_submit_records_good_answer"
+-    "test_submits_for_partb_when_already_submitted_parta"
+-    "test_submit_when_parta_solved_but_answer_unsaved"
+-    "test_submit_saves_both_answers_if_possible"
+-    "test_submit_puts_level1_by_default"
+-    "test_cannot_submit_same_bad_answer_twice"
+-    "test_submit_float_warns"
++  pytestFlagsArray = [
++    "tests/"
+   ];
+ 
+   pythonImportsCheck = [ "aocd" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Get your Advent of Code data with a single import statement";
+     homepage = "https://github.com/wimglenn/advent-of-code-data";
+     changelog = "https://github.com/wimglenn/advent-of-code-data/releases/tag/${src.tag}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ aadibajpai ];
+-    platforms = platforms.unix;
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ aadibajpai ];
++    platforms = lib.platforms.unix;
+   };
+ }

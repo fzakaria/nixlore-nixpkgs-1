@@ -1,56 +1,47 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnutls: adapt linking after 3.8.8
-Date: Tue, 11 Feb 2025 18:30:02 +0000
-Message-ID: <381242.patch.41143fe5d693@nixpkgs.nixlore.dev>
-In-Reply-To: <381242@nixpkgs.nixlore.dev>
-References: <381242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_6_6: 6.6.76 -> 6.6.77
+Date: Tue, 11 Feb 2025 18:31:36 +0000
+Message-ID: <381243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381242/commits/41143fe5d693bf9630e0bf2bf57a4938bd47ad2d
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381243
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream:
-** build: More flexible library linking options for compression libraries, TPM, and liboqs support
-   The configure options, --with-zstd, --with-brotli, --with-zlib,
-   --with-tpm2, and --with-liboqs now take 4 states:
-   yes/link/dlopen/no, to specify how the libraries are linked or
-   loaded.
+https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.6.77
 
-I haven't figure out how to easily avoid ENABLE_DLOPEN from configure,
-but we don't have the other libraries so far, so it's simple anyway.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/gnutls/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
-index 293d011f9db4..09f11e5a9c5c 100644
---- a/pkgs/development/libraries/gnutls/default.nix
-+++ b/pkgs/development/libraries/gnutls/default.nix
-@@ -76,15 +76,6 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     ./nix-ssl-cert-file.patch
--    # Revert https://gitlab.com/gnutls/gnutls/-/merge_requests/1800
--    # dlopen isn't as easy in NixPkgs, as noticed in tests broken by this.
--    # Without getting the libs into RPATH they won't be found.
--    (fetchpatch2 {
--      name = "revert-dlopen-compression.patch";
--      url = "https://gitlab.com/gnutls/gnutls/-/commit/8584908d6b679cd4e7676de437117a793e18347c.diff";
--      revert = true;
--      hash = "sha256-r/+Gmwqy0Yc1LHL/PdPLXlErUBC5JxquLzCBAN3LuRM=";
--    })
-   ];
- 
-   # Skip some tests:
-@@ -122,6 +113,8 @@ stdenv.mkDerivation rec {
-       "--disable-doc"
-     ] ++ lib.optionals (stdenv.hostPlatform.isLinux && tpmSupport) [
-       "--with-trousers-lib=${trousers}/lib/libtspi.so"
-+    ] ++ [ # do not dlopen in nixpkgs
-+        "--with-zlib=link"
-     ];
- 
-   enableParallelBuilding = true;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381243
+base-commit: 9179795c88caff48179cee6367609e5eac5152f6

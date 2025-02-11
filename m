@@ -1,30 +1,27 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msnake: init at 0.1.1-unstable-2020-02-01
-Date: Tue, 11 Feb 2025 20:52:15 +0000
-Message-ID: <380682.rc1951585193@nixpkgs.nixlore.dev>
-In-Reply-To: <380682.patch.44f6a48030bb@nixpkgs.nixlore.dev>
-References: <380682@nixpkgs.nixlore.dev> <380682.patch.44f6a48030bb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anarch: init at 1.0-unstable-2023-09-08
+Date: Tue, 11 Feb 2025 20:52:44 +0000
+Message-ID: <380714.rc1951585725@nixpkgs.nixlore.dev>
+In-Reply-To: <380714.patch.f0e6d1f1825d@nixpkgs.nixlore.dev>
+References: <380714@nixpkgs.nixlore.dev> <380714.patch.f0e6d1f1825d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380682#discussion_r1951585193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380714#discussion_r1951585725
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ms/msnake/package.nix b/pkgs/by-name/ms/msnake/package.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/by-name/an/anarch/package.nix b/pkgs/by-name/an/anarch/package.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> +  cmake,
-> +  ncurses,
+> +  fetchFromGitLab,
+> +  SDL2,
+> +  xorg,
 > +}:
 > +
 > +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "msnake";
-> +  # last release tag was 13 years ago
-> +  version = "0.1.1-unstable-2025-02-09";
+> +  pname = "anarch";
+> +  version = "1.0-unstable-2025-02-09";
 
-```suggestion
-  version = "0.1.1-unstable-2020-02-01";
-```
 This should be the date of the commit.

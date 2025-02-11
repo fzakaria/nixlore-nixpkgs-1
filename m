@@ -1,45 +1,52 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [WIP] botan3: 3.6,1 -> 3.7.1
-Date: Tue, 11 Feb 2025 07:19:01 +0000
-Message-ID: <381091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] esdm: fix defaults for botan 3.7.1
+Date: Tue, 11 Feb 2025 07:19:02 +0000
+Message-ID: <381091.patch.69c65f2928b5@nixpkgs.nixlore.dev>
+In-Reply-To: <381091@nixpkgs.nixlore.dev>
+References: <381091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381091/commits/69c65f2928b5c147bb100ed0187b9ae83e3c01ea
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
+ pkgs/by-name/es/esdm/package.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381091
-base-commit: fa47dec08ee3c89dd2a1cacd587f2b3852fdf2de
+diff --git a/pkgs/by-name/es/esdm/package.nix b/pkgs/by-name/es/esdm/package.nix
+index f99227535c51..3a686220ca49 100644
+--- a/pkgs/by-name/es/esdm/package.nix
++++ b/pkgs/by-name/es/esdm/package.nix
+@@ -23,13 +23,13 @@
+   drngChaCha20 ? false, # set the default drng callback
+   ais2031 ? false, # set the seeding strategy to be compliant with AIS 20/31
+   sp80090c ? false, # set compliance with NIST SP800-90C
+-  cryptoBackend ? "botan", # set backend for hash and drbg operations
++  cryptoBackend ? "builtin", # set backend for hash and drbg operations
+   linuxDevFiles ? true, # enable linux /dev/random and /dev/urandom support
+   linuxGetRandom ? true, # enable linux getrandom support
+   hashSha512 ? false, # set the conditioning hash: SHA2-512
+   hashSha3_512 ? true, # set the conditioning hash: SHA3-512
+-  openSSLRandProvider ? true, # build ESDM provider for OpenSSL 3.x
+-  botanRng ? true, # build ESDM class for Botan 3.x
++  openSSLRandProvider ? false, # build ESDM provider for OpenSSL 3.x
++  botanRng ? false, # build ESDM class for Botan 3.x
+ 
+   # client-related options (handle with care, consult source code and meson options)
+   # leave as is if in doubt
+@@ -56,10 +56,7 @@
+ 
+ assert drngHashDrbg != drngChaCha20;
+ assert hashSha512 != hashSha3_512;
+-assert
+-  cryptoBackend == "openssl"
+-  || cryptoBackend == "botan"
+-  || cryptoBackend == "builtin" "Unsupported ESDM crypto backend";
++assert cryptoBackend == "openssl" || cryptoBackend == "botan" || cryptoBackend == "builtin";
+ 
+ stdenv.mkDerivation rec {
+   pname = "esdm";

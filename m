@@ -1,60 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.objsize: 0.7.0 -> 0.7.1
-Date: Tue, 11 Feb 2025 21:52:33 +0000
-Message-ID: <381190.c2652149088@nixpkgs.nixlore.dev>
-In-Reply-To: <381190@nixpkgs.nixlore.dev>
-References: <381190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/49] haskellPackages: clean up overrides (part 2)
+Date: Tue, 11 Feb 2025 21:52:43 +0000
+Message-ID: <381264.rc1951661367@nixpkgs.nixlore.dev>
+In-Reply-To: <381264.rc1951583888@nixpkgs.nixlore.dev>
+References: <381264@nixpkgs.nixlore.dev> <381264.rc1951583888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381190#issuecomment-2652149088
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381264#discussion_r1951661367
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1992,8 +1992,7 @@ self: super: {
+>    # https://github.com/obsidiansystems/database-id/issues/1
+>    database-id-class = doJailbreak super.database-id-class;
+>  
+> -  # https://github.com/softwarefactory-project/matrix-client-haskell/issues/36
+> -  # Restrictive bounds on aeson
+> +  # 2025-02-11: Restrictive bounds on base64
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 381190`
-
----
-### `x86_64-linux`
-
-  :x: 14 packages failed to build:
-
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-server-ydoc
-- python312Packages.jupyter-server-ydoc.dist
-- python312Packages.pycrdt-websocket
-- python312Packages.pycrdt-websocket.dist
-- python313Packages.apache-beam
-- python313Packages.apache-beam.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-server-ydoc
-- python313Packages.jupyter-server-ydoc.dist
-- python313Packages.pycrdt-websocket
-- python313Packages.pycrdt-websocket.dist
-
-  :white_check_mark: 18 packages built:
-
-- marimo (python312Packages.marimo)
-- marimo.dist (python312Packages.marimo.dist)
-- python312Packages.apache-beam
-- python312Packages.apache-beam.dist
-- python312Packages.jupyter-ydoc
-- python312Packages.jupyter-ydoc.dist
-- python312Packages.objsize
-- python312Packages.objsize.dist
-- python312Packages.pycrdt
-- python312Packages.pycrdt.dist
-- python313Packages.jupyter-ydoc
-- python313Packages.jupyter-ydoc.dist
-- python313Packages.marimo
-- python313Packages.marimo.dist
-- python313Packages.objsize
-- python313Packages.objsize.dist
-- python313Packages.pycrdt
-- python313Packages.pycrdt.dist
+Ref https://github.com/softwarefactory-project/matrix-client-haskell/issues/40

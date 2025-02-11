@@ -1,35 +1,27 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freebsd.mount_nullfs: init
-Date: Tue, 11 Feb 2025 19:14:06 +0000
-Message-ID: <381258.patch.6fd9de8bb1f0@nixpkgs.nixlore.dev>
-In-Reply-To: <381258@nixpkgs.nixlore.dev>
-References: <381258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny-{unwrapped,desktop}: 4.2.3 -> 4.3.0
+Date: Tue, 11 Feb 2025 19:14:08 +0000
+Message-ID: <381087.rc1951452511@nixpkgs.nixlore.dev>
+In-Reply-To: <381087.patch.7b58efdeb98c@nixpkgs.nixlore.dev>
+References: <381087@nixpkgs.nixlore.dev> <381087.patch.7b58efdeb98c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381258/commits/6fd9de8bb1f0cead4ae279a5452cafb1f51e173a
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381087#discussion_r1951452511
+X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/bsd/freebsd/pkgs/mount_nullfs.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
- create mode 100644 pkgs/os-specific/bsd/freebsd/pkgs/mount_nullfs.nix
+> diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
+> @@ -14,26 +13,30 @@
+> [...]
+>    webkitgtk_4_0,
+>  }:
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "cinny-desktop";
+>    # We have to be using the same version as cinny-web or this isn't going to work.
+> -  version = "4.2.3";
+> +  version = "4.3.0";
 
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/mount_nullfs.nix b/pkgs/os-specific/bsd/freebsd/pkgs/mount_nullfs.nix
-new file mode 100644
-index 000000000000..32717aa22dd7
---- /dev/null
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/mount_nullfs.nix
-@@ -0,0 +1,10 @@
-+{
-+  lib,
-+  mkDerivation,
-+}:
-+mkDerivation {
-+  path = "sbin/mount_nullfs";
-+  extraPaths = [ "sbin/mount" ];
-+
-+  meta.platforms = lib.platforms.freebsd;
-+}
+Update to [v4.3.1](https://github.com/cinnyapp/cinny-desktop/releases/tag/v4.3.1)

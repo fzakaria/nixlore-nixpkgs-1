@@ -1,48 +1,101 @@
-From: "dansbandit" <dansbandit@users.noreply.github.com>
+From: "dansbandit" <4530687+dansbandit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocrodjvu: 0.13.2 -> 0.14; python3Packages.python-djvulibre: 0.9.1 -> 0.9.3
-Date: Tue, 11 Feb 2025 21:28:08 +0000
-Message-ID: <381285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocrodjvu: 0.13.2 -> 0.14; python3Packages.python-djvulibre: 0.9.1 -> 0.9.3
+Date: Tue, 11 Feb 2025 21:28:09 +0000
+Message-ID: <381285.patch.58dc404ae053@nixpkgs.nixlore.dev>
+In-Reply-To: <381285@nixpkgs.nixlore.dev>
+References: <381285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381285/commits/58dc404ae053730777f87a96b7366a6978695d16
 X-GitHub-Login: dansbandit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/FriedrichFroebel/ocrodjvu/releases/tag/0.14
-diff: https://github.com/FriedrichFroebel/ocrodjvu/compare/0.13.2...0.14
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/oc/ocrodjvu/package.nix          |  6 ++---
+ .../python-djvulibre/default.nix              | 25 ++++++++-----------
+ 2 files changed, 14 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381285
-base-commit: 5da264a9691e46f57fbf8c6a64e5b1a80812159e
+diff --git a/pkgs/by-name/oc/ocrodjvu/package.nix b/pkgs/by-name/oc/ocrodjvu/package.nix
+index e42ceb81f101..039660149e7b 100644
+--- a/pkgs/by-name/oc/ocrodjvu/package.nix
++++ b/pkgs/by-name/oc/ocrodjvu/package.nix
+@@ -20,14 +20,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "ocrodjvu";
+-  version = "0.13.2";
++  version = "0.14";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "FriedrichFroebel";
+     repo = "ocrodjvu";
+-    rev = version;
+-    hash = "sha256-EiMCrRFUAJbu9QLgKpFIKqigCZ77lpTDD6AvZuMbyhA=";
++    tag = version;
++    hash = "sha256-/TPo8YCE8JKKKBBeV12ilgTNDmuklwfy0TPI/7dBiOs=";
+   };
+ 
+   build-system = with python3Packages; [
+diff --git a/pkgs/development/python-modules/python-djvulibre/default.nix b/pkgs/development/python-modules/python-djvulibre/default.nix
+index 235e12246730..c505e132ee07 100644
+--- a/pkgs/development/python-modules/python-djvulibre/default.nix
++++ b/pkgs/development/python-modules/python-djvulibre/default.nix
+@@ -1,44 +1,41 @@
+ {
+   lib,
+-  buildPythonPackage,
++  python3Packages,
+   fetchFromGitHub,
+-  cython,
+   djvulibre,
+   ghostscript_headless,
+-  packaging,
+   pkg-config,
+-  setuptools,
+   unittestCheckHook,
+-  wheel,
+ }:
+ 
+-buildPythonPackage rec {
++python3Packages.buildPythonPackage rec {
+   pname = "python-djvulibre";
+-  version = "0.9.1";
++  version = "0.9.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "FriedrichFroebel";
+     repo = "python-djvulibre";
+     tag = version;
+-    hash = "sha256-5jOJyVPGJvR4YgxgJgyN47/OzsK3ASJXfn1Gt9y8rbs=";
++    hash = "sha256-ntDRntNxVchZm+i+qBbiZlfHAXJRKMin9Hi+BoJQjTM=";
+   };
+ 
+-  nativeBuildInputs = [
+-    cython
+-    packaging
++  build-system = [
++    python3Packages.cython
++    djvulibre
++    ghostscript_headless
+     pkg-config
+-    setuptools
+-    wheel
++    python3Packages.setuptools
+   ];
+ 
+-  buildInputs = [
++  dependencies = with python3Packages; [
+     djvulibre
+     ghostscript_headless
+   ];
+ 
+   preCheck = ''
+     rm -rf djvu
++    rm -rf tests/examples
+   '';
+ 
+   nativeCheckInputs = [ unittestCheckHook ];

@@ -1,62 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python313Packages.pyipma: refactor
-Date: Tue, 11 Feb 2025 00:15:47 +0000
-Message-ID: <381028.patch.1c79a28ec09b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.pyipma: fix typo
+Date: Tue, 11 Feb 2025 00:15:48 +0000
+Message-ID: <381028.patch.0070971e998e@nixpkgs.nixlore.dev>
 In-Reply-To: <381028@nixpkgs.nixlore.dev>
 References: <381028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381028/commits/1c79a28ec09bb340b31a1490622d76e15af16710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381028/commits/0070971e998e167e40c7148f66177ccdff4c3797
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyipma/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pyipma/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pyipma/default.nix b/pkgs/development/python-modules/pyipma/default.nix
-index d3e6460c7ded..c8c1611fe3b9 100644
+index c8c1611fe3b9..61d777e99be2 100644
 --- a/pkgs/development/python-modules/pyipma/default.nix
 +++ b/pkgs/development/python-modules/pyipma/default.nix
-@@ -10,23 +10,26 @@
-   pytest-asyncio,
-   pytestCheckHook,
-   pythonOlder,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "pyipma";
-   version = "3.0.9";
--  format = "setuptools";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.11";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
  
    src = fetchFromGitHub {
      owner = "dgomes";
--    repo = pname;
-+    repo =  "pyipma";
+-    repo =  "pyipma";
++    repo = "pyipma";
      tag = version;
      hash = "sha256-1EUOkNwNoZQEetJ5v6httas0S0a3bHLv/lDRXQsT/Ds=";
    };
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     aiohttp
-     geopy
-   ];
-@@ -52,7 +55,7 @@ buildPythonPackage rec {
-     description = "Library to retrieve information from Instituto Português do Mar e Atmosfera";
-     homepage = "https://github.com/dgomes/pyipma";
-     changelog = "https://github.com/dgomes/pyipma/releases/tag/${src.tag}";
--    license = with licenses; [ mit ];
-+    license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
- }

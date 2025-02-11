@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-cli: 2024.12.0 -> 2025.1.2
-Date: Mon, 10 Feb 2025 19:44:29 +0000
-Message-ID: <378937.merged.1739216669@nixpkgs.nixlore.dev>
-In-Reply-To: <378937@nixpkgs.nixlore.dev>
-References: <378937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musicpod: 1.12.0 -> 2.9.0
+Date: Tue, 11 Feb 2025 02:17:08 +0000
+Message-ID: <378895.r2607551569@nixpkgs.nixlore.dev>
+In-Reply-To: <378895@nixpkgs.nixlore.dev>
+References: <378895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378937
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378895#pullrequestreview-2607551569
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 618624ae7635b0178d2044317c1b106914741f6d.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

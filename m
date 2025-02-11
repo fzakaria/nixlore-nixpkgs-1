@@ -1,17 +1,15 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "dandedotdev" <dandedotdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clatd: 1.6 -> 2.0.0
-Date: Tue, 11 Feb 2025 09:43:51 +0000
-Message-ID: <380624.c2650283926@nixpkgs.nixlore.dev>
-In-Reply-To: <380624@nixpkgs.nixlore.dev>
-References: <380624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yew-fmt: init at 0.5.3
+Date: Tue, 11 Feb 2025 09:53:08 +0000
+Message-ID: <380912.c2650305295@nixpkgs.nixlore.dev>
+In-Reply-To: <380912@nixpkgs.nixlore.dev>
+References: <380912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380624#issuecomment-2650283926
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380912#issuecomment-2650305295
+X-GitHub-Login: dandedotdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version has breaking changes and could result in breaking users of the nixos clatd module.
-
-What's the normal nixpkgs way to handle this situation?
+I’ve pushed commits for the request changes. Thank you for your suggestions and attention!

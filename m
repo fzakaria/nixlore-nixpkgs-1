@@ -1,174 +1,101 @@
-From: "motiejus" <motiejus@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: frigate: NixOS-only high detector CPU usage when Coral is present
-Date: Tue, 11 Feb 2025 21:12:31 +0000
-Message-ID: <381280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] zoom-us: fix memory usage bug, add test, update
+Date: Tue, 11 Feb 2025 21:12:52 +0000
+Message-ID: <381281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381280
-X-GitHub-Login: motiejus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381281
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Upstream note
+*   Fix https://github.com/NixOS/nixpkgs/issues/371488 .
+*   Update zoom (supersede https://github.com/NixOS/nixpkgs/pull/369514 ).
+*   Add simple test for `zoom-us`.
+*   Fix an error message about missing `pipewire`.
 
-**This was first reported [upstream](https://github.com/blakeblackshear/frigate/discussions/16450) and we are quite convinced it is an environment/dependency bug, so filing a mostly-duplicate here.**
+This is done with four commits (see their messages for more information):
 
-This is for a NixOS-specific troubleshooting and NixOS-specific idea gathering.
+*   Add a simple test derivation that starts zoom and checks for the zoom window to appear.  This should help catching bad updates.
+*   Change the build recipe such that it is compatible with newer zoom versions: `zoom` eats all RAM as soon as it is touched by `patchelf`.  I haven't been able to uncover the reason for this.  However, by poking zoom inside a flatpak container and inside a `buildFHSEnv` container, it turned out it works well if called indirectly by calling the elf interpreter `ld-linux-x86-64.so.2` with the `zoom` binary as argument.  However, this generates a half-working zoom only -- e.g. it fails to play its usual notification sounds.  `strace` shows that it is looking for its files in the directory of the elf interpreter, because it assumes its own data files are stored where `/proc/self/exe` points to.  So we need to copy the elf interpreter in zooms data directory to make zoom find its files again.  Note that a symlink doesn't work -- apparently zoom follows that one.  Also settings argv0 doesn't help as this does not alter `/proc/self/exe`.
+*   Update to newest zoom version: This simply cherry-picks the commit from https://github.com/NixOS/nixpkgs/pull/369514 .
+*   `pipewire` is added to `PATH` to silence an error message.
 
-### The Problem
+Manipulating all those dynamic linking mechanisms felt awkward.  I guess this pull requests need thorough testing.
 
-Detector (process name `frigate.process:<camera name>`) shows high CPU usage, even though coral is configured.
-
-![2025-02-10_17:00:27_1021x78](https://github.com/user-attachments/assets/f71cc6c7-ff24-4984-aa5e-95d525ab25da)
-
-### Version + Hardware
-
-NixOS 24.11 + Frigate 0.14.1
-Hardware: Framework 12
-CPU `12th Gen Intel(R) Core(TM) i5-1240P`
-
-### Frigate config file
-```yaml
-cameras:
-  vno4-dome-panorama:
-    detect:
-      enabled: true
-    enabled: true
-    ffmpeg:
-      hwaccel_args: preset-vaapi
-      inputs:
-      - path: rtsp://frigate:{FRIGATE_RTSP_PASSWORD}@192.168.188.10/cam/realmonitor?channel=1&subtype=0
-        roles:
-        - audio
-        - record
-      - path: rtsp://frigate:{FRIGATE_RTSP_PASSWORD}@192.168.188.10/cam/realmonitor?channel=1&subtype=2
-        roles:
-        - detect
-      output_args:
-        record: preset-record-generic-audio-copy
-  vno4-dome-ptz:
-    detect:
-      enabled: true
-    enabled: true
-    ffmpeg:
-      inputs:
-      - path: rtsp://frigate:{FRIGATE_RTSP_PASSWORD}@192.168.188.10/cam/realmonitor?channel=2&subtype=0
-        roles:
-        - audio
-        - record
-      - path: rtsp://frigate:{FRIGATE_RTSP_PASSWORD}@192.168.188.10/cam/realmonitor?channel=2&subtype=2
-        roles:
-        - detect
-      output_args:
-        record: preset-record-generic-audio-copy
-database:
-  path: /var/lib/frigate/frigate.db
-detectors:
-  coral:
-    device: usb
-    enabled: true
-    type: edgetpu
-mqtt:
-  enabled: false
-record:
-  enabled: true
-  retain:
-    days: 7
-    mode: all
+  If you want to test it inside a NixOS installation, you can use this overlay
+```nix
+config.nixpkgs.overlays = [( finalPkgs: prevPkgs: {
+  zoom-us = prevPkgs.zoom-us.overrideAttrs (finalAttrs: prevAttrs: {
+    version = "6.3.6.6315";
+    src = finalPkgs.fetchurl {
+      url = "https://zoom.us/client/${finalAttrs.version}/zoom_x86_64.pkg.tar.xz";
+      hash = "sha256-QJR8SsMtyYBvd5G+mEjEEISkJJukCYeHErKrgs1uDQc=";
+    };
+    postFixup = finalPkgs.lib.replaceStrings
+      [
+        ''zopen zoom ZoomLauncher''
+        ''makeWrapper $out/opt/zoom/.zoom $out/opt/zoom/zoom''
+        '' PATH : ''
+      ]
+      [
+        ''zopen ZoomLauncher''
+        ''cp "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/opt/zoom/ld.so ; makeWrapper $out/opt/zoom/{ld.so,zoom} --add-flags $out/opt/zoom/.zoom''
+        '' PATH : ${finalPkgs.lib.makeBinPath [ finalPkgs.pipewire ]}:''
+      ]
+      prevAttrs.postFixup
+    ;
+  });
+})];
 ```
-### Frigate config
-```yaml
-systemctl status frigate | cat                                                                                                              19:05:36 [2/9611]
-● frigate.service
-     Loaded: loaded (/etc/systemd/system/frigate.service; enabled; preset: ignored)
-     Active: active (running) since Mon 2025-02-10 19:01:08 EET; 4min 28s ago
- Invocation: 048e4fbe96644a1dac840888bacb2d0c
-    Process: 2881253 ExecStartPre=/nix/store/8sn0j196x4qrnahwmncc8r070hkh62kz-unit-script-frigate-pre-start/bin/frigate-pre-start (code=exited, status=0/SUCCESS)
-    Process: 2881278 ExecStartPre=/nix/store/qmr6p29c5380rzmf0768rgrhlh9ffvlm-frigate-clear-cache (code=exited, status=0/SUCCESS)
-   Main PID: 2881286 (python3.12)
-         IP: 604.8M in, 11.9M out
-         IO: 20.2M read, 463.2M written
-      Tasks: 173 (limit: 38128)
-     Memory: 1.1G (peak: 1.1G)
-        CPU: 7min 26.088s
-     CGroup: /system.slice/frigate.service
-             ├─2881286 /nix/store/kjgslpdqchx1sm7a5h9xibi5rrqcqfnl-python3-3.12.8/bin/python3.12 -m frigate
-             ├─2881576 frigate.logger
-             ├─2881588 frigate.recording_manager
-             ├─2881597 frigate.review_segment_manager
-             ├─2881615 /nix/store/kjgslpdqchx1sm7a5h9xibi5rrqcqfnl-python3-3.12.8/bin/python3.12 -c "from multiprocessing.resource_tracker import main;main(55)"
-             ├─2881616 frigate.detector.coral
-             ├─2881618 frigate.output
-             ├─2881632 ffmpeg -threads 1 -f rawvideo -pix_fmt yuv420p -video_size 1280x720 -i pipe: -threads 1 -f mpegts -s 1280x720 -codec:v mpeg1video -q 8 -bf 0 pipe:
-             ├─2881637 ffmpeg -threads 1 -f rawvideo -pix_fmt yuv420p -video_size 1280x720 -i pipe: -threads 1 -f mpegts -s 1280x720 -codec:v mpeg1video -q 8 -bf 0 pipe:
-             ├─2881642 ffmpeg -threads 1 -f rawvideo -pix_fmt yuv420p -video_size 1280x720 -i pipe: -threads 1 -f mpegts -s 1280x720 -codec:v mpeg1video -q 8 -bf 0 pipe:
-             ├─2881643 frigate.process:vno4-dome-panorama
-             ├─2881656 frigate.process:vno4-dome-ptz
-             ├─2881665 frigate.capture:vno4-dome-panorama
-             ├─2881670 ffmpeg -hide_banner -loglevel warning -threads 2 -hwaccel_flags allow_profile_mismatch -hwaccel vaapi -hwaccel_device /dev/dri/renderD128 -hwaccel_output_format vaapi -
-user_agent "FFmpeg Frigate/0.14.1" -avoid_negative_ts make_zero -fflags +genpts+discardcorrupt -rtsp_transport tcp -timeout 5000000 -use_wallclock_as_timestamps 1 -i "rtsp://frigate:*@192.168.188.10/cam/realmonitor?channel=1&subtype=2" -r 5 -vf fps=5,scale_vaapi=w=1280:h=720:format=nv12,hwdownload,format=nv12,format=yuv420p -threads 2 -f rawvideo -pix_fmt yuv420p pipe:
-             ├─2881673 ffmpeg -hide_banner -loglevel warning -threads 2 -hwaccel_flags allow_profile_mismatch -hwaccel vaapi -hwaccel_device /dev/dri/renderD128 -hwaccel_output_format vaapi -
-user_agent "FFmpeg Frigate/0.14.1" -avoid_negative_ts make_zero -fflags +genpts+discardcorrupt -rtsp_transport tcp -timeout 5000000 -use_wallclock_as_timestamps 1 -i "rtsp://frigate:*@192.168.188.10/cam/realmonitor?channel=1&subtype=0" -f segment -segment_time 10 -segment_format mp4 -reset_timestamps 1 -strftime 1 -c copy /var/cache/frigate/vno4-dome-panorama@%Y%m%d%H%M%
-S%z.mp4
-             ├─2881674 frigate.capture:vno4-dome-ptz
-             ├─2881682 ffmpeg -hide_banner -loglevel warning -threads 2 -user_agent "FFmpeg Frigate/0.14.1" -avoid_negative_ts make_zero -fflags +genpts+discardcorrupt -rtsp_transport tcp -ti
-meout 5000000 -use_wallclock_as_timestamps 1 -i "rtsp://frigate:*@192.168.188.10/cam/realmonitor?channel=2&subtype=2" -r 5 -vf fps=5,scale=1280:720 -threads 2 -f rawvideo -pix_fmt yu
-v420p pipe:
-             └─2881685 ffmpeg -hide_banner -loglevel warning -threads 2 -user_agent "FFmpeg Frigate/0.14.1" -avoid_negative_ts make_zero -fflags +genpts+discardcorrupt -rtsp_transport tcp -ti
-meout 5000000 -use_wallclock_as_timestamps 1 -i "rtsp://frigate:*@192.168.188.10/cam/realmonitor?channel=2&subtype=0" -f segment -segment_time 10 -segment_format mp4 -reset_timestamp
-s 1 -strftime 1 -c copy /var/cache/frigate/vno4-dome-ptz@%Y%m%d%H%M%S%z.mp4
-```
-### Relevant Frigate log output
-```shell
-Feb 10 19:01:08 fwminex systemd[1]: Started frigate.service.
-Feb 10 19:01:08 fwminex frigate[2881286]: 2025-02-10 19:01:08.876136: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
-Feb 10 19:01:08 fwminex frigate[2881286]: 2025-02-10 19:01:08.901742: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
-Feb 10 19:01:08 fwminex frigate[2881286]: To enable the following instructions: AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
-Feb 10 19:01:12 fwminex frigate[2881286]: /nix/store/h3yf645zpckm2cdjs436zfwrsm3vbm4w-frigate-0.14.1/lib/python3.12/site-packages/frigate/util/services.py:299: SyntaxWarning: invalid escape sequence '\d'
-Feb 10 19:01:12 fwminex frigate[2881286]:   for result in re.findall('"Video/\d":{[a-z":\d.,%]+}', reading):
-Feb 10 19:01:12 fwminex frigate[2881576]: [2025-02-10 19:01:12] frigate.app                    INFO    : Starting Frigate (0.14.1)
-Feb 10 19:01:12 fwminex frigate[2881576]: [2025-02-10 19:01:12] frigate.app                    INFO    : Creating directory: /var/cache/frigate/model_cache
-Feb 10 19:01:12 fwminex frigate[2881576]: [2025-02-10 19:01:12] frigate.util.config            INFO    : Checking if frigate config needs migration...
-Feb 10 19:01:12 fwminex frigate[2881576]: [2025-02-10 19:01:12] frigate.util.config            ERROR   : Config file is read-only, unable to migrate config file.
-Feb 10 19:01:12 fwminex frigate[2881576]: [2025-02-10 19:01:12] frigate.util.services          WARNING : Did not detect hwaccel, using a GPU for accelerated video decoding is highly recommended
-Feb 10 19:01:13 fwminex frigate[2881286]: [rtsp @ 0x3136e3c0] method OPTIONS failed: 401 Unauthorized
-Feb 10 19:01:13 fwminex frigate[2881286]: [ WARN:0@4.296] global cap_gstreamer.cpp:1173 isPipelinePlaying OpenCV | GStreamer warning: GStreamer: pipeline have not been created
-Feb 10 19:01:13 fwminex frigate[2881286]: [ERROR:0@4.296] global cap.cpp:164 open VIDEOIO(GSTREAMER): raised OpenCV exception:
-Feb 10 19:01:13 fwminex frigate[2881286]: OpenCV(4.9.0) /build/source/modules/videoio/src/cap_gstreamer.cpp:1468: error: (-215:Assertion failed) uridecodebin in function 'open'
-Feb 10 19:01:13 fwminex frigate[2881286]: [rtsp @ 0x3136e3c0] method OPTIONS failed: 401 Unauthorized
-Feb 10 19:01:13 fwminex frigate[2881286]: [ WARN:0@4.539] global cap_gstreamer.cpp:1173 isPipelinePlaying OpenCV | GStreamer warning: GStreamer: pipeline have not been created
-Feb 10 19:01:13 fwminex frigate[2881286]: [ERROR:0@4.539] global cap.cpp:164 open VIDEOIO(GSTREAMER): raised OpenCV exception:
-Feb 10 19:01:13 fwminex frigate[2881286]: OpenCV(4.9.0) /build/source/modules/videoio/src/cap_gstreamer.cpp:1468: error: (-215:Assertion failed) uridecodebin in function 'open'
-Feb 10 19:01:13 fwminex frigate[2881576]: [2025-02-10 19:01:13] peewee_migrate.logs            INFO    : Starting migrations
-Feb 10 19:01:13 fwminex frigate[2881576]: [2025-02-10 19:01:13] peewee_migrate.logs            INFO    : There is nothing to migrate
-Feb 10 19:01:13 fwminex frigate[2881576]: [2025-02-10 19:01:13] frigate.app                    INFO    : Recording process started: 2881588
-Feb 10 19:01:13 fwminex frigate[2881576]: [2025-02-10 19:01:13] frigate.app                    INFO    : Recording process started: 2881597
-Feb 10 19:01:13 fwminex frigate[2881576]: [2025-02-10 19:01:13] detector.coral                 INFO    : Starting detection process: 2881616
-Feb 10 19:01:13 fwminex frigate[2881576]: [2025-02-10 19:01:13] frigate.detectors.plugins.edgetpu_tfl INFO    : Attempting to load TPU as usb
-Feb 10 19:01:13 fwminex frigate[2881576]: [2025-02-10 19:01:13] frigate.app                    INFO    : Output process started: 2881618
-Feb 10 19:01:13 fwminex frigate[2881576]: [2025-02-10 19:01:13] frigate.app                    INFO    : Camera processor started for vno4-dome-panorama: 2881643
-Feb 10 19:01:13 fwminex frigate[2881576]: [2025-02-10 19:01:13] frigate.app                    INFO    : Camera processor started for vno4-dome-ptz: 2881656
-Feb 10 19:01:13 fwminex frigate[2881576]: [2025-02-10 19:01:13] frigate.app                    INFO    : Capture process started for vno4-dome-panorama: 2881665
-Feb 10 19:01:13 fwminex frigate[2881576]: [2025-02-10 19:01:13] frigate.app                    INFO    : Capture process started for vno4-dome-ptz: 2881674
-Feb 10 19:01:16 fwminex frigate[2881616]: INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
-Feb 10 19:01:16 fwminex frigate[2881576]: [2025-02-10 19:01:16] frigate.detectors.plugins.edgetpu_tfl INFO    : TPU found
-```
-### Screenshots
+Notifying maintainers: @danbst @tadfisher
 
-![2025-02-10_16:52:40_1920x1200](https://github.com/user-attachments/assets/3ccd9226-7f94-4f5b-8108-f271a4c68b2d)
+## Things done
 
-![2025-02-10_16:53:10_1920x1200](https://github.com/user-attachments/assets/2818046c-7104-4aff-a7a1-612fc1cfab3d)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Using the Docker container with the same config
+More (tested with the overlay stated above, on NixOS 24.11, X11, Plasma5, PulseAudio):
 
-Observe the low CPU usage!
+- [x] sending camera picture in video conference works
+- [x] receiving camera picture in video conference works
+- [x] audio is "detected" by zoom: microphone VU-meter shows amplitude
+- [x] audio is produced: Test speaker generates audible ting-a-ling
+- [x] audio is received in video conference
+- [x] video is received in video conference
+- [x] screen sharing sends screen to other participants
+- [x] screen sharing of other participants is shown (tested without `pkgs.pipewire` in `PATH`)
+- [x] reading team chat messages works as expected
+- [x] SSO works: Zoom starts Firefox, then Firefox calls back to Zoom after login, as usual
 
-![2025-02-11_20:36:30_1920x932](https://github.com/user-attachments/assets/3630dd02-407d-4a26-b3b7-4be2ff70979f)
-
-![2025-02-11_20:41:30_1871x699](https://github.com/user-attachments/assets/edf9750d-81b5-4e03-8dc1-3e8040d9b4e2)
-
-![2025-02-11_20:41:17_1920x1200](https://github.com/user-attachments/assets/9a55f01b-6550-4c70-8547-97865edd9901)
+`nixpkgs-review` tries to rebuild 6269 packages and was therefore skipped.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/381280
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381281
+base-commit: 78ea1d506e7bd52c42c01d9649cd03dfb461d5d8

@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nginxMainline: 1.27.3 -> 1.27.4, nginxStable: 1.26.2 -> 1.26.3
-Date: Tue, 11 Feb 2025 02:16:05 +0000
-Message-ID: <379694.c2649662734@nixpkgs.nixlore.dev>
-In-Reply-To: <379694@nixpkgs.nixlore.dev>
-References: <379694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.zarr: 3.0.1 -> 2.18.3
+Date: Tue, 11 Feb 2025 03:47:48 +0000
+Message-ID: <380002.c2649742206@nixpkgs.nixlore.dev>
+In-Reply-To: <380002@nixpkgs.nixlore.dev>
+References: <380002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379694#issuecomment-2649662734
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380002#issuecomment-2649742206
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #381039
+You might want to set `passthru.skipBulkUpdate = true` (and remove that line again in https://github.com/NixOS/nixpkgs/pull/373248).

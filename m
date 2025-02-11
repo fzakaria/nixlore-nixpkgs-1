@@ -1,13 +1,13 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "asappia" <asappia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vwifi: init at 6.3-unstable-2025-02-04
-Date: Tue, 11 Feb 2025 05:53:58 +0000
-Message-ID: <375260.rc1950267172@nixpkgs.nixlore.dev>
+Date: Tue, 11 Feb 2025 06:38:34 +0000
+Message-ID: <375260.rc1950308268@nixpkgs.nixlore.dev>
 In-Reply-To: <375260.rc1950260401@nixpkgs.nixlore.dev>
 References: <375260@nixpkgs.nixlore.dev> <375260.rc1950260401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375260#discussion_r1950267172
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375260#discussion_r1950308268
+X-GitHub-Login: asappia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  patches = [ ./makefile-65535.patch ];
 
-@asappia I think I accidentally didn't add this comment to the review, my bad
+You're right. in the original code there is a fix I've done locally and I'll rais PR in Raizo repo to fix it that patch includes also the fix to the code. Now it is ok.

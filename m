@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.*.semaphore-compat: only test on GHC == 9.6.*
-Date: Tue, 11 Feb 2025 14:07:30 +0000
-Message-ID: <379837.merged.1739282850@nixpkgs.nixlore.dev>
-In-Reply-To: <379837@nixpkgs.nixlore.dev>
-References: <379837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tparted: init at 2025-01-24
+Date: Tue, 11 Feb 2025 15:32:38 +0000
+Message-ID: <379607.r2609134314@nixpkgs.nixlore.dev>
+In-Reply-To: <379607@nixpkgs.nixlore.dev>
+References: <379607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379837
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379607#pullrequestreview-2609134314
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 6c07d031cea4b0075c826b5af62d97175127935a.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

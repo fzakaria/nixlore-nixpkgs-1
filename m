@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolmen_lsp: init at 0.10
-Date: Tue, 11 Feb 2025 05:46:03 +0000
-Message-ID: <380805.merged.1739252763@nixpkgs.nixlore.dev>
-In-Reply-To: <380805@nixpkgs.nixlore.dev>
-References: <380805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.10.4 -> 0.10.6
+Date: Tue, 11 Feb 2025 06:01:24 +0000
+Message-ID: <380763.r2607748879@nixpkgs.nixlore.dev>
+In-Reply-To: <380763@nixpkgs.nixlore.dev>
+References: <380763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380805
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380763#pullrequestreview-2607748879
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c32085ed98a296ba35a6d859df8f9b7e4d1ad60.
+Approved.
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

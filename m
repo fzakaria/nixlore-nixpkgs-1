@@ -1,43 +1,53 @@
 From: "Matthieu C." <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] luaPackages.rocks-nvim: 2.47.0-1 -> 2.47.2-1
-Date: Tue, 11 Feb 2025 01:35:41 +0000
-Message-ID: <381036.patch.56871d992d7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lua51Packages.rocks-nvim: enable test
+Date: Tue, 11 Feb 2025 01:35:42 +0000
+Message-ID: <381036.patch.cf95e8f6dcb9@nixpkgs.nixlore.dev>
 In-Reply-To: <381036@nixpkgs.nixlore.dev>
 References: <381036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381036/commits/56871d992d7dab909da90a0a730598abd5cfe2f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381036/commits/cf95e8f6dcb909b4d24f5c7bb2cd053b2b09bed4
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+in the end, it enables only 2 tests so less sexy than I anticipated but
+we can hope it improves. The nix builds helps selecting tests that
+require network access.
 ---
- pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/lua-modules/overrides.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index f5c399c324c6..0e820b93bcff 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -4608,15 +4608,15 @@ final: prev: {
-     }:
-     buildLuarocksPackage {
-       pname = "rocks.nvim";
--      version = "2.47.0-1";
-+      version = "2.47.2-1";
-       knownRockspec =
-         (fetchurl {
--          url = "mirror://luarocks/rocks.nvim-2.47.0-1.rockspec";
--          sha256 = "0gbf79n2glnbcdccli9k555708dgwpjmki2wc8439d2q8l3g2ywm";
-+          url = "mirror://luarocks/rocks.nvim-2.47.2-1.rockspec";
-+          sha256 = "01h368ckrpdq8yrczb0lx6bmj3vv1hlj22y784p6isypxma5iyrf";
-         }).outPath;
-       src = fetchzip {
--        url = "https://github.com/lumen-oss/rocks.nvim/archive/v2.47.0.zip";
--        sha256 = "0m4cdyj1pbyi85l9vjmwj8qwrzqachpgjh6yhw8yin1hrqzr6d0k";
-+        url = "https://github.com/lumen-oss/rocks.nvim/archive/v2.47.2.zip";
-+        sha256 = "1kzhn02zhydb0shha6lhb2ddqhbvldjhpk3h4fmr0kcfv7sf0r99";
-       };
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 8dfa3826fc77..f866db3ac7d0 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -997,6 +997,27 @@ in
+     '';
+   };
  
-       disabled = lua.luaversion != "5.1";
++  rocks-nvim = prev.rocks-nvim.overrideAttrs (oa: {
++
++    nativeCheckInputs = [
++      final.nlua
++      final.busted
++      writableTmpDirAsHomeHook
++    ];
++
++    doCheck = lua.luaversion == "5.1";
++
++    nvimSkipModules = [
++      "bootstrap" # tries to install luarocks from network
++    ];
++
++    checkPhase = ''
++      runHook preCheck
++      busted --run=offline
++      runHook postCheck
++    '';
++  });
++
+   rtp-nvim = prev.rtp-nvim.overrideAttrs {
+     doCheck = lua.luaversion == "5.1";
+     nativeCheckInputs = [

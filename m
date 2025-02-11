@@ -1,19 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yamlfix: fix build
-Date: Tue, 11 Feb 2025 14:07:20 +0000
-Message-ID: <381031.r2608872041@nixpkgs.nixlore.dev>
-In-Reply-To: <381031@nixpkgs.nixlore.dev>
-References: <381031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.libX11: 1.8.10 -> 1.8.11
+Date: Tue, 11 Feb 2025 14:11:29 +0000
+Message-ID: <380859.merged.1739283089@nixpkgs.nixlore.dev>
+In-Reply-To: <380859@nixpkgs.nixlore.dev>
+References: <380859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381031#pullrequestreview-2608872041
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380859
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks for the fix!
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Merged into staging as a1f6ded62b0d7e6a964ecf8f681a98bc3e533276.

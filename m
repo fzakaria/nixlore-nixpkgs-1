@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: 1.3.1 -> 1.4
-Date: Tue, 11 Feb 2025 20:00:35 +0000
-Message-ID: <381260.merged.1739304035@nixpkgs.nixlore.dev>
-In-Reply-To: <381260@nixpkgs.nixlore.dev>
-References: <381260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.castepxbin: unpin numpy
+Date: Tue, 11 Feb 2025 20:02:39 +0000
+Message-ID: <381060.merged.1739304159@nixpkgs.nixlore.dev>
+In-Reply-To: <381060@nixpkgs.nixlore.dev>
+References: <381060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381260
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381060
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17895a3e86d2d2edf110ffbfd1537fe1e69439bd.
+Merged into master as 73583ed8f7c0d0ecba053f40ff1d6af52f54f877.

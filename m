@@ -1,33 +1,27 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ci/eval: Fail on non-empty stderr
-Date: Tue, 11 Feb 2025 20:23:24 +0000
-Message-ID: <381266.patch.7c62a764b487@nixpkgs.nixlore.dev>
-In-Reply-To: <381266@nixpkgs.nixlore.dev>
-References: <381266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] charmcraft: 3.2.2 -> 3.4.2
+Date: Tue, 11 Feb 2025 20:23:28 +0000
+Message-ID: <381233.rc1951542736@nixpkgs.nixlore.dev>
+In-Reply-To: <381233.patch.ae37b7fef5c7@nixpkgs.nixlore.dev>
+References: <381233@nixpkgs.nixlore.dev> <381233.patch.ae37b7fef5c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381266/commits/7c62a764b4872d6a1de0bb564d9dd8d9b1a2ac56
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381233#discussion_r1951542736
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just like the channel eval requires.
----
- ci/eval/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/development/python-modules/logassert/default.nix b/pkgs/development/python-modules/logassert/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  nativeCheckInputs = [
+> +    flake8
+> +    pytestCheckHook
+> +    structlog
+> +  ];
+> +
+> +  passthru.updateScript = nix-update-script { };
 
-diff --git a/ci/eval/default.nix b/ci/eval/default.nix
-index fe4a8027383f..377582b96068 100644
---- a/ci/eval/default.nix
-+++ b/ci/eval/default.nix
-@@ -113,6 +113,9 @@ let
-           echo "Evaluation failed with exit code $exitCode"
-           # This immediately halts all xargs processes
-           kill $PPID
-+        elif [[ -s "$outputDir/stderr/$myChunk" ]]; then
-+          echo "Nixpkgs on $system evaluated with warnings, aborting"
-+          kill $PPID
-         fi
-       '';
-     in
+I think this is automatically added, maybe @gaetanlepage will confirm this?

@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] haskellPackages: Stackage LTS 22 -> 23; ghc: 9.6.6 -> 9.8.4
-Date: Mon, 10 Feb 2025 21:03:36 +0000
-Message-ID: <371032.c2649230257@nixpkgs.nixlore.dev>
+Date: Tue, 11 Feb 2025 01:45:20 +0000
+Message-ID: <371032.c2649633753@nixpkgs.nixlore.dev>
 In-Reply-To: <371032@nixpkgs.nixlore.dev>
 References: <371032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371032#issuecomment-2649230257
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371032#issuecomment-2649633753
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bdesham It's much simple just to jailbreak the package to allow `tls >= 2.0` (https://github.com/NixOS/nixpkgs/pull/371032/commits/69cff7ecd3c5311f4020508d2ea485af4d924063). We use Stackage LTS 23 and find the same solution as stack. I suspect that the constraint problems you were having is related to https://github.com/NixOS/nixpkgs/pull/371032/commits/097f9c5d8824a66fd24cda60f2a7c3947461e310, `req` introduced a bogus constraint which (similarly to your tls constraint) had the intention steering the cabal solver in the right direction, however they inadvertently forbade a perfectly valid install plan (which is used by Stackage LTS 23).
+@sternenseemann I apologize; I didn’t explain the actual issue very well. The `tls < 2.0` constraint in pinboard-notes-backup is a “real” constraint: if the program is built with `tls >= 2.0`, it will *build* correctly but fail at runtime. (The purpose of the program is to talk to one particular web server, and that server does not support the newer TLS configurations that the `tls` package started requiring in version 2.0.) So the program really needs to be built with a pre-2.0 version of `tls`. That’s what I was trying to accomplish with my comment above 😅

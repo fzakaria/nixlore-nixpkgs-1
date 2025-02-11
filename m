@@ -1,40 +1,50 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Vask=C3=B3?= <1771332+vlaci@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] unblob: disable tests which are incompatible with ubi_reader 0.8.10
-Date: Tue, 11 Feb 2025 16:05:17 +0000
-Message-ID: <381211.patch.686715f58567@nixpkgs.nixlore.dev>
-In-Reply-To: <381211@nixpkgs.nixlore.dev>
-References: <381211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] cloak: clean up and improve
+Date: Tue, 11 Feb 2025 16:06:13 +0000
+Message-ID: <381212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381211/commits/686715f585670c595c416fff22fa181fa6f30d64
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381212
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test assets have to be updated upstream to match the behavior of
-current ubi_reader.
+- Set Git branch by literal,
+- use tag attribute from `fetchFromGitHub`,
+- specify update script, and
+- remove use of `with lib;`.
 
-Should be reverted on next unblob release.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/un/unblob/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/un/unblob/package.nix b/pkgs/by-name/un/unblob/package.nix
-index c434a93e4a86..9aeb56efc937 100644
---- a/pkgs/by-name/un/unblob/package.nix
-+++ b/pkgs/by-name/un/unblob/package.nix
-@@ -110,6 +110,13 @@ python3.pkgs.buildPythonApplication rec {
-       disabled = [
-         # https://github.com/tytso/e2fsprogs/issues/152
-         "test_all_handlers[filesystem.extfs]"
-+
-+        # Should be dropped after upgrading to next version
-+        # Needs https://github.com/onekey-sec/unblob/pull/1128/commits/c6af67f0c6f32fa01d7abbf495eb0293e9184438
-+        # Unfortunately patches touching LFS stored assets cannot be applied
-+        "test_all_handlers[filesystem.ubi.ubi]"
-+        "test_all_handlers[archive.dlink.encrpted_img]"
-+        "test_all_handlers[archive.dlink.shrs]"
-       ];
-     in
-     [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381212
+base-commit: 5318c70aecb595f488732086a9e67cc9d2598380

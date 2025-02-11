@@ -1,31 +1,39 @@
 From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] cloak: use tag attribute for fetchFromGitHub
-Date: Tue, 11 Feb 2025 16:06:15 +0000
-Message-ID: <381212.patch.283c114f0ed8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] cloak: provide update script
+Date: Tue, 11 Feb 2025 16:06:16 +0000
+Message-ID: <381212.patch.c21f7c9c8ab3@nixpkgs.nixlore.dev>
 In-Reply-To: <381212@nixpkgs.nixlore.dev>
 References: <381212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381212/commits/283c114f0ed889c7ca4aa78f140d4bc49b256a99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381212/commits/c21f7c9c8ab3fa443cdee114c2323cd5477a34d9
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/cloak/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/cl/cloak/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/cl/cloak/package.nix b/pkgs/by-name/cl/cloak/package.nix
-index 2a4c4c5f80e0..801d3ba83783 100644
+index 801d3ba83783..0135ea0c42e5 100644
 --- a/pkgs/by-name/cl/cloak/package.nix
 +++ b/pkgs/by-name/cl/cloak/package.nix
-@@ -11,7 +11,7 @@ rustPlatform.buildRustPackage rec {
-   src = fetchFromGitHub {
-     owner = "evansmurithi";
-     repo = "cloak";
--    rev = "v${version}";
-+    tag = "v${version}";
-     hash = "sha256-Pd2aorsXdHB1bs609+S5s+WV5M1ql48yIKaoN8SEvsg=";
-   };
+@@ -2,6 +2,7 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  nix-update-script,
+ }:
  
+ rustPlatform.buildRustPackage rec {
+@@ -18,6 +19,8 @@ rustPlatform.buildRustPackage rec {
+   useFetchCargoVendor = true;
+   cargoHash = "sha256-PAZOenugZrKYIP7zzxozerjkauwg7VN0mAlex0WPttQ=";
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     homepage = "https://github.com/evansmurithi/cloak";
+     description = "Command-line OTP authenticator application";

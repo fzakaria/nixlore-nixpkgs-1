@@ -1,81 +1,58 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python3Packages.logassert: init at 8.2
-Date: Tue, 11 Feb 2025 17:30:41 +0000
-Message-ID: <381233.patch.ae37b7fef5c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] python3Packages.craft-providers: 2.1.0 -> 2.1.1
+Date: Tue, 11 Feb 2025 17:30:42 +0000
+Message-ID: <381233.patch.8c9bb48ad3e0@nixpkgs.nixlore.dev>
 In-Reply-To: <381233@nixpkgs.nixlore.dev>
 References: <381233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381233/commits/ae37b7fef5c7b0af9bd17c635d21652083e3a084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381233/commits/8c9bb48ad3e07b40380c25670b61285f400d7dd8
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/logassert/default.nix      | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/logassert/default.nix
+ .../python-modules/craft-providers/default.nix            | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/logassert/default.nix b/pkgs/development/python-modules/logassert/default.nix
-new file mode 100644
-index 000000000000..04640d926e9a
---- /dev/null
-+++ b/pkgs/development/python-modules/logassert/default.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  pytestCheckHook,
-+  flake8,
-+  structlog,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "logassert";
-+  version = "8.2";
-+
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "facundobatista";
-+    repo = "logassert";
-+    tag = version;
-+    hash = "sha256-wtSX1jAHanHCF58cSNluChWY3lrrsgludnnW+xVJuOo=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  pythonImportsCheck = [ "logassert" ];
-+
-+  nativeCheckInputs = [
-+    flake8
-+    pytestCheckHook
-+    structlog
-+  ];
-+
-+  meta = {
-+    description = "A simple Log Assertion mechanism for Python unittests";
-+    homepage = "https://github.com/facundobatista/logassert";
-+    changelog = "https://github.com/facundobatista/logassert/releases/tag/${version}";
-+    license = lib.licenses.lgpl3Only;
-+    maintainers = with lib.maintainers; [ jnsgruk ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6c8a9c3e0318..a128bbcc871e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7748,6 +7748,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/craft-providers/default.nix b/pkgs/development/python-modules/craft-providers/default.nix
+index 8d90421f5dd2..bcdbcf148b43 100644
+--- a/pkgs/development/python-modules/craft-providers/default.nix
++++ b/pkgs/development/python-modules/craft-providers/default.nix
+@@ -15,12 +15,12 @@
+   responses,
+   freezegun,
+   pytest-subprocess,
+-  pytest-logdog,
++  logassert,
+ }:
  
-   log-symbols = callPackage ../development/python-modules/log-symbols { };
+ buildPythonPackage rec {
+   pname = "craft-providers";
+-  version = "2.1.0";
++  version = "2.1.1";
  
-+  logassert = callPackage ../development/python-modules/logassert { };
-+
-   logbook = callPackage ../development/python-modules/logbook { };
+   pyproject = true;
  
-   logfury = callPackage ../development/python-modules/logfury { };
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = "canonical";
+     repo = "craft-providers";
+     tag = version;
+-    hash = "sha256-+j3uwvecffl8cK+yNidWbL243VnPkX72DMYv8RXMaXE=";
++    hash = "sha256-aW3efKy3c7ZGXS4wsvby0ww3Gwjt+1tMKsJCGprkcZo=";
+   };
+ 
+   patches = [
+@@ -69,10 +69,10 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     freezegun
++    logassert
+     pytest-check
+     pytest-mock
+     pytest-subprocess
+-    pytest-logdog
+     pytestCheckHook
+     responses
+   ];

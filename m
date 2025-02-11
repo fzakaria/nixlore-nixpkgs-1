@@ -1,32 +1,32 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/49] haskellPackages.exact-pi: fix build
-Date: Tue, 11 Feb 2025 20:13:49 +0000
-Message-ID: <381264.patch.53af4a4b4e82@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/49] haskellPackages.table-layout: update jailbreak comment
+Date: Tue, 11 Feb 2025 20:13:50 +0000
+Message-ID: <381264.patch.a01dd4842770@nixpkgs.nixlore.dev>
 In-Reply-To: <381264@nixpkgs.nixlore.dev>
 References: <381264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381264/commits/53af4a4b4e82d61d88a690b41aab02abd4c3014e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381264/commits/a01dd48427702f7b20c5d7a740e415b4091bd68d
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index af533f8aa0f7..4b75ba4882d3 100644
+index 4b75ba4882d3..cc527967c82f 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2048,6 +2048,9 @@ self: super: {
-     revision = null;
-   } super.llvm-hs-pure);
+@@ -2114,8 +2114,7 @@ self: super: {
+     testFlags = [ "-j1" ];
+   } super.libarchive;
  
-+  # 2025-02-11: Too strict bounds on tasty-quickcheck < 0.11
-+  exact-pi = doJailbreak super.exact-pi;
-+
-   # Too strict bounds on dimensional
-   # https://github.com/enomsg/science-constants-dimensional/pull/1
-   science-constants-dimensional = doJailbreak super.science-constants-dimensional;
+-  # Too strict bounds on QuickCheck
+-  # https://github.com/muesli4/table-layout/issues/16
++  # 2025-02-11: Too strict bounds on doclayout < 0.5
+   table-layout = doJailbreak super.table-layout;
+ 
+   # https://github.com/plow-technologies/hspec-golden-aeson/issues/17

@@ -1,36 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] martian-mono: 1.0.0 -> 1.1.0
-Date: Tue, 11 Feb 2025 03:57:41 +0000
-Message-ID: <381054.patch.eff68a9be3c3@nixpkgs.nixlore.dev>
-In-Reply-To: <381054@nixpkgs.nixlore.dev>
-References: <381054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] selinux: package bumps
+Date: Tue, 11 Feb 2025 04:01:11 +0000
+Message-ID: <381014.c2649752518@nixpkgs.nixlore.dev>
+In-Reply-To: <381014@nixpkgs.nixlore.dev>
+References: <381014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381054/commits/eff68a9be3c3c7bfc1e9143ce90c89d4b0186433
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381014#issuecomment-2649752518
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/martian-mono/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/martian-mono/package.nix b/pkgs/by-name/ma/martian-mono/package.nix
-index c6cf4cfb1698..223b22009c3e 100644
---- a/pkgs/by-name/ma/martian-mono/package.nix
-+++ b/pkgs/by-name/ma/martian-mono/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "martian-mono";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
-   src = fetchzip {
-     url = "https://github.com/evilmartians/mono/releases/download/v${version}/martian-mono-${version}-otf.zip";
--    sha256 = "sha256-hC08IHWqg+x3qoEf4EL98ZbGeqdwjnMpDovEiWrWPpI=";
-+    sha256 = "sha256-L+T9XxTH7+yFJwhZ8UXAlq3rAkPFn/8dRBoGfbiHuGA=";
-     stripRoot = false;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381014 --package checkpolicy --package libsepol --package libselinux --package libsemanage --package policycoreutils`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- checkpolicy
+- libselinux
+- libselinux.bin (libselinux.bin.bin, libselinux.bin.dev, libselinux.bin.man)
+- libselinux.dev (libselinux.dev.bin, libselinux.dev.dev, libselinux.dev.man)
+- libselinux.man (libselinux.man.bin, libselinux.man.dev, libselinux.man.man)
+- libsemanage
+- libsemanage.dev (libsemanage.dev.dev, libsemanage.dev.man, libsemanage.dev.py)
+- libsemanage.man (libsemanage.man.dev, libsemanage.man.man, libsemanage.man.py)
+- libsemanage.py (libsemanage.py.dev, libsemanage.py.man, libsemanage.py.py)
+- libsepol
+- libsepol.bin (libsepol.bin.bin, libsepol.bin.dev, libsepol.bin.man)
+- libsepol.dev (libsepol.dev.bin, libsepol.dev.dev, libsepol.dev.man)
+- libsepol.man (libsepol.man.bin, libsepol.man.dev, libsepol.man.man)
+- policycoreutils

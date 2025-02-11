@@ -1,17 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_24: 1.24rc3 -> 1.24.0
-Date: Tue, 11 Feb 2025 23:46:47 +0000
-Message-ID: <381249.c2652311398@nixpkgs.nixlore.dev>
-In-Reply-To: <381249@nixpkgs.nixlore.dev>
-References: <381249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] difftastic: 0.62.0 -> 0.63.0 and modernize
+Date: Tue, 11 Feb 2025 23:49:26 +0000
+Message-ID: <381237.rc1951763278@nixpkgs.nixlore.dev>
+In-Reply-To: <381237.rc1951755189@nixpkgs.nixlore.dev>
+References: <381237@nixpkgs.nixlore.dev> <381237.rc1951755189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381249#issuecomment-2652311398
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381237#discussion_r1951763278
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did try changing the branch but mustn't have worked.
+> diff --git a/pkgs/by-name/di/difftastic/package.nix b/pkgs/by-name/di/difftastic/package.nix
+> @@ -3,55 +3,46 @@
+>    fetchpatch,
 
-PR on master: https://github.com/NixOS/nixpkgs/pull/381310.
+oof. will fix

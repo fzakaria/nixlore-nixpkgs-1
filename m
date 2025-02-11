@@ -1,48 +1,47 @@
-From: "Rebecca Turner" <rbt@sent.as>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-upstream: 1.2.0 -> 1.5.0
-Date: Tue, 11 Feb 2025 06:12:17 +0000
-Message-ID: <381077.patch.7bae65cd6bc9@nixpkgs.nixlore.dev>
-In-Reply-To: <381077@nixpkgs.nixlore.dev>
-References: <381077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flatpak: add `pkgsCross.aarch64-multiplatform` build to `passthru.tests`
+Date: Tue, 11 Feb 2025 06:12:57 +0000
+Message-ID: <381078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381077/commits/7bae65cd6bc9807073d7826c8e831772815220d4
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381078
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/9999years/git-upstream/compare/refs/tags/v1.2.0...v1.5.0
+This was accidentally removed https://github.com/NixOS/nixpkgs/pull/373891#discussion_r1947501442
 
-Changelog: https://github.com/9999years/git-upstream/releases/tag/v1.5.0
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/gi/git-upstream/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gi/git-upstream/package.nix b/pkgs/by-name/gi/git-upstream/package.nix
-index 9c930fa1e6d3..bc93518ddff1 100644
---- a/pkgs/by-name/gi/git-upstream/package.nix
-+++ b/pkgs/by-name/gi/git-upstream/package.nix
-@@ -6,7 +6,7 @@
- }:
- let
-   pname = "git-upstream";
--  version = "1.2.0";
-+  version = "1.5.0";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -15,11 +15,11 @@ rustPlatform.buildRustPackage {
-     owner = "9999years";
-     repo = pname;
-     tag = "v${version}";
--    hash = "sha256-GnsqZSztDLXMO4T16nfcOKMKXap88CJzJ5nObzGwhMA=";
-+    hash = "sha256-ooqz2Xp/nljx2+zQsc/RjVbGG/5YTeggU6pB8lGK0o8=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-DzRiRUCsTslldnSNByaCr5eQGKxyTSifL2duZnMTmNk=";
-+  cargoHash = "sha256-oIrUjb+yJgDR5GYrG3hPLpXYJynR9eeX00emcrcjmZY=";
- 
-   meta = {
-     homepage = "https://github.com/9999years/git-upstream";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381078
+base-commit: 77fa9b848eb376f6e6774bfd326f433d96d38ea2

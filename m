@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minizinc: 2.8.7 -> 2.9.0
-Date: Tue, 11 Feb 2025 12:48:48 +0000
-Message-ID: <381150.patch.fa7a70912c20@nixpkgs.nixlore.dev>
-In-Reply-To: <381150@nixpkgs.nixlore.dev>
-References: <381150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_22: 22.13.1 -> 22.14.0
+Date: Tue, 11 Feb 2025 12:49:34 +0000
+Message-ID: <381127.c2650728432@nixpkgs.nixlore.dev>
+In-Reply-To: <381127@nixpkgs.nixlore.dev>
+References: <381127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381150/commits/fa7a70912c208049fdd8c6182aa302a3bb51e99d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381127#issuecomment-2650728432
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/minizinc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `staging-24.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/tools/minizinc/default.nix b/pkgs/development/tools/minizinc/default.nix
-index 346fdb18811d..1afe67041f3b 100644
---- a/pkgs/development/tools/minizinc/default.nix
-+++ b/pkgs/development/tools/minizinc/default.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "minizinc";
--  version = "2.8.7";
-+  version = "2.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "MiniZinc";
-     repo = "libminizinc";
-     rev = finalAttrs.version;
--    sha256 = "sha256-2JCTOgnzGeh106YBkLPM46MgnB4XHZmdMXNn1P0OBqA=";
-+    sha256 = "sha256-uRSAlt72+kiqJeNcJ3aI5I3Jd4EJMfAq4IlO5+TntZk=";
-   };
- 
-   nativeBuildInputs = [
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-24.11
+git worktree add -d .worktree/backport-381127-to-staging-24.11 origin/staging-24.11
+cd .worktree/backport-381127-to-staging-24.11
+git switch --create backport-381127-to-staging-24.11
+git cherry-pick -x 757d2836919966eef06ed5c4af0647a6f2c297f4
+```

@@ -1,27 +1,25 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] charmcraft: 3.2.2 -> 3.4.2
-Date: Tue, 11 Feb 2025 20:21:57 +0000
-Message-ID: <381233.rc1951541181@nixpkgs.nixlore.dev>
+Date: Tue, 11 Feb 2025 20:22:45 +0000
+Message-ID: <381233.rc1951542004@nixpkgs.nixlore.dev>
 In-Reply-To: <381233.patch.54c767c8896b@nixpkgs.nixlore.dev>
 References: <381233@nixpkgs.nixlore.dev> <381233.patch.54c767c8896b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381233#discussion_r1951541181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381233#discussion_r1951542004
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/craft-parts/bash-path.patch b/pkgs/development/python-modules/craft-parts/bash-path.patch
-> @@ -39,3 +28,56 @@ index b8d8f11..fce0e72 100644
-> [...]
-> + 
-> +         assert get_mode(build_script_path) == 0o755
-> +         with open(build_script_path) as file:
-> ++            import shutil
-> +             assert file.read() == dedent(
-> +                 f"""\
-> +-                #!/bin/bash
-> ++                #!{shutil.which('bash')}
+> diff --git a/pkgs/development/python-modules/craft-parts/default.nix b/pkgs/development/python-modules/craft-parts/default.nix
+> @@ -94,6 +96,10 @@ buildPythonPackage rec {
+>        "tests/unit/packages/test_apt_cache.py"
+>        "tests/unit/packages/test_deb.py"
+>        "tests/unit/packages/test_chisel.py"
+> +      # Relies upon presence of java binaries
+> +      "tests/unit/plugins/test_ant_plugin.py"
+> +      "tests/unit/plugins/test_java_plugin.py"
+> +      "tests/unit/plugins/test_maven_plugin.py"
 
-Why not simply `"bash"`, so you would not need a patch.
+I guess the missing dependencies can be added in `nativeCheckInputs` ?

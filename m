@@ -1,49 +1,33 @@
-From: "james-atkins" <james-atkins@users.noreply.github.com>
+From: "James Atkins" <james@jamesatkins.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildFHSEnv: bind /nix as read-write
-Date: Tue, 11 Feb 2025 00:52:08 +0000
-Message-ID: <381032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildFHSEnv: bind /nix as read-write
+Date: Tue, 11 Feb 2025 00:52:09 +0000
+Message-ID: <381032.patch.1c2f64121d33@nixpkgs.nixlore.dev>
+In-Reply-To: <381032@nixpkgs.nixlore.dev>
+References: <381032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381032/commits/1c2f64121d33636c0cfe07e67400d5b70581ba77
 X-GitHub-Login: james-atkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tweak bubblewrap options so /nix is mounted read-write rather than read-only: this is required for running a proprietary installer that requires an FHS environment. Ran into this when trying to package Matlab (#356831).
-
+This is required for running a proprietary installer that requires an FHS environment.
 Fixes #239017.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/build-fhsenv-bubblewrap/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381032
-base-commit: 19224425817fb5368492bea791c7f434c6d2422c
+diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+index c204628d1668..ded60ce596cd 100644
+--- a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
++++ b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+@@ -287,7 +287,7 @@ let
+         ${optionalString unshareUts "--unshare-uts"}
+         ${optionalString unshareCgroup "--unshare-cgroup"}
+         ${optionalString dieWithParent "--die-with-parent"}
+-        --ro-bind /nix /nix
++        --bind /nix /nix
+         ${optionalString privateTmp "--tmpfs /tmp"}
+         # Our glibc will look for the cache in its own path in `/nix/store`.
+         # As such, we need a cache to exist there, because pressure-vessel

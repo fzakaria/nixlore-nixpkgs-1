@@ -1,10 +1,12 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pycrdt-websocket: 0.15.3 -> 0.15.4
-Date: Tue, 11 Feb 2025 21:59:48 +0000
-Message-ID: <381294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pycrdt-websocket: 0.15.3 -> 0.15.4
+Date: Tue, 11 Feb 2025 21:59:49 +0000
+Message-ID: <381294.patch.5157d86016b5@nixpkgs.nixlore.dev>
+In-Reply-To: <381294@nixpkgs.nixlore.dev>
+References: <381294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381294/commits/5157d86016b5eb04bea97f46f220cefdde723824
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,51 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/jupyter-server/pycrdt-websocket/compare/refs/tags/v0.15.3...v0.15.4
 
 Changelog: https://github.com/jupyter-server/pycrdt-websocket/blob/refs/tags/v0.15.4/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pycrdt-websocket/default.nix          | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381294
-base-commit: cd16b1db73b00831cc5ac832a266e0f4150d0e11
+diff --git a/pkgs/development/python-modules/pycrdt-websocket/default.nix b/pkgs/development/python-modules/pycrdt-websocket/default.nix
+index f9a62593a4db..237bacd5b9a9 100644
+--- a/pkgs/development/python-modules/pycrdt-websocket/default.nix
++++ b/pkgs/development/python-modules/pycrdt-websocket/default.nix
+@@ -15,6 +15,7 @@
+   channels,
+ 
+   # tests
++  cacert,
+   httpx-ws,
+   hypercorn,
+   pytest-asyncio,
+@@ -26,14 +27,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pycrdt-websocket";
+-  version = "0.15.3";
++  version = "0.15.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jupyter-server";
+     repo = "pycrdt-websocket";
+     tag = "v${version}";
+-    hash = "sha256-VK4nSsxF/FbCnyS1RM/JHCPS0Omj4rvdwjzLNDq2hjk=";
++    hash = "sha256-yDmi8tb7Tq4ro97mFxbPVLwaHhyYKQbnRLB04u2k5xo=";
+   };
+ 
+   build-system = [ hatchling ];
+@@ -51,13 +52,11 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "pycrdt_websocket" ];
+ 
+   nativeCheckInputs = [
++    cacert
+     httpx-ws
+     hypercorn
+-    pytest-asyncio
+     pytestCheckHook
+     trio
+-    uvicorn
+-    websockets
+   ];
+ 
+   disabledTestPaths = [

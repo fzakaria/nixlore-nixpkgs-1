@@ -1,54 +1,56 @@
-From: "misilelaboratory" <misileminecord@gmail.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gnutls: 3.8.6 -> 3.8.9
-Date: Tue, 11 Feb 2025 18:30:01 +0000
-Message-ID: <381242.patch.3433550d61f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gnutls: adapt linking after 3.8.8
+Date: Tue, 11 Feb 2025 18:30:02 +0000
+Message-ID: <381242.patch.41143fe5d693@nixpkgs.nixlore.dev>
 In-Reply-To: <381242@nixpkgs.nixlore.dev>
 References: <381242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381242/commits/3433550d61f8fddffd7d99633490fbfcfabcc3a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381242/commits/41143fe5d693bf9630e0bf2bf57a4938bd47ad2d
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Upstream:
+** build: More flexible library linking options for compression libraries, TPM, and liboqs support
+   The configure options, --with-zstd, --with-brotli, --with-zlib,
+   --with-tpm2, and --with-liboqs now take 4 states:
+   yes/link/dlopen/no, to specify how the libraries are linked or
+   loaded.
+
+I haven't figure out how to easily avoid ENABLE_DLOPEN from configure,
+but we don't have the other libraries so far, so it's simple anyway.
 ---
- pkgs/development/libraries/gnutls/default.nix             | 4 ++--
- pkgs/development/libraries/gnutls/nix-ssl-cert-file.patch | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/gnutls/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
-index da726e64dbb8..293d011f9db4 100644
+index 293d011f9db4..09f11e5a9c5c 100644
 --- a/pkgs/development/libraries/gnutls/default.nix
 +++ b/pkgs/development/libraries/gnutls/default.nix
-@@ -60,11 +60,11 @@ in
+@@ -76,15 +76,6 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "gnutls";
--  version = "3.8.6";
-+  version = "3.8.9";
+   patches = [
+     ./nix-ssl-cert-file.patch
+-    # Revert https://gitlab.com/gnutls/gnutls/-/merge_requests/1800
+-    # dlopen isn't as easy in NixPkgs, as noticed in tests broken by this.
+-    # Without getting the libs into RPATH they won't be found.
+-    (fetchpatch2 {
+-      name = "revert-dlopen-compression.patch";
+-      url = "https://gitlab.com/gnutls/gnutls/-/commit/8584908d6b679cd4e7676de437117a793e18347c.diff";
+-      revert = true;
+-      hash = "sha256-r/+Gmwqy0Yc1LHL/PdPLXlErUBC5JxquLzCBAN3LuRM=";
+-    })
+   ];
  
-   src = fetchurl {
-     url = "mirror://gnupg/gnutls/v${lib.versions.majorMinor version}/gnutls-${version}.tar.xz";
--    hash = "sha256-LhWIquU8sy1Dk38fTsoo/r2cDHqhc0/F3WGn6B4OvN0=";
-+    hash = "sha256-aeET2ALRZwxNWsG5kECx8tXHwF2uxQA4E8BJtRhIIO0=";
-   };
+   # Skip some tests:
+@@ -122,6 +113,8 @@ stdenv.mkDerivation rec {
+       "--disable-doc"
+     ] ++ lib.optionals (stdenv.hostPlatform.isLinux && tpmSupport) [
+       "--with-trousers-lib=${trousers}/lib/libtspi.so"
++    ] ++ [ # do not dlopen in nixpkgs
++        "--with-zlib=link"
+     ];
  
-   outputs = [ "bin" "dev" "out" ]
-diff --git a/pkgs/development/libraries/gnutls/nix-ssl-cert-file.patch b/pkgs/development/libraries/gnutls/nix-ssl-cert-file.patch
-index c0f27f7b5a45..12b3507cf991 100644
---- a/pkgs/development/libraries/gnutls/nix-ssl-cert-file.patch
-+++ b/pkgs/development/libraries/gnutls/nix-ssl-cert-file.patch
-@@ -2,9 +2,9 @@ allow overriding system trust store location via $NIX_SSL_CERT_FILE
- 
- --- a/lib/system/certs.c
- +++ b/lib/system/certs.c
--@@ -404,6 +404,10 @@ gnutls_x509_trust_list_add_system_trust(gnutls_x509_trust_list_t list,
-- 					unsigned int tl_flags,
-- 					unsigned int tl_vflags)
-+@@ -381,6 +381,10 @@ int gnutls_x509_trust_list_add_system_trust(gnutls_x509_trust_list_t list,
-+ 					    unsigned int tl_flags,
-+ 					    unsigned int tl_vflags)
-  {
- -	return add_system_trust(list, tl_flags | GNUTLS_TL_NO_DUPLICATES,
- -				tl_vflags);
+   enableParallelBuilding = true;

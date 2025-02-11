@@ -1,46 +1,135 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maturin: 1.8.1 -> 1.8.2
-Date: Tue, 11 Feb 2025 07:40:17 +0000
-Message-ID: <381094.patch.21797f9368ca@nixpkgs.nixlore.dev>
-In-Reply-To: <381094@nixpkgs.nixlore.dev>
-References: <381094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.sparse: cleanup & mark as broken on aarch64-linux
+Date: Tue, 11 Feb 2025 07:46:30 +0000
+Message-ID: <381086.c2650039942@nixpkgs.nixlore.dev>
+In-Reply-To: <381086@nixpkgs.nixlore.dev>
+References: <381086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381094/commits/21797f9368ca6fc0830560a32bd494dceb2c6253
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381086#issuecomment-2650039942
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PyO3/maturin/compare/v1.8.1...v1.8.2
+## `nixpkgs-review` result
 
-Changelog: https://github.com/PyO3/maturin/releases/tag/v1.8.2
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381086`
+
 ---
- pkgs/by-name/ma/maturin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ma/maturin/package.nix b/pkgs/by-name/ma/maturin/package.nix
-index 24f40f987082..5f8ae3cdb2d3 100644
---- a/pkgs/by-name/ma/maturin/package.nix
-+++ b/pkgs/by-name/ma/maturin/package.nix
-@@ -13,17 +13,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "maturin";
--  version = "1.8.1";
-+  version = "1.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "PyO3";
-     repo = "maturin";
-     rev = "v${version}";
--    hash = "sha256-Ix1UTVYJRPTii/LqJQto+und+BrSAIZeHlTA6biysm0=";
-+    hash = "sha256-k4s0kh68kycc8MSVkD64X547mWmFW4UuToDIcZ87OSc=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-vgMzl3Kx1OqHSkVdykgwoMn+XNrjg93OmVgDc6I7AV0=";
-+  cargoHash = "sha256-6aLWkphWLScUz6l0RJj9LmNad6aPxLz2iVxXVOXq7pg=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.apple_sdk.frameworks.Security
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.clifford
+- python312Packages.clifford.dist
+- python313Packages.clifford
+- python313Packages.clifford.dist
+
+  :x: 16 packages failed to build:
+
+- molbar (python312Packages.molbar)
+- molbar.dist (python312Packages.molbar.dist)
+- python312Packages.dask-glm
+- python312Packages.dask-glm.dist
+- python312Packages.dask-ml
+- python312Packages.dask-ml.dist
+- python312Packages.dscribe
+- python312Packages.dscribe.dist
+- python313Packages.dask-glm
+- python313Packages.dask-glm.dist
+- python313Packages.dask-ml
+- python313Packages.dask-ml.dist
+- python313Packages.dscribe
+- python313Packages.dscribe.dist
+- python313Packages.molbar
+- python313Packages.molbar.dist
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.array-api-compat
+- python312Packages.array-api-compat.dist
+- python312Packages.sparse
+- python312Packages.sparse.dist
+- python313Packages.array-api-compat
+- python313Packages.array-api-compat.dist
+- python313Packages.sparse
+- python313Packages.sparse.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.clifford
+- python312Packages.clifford.dist
+- python313Packages.clifford
+- python313Packages.clifford.dist
+
+  :x: 16 packages failed to build:
+
+- molbar (python312Packages.molbar)
+- molbar.dist (python312Packages.molbar.dist)
+- python312Packages.dask-glm
+- python312Packages.dask-glm.dist
+- python312Packages.dask-ml
+- python312Packages.dask-ml.dist
+- python312Packages.dscribe
+- python312Packages.dscribe.dist
+- python313Packages.dask-glm
+- python313Packages.dask-glm.dist
+- python313Packages.dask-ml
+- python313Packages.dask-ml.dist
+- python313Packages.dscribe
+- python313Packages.dscribe.dist
+- python313Packages.molbar
+- python313Packages.molbar.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.sparse
+- python312Packages.sparse.dist
+- python313Packages.sparse
+- python313Packages.sparse.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.clifford
+- python312Packages.clifford.dist
+- python313Packages.clifford
+- python313Packages.clifford.dist
+
+  :x: 16 packages failed to build:
+
+- molbar (python312Packages.molbar)
+- molbar.dist (python312Packages.molbar.dist)
+- python312Packages.dask-glm
+- python312Packages.dask-glm.dist
+- python312Packages.dask-ml
+- python312Packages.dask-ml.dist
+- python312Packages.dscribe
+- python312Packages.dscribe.dist
+- python313Packages.dask-glm
+- python313Packages.dask-glm.dist
+- python313Packages.dask-ml
+- python313Packages.dask-ml.dist
+- python313Packages.dscribe
+- python313Packages.dscribe.dist
+- python313Packages.molbar
+- python313Packages.molbar.dist
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.array-api-compat
+- python312Packages.array-api-compat.dist
+- python312Packages.sparse
+- python312Packages.sparse.dist
+- python313Packages.array-api-compat
+- python313Packages.array-api-compat.dist
+- python313Packages.sparse
+- python313Packages.sparse.dist

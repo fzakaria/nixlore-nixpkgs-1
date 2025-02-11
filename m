@@ -1,33 +1,17 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_6_6: 6.6.76 -> 6.6.77
-Date: Tue, 11 Feb 2025 18:31:37 +0000
-Message-ID: <381243.patch.c4b4256bfb98@nixpkgs.nixlore.dev>
-In-Reply-To: <381243@nixpkgs.nixlore.dev>
-References: <381243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.migen: 0.9.2-unstable-2025-01-16 -> 0.9.2-unstable-2025-02-07
+Date: Tue, 11 Feb 2025 18:34:28 +0000
+Message-ID: <381108.r2609652157@nixpkgs.nixlore.dev>
+In-Reply-To: <381108@nixpkgs.nixlore.dev>
+References: <381108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381243/commits/c4b4256bfb985de69acc5b312a01270d90e71e85
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381108#pullrequestreview-2609652157
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 8078336c484f..630cc673e791 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -20,8 +20,8 @@
-         "hash": "sha256:0mm4q8f6kbqddy4zaxjf5xyqpnla5qprvsf7v3vq01gmlzr3rivc"
-     },
-     "6.6": {
--        "version": "6.6.76",
--        "hash": "sha256:180kxgacwx7kr76gls8gw4zrrdrqb9xf6fjmmfi38h66y0aqn5l1"
-+        "version": "6.6.77",
-+        "hash": "sha256:0km855dnimg1clilnpcz293bd2gpbycvn3llm9kyynhjrzgqj408"
-     },
-     "6.11": {
-         "version": "6.11.11",
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

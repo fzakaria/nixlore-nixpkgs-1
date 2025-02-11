@@ -1,17 +1,34 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.py2bit: 0.3.0 -> 0.3.3
-Date: Tue, 11 Feb 2025 21:25:59 +0000
-Message-ID: <371196.r2610088531@nixpkgs.nixlore.dev>
+Date: Tue, 11 Feb 2025 21:35:37 +0000
+Message-ID: <371196.c2652120926@nixpkgs.nixlore.dev>
 In-Reply-To: <371196@nixpkgs.nixlore.dev>
 References: <371196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371196#pullrequestreview-2610088531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371196#issuecomment-2652120926
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371196`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- deeptools
+- deeptools.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.py2bit
+- python312Packages.py2bit.dist
+- python313Packages.py2bit
+- python313Packages.py2bit.dist

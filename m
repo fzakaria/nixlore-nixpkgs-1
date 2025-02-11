@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] palemoon-bin: 33.5.1 -> 33.6.0
-Date: Tue, 11 Feb 2025 10:04:19 +0000
-Message-ID: <380647.merged.1739268259@nixpkgs.nixlore.dev>
-In-Reply-To: <380647@nixpkgs.nixlore.dev>
-References: <380647@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_flac2all_5.1_=E2=86=92_5.7?=
+Date: Tue, 11 Feb 2025 10:09:43 +0000
+Message-ID: <380986.c2650345499@nixpkgs.nixlore.dev>
+In-Reply-To: <380986@nixpkgs.nixlore.dev>
+References: <380986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380647
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380986#issuecomment-2650345499
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 00bea09b10c8434c567e50104a1e4d9e5114f23e.
+Oh, that indeed seems to be the case. Despite having a changelog, it's a fake version. I'll change this to the latest tagged unstable version, then. In any case 5.1 doesn't work with current versions of Python 3, which is the main motivation for this request.

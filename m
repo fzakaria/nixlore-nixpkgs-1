@@ -1,15 +1,31 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Fix timesyncd test for systemd >= 257.1
-Date: Tue, 11 Feb 2025 17:04:54 +0000
-Message-ID: <378089.merged.1739293494@nixpkgs.nixlore.dev>
-In-Reply-To: <378089@nixpkgs.nixlore.dev>
-References: <378089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cue: 0.11.2 -> 0.12.0
+Date: Tue, 11 Feb 2025 19:27:40 +0000
+Message-ID: <378363.r2609815467@nixpkgs.nixlore.dev>
+In-Reply-To: <378363@nixpkgs.nixlore.dev>
+References: <378363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378089
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378363#pullrequestreview-2609815467
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31597f33c7743276d286c84b6e7d7d8103afaa00.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378363`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cue
+- tests.cue-validation
+
+Reviewed-by: minijackson <minijackson@users.noreply.github.com>

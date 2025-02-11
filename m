@@ -1,19 +1,26 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: 1.3.1 -> 1.4
-Date: Tue, 11 Feb 2025 19:43:42 +0000
-Message-ID: <381260.r2609853628@nixpkgs.nixlore.dev>
-In-Reply-To: <381260@nixpkgs.nixlore.dev>
-References: <381260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] difftastic: 0.62.0 -> 0.63.0 and modernize
+Date: Tue, 11 Feb 2025 19:43:46 +0000
+Message-ID: <381237.rc1951492386@nixpkgs.nixlore.dev>
+In-Reply-To: <381237.patch.146f02f7fb86@nixpkgs.nixlore.dev>
+References: <381237@nixpkgs.nixlore.dev> <381237.patch.146f02f7fb86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381260#pullrequestreview-2609853628
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381237#discussion_r1951492386
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/di/difftastic/package.nix b/pkgs/by-name/di/difftastic/package.nix
+> @@ -5,50 +5,37 @@
+>    fetchFromGitHub,
+>    testers,
+>    difftastic,
+> +  nix-update-script,
+>  }:
+>  
+> -let
+> -  mimallocPatch = fetchpatch {
 
-thank you, builds and works fine for me on x86_64-linux
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+The `fetchpatch` argument in line 3 can be removed now

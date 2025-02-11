@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/{rippled,rippleDataApi}: drop
-Date: Tue, 11 Feb 2025 20:33:10 +0000
-Message-ID: <374568.rc1951562014@nixpkgs.nixlore.dev>
-In-Reply-To: <374568.patch.f0726244095f@nixpkgs.nixlore.dev>
-References: <374568@nixpkgs.nixlore.dev> <374568.patch.f0726244095f@nixpkgs.nixlore.dev>
+Date: Tue, 11 Feb 2025 21:09:44 +0000
+Message-ID: <374568.rc1951606951@nixpkgs.nixlore.dev>
+In-Reply-To: <374568.rc1951562014@nixpkgs.nixlore.dev>
+References: <374568@nixpkgs.nixlore.dev> <374568.rc1951562014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374568#discussion_r1951562014
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374568#discussion_r1951606951
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +- `services.rippleDataApi` has been removed, as `ripple-data-api` was broken and had not been updated since 2022.
 > +
 
-These are the [new](https://github.com/NixOS/nixpkgs/pull/371930) packages-specific release notes, so it's not the right place for NixOS modules changes like this, which should go to https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md instead.
+Sure, thanks for noticing!
 
-@christoph-heiss Could you fix this with a follow-up PR?
+Although, this could also be done at once in the very PR you linked, I guess? It's just not rebased yet.

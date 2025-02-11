@@ -1,39 +1,15 @@
-From: "DrymarchonShaun" <DrymarchonShaun@protonmail.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] arma3-unix-launcher: 413 -> 413-unstable-2025-02-10
-Date: Tue, 11 Feb 2025 06:51:16 +0000
-Message-ID: <381084.patch.cc1f73bc952f@nixpkgs.nixlore.dev>
-In-Reply-To: <381084@nixpkgs.nixlore.dev>
-References: <381084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] static-web-server: 2.35.0 -> 2.36.0
+Date: Tue, 11 Feb 2025 06:54:12 +0000
+Message-ID: <381071.c2649964522@nixpkgs.nixlore.dev>
+In-Reply-To: <381071@nixpkgs.nixlore.dev>
+References: <381071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381084/commits/cc1f73bc952f0d2048db2be61af38ca39e377fdb
-X-GitHub-Login: DrymarchonShaun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381071#issuecomment-2649964522
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arma3-unix-launcher/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ar/arma3-unix-launcher/package.nix b/pkgs/by-name/ar/arma3-unix-launcher/package.nix
-index 6c15df4cd33a..6ba9de2b0a16 100644
---- a/pkgs/by-name/ar/arma3-unix-launcher/package.nix
-+++ b/pkgs/by-name/ar/arma3-unix-launcher/package.nix
-@@ -16,13 +16,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "arma3-unix-launcher";
--  version = "413";
-+  version = "413-unstable-2025-02-10";
- 
-   src = fetchFromGitHub {
-     owner = "muttleyxd";
-     repo = "arma3-unix-launcher";
--    rev = "2ea62d961522f1542d4c8e669ef5fe856916f9ec";
--    hash = "sha256-uym93mYmVj9UxT8RbwdRUyIPrQX7nZTNWUUVjxCQmVU=";
-+    rev = "7d4bcb166da3bb64ef10af421619d0b00136ebd5";
-+    hash = "sha256-so7fjxESUAkQfO4hO5aQTzU5lHpeJlOOfEGp0Pb89sQ=";
-   };
- 
-   patches = [
+@NixOS/nixpkgs-merge-bot merge

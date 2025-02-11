@@ -1,26 +1,17 @@
 From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] goreleaser: 2.6.1 -> 2.7.0
-Date: Tue, 11 Feb 2025 17:02:26 +0000
-Message-ID: <381166.c2651472631@nixpkgs.nixlore.dev>
+Date: Tue, 11 Feb 2025 17:02:42 +0000
+Message-ID: <381166.r2609419602@nixpkgs.nixlore.dev>
 In-Reply-To: <381166@nixpkgs.nixlore.dev>
 References: <381166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381166#issuecomment-2651472631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381166#pullrequestreview-2609419602
 X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 381166 --checkout commit`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- goreleaser
+Reviewed-by: sarcasticadmin <sarcasticadmin@users.noreply.github.com>

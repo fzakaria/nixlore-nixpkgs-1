@@ -1,49 +1,67 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gpt4all: drop unnecessary dependencies
-Date: Tue, 11 Feb 2025 22:27:36 +0000
-Message-ID: <381298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gpt4all: drop unnecessary dependencies
+Date: Tue, 11 Feb 2025 22:27:37 +0000
+Message-ID: <381298.patch.4cb05a71134f@nixpkgs.nixlore.dev>
+In-Reply-To: <381298@nixpkgs.nixlore.dev>
+References: <381298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381298/commits/4cb05a71134f633a465a20bcbd39a7ab7b838eff
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fixes https://github.com/NixOS/nixpkgs/pull/372723#issuecomment-2652009939
-
-cc @cebtenzzre @polygon @titaniumtown
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gp/gpt4all/package.nix | 27 +++++++++------------------
+ 1 file changed, 9 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381298
-base-commit: 137bd86c4991a8117a7119ed06f6a3970ee2ec35
+diff --git a/pkgs/by-name/gp/gpt4all/package.nix b/pkgs/by-name/gp/gpt4all/package.nix
+index 61921ee2d068..ec3fc70a8e00 100644
+--- a/pkgs/by-name/gp/gpt4all/package.nix
++++ b/pkgs/by-name/gp/gpt4all/package.nix
+@@ -5,14 +5,9 @@
+   fetchFromGitHub,
+   fetchurl,
+   cmake,
+-  boost,
+-  fmt,
+-  duckx,
+-  expected-lite,
+-  optional-lite,
+-  string-view-lite,
+-  variant-lite,
+   qt6,
++  duckx,
++  fmt,
+   shaderc,
+   vulkan-headers,
+   wayland,
+@@ -61,20 +56,16 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs =
+     [
+-      expected-lite
+-      optional-lite
+-      string-view-lite
+-      variant-lite
+-      boost
+-      fmt
+       duckx
+-      qt6.qtwayland
+-      qt6.qtquicktimeline
+-      qt6.qtsvg
+-      qt6.qthttpserver
+-      qt6.qtwebengine
++      fmt
+       qt6.qt5compat
++      qt6.qtbase
++      qt6.qtdeclarative
++      qt6.qthttpserver
++      qt6.qtsvg
+       qt6.qttools
++      qt6.qtwayland
++      qt6.qtwebengine
+       shaderc
+       vulkan-headers
+       wayland

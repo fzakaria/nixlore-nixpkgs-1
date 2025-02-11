@@ -1,40 +1,47 @@
 From: =?utf-8?q?L=C3=A1szl=C3=B3_Vask=C3=B3?= <1771332+vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ubi_reader: 0.8.9 -> 0.8.10
-Date: Tue, 11 Feb 2025 16:05:15 +0000
-Message-ID: <381211.patch.2c280cbd1707@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] unblob: support easily disabling multiple test parameters
+Date: Tue, 11 Feb 2025 16:05:16 +0000
+Message-ID: <381211.patch.8dd1d47b59b8@nixpkgs.nixlore.dev>
 In-Reply-To: <381211@nixpkgs.nixlore.dev>
 References: <381211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381211/commits/2c280cbd1707e519f5ffa6e9468d9cefb804039e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381211/commits/8dd1d47b59b8f33e6241f14a55b181365d762aa8
 X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ub/ubi_reader/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/by-name/un/unblob/package.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ub/ubi_reader/package.nix b/pkgs/by-name/ub/ubi_reader/package.nix
-index 64f5ea97c1e8..469d09422700 100644
---- a/pkgs/by-name/ub/ubi_reader/package.nix
-+++ b/pkgs/by-name/ub/ubi_reader/package.nix
-@@ -7,14 +7,15 @@
+diff --git a/pkgs/by-name/un/unblob/package.nix b/pkgs/by-name/un/unblob/package.nix
+index 6bae7389f623..c434a93e4a86 100644
+--- a/pkgs/by-name/un/unblob/package.nix
++++ b/pkgs/by-name/un/unblob/package.nix
+@@ -104,12 +104,18 @@ python3.pkgs.buildPythonApplication rec {
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "ubi_reader";
--  version = "0.8.9";
-+  version = "0.8.10";
-   pyproject = true;
-+  disabled = python3.pkgs.pythonOlder "3.9";
+   versionCheckProgramArg = "--version";
  
-   src = fetchFromGitHub {
-     owner = "onekey-sec";
-     repo = "ubi_reader";
-     rev = "v${version}";
--    hash = "sha256-04HwzkonPzzWfX8VE//fMoVv5ggAS+61zx2W8VEUIy4=";
-+    hash = "sha256-fXJiQZ1QWUmkRM+WI8DSIsay9s1w3hKloRuCcUNwZjM=";
-   };
+-  pytestFlagsArray = [
+-    "--no-cov"
+-    # `disabledTests` swallows the parameters between square brackets
+-    # https://github.com/tytso/e2fsprogs/issues/152
+-    "-k 'not test_all_handlers[filesystem.extfs]'"
+-  ];
++  pytestFlagsArray =
++    let
++      # `disabledTests` swallows the parameters between square brackets
++      disabled = [
++        # https://github.com/tytso/e2fsprogs/issues/152
++        "test_all_handlers[filesystem.extfs]"
++      ];
++    in
++    [
++      "--no-cov"
++      "-k 'not ${lib.concatStringsSep " and not " disabled}'"
++    ];
  
-   build-system = [ python3.pkgs.poetry-core ];
+   passthru = {
+     updateScript = gitUpdater { };

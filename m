@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak: 26.1.1 -> 26.1.2
-Date: Tue, 11 Feb 2025 15:18:03 +0000
-Message-ID: <381179.c2651130848@nixpkgs.nixlore.dev>
-In-Reply-To: <381179@nixpkgs.nixlore.dev>
-References: <381179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pgrouting: 3.7.2 -> 3.7.3
+Date: Tue, 11 Feb 2025 15:21:07 +0000
+Message-ID: <381143.r2609095480@nixpkgs.nixlore.dev>
+In-Reply-To: <381143@nixpkgs.nixlore.dev>
+References: <381143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381179#issuecomment-2651130848
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381143#pullrequestreview-2609095480
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

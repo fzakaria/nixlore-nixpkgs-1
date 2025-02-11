@@ -1,46 +1,62 @@
 From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] wesnoth: add update script
-Date: Tue, 11 Feb 2025 17:07:29 +0000
-Message-ID: <381227.patch.d5e20fde4138@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] wesnoth: stylistic changes
+Date: Tue, 11 Feb 2025 17:07:30 +0000
+Message-ID: <381227.patch.b429f9eea8cc@nixpkgs.nixlore.dev>
 In-Reply-To: <381227@nixpkgs.nixlore.dev>
 References: <381227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381227/commits/d5e20fde41381935c8fd70ad63cecf91d67a82a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381227/commits/b429f9eea8cc59ecef5a2867923e8401feddec81
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/wesnoth/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/games/wesnoth/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/games/wesnoth/default.nix b/pkgs/games/wesnoth/default.nix
-index 80c16f190da7..5bc291439b5d 100644
+index 5bc291439b5d..0fce93740ab7 100644
 --- a/pkgs/games/wesnoth/default.nix
 +++ b/pkgs/games/wesnoth/default.nix
-@@ -23,6 +23,7 @@
-   lua,
-   curl,
-   fetchpatch,
-+  nix-update-script,
+@@ -26,14 +26,14 @@
+   nix-update-script,
  }:
  
- stdenv.mkDerivation rec {
-@@ -121,6 +122,15 @@ stdenv.mkDerivation rec {
-     chmod +x "$out/bin/wesnoth"
-   '';
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "wesnoth";
+   version = "1.18.4";
  
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      # the minor release number also denotes if this is a beta release:
-+      # even is stable, odd is beta
-+      "^(\\d+\\.\\d*[02468]\\.\\d+)$"
-+    ];
-+  };
-+
-   meta = with lib; {
+   src = fetchFromGitHub {
+-    rev = version;
+     owner = "wesnoth";
+     repo = "wesnoth";
++    tag = finalAttrs.version;
+     hash = "sha256-c3BoTFnSUqtp71QeSCsC2teVuzsQwV8hOJtIcZdP+1E=";
+   };
+ 
+@@ -131,7 +131,7 @@ stdenv.mkDerivation rec {
+     ];
+   };
+ 
+-  meta = with lib; {
++  meta = {
      description = "Battle for Wesnoth, a free, turn-based strategy game with a fantasy theme";
      longDescription = ''
+       The Battle for Wesnoth is a Free, turn-based tactical strategy
+@@ -142,9 +142,9 @@ stdenv.mkDerivation rec {
+     '';
+ 
+     homepage = "https://www.wesnoth.org/";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ abbradar ];
+-    platforms = platforms.unix;
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ abbradar ];
++    platforms = lib.platforms.unix;
+     mainProgram = "wesnoth";
+   };
+-}
++})

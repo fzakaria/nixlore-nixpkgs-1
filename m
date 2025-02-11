@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.traits: 6.4.3 -> 7.0.2
-Date: Tue, 11 Feb 2025 06:49:16 +0000
-Message-ID: <380527.merged.1739256556@nixpkgs.nixlore.dev>
-In-Reply-To: <380527@nixpkgs.nixlore.dev>
-References: <380527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.manim: fix build
+Date: Tue, 11 Feb 2025 06:50:13 +0000
+Message-ID: <380526.c2649959388@nixpkgs.nixlore.dev>
+In-Reply-To: <380526@nixpkgs.nixlore.dev>
+References: <380526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380527
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380526#issuecomment-2649959388
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26f7459546021b3b0a23541cb20c4ee48ffbe104.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/cant-update-to-nixos-unstable/60013/4

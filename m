@@ -1,15 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "hensoko" <hensoko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] linux-manual: clean up and improve
-Date: Tue, 11 Feb 2025 10:27:24 +0000
-Message-ID: <380978.c2650388252@nixpkgs.nixlore.dev>
-In-Reply-To: <380978@nixpkgs.nixlore.dev>
-References: <380978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.glocaltokens: init at 0.7.3
+Date: Tue, 11 Feb 2025 10:32:35 +0000
+Message-ID: <380984.c2650400940@nixpkgs.nixlore.dev>
+In-Reply-To: <380984@nixpkgs.nixlore.dev>
+References: <380984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380978#issuecomment-2650388252
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380984#issuecomment-2650400940
+X-GitHub-Login: hensoko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I split up the changes into individual commits as requested.
+@dotlambda thx, I added the tests

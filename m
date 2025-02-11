@@ -1,13 +1,13 @@
-From: "james-atkins" <james-atkins@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] matlab: init at R2024b
-Date: Mon, 10 Feb 2025 21:09:44 +0000
-Message-ID: <356831.rc1949896398@nixpkgs.nixlore.dev>
+Date: Tue, 11 Feb 2025 08:28:56 +0000
+Message-ID: <356831.rc1950419796@nixpkgs.nixlore.dev>
 In-Reply-To: <356831.rc1948943671@nixpkgs.nixlore.dev>
 References: <356831@nixpkgs.nixlore.dev> <356831.rc1948943671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356831#discussion_r1949896398
-X-GitHub-Login: james-atkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356831#discussion_r1950419796
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +            sourceRoot = ".";
 > +          };
 
-Thanks! I've pushed some commits which I think addresses this. Could you have a look?
+> Thanks! I've pushed some commits which I think address this. Could you have a look?
+
+The unpacking logic is now closed to most other programs.
+
+Still, I guess one of the motivations behind the previous implementation is to avoid unnecessary copying of the large binaries downloaded by matlab-package-manager.
+
+To achieve that, I would suggest keeping `dontUnpack = true` and deligating all the unpacking work to the derivation assigned to `src`. The Matlab install command in the install phase can then use `$src` directly. (The ISO file can be unpacked in a derivation constructed with `runCommand`.)

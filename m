@@ -1,12 +1,12 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nginxMainline: 1.27.3 -> 1.27.4
-Date: Tue, 11 Feb 2025 02:16:04 +0000
-Message-ID: <381039.patch.b6853a65dc8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nginxStable: 1.26.2 -> 1.26.3
+Date: Tue, 11 Feb 2025 02:16:05 +0000
+Message-ID: <381039.patch.b1e90b4af7bd@nixpkgs.nixlore.dev>
 In-Reply-To: <381039@nixpkgs.nixlore.dev>
 References: <381039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381039/commits/b6853a65dc8bcd3f5d3718a42308271d8dcd0927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381039/commits/b1e90b4af7bd28152630ac1071b08d71c75103b7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,23 +16,23 @@ Due to https://www.openwall.com/lists/oss-security/2025/02/05/8.
 
 Fix CVE-2025-23419.
 
-Change-Id: Iaac69b5071f02f608cb895338f42f15f7ac25831
+Change-Id: I2a341a55467ee67f77f0b133a8e9d3e6243249eb
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
-(cherry picked from commit ce39f53682acc2f2553bb5d2d2efbc8c9488b83e)
+(cherry picked from commit 9490b4e08591b8ea0ae7e56b281b025ae223878c)
 ---
- pkgs/servers/http/nginx/mainline.nix | 4 ++--
+ pkgs/servers/http/nginx/stable.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
-index cd314ea48f8f..0060f6de1791 100644
---- a/pkgs/servers/http/nginx/mainline.nix
-+++ b/pkgs/servers/http/nginx/mainline.nix
+diff --git a/pkgs/servers/http/nginx/stable.nix b/pkgs/servers/http/nginx/stable.nix
+index e1c69c4263b0..d331ba630117 100644
+--- a/pkgs/servers/http/nginx/stable.nix
++++ b/pkgs/servers/http/nginx/stable.nix
 @@ -1,6 +1,6 @@
  { callPackage, ... }@args:
  
  callPackage ./generic.nix args {
--  version = "1.27.3";
--  hash = "sha256-uiOpVo9EIDa2HNDim9ZqR7kGNO+pHgss8tcZBXqbeQM=";
-+  version = "1.27.4";
-+  hash = "sha256-KUgW+HmzAOYh+k7dU1PdHsALrbBWOZ7Osw3n22S3U7I=";
+-  version = "1.26.2";
+-  hash = "sha256-Yn/ghiCbuoCihToK3Z2VjX673/oahGeleEyaa08D1zg=";
++  version = "1.26.3";
++  hash = "sha256-ae4rI3dEA25h0kuDZmiq0wQN2kYf5vVw8Xh+q1cMdao=";
  }

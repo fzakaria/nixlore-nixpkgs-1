@@ -1,17 +1,17 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sssd and freeipa: fix mutual python version & deps
-Date: Tue, 11 Feb 2025 04:50:52 +0000
-Message-ID: <381013.r2607673104@nixpkgs.nixlore.dev>
-In-Reply-To: <381013@nixpkgs.nixlore.dev>
-References: <381013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] venta: fix package by fixing broken symlink to marwaita
+Date: Tue, 11 Feb 2025 04:51:57 +0000
+Message-ID: <380706.r2607673988@nixpkgs.nixlore.dev>
+In-Reply-To: <380706@nixpkgs.nixlore.dev>
+References: <380706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381013#pullrequestreview-2607673104
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380706#pullrequestreview-2607673988
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: s1341 <s1341@users.noreply.github.com>
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>

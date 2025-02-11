@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.qtile: 0.29.0 -> 0.31.0 and python313Packages.qtile-extras: 0.29.0 -> 0.31.0
-Date: Tue, 11 Feb 2025 13:52:50 +0000
-Message-ID: <371737.c2650891610@nixpkgs.nixlore.dev>
-In-Reply-To: <371737@nixpkgs.nixlore.dev>
-References: <371737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.soundfile: 0.12.1 -> 0.13.1
+Date: Tue, 11 Feb 2025 15:06:26 +0000
+Message-ID: <371712.c2651096871@nixpkgs.nixlore.dev>
+In-Reply-To: <371712@nixpkgs.nixlore.dev>
+References: <371712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371737#issuecomment-2650891610
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371712#issuecomment-2651096871
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-converting to draft until we have an upstream solution
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2241

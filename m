@@ -1,41 +1,59 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slskd: 0.22.1 -> 0.22.2
-Date: Tue, 11 Feb 2025 07:52:21 +0000
-Message-ID: <381098.patch.fe1e0f9f0fde@nixpkgs.nixlore.dev>
-In-Reply-To: <381098@nixpkgs.nixlore.dev>
-References: <381098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.devito: fix build
+Date: Tue, 11 Feb 2025 07:54:48 +0000
+Message-ID: <381088.c2650052005@nixpkgs.nixlore.dev>
+In-Reply-To: <381088@nixpkgs.nixlore.dev>
+References: <381088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381098/commits/fe1e0f9f0fdeaa7d51f01119a9dadbf819ce860e
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381088#issuecomment-2650052005
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/slskd/slskd/compare/0.22.1...0.22.2
+## `nixpkgs-review` result
 
-Changelog: https://github.com/slskd/slskd/releases/tag/0.22.2
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381088`
+
 ---
- pkgs/by-name/sl/slskd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/sl/slskd/package.nix b/pkgs/by-name/sl/slskd/package.nix
-index 2941a701cbe4..1192c5536dd0 100644
---- a/pkgs/by-name/sl/slskd/package.nix
-+++ b/pkgs/by-name/sl/slskd/package.nix
-@@ -19,13 +19,13 @@ let
- in
- buildDotnetModule rec {
-   pname = "slskd";
--  version = "0.22.1";
-+  version = "0.22.2";
- 
-   src = fetchFromGitHub {
-     owner = "slskd";
-     repo = "slskd";
-     tag = version;
--    hash = "sha256-2IMEkNc7LqevTwsW6r6WR+2xH760wFYT5/S8dvjOz4o=";
-+    hash = "sha256-Arf/QOq0wYely+CYwb4sJXsxB2BbEHZ2bUNyqeGbFdg=";
-   };
- 
-   nativeBuildInputs = [
+  :white_check_mark: 4 packages built:
+
+- python312Packages.devito
+- python312Packages.devito.dist
+- python313Packages.devito
+- python313Packages.devito.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.devito
+- python312Packages.devito.dist
+- python313Packages.devito
+- python313Packages.devito.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.devito
+- python312Packages.devito.dist
+- python313Packages.devito
+- python313Packages.devito.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.devito
+- python312Packages.devito.dist
+- python313Packages.devito
+- python313Packages.devito.dist

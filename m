@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.reflex-hosting-cli: 0.1.32 -> 0.1.35
-Date: Tue, 11 Feb 2025 10:51:53 +0000
-Message-ID: <381128.patch.a3207b2be20f@nixpkgs.nixlore.dev>
-In-Reply-To: <381128@nixpkgs.nixlore.dev>
-References: <381128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gopass-jsonapi: add native messaging manifest
+Date: Tue, 11 Feb 2025 10:55:02 +0000
+Message-ID: <381123.c2650452913@nixpkgs.nixlore.dev>
+In-Reply-To: <381123@nixpkgs.nixlore.dev>
+References: <381123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381128/commits/a3207b2be20fd337cb16ee578ebea89cf02ff679
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381123#issuecomment-2650452913
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/reflex-hosting-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I really like this intention here, but I don't like much the implementation :). Gopass' `jsonapi`-subcommand generated shell script does a lot of preparation that we can take care of or simply not worry about thanks to our detailed awareness of the OS (:clap: to Nix) :). For reference, this is the upstream template for `gopass-wrapper.sh`:
 
-diff --git a/pkgs/development/python-modules/reflex-hosting-cli/default.nix b/pkgs/development/python-modules/reflex-hosting-cli/default.nix
-index c64f5c81cabd..fc597ada7650 100644
---- a/pkgs/development/python-modules/reflex-hosting-cli/default.nix
-+++ b/pkgs/development/python-modules/reflex-hosting-cli/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "reflex-hosting-cli";
--  version = "0.1.32";
-+  version = "0.1.35";
-   pyproject = true;
- 
-   # source is not published https://github.com/reflex-dev/reflex/issues/3762
-   src = fetchPypi {
-     pname = "reflex_hosting_cli";
-     inherit version;
--    hash = "sha256-C45LSzDZJhv21yAmXxxCiyhAu2MIluYKGi+qCVkB7Vk=";
-+    hash = "sha256-ml0Cl4uQAEVGShpVgfOtxiYNqqCeis+V/QUCTNqSauc=";
-   };
- 
-   pythonRelaxDeps = [ "pipdeptree" ];
+```sh
+Wrapper Script (/home/doron/.config/gopass/gopass_wrapper.sh):
+#!/bin/sh
+
+export PATH="$PATH:$HOME/.nix-profile/bin" # required for Nix
+export PATH="$PATH:/usr/local/bin" # required on MacOS/brew
+export PATH="$PATH:/usr/local/MacGPG2/bin" # required on MacOS/GPGTools GPGSuite
+export GPG_TTY="$(tty)"
+
+# Uncomment to debug gopass-jsonapi
+# export GOPASS_DEBUG_LOG=/tmp/gopass-jsonapi.log
+
+if [ -f ~/.gpg-agent-info ] && [ -n "$(pgrep gpg-agent)" ]; then
+        source ~/.gpg-agent-info
+        export GPG_AGENT_INFO
+else
+        eval $(gpg-agent --daemon)
+fi
+
+export PATH="$PATH:/usr/local/bin"
+
+/run/current-system/sw/bin/gopass-jsonapi listen
+
+exit $?
+```
+
+TBH, I have no idea what is the lib path (defaults to `/usr/lib`) is used for, and in fact, in my own personal imperative setup, I simply use:
+
+```sh
+#!/bin/sh
+export GPG_TTY="$(tty)"
+exec /run/current-system/sw/bin/gopass-jsonapi listen
+```
+
+And if I want to enable debugging I manually set that `GOPASS_DEBUG_LOG` environment variable myself.
+
+My point is, that it'd be much cleaner IMO to use the declarative approach by introducing a new `programs.firefox.nativeMessagingHosts.gopass` option that will take care of these details without requiring recompiling `gopass`. Also, it should be possible to make that Nixos option gain a file name path `debug` option that will enable debugging if enabled.

@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add name for tris203
-Date: Tue, 11 Feb 2025 21:44:52 +0000
-Message-ID: <379894.c2652136230@nixpkgs.nixlore.dev>
-In-Reply-To: <379894@nixpkgs.nixlore.dev>
-References: <379894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghidra-extensions.kaiju: init at 241204
+Date: Tue, 11 Feb 2025 22:08:49 +0000
+Message-ID: <380020.merged.1739311729@nixpkgs.nixlore.dev>
+In-Reply-To: <380020@nixpkgs.nixlore.dev>
+References: <380020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379894#issuecomment-2652136230
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380020
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix here: https://github.com/NixOS/nixpkgs/pull/381283
+Merged into master as e65f98026b466ed5b589714e332f79ce6a465531.

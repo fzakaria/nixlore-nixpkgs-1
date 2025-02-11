@@ -1,24 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diesel-cli: 2.2.6 -> 2.2.7
-Date: Tue, 11 Feb 2025 06:24:41 +0000
-Message-ID: <380010.c2649901593@nixpkgs.nixlore.dev>
-In-Reply-To: <380010@nixpkgs.nixlore.dev>
-References: <380010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sdl3: add wayland -> opengl assertion and allow building for windows
+Date: Tue, 11 Feb 2025 06:26:01 +0000
+Message-ID: <379714.rc1950287942@nixpkgs.nixlore.dev>
+In-Reply-To: <379714.patch.fd442c50f951@nixpkgs.nixlore.dev>
+References: <379714@nixpkgs.nixlore.dev> <379714.patch.fd442c50f951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380010#issuecomment-2649901593
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379714#discussion_r1950287942
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
+> @@ -51,6 +51,8 @@
+>    x11Support ? !stdenv.hostPlatform.isAndroid && !stdenv.hostPlatform.isWindows,
+>  }:
+>  
+> +assert waylandSupport -> openglSupport;
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-380010-to-release-24.11 origin/release-24.11
-cd .worktree/backport-380010-to-release-24.11
-git switch --create backport-380010-to-release-24.11
-git cherry-pick -x 14a9b932cd0e871d559086c8dd674d3e045df289
+```suggestion
+assert lib.assertMsg (waylandSupport -> openglSupport) "SDL3 requires OpenGL support to enable Wayland";
 ```
+Bit of a nit, but I like having more explicit error messages

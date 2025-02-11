@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garble: 0.13.0 -> 0.14.1
-Date: Tue, 11 Feb 2025 07:09:04 +0000
-Message-ID: <380531.c2649983505@nixpkgs.nixlore.dev>
-In-Reply-To: <380531@nixpkgs.nixlore.dev>
-References: <380531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.BioExtAlign: bug fix and add test
+Date: Tue, 11 Feb 2025 07:53:58 +0000
+Message-ID: <380488.c2650050827@nixpkgs.nixlore.dev>
+In-Reply-To: <380488@nixpkgs.nixlore.dev>
+References: <380488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380531#issuecomment-2649983505
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380488#issuecomment-2650050827
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5199
+Could you paste the error here so that I can add a a comment
+accordingly ?

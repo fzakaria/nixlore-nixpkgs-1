@@ -1,59 +1,19 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] charmcraft: 3.2.2 -> 3.4.2
-Date: Tue, 11 Feb 2025 18:06:38 +0000
-Message-ID: <381233.c2651621361@nixpkgs.nixlore.dev>
-In-Reply-To: <381233@nixpkgs.nixlore.dev>
-References: <381233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.123.0 -> 1.124.0
+Date: Tue, 11 Feb 2025 18:10:04 +0000
+Message-ID: <381184.r2609598830@nixpkgs.nixlore.dev>
+In-Reply-To: <381184@nixpkgs.nixlore.dev>
+References: <381184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381233#issuecomment-2651621361
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381184#pullrequestreview-2609598830
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Working for me on my worker setup.
 
-Command: `nixpkgs-review pr 381233`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 34 packages built:
-
-- charmcraft
-- charmcraft.dist
-- python312Packages.craft-application
-- python312Packages.craft-application.dist
-- python312Packages.craft-cli
-- python312Packages.craft-cli.dist
-- python312Packages.craft-parts
-- python312Packages.craft-parts.dist
-- python312Packages.craft-providers
-- python312Packages.craft-providers.dist
-- python312Packages.craft-store
-- python312Packages.craft-store.dist
-- python312Packages.logassert
-- python312Packages.logassert.dist
-- python312Packages.macaroonbakery
-- python312Packages.macaroonbakery.dist
-- python313Packages.craft-application
-- python313Packages.craft-application.dist
-- python313Packages.craft-cli
-- python313Packages.craft-cli.dist
-- python313Packages.craft-parts
-- python313Packages.craft-parts.dist
-- python313Packages.craft-providers
-- python313Packages.craft-providers.dist
-- python313Packages.craft-store
-- python313Packages.craft-store.dist
-- python313Packages.logassert
-- python313Packages.logassert.dist
-- python313Packages.macaroonbakery
-- python313Packages.macaroonbakery.dist
-- rockcraft
-- rockcraft.dist
-- snapcraft
-- snapcraft.dist
+Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>

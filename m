@@ -1,15 +1,27 @@
 From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.rainbow-delimiters-nvim: unstable-2025-01-12 -> 0.8.0
-Date: Tue, 11 Feb 2025 19:22:19 +0000
-Message-ID: <380952.closed.1739301739@nixpkgs.nixlore.dev>
-In-Reply-To: <380952@nixpkgs.nixlore.dev>
-References: <380952@nixpkgs.nixlore.dev>
+Date: Tue, 11 Feb 2025 19:23:42 +0000
+Message-ID: <380966.rc1951465535@nixpkgs.nixlore.dev>
+In-Reply-To: <380966.patch.a0dcd39cded8@nixpkgs.nixlore.dev>
+References: <380966@nixpkgs.nixlore.dev> <380966.patch.a0dcd39cded8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380966#discussion_r1951465535
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/rainbow-delimiters-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/rainbow-delimiters-nvim/default.nix
+> @@ -1,18 +1,21 @@
+> [...]
+> +in
+>  vimUtils.buildVimPlugin {
+>    pname = "rainbow-delimiters.nvim";
+> -  version = "unstable-2025-01-12";
+> +  inherit version;
+>  
+> -  src = fetchFromGitLab {
+> +  src = fetchFromGitHub {
+
+If it can use GitHub, it should go to the automatic updater

@@ -1,16 +1,16 @@
-From: "phrmendes" <phrmendes@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] refactorex: init at 0.1.43
-Date: Tue, 11 Feb 2025 16:04:57 +0000
-Message-ID: <381210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] ubi_reader: 0.8.9 -> 0.8.10
+Date: Tue, 11 Feb 2025 16:05:13 +0000
+Message-ID: <381211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381210
-X-GitHub-Login: phrmendes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381211
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-RefactorEx is a powerful editor extension that simplifies and accelerates code refactoring for Elixir projects. It introduces intuitive code actions to help you refactor Elixir code efficiently and confidently.
+Changelog: https://github.com/onekey-sec/ubi_reader/releases/tag/v0.8.10
 
 ## Things done
 
@@ -21,7 +21,7 @@ RefactorEx is a powerful editor extension that simplifies and accelerates code r
   - [ ] aarch64-darwin
 - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
   - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
+  - [x] `sandbox = true`
 - [ ] Tested, as applicable:
   - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
   - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
@@ -43,5 +43,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/381210
-base-commit: 82541d0f988ab74bebb037c609dcf3479904e667
+GitHub: https://github.com/NixOS/nixpkgs/pull/381211
+base-commit: a6e4ff30170a2217d09ecaa58972b4606c720130

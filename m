@@ -1,55 +1,51 @@
-From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
+From: "Rishik Yalamanchili" <73787402+Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_gitkraken:_10.6.3_=E2=86=92_10.7.0?=
-Date: Tue, 11 Feb 2025 18:35:57 +0000
-Message-ID: <381244@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gitkraken:_10.6.3_=E2=86=92_10.7.0?=
+Date: Tue, 11 Feb 2025 18:35:58 +0000
+Message-ID: <381244.patch.17f5c2876228@nixpkgs.nixlore.dev>
+In-Reply-To: <381244@nixpkgs.nixlore.dev>
+References: <381244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381244/commits/17f5c2876228563a2029c7a20bc279b612dd3587
 X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
-
-- Package name: gitkraken
-- Latest released version: 10.7.0
-- Current version on the unstable channel: 10.6.3
-- Current version on the stable/release channel: 10.4.1
-
-## Maintainer Ping
-@nicolas-goudry
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gi/gitkraken/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381244
-base-commit: 5f1bc2af4c1bf189b2c8f2356d4e757c6aa1aaf7
+diff --git a/pkgs/by-name/gi/gitkraken/package.nix b/pkgs/by-name/gi/gitkraken/package.nix
+index 43c96bc14d47..d0043e140226 100644
+--- a/pkgs/by-name/gi/gitkraken/package.nix
++++ b/pkgs/by-name/gi/gitkraken/package.nix
+@@ -57,24 +57,24 @@
+ 
+ let
+   pname = "gitkraken";
+-  version = "10.6.3";
++  version = "10.7.0";
+ 
+   throwSystem = throw "Unsupported system: ${stdenv.hostPlatform.system}";
+ 
+   srcs = {
+     x86_64-linux = fetchzip {
+       url = "https://release.axocdn.com/linux/GitKraken-v${version}.tar.gz";
+-      hash = "sha256-VC1tNNC29+0aDCcR1WqV12ETG07sFd4de7Ool9VWuzc=";
++      hash = "sha256-fNx3mZnoMkEd1RlvcEmnncX0cLJhRjbf2t4CfB5eRl4=";
+     };
+ 
+     x86_64-darwin = fetchzip {
+       url = "https://release.axocdn.com/darwin/GitKraken-v${version}.zip";
+-      hash = "sha256-vIzbktz9cY4UCd99mI05Ju72+fPsskcS1aCKccnBS/o=";
++      hash = "sha256-FLNzB1MvW943DDBs5EmxOWx31CMm2KWXrXp6EjfkPeQ=";
+     };
+ 
+     aarch64-darwin = fetchzip {
+       url = "https://release.axocdn.com/darwin-arm64/GitKraken-v${version}.zip";
+-      hash = "sha256-T3U3VvaPNGMFzHKc/TaFgJQ/RGBzyacXBi53qhaG1C8=";
++      hash = "sha256-+uEpm9A9zkTMWL2XccWFTkuhFdZMJUZHSD3FinNsRyA=";
+     };
+   };
+ 

@@ -1,15 +1,18 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "davychhouk" <davychhouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylibrespot-java: init at 0.1.1
-Date: Tue, 11 Feb 2025 05:31:22 +0000
-Message-ID: <380791.r2607717684@nixpkgs.nixlore.dev>
-In-Reply-To: <380791@nixpkgs.nixlore.dev>
-References: <380791@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.duckduckgo-search
+Date: Tue, 11 Feb 2025 05:39:36 +0000
+Message-ID: <380636.c2649841973@nixpkgs.nixlore.dev>
+In-Reply-To: <380636@nixpkgs.nixlore.dev>
+References: <380636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380791#pullrequestreview-2607717684
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380636#issuecomment-2649841973
+X-GitHub-Login: davychhouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add `nativeCheckInputs` and `pythonImportsCheck`.
+I'm having this issue too and it seems like there is something wrong with the new version of `open-webui` (v0.5.9) build.
+Disabled `open-webui` and rebuild and everything seems okay and this problem went away. 
+
+Not sure how to fix this, hopefully it's fixed in `open-webui` package soon.

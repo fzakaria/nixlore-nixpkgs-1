@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.jira: fix build
-Date: Tue, 11 Feb 2025 00:19:33 +0000
-Message-ID: <380909.c2649546490@nixpkgs.nixlore.dev>
-In-Reply-To: <380909@nixpkgs.nixlore.dev>
-References: <380909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.172.10 -> 0.172.11
+Date: Tue, 11 Feb 2025 00:27:55 +0000
+Message-ID: <381018.r2607453032@nixpkgs.nixlore.dev>
+In-Reply-To: <381018@nixpkgs.nixlore.dev>
+References: <381018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380909#issuecomment-2649546490
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381018#pullrequestreview-2607453032
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove `postPatch` and add `pytest-cov-stub` to `nativeCheckInputs` instead.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

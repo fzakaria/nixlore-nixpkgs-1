@@ -1,63 +1,27 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: ssg
-Date: Tue, 11 Feb 2025 20:31:50 +0000
-Message-ID: <381273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/49] haskellPackages: clean up overrides (part 2)
+Date: Tue, 11 Feb 2025 20:32:00 +0000
+Message-ID: <381264.rc1951559191@nixpkgs.nixlore.dev>
+In-Reply-To: <381264.patch.33b132c6557a@nixpkgs.nixlore.dev>
+References: <381264@nixpkgs.nixlore.dev> <381264.patch.33b132c6557a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381273
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381264#discussion_r1951559191
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2384,15 +2384,7 @@ self: super: {
+> [...]
+>    conduit-aeson = overrideCabal (drv: {
+> -    postPatch = ''
+> -      ${drv.postPatch or ""}
+> -      rm Setup.hs
+> -    '';
+> -    # doctest suite uses doctest-parallel which still doesn't work in nixpkgs
+> -    testTargets = [ "tests" ];
+>    }) super.conduit-aeson;
 
-- Unstable (25.05)
-
-### Describe the package
-
-Shuusou Gyoku of the Seihou Project
-
-Flatpak: https://flathub.org/apps/net.nmlgc.rec98.sh01
-AUR: https://aur.archlinux.org/packages/seihou-shuusou-gyoku
-
-### Upstream homepage
-
-https://github.com/nmlgc/ssg
-
-### Source URL
-
-https://github.com/nmlgc/ssg
-
-### License
-
-GPLv2
-
-### Platforms
-
-x86_64-linux
-
-### Additional context
-
-_No response_
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/381273
+Can be dropped altogether now, right?

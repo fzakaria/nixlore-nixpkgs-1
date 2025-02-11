@@ -1,16 +1,19 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.jira: fix build
-Date: Tue, 11 Feb 2025 05:25:25 +0000
-Message-ID: <380909.r2607712433@nixpkgs.nixlore.dev>
-In-Reply-To: <380909@nixpkgs.nixlore.dev>
-References: <380909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312package.metaflow: init at 2.13.9
+Date: Tue, 11 Feb 2025 05:27:34 +0000
+Message-ID: <380873.c2649827828@nixpkgs.nixlore.dev>
+In-Reply-To: <380873@nixpkgs.nixlore.dev>
+References: <380873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380909#pullrequestreview-2607712433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380873#issuecomment-2649827828
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please don't use `repo = pname`: https://github.com/NixOS/nixpkgs/issues/277994
-Also, use `build-system` and `dependencies`.
+> > Can we also run the tests?
+> 
+> Sorry, can you be more specific?
+
+Add something like `nativeCheckInputs = [ pytestCheckHook ]`.

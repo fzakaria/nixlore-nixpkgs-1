@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slirp4netns: 1.3.1 -> 1.3.2
-Date: Tue, 11 Feb 2025 19:56:04 +0000
-Message-ID: <381050.merged.1739303764@nixpkgs.nixlore.dev>
-In-Reply-To: <381050@nixpkgs.nixlore.dev>
-References: <381050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] camset: init at 0-unstable-2023-05-20
+Date: Tue, 11 Feb 2025 19:58:43 +0000
+Message-ID: <380744.rc1951513893@nixpkgs.nixlore.dev>
+In-Reply-To: <380744.patch.7dd4c4c29ee9@nixpkgs.nixlore.dev>
+References: <380744@nixpkgs.nixlore.dev> <380744.patch.7dd4c4c29ee9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381050
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380744#discussion_r1951513893
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cf084118155041d5ed0520eb7819f3c3a23b009.
+> diff --git a/pkgs/by-name/ca/camset/package.nix b/pkgs/by-name/ca/camset/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  gobject-introspection,
+> +  v4l-utils,
+> +  wrapGAppsHook3,
+> +  lib,
+> +}:
+> +
+> +python3Packages.buildPythonApplication rec {
+> +  name = "camset";
+
+```suggestion
+  pname = "camset";
+```

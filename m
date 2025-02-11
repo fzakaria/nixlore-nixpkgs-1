@@ -1,33 +1,27 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] freeipa: add missing ifaddr dependency
-Date: Tue, 11 Feb 2025 17:53:25 +0000
-Message-ID: <381235.patch.c933532ad6b5@nixpkgs.nixlore.dev>
-In-Reply-To: <381235@nixpkgs.nixlore.dev>
-References: <381235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opa-envoy-plugin: init at 1.1.0-envoy-1
+Date: Tue, 11 Feb 2025 17:54:14 +0000
+Message-ID: <381198.rc1951324072@nixpkgs.nixlore.dev>
+In-Reply-To: <381198.patch.3a142c5ca1af@nixpkgs.nixlore.dev>
+References: <381198@nixpkgs.nixlore.dev> <381198.patch.3a142c5ca1af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381235/commits/c933532ad6b53a79e60738b8faf9aa5ceecf8e85
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381198#discussion_r1951324072
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should make the ipa-client-automount script work
+> diff --git a/pkgs/by-name/op/opa-envoy-plugin/package.nix b/pkgs/by-name/op/opa-envoy-plugin/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "opa-envoy-plugin";
+> +  version = "1.1.0-envoy-1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "open-policy-agent";
+> +    repo = "opa-envoy-plugin";
+> +    rev = "v${version}";
 
-(cherry picked from commit cd2166e93083693c3a588b52c538c63466a9892f)
----
- pkgs/os-specific/linux/freeipa/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/os-specific/linux/freeipa/default.nix b/pkgs/os-specific/linux/freeipa/default.nix
-index 212080d23365..3a7edb9abbb9 100644
---- a/pkgs/os-specific/linux/freeipa/default.nix
-+++ b/pkgs/os-specific/linux/freeipa/default.nix
-@@ -64,6 +64,7 @@ let
-     jinja2
-     augeas
-     samba
-+    ifaddr
-   ];
- in
- stdenv.mkDerivation rec {
+use tag instead please

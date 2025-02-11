@@ -1,47 +1,40 @@
 From: =?utf-8?q?L=C3=A1szl=C3=B3_Vask=C3=B3?= <1771332+vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] unblob: support easily disabling multiple test parameters
-Date: Tue, 11 Feb 2025 16:05:16 +0000
-Message-ID: <381211.patch.8dd1d47b59b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] unblob: disable tests which are incompatible with ubi_reader 0.8.10
+Date: Tue, 11 Feb 2025 16:05:17 +0000
+Message-ID: <381211.patch.686715f58567@nixpkgs.nixlore.dev>
 In-Reply-To: <381211@nixpkgs.nixlore.dev>
 References: <381211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381211/commits/8dd1d47b59b8f33e6241f14a55b181365d762aa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381211/commits/686715f585670c595c416fff22fa181fa6f30d64
 X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Test assets have to be updated upstream to match the behavior of
+current ubi_reader.
+
+Should be reverted on next unblob release.
 ---
- pkgs/by-name/un/unblob/package.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ pkgs/by-name/un/unblob/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/by-name/un/unblob/package.nix b/pkgs/by-name/un/unblob/package.nix
-index 6bae7389f623..c434a93e4a86 100644
+index c434a93e4a86..9aeb56efc937 100644
 --- a/pkgs/by-name/un/unblob/package.nix
 +++ b/pkgs/by-name/un/unblob/package.nix
-@@ -104,12 +104,18 @@ python3.pkgs.buildPythonApplication rec {
- 
-   versionCheckProgramArg = "--version";
- 
--  pytestFlagsArray = [
--    "--no-cov"
--    # `disabledTests` swallows the parameters between square brackets
--    # https://github.com/tytso/e2fsprogs/issues/152
--    "-k 'not test_all_handlers[filesystem.extfs]'"
--  ];
-+  pytestFlagsArray =
-+    let
-+      # `disabledTests` swallows the parameters between square brackets
-+      disabled = [
-+        # https://github.com/tytso/e2fsprogs/issues/152
-+        "test_all_handlers[filesystem.extfs]"
-+      ];
-+    in
-+    [
-+      "--no-cov"
-+      "-k 'not ${lib.concatStringsSep " and not " disabled}'"
-+    ];
- 
-   passthru = {
-     updateScript = gitUpdater { };
+@@ -110,6 +110,13 @@ python3.pkgs.buildPythonApplication rec {
+       disabled = [
+         # https://github.com/tytso/e2fsprogs/issues/152
+         "test_all_handlers[filesystem.extfs]"
++
++        # Should be dropped after upgrading to next version
++        # Needs https://github.com/onekey-sec/unblob/pull/1128/commits/c6af67f0c6f32fa01d7abbf495eb0293e9184438
++        # Unfortunately patches touching LFS stored assets cannot be applied
++        "test_all_handlers[filesystem.ubi.ubi]"
++        "test_all_handlers[archive.dlink.encrpted_img]"
++        "test_all_handlers[archive.dlink.shrs]"
+       ];
+     in
+     [

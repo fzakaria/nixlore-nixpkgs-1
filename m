@@ -1,10 +1,12 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "Sumner Evans" <sumner.evans@automattic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mautrix-meta: 0.4.0 -> 0.4.3
-Date: Tue, 11 Feb 2025 18:28:17 +0000
-Message-ID: <381241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mautrix-meta: 0.4.0 -> 0.4.3
+Date: Tue, 11 Feb 2025 18:28:18 +0000
+Message-ID: <381241.patch.395ce6cc75c8@nixpkgs.nixlore.dev>
+In-Reply-To: <381241@nixpkgs.nixlore.dev>
+References: <381241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381241/commits/395ce6cc75c89b3aca04180772a17ff8dc5d9f18
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,37 +17,48 @@ https://github.com/mautrix/meta/releases/tag/v0.4.3
 Also add myself as a maintainer
 
 Signed-off-by: Sumner Evans <sumner.evans@automattic.com>
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ma/mautrix-meta/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381241
-base-commit: 9179795c88caff48179cee6367609e5eac5152f6
+diff --git a/pkgs/by-name/ma/mautrix-meta/package.nix b/pkgs/by-name/ma/mautrix-meta/package.nix
+index 1b5204f6d20b..dcabe80c261b 100644
+--- a/pkgs/by-name/ma/mautrix-meta/package.nix
++++ b/pkgs/by-name/ma/mautrix-meta/package.nix
+@@ -15,7 +15,7 @@
+ 
+ buildGoModule rec {
+   pname = "mautrix-meta";
+-  version = "0.4.0";
++  version = "0.4.3";
+ 
+   subPackages = [ "cmd/mautrix-meta" ];
+ 
+@@ -23,13 +23,13 @@ buildGoModule rec {
+     owner = "mautrix";
+     repo = "meta";
+     rev = "v${version}";
+-    hash = "sha256-KJuLBJy/g4ShcylkqIG4OuUalwboUSErSif3p7x4Zo4=";
++    hash = "sha256-aq1tmw19evTxmSNpDQyFdjyc0ow1Rsm2jlodglcj084=";
+   };
+ 
+   buildInputs = lib.optional (!withGoolm) olm;
+   tags = lib.optional withGoolm "goolm";
+ 
+-  vendorHash = "sha256-ErY40xIDhhOHQI/jYa8DcnfjOI998neIMgb/IQNP/JQ=";
++  vendorHash = "sha256-1ulBTkhb/MDmu26R8v8HUt1HkRNpsufpp+EzTQrlaCQ=";
+ 
+   passthru = {
+     tests = {
+@@ -46,7 +46,10 @@ buildGoModule rec {
+     homepage = "https://github.com/mautrix/meta";
+     description = "Matrix <-> Facebook and Matrix <-> Instagram hybrid puppeting/relaybot bridge";
+     license = lib.licenses.agpl3Plus;
+-    maintainers = with lib.maintainers; [ eyjhb ];
++    maintainers = with lib.maintainers; [
++      eyjhb
++      sumnerevans
++    ];
+     mainProgram = "mautrix-meta";
+   };
+ }

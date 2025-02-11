@@ -1,19 +1,27 @@
-From: "YanniPapandreou" <YanniPapandreou@users.noreply.github.com>
+From: "joyanhui" <joyanhui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.{textual,textual-dev}: fix build, python312Packages.textual-serve: init at 1.1.1
-Date: Tue, 11 Feb 2025 12:40:07 +0000
-Message-ID: <381030.r2608627967@nixpkgs.nixlore.dev>
-In-Reply-To: <381030@nixpkgs.nixlore.dev>
-References: <381030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] another-redis-desktop-manager: init at 1.7.1
+Date: Tue, 11 Feb 2025 12:48:37 +0000
+Message-ID: <380564.rc1950794713@nixpkgs.nixlore.dev>
+In-Reply-To: <380564.rc1950495903@nixpkgs.nixlore.dev>
+References: <380564@nixpkgs.nixlore.dev> <380564.rc1950495903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381030#pullrequestreview-2608627967
-X-GitHub-Login: YanniPapandreou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380564#discussion_r1950794713
+X-GitHub-Login: joyanhui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/an/another-redis-desktop-manager/package.nix b/pkgs/by-name/an/another-redis-desktop-manager/package.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +  stdenv.mkDerivation {
+> +    inherit
+> +      pname
+> +      version
+> +      src
+> +      meta
+> +      ;
+> +    sourceRoot = ".";
 
-Looks good to me, thanks for fixing the build - I cannot test this at the moment, but can do tonight!
-
-Reviewed-by: YanniPapandreou <YanniPapandreou@users.noreply.github.com>
+I appreciate your assistance.  The specified line of code has been removed.

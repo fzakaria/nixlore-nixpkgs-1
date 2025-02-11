@@ -1,78 +1,99 @@
-From: "CodeRadu" <47945947+CodeRadu@users.noreply.github.com>
+From: "ryanseipp" <ryanseipp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ufbt: init at 0.2.5
-Date: Tue, 11 Feb 2025 19:09:09 +0000
-Message-ID: <381255.patch.a906a22734bb@nixpkgs.nixlore.dev>
-In-Reply-To: <381255@nixpkgs.nixlore.dev>
-References: <381255@nixpkgs.nixlore.dev>
+Subject: Build failure: eas-cli
+Date: Tue, 11 Feb 2025 19:10:31 +0000
+Message-ID: <381256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381255/commits/a906a22734bb3a413d1cb5573c5ff0ac0529e04c
-X-GitHub-Login: CodeRadu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381256
+X-GitHub-Login: ryanseipp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uf/ufbt/package.nix | 37 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  4 ++++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/uf/ufbt/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/uf/ufbt/package.nix b/pkgs/by-name/uf/ufbt/package.nix
-new file mode 100644
-index 000000000000..736d58045d1a
---- /dev/null
-+++ b/pkgs/by-name/uf/ufbt/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+  setuptools-git-versioning,
-+  flipperzero-toolchain,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ufbt";
-+  version = "0.2.5";
-+  format = "pyproject";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-pQI8pSn5X6ISJ2rlEIfe6je4g7PY8HhKITl1GemMvf8=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    setuptools
-+    setuptools-git-versioning
-+  ];
-+
-+  makeWrapperArgs = [
-+    "--set-default FBT_TOOLCHAIN_PATH ${flipperzero-toolchain}/opt/flipperzero-toolchain"
-+  ];
-+
-+  meta = {
-+    description = "Cross-platform tool for building applications for Flipper Zero";
-+    mainProgram = "ufbt";
-+    homepage = "https://github.com/flipperdevices/flipperzero-ufbt";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ CodeRadu ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2d787cf1f43a..f062f83a4911 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7420,6 +7420,10 @@ with pkgs;
-     };
-   }));
- 
-+  ufbt = callPackage ../by-name/uf/ufbt/package.nix {
-+    inherit (python3Packages) buildPythonPackage setuptools setuptools-git-versioning;
-+  };
-+
-   ansible-builder = with python3Packages; toPythonApplication ansible-builder;
- 
-   ansible-doctor = callPackage ../tools/admin/ansible/doctor.nix { };
+- Unstable (25.05)
+
+### Steps to reproduce
+
+```sh
+nix run nixpkgs#eas-cli -- --help
+```
+
+### Can Hydra reproduce this build failure?
+
+The last build job was manually cancelled.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/289114526
+
+### Relevant log output
+
+```console
+error: builder for '/nix/store/x6prs4kaffl6gbf92nvjf754l01xk6az-eas-cli-14.7.1.drv' failed with exit code 1;
+       last 25 log lines:
+       > success Wrote tarball to "/private/tmp/nix-build-eas-cli-14.7.1.drv-0/tmp.AGwZMEgQi2/yarn-pack.tgz".
+       > ✨  Done in 0.52s.
+       > yarn install v1.22.22
+       > [1/4] 🔍  Resolving packages...
+       > [2/4] 🚚  Fetching packages...
+       > [3/4] 🔗  Linking dependencies...
+       > [4/4] 🔨  Rebuilding all packages...
+       > warning Ignored scripts due to flag.
+       > ✨  Done in 8.33s.
+       > Creating symlink for eas-cli binary
+       > Finished yarnInstallHook
+       > Running phase: fixupPhase
+       > checking for references to /private/tmp/nix-build-eas-cli-14.7.1.drv-0/ in /nix/store/285p5bg1qp7nvgc96nqs4z74sn1s33yw-eas-cli-14.7.1...
+       > patching script interpreter paths in /nix/store/285p5bg1qp7nvgc96nqs4z74sn1s33yw-eas-cli-14.7.1
+       > /nix/store/285p5bg1qp7nvgc96nqs4z74sn1s33yw-eas-cli-14.7.1/lib/node_modules/eas-cli-root/node_modules/jake/bin/bash_completion.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/x7m765hh1m4yikg9spw18lxldddvdnd0-bash-5.2p37/bin/bash"
+       > /nix/store/285p5bg1qp7nvgc96nqs4z74sn1s33yw-eas-cli-14.7.1/lib/node_modules/eas-cli-root/node_modules/@expo/steps/bin/set-env: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/x7m765hh1m4yikg9spw18lxldddvdnd0-bash-5.2p37/bin/bash"
+       > /nix/store/285p5bg1qp7nvgc96nqs4z74sn1s33yw-eas-cli-14.7.1/lib/node_modules/eas-cli-root/node_modules/@expo/steps/bin/set-output: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/x7m765hh1m4yikg9spw18lxldddvdnd0-bash-5.2p37/bin/bash"
+       > /nix/store/285p5bg1qp7nvgc96nqs4z74sn1s33yw-eas-cli-14.7.1/lib/node_modules/eas-cli-root/node_modules/open/xdg-open: interpreter directive changed from "#!/bin/sh" to "/nix/store/x7m765hh1m4yikg9spw18lxldddvdnd0-bash-5.2p37/bin/sh"
+       > /nix/store/285p5bg1qp7nvgc96nqs4z74sn1s33yw-eas-cli-14.7.1/lib/node_modules/eas-cli-root/scripts/bin/run: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/x7m765hh1m4yikg9spw18lxldddvdnd0-bash-5.2p37/bin/bash"
+       > /nix/store/285p5bg1qp7nvgc96nqs4z74sn1s33yw-eas-cli-14.7.1/lib/node_modules/eas-cli-root/scripts/src/updateLocalPlugin.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/x7m765hh1m4yikg9spw18lxldddvdnd0-bash-5.2p37/bin/bash"
+       > /nix/store/285p5bg1qp7nvgc96nqs4z74sn1s33yw-eas-cli-14.7.1/lib/node_modules/eas-cli-root/scripts/src/release.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/x7m765hh1m4yikg9spw18lxldddvdnd0-bash-5.2p37/bin/bash"
+       > /nix/store/285p5bg1qp7nvgc96nqs4z74sn1s33yw-eas-cli-14.7.1/lib/node_modules/eas-cli-root/packages/eas-cli/scripts/pretarball-ci.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/x7m765hh1m4yikg9spw18lxldddvdnd0-bash-5.2p37/bin/bash"
+       > rewriting symlink /nix/store/285p5bg1qp7nvgc96nqs4z74sn1s33yw-eas-cli-14.7.1/bin/eas to be relative to /nix/store/285p5bg1qp7nvgc96nqs4z74sn1s33yw-eas-cli-14.7.1
+       > ERROR: noBrokenSymlinks: the symlink /nix/store/285p5bg1qp7nvgc96nqs4z74sn1s33yw-eas-cli-14.7.1/lib/node_modules/eas-cli-root/node_modules/.bin/rimraf points to a missing target /nix/store/285p5bg1qp7nvgc96nqs4z74sn1s33yw-eas-cli-14.7.1/lib/node_modules/eas-cli-root/packages/eas-cli/node_modules/rimraf/dist/esm/bin.mjs
+       > ERROR: noBrokenSymlinks: found 1 dangling symlinks and 0 reflexive symlinks
+       For full logs, run 'nix log /nix/store/x6prs4kaffl6gbf92nvjf754l01xk6az-eas-cli-14.7.1.drv'.
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.3.0, macOS 15.3.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/nix/store/j33wzkzndh41cyyy7i18bqm1srlv84cq-source`
+
+### Notify maintainers
+
+@zestsystem 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/381256

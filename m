@@ -1,17 +1,15 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ntopng
-Date: Tue, 11 Feb 2025 10:03:14 +0000
-Message-ID: <380866.c2650329378@nixpkgs.nixlore.dev>
-In-Reply-To: <380866@nixpkgs.nixlore.dev>
-References: <380866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] palemoon-bin: 33.5.1 -> 33.6.0
+Date: Tue, 11 Feb 2025 10:04:19 +0000
+Message-ID: <380647.merged.1739268259@nixpkgs.nixlore.dev>
+In-Reply-To: <380647@nixpkgs.nixlore.dev>
+References: <380647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380866#issuecomment-2650329378
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380647
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I don't want to run unstable and non released versions on my router, so I'm just using an overlay of nixpkgs at rev b71d04bcc6b5a5526ed493e1c8dda89c9d381e7f, which has a working ntopng 6.2.
-
-I think we should revert the ndpi 4.11 -> 4.12 commit, rather than "fail forward" and update ntopng to a non-released version.
+Merged into release-24.11 as 00bea09b10c8434c567e50104a1e4d9e5114f23e.

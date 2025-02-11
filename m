@@ -1,45 +1,57 @@
-From: "KSJ2000" <KSJ2000@users.noreply.github.com>
+From: "KSJ2000" <katsho123@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] flac: 1.4.3 -> 1.5.0; modernize derivation
-Date: Tue, 11 Feb 2025 16:41:22 +0000
-Message-ID: <381219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] flac: 1.4.3 -> 1.5.0
+Date: Tue, 11 Feb 2025 16:41:23 +0000
+Message-ID: <381219.patch.3bf8a684b24e@nixpkgs.nixlore.dev>
+In-Reply-To: <381219@nixpkgs.nixlore.dev>
+References: <381219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381219/commits/3bf8a684b24ed2300fd09b1b9d2c4ca1ab297e38
 X-GitHub-Login: KSJ2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fl/flac/package.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381219
-base-commit: 81d445f4e2f500f09ada31f41c9b3e56ff3ebf3c
+diff --git a/pkgs/by-name/fl/flac/package.nix b/pkgs/by-name/fl/flac/package.nix
+index aea4cc4378e2..652cea854a8b 100644
+--- a/pkgs/by-name/fl/flac/package.nix
++++ b/pkgs/by-name/fl/flac/package.nix
+@@ -1,8 +1,9 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
+   cmake,
++  pandoc,
+   pkg-config,
+   doxygen,
+   graphviz,
+@@ -11,16 +12,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "flac";
+-  version = "1.4.3";
++  version = "1.5.0";
+ 
+-  src = fetchurl {
+-    url = "http://downloads.xiph.org/releases/flac/${pname}-${version}.tar.xz";
+-    # Official checksum is published at https://github.com/xiph/flac/releases/tag/${version}
+-    hash = "sha256-bFjmnNIjSPRBuGEJK4JeWR0Lgi4QbebrDuTQXScgW3A=";
++  src = fetchFromGitHub {
++    owner = "xiph";
++    repo = "flac";
++    tag = version;
++    hash = "sha256-B6XRai5UOAtY/7JXNbI3YuBgazi1Xd2ZOs6vvLq9LIs=";
+   };
+ 
+   nativeBuildInputs = [
+     cmake
++    pandoc
+     pkg-config
+     doxygen
+     graphviz

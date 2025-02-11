@@ -1,15 +1,15 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_python3Packages.web3_6.5.0_=E2=86=92_7.6.0?=
-Date: Tue, 11 Feb 2025 19:03:23 +0000
-Message-ID: <360674.c2651809024@nixpkgs.nixlore.dev>
-In-Reply-To: <360674@nixpkgs.nixlore.dev>
-References: <360674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxigraph: 0.3.22 -> 0.4.7
+Date: Tue, 11 Feb 2025 20:23:55 +0000
+Message-ID: <360911.merged.1739305435@nixpkgs.nixlore.dev>
+In-Reply-To: <360911@nixpkgs.nixlore.dev>
+References: <360911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360674#issuecomment-2651809024
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360911
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we can close this one?
+Merged into master as 2c8fa9c7e7791af3dbf52ff88b3ca77951c38d43.

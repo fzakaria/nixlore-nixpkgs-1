@@ -1,17 +1,24 @@
-From: "shortcord" <shortcord@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taglib: 1.13.1 -> 2.0.2, taglib_1: init at 1.13.1
-Date: Tue, 11 Feb 2025 16:23:33 +0000
-Message-ID: <373837.r2609296054@nixpkgs.nixlore.dev>
-In-Reply-To: <373837@nixpkgs.nixlore.dev>
-References: <373837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sonarr: add settings option
+Date: Tue, 11 Feb 2025 16:45:39 +0000
+Message-ID: <373576.rc1951212747@nixpkgs.nixlore.dev>
+In-Reply-To: <373576.rc1917422114@nixpkgs.nixlore.dev>
+References: <373576@nixpkgs.nixlore.dev> <373576.rc1917422114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373837#pullrequestreview-2609296054
-X-GitHub-Login: shortcord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373576#discussion_r1951212747
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/sonarr.nix b/nixos/modules/services/misc/sonarr.nix
+> @@ -27,6 +41,31 @@ in
+>          '';
+>        };
+>  
+> +      settings = lib.mkOption {
+> +        inherit (settingsFormat) type;
+> +        description = "An attribute set containing Sonarr configuration settings.";
 
-Reviewed-by: shortcord <shortcord@users.noreply.github.com>
+If possible, yes `LoadCredential` is _specifically_ made to load secrets.

@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] python312Packages.azure-mgmt-batchai: 2.0.0 -> 7.0.0
-Date: Tue, 11 Feb 2025 09:23:58 +0000
-Message-ID: <381115.patch.9276c08bb79a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] azure-cli: 2.68.0 -> 2.69.0
+Date: Tue, 11 Feb 2025 09:23:59 +0000
+Message-ID: <381115.patch.fd4b29eac604@nixpkgs.nixlore.dev>
 In-Reply-To: <381115@nixpkgs.nixlore.dev>
 References: <381115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381115/commits/9276c08bb79a600471bc82c539de3a2ea4528208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381115/commits/fd4b29eac6043ac23e924182acf39b0877e73b80
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,57 +14,87 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- .../azure-mgmt-batchai/default.nix            | 21 +++++++++++--------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ pkgs/by-name/az/azure-cli/package.nix         |  6 ++---
+ pkgs/by-name/az/azure-cli/python-packages.nix | 25 +++++++------------
+ 2 files changed, 11 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-batchai/default.nix b/pkgs/development/python-modules/azure-mgmt-batchai/default.nix
-index 0fa160b6adc0..cd28585ae7d6 100644
---- a/pkgs/development/python-modules/azure-mgmt-batchai/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-batchai/default.nix
-@@ -4,27 +4,29 @@
-   fetchPypi,
-   azure-common,
-   azure-mgmt-core,
--  azure-mgmt-nspkg,
--  msrestazure,
-+  isodate,
-+  pythonOlder,
-+  typing-extensions,
+diff --git a/pkgs/by-name/az/azure-cli/package.nix b/pkgs/by-name/az/azure-cli/package.nix
+index b4d6294758e3..12b2b9949b2d 100644
+--- a/pkgs/by-name/az/azure-cli/package.nix
++++ b/pkgs/by-name/az/azure-cli/package.nix
+@@ -26,14 +26,14 @@
  }:
  
- buildPythonPackage rec {
-   pname = "azure-mgmt-batchai";
--  version = "2.0.0";
-+  version = "7.0.0";
-   format = "setuptools";
+ let
+-  version = "2.68.0";
++  version = "2.69.0";
  
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchPypi {
--    inherit pname version;
--    extension = "zip";
--    sha256 = "f1870b0f97d5001cdb66208e5a236c9717a0ed18b34dbfdb238a828f3ca2a683";
-+    inherit version;
-+    pname = "azure_mgmt_batchai";
-+    hash = "sha256-XfAE/QyST8ZVlJR6nP9Pdgh97hfIhFM6G7sLINsn06M=";
+   src = fetchFromGitHub {
+     name = "azure-cli-${version}-src";
+     owner = "Azure";
+     repo = "azure-cli";
+     rev = "azure-cli-${version}";
+-    hash = "sha256-WJkuLZUWNzbjAmOPilOK6jnjmax/3ct+ZVWQB3ho/BI=";
++    hash = "sha256-bn6x01fVfn/jNWAN3q2oI3CHt5h575lV9YZp0pgBUxg=";
    };
  
-   propagatedBuildInputs = [
--    msrestazure
-+    isodate
-     azure-common
-     azure-mgmt-core
--    azure-mgmt-nspkg
--  ];
-+  ] ++ lib.optionals (pythonOlder "3.8") [ typing-extensions ];
+   # put packages that needs to be overridden in the py package scope
+@@ -175,7 +175,6 @@ py.pkgs.toPythonApplication (
+         azure-mgmt-iothub
+         azure-mgmt-iothubprovisioningservices
+         azure-mgmt-keyvault
+-        azure-mgmt-kusto
+         azure-mgmt-loganalytics
+         azure-mgmt-managedservices
+         azure-mgmt-managementgroups
+@@ -329,7 +328,6 @@ py.pkgs.toPythonApplication (
+       "azure.mgmt.iothub"
+       "azure.mgmt.iothubprovisioningservices"
+       "azure.mgmt.keyvault"
+-      "azure.mgmt.kusto"
+       "azure.mgmt.loganalytics"
+       "azure.mgmt.managedservices"
+       "azure.mgmt.managementgroups"
+diff --git a/pkgs/by-name/az/azure-cli/python-packages.nix b/pkgs/by-name/az/azure-cli/python-packages.nix
+index 6f3aeeb3aa56..d99d18df6495 100644
+--- a/pkgs/by-name/az/azure-cli/python-packages.nix
++++ b/pkgs/by-name/az/azure-cli/python-packages.nix
+@@ -117,10 +117,15 @@ let
+         meta.downloadPage = "https://github.com/Azure/azure-cli/blob/azure-cli-${version}/src/azure-cli-telemetry/";
+       };
  
-   pythonNamespaces = [ "azure.mgmt" ];
+-      # AttributeError: type object 'WorkspacesOperations' has no attribute 'begin_delete'
+-      azure-mgmt-batchai =
+-        overrideAzureMgmtPackage super.azure-mgmt-batchai "7.0.0b1" "zip"
+-          "sha256-mT6vvjWbq0RWQidugR229E8JeVEiobPD3XA/nDM3I6Y=";
++      # Error loading command module 'batch': No module named 'azure.batch._model_base'
++      azure-batch = super.azure-batch.overridePythonAttrs (attrs: rec {
++        version = "15.0.0b1";
++        src = fetchPypi {
++          pname = "azure_batch"; # Different from src.pname in the original package.
++          inherit version;
++          hash = "sha256-373dFY/63lIZPj5NhsmW6nI2/9JpWkNzT65eBal04u0=";
++        };
++      });
  
-@@ -34,6 +36,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "This is the Microsoft Azure Batch AI Management Client Library";
-     homepage = "https://github.com/Azure/azure-sdk-for-python";
-+    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-batchai_${version}/sdk/batchai/azure-mgmt-batchai/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ maxwilson ];
-   };
+       azure-mgmt-billing =
+         (overrideAzureMgmtPackage super.azure-mgmt-billing "6.0.0" "zip"
+@@ -173,18 +178,6 @@ let
+         overrideAzureMgmtPackage super.azure-mgmt-hdinsight "9.0.0b3" "tar.gz"
+           "sha256-clSeCP8+7T1uI4Nec+zhzDK980C9+JGeeJFsNSwgD2Q=";
+ 
+-      # ValueError: The operation 'azure.mgmt.kusto.operations#ClustersOperations.delete' is invalid.
+-      azure-mgmt-kusto =
+-        (overrideAzureMgmtPackage super.azure-mgmt-kusto "0.3.0" "zip"
+-          "sha256-nri3eB/UQQ7p4gfNDDmDuvnlhBS1tKGISdCYVuNrrN4="
+-        ).overridePythonAttrs
+-          (attrs: {
+-            propagatedBuildInputs = attrs.propagatedBuildInputs or [ ] ++ [
+-              self.msrest
+-              self.msrestazure
+-            ];
+-          });
+-
+       # ValueError: The operation 'azure.mgmt.media.operations#MediaservicesOperations.create_or_update' is invalid.
+       azure-mgmt-media =
+         overrideAzureMgmtPackage super.azure-mgmt-media "9.0.0" "zip"

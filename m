@@ -1,25 +1,30 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] charmcraft: 3.2.2 -> 3.4.2
-Date: Tue, 11 Feb 2025 20:22:45 +0000
-Message-ID: <381233.rc1951542004@nixpkgs.nixlore.dev>
-In-Reply-To: <381233.patch.54c767c8896b@nixpkgs.nixlore.dev>
-References: <381233@nixpkgs.nixlore.dev> <381233.patch.54c767c8896b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fail GHA eval on non-empty stderr
+Date: Tue, 11 Feb 2025 20:23:22 +0000
+Message-ID: <381266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381233#discussion_r1951542004
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381266
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/craft-parts/default.nix b/pkgs/development/python-modules/craft-parts/default.nix
-> @@ -94,6 +96,10 @@ buildPythonPackage rec {
->        "tests/unit/packages/test_apt_cache.py"
->        "tests/unit/packages/test_deb.py"
->        "tests/unit/packages/test_chisel.py"
-> +      # Relies upon presence of java binaries
-> +      "tests/unit/plugins/test_ant_plugin.py"
-> +      "tests/unit/plugins/test_java_plugin.py"
-> +      "tests/unit/plugins/test_maven_plugin.py"
+Makes the GHA eval fail when stderr isn't empty, closing https://github.com/NixOS/nixpkgs/issues/371223.
 
-I guess the missing dependencies can be added in `nativeCheckInputs` ?
+## Things done
+
+- [x] Manually tested locally that warnings fail the eval.
+
+---
+
+This work is funded by [Tweag](https://tweag.io) and [Antithesis](https://antithesis.com/) :sparkles:
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381266
+base-commit: 3fd6fcf0a896c789573955df6e674e7dad64da67

@@ -1,15 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.11] cacert: 3.107 -> 3.108
-Date: Tue, 11 Feb 2025 01:41:41 +0000
-Message-ID: <379935.merged.1739238101@nixpkgs.nixlore.dev>
-In-Reply-To: <379935@nixpkgs.nixlore.dev>
-References: <379935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nginxMainline: 1.27.3 -> 1.27.4, nginxStable: 1.26.2 -> 1.26.3
+Date: Tue, 11 Feb 2025 02:14:52 +0000
+Message-ID: <379694.c2649661581@nixpkgs.nixlore.dev>
+In-Reply-To: <379694@nixpkgs.nixlore.dev>
+References: <379694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379694#issuecomment-2649661581
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.11 as e8ae7e1846f240c047d6e4cb537f0a90b68950f5.
+Tests are green except for tengine which also fails to build on master.

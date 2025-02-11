@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_GitHub_Actions_eval_doesn=E2=80=99t_fail_on_evaluation_warn?= =?utf-8?q?ings?=
-Date: Tue, 11 Feb 2025 20:25:07 +0000
-Message-ID: <371223.c2651990417@nixpkgs.nixlore.dev>
-In-Reply-To: <371223@nixpkgs.nixlore.dev>
-References: <371223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] oterm: fix runtime error
+Date: Tue, 11 Feb 2025 21:07:10 +0000
+Message-ID: <371271.closed.1739308030@nixpkgs.nixlore.dev>
+In-Reply-To: <371271@nixpkgs.nixlore.dev>
+References: <371271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371223#issuecomment-2651990417
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371271
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR with the fix: https://github.com/NixOS/nixpkgs/pull/381266
+Closed without merging.

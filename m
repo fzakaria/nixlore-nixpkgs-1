@@ -1,51 +1,52 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "Malte Voos" <git@mal.tc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] libguestfs-appliance-debian: init at 1.54.1
-Date: Tue, 11 Feb 2025 16:59:27 +0000
-Message-ID: <381224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] vmTools.debClosureGenerator: generate less whitespace
+Date: Tue, 11 Feb 2025 16:59:28 +0000
+Message-ID: <381224.patch.1eda6685d73d@nixpkgs.nixlore.dev>
+In-Reply-To: <381224@nixpkgs.nixlore.dev>
+References: <381224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381224/commits/1eda6685d73db1bfd42dcbde4818503f3e640f0b
 X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of downloading the binary appliance from upstream, build it locally inside a debian guest. This adds aarch64 support as upstream does not provide prebuilt aarch64 appliances.
-
-This currently leads to an evaluation warning because the `libguestfs-appliance` package has a lower version than the `libguestfs` package. It's probably no big deal™ and can be solved once the debian maintainers update their libguestfs package to 1.54.0.
-
-Needs testing on x86_64.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/vm/deb/deb-closure.pl | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381224
-base-commit: fa42801050c1d56f70c783cf5f43fd79f3ab542a
+diff --git a/pkgs/build-support/vm/deb/deb-closure.pl b/pkgs/build-support/vm/deb/deb-closure.pl
+index 2d331e18dfeb..61bbc649d369 100644
+--- a/pkgs/build-support/vm/deb/deb-closure.pl
++++ b/pkgs/build-support/vm/deb/deb-closure.pl
+@@ -132,7 +132,7 @@ foreach my $pkgName (@toplevelPkgs) {
+ print "# This is a generated file.  Do not modify!\n";
+ print "# Following are the Debian packages constituting the closure of: @toplevelPkgs\n\n";
+ print "{fetchurl}:\n\n";
+-print "[\n\n";
++print "[\n";
+ 
+ # Output the packages in strongly connected components.
+ my %done;
+@@ -148,7 +148,7 @@ foreach my $pkgName (@order) {
+     }
+     delete $forward{$pkgName};
+ 
+-    print "  [\n\n" if $newComponent;
++    print "  [\n" if $newComponent;
+     $newComponent = 0;
+ 
+     my $origName = basename $cdata->{Filename};
+@@ -160,10 +160,9 @@ foreach my $pkgName (@order) {
+     print "      sha256 = \"$cdata->{SHA256}\";\n";
+     print "      name = \"$cleanedName\";\n" if $cleanedName ne $origName;
+     print "    })\n";
+-    print "\n";
+ 
+     if (keys %forward == 0) {
+-        print "  ]\n\n";
++        print "  ]\n";
+         $newComponent = 1;
+     }
+ }

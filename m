@@ -1,19 +1,99 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxModules.zstd: 0.1.1 -> 2024-04-22
-Date: Tue, 11 Feb 2025 12:10:00 +0000
-Message-ID: <381037.r2608534706@nixpkgs.nixlore.dev>
-In-Reply-To: <381037@nixpkgs.nixlore.dev>
-References: <381037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.{textual,textual-dev}: fix build, python312Packages.textual-serve: init at 1.1.1
+Date: Tue, 11 Feb 2025 12:19:09 +0000
+Message-ID: <381030.c2650652441@nixpkgs.nixlore.dev>
+In-Reply-To: <381030@nixpkgs.nixlore.dev>
+References: <381030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381037#pullrequestreview-2608534706
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381030#issuecomment-2650652441
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we fetch any of the open PRs https://github.com/tokers/zstd-nginx-module/pulls ?
+## `nixpkgs-review` result
 
-I think we should fetch https://github.com/tokers/zstd-nginx-module/pull/44 . I am undecided about https://github.com/tokers/zstd-nginx-module/pull/43 as it is bigger. I think we want https://github.com/tokers/zstd-nginx-module/pull/23 to fix home-assistant. https://github.com/tokers/zstd-nginx-module/pull/22 is just tests, I don't think we are even running them.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-To apply the patches we need to unpack the source and do some hacks as seen in https://github.com/NixOS/nixpkgs/commit/99afffdc3a54612249e17a15f387d70b7f13f84f
+Command: `nixpkgs-review pr 381030`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- browsr
+- browsr.dist
+- isponsorblocktv
+- isponsorblocktv.dist
+
+  :white_check_mark: 65 packages built:
+
+- dooit
+- dooit-extras
+- dooit-extras.dist
+- dooit.dist
+- frogmouth
+- frogmouth.dist
+- harlequin
+- harlequin.dist
+- isd
+- isd.dist
+- memray
+- memray.dist
+- mutmut
+- mutmut.dist
+- oterm
+- oterm.dist
+- python312Packages.manifestoo
+- python312Packages.manifestoo.dist
+- python312Packages.pytest-textual-snapshot
+- python312Packages.pytest-textual-snapshot.dist
+- python312Packages.textual
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python312Packages.textual-fastdatatable
+- python312Packages.textual-fastdatatable.dist
+- python312Packages.textual-serve
+- python312Packages.textual-serve.dist
+- python312Packages.textual-slider
+- python312Packages.textual-slider.dist
+- python312Packages.textual-textarea
+- python312Packages.textual-textarea.dist
+- python312Packages.textual-universal-directorytree
+- python312Packages.textual-universal-directorytree.dist
+- python312Packages.textual.dist
+- python313Packages.manifestoo
+- python313Packages.manifestoo.dist
+- python313Packages.pytest-textual-snapshot
+- python313Packages.pytest-textual-snapshot.dist
+- python313Packages.textual
+- python313Packages.textual-dev
+- python313Packages.textual-dev.dist
+- python313Packages.textual-fastdatatable
+- python313Packages.textual-fastdatatable.dist
+- python313Packages.textual-serve
+- python313Packages.textual-serve.dist
+- python313Packages.textual-slider
+- python313Packages.textual-slider.dist
+- python313Packages.textual-textarea
+- python313Packages.textual-textarea.dist
+- python313Packages.textual-universal-directorytree
+- python313Packages.textual-universal-directorytree.dist
+- python313Packages.textual.dist
+- rich-cli
+- rich-cli.dist
+- smassh
+- smassh.dist
+- streamcontroller
+- tftui
+- tftui.dist
+- toolong
+- toolong.dist
+- upiano
+- upiano.dist
+- wsrepl
+- wsrepl.dist
+
+Those failures are unrelated to this PR

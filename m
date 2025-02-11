@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-httpbin: init at 2.15.0
-Date: Fri, 07 Feb 2025 23:50:41 +0000
-Message-ID: <358551.r2603091034@nixpkgs.nixlore.dev>
-In-Reply-To: <358551@nixpkgs.nixlore.dev>
-References: <358551@nixpkgs.nixlore.dev>
+Subject: Re: sddm: black screen on nvidia with kernel 6.12
+Date: Tue, 11 Feb 2025 17:07:22 +0000
+Message-ID: <358262.c2651485421@nixpkgs.nixlore.dev>
+In-Reply-To: <358262@nixpkgs.nixlore.dev>
+References: <358262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358551#pullrequestreview-2603091034
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358262#issuecomment-2651485421
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/switching-between-kde-and-cinnamon/60146/1

@@ -1,13 +1,13 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] guile-websocket: init at 0.2.0
-Date: Tue, 11 Feb 2025 18:06:30 +0000
-Message-ID: <381168.c2651621098@nixpkgs.nixlore.dev>
-In-Reply-To: <381168@nixpkgs.nixlore.dev>
-References: <381168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] charmcraft: 3.2.2 -> 3.4.2
+Date: Tue, 11 Feb 2025 18:06:38 +0000
+Message-ID: <381233.c2651621361@nixpkgs.nixlore.dev>
+In-Reply-To: <381233@nixpkgs.nixlore.dev>
+References: <381233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381168#issuecomment-2651621098
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381233#issuecomment-2651621361
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,44 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 381168`
+Command: `nixpkgs-review pr 381233`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 34 packages built:
 
-- guile-websocket
+- charmcraft
+- charmcraft.dist
+- python312Packages.craft-application
+- python312Packages.craft-application.dist
+- python312Packages.craft-cli
+- python312Packages.craft-cli.dist
+- python312Packages.craft-parts
+- python312Packages.craft-parts.dist
+- python312Packages.craft-providers
+- python312Packages.craft-providers.dist
+- python312Packages.craft-store
+- python312Packages.craft-store.dist
+- python312Packages.logassert
+- python312Packages.logassert.dist
+- python312Packages.macaroonbakery
+- python312Packages.macaroonbakery.dist
+- python313Packages.craft-application
+- python313Packages.craft-application.dist
+- python313Packages.craft-cli
+- python313Packages.craft-cli.dist
+- python313Packages.craft-parts
+- python313Packages.craft-parts.dist
+- python313Packages.craft-providers
+- python313Packages.craft-providers.dist
+- python313Packages.craft-store
+- python313Packages.craft-store.dist
+- python313Packages.logassert
+- python313Packages.logassert.dist
+- python313Packages.macaroonbakery
+- python313Packages.macaroonbakery.dist
+- rockcraft
+- rockcraft.dist
+- snapcraft
+- snapcraft.dist

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.todoist-api-python: 2.1.3 -> 2.1.4
-Date: Wed, 05 Feb 2025 18:04:13 +0000
-Message-ID: <310358.closed.1738778653@nixpkgs.nixlore.dev>
-In-Reply-To: <310358@nixpkgs.nixlore.dev>
-References: <310358@nixpkgs.nixlore.dev>
+Subject: Re: changing expired password over ssh fails with "passwd: No such file or directory"
+Date: Tue, 11 Feb 2025 12:02:58 +0000
+Message-ID: <310352.c2650606995@nixpkgs.nixlore.dev>
+In-Reply-To: <310352@nixpkgs.nixlore.dev>
+References: <310352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310358
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310352#issuecomment-2650606995
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Dup of #308247, fixed in 24.11

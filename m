@@ -1,10 +1,12 @@
-From: "Spatenheinz" <Spatenheinz@users.noreply.github.com>
+From: "Jacob Herbst" <jacob@1362.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vmware: baseImageSize -> virtualisation.diskSize
-Date: Tue, 11 Feb 2025 16:30:12 +0000
-Message-ID: <381216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vmware: baseImageSize -> virtualisation.diskSize
+Date: Tue, 11 Feb 2025 16:30:13 +0000
+Message-ID: <381216.patch.4de5af6fb688@nixpkgs.nixlore.dev>
+In-Reply-To: <381216@nixpkgs.nixlore.dev>
+References: <381216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381216/commits/4de5af6fb68839e42c8d22478b7a71e53d32267b
 X-GitHub-Login: Spatenheinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,60 @@ Content-Transfer-Encoding: 8bit
 
 Rename vmware.baseImageSize to virtualisation.diskSize
 
-I fell over this trying to create a vmware image via nixos-generators.
-It allows for defining the diskSize but it does nothing for vmware images
-since it is using something non-generic. I think it is a better fix to apply the changes here
-than in nixos-generators as one should strive for generality.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also fix wrongly named module option from commit: b0b3a75
 ---
+ nixos/modules/virtualisation/vmware-image.nix | 23 ++++++++++---------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381216
-base-commit: f3093f6ab5987f82aacd85771930a61cb5bcf4c1
+diff --git a/nixos/modules/virtualisation/vmware-image.nix b/nixos/modules/virtualisation/vmware-image.nix
+index 6eebc6910ff0..19b4105edba2 100644
+--- a/nixos/modules/virtualisation/vmware-image.nix
++++ b/nixos/modules/virtualisation/vmware-image.nix
+@@ -23,7 +23,6 @@ in
+     (lib.mkRenamedOptionModuleWith {
+       sinceRelease = 2505;
+       from = [
+-        "virtualisation"
+         "vmware"
+         "vmFileName"
+       ];
+@@ -32,19 +31,21 @@ in
+         "fileName"
+       ];
+     })
+-
++    (lib.modules.mkRenamedOptionModuleWith {
++      sinceRelease = 2605;
++      from = [
++        "vmware"
++        "baseImageSize"
++      ];
++      to = [
++        "virtualisation"
++        "diskSize"
++      ];
++    })
+   ];
+ 
+   options = {
+     vmware = {
+-      baseImageSize = lib.mkOption {
+-        type = with lib.types; either (enum [ "auto" ]) int;
+-        default = "auto";
+-        example = 2048;
+-        description = ''
+-          The size of the VMWare base image in MiB.
+-        '';
+-      };
+       vmDerivationName = lib.mkOption {
+         type = lib.types.str;
+         default = "nixos-vmware-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}";
+@@ -78,7 +79,7 @@ in
+         rm $diskImage
+       '';
+       format = "raw";
+-      diskSize = cfg.baseImageSize;
++      diskSize = config.virtualisation.diskSize;
+       partitionTableType = "efi";
+       inherit config lib pkgs;
+     };

@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "xgroleau" <xgroleau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] camset: init at 0-unstable-2023-05-20
-Date: Tue, 11 Feb 2025 17:45:40 +0000
-Message-ID: <380744.r2609526458@nixpkgs.nixlore.dev>
-In-Reply-To: <380744@nixpkgs.nixlore.dev>
-References: <380744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] probe-rs-tools: 0.26.0 -> 0.27.0
+Date: Tue, 11 Feb 2025 17:53:00 +0000
+Message-ID: <381038.c2651592296@nixpkgs.nixlore.dev>
+In-Reply-To: <381038@nixpkgs.nixlore.dev>
+References: <381038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380744#pullrequestreview-2609526458
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381038#issuecomment-2651592296
+X-GitHub-Login: xgroleau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please make the commit message the same as the PR title.
+@NixOS/nixpkgs-merge-bot merge

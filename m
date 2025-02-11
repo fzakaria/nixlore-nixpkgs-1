@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "zvolin" <zvolin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 2.6.1 -> 2.7.0
-Date: Tue, 11 Feb 2025 13:47:08 +0000
-Message-ID: <381166.c2650877039@nixpkgs.nixlore.dev>
-In-Reply-To: <381166@nixpkgs.nixlore.dev>
-References: <381166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_17.{clang,tblgen}: fix builds on aarch64
+Date: Tue, 11 Feb 2025 13:49:55 +0000
+Message-ID: <381163.c2650884202@nixpkgs.nixlore.dev>
+In-Reply-To: <381163@nixpkgs.nixlore.dev>
+References: <381163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381166#issuecomment-2650877039
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381163#issuecomment-2650884202
+X-GitHub-Login: zvolin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, I will retry this after they complete. Darwin checks can be ignored.
+I tried running `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` but it wanted to build so many packages that I was afraid of my (limited) disk space

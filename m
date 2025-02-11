@@ -1,35 +1,19 @@
 From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yazi-unwrapped: 25.2.7 -> 25.2.11
-Date: Tue, 11 Feb 2025 14:58:55 +0000
-Message-ID: <381141.c2651073680@nixpkgs.nixlore.dev>
+Date: Tue, 11 Feb 2025 15:00:48 +0000
+Message-ID: <381141.r2609033931@nixpkgs.nixlore.dev>
 In-Reply-To: <381141@nixpkgs.nixlore.dev>
 References: <381141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381141#issuecomment-2651073680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381141#pullrequestreview-2609033931
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM.
 
-Command: `nixpkgs-review pr 381141`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- yazi
-- yazi-unwrapped
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- yazi
-- yazi-unwrapped
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>

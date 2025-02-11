@@ -1,15 +1,30 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.verlib2: 0.2.0 -> 0.2.1
-Date: Tue, 11 Feb 2025 08:46:40 +0000
-Message-ID: <381001.merged.1739263600@nixpkgs.nixlore.dev>
-In-Reply-To: <381001@nixpkgs.nixlore.dev>
-References: <381001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wn: fix build
+Date: Tue, 11 Feb 2025 08:52:09 +0000
+Message-ID: <380723.c2650168186@nixpkgs.nixlore.dev>
+In-Reply-To: <380723@nixpkgs.nixlore.dev>
+References: <380723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381001
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380723#issuecomment-2650168186
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9e486552fc8213d31cadd772fc883789f76199d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380723`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.wn
+- python312Packages.wn.dist
+- python313Packages.wn
+- python313Packages.wn.dist
+- wordbook

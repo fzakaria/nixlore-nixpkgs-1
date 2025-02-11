@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-spellcheck: 0.14.0 -> 0.15.1
-Date: Tue, 11 Feb 2025 07:44:29 +0000
-Message-ID: <381043.c2650036848@nixpkgs.nixlore.dev>
+Date: Tue, 11 Feb 2025 07:44:35 +0000
+Message-ID: <381043.c2650037014@nixpkgs.nixlore.dev>
 In-Reply-To: <381043@nixpkgs.nixlore.dev>
 References: <381043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381043#issuecomment-2650036848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381043#issuecomment-2650037014
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

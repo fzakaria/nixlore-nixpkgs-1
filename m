@@ -1,38 +1,47 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] scx.full: don't build on aarch64-linux
-Date: Tue, 11 Feb 2025 11:36:12 +0000
-Message-ID: <381138.patch.cb2d4b03f49c@nixpkgs.nixlore.dev>
-In-Reply-To: <381138@nixpkgs.nixlore.dev>
-References: <381138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] node-gyp: 11.0.0 -> 11.1.0
+Date: Tue, 11 Feb 2025 11:40:33 +0000
+Message-ID: <381139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381138/commits/cb2d4b03f49c2cf8182a38586963d85e1c2ac634
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381139
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As per https://github.com/NixOS/nixpkgs/pull/381138#issuecomment-2653368487
-scx releases often breaks building on aarch64-linux, and besides the package
-does not seem to have proper support for this platform
+https://github.com/nodejs/node-gyp/blob/v11.1.0/CHANGELOG.md
 
-This reverts commit 0f40303097696a5cbb31cc583ae37c79540aa80f.
+## Things done
 
-This can be reverted again if we feel upstream has improved its aarch64-linux support.
-Link: https://github.com/sched-ext/scx/issues/1320
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/scx/default.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/linux/scx/default.nix b/pkgs/os-specific/linux/scx/default.nix
-index fdac201f5a5f..6e645f2f210e 100644
---- a/pkgs/os-specific/linux/scx/default.nix
-+++ b/pkgs/os-specific/linux/scx/default.nix
-@@ -21,6 +21,7 @@ let
-       changelog = "https://github.com/sched-ext/scx/releases/tag/v${versionInfo.scx.version}";
-       license = lib.licenses.gpl2Only;
-       platforms = lib.platforms.linux;
-+      badPlatforms = [ "aarch64-linux" ];
-       maintainers = with lib.maintainers; [ johnrtitor ];
-     };
-   };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381139
+base-commit: c6247d0591c518d60af46627ba0fe3c30ca85af9

@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cockatrice: 2023-09-14-Release-2.9.0 -> 2025-02-10-Release-2.10.0
-Date: Tue, 11 Feb 2025 00:56:09 +0000
-Message-ID: <381033.patch.6d9d6455c4b8@nixpkgs.nixlore.dev>
-In-Reply-To: <381033@nixpkgs.nixlore.dev>
-References: <381033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.172.10 -> 0.172.11
+Date: Tue, 11 Feb 2025 00:59:55 +0000
+Message-ID: <381018.c2649588288@nixpkgs.nixlore.dev>
+In-Reply-To: <381018@nixpkgs.nixlore.dev>
+References: <381018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381033/commits/6d9d6455c4b896d3e39e8d10cccf55cdc91ddadc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381018#issuecomment-2649588288
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/cockatrice/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/games/cockatrice/default.nix b/pkgs/games/cockatrice/default.nix
-index 5f06dea0df02..6c2fbfe25fd5 100644
---- a/pkgs/games/cockatrice/default.nix
-+++ b/pkgs/games/cockatrice/default.nix
-@@ -13,13 +13,13 @@
- 
- mkDerivation rec {
-   pname = "cockatrice";
--  version = "2023-09-14-Release-2.9.0";
-+  version = "2025-02-10-Release-2.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "Cockatrice";
-     repo = "Cockatrice";
-     rev = version;
--    sha256 = "sha256-mzYh0qRKiHY64LnoOfF4kDEO06IW1SrCqEiOlu81Fso=";
-+    sha256 = "sha256-+/XmbBky0zdifofCineSIAwu16/g/UBsTJTB959twDM=";
-   };
- 
-   buildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381018`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server

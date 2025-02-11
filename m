@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cart: 1.2.2 -> 1.2.3
-Date: Tue, 11 Feb 2025 18:41:21 +0000
-Message-ID: <381116.merged.1739299281@nixpkgs.nixlore.dev>
-In-Reply-To: <381116@nixpkgs.nixlore.dev>
-References: <381116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libguestfs-appliance-debian: init at 1.54.1
+Date: Tue, 11 Feb 2025 18:41:31 +0000
+Message-ID: <381224.c2651693075@nixpkgs.nixlore.dev>
+In-Reply-To: <381224@nixpkgs.nixlore.dev>
+References: <381224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381116
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381224#issuecomment-2651693075
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12f5b018a2af10c59ea40dceaea236c4572134dc.
+@malte-v I think it has to do with IFD (Import From Derivation):
+
+the way `vmTools.makeImageFromDebDist` is implemented, it generates a `.nix` file (see [here](https://github.com/NixOS/nixpkgs/blob/5f1bc2af4c1bf189b2c8f2356d4e757c6aa1aaf7/pkgs/build-support/vm/default.nix#L746-L748)) and then imports it ([here](https://github.com/NixOS/nixpkgs/blob/e4059bc756097d819856ddb0f357cce16affac11/pkgs/build-support/vm/default.nix#L771)). This behavior is not allowed in nixpkgs, so I think `vmTools` as a whole is only usable outside of nixpkgs, unfortunately…

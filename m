@@ -1,15 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] azure-cli: 2.68.0 -> 2.69.0
-Date: Tue, 11 Feb 2025 09:42:19 +0000
-Message-ID: <381115.c2650280490@nixpkgs.nixlore.dev>
-In-Reply-To: <381115@nixpkgs.nixlore.dev>
-References: <381115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sydbox: 3.30.0 -> 3.30.1
+Date: Tue, 11 Feb 2025 09:42:32 +0000
+Message-ID: <381103.c2650281006@nixpkgs.nixlore.dev>
+In-Reply-To: <381103@nixpkgs.nixlore.dev>
+References: <381103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381115#issuecomment-2650280490
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381103#issuecomment-2650281006
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python312Packages.mayavi` and `python312Packages.niworkflows` fail to build on master with the same error.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381103`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sydbox
+- sydbox.man

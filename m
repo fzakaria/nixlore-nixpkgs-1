@@ -1,26 +1,23 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "macaquinyho" <macaquinyho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koboldcpp: 1.82.4 -> 1.83.1
-Date: Tue, 11 Feb 2025 14:19:32 +0000
-Message-ID: <380684.c2650962558@nixpkgs.nixlore.dev>
-In-Reply-To: <380684@nixpkgs.nixlore.dev>
-References: <380684@nixpkgs.nixlore.dev>
+Subject: Re: freeipa: ipa-client-automount fails with No module named 'SSSDConfig'
+Date: Tue, 11 Feb 2025 14:21:40 +0000
+Message-ID: <380853.c2650968494@nixpkgs.nixlore.dev>
+In-Reply-To: <380853@nixpkgs.nixlore.dev>
+References: <380853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380684#issuecomment-2650962558
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380853#issuecomment-2650968494
+X-GitHub-Login: macaquinyho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I noticed the issue with ipa-client-automount not finding SSSDConfig recently too. Do you happen to know if this tool ever worked in nixos, or has it been broken all along?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+It's the first time I tried using it. 
 
-Command: `nixpkgs-review pr 380684`
+Anyways, it will never work as it modifies `/etc/sssd/sssd.conf` and `/etc/nsswitch.conf`.
 
----
-### `x86_64-linux`
+On another note, I managed to get it working with the config of my comment above and adding to the autofs config "+auto.master". Before I had the whole config empty. 
 
-  :white_check_mark: 1 package built:
-
-- koboldcpp
+I may make a PR that includes changes to `ipa.nix` and `nsswitch.nix`

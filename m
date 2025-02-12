@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.drf-ujson2: 1.7.2 -> 1.8.0
-Date: Wed, 12 Feb 2025 09:17:12 +0000
-Message-ID: <381331.merged.1739351832@nixpkgs.nixlore.dev>
-In-Reply-To: <381331@nixpkgs.nixlore.dev>
-References: <381331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go1.23.5 to go1.23.6
+Date: Wed, 12 Feb 2025 09:24:03 +0000
+Message-ID: <381410.c2653103561@nixpkgs.nixlore.dev>
+In-Reply-To: <381410@nixpkgs.nixlore.dev>
+References: <381410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381331
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381410#issuecomment-2653103561
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a4c8e8d0d6db84561750f21039153d6ca06400e.
+Duplicate of #379420
+
+https://nixpk.gs/pr-tracker.html?pr=379420

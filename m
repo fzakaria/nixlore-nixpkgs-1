@@ -1,39 +1,42 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] jrl-cmakemodule: 0-unstable-2024-11-20 -> 0-unstable-2025-01-29
-Date: Wed, 12 Feb 2025 14:46:51 +0000
-Message-ID: <381478.patch.4a97c4beeb7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.eigenpy: 3.10.2 -> 3.10.3
+Date: Wed, 12 Feb 2025 14:46:52 +0000
+Message-ID: <381478.patch.0905d15700ad@nixpkgs.nixlore.dev>
 In-Reply-To: <381478@nixpkgs.nixlore.dev>
 References: <381478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381478/commits/4a97c4beeb7fdf5dbfb46878506f0fd051f3955e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381478/commits/0905d15700ad5b91ad2453e392d4f24d92ec225e
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jr/jrl-cmakemodules/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/stack-of-tasks/eigenpy/compare/refs/tags/v3.10.2...v3.10.3
 
-diff --git a/pkgs/by-name/jr/jrl-cmakemodules/package.nix b/pkgs/by-name/jr/jrl-cmakemodules/package.nix
-index 71d9e27ad7f5..ef1489066436 100644
---- a/pkgs/by-name/jr/jrl-cmakemodules/package.nix
-+++ b/pkgs/by-name/jr/jrl-cmakemodules/package.nix
-@@ -7,13 +7,13 @@
+Changelog: https://github.com/stack-of-tasks/eigenpy/releases/tag/v3.10.3
+---
+ pkgs/development/python-modules/eigenpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/eigenpy/default.nix b/pkgs/development/python-modules/eigenpy/default.nix
+index dc56e8fe4fcf..93c882e51644 100644
+--- a/pkgs/development/python-modules/eigenpy/default.nix
++++ b/pkgs/development/python-modules/eigenpy/default.nix
+@@ -13,14 +13,14 @@
  
- stdenv.mkDerivation {
-   pname = "jrl-cmakemodules";
--  version = "0-unstable-2024-11-20";
-+  version = "0-unstable-2025-01-29";
+ buildPythonPackage rec {
+   pname = "eigenpy";
+-  version = "3.10.2";
++  version = "3.10.3";
+   pyproject = false; # Built with cmake
  
    src = fetchFromGitHub {
-     owner = "jrl-umi3218";
-     repo = "jrl-cmakemodules";
--    rev = "29c0eb4e659304f44d55a0389e2749812d858659";
--    hash = "sha256-a23x0IIvIXJAsi8Z2/ku63hrHuSEC45FqzhxCy/T5tw=";
-+    rev = "2ede15d1cb9d66401ba96788444ad64c44ffccd8";
-+    hash = "sha256-0o5DKt9BxZlAYTHp/BjzF6eJRP/d6lVlaV5P4xlzKnA=";
+     owner = "stack-of-tasks";
+     repo = "eigenpy";
+     tag = "v${version}";
+-    hash = "sha256-MronJ6yJc+bPIVAgZyFF/VtTig3OWPhpUw9oNB9Ez+o=";
++    hash = "sha256-bO1SwBMEopJTKKLhuLQnoAs1X5RPmnyV7fbb11S2doo=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   outputs = [

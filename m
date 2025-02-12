@@ -1,19 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/glpi-agent: fix missing directory
-Date: Wed, 12 Feb 2025 15:31:34 +0000
-Message-ID: <381476.r2612345006@nixpkgs.nixlore.dev>
-In-Reply-To: <381476@nixpkgs.nixlore.dev>
-References: <381476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dicom2nifti: fix build and add osbm as maintainer
+Date: Wed, 12 Feb 2025 15:31:50 +0000
+Message-ID: <381453.rc1952890223@nixpkgs.nixlore.dev>
+In-Reply-To: <381453.rc1952857459@nixpkgs.nixlore.dev>
+References: <381453@nixpkgs.nixlore.dev> <381453.rc1952857459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381476#pullrequestreview-2612345006
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381453#discussion_r1952890223
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/dicom2nifti/default.nix b/pkgs/development/python-modules/dicom2nifti/default.nix
+> @@ -1,26 +1,31 @@
+> [...]
+> +
+> +  # tests
+> +  pylibjpeg-libjpeg,
+> +  pylibjpeg,
+> +  pytestCheckHook,
+>  }:
+>  
+>  buildPythonPackage rec {
 
-LGTM
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+oh this makes sense doing it rq

@@ -1,30 +1,20 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pretix: relax drf-ujson2 constraint
-Date: Wed, 12 Feb 2025 02:05:11 +0000
-Message-ID: <381331.patch.712f6ff8ce07@nixpkgs.nixlore.dev>
-In-Reply-To: <381331@nixpkgs.nixlore.dev>
-References: <381331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] sdl3: add wayland -> opengl assertion and allow building for windows
+Date: Wed, 12 Feb 2025 02:18:22 +0000
+Message-ID: <381332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381331/commits/712f6ff8ce07c26285d972c13bafbdcf8833267a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381332
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/pretix/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-24.11`, triggered by a label in #379714.
 
-diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
-index d44f0f5df26c..52f8e728eb21 100644
---- a/pkgs/by-name/pr/pretix/package.nix
-+++ b/pkgs/by-name/pr/pretix/package.nix
-@@ -83,6 +83,7 @@ python.pkgs.buildPythonApplication rec {
-   pythonRelaxDeps = [
-     "django-phonenumber-field"
-     "dnspython"
-+    "drf_ujson2"
-     "importlib-metadata"
-     "kombu"
-     "markdown"
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381332
+base-commit: 1f79575ee1e2262d50336f2ec4adff7199c0455d

@@ -1,10 +1,12 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitbutler: 0.14.4 -> 0.14.7
-Date: Wed, 12 Feb 2025 08:09:05 +0000
-Message-ID: <381388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitbutler: 0.14.4 -> 0.14.7
+Date: Wed, 12 Feb 2025 08:09:06 +0000
+Message-ID: <381388.patch.6e3495c9253f@nixpkgs.nixlore.dev>
+In-Reply-To: <381388@nixpkgs.nixlore.dev>
+References: <381388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381388/commits/6e3495c9253f661f202f126d52d43720f7c48153
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,92 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/gitbutlerapp/gitbutler/compare/refs/tags/release/0.14.4...0.14.7
 
 Changelog: https://github.com/gitbutlerapp/gitbutler/releases/tag/release/0.14.7
-
-This also fixes the warning popup about missing updater endpoints, and a build failure from the previous version
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gi/gitbutler/package.nix | 42 ++++++++++++++++-----------
+ 1 file changed, 25 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381388
-base-commit: f06e9069de202d88635ddb05cc12a44362d06ce9
+diff --git a/pkgs/by-name/gi/gitbutler/package.nix b/pkgs/by-name/gi/gitbutler/package.nix
+index f984ca11b2e4..fcaf71596538 100644
+--- a/pkgs/by-name/gi/gitbutler/package.nix
++++ b/pkgs/by-name/gi/gitbutler/package.nix
+@@ -35,37 +35,36 @@ in
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "gitbutler";
+-  version = "0.14.4";
++  version = "0.14.7";
+ 
+   src = fetchFromGitHub {
+     owner = "gitbutlerapp";
+     repo = "gitbutler";
+     tag = "release/${version}";
+-    hash = "sha256-JeiiV7OXRI4xTTQp1dXqT1ozTrIc7cltvZ6yVOhcjGU=";
++    hash = "sha256-4RWZ1eRUvHj+PU9iNnDsq8k5qHpkAn6g4Zn0cXyUEzM=";
+   };
+ 
+-  # Deactivate the upstream updater, set the version, and merge Tauri's
+-  # configuration files
++  # Let Tauri know what version we're building
+   #
+   # Remove references to non-existent workspaces in `gix` crates
++  #
++  # Deactivate the built-in updater
+   postPatch = ''
+-    jq --slurp \
+-      '.[0] * .[1]
+-      | .version = "${version}"
+-      | .bundle.createUpdaterArtifacts = false
+-      | .plugins.updater.endpoints = [ ]' \
+-      crates/gitbutler-tauri/tauri.conf{,.release}.json \
+-      | sponge crates/gitbutler-tauri/tauri.conf.json
++    tauriConfRelease="crates/gitbutler-tauri/tauri.conf.release.json"
++    jq '.version = "${version}" | .bundle.createUpdaterArtifacts = false' "$tauriConfRelease" | sponge "$tauriConfRelease"
+ 
+     tomlq -ti 'del(.lints) | del(.workspace.lints)' "$cargoDepsCopy"/gix*/Cargo.toml
++
++    substituteInPlace apps/desktop/src/lib/backend/tauri.ts \
++      --replace-fail 'checkUpdate = check;' 'checkUpdate = () => null;'
+   '';
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-ooe9in3JfEPMbZSMjobVJpWZdqBTf2AsfEkcsQc0Fts=";
++  cargoHash = "sha256-f7FMJ4h+gFwHnKwisbn1c7Si2/aPJqxhqQ7ablNu3yo=";
+ 
+   pnpmDeps = pnpm_9.fetchDeps {
+     inherit pname version src;
+-    hash = "sha256-bLuKG+7QncLwiwKDrlcHKaSrUmDaJUxdvpdv0Jc6UPo=";
++    hash = "sha256-w7DGB9OlzXMsgikCbhBcsVQzKx2atSqIOAKF+kfNoTM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -96,7 +95,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   tauriBuildFlags = [
+     "--config"
+-    "crates/gitbutler-tauri/tauri.conf.json"
++    "crates/gitbutler-tauri/tauri.conf.release.json"
+   ];
+ 
+   nativeCheckInputs = [ git ];
+@@ -107,9 +106,18 @@ rustPlatform.buildRustPackage rec {
+     [
+       "--workspace"
+     ]
+-    # Errors with "Lazy instance has previously been poisoned"
+-    ++ excludeSpec "gitbutler-branch-actions"
+-    ++ excludeSpec "gitbutler-stack";
++    ++ lib.concatMap excludeSpec [
++      # Requires Git directories
++      "but-core"
++      # Fails due to the issues above and below
++      "but-hunk-dependency"
++      # Errors with "Lazy instance has previously been poisoned"
++      "gitbutler-branch-actions"
++      "gitbutler-stack"
++      # `Expecting driver to be located at "../../target/debug/gitbutler-cli" - we also assume a certain crate location`
++      # We're not (usually) building in debug mode and always have a different target directory, so...
++      "gitbutler-edit-mode"
++    ];
+ 
+   env = {
+     # Make sure `crates/gitbutler-tauri/inject-git-binaries.sh` can find our

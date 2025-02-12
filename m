@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ventoy-full: 1.1.00 -> 1.1.01
-Date: Wed, 12 Feb 2025 03:03:18 +0000
-Message-ID: <380923.c2652549591@nixpkgs.nixlore.dev>
-In-Reply-To: <380923@nixpkgs.nixlore.dev>
-References: <380923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] treewide: remove "v" prefix in version
+Date: Wed, 12 Feb 2025 03:03:32 +0000
+Message-ID: <380998.r2610711680@nixpkgs.nixlore.dev>
+In-Reply-To: <380998@nixpkgs.nixlore.dev>
+References: <380998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380923#issuecomment-2652549591
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380998#pullrequestreview-2610711680
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Checked again
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

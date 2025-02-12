@@ -1,24 +1,20 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.tests.modules: create nix-unit test scaffolding
-Date: Wed, 12 Feb 2025 09:05:10 +0000
-Message-ID: <381342.c2653058931@nixpkgs.nixlore.dev>
-In-Reply-To: <381342@nixpkgs.nixlore.dev>
-References: <381342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] distribution: 3.0.0-rc.2 -> 3.0.0-rc.3
+Date: Wed, 12 Feb 2025 09:07:23 +0000
+Message-ID: <381407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381342#issuecomment-2653058931
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381407
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to provide some insights why we think using `nix-unit` is better than using the current `lib/tests/modules.sh`
-And better than `lib.runTest`
+Bot-based backport to `release-24.11`, triggered by a label in #381396.
 
-- much faster (estimate some factor ~100).
-- allows to load the test for debugging into the `nix repl` as it is just an attribute set.
-- allows to organize tests in nested attribute sets.
-- Allows to also assert on the error type not only the message.
-- Expressions don't need to be matched as string.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Those and further benefits can also be found on the project page: https://github.com/nix-community/nix-unit
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381407
+base-commit: 5de867562d7f10ec97eb89468d16f2fdc2fe6f18

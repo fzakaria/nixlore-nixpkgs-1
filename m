@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ofono: 2.3 -> 2.14, fix some CVEs
-Date: Wed, 12 Feb 2025 21:35:01 +0000
-Message-ID: <381011.c2654893830@nixpkgs.nixlore.dev>
-In-Reply-To: <381011@nixpkgs.nixlore.dev>
-References: <381011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Bwa-mem2: fix compilation issue
+Date: Wed, 12 Feb 2025 22:06:06 +0000
+Message-ID: <380725.rc1953467891@nixpkgs.nixlore.dev>
+In-Reply-To: <380725.rc1951723757@nixpkgs.nixlore.dev>
+References: <380725@nixpkgs.nixlore.dev> <380725.rc1951723757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381011#issuecomment-2654893830
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380725#discussion_r1953467891
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+> diff --git a/pkgs/by-name/sa/safestringlib/package.nix b/pkgs/by-name/sa/safestringlib/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +    sed -i 's/memset_s/memset8_s/g' safeclib/memset16_s.c
+> +    sed -i 's/memset_s/memset8_s/g' safeclib/memset32_s.c
+> +    sed -i 's/memset_s/memset8_s/g' safeclib/memset_s.c
+> +    sed -i 's/memset_s/memset8_s/g' safeclib/wmemset_s.c
+> +    sed -i 's/ memset_s/ memset8_s/g' unittests/*.c
+> +    sed -i '/:test_wmemset_s.c/d' unittests/CMakeLists.txt
+> +  '';
+> +
+
+Actually, the whole point of this library is to redefine these functions... So I went with your fixes. Tell me if it builds on Darwin !

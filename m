@@ -1,21 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mxw: init at 0.1.2
-Date: Wed, 12 Feb 2025 16:05:59 +0000
-Message-ID: <381313.rc1952952467@nixpkgs.nixlore.dev>
-In-Reply-To: <381313.patch.f34f403bf5c2@nixpkgs.nixlore.dev>
-References: <381313@nixpkgs.nixlore.dev> <381313.patch.f34f403bf5c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] [Backport release 24.11] gradle 8.10.2 -> 8.12
+Date: Wed, 12 Feb 2025 16:06:15 +0000
+Message-ID: <381494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381313#discussion_r1952952467
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381494
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mx/mxw/package.nix b/pkgs/by-name/mx/mxw/package.nix
-> @@ -0,0 +1,36 @@
-> +{
-> +  cargo,
+Manual backport of #356109, after automatic backport failed.
 
-```suggestion
-```
+Cherry-picking resulted in a conflict in `keyguard/deps.json`. I accepted the version from master and then ran the dependency update again based on my backport branch.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381494
+base-commit: ae75bc8e5b890aff13f932977ed86be2e3ce82ce

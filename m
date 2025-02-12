@@ -1,56 +1,118 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mwxml: 0.3.4 -> 0.3.5
-Date: Wed, 12 Feb 2025 19:15:35 +0000
-Message-ID: <381522.patch.875148c924ab@nixpkgs.nixlore.dev>
-In-Reply-To: <381522@nixpkgs.nixlore.dev>
-References: <381522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] jrl-cmakemodule: 0-unstable-2024-11-20 -> 0-unstable-2025-01-29, python3Packages.eigenpy: 3.10.2 -> 3.10.3, coal: 3.0.0 -> 3.0.1, pinocchio: 3.3.1 -> 3.4.0
+Date: Wed, 12 Feb 2025 19:16:45 +0000
+Message-ID: <381478.c2654632994@nixpkgs.nixlore.dev>
+In-Reply-To: <381478@nixpkgs.nixlore.dev>
+References: <381478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381522/commits/875148c924abaa7a4e84c08a5e21922f0b4e8c25
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381478#issuecomment-2654632994
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mwxml/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/mwxml/default.nix b/pkgs/development/python-modules/mwxml/default.nix
-index 7b24ef4c8bb4..615ddbd0a42b 100644
---- a/pkgs/development/python-modules/mwxml/default.nix
-+++ b/pkgs/development/python-modules/mwxml/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  fetchpatch2,
-   jsonschema,
-   mwcli,
-   mwtypes,
-@@ -12,23 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "mwxml";
--  version = "0.3.4";
-+  version = "0.3.5";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ejf3RfdwcEp0Ge+96dORuHS5Bx28GSs7H4HD1LUnde4=";
-+    hash = "sha256-K/5c6BfX2Jo/jcKhCa3hCQ8PtWzqSFZ8xFqe1R/CSEs=";
-   };
- 
--  patches = [
--    # https://github.com/mediawiki-utilities/python-mwxml/pull/21
--    (fetchpatch2 {
--      name = "nose-to-pytest.patch";
--      url = "https://github.com/mediawiki-utilities/python-mwxml/compare/2b477be6aa9794064d03b5be38c7759d1570488b...71bbfd2b309e0720a34a4e783b71169aebc571ef.patch";
--      hash = "sha256-4XxNvda1Dj+kFbD9t9gzucrMjdfXcoqYlvecXO2B2R0=";
--    })
--  ];
--
-   build-system = [ setuptools ];
- 
-   dependencies = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381478`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 93 packages built:
+
+- aligator
+- aligator.doc
+- casadi
+- coal
+- coal.dev
+- coal.doc
+- crocoddyl
+- crocoddyl.doc
+- eiquadprog
+- eiquadprog.doc
+- gepetto-viewer (python312Packages.gepetto-viewer)
+- gepetto-viewer-corba (python312Packages.gepetto-viewer-corba)
+- gepetto-viewer-corba.doc (python312Packages.gepetto-viewer-corba.doc)
+- gepetto-viewer.bin (python312Packages.gepetto-viewer.bin)
+- gepetto-viewer.dev (python312Packages.gepetto-viewer.dev)
+- gepetto-viewer.doc (python312Packages.gepetto-viewer.doc)
+- jrl-cmakemodules
+- mim-solvers
+- ndcurves
+- ndcurves.doc
+- pinocchio
+- pinocchio.doc
+- proxsuite
+- proxsuite-nlp
+- proxsuite-nlp.doc
+- proxsuite.doc
+- python312Packages.aerosandbox
+- python312Packages.aerosandbox.dist
+- python312Packages.aligator
+- python312Packages.aligator.doc
+- python312Packages.casadi
+- python312Packages.coal
+- python312Packages.coal.dev
+- python312Packages.coal.doc
+- python312Packages.crocoddyl
+- python312Packages.crocoddyl.doc
+- python312Packages.eigenpy
+- python312Packages.eigenpy.dev
+- python312Packages.eigenpy.doc
+- python312Packages.example-robot-data
+- python312Packages.example-robot-data.doc
+- python312Packages.gepetto-gui
+- python312Packages.mim-solvers
+- python312Packages.ndcurves
+- python312Packages.ndcurves.doc
+- python312Packages.neuralfoil
+- python312Packages.neuralfoil.dist
+- python312Packages.pinocchio
+- python312Packages.pinocchio.doc
+- python312Packages.proxsuite
+- python312Packages.proxsuite-nlp
+- python312Packages.proxsuite-nlp.doc
+- python312Packages.proxsuite.doc
+- python312Packages.tsid
+- python312Packages.tsid.doc
+- python313Packages.aerosandbox
+- python313Packages.aerosandbox.dist
+- python313Packages.aligator
+- python313Packages.aligator.doc
+- python313Packages.casadi
+- python313Packages.coal
+- python313Packages.coal.dev
+- python313Packages.coal.doc
+- python313Packages.crocoddyl
+- python313Packages.crocoddyl.doc
+- python313Packages.eigenpy
+- python313Packages.eigenpy.dev
+- python313Packages.eigenpy.doc
+- python313Packages.example-robot-data
+- python313Packages.example-robot-data.doc
+- python313Packages.gepetto-gui
+- python313Packages.gepetto-viewer
+- python313Packages.gepetto-viewer-corba
+- python313Packages.gepetto-viewer-corba.doc
+- python313Packages.gepetto-viewer.bin
+- python313Packages.gepetto-viewer.dev
+- python313Packages.gepetto-viewer.doc
+- python313Packages.mim-solvers
+- python313Packages.ndcurves
+- python313Packages.ndcurves.doc
+- python313Packages.neuralfoil
+- python313Packages.neuralfoil.dist
+- python313Packages.pinocchio
+- python313Packages.pinocchio.doc
+- python313Packages.proxsuite
+- python313Packages.proxsuite-nlp
+- python313Packages.proxsuite-nlp.doc
+- python313Packages.proxsuite.doc
+- python313Packages.tsid
+- python313Packages.tsid.doc
+- qgv
+- tsid
+- tsid.doc

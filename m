@@ -1,49 +1,36 @@
-From: "orzklv" <orzklv@users.noreply.github.com>
+From: "Sokhibjon Orzikulov" <sakhib@orzklv.uz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] e-imzo: init at 4.64
-Date: Wed, 12 Feb 2025 22:51:01 +0000
-Message-ID: <381582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add @orzklv
+Date: Wed, 12 Feb 2025 22:51:02 +0000
+Message-ID: <381582.patch.fb548d935940@nixpkgs.nixlore.dev>
+In-Reply-To: <381582@nixpkgs.nixlore.dev>
+References: <381582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381582/commits/fb548d93594018e170a04acd435eaf4ab11777a3
 X-GitHub-Login: orzklv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[E-IMZO](https://e-imzo.uz), a local app from Uzbekistan used by citizens to prove their identity in uzbek local & gov  websites. It's typically a java web app that hosts websocket and reads keys at specific locations to confirm identity requests coming from websites in browser.
-
-Ported from flake: https://github.com/xinux-org/e-imzo
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381582
-base-commit: 9a4a0584d7b4373fe739495233e71ed547a611c5
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b5e4bc5296aa..03c8185550b6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17469,6 +17469,13 @@
+     githubId = 7820716;
+     name = "orthros";
+   };
++  orzklv = {
++    email = "sakhib@orzklv.uz";
++    github = "orzklv";
++    githubId = 54666588;
++    name = "Sokhibjon Orzikulov";
++    keys = [ { fingerprint = "00D2 7BC6 8707 0683 FBB9  137C 3C35 D3AF 0DA1 D6A8"; } ];
++  };
+   osbm = {
+     email = "osmanfbayram@gmail.com";
+     github = "osbm";

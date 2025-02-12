@@ -1,70 +1,33 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] darwin.developer_cmds: 79 -> 83
-Date: Wed, 12 Feb 2025 03:30:55 +0000
-Message-ID: <381343.patch.51e7288bd3ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] darwin.diskdev_cmds: 735 -> 737.60.1
+Date: Wed, 12 Feb 2025 03:30:56 +0000
+Message-ID: <381343.patch.5e0bf4044651@nixpkgs.nixlore.dev>
 In-Reply-To: <381343@nixpkgs.nixlore.dev>
 References: <381343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381343/commits/51e7288bd3ac6c1969e4c6760f89ed9ffdb12c8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381343/commits/5e0bf4044651ac8d3ebf663667651e4a761a7ada
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like `unifdefall(1)` was omitted from this package previously;
-I’m not sure why.
 ---
- .../developer_cmds/meson.build.in                    | 12 ++++++++++++
- .../apple-source-releases/developer_cmds/package.nix |  2 +-
- .../darwin/apple-source-releases/versions.json       |  4 ++--
- 3 files changed, 15 insertions(+), 3 deletions(-)
+ pkgs/os-specific/darwin/apple-source-releases/versions.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/developer_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/developer_cmds/meson.build.in
-index 2c6b9ca720a0..ad9c49cd6d3c 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/developer_cmds/meson.build.in
-+++ b/pkgs/os-specific/darwin/apple-source-releases/developer_cmds/meson.build.in
-@@ -78,3 +78,15 @@ executable(
-     sources : [ 'unifdef/unifdef.c' ],
- )
- install_man('unifdef/unifdef.1')
-+
-+install_data(
-+    'unifdef/unifdefall.sh',
-+    install_dir : get_option('bindir'),
-+    install_mode : 'r-xr-xr-x',
-+    rename : 'unifdefall',
-+)
-+install_symlink(
-+    'unifdefall.1',
-+    install_dir : get_option('mandir') / 'man1',
-+    pointing_to : 'unifdef.1',
-+)
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/developer_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/developer_cmds/package.nix
-index adb16f58652c..4de6fb9938e6 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/developer_cmds/package.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/developer_cmds/package.nix
-@@ -14,7 +14,7 @@ mkAppleDerivation {
-     "man"
-   ];
- 
--  xcodeHash = "sha256-oE1GJF/M4vXLTM7BBjezKqrMu9iTUlEKDBKgwyFqu3k=";
-+  xcodeHash = "sha256-NurkF9AnPuaQ7Ev36PCknuTNV6z622yFi2bXZsow+xA=";
- 
-   postPatch = ''
-     substituteInPlace rpcgen/rpc_main.c \
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/versions.json b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-index aba76661f6a2..df358bc6e9d2 100644
+index df358bc6e9d2..121355d71912 100644
 --- a/pkgs/os-specific/darwin/apple-source-releases/versions.json
 +++ b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-@@ -36,8 +36,8 @@
-     "version": "213.40.2"
-   },
-   "developer_cmds": {
--    "hash": "sha256-rgmmPHxlKPb84BHVs8oY99E8iGWbqEjS4B8H7+JK7NY=",
--    "version": "79"
-+    "hash": "sha256-jgQUjN9zmqi0/7XpqzbRsJjZIYeMrxXT1Zf3qi7+o+8=",
-+    "version": "83"
+@@ -40,8 +40,8 @@
+     "version": "83"
    },
    "diskdev_cmds": {
-     "hash": "sha256-TebggzBS/HwEP3W2w2p+XvPDxsQtdTbtKEn9wik653Q=",
+-    "hash": "sha256-TebggzBS/HwEP3W2w2p+XvPDxsQtdTbtKEn9wik653Q=",
+-    "version": "735"
++    "hash": "sha256-v3TFHLUlumt/sHxkOTyxDA4iG8ci5ZmMn7HCb4+9Uo0=",
++    "version": "737.60.1"
+   },
+   "doc_cmds": {
+     "hash": "sha256-/Mf+RhaTU9O5i95gddZ2h9eDjLezwj3nP6FvryMF54E=",

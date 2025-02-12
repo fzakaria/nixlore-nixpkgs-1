@@ -1,26 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
-Date: Wed, 12 Feb 2025 16:24:49 +0000
-Message-ID: <380691.rc1953007264@nixpkgs.nixlore.dev>
-In-Reply-To: <380691.rc1949010200@nixpkgs.nixlore.dev>
-References: <380691@nixpkgs.nixlore.dev> <380691.rc1949010200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {python3Packages.}pwndbg: remove
+Date: Wed, 12 Feb 2025 16:43:09 +0000
+Message-ID: <380600.r2612578832@nixpkgs.nixlore.dev>
+In-Reply-To: <380600@nixpkgs.nixlore.dev>
+References: <380600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r1953007264
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380600#pullrequestreview-2612578832
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/redirects.json b/doc/redirects.json
-> @@ -3833,9 +3833,6 @@
->    "updating-plugins-in-nixpkgs": [
->      "index.html#updating-plugins-in-nixpkgs"
->    ],
-> -  "vim-out-of-tree-overlays": [
-> -    "index.html#vim-out-of-tree-overlays"
+Approved.
 
-
-> I get `command not found` on them
-
-You need `nix-shell ./doc/shell.nix` to get that command
+Reviewed-by: bennofs <bennofs@users.noreply.github.com>

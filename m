@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] harper: 0.19.1 -> 0.20.0, only publish harper-ls
+Subject: Re: [PATCH 0/1] ci/eval/compare: Ignore null packages
 Date: Wed, 12 Feb 2025 10:09:30 +0000
-Message-ID: <381217.merged.1739354970@nixpkgs.nixlore.dev>
-In-Reply-To: <381217@nixpkgs.nixlore.dev>
-References: <381217@nixpkgs.nixlore.dev>
+Message-ID: <381262.c2653255623@nixpkgs.nixlore.dev>
+In-Reply-To: <381262@nixpkgs.nixlore.dev>
+References: <381262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381217
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381262#issuecomment-2653255623
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11e90f604a4ce2cd003b6dfa392953a033b9ae1f.
+@JohnRTitor It's a separate eval. The maintainers are evaluated independently from the packages :)

@@ -1,27 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.rumps: init at unstable-2025-02-02
-Date: Wed, 12 Feb 2025 06:31:33 +0000
-Message-ID: <378992.rc1952057645@nixpkgs.nixlore.dev>
-In-Reply-To: <378992.rc1939695016@nixpkgs.nixlore.dev>
-References: <378992@nixpkgs.nixlore.dev> <378992.rc1939695016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-alertmanager: init module
+Date: Wed, 12 Feb 2025 09:36:54 +0000
+Message-ID: <378966.rc1952296390@nixpkgs.nixlore.dev>
+In-Reply-To: <378966.rc1951858825@nixpkgs.nixlore.dev>
+References: <378966@nixpkgs.nixlore.dev> <378966.rc1951858825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378992#discussion_r1952057645
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378966#discussion_r1952296390
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rumps/default.nix b/pkgs/development/python-modules/rumps/default.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/nixos/tests/matrix/matrix-alertmanager.nix b/nixos/tests/matrix/matrix-alertmanager.nix
+> @@ -0,0 +1,190 @@
 > [...]
-> +  lib,
-> +  pyobjc-framework-Cocoa,
-> +  setuptools,
-> +}:
+> +    '';
+> +  in
+> +  {
+> +    name = "matrix-alertmanager";
+> +    meta.maintainers = with pkgs.lib.maintainers; [ erethon ];
 > +
-> +buildPythonPackage rec {
-> +  pname = "rumps";
-> +  version = "unstable-2025-02-02";
+> +    nodes = {
+> +      homeserver =
 
-there's no mention of this in https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+Homeserver, often abbreviated HS, is what matrix calls the server part of the protocol. It's used this way in both Matrix nomenclature and throughout other nix packages/options https://spec.matrix.org/v1.13/#architecture

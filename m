@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] onnxruntime: 1.18.1 -> 1.20.1; eigen: 3.4.0 -> 3.4.0-unstable-2022-05-19
-Date: Sun, 09 Feb 2025 16:07:44 +0000
-Message-ID: <364362.rc1948140483@nixpkgs.nixlore.dev>
-In-Reply-To: <364362.rc1947912734@nixpkgs.nixlore.dev>
-References: <364362@nixpkgs.nixlore.dev> <364362.rc1947912734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: 0-unstable-2024-12-05 -> 0-unstable-2025-02-12
+Date: Wed, 12 Feb 2025 06:08:59 +0000
+Message-ID: <364142.c2652751819@nixpkgs.nixlore.dev>
+In-Reply-To: <364142@nixpkgs.nixlore.dev>
+References: <364142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364362#discussion_r1948140483
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364142#issuecomment-2652751819
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/cudnn-frontend/default.nix b/pkgs/development/cuda-modules/cudnn-frontend/default.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +      "samples"
-> +      "tests"
-> +    ];
-> +
-> +  nativeBuildInputs = [
-> +    autoAddDriverRunpath # Needed for samples because it links against CUDA::cuda_driver
-> +    cmake
-> +    cuda_cccl
-
-Moved into buildInputs before I merged it.
+Updated to include `Log malformed JSON received from nix-eval-jobs` https://github.com/NixOS/hydra/pull/1438/commits/1dbc7f584580ba839bd11432c1210e95d0038593

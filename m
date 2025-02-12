@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] distribution: 3.0.0-rc.2 -> 3.0.0-rc.3
-Date: Wed, 12 Feb 2025 09:26:39 +0000
-Message-ID: <381407.merged.1739352399@nixpkgs.nixlore.dev>
-In-Reply-To: <381407@nixpkgs.nixlore.dev>
-References: <381407@nixpkgs.nixlore.dev>
+Subject: Re: versionCheckHook: doesn't work on xnec2c
+Date: Wed, 12 Feb 2025 09:28:18 +0000
+Message-ID: <381406.c2653113872@nixpkgs.nixlore.dev>
+In-Reply-To: <381406@nixpkgs.nixlore.dev>
+References: <381406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381407
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381406#issuecomment-2653113872
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 5bfc5ec81be87f3825d667e2dcc97efc8a60225e.
+`versionCheckHook` doesn't fit every package - it doesn't surprise me that some programs are not programmed to not import any GUI libraries before checking if the `--version` CLI argument exists. I'd recommend to you to try to use [`passthru.tests.version`](https://nixos.org/manual/nixpkgs/unstable/#var-passthru-tests-packages) for that, or set `dontVersionCheck` and do something more sophisticated if you really want the advantages of this hook over the `passthru.tests.version` approach. Eitherway, I'm not sure if it'd be easy, but for sure it'd be possible with `passthru.tests.version`.
+
+I wonder whether would you say the documentation could have been more helpful in order to understand what I explained above. If not, perhaps I'll close this issue..

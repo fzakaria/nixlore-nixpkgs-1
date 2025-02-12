@@ -1,55 +1,70 @@
-From: "artemklevtsov" <artemklevtsov@users.noreply.github.com>
+From: "Artem Klevtsov" <a.a.klevtsov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] redpanda-connect: init at 4.47.1
-Date: Wed, 12 Feb 2025 13:59:17 +0000
-Message-ID: <381463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] redpanda-connect: init at 4.47.1
+Date: Wed, 12 Feb 2025 13:59:18 +0000
+Message-ID: <381463.patch.031eb222b643@nixpkgs.nixlore.dev>
+In-Reply-To: <381463@nixpkgs.nixlore.dev>
+References: <381463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381463/commits/031eb222b643cd30bab0ebd06184bf006c6438c9
 X-GitHub-Login: artemklevtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Short description: stream processor with many connectors written in Go.
-
-Homepage: https://www.redpanda.com/connect
-
-This package is benthos package clone.
-
-Not sure about license.
-
-@sagikazarmark please review it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/re/redpanda-connect/package.nix | 45 ++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/re/redpanda-connect/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381463
-base-commit: 29cda11adc0a21c51009073caca26ea10e506071
+diff --git a/pkgs/by-name/re/redpanda-connect/package.nix b/pkgs/by-name/re/redpanda-connect/package.nix
+new file mode 100644
+index 000000000000..3ff3410d9c7d
+--- /dev/null
++++ b/pkgs/by-name/re/redpanda-connect/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGoModule rec {
++  pname = "redpanda-connect";
++  version = "4.47.1";
++
++  src = fetchFromGitHub {
++    owner = "redpanda-data";
++    repo = "connect";
++    tag = "v${version}";
++    hash = "sha256-hyOJf3b6tGB/Wycc7pE70o3pmr+V9hBA+JbDTu+bXws=";
++  };
++
++  proxyVendor = true;
++
++  subPackages = [
++    "cmd/redpanda-connect"
++  ];
++
++  vendorHash = "sha256-blBwp4XEuah+rCj0EuOyK4r/DXd5Hv5A7/Z2W5wPZdE=";
++
++#  doCheck = false;
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.Version=${version}"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Fancy stream processing made operationally mundane";
++    mainProgram = "redpanda-connect";
++    homepage = "https://www.redpanda.com/connect";
++    changelog = "https://github.com/redpanda-data/connect/blob/v${version}/CHANGELOG.md";
++    license = lib.licenses.bsl11;
++    maintainers = with lib.maintainers; [ sagikazarmark ];
++  };
++}

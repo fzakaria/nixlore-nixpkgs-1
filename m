@@ -1,15 +1,26 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild-ng: `--include` flags are errorneously passed to `nix-store`
-Date: Wed, 12 Feb 2025 13:46:06 +0000
-Message-ID: <381457.c2653759397@nixpkgs.nixlore.dev>
-In-Reply-To: <381457@nixpkgs.nixlore.dev>
-References: <381457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re-flex_3: inits at version 3.2.11
+Date: Wed, 12 Feb 2025 13:47:14 +0000
+Message-ID: <381176.rc1952679522@nixpkgs.nixlore.dev>
+In-Reply-To: <381176.patch.76d78dc988b9@nixpkgs.nixlore.dev>
+References: <381176@nixpkgs.nixlore.dev> <381176.patch.76d78dc988b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381457#issuecomment-2653759397
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381176#discussion_r1952679522
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please run the command with `--debug` and post the whole output to make it easier to understand the issue?
+> diff --git a/pkgs/by-name/re/re-flex_3/package.nix b/pkgs/by-name/re/re-flex_3/package.nix
+> @@ -0,0 +1,43 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  stdenv,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: rec {
+
+`rec` is not needed when using `finalAttrs`.
+Example: Use `version` in Line 14, you can use `finalAttrs.version`

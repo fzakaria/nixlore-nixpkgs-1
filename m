@@ -1,23 +1,30 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove AndersonTorres from maintainers
-Date: Wed, 12 Feb 2025 10:33:45 +0000
-Message-ID: <381345.rc1952389621@nixpkgs.nixlore.dev>
-In-Reply-To: <381345.rc1952386567@nixpkgs.nixlore.dev>
-References: <381345@nixpkgs.nixlore.dev> <381345.rc1952386567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] h2o: wrap executables with perl
+Date: Wed, 12 Feb 2025 10:35:22 +0000
+Message-ID: <381416.c2653319570@nixpkgs.nixlore.dev>
+In-Reply-To: <381416@nixpkgs.nixlore.dev>
+References: <381416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381345#discussion_r1952389621
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381416#issuecomment-2653319570
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gm/gmic/package.nix b/pkgs/by-name/gm/gmic/package.nix
-> @@ -145,7 +145,7 @@ stdenv.mkDerivation (finalAttrs: {
->      mainProgram = "gmic";
->      license = lib.licenses.cecill21;
->      maintainers = [
-> -      lib.maintainers.AndersonTorres
-> +      lib.maintainers.
+## `nixpkgs-review` result
 
-incoming fix.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381416 --skip-package-regex .*(tensor|torch|webengine).*`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- dnsdist
+- h2o
+- h2o.dev
+- h2o.lib
+- h2o.man

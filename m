@@ -1,15 +1,15 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mangohud: 0.7.2 -> 0.8.0
-Date: Wed, 12 Feb 2025 19:30:42 +0000
-Message-ID: <381317.c2654660464@nixpkgs.nixlore.dev>
+Date: Wed, 12 Feb 2025 19:31:33 +0000
+Message-ID: <381317.merged.1739388693@nixpkgs.nixlore.dev>
 In-Reply-To: <381317@nixpkgs.nixlore.dev>
 References: <381317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381317#issuecomment-2654660464
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381317
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh, cool! Thanks for doing that on my behalf, would've opened one anyway :)
+Merged into master as c55ab2d2cdf9d9d4a560974d4c9336910b09a060.

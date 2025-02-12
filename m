@@ -1,23 +1,15 @@
-From: "timoteuszelle" <timoteuszelle@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gmic: fix maintainer name and indentation
-Date: Wed, 12 Feb 2025 17:18:36 +0000
-Message-ID: <381431.rc1953093343@nixpkgs.nixlore.dev>
-In-Reply-To: <381431.rc1952474528@nixpkgs.nixlore.dev>
-References: <381431@nixpkgs.nixlore.dev> <381431.rc1952474528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcdr: fix build
+Date: Wed, 12 Feb 2025 17:20:01 +0000
+Message-ID: <381505.merged.1739380801@nixpkgs.nixlore.dev>
+In-Reply-To: <381505@nixpkgs.nixlore.dev>
+References: <381505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381431#discussion_r1953093343
-X-GitHub-Login: timoteuszelle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381505
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gm/gmic/package.nix b/pkgs/by-name/gm/gmic/package.nix
-> @@ -144,7 +144,6 @@ stdenv.mkDerivation (finalAttrs: {
->      description = "Open and full-featured framework for image processing";
->      mainProgram = "gmic";
->      license = lib.licenses.cecill21;
-> -    maintainers = [ ];
-> -    platforms = lib.platforms.unix;
-
-That was the intention, as it failed on it?
+Merged into staging-next as e942c5764e9b6af3c3af16a85051c792d7f8747e.

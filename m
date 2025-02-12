@@ -1,65 +1,45 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "DominicWrege" <DominicWrege@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix: adjust boehmgc patch to work with OpenBSD
-Date: Wed, 12 Feb 2025 22:19:24 +0000
-Message-ID: <381569.patch.a56794defcee@nixpkgs.nixlore.dev>
-In-Reply-To: <381569@nixpkgs.nixlore.dev>
-References: <381569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librewolf: 134.0.1-1 -> 135.0-1
+Date: Wed, 12 Feb 2025 22:23:10 +0000
+Message-ID: <381570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381569/commits/a56794defceeb35c6e748523fe655722f9e4f533
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381570
+X-GitHub-Login: DominicWrege
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bundled patch for boehmgc requires various flavors of nonstandard
-pthread extensions, of which OpenBSD implements none of them. This adds
-a final fallback case.
----
- .../nix/patches/boehmgc-coroutine-sp-fallback.patch | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/tools/package-management/nix/patches/boehmgc-coroutine-sp-fallback.patch b/pkgs/tools/package-management/nix/patches/boehmgc-coroutine-sp-fallback.patch
-index a53b7f1f52f4..2fef8185aea2 100644
---- a/pkgs/tools/package-management/nix/patches/boehmgc-coroutine-sp-fallback.patch
-+++ b/pkgs/tools/package-management/nix/patches/boehmgc-coroutine-sp-fallback.patch
-@@ -2,7 +2,7 @@ diff --git a/pthread_stop_world.c b/pthread_stop_world.c
- index 2b45489..0e6d8ef 100644
- --- a/pthread_stop_world.c
- +++ b/pthread_stop_world.c
--@@ -776,6 +776,8 @@ STATIC void GC_restart_handler(int sig)
-+@@ -776,6 +776,8 @@
-  /* world is stopped.  Should not fail if it isn't.                      */
-  GC_INNER void GC_push_all_stacks(void)
-  {
-@@ -11,22 +11,27 @@ index 2b45489..0e6d8ef 100644
-      GC_bool found_me = FALSE;
-      size_t nthreads = 0;
-      int i;
--@@ -868,6 +870,40 @@ GC_INNER void GC_push_all_stacks(void)
-+@@ -868,6 +870,45 @@
-              hi = p->altstack + p->altstack_size;
-  #         endif
-            /* FIXME: Need to scan the normal stack too, but how ? */
- +        } else {
--+          #ifdef HAVE_PTHREAD_ATTR_GET_NP
-++          #if defined(HAVE_PTHREAD_ATTR_GET_NP)
- +          if (pthread_attr_init(&pattr) != 0) {
- +            ABORT("GC_push_all_stacks: pthread_attr_init failed!");
- +          }
- +          if (pthread_attr_get_np(p->id, &pattr) != 0) {
- +            ABORT("GC_push_all_stacks: pthread_attr_get_np failed!");
- +          }
--+          #else
-++          #elif defined(HAVE_PTHREAD_GETATTR_NP)
- +          if (pthread_getattr_np(p->id, &pattr)) {
- +            ABORT("GC_push_all_stacks: pthread_getattr_np failed!");
- +          }
-++          #else
-++          /* assume default */
-++          if (pthread_attr_init(&pattr) != 0) {
-++            ABORT("GC_push_all_stacks: pthread_attr_init failed!");
-++          }
- +          #endif
- +          if (pthread_attr_getstacksize(&pattr, &stack_limit)) {
- +            ABORT("GC_push_all_stacks: pthread_attr_getstacksize failed!");
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381570
+base-commit: 99af4fcad08cac5d33e3dcfe7879b5cb441a808f

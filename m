@@ -1,24 +1,15 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "zeshi09" <zeshi09@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dicom2nifti: fix build and add osbm as maintainer
+Subject: =?utf-8?q?[PATCH_21/26]_Merge_branch_'add-posting'_of_https://github.com/?= =?utf-8?q?zeshi09/nixpkgs_into=E2=80=A6?=
 Date: Wed, 12 Feb 2025 13:47:56 +0000
-Message-ID: <381453.rc1952680658@nixpkgs.nixlore.dev>
-In-Reply-To: <381453.patch.14c2350eddc4@nixpkgs.nixlore.dev>
-References: <381453@nixpkgs.nixlore.dev> <381453.patch.14c2350eddc4@nixpkgs.nixlore.dev>
+Message-ID: <381460.patch.691eeac3437b@nixpkgs.nixlore.dev>
+In-Reply-To: <381460@nixpkgs.nixlore.dev>
+References: <381460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381453#discussion_r1952680658
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381460/commits/691eeac3437b2cbeb9b7d3ca928bbf9a4365e406
+X-GitHub-Login: zeshi09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dicom2nifti/default.nix b/pkgs/development/python-modules/dicom2nifti/default.nix
-> @@ -48,15 +60,20 @@ buildPythonPackage rec {
->      pytestCheckHook
->      pylibjpeg
->      pylibjpeg-libjpeg
-> +    gdcm
-> +    pillow
-
-These should be sorted alphabetically.
-If you use VSCode, you can automate this by highlighting the contents of the list, Ctrl + Shift + P, then selecting the "Sort Lines Ascending" action.
+[nixlore: commit 691eeac3437b2cbeb9b7d3ca928bbf9a4365e406 is a merge and has no patch of its own.]

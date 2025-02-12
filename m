@@ -1,30 +1,34 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mxw: init at 0.1.2
-Date: Wed, 12 Feb 2025 10:06:33 +0000
-Message-ID: <381313.rc1952345845@nixpkgs.nixlore.dev>
-In-Reply-To: <381313.patch.f34f403bf5c2@nixpkgs.nixlore.dev>
-References: <381313@nixpkgs.nixlore.dev> <381313.patch.f34f403bf5c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.74.1 -> 0.75.0
+Date: Wed, 12 Feb 2025 10:07:09 +0000
+Message-ID: <381374.r2611416450@nixpkgs.nixlore.dev>
+In-Reply-To: <381374@nixpkgs.nixlore.dev>
+References: <381374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381313#discussion_r1952345845
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381374#pullrequestreview-2611416450
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mx/mxw/package.nix b/pkgs/by-name/mx/mxw/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    hash = "sha256-iac7MpZASdmgh4bEobBLA6iMb2GhW6SqOzHMpVD8eWw=";
-> +  };
-> +
-> +  nativeBuildInputs = [pkg-config];
-> +
-> +  buildInputs = [cargo systemd];
-> +
-> +  cargoHash = "sha256-LBrWBrdY6c5U9SIQEPNC5tE3d3bffeuZndFPwxtEetA=";
+Approved.
 
-```suggestion
-  useFetchCargoVendor = true;
-  cargoHash = "sha256-+7/pJfC9I+ZFhBi+X7/1EIzUVHaScvrElnuFPP+4rLM=";
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381374`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dnsproxy
+
+### Comments
+
+Tested locally, working fine
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>

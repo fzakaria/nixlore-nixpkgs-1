@@ -1,106 +1,94 @@
 From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] Format: lib/versions.nix
-Date: Wed, 12 Feb 2025 07:43:22 +0000
-Message-ID: <381381.patch.d89ad6c70e0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] Format: lib/path.nix
+Date: Wed, 12 Feb 2025 07:43:23 +0000
+Message-ID: <381381.patch.ef85e0daa092@nixpkgs.nixlore.dev>
 In-Reply-To: <381381@nixpkgs.nixlore.dev>
 References: <381381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381381/commits/d89ad6c70e0e89aaae75e9f886878ea4e103965a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381381/commits/ef85e0daa092c9eae0d32c7ce16b889728a5fbc0
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/versions.nix | 11 -----------
- 1 file changed, 11 deletions(-)
+ lib/path/default.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
 
-diff --git a/lib/versions.nix b/lib/versions.nix
-index cde0acaef0a9..2355655f179a 100644
---- a/lib/versions.nix
-+++ b/lib/versions.nix
-@@ -6,7 +6,6 @@ rec {
-   /**
-     Break a version string into its component parts.
+diff --git a/lib/path/default.nix b/lib/path/default.nix
+index 62c5b7d3c5da..4ffee65e1cf5 100644
+--- a/lib/path/default.nix
++++ b/lib/path/default.nix
+@@ -178,7 +178,6 @@ in
  
--
-     # Examples
-     :::{.example}
-     ## `splitVersion` usage example
-@@ -23,14 +22,12 @@ rec {
-   /**
-     Get the major version string from a string.
+           append p s == append p (subpath.normalise s)
  
 -
      # Inputs
  
-     `v`
+     `path`
+@@ -249,7 +248,6 @@ in
  
-     : 1\. Function argument
- 
--
-     # Examples
-     :::{.example}
-     ## `major` usage example
-@@ -47,14 +44,12 @@ rec {
-   /**
-     Get the minor version string from a string.
+     - `hasPrefix` is a [non-strict partial order](https://en.wikipedia.org/wiki/Partially_ordered_set#Non-strict_partial_order) over the set of all path values.
  
 -
      # Inputs
  
-     `v`
+     `path1`
+@@ -309,7 +307,6 @@ in
  
-     : 1\. Function argument
- 
--
-     # Examples
-     :::{.example}
-     ## `minor` usage example
-@@ -71,14 +66,12 @@ rec {
-   /**
-     Get the patch version string from a string.
+           removePrefix p (append p s) == subpath.normalise s
  
 -
      # Inputs
  
-     `v`
+     `path1`
+@@ -383,7 +380,6 @@ in
  
-     : 1\. Function argument
- 
--
-     # Examples
-     :::{.example}
-     ## `patch` usage example
-@@ -96,14 +89,12 @@ rec {
-     Get string of the first two parts (major and minor)
-     of a version string.
+           dirOf (splitRoot p).root == (splitRoot p).root
  
 -
      # Inputs
  
-     `v`
- 
-     : 1\. Function argument
- 
--
-     # Examples
-     :::{.example}
-     ## `majorMinor` usage example
-@@ -120,7 +111,6 @@ rec {
-   /**
-     Pad a version string with zeros to match the given number of components.
+     `path`
+@@ -443,7 +439,6 @@ in
+     which occur when Nix files in the store use relative path expressions.
+     :::
  
 -
      # Inputs
  
-     `n`
-@@ -131,7 +121,6 @@ rec {
+     `path`
+@@ -517,7 +512,6 @@ in
  
-     : 2\. Function argument
+     - The string doesn't contain any `..` path components.
  
 -
-     # Examples
-     :::{.example}
-     ## `pad` usage example
+     # Inputs
+ 
+     `value`
+@@ -598,7 +592,6 @@ in
+ 
+           ps != [] -> subpath.join ps == subpath.normalise (concatStringsSep "/" ps)
+ 
+-
+     # Inputs
+ 
+     `subpaths`
+@@ -671,7 +664,6 @@ in
+ 
+           subpath.join (subpath.components s) == subpath.normalise s
+ 
+-
+     # Inputs
+ 
+     `subpath`
+@@ -742,7 +734,6 @@ in
+ 
+           builtins.tryEval (subpath.normalise p)).success == subpath.isValid p
+ 
+-
+     # Inputs
+ 
+     `subpath`

@@ -1,12 +1,12 @@
 From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/matrix-alertmanager: init module
-Date: Wed, 12 Feb 2025 10:48:04 +0000
-Message-ID: <378966.rc1952410619@nixpkgs.nixlore.dev>
+Date: Wed, 12 Feb 2025 13:29:31 +0000
+Message-ID: <378966.rc1952650366@nixpkgs.nixlore.dev>
 In-Reply-To: <378966.rc1951862766@nixpkgs.nixlore.dev>
 References: <378966@nixpkgs.nixlore.dev> <378966.rc1951862766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378966#discussion_r1952410619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378966#discussion_r1952650366
 X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                )
 > +
 
-This is copy-pasted from the `mjolnir` module test, running the script against https://github.com/psf/black doesn't change this particular line so I'm not sure if there's another formatter that does this. Personally I strive to keep things as uniform to other modules as possible, so I'll skip this recommendation.
+I completely removed this, as I realized a token is created by default when registering the user and there's no need to login the user manually.

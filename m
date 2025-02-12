@@ -1,15 +1,15 @@
-From: "omniprezenze" <omniprezenze@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: path-of-building-poe2
-Date: Wed, 12 Feb 2025 22:21:00 +0000
-Message-ID: <381472.closed.1739398860@nixpkgs.nixlore.dev>
-In-Reply-To: <381472@nixpkgs.nixlore.dev>
-References: <381472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] difftastic: 0.62.0 -> 0.63.0 and modernize
+Date: Wed, 12 Feb 2025 22:24:57 +0000
+Message-ID: <381237.merged.1739399097@nixpkgs.nixlore.dev>
+In-Reply-To: <381237@nixpkgs.nixlore.dev>
+References: <381237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381472
-X-GitHub-Login: omniprezenze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381237
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 154a2c1abcea99a98f8b9344dfaba019a28162bd.

@@ -1,17 +1,30 @@
-From: "q60" <q60@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] penpot-desktop: init at 0.10.0
-Date: Wed, 12 Feb 2025 12:50:21 +0000
-Message-ID: <377064.r2611819527@nixpkgs.nixlore.dev>
-In-Reply-To: <377064@nixpkgs.nixlore.dev>
-References: <377064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tree-sitter: enable tests
+Date: Wed, 12 Feb 2025 13:52:31 +0000
+Message-ID: <377525.rc1952687921@nixpkgs.nixlore.dev>
+In-Reply-To: <377525.patch.c31e83ecd21c@nixpkgs.nixlore.dev>
+References: <377525@nixpkgs.nixlore.dev> <377525.patch.c31e83ecd21c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377064#pullrequestreview-2611819527
-X-GitHub-Login: q60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377525#discussion_r1952687921
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/tree-sitter/default.nix b/pkgs/development/python-modules/tree-sitter/default.nix
+> @@ -28,6 +28,11 @@ buildPythonPackage rec {
+>      fetchSubmodules = true;
+>    };
+>  
+> +  # see https://github.com/tree-sitter/py-tree-sitter/issues/330#issuecomment-2629403946
+> +  patches = lib.optional (
+> +    stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux
+> +  ) ./segfault-patch.diff;
 
-Reviewed-by: q60 <q60@users.noreply.github.com>
+```suggestion
+  patches = lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux) [
+    ./segfault-patch.diff
+  ];
+```
+`lib.optionals` is preferred.

@@ -1,29 +1,51 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/reposilite: init module
-Date: Wed, 12 Feb 2025 16:41:24 +0000
-Message-ID: <381197.rc1953034496@nixpkgs.nixlore.dev>
-In-Reply-To: <381197.patch.dfaad22261b3@nixpkgs.nixlore.dev>
-References: <381197@nixpkgs.nixlore.dev> <381197.patch.dfaad22261b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.27.0 -> 1.27.1
+Date: Wed, 12 Feb 2025 16:42:42 +0000
+Message-ID: <381469.c2654278377@nixpkgs.nixlore.dev>
+In-Reply-To: <381469@nixpkgs.nixlore.dev>
+References: <381469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381197#discussion_r1953034496
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381469#issuecomment-2654278377
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/reposilite.nix b/nixos/modules/services/web-apps/reposilite.nix
-> @@ -0,0 +1,418 @@
-> [...]
-> +
-> +  certDir = config.security.acme.certs.${cfg.useACMEHost}.directory;
-> +in
-> +{
-> +  options.services.reposilite = {
-> +    enable = lib.mkEnableOption "Reposilite";
-> +    package = lib.mkPackageOption pkgs "reposilite" {
-> +      example = "reposilite.override { plugins = with reposilitePlugins; [checksum groovy]; }";
+## `nixpkgs-review` result
 
-```suggestion
-      example = lib.literalExpression "reposilite.override { plugins = with pkgs.reposilitePlugins; [ checksum groovy ]; }";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381469`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- basedpyright
+- emacsPackages.lsp-bridge
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- basedpyright
+- emacsPackages.lsp-bridge
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- basedpyright
+- emacsPackages.lsp-bridge
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- basedpyright
+- emacsPackages.lsp-bridge

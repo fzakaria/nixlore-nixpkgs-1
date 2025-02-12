@@ -1,82 +1,63 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "hervyqa" <hervyqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] flatpak: remove gtk-doc build input
-Date: Wed, 12 Feb 2025 19:57:57 +0000
-Message-ID: <381532.patch.ebe558a572c4@nixpkgs.nixlore.dev>
-In-Reply-To: <381532@nixpkgs.nixlore.dev>
-References: <381532@nixpkgs.nixlore.dev>
+Subject: Package request: yls
+Date: Wed, 12 Feb 2025 19:58:04 +0000
+Message-ID: <381533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381532/commits/ebe558a572c4cea04285654f3e83eb765b11135f
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381533
+X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently this was previously used as a runtime library[1], but it
-certainly doesn't seem to be any more.
+### Nixpkgs version
 
-Link: https://github.com/NixOS/nixpkgs/pull/334324#issuecomment-2289960336 [1]
+- Unstable (25.05)
+
+### Describe the package
+
+YARA Language Server
+[Language server](https://microsoft.github.io/language-server-protocol/) for [YARA] language.
+
+[YARA]:http://virustotal.github.io/yara
+
+### Upstream homepage
+
+https://avast.github.io/yls/
+
+### Source URL
+
+https://github.com/avast/yls
+
+### License
+
+The MIT License
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
 ---
- pkgs/by-name/fl/flatpak/package.nix | 49 ++++++++++++++---------------
- 1 file changed, 23 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/by-name/fl/flatpak/package.nix b/pkgs/by-name/fl/flatpak/package.nix
-index 2c7f35e98324..09024ee72ac2 100644
---- a/pkgs/by-name/fl/flatpak/package.nix
-+++ b/pkgs/by-name/fl/flatpak/package.nix
-@@ -162,32 +162,29 @@ stdenv.mkDerivation (finalAttrs: {
-       xmlto
-     ];
- 
--  buildInputs =
--    [
--      appstream
--      curl
--      dconf
--      fuse3
--      gdk-pixbuf
--      glib-networking
--      gpgme
--      gsettings-desktop-schemas
--      json-glib
--      libarchive
--      libcap
--      librsvg # for flatpak-validate-icon
--      libseccomp
--      libxml2
--      malcontent
--      polkit
--      python3
--      wayland
--      wayland-protocols
--      xorg.libXau
--      zstd
--    ]
--    ++ lib.optional withGtkDoc gtk-doc
--    ++ lib.optional withSystemd systemd;
-+  buildInputs = [
-+    appstream
-+    curl
-+    dconf
-+    fuse3
-+    gdk-pixbuf
-+    glib-networking
-+    gpgme
-+    gsettings-desktop-schemas
-+    json-glib
-+    libarchive
-+    libcap
-+    librsvg # for flatpak-validate-icon
-+    libseccomp
-+    libxml2
-+    malcontent
-+    polkit
-+    python3
-+    wayland
-+    wayland-protocols
-+    xorg.libXau
-+    zstd
-+  ] ++ lib.optional withSystemd systemd;
- 
-   # Required by flatpak.pc
-   propagatedBuildInputs = [
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/381533

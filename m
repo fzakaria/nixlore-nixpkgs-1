@@ -1,17 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] matrix-synapse: 1.123.0 -> 1.124.0
-Date: Wed, 12 Feb 2025 08:57:50 +0000
-Message-ID: <381277.r2611228141@nixpkgs.nixlore.dev>
-In-Reply-To: <381277@nixpkgs.nixlore.dev>
-References: <381277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] xfsprogs: fix build
+Date: Wed, 12 Feb 2025 08:58:28 +0000
+Message-ID: <381400.merged.1739350708@nixpkgs.nixlore.dev>
+In-Reply-To: <381400@nixpkgs.nixlore.dev>
+References: <381400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381277#pullrequestreview-2611228141
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381400
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Merged into staging-next as 03c443669199dbf8a3fcbe2493cb167f9c6d25f2.

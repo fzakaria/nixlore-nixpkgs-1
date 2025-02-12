@@ -1,19 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode: 1.97.0 -> 1.97.1
-Date: Wed, 12 Feb 2025 17:20:27 +0000
-Message-ID: <381506.r2612685516@nixpkgs.nixlore.dev>
-In-Reply-To: <381506@nixpkgs.nixlore.dev>
-References: <381506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gmic: fix maintainer name and indentation
+Date: Wed, 12 Feb 2025 17:21:39 +0000
+Message-ID: <381431.rc1953097937@nixpkgs.nixlore.dev>
+In-Reply-To: <381431.rc1952474528@nixpkgs.nixlore.dev>
+References: <381431@nixpkgs.nixlore.dev> <381431.rc1952474528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381506#pullrequestreview-2612685516
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381431#discussion_r1953097937
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/gm/gmic/package.nix b/pkgs/by-name/gm/gmic/package.nix
+> @@ -144,7 +144,6 @@ stdenv.mkDerivation (finalAttrs: {
+>      description = "Open and full-featured framework for image processing";
+>      mainProgram = "gmic";
+>      license = lib.licenses.cecill21;
+> -    maintainers = [ ];
+> -    platforms = lib.platforms.unix;
 
-Can you please update the commit message to:
-
-`maintainers: update jefflabonte details`
+If you are referring to the build failure caused by a recent treewide, it has already been fixed (there was an invalid value inside the `maintainers` field).

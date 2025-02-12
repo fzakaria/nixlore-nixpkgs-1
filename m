@@ -1,47 +1,40 @@
 From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] bitwarden-cli: 2024.12.0 -> 2025.1.3
-Date: Wed, 12 Feb 2025 21:55:45 +0000
-Message-ID: <381559.patch.bd819e31ad2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] bitwarden-cli: avoid esbuild prebuilts
+Date: Wed, 12 Feb 2025 21:55:46 +0000
+Message-ID: <381559.patch.ebcbf1daa5c2@nixpkgs.nixlore.dev>
 In-Reply-To: <381559@nixpkgs.nixlore.dev>
 References: <381559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381559/commits/bd819e31ad2d23b23e9452c6f3ac7ab9d748372e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381559/commits/ebcbf1daa5c29a0facfdb869b34f40caa0b4fd10
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+esbuild binaries are being downloaded through npm. We can work around
+this using an environment variable, but since there are 2 different
+versions of esbuild being used in the lock file, we need to do some
+juggling of this envvar.
+
+Skipping those scripts also works and is less complex.
 ---
- pkgs/by-name/bi/bitwarden-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/bi/bitwarden-cli/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
-index 5ce79f0e5f98..0ab09f914a83 100644
+index 0ab09f914a83..e5e81886f0d6 100644
 --- a/pkgs/by-name/bi/bitwarden-cli/package.nix
 +++ b/pkgs/by-name/bi/bitwarden-cli/package.nix
-@@ -13,13 +13,13 @@
+@@ -50,6 +50,11 @@ buildNpmPackage rec {
  
- buildNpmPackage rec {
-   pname = "bitwarden-cli";
--  version = "2024.12.0";
-+  version = "2025.1.3";
+   npmFlags = [ "--legacy-peer-deps" ];
  
-   src = fetchFromGitHub {
-     owner = "bitwarden";
-     repo = "clients";
-     rev = "cli-v${version}";
--    hash = "sha256-3aN2t8/qhN0sjACvtip45efHQJl8nEMNre0+oBL1/go=";
-+    hash = "sha256-a8OQ/vQCJSjipLnuNWaWqnAJK+Str6FdHPBTbC04VxA=";
-   };
- 
-   postPatch = ''
-@@ -29,7 +29,7 @@ buildNpmPackage rec {
- 
-   nodejs = nodejs_20;
- 
--  npmDepsHash = "sha256-EtIcqbubAYN9I9wbw17oHiVshd3GtQayFtdgqWP7Pgg=";
-+  npmDepsHash = "sha256-BoHwgv/1QiIfUPCJ3+ZHvbMelngRSEKlbkpBHRtnoP8=";
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     cctools
++  npmRebuildFlags = [
++    # Avoid downloading prebuilt esbuild versions
++    "--ignore-scripts"
++  ];
++
+   postConfigure = ''
+     # we want to build everything from source
+     shopt -s globstar

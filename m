@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-nomad: 2.0.1 -> 2.1.0
-Date: Wed, 12 Feb 2025 21:45:21 +0000
-Message-ID: <381497.merged.1739396721@nixpkgs.nixlore.dev>
-In-Reply-To: <381497@nixpkgs.nixlore.dev>
-References: <381497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.types-awscrt: 0.23.9 -> 0.23.10
+Date: Wed, 12 Feb 2025 21:45:36 +0000
+Message-ID: <381495.r2613280932@nixpkgs.nixlore.dev>
+In-Reply-To: <381495@nixpkgs.nixlore.dev>
+References: <381495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381495#pullrequestreview-2613280932
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68b25b1fca8c799c252673ddd9c28245d21c5f0b.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

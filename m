@@ -1,19 +1,17 @@
-From: "xyven1" <xyven1@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify-player: 0.20.3 -> 0.20.4
-Date: Wed, 12 Feb 2025 17:01:32 +0000
-Message-ID: <377530.r2612636855@nixpkgs.nixlore.dev>
-In-Reply-To: <377530@nixpkgs.nixlore.dev>
-References: <377530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] nixVersions.nix_2_24: 2.24.11 -> 2.24.12
+Date: Wed, 12 Feb 2025 21:41:32 +0000
+Message-ID: <377404.c2654904873@nixpkgs.nixlore.dev>
+In-Reply-To: <377404@nixpkgs.nixlore.dev>
+References: <377404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377530#pullrequestreview-2612636855
-X-GitHub-Login: xyven1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377404#issuecomment-2654904873
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This looks good.
-
-Reviewed-by: xyven1 <xyven1@users.noreply.github.com>
+https://discourse.nixos.org/t/latest-nixos-24-11-iso-defaults-to-nix-2-24/60092/4

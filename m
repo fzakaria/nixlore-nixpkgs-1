@@ -1,30 +1,27 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/reposilite: init module
-Date: Wed, 12 Feb 2025 16:48:43 +0000
-Message-ID: <381197.rc1953046227@nixpkgs.nixlore.dev>
-In-Reply-To: <381197.patch.dfaad22261b3@nixpkgs.nixlore.dev>
-References: <381197@nixpkgs.nixlore.dev> <381197.patch.dfaad22261b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mangohud: 0.7.2 -> 0.8.0
+Date: Wed, 12 Feb 2025 16:48:58 +0000
+Message-ID: <381317.rc1953046617@nixpkgs.nixlore.dev>
+In-Reply-To: <381317.rc1953001615@nixpkgs.nixlore.dev>
+References: <381317@nixpkgs.nixlore.dev> <381317.rc1953001615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381197#discussion_r1953046227
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381317#discussion_r1953046617
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/reposilite.nix b/nixos/modules/services/web-apps/reposilite.nix
-> @@ -0,0 +1,418 @@
+> diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
+> @@ -47,28 +48,13 @@ let
 > [...]
-> +      description = ''
-> +        Working directory for Reposilite.
-> +      '';
-> +      default = "/var/lib/reposilite";
-> +    };
-> +
-> +    extraArgs = lib.mkOption {
-> +      type = lib.types.str;
+>    # Derived from subprojects/imgui.wrap
+>    imgui = rec {
+>      version = "1.89.9";
+>      src = fetchFromGitHub {
+>        owner = "ocornut";
+>        repo = "imgui";
+> -      rev = "refs/tags/v${version}";
+> +      tag = "v${version}";
 
-```suggestion
-      type = lib.types.listOf lib.types.str;
-```
-I think this makes for a slightly better API
+Oh yep sorry! Squashed it into the wrong commit.

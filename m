@@ -1,25 +1,24 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ncApps.recognize: 6.1.0 -> 6.1.1 and add 9.0.0 for nc31
-Date: Tue, 11 Feb 2025 23:43:33 +0000
-Message-ID: <379109.rc1951759296@nixpkgs.nixlore.dev>
-In-Reply-To: <379109.rc1951555888@nixpkgs.nixlore.dev>
-References: <379109@nixpkgs.nixlore.dev> <379109.rc1951555888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plots: drop
+Date: Wed, 12 Feb 2025 03:07:46 +0000
+Message-ID: <379516.rc1951912952@nixpkgs.nixlore.dev>
+In-Reply-To: <379516.patch.9a4dedf2995a@nixpkgs.nixlore.dev>
+References: <379516@nixpkgs.nixlore.dev> <379516.patch.9a4dedf2995a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379109#discussion_r1951759296
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379516#discussion_r1951912952
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/packages/apps/recognize.nix b/pkgs/servers/nextcloud/packages/apps/recognize.nix
-> @@ -29,9 +34,9 @@ let
->      "28" = {
->        # Once this version is no longer supported, we can remove the getAppValue replacements below
->        # The getAppValueString stuff will need to remain
-> -      version = "6.1.0";
-> -      appHash = "sha256-225r2JnDOoURvLmzpmHp/QL6GDx9124/YTywbxH3/rk=";
-> -      modelHash = "sha256-4mhQM/ajpwjqTb8jSbEIdtSRrWZEOaMZQXAwcfSRQ/M=";
-> +      version = "6.1.1";
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1097,6 +1097,7 @@ mapAliases {
+>    pipewire_0_2 = throw "pipewire_0_2 has been removed as it is outdated and no longer used"; # Added 2024-07-28
+>    pipewire-media-session = throw "pipewire-media-session is no longer maintained and has been removed. Please use Wireplumber instead.";
+>    pleroma-otp = throw "'pleroma-otp' has been renamed to/replaced by 'pleroma'"; # Converted to throw 2024-10-17
+> +  plots = throw "'plots' has been replaced by 'gnome-graphs'";
 
-Yes :slightly_smiling_face:  https://github.com/NixOS/nixpkgs/pull/379109/commits/12e168a1e43c7dd879f9219e4c83d8fdd49aa775
+```suggestion
+  plots = throw "'plots' has been replaced by 'gnome-graphs'"; # Added 2025-02-05
+```

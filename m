@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git: 2.47.2 -> 2.48.1
-Date: Wed, 12 Feb 2025 08:51:18 +0000
-Message-ID: <372784.merged.1739350278@nixpkgs.nixlore.dev>
-In-Reply-To: <372784@nixpkgs.nixlore.dev>
-References: <372784@nixpkgs.nixlore.dev>
+Subject: Re: MangoHud not loading with MANGOHUD=1 environment variable
+Date: Wed, 12 Feb 2025 13:52:06 +0000
+Message-ID: <372906.c2653774280@nixpkgs.nixlore.dev>
+In-Reply-To: <372906@nixpkgs.nixlore.dev>
+References: <372906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372784
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372906#issuecomment-2653774280
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as dbabb64d9db927a561a7531e7929baf6c5d93047.
+Never mind - during code review, we decided that it wouldn't be worth it to keep the workaround: https://github.com/NixOS/nixpkgs/pull/381317#issuecomment-2653754777.

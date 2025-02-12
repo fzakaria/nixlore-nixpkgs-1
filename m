@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: only use zerocallusedregs on gcc11+ x86, aarch64
-Date: Wed, 12 Feb 2025 21:54:30 +0000
-Message-ID: <377690.c2654926445@nixpkgs.nixlore.dev>
-In-Reply-To: <377690@nixpkgs.nixlore.dev>
-References: <377690@nixpkgs.nixlore.dev>
+Subject: Re: fetchCargoVendor tries to change into non-existent directory
+Date: Wed, 12 Feb 2025 23:49:44 +0000
+Message-ID: <377986.c2655103502@nixpkgs.nixlore.dev>
+In-Reply-To: <377986@nixpkgs.nixlore.dev>
+References: <377986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377690#issuecomment-2654926445
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377986#issuecomment-2655103502
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was less an oversight, more that the limited supported platforms is helpfully not documented (https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html#index-fzero-call-used-regs) and I struggled to find reliable information on this short of reading the (byzantine) gcc source.
-
-I'd be interested to know what information we're basing the set of supported platforms on - for instance I'm pretty sure this hasn't caused issues on i686 or risc-v since it was enabled by default, both of which this would disable it for.
+It's not `fetchCargoVendor` trying to change into this directory but rather the `postBuild` step in `samply`. For this package specifically I have created #381595 to solve this, but I don't know if there are other packages that rely on the old behavior to override dependencies.

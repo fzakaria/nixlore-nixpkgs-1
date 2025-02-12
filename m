@@ -1,30 +1,24 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re-flex_3: inits at version 3.2.11
+Subject: Re: [PATCH 0/1] python312Packages.dicom2nifti: fix build and add osbm as maintainer
 Date: Wed, 12 Feb 2025 13:47:56 +0000
-Message-ID: <381176.rc1952680649@nixpkgs.nixlore.dev>
-In-Reply-To: <381176.patch.76d78dc988b9@nixpkgs.nixlore.dev>
-References: <381176@nixpkgs.nixlore.dev> <381176.patch.76d78dc988b9@nixpkgs.nixlore.dev>
+Message-ID: <381453.rc1952680658@nixpkgs.nixlore.dev>
+In-Reply-To: <381453.patch.14c2350eddc4@nixpkgs.nixlore.dev>
+References: <381453@nixpkgs.nixlore.dev> <381453.patch.14c2350eddc4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381176#discussion_r1952680649
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381453#discussion_r1952680658
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/re-flex_3/package.nix b/pkgs/by-name/re/re-flex_3/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    "out"
-> +    "bin"
-> +    "dev"
-> +  ];
-> +
-> +  meta = {
-> +    description = ''
-> +      A high-performance C++ regex library and lexical analyzer generator with Unicode support.
+> diff --git a/pkgs/development/python-modules/dicom2nifti/default.nix b/pkgs/development/python-modules/dicom2nifti/default.nix
+> @@ -48,15 +60,20 @@ buildPythonPackage rec {
+>      pytestCheckHook
+>      pylibjpeg
+>      pylibjpeg-libjpeg
+> +    gdcm
+> +    pillow
 
-```suggestion
-      High-performance C++ regex library and lexical analyzer generator with Unicode support
-```
-See https://nixos.org/manual/nixpkgs/stable/#var-meta-description
+These should be sorted alphabetically.
+If you use VSCode, you can automate this by highlighting the contents of the list, Ctrl + Shift + P, then selecting the "Sort Lines Ascending" action.

@@ -1,49 +1,53 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <197520219+emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gopeed: 1.6.8 -> 1.6.10 and fix build
-Date: Wed, 12 Feb 2025 13:22:14 +0000
-Message-ID: <381451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gopeed: fix libgopeed
+Date: Wed, 12 Feb 2025 13:22:15 +0000
+Message-ID: <381451.patch.7d4b637fa6fe@nixpkgs.nixlore.dev>
+In-Reply-To: <381451@nixpkgs.nixlore.dev>
+References: <381451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381451/commits/7d4b637fa6fe2d2dd1ddf421046a6bcad689738d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-close #381438
-https://github.com/GopeedLab/gopeed/releases/tag/v1.6.10
-Previous versions could not find the libgopeed.so file and would fail to initialize the database. Using the new version requires deleting previous application data.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/go/gopeed/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381451
-base-commit: 48134064dd7b3f2224a05a9ee5e206680c9d93bc
+diff --git a/pkgs/by-name/go/gopeed/package.nix b/pkgs/by-name/go/gopeed/package.nix
+index 7506d33e295f..94637211283a 100644
+--- a/pkgs/by-name/go/gopeed/package.nix
++++ b/pkgs/by-name/go/gopeed/package.nix
+@@ -34,8 +34,9 @@ let
+     buildPhase = ''
+       runHook preBuild
+ 
+-      mkdir -p $out/lib
++      mkdir -p $out/lib $out/bin
+       go build -tags nosqlite -ldflags="-w -s -X github.com/GopeedLab/gopeed/pkg/base.Version=v${version}" -buildmode=c-shared -o $out/lib/libgopeed.so github.com/GopeedLab/gopeed/bind/desktop
++      go build -ldflags="-w -s" -o $out/bin/host github.com/GopeedLab/gopeed/cmd/host
+ 
+       runHook postBuild
+     '';
+@@ -60,6 +61,7 @@ flutter324.buildFlutterApplication {
+   preBuild = ''
+     mkdir -p linux/bundle/lib
+     cp ${libgopeed}/lib/libgopeed.so linux/bundle/lib/libgopeed.so
++    cp ${libgopeed}/bin/host assets/host/host
+   '';
+ 
+   postInstall = ''
+@@ -68,6 +70,11 @@ flutter324.buildFlutterApplication {
+     install -Dm644 assets/icon/icon_1024.png $out/share/icons/hicolor/1024x1024/apps/com.gopeed.Gopeed.png
+   '';
+ 
++  preFixup = ''
++    patchelf --add-needed libgopeed.so \
++      --add-rpath $out/app/gopeed/lib $out/app/gopeed/gopeed
++  '';
++
+   passthru.updateScript = ./update.sh;
+ 
+   meta = metaCommon // {

@@ -1,21 +1,71 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dicom2nifti: fix build and add osbm as maintainer
-Date: Wed, 12 Feb 2025 14:32:19 +0000
-Message-ID: <381453.rc1952771551@nixpkgs.nixlore.dev>
-In-Reply-To: <381453.rc1952733081@nixpkgs.nixlore.dev>
-References: <381453@nixpkgs.nixlore.dev> <381453.rc1952733081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.lzextras: init at 0.1.19
+Date: Wed, 12 Feb 2025 14:32:28 +0000
+Message-ID: <381371.c2653883926@nixpkgs.nixlore.dev>
+In-Reply-To: <381371@nixpkgs.nixlore.dev>
+References: <381371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381453#discussion_r1952771551
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381371#issuecomment-2653883926
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dicom2nifti/default.nix b/pkgs/development/python-modules/dicom2nifti/default.nix
-> @@ -39,24 +39,39 @@ buildPythonPackage rec {
->      scipy
+## `nixpkgs-review` result
 
-your second comment didnt load when i sent my comment. sorry.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-So tell me if im wrong please. The reason you asked for the runtime dependencies to be seperated out to dependencies attribute is because the builder doesnt need to have them during build time. And this would allow us to not propagate `buildInput` related stuff to the nixpkgs users because they wont be building the package only will be using it. Am i right?
+Command: `nixpkgs-review pr 381371`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- lua51Packages.lzextras
+- luaPackages.lzextras (lua52Packages.lzextras)
+- lua53Packages.lzextras
+- lua54Packages.lzextras
+- luajitPackages.lzextras
+- vimPlugins.lzextras
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- lua51Packages.lzextras
+- luaPackages.lzextras (lua52Packages.lzextras)
+- lua53Packages.lzextras
+- lua54Packages.lzextras
+- luajitPackages.lzextras
+- vimPlugins.lzextras
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- lua51Packages.lzextras
+- luaPackages.lzextras (lua52Packages.lzextras)
+- lua53Packages.lzextras
+- lua54Packages.lzextras
+- luajitPackages.lzextras
+- vimPlugins.lzextras
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- lua51Packages.lzextras
+- luaPackages.lzextras (lua52Packages.lzextras)
+- lua53Packages.lzextras
+- lua54Packages.lzextras
+- luajitPackages.lzextras
+- vimPlugins.lzextras
+- vimPluginsUpdater

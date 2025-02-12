@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/66] nixos/*: fix markdown link formatting
-Date: Wed, 12 Feb 2025 20:03:59 +0000
-Message-ID: <381524.c2654728077@nixpkgs.nixlore.dev>
-In-Reply-To: <381524@nixpkgs.nixlore.dev>
-References: <381524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ansible_2_16: fix build, ansible_2_17: use correct version
+Date: Wed, 12 Feb 2025 20:05:32 +0000
+Message-ID: <381523.rc1953324384@nixpkgs.nixlore.dev>
+In-Reply-To: <381523.patch.144ab8d5c4a2@nixpkgs.nixlore.dev>
+References: <381523@nixpkgs.nixlore.dev> <381523.patch.144ab8d5c4a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381524#issuecomment-2654728077
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381523#discussion_r1953324384
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7457,14 +7457,38 @@ with pkgs;
+> [...]
+>      src = oldAttrs.src.override {
+>        inherit version;
+>        hash = "sha256-WeSqQO1azbTvm789BYkY//k/ZqFJNz2BWciilgRBC9o=";
+>      };
+> +
+> +    postPatch = ''
+> +      substituteInPlace lib/ansible/executor/task_executor.py \
+> +        --replace "[python," "["
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-381524-to-release-24.11 origin/release-24.11
-cd .worktree/backport-381524-to-release-24.11
-git switch --create backport-381524-to-release-24.11
-git cherry-pick -x 4185cf8ade72351e14152de9027a4634232f4512 0bf7fb12184d7eafe561110d816af40feaf1e001 48be34d02dd1f54bf757aeea823598ea87910c81 c5a30a0de7ccba4e825d62b5a0e1c56897b3d0f0 1d57cecb746646fdb7584454c3bf778f0007faf0 52bab06cd005544f81c363720ccb8f8d7b64db55 d1905f4a064e6df9f836b3f087cf4d2b07b74868 d3f92fba7f20aca0a32b1d8ed819bdfbf87cecea 44f86c533107ffa20526b33886ba265decc364a9 28b67e4c43bf146bfe652169a24acde889f80d90 6e62a2703ac77f006c1131f0b7403193ac21d047 d8e1beecaaa33f854863982f25a789e9c8810369 61a15a28f90d65ba8fe037803b680bf7999fe1ab 612dc95881490057e3c041a401d1950d7dde2072 32579269a42496872c1e51f3b52637cc65a69068 a4959c465e9a9c7500ef7e49031e6173b02e6fd3 2b78a852e6987961e44e662a3bfadda2004c93eb f2ed072641757c29c6b14ce4aa1a2bc577161b93 fa7399c6505aef5c77dfd6865b8cb79be26ff1e7 77ee6059486c56c19aa5b2949a56d8629dce023f 359c9a41d5c66acf5c0bfde6205ee11577d475c9 4ac1cca61ad1f0c6ca59a69b718f9a3f84a470a4 27971205fd2cdbeaa8565204c45fe73120355fad fc931a8419b9c26d3c0ae797691a25425943ab12 376f9ab6821c820c2cf2eda76953eaa9969746a3 d4151d6a2ea8e0350f32969ccac87b2dc3ad90bd e5df3a75077f68200a665b7f12ecaa77d1836d33 5194bc27aecd4fea29e787c12a1a0281ade86d08 961e7dd1dbbd2d4e969f9c5e348fa1085e59b1a7 5fb7bc8c5f7e0a1f30329a4a6790c076689a1561 ce335f7a6c5f9e27c8d8385d772092fd2dcf4dd1 85ca769c726c0acf44ac3a8a71f761a0ad2af079 7e6083be99988cc9126a682f779b8988f38375cc 91980b93cf0e46603607302cc5750fce2d114c84 5d48ee0d4bad4d5e653e5967d865677322ec315d 70c805c634a2708325a0517b406f34a48900d778 f53cf94cab4970b212e0ec850b55bb9904846c66 3dd73303bbfd17ad4f3d85898448f8f729d5f209 af8af80782014a9c705c5cac4c156c6f8742cf39 f3acac425df038a3d8b6eae8acfb0c471d8d7e26 6aa47a42fe534c0ff3040ed0c1145c738af2e82c 956a5cedd43110d4c9b95501721094bb1031058a e0de6da14a10fc40509d3e2a8b0c26d50755b22f d73589e65ea7e2cd0a463f886411f8eb59af8a47 9f0c8c6e9e864563bcee354c1e19a13f06bbadd1 79ea0ba6026ad9763a88f9ec86cdce392cd82cf4 370bb6bd6045f682604c6d6dcaa161b5d366ab50 b9203ecad9e5e6d54743a98c46bd83d1d4a02608 be2c87eea09018b33bbade3e3df141e9e2911e32 16d3323694a2bd11a0cf87ea8e7140068f08994f 40371dd1315954151979f24fb198ba168565ecec 384a6720d72a2a7357d5d187a6bc0683c26637b5 91283c6fe73d176cda0db9bb4ac01219c660a2e4 c3abba577a85e23e14880b11c39bc36b1776de90 fe6a8e7b09ed8b896eda654b0903fdf4ce65d470 82d4e0086fc90067e7c02221b96bc0c755653503 aea7a63d8f87553e9fdb2a790cdba5be97a10bf7 88b108f32863886efd6f1ad1037aa29eec38dfa1 600900c77c39e6a2c268e1bf65591d73f4fc8cdf f40ba2f28ced4e82447f5c836f411a7e9920a02f d907fcd3f1796a86e6908e0c47ed339223a15d56 28968693a92e9cabd87b768a0a7494ca6418b579 f552ef9849d8702da7bcfdbfede05aa5f7234522 839a4277250b1ac62cb5923be61c25440eb6c85a c58bf61fc22cf85414083703ee13ea4a7613fabd 4851d05999aaa96b14e90e8280508d1ec4f2518c
-```
+This should also use replace-fail

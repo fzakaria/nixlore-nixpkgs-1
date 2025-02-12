@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.types-awscrt: 0.23.9 -> 0.23.10
-Date: Wed, 12 Feb 2025 16:15:46 +0000
-Message-ID: <381495.patch.368575f250a0@nixpkgs.nixlore.dev>
-In-Reply-To: <381495@nixpkgs.nixlore.dev>
-References: <381495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yed: use archive.org link to reproduce even when pruned
+Date: Wed, 12 Feb 2025 16:19:08 +0000
+Message-ID: <381446.rc1952994868@nixpkgs.nixlore.dev>
+In-Reply-To: <381446.patch.96df4116de67@nixpkgs.nixlore.dev>
+References: <381446@nixpkgs.nixlore.dev> <381446.patch.96df4116de67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381495/commits/368575f250a02c929c3f48f5767d78627b857fb5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381446#discussion_r1952994868
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-awscrt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ye/yed/package.nix b/pkgs/by-name/ye/yed/package.nix
+> @@ -13,7 +13,8 @@ stdenv.mkDerivation rec {
+>    version = "3.25";
+>  
+>    src = fetchzip {
+> -    url = "https://www.yworks.com/resources/yed/demo/${pname}-${version}.zip";
+> +    # to update: archive https://www.yworks.com/resources/yed/demo/${pname}-${version}.zip
+> +    url = "https://web.archive.org/web/20250212125159/https://www.yworks.com/resources/yed/demo/${pname}-${version}.zip";
 
-diff --git a/pkgs/development/python-modules/types-awscrt/default.nix b/pkgs/development/python-modules/types-awscrt/default.nix
-index bc77713be8aa..462a5182e9a4 100644
---- a/pkgs/development/python-modules/types-awscrt/default.nix
-+++ b/pkgs/development/python-modules/types-awscrt/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "types-awscrt";
--  version = "0.23.9";
-+  version = "0.23.10";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "types_awscrt";
-     inherit version;
--    hash = "sha256-V+xo1F74c0WN9zB+yAV4pjNGlvCIVJqzScPWVefjVis=";
-+    hash = "sha256-llZZJgWZtCFWQgS4lUZ2hBBKLAMRu6z9PCQjuLDT8+k=";
-   };
- 
-   build-system = [ setuptools ];
+```suggestion
+    # to update: archive https://www.yworks.com/resources/yed/demo/yEd-${version}.zip
+    url = "https://web.archive.org/web/20250212125159/https://www.yworks.com/resources/yed/demo/yEd-${version}.zip";
+```

@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aiomisc: 17.5.31 -> 17.6.3
-Date: Wed, 12 Feb 2025 07:50:54 +0000
-Message-ID: <381383.patch.ac3a851853cf@nixpkgs.nixlore.dev>
-In-Reply-To: <381383@nixpkgs.nixlore.dev>
-References: <381383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] azure-cli: 2.68.0 -> 2.69.0
+Date: Wed, 12 Feb 2025 07:53:31 +0000
+Message-ID: <381115.merged.1739346811@nixpkgs.nixlore.dev>
+In-Reply-To: <381115@nixpkgs.nixlore.dev>
+References: <381115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381383/commits/ac3a851853cf1233967c9c2f939504df097c2dd4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381115
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiomisc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aiomisc/default.nix b/pkgs/development/python-modules/aiomisc/default.nix
-index 7b7cd32e4a35..ebcbc88a8c97 100644
---- a/pkgs/development/python-modules/aiomisc/default.nix
-+++ b/pkgs/development/python-modules/aiomisc/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiomisc";
--  version = "17.5.31";
-+  version = "17.6.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ty2WUMP0S/FNmSHD0ms7putftAFSDqtuP8F4jTA0WpY=";
-+    hash = "sha256-/ZPOJUT4SyPGep3VSKN4GpVo/GmoJ/JvCa5g042o2w4=";
-   };
- 
-   build-system = [ poetry-core ];
+Merged into master as 696f2000ad7ad6f600159d49647a88bdf0e42f9f.

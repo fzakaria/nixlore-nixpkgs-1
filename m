@@ -1,29 +1,15 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "zvolin" <zvolin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] guile-websocket: init at 0.2.0
-Date: Wed, 12 Feb 2025 09:49:41 +0000
-Message-ID: <381168.rc1952317414@nixpkgs.nixlore.dev>
-In-Reply-To: <381168.patch.512644d83d4b@nixpkgs.nixlore.dev>
-References: <381168@nixpkgs.nixlore.dev> <381168.patch.512644d83d4b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_17.{clang,tblgen}: fix builds on aarch64
+Date: Wed, 12 Feb 2025 09:49:42 +0000
+Message-ID: <381163.c2653177174@nixpkgs.nixlore.dev>
+In-Reply-To: <381163@nixpkgs.nixlore.dev>
+References: <381163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381168#discussion_r1952317414
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381163#issuecomment-2653177174
+X-GitHub-Login: zvolin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gu/guile-websocket/package.nix b/pkgs/by-name/gu/guile-websocket/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "guile-websocket";
-> +  version = "0.2.0";
-> +
-> +  src = fetchurl {
-> +    url = "https://files.dthompson.us/releases/guile-websocket/${pname}-${version}.tar.gz";
-
-```suggestion
-    url = "https://files.dthompson.us/releases/guile-websocket/guile-websocket-${version}.tar.gz";
-```
+moved new patch next to other `clang` ones in `getVersionFile`

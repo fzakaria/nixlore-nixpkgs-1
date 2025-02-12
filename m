@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pineflash: fix start on wayland
-Date: Wed, 12 Feb 2025 02:53:25 +0000
-Message-ID: <376522.merged.1739328805@nixpkgs.nixlore.dev>
-In-Reply-To: <376522@nixpkgs.nixlore.dev>
-References: <376522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] affine: 0.18.1 -> 0.19.6
+Date: Wed, 12 Feb 2025 03:00:40 +0000
+Message-ID: <376156.rc1951908687@nixpkgs.nixlore.dev>
+In-Reply-To: <376156.rc1939757716@nixpkgs.nixlore.dev>
+References: <376156@nixpkgs.nixlore.dev> <376156.rc1939757716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376522
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376156#discussion_r1951908687
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bae918e0c8eebb84696ca14b796167fc45381eaf.
+> diff --git a/pkgs/by-name/af/affine/package.nix b/pkgs/by-name/af/affine/package.nix
+> @@ -35,212 +36,203 @@ let
+> [...]
+> -    })
+> -  )
+> -)
+> +  desktopItems =
+> +    let
+> +      inherit (finalAttrs) binName productName;
+> +    in
+> +    [
+
+@SuperSandro2000 Can you review it?

@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symfony-cli: 5.10.6 -> 5.10.7
-Date: Wed, 12 Feb 2025 08:57:39 +0000
-Message-ID: <381386.merged.1739350659@nixpkgs.nixlore.dev>
-In-Reply-To: <381386@nixpkgs.nixlore.dev>
-References: <381386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] matrix-synapse: 1.123.0 -> 1.124.0
+Date: Wed, 12 Feb 2025 08:57:50 +0000
+Message-ID: <381277.r2611228141@nixpkgs.nixlore.dev>
+In-Reply-To: <381277@nixpkgs.nixlore.dev>
+References: <381277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381386
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381277#pullrequestreview-2611228141
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66eb8b256323f7429b0479f454a8ee440f8efb33.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

@@ -1,47 +1,46 @@
 From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bitwarden-cli: 2025.1.2 -> 2025.1.3
-Date: Wed, 12 Feb 2025 22:04:27 +0000
-Message-ID: <381564.patch.ef93ff1ba9d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bitwarden-cli: remove dangling symlinks in output
+Date: Wed, 12 Feb 2025 22:04:28 +0000
+Message-ID: <381564.patch.7502af5e8629@nixpkgs.nixlore.dev>
 In-Reply-To: <381564@nixpkgs.nixlore.dev>
 References: <381564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381564/commits/ef93ff1ba9d6c0e2d0f675925233ca1677b8597f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381564/commits/7502af5e86290dc8cd84c796cf01749287c9b5ff
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bi/bitwarden-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/bi/bitwarden-cli/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
-index 9a460216e6c4..43129dcbb173 100644
+index 43129dcbb173..03e2fcacc00d 100644
 --- a/pkgs/by-name/bi/bitwarden-cli/package.nix
 +++ b/pkgs/by-name/bi/bitwarden-cli/package.nix
-@@ -13,13 +13,13 @@
+@@ -50,9 +50,6 @@ buildNpmPackage rec {
  
- buildNpmPackage rec {
-   pname = "bitwarden-cli";
--  version = "2025.1.2";
-+  version = "2025.1.3";
+   npmFlags = [ "--legacy-peer-deps" ];
  
-   src = fetchFromGitHub {
-     owner = "bitwarden";
-     repo = "clients";
-     rev = "cli-v${version}";
--    hash = "sha256-Ibf25+aaEKFUCp5uiqmHySfdZq2JPAu2nBzfiS4Sc/k=";
-+    hash = "sha256-a8OQ/vQCJSjipLnuNWaWqnAJK+Str6FdHPBTbC04VxA=";
-   };
+-  # FIXME temporarily disable the symlink check as there are symlink after the build in the `node_modules/@bitwarden` directory linking to `../../`.
+-  dontCheckForBrokenSymlinks = true;
+-
+   npmRebuildFlags = [
+     # FIXME one of the esbuild versions fails to download @esbuild/linux-x64
+     "--ignore-scripts"
+@@ -72,6 +69,13 @@ buildNpmPackage rec {
+     shopt -u globstar
+   '';
  
-   postPatch = ''
-@@ -29,7 +29,7 @@ buildNpmPackage rec {
- 
-   nodejs = nodejs_20;
- 
--  npmDepsHash = "sha256-+LpF5zxC4TG5tF+RNgimLyEmGYyUfFDXHqs2RH9oQLY=";
-+  npmDepsHash = "sha256-BoHwgv/1QiIfUPCJ3+ZHvbMelngRSEKlbkpBHRtnoP8=";
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     cctools
++  postInstall = ''
++    # The @bitwarden modules are actually npm workspaces inside the source tree, which
++    # leave dangling symlinks behind. They can be safely removed, because their source is
++    # bundled via webpack and thus not needed at run-time.
++    rm -rf $out/lib/node_modules/@bitwarden/clients/node_modules/{@bitwarden,.bin}
++  '';
++
+   passthru = {
+     tests = {
+       vaultwarden = nixosTests.vaultwarden.sqlite;

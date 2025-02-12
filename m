@@ -1,48 +1,47 @@
-From: "UnderTheCarpet" <UnderTheCarpet@users.noreply.github.com>
+From: "psyclyx" <psyclyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild-ng: `--include` flags are errorneously passed to `nix-store`
-Date: Wed, 12 Feb 2025 13:53:53 +0000
-Message-ID: <381457.c2653779407@nixpkgs.nixlore.dev>
-In-Reply-To: <381457@nixpkgs.nixlore.dev>
-References: <381457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cljstyle: init at 0.17.642
+Date: Wed, 12 Feb 2025 13:55:15 +0000
+Message-ID: <381461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381457#issuecomment-2653779407
-X-GitHub-Login: UnderTheCarpet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381461
+X-GitHub-Login: psyclyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-debug: nixos_rebuild.process: calling run with args=['nix-instantiate', '--find-file', 'nixpkgs', '--include', 'nixos-config=configuration.nix', '--include', 'nixpkgs=/home/myuser/.nix-defexpr/channels/pinned_nixpkgs'], kwargs={'stdout': -1}, extra_env=None
-debug: nixos_rebuild.process: captured output stdout='/home/myuser/.nix-defexpr/channels/pinned_nixpkgs\n', stderr=None
-debug: nixos_rebuild.process: calling run with args=['git', '-C', PosixPath('/home/myuser/.nix-defexpr/channels/pinned_nixpkgs'), 'rev-parse', '--short', 'HEAD'], kwargs={'capture_output': True}, extra_env=None
-debug: nixos_rebuild.process: captured output stdout='', stderr='fatal: not a git repository (or any parent up to mount point /)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n'
-building the system configuration...
-debug: nixos_rebuild.process: calling run with args=['nix-instantiate', '<nixpkgs/nixos>', '--attr', 'config.system.build.toplevel', '--add-root', PosixPath('/tmp/nixos-rebuild.xw__bre_/5b92f46c792841249a13aed20d9489d5')], kwargs={'stdout': -1}, extra_env=None
-debug: nixos_rebuild.process: captured output stdout='/tmp/nixos-rebuild.xw__bre_/5b92f46c792841249a13aed20d9489d5\n', stderr=None
-debug: nixos_rebuild.process: calling run with args=['nix-copy-closure', '--to', 'remotehost', PosixPath('/nix/store/88k50ywlbn2f31zmqkm65bh3g3bawdjd-nixos-system-myhostname-25.05pre-git.drv')], kwargs={}, extra_env={'NIX_SSHOPTS': '-o ControlMaster=auto -o ControlPath=/tmp/nixos-rebuild.xw__bre_/ssh-%n -o ControlPersist=60'}
-copying 0 paths...
-debug: nixos_rebuild.process: calling run with args=['ssh', '-o', 'ControlMaster=auto', '-o', 'ControlPath=/tmp/nixos-rebuild.xw__bre_/ssh-%n', '-o', 'ControlPersist=60', 'remotehost', '--', 'mktemp', '-d', '-t', 'nixos-rebuild.XXXXX'], kwargs={'stdout': -1}, extra_env=None
-debug: nixos_rebuild.process: captured output stdout='/tmp/nixos-rebuild.MecXs\n', stderr=None
-debug: nixos_rebuild.process: calling run with args=['ssh', '-o', 'ControlMaster=auto', '-o', 'ControlPath=/tmp/nixos-rebuild.xw__bre_/ssh-%n', '-o', 'ControlPersist=60', 'remotehost', '--', 'nix-store', '--realise', '/nix/store/88k50ywlbn2f31zmqkm65bh3g3bawdjd-nixos-system-myhostname-25.05pre-git.drv', '--add-root', '/tmp/nixos-rebuild.MecXs/b31bb5a713db4b68bc137670fc3c15e2', '--include', 'nixos-config=configuration.nix', '--include', 'nixpkgs=/home/myuser/.nix-defexpr/channels/pinned_nixpkgs', '--no-out-link'], kwargs={'stdout': -1}, extra_env=None
-error: unknown flag '--include'
-Try 'nix-store --help' for more information.
-debug: nixos_rebuild.process: calling run with args=['ssh', '-o', 'ControlMaster=auto', '-o', 'ControlPath=/tmp/nixos-rebuild.xw__bre_/ssh-%n', '-o', 'ControlPersist=60', 'remotehost', '--', 'rm', '-rf', '/tmp/nixos-rebuild.MecXs'], kwargs={}, extra_env=None
-Traceback (most recent call last):
-  File "/nix/store/gwxrdmkr2wkqj0g8cqjrjsfgsymsiznm-nixos-rebuild-ng-0.0.0/lib/python3.12/site-packages/nixos_rebuild/__init__.py", line 561, in main
-    execute(sys.argv)
-  File "/nix/store/gwxrdmkr2wkqj0g8cqjrjsfgsymsiznm-nixos-rebuild-ng-0.0.0/lib/python3.12/site-packages/nixos_rebuild/__init__.py", line 457, in execute
-    path_to_config = nix.build_remote(
-                     ^^^^^^^^^^^^^^^^^
-  File "/nix/store/gwxrdmkr2wkqj0g8cqjrjsfgsymsiznm-nixos-rebuild-ng-0.0.0/lib/python3.12/site-packages/nixos_rebuild/nix.py", line 108, in build_remote
-    r = run_wrapper(
-        ^^^^^^^^^^^^
-  File "/nix/store/gwxrdmkr2wkqj0g8cqjrjsfgsymsiznm-nixos-rebuild-ng-0.0.0/lib/python3.12/site-packages/nixos_rebuild/process.py", line 132, in run_wrapper
-    r = subprocess.run(
-        ^^^^^^^^^^^^^^^
-  File "/nix/store/0l539chjmcq5kdd43j6dgdjky4sjl7hl-python3-3.12.8/lib/python3.12/subprocess.py", line 571, in run
-    raise CalledProcessError(retcode, process.args,
-subprocess.CalledProcessError: Command '['ssh', '-o', 'ControlMaster=auto', '-o', 'ControlPath=/tmp/nixos-rebuild.xw__bre_/ssh-%n', '-o', 'ControlPersist=60', 'remotehost', '--', 'nix-store', '--realise', '/nix/store/88k50ywlbn2f31zmqkm65bh3g3bawdjd-nixos-system-myhostname-25.05pre-git.drv', '--add-root', '/tmp/nixos-rebuild.MecXs/b31bb5a713db4b68bc137670fc3c15e2', '--include', 'nixos-config=configuration.nix', '--include', 'nixpkgs=/home/myuser/.nix-defexpr/channels/pinned_nixpkgs', '--no-out-link']' returned non-zero exit status 1.
-debug: nixos_rebuild.process: calling run with args=['ssh', '-o', 'ControlPath=/tmp/nixos-rebuild.xw__bre_/ssh-remotehost', '-O', 'exit', 'dummyhost'], kwargs={'capture_output': True}, extra_env=None
-debug: nixos_rebuild.process: captured output stdout='', stderr='Exit request sent.\n'
-```
+This PR adds a new package for [cljstyle](https://github.com/greglook/cljstyle), a formatter for clojure code.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381461
+base-commit: f365bef3cc9ce80ebc35e5aec273a975bc38e930

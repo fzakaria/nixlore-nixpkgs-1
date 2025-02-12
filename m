@@ -1,15 +1,26 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.sectxt: init at 0.9.6
-Date: Wed, 12 Feb 2025 15:13:57 +0000
-Message-ID: <378273.r2612270230@nixpkgs.nixlore.dev>
-In-Reply-To: <378273@nixpkgs.nixlore.dev>
-References: <378273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook: 0.4.43 -> 0.4.44
+Date: Wed, 12 Feb 2025 22:15:28 +0000
+Message-ID: <378206.c2654960563@nixpkgs.nixlore.dev>
+In-Reply-To: <378206@nixpkgs.nixlore.dev>
+References: <378206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378273#pullrequestreview-2612270230
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378206#issuecomment-2654960563
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378206 --package mdbook`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mdbook

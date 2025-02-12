@@ -1,29 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/reposilite: init module
+Subject: Re: [PATCH 0/1] basedpyright: 1.27.0 -> 1.27.1
 Date: Wed, 12 Feb 2025 16:46:17 +0000
-Message-ID: <381197.rc1953042258@nixpkgs.nixlore.dev>
-In-Reply-To: <381197.patch.dfaad22261b3@nixpkgs.nixlore.dev>
-References: <381197@nixpkgs.nixlore.dev> <381197.patch.dfaad22261b3@nixpkgs.nixlore.dev>
+Message-ID: <381469.merged.1739378777@nixpkgs.nixlore.dev>
+In-Reply-To: <381469@nixpkgs.nixlore.dev>
+References: <381469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381197#discussion_r1953042258
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381469
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/reposilite.nix b/nixos/modules/services/web-apps/reposilite.nix
-> @@ -0,0 +1,418 @@
-> [...]
-> +      };
-> +
-> +      port = lib.mkOption {
-> +        type = lib.types.port;
-> +        description = ''
-> +          Database TCP port.
-> +        '';
-> +        defaultText = ''
-
-```suggestion
-        defaultText = lib.literalExpression ''
-```
+Merged into master as 05ceb3b2a187b15abbeb9f070e0c31b92bc076d2.

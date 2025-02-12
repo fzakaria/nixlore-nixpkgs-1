@@ -1,23 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove AndersonTorres from maintainers
-Date: Wed, 12 Feb 2025 10:37:23 +0000
-Message-ID: <381345.rc1952395118@nixpkgs.nixlore.dev>
-In-Reply-To: <381345.rc1952386567@nixpkgs.nixlore.dev>
-References: <381345@nixpkgs.nixlore.dev> <381345.rc1952386567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval/compare: Ignore null packages
+Date: Wed, 12 Feb 2025 10:42:19 +0000
+Message-ID: <381262.r2611512689@nixpkgs.nixlore.dev>
+In-Reply-To: <381262@nixpkgs.nixlore.dev>
+References: <381262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381345#discussion_r1952395118
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381262#pullrequestreview-2611512689
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gm/gmic/package.nix b/pkgs/by-name/gm/gmic/package.nix
-> @@ -145,7 +145,7 @@ stdenv.mkDerivation (finalAttrs: {
->      mainProgram = "gmic";
->      license = lib.licenses.cecill21;
->      maintainers = [
-> -      lib.maintainers.AndersonTorres
-> +      lib.maintainers.
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/381425
+diff ltgm
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

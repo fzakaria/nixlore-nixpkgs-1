@@ -1,17 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.type-infer: 0.0.20 -> 0.0.21
-Date: Wed, 12 Feb 2025 21:36:22 +0000
-Message-ID: <381412.r2613265167@nixpkgs.nixlore.dev>
-In-Reply-To: <381412@nixpkgs.nixlore.dev>
-References: <381412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azuredatastudio: fix file dialogs
+Date: Wed, 12 Feb 2025 21:36:25 +0000
+Message-ID: <381549.c2654896390@nixpkgs.nixlore.dev>
+In-Reply-To: <381549@nixpkgs.nixlore.dev>
+References: <381549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381412#pullrequestreview-2613265167
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381549#issuecomment-2654896390
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- azuredatastudio

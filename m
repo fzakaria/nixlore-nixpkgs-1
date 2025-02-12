@@ -1,17 +1,15 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garble: 0.13.0 -> 0.14.1
-Date: Wed, 12 Feb 2025 14:35:29 +0000
-Message-ID: <380531.r2612139231@nixpkgs.nixlore.dev>
-In-Reply-To: <380531@nixpkgs.nixlore.dev>
-References: <380531@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: eslint
+Date: Wed, 12 Feb 2025 15:58:11 +0000
+Message-ID: <380266.closed.1739375891@nixpkgs.nixlore.dev>
+In-Reply-To: <380266@nixpkgs.nixlore.dev>
+References: <380266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380531#pullrequestreview-2612139231
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380266
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>
+Closed.

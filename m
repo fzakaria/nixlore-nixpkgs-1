@@ -1,51 +1,47 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] bitwarden-cli: 2024.12.0 -> 2025.1.3
-Date: Wed, 12 Feb 2025 21:55:44 +0000
-Message-ID: <381559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] bitwarden-cli: 2024.12.0 -> 2025.1.3
+Date: Wed, 12 Feb 2025 21:55:45 +0000
+Message-ID: <381559.patch.bd819e31ad2d@nixpkgs.nixlore.dev>
+In-Reply-To: <381559@nixpkgs.nixlore.dev>
+References: <381559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381559/commits/bd819e31ad2d23b23e9452c6f3ac7ab9d748372e
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bitwarden/clients/releases/tag/cli-v2025.1.3
-
-The bitwarden-cli build was already broken due to dangling symlinks and the check that was recently introduced cross-repo. See https://github.com/NixOS/nixpkgs/pull/370750
-
-2025.1.3 also introduced another breakage, where it now tries to download esbuild prebuilt binaries. Since there are 2 versions of esbuild it needs. I solved this problem the same way as was done in https://github.com/NixOS/nixpkgs/pull/381008
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bi/bitwarden-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381559
-base-commit: 32a564c6b98610d7d750e22f0416e2889633a342
+diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
+index 5ce79f0e5f98..0ab09f914a83 100644
+--- a/pkgs/by-name/bi/bitwarden-cli/package.nix
++++ b/pkgs/by-name/bi/bitwarden-cli/package.nix
+@@ -13,13 +13,13 @@
+ 
+ buildNpmPackage rec {
+   pname = "bitwarden-cli";
+-  version = "2024.12.0";
++  version = "2025.1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "bitwarden";
+     repo = "clients";
+     rev = "cli-v${version}";
+-    hash = "sha256-3aN2t8/qhN0sjACvtip45efHQJl8nEMNre0+oBL1/go=";
++    hash = "sha256-a8OQ/vQCJSjipLnuNWaWqnAJK+Str6FdHPBTbC04VxA=";
+   };
+ 
+   postPatch = ''
+@@ -29,7 +29,7 @@ buildNpmPackage rec {
+ 
+   nodejs = nodejs_20;
+ 
+-  npmDepsHash = "sha256-EtIcqbubAYN9I9wbw17oHiVshd3GtQayFtdgqWP7Pgg=";
++  npmDepsHash = "sha256-BoHwgv/1QiIfUPCJ3+ZHvbMelngRSEKlbkpBHRtnoP8=";
+ 
+   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+     cctools

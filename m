@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mangohud: 0.7.2 -> 0.8.0
-Date: Wed, 12 Feb 2025 08:54:42 +0000
-Message-ID: <381317.c2653034617@nixpkgs.nixlore.dev>
-In-Reply-To: <381317@nixpkgs.nixlore.dev>
-References: <381317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.88.5 -> 3.88.6
+Date: Wed, 12 Feb 2025 08:56:00 +0000
+Message-ID: <381376.c2653037395@nixpkgs.nixlore.dev>
+In-Reply-To: <381376@nixpkgs.nixlore.dev>
+References: <381376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381317#issuecomment-2653034617
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381376#issuecomment-2653037395
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we really need to vendor dependencies just to work around people mixing channels?
+whoops keep forgetting this isnt in by-name

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authelia: move web to arguments
-Date: Wed, 12 Feb 2025 11:37:19 +0000
-Message-ID: <380576.merged.1739360239@nixpkgs.nixlore.dev>
-In-Reply-To: <380576@nixpkgs.nixlore.dev>
-References: <380576@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.dicom2nifti
+Date: Wed, 12 Feb 2025 13:09:15 +0000
+Message-ID: <380931.c2653668450@nixpkgs.nixlore.dev>
+In-Reply-To: <380931@nixpkgs.nixlore.dev>
+References: <380931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380576
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380931#issuecomment-2653668450
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 264707c5722ed06417628cd8e024f9e60edd1193.
+A PR in upstream that resolves couple of test failures: https://github.com/icometrix/dicom2nifti/pull/152

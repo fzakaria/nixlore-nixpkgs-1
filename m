@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libportal-qt5: 0.9.0 -> 0.9.1
-Date: Wed, 12 Feb 2025 14:19:02 +0000
-Message-ID: <381473.patch.087bd4f7e025@nixpkgs.nixlore.dev>
-In-Reply-To: <381473@nixpkgs.nixlore.dev>
-References: <381473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dicom2nifti: fix build and add osbm as maintainer
+Date: Wed, 12 Feb 2025 14:20:19 +0000
+Message-ID: <381453.rc1952746807@nixpkgs.nixlore.dev>
+In-Reply-To: <381453.rc1952730966@nixpkgs.nixlore.dev>
+References: <381453@nixpkgs.nixlore.dev> <381453.rc1952730966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381473/commits/087bd4f7e02552d682e984cd48548d0840ea02a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381453#discussion_r1952746807
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libportal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/dicom2nifti/default.nix b/pkgs/development/python-modules/dicom2nifti/default.nix
+> @@ -39,24 +39,39 @@ buildPythonPackage rec {
+> [...]
+>    postPatch = ''
+>      substituteInPlace tests/test_generic.py --replace-fail "from common" "from dicom2nifti.common"
+>      substituteInPlace tests/test_ge.py --replace-fail "import convert_generic" "import dicom2nifti.convert_generic as convert_generic"
+>    '';
+>  
+>    nativeCheckInputs = [
+> -    pytestCheckHook
+> +    gdcm
 
-diff --git a/pkgs/by-name/li/libportal/package.nix b/pkgs/by-name/li/libportal/package.nix
-index 5b76dc8ccdcd..d796d55cf600 100644
---- a/pkgs/by-name/li/libportal/package.nix
-+++ b/pkgs/by-name/li/libportal/package.nix
-@@ -21,7 +21,7 @@ assert
- 
- stdenv.mkDerivation rec {
-   pname = "libportal" + lib.optionalString (variant != null) "-${variant}";
--  version = "0.9.0";
-+  version = "0.9.1";
- 
-   outputs = [
-     "out"
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-     owner = "flatpak";
-     repo = "libportal";
-     rev = version;
--    sha256 = "sha256-uKblVaJB3s01En/T3ofT8uZHHarPKAO1qyLidLZ/b/g=";
-+    sha256 = "sha256-CXI4rBr9wxLUX537d6SNNf8YFR/J6YdeROlFt3edeOU=";
-   };
- 
-   depsBuildBuild = [
+i added that because some tests fail in the absence of the gdcm package in the testing phase

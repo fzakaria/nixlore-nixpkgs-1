@@ -1,36 +1,67 @@
 From: "jervw" <jervw@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add jervw
-Date: Wed, 12 Feb 2025 21:07:37 +0000
-Message-ID: <381544.patch.da2d3e462f7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mpls: init at 0.12.0
+Date: Wed, 12 Feb 2025 21:07:38 +0000
+Message-ID: <381544.patch.96c93afd6127@nixpkgs.nixlore.dev>
 In-Reply-To: <381544@nixpkgs.nixlore.dev>
 References: <381544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381544/commits/da2d3e462f7c24585bd7823f7683c9c4b80b1713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381544/commits/96c93afd6127276ab84a634641a49fefdfdd5e5f
 X-GitHub-Login: jervw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/mp/mpls/package.nix | 42 ++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/mp/mpls/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b5e4bc5296aa..7b5e08fb4877 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10794,6 +10794,13 @@
-     githubId = 42114389;
-     name = "Jerry Starke";
-   };
-+  jervw = {
-+    email = "jervw@pm.me";
-+    github = "jervw";
-+    githubId = 53620688;
-+    name = "Jere Vuola";
-+    keys = [ { fingerprint = "56C2 5B5B 2075 6352 B4B0  E17E F188 3717 47DA 5895"; } ];
+diff --git a/pkgs/by-name/mp/mpls/package.nix b/pkgs/by-name/mp/mpls/package.nix
+new file mode 100644
+index 000000000000..b848022a8116
+--- /dev/null
++++ b/pkgs/by-name/mp/mpls/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++  versionCheckHook,
++}:
++buildGoModule rec {
++  pname = "mpls";
++  version = "0.12.0";
++
++  src = fetchFromGitHub {
++    owner = "mhersson";
++    repo = "mpls";
++    tag = "v${version}";
++    hash = "sha256-2NOP5k3N2T2T8zg/6SlKDRJsWt+LcjAOmYe/tMrjCnc=";
 +  };
-   jeschli = {
-     email = "jeschli@gmail.com";
-     github = "0mbi";
++
++  vendorHash = "sha256-6iXZWLCF0LfchcGSFrCtILLeR1Yx7oxD/7JIYyrrkHM=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/mhersson/mpls/cmd.Version=${version}"
++    "-X github.com/mhersson/mpls/internal/mpls.Version=${version}"
++  ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Live preview of markdown using Language Server Protocol";
++    homepage = "https://github.com/mhersson/mpls";
++    changelog = "https://github.com/mhersson/mpls/releases/tag/${src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ jervw ];
++    mainProgram = "mpls";
++  };
++}

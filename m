@@ -1,15 +1,15 @@
-From: "TomMD" <TomMD@users.noreply.github.com>
+From: "Denommus" <Denommus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] solana-cli: enable bpf and sbf commands
-Date: Sat, 08 Feb 2025 23:05:45 +0000
-Message-ID: <332345.c2645976003@nixpkgs.nixlore.dev>
+Date: Wed, 12 Feb 2025 15:07:56 +0000
+Message-ID: <332345.c2653996332@nixpkgs.nixlore.dev>
 In-Reply-To: <332345@nixpkgs.nixlore.dev>
 References: <332345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332345#issuecomment-2645976003
-X-GitHub-Login: TomMD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332345#issuecomment-2653996332
+X-GitHub-Login: Denommus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Denommus It's past Friday so here's the ping :-).  Your choice how to spend the time, happy to make my own branch if it helps.
+@TomMD the important patches were applied, running nixpkgs-review now

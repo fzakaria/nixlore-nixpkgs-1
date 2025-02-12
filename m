@@ -1,27 +1,22 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.rumps: init at unstable-2025-02-02
-Date: Wed, 12 Feb 2025 21:26:31 +0000
-Message-ID: <378992.rc1953424065@nixpkgs.nixlore.dev>
-In-Reply-To: <378992.rc1950731650@nixpkgs.nixlore.dev>
-References: <378992@nixpkgs.nixlore.dev> <378992.rc1950731650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-alertmanager: init module
+Date: Wed, 12 Feb 2025 23:18:20 +0000
+Message-ID: <378966.rc1953538879@nixpkgs.nixlore.dev>
+In-Reply-To: <378966.rc1952876529@nixpkgs.nixlore.dev>
+References: <378966@nixpkgs.nixlore.dev> <378966.rc1952876529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378992#discussion_r1953424065
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378966#discussion_r1953538879
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyobjc-core/default.nix b/pkgs/development/python-modules/pyobjc-core/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  ];
-> +
-> +  # See https://github.com/ronaldoussoren/pyobjc/pull/641. Unfortunately, we
-> +  # cannot just pull that diff with fetchpatch due to https://discourse.nixos.org/t/how-to-apply-patches-with-sourceroot/59727.
-> +  postPatch = ''
-> +    for file in Modules/objc/test/*.m; do
-> +      substituteInPlace "$file" --replace "[[clang::suppress]]" ""
-> +    done
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -7689,6 +7689,8 @@ self: super: with self; {
+>  
+>    llm = callPackage ../development/python-modules/llm { };
+>  
+> +  llm-anthropic = callPackage ../development/python-modules/llm-anthropic { };
 
-oh i see... yeah not a bad idea
+Unrelated indeed, added accidentaly after a rebase while testing something. Removed now.

@@ -1,17 +1,15 @@
 From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-24.11] gotosocial: 0.17.3 -> 0.17.4
-Date: Wed, 12 Feb 2025 21:21:30 +0000
-Message-ID: <381527.r2613236043@nixpkgs.nixlore.dev>
+Date: Wed, 12 Feb 2025 21:21:37 +0000
+Message-ID: <381527.merged.1739395297@nixpkgs.nixlore.dev>
 In-Reply-To: <381527@nixpkgs.nixlore.dev>
 References: <381527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381527#pullrequestreview-2613236043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381527
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Merged into release-24.11 as 1dd2f156be9eb49b28ade40de7e1be023a36bdf4.

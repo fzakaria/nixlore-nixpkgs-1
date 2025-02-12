@@ -1,19 +1,29 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/66] nixos/*: fix markdown link formatting
-Date: Wed, 12 Feb 2025 19:40:18 +0000
-Message-ID: <381524.r2613022461@nixpkgs.nixlore.dev>
-In-Reply-To: <381524@nixpkgs.nixlore.dev>
-References: <381524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zoom-us: fix memory usage bug, add test, update
+Date: Wed, 12 Feb 2025 19:45:13 +0000
+Message-ID: <381281.rc1953299334@nixpkgs.nixlore.dev>
+In-Reply-To: <381281.rc1951754542@nixpkgs.nixlore.dev>
+References: <381281@nixpkgs.nixlore.dev> <381281.rc1951754542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381524#pullrequestreview-2613022461
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381281#discussion_r1953299334
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/zo/zoom-us/test.nix b/pkgs/by-name/zo/zoom-us/test.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +          break
+> +        fi
+> +        sleep 1
+> +      done
+> +      # if libraries are missing, the window still appears,
+> +      # but disappears again immediatelly; check for that too:
+> +      sleep 20
+> +      grep -q "Zoom Workplace" window-names
 
-Diff LGTM (didn't check individual commits)
+Damn!  You're right, @jerith666 .  I hope I fixed it now.
 
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+P.S. Thanks for spotting this!

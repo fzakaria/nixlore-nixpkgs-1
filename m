@@ -1,17 +1,27 @@
-From: "JoaquinTrinanes" <JoaquinTrinanes@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoxide: add nushell-integration test
-Date: Wed, 12 Feb 2025 13:38:29 +0000
-Message-ID: <381384.c2653741184@nixpkgs.nixlore.dev>
-In-Reply-To: <381384@nixpkgs.nixlore.dev>
-References: <381384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] guile-websocket: init at 0.2.0
+Date: Wed, 12 Feb 2025 13:38:37 +0000
+Message-ID: <381168.rc1952665122@nixpkgs.nixlore.dev>
+In-Reply-To: <381168.patch.512644d83d4b@nixpkgs.nixlore.dev>
+References: <381168@nixpkgs.nixlore.dev> <381168.patch.512644d83d4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381384#issuecomment-2653741184
-X-GitHub-Login: JoaquinTrinanes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381168#discussion_r1952665122
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think breaking config changes are reason enough to prevent the package from being updated. The package is functional and works as expected with (hopefully) documented breaking changes. We'd also be blocked on zoxide releasing a fix and that fix being released on nixpkgs.
+> diff --git a/pkgs/by-name/gu/guile-websocket/package.nix b/pkgs/by-name/gu/guile-websocket/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  doCheck = true;
+> +  makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
+> +
+> +  meta = {
+> +    description = "Provides an implementation of the WebSocket protocol in Guile";
+> +    homepage = "https://dthompson.us/projects/guile-websocket.html";
+> +    license = lib.licenses.lgpl3Plus;
+> +    maintainers = with lib.maintainers; [ ethancedwards8 ];
 
-I feel like this kind of test should be added by users to their own config if they want to. I'd suggest adding it in `home-manager` but the package version isn't guaranteed there 😅
+Is it intentional that you added yourself to the maintainers list but did not add yourself here?

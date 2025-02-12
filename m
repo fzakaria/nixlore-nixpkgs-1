@@ -1,38 +1,31 @@
-From: "emaryn" <197520219+emaryn@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gopeed: 1.6.8 -> 1.6.10
-Date: Wed, 12 Feb 2025 13:22:16 +0000
-Message-ID: <381451.patch.497298a1ad51@nixpkgs.nixlore.dev>
-In-Reply-To: <381451@nixpkgs.nixlore.dev>
-References: <381451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cramjam: 2.8.3 -> 2.9.1-unstable-2025-01-04
+Date: Wed, 12 Feb 2025 13:24:08 +0000
+Message-ID: <381445.rc1952641787@nixpkgs.nixlore.dev>
+In-Reply-To: <381445.patch.36acd90a17fd@nixpkgs.nixlore.dev>
+References: <381445@nixpkgs.nixlore.dev> <381445.patch.36acd90a17fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381451/commits/497298a1ad51a67eb51487ffd28b18a18031fc1a
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381445#discussion_r1952641787
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gopeed/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/cramjam/default.nix b/pkgs/development/python-modules/cramjam/default.nix
+> @@ -13,29 +16,52 @@
+> [...]
+>    };
+>  
+> +  postPatch =
+> +    # Unclear why dynamic library loading is not the default.
+> +    #
+> +    # error: could not find native static library `isal`, perhaps an -L flag is missing?
+> +    ''
+> +      substituteInPlace "$cargoDepsCopy"/isal-sys-0.5.3+496255c/build.rs \
 
-diff --git a/pkgs/by-name/go/gopeed/package.nix b/pkgs/by-name/go/gopeed/package.nix
-index 94637211283a..ae355551d6c5 100644
---- a/pkgs/by-name/go/gopeed/package.nix
-+++ b/pkgs/by-name/go/gopeed/package.nix
-@@ -8,13 +8,13 @@
- }:
- 
- let
--  version = "1.6.8";
-+  version = "1.6.10";
- 
-   src = fetchFromGitHub {
-     owner = "GopeedLab";
-     repo = "gopeed";
-     tag = "v${version}";
--    hash = "sha256-Z6t652m420FcCK4V9sG9I+Dzc2OTyXwWunBhVSreyac=";
-+    hash = "sha256-sTKPSgy1jDavEd/IM8F6dxojp8oOQTo3/w/YV21JR/Q=";
-   };
- 
-   metaCommon = {
+```suggestion
+      substituteInPlace "$cargoDepsCopy"/isal-sys-*/build.rs \
+```
+
+As the substitution isn't version-specific

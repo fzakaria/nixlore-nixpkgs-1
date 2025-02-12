@@ -1,19 +1,34 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] satisfactorymodmanager: init at 3.0.3
-Date: Sun, 09 Feb 2025 22:50:22 +0000
-Message-ID: <348137.c2646636544@nixpkgs.nixlore.dev>
-In-Reply-To: <348137@nixpkgs.nixlore.dev>
-References: <348137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] azure-sdk-for-cpp: init at various versions
+Date: Wed, 12 Feb 2025 08:08:36 +0000
+Message-ID: <348202.rc1952164151@nixpkgs.nixlore.dev>
+In-Reply-To: <348202.patch.6e786e0df365@nixpkgs.nixlore.dev>
+References: <348202@nixpkgs.nixlore.dev> <348202.patch.6e786e0df365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348137#issuecomment-2646636544
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348202#discussion_r1952164151
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped to the latest version.
+> diff --git a/pkgs/by-name/az/azure-sdk-for-cpp/package.nix b/pkgs/by-name/az/azure-sdk-for-cpp/package.nix
+> @@ -0,0 +1,210 @@
+> [...]
+> +    storage-queues
+> +    tables
+> +  ];
+> +
+> +  buildPhase = null;
+> +  installPhase = ''
+> +    mkdir $out
+> +  '';
 
-> the mod manager can't connect to the mod server...
-
-I was not able to either. Didn't dig deep into the logic, but some healthcheck call is failing.
+```suggestion
+  dontBuild = true;
+  installPhase = ''
+    runHook preInstall
+    mkdir $out
+    runHook postInstall
+  '';
+```

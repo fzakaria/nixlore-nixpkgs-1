@@ -1,111 +1,19 @@
-From: "joyanhui" <joyanhui@qq.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] another-redis-desktop-manager: init at 1.7.1
-Date: Wed, 12 Feb 2025 09:07:55 +0000
-Message-ID: <381408.patch.0f393c2d75c9@nixpkgs.nixlore.dev>
-In-Reply-To: <381408@nixpkgs.nixlore.dev>
-References: <381408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoxide: add nushell-integration test
+Date: Wed, 12 Feb 2025 09:09:24 +0000
+Message-ID: <381384.c2653068577@nixpkgs.nixlore.dev>
+In-Reply-To: <381384@nixpkgs.nixlore.dev>
+References: <381384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381408/commits/0f393c2d75c9085a3ce6d794502cffcef3ecab1b
-X-GitHub-Login: joyanhui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381384#issuecomment-2653068577
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../another-redis-desktop-manager/package.nix | 86 +++++++++++++++++++
- 1 file changed, 86 insertions(+)
- create mode 100644 pkgs/by-name/an/another-redis-desktop-manager/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/an/another-redis-desktop-manager/package.nix b/pkgs/by-name/an/another-redis-desktop-manager/package.nix
-new file mode 100644
-index 000000000000..8a388a656ddb
---- /dev/null
-+++ b/pkgs/by-name/an/another-redis-desktop-manager/package.nix
-@@ -0,0 +1,86 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  undmg,
-+  appimageTools,
-+  libxshmfence,
-+}:
-+let
-+  pname = "another-redis-desktop-manager";
-+  version = "1.7.1";
-+  src =
-+    fetchurl
-+      {
-+        x86_64-linux = {
-+          url = "https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v${version}/Another-Redis-Desktop-Manager-linux-${version}-x86_64.AppImage";
-+          hash = "sha256-XuS4jsbhUproYUE2tncT43R6ErYB9WTg6d7s16OOxFQ=";
-+        };
-+        aarch64-linux = {
-+          url = "https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v${version}/Another-Redis-Desktop-Manager-linux-${version}-arm64.AppImage";
-+          hash = "sha256-0WXWl0UAQBqJlvt2MNpNHuqmEAlIlvY0FfHXu4LKkcY=";
-+        };
-+        x86_64-darwin = {
-+          url = "https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v${version}/Another-Redis-Desktop-Manager-mac-${version}-x64.dmg";
-+          hash = "sha256-UqwzgxBSZR0itCknKzBClEX3w9aFKFhGIiVUQNYDVEM=";
-+        };
-+        aarch64-darwin = {
-+          url = "https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v${version}/Another-Redis-Desktop-Manager-mac-${version}-arm64.dmg";
-+          hash = "sha256-LjmZCauxwk+WP80L9i5JOr12s212fX+p4xveZgCPM7w=";
-+        };
-+      }
-+      .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.system}");
-+  meta = {
-+    description = "A faster, better and more stable redis desktop manager";
-+    longDescription = ''
-+      Faster, better, more stable Redis Desktop (GUI) management client, compatible with Windows, Mac, Linux, superior performance, easy to load massive key values.
-+      Supports Sentinel, clustering, ssh channels, ssl authentication, stream, subscribe, tree view, command line, and dark mode; A variety of formatting methods, and even the ability to customize formatting scripts,
-+    '';
-+    homepage = "https://github.com/qishibo/AnotherRedisDesktopManager";
-+    changelog = "https://github.com/qishibo/AnotherRedisDesktopManager?tab=readme-ov-file#feature-log";
-+    license = lib.licenses.mit;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    maintainers = with lib.maintainers; [
-+      joyanhui
-+    ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    mainProgram = "another-redis-desktop-manager";
-+  };
-+  appimageContents = appimageTools.extract { inherit pname version src; };
-+in
-+if stdenv.hostPlatform.isDarwin then
-+  stdenv.mkDerivation {
-+    inherit
-+      pname
-+      version
-+      src
-+      meta
-+      ;
-+    nativeBuildInputs = [ undmg ];
-+    installPhase = ''
-+      runHook preInstall
-+      mkdir -p $out/Applications
-+      cp -r *.app $out/Applications/
-+      runHook postInstall
-+    '';
-+  }
-+else
-+  appimageTools.wrapType2 {
-+    inherit
-+      pname
-+      version
-+      src
-+      meta
-+      ;
-+    extraPkgs = pkgs: [
-+      libxshmfence
-+    ];
-+    extraInstallCommands = ''
-+      mkdir -p $out/share/${pname}
-+      cp -a ${appimageContents}/{locales,resources} $out/share/${pname}
-+      cp -a ${appimageContents}/usr/share/icons $out/share/
-+      install -Dm 444 ${appimageContents}/${pname}.desktop -t $out/share/applications
-+      substituteInPlace $out/share/applications/${pname}.desktop \
-+        --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=${pname}'
-+    '';
-+  }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381384`

@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] difftastic: 0.62.0 -> 0.63.0 and modernize
-Date: Wed, 12 Feb 2025 22:24:57 +0000
-Message-ID: <381237.merged.1739399097@nixpkgs.nixlore.dev>
-In-Reply-To: <381237@nixpkgs.nixlore.dev>
-References: <381237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos-rebuild-ng: fix non-flake remote build evaluation
+Date: Wed, 12 Feb 2025 22:33:00 +0000
+Message-ID: <381511.c2654987951@nixpkgs.nixlore.dev>
+In-Reply-To: <381511@nixpkgs.nixlore.dev>
+References: <381511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381237
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381511#issuecomment-2654987951
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 154a2c1abcea99a98f8b9344dfaba019a28162bd.
+CC @Mic92 @r-vdp @Scrumplex for review.
+
+CC @clamydo for testing.

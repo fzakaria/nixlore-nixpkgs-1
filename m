@@ -1,47 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-compose: 2.32.4 -> 2.33.0
-Date: Wed, 12 Feb 2025 15:10:03 +0000
-Message-ID: <381480.patch.e318e4a3a6a7@nixpkgs.nixlore.dev>
-In-Reply-To: <381480@nixpkgs.nixlore.dev>
-References: <381480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dicom2nifti: fix build and add osbm as maintainer
+Date: Wed, 12 Feb 2025 15:14:22 +0000
+Message-ID: <381453.rc1952857459@nixpkgs.nixlore.dev>
+In-Reply-To: <381453.patch.14c2350eddc4@nixpkgs.nixlore.dev>
+References: <381453@nixpkgs.nixlore.dev> <381453.patch.14c2350eddc4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381480/commits/e318e4a3a6a7cc7d6f1e3398364378b185d0c538
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381453#discussion_r1952857459
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/docker/compose.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/dicom2nifti/default.nix b/pkgs/development/python-modules/dicom2nifti/default.nix
+> @@ -1,26 +1,31 @@
+> [...]
+> +
+> +  # tests
+> +  pylibjpeg-libjpeg,
+> +  pylibjpeg,
+> +  pytestCheckHook,
+>  }:
+>  
+>  buildPythonPackage rec {
 
-diff --git a/pkgs/applications/virtualization/docker/compose.nix b/pkgs/applications/virtualization/docker/compose.nix
-index d4de0ce91e40..01c2b361893e 100644
---- a/pkgs/applications/virtualization/docker/compose.nix
-+++ b/pkgs/applications/virtualization/docker/compose.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "docker-compose";
--  version = "2.32.4";
-+  version = "2.33.0";
- 
-   src = fetchFromGitHub {
-     owner = "docker";
-     repo = "compose";
-     rev = "v${version}";
--    hash = "sha256-t2XW75PuoZAZ0Nw2CMnP73BwJSpt5BtzGJLAM5zqbrI=";
-+    hash = "sha256-4fZzSCEiaauym+Bq327Aj4+XIRaUwIUmzc+63k35Yf4=";
-   };
- 
-   postPatch = ''
-@@ -16,7 +16,7 @@ buildGoModule rec {
-     rm -rf e2e/
-   '';
- 
--  vendorHash = "sha256-UP1SDAaoGD1iYqb0RKCZgB22CuE2OU8FW7YFPxiY42w=";
-+  vendorHash = "sha256-9WbGLpj3O9Wk58QyuGaGoLlQ4pwra+63bWwCMFqb/uI=";
- 
-   ldflags = [ "-X github.com/docker/compose/v2/internal.Version=${version}" "-s" "-w" ];
- 
+Final nitpick from me would be to order the arguments to `buildPythonPackage` as follows (as we I think I now settled on which arguments to use):
+
+`pname`, `version`, `pyproject`, `src`, `patches`, `postPatches`, `build-system`, `dependencies`, `pythonImportsCheck`, `nativeCheckInputs`, `meta`.
+
+As this is the order in which `buildPythonPackage` makes use of the arguments passed to it.

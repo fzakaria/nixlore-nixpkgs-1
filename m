@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] home-assistant: 2025.2.2 -> 2025.2.3
-Date: Wed, 12 Feb 2025 23:52:23 +0000
-Message-ID: <381580.merged.1739404343@nixpkgs.nixlore.dev>
-In-Reply-To: <381580@nixpkgs.nixlore.dev>
-References: <381580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pomegranate: 0.14.8 -> 1.1.0
+Date: Wed, 12 Feb 2025 23:52:27 +0000
+Message-ID: <381588.r2613499600@nixpkgs.nixlore.dev>
+In-Reply-To: <381588@nixpkgs.nixlore.dev>
+References: <381588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381580
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381588#pullrequestreview-2613499600
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c3abaa64db44e50b571e3832579408cf0905ffb.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

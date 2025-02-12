@@ -1,41 +1,38 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] coal: 3.0.0 -> 3.0.1
-Date: Wed, 12 Feb 2025 14:46:53 +0000
-Message-ID: <381478.patch.9059896f70ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pinocchio: 3.3.1 -> 3.4.0
+Date: Wed, 12 Feb 2025 14:46:54 +0000
+Message-ID: <381478.patch.6d29edca8e27@nixpkgs.nixlore.dev>
 In-Reply-To: <381478@nixpkgs.nixlore.dev>
 References: <381478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381478/commits/9059896f70ab351d744302191483597b01a9ac02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381478/commits/6d29edca8e2761204e0a1f9cdd5a34c073b60a1a
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/coal-library/coal/compare/refs/tags/v3.0.0...v3.0.1
-
-Changelog: https://github.com/coal-library/coal/releases/tag/v3.0.1
 ---
- pkgs/by-name/co/coal/package.nix | 4 ++--
+ pkgs/by-name/pi/pinocchio/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/coal/package.nix b/pkgs/by-name/co/coal/package.nix
-index 474197d2520e..24e269a1e9fb 100644
---- a/pkgs/by-name/co/coal/package.nix
-+++ b/pkgs/by-name/co/coal/package.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/by-name/pi/pinocchio/package.nix b/pkgs/by-name/pi/pinocchio/package.nix
+index 47d4cde8e6f0..86349e6fe450 100644
+--- a/pkgs/by-name/pi/pinocchio/package.nix
++++ b/pkgs/by-name/pi/pinocchio/package.nix
+@@ -21,13 +21,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "coal";
--  version = "3.0.0";
-+  version = "3.0.1";
+   pname = "pinocchio";
+-  version = "3.3.1";
++  version = "3.4.0";
  
    src = fetchFromGitHub {
-     owner = "coal-library";
-     repo = "coal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7LfeBQX9k0HY/muIl3FNq3xQv66KnwV9BChi0LxFcAQ=";
-+    hash = "sha256-2X1chL4tYQXo50W/C5z+IVA1DGPcPdA378lh+7Bs2OE=";
+     owner = "stack-of-tasks";
+     repo = "pinocchio";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-dm5xfYAnn5N/8ZKTMyZNFM5/j3LLBrG+NOgmtxCAI6I=";
++    hash = "sha256-myhMisXzYd2WGIBQ7SIQmQkjUmxRfVuxTPPGvBzkt8I=";
    };
  
-   strictDeps = true;
+   outputs = [

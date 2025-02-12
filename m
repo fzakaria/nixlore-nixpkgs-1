@@ -1,42 +1,89 @@
-From: "detroyejr" <detroyejr@outlook.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] plex-desktop: 1.101.0 -> 1.108.1
-Date: Wed, 12 Feb 2025 02:30:44 +0000
-Message-ID: <381335.patch.78a0698b6bff@nixpkgs.nixlore.dev>
-In-Reply-To: <381335@nixpkgs.nixlore.dev>
-References: <381335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-24.11 backport] nodejs_22: 22.13.1 -> 22.14.0
+Date: Wed, 12 Feb 2025 02:39:10 +0000
+Message-ID: <381155.c2652515780@nixpkgs.nixlore.dev>
+In-Reply-To: <381155@nixpkgs.nixlore.dev>
+References: <381155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381335/commits/78a0698b6bff1454452a81f34cccea1b5be62d2d
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381155#issuecomment-2652515780
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plex-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+UPD: nevermind, I think it fails even without this bump.
 
-diff --git a/pkgs/by-name/pl/plex-desktop/package.nix b/pkgs/by-name/pl/plex-desktop/package.nix
-index e28045e45a48..8d114601d70f 100644
---- a/pkgs/by-name/pl/plex-desktop/package.nix
-+++ b/pkgs/by-name/pl/plex-desktop/package.nix
-@@ -23,8 +23,8 @@
- }:
- let
-   pname = "plex-desktop";
--  version = "1.101.0";
--  rev = "75";
-+  version = "1.108.1";
-+  rev = "84";
-   meta = {
-     homepage = "https://plex.tv/";
-     description = "Streaming media player for Plex";
-@@ -44,7 +44,7 @@ let
- 
-     src = fetchurl {
-       url = "https://api.snapcraft.io/api/v1/snaps/download/qc6MFRM433ZhI1XjVzErdHivhSOhlpf0_${rev}.snap";
--      hash = "sha512-3ofO4a8HDWeUfjsv+4A5bC0jlQwxIew1CnL39Oa0bjnqShwRQjMW1vSHOjsJ1AHMkbp3h5W/2tFRxPL2C/Heqg==";
-+      hash = "sha512-ZcP84maap5Dskf9yECd76gn5x+tWxyVcIo+c0P2VJiQ4VwN2KCgWmwH2JkHzafFCcCFm9EqFBrFlNXWEvnUieQ==";
-     };
- 
-     nativeBuildInputs = [
+FYI I'm getting the following failure in `staging`, so I wonder if this should be backported as-is. Was the build attempted on `staging` for this version bump?
+```
+    # Subtest: conflict resolution
+        # Subtest: database.applyChangeset() - SQLITE_CHANGESET_CONFLICT conflict with default behavior (abort)
+        ok 1 - database.applyChangeset() - SQLITE_CHANGESET_CONFLICT conflict with default behavior (abort)
+          ---
+          duration_ms: 1.967981
+          ...
+        # Subtest: database.applyChangeset() - SQLITE_CHANGESET_CONFLICT conflict handled with SQLITE_CHANGESET_ABORT
+        ok 2 - database.applyChangeset() - SQLITE_CHANGESET_CONFLICT conflict handled with SQLITE_CHANGESET_ABORT
+          ---
+          duration_ms: 1.453216
+          ...
+        # Subtest: database.applyChangeset() - SQLITE_CHANGESET_DATA conflict handled with SQLITE_CHANGESET_REPLACE
+        ok 3 - database.applyChangeset() - SQLITE_CHANGESET_DATA conflict handled with SQLITE_CHANGESET_REPLACE
+          ---
+          duration_ms: 2.063462
+          ...
+        # Subtest: database.applyChangeset() - SQLITE_CHANGESET_NOTFOUND conflict with SQLITE_CHANGESET_OMIT
+        ok 4 - database.applyChangeset() - SQLITE_CHANGESET_NOTFOUND conflict with SQLITE_CHANGESET_OMIT
+          ---
+          duration_ms: 1.964622
+          ...
+        # Subtest: database.applyChangeset() - SQLITE_CHANGESET_FOREIGN_KEY conflict
+        not ok 5 - database.applyChangeset() - SQLITE_CHANGESET_FOREIGN_KEY conflict
+          ---
+          duration_ms: 2.72475
+          location: '/build/node-v22.14.0/test/parallel/test-sqlite-session.js:296:3'
+          failureType: 'testCodeFailure'
+          error: 'constraint failed'
+          code: 'ERR_SQLITE_ERROR'
+          stack: |-
+            TestContext.<anonymous> (/build/node-v22.14.0/test/parallel/test-sqlite-session.js:299:30)
+            Test.runInAsyncScope (node:async_hooks:211:14)
+            Test.run (node:internal/test_runner/test:979:25)
+            Suite.processPendingSubtests (node:internal/test_runner/test:677:18)
+            Test.postRun (node:internal/test_runner/test:1090:19)
+            Test.run (node:internal/test_runner/test:1018:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:677:7)
+          ...
+        # Subtest: database.applyChangeset() - SQLITE_CHANGESET_CONSTRAINT conflict
+        ok 6 - database.applyChangeset() - SQLITE_CHANGESET_CONSTRAINT conflict
+          ---
+          duration_ms: 1.378535
+          ...
+        # Subtest: conflict resolution handler returns invalid value
+        ok 7 - conflict resolution handler returns invalid value
+          ---
+          duration_ms: 3.62796
+          ...
+        # Subtest: conflict resolution handler throws
+        ok 8 - conflict resolution handler throws
+          ---
+          duration_ms: 1.323495
+          ...
+        1..8
+[...]
+    not ok 6 - conflict resolution
+      ---
+      duration_ms: 18.210801
+      type: 'suite'
+      location: '/build/node-v22.14.0/test/parallel/test-sqlite-session.js:130:1'
+      failureType: 'subtestsFailed'
+      error: '1 subtest failed'
+      code: 'ERR_TEST_FAILURE'
+      ...
+
+[...]
+Failed tests:
+out/Release/node --experimental-sqlite /build/node-v22.14.0/test/parallel/test-sqlite-session.js
+make: *** [Makefile:581: test-ci-js] Error 1
+```

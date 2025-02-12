@@ -1,24 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyseerr: fix noBrokenSymlinks
-Date: Wed, 12 Feb 2025 09:57:17 +0000
-Message-ID: <380532.rc1952329859@nixpkgs.nixlore.dev>
-In-Reply-To: <380532.patch.234ad6c85400@nixpkgs.nixlore.dev>
-References: <380532@nixpkgs.nixlore.dev> <380532.patch.234ad6c85400@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Whitesur-icon-theme
+Date: Wed, 12 Feb 2025 09:58:12 +0000
+Message-ID: <380279.c2653199603@nixpkgs.nixlore.dev>
+In-Reply-To: <380279@nixpkgs.nixlore.dev>
+References: <380279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380532#discussion_r1952329859
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380279#issuecomment-2653199603
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/je/jellyseerr/package.nix b/pkgs/by-name/je/jellyseerr/package.nix
-> @@ -54,6 +54,11 @@ stdenv.mkDerivation (finalAttrs: {
->      runHook postBuild
->    '';
->  
-> +  postBuild = ''
-> +    # Clean up broken symlinks left behind by `pnpm prune`
-> +    pnpm store prune
-
-I wonder why this touches the contents of node_modules. The help page mentions that it only really cleans up the store
+Hm, same issue with `oranchelo-icon-theme`

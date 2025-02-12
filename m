@@ -1,17 +1,17 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mangohud: 0.7.2 -> 0.8.0
-Date: Wed, 12 Feb 2025 16:08:17 +0000
-Message-ID: <381317.c2654176956@nixpkgs.nixlore.dev>
-In-Reply-To: <381317@nixpkgs.nixlore.dev>
-References: <381317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mxw: init at 0.1.2
+Date: Wed, 12 Feb 2025 16:08:35 +0000
+Message-ID: <381313.rc1952959448@nixpkgs.nixlore.dev>
+In-Reply-To: <381313.patch.f34f403bf5c2@nixpkgs.nixlore.dev>
+References: <381313@nixpkgs.nixlore.dev> <381313.patch.f34f403bf5c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381317#issuecomment-2654176956
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381313#discussion_r1952959448
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works fine with Vulkan (including DXVK & VKD3D) programs, but OpenGL doesn't work.
+> diff --git a/pkgs/by-name/mx/mxw/package.nix b/pkgs/by-name/mx/mxw/package.nix
 
-I have tested `glxgears` and Minecraft, neither have `mangohud` working.
+Please format with `nixfmt-rfc-style`

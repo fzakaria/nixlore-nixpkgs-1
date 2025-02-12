@@ -1,15 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: remove workspace package with broken symlinks
-Date: Wed, 12 Feb 2025 11:31:19 +0000
-Message-ID: <381428.merged.1739359879@nixpkgs.nixlore.dev>
-In-Reply-To: <381428@nixpkgs.nixlore.dev>
-References: <381428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gmic: fix maintainer name and indentation
+Date: Wed, 12 Feb 2025 11:31:46 +0000
+Message-ID: <381431.rc1952474528@nixpkgs.nixlore.dev>
+In-Reply-To: <381431.patch.207ba1605d24@nixpkgs.nixlore.dev>
+References: <381431@nixpkgs.nixlore.dev> <381431.patch.207ba1605d24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381428
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381431#discussion_r1952474528
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8b911513af77e50fcbf0bfd6fbc3ff6db15b65b.
+> diff --git a/pkgs/by-name/gm/gmic/package.nix b/pkgs/by-name/gm/gmic/package.nix
+> @@ -144,7 +144,6 @@ stdenv.mkDerivation (finalAttrs: {
+>      description = "Open and full-featured framework for image processing";
+>      mainProgram = "gmic";
+>      license = lib.licenses.cecill21;
+> -    maintainers = [ ];
+> -    platforms = lib.platforms.unix;
+
+This is still required?

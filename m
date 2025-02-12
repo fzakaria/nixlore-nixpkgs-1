@@ -1,25 +1,47 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mangohud: 0.7.2 -> 0.8.0
-Date: Wed, 12 Feb 2025 17:40:03 +0000
-Message-ID: <381317.c2654425400@nixpkgs.nixlore.dev>
-In-Reply-To: <381317@nixpkgs.nixlore.dev>
-References: <381317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sympa: remove mmilata from maintainers
+Date: Wed, 12 Feb 2025 17:40:29 +0000
+Message-ID: <381508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381317#issuecomment-2654425400
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381508
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can confirm that mangohud is not loading correctly on opengl games, like minecraft. I have it in my config like so: https://gitlab.com/fazzi/nixohess/-/blob/main/home/modules/gaming/mangohud/default.nix#L8
-> 
-> can confirm it does also work when running with `mangohud glxgears` but prismlaunchers mangohud option is no longer working? Reverting back to 0.7.2 makes it work again so there is still an issue afaik
+Haven't been using this program for a while.
 
-Looking through the source for prismlauncher, I found that it's directly `LD_PRELOAD`ing the old dlsym & OpenGL library:
+## Things done
 
-https://github.com/PrismLauncher/PrismLauncher/blob/9.2/launcher/minecraft/MinecraftInstance.cpp#L607-L608
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-It should be using the new `libMangoHud_shim.so` instead.
+---
 
-I opened a bug report upstream: https://github.com/PrismLauncher/PrismLauncher/issues/3411
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381508
+base-commit: 737972349b8f5522d965d6d849311cc671f2fd53

@@ -1,36 +1,31 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/66] nixos/sourcehut: fix documentation link formatting
-Date: Wed, 12 Feb 2025 19:20:38 +0000
-Message-ID: <381524.patch.ace884f3a883@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/66] nixos/bepasty: fix documentation link formatting
+Date: Wed, 12 Feb 2025 19:20:39 +0000
+Message-ID: <381524.patch.69c43ee012c8@nixpkgs.nixlore.dev>
 In-Reply-To: <381524@nixpkgs.nixlore.dev>
 References: <381524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381524/commits/ace884f3a8837560e0a0dd93aa58f38605c997ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381524/commits/69c43ee012c840134fe55ba990b2484f6099b762
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/sourcehut/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/misc/bepasty.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
-index ebce033fd55c..e9178d153b9e 100644
---- a/nixos/modules/services/misc/sourcehut/default.nix
-+++ b/nixos/modules/services/misc/sourcehut/default.nix
-@@ -613,11 +613,11 @@ in
-         };
-         options."meta.sr.ht::billing" = {
-           enabled = mkEnableOption "the billing system";
--          stripe-public-key = mkOptionNullOrStr "Public key for Stripe. Get your keys at https://dashboard.stripe.com/account/apikeys";
-+          stripe-public-key = mkOptionNullOrStr "Public key for Stripe. Get your keys at <https://dashboard.stripe.com/account/apikeys>";
-           stripe-secret-key =
-             mkOptionNullOrStr ''
-               An absolute file path (which should be outside the Nix-store)
--              to a secret key for Stripe. Get your keys at https://dashboard.stripe.com/account/apikeys
-+              to a secret key for Stripe. Get your keys at <https://dashboard.stripe.com/account/apikeys>
-             ''
-             // {
-               apply = mapNullable (s: "<" + toString s);
+diff --git a/nixos/modules/services/misc/bepasty.nix b/nixos/modules/services/misc/bepasty.nix
+index d890fe507ae7..b9ab598d93dd 100644
+--- a/nixos/modules/services/misc/bepasty.nix
++++ b/nixos/modules/services/misc/bepasty.nix
+@@ -64,7 +64,7 @@ in
+                   description = ''
+                     Extra configuration for bepasty server to be appended on the
+                     configuration.
+-                    see https://bepasty-server.readthedocs.org/en/latest/quickstart.html#configuring-bepasty
++                    see <https://bepasty-server.readthedocs.org/en/latest/quickstart.html#configuring-bepasty>
+                     for all options.
+                   '';
+                   default = "";

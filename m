@@ -1,15 +1,15 @@
-From: "charlieegan3" <charlieegan3@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regal: 0.30.2 -> 0.31.0
-Date: Wed, 12 Feb 2025 10:20:53 +0000
-Message-ID: <381359.c2653283852@nixpkgs.nixlore.dev>
-In-Reply-To: <381359@nixpkgs.nixlore.dev>
-References: <381359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove AndersonTorres from maintainers
+Date: Wed, 12 Feb 2025 10:22:44 +0000
+Message-ID: <381345.merged.1739355764@nixpkgs.nixlore.dev>
+In-Reply-To: <381345@nixpkgs.nixlore.dev>
+References: <381345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381359#issuecomment-2653283852
-X-GitHub-Login: charlieegan3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381345
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @rinx, is there a way we can prompt the bot to re-run that check here?
+Merged into master as 28ebe69efb24b2153e5c43471591a108a6abedbe.

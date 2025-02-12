@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bounty: init at 0.1.0-unstable-25-01-29
-Date: Wed, 12 Feb 2025 01:28:26 +0000
-Message-ID: <377842.r2610596353@nixpkgs.nixlore.dev>
-In-Reply-To: <377842@nixpkgs.nixlore.dev>
-References: <377842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkbootimage: install exbootimage tool
+Date: Wed, 12 Feb 2025 05:17:02 +0000
+Message-ID: <377885.c2652688145@nixpkgs.nixlore.dev>
+In-Reply-To: <377885@nixpkgs.nixlore.dev>
+References: <377885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377842#pullrequestreview-2610596353
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377885#issuecomment-2652688145
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2244

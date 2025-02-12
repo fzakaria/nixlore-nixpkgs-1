@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "RubikCubed" <RubikCubed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwarden-cli: 2025.1.2 -> 2025.1.3
-Date: Wed, 12 Feb 2025 23:37:50 +0000
-Message-ID: <381564.c2655080486@nixpkgs.nixlore.dev>
-In-Reply-To: <381564@nixpkgs.nixlore.dev>
-References: <381564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cables: 0.5.2 -> 0.5.6
+Date: Wed, 12 Feb 2025 23:40:25 +0000
+Message-ID: <381556.c2655084039@nixpkgs.nixlore.dev>
+In-Reply-To: <381556@nixpkgs.nixlore.dev>
+References: <381556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381564#issuecomment-2655080486
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381556#issuecomment-2655084039
+X-GitHub-Login: RubikCubed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please adjust the commit message.
+Program opened, functioning as expected in x86_64.
+
+@NixOS/nixpkgs-merge-bot merge

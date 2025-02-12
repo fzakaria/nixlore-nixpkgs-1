@@ -1,59 +1,27 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] alertmanager-gotify-bridge: init at 2.3.2
-Date: Tue, 11 Feb 2025 21:25:31 +0000
-Message-ID: <378055.c2652103131@nixpkgs.nixlore.dev>
-In-Reply-To: <378055@nixpkgs.nixlore.dev>
-References: <378055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bounty: init at 0.1.0-unstable-25-01-29
+Date: Wed, 12 Feb 2025 00:55:56 +0000
+Message-ID: <377842.rc1951818137@nixpkgs.nixlore.dev>
+In-Reply-To: <377842.patch.a1d450e27848@nixpkgs.nixlore.dev>
+References: <377842@nixpkgs.nixlore.dev> <377842.patch.a1d450e27848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378055#issuecomment-2652103131
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377842#discussion_r1951818137
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/bo/bounty/package.nix b/pkgs/by-name/bo/bounty/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  nativeBuildInputs = [ pkg-config ];
+> +
+> +  buildInputs = [
+> +    openssl
+> +    libgit2
+> +  ];
+> +
+> +  meta = with lib; {
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 378055`
-
-Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/13272652465
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- alertmanager-gotify-bridge
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- alertmanager-gotify-bridge
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- alertmanager-gotify-bridge
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- alertmanager-gotify-bridge
+No `with` please except for the maintainers part

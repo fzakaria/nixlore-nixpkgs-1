@@ -1,24 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sonarr: add settings option
-Date: Wed, 12 Feb 2025 00:01:02 +0000
-Message-ID: <373576.rc1951771108@nixpkgs.nixlore.dev>
-In-Reply-To: <373576.patch.3e40ff7bbe0b@nixpkgs.nixlore.dev>
-References: <373576@nixpkgs.nixlore.dev> <373576.patch.3e40ff7bbe0b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcryptui: fix strictDeps build
+Date: Wed, 12 Feb 2025 03:22:49 +0000
+Message-ID: <374037.merged.1739330569@nixpkgs.nixlore.dev>
+In-Reply-To: <374037@nixpkgs.nixlore.dev>
+References: <374037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373576#discussion_r1951771108
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374037
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/sonarr.nix b/nixos/modules/services/misc/sonarr.nix
-> @@ -27,6 +39,64 @@ in
->          '';
->        };
->  
-> +      apiKeyFile = lib.mkOption {
-> +        type = lib.types.nullOr lib.types.path;
-> +        description = "Path to the file containing the API key for Sonarr (32 chars).";
-
-There should be a note that this will overwrite the XML configuration if set.
+Merged into master as 8cdbafa8ef40c38b9efec862f1ebe36061acac27.

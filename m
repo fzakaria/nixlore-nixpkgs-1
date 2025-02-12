@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.google-cloud-artifact-registry: 1.14.0 -> 1.15.0
-Date: Wed, 12 Feb 2025 23:36:55 +0000
-Message-ID: <381596.patch.4bbce7c4bc53@nixpkgs.nixlore.dev>
-In-Reply-To: <381596@nixpkgs.nixlore.dev>
-References: <381596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwarden-cli: 2025.1.2 -> 2025.1.3
+Date: Wed, 12 Feb 2025 23:37:50 +0000
+Message-ID: <381564.c2655080486@nixpkgs.nixlore.dev>
+In-Reply-To: <381564@nixpkgs.nixlore.dev>
+References: <381564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381596/commits/4bbce7c4bc5312619302c01d77a89e7fb1c76240
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381564#issuecomment-2655080486
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-artifact-registry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix b/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
-index 0e3bf68348b6..a9d46fd75778 100644
---- a/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-artifact-registry";
--  version = "1.14.0";
-+  version = "1.15.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "google_cloud_artifact_registry";
-     inherit version;
--    hash = "sha256-xn4OBhidFxwfNHcCoXecZqMbGyFNIJ75f5u75Fi5yQ4=";
-+    hash = "sha256-K2oFG+shUXcgg/UDzpgF9LcLuDkhSLUYwQrXfxJUDW8=";
-   };
- 
-   build-system = [ setuptools ];
+Please adjust the commit message.

@@ -1,41 +1,25 @@
-From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
+From: "motiejus" <motiejus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipatool: 2.1.5 -> 2.1.6
-Date: Wed, 12 Feb 2025 08:23:04 +0000
-Message-ID: <381394.patch.6c938f6c5d46@nixpkgs.nixlore.dev>
-In-Reply-To: <381394@nixpkgs.nixlore.dev>
-References: <381394@nixpkgs.nixlore.dev>
+Subject: Re: frigate: NixOS-only high detector CPU usage when Coral is present
+Date: Wed, 12 Feb 2025 08:25:01 +0000
+Message-ID: <381280.c2652972012@nixpkgs.nixlore.dev>
+In-Reply-To: <381280@nixpkgs.nixlore.dev>
+References: <381280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381394/commits/6c938f6c5d4690d623005d8141d672766dfd2c77
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381280#issuecomment-2652972012
+X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/majd/ipatool/compare/v2.1.5...v2.1.6
+With `fp`, this may be a bit more interesting (zoomed in python part)
 
-Changelog: https://github.com/majd/ipatool/blob/v2.1.6/CHANGELOG.md
----
- pkgs/by-name/ip/ipatool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+sudo timeout 10s perf record --call-graph fp -g -o ~/perf.data -p 2322789 -t 2322789 -t 2322790 -t 2322791 -t 2322793 -t 2322794 -t 2322795 -t 2322796 -t 2322797 -t 2323094 -t 2323106 -t 2323107 -t 2323108 -t 2323109 -t 2323110 -t 2323111 -t 2323112 -t 2323113 -t 2323114 -t 2323115 -t 2323116 -t 2323117 -t 2323118 -t 2323119
+```
 
-diff --git a/pkgs/by-name/ip/ipatool/package.nix b/pkgs/by-name/ip/ipatool/package.nix
-index b3803294619b..91610e91f4e3 100644
---- a/pkgs/by-name/ip/ipatool/package.nix
-+++ b/pkgs/by-name/ip/ipatool/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "ipatool";
--  version = "2.1.5";
-+  version = "2.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "majd";
-     repo = "ipatool";
-     rev = "v${version}";
--    hash = "sha256-HniMGlT4RaX7OGcQ6z8Ms6O78dWN4iK+ODzmYfxFNPw=";
-+    hash = "sha256-NdxYrTy8SzPmy3C9wOQYMdzKKumDMeYe+k8Nu2ku/RY=";
-   };
- 
-   vendorHash = "sha256-/uB4mviMaPyYX59XrRqigOI0YK3necdRC2ZPErai1NU=";
+![Image](https://github.com/user-attachments/assets/d97e10c3-a089-41fb-a29c-6e11e3d5c5bf)
+
+![Image](https://github.com/user-attachments/assets/2512a002-3531-4fd3-b980-97dbe727e80c)
+
+[flamegraph-allthreads-fp.svg.txt](https://github.com/user-attachments/files/18764505/flamegraph-allthreads-fp.svg.txt)

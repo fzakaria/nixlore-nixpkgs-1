@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wivrn: non-free exception for `cuda-merged` due to cmake flag even if not wanting `cudaSupport`
-Date: Wed, 12 Feb 2025 10:12:09 +0000
-Message-ID: <375191.closed.1739355129@nixpkgs.nixlore.dev>
-In-Reply-To: <375191@nixpkgs.nixlore.dev>
-References: <375191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vwifi: init at 6.3-unstable-2025-02-04
+Date: Wed, 12 Feb 2025 16:12:09 +0000
+Message-ID: <375260.r2612490775@nixpkgs.nixlore.dev>
+In-Reply-To: <375260@nixpkgs.nixlore.dev>
+References: <375260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375191
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375260#pullrequestreview-2612490775
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>

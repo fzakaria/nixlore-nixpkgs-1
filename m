@@ -1,8 +1,8 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] netbox_4_2: init
-Date: Wed, 12 Feb 2025 12:33:03 +0000
-Message-ID: <376100.closed.1739363583@nixpkgs.nixlore.dev>
+Date: Wed, 12 Feb 2025 12:39:32 +0000
+Message-ID: <376100.reopened.1739363972@nixpkgs.nixlore.dev>
 In-Reply-To: <376100@nixpkgs.nixlore.dev>
 References: <376100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

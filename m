@@ -1,19 +1,20 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamspeak6-client: fix some audio issues
-Date: Wed, 12 Feb 2025 10:11:55 +0000
-Message-ID: <381111.c2653263150@nixpkgs.nixlore.dev>
-In-Reply-To: <381111@nixpkgs.nixlore.dev>
-References: <381111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] wivrn: 0.22 -> 0.23
+Date: Wed, 12 Feb 2025 10:12:39 +0000
+Message-ID: <381419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381111#issuecomment-2653263150
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381419
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would be better to try [nixos.org/manual/nixpkgs/unstable#setup-hook-autopatchelfhook](https://nixos.org/manual/nixpkgs/unstable/#setup-hook-autopatchelfhook)
+Bot-based backport to `release-24.11`, triggered by a label in #380455.
 
-There's `autoPatchelfHook` in `nativeBuildInputs`, should it be somewhere else for it to check `$out/share/teamspeak6-client/TeamSpeak` binary?
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-https://github.com/NixOS/nixpkgs/blob/11e90f604a4ce2cd003b6dfa392953a033b9ae1f/pkgs/by-name/te/teamspeak6-client/package.nix#L67
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381419
+base-commit: bc612ed5dd0964bfd3d1f8f00be46df681b8be73

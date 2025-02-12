@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pymunk: 6.11.0 -> 6.11.1
-Date: Wed, 12 Feb 2025 21:44:29 +0000
-Message-ID: <381507.merged.1739396669@nixpkgs.nixlore.dev>
-In-Reply-To: <381507@nixpkgs.nixlore.dev>
-References: <381507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-nomad: 2.0.1 -> 2.1.0
+Date: Wed, 12 Feb 2025 21:45:17 +0000
+Message-ID: <381497.r2613280421@nixpkgs.nixlore.dev>
+In-Reply-To: <381497@nixpkgs.nixlore.dev>
+References: <381497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381497#pullrequestreview-2613280421
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67e41bb57fe1159277a3936545dedb705fcc897c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

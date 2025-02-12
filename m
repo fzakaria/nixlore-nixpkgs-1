@@ -1,43 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.griffe: 1.5.6 -> 1.5.7
-Date: Wed, 12 Feb 2025 07:46:59 +0000
-Message-ID: <381382.patch.aa66876d7ffd@nixpkgs.nixlore.dev>
-In-Reply-To: <381382@nixpkgs.nixlore.dev>
-References: <381382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-24.11 backport] nodejs_22: 22.13.1 -> 22.14.0
+Date: Wed, 12 Feb 2025 07:50:49 +0000
+Message-ID: <381155.c2652905437@nixpkgs.nixlore.dev>
+In-Reply-To: <381155@nixpkgs.nixlore.dev>
+References: <381155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381382/commits/aa66876d7ffdae962e247f49d67d1c9e34e65d24
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381155#issuecomment-2652905437
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mkdocstrings/griffe/compare/refs/tags/1.5.6...1.5.7
+@booxter would you have more information on the failure you're seeing? It Works On My Machine™ (and on OfBorg as well):
 
-Changelog: https://github.com/mkdocstrings/griffe/blob/1.5.7/CHANGELOG.md
----
- pkgs/development/python-modules/griffe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```console
+$ nixpkgs-review pr 381155
+…
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/381155
 
-diff --git a/pkgs/development/python-modules/griffe/default.nix b/pkgs/development/python-modules/griffe/default.nix
-index 846e9c506755..5e72a718ad2e 100644
---- a/pkgs/development/python-modules/griffe/default.nix
-+++ b/pkgs/development/python-modules/griffe/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "griffe";
--  version = "1.5.6";
-+  version = "1.5.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "mkdocstrings";
-     repo = "griffe";
-     tag = version;
--    hash = "sha256-TQSQ+gW79GV3lkdPAYsJb2stvVY4CktjjS3yO7S8o2E=";
-+    hash = "sha256-4ulyhdPAfN5mjw6rzJsu9Y4+Pz3SfWP46qnbdLbO6Ng=";
-   };
- 
-   build-system = [ pdm-backend ];
+--------- Report for 'aarch64-darwin' ---------
+8 packages built:
+astro-language-server corepack_22 nodejs-slim_22 nodejs-slim_22.libv8 nodejs_22 nodejs_22.libv8 porn-vault vtsls
+```

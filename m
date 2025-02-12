@@ -1,15 +1,35 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] haskell.compiler: drop unnecessary Sphinx patch for GHC >= 9.8
-Date: Wed, 12 Feb 2025 15:29:25 +0000
-Message-ID: <381479.c2654061736@nixpkgs.nixlore.dev>
-In-Reply-To: <381479@nixpkgs.nixlore.dev>
-References: <381479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpt4all: drop unnecessary dependencies
+Date: Wed, 12 Feb 2025 15:29:31 +0000
+Message-ID: <381298.c2654061987@nixpkgs.nixlore.dev>
+In-Reply-To: <381298@nixpkgs.nixlore.dev>
+References: <381298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381479#issuecomment-2654061736
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381298#issuecomment-2654061987
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat The rebuild isn't huge, but this should be bundled with a stdenv rebuild since it'll cause a set rebuild on `haskell-updates` (GHC 9.8). Can this go to staging-next or is it better to wait for the next iteration (it isn't urgent).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381298`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gpt4all
+- gpt4all-cuda
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gpt4all
+- gpt4all-cuda

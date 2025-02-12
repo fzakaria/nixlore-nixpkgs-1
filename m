@@ -1,67 +1,47 @@
-From: "jervw" <jervw@pm.me>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mpls: init at 0.12.0
-Date: Wed, 12 Feb 2025 21:07:38 +0000
-Message-ID: <381544.patch.96c93afd6127@nixpkgs.nixlore.dev>
-In-Reply-To: <381544@nixpkgs.nixlore.dev>
-References: <381544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [24.11] librewolf-bin: 134.0.0-1 -> 135.0-1
+Date: Wed, 12 Feb 2025 21:08:08 +0000
+Message-ID: <381545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381544/commits/96c93afd6127276ab84a634641a49fefdfdd5e5f
-X-GitHub-Login: jervw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381545
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpls/package.nix | 42 ++++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/mp/mpls/package.nix
+Backport of #375380 and #381236
 
-diff --git a/pkgs/by-name/mp/mpls/package.nix b/pkgs/by-name/mp/mpls/package.nix
-new file mode 100644
-index 000000000000..b848022a8116
---- /dev/null
-+++ b/pkgs/by-name/mp/mpls/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+buildGoModule rec {
-+  pname = "mpls";
-+  version = "0.12.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "mhersson";
-+    repo = "mpls";
-+    tag = "v${version}";
-+    hash = "sha256-2NOP5k3N2T2T8zg/6SlKDRJsWt+LcjAOmYe/tMrjCnc=";
-+  };
-+
-+  vendorHash = "sha256-6iXZWLCF0LfchcGSFrCtILLeR1Yx7oxD/7JIYyrrkHM=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/mhersson/mpls/cmd.Version=${version}"
-+    "-X github.com/mhersson/mpls/internal/mpls.Version=${version}"
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Live preview of markdown using Language Server Protocol";
-+    homepage = "https://github.com/mhersson/mpls";
-+    changelog = "https://github.com/mhersson/mpls/releases/tag/${src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ jervw ];
-+    mainProgram = "mpls";
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381545
+base-commit: b0939efff96935cc039ea1de91f933da482eb4bd

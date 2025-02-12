@@ -1,35 +1,32 @@
 From: "Patrick Hofmann" <git@hfmnn.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] Added to mainters list
-Date: Wed, 12 Feb 2025 08:10:37 +0000
-Message-ID: <381390.patch.12c5268aa516@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] Update pkgs/by-name/zo/zoho-mail/package.nix
+Date: Wed, 12 Feb 2025 08:10:38 +0000
+Message-ID: <381390.patch.aeb776479aaa@nixpkgs.nixlore.dev>
 In-Reply-To: <381390@nixpkgs.nixlore.dev>
 References: <381390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381390/commits/12c5268aa5160911eeaec735b94938dad5edc909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381390/commits/aeb776479aaa52392c9d039972662a425e73466f
 X-GitHub-Login: pahofmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Arne Keller <arne.keller@posteo.de>
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/zo/zoho-mail/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index dedf71ae8518..89cee97d5249 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17775,6 +17775,12 @@
-     name = "Kyler Clay";
-     keys = [ { fingerprint = "784B 3623 94E7 8F11 0B9D AE0F 56FD CFA6 2A93 B51E"; } ];
+diff --git a/pkgs/by-name/zo/zoho-mail/package.nix b/pkgs/by-name/zo/zoho-mail/package.nix
+index f48c03106025..e9e6ca7dabd6 100644
+--- a/pkgs/by-name/zo/zoho-mail/package.nix
++++ b/pkgs/by-name/zo/zoho-mail/package.nix
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://downloads.zohocdn.com/zmail-desktop/linux/zoho-mail-desktop-lite-installer-x64-v${version}.deb";
+-    hash = "sha256-03jahxpn4lf7i8923v2wr3zahp7cw1s0l9ikivxbfxgighyabpa6";
++    hash = "sha256-Rt2lPHzxdbf6jjMmCnTg7Fyo/shc7CESisdRYm+HSg4=";
    };
-+  pahofmann = {
-+    email = "git@hfmnn.com";
-+    github = "pahofmann";
-+    githubId = 5699104;
-+    name = "Patrick Hofmann";
-+  };
-   paholg = {
-     email = "paho@paholg.com";
-     github = "paholg";
+ 
+   nativeBuildInputs = [

@@ -1,21 +1,59 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dicom2nifti: fix build and add osbm as maintainer
-Date: Wed, 12 Feb 2025 14:53:04 +0000
-Message-ID: <381453.rc1952812095@nixpkgs.nixlore.dev>
-In-Reply-To: <381453.rc1952733081@nixpkgs.nixlore.dev>
-References: <381453@nixpkgs.nixlore.dev> <381453.rc1952733081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.odc-geo: init at 0.4.9
+Date: Wed, 12 Feb 2025 14:58:52 +0000
+Message-ID: <381418.c2653966204@nixpkgs.nixlore.dev>
+In-Reply-To: <381418@nixpkgs.nixlore.dev>
+References: <381418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381453#discussion_r1952812095
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381418#issuecomment-2653966204
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dicom2nifti/default.nix b/pkgs/development/python-modules/dicom2nifti/default.nix
-> @@ -39,24 +39,39 @@ buildPythonPackage rec {
->      scipy
+## `nixpkgs-review` result
 
-[Directly underneath](https://github.com/NixOS/nixpkgs/blob/171b47803df9f2340b73aadd18e7f749a461dab0/pkgs/development/interpreters/python/mk-python-derivation.nix#L142) is also an explanation for when to use `dependencies`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Ctrl + F'ing your way the same file will lead you to [this definition](https://github.com/NixOS/nixpkgs/blob/171b47803df9f2340b73aadd18e7f749a461dab0/pkgs/development/interpreters/python/mk-python-derivation.nix#L368), where you see that `dependencies` is joined with `propagatedBuildInputs`, meaning they are indeed both visible during the runtime.
+Command: `nixpkgs-review pr 381418`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.odc-geo
+- python312Packages.odc-geo.dist
+- python313Packages.odc-geo
+- python313Packages.odc-geo.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.odc-geo
+- python312Packages.odc-geo.dist
+- python313Packages.odc-geo
+- python313Packages.odc-geo.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.odc-geo
+- python312Packages.odc-geo.dist
+- python313Packages.odc-geo
+- python313Packages.odc-geo.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.odc-geo
+- python312Packages.odc-geo.dist
+- python313Packages.odc-geo
+- python313Packages.odc-geo.dist

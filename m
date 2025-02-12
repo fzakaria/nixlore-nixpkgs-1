@@ -1,37 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-anywhere: 1.6.0 -> 1.7.0
-Date: Wed, 12 Feb 2025 13:57:07 +0000
-Message-ID: <381462.patch.f080eb230d91@nixpkgs.nixlore.dev>
-In-Reply-To: <381462@nixpkgs.nixlore.dev>
-References: <381462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] difftastic: 0.62.0 -> 0.63.0 and modernize
+Date: Wed, 12 Feb 2025 13:58:46 +0000
+Message-ID: <381237.rc1952698356@nixpkgs.nixlore.dev>
+In-Reply-To: <381237.patch.146f02f7fb86@nixpkgs.nixlore.dev>
+References: <381237@nixpkgs.nixlore.dev> <381237.patch.146f02f7fb86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381462/commits/f080eb230d91dfbd3e64d3d91845839bbdcec1c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381237#discussion_r1952698356
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixos-anywhere/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/di/difftastic/package.nix b/pkgs/by-name/di/difftastic/package.nix
+> @@ -1,57 +1,47 @@
+> [...]
+>    lib,
+> -  fetchpatch,
+>    rustPlatform,
+>    fetchFromGitHub,
+> -  testers,
+> -  difftastic,
+> +  nix-update-script,
+> +  versionCheckHook,
 
-diff --git a/pkgs/by-name/ni/nixos-anywhere/package.nix b/pkgs/by-name/ni/nixos-anywhere/package.nix
-index a9d60383bad4..f440abf148c6 100644
---- a/pkgs/by-name/ni/nixos-anywhere/package.nix
-+++ b/pkgs/by-name/ni/nixos-anywhere/package.nix
-@@ -31,12 +31,12 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nixos-anywhere";
--  version = "1.6.0";
-+  version = "1.7.0";
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "nixos-anywhere";
-     rev = finalAttrs.version;
--    hash = "sha256-aoTJqEImmpgsol+TyDASuyHW6tuL7NIS8gusUJ/kxyk=";
-+    hash = "sha256-noRVvCgGxgZLCL9d3Pqfn6jEq5U7uF1OugrVPuIDR00=";
-   };
-   nativeBuildInputs = [ makeWrapper ];
-   installPhase = ''
+```suggestion
+  versionCheckHook,
+  nix-update-script,
+```
+Invert those two please.

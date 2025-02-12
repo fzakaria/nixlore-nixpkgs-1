@@ -1,82 +1,49 @@
-From: "Sokhibjon Orzikulov" <sakhib@orzklv.uz>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] e-imzo: init at 4.64
-Date: Wed, 12 Feb 2025 22:51:03 +0000
-Message-ID: <381582.patch.0aedf7e299aa@nixpkgs.nixlore.dev>
-In-Reply-To: <381582@nixpkgs.nixlore.dev>
-References: <381582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jq: Fix build for OpenBSD, remove old config
+Date: Wed, 12 Feb 2025 22:56:54 +0000
+Message-ID: <381583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381582/commits/0aedf7e299aa543b9d86cd962f8bed790507ac9e
-X-GitHub-Login: orzklv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381583
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-e-imzo: following @nayeko 's guidances
-e-imzo: following @ethancedwards8 's guidances
-e-imzo: following @RossComputerGuy 's guidances
----
- pkgs/by-name/e-/e-imzo/package.nix | 54 ++++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/e-/e-imzo/package.nix
+1. There's some config marked "remove on 1.7 upgrade", we are now 1.7.1. Remove it. I believe this will result in a mass rebuild, unfortunately.
+2. See linked issue.
 
-diff --git a/pkgs/by-name/e-/e-imzo/package.nix b/pkgs/by-name/e-/e-imzo/package.nix
-new file mode 100644
-index 000000000000..f36338c2ebad
---- /dev/null
-+++ b/pkgs/by-name/e-/e-imzo/package.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  jre8,
-+  curl,
-+  ccid,
-+  pcsclite,
-+  pcsc-tools,
-+  writeShellScript,
-+}:
-+let
-+  exec = writeShellScript "e-imzo" ''
-+    cd "$(dirname "$0")/../lib/e-imzo"
-+
-+    ${jre8}/bin/java -Dsun.security.smartcardio.library=${pcsclite.lib}/lib/libpcsclite.${stdenvNoCC.hostPlatform.extensions.sharedLibrary} -jar E-IMZO.jar
-+
-+    exit 0
-+  '';
-+in
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "e-imzo";
-+  version = "4.64";
-+
-+  src = fetchurl {
-+    url = "https://dls.yt.uz/E-IMZO-v${finalAttrs.version}.tar.gz";
-+    hash = "sha256-ej99PJrO9ufJ8+VlC/HpfvS/bGBtKqUWcsRyiZRlU4c=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/lib/e-imzo
-+    install -m 755 -d $out/lib/e-imzo
-+    install -m 644 ./E-IMZO.jar $out/lib/e-imzo/
-+    install -m 644 ./E-IMZO.pem $out/lib/e-imzo/
-+    install -m 644 ./truststore.jks $out/lib/e-imzo/
-+    cp -r ./lib $out/lib/e-imzo/
-+
-+    install -m 755 "${exec}" $out/bin/e-imzo
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "For uzbek state web identity proving & key signing";
-+    mainProgram = "e-imzo";
-+    platforms = with lib.platforms; linux ++ darwin;
-+    homepage = "https://e-imzo.soliq.uz";
-+    license = lib.licenses.unfree;
-+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+    maintainers = with lib.maintainers; [ orzklv ];
-+  };
-+})
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+  - [x] x86_64-openbsd (cross)
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381583
+base-commit: 52381ec09dcf0aec959060e61baa3bec6af9a4c1

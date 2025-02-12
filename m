@@ -1,33 +1,17 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaml-language-server: fix strictDeps
-Date: Wed, 12 Feb 2025 20:10:56 +0000
-Message-ID: <380164.c2654741151@nixpkgs.nixlore.dev>
-In-Reply-To: <380164@nixpkgs.nixlore.dev>
-References: <380164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update flutter327: 3.27.1 -> 3.27.4
+Date: Wed, 12 Feb 2025 21:28:52 +0000
+Message-ID: <380086.r2613251416@nixpkgs.nixlore.dev>
+In-Reply-To: <380086@nixpkgs.nixlore.dev>
+References: <380086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380164#issuecomment-2654741151
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380086#pullrequestreview-2613251416
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380164`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- yaml-language-server
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- yaml-language-server
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

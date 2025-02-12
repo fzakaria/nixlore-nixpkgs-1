@@ -1,115 +1,156 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.pomegranate: 0.14.8 -> 1.1.0
-Date: Wed, 12 Feb 2025 23:09:44 +0000
-Message-ID: <381588.patch.3fd2f9b036c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312.cnvkit: cleanup & fix
+Date: Wed, 12 Feb 2025 23:09:45 +0000
+Message-ID: <381588.patch.ae0ca1c65a0b@nixpkgs.nixlore.dev>
 In-Reply-To: <381588@nixpkgs.nixlore.dev>
 References: <381588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381588/commits/3fd2f9b036c971d709abe7a90cd34be87c43b589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381588/commits/ae0ca1c65a0b1253ff3c3625f199bf0ebb590c45
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/jmschrei/pomegranate/compare/refs/tags/v0.14.8...v1.1.0
-
-Changelog: https://github.com/jmschrei/pomegranate/releases/tag/v1.1.0
 ---
- .../python-modules/pomegranate/default.nix    | 55 +++++++++++++------
- 1 file changed, 37 insertions(+), 18 deletions(-)
+ .../python-modules/cnvkit/default.nix         | 94 ++++++++++---------
+ 1 file changed, 51 insertions(+), 43 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pomegranate/default.nix b/pkgs/development/python-modules/pomegranate/default.nix
-index 071c15c7e100..cbf7630bfa6b 100644
---- a/pkgs/development/python-modules/pomegranate/default.nix
-+++ b/pkgs/development/python-modules/pomegranate/default.nix
-@@ -1,5 +1,6 @@
+diff --git a/pkgs/development/python-modules/cnvkit/default.nix b/pkgs/development/python-modules/cnvkit/default.nix
+index 168ba0b0882b..4911f8b004cd 100644
+--- a/pkgs/development/python-modules/cnvkit/default.nix
++++ b/pkgs/development/python-modules/cnvkit/default.nix
+@@ -1,31 +1,31 @@
  {
    lib,
-+  stdenv,
+-  fetchFromGitHub,
+-  rPackages,
    buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -7,45 +8,63 @@
-   setuptools,
- 
-   # dependencies
--  numpy,
--  joblib,
-+  apricot-select,
-   networkx,
-+  numpy,
++  fetchFromGitHub,
++  fetchpatch,
++
++  # dependencies
++  R,
+   biopython,
++  matplotlib,
+   numpy,
+-  scipy,
+-  scikit-learn,
+   pandas,
+-  matplotlib,
+-  reportlab,
+-  pysam,
+-  future,
+-  pillow,
+   pomegranate,
+   pyfaidx,
+-  python,
+-  pythonOlder,
+-  R,
++  pysam,
++  rPackages,
++  reportlab,
 +  scikit-learn,
-   scipy,
--  pyyaml,
--  cython,
-+  torch,
++  scipy,
 +
 +  # tests
 +  pytestCheckHook,
  }:
  
  buildPythonPackage rec {
-   pname = "pomegranate";
--  version = "0.14.8";
-+  version = "1.1.0";
-   pyproject = true;
+   pname = "cnvkit";
+   version = "0.9.12";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.7";
++  pyproject = true;
  
    src = fetchFromGitHub {
-     repo = pname;
-     owner = "jmschrei";
--    # no tags for recent versions: https://github.com/jmschrei/pomegranate/issues/974
-     tag = "v${version}";
--    hash = "sha256-PoDAtNm/snq4isotkoCTVYUuwr9AKKwiXIojUFMH/YE=";
-+    hash = "sha256-p2Gn0FXnsAHvRUeAqx4M1KH0+XvDl3fmUZZ7MiMvPSs=";
+     owner = "etal";
+@@ -34,50 +34,58 @@ buildPythonPackage rec {
+     hash = "sha256-ZdE3EUNZpEXRHTRKwVhuj3BWQWczpdFbg4pVr0+AHiQ=";
    };
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
++  patches = [
++    (fetchpatch {
++      name = "fix-numpy2-compat";
++      url = "https://github.com/etal/cnvkit/commit/5cb6aeaf40ea5572063cf9914c456c307b7ddf7a.patch";
++      hash = "sha256-VwGAMGKuX2Kx9xL9GX/PB94/7LkT0dSLbWIfVO8F9NI=";
++    })
++  ];
++
++  pythonRelaxDeps = [
++    # https://github.com/etal/cnvkit/issues/815
++    "pomegranate"
++  ];
++
++  # Numpy 2 compatibility
+   postPatch = ''
+-    # see https://github.com/etal/cnvkit/issues/589
+-    substituteInPlace setup.py \
+-      --replace 'joblib < 1.0' 'joblib'
+-    # see https://github.com/etal/cnvkit/issues/680
+-    substituteInPlace test/test_io.py \
+-      --replace 'test_read_vcf' 'dont_test_read_vcf'
++    substituteInPlace skgenome/intersect.py \
++      --replace-fail "np.string_" "np.bytes_"
+   '';
  
 -  propagatedBuildInputs = [
--    numpy
--    joblib
 +  dependencies = [
-+    apricot-select
-     networkx
-+    numpy
+     biopython
++    matplotlib
+     numpy
+-    scipy
+-    scikit-learn
+     pandas
+-    matplotlib
+-    reportlab
++    pomegranate
+     pyfaidx
+     pysam
+-    future
+-    pillow
+-    pomegranate
+     rPackages.DNAcopy
++    reportlab
 +    scikit-learn
-     scipy
--    pyyaml
--    cython
-+    torch
++    scipy
    ];
  
--  # https://github.com/etal/cnvkit/issues/815
--  passthru.skipBulkUpdate = true;
-+  pythonImportsCheck = [ "pomegranate" ];
-+
+-  nativeCheckInputs = [ R ];
++  pythonImportsCheck = [ "cnvlib" ];
+ 
+-  checkPhase = ''
+-    pushd test/
+-    ${python.interpreter} test_io.py
+-    ${python.interpreter} test_genome.py
+-    ${python.interpreter} test_cnvlib.py
+-    ${python.interpreter} test_commands.py
+-    ${python.interpreter} test_r.py
+-    popd # test/
+-  '';
 +  nativeCheckInputs = [
 +    pytestCheckHook
++    R
 +  ];
-+
-+  pytestFlagsArray = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-+    # AssertionError: Arrays are not almost equal to 6 decimals
-+    "--deselect=tests/distributions/test_normal_full.py::test_fit"
-+    "--deselect=tests/distributions/test_normal_full.py::test_from_summaries"
-+    "--deselect=tests/distributions/test_normal_full.py::test_serialization"
-+  ];
-+
+ 
+-  pythonImportsCheck = [ "cnvlib" ];
 +  disabledTests = [
-+    # AssertionError: Arrays are not almost equal to 6 decimals
-+    "test_sample"
++    # AttributeError: module 'pomegranate' has no attribute 'NormalDistribution'
++    # https://github.com/etal/cnvkit/issues/815
++    "test_batch"
++    "test_segment_hmm"
 +  ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "Probabilistic and graphical models for Python, implemented in cython for speed";
-     homepage = "https://github.com/jmschrei/pomegranate";
--    license = licenses.mit;
--    maintainers = with maintainers; [ rybern ];
-+    changelog = "https://github.com/jmschrei/pomegranate/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ rybern ];
+     homepage = "https://cnvkit.readthedocs.io";
+     description = "Python library and command-line software toolkit to infer and visualize copy number from high-throughput DNA sequencing data";
+     changelog = "https://github.com/etal/cnvkit/releases/tag/v${version}";
+-    license = licenses.asl20;
+-    maintainers = [ maintainers.jbedo ];
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.jbedo ];
    };
  }

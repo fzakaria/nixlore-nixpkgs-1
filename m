@@ -1,15 +1,24 @@
-From: "jooooscha" <jooooscha@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtile: package option ignored
-Date: Wed, 12 Feb 2025 09:52:25 +0000
-Message-ID: <380376.c2653185820@nixpkgs.nixlore.dev>
-In-Reply-To: <380376@nixpkgs.nixlore.dev>
-References: <380376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyseerr: fix noBrokenSymlinks
+Date: Wed, 12 Feb 2025 09:57:17 +0000
+Message-ID: <380532.rc1952329859@nixpkgs.nixlore.dev>
+In-Reply-To: <380532.patch.234ad6c85400@nixpkgs.nixlore.dev>
+References: <380532@nixpkgs.nixlore.dev> <380532.patch.234ad6c85400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380376#issuecomment-2653185820
-X-GitHub-Login: jooooscha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380532#discussion_r1952329859
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is probably a bug too. But I am not sure about that
+> diff --git a/pkgs/by-name/je/jellyseerr/package.nix b/pkgs/by-name/je/jellyseerr/package.nix
+> @@ -54,6 +54,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      runHook postBuild
+>    '';
+>  
+> +  postBuild = ''
+> +    # Clean up broken symlinks left behind by `pnpm prune`
+> +    pnpm store prune
+
+I wonder why this touches the contents of node_modules. The help page mentions that it only really cleans up the store

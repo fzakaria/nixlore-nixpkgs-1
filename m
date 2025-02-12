@@ -1,23 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 24.11 release note should mention that services.ddclient.usev4 uses a different syntax than services.ddclient.use
-Date: Wed, 12 Feb 2025 18:58:48 +0000
-Message-ID: <381485.c2654591472@nixpkgs.nixlore.dev>
-In-Reply-To: <381485@nixpkgs.nixlore.dev>
-References: <381485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remind: 05.02.03 -> 05.03.01
+Date: Wed, 12 Feb 2025 19:01:59 +0000
+Message-ID: <381518.merged.1739386919@nixpkgs.nixlore.dev>
+In-Reply-To: <381518@nixpkgs.nixlore.dev>
+References: <381518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381485#issuecomment-2654591472
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381518
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Coupled with the fact that ddclient module doesn't validate the config, it can causes someone (like me 😅) to simply change use to usev4, then forget to check that it ddclient still functions.
-
-The same happened to me 😅 (I monitor services with systemd, but ddclient happily "succeeds" even when it fails.)
-
-I looked at the usev4 NixOS option and saw that it has sensible defaults, so I removed my "usev4" config (that had been renamed from "use" for the NixOS 24.11 upgrade) and ddclient works again 🎉 
-
-I'm open to suggestions how to handle this better.
-
-CC @tomcur, due to introduction of the usev4 option, in https://github.com/NixOS/nixpkgs/pull/310303.
+Merged into master as 6536419863cd0abb2ecdb0687e166e72499ff902.

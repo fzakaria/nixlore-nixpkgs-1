@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Bwa-mem2: fix compilation issue
-Date: Wed, 12 Feb 2025 22:17:41 +0000
-Message-ID: <380725.rc1953480608@nixpkgs.nixlore.dev>
+Date: Wed, 12 Feb 2025 22:26:11 +0000
+Message-ID: <380725.rc1953488785@nixpkgs.nixlore.dev>
 In-Reply-To: <380725.rc1951723757@nixpkgs.nixlore.dev>
 References: <380725@nixpkgs.nixlore.dev> <380725.rc1951723757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380725#discussion_r1953480608
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380725#discussion_r1953488785
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +
 
-Thanks for the follow-up.
-Unfortunately, it now fails with `error: conflicting types for 'memset_s'`.
-Full logs: https://paste.glepage.com/raw/monkey-parrot-bear
+Ok, let's alias the troublesome function as before, but also in tests this time.

@@ -1,22 +1,18 @@
-From: "fortydeux" <fortydeux@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE: Multiple issues on latest unstable
-Date: Wed, 12 Feb 2025 22:20:00 +0000
-Message-ID: <380479.c2654967267@nixpkgs.nixlore.dev>
-In-Reply-To: <380479@nixpkgs.nixlore.dev>
-References: <380479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.BioExtAlign: bug fix and add test
+Date: Wed, 12 Feb 2025 22:24:45 +0000
+Message-ID: <380488.c2654974379@nixpkgs.nixlore.dev>
+In-Reply-To: <380488@nixpkgs.nixlore.dev>
+References: <380488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380479#issuecomment-2654967267
-X-GitHub-Login: fortydeux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380488#issuecomment-2654974379
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I experienced a similar issue after doing a system & home-manager flake update: No Panels/Widgets loading in Plasma, and errors when trying to add panels/widgets. 
+> Thanks ! I see it's the same error before the latest fix. Did you build it with [1f1570f](https://github.com/NixOS/nixpkgs/pull/380488/commits/1f1570f47a4f612e786eb157983966a371022262) ?
 
-I can also confirm what @dchrist22 stated... this appears to be an issue introduced by my home-manager config.
-A home-manager rollback resolved the issue on both affected systems, even though my core Plasma DE is declared in my system config. 
-
-I also found that a home-manager switch was running a long build process involving qtdeclarative-6.8.2... I'm not sure what this is a dependency of in my HM config. It seems if I allow that build to complete and switch into the new HM config, I run into the Plasma issue, and have to roll back my HM config to resolve. 
-
-That's as far as I've gotten for now!
+Yes, I have just checked out this commit and built `perl538Packages.BioBigFile`.
+It fails with `cp: cannot stat '../lib/x86_64/jkOwnLib.a': No such file or directory`.

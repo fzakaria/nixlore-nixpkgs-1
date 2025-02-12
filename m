@@ -1,17 +1,19 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] goverlay: move to `pkgs/by-name`, link libGL, and distro info fix
-Date: Wed, 12 Feb 2025 00:40:09 +0000
-Message-ID: <379786.c2652373683@nixpkgs.nixlore.dev>
-In-Reply-To: <379786@nixpkgs.nixlore.dev>
-References: <379786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sdl3: add wayland -> opengl assertion and allow building for windows
+Date: Wed, 12 Feb 2025 02:15:33 +0000
+Message-ID: <379714.r2610641972@nixpkgs.nixlore.dev>
+In-Reply-To: <379714@nixpkgs.nixlore.dev>
+References: <379714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379786#issuecomment-2652373683
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379714#pullrequestreview-2610641972
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> rpath is added in line 68, not sure why that doesn't work
+Approved.
 
-Does seem odd. I wonder if this worked earlier, but somehow a change to the qt wrapper function started overwriting those changes? Just speculating here.
+Thanks!
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glooctl: 1.18.6 -> 1.18.7
-Date: Wed, 12 Feb 2025 21:47:26 +0000
-Message-ID: <381482.merged.1739396846@nixpkgs.nixlore.dev>
-In-Reply-To: <381482@nixpkgs.nixlore.dev>
-References: <381482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ssh2-python: 1.1.2 -> 1.1.2.post1
+Date: Wed, 12 Feb 2025 21:48:33 +0000
+Message-ID: <381548.r2613285866@nixpkgs.nixlore.dev>
+In-Reply-To: <381548@nixpkgs.nixlore.dev>
+References: <381548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381548#pullrequestreview-2613285866
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 392a931c649d6fe283b4bdf17902b84583770842.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

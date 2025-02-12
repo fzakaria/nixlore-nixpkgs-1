@@ -1,51 +1,123 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "osbm" <osmanfbayram@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.dicom2nifti: fix build and add osbm as maintainer
-Date: Wed, 12 Feb 2025 13:27:22 +0000
-Message-ID: <381453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.dicom2nifti: fix build
+Date: Wed, 12 Feb 2025 13:27:23 +0000
+Message-ID: <381453.patch.14c2350eddc4@nixpkgs.nixlore.dev>
+In-Reply-To: <381453@nixpkgs.nixlore.dev>
+References: <381453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381453/commits/14c2350eddc4be0c1def19d1100b006f4840210c
 X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fixes: #380931
-
-I added a patch and missing test dependencies to the package. And i will remove the patch once that patch passes through to the new version. For that and i am highly interested in this package, i want to become a maintainer.
-
-Package maintainer: @bcdarwin
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/dicom2nifti/default.nix    | 58 +++++++++++++------
+ 1 file changed, 39 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381453
-base-commit: 4ef254b3bd20bd0553c903f124e2321d5814a370
+diff --git a/pkgs/development/python-modules/dicom2nifti/default.nix b/pkgs/development/python-modules/dicom2nifti/default.nix
+index 6df9a652fb6f..e9f5721a42a6 100644
+--- a/pkgs/development/python-modules/dicom2nifti/default.nix
++++ b/pkgs/development/python-modules/dicom2nifti/default.nix
+@@ -1,17 +1,24 @@
+ {
+-  lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pythonOlder,
+-  pytestCheckHook,
++  fetchpatch,
++  lib,
++
++  # build-system
++  setuptools,
++
++  # dependencies
+   gdcm,
+   nibabel,
+   numpy,
++  pillow,
+   pydicom,
+-  pylibjpeg,
+-  pylibjpeg-libjpeg,
+   scipy,
+-  setuptools,
++
++  # tests
++  pylibjpeg-libjpeg,
++  pylibjpeg,
++  pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -19,8 +26,6 @@ buildPythonPackage rec {
+   version = "2.5.1";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.6";
+-
+   # no tests in PyPI dist
+   src = fetchFromGitHub {
+     owner = "icometrix";
+@@ -29,9 +34,25 @@ buildPythonPackage rec {
+     hash = "sha256-lPaBKqYO8B138fCgeKH6vpwGQhN3JCOnDj5PgaYfRPA=";
+   };
+ 
++  patches = [
++    # Hotfix for the OverflowError in tests and package usage.
++    # TODO(@osbm): Remove this patch when the upstream is fixed.
++    # https://github.com/icometrix/dicom2nifti/pull/152
++    (fetchpatch {
++      url = "https://github.com/icometrix/dicom2nifti/pull/152/commits/dac9ff492bec6d13157e5712d774ec1ea349abff.patch";
++      name = "fix-integer-scaling.patch";
++      sha256 = "sha256-57t1a55sBasZzR64kUOqKzh+JiUwGWm8xMy8MN6FiaQ=";
++    })
++  ];
++
++  postPatch = ''
++    substituteInPlace tests/test_generic.py --replace-fail "from common" "from dicom2nifti.common"
++    substituteInPlace tests/test_ge.py --replace-fail "import convert_generic" "import dicom2nifti.convert_generic as convert_generic"
++  '';
++
+   build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     gdcm
+     nibabel
+     numpy
+@@ -39,24 +60,23 @@ buildPythonPackage rec {
+     scipy
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace tests/test_generic.py --replace-fail "from common" "from dicom2nifti.common"
+-    substituteInPlace tests/test_ge.py --replace-fail "import convert_generic" "import dicom2nifti.convert_generic as convert_generic"
+-  '';
++  pythonImportsCheck = [ "dicom2nifti" ];
+ 
+   nativeCheckInputs = [
+-    pytestCheckHook
++    pillow
+     pylibjpeg
+     pylibjpeg-libjpeg
++    pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "dicom2nifti" ];
+-
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/icometrix/dicom2nifti";
+     description = "Library for converting dicom files to nifti";
+     mainProgram = "dicom2nifti";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ bcdarwin ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      bcdarwin
++      osbm
++    ];
+   };
+ }

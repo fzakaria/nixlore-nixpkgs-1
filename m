@@ -1,15 +1,21 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Oterm 0.6.9: runtime error: No module named 'textualeffects'
-Date: Tue, 11 Feb 2025 23:31:05 +0000
-Message-ID: <366021.closed.1739316665@nixpkgs.nixlore.dev>
-In-Reply-To: <366021@nixpkgs.nixlore.dev>
-References: <366021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] display3d: init at 0.2.1
+Date: Wed, 12 Feb 2025 02:13:31 +0000
+Message-ID: <365657.r2610640045@nixpkgs.nixlore.dev>
+In-Reply-To: <365657@nixpkgs.nixlore.dev>
+References: <365657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366021
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365657#pullrequestreview-2610640045
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Tested on x86_64-linux, and it seems all works well!
+
+Thanks and welcome to Nixpkgs :)
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

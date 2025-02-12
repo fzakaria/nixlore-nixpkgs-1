@@ -1,20 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.tests.modules: create nix-unit test scaffolding
-Date: Wed, 12 Feb 2025 11:02:23 +0000
-Message-ID: <381342.c2653381406@nixpkgs.nixlore.dev>
-In-Reply-To: <381342@nixpkgs.nixlore.dev>
-References: <381342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Snort: init at 3.6.3.0
+Date: Wed, 12 Feb 2025 11:11:06 +0000
+Message-ID: <381363.c2653401481@nixpkgs.nixlore.dev>
+In-Reply-To: <381363@nixpkgs.nixlore.dev>
+References: <381363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381342#issuecomment-2653381406
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381363#issuecomment-2653401481
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We currently run the suite against multiple Nix versions. If we have a pairing of `nix-unit` for each of them, I suppose we can continue to do so.
-
-> allows to load the test for debugging into the `nix repl` as it is just an attribute set.
-
-Does that include intermediate values, like the whole `evalModules` result for example?
-In the example, it seems that the only exposed values are the ones that are compared.
+Is snort2 still a maintained release of snort? I don't know how incompatible snort 3 with snort 2 is, but it would be great to have a end-of-life date for snort 2 so it doesn't just stay around forever.

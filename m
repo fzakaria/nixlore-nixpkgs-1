@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "KSJ2000" <KSJ2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.{atd,atdgen-runtime, ...}: 2.15.0 -> 2.16.0
-Date: Wed, 12 Feb 2025 02:49:52 +0000
-Message-ID: <378289.c2652534851@nixpkgs.nixlore.dev>
-In-Reply-To: <378289@nixpkgs.nixlore.dev>
-References: <378289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] renpy: 8.3.1.24090601 -> 8.3.4.24120703; modernize derivation
+Date: Wed, 12 Feb 2025 08:07:43 +0000
+Message-ID: <378312.rc1952162990@nixpkgs.nixlore.dev>
+In-Reply-To: <378312.rc1948106357@nixpkgs.nixlore.dev>
+References: <378312@nixpkgs.nixlore.dev> <378312.rc1948106357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378289#issuecomment-2652534851
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378312#discussion_r1952162990
+X-GitHub-Login: KSJ2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the suggestion. I gave it a try. The “many packages” appear to be four (4). Result is there: #381337.
+> diff --git a/pkgs/by-name/re/renpy/package.nix b/pkgs/by-name/re/renpy/package.nix
+> @@ -1,89 +1,84 @@
+> [...]
+> +  version = "8.3.4.24120703";
+>  
+>    src = fetchFromGitHub {
+>      owner = "renpy";
+>      repo = "renpy";
+> -    rev = version;
+> -    hash = "sha256-k8mcDzaFngRF3Xl9cinUFU0T9sjxNIVrECUguARJVZ4=";
+> +    tag = "${finalAttrs.version}";
+
+yeah

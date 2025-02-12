@@ -1,17 +1,27 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "binarydigitz01" <binarydigitz01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Snort: init at 3.6.3.0
-Date: Wed, 12 Feb 2025 11:48:48 +0000
-Message-ID: <381363.c2653483597@nixpkgs.nixlore.dev>
-In-Reply-To: <381363@nixpkgs.nixlore.dev>
-References: <381363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] guile-websocket: init at 0.2.0
+Date: Wed, 12 Feb 2025 11:56:26 +0000
+Message-ID: <381168.rc1952509751@nixpkgs.nixlore.dev>
+In-Reply-To: <381168.rc1951332931@nixpkgs.nixlore.dev>
+References: <381168@nixpkgs.nixlore.dev> <381168.rc1951332931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381363#issuecomment-2653483597
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381168#discussion_r1952509751
+X-GitHub-Login: binarydigitz01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is snort2 still a maintained release of snort? I don't know how incompatible snort 3 with snort 2 is, but it would be great to have a end-of-life date for snort 2 so it doesn't just stay around forever.
+> diff --git a/pkgs/by-name/gu/guile-websocket/package.nix b/pkgs/by-name/gu/guile-websocket/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    guile
+> +    guile-gnutls
+> +  ];
+> +  doCheck = true;
+> +  makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
+> +
+> +  meta = with lib; {
+> +    description = "guile-websocket provides an implementation of the WebSocket protocol.";
 
-My proposal is that this will be removed after the 25.05 release is made. both snort2 and the old daq (https://github.com/NixOS/nixpkgs/blob/264707c5722ed06417628cd8e024f9e60edd1193/pkgs/by-name/da/daq/package.nix)
+I looked at their website and the git file tree, unfortunately no changelog is available AFAIK.

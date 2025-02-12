@@ -1,40 +1,75 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nixos-rebuild-ng: improve types in nix.switch_to_configuration
-Date: Wed, 12 Feb 2025 18:06:21 +0000
-Message-ID: <381511.patch.40f8433da41a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos-rebuild-ng: mock test correctly
+Date: Wed, 12 Feb 2025 18:06:22 +0000
+Message-ID: <381511.patch.5e34addab5b4@nixpkgs.nixlore.dev>
 In-Reply-To: <381511@nixpkgs.nixlore.dev>
 References: <381511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381511/commits/40f8433da41a0e8d7f6c252ab436c0d23b48f6e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381511/commits/5e34addab5b436920629e35674358680742cda64
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../nixos-rebuild-ng/src/tests/test_main.py   | 41 +++++++++++++++++--
+ 1 file changed, 38 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-index 79048f83e7fd..04ddaa6e762f 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-@@ -8,7 +8,7 @@ from importlib.resources import files
- from pathlib import Path
- from string import Template
- from subprocess import PIPE, CalledProcessError
--from typing import Final
-+from typing import Final, Literal
- from uuid import uuid4
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
+index c95840345a51..afb5929f00ce 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
+@@ -586,14 +586,49 @@ def test_execute_switch_rollback(mock_run: Any, tmp_path: Path) -> None:
+     nixpkgs_path = tmp_path / "nixpkgs"
+     nixpkgs_path.touch()
  
- from . import tmpdir
-@@ -554,7 +554,7 @@ def set_profile(
++    def run_side_effect(args: list[str], **kwargs: Any) -> CompletedProcess[str]:
++        if args[0] == "nix-instantiate":
++            return CompletedProcess([], 0, str(nixpkgs_path))
++        elif args[0] == "git":
++            return CompletedProcess([], 0, "")
++        else:
++            return CompletedProcess([], 0)
++
++    mock_run.side_effect = run_side_effect
++
+     nr.execute(
+-        ["nixos-rebuild", "switch", "--rollback", "--install-bootloader", "--no-reexec"]
++        [
++            "nixos-rebuild",
++            "switch",
++            "--rollback",
++            "--install-bootloader",
++            "--no-reexec",
++            "--no-flake",
++        ]
+     )
  
- def switch_to_configuration(
-     path_to_config: Path,
--    action: Action,
-+    action: Literal[Action.SWITCH, Action.BOOT, Action.TEST, Action.DRY_ACTIVATE],
-     target_host: Remote | None,
-     sudo: bool,
-     install_bootloader: bool = False,
+-    assert mock_run.call_count >= 2
+-    # ignoring update_nixpkgs_rev calls
++    assert mock_run.call_count == 4
+     mock_run.assert_has_calls(
+         [
++            call(
++                ["nix-instantiate", "--find-file", "nixpkgs"],
++                check=False,
++                stdout=PIPE,
++                **DEFAULT_RUN_KWARGS,
++            ),
++            call(
++                [
++                    "git",
++                    "-C",
++                    nixpkgs_path,
++                    "rev-parse",
++                    "--short",
++                    "HEAD",
++                ],
++                check=False,
++                capture_output=True,
++                **DEFAULT_RUN_KWARGS,
++            ),
+             call(
+                 [
+                     "nix-env",

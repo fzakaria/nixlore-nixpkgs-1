@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feishu: fix broken symlink to libcurl.so
-Date: Wed, 12 Feb 2025 07:06:59 +0000
-Message-ID: <380267.merged.1739344019@nixpkgs.nixlore.dev>
-In-Reply-To: <380267@nixpkgs.nixlore.dev>
-References: <380267@nixpkgs.nixlore.dev>
+Subject: Re: kickstart: derivation doesn't produce anything, empty $out
+Date: Wed, 12 Feb 2025 08:40:30 +0000
+Message-ID: <380408.c2653003614@nixpkgs.nixlore.dev>
+In-Reply-To: <380408@nixpkgs.nixlore.dev>
+References: <380408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380267
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380408#issuecomment-2653003614
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6051d95f79b57626250b1fa57004a741a55b7f5.
+Hi @chrillefkr, thanks for reporting this, I am not using anymore this tool but I don't why the tests passed with the latest update...
+This should be solved with #381399.

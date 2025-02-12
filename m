@@ -1,40 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.google-cloud-tasks: 2.18.0 -> 2.19.0
-Date: Wed, 12 Feb 2025 23:43:34 +0000
-Message-ID: <381597.patch.989efeac178c@nixpkgs.nixlore.dev>
-In-Reply-To: <381597@nixpkgs.nixlore.dev>
-References: <381597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimix-icon-theme: 2023-06-26 -> 2025.02.10
+Date: Wed, 12 Feb 2025 23:45:59 +0000
+Message-ID: <381581.c2655096262@nixpkgs.nixlore.dev>
+In-Reply-To: <381581@nixpkgs.nixlore.dev>
+References: <381581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381597/commits/989efeac178cd73ef14fbd472eeb648a616ccb4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381581#issuecomment-2655096262
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/google-cloud-tasks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/google-cloud-tasks/default.nix b/pkgs/development/python-modules/google-cloud-tasks/default.nix
-index ab7f27516afc..7514504fe4c1 100644
---- a/pkgs/development/python-modules/google-cloud-tasks/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-tasks/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-tasks";
--  version = "2.18.0";
-+  version = "2.19.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "google_cloud_tasks";
-     inherit version;
--    hash = "sha256-EaJrW0hzNAXMTqBmtPgaw1Pl+4VmQZubTTXUvRzuxYw=";
-+    hash = "sha256-SI75LvdCvyebJVRglJyCrv1FnxzgiBAj2eNzOsfHWy0=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381581`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimix-icon-theme

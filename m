@@ -1,27 +1,49 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mangohud: 0.7.2 -> 0.8.0
-Date: Wed, 12 Feb 2025 16:44:11 +0000
-Message-ID: <381317.c2654282225@nixpkgs.nixlore.dev>
-In-Reply-To: <381317@nixpkgs.nixlore.dev>
-References: <381317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libdeltachat: 1.155.3 -> 1.155.4
+Date: Wed, 12 Feb 2025 16:45:30 +0000
+Message-ID: <381502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381317#issuecomment-2654282225
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381502
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Works fine with Vulkan (including DXVK & VKD3D) programs, but OpenGL doesn't work.
-> 
-> I have tested `glxgears` and Minecraft, neither have `mangohud` working.
+Diff: https://github.com/deltachat/deltachat-core-rust/compare/refs/tags/v1.155.3...v1.155.4
 
-Strange, OpenGL and Vulkan are both working for me (although, I'm statically linking `spdlog` so I can run it on an older version of NixOS)
+Changelog: https://github.com/deltachat/deltachat-core-rust/blob/v1.155.4/CHANGELOG.md
 
-```
-XDG_DATA_DIRS= nix shell .#mangohud .#mesa-demos -c sh -c 'mangohud glxgears & mangohud vkgears'
-```
+## Things done
 
-![image](https://github.com/user-attachments/assets/a4a9cb9f-ff87-481d-be9f-e66dbf97c03e)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Are you getting any related errors? (also just in case you don't know, the `MANGOHUD=1` environment variable is only used by the Vulkan layer)
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381502
+base-commit: d9de10ce1d336e7e03706c3320b6540239c89dec

@@ -1,29 +1,19 @@
-From: "charlieegan3" <charlieegan3@users.noreply.github.com>
+From: "sjeandeaux" <sjeandeaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opa-envoy-plugin: init at 1.1.0-envoy-1
-Date: Wed, 12 Feb 2025 09:09:58 +0000
-Message-ID: <381198.rc1952252696@nixpkgs.nixlore.dev>
-In-Reply-To: <381198.rc1951799381@nixpkgs.nixlore.dev>
-References: <381198@nixpkgs.nixlore.dev> <381198.rc1951799381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go1.23.5 to go1.23.6
+Date: Wed, 12 Feb 2025 09:15:36 +0000
+Message-ID: <381410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381198#discussion_r1952252696
-X-GitHub-Login: charlieegan3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381410
+X-GitHub-Login: sjeandeaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opa-envoy-plugin/package.nix b/pkgs/by-name/op/opa-envoy-plugin/package.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +  fetchFromGitHub,
-> +  installShellFiles,
-> +
-> +  enableWasmEval ? false,
-> +}:
-> +
-> +assert
-> +  enableWasmEval && stdenv.hostPlatform.isDarwin
+Update go 1.23.x
 
-As this project is similar in many ways to OPA, this was copied from the open-policy-agent package, see here: https://github.com/NixOS/nixpkgs/blame/master/pkgs/by-name/op/open-policy-agent/package.nix#L11-L14. 
+hash = openssl dgst -sha256 -binary go1.23.6.src.tar.gz | openssl base64 -a
 
-Let me know if there is a preferred way to do such things now and I can get it updated.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381410
+base-commit: 7a4c8e8d0d6db84561750f21039153d6ca06400e

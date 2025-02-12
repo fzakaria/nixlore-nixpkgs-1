@@ -1,20 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] ci/eval/compare: Ignore null packages
-Date: Wed, 12 Feb 2025 21:42:53 +0000
-Message-ID: <381555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/eval/compare: Ignore null packages
+Date: Wed, 12 Feb 2025 21:42:54 +0000
+Message-ID: <381555.patch.f3a4bcf34ef0@nixpkgs.nixlore.dev>
+In-Reply-To: <381555@nixpkgs.nixlore.dev>
+References: <381555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381555/commits/f3a4bcf34ef0f108f607d880074f1f542922f27b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #381262.
+CI can fail to evaluate if a package is null:
+https://github.com/NixOS/nixpkgs/actions/runs/13209876145/job/36881335314?pr=380228
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 799273bf13dfbd3c108f1b8659b78e970cfe6f43)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/381555
-base-commit: f64bb34265251832ca728770257d86f10ff1404c
+ ci/eval/compare/maintainers.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
+index 64025c066f96..69748a629cff 100644
+--- a/ci/eval/compare/maintainers.nix
++++ b/ci/eval/compare/maintainers.nix
+@@ -24,8 +24,11 @@ let
+     pkg:
+     if (lib.attrsets.hasAttrByPath pkg.path pkgs) then
+       (
+-        if (builtins.tryEval (lib.attrsets.attrByPath pkg.path null pkgs)).success then
+-          true
++        let
++          value = lib.attrsets.attrByPath pkg.path null pkgs;
++        in
++        if (builtins.tryEval value).success then
++          if value != null then true else builtins.trace "${pkg.name} exists but is null" false
+         else
+           builtins.trace "Failed to access ${pkg.name} even though it exists" false
+       )

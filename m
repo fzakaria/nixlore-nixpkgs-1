@@ -1,36 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlcl: 24.3.2.330.1718 -> 24.4.1.042.1221
-Date: Thu, 13 Feb 2025 01:09:43 +0000
-Message-ID: <381618.patch.bbeb4ad82fc3@nixpkgs.nixlore.dev>
-In-Reply-To: <381618@nixpkgs.nixlore.dev>
-References: <381618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windowtolayer: init at 0-unstable-2025-01-26
+Date: Thu, 13 Feb 2025 01:17:41 +0000
+Message-ID: <381601.rc1953631635@nixpkgs.nixlore.dev>
+In-Reply-To: <381601.patch.d2c46961d654@nixpkgs.nixlore.dev>
+References: <381601@nixpkgs.nixlore.dev> <381601.patch.d2c46961d654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381618/commits/bbeb4ad82fc3d7a149c39980a2e1dd14fb3b7ba5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381601#discussion_r1953631635
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqlcl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/wi/windowtolayer/package.nix b/pkgs/by-name/wi/windowtolayer/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  cargoHash = "sha256-XuSlbBLWUkPsA0DYC4qemvAGyynkkuznA5FGBKRmNso=";
+> +  useFetchCargoVendor = true;
+> +
+> +  nativeBuildInputs = with python3Packages; [
+> +    python
+> +    rustfmt
+> +  ];
 
-diff --git a/pkgs/by-name/sq/sqlcl/package.nix b/pkgs/by-name/sq/sqlcl/package.nix
-index 27c8061ed5af..b8a33f1bac29 100644
---- a/pkgs/by-name/sq/sqlcl/package.nix
-+++ b/pkgs/by-name/sq/sqlcl/package.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sqlcl";
--  version = "24.3.2.330.1718";
-+  version = "24.4.1.042.1221";
- 
-   src = fetchurl {
-     url = "https://download.oracle.com/otn_software/java/sqldeveloper/sqlcl-${finalAttrs.version}.zip";
--    hash = "sha256-7+cC7RJ4fXtNwEoZvTc2pVPpChQXxhp2XafrTLny6pw=";
-+    hash = "sha256-IHiIWBz+V1au1KQzM5AslMkbFNCq7jgGLJeIYBkwSVk=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper unzip ];
+Why not just `python3`?
+
+```suggestion
+  nativeBuildInputs = [
+    python3
+    rustfmt
+  ];
+```
+
+ I think at least `with` shouldn't be really used here
+
+```suggestion
+  nativeBuildInputs = [
+    python3Packages.python
+    rustfmt
+  ];
+```

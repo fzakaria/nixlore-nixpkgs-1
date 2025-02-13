@@ -1,21 +1,69 @@
-From: "zvolin" <zvolin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_17.{clang,tblgen}: fix builds on aarch64
-Date: Thu, 13 Feb 2025 15:03:58 +0000
-Message-ID: <381163.c2656882755@nixpkgs.nixlore.dev>
-In-Reply-To: <381163@nixpkgs.nixlore.dev>
-References: <381163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.griffe: 1.5.6 -> 1.5.7
+Date: Thu, 13 Feb 2025 15:09:29 +0000
+Message-ID: <381382.c2656902863@nixpkgs.nixlore.dev>
+In-Reply-To: <381382@nixpkgs.nixlore.dev>
+References: <381382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381163#issuecomment-2656882755
-X-GitHub-Login: zvolin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381382#issuecomment-2656902863
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> there are not many packages which require llvm-17 on aarch64 linux 
+## `nixpkgs-review` result
 
-It's possible that the `nixpkgs-review` command tried to rebuild everything that depends on llvm then (without -17).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> and rather use some patch in an unmerged PR which seems non-trivial to verify if it has any unintended side-effects just marking llvm-17 broken on aarch64-linux seems like a better option to me.
+Command: `nixpkgs-review pr 381382`
 
-Makes sense. I lack experience to judge potential side-effects. I needed this change because I tried to use [swift 6.0](https://github.com/NixOS/nixpkgs/issues/343210#issuecomment-2510550142) but faced other issues with it further down the road and resigned in favor of docker. Thought I'll just submit a patch as I had it working
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- netbox_3_7
+- netbox_4_0
+
+  :white_check_mark: 39 packages built:
+
+- griffe (python312Packages.griffe)
+- griffe.dist (python312Packages.griffe.dist)
+- netbox (netbox_4_1)
+- python312Packages.mkdocstrings-python
+- python312Packages.mkdocstrings-python.dist
+- python312Packages.netbox-bgp
+- python312Packages.netbox-bgp.dist
+- python312Packages.netbox-documents
+- python312Packages.netbox-documents.dist
+- python312Packages.netbox-floorplan-plugin
+- python312Packages.netbox-floorplan-plugin.dist
+- python312Packages.netbox-interface-synchronization
+- python312Packages.netbox-interface-synchronization.dist
+- python312Packages.netbox-napalm-plugin
+- python312Packages.netbox-napalm-plugin.dist
+- python312Packages.netbox-plugin-prometheus-sd
+- python312Packages.netbox-plugin-prometheus-sd.dist
+- python312Packages.netbox-qrcode
+- python312Packages.netbox-qrcode.dist
+- python312Packages.netbox-reorder-rack
+- python312Packages.netbox-reorder-rack.dist
+- python312Packages.netbox-topology-views
+- python312Packages.netbox-topology-views.dist
+- python313Packages.griffe
+- python313Packages.griffe.dist
+- python313Packages.mkdocstrings-python
+- python313Packages.mkdocstrings-python.dist
+- python313Packages.netbox-bgp
+- python313Packages.netbox-bgp.dist
+- python313Packages.netbox-documents
+- python313Packages.netbox-documents.dist
+- python313Packages.netbox-interface-synchronization
+- python313Packages.netbox-interface-synchronization.dist
+- python313Packages.netbox-plugin-prometheus-sd
+- python313Packages.netbox-plugin-prometheus-sd.dist
+- python313Packages.netbox-qrcode
+- python313Packages.netbox-qrcode.dist
+- python313Packages.netbox-reorder-rack
+- python313Packages.netbox-reorder-rack.dist

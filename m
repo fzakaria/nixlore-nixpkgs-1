@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-snmp-exporter: 0.26.0 -> 0.28.0
-Date: Wed, 12 Feb 2025 22:52:25 +0000
-Message-ID: <370778.c2655016464@nixpkgs.nixlore.dev>
-In-Reply-To: <370778@nixpkgs.nixlore.dev>
-References: <370778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: remove `xcbuild`
+Date: Thu, 13 Feb 2025 00:54:09 +0000
+Message-ID: <370779.c2655187012@nixpkgs.nixlore.dev>
+In-Reply-To: <370779@nixpkgs.nixlore.dev>
+References: <370779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370778#issuecomment-2655016464
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370779#issuecomment-2655187012
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Frostman merge not permitted (#305350): 
-pkgs/servers/monitoring/prometheus/snmp-exporter.nix is not in pkgs/by-name/
+No, just wanted to have another look at go upstream. Besides `xcren` there are a couple of uses of `xcodebuild` but it is for IOS builds so I don't think it matters.

@@ -1,15 +1,25 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonic-lineup: fix and enable strictDeps
-Date: Wed, 12 Feb 2025 03:23:27 +0000
-Message-ID: <373832.merged.1739330607@nixpkgs.nixlore.dev>
-In-Reply-To: <373832@nixpkgs.nixlore.dev>
-References: <373832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frr: add optional grpc support via grpcSupport parameter
+Date: Thu, 13 Feb 2025 08:41:53 +0000
+Message-ID: <373865.rc1954059540@nixpkgs.nixlore.dev>
+In-Reply-To: <373865.patch.fb5b018fb436@nixpkgs.nixlore.dev>
+References: <373865@nixpkgs.nixlore.dev> <373865.patch.fb5b018fb436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373832
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373865#discussion_r1954059540
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a9dd57453301333a6baa2f2b325230549a1fc13.
+> diff --git a/pkgs/by-name/fr/frr/package.nix b/pkgs/by-name/fr/frr/package.nix
+> @@ -124,6 +133,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      net-snmp
+>    ] ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform elfutils) [
+>      elfutils
+> +  ] ++ lib.optionals grpcSupport [
+> +    grpc
+> +    protobuf
+> +    which
+
+Is `which` really a runtime dependency? If it's only used at buildtime, this should go into `nativeBuildInputs`.

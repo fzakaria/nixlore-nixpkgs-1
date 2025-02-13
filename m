@@ -1,15 +1,29 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asmjit: unstable-2023-04-28 -> unstable-2025-02-12
-Date: Thu, 13 Feb 2025 09:04:59 +0000
-Message-ID: <381684.merged.1739437499@nixpkgs.nixlore.dev>
-In-Reply-To: <381684@nixpkgs.nixlore.dev>
-References: <381684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pykickstart: init at 3.62
+Date: Thu, 13 Feb 2025 09:05:16 +0000
+Message-ID: <381653.rc1954100391@nixpkgs.nixlore.dev>
+In-Reply-To: <381653.rc1954060379@nixpkgs.nixlore.dev>
+References: <381653@nixpkgs.nixlore.dev> <381653.rc1954060379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381684
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381653#discussion_r1954100391
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67669fe70878ac0fe51f6bdc0f06438cf60d4ac6.
+> diff --git a/pkgs/by-name/py/pykickstart/package.nix b/pkgs/by-name/py/pykickstart/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    requests
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    gettext
+> +    git
+> +  ];
+> +
+
+What do you mean by "We don't carry a few packages necessary for testing"?
+If you need specific test dependencies, you can add them to this `nativeCheckInputs` list.
+Maybe I misunderstood your statement though.

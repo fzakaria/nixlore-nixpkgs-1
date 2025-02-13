@@ -1,27 +1,17 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] systemd: make systemd-ssh-generator work
-Date: Thu, 13 Feb 2025 14:18:00 +0000
-Message-ID: <372979.rc1954586178@nixpkgs.nixlore.dev>
-In-Reply-To: <372979.rc1941962129@nixpkgs.nixlore.dev>
-References: <372979@nixpkgs.nixlore.dev> <372979.rc1941962129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] make-initrd: use closureInfo again
+Date: Thu, 13 Feb 2025 17:32:57 +0000
+Message-ID: <372931.c2657299391@nixpkgs.nixlore.dev>
+In-Reply-To: <372931@nixpkgs.nixlore.dev>
+References: <372931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372979#discussion_r1954586178
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372931#issuecomment-2657299391
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-> @@ -633,14 +576,80 @@ in
-> [...]
-> -
-> +        services.sshd-keygen = {
-> +          description = "SSH Host Keys Generation";
-> +          unitConfig = {
-> +            ConditionFileNotEmpty = map (k: "|!${k.path}") cfg.hostKeys;
-> +          };
-> +          serviceConfig = {
-> +            Type = "oneshot";
+> @philiptaron how do you see that it triggers: [NixOS/nix#11503](https://github.com/NixOS/nix/issues/11503) ?
 
-I tried this in a vm and it's as I said before, sshd.service won't be able to start if you delete the host keys and RemainAfterExit is `yes`.
+Jörg, @Mic92, My evidence is circumstantial: most triggers of this bug cause `curl` to be erroneously redownloaded, and that's what I saw here when running the `nixosTests.installer.simple` test. Per Will, @ElvishJerricco, there are multiple ways to hit that, and my sniff test failed in this instance.

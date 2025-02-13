@@ -1,47 +1,130 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] windsurf: fix collision with vscode
-Date: Thu, 13 Feb 2025 07:23:00 +0000
-Message-ID: <381666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] windsurf: fix collision with vscode
+Date: Thu, 13 Feb 2025 07:23:01 +0000
+Message-ID: <381666.patch.8e72024b22cb@nixpkgs.nixlore.dev>
+In-Reply-To: <381666@nixpkgs.nixlore.dev>
+References: <381666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381666/commits/8e72024b22cb0accd1de05f4f822d40b99caef14
 X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-close https://github.com/NixOS/nixpkgs/issues/381627
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vscode/generic.nix | 26 +++++++++++---------
+ pkgs/by-name/wi/windsurf/package.nix         |  4 ++-
+ 2 files changed, 17 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381666
-base-commit: 3da8f728859e8f110d010d2ed4871ba2b38e9ada
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index c5f0c0b51673..8e2cc8d521ee 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -42,6 +42,8 @@
+   longName,
+   shortName,
+   pname,
++  libraryName ? "vscode",
++  iconName ? "vs${executableName}",
+   updateScript,
+   dontFixup ? false,
+   rev ? null,
+@@ -154,7 +156,7 @@ stdenv.mkDerivation (
+         comment = "Code Editing. Redefined.";
+         genericName = "Text Editor";
+         exec = "${executableName} %F";
+-        icon = "vs${executableName}";
++        icon = iconName;
+         startupNotify = true;
+         startupWMClass = shortName;
+         categories = [
+@@ -167,7 +169,7 @@ stdenv.mkDerivation (
+         actions.new-empty-window = {
+           name = "New Empty Window";
+           exec = "${executableName} --new-window %F";
+-          icon = "vs${executableName}";
++          icon = iconName;
+         };
+       })
+       (makeDesktopItem {
+@@ -176,7 +178,7 @@ stdenv.mkDerivation (
+         comment = "Code Editing. Redefined.";
+         genericName = "Text Editor";
+         exec = executableName + " --open-url %U";
+-        icon = "vs${executableName}";
++        icon = iconName;
+         startupNotify = true;
+         startupWMClass = shortName;
+         categories = [
+@@ -185,7 +187,7 @@ stdenv.mkDerivation (
+           "Development"
+           "IDE"
+         ];
+-        mimeTypes = [ "x-scheme-handler/vs${executableName}" ];
++        mimeTypes = [ "x-scheme-handler/${iconName}" ];
+         keywords = [ "vscode" ];
+         noDisplay = true;
+       })
+@@ -244,23 +246,23 @@ stdenv.mkDerivation (
+           ''
+         else
+           ''
+-            mkdir -p "$out/lib/vscode" "$out/bin"
+-            cp -r ./* "$out/lib/vscode"
++            mkdir -p "$out/lib/${libraryName}" "$out/bin"
++            cp -r ./* "$out/lib/${libraryName}"
+ 
+-            ln -s "$out/lib/vscode/bin/${sourceExecutableName}" "$out/bin/${executableName}"
++            ln -s "$out/lib/${libraryName}/bin/${sourceExecutableName}" "$out/bin/${executableName}"
+ 
+             # These are named vscode.png, vscode-insiders.png, etc to match the name in upstream *.deb packages.
+             mkdir -p "$out/share/pixmaps"
+-            cp "$out/lib/vscode/resources/app/resources/linux/code.png" "$out/share/pixmaps/vs${executableName}.png"
++            cp "$out/lib/${libraryName}/resources/app/resources/linux/code.png" "$out/share/pixmaps/${iconName}.png"
+ 
+             # Override the previously determined VSCODE_PATH with the one we know to be correct
+-            sed -i "/ELECTRON=/iVSCODE_PATH='$out/lib/vscode'" "$out/bin/${executableName}"
+-            grep -q "VSCODE_PATH='$out/lib/vscode'" "$out/bin/${executableName}" # check if sed succeeded
++            sed -i "/ELECTRON=/iVSCODE_PATH='$out/lib/${libraryName}'" "$out/bin/${executableName}"
++            grep -q "VSCODE_PATH='$out/lib/${libraryName}'" "$out/bin/${executableName}" # check if sed succeeded
+ 
+             # Remove native encryption code, as it derives the key from the executable path which does not work for us.
+             # The credentials should be stored in a secure keychain already, so the benefit of this is questionable
+             # in the first place.
+-            rm -rf $out/lib/vscode/resources/app/node_modules/vscode-encrypt
++            rm -rf $out/lib/${libraryName}/resources/app/node_modules/vscode-encrypt
+           ''
+       )
+       + ''
+@@ -327,7 +329,7 @@ stdenv.mkDerivation (
+         --add-needed ${libglvnd}/lib/libGLESv2.so.2 \
+         --add-needed ${libglvnd}/lib/libGL.so.1 \
+         --add-needed ${libglvnd}/lib/libEGL.so.1 \
+-        $out/lib/vscode/${executableName}
++        $out/lib/${libraryName}/${executableName}
+     '';
+ 
+     inherit meta;
+diff --git a/pkgs/by-name/wi/windsurf/package.nix b/pkgs/by-name/wi/windsurf/package.nix
+index 92cb26bffc61..3e4d6f4f1dc5 100644
+--- a/pkgs/by-name/wi/windsurf/package.nix
++++ b/pkgs/by-name/wi/windsurf/package.nix
+@@ -13,7 +13,7 @@ let
+     (lib.importJSON ./info.json)."${stdenv.hostPlatform.system}"
+       or (throw "windsurf: unsupported system ${stdenv.hostPlatform.system}");
+ in
+-callPackage vscode-generic rec {
++callPackage vscode-generic {
+   inherit commandLineArgs useVSCodeRipgrep;
+ 
+   inherit (info) version vscodeVersion;
+@@ -22,6 +22,8 @@ callPackage vscode-generic rec {
+   executableName = "windsurf";
+   longName = "Windsurf";
+   shortName = "windsurf";
++  libraryName = "windsurf";
++  iconName = "windsurf";
+ 
+   sourceRoot = if stdenv.hostPlatform.isDarwin then "Windsurf.app" else "Windsurf";
+ 

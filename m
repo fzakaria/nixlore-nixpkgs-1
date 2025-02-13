@@ -1,13 +1,13 @@
-From: "pta2002" <pta2002@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jellyseerr: fix noBrokenSymlinks
-Date: Thu, 13 Feb 2025 09:17:24 +0000
-Message-ID: <380532.rc1954120466@nixpkgs.nixlore.dev>
-In-Reply-To: <380532.rc1952344267@nixpkgs.nixlore.dev>
-References: <380532@nixpkgs.nixlore.dev> <380532.rc1952344267@nixpkgs.nixlore.dev>
+Date: Thu, 13 Feb 2025 11:37:41 +0000
+Message-ID: <380532.rc1954340614@nixpkgs.nixlore.dev>
+In-Reply-To: <380532.rc1952329859@nixpkgs.nixlore.dev>
+References: <380532@nixpkgs.nixlore.dev> <380532.rc1952329859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380532#discussion_r1954120466
-X-GitHub-Login: pta2002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380532#discussion_r1954340614
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Clean up broken symlinks left behind by `pnpm prune`
 > +    pnpm store prune
 
-Maybe it's best to take the approach of e.g. https://github.com/NixOS/nixpkgs/pull/378937 and disable the warning, if it all seems to work? If not, the first approach with find seems like it should probably be work
+`pnpm prune` removes for example dev dependencies from `node_modules`, and `pnpm prune store` should only touch the store and nothing in `node_modules`. I don't think `pnpm store prune` helps with the broken symlink issue

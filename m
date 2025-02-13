@@ -1,20 +1,30 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ufbt: init at 0.2.5, flipperzero-toolchain: init at 39
-Date: Thu, 13 Feb 2025 15:24:58 +0000
-Message-ID: <381255.c2656949579@nixpkgs.nixlore.dev>
-In-Reply-To: <381255@nixpkgs.nixlore.dev>
-References: <381255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pysaml2: 7.5.0 -> 7.5.2
+Date: Thu, 13 Feb 2025 15:54:12 +0000
+Message-ID: <381222.rc1954778527@nixpkgs.nixlore.dev>
+In-Reply-To: <381222.rc1951587225@nixpkgs.nixlore.dev>
+References: <381222@nixpkgs.nixlore.dev> <381222.rc1951587225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381255#issuecomment-2656949579
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381222#discussion_r1954778527
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash the commits into something like this (in this order):
-```
-maintainers: add CodeRadu
-flipperzero-toolchain: init at 39
-ufbt: init at 0.2.5
-```
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -12419,6 +12419,16 @@ self: super: with self; {
+> [...]
+> +    src = pkgs.fetchFromGitHub {
+> +      owner = "pyca";
+> +      repo = "pyopenssl";
+> +      tag = version;
+> +      hash = "sha256-/TQnDWdycN4hQ7ZGvBhMJEZVafmL+0wy9eJ8hC6rfio=";
+> +    };
+> +  });
+> +
+
+I'm not fond of this duplication.
+There is an initiative to switch to `cryptography` upstream: https://github.com/IdentityPython/pysaml2/pull/977
+
+Maybe, we could wait a bit to see how this turns out.

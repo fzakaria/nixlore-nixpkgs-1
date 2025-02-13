@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnu-shepherd: 1.0.1 -> 1.0.2
-Date: Thu, 13 Feb 2025 01:24:08 +0000
-Message-ID: <381619.patch.cd99068bb0dc@nixpkgs.nixlore.dev>
-In-Reply-To: <381619@nixpkgs.nixlore.dev>
-References: <381619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stack-client: init at 5.3.1
+Date: Thu, 13 Feb 2025 01:24:21 +0000
+Message-ID: <381572.rc1953635854@nixpkgs.nixlore.dev>
+In-Reply-To: <381572.patch.2e3bbcb2cded@nixpkgs.nixlore.dev>
+References: <381572@nixpkgs.nixlore.dev> <381572.patch.2e3bbcb2cded@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381619/commits/cd99068bb0dcef264ccfc55095ab81ef09c63a37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381572#discussion_r1953635854
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnu-shepherd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/st/stack-client/package.nix b/pkgs/by-name/st/stack-client/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +    ];
+> +
+> +    meta = with lib; {
+> +      description = "C++ Qt client library for Libre Graph API";
+> +      homepage = "https://github.com/owncloud/libre-graph-api-cpp-qt-client";
+> +      license = licenses.asl20;
+> +      platforms = platforms.linux;
+> +    };
 
-diff --git a/pkgs/by-name/gn/gnu-shepherd/package.nix b/pkgs/by-name/gn/gnu-shepherd/package.nix
-index 4b573b1712f1..964176154388 100644
---- a/pkgs/by-name/gn/gnu-shepherd/package.nix
-+++ b/pkgs/by-name/gn/gnu-shepherd/package.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnu-shepherd";
--  version = "1.0.1";
-+  version = "1.0.2";
- 
-   src = fetchurl {
-     url = "mirror://gnu/shepherd/shepherd-${version}.tar.gz";
--    hash = "sha256-iV0AUeHMRzsfefY5E3d7TRX4nxbQpyN3QXbaEC4nEMU=";
-+    hash = "sha256-30usBLSwR2+o+e0TgpKsLMVLQwS17v2FntSJLU+ZJL8=";
-   };
- 
-   configureFlags = [ "--localstatedir=/" ];
+this should be its own package in its own directory

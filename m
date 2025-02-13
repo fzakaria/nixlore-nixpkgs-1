@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pip-audit: 2.7.3 -> 2.8.0
-Date: Thu, 13 Feb 2025 22:40:12 +0000
-Message-ID: <381879.c2657859196@nixpkgs.nixlore.dev>
-In-Reply-To: <381879@nixpkgs.nixlore.dev>
-References: <381879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hawkeye: init at 6.0.0
+Date: Thu, 13 Feb 2025 22:41:25 +0000
+Message-ID: <381686.c2657860820@nixpkgs.nixlore.dev>
+In-Reply-To: <381686@nixpkgs.nixlore.dev>
+References: <381686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381879#issuecomment-2657859196
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381686#issuecomment-2657860820
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,23 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 381879`
+Command: `nixpkgs-review pr 381686`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- checkov
-- checkov.dist
-
-  :white_check_mark: 8 packages built:
-
-- cyclonedx-python
-- cyclonedx-python.dist
-- pip-audit
-- pip-audit.dist
-- python312Packages.cyclonedx-python-lib
-- python312Packages.cyclonedx-python-lib.dist
-- python313Packages.cyclonedx-python-lib
-- python313Packages.cyclonedx-python-lib.dist
+- hawkeye

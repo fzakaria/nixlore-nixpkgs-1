@@ -1,18 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.{textual,textual-dev}: fix build, python312Packages.textual-serve: init at 1.1.1
-Date: Thu, 13 Feb 2025 23:41:10 +0000
-Message-ID: <381030.c2657934669@nixpkgs.nixlore.dev>
-In-Reply-To: <381030@nixpkgs.nixlore.dev>
-References: <381030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Bwa-mem2: fix compilation issue
+Date: Thu, 13 Feb 2025 23:44:15 +0000
+Message-ID: <380725.c2657938168@nixpkgs.nixlore.dev>
+In-Reply-To: <380725@nixpkgs.nixlore.dev>
+References: <380725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381030#issuecomment-2657934669
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380725#issuecomment-2657938168
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for addressing this issue @gepbird!
-I opened https://github.com/NixOS/nixpkgs/pull/381825 without knowing about this PR.
-Would you be fine if we merged mine? Otherwise, my feedback for this PR would consist in the diff between our approaches.
-If you prefer, we can iterate on this one, tell me works out best for you :)
+Almost there ! Could you check libsafestring.a is indeed in $out/lib for safestring ?

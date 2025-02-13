@@ -1,129 +1,45 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: lldb_14
-Date: Thu, 13 Feb 2025 22:18:44 +0000
-Message-ID: <381880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openrgb: 0.9 -> 1.0rc1
+Date: Thu, 13 Feb 2025 22:20:35 +0000
+Message-ID: <381881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381880
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381881
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Unstable (25.05)
-
-### Steps to reproduce
-
-`nix-shell -p lldb_14`
-
-### Can Hydra reproduce this build failure?
-
-The last build job was manually cancelled.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/289601669
-
-### Relevant log output
-
-```console
-...
--- Installing: /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6/bin/lldb
--- Installing: /nix/store/cp8qzly18x4dncza6a7z6kxhvs3v9000-lldb-14.0.6-lib/lib/liblldbIntelFeatures.so.14
--- Installing: /nix/store/cp8qzly18x4dncza6a7z6kxhvs3v9000-lldb-14.0.6-lib/lib/liblldbIntelFeatures.so
--- Up-to-date: /nix/store/cp8qzly18x4dncza6a7z6kxhvs3v9000-lldb-14.0.6-lib/lib/liblldbIntelFeatures.so.14
--- Up-to-date: /nix/store/cp8qzly18x4dncza6a7z6kxhvs3v9000-lldb-14.0.6-lib/lib/liblldbIntelFeatures.so
--- Installing: /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6/bin/lldb-instr
--- Installing: /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6/bin/lldb-vscode
--- Installing: /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6/bin/lldb-server
-Running phase: fixupPhase
-shrinking RPATHs of ELF executables and libraries in /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6
-shrinking /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6/bin/lldb-argdumper
-shrinking /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6/bin/lldb-instr
-shrinking /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6/bin/lldb-vscode
-shrinking /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6/bin/lldb-server
-shrinking /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6/bin/.lldb-wrapped
-checking for references to /build/ in /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6...
-patching script interpreter paths in /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6
-stripping (with command strip and flags -S -p) in  /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6/bin
-shrinking RPATHs of ELF executables and libraries in /nix/store/658ygqrlwzfbxym9kayqmrfb21yb3ws8-lldb-14.0.6-dev
-checking for references to /build/ in /nix/store/658ygqrlwzfbxym9kayqmrfb21yb3ws8-lldb-14.0.6-dev...
-patching script interpreter paths in /nix/store/658ygqrlwzfbxym9kayqmrfb21yb3ws8-lldb-14.0.6-dev
-shrinking RPATHs of ELF executables and libraries in /nix/store/cp8qzly18x4dncza6a7z6kxhvs3v9000-lldb-14.0.6-lib
-shrinking /nix/store/cp8qzly18x4dncza6a7z6kxhvs3v9000-lldb-14.0.6-lib/lib/liblldb.so.14.0.6
-shrinking /nix/store/cp8qzly18x4dncza6a7z6kxhvs3v9000-lldb-14.0.6-lib/lib/liblldbIntelFeatures.so.14
-checking for references to /build/ in /nix/store/cp8qzly18x4dncza6a7z6kxhvs3v9000-lldb-14.0.6-lib...
-patching script interpreter paths in /nix/store/cp8qzly18x4dncza6a7z6kxhvs3v9000-lldb-14.0.6-lib
-stripping (with command strip and flags -S -p) in  /nix/store/cp8qzly18x4dncza6a7z6kxhvs3v9000-lldb-14.0.6-lib/lib
-rewriting symlink /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6/share/vscode/extensions/llvm-org.lldb-vscode-0.1.0/bin/lldb-vscode to be relative to /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6
-ERROR: noBrokenSymlinks: the symlink /nix/store/cp8qzly18x4dncza6a7z6kxhvs3v9000-lldb-14.0.6-lib/lib/python3.12/site-packages/lldb/lldb-argdumper points to a missing target /nix/store/cp8qzly18x4dncza6a7z6kxhvs3v9000-lldb-14.0.6-lib/bin/lldb-argdumper
-ERROR: noBrokenSymlinks: found 1 dangling symlinks and 0 reflexive symlinks
-error: builder for '/nix/store/kg6bbfa13kw3pi0wzadlhh3jm9lyn3b7-lldb-14.0.6.drv' failed with exit code 1;
-       last 25 log lines:
-       > -- Installing: /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6/bin/lldb-instr
-       > -- Installing: /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6/bin/lldb-vscode
-       > -- Installing: /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6/bin/lldb-server
-       > Running phase: fixupPhase
-       > shrinking RPATHs of ELF executables and libraries in /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6
-       > shrinking /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6/bin/lldb-argdumper
-       > shrinking /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6/bin/lldb-instr
-       > shrinking /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6/bin/lldb-vscode
-       > shrinking /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6/bin/lldb-server
-       > shrinking /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6/bin/.lldb-wrapped
-       > checking for references to /build/ in /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6...
-       > patching script interpreter paths in /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6
-       > stripping (with command strip and flags -S -p) in  /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6/bin
-       > shrinking RPATHs of ELF executables and libraries in /nix/store/658ygqrlwzfbxym9kayqmrfb21yb3ws8-lldb-14.0.6-dev
-       > checking for references to /build/ in /nix/store/658ygqrlwzfbxym9kayqmrfb21yb3ws8-lldb-14.0.6-dev...
-       > patching script interpreter paths in /nix/store/658ygqrlwzfbxym9kayqmrfb21yb3ws8-lldb-14.0.6-dev
-       > shrinking RPATHs of ELF executables and libraries in /nix/store/cp8qzly18x4dncza6a7z6kxhvs3v9000-lldb-14.0.6-lib
-       > shrinking /nix/store/cp8qzly18x4dncza6a7z6kxhvs3v9000-lldb-14.0.6-lib/lib/liblldb.so.14.0.6
-       > shrinking /nix/store/cp8qzly18x4dncza6a7z6kxhvs3v9000-lldb-14.0.6-lib/lib/liblldbIntelFeatures.so.14
-       > checking for references to /build/ in /nix/store/cp8qzly18x4dncza6a7z6kxhvs3v9000-lldb-14.0.6-lib...
-       > patching script interpreter paths in /nix/store/cp8qzly18x4dncza6a7z6kxhvs3v9000-lldb-14.0.6-lib
-       > stripping (with command strip and flags -S -p) in  /nix/store/cp8qzly18x4dncza6a7z6kxhvs3v9000-lldb-14.0.6-lib/lib
-       > rewriting symlink /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6/share/vscode/extensions/llvm-org.lldb-vscode-0.1.0/bin/lldb-vscode to be relative to /nix/store/a6j3rrig42wkhy1vxipkd7mfvfk0g6nz-lldb-14.0.6
-       > ERROR: noBrokenSymlinks: the symlink /nix/store/cp8qzly18x4dncza6a7z6kxhvs3v9000-lldb-14.0.6-lib/lib/python3.12/site-packages/lldb/lldb-argdumper points to a missing target /nix/store/cp8qzly18x4dncza6a7z6kxhvs3v9000-lldb-14.0.6-lib/bin/lldb-argdumper
-       > ERROR: noBrokenSymlinks: found 1 dangling symlinks and 0 reflexive symlinks
-       For full logs, run 'nix log /nix/store/kg6bbfa13kw3pi0wzadlhh3jm9lyn3b7-lldb-14.0.6.drv'.
-```
-
-### Additional context
-
-Same error when running `nix-shell -p lldb`.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.11, Athena OS, 25.05 (Warbler), 25.05beta743381.825479c345a7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - channels(root): `"home-manager, nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-### Notify maintainers
-
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/381880
+GitHub: https://github.com/NixOS/nixpkgs/pull/381881
+base-commit: 158d441ea06cf9d8fbf43d25a40c8d763b64329e

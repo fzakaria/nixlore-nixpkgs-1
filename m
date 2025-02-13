@@ -1,17 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hyprpolkitagent: authentication dialog does not open
-Date: Thu, 13 Feb 2025 15:56:36 +0000
-Message-ID: <381785.c2657043206@nixpkgs.nixlore.dev>
-In-Reply-To: <381785@nixpkgs.nixlore.dev>
-References: <381785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nextcloud: 29.0.11 -> 29.0.12, 30.0.5 -> 30.0.6
+Date: Thu, 13 Feb 2025 15:57:30 +0000
+Message-ID: <381794.r2615503992@nixpkgs.nixlore.dev>
+In-Reply-To: <381794@nixpkgs.nixlore.dev>
+References: <381794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381785#issuecomment-2657043206
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381794#pullrequestreview-2615503992
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm running it in my config  without issue: `"${lib.getExe' pkgs.systemd "systemctl"} --user start hyprpolkitagent"`
+Approved.
 
-EDIT: Since I use uwsm, tried the other method and it worked, as well.
+LGTM!
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

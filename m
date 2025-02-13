@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-translate: 3.19.0 -> 3.20.0
-Date: Thu, 13 Feb 2025 15:04:22 +0000
-Message-ID: <381594.r2615311193@nixpkgs.nixlore.dev>
-In-Reply-To: <381594@nixpkgs.nixlore.dev>
-References: <381594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentofu-ls: init at 0-unstable-2025-01-01
+Date: Thu, 13 Feb 2025 15:04:26 +0000
+Message-ID: <381757.merged.1739459066@nixpkgs.nixlore.dev>
+In-Reply-To: <381757@nixpkgs.nixlore.dev>
+References: <381757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381594#pullrequestreview-2615311193
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381757
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 4b4d31eb3cfd019d618d505d583d28a4b689593b.

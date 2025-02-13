@@ -1,17 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discussion about the use of `sudo` and `--use-remote-sudo` with `nixos-rebuild` (`switch`)
-Date: Thu, 13 Feb 2025 20:03:37 +0000
-Message-ID: <381814.c2657598467@nixpkgs.nixlore.dev>
-In-Reply-To: <381814@nixpkgs.nixlore.dev>
-References: <381814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos-rebuild-ng: improve tests
+Date: Thu, 13 Feb 2025 20:05:32 +0000
+Message-ID: <381842.r2616105246@nixpkgs.nixlore.dev>
+In-Reply-To: <381842@nixpkgs.nixlore.dev>
+References: <381842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381814#issuecomment-2657598467
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381842#pullrequestreview-2616105246
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant The context is that the NixOS manual currently recommends `--use-remote-sudo` for local activation for what I consider to be dubious reasons and I think we should probably undo that change.
+Approved.
 
-(I think the Matrix room logs are meant to be public?)
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

@@ -1,15 +1,19 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] make-initrd: use closureInfo again
-Date: Thu, 13 Feb 2025 19:13:19 +0000
-Message-ID: <372931.r2615998331@nixpkgs.nixlore.dev>
-In-Reply-To: <372931@nixpkgs.nixlore.dev>
-References: <372931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix: restructure default for system-features
+Date: Thu, 13 Feb 2025 21:22:21 +0000
+Message-ID: <372878.r2616249942@nixpkgs.nixlore.dev>
+In-Reply-To: <372878@nixpkgs.nixlore.dev>
+References: <372878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372931#pullrequestreview-2615998331
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372878#pullrequestreview-2616249942
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See above comment about `jq` for the installer tests.
+Approved.
+
+LGTM. Thanks!
+
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>

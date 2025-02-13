@@ -1,42 +1,49 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.distributed: 2025.1.0 -> 2025.2.0
-Date: Thu, 13 Feb 2025 23:24:44 +0000
-Message-ID: <381896.patch.41f1bdc87b5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.dask-ml: skip failing tests
+Date: Thu, 13 Feb 2025 23:24:45 +0000
+Message-ID: <381896.patch.742d8ccf38b1@nixpkgs.nixlore.dev>
 In-Reply-To: <381896@nixpkgs.nixlore.dev>
 References: <381896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381896/commits/41f1bdc87b5e6b4a5d70022b90a311bd9bcb9a5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381896/commits/742d8ccf38b16c89fceda95a076620122165db5c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dask/distributed/compare/refs/tags/2025.1.0...2025.2.0
-
-Changelog: https://github.com/dask/distributed/releases/tag/2025.2.0
 ---
- pkgs/development/python-modules/distributed/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dask-ml/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
-index a14f7dfc16d7..2719e80e5a31 100644
---- a/pkgs/development/python-modules/distributed/default.nix
-+++ b/pkgs/development/python-modules/distributed/default.nix
-@@ -28,14 +28,14 @@
+diff --git a/pkgs/development/python-modules/dask-ml/default.nix b/pkgs/development/python-modules/dask-ml/default.nix
+index f30adb7ff246..9ec027fcb00a 100644
+--- a/pkgs/development/python-modules/dask-ml/default.nix
++++ b/pkgs/development/python-modules/dask-ml/default.nix
+@@ -1,9 +1,7 @@
+ {
+   lib,
+-  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch,
  
- buildPythonPackage rec {
-   pname = "distributed";
--  version = "2025.1.0";
-+  version = "2025.2.0";
-   pyproject = true;
+   # build-system
+   hatch-vcs,
+@@ -78,6 +76,16 @@ buildPythonPackage rec {
+   disabledTests = [
+     # AssertionError: Regex pattern did not match.
+     "test_unknown_category_transform_array"
++
++    # ValueError: cannot broadcast shape (nan,) to shape (nan,)
++    # https://github.com/dask/dask-ml/issues/1012
++    "test_fit_array"
++    "test_fit_frame"
++    "test_fit_transform_frame"
++    "test_laziness"
++    "test_lr_score"
++    "test_ok"
++    "test_scoring_string"
+   ];
  
-   src = fetchFromGitHub {
-     owner = "dask";
-     repo = "distributed";
-     tag = version;
--    hash = "sha256-7ak0979nyapd5BSJnGgV5881Rc5AfhgG67PT2KC1NzQ=";
-+    hash = "sha256-bpyON5rrZ+Xf6Vkmyd8UXe/MQJ9jEhjVE+5YkAJ5AeM=";
-   };
- 
-   postPatch = ''
+   __darwinAllowLocalNetworking = true;

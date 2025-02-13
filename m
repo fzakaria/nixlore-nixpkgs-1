@@ -1,44 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "orzklv" <orzklv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pay-respects: 0.6.12 -> 0.6.13
-Date: Thu, 13 Feb 2025 03:49:18 +0000
-Message-ID: <381644.patch.a71964835b0a@nixpkgs.nixlore.dev>
-In-Reply-To: <381644@nixpkgs.nixlore.dev>
-References: <381644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] e-imzo: init at 4.64
+Date: Thu, 13 Feb 2025 03:49:23 +0000
+Message-ID: <381582.rc1953763008@nixpkgs.nixlore.dev>
+In-Reply-To: <381582.rc1953751693@nixpkgs.nixlore.dev>
+References: <381582@nixpkgs.nixlore.dev> <381582.rc1953751693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381644/commits/a71964835b0aa3d21d9f2636cd1e8fb8206a58bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381582#discussion_r1953763008
+X-GitHub-Login: orzklv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/pay-respects/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/e-/e-imzo/package.nix b/pkgs/by-name/e-/e-imzo/package.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +    curl
+> +    ccid
+> +    pcsclite
+> +    pcsc-tools
+> +  ];
+> +
+> +  installPhase = ''
+> +    # Executables folder
 
-diff --git a/pkgs/by-name/pa/pay-respects/package.nix b/pkgs/by-name/pa/pay-respects/package.nix
-index dd5c3b3857e0..87347e27f763 100644
---- a/pkgs/by-name/pa/pay-respects/package.nix
-+++ b/pkgs/by-name/pa/pay-respects/package.nix
-@@ -8,18 +8,18 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "pay-respects";
--  version = "0.6.12";
-+  version = "0.6.13";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "iff";
-     repo = "pay-respects";
-     rev = "v${version}";
--    hash = "sha256-lDIhI9CnWwVVGyAJAS3gDUEkeXShTvPd8JKC1j9/9yU=";
-+    hash = "sha256-uiNGx0+tN75pGZy3kW0ibZfjT9Cs+P2M5fT5CtFwJDo=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-z0nHq5qiT59bCgOWb7D3h25LcejwJlp64j5zaUx9jb0=";
-+  cargoHash = "sha256-ItXWks18xxb+bP35hBdB3UL5TNSo4vCc/Tm4+EX8NUs=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Done.

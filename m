@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.msldap: 0.5.12 -> 0.5.13
-Date: Thu, 13 Feb 2025 21:39:35 +0000
-Message-ID: <381719.merged.1739482775@nixpkgs.nixlore.dev>
-In-Reply-To: <381719@nixpkgs.nixlore.dev>
-References: <381719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] tig: 2.5.11 -> 2.5.12
+Date: Thu, 13 Feb 2025 21:40:00 +0000
+Message-ID: <381858.r2616281864@nixpkgs.nixlore.dev>
+In-Reply-To: <381858@nixpkgs.nixlore.dev>
+References: <381858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381719
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381858#pullrequestreview-2616281864
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb85c7b75d12d118e693f2264d2f1b6222eca360.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

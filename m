@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zopieux" <zopieux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quill-log: 8.1.0 -> 8.1.1
-Date: Thu, 13 Feb 2025 13:16:45 +0000
-Message-ID: <381749.patch.410516938046@nixpkgs.nixlore.dev>
-In-Reply-To: <381749@nixpkgs.nixlore.dev>
-References: <381749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcsi: cleanup
+Date: Thu, 13 Feb 2025 13:17:04 +0000
+Message-ID: <381742.r2614962932@nixpkgs.nixlore.dev>
+In-Reply-To: <381742@nixpkgs.nixlore.dev>
+References: <381742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381749/commits/410516938046de0d7b7b4fb7a782ecf70d81c676
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381742#pullrequestreview-2614962932
+X-GitHub-Login: zopieux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/quill-log/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/qu/quill-log/package.nix b/pkgs/by-name/qu/quill-log/package.nix
-index 65c7d5fa2c8f..07c62d568a3d 100644
---- a/pkgs/by-name/qu/quill-log/package.nix
-+++ b/pkgs/by-name/qu/quill-log/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "quill-log";
--  version = "8.1.0";
-+  version = "8.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "odygrd";
-     repo = "quill";
-     rev = "v${version}";
--    hash = "sha256-bzu+IKURT/+WPfmsUlzLrXqY2l62CLolqwWg2BwGnO0=";
-+    hash = "sha256-7+yJRhTdYyGiOrsWnzagTPtxH2Gqqd4VNw/2i2C6Mak=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Thanks.
+
+Reviewed-by: zopieux <zopieux@users.noreply.github.com>

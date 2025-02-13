@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.blis: 1.2.0 -> 1.2.1
-Date: Thu, 13 Feb 2025 12:48:27 +0000
-Message-ID: <381740.patch.95aeb07b87d2@nixpkgs.nixlore.dev>
-In-Reply-To: <381740@nixpkgs.nixlore.dev>
-References: <381740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.sel: 0.5.0 -> 0.6.0
+Date: Thu, 13 Feb 2025 12:50:05 +0000
+Message-ID: <381634.c2656504667@nixpkgs.nixlore.dev>
+In-Reply-To: <381634@nixpkgs.nixlore.dev>
+References: <381634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381740/commits/95aeb07b87d2261ac4d0ebf549adc5ab6b069c04
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381634#issuecomment-2656504667
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/blis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/blis/default.nix b/pkgs/development/python-modules/blis/default.nix
-index 076b2a65ab78..91a41aaf54d8 100644
---- a/pkgs/development/python-modules/blis/default.nix
-+++ b/pkgs/development/python-modules/blis/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "blis";
--  version = "1.2.0";
-+  version = "1.2.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "explosion";
-     repo = "cython-blis";
-     tag = "release-v${version}";
--    hash = "sha256-TyyB0kPGX517fe0rI4T+VkSnFvTRCFR06BLwo67X9zQ=";
-+    hash = "sha256-krUqAEPxJXdlolSbV5R0ZqrWaFuXh7IxSeFTsCr6iss=";
-   };
- 
-   preCheck = ''
+Done in #381736

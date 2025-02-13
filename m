@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.presenterm-export: 0.2.6 -> 0.2.7
-Date: Thu, 13 Feb 2025 17:21:24 +0000
-Message-ID: <381819.patch.e1858153fc74@nixpkgs.nixlore.dev>
-In-Reply-To: <381819@nixpkgs.nixlore.dev>
-References: <381819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: disable telemetry by default
+Date: Thu, 13 Feb 2025 17:24:47 +0000
+Message-ID: <381817.c2657280235@nixpkgs.nixlore.dev>
+In-Reply-To: <381817@nixpkgs.nixlore.dev>
+References: <381817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381819/commits/e1858153fc7417bc8045921cdce68761b62167c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381817#issuecomment-2657280235
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/presenterm-export/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/python-modules/presenterm-export/default.nix b/pkgs/development/python-modules/presenterm-export/default.nix
-index 0e789e3c738d..b508f284d982 100644
---- a/pkgs/development/python-modules/presenterm-export/default.nix
-+++ b/pkgs/development/python-modules/presenterm-export/default.nix
-@@ -12,13 +12,13 @@
- 
- buildPythonPackage rec {
-   pname = "presenterm-export";
--  version = "0.2.6";
-+  version = "0.2.7";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "presenterm_export";
-     inherit version;
--    hash = "sha256-ZC/U0G3DEMoqzl/5mcKShOyOm1Zw6VQhP1txA7tlMR8=";
-+    hash = "sha256-9TkZ52lA1l3PYs2DTgji0LDrG5kixnFffuMIfhILY1E=";
-   };
- 
-   pythonRelaxDeps = true;
+https://discourse.nixos.org/t/devenv-1-4-generating-nix-developer-environments-using-ai/60235/2

@@ -1,15 +1,29 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_20: 20.1.0-rc1 -> 20.1.0-rc2
-Date: Thu, 13 Feb 2025 17:14:32 +0000
-Message-ID: <381657.c2657254875@nixpkgs.nixlore.dev>
-In-Reply-To: <381657@nixpkgs.nixlore.dev>
-References: <381657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1317 -> 3.0.1318
+Date: Thu, 13 Feb 2025 17:18:12 +0000
+Message-ID: <381816.c2657263609@nixpkgs.nixlore.dev>
+In-Reply-To: <381816@nixpkgs.nixlore.dev>
+References: <381816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381657#issuecomment-2657254875
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381816#issuecomment-2657263609
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I forgot about that woops. It's removed now.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381816`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist

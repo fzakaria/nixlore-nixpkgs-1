@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.google-cloud-datacatalog: 3.24.1 -> 3.25.0
-Date: Thu, 13 Feb 2025 00:12:58 +0000
-Message-ID: <381603.patch.be208c66f98e@nixpkgs.nixlore.dev>
-In-Reply-To: <381603@nixpkgs.nixlore.dev>
-References: <381603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pomegranate: 0.14.8 -> 1.1.0
+Date: Thu, 13 Feb 2025 00:16:48 +0000
+Message-ID: <381588.rc1953586535@nixpkgs.nixlore.dev>
+In-Reply-To: <381588.rc1953583173@nixpkgs.nixlore.dev>
+References: <381588@nixpkgs.nixlore.dev> <381588.rc1953583173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381603/commits/be208c66f98e61d50065b41fba656f5524b92512
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381588#discussion_r1953586535
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-datacatalog/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/cnvkit/default.nix b/pkgs/development/python-modules/cnvkit/default.nix
+> @@ -34,50 +36,60 @@ buildPythonPackage rec {
+> [...]
+> +    substituteInPlace skgenome/intersect.py \
+> +      --replace-fail "np.string_" "np.bytes_"
+>    '';
+> 
+> -  propagatedBuildInputs = [
+> +  dependencies = [
+>      biopython
+> +    future
 
-diff --git a/pkgs/development/python-modules/google-cloud-datacatalog/default.nix b/pkgs/development/python-modules/google-cloud-datacatalog/default.nix
-index bcf48bb812d5..145683193c59 100644
---- a/pkgs/development/python-modules/google-cloud-datacatalog/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-datacatalog/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-datacatalog";
--  version = "3.24.1";
-+  version = "3.25.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "google_cloud_datacatalog";
-     inherit version;
--    hash = "sha256-JYcOb+suHqXNPGNoGhXm1GI33UWFM3lo766HXf9mek8=";
-+    hash = "sha256-NBLojGvNx1m6rT2z7h1sj7bXlo8gUMwvyYGquzy1u0g=";
-   };
- 
-   build-system = [ setuptools ];
+I haven't double-checked the test dependencies.

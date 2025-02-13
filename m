@@ -1,49 +1,145 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/pocket-id: init, pocket-id: init at 0.45.0
-Date: Thu, 13 Feb 2025 21:42:54 +0000
-Message-ID: <381867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pocket-id: init at 0.42.1
+Date: Thu, 13 Feb 2025 21:42:55 +0000
+Message-ID: <381867.patch.8dc9adb7e6b3@nixpkgs.nixlore.dev>
+In-Reply-To: <381867@nixpkgs.nixlore.dev>
+References: <381867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381867/commits/8dc9adb7e6b3046d992cbf1ecea88de7d5028114
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a package and a NixOS module for [Pocket ID](https://pocket-id.org/), an OIDC auth provider.
+Co-authored-by: ymstnt <21342713+YMSTNT@users.noreply.github.com>
 
-We did some extra testing on our server using this module, works well so far.
+s: 0.42.1 -> 0.44.0
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+s: 0.44.0 -> 0.45.0
 ---
+ pkgs/by-name/po/pocket-id/package.nix | 115 ++++++++++++++++++++++++++
+ 1 file changed, 115 insertions(+)
+ create mode 100644 pkgs/by-name/po/pocket-id/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381867
-base-commit: 024b049edf5c4a3f551032addca60773853212f3
+diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
+new file mode 100644
+index 000000000000..f29410a8e3c5
+--- /dev/null
++++ b/pkgs/by-name/po/pocket-id/package.nix
+@@ -0,0 +1,115 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++  buildNpmPackage,
++  fetchurl,
++  makeWrapper,
++  nodejs,
++  stdenvNoCC,
++  nix-update-script,
++}:
++
++let
++  version = "0.45.0";
++  src = fetchFromGitHub {
++    owner = "pocket-id";
++    repo = "pocket-id";
++    tag = "v${version}";
++    hash = "sha256-x5Y3ArkIPxiE6avk9DNyFdfkc/pY6h3JH3PZCS8U/GM=";
++  };
++
++  backend = buildGoModule {
++    pname = "pocket-id-backend";
++    inherit version src;
++
++    sourceRoot = "${src.name}/backend";
++
++    vendorHash = "sha256-mqpBP+A2X5ome1Ppg/Kki0C+A77jFtWzUjI/RN+ZCzg=";
++
++    preFixup = ''
++      mv $out/bin/cmd $out/bin/pocket-id-backend
++    '';
++  };
++
++  frontend = buildNpmPackage (finalAttrs: {
++    pname = "pocket-id-frontend";
++    inherit version src;
++
++    sourceRoot = "${src.name}/frontend";
++
++    npmDepsHash = "sha256-cpmZzlz+wusfRLN4iIGdk+I4SWrX/gk2fbhg+Gg3paw=";
++    npmFlags = [ "--legacy-peer-deps" ];
++
++    nativeBuildInputs = [
++      makeWrapper
++    ];
++
++    installPhase = ''
++      runHook preInstall
++
++      # even though vite build creates most of the minified js files,
++      # it still needs a few packages from node_modules, try to strip that
++      npm prune --omit=dev --omit=optional $npmFlags
++      # larger seemingly unused packages
++      rm -r node_modules/{lucide-svelte,bits-ui,jiti,@swc,.bin}
++      # unused file types
++      for pattern in '*.map' '*.map.js' '*.ts'; do
++        find . -type f -name "$pattern" -exec rm {} +
++      done
++
++      mkdir -p $out/{bin,lib/pocket-id-frontend}
++      cp -r build $out/lib/pocket-id-frontend/dist
++      cp -r node_modules $out/lib/pocket-id-frontend/node_modules
++      makeWrapper ${lib.getExe nodejs} $out/bin/pocket-id-frontend \
++        --add-flags $out/lib/pocket-id-frontend/dist/index.js
++
++      runHook postInstall
++    '';
++  });
++
++in
++stdenvNoCC.mkDerivation rec {
++  pname = "pocket-id";
++  inherit
++    version
++    src
++    backend
++    frontend
++    ;
++
++  dontUnpack = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    ln -s ${backend}/bin/pocket-id-backend $out/bin/pocket-id-backend
++    ln -s ${frontend}/bin/pocket-id-frontend $out/bin/pocket-id-frontend
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--subpackage"
++        "backend"
++        "--subpackage"
++        "frontend"
++      ];
++    };
++  };
++
++  meta = {
++    description = "OIDC provider with passkeys support";
++    homepage = "https://pocket-id.org";
++    changelog = "https://github.com/pocket-id/pocket-id/releases/tag/v${version}";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [
++      gepbird
++      ymstnt
++    ];
++    platforms = lib.platforms.unix;
++  };
++}

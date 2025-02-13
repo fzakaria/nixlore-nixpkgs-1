@@ -1,12 +1,12 @@
 From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] xonsh.xontribs.xontrib-jedi: init at 0.1.1
-Date: Thu, 13 Feb 2025 22:05:34 +0000
-Message-ID: <381874.patch.afeae08331f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] xonsh.xontribs.xontrib-jupyter: init at 0.3.2
+Date: Thu, 13 Feb 2025 22:05:35 +0000
+Message-ID: <381874.patch.6453547e8206@nixpkgs.nixlore.dev>
 In-Reply-To: <381874@nixpkgs.nixlore.dev>
 References: <381874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/afeae08331f80ee83959223803bea28ae6bc0b72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/6453547e820676c7eb0d3d7debdd4f2bb7093bd4
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/by-name/xo/xonsh/xontribs/default.nix    |  1 +
- .../xonsh/xontribs/xontrib-jedi/default.nix   | 59 +++++++++++++++++++
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/by-name/xo/xonsh/xontribs/xontrib-jedi/default.nix
+ .../xontribs/xontrib-jupyter/default.nix      | 57 +++++++++++++++++++
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/by-name/xo/xonsh/xontribs/xontrib-jupyter/default.nix
 
 diff --git a/pkgs/by-name/xo/xonsh/xontribs/default.nix b/pkgs/by-name/xo/xonsh/xontribs/default.nix
-index 4d06e9dd5039..d8464131eee2 100644
+index d8464131eee2..0ad20b9cbab8 100644
 --- a/pkgs/by-name/xo/xonsh/xontribs/default.nix
 +++ b/pkgs/by-name/xo/xonsh/xontribs/default.nix
-@@ -8,4 +8,5 @@
-   xontrib-debug-tools = callPackage ./xontrib-debug-tools { };
+@@ -9,4 +9,5 @@
    xontrib-distributed = callPackage ./xontrib-distributed { };
    xontrib-fish-completer = callPackage ./xontrib-fish-completer { };
-+  xontrib-jedi = callPackage ./xontrib-jedi { };
+   xontrib-jedi = callPackage ./xontrib-jedi { };
++  xontrib-jupyter = callPackage ./xontrib-jupyter { };
  }
-diff --git a/pkgs/by-name/xo/xonsh/xontribs/xontrib-jedi/default.nix b/pkgs/by-name/xo/xonsh/xontribs/xontrib-jedi/default.nix
+diff --git a/pkgs/by-name/xo/xonsh/xontribs/xontrib-jupyter/default.nix b/pkgs/by-name/xo/xonsh/xontribs/xontrib-jupyter/default.nix
 new file mode 100644
-index 000000000000..a6ae8f5e23dd
+index 000000000000..a4ff04bba4e2
 --- /dev/null
-+++ b/pkgs/by-name/xo/xonsh/xontribs/xontrib-jedi/default.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/by-name/xo/xonsh/xontribs/xontrib-jupyter/default.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +
 +  poetry-core,
-+  jedi,
++  jupyter-client,
 +  writableTmpDirAsHomeHook,
 +  pytestCheckHook,
 +  xonsh,
@@ -48,20 +48,23 @@ index 000000000000..a6ae8f5e23dd
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "xontrib-jedi";
-+  version = "0.1.1";
++  pname = "xontrib-jupyter";
++  version = "0.3.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "xonsh";
-+    repo = "xontrib-jedi";
++    repo = "xontrib-jupyter";
 +    tag = "v${version}";
-+    hash = "sha256-T4Yxr91emM2mjclQOjQsnnPO/JijAGNcqmZjxrz72Bs=";
++    hash = "sha256-gf+jyA2il7MD+Moez/zBYpf4EaPiNcgr5ZrJFK4uD2k=";
 +  };
 +
 +  prePatch = ''
 +    substituteInPlace pyproject.toml \
-+      --replace-fail 'xonsh = ">=0.17"' ""
++      --replace-fail 'xonsh = ">=0.12"' ""
++
++    substituteInPlace xonsh_jupyter/shell.py \
++      --replace-fail 'xonsh.base_shell' 'xonsh.shells.base_shell'
 +  '';
 +
 +  build-system = [
@@ -69,13 +72,8 @@ index 000000000000..a6ae8f5e23dd
 +  ];
 +
 +  dependencies = [
-+    jedi
++    jupyter-client
 +  ];
-+
-+  preCheck = ''
-+    substituteInPlace tests/test_jedi.py \
-+      --replace-fail "/usr/bin" "${jedi}/bin"
-+  '';
 +
 +  nativeCheckInputs = [
 +    writableTmpDirAsHomeHook
@@ -86,9 +84,9 @@ index 000000000000..a6ae8f5e23dd
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Xonsh Python mode completions using jedi";
-+    homepage = "https://github.com/xonsh/xontrib-jedi";
-+    changelog = "https://github.com/xonsh/xontrib-jedi.releases/tag/${version}";
++    description = "Xonsh jupyter kernel allows to run Xonsh shell code in Jupyter, JupyterLab, Euporia, etc";
++    homepage = "https://github.com/xonsh/xontrib-jupyter";
++    changelog = "https://github.com/xonsh/xontrib-jupyter/releases/tag/v${version}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ greg ];
 +  };

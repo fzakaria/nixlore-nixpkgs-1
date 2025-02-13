@@ -1,15 +1,17 @@
-From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.12-certbot-dns-cloudflare-3.1.0
-Date: Thu, 13 Feb 2025 02:00:12 +0000
-Message-ID: <380202.c2655260462@nixpkgs.nixlore.dev>
-In-Reply-To: <380202@nixpkgs.nixlore.dev>
-References: <380202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waywall: init at 0-unstable-2025-02-07
+Date: Thu, 13 Feb 2025 03:35:20 +0000
+Message-ID: <380318.r2613745902@nixpkgs.nixlore.dev>
+In-Reply-To: <380318@nixpkgs.nixlore.dev>
+References: <380318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380202#issuecomment-2655260462
-X-GitHub-Login: JeffLabonte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380318#pullrequestreview-2613745902
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, I made some researches, and I noticed it broke this package: `certbot-full`
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

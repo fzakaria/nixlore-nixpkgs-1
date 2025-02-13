@@ -1,53 +1,47 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.clr-loader: fix build
-Date: Thu, 13 Feb 2025 13:54:38 +0000
-Message-ID: <381763.patch.831628ea20ec@nixpkgs.nixlore.dev>
-In-Reply-To: <381763@nixpkgs.nixlore.dev>
-References: <381763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentofu-ls: init at 0-unstable-2025-01-01
+Date: Thu, 13 Feb 2025 13:59:05 +0000
+Message-ID: <381757.c2656682929@nixpkgs.nixlore.dev>
+In-Reply-To: <381757@nixpkgs.nixlore.dev>
+References: <381757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381763/commits/831628ea20ecd0eefeb880deaaf5164dbcf1862e
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381757#issuecomment-2656682929
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-  NuGet.targets(174,5): error : '0.2.7.post0' is not a valid version string. (Parameter 'value')
+## `nixpkgs-review` result
 
-Fixes: 91df8eec762aa81eb0aff58e7f94ac3dfe8f37b6
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381757`
+
 ---
- pkgs/development/python-modules/clr-loader/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/clr-loader/default.nix b/pkgs/development/python-modules/clr-loader/default.nix
-index b0921179df4b..d20dcaa51e2a 100644
---- a/pkgs/development/python-modules/clr-loader/default.nix
-+++ b/pkgs/development/python-modules/clr-loader/default.nix
-@@ -20,6 +20,11 @@ let
-     hash = "sha256-t6iz+PuxvLu2OC2IfiHRdC1PELXqIJ5K2VVo/pfhx8Y=";
-   };
-   patches = [ ./dotnet-8-upgrade.patch ];
-+  # This stops msbuild from picking up $version from the environment
-+  postPatch = ''
-+    echo '<Project><PropertyGroup><Version/></PropertyGroup></Project>' > \
-+      Directory.Build.props
-+  '';
- 
-   # This buildDotnetModule is used only to get nuget sources, the actual
-   # build is done in `buildPythonPackage` below.
-@@ -29,6 +34,7 @@ let
-       version
-       src
-       patches
-+      postPatch
-       ;
-     projectFile = [
-       "netfx_loader/ClrLoader.csproj"
-@@ -44,6 +50,7 @@ buildPythonPackage {
-     version
-     src
-     patches
-+    postPatch
-     ;
- 
-   format = "pyproject";
+  :white_check_mark: 1 package built:
+
+- opentofu-ls
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opentofu-ls
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- opentofu-ls
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- opentofu-ls

@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentofu-ls: init at 0-unstable-2025-01-01
-Date: Thu, 13 Feb 2025 15:04:26 +0000
-Message-ID: <381757.merged.1739459066@nixpkgs.nixlore.dev>
-In-Reply-To: <381757@nixpkgs.nixlore.dev>
-References: <381757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-automl: 2.15.0 -> 2.16.0
+Date: Thu, 13 Feb 2025 15:04:57 +0000
+Message-ID: <381593.r2615314728@nixpkgs.nixlore.dev>
+In-Reply-To: <381593@nixpkgs.nixlore.dev>
+References: <381593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381757
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381593#pullrequestreview-2615314728
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b4d31eb3cfd019d618d505d583d28a4b689593b.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

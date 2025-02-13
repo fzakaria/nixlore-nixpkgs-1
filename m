@@ -1,15 +1,28 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-settings-daemon: 8.1.1 -> 8.2.0
-Date: Thu, 13 Feb 2025 14:06:55 +0000
-Message-ID: <381487.merged.1739455615@nixpkgs.nixlore.dev>
-In-Reply-To: <381487@nixpkgs.nixlore.dev>
-References: <381487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dump1090-fa: init
+Date: Thu, 13 Feb 2025 14:11:00 +0000
+Message-ID: <381375.rc1954573466@nixpkgs.nixlore.dev>
+In-Reply-To: <381375.patch.cc93e4f438d0@nixpkgs.nixlore.dev>
+References: <381375@nixpkgs.nixlore.dev> <381375.patch.cc93e4f438d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381487
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381375#discussion_r1954573466
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cbd33cc574480d4e8664c3586dbb8322d6cdb87.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -331,7 +331,7 @@ mapAliases {
+>    dtv-scan-tables_linuxtv = dtv-scan-tables; # Added 2023-03-03
+>    dtv-scan-tables_tvheadend = dtv-scan-tables; # Added 2023-03-03
+>    du-dust = dust; # Added 2024-01-19
+> -  dwfv = throw "'dwfv' has been removed due to lack of upstream maintenance";
+> +  dump1090 = dump1090-fa; # Added 2024-02-12
+
+```suggestion
+  dump1090 = dump1090-fa; # Added 2024-02-12
+  dwfv = throw "'dwfv' has been removed due to lack of upstream maintenance";
+```
+
+There's no reason to delete the other alias

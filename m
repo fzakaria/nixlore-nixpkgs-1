@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] element-{web,desktop}: 1.11.91 -> 1.11.95
-Date: Thu, 13 Feb 2025 00:40:33 +0000
-Message-ID: <381196.c2655170906@nixpkgs.nixlore.dev>
-In-Reply-To: <381196@nixpkgs.nixlore.dev>
-References: <381196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pycrdt-websocket: 0.15.3 -> 0.15.4
+Date: Thu, 13 Feb 2025 01:01:19 +0000
+Message-ID: <381294.c2655195375@nixpkgs.nixlore.dev>
+In-Reply-To: <381294@nixpkgs.nixlore.dev>
+References: <381294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381196#issuecomment-2655170906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381294#issuecomment-2655195375
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 381196`
+Command: `nixpkgs-review pr 381294`
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 12 packages built:
 
-- element-desktop
-
-  :white_check_mark: 1 package built:
-
-- element-web (element-web-unwrapped)
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist

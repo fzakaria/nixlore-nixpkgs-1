@@ -1,15 +1,39 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-ethereum 1.14.13 -> 1.15.0
-Date: Thu, 13 Feb 2025 20:13:27 +0000
-Message-ID: <381798.merged.1739477607@nixpkgs.nixlore.dev>
-In-Reply-To: <381798@nixpkgs.nixlore.dev>
-References: <381798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.craft-providers: 2.1.1 -> 2.2.0
+Date: Thu, 13 Feb 2025 20:17:00 +0000
+Message-ID: <381844.c2657623537@nixpkgs.nixlore.dev>
+In-Reply-To: <381844@nixpkgs.nixlore.dev>
+References: <381844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381798
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381844#issuecomment-2657623537
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c90ed6eee92d95aab886abc405804ebcbbd9710.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381844`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- charmcraft
+- charmcraft.dist
+- python312Packages.craft-application
+- python312Packages.craft-application.dist
+- python312Packages.craft-providers
+- python312Packages.craft-providers.dist
+- python313Packages.craft-application
+- python313Packages.craft-application.dist
+- python313Packages.craft-providers
+- python313Packages.craft-providers.dist
+- rockcraft
+- rockcraft.dist
+- snapcraft
+- snapcraft.dist

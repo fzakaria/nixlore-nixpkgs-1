@@ -1,27 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ipylab: init at 1.0.0
-Date: Thu, 13 Feb 2025 18:29:43 +0000
-Message-ID: <381707.rc1955028621@nixpkgs.nixlore.dev>
-In-Reply-To: <381707.rc1955024227@nixpkgs.nixlore.dev>
-References: <381707@nixpkgs.nixlore.dev> <381707.rc1955024227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.datauri: add missing dependency
+Date: Thu, 13 Feb 2025 18:31:59 +0000
+Message-ID: <381826.c2657423375@nixpkgs.nixlore.dev>
+In-Reply-To: <381826@nixpkgs.nixlore.dev>
+References: <381826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381707#discussion_r1955028621
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381826#issuecomment-2657423375
+X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ipylab/default.nix b/pkgs/development/python-modules/ipylab/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Control JupyterLab from Python notebooks.";
-> +    homepage = "https://github.com/jtpio/ipylab";
-> +    changelog = "https://github.com/jtpio/ipylab/releases/tag/v${version}";
-> +    license = lib.licenses.bsd3;
-> +    maintainers = with lib.maintainers; [ flokli ];
-> +    badPlatform = [
+## `nixpkgs-review` result
 
-done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381826`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.datauri
+- python312Packages.datauri.dist
+- python313Packages.datauri
+- python313Packages.datauri.dist
+- strictdoc
+- strictdoc.dist

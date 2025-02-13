@@ -1,17 +1,21 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komga: 1.19.0 -> 1.19.1
-Date: Thu, 13 Feb 2025 17:49:34 +0000
-Message-ID: <381820.c2657334832@nixpkgs.nixlore.dev>
-In-Reply-To: <381820@nixpkgs.nixlore.dev>
-References: <381820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ipylab: init at 1.0.0
+Date: Thu, 13 Feb 2025 17:49:38 +0000
+Message-ID: <381707.c2657334955@nixpkgs.nixlore.dev>
+In-Reply-To: <381707@nixpkgs.nixlore.dev>
+References: <381707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381820#issuecomment-2657334832
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381707#issuecomment-2657334955
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Binary launches as expected!
+> Weirdly, the `_version.py` file seems to be missing from the darwin archives:
+> 
+> ```
+> ModuleNotFoundError: No module named 'ipylab._version'
+> ```
 
-@NixOS/nixpkgs-merge-bot merge
+Not sure I understand? The archive is the same for all architectures.

@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/sonarr: add settings option
-Date: Thu, 13 Feb 2025 22:19:52 +0000
-Message-ID: <373576.rc1955292126@nixpkgs.nixlore.dev>
+Date: Thu, 13 Feb 2025 22:24:18 +0000
+Message-ID: <373576.rc1955296398@nixpkgs.nixlore.dev>
 In-Reply-To: <373576.rc1955205894@nixpkgs.nixlore.dev>
 References: <373576@nixpkgs.nixlore.dev> <373576.rc1955205894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373576#discussion_r1955292126
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373576#discussion_r1955296398
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          fi
 > +          ${lib.getExe pkgs.xmlstarlet} ed -L -u "/Config/ApiKey" -v "$(${config.systemd.package}/bin/systemd-creds cat SONARR__AUTH__APIKEY)" "${cfg.dataDir}/config.xml"
 
-Yes, that looks good.
+thanks for your help and fast response

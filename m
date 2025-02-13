@@ -1,51 +1,88 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] forecast: use libcosmicAppHook; 0-unstable-2024-09-23 -> 0-unstable-2025-02-12; etc
-Date: Thu, 13 Feb 2025 18:06:08 +0000
-Message-ID: <381824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] forecast: use libcosmicAppHook
+Date: Thu, 13 Feb 2025 18:06:09 +0000
+Message-ID: <381824.patch.d444960d1a98@nixpkgs.nixlore.dev>
+In-Reply-To: <381824@nixpkgs.nixlore.dev>
+References: <381824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381824/commits/d444960d1a98ea85bddeec6b21e241bdc2d43860
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Update `forecast` from `0-unstable-2024-09-23` to `0-unstable-2025-02-12`
-- Use libcosmicAppHook
-- Fixed update script
-- MIgrate away from vendoring `Cargo.lock` to using `useFetchCargoVendor` with `cargoHash`
-- Added me as a maintainer for the package
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fo/forecast/package.nix | 39 ++++------------------------
+ 1 file changed, 5 insertions(+), 34 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381824
-base-commit: 51c388cd92814b32c23298cebca133ca84583276
+diff --git a/pkgs/by-name/fo/forecast/package.nix b/pkgs/by-name/fo/forecast/package.nix
+index 9caca19cafdb..87ced2b58bba 100644
+--- a/pkgs/by-name/fo/forecast/package.nix
++++ b/pkgs/by-name/fo/forecast/package.nix
+@@ -5,22 +5,16 @@
+   fetchFromGitHub,
+ 
+   # nativeBuildInputs
+-  autoPatchelfHook,
++  libcosmicAppHook,
+   just,
+-  pkg-config,
+-  wrapGAppsHook3,
+ 
+   # buildInputs
+-  libxkbcommon,
+   openssl,
+-  vulkan-loader,
+-  wayland,
+-  nix-update-script,
+ 
+-  cosmic-icons,
++  nix-update-script,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage {
+   pname = "forecast";
+   version = "0-unstable-2024-09-23";
+ 
+@@ -49,37 +43,14 @@ rustPlatform.buildRustPackage rec {
+   };
+ 
+   nativeBuildInputs = [
+-    autoPatchelfHook
++    libcosmicAppHook
+     just
+-    pkg-config
+-    wrapGAppsHook3
+   ];
+ 
+   dontUseJustBuild = true;
+   dontUseJustCheck = true;
+ 
+-  buildInputs = [
+-    libxkbcommon
+-    openssl
+-    vulkan-loader
+-    wayland
+-  ];
+-
+-  env = {
+-    # COSMIC applications now uses vergen for the About page
+-    VERGEN_GIT_COMMIT_DATE = "1970-01-01";
+-    VERGEN_GIT_SHA = src.rev;
+-  };
+-
+-  runtimeDependencies = [
+-    libxkbcommon
+-    wayland
+-  ];
+-
+-  postFixup = ''
+-    wrapProgram $out/bin/cosmic-ext-forecast \
+-      --suffix XDG_DATA_DIRS : "${cosmic-icons}/share"
+-  '';
++  buildInputs = [ openssl ];
+ 
+   justFlags = [
+     "--set"

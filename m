@@ -1,42 +1,70 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.jaxtyping: 0.2.37 -> 0.2.38
-Date: Thu, 13 Feb 2025 22:04:12 +0000
-Message-ID: <381873.patch.73bd2d7f2f99@nixpkgs.nixlore.dev>
-In-Reply-To: <381873@nixpkgs.nixlore.dev>
-References: <381873@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] treewide: prefix `0-` in unstable versions
+Date: Thu, 13 Feb 2025 22:05:21 +0000
+Message-ID: <381874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381873/commits/73bd2d7f2f99693308cdb8c59b8bdca2976fd109
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google/jaxtyping/compare/refs/tags/v0.2.37...v0.2.38
+I accidentally rebased master instead of staging, i'm really sorry for the ping.
 
-Changelog: https://github.com/patrick-kidger/jaxtyping/releases/tag/v0.2.38
 ---
- pkgs/development/python-modules/jaxtyping/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jaxtyping/default.nix b/pkgs/development/python-modules/jaxtyping/default.nix
-index f29fa882b578..35e9c56adc2d 100644
---- a/pkgs/development/python-modules/jaxtyping/default.nix
-+++ b/pkgs/development/python-modules/jaxtyping/default.nix
-@@ -23,14 +23,14 @@
- let
-   self = buildPythonPackage rec {
-     pname = "jaxtyping";
--    version = "0.2.37";
-+    version = "0.2.38";
-     pyproject = true;
- 
-     src = fetchFromGitHub {
-       owner = "google";
-       repo = "jaxtyping";
-       tag = "v${version}";
--      hash = "sha256-0a/9TSQW/k5kuucHoSUhLtRk9k+5ycbI/g6V1id3v28=";
-+      hash = "sha256-AK0c4HCM8ExDBdnQ0y6qSNTHTF5rD6kC+OjiJtW5Mkg=";
-     };
- 
-     build-system = [ hatchling ];
+Follow up to #380998
+Targeting `staging` since it will cause a massive rebuild
+
+  Fish script used to get diff
+```fish
+#!/usr/bin/env fish
+
+function process_file
+    set file $argv[1]
+    sed -i 's/version = "unstable-/version = "0-unstable-/g' $file
+    echo "Updated: $file"
+end
+
+for file in (find pkgs -type f -name "*.nix")
+    if grep -q 'version = "unstable-' $file
+        process_file $file
+    end
+end
+
+echo "Search and replace operation completed."
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381874
+base-commit: 496b396e7d429afe3d8fdf16097744d2dadd1051

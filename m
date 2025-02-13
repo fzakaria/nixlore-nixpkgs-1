@@ -1,37 +1,34 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] haskellPackages: clean up broken packages' configuration
-Date: Thu, 13 Feb 2025 21:35:23 +0000
-Message-ID: <381864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] haskellPackages.Chart-tests: fix build
+Date: Thu, 13 Feb 2025 21:35:24 +0000
+Message-ID: <381864.patch.11a35044f4e8@nixpkgs.nixlore.dev>
+In-Reply-To: <381864@nixpkgs.nixlore.dev>
+References: <381864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381864/commits/11a35044f4e889c15ee1b1855bdfea69271d2b27
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do a couple of things here:
-- After [`gtk` was fixed](https://github.com/NixOS/nixpkgs/pull/381415), I checked on https://github.com/NixOS/nixpkgs/pull/381264/commits/34fc7fce0d3e4f90f4bc3c622f8bbe761027098e#r1951591915 and https://github.com/NixOS/nixpkgs/pull/381006#discussion_r1949971528 again and made the necessary / possible adjustments.
-- I moved some `markBroken` calls from `configuration-common.nix` to `broken.yaml` instead - I assume those have only been in there for historical reasons?
-- Removed some duplicates from `broken.yaml`.
-- Probably the most controversial here: I removed some configuration for packages which are marked broken anyway. There's plenty more of that, but I focused on the stuff that contains the least specific knowledge that might be lost that way - jailbreaks. Whenever somebody wants to unbreak one of those packages, they'll have to look at that in detail anyway, so there is no point in keeping jailbreaks around. The situation is a little bit different for `dontCheck` - and then a lot different for stuff in the other configuration files. Thus, I didn't touch that.
-- Double check that all those broken packages that I removed the config for were actually broken - and found two which built fine, so unbroke them. 
-
-## Things done
-
-Build on `haskellPackages` where appropriate.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I had removed the jailbreak in 34fc7fce0d3e4f90f4bc3c622f8bbe761027098e,
+but couldn't test this because of a broken dependency. The original
+issue was resolved, but of course new bounds are now broken.
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381864
-base-commit: bb9e2af866102976797da9cda264a7e97959c40d
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 1258dcc7d956..66f0c45af3b4 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1477,6 +1477,8 @@ self: super: {
+ 
+   # Chart-tests needs and compiles some modules from Chart itself
+   Chart-tests = overrideCabal (old: {
++    # 2025-02-13: Too strict bounds on lens < 5.3 and vector < 0.13
++    jailbreak = true;
+     preCheck = old.preCheck or "" + ''
+       tar --one-top-level=../chart --strip-components=1 -xf ${self.Chart.src}
+     '';

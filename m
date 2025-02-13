@@ -1,49 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python312Packages.succulent: 0.4.0 -> 0.4.1
-Date: Thu, 13 Feb 2025 22:06:26 +0000
-Message-ID: <381874.patch.d37ed07048e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] go-ethereum 1.14.13 -> 1.15.0
+Date: Thu, 13 Feb 2025 22:06:27 +0000
+Message-ID: <381874.patch.054a8e73de97@nixpkgs.nixlore.dev>
 In-Reply-To: <381874@nixpkgs.nixlore.dev>
 References: <381874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/d37ed07048e65b5e9b46ed9ec6b1c68f2d104870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/054a8e73de970eac9a140d11bf64cc82e5423394
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The bootnode sub-package has been removed in https://github.com/ethereum/go-ethereum/pull/30813.
 ---
- pkgs/development/python-modules/succulent/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/go/go-ethereum/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/succulent/default.nix b/pkgs/development/python-modules/succulent/default.nix
-index 176d16318531..15648e91f617 100644
---- a/pkgs/development/python-modules/succulent/default.nix
-+++ b/pkgs/development/python-modules/succulent/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/by-name/go/go-ethereum/package.nix b/pkgs/by-name/go/go-ethereum/package.nix
+index abff2184e684..679de8f72c76 100644
+--- a/pkgs/by-name/go/go-ethereum/package.nix
++++ b/pkgs/by-name/go/go-ethereum/package.nix
+@@ -18,17 +18,17 @@ let
+ in
+ buildGoModule rec {
+   pname = "go-ethereum";
+-  version = "1.14.13";
++  version = "1.15.0";
  
- buildPythonPackage rec {
-   pname = "succulent";
--  version = "0.4.0";
-+  version = "0.4.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "firefly-cpp";
-     repo = "succulent";
-     tag = version;
--    hash = "sha256-rD0qKYmWTu0LMRdWgul8OGp1FcczSY2/OxT8+oXO78E=";
-+    hash = "sha256-lmN31Xdp1PCLhgInGxvTKTLBXFpz3NnHYSFjKQfRfec=";
+   src = fetchFromGitHub {
+     owner = "ethereum";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-oJe+V11WArXVmoIC7nYN6oKc0VoHtRtelidyb3v6skI=";
++    hash = "sha256-qfk9G3/wzeh8Nf7BG4Qv6It/bY1ZYoYyHsgoqgCyd6E=";
    };
  
-   pythonRelaxDeps = [
-@@ -50,7 +50,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Collect POST requests";
-     homepage = "https://github.com/firefly-cpp/succulent";
--    changelog = "https://github.com/firefly-cpp/succulent/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/firefly-cpp/succulent/blob/${src.tag}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ firefly-cpp ];
-   };
+   proxyVendor = true;
+-  vendorHash = "sha256-IEwy3XRyj+5GjAWRjPsd5qzwEMpI/pZIwPjKdeATgkE=";
++  vendorHash = "sha256-gTwmtrdj3+Pa4UxaUuhwk2Dtgur82Tbd0ict1cgVinw=";
+ 
+   doCheck = false;
+ 
+@@ -46,7 +46,6 @@ buildGoModule rec {
+     "cmd/abidump"
+     "cmd/abigen"
+     "cmd/blsync"
+-    "cmd/bootnode"
+     "cmd/clef"
+     "cmd/devp2p"
+     "cmd/era"

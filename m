@@ -1,27 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cramjam: 2.8.3 -> 2.9.1-unstable-2025-01-04
-Date: Thu, 13 Feb 2025 17:17:03 +0000
-Message-ID: <381445.rc1954914541@nixpkgs.nixlore.dev>
-In-Reply-To: <381445.rc1954904845@nixpkgs.nixlore.dev>
-References: <381445@nixpkgs.nixlore.dev> <381445.rc1954904845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigimports: init at 0.1.0
+Date: Thu, 13 Feb 2025 17:38:38 +0000
+Message-ID: <381365.rc1954945083@nixpkgs.nixlore.dev>
+In-Reply-To: <381365.rc1952331215@nixpkgs.nixlore.dev>
+References: <381365@nixpkgs.nixlore.dev> <381365.rc1952331215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381445#discussion_r1954914541
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381365#discussion_r1954945083
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cramjam/default.nix b/pkgs/development/python-modules/cramjam/default.nix
-> @@ -13,53 +13,54 @@
+> diff --git a/pkgs/by-name/zi/zigimports/package.nix b/pkgs/by-name/zi/zigimports/package.nix
+> @@ -0,0 +1,39 @@
 > [...]
->  buildPythonPackage rec {
->    pname = "cramjam";
-> -  version = "2.8.3";
-> +  # 2.9.1 ships with experimental decoders that were having issues.
-> +  # They were removed afterwards but the change has not been released yet:
-> +  # https://github.com/milesgranger/cramjam/pull/197
-> +  # TODO: update to the next stable release when available
-> +  version = "2.9.1-unstable-2025-01-04";
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "zigimports";
+> +  version = "0.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "tusharsadhwani";
+> +    repo = "zigimports";
+> +    rev = "v${finalAttrs.version}";
 
-You're right. It was changed, apparently.
+done!

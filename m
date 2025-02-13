@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-amber: unstable-2024-08-21 -> unstable-2025-02-03
-Date: Thu, 13 Feb 2025 04:46:31 +0000
-Message-ID: <381140.merged.1739421991@nixpkgs.nixlore.dev>
-In-Reply-To: <381140@nixpkgs.nixlore.dev>
-References: <381140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-render-docs: move pytestCheckHook to nativeCheckInputs
+Date: Thu, 13 Feb 2025 06:15:25 +0000
+Message-ID: <381177.merged.1739427325@nixpkgs.nixlore.dev>
+In-Reply-To: <381177@nixpkgs.nixlore.dev>
+References: <381177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381140
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381177
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a52a8d77d543c5cf01e2216a0df2fd83f9e1d6c1.
+Merged into master as c538e769d1c6a1dfdd5cfec5bc9e353f5ab0c67e.

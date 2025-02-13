@@ -1,12 +1,12 @@
 From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] xonsh.xontribs.xonsh-direnv: init at 1.6.5
-Date: Thu, 13 Feb 2025 22:05:28 +0000
-Message-ID: <381874.patch.92a755c01089@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] xonsh.xontribs.xontrib-abbrevs: init at 0.1.0
+Date: Thu, 13 Feb 2025 22:05:29 +0000
+Message-ID: <381874.patch.e23facf8739d@nixpkgs.nixlore.dev>
 In-Reply-To: <381874@nixpkgs.nixlore.dev>
 References: <381874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/92a755c010899f094f3140cae1bc5e3a5d0d17d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/e23facf8739d9738c6904e0475b08ef735714bb5
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,61 +14,80 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/by-name/xo/xonsh/xontribs/default.nix    |  1 +
- .../xonsh/xontribs/xonsh-direnv/default.nix   | 39 +++++++++++++++++++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/xo/xonsh/xontribs/xonsh-direnv/default.nix
+ .../xontribs/xontrib-abbrevs/default.nix      | 58 +++++++++++++++++++
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/xo/xonsh/xontribs/xontrib-abbrevs/default.nix
 
 diff --git a/pkgs/by-name/xo/xonsh/xontribs/default.nix b/pkgs/by-name/xo/xonsh/xontribs/default.nix
-index 162a5bdf52f4..db2719a2b8b8 100644
+index db2719a2b8b8..c40e2c67412c 100644
 --- a/pkgs/by-name/xo/xonsh/xontribs/default.nix
 +++ b/pkgs/by-name/xo/xonsh/xontribs/default.nix
-@@ -2,4 +2,5 @@
-   callPackage,
+@@ -3,4 +3,5 @@
  }:
  {
-+  xonsh-direnv = callPackage ./xonsh-direnv { };
+   xonsh-direnv = callPackage ./xonsh-direnv { };
++  xontrib-abbrevs = callPackage ./xontrib-abbrevs { };
  }
-diff --git a/pkgs/by-name/xo/xonsh/xontribs/xonsh-direnv/default.nix b/pkgs/by-name/xo/xonsh/xontribs/xonsh-direnv/default.nix
+diff --git a/pkgs/by-name/xo/xonsh/xontribs/xontrib-abbrevs/default.nix b/pkgs/by-name/xo/xonsh/xontribs/xontrib-abbrevs/default.nix
 new file mode 100644
-index 000000000000..e4122feb09fe
+index 000000000000..d276a84fbf9c
 --- /dev/null
-+++ b/pkgs/by-name/xo/xonsh/xontribs/xonsh-direnv/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/by-name/xo/xonsh/xontribs/xontrib-abbrevs/default.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +
 +  setuptools,
-+  direnv,
++  setuptools-scm,
++  poetry-core,
++  prompt-toolkit,
++  writableTmpDirAsHomeHook,
++  pytestCheckHook,
++  xonsh,
 +  nix-update-script,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "xonsh-direnv";
-+  version = "1.6.5";
++  pname = "xontrib-abbrevs";
++  version = "0.1.0";
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "74th";
-+    repo = "xonsh-direnv";
-+    tag = version;
-+    hash = "sha256-huBJ7WknVCk+WgZaXHlL+Y1sqsn6TYqMP29/fsUPSyU=";
++    owner = "xonsh";
++    repo = "xontrib-abbrevs";
++    tag = "v${version}";
++    hash = "sha256-JxH5b2ey99tvHXSUreU5r6fS8nko4RrS/1c8psNbJNc=";
 +  };
++
++  prePatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail '"xonsh>=0.17", ' ""
++  '';
 +
 +  build-system = [
 +    setuptools
++    setuptools-scm
++    poetry-core
 +  ];
 +
 +  dependencies = [
-+    direnv
++    prompt-toolkit
++  ];
++
++  nativeCheckInputs = [
++    writableTmpDirAsHomeHook
++    pytestCheckHook
++    xonsh
 +  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Direnv support for Xonsh";
-+    homepage = "https://github.com/74th/xonsh-direnv/";
-+    changelog = "https://github.com/74th/xonsh-direnv/releases/tag/${version}";
++    description = "Command abbreviations for Xonsh";
++    homepage = "https://github.com/xonsh/xontrib-abbrevs";
++    changelog = "https://github.com/xonsh/xontrib-apprevs/releases/tag/v${version}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ greg ];
 +  };

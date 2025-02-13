@@ -1,19 +1,64 @@
-From: "bittner" <bittner@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gaphor: 2.27.0 -> 3.0.0
-Date: Thu, 13 Feb 2025 18:10:40 +0000
-Message-ID: <378026.c2657377813@nixpkgs.nixlore.dev>
-In-Reply-To: <378026@nixpkgs.nixlore.dev>
-References: <378026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] firefox, thunderbird: enable wrapped derivations for darwin
+Date: Thu, 13 Feb 2025 22:15:47 +0000
+Message-ID: <377863.c2657823929@nixpkgs.nixlore.dev>
+In-Reply-To: <377863@nixpkgs.nixlore.dev>
+References: <377863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378026#issuecomment-2657377813
-X-GitHub-Login: bittner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377863#issuecomment-2657823929
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Guessing this is something introduced recently then, as OfBorg didn't come across it either.
+## `nixpkgs-review` result
 
-The problem was introduced with 5b1cc1e06407702e1ac512389e8d59ff3c96c5a2, which upgraded [gaphas](https://pypi.org/project/gaphas/) to 5.0.0. This now affects both version 2.27.0 and 3.0.0 of [gaphor](https://pypi.org/project/gaphor/).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-@mweinelt, is gaphas==5.0.0 used actively by any other application? Would it make sense to revert this change?
+Command: `nixpkgs-review pr 377863`
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- midori
+
+  :x: 1 package failed to build:
+
+- sitespeed-io
+
+  :white_check_mark: 31 packages built:
+
+- adoptopenjdk-icedtea-web
+- eyewitness
+- firefox
+- firefox-beta
+- firefox-beta-unwrapped
+- firefox-beta-unwrapped.debug
+- firefox-beta-unwrapped.symbols
+- firefox-devedition
+- firefox-devedition-unwrapped
+- firefox-devedition-unwrapped.debug
+- firefox-devedition-unwrapped.symbols
+- firefox-esr
+- firefox-esr-128-unwrapped
+- firefox-esr-128-unwrapped.debug
+- firefox-esr-128-unwrapped.symbols
+- firefox-mobile
+- firefox-unwrapped
+- firefox-unwrapped.debug
+- firefox-unwrapped.symbols
+- firefoxpwa
+- floorp
+- librewolf
+- thunderbird (thunderbird-128, thunderbird-esr)
+- thunderbird-128-unwrapped
+- thunderbird-128-unwrapped.debug
+- thunderbird-128-unwrapped.symbols
+- thunderbird-latest
+- thunderbird-latest-unwrapped
+- thunderbird-latest-unwrapped.debug
+- thunderbird-latest-unwrapped.symbols
+- vimb

@@ -1,45 +1,39 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.vector: skip tests crashing on aarch64-linux
-Date: Thu, 13 Feb 2025 10:48:55 +0000
-Message-ID: <381715.patch.a9638c1ac8ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.fastjet: mark as broken
+Date: Thu, 13 Feb 2025 10:48:56 +0000
+Message-ID: <381715.patch.1876a43bbfd5@nixpkgs.nixlore.dev>
 In-Reply-To: <381715@nixpkgs.nixlore.dev>
 References: <381715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381715/commits/a9638c1ac8eab5f808fb6726e7450ad13a185372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381715/commits/1876a43bbfd58fdcb26e786031fec9b573389095
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/vector/default.nix            | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/fastjet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vector/default.nix b/pkgs/development/python-modules/vector/default.nix
-index 41b3156e3186..715a13dbdf06 100644
---- a/pkgs/development/python-modules/vector/default.nix
-+++ b/pkgs/development/python-modules/vector/default.nix
-@@ -58,10 +58,18 @@ buildPythonPackage rec {
- 
-   __darwinAllowLocalNetworking = true;
- 
--  disabledTests = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
--    # AssertionError: assert 2.1073424255447017e-08 == 0.0
--    "test_issue_463"
--  ];
-+  disabledTests =
-+    lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-+      # Fatal Python error: Segmentation fault
-+      # numba/typed/typeddict.py", line 185 in __setitem__
-+      "test_method_transform2D"
-+      "test_method_transform3D"
-+      "test_method_transform4D"
-+    ]
-+    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-+      # AssertionError: assert 2.1073424255447017e-08 == 0.0
-+      "test_issue_463"
-+    ];
- 
-   meta = {
-     description = "Library for 2D, 3D, and Lorentz vectors, especially arrays of vectors, to solve common physics problems in a NumPy-like way";
+diff --git a/pkgs/development/python-modules/fastjet/default.nix b/pkgs/development/python-modules/fastjet/default.nix
+index d3e62027ae77..6b57b4a8f031 100644
+--- a/pkgs/development/python-modules/fastjet/default.nix
++++ b/pkgs/development/python-modules/fastjet/default.nix
+@@ -1,8 +1,6 @@
+ {
+   lib,
+-  stdenv,
+   fetchPypi,
+-  fetchurl,
+   buildPythonPackage,
+   pytestCheckHook,
+   pkgs,
+@@ -88,5 +86,7 @@ buildPythonPackage rec {
+     changelog = "https://github.com/scikit-hep/fastjet/releases/tag/v${version}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ veprbl ];
++    # ImportError: fastjetcontribfragile.so.0: cannot open shared object file: No such file or directory
++    broken = true;
+   };
+ }

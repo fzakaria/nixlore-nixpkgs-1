@@ -1,17 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] petsc: refactor and add petsc4py support
-Date: Thu, 13 Feb 2025 22:08:18 +0000
-Message-ID: <379406.c2657812607@nixpkgs.nixlore.dev>
-In-Reply-To: <379406@nixpkgs.nixlore.dev>
-References: <379406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openterface-qt: add udev rules for user access
+Date: Thu, 13 Feb 2025 22:21:21 +0000
+Message-ID: <379379.c2657832239@nixpkgs.nixlore.dev>
+In-Reply-To: <379379@nixpkgs.nixlore.dev>
+References: <379379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379406#issuecomment-2657812607
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379379#issuecomment-2657832239
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You mean squash the last three review commit from your suggestion ? @markuskowa
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I am going to hold on the petsc version for this pr to be compatiable with pflortran (so only python312package.petsc4py is provided). @sheepforce
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5208

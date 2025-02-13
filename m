@@ -1,15 +1,29 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vscode-extensions: update 6 extensions
-Date: Thu, 13 Feb 2025 10:13:39 +0000
-Message-ID: <381542.r2614512592@nixpkgs.nixlore.dev>
-In-Reply-To: <381542@nixpkgs.nixlore.dev>
-References: <381542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Snort: init at 3.6.3.0
+Date: Thu, 13 Feb 2025 10:18:26 +0000
+Message-ID: <381363.rc1954222427@nixpkgs.nixlore.dev>
+In-Reply-To: <381363.patch.e889770f0081@nixpkgs.nixlore.dev>
+References: <381363@nixpkgs.nixlore.dev> <381363.patch.e889770f0081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381542#pullrequestreview-2614512592
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381363#discussion_r1954222427
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks good but it would be preferable to split these commits in different pull requests. For example because different reviewers might be concerned by different commits.
+> diff --git a/pkgs/by-name/li/libdaq/package.nix b/pkgs/by-name/li/libdaq/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "libdaq";
+> +  version = "3.0.18";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "snort3";
+> +    repo = "libdaq";
+> +    rev = "v${version}";
+
+```suggestion
+    tag = "v${version}";
+```

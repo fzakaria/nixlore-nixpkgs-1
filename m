@@ -1,15 +1,27 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "jcollie" <jcollie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.craft-parts: 2.6.0 -> 2.6.1
-Date: Thu, 13 Feb 2025 20:53:22 +0000
-Message-ID: <381853.c2657687433@nixpkgs.nixlore.dev>
-In-Reply-To: <381853@nixpkgs.nixlore.dev>
-References: <381853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostty: 1.1.0 -> 1.1.2
+Date: Thu, 13 Feb 2025 20:56:49 +0000
+Message-ID: <381855.rc1955202270@nixpkgs.nixlore.dev>
+In-Reply-To: <381855.rc1955197161@nixpkgs.nixlore.dev>
+References: <381855@nixpkgs.nixlore.dev> <381855.rc1955197161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381853#issuecomment-2657687433
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381855#discussion_r1955202270
+X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @GaetanLepage!
+> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
+> @@ -57,10 +55,10 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      repo = "ghostty";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-a2A/mt2xS19YEQB+cTPdew/a7xCnGWNvIOdO9QNqxm0=";
+> +    hash = "sha256-Eg0Ujizr61GJrf9slwGuwE9sQ2IdEnG3KK7dgbtypyI=";
+>    };
+>  
+> -  deps = callPackage ./deps.nix {
+> +  deps = callPackage "${finalAttrs.src}/build.zig.zon.nix" {
+
+Yeah. TIL.

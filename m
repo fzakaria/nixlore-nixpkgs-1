@@ -1,92 +1,45 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages: dash-bootstrap-templates: init at 1.3.0
-Date: Thu, 13 Feb 2025 05:33:06 +0000
-Message-ID: <381652.patch.b99fa6e0290e@nixpkgs.nixlore.dev>
-In-Reply-To: <381652@nixpkgs.nixlore.dev>
-References: <381652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pykickstart: init at 3.62
+Date: Thu, 13 Feb 2025 05:36:17 +0000
+Message-ID: <381653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381652/commits/b99fa6e0290e4d50d491e037930bd8d469655bc1
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381653
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This introduces a collection of 52 Plotly figure templates with a
-Bootstrap theme. Two theme switch components. Stylesheet to apply
-Bootstrap themes to Plotly Dash components.
+## Things done
 
-It is the last 1.x version. The recently released 2.x version is only
-compatible with Plotly 6, while everything in nixpkgs currently still
-uses Plotly 5.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../dash-bootstrap-templates/default.nix      | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/dash-bootstrap-templates/default.nix
 
-diff --git a/pkgs/development/python-modules/dash-bootstrap-templates/default.nix b/pkgs/development/python-modules/dash-bootstrap-templates/default.nix
-new file mode 100644
-index 000000000000..29457bf57494
---- /dev/null
-+++ b/pkgs/development/python-modules/dash-bootstrap-templates/default.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  setuptools-scm,
-+  dash,
-+  dash-bootstrap-components,
-+  numpy,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "dash-bootstrap-templates";
-+  version = "1.3.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "AnnMarieW";
-+    repo = "dash-bootstrap-templates";
-+    rev = "V${version}";
-+    hash = "sha256-dbXqqncxfIZ6traVQ2a/2E1Co4MVdoiU8ox6nBnqviE=";
-+  };
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  dependencies = [
-+    dash
-+    dash-bootstrap-components
-+    numpy
-+  ];
-+
-+  pythonImportsCheck = [ "dash_bootstrap_templates" ];
-+
-+  # There are no tests.
-+  doCheck = false;
-+
-+  meta = {
-+    description = "A collection of 52 Plotly figure templates with a Bootstrap theme";
-+    homepage = "https://github.com/AnnMarieW/dash-bootstrap-templates";
-+    changelog = "https://github.com/AnnMarieW/dash-bootstrap-templates/releases/tag/V${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ flokli ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b98d245a8297..284cd9cfa267 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2949,6 +2949,8 @@ self: super: with self; {
- 
-   dash-bootstrap-components = callPackage ../development/python-modules/dash-bootstrap-components { };
- 
-+  dash-bootstrap-templates = callPackage ../development/python-modules/dash-bootstrap-templates { };
-+
-   dash-core-components = callPackage ../development/python-modules/dash-core-components { };
- 
-   dash-html-components = callPackage ../development/python-modules/dash-html-components { };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381653
+base-commit: 9a4b0e6f7bc0ac07420cceb60d7ba4a9e21502b4

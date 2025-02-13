@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nessdoor" <nessdoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 'IPsec Settings...' button greyed out in Plasma L2TP networkmanager GUI
-Date: Thu, 30 Jan 2025 21:34:50 +0000
-Message-ID: <336660.c2625644184@nixpkgs.nixlore.dev>
-In-Reply-To: <336660@nixpkgs.nixlore.dev>
-References: <336660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/openafsServer: give users the possibility of specifying privileged administrators declaratively
+Date: Thu, 13 Feb 2025 01:04:50 +0000
+Message-ID: <336793.c2655199343@nixpkgs.nixlore.dev>
+In-Reply-To: <336793@nixpkgs.nixlore.dev>
+References: <336793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336660#issuecomment-2625644184
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336793#issuecomment-2655199343
+X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/ipsec-setting-on-kde-plasma/17342/9
+Resolved merge conflict on release notes, all other modifications left unchanged.
+Hopefully there will be no more conflicts on the release notes after this...

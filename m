@@ -1,27 +1,15 @@
-From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
+From: "benys" <benys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naps2: 7.4.3 -> 7.5.3 and use non-EOL dotnet
-Date: Thu, 13 Feb 2025 08:08:10 +0000
-Message-ID: <378332.rc1954010232@nixpkgs.nixlore.dev>
-In-Reply-To: <378332.rc1953650751@nixpkgs.nixlore.dev>
-References: <378332@nixpkgs.nixlore.dev> <378332.rc1953650751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: update to latest
+Date: Thu, 13 Feb 2025 09:57:54 +0000
+Message-ID: <378083.c2656077719@nixpkgs.nixlore.dev>
+In-Reply-To: <378083@nixpkgs.nixlore.dev>
+References: <378083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378332#discussion_r1954010232
-X-GitHub-Login: elfenermarcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378083#issuecomment-2656077719
+X-GitHub-Login: benys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/naps2/package.nix b/pkgs/by-name/na/naps2/package.nix
-> @@ -1,23 +1,24 @@
-> [...]
-> -  version = "7.4.3";
-> +  version = "7.5.3";
->  
->    src = fetchFromGitHub {
->      owner = "cyanfish";
->      repo = "naps2";
-> -    rev = "v${version}";
-> +    tag = "v${finalAttrs.version}";
-
-So, in this case what would you recommend? Just go back to `rec {}`?
+Is it possible to merge it? Or I have to drop it?

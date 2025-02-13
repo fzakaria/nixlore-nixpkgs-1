@@ -1,22 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwarden-desktop: 2025.1.1 -> 2025.2.0
-Date: Thu, 13 Feb 2025 16:48:40 +0000
-Message-ID: <381008.rc1954870146@nixpkgs.nixlore.dev>
-In-Reply-To: <381008.patch.1d30d4c92426@nixpkgs.nixlore.dev>
-References: <381008@nixpkgs.nixlore.dev> <381008.patch.1d30d4c92426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microcode-intel: enable building on platforms other than x86_64-linux
+Date: Thu, 13 Feb 2025 17:35:47 +0000
+Message-ID: <380722.c2657306215@nixpkgs.nixlore.dev>
+In-Reply-To: <380722@nixpkgs.nixlore.dev>
+References: <380722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381008#discussion_r1954870146
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380722#issuecomment-2657306215
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-> @@ -32,17 +34,16 @@ let
->      }
->      .${stdenv.hostPlatform.parsed.cpu.name}
->        or (throw "bitwarden-desktop: unsupported CPU family ${stdenv.hostPlatform.parsed.cpu.name}");
-> -
+> Why not adding other platforms to iucode_tool?
 
-Let's not make random whitespace changes.
+iucode-tool uses stuff from cpuid.h at runtime, which is only available for x86-compatible platforms AFAIK.
+
+This is the error I get when attempting to build iucode-tool for aarch64-linux host platform (after uncommenting the `meta.platforms` for the derivation):
+```
+       > aarch64-unknown-linux-gnu-gcc -DHAVE_CONFIG_H -I.     -O3 -g -Wall -Wextra -Wformat=2 -Werror=format-security -Wformat-signedness -Wformat-overflow=2 -Wformat-truncation=2 -Wtrampolines -Wcast-align -Wsign-conversion -Wnull-dereference -Wstrict-prototypes -Wmissing-prototypes -Wmissing-declarations -Wredundant-decls -Wstrict-overflow -Winit-self -Wshadow -Wrestrict -Wpointer-arith -Wlogical-op -Wbad-function-cast -Wwrite-strings -Wduplicated-branches -Wduplicated-cond -Walloca -Wvla -Walloc-zero -Walloc-size-larger-than=1073741824 -fstack-protector-strong -Wstack-protector -fPIE -c -o iucode_tool.o iucode_tool.c
+       > iucode_tool.c:34:10: fatal error: cpuid.h: No such file or directory
+       >    34 | #include <cpuid.h>
+       >       |          ^~~~~~~~~
+       > compilation terminated.
+       > make[1]: *** [Makefile:453: iucode_tool.o] Error 1
+       > make[1]: *** Waiting for unfinished jobs....
+       > make[1]: Leaving directory '/build/source'
+       > make: *** [Makefile:332: all] Error 2
+```

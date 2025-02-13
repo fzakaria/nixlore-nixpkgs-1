@@ -1,79 +1,45 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lush-nvim: fix package
-Date: Thu, 13 Feb 2025 19:41:38 +0000
-Message-ID: <381831.c2657554376@nixpkgs.nixlore.dev>
-In-Reply-To: <381831@nixpkgs.nixlore.dev>
-References: <381831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwarden-cli: 2025.1.2 -> 2025.1.3
+Date: Thu, 13 Feb 2025 19:43:04 +0000
+Message-ID: <381564.rc1955116735@nixpkgs.nixlore.dev>
+In-Reply-To: <381564.rc1954873065@nixpkgs.nixlore.dev>
+References: <381564@nixpkgs.nixlore.dev> <381564.rc1954873065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381831#issuecomment-2657554376
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381564#discussion_r1955116735
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
+> @@ -72,6 +69,13 @@ buildNpmPackage rec {
+>      shopt -u globstar
+>    '';
+>  
+> +  postInstall = ''
+> +    # Remove the @bitwarden modules as they are broken (but unused) symlinks
+> +    rm -rf $out/lib/node_modules/@bitwarden/clients/node_modules/@bitwarden
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+So, I looked into this a bit:
+- The symlinks are a result of the npm **workspaces** feature. The workspaces are defined here: https://github.com/bitwarden/clients/blob/144f93895758b6c4eb453fe4c7312286a5dd1ee4/package.json#L33-L37
+- As part of webpack bundling, everything in `node_modules` is marked as "external", so that it's not bundled into the `bw.js` file... **except** for everything from the `@bitwarden` namespace: https://github.com/bitwarden/clients/blob/144f93895758b6c4eb453fe4c7312286a5dd1ee4/apps/cli/webpack.config.js#L78-L83
+- The node_modules folder in the output is created by copying it over in https://github.com/NixOS/nixpkgs/blob/848d5cf061270519802a8ed76a9d9727ce235d10/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh#L39
 
-Command: `nixpkgs-review pr 381831`
+But of course, we're not copying all those `libs` and `apps` folder over for the other workspaces. That's fine, though, we don't need them - they have all been bundled already.
 
----
-### `x86_64-linux`
+The npm-install-hook already tries to remove stuff from the node_modules folder before copying it by running `npm prune`. But of course, those symlinks can't be pruned away, they are not dev dependencies after all. Also.. it doesn't make sense for prune to do that, because it wouldn't save diskspace - the workspaces would still be there.
 
-  :fast_forward: 1 package marked as broken and skipped:
+We can not remove those symlinks in the postConfigure hook - they **are needed at build time**.
 
-- lua54Packages.lush-nvim
+The proper place to do that is `preInstall`, imho. Before stuff is copied over, we should already clean it up.
 
-  :white_check_mark: 5 packages built:
+So this should work:
 
-- lua51Packages.lush-nvim
-- luaPackages.lush-nvim (lua52Packages.lush-nvim)
-- lua53Packages.lush-nvim
-- luajitPackages.lush-nvim
-- vimPlugins.lush-nvim
+```nix
+preInstall = ''
+  rm -rf node_modules/{@bitwarden,.bin}
+'';
+```
 
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- lua54Packages.lush-nvim
-
-  :white_check_mark: 5 packages built:
-
-- lua51Packages.lush-nvim
-- luaPackages.lush-nvim (lua52Packages.lush-nvim)
-- lua53Packages.lush-nvim
-- luajitPackages.lush-nvim
-- vimPlugins.lush-nvim
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- lua54Packages.lush-nvim
-
-  :white_check_mark: 5 packages built:
-
-- lua51Packages.lush-nvim
-- luaPackages.lush-nvim (lua52Packages.lush-nvim)
-- lua53Packages.lush-nvim
-- luajitPackages.lush-nvim
-- vimPlugins.lush-nvim
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- lua54Packages.lush-nvim
-
-  :white_check_mark: 5 packages built:
-
-- lua51Packages.lush-nvim
-- luaPackages.lush-nvim (lua52Packages.lush-nvim)
-- lua53Packages.lush-nvim
-- luajitPackages.lush-nvim
-- vimPlugins.lush-nvim
+It would be good to add a comment to at least say something about the workspaces and that they are bundled anyway or so.

@@ -1,15 +1,17 @@
-From: "gmacon" <gmacon@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cwtch,cwtch-ui: Update to latest versions 0.1.5 and 1.15.4
-Date: Sun, 09 Feb 2025 19:44:03 +0000
-Message-ID: <365434.c2646556024@nixpkgs.nixlore.dev>
-In-Reply-To: <365434@nixpkgs.nixlore.dev>
-References: <365434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] frr: 10.1 -> 10.2.1, libyang: 2.1.148 -> 3.4.2
+Date: Thu, 13 Feb 2025 08:40:03 +0000
+Message-ID: <365164.r2614244464@nixpkgs.nixlore.dev>
+In-Reply-To: <365164@nixpkgs.nixlore.dev>
+References: <365164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365434#issuecomment-2646556024
-X-GitHub-Login: gmacon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365164#pullrequestreview-2614244464
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops. I marked this for backport in error; I thought cwtch and cwtch-ui had made it into 24.11, but they were actually merged after it branched off, so no backport is necessary.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

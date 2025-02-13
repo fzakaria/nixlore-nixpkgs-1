@@ -1,37 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python312Packages.pyemvue: 0.18.6 -> 0.18.7
-Date: Thu, 13 Feb 2025 22:05:49 +0000
-Message-ID: <381874.patch.e02d71a970af@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] kubernetes-helm: 3.17.0 -> 3.17.1
+Date: Thu, 13 Feb 2025 22:05:50 +0000
+Message-ID: <381874.patch.fa345dc7ca7a@nixpkgs.nixlore.dev>
 In-Reply-To: <381874@nixpkgs.nixlore.dev>
 References: <381874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/e02d71a970af11fbe0b1abd7fe507e3d8dd71201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/fa345dc7ca7aa2899cf240560982f1ba685f2ca1
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/helm/helm/compare/v3.17.0...v3.17.1
 ---
- pkgs/development/python-modules/pyemvue/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/helm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyemvue/default.nix b/pkgs/development/python-modules/pyemvue/default.nix
-index c2b6ac4d22ce..3b43c1628d36 100644
---- a/pkgs/development/python-modules/pyemvue/default.nix
-+++ b/pkgs/development/python-modules/pyemvue/default.nix
-@@ -15,12 +15,12 @@
+diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+index 816923ed2462..c994b155d469 100644
+--- a/pkgs/applications/networking/cluster/helm/default.nix
++++ b/pkgs/applications/networking/cluster/helm/default.nix
+@@ -9,15 +9,15 @@
  
- buildPythonPackage rec {
-   pname = "pyemvue";
--  version = "0.18.6";
-+  version = "0.18.7";
-   pyproject = true;
+ buildGoModule rec {
+   pname = "kubernetes-helm";
+-  version = "3.17.0";
++  version = "3.17.1";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-FQ34pKRK1HDLoupMDfVaNxAhn1HbZHYi6se4ewlUWGA=";
-+    hash = "sha256-tDLI1j5WAP93A+FKx1m6QBOu/eNeCCV6Y4I2N6BgLD0=";
+   src = fetchFromGitHub {
+     owner = "helm";
+     repo = "helm";
+     rev = "v${version}";
+-    sha256 = "sha256-kLiYzZFqJQGkqpjFPTB9BHQf7yWiWRUvWDpF5WkfJEU=";
++    sha256 = "sha256-wGORNOlfnBt8iApAP5s5tvy4Zfk87fOTpLSY5XYnzQM=";
    };
+-  vendorHash = "sha256-mARUYjnbn5dmR0cKAXiHFJcYNx1ROabLv9Z7KCY9PRM=";
++  vendorHash = "sha256-dZN1rOcGDIvhqXi35904kTBQ8RPeS1PFgspzn/j1ZQU=";
  
-   nativeBuildInputs = [ hatchling ];
+   subPackages = [ "cmd/helm" ];
+   ldflags = [

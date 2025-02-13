@@ -1,34 +1,28 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bump/jetbrains 2024.3.3
-Date: Thu, 13 Feb 2025 16:29:10 +0000
-Message-ID: <381679.r2615602796@nixpkgs.nixlore.dev>
-In-Reply-To: <381679@nixpkgs.nixlore.dev>
-References: <381679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyheos: update tag
+Date: Thu, 13 Feb 2025 16:32:11 +0000
+Message-ID: <381696.rc1954841880@nixpkgs.nixlore.dev>
+In-Reply-To: <381696.patch.00c37e6f36e0@nixpkgs.nixlore.dev>
+References: <381696@nixpkgs.nixlore.dev> <381696.patch.00c37e6f36e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381679#pullrequestreview-2615602796
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381696#discussion_r1954841880
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pyheos/default.nix b/pkgs/development/python-modules/pyheos/default.nix
+> @@ -35,11 +35,11 @@ buildPythonPackage rec {
+>  
+>    pythonImportsCheck = [ "pyheos" ];
+>  
+> -  meta = with lib; {
+> -    changelog = "https://github.com/andrewsayre/pyheos/releases/tag/${src.tag}";
+> +  meta = {
+> +    changelog = "https://github.com/andrewsayre/pyheos/releases/tag/${version}";
 
-Tested `idea-ultimate` on `x86_64-linux`
-# `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 381679`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- jetbrains.datagrip
-- jetbrains.idea-community-bin
-- jetbrains.idea-ultimate
-- jetbrains.rider
-
-Reviewed-by: Tert0 <Tert0@users.noreply.github.com>
+Please keep
+```suggestion
+    changelog = "https://github.com/andrewsayre/pyheos/releases/tag/${src.tag}";
+```

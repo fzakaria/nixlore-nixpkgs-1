@@ -1,15 +1,26 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] desktop-file-utils: mark support for FreeBSD
-Date: Thu, 13 Feb 2025 01:31:14 +0000
-Message-ID: <381257.merged.1739410274@nixpkgs.nixlore.dev>
-In-Reply-To: <381257@nixpkgs.nixlore.dev>
-References: <381257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpls: init at 0.12.0
+Date: Thu, 13 Feb 2025 01:31:21 +0000
+Message-ID: <381544.c2655227787@nixpkgs.nixlore.dev>
+In-Reply-To: <381544@nixpkgs.nixlore.dev>
+References: <381544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381257
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381544#issuecomment-2655227787
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8d78b99135e82b838fb60f548f74305cf22f557.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381544`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mpls

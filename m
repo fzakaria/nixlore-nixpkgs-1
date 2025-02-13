@@ -1,51 +1,100 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.strings: init toSentenceCase
-Date: Thu, 13 Feb 2025 15:47:50 +0000
-Message-ID: <381802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.strings: init toSentenceCase
+Date: Thu, 13 Feb 2025 15:47:51 +0000
+Message-ID: <381802.patch.b109863c255f@nixpkgs.nixlore.dev>
+In-Reply-To: <381802@nixpkgs.nixlore.dev>
+References: <381802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381802/commits/b109863c255f8c84ee3e3452400f4702bd20121c
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In [catppuccin/nix](https://github.com/catppuccin/nix/blob/d4e258e29075a86a82dacaf4f5e0985935ae4658/modules/lib/default.nix#L79) we have a function called `mkUpper` which is often used by downstream consumers of the flake. See: https://github.com/search?q=lang%3Anix+mkUpper&type=code
-
-Perhaps it would be better to add it to nixpkgs.
-
-Wasn't sure if tests we needed, but added them anyways.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/default.nix    |  2 +-
+ lib/strings.nix    | 36 ++++++++++++++++++++++++++++++++++++
+ lib/tests/misc.nix |  9 +++++++++
+ 3 files changed, 46 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381802
-base-commit: 5ede0d7d17e5f2b8f311d348eeb87c425bb82aad
+diff --git a/lib/default.nix b/lib/default.nix
+index f931524002f2..910a4aeb0770 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -109,7 +109,7 @@ let
+       isStorePath isStringLike
+       isValidPosixName toShellVar toShellVars trim trimWith
+       escapeRegex escapeURL escapeXML replaceChars lowerChars
+-      upperChars toLower toUpper addContextFrom splitString
++      upperChars toLower toUpper toSentenceCase addContextFrom splitString
+       removePrefix removeSuffix versionOlder versionAtLeast
+       getName getVersion match split
+       cmakeOptionType cmakeBool cmakeFeature
+diff --git a/lib/strings.nix b/lib/strings.nix
+index 5ea86e0d7e07..bcaaab9af4fb 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -1424,6 +1424,42 @@ rec {
+   */
+   toUpper = replaceStrings lowerChars upperChars;
+ 
++  /**
++    Converts the first character of a string `s` to upper-case.
++
++    # Inputs
++
++    `str`
++    : The string to convert to sentence case.
++
++    # Type
++
++    ```
++    toSentenceCase :: string -> string
++    ```
++
++    # Examples
++    :::{.example}
++    ## `lib.strings.toSentenceCase` usage example
++
++    ```nix
++    toSentenceCase "home"
++    => "Home"
++    ```
++
++    :::
++  */
++  toSentenceCase = str:
++    lib.throwIfNot (isString str)
++      "toSentenceCase does only accepts string values, but got ${typeOf str}"
++      (
++        let
++          firstChar = substring 0 1 str;
++          rest = substring 1 (stringLength str) str;
++        in
++        addContextFrom str (toUpper firstChar + toLower rest)
++      );
++
+   /**
+     Appends string context from string like object `src` to `target`.
+ 
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 7618fd23383d..e886a2777b5b 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -678,6 +678,15 @@ runTests {
+     ("%20%3F%26%3D%23%2B%25%21%3C%3E%23%22%7B%7D%7C%5C%5E%5B%5D%60%09%3A%2F%40%24%27%28%29%2A%2C%3B" == strings.escapeURL " ?&=#+%!<>#\"{}|\\^[]`\t:/@$'()*,;")
+   ];
+ 
++  testToSentenceCase = {
++    expr = strings.toSentenceCase "hello world";
++    expected = "Hello world";
++  };
++
++  testToSentenceCasePath = testingThrow (
++    strings.toSentenceCase ./.
++  );
++
+   testToInt = testAllTrue [
+     # Naive
+     (123 == toInt "123")

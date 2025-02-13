@@ -1,42 +1,15 @@
-From: "Jack Wilsdon" <jack@wilsdon.me>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python3Packages.datauri: add missing dependency
-Date: Thu, 13 Feb 2025 22:06:42 +0000
-Message-ID: <381874.patch.6fd701cc309d@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python3Packages.nanobind: 2.4.0 -> 2.5.0 (#381786)
+Date: Thu, 13 Feb 2025 22:06:43 +0000
+Message-ID: <381874.patch.769fc7051a5d@nixpkgs.nixlore.dev>
 In-Reply-To: <381874@nixpkgs.nixlore.dev>
 References: <381874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/6fd701cc309defbb987b874df282dd714f2cec6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/769fc7051a5d9df8e1df81955fddea2c04f87bdb
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datauri/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/datauri/default.nix b/pkgs/development/python-modules/datauri/default.nix
-index fd83056f3250..87da3ec656d3 100644
---- a/pkgs/development/python-modules/datauri/default.nix
-+++ b/pkgs/development/python-modules/datauri/default.nix
-@@ -7,6 +7,7 @@
-   pythonOlder,
-   setuptools,
-   typing-extensions,
-+  cached-property,
- }:
- 
- buildPythonPackage rec {
-@@ -25,7 +26,10 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
- 
--  dependencies = [ typing-extensions ];
-+  dependencies = [
-+    typing-extensions
-+    cached-property
-+  ];
- 
-   nativeCheckInputs = [
-     pydantic
+[nixlore: commit 769fc7051a5d9df8e1df81955fddea2c04f87bdb is a merge and has no patch of its own.]

@@ -1,47 +1,88 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] libseccomp: fix out-of-bounds read
-Date: Thu, 13 Feb 2025 12:03:52 +0000
-Message-ID: <381731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libseccomp: fix out-of-bounds read
+Date: Thu, 13 Feb 2025 12:03:53 +0000
+Message-ID: <381731.patch.38af9d3c373b@nixpkgs.nixlore.dev>
+In-Reply-To: <381731@nixpkgs.nixlore.dev>
+References: <381731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381731/commits/38af9d3c373b5ff834f0f83aa3e02f2247e017f5
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes the tests with musl, but we probably want this fix everywhere.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libseccomp/oob-read.patch | 37 +++++++++++++++++++++++
+ pkgs/by-name/li/libseccomp/package.nix    |  6 +++-
+ 2 files changed, 42 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/li/libseccomp/oob-read.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381731
-base-commit: 7e43cbecfb0a817bf2932df1d57362f52219d6f8
+diff --git a/pkgs/by-name/li/libseccomp/oob-read.patch b/pkgs/by-name/li/libseccomp/oob-read.patch
+new file mode 100644
+index 000000000000..c769abdf7e91
+--- /dev/null
++++ b/pkgs/by-name/li/libseccomp/oob-read.patch
+@@ -0,0 +1,37 @@
++From 904e9dee373eca499e976dce131f0baee06db2d6 Mon Sep 17 00:00:00 2001
++From: Alyssa Ross <hi@alyssa.is>
++Date: Thu, 13 Feb 2025 12:05:17 +0100
++Subject: [PATCH] api: fix seccomp_export_bpf_mem out-of-bounds read
++
++*len is the length of the destination buffer, but program->blks is
++probably not anywhere near that long.  It's already been checked above
++that BPF_PGM_SIZE(program) is less than or equal to *len, so that's
++the correct value to use here to avoid either reading or writing too
++much.
++
++I noticed this because tests/11-basic-basic_errors started failing on
++musl after e797591 ("all: add seccomp_precompute() functionality").
++
++Signed-off-by: Alyssa Ross <hi@alyssa.is>
++---
++Link: https://github.com/seccomp/libseccomp/pull/458
++
++ src/api.c | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/src/api.c b/src/api.c
++index adccef3..65a277a 100644
++--- a/src/api.c
+++++ b/src/api.c
++@@ -786,7 +786,7 @@ API int seccomp_export_bpf_mem(const scmp_filter_ctx ctx, void *buf,
++ 		if (BPF_PGM_SIZE(program) > *len)
++ 			rc = _rc_filter(-ERANGE);
++ 		else
++-			memcpy(buf, program->blks, *len);
+++			memcpy(buf, program->blks, BPF_PGM_SIZE(program));
++ 	}
++ 	*len = BPF_PGM_SIZE(program);
++ 
++-- 
++2.47.0
++
+diff --git a/pkgs/by-name/li/libseccomp/package.nix b/pkgs/by-name/li/libseccomp/package.nix
+index a06233a88a64..edc8f5a17666 100644
+--- a/pkgs/by-name/li/libseccomp/package.nix
++++ b/pkgs/by-name/li/libseccomp/package.nix
+@@ -19,6 +19,10 @@ stdenv.mkDerivation rec {
+     hash = "sha256-g7YIUjLRWIw3ncm5yuR7s3QHzyYubnSZPGG6ctKnhNw=";
+   };
+ 
++  patches = [
++    ./oob-read.patch
++  ];
++
+   outputs = [
+     "out"
+     "lib"
+@@ -30,7 +34,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ gperf ];
+   buildInputs = [ getopt ];
+ 
+-  patchPhase = ''
++  postPatch = ''
+     patchShebangs .
+   '';
+ 

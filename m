@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sddm: black screen on nvidia with kernel 6.12
-Date: Tue, 11 Feb 2025 17:07:22 +0000
-Message-ID: <358262.c2651485421@nixpkgs.nixlore.dev>
-In-Reply-To: <358262@nixpkgs.nixlore.dev>
-References: <358262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readline: add library symlinks on OpenBSD
+Date: Thu, 13 Feb 2025 06:17:28 +0000
+Message-ID: <358074.c2655636373@nixpkgs.nixlore.dev>
+In-Reply-To: <358074@nixpkgs.nixlore.dev>
+References: <358074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358262#issuecomment-2651485421
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358074#issuecomment-2655636373
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/switching-between-kde-and-cinnamon/60146/1
+I think this message is better a code comment than a commit message.

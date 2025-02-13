@@ -1,13 +1,13 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oboete: use libcosmicAppHook
-Date: Thu, 13 Feb 2025 18:48:15 +0000
-Message-ID: <381829.c2657453508@nixpkgs.nixlore.dev>
-In-Reply-To: <381829@nixpkgs.nixlore.dev>
-References: <381829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.internetarchive: 5.2.0 -> 5.2.1
+Date: Thu, 13 Feb 2025 18:48:17 +0000
+Message-ID: <381643.c2657453583@nixpkgs.nixlore.dev>
+In-Reply-To: <381643@nixpkgs.nixlore.dev>
+References: <381643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381829#issuecomment-2657453508
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381643#issuecomment-2657453583
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 381829`
+Command: `nixpkgs-review pr 381643`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 8 packages built:
 
-- oboete
+- internetarchive (python312Packages.internetarchive)
+- internetarchive.dist (python312Packages.internetarchive.dist)
+- python312Packages.tubeup
+- python312Packages.tubeup.dist
+- python313Packages.internetarchive
+- python313Packages.internetarchive.dist
+- python313Packages.tubeup
+- python313Packages.tubeup.dist

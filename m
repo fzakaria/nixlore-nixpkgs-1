@@ -1,47 +1,48 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] crystal: remove unused code from < 1.7.0
-Date: Thu, 13 Feb 2025 12:10:00 +0000
-Message-ID: <381734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] crystal: remove unused patch from < 1.2.0
+Date: Thu, 13 Feb 2025 12:10:01 +0000
+Message-ID: <381734.patch.8eee05e8e67f@nixpkgs.nixlore.dev>
+In-Reply-To: <381734@nixpkgs.nixlore.dev>
+References: <381734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381734/commits/8eee05e8e67fd9b7293e546efc91d9d71f5ad29e
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of https://github.com/NixOS/nixpkgs/issues/380143
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/crystal/default.nix | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381734
-base-commit: 9a4b0e6f7bc0ac07420cceb60d7ba4a9e21502b4
+diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+index 52557ca4a64a..2386f0eabe2a 100644
+--- a/pkgs/development/compilers/crystal/default.nix
++++ b/pkgs/development/compilers/crystal/default.nix
+@@ -2,7 +2,6 @@
+ , callPackage
+ , fetchFromGitHub
+ , fetchurl
+-, fetchpatch
+ , lib
+ , substituteAll
+   # Dependencies
+@@ -99,16 +98,7 @@ let
+             src = ./tzdata.patch;
+             inherit tzdata;
+           })
+-        ]
+-        ++ lib.optionals (lib.versionOlder version "1.2.0") [
+-        # add support for DWARF5 debuginfo, fixes builds on recent compilers
+-        # the PR is 8 commits from 2019, so just fetch the whole thing
+-        # and hope it doesn't change
+-        (fetchpatch {
+-          url = "https://github.com/crystal-lang/crystal/pull/11399.patch";
+-          sha256 = "sha256-CjNpkQQ2UREADmlyLUt7zbhjXf0rTjFhNbFYLwJKkc8=";
+-        })
+-      ];
++        ];
+ 
+       outputs = [ "out" "lib" "bin" ];
+ 

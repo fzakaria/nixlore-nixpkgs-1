@@ -1,39 +1,43 @@
-From: "Philipp Arras" <c@philipp-arras.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python3Packages.nanobind: 2.4.0 -> 2.5.0
-Date: Thu, 13 Feb 2025 22:06:24 +0000
-Message-ID: <381874.patch.911eaaa675e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] snazy: 0.54.0 -> 0.55.0
+Date: Thu, 13 Feb 2025 22:06:25 +0000
+Message-ID: <381874.patch.4247ec2c9b90@nixpkgs.nixlore.dev>
 In-Reply-To: <381874@nixpkgs.nixlore.dev>
 References: <381874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/911eaaa675e49846a6865c89ccc90e255bbcd215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/4247ec2c9b9088020cd99fd2689fa693c72f52cd
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nanobind/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sn/snazy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nanobind/default.nix b/pkgs/development/python-modules/nanobind/default.nix
-index 8255cd578439..992ff08227a7 100644
---- a/pkgs/development/python-modules/nanobind/default.nix
-+++ b/pkgs/development/python-modules/nanobind/default.nix
-@@ -25,14 +25,14 @@
- }:
- buildPythonPackage rec {
-   pname = "nanobind";
--  version = "2.4.0";
-+  version = "2.5.0";
-   pyproject = true;
+diff --git a/pkgs/by-name/sn/snazy/package.nix b/pkgs/by-name/sn/snazy/package.nix
+index cb367b1e7c5b..38efbbf4ec75 100644
+--- a/pkgs/by-name/sn/snazy/package.nix
++++ b/pkgs/by-name/sn/snazy/package.nix
+@@ -8,17 +8,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "snazy";
+-  version = "0.54.0";
++  version = "0.55.0";
  
    src = fetchFromGitHub {
-     owner = "wjakob";
-     repo = "nanobind";
-     tag = "v${version}";
--    hash = "sha256-9OpDsjFEeJGtbti4Q9HHl78XaGf8M3lG4ukvHCMzyMU=";
-+    hash = "sha256-sH+qZHd9OKDxl2yTAeDh4xLwW64k6nIToyLfd3cR6kE=";
-     fetchSubmodules = true;
+     owner = "chmouel";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-1+UbUwvv5HWiQ+u9gPtJ3JwP6cMi4IZOCSMedXzWEoQ=";
++    hash = "sha256-Vc3L93S7WQAcqsLIhiCrTGmmc+1q26zRpOWXyUNFNVc=";
    };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-Y2GUE9S0bZFVvu9bvs8WptrdO1V27z+Vu/eQDNvq7pE=";
++  cargoHash = "sha256-ZieQfjRSxO5LEpQaXFIPcdejoG+6Mw4FCM/7LcbwRro=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
  

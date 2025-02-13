@@ -1,32 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ipylab: init at 1.0.0
-Date: Thu, 13 Feb 2025 16:53:01 +0000
-Message-ID: <381707.rc1954876771@nixpkgs.nixlore.dev>
-In-Reply-To: <381707.patch.e1430b00098d@nixpkgs.nixlore.dev>
-References: <381707@nixpkgs.nixlore.dev> <381707.patch.e1430b00098d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cosmic-osd: 1.0.0-alpha.2 -> 1.0.0-alpha.5.1; use libcosmicAppHook; add HeitorAugustoLN to maintainers; refactor
+Date: Thu, 13 Feb 2025 16:53:55 +0000
+Message-ID: <381815.c2657204047@nixpkgs.nixlore.dev>
+In-Reply-To: <381815@nixpkgs.nixlore.dev>
+References: <381815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381707#discussion_r1954876771
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381815#issuecomment-2657204047
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ipylab/default.nix b/pkgs/development/python-modules/ipylab/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    ipywidgets
-> +    jupyterlab
-> +    numpy
-> +    pillow
-> +  ];
-> +
-> +  pythonImportsCheck = [ "ipylab" ];
-> +
+## `nixpkgs-review` result
 
-```suggestion
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-  # Tests are not shipped in the pypi archive
-  doCheck = false;
+Command: `nixpkgs-review pr 381815`
 
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cosmic-osd

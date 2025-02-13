@@ -1,27 +1,21 @@
-From: "jervw" <jervw@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpls: init at 0.12.0
-Date: Thu, 13 Feb 2025 13:02:32 +0000
-Message-ID: <381544.rc1954456240@nixpkgs.nixlore.dev>
-In-Reply-To: <381544.rc1953639675@nixpkgs.nixlore.dev>
-References: <381544@nixpkgs.nixlore.dev> <381544.rc1953639675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.tests.modules: create nix-unit test scaffolding
+Date: Thu, 13 Feb 2025 13:05:05 +0000
+Message-ID: <381342.c2656541226@nixpkgs.nixlore.dev>
+In-Reply-To: <381342@nixpkgs.nixlore.dev>
+References: <381342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381544#discussion_r1954456240
-X-GitHub-Login: jervw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381342#issuecomment-2656541226
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mp/mpls/package.nix b/pkgs/by-name/mp/mpls/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    "-s"
-> +    "-w"
-> +    "-X github.com/mhersson/mpls/cmd.Version=${version}"
-> +    "-X github.com/mhersson/mpls/internal/mpls.Version=${version}"
-> +  ];
-> +
-> +  doCheck = false;
-> +
+> Q: Which versions do we need to support ?
 
-Added in [#73a8b6c](https://github.com/NixOS/nixpkgs/pull/381544/commits/73a8b6cfbfb620fe0d38c313ebe65b16b1613ec9)
+3 of them are currently being tested:
+
+https://github.com/NixOS/nixpkgs/blob/78fdbc78fd839bc912bdd2e47c79b336fe97cca1/lib/tests/release.nix#L8
+
+I think this is really neat overall, but testing with multiple Nix versions is fairly important. However I think it would be fine to drop `nixVersions.minimum` (2.3), because that version is mainly just needed to allow evaluating Nixpkgs to upgrade Nix itself.

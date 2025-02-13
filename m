@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-node-cert-exporter: init at 1.1.7
-Date: Wed, 12 Feb 2025 20:34:24 +0000
-Message-ID: <368325.merged.1739392464@nixpkgs.nixlore.dev>
-In-Reply-To: <368325@nixpkgs.nixlore.dev>
-References: <368325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playwright-test: Add PLAYWRIGHT_BROWSERS_PATH to build environment
+Date: Thu, 13 Feb 2025 03:25:20 +0000
+Message-ID: <368391.c2655370112@nixpkgs.nixlore.dev>
+In-Reply-To: <368391@nixpkgs.nixlore.dev>
+References: <368391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368325
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368391#issuecomment-2655370112
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8005d0910b02b72c6f1c6b89025f7cc0c99e7b8b.
+This now leaks Chromium into the closure of literally every single thing that depends on Playwright, which is bad.

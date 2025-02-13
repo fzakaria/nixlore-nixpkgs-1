@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.diff-cover: 9.2.1 -> 9.2.2
-Date: Thu, 13 Feb 2025 11:37:33 +0000
-Message-ID: <381725.patch.92812316ff47@nixpkgs.nixlore.dev>
-In-Reply-To: <381725@nixpkgs.nixlore.dev>
-References: <381725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwarden-cli: 2025.1.2 -> 2025.1.3
+Date: Thu, 13 Feb 2025 11:37:41 +0000
+Message-ID: <381564.c2656330799@nixpkgs.nixlore.dev>
+In-Reply-To: <381564@nixpkgs.nixlore.dev>
+References: <381564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381725/commits/92812316ff477d526ceda74ec7748f1673964671
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381564#issuecomment-2656330799
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/diff-cover/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Please adjust the commit message.
 
-diff --git a/pkgs/development/python-modules/diff-cover/default.nix b/pkgs/development/python-modules/diff-cover/default.nix
-index c1e0f4f64b85..bc1206611558 100644
---- a/pkgs/development/python-modules/diff-cover/default.nix
-+++ b/pkgs/development/python-modules/diff-cover/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "diff-cover";
--  version = "9.2.1";
-+  version = "9.2.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "diff_cover";
-     inherit version;
--    hash = "sha256-X6Wy1xzPXRbNIipxwsoGnZv1+j1lf2+sm02cIzeTI78=";
-+    hash = "sha256-mhv/2Kn9GJifgXOYeCaBiFTf+2Wexvuv5mnzBNHk/Vc=";
-   };
- 
-   build-system = [ poetry-core ];
+Ah, good catch. Fixed :+1:

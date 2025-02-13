@@ -1,15 +1,15 @@
-From: "UnderTheCarpet" <UnderTheCarpet@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos-rebuild-ng: fix non-flake remote build evaluation
-Date: Thu, 13 Feb 2025 11:16:53 +0000
-Message-ID: <381511.c2656282727@nixpkgs.nixlore.dev>
-In-Reply-To: <381511@nixpkgs.nixlore.dev>
-References: <381511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zoom-us: fix memory usage bug, add test, update
+Date: Thu, 13 Feb 2025 11:19:20 +0000
+Message-ID: <381281.c2656288428@nixpkgs.nixlore.dev>
+In-Reply-To: <381281@nixpkgs.nixlore.dev>
+References: <381281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381511#issuecomment-2656282727
-X-GitHub-Login: UnderTheCarpet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381281#issuecomment-2656288428
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to work fine for my use-case. Thx!
+(Note: I updated the overlay script to include `pipewire` in `PATH`, and I tested most of the things mentioned above in the PR text again)

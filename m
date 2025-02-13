@@ -1,39 +1,50 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.craft-providers: 2.1.1 -> 2.2.0
-Date: Thu, 13 Feb 2025 20:17:00 +0000
-Message-ID: <381844.c2657623537@nixpkgs.nixlore.dev>
-In-Reply-To: <381844@nixpkgs.nixlore.dev>
-References: <381844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docs: Fix some links
+Date: Thu, 13 Feb 2025 20:17:14 +0000
+Message-ID: <381845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381844#issuecomment-2657623537
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381845
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Discovered with
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+xrefcheck --mode local-only
+```
 
-Command: `nixpkgs-review pr 381844`
+and this as `.xrefcheck.yaml`:
+
+```yaml
+{
+  "exclusions": {
+    "ignoreRefsFrom": [
+      "nixos/modules/**/*",
+      "nixos/doc/**/*",
+      "doc/**/*"
+    ]
+  },
+  "scanners": {
+    "anchorSimilarityThreshold": 0.5,
+    "markdown": {
+      "flavor": "GitHub"
+    }
+  }
+}
+```
+
+In the future I'd like to have a CI check for this :)
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 14 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- charmcraft
-- charmcraft.dist
-- python312Packages.craft-application
-- python312Packages.craft-application.dist
-- python312Packages.craft-providers
-- python312Packages.craft-providers.dist
-- python313Packages.craft-application
-- python313Packages.craft-application.dist
-- python313Packages.craft-providers
-- python313Packages.craft-providers.dist
-- rockcraft
-- rockcraft.dist
-- snapcraft
-- snapcraft.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381845
+base-commit: fca650ed14e874f557247a4b97c460089fc35b0c

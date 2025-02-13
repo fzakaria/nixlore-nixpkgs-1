@@ -1,47 +1,65 @@
-From: "Anomalocaridid" <Anomalocaridid@users.noreply.github.com>
+From: "Anomalocaridid" <29845794+Anomalocaridid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] windowtolayer: init at 0-unstable-2025-01-26
-Date: Thu, 13 Feb 2025 00:04:58 +0000
-Message-ID: <381601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] windowtolayer: init at 0-unstable-2025-01-26
+Date: Thu, 13 Feb 2025 00:04:59 +0000
+Message-ID: <381601.patch.d2c46961d654@nixpkgs.nixlore.dev>
+In-Reply-To: <381601@nixpkgs.nixlore.dev>
+References: <381601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381601/commits/d2c46961d654b849a5bd7737a8d080862051b2a1
 X-GitHub-Login: Anomalocaridid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [windowtolayer](https://gitlab.freedesktop.org/mstoeckl/windowtolayer), a program that turns windows of arbitrary Wayland applications into wallpapers. It is basically xwinwrap, but for Wayland.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wi/windowtolayer/package.nix | 40 +++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/wi/windowtolayer/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381601
-base-commit: e3b62b9f7d62ea2eb4a084e3058bafb7d548cfd8
+diff --git a/pkgs/by-name/wi/windowtolayer/package.nix b/pkgs/by-name/wi/windowtolayer/package.nix
+new file mode 100644
+index 000000000000..347dcbf23f77
+--- /dev/null
++++ b/pkgs/by-name/wi/windowtolayer/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitLab,
++  python3,
++  unstableGitUpdater,
++  rustfmt,
++}:
++rustPlatform.buildRustPackage {
++  pname = "windowtolayer";
++  version = "0-unstable-2025-01-26";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.freedesktop.org";
++    owner = "mstoeckl";
++    repo = "windowtolayer";
++    rev = "5ddb3a2834c834af4ec412bb2ba2c77431953d51";
++    hash = "sha256-PzKx8lkWDJGVj1Azc/vfbSPYV7x5+ZnCGMAAK4o207Y=";
++  };
++
++  cargoHash = "sha256-XuSlbBLWUkPsA0DYC4qemvAGyynkkuznA5FGBKRmNso=";
++  useFetchCargoVendor = true;
++
++  nativeBuildInputs = [
++    python3
++    rustfmt
++  ];
++
++  passthru.updateScript = unstableGitUpdater {
++    url = "https://gitlab.freedesktop.org/mstoeckl/windowtolayer.git";
++  };
++
++  meta = {
++    description = "Display existing Wayland applications as a wallpaper instead";
++    homepage = "https://gitlab.freedesktop.org/mstoeckl/windowtolayer";
++    mainProgram = "windowtolayer";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ anomalocaris ];
++  };
++}

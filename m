@@ -1,17 +1,22 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: build bpfel-unknown-none and bpfeb-unknown-none
-Date: Thu, 13 Feb 2025 09:36:58 +0000
-Message-ID: <381669.r2614414068@nixpkgs.nixlore.dev>
-In-Reply-To: <381669@nixpkgs.nixlore.dev>
-References: <381669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pykickstart: init at 3.62
+Date: Thu, 13 Feb 2025 09:37:15 +0000
+Message-ID: <381653.c2656028670@nixpkgs.nixlore.dev>
+In-Reply-To: <381653@nixpkgs.nixlore.dev>
+References: <381653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381669#pullrequestreview-2614414068
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381653#issuecomment-2656028670
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> It's a module/library and an application with binaries with CLI interaction. There are other packages which are not included in nixpkgs which use `pykickstart` as a library but those have their own RPM/Fedora-specific dependencies because of which, they cannot be included in nixpkgs. Therefore, this source can only be consumed as a CLI application, not a module/library.
 
-This does not build.
+Ok, in this case the `pkgs/by-name`/top-level approach is fine.
+Otherwise, just know that you can achieve both. You properly define the package under `pythonPackages` (i.e. the derivation is in `pkgs/development/python-modules/foo/default.nix`.
+And then you add a `pkgs/by-name/fo/foo/package.nix` containing:
+```nix
+{ python3Packages }: with python3Packages; toPythonApplication foo
+```

@@ -1,12 +1,12 @@
 From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.craft-platforms: 0.5.0 -> 0.6.0
-Date: Thu, 13 Feb 2025 20:31:03 +0000
-Message-ID: <381846.c2657648800@nixpkgs.nixlore.dev>
-In-Reply-To: <381846@nixpkgs.nixlore.dev>
-References: <381846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 133.0.6943.53 -> 133.0.6943.98
+Date: Thu, 13 Feb 2025 20:32:33 +0000
+Message-ID: <381847.c2657651462@nixpkgs.nixlore.dev>
+In-Reply-To: <381847@nixpkgs.nixlore.dev>
+References: <381847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381846#issuecomment-2657648800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381847#issuecomment-2657651462
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,27 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 381846`
+Command: `nixpkgs-review pr 381847`
 
 ---
 ### `x86_64-linux`
 
-  :x: 10 packages failed to build:
+  :white_check_mark: 2 packages built:
 
-- charmcraft
-- charmcraft.dist
-- python312Packages.craft-application
-- python312Packages.craft-application.dist
-- python313Packages.craft-application
-- python313Packages.craft-application.dist
-- rockcraft
-- rockcraft.dist
-- snapcraft
-- snapcraft.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.craft-platforms
-- python312Packages.craft-platforms.dist
-- python313Packages.craft-platforms
-- python313Packages.craft-platforms.dist
+- google-chrome
+- netflix

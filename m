@@ -1,27 +1,15 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pykickstart: init at 3.62
-Date: Thu, 13 Feb 2025 06:14:36 +0000
-Message-ID: <381653.c2655632774@nixpkgs.nixlore.dev>
-In-Reply-To: <381653@nixpkgs.nixlore.dev>
-References: <381653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbsd.stand: add patch to support 3x longer config lines
+Date: Thu, 13 Feb 2025 06:18:45 +0000
+Message-ID: <381651.c2655638044@nixpkgs.nixlore.dev>
+In-Reply-To: <381651@nixpkgs.nixlore.dev>
+References: <381651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381653#issuecomment-2655632774
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381651#issuecomment-2655638044
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pykickstart
-- pykickstart.dist
-
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pykickstart
-- pykickstart.dist
+Formatting error (there are two patches?) otherwise looks good.

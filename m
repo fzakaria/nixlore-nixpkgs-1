@@ -1,18 +1,18 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] nextcloudPackages.quota_warning: init
-Date: Thu, 13 Feb 2025 19:03:13 +0000
-Message-ID: <381838.patch.7d3bf84885d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] nextcloudPackages.integration_deepl: init
+Date: Thu, 13 Feb 2025 19:03:14 +0000
+Message-ID: <381838.patch.aed50e2e7f8e@nixpkgs.nixlore.dev>
 In-Reply-To: <381838@nixpkgs.nixlore.dev>
 References: <381838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381838/commits/7d3bf84885d1e1d6ea3cd3f73f3381588d7ca8e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381838/commits/aed50e2e7f8ea6229d34409482a8bf0fb513e69a
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 87e26b56267fac3620bbf595cbc1a6b807b91c4e)
+(cherry picked from commit 30ca204f17b109322880cbbda2c868c2e809708b)
 ---
  pkgs/servers/nextcloud/packages/29.json             | 10 ++++++++++
  pkgs/servers/nextcloud/packages/30.json             | 10 ++++++++++
@@ -20,56 +20,56 @@ Content-Transfer-Encoding: 8bit
  3 files changed, 21 insertions(+)
 
 diff --git a/pkgs/servers/nextcloud/packages/29.json b/pkgs/servers/nextcloud/packages/29.json
-index de46a00594ed..9a354d91f685 100644
+index 9a354d91f685..a7a44b5628a6 100644
 --- a/pkgs/servers/nextcloud/packages/29.json
 +++ b/pkgs/servers/nextcloud/packages/29.json
-@@ -269,6 +269,16 @@
+@@ -129,6 +129,16 @@
        "agpl"
      ]
    },
-+  "quota_warning": {
-+    "hash": "sha256-hQpbARBAKYakjwp/LGYMIFhjVRxqfQj36x6QF8HIfEA=",
-+    "url": "https://github.com/nextcloud-releases/quota_warning/releases/download/v1.20.0/quota_warning-v1.20.0.tar.gz",
-+    "version": "1.20.0",
-+    "description": "This app sends notifications to users when they reached 85, 90 and 95% of their quota (checked once a day).\nIn addition an email can be sent to the users. The three percentages can be changed in the admin settings.\nIt is also possible to have a link in the email and the notification for upsell options.",
-+    "homepage": "https://github.com/nextcloud/quota_warning",
++  "integration_deepl": {
++    "hash": "sha256-FKlu1tlA/GxAHKFu4kfq8CsDvBrnMnLKDizisgb0IOQ=",
++    "url": "https://github.com/nextcloud-releases/integration_deepl/releases/download/v1.3.1/integration_deepl-v1.3.1.tar.gz",
++    "version": "1.3.1",
++    "description": "Deepl integration providing an translations through deepl.com with Nextcloud\n\nThis app integrates with [Nextcloud Assistant](https://apps.nextcloud.com/apps/assistant) to offer translation services We recommend to install Assistant additionally and activate Deepl as translation provider in the Artifical Intelligence admin settings.\n\nThis app also integrates with the translation API of Nextcloud server to offer translation services without Assistant. Currently this is available in Text and Talk.\n\nTo run translations and any other Task Processing tasks synchronously, run the following command in a background process (10 is the interval in seconds when the process should relaunch to use the latest php changes):\n\n```sh\nset -e; while true; do occ background-job:worker -v -t 10 \"OC\\TaskProcessing\\SynchronousBackgroundJob\"; done\n```\n\n## Ethical AI Rating\n### Rating: 🔴\n\nNegative:\n* the software for training and inferencing of this model is proprietary, limiting running it locally or training by yourself\n* the trained model is not freely available, so the model can not be ran on-premises\n* the training data is not freely available, limiting the ability of external parties to check and correct for bias or optimise the model’s performance and CO2 usage.\n\nLearn more about the Nextcloud Ethical AI Rating [in our blog](https://nextcloud.com/blog/nextcloud-ethical-ai-rating/).",
++    "homepage": "https://github.com/nextcloud/integration_deepl",
 +    "licenses": [
 +      "agpl"
 +    ]
 +  },
-   "registration": {
-     "hash": "sha256-LHrs6kCawIj7Te/OftUOEw8khgGnAP0nm9y/JaP8KkE=",
-     "url": "https://github.com/nextcloud-releases/registration/releases/download/v2.5.0/registration-v2.5.0.tar.gz",
+   "integration_openai": {
+     "hash": "sha256-qU86h6DHNetWOmt7yXCknQ3MBB9KdQ15UDJggqZgWMk=",
+     "url": "https://github.com/nextcloud-releases/integration_openai/releases/download/v2.0.3/integration_openai-v2.0.3.tar.gz",
 diff --git a/pkgs/servers/nextcloud/packages/30.json b/pkgs/servers/nextcloud/packages/30.json
-index d98bbf4de300..e31713a78c7b 100644
+index e31713a78c7b..6a5d2322ff60 100644
 --- a/pkgs/servers/nextcloud/packages/30.json
 +++ b/pkgs/servers/nextcloud/packages/30.json
-@@ -269,6 +269,16 @@
+@@ -129,6 +129,16 @@
        "agpl"
      ]
    },
-+  "quota_warning": {
-+    "hash": "sha256-hQpbARBAKYakjwp/LGYMIFhjVRxqfQj36x6QF8HIfEA=",
-+    "url": "https://github.com/nextcloud-releases/quota_warning/releases/download/v1.20.0/quota_warning-v1.20.0.tar.gz",
-+    "version": "1.20.0",
-+    "description": "This app sends notifications to users when they reached 85, 90 and 95% of their quota (checked once a day).\nIn addition an email can be sent to the users. The three percentages can be changed in the admin settings.\nIt is also possible to have a link in the email and the notification for upsell options.",
-+    "homepage": "https://github.com/nextcloud/quota_warning",
++  "integration_deepl": {
++    "hash": "sha256-FKlu1tlA/GxAHKFu4kfq8CsDvBrnMnLKDizisgb0IOQ=",
++    "url": "https://github.com/nextcloud-releases/integration_deepl/releases/download/v1.3.1/integration_deepl-v1.3.1.tar.gz",
++    "version": "1.3.1",
++    "description": "Deepl integration providing an translations through deepl.com with Nextcloud\n\nThis app integrates with [Nextcloud Assistant](https://apps.nextcloud.com/apps/assistant) to offer translation services We recommend to install Assistant additionally and activate Deepl as translation provider in the Artifical Intelligence admin settings.\n\nThis app also integrates with the translation API of Nextcloud server to offer translation services without Assistant. Currently this is available in Text and Talk.\n\nTo run translations and any other Task Processing tasks synchronously, run the following command in a background process (10 is the interval in seconds when the process should relaunch to use the latest php changes):\n\n```sh\nset -e; while true; do occ background-job:worker -v -t 10 \"OC\\TaskProcessing\\SynchronousBackgroundJob\"; done\n```\n\n## Ethical AI Rating\n### Rating: 🔴\n\nNegative:\n* the software for training and inferencing of this model is proprietary, limiting running it locally or training by yourself\n* the trained model is not freely available, so the model can not be ran on-premises\n* the training data is not freely available, limiting the ability of external parties to check and correct for bias or optimise the model’s performance and CO2 usage.\n\nLearn more about the Nextcloud Ethical AI Rating [in our blog](https://nextcloud.com/blog/nextcloud-ethical-ai-rating/).",
++    "homepage": "https://github.com/nextcloud/integration_deepl",
 +    "licenses": [
 +      "agpl"
 +    ]
 +  },
-   "registration": {
-     "hash": "sha256-LHrs6kCawIj7Te/OftUOEw8khgGnAP0nm9y/JaP8KkE=",
-     "url": "https://github.com/nextcloud-releases/registration/releases/download/v2.5.0/registration-v2.5.0.tar.gz",
+   "integration_openai": {
+     "hash": "sha256-Dc7E5c9/rX4xgk7+spbwNWed57TDaO5oVPW6WDTXz/k=",
+     "url": "https://github.com/nextcloud-releases/integration_openai/releases/download/v3.3.0/integration_openai-v3.3.0.tar.gz",
 diff --git a/pkgs/servers/nextcloud/packages/nextcloud-apps.json b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
-index 31b44e1143ff..ef84ba4d5037 100644
+index ef84ba4d5037..f11e6b43bc94 100644
 --- a/pkgs/servers/nextcloud/packages/nextcloud-apps.json
 +++ b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
-@@ -27,6 +27,7 @@
- , "phonetrack": "agpl3Plus"
- , "polls": "agpl3Plus"
- , "previewgenerator": "agpl3Plus"
-+, "quota_warning": "agpl3Plus"
- , "qownnotesapi": "agpl3Plus"
- , "registration": "agpl3Plus"
- , "richdocuments": "agpl3Only"
+@@ -15,6 +15,7 @@
+ , "groupfolders": "agpl3Plus"
+ , "impersonate": "agpl3Plus"
+ , "integration_openai": "agpl3Only"
++, "integration_deepl": "agpl3Plus"
+ , "integration_paperless": "agpl3Plus"
+ , "mail": "agpl3Plus"
+ , "maps": "agpl3Plus"

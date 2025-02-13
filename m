@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: disable telemetry by default
-Date: Thu, 13 Feb 2025 17:43:57 +0000
-Message-ID: <381817.r2615806970@nixpkgs.nixlore.dev>
-In-Reply-To: <381817@nixpkgs.nixlore.dev>
-References: <381817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tabby: v0.23.1 -> v0.24.0
+Date: Thu, 13 Feb 2025 17:44:19 +0000
+Message-ID: <381784.r2615807859@nixpkgs.nixlore.dev>
+In-Reply-To: <381784@nixpkgs.nixlore.dev>
+References: <381784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381817#pullrequestreview-2615806970
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381784#pullrequestreview-2615807859
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Diff LGTM, but I don't have the expertise to review this package

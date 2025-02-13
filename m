@@ -1,42 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] gosec: 2.22.0 -> 2.22.1
-Date: Thu, 13 Feb 2025 22:06:14 +0000
-Message-ID: <381874.patch.d0049daf4b52@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] jay: 1.9.0 -> 1.9.1
+Date: Thu, 13 Feb 2025 22:06:15 +0000
+Message-ID: <381874.patch.b36dc5bd6e16@nixpkgs.nixlore.dev>
 In-Reply-To: <381874@nixpkgs.nixlore.dev>
 References: <381874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/d0049daf4b5240c9e232612db4bd2f9d7dcaec5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/b36dc5bd6e16ba1f7559187f54c5b442c66d5d78
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/gosec/package.nix | 6 +++---
+ pkgs/by-name/ja/jay/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/go/gosec/package.nix b/pkgs/by-name/go/gosec/package.nix
-index 35d505bce1e1..3fb760cbc20a 100644
---- a/pkgs/by-name/go/gosec/package.nix
-+++ b/pkgs/by-name/go/gosec/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/ja/jay/package.nix b/pkgs/by-name/ja/jay/package.nix
+index c787cb9aa8fa..d66d4a0a34f2 100644
+--- a/pkgs/by-name/ja/jay/package.nix
++++ b/pkgs/by-name/ja/jay/package.nix
+@@ -15,17 +15,17 @@
  
- buildGoModule rec {
-   pname = "gosec";
--  version = "2.22.0";
-+  version = "2.22.1";
+ rustPlatform.buildRustPackage rec {
+   pname = "jay";
+-  version = "1.9.0";
++  version = "1.9.1";
  
    src = fetchFromGitHub {
-     owner = "securego";
+     owner = "mahkoh";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-LI4tb4rMzdEFWr8ZnYB3K9YE5GrvXB9XTkG1ZC/JqZs=";
-+    hash = "sha256-iYva3ri2X6A6CAEpmt8xrqL7L9JAZlGcVPeMkWG47Ss=";
+-    sha256 = "sha256-RGBFIYVeunMhZbpRExKYh7VlhodOsCN7WzN/7UPEJdc=";
++    sha256 = "sha256-dUp3QYno2rB3wuJmSvBpCqowSpfMQIJqUYc0lDVqVPA=";
    };
  
--  vendorHash = "sha256-Hx/9jO40viu9vxXwGC2292C5GRfIyM2ihjrRNVDQLYc=";
-+  vendorHash = "sha256-a9cgl8oOkGZl4fi/uP+yXgoByNm3+wRQ3n5wSAJz0JQ=";
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-vW+87tqc9bJ/xDOqcgz3PrqEkf7daZp3nb0hwXDxULI=";
++  cargoHash = "sha256-ovQxpUrRZAP1lHlsObfbIsgIjgMp+BLf6Ul+mzDVN5o=";
  
-   subPackages = [
-     "cmd/gosec"
+   SHADERC_LIB_DIR = "${lib.getLib shaderc}/lib";
+ 

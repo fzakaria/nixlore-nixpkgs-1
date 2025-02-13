@@ -1,52 +1,70 @@
-From: "techknowlogick" <techknowlogick@gitea.com>
+From: "Alexis Praga" <alexis@praga.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] consul: 1.20.2 -> 1.20.3
+Subject: [PATCH 2/2] python312Packages.spectra: 0.0.11 -> 0.1.0
 Date: Thu, 13 Feb 2025 22:06:56 +0000
-Message-ID: <381874.patch.19a013742d52@nixpkgs.nixlore.dev>
-In-Reply-To: <381874@nixpkgs.nixlore.dev>
-References: <381874@nixpkgs.nixlore.dev>
+Message-ID: <381875.patch.b872d76484b1@nixpkgs.nixlore.dev>
+In-Reply-To: <381875@nixpkgs.nixlore.dev>
+References: <381875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/19a013742d52f1976bca0ad116fb5747980a4821
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381875/commits/b872d76484b1c3c24616e909c340433ff01682c9
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hashicorp/consul/compare/refs/tags/v1.20.2...v1.20.3
-
-Changelog: https://github.com/hashicorp/consul/releases/tag/v1.20.3
+Main change : colormath -> colormath2
 ---
- pkgs/by-name/co/consul/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/spectra/default.nix        | 23 +++++--------------
+ 1 file changed, 6 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/by-name/co/consul/package.nix b/pkgs/by-name/co/consul/package.nix
-index ad6fbcadeabe..37661766483c 100644
---- a/pkgs/by-name/co/consul/package.nix
-+++ b/pkgs/by-name/co/consul/package.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/spectra/default.nix b/pkgs/development/python-modules/spectra/default.nix
+index f07c17a3bd16..8090bd49dd1f 100644
+--- a/pkgs/development/python-modules/spectra/default.nix
++++ b/pkgs/development/python-modules/spectra/default.nix
+@@ -1,40 +1,29 @@
+ {
++  lib,
+   buildPythonPackage,
+-  colormath,
+   fetchFromGitHub,
+-  fetchpatch2,
+-  lib,
+-  pytestCheckHook,
+   setuptools,
++  colormath2,
++  pytestCheckHook,
+ }:
  
- buildGoModule rec {
-   pname = "consul";
--  version = "1.20.2";
-+  version = "1.20.3";
+ buildPythonPackage rec {
+   pname = "spectra";
+-  version = "0.0.11";
++  version = "0.1.0";
+   pyproject = true;
  
-   # Note: Currently only release tags are supported, because they have the Consul UI
-   # vendored. See
-@@ -22,7 +22,7 @@ buildGoModule rec {
-     owner = "hashicorp";
-     repo = pname;
+   src = fetchFromGitHub {
+     owner = "jsvine";
+     repo = "spectra";
      tag = "v${version}";
--    hash = "sha256-pUKX94OgJ2PTchBokAI5QzLxvdzQjcePrKHEiB782hc=";
-+    hash = "sha256-Bgzanv7z2mVtzp6UC5mxzkYaE82ULioVmaXN2DqJ4LI=";
+-    hash = "sha256-4A2TWTxYqckJ3DX5cd2KN3KXcmO/lQdXmOEnGi76RsA=";
++    hash = "sha256-PS5p9IR3v6+Up5Fcq8mhkprVgXigD6PZUF4/6hbv7NI=";
    };
  
-   # This corresponds to paths with package main - normally unneeded but consul
-@@ -32,7 +32,7 @@ buildGoModule rec {
-     "connect/certgen"
+-  patches = [
+-    # https://github.com/jsvine/spectra/pull/21
+-    (fetchpatch2 {
+-      name = "nose-to-pytest.patch";
+-      url = "https://github.com/jsvine/spectra/commit/50037aba16dac4bf0fb7ffbd787d0e6b906e8a4b.patch";
+-      hash = "sha256-cMoIbjRwcZjvhiIOcJR7NmIAOaqpr/e5eh9+sPGKqos=";
+-      excludes = [ ".github/*" ];
+-    })
+-  ];
+-
+   build-system = [
+     setuptools
    ];
  
--  vendorHash = "sha256-pH9KVyHgSULZ+fuUSDIXOzLhrdhsbJEom67k6jaW31E=";
-+  vendorHash = "sha256-Sa6OcRMgx1WUXVNbgSAR+2KWYlc6b/50ZqPS8/ycBkI=";
+-  propagatedBuildInputs = [ colormath ];
++  dependencies = [ colormath2 ];
  
-   doCheck = false;
- 
+   nativeCheckInputs = [
+     pytestCheckHook

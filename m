@@ -1,31 +1,19 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cljstyle: init at 0.17.642
-Date: Thu, 13 Feb 2025 18:07:02 +0000
-Message-ID: <381461.rc1954995399@nixpkgs.nixlore.dev>
-In-Reply-To: <381461.patch.4f2c2da3956c@nixpkgs.nixlore.dev>
-References: <381461@nixpkgs.nixlore.dev> <381461.patch.4f2c2da3956c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wesnoth: fix darwin and LLVM 19 compatibility
+Date: Thu, 13 Feb 2025 18:12:07 +0000
+Message-ID: <381227.c2657380829@nixpkgs.nixlore.dev>
+In-Reply-To: <381227@nixpkgs.nixlore.dev>
+References: <381227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381461#discussion_r1954995399
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381227#issuecomment-2657380829
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/cljstyle/package.nix b/pkgs/by-name/cl/cljstyle/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "A tool for formatting Clojure code";
-> +    homepage = "https://github.com/greglook/cljstyle";
-> +    sourceProvenance = [ sourceTypes.binaryBytecode ];
-> +    license = licenses.epl10;
-> +    changelog = "https://github.com/greglook/cljstyle/blob/${version}/CHANGELOG.md";
-> +    maintainers = [ maintainers.psyclyx ];
-> +  };
+> > Looks good to me. I did notice that this won't support `nix run`, and I have seen some macOS app PRs recently that add a little shim in `$out/bin` that launches the app. Up to you whether you want to include one or not — I suspect that it's rare for anyone to try to `nix run` this package anyway
+> 
+> That's a good idea, it might not be the most frequent way to access it but is nice for quickly trying out an app without installing it. I originally wanted to symlink the app's MacOS dir to bin, but that's not sufficient for the binary to locate the app bundle.
 
-```suggestion
-  mainProgram = "cljstyle";
-  };
-```
-Since `bin/cljstyle` exists
+I think the approach that would work is a script that runs `open -na "$(realpath "$out/Applications/The Battle for Wesnoth.app")"`

@@ -1,47 +1,80 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wyoming-satellite: 1.3.0 -> 1.4.1
-Date: Thu, 13 Feb 2025 00:31:25 +0000
-Message-ID: <381609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wyoming-satellite: 1.3.0 -> 1.4.1
+Date: Thu, 13 Feb 2025 00:31:26 +0000
+Message-ID: <381609.patch.fd640fe6a92b@nixpkgs.nixlore.dev>
+In-Reply-To: <381609@nixpkgs.nixlore.dev>
+References: <381609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381609/commits/fd640fe6a92bd829e0794873990d91141c1a3d2d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/rhasspy/wyoming-satellite/blob/refs/tags/v1.4.1/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wy/wyoming-satellite/package.nix | 22 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381609
-base-commit: cd16b1db73b00831cc5ac832a266e0f4150d0e11
+diff --git a/pkgs/by-name/wy/wyoming-satellite/package.nix b/pkgs/by-name/wy/wyoming-satellite/package.nix
+index d0186822ab7d..adf4d0b7c029 100644
+--- a/pkgs/by-name/wy/wyoming-satellite/package.nix
++++ b/pkgs/by-name/wy/wyoming-satellite/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   python3Packages,
+   fetchFromGitHub,
++  fetchpatch2,
+ }:
+ 
+ let
+@@ -21,16 +22,24 @@ let
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "wyoming-satellite";
+-  version = "1.3.0";
++  version = "1.4.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "rhasspy";
+     repo = "wyoming-satellite";
+     tag = "v${version}";
+-    hash = "sha256-9UgfD0Hs/IgOszd/QBbe6DYY6kBWh7q/e57gghQ1/Bk=";
++    hash = "sha256-sAtyyS60Fr6iFE3tTxEgAjhmX6O5WjWwb9rk+phzrtM=";
+   };
+ 
++  patches = [
++    (fetchpatch2 {
++      # https://github.com/rhasspy/wyoming-satellite/pull/285
++      url = "https://github.com/rhasspy/wyoming-satellite/commit/69465fd56011179cb92e7ce95da2e79fb06a83fb.patch";
++      hash = "sha256-njJ8kIVGOpYK6bDeGow3OSNHxKQ9NsUKAR3+lEUH3GE=";
++    })
++  ];
++
+   build-system = with python.pkgs; [
+     setuptools
+   ];
+@@ -46,14 +55,19 @@ python.pkgs.buildPythonApplication rec {
+     zeroconf
+   ];
+ 
+-  optional-dependencies = {
++  optional-dependencies = lib.fix (self: {
++    all = self.silerovad ++ self.webrtc;
++    respeaker = with python3Packages; [
++      gpiozero
++      spidev
++    ];
+     silerovad = with python3Packages; [
+       pysilero-vad
+     ];
+     webrtc = with python3Packages; [
+       webrtc-noise-gain
+     ];
+-  };
++  });
+ 
+   pythonImportsCheck = [
+     "wyoming_satellite"

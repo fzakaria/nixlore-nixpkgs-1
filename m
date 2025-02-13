@@ -1,32 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/routinator: init module
-Date: Thu, 13 Feb 2025 12:28:46 +0000
-Message-ID: <380046.rc1954409494@nixpkgs.nixlore.dev>
-In-Reply-To: <380046.patch.c468f4e2614d@nixpkgs.nixlore.dev>
-References: <380046@nixpkgs.nixlore.dev> <380046.patch.c468f4e2614d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] fix `release-cuda` eval errors
+Date: Thu, 13 Feb 2025 12:31:54 +0000
+Message-ID: <379768.rc1954413646@nixpkgs.nixlore.dev>
+In-Reply-To: <379768.patch.eeaac3711eed@nixpkgs.nixlore.dev>
+References: <379768@nixpkgs.nixlore.dev> <379768.patch.eeaac3711eed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380046#discussion_r1954409494
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379768#discussion_r1954413646
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/routinator.nix b/nixos/modules/services/networking/routinator.nix
-> @@ -0,0 +1,188 @@
+> diff --git a/pkgs/top-level/release-cuda.nix b/pkgs/top-level/release-cuda.nix
+> @@ -69,98 +72,147 @@ let
 > [...]
-> +        ProtectSystem = "strict";
-> +        RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6";
-> +        RestrictNamespaces = true;
-> +        RestrictRealtime = true;
-> +        StateDirectory = "routinator";
-> +        SystemCallArchitectures = "native";
-> +        SystemCallErrorNumber = "EPERM";
-> +        SystemCallFilter = "@system-service";
+> +      knownBrokenConditions =
+> +        conds: drv: builtins.any (cond: drv.brokenConditions.${cond} or false) conds;
+> +    in
+> +    [
+> +      # TensorRT currently can't be built on hydra/nix-community builders due to requiring the user
+> +      # to explicitly agree to the NVIDIA TensorRT License (and a developer account on developer.nvidia.com)
+> +      # See https://docs.nvidia.com/deeplearning/tensorrt/latest/reference/sla.html
+> +      (drv: matchCudaPackageByName "tensorrt[^\.]*")
 
-```suggestion
-        SystemCallFilter = "@system-service";
-        UMask = "0027";
-```
-
-which maps to 0750/0640 in practice
+Another option could be to filter `requireFile` derivations instead

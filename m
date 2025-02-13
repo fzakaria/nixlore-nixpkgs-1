@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factor-lang: Restructure package for easier extension
-Date: Wed, 12 Feb 2025 16:42:57 +0000
-Message-ID: <287852.c2654279015@nixpkgs.nixlore.dev>
-In-Reply-To: <287852@nixpkgs.nixlore.dev>
-References: <287852@nixpkgs.nixlore.dev>
+Subject: Re: Package request: spicetify-nix
+Date: Thu, 13 Feb 2025 19:14:16 +0000
+Message-ID: <287777.c2657502693@nixpkgs.nixlore.dev>
+In-Reply-To: <287777@nixpkgs.nixlore.dev>
+References: <287777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287852#issuecomment-2654279015
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287777#issuecomment-2657502693
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2245
+Very much needed, with support for installing themes through marketplace and autoupdated sources like vim plugins in nixpkgs

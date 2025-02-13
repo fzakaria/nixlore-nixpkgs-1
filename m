@@ -1,43 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.neo4j: 5.28.0 -> 5.28.1
-Date: Thu, 13 Feb 2025 10:29:04 +0000
-Message-ID: <381704.patch.13106496ecb4@nixpkgs.nixlore.dev>
-In-Reply-To: <381704@nixpkgs.nixlore.dev>
-References: <381704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.kserve: fix on darwin
+Date: Thu, 13 Feb 2025 10:29:13 +0000
+Message-ID: <381692.c2656157598@nixpkgs.nixlore.dev>
+In-Reply-To: <381692@nixpkgs.nixlore.dev>
+References: <381692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381704/commits/13106496ecb4ca3c2a7866e10bfe14ec9389726c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381692#issuecomment-2656157598
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/neo4j/neo4j-python-driver/compare/refs/tags/5.28.0...5.28.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/neo4j/neo4j-python-driver/releases/tag/5.28.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381692`
+
 ---
- pkgs/development/python-modules/neo4j/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/neo4j/default.nix b/pkgs/development/python-modules/neo4j/default.nix
-index 2a63d512164c..7a9110fdd9c5 100644
---- a/pkgs/development/python-modules/neo4j/default.nix
-+++ b/pkgs/development/python-modules/neo4j/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "neo4j";
--  version = "5.28.0";
-+  version = "5.28.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "neo4j";
-     repo = "neo4j-python-driver";
-     tag = version;
--    hash = "sha256-1hq0XuHb7R/ROkeyEyfGQMH//E632aiNYVSjszM1OEY=";
-+    hash = "sha256-6Qa6llM8ke9dOkZ7q057ruM0h7pByxAQ+I6Mus2ExVA=";
-   };
- 
-   postPatch = ''
+  :white_check_mark: 2 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist

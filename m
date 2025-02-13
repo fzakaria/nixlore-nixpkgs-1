@@ -1,15 +1,51 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 133.0.6943.53 -> 133.0.6943.98
-Date: Thu, 13 Feb 2025 23:06:07 +0000
-Message-ID: <381847.merged.1739487967@nixpkgs.nixlore.dev>
-In-Reply-To: <381847@nixpkgs.nixlore.dev>
-References: <381847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.172.11 -> 0.173.8
+Date: Thu, 13 Feb 2025 23:06:21 +0000
+Message-ID: <381840.c2657893286@nixpkgs.nixlore.dev>
+In-Reply-To: <381840@nixpkgs.nixlore.dev>
+References: <381840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381847
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381840#issuecomment-2657893286
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9a788ad4b54460f17912c9ab14c9b94c4abe0bd.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381840`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server

@@ -1,42 +1,39 @@
-From: "Jan Votava" <votava@deployment.cz>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] timoni: 0.23.0 -> 0.24.0
-Date: Thu, 13 Feb 2025 22:05:59 +0000
-Message-ID: <381874.patch.74ea9987e7f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python312Packages.wikipedia-api: 0.8.0 -> 0.8.1
+Date: Thu, 13 Feb 2025 22:06:00 +0000
+Message-ID: <381874.patch.75124f4d3b44@nixpkgs.nixlore.dev>
 In-Reply-To: <381874@nixpkgs.nixlore.dev>
 References: <381874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/74ea9987e7f8600624a322f354ad2e4df490eaf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/75124f4d3b4421e1910d4c0af541a520a2f9b56d
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/timoni/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/wikipedia-api/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/timoni/default.nix b/pkgs/applications/networking/cluster/timoni/default.nix
-index 3e34edc3c519..75977b38cdaa 100644
---- a/pkgs/applications/networking/cluster/timoni/default.nix
-+++ b/pkgs/applications/networking/cluster/timoni/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/development/python-modules/wikipedia-api/default.nix b/pkgs/development/python-modules/wikipedia-api/default.nix
+index d31652738025..e169f9864670 100644
+--- a/pkgs/development/python-modules/wikipedia-api/default.nix
++++ b/pkgs/development/python-modules/wikipedia-api/default.nix
+@@ -8,14 +8,14 @@
  
- buildGoModule rec {
-   pname = "timoni";
--  version = "0.23.0";
-+  version = "0.24.0";
+ buildPythonPackage rec {
+   pname = "wikipedia-api";
+-  version = "0.8.0";
++  version = "0.8.1";
+   format = "setuptools";
  
    src = fetchFromGitHub {
-     owner = "stefanprodan";
-     repo = "timoni";
-     rev = "v${version}";
--    hash = "sha256-WlsBW8c6x68oM6g/bVXzPgIglMn+rPcfJKXmUZPC0n0=";
-+    hash = "sha256-nI0yy/zhsJUvisHo+C+/uNRF96ZQ1Ve8VWpE8ZvUeJc=";
+     owner = "martin-majlis";
+     repo = "Wikipedia-API";
+     tag = "v${version}";
+-    hash = "sha256-L/XjFV3jUW4WNV4+5J60oAwtZMFSmM1y1/z4eNsFjIY=";
++    hash = "sha256-5wi1HVkD36RnmIAKSKRYTc30HtYMiFrRoYzZRWENd/M=";
    };
  
--  vendorHash = "sha256-mv9H0D99am/VXTP01sXQ+4Dt513Zmo0VffkUVPyF3Kk=";
-+  vendorHash = "sha256-YpwESaR+X2eOyaPdR+I3mURD7yvwzmpPmgPoSPrXjH8=";
- 
-   subPackages = [ "cmd/timoni" ];
-   nativeBuildInputs = [ installShellFiles ];
+   propagatedBuildInputs = [ requests ];

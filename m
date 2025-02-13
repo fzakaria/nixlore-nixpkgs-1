@@ -1,15 +1,15 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: lldb_14
-Date: Thu, 13 Feb 2025 23:38:21 +0000
-Message-ID: <381880.c2657931539@nixpkgs.nixlore.dev>
-In-Reply-To: <381880@nixpkgs.nixlore.dev>
-References: <381880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pip-audit: 2.7.3 -> 2.8.0
+Date: Thu, 13 Feb 2025 23:38:33 +0000
+Message-ID: <381879.c2657931809@nixpkgs.nixlore.dev>
+In-Reply-To: <381879@nixpkgs.nixlore.dev>
+References: <381879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381880#issuecomment-2657931539
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381879#issuecomment-2657931809
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed by https://github.com/NixOS/nixpkgs/pull/380775
+Depends on #381898

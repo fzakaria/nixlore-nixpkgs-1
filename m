@@ -1,27 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "Jasper-Ben" <Jasper-Ben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
-Date: Thu, 13 Feb 2025 09:43:14 +0000
-Message-ID: <380691.rc1954164876@nixpkgs.nixlore.dev>
-In-Reply-To: <380691.rc1953470563@nixpkgs.nixlore.dev>
-References: <380691@nixpkgs.nixlore.dev> <380691.rc1953470563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfortivpn: 1.22.1 -> 1.23.1
+Date: Thu, 13 Feb 2025 10:20:21 +0000
+Message-ID: <380879.c2656135091@nixpkgs.nixlore.dev>
+In-Reply-To: <380879@nixpkgs.nixlore.dev>
+References: <380879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r1954164876
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380879#issuecomment-2656135091
+X-GitHub-Login: Jasper-Ben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/update.py b/pkgs/applications/editors/vim/plugins/update.py
-> @@ -1,181 +1,177 @@
-> [...]
-> +            )
-> +
-> +        inp = (
-> +            input.removeprefix("https://github.com/")
-> +            .removesuffix(".git")
-> +            .removesuffix("/")
-> +        )
-> +        owner, name = inp.split("/")
-
-Good catch! Fixed
+@mvillafuertem openfortivpn 1.23.1 has just been released. Can you update the PR accordingly please? :)

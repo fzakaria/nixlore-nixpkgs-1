@@ -1,36 +1,15 @@
-From: "Marcel" <me@m4rc3l.de>
+From: "Andrew15-5" <Andrew15-5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] angular-language-server: 19.0.4 -> 19.1.0
-Date: Thu, 13 Feb 2025 19:36:06 +0000
-Message-ID: <381843.patch.cd26a4eaf05a@nixpkgs.nixlore.dev>
-In-Reply-To: <381843@nixpkgs.nixlore.dev>
-References: <381843@nixpkgs.nixlore.dev>
+Subject: Re: Discussion about the use of `sudo` and `--use-remote-sudo` with `nixos-rebuild` (`switch`)
+Date: Thu, 13 Feb 2025 19:40:27 +0000
+Message-ID: <381814.c2657552300@nixpkgs.nixlore.dev>
+In-Reply-To: <381814@nixpkgs.nixlore.dev>
+References: <381814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381843/commits/cd26a4eaf05a9993525fee805d92774e93e6278a
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381814#issuecomment-2657552300
+X-GitHub-Login: Andrew15-5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/angular-language-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/an/angular-language-server/package.nix b/pkgs/by-name/an/angular-language-server/package.nix
-index 7f0fd663652e..5434f506d01d 100644
---- a/pkgs/by-name/an/angular-language-server/package.nix
-+++ b/pkgs/by-name/an/angular-language-server/package.nix
-@@ -15,11 +15,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "angular-language-server";
--  version = "19.0.4";
-+  version = "19.1.0";
-   src = fetchurl {
-     name = "angular-language-server-${finalAttrs.version}.zip";
-     url = "https://github.com/angular/vscode-ng-language-service/releases/download/v${finalAttrs.version}/ng-template.vsix";
--    hash = "sha256-0vED1AcNIbZ7SmXn4KaBBajxfAptQg+XKL3NtJfnvG8=";
-+    hash = "sha256-ipF8UOUUuUr6LWetJ9V7Mm1EcxL4fQCZvl1ti5VBo5U=";
-   };
- 
-   nativeBuildInputs = [
+I've added a link to the room. Also since you've mentioned channels, I'll say that I only discussed it from the flake perspective, though maybe it doesn't matter.

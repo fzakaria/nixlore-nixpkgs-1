@@ -1,49 +1,39 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signalbackup-tools: 20250207 -> 20250213-1
-Date: Thu, 13 Feb 2025 21:16:28 +0000
-Message-ID: <381860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signalbackup-tools: 20250207 -> 20250213-1
+Date: Thu, 13 Feb 2025 21:16:29 +0000
+Message-ID: <381860.patch.76347d3a45c7@nixpkgs.nixlore.dev>
+In-Reply-To: <381860@nixpkgs.nixlore.dev>
+References: <381860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381860/commits/76347d3a45c73f02730e26eaa2cab56bc48e00c7
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to latest version. No changes the effect build.
-
 Diff: https://github.com/bepaald/signalbackup-tools/compare/20250207...20250213-1
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/si/signalbackup-tools/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381860
-base-commit: 684a838062b76a0ee05cedca5284c436fe454f85
+diff --git a/pkgs/by-name/si/signalbackup-tools/package.nix b/pkgs/by-name/si/signalbackup-tools/package.nix
+index 4c86cc146f16..40f52e701c42 100644
+--- a/pkgs/by-name/si/signalbackup-tools/package.nix
++++ b/pkgs/by-name/si/signalbackup-tools/package.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "signalbackup-tools";
+-  version = "20250207";
++  version = "20250213-1";
+ 
+   src = fetchFromGitHub {
+     owner = "bepaald";
+     repo = "signalbackup-tools";
+     rev = version;
+-    hash = "sha256-pFaL6BWD6Kaw8fJhrPL7b2iDKjHr99gkytP5Kosf7Gw=";
++    hash = "sha256-616NpIZ2TWyZEoYWZx6XDDxmZbsnrpxcWmTc7QgiT70=";
+   };
+ 
+   nativeBuildInputs = [

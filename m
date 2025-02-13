@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: use sri hashes in update script
-Date: Thu, 13 Feb 2025 01:27:27 +0000
-Message-ID: <381560.r2613605885@nixpkgs.nixlore.dev>
-In-Reply-To: <381560@nixpkgs.nixlore.dev>
-References: <381560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbsd.libc: add libkvm
+Date: Thu, 13 Feb 2025 01:27:56 +0000
+Message-ID: <381566.r2613606291@nixpkgs.nixlore.dev>
+In-Reply-To: <381566@nixpkgs.nixlore.dev>
+References: <381566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381560#pullrequestreview-2613605885
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381566#pullrequestreview-2613606291
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Commit message. Otherwise looks good.

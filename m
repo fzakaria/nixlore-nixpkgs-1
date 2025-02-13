@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pykickstart: init at 3.62
-Date: Thu, 13 Feb 2025 09:50:25 +0000
-Message-ID: <381653.rc1954176945@nixpkgs.nixlore.dev>
-In-Reply-To: <381653.patch.893c19197383@nixpkgs.nixlore.dev>
-References: <381653@nixpkgs.nixlore.dev> <381653.patch.893c19197383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] nginxModules.zstd: 0.1.1 -> 2024-04-22
+Date: Thu, 13 Feb 2025 09:53:41 +0000
+Message-ID: <381674.merged.1739440421@nixpkgs.nixlore.dev>
+In-Reply-To: <381674@nixpkgs.nixlore.dev>
+References: <381674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381653#discussion_r1954176945
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381674
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/py/pykickstart/package.nix b/pkgs/by-name/py/pykickstart/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +  dependencies = with python3Packages; [
-> +    requests
-> +  ];
-> +
-> +  nativeBuildInputs = [
-> +    gettext
-> +    git
-
-Are those build dependencies, or runtime dependencies?
+Merged into release-24.11 as d72b0e85ee3a63c468217903707bcc654997bf39.

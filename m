@@ -1,33 +1,19 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wesnoth: fix darwin and LLVM 19 compatibility
-Date: Thu, 13 Feb 2025 01:41:28 +0000
-Message-ID: <381227.c2655240596@nixpkgs.nixlore.dev>
-In-Reply-To: <381227@nixpkgs.nixlore.dev>
-References: <381227@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gitkraken:_10.6.3_=E2=86=92_10.7.0?=
+Date: Thu, 13 Feb 2025 01:45:31 +0000
+Message-ID: <381244.r2613623419@nixpkgs.nixlore.dev>
+In-Reply-To: <381244@nixpkgs.nixlore.dev>
+References: <381244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381227#issuecomment-2655240596
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381244#pullrequestreview-2613623419
+X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM. Indeed, it is allowed :smile:
 
-Command: `nixpkgs-review pr 381227`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- wesnoth (wesnoth-dev)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- wesnoth (wesnoth-dev)
+Reviewed-by: JeffLabonte <JeffLabonte@users.noreply.github.com>

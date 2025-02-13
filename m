@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.BioExtAlign: bug fix and add test
-Date: Thu, 13 Feb 2025 22:45:50 +0000
-Message-ID: <380488.merged.1739486750@nixpkgs.nixlore.dev>
-In-Reply-To: <380488@nixpkgs.nixlore.dev>
-References: <380488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.certbot-dns-cloudflare: mark as broken
+Date: Thu, 13 Feb 2025 23:36:43 +0000
+Message-ID: <380324.merged.1739489803@nixpkgs.nixlore.dev>
+In-Reply-To: <380324@nixpkgs.nixlore.dev>
+References: <380324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380488
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380324
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 145fa633efa41fcbe7a436f7ec5dbb61756c44ba.
+Merged into master as a463e0e765465cfd3e9b167c86fe1f18a6d8188e.

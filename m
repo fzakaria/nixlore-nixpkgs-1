@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.torch: redundancy and fragility fetching source
-Date: Sun, 15 Dec 2024 19:21:48 +0000
-Message-ID: <276585.closed.1734290508@nixpkgs.nixlore.dev>
-In-Reply-To: <276585@nixpkgs.nixlore.dev>
-References: <276585@nixpkgs.nixlore.dev>
+Subject: Re: chromium: allow for user-provided (`.overrideAttrs`) out-of-tree patches to be passed to chromium-unwrapped
+Date: Thu, 13 Feb 2025 06:09:46 +0000
+Message-ID: <276884.c2655626387@nixpkgs.nixlore.dev>
+In-Reply-To: <276884@nixpkgs.nixlore.dev>
+References: <276884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276585
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276884#issuecomment-2655626387
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/chromium-derivation-refactor/60228/1

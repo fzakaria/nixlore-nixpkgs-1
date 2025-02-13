@@ -1,17 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dump1090-fa: init
-Date: Thu, 13 Feb 2025 14:12:57 +0000
-Message-ID: <381375.rc1954577242@nixpkgs.nixlore.dev>
-In-Reply-To: <381375.patch.cc93e4f438d0@nixpkgs.nixlore.dev>
-References: <381375@nixpkgs.nixlore.dev> <381375.patch.cc93e4f438d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wesnoth: fix darwin and LLVM 19 compatibility
+Date: Thu, 13 Feb 2025 14:14:11 +0000
+Message-ID: <381227.c2656724473@nixpkgs.nixlore.dev>
+In-Reply-To: <381227@nixpkgs.nixlore.dev>
+References: <381227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381375#discussion_r1954577242
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381227#issuecomment-2656724473
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/du/dump1090-fa/package.nix b/pkgs/by-name/du/dump1090-fa/package.nix
+Something like this should make `nix run` works:
 
-Why rename?
+https://github.com/NixOS/nixpkgs/blob/9cbd33cc574480d4e8664c3586dbb8322d6cdb87/pkgs/by-name/mo/moonlight-qt/package.nix#L79

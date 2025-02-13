@@ -1,36 +1,39 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvm: use prebuilt tblgen for NATIVE build as well
-Date: Thu, 13 Feb 2025 01:31:20 +0000
-Message-ID: <381622.patch.ddcf23f0eedf@nixpkgs.nixlore.dev>
-In-Reply-To: <381622@nixpkgs.nixlore.dev>
-References: <381622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sm64coopdx: 1.0.4 -> 1.1.1
+Date: Thu, 13 Feb 2025 01:31:59 +0000
+Message-ID: <381623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381622/commits/ddcf23f0eedf592e064ab783a82df9075b1dda21
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381623
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes an issue building cross for OpenBSD where it would link the
-NATIVE tblgen with the host zlib.
----
- pkgs/development/compilers/llvm/common/llvm/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+No major changes. Changelogs: https://github.com/coop-deluxe/sm64coopdx/releases/tag/v1.1 https://github.com/coop-deluxe/sm64coopdx/releases/tag/v1.1.1
 
-diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
-index 2e248209819a..a5db5c8b2c8a 100644
---- a/pkgs/development/compilers/llvm/common/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/common/llvm/default.nix
-@@ -349,9 +349,10 @@ stdenv.mkDerivation (finalAttrs: {
-       "-DLLVM_ENABLE_RTTI=ON"
-     ] ++ optionals enableSharedLibraries [
-       "-DLLVM_LINK_LLVM_DYLIB=ON"
-+    ] ++ [
-+      "-DLLVM_TABLEGEN=${buildLlvmTools.tblgen}/bin/llvm-tblgen"
-     ];
-   in flagsForLlvmConfig ++ [
--    "-DLLVM_TABLEGEN=${buildLlvmTools.tblgen}/bin/llvm-tblgen"
-     "-DLLVM_INSTALL_UTILS=ON"  # Needed by rustc
-     "-DLLVM_BUILD_TESTS=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"
-     "-DLLVM_ENABLE_FFI=ON"
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- ~~For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))~~
+- No applicable tests
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+  - For some reason nixpkgs-review detected other packages and those failed to build, but sm64coopdx buildx fine.
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- No release notes, change is not major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381623
+base-commit: c8d78b99135e82b838fb60f548f74305cf22f557

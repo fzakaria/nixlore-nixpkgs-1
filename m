@@ -1,39 +1,19 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libiodbc
-Date: Thu, 13 Feb 2025 13:34:05 +0000
-Message-ID: <381423.c2656617892@nixpkgs.nixlore.dev>
-In-Reply-To: <381423@nixpkgs.nixlore.dev>
-References: <381423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.tests.modules: create nix-unit test scaffolding
+Date: Thu, 13 Feb 2025 13:38:27 +0000
+Message-ID: <381342.c2656629248@nixpkgs.nixlore.dev>
+In-Reply-To: <381342@nixpkgs.nixlore.dev>
+References: <381342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381423#issuecomment-2656617892
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381342#issuecomment-2656629248
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a working patch:
+@infinisil looking at the bigger picture, don't we want to use this infrastructure for all of lib's unit tests?
+I also doubt that the minimum version shouldn't apply to NixOS, which uses the module system.
+I guess it may be possible as a user to wiggle out of such a situation by first updating the nix client, with `nix-shell -p`, but this would be annoying and not at all obvious to users, even if they are few on 2.3.
 
-```
-diff --git a/pkgs/development/libraries/libiodbc/default.nix b/pkgs/development/libraries/libiodbc/default.nix
-index fea90d439c24..fcf1cdec33b3 100644
---- a/pkgs/development/libraries/libiodbc/default.nix
-+++ b/pkgs/development/libraries/libiodbc/default.nix
-@@ -18,6 +18,10 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-OJizLQeWE2D28s822zYDa3GaIw5HZGklioDzIkPoRfo=";
-   };
-
-+  configureFlags = [
-+    "--disable-libodbc"
-+  ];
-+
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = lib.optionals useGTK [ gtk2 ] ++ lib.optional stdenv.hostPlatform.isDarwin Carbo
-```
-
-This patch will prevent following files from being created in `lib` directory:
-
-```
--│   ├── libodbc.a -> libiodbc.a
--│   ├── libodbc.so -> libiodbc.so.2.1.31
-```
+Relatedly, we should certainly add the NixOS-stable default version as well. I believe that might currently coincide with `nix`, so we might be ok on that for now.

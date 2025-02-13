@@ -1,19 +1,19 @@
-From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gitkraken:_10.6.3_=E2=86=92_10.7.0?=
-Date: Thu, 13 Feb 2025 01:45:31 +0000
-Message-ID: <381244.r2613623419@nixpkgs.nixlore.dev>
-In-Reply-To: <381244@nixpkgs.nixlore.dev>
-References: <381244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wesnoth: fix darwin and LLVM 19 compatibility
+Date: Thu, 13 Feb 2025 01:47:13 +0000
+Message-ID: <381227.r2613624884@nixpkgs.nixlore.dev>
+In-Reply-To: <381227@nixpkgs.nixlore.dev>
+References: <381227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381244#pullrequestreview-2613623419
-X-GitHub-Login: JeffLabonte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381227#pullrequestreview-2613624884
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. Indeed, it is allowed :smile:
+Looks good to me. I did notice that this won't support `nix run`, and I have seen some macOS app PRs recently that add a little shim in `$out/bin` that launches the app. Up to you whether you want to include one or not — I suspect that it's rare for anyone to try to `nix run` this package anyway
 
-Reviewed-by: JeffLabonte <JeffLabonte@users.noreply.github.com>
+Reviewed-by: Samasaur1 <Samasaur1@users.noreply.github.com>

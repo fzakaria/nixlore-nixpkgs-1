@@ -1,17 +1,21 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] make-initrd: use closureInfo again
-Date: Thu, 13 Feb 2025 17:32:57 +0000
-Message-ID: <372931.c2657299391@nixpkgs.nixlore.dev>
-In-Reply-To: <372931@nixpkgs.nixlore.dev>
-References: <372931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openssl_3_4: init at 3.4.1; openssl_3_3: remove; openssl_3: 3.0.15 -> 3.0.16
+Date: Thu, 13 Feb 2025 18:29:29 +0000
+Message-ID: <372733.c2657418418@nixpkgs.nixlore.dev>
+In-Reply-To: <372733@nixpkgs.nixlore.dev>
+References: <372733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372931#issuecomment-2657299391
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372733#issuecomment-2657418418
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @philiptaron how do you see that it triggers: [NixOS/nix#11503](https://github.com/NixOS/nix/issues/11503) ?
+I’m getting a hash mismatch on c05c515eff3cb57822df6399e923d05b24c4ede7:
 
-Jörg, @Mic92, My evidence is circumstantial: most triggers of this bug cause `curl` to be erroneously redownloaded, and that's what I saw here when running the `nixosTests.installer.simple` test. Per Will, @ElvishJerricco, there are multiple ways to hit that, and my sniff test failed in this instance.
+```
+error: hash mismatch in fixed-output derivation '/nix/store/4r4jwx0w6384b60wx0sbamyfqjdrq6s1-openssl-3.4.1.tar.gz.drv':
+         specified: sha256-1LIlJ6ZFrPdrU+REh6jbaHxu7WIdckaJHQJeOLqMllE=
+            got:    sha256-ACotazC1i/S+pGxDvdljZar42qbEKHgqpP7uBtoZffM=
+```

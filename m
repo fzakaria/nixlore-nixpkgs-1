@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aiken: 1.1.10 -> 1.1.11
-Date: Thu, 13 Feb 2025 20:08:47 +0000
-Message-ID: <381322.c2657608273@nixpkgs.nixlore.dev>
-In-Reply-To: <381322@nixpkgs.nixlore.dev>
-References: <381322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dayon: 15.0.2 -> 16.0.0
+Date: Thu, 13 Feb 2025 20:15:41 +0000
+Message-ID: <381165.r2616124833@nixpkgs.nixlore.dev>
+In-Reply-To: <381165@nixpkgs.nixlore.dev>
+References: <381165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381322#issuecomment-2657608273
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381165#pullrequestreview-2616124833
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>

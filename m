@@ -1,15 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxModules.zstd: 0.1.1 -> 2024-04-22
-Date: Thu, 13 Feb 2025 09:04:24 +0000
-Message-ID: <381037.c2655949711@nixpkgs.nixlore.dev>
-In-Reply-To: <381037@nixpkgs.nixlore.dev>
-References: <381037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
+Date: Thu, 13 Feb 2025 09:43:14 +0000
+Message-ID: <380691.rc1954164876@nixpkgs.nixlore.dev>
+In-Reply-To: <380691.rc1953470563@nixpkgs.nixlore.dev>
+References: <380691@nixpkgs.nixlore.dev> <380691.rc1953470563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381037#issuecomment-2655949711
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r1954164876
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Followup to remove `services.nginx.recommendedZstdSettings`: #381678.
+> diff --git a/pkgs/applications/editors/vim/plugins/update.py b/pkgs/applications/editors/vim/plugins/update.py
+> @@ -1,181 +1,177 @@
+> [...]
+> +            )
+> +
+> +        inp = (
+> +            input.removeprefix("https://github.com/")
+> +            .removesuffix(".git")
+> +            .removesuffix("/")
+> +        )
+> +        owner, name = inp.split("/")
+
+Good catch! Fixed

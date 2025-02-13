@@ -1,26 +1,15 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] positron-bin: 2024.11.0-116 -> 2025.02.0-137
-Date: Thu, 13 Feb 2025 20:29:41 +0000
-Message-ID: <373551.c2657646487@nixpkgs.nixlore.dev>
-In-Reply-To: <373551@nixpkgs.nixlore.dev>
-References: <373551@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_python313Packages.cramjam_2.8.3_=E2=86=92_2?= =?utf-8?q?.9.1?=
+Date: Thu, 13 Feb 2025 20:35:16 +0000
+Message-ID: <373327.closed.1739478916@nixpkgs.nixlore.dev>
+In-Reply-To: <373327@nixpkgs.nixlore.dev>
+References: <373327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373551#issuecomment-2657646487
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373327
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 373551`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- positron-bin
+Closed.

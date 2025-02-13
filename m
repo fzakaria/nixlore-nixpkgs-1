@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-facebook: remove
-Date: Thu, 13 Feb 2025 18:14:47 +0000
-Message-ID: <381226.merged.1739470487@nixpkgs.nixlore.dev>
-In-Reply-To: <381226@nixpkgs.nixlore.dev>
-References: <381226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] apple-sdk_15: 15.0 -> 15.2; darwin.*: source release updates
+Date: Thu, 13 Feb 2025 18:15:56 +0000
+Message-ID: <381343.merged.1739470556@nixpkgs.nixlore.dev>
+In-Reply-To: <381343@nixpkgs.nixlore.dev>
+References: <381343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381226
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381343
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddfe3e37f4c3e67034aed495ba122ed7cd3a9947.
+Merged into staging as 496b396e7d429afe3d8fdf16097744d2dadd1051.

@@ -1,17 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook: 0.4.43 -> 0.4.44
-Date: Thu, 13 Feb 2025 08:00:47 +0000
-Message-ID: <378206.r2614147332@nixpkgs.nixlore.dev>
-In-Reply-To: <378206@nixpkgs.nixlore.dev>
-References: <378206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naps2: 7.4.3 -> 7.5.3 and use non-EOL dotnet
+Date: Thu, 13 Feb 2025 08:08:10 +0000
+Message-ID: <378332.rc1954010232@nixpkgs.nixlore.dev>
+In-Reply-To: <378332.rc1953650751@nixpkgs.nixlore.dev>
+References: <378332@nixpkgs.nixlore.dev> <378332.rc1953650751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378206#pullrequestreview-2614147332
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378332#discussion_r1954010232
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/na/naps2/package.nix b/pkgs/by-name/na/naps2/package.nix
+> @@ -1,23 +1,24 @@
+> [...]
+> -  version = "7.4.3";
+> +  version = "7.5.3";
+>  
+>    src = fetchFromGitHub {
+>      owner = "cyanfish";
+>      repo = "naps2";
+> -    rev = "v${version}";
+> +    tag = "v${finalAttrs.version}";
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+So, in this case what would you recommend? Just go back to `rec {}`?

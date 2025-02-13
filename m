@@ -1,15 +1,29 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/services.mysql: fix wait for galera cluster sync to be done
-Date: Thu, 13 Feb 2025 22:57:38 +0000
-Message-ID: <381333.c2657882212@nixpkgs.nixlore.dev>
-In-Reply-To: <381333@nixpkgs.nixlore.dev>
-References: <381333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dicom2nifti: fix build and add osbm as maintainer
+Date: Thu, 13 Feb 2025 22:58:35 +0000
+Message-ID: <381453.c2657883305@nixpkgs.nixlore.dev>
+In-Reply-To: <381453@nixpkgs.nixlore.dev>
+References: <381453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381333#issuecomment-2657882212
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381453#issuecomment-2657883305
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PS: PS: I plan to upstream the galera cluster setup, so it can be an easy setup by just some options to be enabled, later on ... but thats for the future
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381453`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.dicom2nifti
+- python312Packages.dicom2nifti.dist
+- python313Packages.dicom2nifti
+- python313Packages.dicom2nifti.dist

@@ -1,29 +1,17 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dicom2nifti: fix build and add osbm as maintainer
-Date: Thu, 13 Feb 2025 22:51:32 +0000
-Message-ID: <381453.c2657874433@nixpkgs.nixlore.dev>
-In-Reply-To: <381453@nixpkgs.nixlore.dev>
-References: <381453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/services.mysql: fix wait for galera cluster sync to be done
+Date: Thu, 13 Feb 2025 22:56:55 +0000
+Message-ID: <381333.c2657881300@nixpkgs.nixlore.dev>
+In-Reply-To: <381333@nixpkgs.nixlore.dev>
+References: <381333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381453#issuecomment-2657874433
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381333#issuecomment-2657881300
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@FliegendeWurst hi, you had a look and approved an fix to the mysql service before - would be nice if you could take some time to look at this fix :)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 381453`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.dicom2nifti
-- python312Packages.dicom2nifti.dist
-- python313Packages.dicom2nifti
-- python313Packages.dicom2nifti.dist
+PS: this service currently looks unmaintained, i would adopt it if nobody is against it :)

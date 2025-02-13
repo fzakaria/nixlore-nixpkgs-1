@@ -1,34 +1,34 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nextcloud29: 29.0.11 -> 29.0.12
-Date: Thu, 13 Feb 2025 15:36:32 +0000
-Message-ID: <381794.patch.8e3d4b3e7a25@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nextcloud30: 30.0.5 -> 30.0.6
+Date: Thu, 13 Feb 2025 15:36:33 +0000
+Message-ID: <381794.patch.183e6a6dfc86@nixpkgs.nixlore.dev>
 In-Reply-To: <381794@nixpkgs.nixlore.dev>
 References: <381794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381794/commits/8e3d4b3e7a2538b6d3d9a777b2182167461737b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381794/commits/183e6a6dfc863b3fb275b8308b357d596ea84c6b
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nextcloud/server/releases/tag/v29.0.12
+https://github.com/nextcloud/server/releases/tag/v30.0.6
 ---
  pkgs/servers/nextcloud/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index a06f49658769..6815dc591274 100644
+index 6815dc591274..038b07fb4ae6 100644
 --- a/pkgs/servers/nextcloud/default.nix
 +++ b/pkgs/servers/nextcloud/default.nix
-@@ -59,8 +59,8 @@ let
- in
- {
-   nextcloud29 = generic {
--    version = "29.0.11";
--    hash = "sha256-UGf8F91zICzC39m5ccp7uUy5UEghRgJ9rGILEjweztE=";
-+    version = "29.0.12";
-+    hash = "sha256-wCA1T/Ph0ghzcPcOBY/hcXE2NroPBzpRlK29/zwcr8Y=";
-     packages = nextcloud29Packages;
+@@ -65,8 +65,8 @@ in
+   };
+ 
+   nextcloud30 = generic {
+-    version = "30.0.5";
+-    hash = "sha256-JIxubmEs7usXDE0luFebCvDmYTq9+gfy/mmTQmt4G+o=";
++    version = "30.0.6";
++    hash = "sha256-rA4JG+aSCWXcDILxSbYy1rWt563uhKezyM/YR0UKjdw=";
+     packages = nextcloud30Packages;
    };
  

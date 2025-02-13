@@ -1,19 +1,139 @@
-From: "RedEtherbloom" <RedEtherbloom@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sillytavern: init at 1.13.0
-Date: Wed, 12 Feb 2025 12:41:48 +0000
-Message-ID: <370468.c2653603861@nixpkgs.nixlore.dev>
-In-Reply-To: <370468@nixpkgs.nixlore.dev>
-References: <370468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pycrdt: 0.10.9 -> 0.12.8
+Date: Thu, 13 Feb 2025 09:23:29 +0000
+Message-ID: <370369.c2655996123@nixpkgs.nixlore.dev>
+In-Reply-To: <370369@nixpkgs.nixlore.dev>
+References: <370369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370468#issuecomment-2653603861
-X-GitHub-Login: RedEtherbloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370369#issuecomment-2655996123
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's a nix specific issue. Sillytavern copy assets from its folder, while in nix they're read-only. Maybe I need to make PR to upstream.
+## `nixpkgs-review` result
 
-Okay, thank you for the explanation.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-We could otherwise patch it in the nix package if SillyTavern uses a central function for copying it's assets.
+Command: `nixpkgs-review pr 370369`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python312Packages.pycrdt
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python312Packages.pycrdt.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python313Packages.marimo
+- python313Packages.marimo.dist
+- python313Packages.pycrdt
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist
+- python313Packages.pycrdt.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python312Packages.pycrdt
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python312Packages.pycrdt.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python313Packages.marimo
+- python313Packages.marimo.dist
+- python313Packages.pycrdt
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist
+- python313Packages.pycrdt.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 24 packages built:
+
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python312Packages.pycrdt
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python312Packages.pycrdt.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python313Packages.marimo
+- python313Packages.marimo.dist
+- python313Packages.pycrdt
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist
+- python313Packages.pycrdt.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 24 packages built:
+
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python312Packages.pycrdt
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python312Packages.pycrdt.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python313Packages.marimo
+- python313Packages.marimo.dist
+- python313Packages.pycrdt
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist
+- python313Packages.pycrdt.dist

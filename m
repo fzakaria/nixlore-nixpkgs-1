@@ -1,34 +1,20 @@
-From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] go-ethereum: add asymmetric as maintainer
-Date: Thu, 13 Feb 2025 15:41:44 +0000
-Message-ID: <381798.patch.ca39ecc1a5eb@nixpkgs.nixlore.dev>
-In-Reply-To: <381798@nixpkgs.nixlore.dev>
-References: <381798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] prowlarr: 1.26.1.4844 -> 1.28.2.4885
+Date: Thu, 13 Feb 2025 15:42:17 +0000
+Message-ID: <381799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381798/commits/ca39ecc1a5eb7dd5fbffbe6828c29a7a77d1c10f
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381799
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-ethereum/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-24.11`, triggered by a label in #366659.
 
-diff --git a/pkgs/by-name/go/go-ethereum/package.nix b/pkgs/by-name/go/go-ethereum/package.nix
-index 679de8f72c76..df1dc289bd45 100644
---- a/pkgs/by-name/go/go-ethereum/package.nix
-+++ b/pkgs/by-name/go/go-ethereum/package.nix
-@@ -74,7 +74,10 @@ buildGoModule rec {
-       lgpl3Only
-       gpl3Only
-     ];
--    maintainers = with maintainers; [ RaghavSood ];
-+    maintainers = with maintainers; [
-+      asymmetric
-+      RaghavSood
-+    ];
-     mainProgram = "geth";
-   };
- }
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381799
+base-commit: de5a4d4de9a4283293e11b7a8b1e23143a72dd65

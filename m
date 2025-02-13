@@ -1,51 +1,17 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openrgb: 0.9 -> 1.0rc1
-Date: Thu, 13 Feb 2025 22:20:37 +0000
-Message-ID: <381881.patch.303c7e526479@nixpkgs.nixlore.dev>
-In-Reply-To: <381881@nixpkgs.nixlore.dev>
-References: <381881@nixpkgs.nixlore.dev>
+Subject: Re: Move `lib` to a separate repository
+Date: Thu, 13 Feb 2025 22:20:56 +0000
+Message-ID: <381862.c2657831643@nixpkgs.nixlore.dev>
+In-Reply-To: <381862@nixpkgs.nixlore.dev>
+References: <381862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381881/commits/303c7e5264791b6ea836e470e2ec04d8b3809945
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381862#issuecomment-2657831643
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openrgb/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Splitting lib into its own repo just makes sense to me. It is independent from the rest of Nixpkgs, barely any PRs touch both (as far as I've observed) and tracking lib changes in the main repo feels counterproductive. I think this move would make iteration of nixpkgs.lib cleaner, CI faster, and dependencies more stable. Plus, it makes consuming *just* the lib cheaper!
 
-diff --git a/pkgs/by-name/op/openrgb/package.nix b/pkgs/by-name/op/openrgb/package.nix
-index bd50541fefb5..a6f09b7a48dc 100644
---- a/pkgs/by-name/op/openrgb/package.nix
-+++ b/pkgs/by-name/op/openrgb/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openrgb";
--  version = "0.9";
-+  version = "1.0rc1";
- 
-   src = fetchFromGitLab {
-     owner = "CalcProgrammer1";
-     repo = "OpenRGB";
--    rev = "release_${finalAttrs.version}";
--    hash = "sha256-XBLj4EfupyeVHRc0pVI7hrXFoCNJ7ak2yO0QSfhBsGU=";
-+    rev = "release_candidate_${finalAttrs.version}";
-+    hash = "sha256-jKAKdja2Q8FldgnRqOdFSnr1XHCC8eC6WeIUv83e7x4=";
-   };
- 
-   nativeBuildInputs =
-@@ -45,9 +45,9 @@ stdenv.mkDerivation (finalAttrs: {
-     ]);
- 
-   postPatch = ''
--    patchShebangs scripts/build-udev-rules.sh
-     substituteInPlace scripts/build-udev-rules.sh \
--      --replace-fail /bin/chmod "${coreutils}/bin/chmod"
-+      --replace-fail "/usr/bin/env" "${lib.getExe' coreutils "env"}" \
-+      --replace-fail chmod "${lib.getExe' coreutils "chmod"}"
-   '';
- 
-   doInstallCheck = true;
++1 for standalone lib!

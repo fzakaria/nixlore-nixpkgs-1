@@ -1,19 +1,17 @@
-From: "firefly-cpp" <firefly-cpp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.succulent: 0.4.0 -> 0.4.1
-Date: Thu, 13 Feb 2025 21:32:11 +0000
-Message-ID: <381795.r2616268802@nixpkgs.nixlore.dev>
-In-Reply-To: <381795@nixpkgs.nixlore.dev>
-References: <381795@nixpkgs.nixlore.dev>
+Subject: Re: Move `lib` to a separate repository
+Date: Thu, 13 Feb 2025 21:32:24 +0000
+Message-ID: <381862.c2657754608@nixpkgs.nixlore.dev>
+In-Reply-To: <381862@nixpkgs.nixlore.dev>
+References: <381862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381795#pullrequestreview-2616268802
-X-GitHub-Login: firefly-cpp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381862#issuecomment-2657754608
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM
-
-Reviewed-by: firefly-cpp <firefly-cpp@users.noreply.github.com>
+https://discourse.nixos.org/t/any-interest-in-separating-out-nixpkgs-lib-into-its-own-repo-flake/39374/6

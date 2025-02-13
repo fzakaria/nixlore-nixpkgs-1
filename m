@@ -1,19 +1,27 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250211 -> 1.0.2.20250213
-Date: Thu, 13 Feb 2025 14:55:17 +0000
-Message-ID: <381713.r2615255464@nixpkgs.nixlore.dev>
-In-Reply-To: <381713@nixpkgs.nixlore.dev>
-References: <381713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: 0.20.20 -> 0.20.21
+Date: Thu, 13 Feb 2025 14:56:26 +0000
+Message-ID: <381765.c2656859813@nixpkgs.nixlore.dev>
+In-Reply-To: <381765@nixpkgs.nixlore.dev>
+References: <381765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381713#pullrequestreview-2615255464
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381765#issuecomment-2656859813
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: momeemt <momeemt@users.noreply.github.com>
+Command: `nixpkgs-review pr 381765`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- eza
+- eza.man

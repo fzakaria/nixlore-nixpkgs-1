@@ -1,19 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sm64coopdx: 1.0.4 -> 1.1.1
-Date: Thu, 13 Feb 2025 01:51:43 +0000
-Message-ID: <381623.r2613628761@nixpkgs.nixlore.dev>
-In-Reply-To: <381623@nixpkgs.nixlore.dev>
-References: <381623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbsd.libc: add libkvm
+Date: Thu, 13 Feb 2025 01:51:54 +0000
+Message-ID: <381566.r2613628931@nixpkgs.nixlore.dev>
+In-Reply-To: <381566@nixpkgs.nixlore.dev>
+References: <381566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381623#pullrequestreview-2613628761
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381566#pullrequestreview-2613628931
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-![image](https://github.com/user-attachments/assets/f0a176e5-74be-4d47-bd10-34c06f26bcce)
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>

@@ -1,45 +1,224 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yoda: 2.0.2 -> 2.0.3
-Date: Thu, 13 Feb 2025 23:05:54 +0000
-Message-ID: <381889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yoda: move to by-name
+Date: Thu, 13 Feb 2025 23:05:55 +0000
+Message-ID: <381889.patch.4880951aea16@nixpkgs.nixlore.dev>
+In-Reply-To: <381889@nixpkgs.nixlore.dev>
+References: <381889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381889/commits/4880951aea16680accaf7253577243b045542864
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/yo/yoda/package.nix              | 81 +++++++++++++++++++
+ .../libraries/physics/yoda/default.nix        | 81 -------------------
+ pkgs/top-level/all-packages.nix               |  3 -
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 4 files changed, 82 insertions(+), 85 deletions(-)
+ create mode 100644 pkgs/by-name/yo/yoda/package.nix
+ delete mode 100644 pkgs/development/libraries/physics/yoda/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381889
-base-commit: 145fa633efa41fcbe7a436f7ec5dbb61756c44ba
+diff --git a/pkgs/by-name/yo/yoda/package.nix b/pkgs/by-name/yo/yoda/package.nix
+new file mode 100644
+index 000000000000..d6eb417897c7
+--- /dev/null
++++ b/pkgs/by-name/yo/yoda/package.nix
+@@ -0,0 +1,81 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  autoreconfHook,
++  bash,
++  python3,
++  root,
++  makeWrapper,
++  zlib,
++  withRootSupport ? false,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "yoda";
++  version = "2.0.2";
++
++  src = fetchFromGitLab {
++    owner = "hepcedar";
++    repo = pname;
++    rev = "yoda-${version}";
++    hash = "sha256-sHvwgLH22fvdlh4oLjr4fzZ2WtBJMAlvr4Vxi9Xdf84=";
++  };
++
++  nativeBuildInputs = with python3.pkgs; [
++    autoreconfHook
++    bash
++    cython
++    makeWrapper
++  ];
++
++  buildInputs =
++    [
++      python3
++    ]
++    ++ (with python3.pkgs; [
++      numpy
++      matplotlib
++    ])
++    ++ lib.optionals withRootSupport [
++      root
++    ];
++
++  propagatedBuildInputs = [
++    zlib
++  ];
++
++  strictDeps = true;
++
++  enableParallelBuilding = true;
++
++  postPatch = ''
++    touch pyext/yoda/*.{pyx,pxd}
++    patchShebangs .
++
++    substituteInPlace pyext/yoda/plotting/script_generator.py \
++      --replace '/usr/bin/env python' '${python3.interpreter}'
++  '';
++
++  postInstall = ''
++    patchShebangs --build $out/bin/yoda-config
++    for prog in "$out"/bin/*; do
++      wrapProgram "$prog" --set PYTHONPATH $PYTHONPATH:$(toPythonPath "$out")
++    done
++  '';
++
++  hardeningDisable = [ "format" ];
++
++  doInstallCheck = true;
++
++  installCheckTarget = "check";
++
++  meta = with lib; {
++    description = "Provides small set of data analysis (specifically histogramming) classes";
++    license = licenses.gpl3Only;
++    homepage = "https://yoda.hepforge.org";
++    changelog = "https://gitlab.com/hepcedar/yoda/-/blob/yoda-${version}/ChangeLog";
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ veprbl ];
++  };
++}
+diff --git a/pkgs/development/libraries/physics/yoda/default.nix b/pkgs/development/libraries/physics/yoda/default.nix
+deleted file mode 100644
+index 581c9b4362dd..000000000000
+--- a/pkgs/development/libraries/physics/yoda/default.nix
++++ /dev/null
+@@ -1,81 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitLab,
+-  autoreconfHook,
+-  bash,
+-  python,
+-  root,
+-  makeWrapper,
+-  zlib,
+-  withRootSupport ? false,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "yoda";
+-  version = "2.0.2";
+-
+-  src = fetchFromGitLab {
+-    owner = "hepcedar";
+-    repo = pname;
+-    rev = "yoda-${version}";
+-    hash = "sha256-sHvwgLH22fvdlh4oLjr4fzZ2WtBJMAlvr4Vxi9Xdf84=";
+-  };
+-
+-  nativeBuildInputs = with python.pkgs; [
+-    autoreconfHook
+-    bash
+-    cython
+-    makeWrapper
+-  ];
+-
+-  buildInputs =
+-    [
+-      python
+-    ]
+-    ++ (with python.pkgs; [
+-      numpy
+-      matplotlib
+-    ])
+-    ++ lib.optionals withRootSupport [
+-      root
+-    ];
+-
+-  propagatedBuildInputs = [
+-    zlib
+-  ];
+-
+-  strictDeps = true;
+-
+-  enableParallelBuilding = true;
+-
+-  postPatch = ''
+-    touch pyext/yoda/*.{pyx,pxd}
+-    patchShebangs .
+-
+-    substituteInPlace pyext/yoda/plotting/script_generator.py \
+-      --replace '/usr/bin/env python' '${python.interpreter}'
+-  '';
+-
+-  postInstall = ''
+-    patchShebangs --build $out/bin/yoda-config
+-    for prog in "$out"/bin/*; do
+-      wrapProgram "$prog" --set PYTHONPATH $PYTHONPATH:$(toPythonPath "$out")
+-    done
+-  '';
+-
+-  hardeningDisable = [ "format" ];
+-
+-  doInstallCheck = true;
+-
+-  installCheckTarget = "check";
+-
+-  meta = with lib; {
+-    description = "Provides small set of data analysis (specifically histogramming) classes";
+-    license = licenses.gpl3Only;
+-    homepage = "https://yoda.hepforge.org";
+-    changelog = "https://gitlab.com/hepcedar/yoda/-/blob/yoda-${version}/ChangeLog";
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ veprbl ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d1fad5c7dcd1..d9e0ac03ab52 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17422,9 +17422,6 @@ with pkgs;
+     imagemagick = graphicsmagick-imagemagick-compat;
+   };
+ 
+-  yoda = callPackage ../development/libraries/physics/yoda {
+-    python = python3;
+-  };
+   yoda-with-root = lowPrio (yoda.override {
+     withRootSupport = true;
+   });
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 856f229a15d8..bf8346e038fe 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18597,7 +18597,7 @@ self: super: with self; {
+ 
+   yfinance = callPackage ../development/python-modules/yfinance { };
+ 
+-  yoda = toPythonModule (pkgs.yoda.override { inherit python; });
++  yoda = toPythonModule (pkgs.yoda.override { python3 = python; });
+ 
+   yolink-api = callPackage ../development/python-modules/yolink-api { };
+ 

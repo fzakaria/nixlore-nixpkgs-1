@@ -1,40 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DorZion" <DorZion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.govee-local-api: 2.0.0 -> 2.0.1
-Date: Thu, 13 Feb 2025 11:40:12 +0000
-Message-ID: <381726.patch.2035d8d39cfd@nixpkgs.nixlore.dev>
-In-Reply-To: <381726@nixpkgs.nixlore.dev>
-References: <381726@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_asdf-vm_0.15.0_=E2=86=92_0.16.x?=
+Date: Thu, 13 Feb 2025 11:41:48 +0000
+Message-ID: <381727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381726/commits/2035d8d39cfde044a782c7e2fb3f8da15c9057d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381727
+X-GitHub-Login: DorZion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/govee-local-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/govee-local-api/default.nix b/pkgs/development/python-modules/govee-local-api/default.nix
-index 29b0f9d4e7a6..7f93c111bd60 100644
---- a/pkgs/development/python-modules/govee-local-api/default.nix
-+++ b/pkgs/development/python-modules/govee-local-api/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "govee-local-api";
--  version = "2.0.0";
-+  version = "2.0.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "Galorhallen";
-     repo = "govee-local-api";
-     tag = "v${version}";
--    hash = "sha256-1n5HPFI/E/I4eepnpQg8hhIksr48igVy56gQ0UiMYHU=";
-+    hash = "sha256-Y5818sePEg6t5EQgmG97MCXXECvJniCpNYHGN8BLXS8=";
-   };
- 
-   postPatch = ''
+- Unstable (25.05)
+
+### Package name
+
+asdf-vm
+
+### Upstream version
+
+0.15.0
+
+### Nixpkgs version
+
+unstable
+
+### Changelog
+
+https://github.com/asdf-vm/asdf/releases/tag/v0.16.0
+
+### Notify maintainers
+
+@bolasblack 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/381727

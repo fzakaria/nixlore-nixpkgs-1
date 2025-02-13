@@ -1,16 +1,15 @@
-From: "joyanhui" <joyanhui@users.noreply.github.com>
+From: "blackxored" <blackxored@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] another-redis-desktop-manager: init at 1.7.1
-Date: Thu, 13 Feb 2025 02:45:46 +0000
-Message-ID: <380564.c2655310752@nixpkgs.nixlore.dev>
-In-Reply-To: <380564@nixpkgs.nixlore.dev>
-References: <380564@nixpkgs.nixlore.dev>
+Subject: Re: neotest: marked as broken on unstable
+Date: Thu, 13 Feb 2025 02:47:03 +0000
+Message-ID: <381022.c2655313617@nixpkgs.nixlore.dev>
+In-Reply-To: <381022@nixpkgs.nixlore.dev>
+References: <381022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380564#issuecomment-2655310752
-X-GitHub-Login: joyanhui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381022#issuecomment-2655313617
+X-GitHub-Login: blackxored
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You should split the maintainers-list.nix to another commit. Then squash two commits which edit pkgs
- Thank you for your guidance,  I have re-initiated a PR at https://github.com/NixOS/nixpkgs/pull/381408.
+This has been fixed since, forgot to close.

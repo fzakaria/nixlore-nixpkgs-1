@@ -1,21 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mwlaboratories" <mwlaboratories@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Replacing ofBorg with GitHub Actions
-Date: Tue, 11 Feb 2025 12:33:23 +0000
-Message-ID: <355847.c2650689379@nixpkgs.nixlore.dev>
-In-Reply-To: <355847@nixpkgs.nixlore.dev>
-References: <355847@nixpkgs.nixlore.dev>
+Subject: Re: Bambu Studio / OrcaSlicer cannot find printers on local network
+Date: Thu, 13 Feb 2025 10:51:04 +0000
+Message-ID: <355821.c2656214324@nixpkgs.nixlore.dev>
+In-Reply-To: <355821@nixpkgs.nixlore.dev>
+References: <355821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2650689379
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355821#issuecomment-2656214324
+X-GitHub-Login: mwlaboratories
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > After a rebase and force push it got fixed.
-> 
-> For me "Rerun all jobs" seems to work. Could it be that one of the previous jobs fail to upload some artifact?
+The firewall fix still makes orcaslicer crash on my machine when connecting to the web interface of my ratrig running klipper.
+It seems a longstanding issue for me on multiple versions of orcaslicer.
 
-See https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2646173357.
-
-If there is enough time between the first run and your re-run, GHA will already have created a new temporary merge commit - so this can fix it as well.
+OS: NixOS 24.11.20250126.4e96537 (Vicuna)
+Kernel: 6.6.72

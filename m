@@ -1,40 +1,61 @@
-From: "moni-dz" <lythe1107@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux_xanmod, linux_xanmod_latest: 2025-02-08 updates
-Date: Thu, 13 Feb 2025 11:23:31 +0000
-Message-ID: <381721.patch.fd23b07a61be@nixpkgs.nixlore.dev>
-In-Reply-To: <381721@nixpkgs.nixlore.dev>
-References: <381721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python312Packages.mypy-boto3-*: updates
+Date: Thu, 13 Feb 2025 11:23:57 +0000
+Message-ID: <381717.c2656299239@nixpkgs.nixlore.dev>
+In-Reply-To: <381717@nixpkgs.nixlore.dev>
+References: <381717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381721/commits/fd23b07a61be8298fefd54cbf7c90228c1601143
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381717#issuecomment-2656299239
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 00eabcdf1806ecf97882619577d2c9b30c59e77a)
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 92ce50ffdbf7..2fcb79902205 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -14,12 +14,12 @@ let
-   # kernel config in the xanmod version commit
-   variants = {
-     lts = {
--      version = "6.6.70";
--      hash = "sha256-5G3Lo+dWObVDaBRzn2Ho24R2vMjsupx5z2jRIQ0NAl0=";
-+      version = "6.12.12";
-+      hash = "sha256-k+nRkmqZXqHTYVT4r+Lt7SG9uLDsefM3ivV5Ps6VL8c=";
-     };
-     main = {
--      version = "6.12.9";
--      hash = "sha256-vA1/OhhwSKVIaLJ7uN2ut1b1/UX/mIAITQ3BqTZD9Uk=";
-+      version = "6.12.12";
-+      hash = "sha256-k+nRkmqZXqHTYVT4r+Lt7SG9uLDsefM3ivV5Ps6VL8c=";
-     };
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381717`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 36 packages built:
+
+- python312Packages.mypy-boto3-acm-pca
+- python312Packages.mypy-boto3-acm-pca.dist
+- python312Packages.mypy-boto3-appsync
+- python312Packages.mypy-boto3-appsync.dist
+- python312Packages.mypy-boto3-codebuild
+- python312Packages.mypy-boto3-codebuild.dist
+- python312Packages.mypy-boto3-ec2
+- python312Packages.mypy-boto3-ec2.dist
+- python312Packages.mypy-boto3-fsx
+- python312Packages.mypy-boto3-fsx.dist
+- python312Packages.mypy-boto3-medialive
+- python312Packages.mypy-boto3-medialive.dist
+- python312Packages.mypy-boto3-opensearchserverless
+- python312Packages.mypy-boto3-opensearchserverless.dist
+- python312Packages.mypy-boto3-pi
+- python312Packages.mypy-boto3-pi.dist
+- python312Packages.mypy-boto3-polly
+- python312Packages.mypy-boto3-polly.dist
+- python313Packages.mypy-boto3-acm-pca
+- python313Packages.mypy-boto3-acm-pca.dist
+- python313Packages.mypy-boto3-appsync
+- python313Packages.mypy-boto3-appsync.dist
+- python313Packages.mypy-boto3-codebuild
+- python313Packages.mypy-boto3-codebuild.dist
+- python313Packages.mypy-boto3-ec2
+- python313Packages.mypy-boto3-ec2.dist
+- python313Packages.mypy-boto3-fsx
+- python313Packages.mypy-boto3-fsx.dist
+- python313Packages.mypy-boto3-medialive
+- python313Packages.mypy-boto3-medialive.dist
+- python313Packages.mypy-boto3-opensearchserverless
+- python313Packages.mypy-boto3-opensearchserverless.dist
+- python313Packages.mypy-boto3-pi
+- python313Packages.mypy-boto3-pi.dist
+- python313Packages.mypy-boto3-polly
+- python313Packages.mypy-boto3-polly.dist

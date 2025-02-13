@@ -1,17 +1,15 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] tailscale: 1.78.1 -> 1.80.0
-Date: Thu, 13 Feb 2025 12:31:00 +0000
-Message-ID: <381711.c2656459159@nixpkgs.nixlore.dev>
-In-Reply-To: <381711@nixpkgs.nixlore.dev>
-References: <381711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1316 -> 3.0.1317
+Date: Thu, 13 Feb 2025 12:37:30 +0000
+Message-ID: <381712.merged.1739450250@nixpkgs.nixlore.dev>
+In-Reply-To: <381712@nixpkgs.nixlore.dev>
+References: <381712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381711#issuecomment-2656459159
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381712
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should wait with the backport until we have a fix for the arch64 test failure for headscale.
-
-CC: @wahjava
+Merged into master as a00a0e23deb5022521863cbda33cf2e52a8c247f.

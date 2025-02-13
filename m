@@ -1,47 +1,89 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.ipylab: init at 1.0.0
-Date: Thu, 13 Feb 2025 10:37:02 +0000
-Message-ID: <381707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.ipylab: init at 1.0.0
+Date: Thu, 13 Feb 2025 10:37:03 +0000
+Message-ID: <381707.patch.e1430b00098d@nixpkgs.nixlore.dev>
+In-Reply-To: <381707@nixpkgs.nixlore.dev>
+References: <381707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381707/commits/e1430b00098d8f83c3f560ebec309595f2f5651c
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manually tested some of the examples using a `:b jupyter.withPackages (p: [p.ipylab p.jupyter])`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/ipylab/default.nix         | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ipylab/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381707
-base-commit: fbb06221471a7e910f3dd69adb7868dd18826487
+diff --git a/pkgs/development/python-modules/ipylab/default.nix b/pkgs/development/python-modules/ipylab/default.nix
+new file mode 100644
+index 000000000000..90c9b8a0ae1f
+--- /dev/null
++++ b/pkgs/development/python-modules/ipylab/default.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  hatchling,
++  hatch-nodejs-version,
++  ipywidgets,
++  jupyterlab,
++}:
++
++buildPythonPackage rec {
++  pname = "ipylab";
++  version = "1.0.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-xPB0Sx+W1sRgW5hqpZ68zWRFG/cclIOgGat6UsVlYXA=";
++  };
++
++  build-system = [
++    hatchling
++    hatch-nodejs-version
++    jupyterlab
++  ];
++
++  env.HATCH_BUILD_NO_HOOKS = true;
++
++  dependencies = [
++    ipywidgets
++  ];
++
++  pythonImportsCheck = [ "ipylab" ];
++
++  # There are no tests
++  doCheck = false;
++
++  meta = {
++    description = "Control JupyterLab from Python notebooks.";
++    homepage = "https://github.com/jtpio/ipylab";
++    changelog = "https://github.com/jtpio/ipylab/releases/tag/v${version}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ flokli ];
++    badPlatforms = [
++      # Unclear why it breaks on darwin only
++      # ModuleNotFoundError: No module named 'ipylab._version'
++      lib.systems.inspect.patterns.isDarwin
++    ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ac494ea9806f..fb7a6da9d98e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6492,6 +6492,8 @@ self: super: with self; {
+ 
+   ipydatawidgets = callPackage ../development/python-modules/ipydatawidgets { };
+ 
++  ipylab = callPackage ../development/python-modules/ipylab { };
++
+   ipynbname = callPackage ../development/python-modules/ipynbname { };
+ 
+   ipyniivue = callPackage ../development/python-modules/ipyniivue { };

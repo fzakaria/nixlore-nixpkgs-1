@@ -1,15 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reversal-icon-theme: temporarily set dontCheckForBrokenSymlinks
-Date: Thu, 13 Feb 2025 22:40:07 +0000
-Message-ID: <381612.merged.1739486407@nixpkgs.nixlore.dev>
-In-Reply-To: <381612@nixpkgs.nixlore.dev>
-References: <381612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pip-audit: 2.7.3 -> 2.8.0
+Date: Thu, 13 Feb 2025 22:40:12 +0000
+Message-ID: <381879.c2657859196@nixpkgs.nixlore.dev>
+In-Reply-To: <381879@nixpkgs.nixlore.dev>
+References: <381879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381612
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381879#issuecomment-2657859196
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ef254b3bd20bd0553c903f124e2321d5814a370.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381879`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- checkov
+- checkov.dist
+
+  :white_check_mark: 8 packages built:
+
+- cyclonedx-python
+- cyclonedx-python.dist
+- pip-audit
+- pip-audit.dist
+- python312Packages.cyclonedx-python-lib
+- python312Packages.cyclonedx-python-lib.dist
+- python313Packages.cyclonedx-python-lib
+- python313Packages.cyclonedx-python-lib.dist

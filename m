@@ -1,47 +1,98 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vcsi: cleanup
-Date: Thu, 13 Feb 2025 12:51:34 +0000
-Message-ID: <381742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vcsi: cleanup
+Date: Thu, 13 Feb 2025 12:51:35 +0000
+Message-ID: <381742.patch.3f804eb5eb23@nixpkgs.nixlore.dev>
+In-Reply-To: <381742@nixpkgs.nixlore.dev>
+References: <381742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381742/commits/3f804eb5eb234c900d3a5dc8fc455895dc0c3a7e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-cc @dali99 @zopieux
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/vc/vcsi/package.nix | 44 +++++++++++++++++++-------------
+ 1 file changed, 26 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381742
-base-commit: 8ba337117121ab3774d7b623e3d5607b7d8de3df
+diff --git a/pkgs/by-name/vc/vcsi/package.nix b/pkgs/by-name/vc/vcsi/package.nix
+index 823a932f08f7..3d679991385b 100644
+--- a/pkgs/by-name/vc/vcsi/package.nix
++++ b/pkgs/by-name/vc/vcsi/package.nix
+@@ -3,49 +3,57 @@
+   python3Packages,
+   fetchFromGitHub,
+   ffmpeg,
++  versionCheckHook,
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "vcsi";
+   version = "7.0.16";
+-
+-  format = "pyproject";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "amietn";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "vcsi";
++    tag = "v${version}";
+     hash = "sha256-I0o6GX/TNMfU+rQtSqReblRplXPynPF6m2zg0YokmtI=";
+   };
+ 
+-  nativeBuildInputs = [ python3Packages.poetry-core ];
++  build-system = with python3Packages; [
++    poetry-core
++  ];
+ 
+-  nativeCheckInputs = [
+-    python3Packages.pytestCheckHook
++  pythonRelaxDeps = [
++    "numpy"
++    "pillow"
+   ];
+ 
+-  propagatedBuildInputs = with python3Packages; [
++  dependencies = with python3Packages; [
++    jinja2
+     numpy
++    parsedatetime
+     pillow
+-    jinja2
+     texttable
+-    parsedatetime
+-  ];
+-
+-  pythonRelaxDeps = [
+-    "numpy"
+-    "pillow"
+   ];
+ 
+   pythonImportsCheck = [ "vcsi" ];
+ 
+   makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ ffmpeg ]}" ];
+ 
+-  meta = with lib; {
++  nativeCheckInputs =
++    [
++      versionCheckHook
++    ]
++    ++ (with python3Packages; [
++      pytestCheckHook
++    ]);
++  versionCheckProgramArg = [ "--version" ];
++
++  meta = {
+     description = "Create video contact sheets";
+     homepage = "https://github.com/amietn/vcsi";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [
++    changelog = "https://github.com/amietn/vcsi/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
+       dandellion
+       zopieux
+     ];

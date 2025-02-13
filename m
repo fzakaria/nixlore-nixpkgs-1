@@ -1,49 +1,127 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nixos-rebuild-ng: improve tests
-Date: Thu, 13 Feb 2025 19:35:11 +0000
-Message-ID: <381842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nixos-rebuild-ng: add test_reexec and test_reexec_flake
+Date: Thu, 13 Feb 2025 19:35:12 +0000
+Message-ID: <381842.patch.761e1f5aa132@nixpkgs.nixlore.dev>
+In-Reply-To: <381842@nixpkgs.nixlore.dev>
+References: <381842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381842/commits/761e1f5aa13201e5677e115ecd2c1f4aef31a3b6
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add tests to `reexec` function in `nixos-rebuild-ng`, since it is a fairly critical function to ensure that it is working correctly.
-
-Revert https://github.com/NixOS/nixpkgs/commit/d6e849ee03d1849bd5151c651e66a8731a0c4891, since it was a bad idea because the diffs are even worse once you have more than 2 calls. Instead add `pytest-mock` only for the devShell, and this brings much better diffs for the mocks.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../nixos-rebuild-ng/src/tests/test_main.py   | 91 +++++++++++++++++++
+ 1 file changed, 91 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381842
-base-commit: 4da9a07ccfd1084068de43b5f064df3b7c582d87
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
+index 823bc9bff536..347dbc228650 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
+@@ -7,6 +7,7 @@ from typing import Any
+ from unittest.mock import ANY, Mock, call, patch
+ 
+ import pytest
++from pytest import MonkeyPatch
+ 
+ import nixos_rebuild as nr
+ 
+@@ -125,6 +126,96 @@ def test_parse_args() -> None:
+     ]
+ 
+ 
++@patch.dict(nr.os.environ, {}, clear=True)
++@patch(get_qualified_name(nr.os.execve, nr.os), autospec=True)
++@patch(get_qualified_name(nr.nix.build), autospec=True)
++def test_reexec(mock_build: Mock, mock_execve: Mock, monkeypatch: MonkeyPatch) -> None:
++    monkeypatch.setattr(nr, "EXECUTABLE", "nixos-rebuild-ng")
++    argv = ["/path/bin/nixos-rebuild-ng", "switch", "--no-flake"]
++    args, _ = nr.parse_args(argv)
++    mock_build.return_value = Path("/path")
++
++    nr.reexec(argv, args, {"build": True}, {"flake": True})
++    assert mock_build.call_args_list == [
++        call(
++            "config.system.build.nixos-rebuild",
++            nr.models.BuildAttr(ANY, ANY),
++            {"build": True, "no_out_link": True},
++        )
++    ]
++    # do not exec if there is no new version
++    assert mock_execve.call_args_list == []
++
++    mock_build.return_value = Path("/path/new")
++
++    nr.reexec(argv, args, {}, {})
++    # exec in the new version successfully
++    assert mock_execve.call_args_list == [
++        call(
++            Path("/path/new/bin/nixos-rebuild-ng"),
++            ["/path/bin/nixos-rebuild-ng", "switch", "--no-flake"],
++            {"_NIXOS_REBUILD_REEXEC": "1"},
++        )
++    ]
++
++    mock_execve.reset_mock()
++    mock_execve.side_effect = [OSError("BOOM"), None]
++
++    nr.reexec(argv, args, {}, {})
++    # exec in the previous version if the new version fails
++    assert mock_execve.call_args == call(
++        Path("/path/bin/nixos-rebuild-ng"),
++        ["/path/bin/nixos-rebuild-ng", "switch", "--no-flake"],
++        {"_NIXOS_REBUILD_REEXEC": "1"},
++    )
++
++
++@patch.dict(nr.os.environ, {}, clear=True)
++@patch(get_qualified_name(nr.os.execve, nr.os), autospec=True)
++@patch(get_qualified_name(nr.nix.build_flake), autospec=True)
++def test_reexec_flake(
++    mock_build: Mock, mock_execve: Mock, monkeypatch: MonkeyPatch
++) -> None:
++    monkeypatch.setattr(nr, "EXECUTABLE", "nixos-rebuild-ng")
++    argv = ["/path/bin/nixos-rebuild-ng", "switch", "--flake"]
++    args, _ = nr.parse_args(argv)
++    mock_build.return_value = Path("/path")
++
++    nr.reexec(argv, args, {"build": True}, {"flake": True})
++    assert mock_build.call_args_list == [
++        call(
++            "config.system.build.nixos-rebuild",
++            nr.models.Flake(ANY, ANY),
++            {"flake": True, "no_link": True},
++        )
++    ]
++    # do not exec if there is no new version
++    assert mock_execve.call_args_list == []
++
++    mock_build.return_value = Path("/path/new")
++
++    nr.reexec(argv, args, {}, {})
++    # exec in the new version successfully
++    assert mock_execve.call_args_list == [
++        call(
++            Path("/path/new/bin/nixos-rebuild-ng"),
++            ["/path/bin/nixos-rebuild-ng", "switch", "--flake"],
++            {"_NIXOS_REBUILD_REEXEC": "1"},
++        )
++    ]
++
++    mock_execve.reset_mock()
++    mock_execve.side_effect = [OSError("BOOM"), None]
++
++    nr.reexec(argv, args, {}, {})
++    # exec in the previous version if the new version fails
++    assert mock_execve.call_args == call(
++        Path("/path/bin/nixos-rebuild-ng"),
++        ["/path/bin/nixos-rebuild-ng", "switch", "--flake"],
++        {"_NIXOS_REBUILD_REEXEC": "1"},
++    )
++
++
+ @patch.dict(nr.process.os.environ, {}, clear=True)
+ @patch(get_qualified_name(nr.process.subprocess.run), autospec=True)
+ def test_execute_nix_boot(mock_run: Mock, tmp_path: Path) -> None:

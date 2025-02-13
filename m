@@ -1,30 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yoda: 2.0.2 -> 2.0.3
-Date: Thu, 13 Feb 2025 23:43:28 +0000
-Message-ID: <381889.c2657937215@nixpkgs.nixlore.dev>
-In-Reply-To: <381889@nixpkgs.nixlore.dev>
-References: <381889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pip-audit: 2.7.3 -> 2.8.0
+Date: Thu, 13 Feb 2025 23:46:36 +0000
+Message-ID: <381879.c2657940760@nixpkgs.nixlore.dev>
+In-Reply-To: <381879@nixpkgs.nixlore.dev>
+References: <381879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381889#issuecomment-2657937215
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381879#issuecomment-2657940760
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 381889` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## `nixpkgs-review` result
 
-  12 packages built:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- fastnlo-toolkit
-- herwig
-- professor
-- python312Packages.fastnlo-toolkit
-- rivet (python312Packages.rivet)
-- yoda (python312Packages.yoda)
-- python313Packages.fastnlo-toolkit
-- python313Packages.rivet
-- python313Packages.yoda
-- sherpa
-- thepeg
-- yoda-with-root
+Command: `nixpkgs-review pr 381879`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- cyclonedx-python
+- cyclonedx-python.dist
+- pip-audit
+- pip-audit.dist
+- python312Packages.cyclonedx-python-lib
+- python312Packages.cyclonedx-python-lib.dist
+- python313Packages.cyclonedx-python-lib
+- python313Packages.cyclonedx-python-lib.dist

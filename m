@@ -1,30 +1,29 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/12]_akkoma:_3.14.1_=E2=86=92_3.15.1?=
-Date: Thu, 13 Feb 2025 16:56:26 +0000
-Message-ID: <381201.rc1954883213@nixpkgs.nixlore.dev>
-In-Reply-To: <381201.patch.7dd06fbb0419@nixpkgs.nixlore.dev>
-References: <381201@nixpkgs.nixlore.dev> <381201.patch.7dd06fbb0419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cramjam: 2.8.3 -> 2.9.1-unstable-2025-01-04
+Date: Thu, 13 Feb 2025 17:10:13 +0000
+Message-ID: <381445.rc1954904845@nixpkgs.nixlore.dev>
+In-Reply-To: <381445.patch.36acd90a17fd@nixpkgs.nixlore.dev>
+References: <381445@nixpkgs.nixlore.dev> <381445.patch.36acd90a17fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381201#discussion_r1954883213
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381445#discussion_r1954904845
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/akkoma/default.nix b/pkgs/servers/akkoma/default.nix
-> @@ -1,13 +1,14 @@
+> diff --git a/pkgs/development/python-modules/cramjam/default.nix b/pkgs/development/python-modules/cramjam/default.nix
+> @@ -13,53 +13,54 @@
 > [...]
-> +  lib,
-> +  beamPackages,
-> +  fetchFromGitea,
-> +  cmake,
-> +  file,
-> +  nixosTests,
-> +  nix-update-script,
-> +  ...
-
-Packages should not accept extraneous arguments.
+>  buildPythonPackage rec {
+>    pname = "cramjam";
+> -  version = "2.8.3";
+> +  # 2.9.1 ships with experimental decoders that were having issues.
+> +  # They were removed afterwards but the change has not been released yet:
+> +  # https://github.com/milesgranger/cramjam/pull/197
+> +  # TODO: update to the next stable release when available
+> +  version = "2.9.1-unstable-2025-01-04";
 
 ```suggestion
+  version = "unstable-2025-01-04";
 ```

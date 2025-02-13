@@ -1,22 +1,38 @@
-From: "nix-owners" <nix-owners@users.noreply.github.com>
+From: "Johannes Arnold" <johannes@rnold.online>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [Backport release-24.11] python3Packages.internetarchive: 5.0.0 -> 5.2.1
+Subject: [PATCH 087/100] broadcom_sta: add patch to compile on kernel 6.13
 Date: Thu, 13 Feb 2025 19:04:28 +0000
-Message-ID: <381838.c2657484360@nixpkgs.nixlore.dev>
+Message-ID: <381838.patch.1fc5db0b9665@nixpkgs.nixlore.dev>
 In-Reply-To: <381838@nixpkgs.nixlore.dev>
 References: <381838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381838#issuecomment-2657484360
-X-GitHub-Login: nix-owners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381838/commits/1fc5db0b96654083e3dcf6ab08787fb97e83a34c
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to master, but 6120 commits from the release-24.11 branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the release-24.11 branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to release-24.11
-- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-24.11 HEAD)
-  git rebase --onto 1d95cb5fa7a38717172e090d54338ca8daef8a86 97a719c9f0a07923c957cf51b20b329f9fb9d43f
-  git push --force-with-lease
-  ```
+(cherry picked from commit 2e337fa60004bbb600dc3a688bebd4665181972a)
+---
+ pkgs/os-specific/linux/broadcom-sta/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/broadcom-sta/default.nix b/pkgs/os-specific/linux/broadcom-sta/default.nix
+index c609260ab7fc..753830c70049 100644
+--- a/pkgs/os-specific/linux/broadcom-sta/default.nix
++++ b/pkgs/os-specific/linux/broadcom-sta/default.nix
+@@ -68,7 +68,13 @@ stdenv.mkDerivation {
+ 
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+ 
+-  patches = map (patch: "${rpmFusionPatches}/${patch}") patchset;
++  patches = map (patch: "${rpmFusionPatches}/${patch}") patchset ++ [
++    # Fix for Kernel 6.13
++    (fetchpatch2 {
++      url = "https://gist.githubusercontent.com/joanbm/72189c81ff67b39d36a660cf00483ccb/raw/17cae74c8d3ebb90e5bfcb84dc176c32f2519078/broadcom-wl-fix-linux-6.13.patch";
++      hash = "sha256-b4XE3Dys0d7finPmNhTtvQqxXBSX1CXEj2Krq7qGHAw=";
++    })
++  ];
+ 
+   makeFlags = [ "KBASE=${kernel.dev}/lib/modules/${kernel.modDirVersion}" ];
+ 

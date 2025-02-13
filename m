@@ -1,12 +1,12 @@
 From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] xonsh.xontribs.xontrib-bashisms: init at 0.0.5
-Date: Thu, 13 Feb 2025 22:05:30 +0000
-Message-ID: <381874.patch.9c6b94bb313b@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] xonsh.xontribs.xontrib-debug-tools: init at 0.0.1
+Date: Thu, 13 Feb 2025 22:05:31 +0000
+Message-ID: <381874.patch.bc10963f9409@nixpkgs.nixlore.dev>
 In-Reply-To: <381874@nixpkgs.nixlore.dev>
 References: <381874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/9c6b94bb313be8c4ce4c7ce7bb19cb916aa3e0f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/bc10963f94090f17eaa1400d61087842dfd0fefb
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/by-name/xo/xonsh/xontribs/default.nix    |  1 +
- .../xontribs/xontrib-bashisms/default.nix     | 48 +++++++++++++++++++
+ .../xontribs/xontrib-debug-tools/default.nix  | 48 +++++++++++++++++++
  2 files changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/xo/xonsh/xontribs/xontrib-bashisms/default.nix
+ create mode 100644 pkgs/by-name/xo/xonsh/xontribs/xontrib-debug-tools/default.nix
 
 diff --git a/pkgs/by-name/xo/xonsh/xontribs/default.nix b/pkgs/by-name/xo/xonsh/xontribs/default.nix
-index c40e2c67412c..57b19bd769bd 100644
+index 57b19bd769bd..d2b54e0de446 100644
 --- a/pkgs/by-name/xo/xonsh/xontribs/default.nix
 +++ b/pkgs/by-name/xo/xonsh/xontribs/default.nix
-@@ -4,4 +4,5 @@
- {
+@@ -5,4 +5,5 @@
    xonsh-direnv = callPackage ./xonsh-direnv { };
    xontrib-abbrevs = callPackage ./xontrib-abbrevs { };
-+  xontrib-bashisms = callPackage ./xontrib-bashisms { };
+   xontrib-bashisms = callPackage ./xontrib-bashisms { };
++  xontrib-debug-tools = callPackage ./xontrib-debug-tools { };
  }
-diff --git a/pkgs/by-name/xo/xonsh/xontribs/xontrib-bashisms/default.nix b/pkgs/by-name/xo/xonsh/xontribs/xontrib-bashisms/default.nix
+diff --git a/pkgs/by-name/xo/xonsh/xontribs/xontrib-debug-tools/default.nix b/pkgs/by-name/xo/xonsh/xontribs/xontrib-debug-tools/default.nix
 new file mode 100644
-index 000000000000..9247a1f225a4
+index 000000000000..dbe3e01a7961
 --- /dev/null
-+++ b/pkgs/by-name/xo/xonsh/xontribs/xontrib-bashisms/default.nix
++++ b/pkgs/by-name/xo/xonsh/xontribs/xontrib-debug-tools/default.nix
 @@ -0,0 +1,48 @@
 +{
 +  lib,
@@ -47,15 +47,15 @@ index 000000000000..9247a1f225a4
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "xontrib-bashisms";
-+  version = "0.0.5";
++  pname = "xontrib-debug-tools";
++  version = "0.0.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "xonsh";
-+    repo = "xontrib-bashisms";
++    repo = "xontrib-debug-tools";
 +    tag = version;
-+    hash = "sha256-R1DCGMrRCJLnz/QMk6QB8ai4nx88vvyPdaCKg3od5/I=";
++    hash = "sha256-Z8AXKk94NxmF5rO2OMZzNX0GIP/Vj+mOtYUaifRX1cw=";
 +  };
 +
 +  prePatch = ''
@@ -76,8 +76,8 @@ index 000000000000..9247a1f225a4
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Bash-like interactive mode extensions for the xonsh shell";
-+    homepage = "https://github.com/xonsh/xontrib-bashisms";
++    description = "Debug tools for xonsh shell";
++    homepage = "https://github.com/xonsh/xontrib-debug-tools";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ greg ];
 +  };

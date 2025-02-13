@@ -1,43 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] jay: 1.9.0 -> 1.9.1
-Date: Thu, 13 Feb 2025 22:06:15 +0000
-Message-ID: <381874.patch.b36dc5bd6e16@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python312Packages.exiv2: 0.17.1 -> 0.17.2
+Date: Thu, 13 Feb 2025 22:06:16 +0000
+Message-ID: <381874.patch.15b955f42890@nixpkgs.nixlore.dev>
 In-Reply-To: <381874@nixpkgs.nixlore.dev>
 References: <381874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/b36dc5bd6e16ba1f7559187f54c5b442c66d5d78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/15b955f4289065441eddf7e1f70c4f6cab17bf32
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ja/jay/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/exiv2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ja/jay/package.nix b/pkgs/by-name/ja/jay/package.nix
-index c787cb9aa8fa..d66d4a0a34f2 100644
---- a/pkgs/by-name/ja/jay/package.nix
-+++ b/pkgs/by-name/ja/jay/package.nix
-@@ -15,17 +15,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "jay";
--  version = "1.9.0";
-+  version = "1.9.1";
+diff --git a/pkgs/development/python-modules/exiv2/default.nix b/pkgs/development/python-modules/exiv2/default.nix
+index 0192bd465f15..0ca80a01bb97 100644
+--- a/pkgs/development/python-modules/exiv2/default.nix
++++ b/pkgs/development/python-modules/exiv2/default.nix
+@@ -12,14 +12,14 @@
+ }:
+ buildPythonPackage rec {
+   pname = "exiv2";
+-  version = "0.17.1";
++  version = "0.17.2";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "mahkoh";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-RGBFIYVeunMhZbpRExKYh7VlhodOsCN7WzN/7UPEJdc=";
-+    sha256 = "sha256-dUp3QYno2rB3wuJmSvBpCqowSpfMQIJqUYc0lDVqVPA=";
+     owner = "jim-easterbrook";
+     repo = "python-exiv2";
+     tag = version;
+-    hash = "sha256-AXBhCe7AvhQkGZaLMTGExwgUYQGdRkk14Rtceugexag=";
++    hash = "sha256-OWy/LPfeji5/lJ5itLcAUE6Q1hR1EHGwkABvLQk+LYM=";
    };
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-vW+87tqc9bJ/xDOqcgz3PrqEkf7daZp3nb0hwXDxULI=";
-+  cargoHash = "sha256-ovQxpUrRZAP1lHlsObfbIsgIjgMp+BLf6Ul+mzDVN5o=";
- 
-   SHADERC_LIB_DIR = "${lib.getLib shaderc}/lib";
- 
+   # FAIL: test_localisation (test_types.TestTypesModule.test_localisation)

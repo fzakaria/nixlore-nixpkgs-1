@@ -1,86 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] checkov: 3.2.364 -> 3.2.370
-Date: Thu, 13 Feb 2025 23:27:18 +0000
-Message-ID: <381898.patch.3834b653fe03@nixpkgs.nixlore.dev>
-In-Reply-To: <381898@nixpkgs.nixlore.dev>
-References: <381898@nixpkgs.nixlore.dev>
+Subject: Re: Move `lib` to a separate repository
+Date: Thu, 13 Feb 2025 23:28:13 +0000
+Message-ID: <381862.c2657919463@nixpkgs.nixlore.dev>
+In-Reply-To: <381862@nixpkgs.nixlore.dev>
+References: <381862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381898/commits/3834b653fe0301c39147a577f0f44574891e267c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381862#issuecomment-2657919463
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.2.364...3.2.370
+> Also, the label can't be applied to issues automatically.
 
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.370
----
- pkgs/by-name/ch/checkov/package.nix   | 25 ++++++++++++++++++++++---
- pkgs/by-name/pi/pip-audit/package.nix |  2 +-
- 2 files changed, 23 insertions(+), 4 deletions(-)
+Is there a technical reason that this is impossible? I would naively assume that a GHA workflow could automatically label PRs that touch files in `lib`. (particularly if there is an assumption that we will have "CI in Nixpkgs to tell people to PR to the new repo instead".)
 
-diff --git a/pkgs/by-name/ch/checkov/package.nix b/pkgs/by-name/ch/checkov/package.nix
-index 07da280fe860..905fd2bfa585 100644
---- a/pkgs/by-name/ch/checkov/package.nix
-+++ b/pkgs/by-name/ch/checkov/package.nix
-@@ -4,6 +4,25 @@
-   python3,
- }:
- 
-+let
-+  py = python3.override {
-+    packageOverrides = self: super: {
-+
-+      # Requires 'cyclonedx-python-lib = ">=6.0.0,<8.0.0"'
-+      cyclonedx-python-lib = super.cyclonedx-python-lib.overridePythonAttrs (oldAttrs: rec {
-+        version = "7.6.2";
-+        src = fetchFromGitHub {
-+          owner = "CycloneDX";
-+          repo = "cyclonedx-python-lib";
-+          tag = "v${version}";
-+          hash = "sha256-nklizCiu7Nmynjd5WU5oX/v2TWy9xFVF4GkmCwFKZLI=";
-+        };
-+      });
-+    };
-+  };
-+in
-+with py.pkgs;
-+
- python3.pkgs.buildPythonApplication rec {
-   pname = "checkov";
-   version = "3.2.370";
-@@ -43,9 +62,9 @@ python3.pkgs.buildPythonApplication rec {
-     "pycep-parser"
-   ];
- 
--  build-system = with python3.pkgs; [ setuptools-scm ];
-+  build-system = with py.pkgs; [ setuptools-scm ];
- 
--  dependencies = with python3.pkgs; [
-+  dependencies = with py.pkgs; [
-     aiodns
-     aiohttp
-     aiomultiprocess
-@@ -88,7 +107,7 @@ python3.pkgs.buildPythonApplication rec {
-     update-checker
-   ];
- 
--  nativeCheckInputs = with python3.pkgs; [
-+  nativeCheckInputs = with py.pkgs; [
-     aioresponses
-     distutils
-     mock
-diff --git a/pkgs/by-name/pi/pip-audit/package.nix b/pkgs/by-name/pi/pip-audit/package.nix
-index 0e55d55e9142..6522775d1e4e 100644
---- a/pkgs/by-name/pi/pip-audit/package.nix
-+++ b/pkgs/by-name/pi/pip-audit/package.nix
-@@ -7,7 +7,7 @@
- python3.pkgs.buildPythonApplication rec {
-   pname = "pip-audit";
-   version = "2.7.3";
--  format = "pyproject";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "trailofbits";
+> no need to evaluate all of Nixpkgs for lib changes,
+
+this makes me a tad uneasy. how do you propose to catch lib changes which result in nixpkgs breakage? (not that such cases are necessarily easily caught currently, I'll admit.)
+
+I think I am mostly curious about the detail of how the syncing will work - if new interfaces are added to lib, how long will it be before they can be used in nixpkgs, for example? ("immediate" automated commits to master? automated PRs daily, weekly, ...? would such PRs be merged automatically, or require review?) and would it become more difficult to test (parts of) nixpkgs against a given lib change?

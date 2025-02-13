@@ -1,53 +1,59 @@
-From: "yugen" <yugen.m7@gmail.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] unity-test:init at 2.61
-Date: Thu, 13 Feb 2025 07:13:15 +0000
-Message-ID: <381665.patch.baccfe894040@nixpkgs.nixlore.dev>
-In-Reply-To: <381665@nixpkgs.nixlore.dev>
-References: <381665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.click: 8.1.7 -> 8.1.8
+Date: Thu, 13 Feb 2025 07:18:01 +0000
+Message-ID: <381664.c2655723558@nixpkgs.nixlore.dev>
+In-Reply-To: <381664@nixpkgs.nixlore.dev>
+References: <381664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381665/commits/baccfe8940408668cd85bdcba99e03b23411089b
-X-GitHub-Login: i01011001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381664#issuecomment-2655723558
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unity-test/package.nix | 28 ++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/un/unity-test/package.nix
+build failed
+```
 
-diff --git a/pkgs/by-name/un/unity-test/package.nix b/pkgs/by-name/un/unity-test/package.nix
-new file mode 100644
-index 000000000000..4b0d280276c3
---- /dev/null
-+++ b/pkgs/by-name/un/unity-test/package.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "unity-test";
-+  version = "2.6.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "ThrowTheSwitch";
-+    repo = "Unity";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-g0ubq7RxGQmL1R6vz9RIGJpVWYsgrZhsTWSrL1ySEug=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+  doCheck = true;
-+
-+  meta = {
-+    description = "Unity Unit Testing Framework";
-+    homepage = "https://www.throwtheswitch.org/unity";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.i01011001 ];
-+  };
-+})
+
+Sourcing python-remove-tests-dir-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing pypa-build-hook
+Using pypaBuildPhase
+Sourcing python-runtime-deps-check-hook
+Using pythonRuntimeDepsCheckHook
+Sourcing pypa-install-hook
+Using pypaInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing python-namespaces-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing pytest-check-hook
+Using pytestCheckPhase
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/41b4mavydn0w78f2jmzwpravzj0lz9mw-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/tox.ini"
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+
+Traceback (most recent call last):
+  File "/nix/store/6qw11783895nfv1yvmpnh0q33c209k97-python3.12-pyproject-hooks-1.2.0/lib/python3.12/site-packages/pyproject_hooks/_impl.py", line 402, in _call_hook
+    raise BackendUnavailable(
+pyproject_hooks._impl.BackendUnavailable: Cannot import 'flit_core.buildapi'
+
+ERROR Backend 'flit_core.buildapi' is not available.
+```

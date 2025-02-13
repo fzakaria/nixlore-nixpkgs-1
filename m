@@ -1,42 +1,17 @@
-From: "Jack Wilsdon" <jack@wilsdon.me>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.datauri: add missing dependency
-Date: Thu, 13 Feb 2025 18:17:19 +0000
-Message-ID: <381826.patch.6fd701cc309d@nixpkgs.nixlore.dev>
-In-Reply-To: <381826@nixpkgs.nixlore.dev>
-References: <381826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: disable telemetry by default
+Date: Thu, 13 Feb 2025 18:17:26 +0000
+Message-ID: <381817.c2657393305@nixpkgs.nixlore.dev>
+In-Reply-To: <381817@nixpkgs.nixlore.dev>
+References: <381817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381826/commits/6fd701cc309defbb987b874df282dd714f2cec6b
-X-GitHub-Login: jackwilsdon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381817#issuecomment-2657393305
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datauri/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/python-modules/datauri/default.nix b/pkgs/development/python-modules/datauri/default.nix
-index fd83056f3250..87da3ec656d3 100644
---- a/pkgs/development/python-modules/datauri/default.nix
-+++ b/pkgs/development/python-modules/datauri/default.nix
-@@ -7,6 +7,7 @@
-   pythonOlder,
-   setuptools,
-   typing-extensions,
-+  cached-property,
- }:
- 
- buildPythonPackage rec {
-@@ -25,7 +26,10 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
- 
--  dependencies = [ typing-extensions ];
-+  dependencies = [
-+    typing-extensions
-+    cached-property
-+  ];
- 
-   nativeCheckInputs = [
-     pydantic
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2250

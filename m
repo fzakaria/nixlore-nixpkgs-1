@@ -1,39 +1,17 @@
-From: "Donovan Glover" <donovan@dglover.co>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] crystal: drop binaryCrystal_1_2 dependency from < 1.10
-Date: Thu, 13 Feb 2025 14:37:37 +0000
-Message-ID: <381772.patch.4c2c01b861f9@nixpkgs.nixlore.dev>
-In-Reply-To: <381772@nixpkgs.nixlore.dev>
-References: <381772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.32.1 -> 1.32.2
+Date: Thu, 13 Feb 2025 14:37:56 +0000
+Message-ID: <381760.r2615200280@nixpkgs.nixlore.dev>
+In-Reply-To: <381760@nixpkgs.nixlore.dev>
+References: <381760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381772/commits/4c2c01b861f9a236b4f318086863e39355306247
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381760#pullrequestreview-2615200280
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/crystal/default.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-index d4772476a12b..f8195c2e7775 100644
---- a/pkgs/development/compilers/crystal/default.nix
-+++ b/pkgs/development/compilers/crystal/default.nix
-@@ -242,16 +242,6 @@ let
-     });
- in
- rec {
--  binaryCrystal_1_2 = genericBinary {
--    version = "1.2.2";
--    sha256s = {
--      x86_64-linux = "sha256-sW5nhihW/6Dkq95i3vJNWs2D1CtQhujhxVbgQCAas6E=";
--      aarch64-darwin = "sha256-4VB4yYGl1/YeYSsHOZq7fdeQ8IQMfloAPhEU0iKrvxs=";
--      x86_64-darwin = "sha256-4VB4yYGl1/YeYSsHOZq7fdeQ8IQMfloAPhEU0iKrvxs=";
--      aarch64-linux = "sha256-QgPKUDFyodqY1+b85AybSpbbr0RmfISdNpB08Wf34jo=";
--    };
--  };
--
-   binaryCrystal_1_10 = genericBinary {
-     version = "1.10.1";
-     sha256s = {
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>

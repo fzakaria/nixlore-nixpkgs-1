@@ -1,19 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/services.mysql: fix wait for galera cluster sync to be done
-Date: Thu, 13 Feb 2025 23:06:13 +0000
-Message-ID: <381333.c2657893125@nixpkgs.nixlore.dev>
-In-Reply-To: <381333@nixpkgs.nixlore.dev>
-References: <381333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dicom2nifti: fix build and add osbm as maintainer
+Date: Thu, 13 Feb 2025 23:06:34 +0000
+Message-ID: <381453.c2657893548@nixpkgs.nixlore.dev>
+In-Reply-To: <381453@nixpkgs.nixlore.dev>
+References: <381453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381333#issuecomment-2657893125
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381453#issuecomment-2657893548
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> PS: this service currently looks unmaintained, i would adopt it if nobody is against it :)
-
-Good idea. There is a `meta.maintainers` list in the service file (or you add one). To get pinged on changes you also need to add an entry to `ci/OWNERS`
-
-I'll take a look at this fix soon
+Does this require `meta.badPlatforms = lib.platforms.aarch64-darwin;` or `meta.platforms = lib.platforms.linux;`? I can't get the tests to pass on `aarch64-darwin`, but it seems to be due to pydicom's tests failing, so that's probably not necessary.

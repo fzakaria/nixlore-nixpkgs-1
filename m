@@ -1,49 +1,64 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.islpy: 2024.2 -> 2025.1
-Date: Thu, 13 Feb 2025 23:58:08 +0000
-Message-ID: <381904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.islpy: 2024.2 -> 2025.1
+Date: Thu, 13 Feb 2025 23:58:09 +0000
+Message-ID: <381904.patch.87ef4318cd40@nixpkgs.nixlore.dev>
+In-Reply-To: <381904@nixpkgs.nixlore.dev>
+References: <381904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381904/commits/87ef4318cd40588226dadbb0dbac3c9bc08342e6
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Changelog: https://github.com/inducer/islpy/releases/tag/v2025.1
-
-cc @TomaSajt
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/inducer/islpy/compare/refs/tags/v2024.2...v2025.1
 ---
+ pkgs/development/python-modules/islpy/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381904
-base-commit: 48134064dd7b3f2224a05a9ee5e206680c9d93bc
+diff --git a/pkgs/development/python-modules/islpy/default.nix b/pkgs/development/python-modules/islpy/default.nix
+index 08554808eb75..f69c15e52a2b 100644
+--- a/pkgs/development/python-modules/islpy/default.nix
++++ b/pkgs/development/python-modules/islpy/default.nix
+@@ -20,21 +20,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "islpy";
+-  version = "2024.2";
++  version = "2025.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "inducer";
+     repo = "islpy";
+     tag = "v${version}";
+-    hash = "sha256-ixw9U4WqcXBW6KGBOsUImjsxmvG5XKCv4jCbTjJ4pjg=";
++    hash = "sha256-njwNijl7kAbU7v6Bd6p0J9KnYzXZi9gVdqSf8qD0FXE=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-        --replace-fail "setuptools>=42,<64;python_version<'3.12'" "setuptools>=42"
+-  '';
+-
+   build-system = [
+     cmake
+     nanobind
+@@ -56,7 +51,7 @@ buildPythonPackage rec {
+ 
+   # Force resolving the package from $out to make generated ext files usable by tests
+   preCheck = ''
+-    mv islpy islpy.hidden
++    rm -rf islpy
+   '';
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+@@ -66,6 +61,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python wrapper around isl, an integer set library";
+     homepage = "https://github.com/inducer/islpy";
++    changelog = "https://github.com/inducer/islpy/releases/tag/v${version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ tomasajt ];
+   };

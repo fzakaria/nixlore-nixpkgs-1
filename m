@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freebsd.makefs: uncomment code which can copy rdev information from mtree
-Date: Thu, 13 Feb 2025 06:16:19 +0000
-Message-ID: <360323.merged.1739427379@nixpkgs.nixlore.dev>
-In-Reply-To: <360323@nixpkgs.nixlore.dev>
-References: <360323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: upgrade to repository2-3
+Date: Thu, 13 Feb 2025 08:23:26 +0000
+Message-ID: <360151.c2655841283@nixpkgs.nixlore.dev>
+In-Reply-To: <360151@nixpkgs.nixlore.dev>
+References: <360151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360323
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360151#issuecomment-2655841283
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cf5c55f9e73e2733554e6a2dbeeb44d505a575d.
+I'll give it a check on the community builders.

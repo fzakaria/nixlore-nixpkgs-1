@@ -1,54 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.angr: 9.2.140 -> 9.2.141
-Date: Thu, 13 Feb 2025 16:09:03 +0000
-Message-ID: <381805.c2657079686@nixpkgs.nixlore.dev>
-In-Reply-To: <381805@nixpkgs.nixlore.dev>
-References: <381805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-workflows: 1.16.0 -> 1.17.0
+Date: Thu, 13 Feb 2025 16:09:15 +0000
+Message-ID: <381568.r2615546868@nixpkgs.nixlore.dev>
+In-Reply-To: <381568@nixpkgs.nixlore.dev>
+References: <381568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381805#issuecomment-2657079686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381568#pullrequestreview-2615546868
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 381805`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- python312Packages.angr
-- python312Packages.angr.dist
-- python312Packages.angrcli
-- python312Packages.angrcli.dist
-- python312Packages.angrop
-- python312Packages.angrop.dist
-
-  :white_check_mark: 20 packages built:
-
-- python312Packages.ailment
-- python312Packages.ailment.dist
-- python312Packages.archinfo
-- python312Packages.archinfo.dist
-- python312Packages.claripy
-- python312Packages.claripy.dist
-- python312Packages.cle
-- python312Packages.cle.dist
-- python312Packages.pyvex
-- python312Packages.pyvex.dist
-- python313Packages.ailment
-- python313Packages.ailment.dist
-- python313Packages.archinfo
-- python313Packages.archinfo.dist
-- python313Packages.claripy
-- python313Packages.claripy.dist
-- python313Packages.cle
-- python313Packages.cle.dist
-- python313Packages.pyvex
-- python313Packages.pyvex.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

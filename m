@@ -1,43 +1,27 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windowtolayer: init at 0-unstable-2025-01-26
-Date: Thu, 13 Feb 2025 01:17:41 +0000
-Message-ID: <381601.rc1953631635@nixpkgs.nixlore.dev>
-In-Reply-To: <381601.patch.d2c46961d654@nixpkgs.nixlore.dev>
-References: <381601@nixpkgs.nixlore.dev> <381601.patch.d2c46961d654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stack-client: init at 5.3.1
+Date: Thu, 13 Feb 2025 01:22:43 +0000
+Message-ID: <381572.rc1953634844@nixpkgs.nixlore.dev>
+In-Reply-To: <381572.r2613601410@nixpkgs.nixlore.dev>
+References: <381572@nixpkgs.nixlore.dev> <381572.r2613601410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381601#discussion_r1953631635
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381572#discussion_r1953634844
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/windowtolayer/package.nix b/pkgs/by-name/wi/windowtolayer/package.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/by-name/st/stack-client/kdsingleapplication.nix b/pkgs/by-name/st/stack-client/kdsingleapplication.nix
+> @@ -0,0 +1,34 @@
 > [...]
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  cmake,
+> +  qt6,
+> +}:
 > +
-> +  cargoHash = "sha256-XuSlbBLWUkPsA0DYC4qemvAGyynkkuznA5FGBKRmNso=";
-> +  useFetchCargoVendor = true;
-> +
-> +  nativeBuildInputs = with python3Packages; [
-> +    python
-> +    rustfmt
-> +  ];
+> +stdenv.mkDerivation rec {
 
-Why not just `python3`?
-
-```suggestion
-  nativeBuildInputs = [
-    python3
-    rustfmt
-  ];
-```
-
- I think at least `with` shouldn't be really used here
-
-```suggestion
-  nativeBuildInputs = [
-    python3Packages.python
-    rustfmt
-  ];
-```
+please use the new finalAttrs pattern

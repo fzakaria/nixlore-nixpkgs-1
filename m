@@ -1,43 +1,49 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] broot: 1.44.6 -> 1.44.7
-Date: Thu, 13 Feb 2025 22:05:55 +0000
-Message-ID: <381874.patch.35f27cfb2b56@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python312Packages.internetarchive: 5.2.0 -> 5.2.1
+Date: Thu, 13 Feb 2025 22:05:56 +0000
+Message-ID: <381874.patch.03122787a2a9@nixpkgs.nixlore.dev>
 In-Reply-To: <381874@nixpkgs.nixlore.dev>
 References: <381874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/35f27cfb2b564429cb5168db0338fc68ffa27039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/03122787a2a9adad7ce14c5addd31211b60f3def
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/br/broot/package.nix | 6 +++---
+ pkgs/development/python-modules/internetarchive/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/br/broot/package.nix b/pkgs/by-name/br/broot/package.nix
-index 9d3a37a10bae..0a13cf83a336 100644
---- a/pkgs/by-name/br/broot/package.nix
-+++ b/pkgs/by-name/br/broot/package.nix
-@@ -15,17 +15,17 @@
+diff --git a/pkgs/development/python-modules/internetarchive/default.nix b/pkgs/development/python-modules/internetarchive/default.nix
+index 9b61c2bb55b1..bc23a5c41e72 100644
+--- a/pkgs/development/python-modules/internetarchive/default.nix
++++ b/pkgs/development/python-modules/internetarchive/default.nix
+@@ -16,7 +16,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "broot";
--  version = "1.44.6";
-+  version = "1.44.7";
+ buildPythonPackage rec {
+   pname = "internetarchive";
+-  version = "5.2.0";
++  version = "5.2.1";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "Canop";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-cvrWcfQj5Pc2tyaQjhhTK9Ko240Bz6dbUe+OFLTz/+M=";
-+    hash = "sha256-GaOPC1lIu48qFo99AQ99f49e8qH/TEQubpluptLc0jY=";
+   disabled = pythonOlder "3.9";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "jjjake";
+     repo = "internetarchive";
+     tag = "v${version}";
+-    hash = "sha256-xi3cR/j25gRe+muWjk8towzELgDciqLxGvBIpRqJHd0=";
++    hash = "sha256-2CShbIS5hq+queeHHlE53Vf8sl4HQySp1ZU8mz67Qbc=";
    };
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-k0H68lvciLjfRx2J1s1dKA8kijFkSBryoGWXCVAR6Ic=";
-+  cargoHash = "sha256-J7zc1aTH62nL96cSb9CiIk8uJdR7nk9EnERiAfMvqNM=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+   build-system = [ setuptools ];
+@@ -64,7 +64,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python and Command-Line Interface to Archive.org";
+     homepage = "https://github.com/jjjake/internetarchive";
+-    changelog = "https://github.com/jjjake/internetarchive/blob/v${version}/HISTORY.rst";
++    changelog = "https://github.com/jjjake/internetarchive/blob/${src.tag}/HISTORY.rst";
+     license = lib.licenses.agpl3Plus;
+     maintainers = with lib.maintainers; [ pyrox0 ];
+     mainProgram = "ia";

@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nessdoor" <nessdoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.qtdeclarative: qmllint & qmllsp do not find the QML module
-Date: Wed, 05 Feb 2025 16:07:39 +0000
-Message-ID: <337502.c2637366284@nixpkgs.nixlore.dev>
-In-Reply-To: <337502@nixpkgs.nixlore.dev>
-References: <337502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openafsServer: automatic extraction of authentication keys from Kerberos 5 service keytab
+Date: Thu, 13 Feb 2025 01:05:22 +0000
+Message-ID: <337101.c2655199994@nixpkgs.nixlore.dev>
+In-Reply-To: <337101@nixpkgs.nixlore.dev>
+References: <337101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337502#issuecomment-2637366284
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337101#issuecomment-2655199994
+X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it would be possible, someone just needs to do the work.
+Resolved merge conflict on release notes, all other modifications left unchanged.

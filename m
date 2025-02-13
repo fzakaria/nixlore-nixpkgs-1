@@ -1,27 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pysaml2: 7.5.0 -> 7.5.2
-Date: Thu, 13 Feb 2025 10:53:05 +0000
-Message-ID: <381222.rc1954276115@nixpkgs.nixlore.dev>
-In-Reply-To: <381222.rc1951587225@nixpkgs.nixlore.dev>
-References: <381222@nixpkgs.nixlore.dev> <381222.rc1951587225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Snort: init at 3.6.3.0
+Date: Thu, 13 Feb 2025 10:55:32 +0000
+Message-ID: <381363.rc1954279827@nixpkgs.nixlore.dev>
+In-Reply-To: <381363.rc1954259629@nixpkgs.nixlore.dev>
+References: <381363@nixpkgs.nixlore.dev> <381363.rc1954259629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381222#discussion_r1954276115
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381363#discussion_r1954279827
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -12419,6 +12419,16 @@ self: super: with self; {
+> diff --git a/pkgs/by-name/sn/snort2/package.nix b/pkgs/by-name/sn/snort2/package.nix
+> @@ -0,0 +1,70 @@
 > [...]
-> +    src = pkgs.fetchFromGitHub {
-> +      owner = "pyca";
-> +      repo = "pyopenssl";
-> +      tag = version;
-> +      hash = "sha256-/TQnDWdycN4hQ7ZGvBhMJEZVafmL+0wy9eJ8hC6rfio=";
-> +    };
-> +  });
+> +  bison,
+> +  makeWrapper,
+> +  libtirpc,
+> +}:
 > +
+> +# TODO: remove this after the 25.05 release: https://github.com/NixOS/nixpkgs/pull/381363#issuecomment-2653483597
+> +
+> +stdenv.mkDerivation rec {
 
-If they are downstream dependencies, don't they get `pyopenssl` as a transitive dependency?
+done

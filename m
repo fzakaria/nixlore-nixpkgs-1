@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.google-cloud-appengine-logging: 1.5.0 -> 1.6.0
-Date: Thu, 13 Feb 2025 00:23:55 +0000
-Message-ID: <381605.patch.545c5dd68b7e@nixpkgs.nixlore.dev>
-In-Reply-To: <381605@nixpkgs.nixlore.dev>
-References: <381605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pomegranate: 0.14.8 -> 1.1.0
+Date: Thu, 13 Feb 2025 00:24:43 +0000
+Message-ID: <381588.c2655149983@nixpkgs.nixlore.dev>
+In-Reply-To: <381588@nixpkgs.nixlore.dev>
+References: <381588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381605/commits/545c5dd68b7e7a86203df097866fa388cf9815d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381588#issuecomment-2655149983
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-appengine-logging/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Can we try: [etal/cnvkit#910](https://github.com/etal/cnvkit/pull/910) first?
 
-diff --git a/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix b/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-index 6c0dee2d5a9d..4c60425d242a 100644
---- a/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-appengine-logging";
--  version = "1.5.0";
-+  version = "1.6.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "google_cloud_appengine_logging";
-     inherit version;
--    hash = "sha256-OaLfaU2XmB7QDvXfVB98/MqSCpJJZwdVfysHu3up1no=";
-+    hash = "sha256-L271LfqI7KO+oHi8PCtV6mH/CLXgw3kSAn+7Kl8tkc4=";
-   };
- 
-   build-system = [ setuptools ];
+Sure, done.
+Unfortunately, the two tests are still failing, now with a different error:
+```
+=========================== short test summary info ============================
+FAILED test/test_commands.py::CommandTests::test_batch - TypeError: _BaseHMM.fit() got an unexpected keyword argument 'sequences'
+FAILED test/test_commands.py::CommandTests::test_segment_hmm - TypeError: _BaseHMM.fit() got an unexpected keyword argument 'sequences'
+=================== 2 failed, 68 passed in 82.77s (0:01:22) ====================
+```

@@ -1,89 +1,66 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python312Packages.ipylab: init at 1.0.0
-Date: Thu, 13 Feb 2025 22:06:46 +0000
-Message-ID: <381874.patch.e1430b00098d@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] oboete: use `libcosmicAppHook`
+Date: Thu, 13 Feb 2025 22:06:47 +0000
+Message-ID: <381874.patch.c081e2b8941e@nixpkgs.nixlore.dev>
 In-Reply-To: <381874@nixpkgs.nixlore.dev>
 References: <381874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/e1430b00098d8f83c3f560ebec309595f2f5651c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/c081e2b8941ed58fe8b8c70b32a9a1ca9ac5a276
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ipylab/default.nix         | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/ipylab/default.nix
+ pkgs/by-name/ob/oboete/package.nix | 28 +++-------------------------
+ 1 file changed, 3 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipylab/default.nix b/pkgs/development/python-modules/ipylab/default.nix
-new file mode 100644
-index 000000000000..90c9b8a0ae1f
---- /dev/null
-+++ b/pkgs/development/python-modules/ipylab/default.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  hatchling,
-+  hatch-nodejs-version,
-+  ipywidgets,
-+  jupyterlab,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ipylab";
-+  version = "1.0.0";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-xPB0Sx+W1sRgW5hqpZ68zWRFG/cclIOgGat6UsVlYXA=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+    hatch-nodejs-version
-+    jupyterlab
-+  ];
-+
-+  env.HATCH_BUILD_NO_HOOKS = true;
-+
-+  dependencies = [
-+    ipywidgets
-+  ];
-+
-+  pythonImportsCheck = [ "ipylab" ];
-+
-+  # There are no tests
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Control JupyterLab from Python notebooks.";
-+    homepage = "https://github.com/jtpio/ipylab";
-+    changelog = "https://github.com/jtpio/ipylab/releases/tag/v${version}";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ flokli ];
-+    badPlatforms = [
-+      # Unclear why it breaks on darwin only
-+      # ModuleNotFoundError: No module named 'ipylab._version'
-+      lib.systems.inspect.patterns.isDarwin
-+    ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ac494ea9806f..fb7a6da9d98e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6492,6 +6492,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/ob/oboete/package.nix b/pkgs/by-name/ob/oboete/package.nix
+index 037d72024ce5..779ff37241e1 100644
+--- a/pkgs/by-name/ob/oboete/package.nix
++++ b/pkgs/by-name/ob/oboete/package.nix
+@@ -2,12 +2,8 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
+-  pkg-config,
+-  wrapGAppsHook3,
+-  libxkbcommon,
++  libcosmicAppHook,
+   sqlite,
+-  vulkan-loader,
+-  wayland,
+   nix-update-script,
+ }:
  
-   ipydatawidgets = callPackage ../development/python-modules/ipydatawidgets { };
+@@ -25,27 +21,9 @@ rustPlatform.buildRustPackage rec {
+   useFetchCargoVendor = true;
+   cargoHash = "sha256-91JMgdpMXL0a7oZXAG5xgiulOIyVXQ5x09wN3XDeSy0=";
  
-+  ipylab = callPackage ../development/python-modules/ipylab { };
-+
-   ipynbname = callPackage ../development/python-modules/ipynbname { };
+-  nativeBuildInputs = [
+-    pkg-config
+-    wrapGAppsHook3
+-  ];
++  nativeBuildInputs = [ libcosmicAppHook ];
  
-   ipyniivue = callPackage ../development/python-modules/ipyniivue { };
+-  buildInputs = [
+-    libxkbcommon
+-    sqlite
+-    vulkan-loader
+-    wayland
+-  ];
+-
+-  postFixup = ''
+-    wrapProgram $out/bin/oboete \
+-      --prefix LD_LIBRARY_PATH : "${
+-        lib.makeLibraryPath [
+-          libxkbcommon
+-          wayland
+-        ]
+-      }"
+-  '';
++  buildInputs = [ sqlite ];
+ 
+   passthru = {
+     updateScript = nix-update-script { };

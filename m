@@ -1,15 +1,15 @@
-From: "nessdoor" <nessdoor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/openafsServer: automatic extraction of authentication keys from Kerberos 5 service keytab
-Date: Thu, 13 Feb 2025 01:05:22 +0000
-Message-ID: <337101.c2655199994@nixpkgs.nixlore.dev>
-In-Reply-To: <337101@nixpkgs.nixlore.dev>
-References: <337101@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Cosmic Calculator
+Date: Thu, 13 Feb 2025 17:41:20 +0000
+Message-ID: <337554.closed.1739468480@nixpkgs.nixlore.dev>
+In-Reply-To: <337554@nixpkgs.nixlore.dev>
+References: <337554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337101#issuecomment-2655199994
-X-GitHub-Login: nessdoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337554
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolved merge conflict on release notes, all other modifications left unchanged.
+Closed.

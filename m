@@ -1,31 +1,72 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "euxane" <euxane.trangirard@euxane.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] sonarr: add niklaskorz to maintainers
-Date: Thu, 13 Feb 2025 19:04:35 +0000
-Message-ID: <381838.patch.ad936481eda4@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] dovecot-fts-flatcurve: init at 1.0.5
+Date: Thu, 13 Feb 2025 19:04:36 +0000
+Message-ID: <381838.patch.20a503bcf00e@nixpkgs.nixlore.dev>
 In-Reply-To: <381838@nixpkgs.nixlore.dev>
 References: <381838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381838/commits/ad936481eda4bf2d3d7a1331356d722a7ddf4484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381838/commits/20a503bcf00ee09f58badc2fc88345369f849ab8
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e16a609fa71d4c8a5263e9d34f952b48b347fa69)
----
- pkgs/by-name/so/sonarr/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Note: this plugin will be integrated into Dovecot/core in 2.4.
+In the meantime, it has to be used as a separate plugin for 2.3.
 
-diff --git a/pkgs/by-name/so/sonarr/package.nix b/pkgs/by-name/so/sonarr/package.nix
-index da731ccd7626..d0b3293a494f 100644
---- a/pkgs/by-name/so/sonarr/package.nix
-+++ b/pkgs/by-name/so/sonarr/package.nix
-@@ -199,6 +199,7 @@ buildDotnetModule {
-       fadenb
-       purcell
-       tie
-+      niklaskorz
-     ];
-     mainProgram = "Sonarr";
-     # platforms inherited from dotnet-sdk.
+(cherry picked from commit 31c192438e32a38d9d9937cf93a0e4a9cee72cd5)
+---
+ .../do/dovecot-fts-flatcurve/package.nix      | 43 +++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/do/dovecot-fts-flatcurve/package.nix
+
+diff --git a/pkgs/by-name/do/dovecot-fts-flatcurve/package.nix b/pkgs/by-name/do/dovecot-fts-flatcurve/package.nix
+new file mode 100644
+index 000000000000..65dac4a74402
+--- /dev/null
++++ b/pkgs/by-name/do/dovecot-fts-flatcurve/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++  pkg-config,
++  dovecot,
++  xapian,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "dovecot-fts-flatcurve";
++  version = "1.0.5";
++
++  src = fetchFromGitHub {
++    owner = "slusarz";
++    repo = "dovecot-fts-flatcurve";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-96sR/pl0G0sSjh/YrXdgVgASJPhrL32xHCbBGrDxzoU=";
++  };
++
++  buildInputs = [
++    xapian
++  ];
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
++
++  configureFlags = [
++    "--with-dovecot=${dovecot}/lib/dovecot"
++    "--with-moduledir=$(out)/lib/dovecot"
++  ];
++
++  meta = with lib; {
++    homepage = "https://slusarz.github.io/dovecot-fts-flatcurve/";
++    description = "Dovecot FTS Flatcurve plugin (Xapian)";
++    license = licenses.lgpl21Only;
++    maintainers = with maintainers; [ euxane ];
++    platforms = platforms.unix;
++  };
++}

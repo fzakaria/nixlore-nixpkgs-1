@@ -1,29 +1,29 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/services.mysql: fix wait for galera cluster sync to be done
-Date: Thu, 13 Feb 2025 22:50:47 +0000
-Message-ID: <381333.rc1955319333@nixpkgs.nixlore.dev>
-In-Reply-To: <381333.patch.e00090dddf76@nixpkgs.nixlore.dev>
-References: <381333@nixpkgs.nixlore.dev> <381333.patch.e00090dddf76@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dicom2nifti: fix build and add osbm as maintainer
+Date: Thu, 13 Feb 2025 22:51:32 +0000
+Message-ID: <381453.c2657874433@nixpkgs.nixlore.dev>
+In-Reply-To: <381453@nixpkgs.nixlore.dev>
+References: <381453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381333#discussion_r1955319333
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381453#issuecomment-2657874433
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-> @@ -392,6 +392,25 @@ in
-> [...]
-> +            echo "Galera cluster detected, waiting for node to be synced..."
-> +            while true; do
-> +              STATE=$(${cfg.package}/bin/mysql -u ${superUser} -N -e "SHOW STATUS LIKE 'wsrep_local_state_comment'" | ${pkgs.gawk}/bin/awk '{print $2}')
-> +              if [ "$STATE" = "Synced" ]; then
-> +                echo "Node is synced"
-> +                break
-> +              else
-> +                echo "Current state: $STATE. Waiting for 1 second..."
+## `nixpkgs-review` result
 
-```suggestion
-                echo "Current state: $STATE - Waiting for 1 second..."
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381453`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.dicom2nifti
+- python312Packages.dicom2nifti.dist
+- python313Packages.dicom2nifti
+- python313Packages.dicom2nifti.dist

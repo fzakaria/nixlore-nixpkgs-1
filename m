@@ -1,42 +1,34 @@
-From: "joachimschmidt557" <joachim.schmidt557@outlook.com>
+From: "qxrein" <qxrein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] timew-sync-client: 1.0.1-unstable-2024-08-05 -> 1.1
-Date: Thu, 13 Feb 2025 14:40:47 +0000
-Message-ID: <381775.patch.a09044eb2cc7@nixpkgs.nixlore.dev>
-In-Reply-To: <381775@nixpkgs.nixlore.dev>
-References: <381775@nixpkgs.nixlore.dev>
+Subject: tabby: Why's there a Cargo.lock file
+Date: Thu, 13 Feb 2025 14:42:09 +0000
+Message-ID: <381776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381775/commits/a09044eb2cc7bb829a799e627f9285d2fd968c91
-X-GitHub-Login: joachimschmidt557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381776
+X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/timew-sync-client/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+tabby needs to get upgraded -> i'll do that.
+But thats not the issue, Why's there a Cargo.lock file in `pkgs/by-name/ta/tabby`.
 
-diff --git a/pkgs/by-name/ti/timew-sync-client/package.nix b/pkgs/by-name/ti/timew-sync-client/package.nix
-index 1635865e33f0..7ad8a4c9c418 100644
---- a/pkgs/by-name/ti/timew-sync-client/package.nix
-+++ b/pkgs/by-name/ti/timew-sync-client/package.nix
-@@ -4,15 +4,15 @@
-   python3Packages,
- }:
- 
--python3Packages.buildPythonApplication {
-+python3Packages.buildPythonApplication rec {
-   pname = "timew-sync-client";
--  version = "1.0.1-unstable-2024-08-05";
-+  version = "1.1";
- 
-   src = fetchFromGitHub {
-     owner = "timewarrior-synchronize";
-     repo = "timew-sync-client";
--    rev = "de3442bd29b071f54cd1e10af99f3378a83b4794";
--    hash = "sha256-AKRAMEUTIPvR+kaEZZYjd4II2KzYZTwRgGzFMGD5aio=";
-+    rev = "v${version}";
-+    hash = "sha256-8Bw+BI7EiW9UcHo6gaDthX4VH4kAlycm4EvAJEEAOWc=";
-   };
- 
-   pyproject = true;
+for example instead of   
+```
+cargoLock = {
+    lockFile = ./Cargo.lock;
+    outputHashes = {
+      "ollama-rs-0.1.9" = "sha256-d6sKUxc8VQbRkVqMOeNFqDdKesq5k32AQShK67y2ssg=";
+      "oneshot-0.1.6" = "sha256-PmYuHuNTqToMyMHPRFDUaHUvFkVftx9ZCOBwXj+4Hc4=";
+      "ownedbytes-0.7.0" = "sha256-p0+ohtW0VLmfDTZw/LfwX2gYfuYuoOBcE+JsguK7Wn8=";
+      "sqlx-0.7.4" = "sha256-tcISzoSfOZ0jjNgGpuPPxjMxmBUPw/5FVDoALZEAHKY=";
+      "tree-sitter-c-0.21.3" = "sha256-ucbHLS2xyGo1uyKZv/K1HNXuMo4GpTY327cgdVS9F3c=";
+      "tree-sitter-cpp-0.22.1" = "sha256-3akSuQltFMF6I32HwRU08+Hcl9ojxPGk2ZuOX3gAObw=";
+      "tree-sitter-solidity-1.2.6" = "sha256-S00hdzMoIccPYBEvE092/RIMnG8YEnDGk6GJhXlr4ng=";
+    };
+  };
+```
+can't we just `useFetchCargoVendor = true;` ? ik that is meant to lock specific versions of critical dependencies. But if it works and makes it maintainable then whats the issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/381776

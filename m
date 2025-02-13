@@ -1,17 +1,15 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-render-docs: move pytestCheckHook to nativeCheckInputs
-Date: Thu, 13 Feb 2025 03:07:55 +0000
-Message-ID: <381177.r2613718147@nixpkgs.nixlore.dev>
-In-Reply-To: <381177@nixpkgs.nixlore.dev>
-References: <381177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dump1090-fa: init
+Date: Thu, 13 Feb 2025 03:12:42 +0000
+Message-ID: <381375.c2655357358@nixpkgs.nixlore.dev>
+In-Reply-To: <381375@nixpkgs.nixlore.dev>
+References: <381375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381177#pullrequestreview-2613718147
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381375#issuecomment-2655357358
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GetPsyched <GetPsyched@users.noreply.github.com>
+Working on this during [Thaigersprint](https://github.com/Thaigersprint/thaigersprint-2025/issues/1)

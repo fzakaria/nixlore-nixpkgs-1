@@ -1,42 +1,60 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Niklas9401" <Niklas9401@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bubblemail: 1.4 -> 1.9
-Date: Thu, 13 Feb 2025 07:56:34 +0000
-Message-ID: <381670.patch.d06a46350316@nixpkgs.nixlore.dev>
-In-Reply-To: <381670@nixpkgs.nixlore.dev>
-References: <381670@nixpkgs.nixlore.dev>
+Subject: Package request: relagit
+Date: Thu, 13 Feb 2025 07:56:54 +0000
+Message-ID: <381671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381670/commits/d06a4635031614d5a799c5a3e58bdb77ed366a9f
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381671
+X-GitHub-Login: Niklas9401
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://framagit.org/razer/bubblemail/-/compare/v1.4...1.9
+### Nixpkgs version
 
-Fixes #381562 .
+- Unstable (25.05)
+
+### Describe the package
+
+Streamline your Git workflow. Modern version control client for developers.
+
+### Upstream homepage
+
+https://rela.dev/
+
+### Source URL
+
+https://github.com/relagit/relagit
+
+### License
+
+LGPL-3.0 license
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
 ---
- pkgs/by-name/bu/bubblemail/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bu/bubblemail/package.nix b/pkgs/by-name/bu/bubblemail/package.nix
-index f1d3150034f6..c33013ba7b8e 100644
---- a/pkgs/by-name/bu/bubblemail/package.nix
-+++ b/pkgs/by-name/bu/bubblemail/package.nix
-@@ -19,14 +19,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "bubblemail";
--  version = "1.4";
-+  version = "1.9";
- 
-   src = fetchFromGitLab {
-     domain = "framagit.org";
-     owner = "razer";
-     repo = "bubblemail";
-     rev = "v${version}";
--    sha256 = "sha256-MPl4pXvdhwCFWTepn/Mxp8ZMs+HCzXC59qdKZp3mHdw=";
-+    sha256 = "sha256-eXEFBLo7CbLRlnI2nr7qWAdLUKe6PLQJ78Ho8MP9ShY=";
-   };
- 
-   buildInputs = [
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/381671

@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyopenxr: init at 1.0.3302
-Date: Sat, 08 Feb 2025 01:48:09 +0000
-Message-ID: <288670.closed.1738979289@nixpkgs.nixlore.dev>
-In-Reply-To: <288670@nixpkgs.nixlore.dev>
-References: <288670@nixpkgs.nixlore.dev>
+Subject: Re: dump1090: Web UI not functional
+Date: Thu, 13 Feb 2025 09:44:10 +0000
+Message-ID: <288695.c2656044612@nixpkgs.nixlore.dev>
+In-Reply-To: <288695@nixpkgs.nixlore.dev>
+References: <288695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288670
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288695#issuecomment-2656044612
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm working on this by writing a module: https://github.com/NixOS/nixpkgs/pull/381375

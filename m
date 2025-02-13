@@ -1,45 +1,45 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.hydra-core: Disable failing test
-Date: Thu, 13 Feb 2025 21:37:16 +0000
-Message-ID: <381866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.hydra-core: Update formatting
+Date: Thu, 13 Feb 2025 21:37:17 +0000
+Message-ID: <381866.patch.f94a7098cf14@nixpkgs.nixlore.dev>
+In-Reply-To: <381866@nixpkgs.nixlore.dev>
+References: <381866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381866/commits/f94a7098cf14a0e1d1b4c96c1807f4656bb2df39
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/hydra-core/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381866
-base-commit: 820d2dddd13af03686835b3531666333c27c4910
+diff --git a/pkgs/development/python-modules/hydra-core/default.nix b/pkgs/development/python-modules/hydra-core/default.nix
+index 0518e523d3d9..a052b29bec43 100644
+--- a/pkgs/development/python-modules/hydra-core/default.nix
++++ b/pkgs/development/python-modules/hydra-core/default.nix
+@@ -51,7 +51,7 @@ buildPythonPackage rec {
+ 
+   nativeBuildInputs = [ jre_headless ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     antlr4-python3-runtime
+     omegaconf
+     packaging
+@@ -81,10 +81,10 @@ buildPythonPackage rec {
+     "hydra.version"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Framework for configuring complex applications";
+     homepage = "https://hydra.cc";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ bcdarwin ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ bcdarwin ];
+   };
+ }

@@ -1,15 +1,20 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "obreitwi" <obreitwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pnpm.fetchDeps: ensure consistent hashes by setting file permissions after fetching
-Date: Mon, 10 Feb 2025 15:53:25 +0000
-Message-ID: <350063.c2648474076@nixpkgs.nixlore.dev>
+Date: Thu, 13 Feb 2025 10:48:29 +0000
+Message-ID: <350063.c2656207618@nixpkgs.nixlore.dev>
 In-Reply-To: <350063@nixpkgs.nixlore.dev>
 References: <350063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350063#issuecomment-2648474076
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350063#issuecomment-2656207618
+X-GitHub-Login: obreitwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@obreitwi There were many changes in pnpm 10, and since not many packages are using it yet, we can afford to change the permissions and therefore the hashes if needed. Would you mind checking whether this bug is reproducible with pnpm 10?
+@gepbird Just double checked: With `pnpm 10.2.1` we can still can reproduce the issue.
+
+* Locally and in GH actions runner Ubuntu 24.04 we get different hashes for `fetchDeps`.
+* When applying the patch GH actions can reproduce the same hash.
+
+Unfortunately, I did not have time to investigate what causes these wrong permissions in the runner any further.

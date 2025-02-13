@@ -1,49 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.succulent: 0.4.0 -> 0.4.1
-Date: Thu, 13 Feb 2025 15:38:09 +0000
-Message-ID: <381795.patch.d37ed07048e6@nixpkgs.nixlore.dev>
-In-Reply-To: <381795@nixpkgs.nixlore.dev>
-References: <381795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] radarr: 5.14.0.9383 -> 5.16.3.9541
+Date: Thu, 13 Feb 2025 15:39:12 +0000
+Message-ID: <381796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381795/commits/d37ed07048e65b5e9b46ed9ec6b1c68f2d104870
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381796
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/succulent/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #362816.
 
-diff --git a/pkgs/development/python-modules/succulent/default.nix b/pkgs/development/python-modules/succulent/default.nix
-index 176d16318531..15648e91f617 100644
---- a/pkgs/development/python-modules/succulent/default.nix
-+++ b/pkgs/development/python-modules/succulent/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "succulent";
--  version = "0.4.0";
-+  version = "0.4.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "firefly-cpp";
-     repo = "succulent";
-     tag = version;
--    hash = "sha256-rD0qKYmWTu0LMRdWgul8OGp1FcczSY2/OxT8+oXO78E=";
-+    hash = "sha256-lmN31Xdp1PCLhgInGxvTKTLBXFpz3NnHYSFjKQfRfec=";
-   };
- 
-   pythonRelaxDeps = [
-@@ -50,7 +50,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Collect POST requests";
-     homepage = "https://github.com/firefly-cpp/succulent";
--    changelog = "https://github.com/firefly-cpp/succulent/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/firefly-cpp/succulent/blob/${src.tag}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ firefly-cpp ];
-   };
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381796
+base-commit: de5a4d4de9a4283293e11b7a8b1e23143a72dd65

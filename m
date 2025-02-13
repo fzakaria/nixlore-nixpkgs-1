@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.msldap: 0.5.12 -> 0.5.13
-Date: Thu, 13 Feb 2025 11:13:57 +0000
-Message-ID: <381719.patch.f322b888ccde@nixpkgs.nixlore.dev>
-In-Reply-To: <381719@nixpkgs.nixlore.dev>
-References: <381719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] tailscale: 1.78.1 -> 1.80.0
+Date: Thu, 13 Feb 2025 11:14:19 +0000
+Message-ID: <381711.c2656276735@nixpkgs.nixlore.dev>
+In-Reply-To: <381711@nixpkgs.nixlore.dev>
+References: <381711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381719/commits/f322b888ccdebc122fbd2dd6d81f04941559e66e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381711#issuecomment-2656276735
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/msldap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/msldap/default.nix b/pkgs/development/python-modules/msldap/default.nix
-index 7bfe74af8ab9..5a4e99891336 100644
---- a/pkgs/development/python-modules/msldap/default.nix
-+++ b/pkgs/development/python-modules/msldap/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "msldap";
--  version = "0.5.12";
-+  version = "0.5.13";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-RKKj0oUPkl5QtrgtRRXHTO6lSLfB/E09DT9t9loMxUA=";
-+    hash = "sha256-iNWFnq+CSc1mvukFewr3jE0tbqmVTHHuXeVcwbsCkdI=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381711`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- tailscale
+- tailscale-gitops-pusher
+- tailscale-nginx-auth
+- tailscale.derper
+- trayscale

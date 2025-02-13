@@ -1,17 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.kserve: fix on darwin
-Date: Thu, 13 Feb 2025 20:33:48 +0000
-Message-ID: <381692.c2657653503@nixpkgs.nixlore.dev>
-In-Reply-To: <381692@nixpkgs.nixlore.dev>
-References: <381692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] charmcraft: 3.4.2 -> 3.4.3
+Date: Thu, 13 Feb 2025 20:34:59 +0000
+Message-ID: <381850.c2657655601@nixpkgs.nixlore.dev>
+In-Reply-To: <381850@nixpkgs.nixlore.dev>
+References: <381850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381692#issuecomment-2657653503
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381850#issuecomment-2657655601
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> kserve builds on master on x86_64-linux but breaks after this PR ( same build error as ofborg )
+## `nixpkgs-review` result
 
-Ok, I skipped it unconditionally.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381850`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- charmcraft
+- charmcraft.dist

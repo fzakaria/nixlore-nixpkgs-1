@@ -1,17 +1,19 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "mvillafuertem" <mvillafuertem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Matomo: various fixes
-Date: Thu, 13 Feb 2025 10:27:24 +0000
-Message-ID: <380924.r2614550002@nixpkgs.nixlore.dev>
-In-Reply-To: <380924@nixpkgs.nixlore.dev>
-References: <380924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfortivpn: 1.22.1 -> 1.23.1
+Date: Thu, 13 Feb 2025 11:00:46 +0000
+Message-ID: <380879.c2656238335@nixpkgs.nixlore.dev>
+In-Reply-To: <380879@nixpkgs.nixlore.dev>
+References: <380879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380924#pullrequestreview-2614550002
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380879#issuecomment-2656238335
+X-GitHub-Login: mvillafuertem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: osnyx <osnyx@users.noreply.github.com>
+  1 package built:
+
+- openfortivpn

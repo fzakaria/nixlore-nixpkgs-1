@@ -1,25 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frr: add optional grpc support via grpcSupport parameter
-Date: Thu, 13 Feb 2025 08:41:53 +0000
-Message-ID: <373865.rc1954059540@nixpkgs.nixlore.dev>
-In-Reply-To: <373865.patch.fb5b018fb436@nixpkgs.nixlore.dev>
-References: <373865@nixpkgs.nixlore.dev> <373865.patch.fb5b018fb436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sonarr: add settings option
+Date: Thu, 13 Feb 2025 19:13:39 +0000
+Message-ID: <373576.rc1955081781@nixpkgs.nixlore.dev>
+In-Reply-To: <373576.rc1951767819@nixpkgs.nixlore.dev>
+References: <373576@nixpkgs.nixlore.dev> <373576.rc1951767819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373865#discussion_r1954059540
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373576#discussion_r1955081781
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/frr/package.nix b/pkgs/by-name/fr/frr/package.nix
-> @@ -124,6 +133,10 @@ stdenv.mkDerivation (finalAttrs: {
->      net-snmp
->    ] ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform elfutils) [
->      elfutils
-> +  ] ++ lib.optionals grpcSupport [
-> +    grpc
-> +    protobuf
-> +    which
+> diff --git a/nixos/modules/services/misc/sonarr.nix b/nixos/modules/services/misc/sonarr.nix
+> @@ -27,6 +39,64 @@ in
+> [...]
+> +        type = lib.types.submodule {
+> +          freeformType = (pkgs.formats.ini { }).type;
+> +          options = {
+> +            update = {
+> +              mechanism = lib.mkOption {
+> +                type = with lib.types; nullOr str;
+> +                description = "which update mechanism to use";
+> +                default = "external";
 
-Is `which` really a runtime dependency? If it's only used at buildtime, this should go into `nativeBuildInputs`.
+i would suggest so. Pressing the "update" button will not help here.

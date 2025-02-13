@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jervw" <jervw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 17.8.1 -> 17.8.2
-Date: Thu, 13 Feb 2025 12:58:35 +0000
-Message-ID: <381440.c2656525394@nixpkgs.nixlore.dev>
-In-Reply-To: <381440@nixpkgs.nixlore.dev>
-References: <381440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpls: init at 0.12.0
+Date: Thu, 13 Feb 2025 12:59:59 +0000
+Message-ID: <381544.rc1954452787@nixpkgs.nixlore.dev>
+In-Reply-To: <381544.rc1953639217@nixpkgs.nixlore.dev>
+References: <381544@nixpkgs.nixlore.dev> <381544.rc1953639217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381440#issuecomment-2656525394
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381544#discussion_r1954452787
+X-GitHub-Login: jervw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #381744
+> diff --git a/pkgs/by-name/mp/mpls/package.nix b/pkgs/by-name/mp/mpls/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X github.com/mhersson/mpls/cmd.Version=${version}"
+> +    "-X github.com/mhersson/mpls/internal/mpls.Version=${version}"
+> +  ];
+> +
+> +  doCheck = false;
+
+No particular reason, I thought since the project has no tests, doCheck is unnecessary. I removed the line.

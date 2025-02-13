@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pysaml2: 7.5.0 -> 7.5.2
-Date: Thu, 13 Feb 2025 15:54:12 +0000
-Message-ID: <381222.rc1954778527@nixpkgs.nixlore.dev>
+Date: Thu, 13 Feb 2025 15:56:16 +0000
+Message-ID: <381222.rc1954782129@nixpkgs.nixlore.dev>
 In-Reply-To: <381222.rc1951587225@nixpkgs.nixlore.dev>
 References: <381222@nixpkgs.nixlore.dev> <381222.rc1951587225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381222#discussion_r1954778527
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381222#discussion_r1954782129
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  });
 > +
 
-I'm not fond of this duplication.
-There is an initiative to switch to `cryptography` upstream: https://github.com/IdentityPython/pysaml2/pull/977
-
-Maybe, we could wait a bit to see how this turns out.
+Now that a solution is actually in sight, it does seem much better to wait.

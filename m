@@ -1,24 +1,39 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lush-nvim: fix package
-Date: Thu, 13 Feb 2025 21:00:29 +0000
-Message-ID: <381831.rc1955206208@nixpkgs.nixlore.dev>
-In-Reply-To: <381831.patch.84f2c0747bef@nixpkgs.nixlore.dev>
-References: <381831@nixpkgs.nixlore.dev> <381831.patch.84f2c0747bef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.craft-platforms: 0.5.0 -> 0.6.0
+Date: Thu, 13 Feb 2025 21:03:22 +0000
+Message-ID: <381846.c2657705476@nixpkgs.nixlore.dev>
+In-Reply-To: <381846@nixpkgs.nixlore.dev>
+References: <381846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381831#discussion_r1955206208
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381846#issuecomment-2657705476
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-> @@ -517,9 +517,14 @@ in
->      meta.broken = stdenv.hostPlatform.isDarwin;
->    });
->  
-> -  lush-nvim = prev.lush-nvim.overrideAttrs (drv: {
-> +  lush-nvim = prev.lush-nvim.overrideAttrs {
->      doCheck = false;
+## `nixpkgs-review` result
 
-Why doCheck is false though?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381846`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- charmcraft
+- charmcraft.dist
+- python312Packages.craft-application
+- python312Packages.craft-application.dist
+- python312Packages.craft-platforms
+- python312Packages.craft-platforms.dist
+- python313Packages.craft-application
+- python313Packages.craft-application.dist
+- python313Packages.craft-platforms
+- python313Packages.craft-platforms.dist
+- rockcraft
+- rockcraft.dist
+- snapcraft
+- snapcraft.dist

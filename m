@@ -1,42 +1,48 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] cdncheck: 1.1.0 -> 1.1.1
-Date: Thu, 13 Feb 2025 22:06:10 +0000
-Message-ID: <381874.patch.1e84f83d2eac@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python312Packages.metaflow: 2.13.9 -> 2.14.0
+Date: Thu, 13 Feb 2025 22:06:11 +0000
+Message-ID: <381874.patch.be52d291c44c@nixpkgs.nixlore.dev>
 In-Reply-To: <381874@nixpkgs.nixlore.dev>
 References: <381874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/1e84f83d2eac906b0972556896a81e1e7a52c65b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381874/commits/be52d291c44c769e613463f60a7b2eed08eec37a
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cd/cdncheck/package.nix | 6 +++---
+ pkgs/development/python-modules/metaflow/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/cd/cdncheck/package.nix b/pkgs/by-name/cd/cdncheck/package.nix
-index 146df1742574..54490c56a6ee 100644
---- a/pkgs/by-name/cd/cdncheck/package.nix
-+++ b/pkgs/by-name/cd/cdncheck/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/development/python-modules/metaflow/default.nix b/pkgs/development/python-modules/metaflow/default.nix
+index 6e356c81b47d..259c02a36d52 100644
+--- a/pkgs/development/python-modules/metaflow/default.nix
++++ b/pkgs/development/python-modules/metaflow/default.nix
+@@ -10,14 +10,14 @@
  
- buildGoModule rec {
-   pname = "cdncheck";
--  version = "1.1.0";
-+  version = "1.1.1";
+ buildPythonPackage rec {
+   pname = "metaflow";
+-  version = "2.13.9";
++  version = "2.14.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "cdncheck";
-     tag = "v${version}";
--    hash = "sha256-1TYUSWbcWnRsOM8ctY1g9CmFSAXiK9NmN5ZDaKeJIgw=";
-+    hash = "sha256-vz/PAu/YMrlUQ6oXERNm1bl3fZ0YDrvYCv64Qe0+zUo=";
+     owner = "Netflix";
+     repo = "metaflow";
+     tag = version;
+-    hash = "sha256-f/cWZl59i1PRqNqLV5LtcZoDKdovdCKoQJNxzXKczgs=";
++    hash = "sha256-EyPA8GT1jskCWtsaBvwL8MW5B4mWw2tfXIKgvePeQ+E=";
    };
  
--  vendorHash = "sha256-0fiZJeBvxUib8a9CeTmYottOp+15YEdTVYhdzKSSCrk=";
-+  vendorHash = "sha256-/1REkZ5+sz/H4T4lXhloz7fu5cLv1GoaD3dlttN+Qd4=";
- 
-   subPackages = [ "cmd/cdncheck/" ];
- 
+   build-system = [
+@@ -48,7 +48,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Open Source AI/ML Platform";
+     homepage = "https://metaflow.org/";
+-    changelog = "https://github.com/Netflix/metaflow/releases/tag/${version}";
++    changelog = "https://github.com/Netflix/metaflow/releases/tag/${src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ kr7x ];
+   };

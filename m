@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "repomaa" <repomaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.exiv2: 0.17.1 -> 0.17.2
-Date: Thu, 13 Feb 2025 13:52:06 +0000
-Message-ID: <381762.patch.15b955f42890@nixpkgs.nixlore.dev>
-In-Reply-To: <381762@nixpkgs.nixlore.dev>
-References: <381762@nixpkgs.nixlore.dev>
+Subject: Re: dnote: missing shell completions for dnote-cli
+Date: Thu, 13 Feb 2025 13:52:29 +0000
+Message-ID: <381761.c2656665475@nixpkgs.nixlore.dev>
+In-Reply-To: <381761@nixpkgs.nixlore.dev>
+References: <381761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381762/commits/15b955f4289065441eddf7e1f70c4f6cab17bf32
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381761#issuecomment-2656665475
+X-GitHub-Login: repomaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/exiv2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+i realize that the path would still have to be added to fpath. currently i made a home-manager module:
 
-diff --git a/pkgs/development/python-modules/exiv2/default.nix b/pkgs/development/python-modules/exiv2/default.nix
-index 0192bd465f15..0ca80a01bb97 100644
---- a/pkgs/development/python-modules/exiv2/default.nix
-+++ b/pkgs/development/python-modules/exiv2/default.nix
-@@ -12,14 +12,14 @@
- }:
- buildPythonPackage rec {
-   pname = "exiv2";
--  version = "0.17.1";
-+  version = "0.17.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jim-easterbrook";
-     repo = "python-exiv2";
-     tag = version;
--    hash = "sha256-AXBhCe7AvhQkGZaLMTGExwgUYQGdRkk14Rtceugexag=";
-+    hash = "sha256-OWy/LPfeji5/lJ5itLcAUE6Q1hR1EHGwkABvLQk+LYM=";
-   };
- 
-   # FAIL: test_localisation (test_types.TestTypesModule.test_localisation)
+```nix
+{ inputs, lib, pkgs, config, ... }:
+let
+  completion = pkgs.stdenv.mkDerivation {
+    name = "dnote-completion";
+    phases = [ "unpackPhase" "installPhase" ];
+    src = inputs.dnote;
+    installPhase = ''
+      mkdir -p $out/lib/dnote/zsh-completion/completions
+      cp pkg/cli/dnote-completion.zsh $out/lib/dnote/zsh-completion/completions/_dnote
+    '';
+  };
+  client = pkgs.stdenv.mkDerivation {
+    name = "dnote-client";
+    phases = [ "installPhase" ];
+    installPhase = ''
+      mkdir -p $out/bin
+      cp ${unstablePkgs.dnote}/bin/dnote-cli $out/bin/dnote
+    '';
+  };
+  cfg = config.programs.dnote;
+  unstablePkgs = inputs.nixpkgs-unstable.legacyPackages.${pkgs.system};
+in
+{
+  options.programs.dnote = {
+    enable = pkgs.lib.mkEnableOption "Enable dnote";
+  };
+
+  config = lib.mkIf cfg.enable {
+    home.packages = [ client ];
+    home.shellAliases.dn = "dnote";
+    programs.zsh.initExtra = ''
+      fpath=(${completion}/lib/dnote/zsh-completion/completions $fpath)
+    '';
+  };
+}
+```

@@ -1,35 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charmcraft: 3.4.2 -> 3.4.3
-Date: Thu, 13 Feb 2025 20:38:07 +0000
-Message-ID: <381850.c2657661188@nixpkgs.nixlore.dev>
-In-Reply-To: <381850@nixpkgs.nixlore.dev>
-References: <381850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.5.10 -> 0.5.11
+Date: Thu, 13 Feb 2025 20:38:37 +0000
+Message-ID: <381834.merged.1739479117@nixpkgs.nixlore.dev>
+In-Reply-To: <381834@nixpkgs.nixlore.dev>
+References: <381834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381850#issuecomment-2657661188
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381834
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 381850`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- charmcraft
-- charmcraft.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- charmcraft
-- charmcraft.dist
+Merged into master as af45543665c6956c301807fe8b4ac0aff31babed.

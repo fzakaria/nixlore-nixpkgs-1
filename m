@@ -1,10 +1,12 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "Brian McGillion" <bmg.avoin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] optinix: 0.1.3 -> 0.1.4
-Date: Thu, 13 Feb 2025 03:56:37 +0000
-Message-ID: <381645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] optinix: 0.1.3 -> 0.1.4
+Date: Thu, 13 Feb 2025 03:56:38 +0000
+Message-ID: <381645.patch.90537073b5ba@nixpkgs.nixlore.dev>
+In-Reply-To: <381645@nixpkgs.nixlore.dev>
+References: <381645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381645/commits/90537073b5ba8470b41b65def59afb37d081f2e9
 X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +18,48 @@ included changelog
 
 https://gitlab.com/hmajid2301/optinix/-/releases/v0.1.4
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Brian McGillion <bmg.avoin@gmail.com>
 ---
+ pkgs/by-name/op/optinix/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381645
-base-commit: 9cbd33cc574480d4e8664c3586dbb8322d6cdb87
+diff --git a/pkgs/by-name/op/optinix/package.nix b/pkgs/by-name/op/optinix/package.nix
+index d45a5ef7790e..1f0e0466b5f9 100644
+--- a/pkgs/by-name/op/optinix/package.nix
++++ b/pkgs/by-name/op/optinix/package.nix
+@@ -6,19 +6,24 @@
+ }:
+ buildGoModule rec {
+   pname = "optinix";
+-  version = "0.1.3";
++  version = "0.1.4";
+ 
+   src = fetchFromGitLab {
+     owner = "hmajid2301";
+     repo = "optinix";
+     rev = "v${version}";
+-    hash = "sha256-Y+TCMKLLBcpGgbQbwt/F9PhcDoG9B156hHM9teD+vFA=";
++    hash = "sha256-OuzLTygfJj1ILT0lAcBC28vU5YLuq0ErZHsLHoQNWBA=";
+   };
+ 
+-  vendorHash = "sha256-kwAmp3pP2oEETztJ28fW1H6cMp0mCBiunVy41I8aeEk=";
++  vendorHash = "sha256-gnxG4VqdZbGQyXc1dl3pU7yr3BbZPH17OLAB3dffcrk=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
++  preBuild = ''
++    substituteInPlace vendor/modernc.org/libc/honnef.co/go/netdb/netdb.go \
++      --replace-fail '!os.IsNotExist(err)' '!os.IsNotExist(err) && !os.IsPermission(err)'
++  '';
++
+   postInstall = ''
+     installShellCompletion --cmd optinix \
+       --bash <($out/bin/optinix completion bash) \
+@@ -31,6 +36,7 @@ buildGoModule rec {
+     homepage = "https://gitlab.com/hmajid2301/optinix";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ hmajid2301 ];
++    changelog = "https://gitlab.com/hmajid2301/optinix/-/releases/v${version}";
+     mainProgram = "optinix";
+   };
+ }

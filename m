@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdncheck: 1.1.0 -> 1.1.1
-Date: Thu, 13 Feb 2025 12:54:35 +0000
-Message-ID: <381743.patch.1e84f83d2eac@nixpkgs.nixlore.dev>
-In-Reply-To: <381743@nixpkgs.nixlore.dev>
-References: <381743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] gitlab: 17.8.1 -> 17.8.2
+Date: Thu, 13 Feb 2025 12:58:33 +0000
+Message-ID: <381744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381743/commits/1e84f83d2eac906b0972556896a81e1e7a52c65b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381744
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cd/cdncheck/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #381440.
 
-diff --git a/pkgs/by-name/cd/cdncheck/package.nix b/pkgs/by-name/cd/cdncheck/package.nix
-index 146df1742574..54490c56a6ee 100644
---- a/pkgs/by-name/cd/cdncheck/package.nix
-+++ b/pkgs/by-name/cd/cdncheck/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "cdncheck";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "cdncheck";
-     tag = "v${version}";
--    hash = "sha256-1TYUSWbcWnRsOM8ctY1g9CmFSAXiK9NmN5ZDaKeJIgw=";
-+    hash = "sha256-vz/PAu/YMrlUQ6oXERNm1bl3fZ0YDrvYCv64Qe0+zUo=";
-   };
- 
--  vendorHash = "sha256-0fiZJeBvxUib8a9CeTmYottOp+15YEdTVYhdzKSSCrk=";
-+  vendorHash = "sha256-/1REkZ5+sz/H4T4lXhloz7fu5cLv1GoaD3dlttN+Qd4=";
- 
-   subPackages = [ "cmd/cdncheck/" ];
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381744
+base-commit: d72b0e85ee3a63c468217903707bcc654997bf39

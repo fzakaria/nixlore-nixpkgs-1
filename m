@@ -1,48 +1,67 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] usacloud: init at 1.14.1
-Date: Fri, 14 Feb 2025 13:49:16 +0000
-Message-ID: <382054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] usacloud: init at 1.14.1
+Date: Fri, 14 Feb 2025 13:49:17 +0000
+Message-ID: <382054.patch.7ef96705d3a6@nixpkgs.nixlore.dev>
+In-Reply-To: <382054@nixpkgs.nixlore.dev>
+References: <382054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382054/commits/7ef96705d3a6135f60581bc9d8fd55bbc5446c92
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-usacloud🐇 : CLI client for the Sakura Cloud🌸☁️
-https://github.com/sacloud/usacloud
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/us/usacloud/package.nix | 42 ++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/us/usacloud/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382054
-base-commit: a8327c6b6e38675b6f757565ac097c9b55acc3d1
+diff --git a/pkgs/by-name/us/usacloud/package.nix b/pkgs/by-name/us/usacloud/package.nix
+new file mode 100644
+index 000000000000..670c3f1e8b66
+--- /dev/null
++++ b/pkgs/by-name/us/usacloud/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++buildGoModule rec {
++  pname = "usacloud";
++  version = "1.14.1";
++
++  src = fetchFromGitHub {
++    owner = "sacloud";
++    repo = "usacloud";
++    tag = "v${version}";
++    hash = "sha256-bIVC0pa+54a/OpGKOM3LH7IMZnuYDvfGOMxcIwhHI7U=";
++  };
++
++  vendorHash = "sha256-m89iw5nk34KkCh8vlnKcwoPQXprUKzETYQNzi2CtX4c=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=github.com/sacloud/usacloud/pkg/version.Revision=${src.rev}"
++  ];
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = [ "--version" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "CLI client for the Sakura Cloud";
++    homepage = "https://github.com/sacloud/usacloud";
++    changelog = "https://github.com/sacloud/usacloud/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ natsukium ];
++    mainProgram = "usacloud";
++  };
++}

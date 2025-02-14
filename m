@@ -1,27 +1,27 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
-Date: Fri, 14 Feb 2025 15:26:37 +0000
-Message-ID: <380691.rc1956324298@nixpkgs.nixlore.dev>
-In-Reply-To: <380691.rc1956318591@nixpkgs.nixlore.dev>
-References: <380691@nixpkgs.nixlore.dev> <380691.rc1956318591@nixpkgs.nixlore.dev>
+Date: Fri, 14 Feb 2025 15:35:57 +0000
+Message-ID: <380691.rc1956338114@nixpkgs.nixlore.dev>
+In-Reply-To: <380691@nixpkgs.nixlore.dev>
+References: <380691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r1956324298
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r1956338114
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/editors/vim/plugins/update.py b/pkgs/applications/editors/vim/plugins/update.py
-> @@ -1,181 +1,210 @@
+> @@ -1,181 +1,213 @@
 > [...]
-> -# (or the equivalent file /doc/languages-frameworks/vim.section.md
-> -# from Nixpkgs master tree).
-> -#
+> -            log.debug("Running command: %s", " ".join(cmd))
+> -            nvim_treesitter_dir = subprocess.check_output(
+> -                cmd, text=True, timeout=90
+> -            ).strip()
 > -
-> -import inspect
-> -import json
-> -import logging
-> +from __future__ import annotations  # noqa: INP001
+> -            generated = treesitter.update_grammars(nvim_treesitter_dir)
+> -            treesitter_generated_nix_path = os.path.join(
+> -                NIXPKGS_NVIMTREESITTER_FOLDER, "generated.nix"
 
-Good idea!
+Is there a reason we removed all the logic around treesitter updates?

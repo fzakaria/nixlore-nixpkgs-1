@@ -1,98 +1,163 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.ome-zarr: fix
-Date: Fri, 14 Feb 2025 14:06:23 +0000
-Message-ID: <382057.patch.3b988f718d39@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.pyiceberg: fix on darwin
+Date: Fri, 14 Feb 2025 14:06:24 +0000
+Message-ID: <382057.patch.232ef93013d3@nixpkgs.nixlore.dev>
 In-Reply-To: <382057@nixpkgs.nixlore.dev>
 References: <382057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382057/commits/3b988f718d397360bb3b4e8089bd533824f096ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382057/commits/232ef93013d3d05bf94ff89adc280a5a88851e77
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ome-zarr/default.nix       | 27 ++++++++++++-------
- 1 file changed, 17 insertions(+), 10 deletions(-)
+ .../python-modules/pyiceberg/default.nix      | 121 ++++++++++--------
+ 1 file changed, 65 insertions(+), 56 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ome-zarr/default.nix b/pkgs/development/python-modules/ome-zarr/default.nix
-index 7da0d0cad4e8..08d7a6857d4a 100644
---- a/pkgs/development/python-modules/ome-zarr/default.nix
-+++ b/pkgs/development/python-modules/ome-zarr/default.nix
-@@ -1,9 +1,13 @@
+diff --git a/pkgs/development/python-modules/pyiceberg/default.nix b/pkgs/development/python-modules/pyiceberg/default.nix
+index ba91974b3101..1b6a75329b2c 100644
+--- a/pkgs/development/python-modules/pyiceberg/default.nix
++++ b/pkgs/development/python-modules/pyiceberg/default.nix
+@@ -1,5 +1,6 @@
  {
    lib,
++  stdenv,
    buildPythonPackage,
--  pythonOlder,
    fetchFromGitHub,
--  pytestCheckHook,
-+
-+  # build-system
-+  setuptools,
-+  setuptools-scm,
-+
-+  # dependencies
-   aiohttp,
-   dask,
-   distributed,
-@@ -11,9 +15,11 @@
-   numpy,
-   requests,
-   scikit-image,
--  setuptools,
-   toolz,
-   zarr,
-+
-+  # tests
-+  pytestCheckHook,
+ 
+@@ -49,7 +50,6 @@
+   pytest-mock,
+   pytest-timeout,
+   requests-mock,
+-  pythonOlder,
  }:
  
  buildPythonPackage rec {
-@@ -21,8 +27,6 @@ buildPythonPackage rec {
-   version = "0.10.3";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.9";
--
-   src = fetchFromGitHub {
-     owner = "ome";
-     repo = "ome-zarr-py";
-@@ -32,21 +36,24 @@ buildPythonPackage rec {
- 
-   build-system = [
-     setuptools
-+    setuptools-scm
+@@ -185,61 +185,70 @@ buildPythonPackage rec {
+     "tests/integration"
    ];
  
-   dependencies = [
--    numpy
-+    aiohttp
-     dask
-     distributed
--    zarr
-     fsspec
--    aiohttp
-+    numpy
-     requests
-     scikit-image
-     toolz
-+    zarr
-   ] ++ fsspec.optional-dependencies.s3;
+-  disabledTests = [
+-    # botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL
+-    "test_checking_if_a_file_exists"
+-    "test_closing_a_file"
+-    "test_fsspec_file_tell"
+-    "test_fsspec_getting_length_of_file"
+-    "test_fsspec_pickle_round_trip_s3"
+-    "test_fsspec_raise_on_opening_file_not_found"
+-    "test_fsspec_read_specified_bytes_for_file"
+-    "test_fsspec_write_and_read_file"
+-    "test_writing_avro_file"
+-
+-    # Require unpackaged gcsfs
+-    "test_fsspec_converting_an_outputfile_to_an_inputfile_gcs"
+-    "test_fsspec_new_input_file_gcs"
+-    "test_fsspec_new_output_file_gcs"
+-    "test_fsspec_pickle_roundtrip_gcs"
+-
+-    # Timeout (network access)
+-    "test_fsspec_converting_an_outputfile_to_an_inputfile_adls"
+-    "test_fsspec_new_abfss_output_file_adls"
+-    "test_fsspec_new_input_file_adls"
+-    "test_fsspec_pickle_round_trip_aldfs"
+-
+-    # TypeError: pyarrow.lib.large_list() takes no keyword argument
+-    # From tests/io/test_pyarrow_stats.py:
+-    "test_bounds"
+-    "test_column_metrics_mode"
+-    "test_column_sizes"
+-    "test_metrics_mode_counts"
+-    "test_metrics_mode_full"
+-    "test_metrics_mode_non_default_trunc"
+-    "test_metrics_mode_none"
+-    "test_null_and_nan_counts"
+-    "test_offsets"
+-    "test_read_missing_statistics"
+-    "test_record_count"
+-    "test_value_counts"
+-    "test_write_and_read_stats_schema"
+-    # From tests/io/test_pyarrow.py:
+-    "test_list_type_to_pyarrow"
+-    "test_projection_add_column"
+-    "test_projection_list_of_structs"
+-    "test_read_list"
+-    "test_schema_compatible_missing_nullable_field_nested"
+-    "test_schema_compatible_nested"
+-    "test_schema_mismatch_missing_required_field_nested"
+-    "test_schema_to_pyarrow_schema_exclude_field_ids"
+-    "test_schema_to_pyarrow_schema_include_field_ids"
+-    # From tests/io/test_pyarrow_visitor.py
+-    "test_round_schema_conversion_nested"
+-
+-    # Hangs forever (from tests/io/test_pyarrow.py)
+-    "test_getting_length_of_file_gcs"
+-  ];
++  disabledTests =
++    [
++      # botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL
++      "test_checking_if_a_file_exists"
++      "test_closing_a_file"
++      "test_fsspec_file_tell"
++      "test_fsspec_getting_length_of_file"
++      "test_fsspec_pickle_round_trip_s3"
++      "test_fsspec_raise_on_opening_file_not_found"
++      "test_fsspec_read_specified_bytes_for_file"
++      "test_fsspec_write_and_read_file"
++      "test_writing_avro_file"
++
++      # Require unpackaged gcsfs
++      "test_fsspec_converting_an_outputfile_to_an_inputfile_gcs"
++      "test_fsspec_new_input_file_gcs"
++      "test_fsspec_new_output_file_gcs"
++      "test_fsspec_pickle_roundtrip_gcs"
++
++      # Timeout (network access)
++      "test_fsspec_converting_an_outputfile_to_an_inputfile_adls"
++      "test_fsspec_new_abfss_output_file_adls"
++      "test_fsspec_new_input_file_adls"
++      "test_fsspec_pickle_round_trip_aldfs"
++
++      # TypeError: pyarrow.lib.large_list() takes no keyword argument
++      # From tests/io/test_pyarrow_stats.py:
++      "test_bounds"
++      "test_column_metrics_mode"
++      "test_column_sizes"
++      "test_metrics_mode_counts"
++      "test_metrics_mode_full"
++      "test_metrics_mode_non_default_trunc"
++      "test_metrics_mode_none"
++      "test_null_and_nan_counts"
++      "test_offsets"
++      "test_read_missing_statistics"
++      "test_record_count"
++      "test_value_counts"
++      "test_write_and_read_stats_schema"
++      # From tests/io/test_pyarrow.py:
++      "test_list_type_to_pyarrow"
++      "test_projection_add_column"
++      "test_projection_list_of_structs"
++      "test_read_list"
++      "test_schema_compatible_missing_nullable_field_nested"
++      "test_schema_compatible_nested"
++      "test_schema_mismatch_missing_required_field_nested"
++      "test_schema_to_pyarrow_schema_exclude_field_ids"
++      "test_schema_to_pyarrow_schema_include_field_ids"
++      # From tests/io/test_pyarrow_visitor.py
++      "test_round_schema_conversion_nested"
++
++      # Hangs forever (from tests/io/test_pyarrow.py)
++      "test_getting_length_of_file_gcs"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # ImportError: The pyarrow installation is not built with support for 'GcsFileSystem'
++      "test_converting_an_outputfile_to_an_inputfile_gcs"
++      "test_new_input_file_gcs"
++      "test_new_output_file_gc"
++    ];
++
++  __darwinAllowLocalNetworking = true;
  
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
-   disabledTests = [
-     # attempts to access network
-@@ -90,7 +97,7 @@ buildPythonPackage rec {
    meta = {
-     description = "Implementation of next-generation file format (NGFF) specifications for storing bioimaging data in the cloud";
-     homepage = "https://pypi.org/project/ome-zarr";
--    changelog = "https://github.com/ome/ome-zarr-py/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/ome/ome-zarr-py/blob/v${version}/CHANGELOG.md";
-     license = lib.licenses.bsd2;
-     maintainers = [ lib.maintainers.bcdarwin ];
-     mainProgram = "ome_zarr";
+     description = "Python library for programmatic access to Apache Iceberg";

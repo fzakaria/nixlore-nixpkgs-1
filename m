@@ -1,27 +1,20 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gzdoom: add darwin support
-Date: Fri, 14 Feb 2025 23:45:16 +0000
-Message-ID: <382087.rc1956885763@nixpkgs.nixlore.dev>
-In-Reply-To: <382087.patch.f01992f743bb@nixpkgs.nixlore.dev>
-References: <382087@nixpkgs.nixlore.dev> <382087.patch.f01992f743bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] pocket-casts: 0.8.0 -> 0.9.0
+Date: Fri, 14 Feb 2025 23:47:00 +0000
+Message-ID: <382163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382087#discussion_r1956885763
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382163
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gz/gzdoom/package.nix b/pkgs/by-name/gz/gzdoom/package.nix
-> @@ -107,21 +125,4 @@ stdenv.mkDerivation rec {
-> [...]
-> -    license = lib.licenses.gpl3Plus;
-> -    platforms = lib.platforms.linux;
-> -    maintainers = with lib.maintainers; [
-> -      azahi
-> -      lassulus
-> -      Gliczy
-> -    ];
-> -  };
+Bot-based backport to `release-24.11`, triggered by a label in #373720.
 
-Why is this moved?
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382163
+base-commit: 0b652bae5d51e7c2cf68aa9eeb522ae474032116

@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.11] haskellPackages.mkDerivation: optionally support testTargets
-Date: Fri, 14 Feb 2025 12:58:35 +0000
-Message-ID: <381187.merged.1739537915@nixpkgs.nixlore.dev>
-In-Reply-To: <381187@nixpkgs.nixlore.dev>
-References: <381187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olm: add patch removing const statement
+Date: Fri, 14 Feb 2025 12:59:47 +0000
+Message-ID: <381493.r2617734385@nixpkgs.nixlore.dev>
+In-Reply-To: <381493@nixpkgs.nixlore.dev>
+References: <381493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381187
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381493#pullrequestreview-2617734385
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 4eea18b2165eb1cf9c2c4db3f5ecded86fbdd083.
+Is it possible to instead disable the check when `stdenv.isDarwin`, or does it completely fail to compile, not just some check? If so, perhaps it's preferred to just skip the check on darwin.

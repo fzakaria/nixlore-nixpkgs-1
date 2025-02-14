@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anilibria-winmaclinux: 2.2.24 -> 2.2.25
-Date: Fri, 14 Feb 2025 13:03:36 +0000
-Message-ID: <380768.merged.1739538216@nixpkgs.nixlore.dev>
-In-Reply-To: <380768@nixpkgs.nixlore.dev>
-References: <380768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lldap-cli: 0-unstable-2024-11-11 -> 0-unstable-2025-01-19
+Date: Fri, 14 Feb 2025 13:06:15 +0000
+Message-ID: <380951.merged.1739538375@nixpkgs.nixlore.dev>
+In-Reply-To: <380951@nixpkgs.nixlore.dev>
+References: <380951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380951
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fa223ec39f56045531b08b007faa7cbd4172d61.
+Merged into master as 108e74d2486ddf8599f53891b5471390c5aef7bb.

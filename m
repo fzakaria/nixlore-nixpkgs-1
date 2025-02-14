@@ -1,37 +1,50 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] signal-desktop(darwin): 7.40.0 -> 7.41.0
-Date: Fri, 14 Feb 2025 09:53:09 +0000
-Message-ID: <381997.patch.89aabb5a40fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] tor-browser: 14.0.4 -> 14.0.5
+Date: Fri, 14 Feb 2025 09:53:10 +0000
+Message-ID: <381997.patch.7f0cf82fa5f3@nixpkgs.nixlore.dev>
 In-Reply-To: <381997@nixpkgs.nixlore.dev>
 References: <381997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/89aabb5a40fa37134ab7d79c92f38e5851bbd7d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/7f0cf82fa5f3c5aab7267aa6bd560408a5e3c390
 X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0861194b0190f9f3518c177dfeffc313a09c629b)
+(cherry picked from commit c3491194b47a6dfb8127e6efe99dfb6eac644e45)
 ---
- pkgs/by-name/si/signal-desktop/signal-desktop-darwin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/to/tor-browser/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/si/signal-desktop/signal-desktop-darwin.nix b/pkgs/by-name/si/signal-desktop/signal-desktop-darwin.nix
-index 1574f7525dd2..304124fce886 100644
---- a/pkgs/by-name/si/signal-desktop/signal-desktop-darwin.nix
-+++ b/pkgs/by-name/si/signal-desktop/signal-desktop-darwin.nix
-@@ -6,11 +6,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "signal-desktop";
--  version = "7.40.0";
-+  version = "7.41.0";
+diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
+index 80372b393e39..a4b7b18b6ed0 100644
+--- a/pkgs/by-name/to/tor-browser/package.nix
++++ b/pkgs/by-name/to/tor-browser/package.nix
+@@ -109,7 +109,7 @@ lib.warnIf (useHardenedMalloc != null)
+         ++ lib.optionals mediaSupport [ ffmpeg ]
+       );
  
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/signal-desktop-mac-universal-${finalAttrs.version}.dmg";
--    hash = "sha256-t1FyQes05NIUMrcrkC/Hcs7hHW5lcrgDbuSNV8up+ss=";
-+    hash = "sha256-0nolZgoTlmfsAUWUXITTa1FzBHyfHWTZRO2LjccdjNg=";
-   };
-   sourceRoot = ".";
+-      version = "14.0.4";
++      version = "14.0.5";
+ 
+       sources = {
+         x86_64-linux = fetchurl {
+@@ -119,7 +119,7 @@ lib.warnIf (useHardenedMalloc != null)
+             "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
+             "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
+           ];
+-          hash = "sha256-u5UlGYXVeTVSJcIJBJYn2L6+si8XmguB59Pf/bWfj7g=";
++          hash = "sha256-S+v0w6lMuWnzYoDvIEJ9/7Rus2wcKbwx2/J1LYXOfhw=";
+         };
+ 
+         i686-linux = fetchurl {
+@@ -129,7 +129,7 @@ lib.warnIf (useHardenedMalloc != null)
+             "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
+             "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
+           ];
+-          hash = "sha256-e1FMcTCgVPUud8hZNwl4r6J2ltATa0gBSiLqx/3DxzQ=";
++          hash = "sha256-ThGKSb3lTwblUTyKbd54I5ZyA0xXeEiQeXFK3IDhOmw=";
+         };
+       };
  

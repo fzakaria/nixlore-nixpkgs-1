@@ -1,15 +1,15 @@
-From: "qxrein" <qxrein@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tabby: v0.23.1 -> v0.24.0
-Date: Fri, 14 Feb 2025 15:49:04 +0000
-Message-ID: <381784.c2659677773@nixpkgs.nixlore.dev>
-In-Reply-To: <381784@nixpkgs.nixlore.dev>
-References: <381784@nixpkgs.nixlore.dev>
+Subject: Re: Move `lib` to a separate repository
+Date: Fri, 14 Feb 2025 16:02:57 +0000
+Message-ID: <381862.c2659713061@nixpkgs.nixlore.dev>
+In-Reply-To: <381862@nixpkgs.nixlore.dev>
+References: <381862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381784#issuecomment-2659677773
-X-GitHub-Login: qxrein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381862#issuecomment-2659713061
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah i just saw that, sorry. I'll fix it ASAP.
+Well, nixpkgs will already be pulling in lib, could we expose it the same way we already do? I don't think anything necessarily needs to break.

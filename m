@@ -1,65 +1,68 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] pythonPackages.pythonRelaxBuildDepsHook: clarify and comment
-Date: Fri, 14 Feb 2025 19:39:24 +0000
-Message-ID: <382125.patch.7317d0f0b4dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] fixup! pythonPackages.pythonRelaxBuildDepsHook: init
+Date: Fri, 14 Feb 2025 19:39:25 +0000
+Message-ID: <382125.patch.a1fffce4db16@nixpkgs.nixlore.dev>
 In-Reply-To: <382125@nixpkgs.nixlore.dev>
 References: <382125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382125/commits/7317d0f0b4dc894018fdc5ef1448b96110aaf42a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382125/commits/a1fffce4db16dceedc90e3cec768f1f722f4a0f4
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fixed a minor bug: `pythonRelaxBuildDeps` was defaulting to `{}`, not `[]`
 ---
- .../hooks/python-relax-build-deps-hook.py     | 30 +++++++++++--------
- 1 file changed, 17 insertions(+), 13 deletions(-)
+ doc/languages-frameworks/python.section.md | 25 ++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-diff --git a/pkgs/development/interpreters/python/hooks/python-relax-build-deps-hook.py b/pkgs/development/interpreters/python/hooks/python-relax-build-deps-hook.py
-index 376df1960d44..18c9ad63db8f 100644
---- a/pkgs/development/interpreters/python/hooks/python-relax-build-deps-hook.py
-+++ b/pkgs/development/interpreters/python/hooks/python-relax-build-deps-hook.py
-@@ -5,24 +5,28 @@ from pathlib import Path
- import json, tomlkit
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index bbc5da116a6a..9a1a77f0ac36 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -538,6 +538,8 @@ are used in [`buildPythonPackage`](#buildpythonpackage-function).
+ - `pytestCheckHook` to run tests with `pytest`. See [example usage](#using-pytestcheckhook).
+ - `pythonCatchConflictsHook` to fail if the package depends on two different versions of the same dependency.
+ - `pythonImportsCheckHook` to check whether importing the listed modules works.
++- `pythonRelaxBuildDepsHook` will relax Python dependencies restrictions for the package.
++  See [example usage](#using-pythonrelaxbuilddepshook).
+ - `pythonRelaxDepsHook` will relax Python dependencies restrictions for the package.
+   See [example usage](#using-pythonrelaxdepshook).
+ - `pythonRemoveBinBytecode` to remove bytecode from the `/bin` folder.
+@@ -1431,6 +1433,27 @@ For ease of use, both `buildPythonPackage` and `buildPythonApplication` will
+ automatically add `pythonRelaxDepsHook` if either `pythonRelaxDeps` or
+ `pythonRemoveDeps` is specified.
  
++#### Using pythonRelaxBuildDepsHook {#using-pythonrelaxbuilddepshook}
++
++`pythonRelaxBuildDepsHook` is analogous to `pythonRelaxDepsHook` but removes
++or relaxes build dependencies from `pyproject.toml`, as specified in its
++`build-system.requires` entry.
++
++It requires `__structuredAttrs` to be true, and expects either of two attributes:
++- `pythonRelaxBuildDeps`, a list of [PEP 508 dependency specifier][pep508-dep-spec] strings ;
++- `pythonRemoveBuildDeps`, a list of distribution names.
++
++Each `build-system.requires` entry will be:
++- removed if its distribution name is in `pythonRemoveBuildDeps` ;
++- replaced by the `pythonRelaxBuildDeps` entry with the same distribution name, if any ;
++- otherwise kept as-is.
++
++Whenever either of those entries is set, `mkPythonDerivation` adds `pythonRelaxBuildDepsHook`
++to the default `nativeBuildInputs`.
++
++[pep508-dep-spec]: https://packaging.python.org/en/latest/specifications/dependency-specifiers/#dependency-specifiers
++
++
+ #### Using unittestCheckHook {#using-unittestcheckhook}
  
-+# JSON input is expected, so the derivation must set __structuredAttrs
- nixAttrs = json.load(Path(environ['NIX_ATTRS_JSON_FILE']).open())
- removeDeps = frozenset(nixAttrs.get("pythonRemoveBuildDeps", []))
- 
--relaxDeps = nixAttrs.get("pythonRelaxBuildDeps", {})
--if isinstance(relaxDeps, list):
--    relaxDeps = { req.name: req for req in map(Requirement, relaxDeps) }
--else:
--    # No support (yet?) for `pythonRelaxBuildDeps.foo = ">1, <2";`; see
--    #  https://github.com/NixOS/nixpkgs/pull/382125#discussion_r1956658253
--    raise ValueError(f"Expected a list for `pythonRelaxBuildDeps`, was '{type(relaxDeps)}'")
-+match nixAttrs.get("pythonRelaxBuildDeps", []):
-+    case [ *requirements ]:
-+        relaxDeps = { req.name: req for req in map(Requirement, requirements) }
-+    case _:
-+        # No support (yet?) for `pythonRelaxBuildDeps.foo = ">1, <2";`; see
-+        #  https://github.com/NixOS/nixpkgs/pull/382125#discussion_r1956658253
-+        raise ValueError(f"Expected a list for `pythonRelaxBuildDeps`, was '{type(relaxDeps)}'")
- 
--overlappingDeps = removeDeps.intersection(relaxDeps)
--if overlappingDeps:
--    raise ValueError(
--        "The following dependencies occur in both 'pythonRelaxBuildDeps` and 'pythonRemoveBuildDeps`: " + \
--        ", ".join(overlappingDeps)
--    )
-+# Quick input validation
-+match removeDeps.intersection(relaxDeps):
-+    case []: pass
-+    case [ *overlap ]:
-+        raise ValueError(
-+            "The following dependencies occur in both 'pythonRelaxBuildDeps` and 'pythonRemoveBuildDeps`: " + \
-+            ", ".join(overlappingDeps)
-+        )
- 
-+# Parse pyproject.toml, update as needed, and write back out
- pyPrjPath = Path("pyproject.toml")
- pyProject = tomlkit.load(pyPrjPath.open())
- 
+ `unittestCheckHook` is a hook which will set up (or configure) a [`checkPhase`](#ssec-check-phase) to run `python -m unittest discover`:
+@@ -2062,6 +2085,8 @@ The following rules are desired to be respected:
+ * Only unversioned attributes (e.g. `pydantic`, but not `pypdantic_1`) can be included in `dependencies`,
+   since due to `PYTHONPATH` limitations we can only ever support a single version for libraries
+   without running into duplicate module name conflicts.
++* The version restrictions of `build-dependencies` can be relaxed by [`pythonRelaxBuildDepsHook`](#using-pythonrelaxbuilddepshook),
++  if specified in `pyproject.toml`.
+ * The version restrictions of `dependencies` can be relaxed by [`pythonRelaxDepsHook`](#using-pythonrelaxdepshook).
+ * Make sure the tests are enabled using for example [`pytestCheckHook`](#using-pytestcheckhook) and, in the case of
+   libraries, are passing for all interpreters. If certain tests fail they can be

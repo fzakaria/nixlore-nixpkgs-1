@@ -1,50 +1,117 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.textnets: fix build on darwin, python312Packages.blis: fallback to generic architecure when needed
-Date: Fri, 14 Feb 2025 16:14:00 +0000
-Message-ID: <382088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.blis: fallback to generic architecure when needed
+Date: Fri, 14 Feb 2025 16:14:01 +0000
+Message-ID: <382088.patch.0c87981c32d0@nixpkgs.nixlore.dev>
+In-Reply-To: <382088@nixpkgs.nixlore.dev>
+References: <382088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382088/commits/0c87981c32d0ada22c1cd910e06d61236b70ed43
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python312Packages.blis: fallback to generic architecure when needed**
-- **python312Packages.textnets: fix build on darwin**
-
-cc @jboynyc @NickCao
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/blis/default.nix           | 48 +++++++++++++------
+ 1 file changed, 34 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382088
-base-commit: d6b73d3212d9987e0488d47a69a3165bbca0b809
+diff --git a/pkgs/development/python-modules/blis/default.nix b/pkgs/development/python-modules/blis/default.nix
+index 91a41aaf54d8..c17823eb0717 100644
+--- a/pkgs/development/python-modules/blis/default.nix
++++ b/pkgs/development/python-modules/blis/default.nix
+@@ -1,13 +1,19 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
+   setuptools,
+   cython,
+-  hypothesis,
+   numpy,
++
++  # tests
++  hypothesis,
+   pytestCheckHook,
+-  pythonOlder,
++
++  # passthru
+   blis,
+   numpy_1,
+   gitUpdater,
+@@ -18,8 +24,6 @@ buildPythonPackage rec {
+   version = "1.2.1";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchFromGitHub {
+     owner = "explosion";
+     repo = "cython-blis";
+@@ -27,25 +31,41 @@ buildPythonPackage rec {
+     hash = "sha256-krUqAEPxJXdlolSbV5R0ZqrWaFuXh7IxSeFTsCr6iss=";
+   };
+ 
+-  preCheck = ''
+-    # remove src module, so tests use the installed module instead
+-    rm -rf ./blis
+-  '';
+-
+   build-system = [
+     setuptools
+     cython
+     numpy
+   ];
+ 
++  env =
++    # Fallback to generic architectures when necessary:
++    # https://github.com/explosion/cython-blis?tab=readme-ov-file#building-blis-for-alternative-architectures
++    lib.optionalAttrs
++      (
++        # error: [Errno 2] No such file or directory: '/build/source/blis/_src/make/linux-cortexa57.jsonl'
++        (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64)
++
++        # clang: error: unknown argument '-mavx512pf'; did you mean '-mavx512f'?
++        # Patching blis/_src/config/knl/make_defs.mk to remove the said flag does not work
++        || (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64)
++      )
++      {
++        BLIS_ARCH = "generic";
++      };
++
+   dependencies = [ numpy ];
+ 
++  pythonImportsCheck = [ "blis" ];
++
+   nativeCheckInputs = [
+     hypothesis
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "blis" ];
++  # remove src module, so tests use the installed module instead
++  preCheck = ''
++    rm -rf ./blis
++  '';
+ 
+   passthru = {
+     tests = {
+@@ -58,11 +78,11 @@ buildPythonPackage rec {
+     };
+   };
+ 
+-  meta = with lib; {
+-    changelog = "https://github.com/explosion/cython-blis/releases/tag/release-${src.tag}";
++  meta = {
++    changelog = "https://github.com/explosion/cython-blis/releases/tag/release-${version}";
+     description = "BLAS-like linear algebra library";
+     homepage = "https://github.com/explosion/cython-blis";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ nickcao ];
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ nickcao ];
+   };
+ }

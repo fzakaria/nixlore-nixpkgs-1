@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kyrias" <kyrias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.s3fs: 2024.12.0 -> 2025.2.0
-Date: Fri, 14 Feb 2025 21:32:38 +0000
-Message-ID: <382057.c2660310997@nixpkgs.nixlore.dev>
-In-Reply-To: <382057@nixpkgs.nixlore.dev>
-References: <382057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] version update for inter font
+Date: Fri, 14 Feb 2025 21:33:38 +0000
+Message-ID: <382142.r2618848983@nixpkgs.nixlore.dev>
+In-Reply-To: <382142@nixpkgs.nixlore.dev>
+References: <382142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382057#issuecomment-2660310997
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382142#pullrequestreview-2618848983
+X-GitHub-Login: kyrias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Polluted by unrelated commits?
+Changes requested.
+
+You'll need to update the hash as well, and changes to release channels need to go to e.g. the `releases-24.11` branch instead.
+
+See <https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests>.

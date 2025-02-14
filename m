@@ -1,26 +1,15 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "bbenne10" <bbenne10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] previewqt: add darwin support
-Date: Fri, 14 Feb 2025 15:31:47 +0000
-Message-ID: <382000.c2659636909@nixpkgs.nixlore.dev>
-In-Reply-To: <382000@nixpkgs.nixlore.dev>
-References: <382000@nixpkgs.nixlore.dev>
+Subject: Re: Python3Packages.simplekv: Improperly adds pytestCheckHook to dependencies
+Date: Fri, 14 Feb 2025 15:33:27 +0000
+Message-ID: <382050.c2659640803@nixpkgs.nixlore.dev>
+In-Reply-To: <382050@nixpkgs.nixlore.dev>
+References: <382050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382000#issuecomment-2659636909
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382050#issuecomment-2659640803
+X-GitHub-Login: bbenne10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382000`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- previewqt
+I didn't believe that could've been right, but checking `simplekv`'s github: it has no direct dependencies declared in setup.py. This is surprising to me, but not *wrong*, so yeah - we should probably just revert that change (and re-nixfmt the file).

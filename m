@@ -1,74 +1,105 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] umu-launcher: 1.1.4 -> 1.2.5 & init pyzstd
-Date: Fri, 14 Feb 2025 07:57:32 +0000
-Message-ID: <381975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pyzstd: init at 0.16.2
+Date: Fri, 14 Feb 2025 07:57:33 +0000
+Message-ID: <381975.patch.656aeb87bf55@nixpkgs.nixlore.dev>
+In-Reply-To: <381975@nixpkgs.nixlore.dev>
+References: <381975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381975/commits/656aeb87bf55e5c9e4d286354d57a5bce692a2fa
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-- https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.0
-- https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.1
-- https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.2
-- https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.3
-- https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.4
-- https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.5
-
-Incorporates work done in the upstream flake:
-- https://github.com/Open-Wine-Components/umu-launcher/pull/345
-- https://github.com/Open-Wine-Components/umu-launcher/pull/384
-
-All patches removed.
-
-Now also uses cargo for some dependencies. See [Compiling non-Rust packages that include Rust code](https://nixos.org/manual/nixpkgs/unstable/#compiling-non-rust-packages-that-include-rust-code) in the nixpkgs manual.
-
-Used the new configure flags to specify _"vendored"_ dependencies don't need to be built, since we install them nixpkgs packages.
-
-Adds `withTruststore` and `withDeltaUpdates` package args, that allow configuring the new optional dependencies, as-per the upstream flake.
-
-Adds check phase using `pytestCheckHook`.
-
-Includes the dependency `pyzstd`, based on https://github.com/NixOS/nixpkgs/pull/365111.
-
-Package builds ok. I've **not** tested using it at runtime yet.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/381960
-Fixes #371859
-
-cc maintainers @LovingMelody @diniamo
-cc upstream @R1kaB3rN
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: PopeRigby <poperigby@mailbox.org>
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
 ---
+ .../python-modules/pyzstd/default.nix         | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyzstd/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381975
-base-commit: ba752ffe4fab6562ef1848bf7de32cf3cfba481c
+diff --git a/pkgs/development/python-modules/pyzstd/default.nix b/pkgs/development/python-modules/pyzstd/default.nix
+new file mode 100644
+index 000000000000..62e77d821d08
+--- /dev/null
++++ b/pkgs/development/python-modules/pyzstd/default.nix
+@@ -0,0 +1,62 @@
++{
++  buildPythonPackage,
++  fetchFromGitHub,
++  lib,
++  pytestCheckHook,
++  setuptools,
++  zstd-c,
++}:
++buildPythonPackage rec {
++  pname = "pyzstd";
++  version = "0.16.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "Rogdham";
++    repo = "pyzstd";
++    tag = version;
++    hash = "sha256-Az+0m1XUFxExBZK8bcjK54Zt2d5ZlAKRMZRdr7rPcss=";
++  };
++
++  postPatch = ''
++    # pyzst specifies setuptools<74 because 74+ drops `distutils.msvc9compiler`,
++    # required for Python 3.9 under Windows
++    substituteInPlace pyproject.toml \
++        --replace-fail '"setuptools>=64,<74"' '"setuptools"'
++  '';
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  build-system = [
++    setuptools
++  ];
++
++  buildInputs = [
++    zstd-c
++  ];
++
++  pypaBuildFlags = [
++    "--config-setting=--global-option=--dynamic-link-zstd"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "pyzstd"
++  ];
++
++  meta = {
++    description = "Python bindings to Zstandard (zstd) compression library";
++    homepage = "https://pyzstd.readthedocs.io";
++    changelog = "https://github.com/Rogdham/pyzstd/blob/${version}/CHANGELOG.md";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [
++      MattSturgeon
++      PopeRigby
++    ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b98d245a8297..3ab83883e961 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10988,6 +10988,10 @@ self: super: with self; {
+ 
+   pyzipper = callPackage ../development/python-modules/pyzipper { };
+ 
++  pyzstd = callPackage ../development/python-modules/pyzstd {
++    zstd-c = pkgs.zstd;
++  };
++
+   plac = callPackage ../development/python-modules/plac { };
+ 
+   plaid-python = callPackage ../development/python-modules/plaid-python { };

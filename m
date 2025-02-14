@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qxrein" <qxrein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mrpack-install: init at 0.16.10
-Date: Fri, 14 Feb 2025 17:07:35 +0000
-Message-ID: <381959.r2618376301@nixpkgs.nixlore.dev>
-In-Reply-To: <381959@nixpkgs.nixlore.dev>
-References: <381959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tabby: v0.23.1 -> v0.24.0
+Date: Fri, 14 Feb 2025 17:20:03 +0000
+Message-ID: <381784.c2659876668@nixpkgs.nixlore.dev>
+In-Reply-To: <381784@nixpkgs.nixlore.dev>
+References: <381784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381959#pullrequestreview-2618376301
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381784#issuecomment-2659876668
+X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+done thanks for pointing that

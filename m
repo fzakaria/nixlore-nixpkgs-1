@@ -1,19 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gworkspace: 1.0.0 -> 1.1.0
-Date: Fri, 14 Feb 2025 17:00:10 +0000
-Message-ID: <382031.c2659836802@nixpkgs.nixlore.dev>
+Date: Fri, 14 Feb 2025 17:00:19 +0000
+Message-ID: <382031.c2659837091@nixpkgs.nixlore.dev>
 In-Reply-To: <382031@nixpkgs.nixlore.dev>
 References: <382031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382031#issuecomment-2659836802
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382031#issuecomment-2659837091
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub API error (#371492):
-@2xsaiko merge failed:
-```
-405 Method Not Allowed: {"message":"Base branch was modified. Review and try the merge again.","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}
-```
+@NixOS/nixpkgs-merge-bot merge

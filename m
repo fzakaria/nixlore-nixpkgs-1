@@ -1,15 +1,33 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk-server: 1.1.12 -> 1.1.14
-Date: Fri, 14 Feb 2025 20:22:15 +0000
-Message-ID: <381385.merged.1739564535@nixpkgs.nixlore.dev>
-In-Reply-To: <381385@nixpkgs.nixlore.dev>
-References: <381385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kmscon: fix virtual terminal logout bug
+Date: Fri, 14 Feb 2025 20:53:09 +0000
+Message-ID: <381512.c2660240745@nixpkgs.nixlore.dev>
+In-Reply-To: <381512@nixpkgs.nixlore.dev>
+References: <381512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381385
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381512#issuecomment-2660240745
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73de5b8d5f378be1d14f24bb695125a682e41632.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381512`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kmscon
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kmscon

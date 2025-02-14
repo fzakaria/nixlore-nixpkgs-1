@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zoom-us: fix memory usage bug, add test, update
-Date: Fri, 14 Feb 2025 15:56:53 +0000
-Message-ID: <381281.c2659700173@nixpkgs.nixlore.dev>
-In-Reply-To: <381281@nixpkgs.nixlore.dev>
-References: <381281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dicom2nifti: fix build and add osbm as maintainer
+Date: Fri, 14 Feb 2025 16:01:35 +0000
+Message-ID: <381453.c2659710000@nixpkgs.nixlore.dev>
+In-Reply-To: <381453@nixpkgs.nixlore.dev>
+References: <381453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381281#issuecomment-2659700173
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381453#issuecomment-2659710000
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+After installing `pydicom-data` as a package from Pypi and reaching the same conclusion, I'm more inclined to believe that the pydicom decoder is simply broken on darwin architectures.
+@SuperSandro2000 Aside from reproducing the error and opening issues on the upstream repository, what is the procedure for this as far as the PR is concerned?
 
-https://discourse.nixos.org/t/zoom-us-wayland-screen-sharing-fix/50343/11
+EDIT: For future note: [`meta.badPlatforms`](https://github.com/GaetanLePage/nixpkgs/blob/a795c06ab7e9c66d5ec7c7377ce6649968604b2b/pkgs/development/python-modules/pydicom/default.nix#L99) is indeed the correct way to go

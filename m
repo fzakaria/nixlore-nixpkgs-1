@@ -1,15 +1,27 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] feluda: init at 1.3.0
-Date: Fri, 14 Feb 2025 23:15:47 +0000
-Message-ID: <382154.r2618988626@nixpkgs.nixlore.dev>
-In-Reply-To: <382154@nixpkgs.nixlore.dev>
-References: <382154@nixpkgs.nixlore.dev>
+Date: Fri, 14 Feb 2025 23:20:38 +0000
+Message-ID: <382154.rc1956832623@nixpkgs.nixlore.dev>
+In-Reply-To: <382154.patch.c9a51490b1db@nixpkgs.nixlore.dev>
+References: <382154@nixpkgs.nixlore.dev> <382154.patch.c9a51490b1db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382154#pullrequestreview-2618988626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382154#discussion_r1956832623
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/fe/feluda/package.nix b/pkgs/by-name/fe/feluda/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "feluda";
+> +  version = "1.3.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "anistark";
+> +    repo = "feluda";
+> +    tag = "1.3.0";
+
+also since this is recursive you can just set `tag = version`

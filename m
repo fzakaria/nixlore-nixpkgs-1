@@ -1,19 +1,23 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Move `lib` to a separate repository
-Date: Fri, 14 Feb 2025 17:53:11 +0000
-Message-ID: <381862.c2659939129@nixpkgs.nixlore.dev>
-In-Reply-To: <381862@nixpkgs.nixlore.dev>
-References: <381862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] haskellPackages: clean up broken packages' configuration
+Date: Fri, 14 Feb 2025 17:56:41 +0000
+Message-ID: <381864.rc1956530575@nixpkgs.nixlore.dev>
+In-Reply-To: <381864.rc1955376287@nixpkgs.nixlore.dev>
+References: <381864@nixpkgs.nixlore.dev> <381864.rc1955376287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381862#issuecomment-2659939129
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381864#discussion_r1956530575
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [...] my impression is that the main motivation here is to enforce boundaries: ensure that `lib` is independent of the rest of Nixpkgs. 
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -319,7 +315,7 @@ self: super: {
+>    superbuffer = doJailbreak super.superbuffer;
+>  
+>    # Needs older QuickCheck version
+> -  attoparsec-varword = dontCheck super.attoparsec-varword;
+> +  attoparsec-varword = doJailbreak (dontCheck super.attoparsec-varword);
 
-That is  definitely not the only motivation. The nixpkgs lib is useful in and of its own to build downstream projects that do not require `nixos` or `pkgs`. The current monorepo structure requires such projects to download a 65+MB tarball as a flake just for lib.
-For that reason, people have already started maintaining an outside fork of nixpkgs lib.
-The question here is do we want to have an "official" lib that useful instead of community ports.
+Yes, on attoparsec. The change landed in the wrong commit, and I forgot to add a comment about it. Fixed.

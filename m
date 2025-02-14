@@ -1,25 +1,28 @@
-From: "georgyo" <georgyo@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: fix locale fallback on non-nixos systems
-Date: Thu, 13 Feb 2025 12:17:21 +0000
-Message-ID: <347965.c2656426599@nixpkgs.nixlore.dev>
-In-Reply-To: <347965@nixpkgs.nixlore.dev>
-References: <347965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydralauncher: init at 3.2.3
+Date: Fri, 14 Feb 2025 21:49:02 +0000
+Message-ID: <347781.c2660333775@nixpkgs.nixlore.dev>
+In-Reply-To: <347781@nixpkgs.nixlore.dev>
+References: <347781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347965#issuecomment-2656426599
-X-GitHub-Login: georgyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347781#issuecomment-2660333775
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears that I am wrong, ubuntu just doesn't put `C.UTF8` into the `locale-archive` ever.  It instead has it exploded to  `/usr/lib/locale/C.utf8`. Glibc will search `<glibc_root>/lib/locale` for locales it does not find in the archive, but preferring the ones in the archive if they are there.
+## `nixpkgs-review` result
 
-We should actually do the same here.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-How nixpkgs installs C.utf8:
-https://github.com/NixOS/nixpkgs/blob/nixos-24.11/pkgs/development/libraries/glibc/default.nix#L121-L122
+Command: `nixpkgs-review pr 347781`
 
-How debian installs C.utf8
-https://salsa.debian.org/glibc-team/glibc/-/blob/sid/debian/rules?ref_type=heads#L217
+---
+### `x86_64-linux`
 
-This seems like a easy change to make.
+  :white_check_mark: 1 package built:
+
+- hydralauncher
+
+LGTM

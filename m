@@ -1,49 +1,53 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rstudio: fix loading of project-specific .Rprofile
-Date: Fri, 14 Feb 2025 14:41:43 +0000
-Message-ID: <382071.patch.16998dd60c93@nixpkgs.nixlore.dev>
-In-Reply-To: <382071@nixpkgs.nixlore.dev>
-References: <382071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ale-py: 0.10.1 -> 0.10.2
+Date: Fri, 14 Feb 2025 14:42:30 +0000
+Message-ID: <382070.c2659511093@nixpkgs.nixlore.dev>
+In-Reply-To: <382070@nixpkgs.nixlore.dev>
+References: <382070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382071/commits/16998dd60c935d2303fbdcfdd72373cc210d3a2b
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382070#issuecomment-2659511093
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/wrapper-rstudio.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/r-modules/wrapper-rstudio.nix b/pkgs/development/r-modules/wrapper-rstudio.nix
-index 817888a7ce50..c306e83edcac 100644
---- a/pkgs/development/r-modules/wrapper-rstudio.nix
-+++ b/pkgs/development/r-modules/wrapper-rstudio.nix
-@@ -32,7 +32,7 @@ runCommand (rstudio.name + "-wrapper")
-     # with the wrapped one, however, RStudio internally overrides
-     # R_LIBS_SITE.  The below works around this by turning R_LIBS_SITE
-     # into an R file (fixLibsR) which achieves the same effect, then
--    # uses R_PROFILE_USER to load this code at startup in RStudio.
-+    # uses R_PROFILE to load this code at startup in RStudio.
-     fixLibsR = "fix_libs.R";
-   }
-   (
-@@ -48,7 +48,7 @@ runCommand (rstudio.name + "-wrapper")
-       if rstudio.server then
-         ''
-           makeWrapper ${rstudio}/bin/rsession $out/bin/rsession \
--            --set R_PROFILE_USER $out/$fixLibsR --set FONTCONFIG_FILE ${fontconfig.out}/etc/fonts/fonts.conf
-+            --set R_PROFILE $out/$fixLibsR --set FONTCONFIG_FILE ${fontconfig.out}/etc/fonts/fonts.conf
- 
-           makeWrapper ${rstudio}/bin/rserver $out/bin/rserver \
-             --add-flags --rsession-path=$out/bin/rsession
-@@ -63,7 +63,7 @@ runCommand (rstudio.name + "-wrapper")
-           ''}
- 
-           makeWrapper ${rstudio}/bin/rstudio $out/bin/rstudio \
--            --set R_PROFILE_USER $out/$fixLibsR
-+            --set R_PROFILE $out/$fixLibsR
-         ''
-     )
-   )
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382070`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+  :x: 4 packages failed to build:
+
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+  :x: 4 packages failed to build:
+
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist

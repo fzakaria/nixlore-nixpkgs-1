@@ -1,15 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usacloud: init at 1.14.1
-Date: Fri, 14 Feb 2025 23:40:18 +0000
-Message-ID: <382054.merged.1739576418@nixpkgs.nixlore.dev>
-In-Reply-To: <382054@nixpkgs.nixlore.dev>
-References: <382054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apprun-cli: init at 0.0.2
+Date: Fri, 14 Feb 2025 23:40:25 +0000
+Message-ID: <382012.r2619048716@nixpkgs.nixlore.dev>
+In-Reply-To: <382012@nixpkgs.nixlore.dev>
+References: <382012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382054
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382012#pullrequestreview-2619048716
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4857c34dab399912ff55f7d01647ad9b3a61fa3c.
+Approved.
+
+LGTM. Thanks!
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

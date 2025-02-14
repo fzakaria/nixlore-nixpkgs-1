@@ -1,24 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Various small flatpak fixes
-Date: Fri, 14 Feb 2025 11:38:04 +0000
-Message-ID: <381532.rc1956008758@nixpkgs.nixlore.dev>
-In-Reply-To: <381532.rc1953321743@nixpkgs.nixlore.dev>
-References: <381532@nixpkgs.nixlore.dev> <381532.rc1953321743@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tela-icon-theme
+Date: Fri, 14 Feb 2025 12:02:05 +0000
+Message-ID: <381521.c2659156426@nixpkgs.nixlore.dev>
+In-Reply-To: <381521@nixpkgs.nixlore.dev>
+References: <381521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381532#discussion_r1956008758
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381521#issuecomment-2659156426
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flatpak/package.nix b/pkgs/by-name/fl/flatpak/package.nix
-> @@ -74,10 +74,12 @@ stdenv.mkDerivation (finalAttrs: {
->        "out"
->        "dev"
->      ]
-> -    ++ lib.optionals (withDocbookDocs || withGtkDoc) [
-> -      "devdoc"
-> +    ++ lib.optionals withDocbookDocs [
-
-Squashed them.
+@andrewmartin5 I think you should contact the icon theme developer and asking to remove that broken symlink.

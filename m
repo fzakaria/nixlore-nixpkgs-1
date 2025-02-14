@@ -1,55 +1,225 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_fractal_10_=E2=86=92_10.1?=
-Date: Fri, 14 Feb 2025 15:27:28 +0000
-Message-ID: <382075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.asn1tools: skip failing tests
+Date: Fri, 14 Feb 2025 15:30:17 +0000
+Message-ID: <382069.c2659630551@nixpkgs.nixlore.dev>
+In-Reply-To: <382069@nixpkgs.nixlore.dev>
+References: <382069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382075
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382069#issuecomment-2659630551
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-fractal
-
-### Upstream version
-
-10.1
-
-### Nixpkgs version
-
-10
-
-### Changelog
-
-https://gitlab.gnome.org/World/fractal/-/releases/10.1
-
-### Notify maintainers
-
-@adamcstephens  
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Command: `nixpkgs-review pr 382069`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/382075
+### `x86_64-linux`
+
+  :x: 5 packages failed to build:
+
+- echidna
+- python313Packages.slither-analyzer
+- python313Packages.slither-analyzer.dist
+- python313Packages.web3
+- python313Packages.web3.dist
+
+  :white_check_mark: 36 packages built:
+
+- asn1editor
+- asn1editor.dist
+- netexec
+- netexec.dist
+- python312Packages.aardwolf
+- python312Packages.aardwolf.dist
+- python312Packages.asn1tools
+- python312Packages.asn1tools.dist
+- python312Packages.eth-account
+- python312Packages.eth-account.dist
+- python312Packages.eth-keyfile
+- python312Packages.eth-keyfile.dist
+- python312Packages.eth-keys
+- python312Packages.eth-keys.dist
+- python312Packages.eth-tester
+- python312Packages.eth-tester.dist
+- python312Packages.py-evm
+- python312Packages.py-evm.dist
+- slither-analyzer (python312Packages.slither-analyzer)
+- slither-analyzer.dist (python312Packages.slither-analyzer.dist)
+- python312Packages.web3
+- python312Packages.web3.dist
+- python313Packages.aardwolf
+- python313Packages.aardwolf.dist
+- python313Packages.asn1tools
+- python313Packages.asn1tools.dist
+- python313Packages.eth-account
+- python313Packages.eth-account.dist
+- python313Packages.eth-keyfile
+- python313Packages.eth-keyfile.dist
+- python313Packages.eth-keys
+- python313Packages.eth-keys.dist
+- python313Packages.eth-tester
+- python313Packages.eth-tester.dist
+- python313Packages.py-evm
+- python313Packages.py-evm.dist
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- echidna
+
+  :white_check_mark: 40 packages built:
+
+- asn1editor
+- asn1editor.dist
+- netexec
+- netexec.dist
+- python312Packages.aardwolf
+- python312Packages.aardwolf.dist
+- python312Packages.asn1tools
+- python312Packages.asn1tools.dist
+- python312Packages.eth-account
+- python312Packages.eth-account.dist
+- python312Packages.eth-keyfile
+- python312Packages.eth-keyfile.dist
+- python312Packages.eth-keys
+- python312Packages.eth-keys.dist
+- python312Packages.eth-tester
+- python312Packages.eth-tester.dist
+- python312Packages.py-evm
+- python312Packages.py-evm.dist
+- slither-analyzer (python312Packages.slither-analyzer)
+- slither-analyzer.dist (python312Packages.slither-analyzer.dist)
+- python312Packages.web3
+- python312Packages.web3.dist
+- python313Packages.aardwolf
+- python313Packages.aardwolf.dist
+- python313Packages.asn1tools
+- python313Packages.asn1tools.dist
+- python313Packages.eth-account
+- python313Packages.eth-account.dist
+- python313Packages.eth-keyfile
+- python313Packages.eth-keyfile.dist
+- python313Packages.eth-keys
+- python313Packages.eth-keys.dist
+- python313Packages.eth-tester
+- python313Packages.eth-tester.dist
+- python313Packages.py-evm
+- python313Packages.py-evm.dist
+- python313Packages.slither-analyzer
+- python313Packages.slither-analyzer.dist
+- python313Packages.web3
+- python313Packages.web3.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- netexec
+- netexec.dist
+
+  :x: 9 packages failed to build:
+
+- echidna
+- python313Packages.eth-tester
+- python313Packages.eth-tester.dist
+- python313Packages.py-evm
+- python313Packages.py-evm.dist
+- python313Packages.slither-analyzer
+- python313Packages.slither-analyzer.dist
+- python313Packages.web3
+- python313Packages.web3.dist
+
+  :white_check_mark: 30 packages built:
+
+- asn1editor
+- asn1editor.dist
+- python312Packages.aardwolf
+- python312Packages.aardwolf.dist
+- python312Packages.asn1tools
+- python312Packages.asn1tools.dist
+- python312Packages.eth-account
+- python312Packages.eth-account.dist
+- python312Packages.eth-keyfile
+- python312Packages.eth-keyfile.dist
+- python312Packages.eth-keys
+- python312Packages.eth-keys.dist
+- python312Packages.eth-tester
+- python312Packages.eth-tester.dist
+- python312Packages.py-evm
+- python312Packages.py-evm.dist
+- slither-analyzer (python312Packages.slither-analyzer)
+- slither-analyzer.dist (python312Packages.slither-analyzer.dist)
+- python312Packages.web3
+- python312Packages.web3.dist
+- python313Packages.aardwolf
+- python313Packages.aardwolf.dist
+- python313Packages.asn1tools
+- python313Packages.asn1tools.dist
+- python313Packages.eth-account
+- python313Packages.eth-account.dist
+- python313Packages.eth-keyfile
+- python313Packages.eth-keyfile.dist
+- python313Packages.eth-keys
+- python313Packages.eth-keys.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- netexec
+- netexec.dist
+
+  :x: 1 package failed to build:
+
+- echidna
+
+  :white_check_mark: 38 packages built:
+
+- asn1editor
+- asn1editor.dist
+- python312Packages.aardwolf
+- python312Packages.aardwolf.dist
+- python312Packages.asn1tools
+- python312Packages.asn1tools.dist
+- python312Packages.eth-account
+- python312Packages.eth-account.dist
+- python312Packages.eth-keyfile
+- python312Packages.eth-keyfile.dist
+- python312Packages.eth-keys
+- python312Packages.eth-keys.dist
+- python312Packages.eth-tester
+- python312Packages.eth-tester.dist
+- python312Packages.py-evm
+- python312Packages.py-evm.dist
+- slither-analyzer (python312Packages.slither-analyzer)
+- slither-analyzer.dist (python312Packages.slither-analyzer.dist)
+- python312Packages.web3
+- python312Packages.web3.dist
+- python313Packages.aardwolf
+- python313Packages.aardwolf.dist
+- python313Packages.asn1tools
+- python313Packages.asn1tools.dist
+- python313Packages.eth-account
+- python313Packages.eth-account.dist
+- python313Packages.eth-keyfile
+- python313Packages.eth-keyfile.dist
+- python313Packages.eth-keys
+- python313Packages.eth-keys.dist
+- python313Packages.eth-tester
+- python313Packages.eth-tester.dist
+- python313Packages.py-evm
+- python313Packages.py-evm.dist
+- python313Packages.slither-analyzer
+- python313Packages.slither-analyzer.dist
+- python313Packages.web3
+- python313Packages.web3.dist

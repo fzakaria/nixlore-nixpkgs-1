@@ -1,42 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amadaluzia" <amadaluzia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.phpstan: 2.1.2 -> 2.1.5
-Date: Fri, 14 Feb 2025 19:29:17 +0000
-Message-ID: <382122.patch.fc8665b70f02@nixpkgs.nixlore.dev>
-In-Reply-To: <382122@nixpkgs.nixlore.dev>
-References: <382122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: update all grammars
+Date: Fri, 14 Feb 2025 19:30:32 +0000
+Message-ID: <382113.c2660112125@nixpkgs.nixlore.dev>
+In-Reply-To: <382113@nixpkgs.nixlore.dev>
+References: <382113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382122/commits/fc8665b70f0246039f707a4d756a1bc88ec80d07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382113#issuecomment-2660112125
+X-GitHub-Login: amadaluzia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/phpstan/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/php-packages/phpstan/default.nix b/pkgs/development/php-packages/phpstan/default.nix
-index 63ff80082b05..5fc971fe3d90 100644
---- a/pkgs/development/php-packages/phpstan/default.nix
-+++ b/pkgs/development/php-packages/phpstan/default.nix
-@@ -6,16 +6,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "phpstan";
--  version = "2.1.2";
-+  version = "2.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "phpstan";
-     repo = "phpstan-src";
-     tag = finalAttrs.version;
--    hash = "sha256-Wh0dBO5tokAJXxndL5QsgWUiYh0cE4B4EDmHKGC6uFk=";
-+    hash = "sha256-mhptuyX3tp0ABo8MEp+jL+P7jV6BiQhNPaxVlWggfjs=";
-   };
- 
--  vendorHash = "sha256-rkrJ36jugPyZ0v92bPSm4/77POLGqncOGo1PBQQdsds=";
-+  vendorHash = "sha256-WILu0qPmN4O6qiu9CF1R6Y2N8fNbdqWBbbS6lwdzo7k=";
-   composerStrictValidation = false;
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382113`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 37 packages built:
+
+- diffsitter
+- emacsPackages.pygn-mode
+- emacsPackages.tree-sitter-ess-r
+- emacsPackages.tree-sitter-langs
+- tree-sitter-grammars.tree-sitter-c
+- tree-sitter-grammars.tree-sitter-css
+- tree-sitter-grammars.tree-sitter-cuda
+- tree-sitter-grammars.tree-sitter-cue
+- tree-sitter-grammars.tree-sitter-dart
+- tree-sitter-grammars.tree-sitter-earthfile
+- tree-sitter-grammars.tree-sitter-elixir
+- tree-sitter-grammars.tree-sitter-fish
+- tree-sitter-grammars.tree-sitter-fortran
+- tree-sitter-grammars.tree-sitter-gleam
+- tree-sitter-grammars.tree-sitter-go
+- tree-sitter-grammars.tree-sitter-godot-resource
+- tree-sitter-grammars.tree-sitter-heex
+- tree-sitter-grammars.tree-sitter-janet-simple
+- tree-sitter-grammars.tree-sitter-java
+- tree-sitter-grammars.tree-sitter-just
+- tree-sitter-grammars.tree-sitter-koka
+- tree-sitter-grammars.tree-sitter-ledger
+- tree-sitter-grammars.tree-sitter-nix
+- tree-sitter-grammars.tree-sitter-nu
+- tree-sitter-grammars.tree-sitter-ocaml
+- tree-sitter-grammars.tree-sitter-ocaml-interface
+- tree-sitter-grammars.tree-sitter-php
+- tree-sitter-grammars.tree-sitter-prisma
+- tree-sitter-grammars.tree-sitter-pug
+- tree-sitter-grammars.tree-sitter-python
+- tree-sitter-grammars.tree-sitter-query
+- tree-sitter-grammars.tree-sitter-rust
+- tree-sitter-grammars.tree-sitter-scala
+- tree-sitter-grammars.tree-sitter-sql
+- tree-sitter-grammars.tree-sitter-templ
+- tree-sitter-grammars.tree-sitter-tera
+- tree-sitter-grammars.tree-sitter-twig

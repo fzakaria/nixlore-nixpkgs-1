@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siril: 1.4.0 -> 1.4.2
-Date: Fri, 14 Feb 2025 21:58:27 +0000
-Message-ID: <381901.c2660347699@nixpkgs.nixlore.dev>
-In-Reply-To: <381901@nixpkgs.nixlore.dev>
-References: <381901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 9.2.0 -> 9.2.1
+Date: Fri, 14 Feb 2025 22:02:55 +0000
+Message-ID: <381882.c2660354238@nixpkgs.nixlore.dev>
+In-Reply-To: <381882@nixpkgs.nixlore.dev>
+References: <381882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381901#issuecomment-2660347699
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381882#issuecomment-2660354238
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Downgrade
+> Thanks! Do you feel like doing 9.1.3 for stable too?
+
+Attempted as https://github.com/NixOS/nixpkgs/pull/382150

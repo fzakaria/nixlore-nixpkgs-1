@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriametrics: 1.110.0 -> 1.111.0
-Date: Fri, 14 Feb 2025 13:18:01 +0000
-Message-ID: <382042.patch.13655ec5fb27@nixpkgs.nixlore.dev>
-In-Reply-To: <382042@nixpkgs.nixlore.dev>
-References: <382042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hxtools: fix shebangs
+Date: Fri, 14 Feb 2025 13:18:41 +0000
+Message-ID: <382023.rc1956138490@nixpkgs.nixlore.dev>
+In-Reply-To: <382023.patch.1a67a646df6a@nixpkgs.nixlore.dev>
+References: <382023@nixpkgs.nixlore.dev> <382023.patch.1a67a646df6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382042/commits/13655ec5fb27ad0155585d2faa93e43d95d16207
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382023#discussion_r1956138490
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 21c6a520d1f14f547b95662c36bcef236d06133c)
----
- pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/hx/hxtools/package.nix b/pkgs/by-name/hx/hxtools/package.nix
+> @@ -27,6 +29,14 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  preConfigure = ''
+> +    # patchShebangs doesn't pick up smm/extract_dfqshared.pm by default, because
+> +    # it is not executable in source tarball. This file is made executable during
+> +    # the install process.
+> +    chmod +x smm/extract_dfqshared.pm
+> +    patchShebangs .
+> +  '';
+> +
 
-diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index bcdbaa465213..1dbce435d37c 100644
---- a/pkgs/by-name/vi/victoriametrics/package.nix
-+++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -14,13 +14,13 @@
- 
- buildGoModule rec {
-   pname = "VictoriaMetrics";
--  version = "1.110.0";
-+  version = "1.111.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaMetrics";
-     rev = "v${version}";
--    hash = "sha256-TrM2YyxZZZw+wGMIFACJExtQb6aJwDe1xe63OQqCjDo=";
-+    hash = "sha256-KLRaAGLh7SYPQERZvuj5Jlu1oIrvQPFCQJRlHedLezk=";
-   };
- 
-   vendorHash = null;
+```suggestion
+```
+
+Not needed, shebang patching happens in the `fixupPhases` after the install is already done.
+In fact, even without this, I still get
+
+```
+/nix/store/f1bny2j8jh4kfsl63f66zscvjwbqdh17-hxtools-20231224/bin/extract_dfqshared.pm: interpreter directive changed from "#!/usr/bin/perl" to "/nix/store/gndky4p2sjhsh0zdlqs3dnyzyslccxha-perl-5.40.0/bin/perl"
+```
+
+in the logs.

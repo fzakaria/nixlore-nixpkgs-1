@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komikku: 1.69.0 -> 1.70.0
-Date: Fri, 14 Feb 2025 21:39:46 +0000
-Message-ID: <381661.c2660322298@nixpkgs.nixlore.dev>
-In-Reply-To: <381661@nixpkgs.nixlore.dev>
-References: <381661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ldid: refactor
+Date: Fri, 14 Feb 2025 21:44:00 +0000
+Message-ID: <381751.merged.1739569440@nixpkgs.nixlore.dev>
+In-Reply-To: <381751@nixpkgs.nixlore.dev>
+References: <381751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381661#issuecomment-2660322298
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381751
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #382145
+Merged into master as cfeb1c1ac43103dd6931c76415106603415efa57.

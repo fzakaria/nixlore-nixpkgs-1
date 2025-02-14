@@ -1,83 +1,36 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] build-support: add `writableTmpDirAsHomeHook` hook
-Date: Fri, 14 Feb 2025 09:52:34 +0000
-Message-ID: <381997.patch.e82cefe50cfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] build-support: update `addBinToPathHook` hook
+Date: Fri, 14 Feb 2025 09:52:35 +0000
+Message-ID: <381997.patch.309d875dab80@nixpkgs.nixlore.dev>
 In-Reply-To: <381997@nixpkgs.nixlore.dev>
 References: <381997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/e82cefe50cfc4cf8a21f47bd1097c65eff5d6838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/309d875dab80917b8fb97dce44614234f7f626ae
 X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f8110737aeedf8ba92ea46a0b1d2d298843d7c06)
+(cherry picked from commit 62d4ca6101ac9644331c4d7edfb408569c6ed86a)
 ---
- doc/stdenv/stdenv.chapter.md                      | 11 +++++++++++
- .../setup-hooks/writable-tmpdir-as-home.sh        | 15 +++++++++++++++
- pkgs/top-level/all-packages.nix                   |  7 +++++++
- 3 files changed, 33 insertions(+)
- create mode 100644 pkgs/build-support/setup-hooks/writable-tmpdir-as-home.sh
+ pkgs/build-support/setup-hooks/add-bin-to-path.sh | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-index d4eb2d4db705..1176e595046a 100644
---- a/doc/stdenv/stdenv.chapter.md
-+++ b/doc/stdenv/stdenv.chapter.md
-@@ -1397,6 +1397,17 @@ work as intended in cases with multiple outputs or when binaries are located in
- directories like `sbin/`. These caveats should be considered when using this
- hook, as they might introduce unexpected behavior in some specific cases.
+diff --git a/pkgs/build-support/setup-hooks/add-bin-to-path.sh b/pkgs/build-support/setup-hooks/add-bin-to-path.sh
+index 308c2706fd05..375a544dc6a4 100644
+--- a/pkgs/build-support/setup-hooks/add-bin-to-path.sh
++++ b/pkgs/build-support/setup-hooks/add-bin-to-path.sh
+@@ -5,10 +5,8 @@ export PATH
  
-+### `writable-tmpdir-as-home.sh` {#writable-tmpdir-as-home.sh}
-+
-+This setup hook ensures that the directory specified by the `HOME` environment
-+variable is writable. If it is not, the hook assigns `HOME` to a writable
-+directory (in `.home` in `$NIX_BUILD_TOP`). This adjustment is necessary for
-+certain packages that require write access to a home directory. This hook can
-+be added to any phase.
-+
-+By setting `HOME` to a writable directory, this setup hook prevents failures in
-+packages that attempt to write to the home directory.
-+
- ### Bintools Wrapper and hook {#bintools-wrapper}
+ addBinToPath () {
+     # shellcheck disable=SC2154
+-    if [ -d "$out/bin" ]; then
+-        PATH="$out/bin:$PATH"
+-        export PATH
+-    fi
++    PATH="$out/bin:$PATH"
++    export PATH
+ }
  
- The Bintools Wrapper wraps the binary utilities for a bunch of miscellaneous purposes. These are GNU Binutils when targeting Linux, and a mix of cctools and GNU binutils for Darwin. \[The “Bintools” name is supposed to be a compromise between “Binutils” and “cctools” not denoting any specific implementation.\] Specifically, the underlying bintools package, and a C standard library (glibc or Darwin’s libSystem, just for the dynamic loader) are all fed in, and dependency finding, hardening (see below), and purity checks for each are handled by the Bintools Wrapper. Packages typically depend on CC Wrapper, which in turn (at run time) depends on the Bintools Wrapper.
-diff --git a/pkgs/build-support/setup-hooks/writable-tmpdir-as-home.sh b/pkgs/build-support/setup-hooks/writable-tmpdir-as-home.sh
-new file mode 100644
-index 000000000000..f63f3499e736
---- /dev/null
-+++ b/pkgs/build-support/setup-hooks/writable-tmpdir-as-home.sh
-@@ -0,0 +1,15 @@
-+# shellcheck shell=bash
-+# This setup hook set the HOME environment variable to a writable directory.
-+
-+export HOME
-+
-+writableTmpDirAsHome () {
-+    if [ ! -w "$HOME" ]; then
-+        HOME="$NIX_BUILD_TOP/.home"
-+        mkdir -p "$HOME"
-+        export HOME
-+    fi
-+}
-+
-+# shellcheck disable=SC2154
-+addEnvHooks "$targetOffset" writableTmpDirAsHome
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9af67ea5307c..0fa4527fd004 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -869,6 +869,13 @@ with pkgs;
-     name = "setup-debug-info-dirs-hook";
-   } ../build-support/setup-hooks/setup-debug-info-dirs.sh;
- 
-+  writableTmpDirAsHomeHook = callPackage (
-+    { makeSetupHook }:
-+    makeSetupHook {
-+      name = "writable-tmpdir-as-home-hook";
-+    } ../build-support/setup-hooks/writable-tmpdir-as-home.sh
-+  ) { };
-+
-   useOldCXXAbi = makeSetupHook {
-     name = "use-old-cxx-abi-hook";
-   } ../build-support/setup-hooks/use-old-cxx-abi.sh;
+ # shellcheck disable=SC2154

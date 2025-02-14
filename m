@@ -1,57 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pcl: 1.13.0 -> 1.15.0-rc1, fix, cleanup
-Date: Fri, 14 Feb 2025 12:55:26 +0000
-Message-ID: <382027.c2659273123@nixpkgs.nixlore.dev>
-In-Reply-To: <382027@nixpkgs.nixlore.dev>
-References: <382027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.click: 8.1.7 -> 8.1.8
+Date: Fri, 14 Feb 2025 12:56:01 +0000
+Message-ID: <381664.rc1956108011@nixpkgs.nixlore.dev>
+In-Reply-To: <381664.patch.fc223e48a00c@nixpkgs.nixlore.dev>
+References: <381664@nixpkgs.nixlore.dev> <381664.patch.fc223e48a00c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382027#issuecomment-2659273123
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381664#discussion_r1956108011
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/click/default.nix b/pkgs/development/python-modules/click/default.nix
+> @@ -12,23 +12,24 @@
+> [...]
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "click";
+> -  version = "8.1.7";
+> -  format = "setuptools";
+> +  version = "8.1.8";
+> +  format = "pyproject";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382027`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- rtabmap
-
-  :white_check_mark: 2 packages built:
-
-- cloudcompare
-- pcl
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- rtabmap
-
-  :white_check_mark: 2 packages built:
-
-- cloudcompare
-- pcl
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- pcl
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- pcl
+```suggestion
+  pyproject = true;
+```

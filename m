@@ -1,15 +1,15 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bump/jetbrains 2024.3.3
-Date: Fri, 14 Feb 2025 21:38:29 +0000
-Message-ID: <381679.c2660320655@nixpkgs.nixlore.dev>
-In-Reply-To: <381679@nixpkgs.nixlore.dev>
-References: <381679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: 1.69.0 -> 1.70.0
+Date: Fri, 14 Feb 2025 21:38:37 +0000
+Message-ID: <381661.merged.1739569117@nixpkgs.nixlore.dev>
+In-Reply-To: <381661@nixpkgs.nixlore.dev>
+References: <381661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381679#issuecomment-2660320655
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381661
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@leona-ya Thank you for your response and for your work on the jetbrains packages. I completely understand that everyone has their own commitments and that most contributions happen in our spare time. I wasn’t complaining about the review speed; I’m just wondering what I can do to increase the visibility of my PRs and hopefully reduce the number of overlapping ones that are opened. I feel this would benefit the reviewers more than anyone.
+Merged into master as 7c73cc59de5900a83a52fcf863a1b83473efc7e9.

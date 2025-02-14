@@ -1,15 +1,19 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_tailscale_1.80.0_=E2=86=92_1.80.2?=
-Date: Fri, 14 Feb 2025 12:01:21 +0000
-Message-ID: <381928.closed.1739534481@nixpkgs.nixlore.dev>
-In-Reply-To: <381928@nixpkgs.nixlore.dev>
-References: <381928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libei: 1.3.0 -> 1.4.0
+Date: Fri, 14 Feb 2025 12:01:36 +0000
+Message-ID: <381965.r2617600775@nixpkgs.nixlore.dev>
+In-Reply-To: <381965@nixpkgs.nixlore.dev>
+References: <381965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381928
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381965#pullrequestreview-2617600775
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Changelog LGTM.
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>

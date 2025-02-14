@@ -1,53 +1,28 @@
-From: "Emily Trau" <emily@downunderctf.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hashcat: use system zlib, fix darwin build
-Date: Fri, 14 Feb 2025 11:30:04 +0000
-Message-ID: <382013.patch.7d4f75ca88fe@nixpkgs.nixlore.dev>
-In-Reply-To: <382013@nixpkgs.nixlore.dev>
-References: <382013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] ungoogled-chromium: 133.0.6943.53-1 -> 133.0.6943.98-1
+Date: Fri, 14 Feb 2025 11:30:53 +0000
+Message-ID: <381877.c2659074453@nixpkgs.nixlore.dev>
+In-Reply-To: <381877@nixpkgs.nixlore.dev>
+References: <381877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382013/commits/7d4f75ca88feccc23fd827bff4e875ade695e995
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381877#issuecomment-2659074453
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/hashcat/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/security/hashcat/default.nix b/pkgs/tools/security/hashcat/default.nix
-index 03e99733500b..d3eda42db806 100644
---- a/pkgs/tools/security/hashcat/default.nix
-+++ b/pkgs/tools/security/hashcat/default.nix
-@@ -7,9 +7,11 @@
-   cudaSupport ? config.cudaSupport,
-   fetchurl,
-   makeWrapper,
-+  minizip,
-   opencl-headers,
-   ocl-icd,
-   xxHash,
-+  zlib,
-   Foundation,
-   IOKit,
-   Metal,
-@@ -46,8 +48,10 @@ stdenv.mkDerivation rec {
- 
-   buildInputs =
-     [
-+      minizip
-       opencl-headers
-       xxHash
-+      zlib
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       Foundation
-@@ -64,6 +68,7 @@ stdenv.mkDerivation rec {
-       "VERSION_TAG=${version}"
-       "USE_SYSTEM_OPENCL=1"
-       "USE_SYSTEM_XXHASH=1"
-+      "USE_SYSTEM_ZLIB=1"
-     ]
-     ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform == stdenv.buildPlatform) [
-       "IS_APPLE_SILICON='${if stdenv.hostPlatform.isAarch64 then "1" else "0"}'"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381877`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vscode-extensions.yzane.markdown-pdf

@@ -1,15 +1,15 @@
-From: "bstanderline" <bstanderline@users.noreply.github.com>
+From: "aftix" <aftix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zabbix70: 7.0.8 -> 7.0.9
-Date: Fri, 14 Feb 2025 23:27:18 +0000
-Message-ID: <380865.c2660468332@nixpkgs.nixlore.dev>
-In-Reply-To: <380865@nixpkgs.nixlore.dev>
-References: <380865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aria2p: Change python3Packages.appdirs to python3Packages.platformdirs in dependencies
+Date: Fri, 14 Feb 2025 23:35:58 +0000
+Message-ID: <380746.c2660481715@nixpkgs.nixlore.dev>
+In-Reply-To: <380746@nixpkgs.nixlore.dev>
+References: <380746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380865#issuecomment-2660468332
-X-GitHub-Login: bstanderline
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380746#issuecomment-2660481715
+X-GitHub-Login: aftix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mindavi please can you review and merge
+I've added another commit implementing the change from stdenv.mkDerivation arguments to buildPythonPackage arguments

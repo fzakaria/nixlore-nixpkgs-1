@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] victoriametrics: 1.110.0 -> 1.111.0
-Date: Fri, 14 Feb 2025 13:18:00 +0000
-Message-ID: <382042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] victoriametrics: 1.110.0 -> 1.111.0
+Date: Fri, 14 Feb 2025 13:18:01 +0000
+Message-ID: <382042.patch.13655ec5fb27@nixpkgs.nixlore.dev>
+In-Reply-To: <382042@nixpkgs.nixlore.dev>
+References: <382042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382042/commits/13655ec5fb27ad0155585d2faa93e43d95d16207
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #381073.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 21c6a520d1f14f547b95662c36bcef236d06133c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/382042
-base-commit: ac5e8fa10230bf049ecef58e057f43629465b53d
+ pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
+index bcdbaa465213..1dbce435d37c 100644
+--- a/pkgs/by-name/vi/victoriametrics/package.nix
++++ b/pkgs/by-name/vi/victoriametrics/package.nix
+@@ -14,13 +14,13 @@
+ 
+ buildGoModule rec {
+   pname = "VictoriaMetrics";
+-  version = "1.110.0";
++  version = "1.111.0";
+ 
+   src = fetchFromGitHub {
+     owner = "VictoriaMetrics";
+     repo = "VictoriaMetrics";
+     rev = "v${version}";
+-    hash = "sha256-TrM2YyxZZZw+wGMIFACJExtQb6aJwDe1xe63OQqCjDo=";
++    hash = "sha256-KLRaAGLh7SYPQERZvuj5Jlu1oIrvQPFCQJRlHedLezk=";
+   };
+ 
+   vendorHash = null;

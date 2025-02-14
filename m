@@ -1,45 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] descent3-unwrapped: 1.5.0-beta-unstable-2025-01-01 -> 1.5.0-beta-unstable-2025-02-13
-Date: Fri, 14 Feb 2025 08:58:08 +0000
-Message-ID: <381987.patch.651d386da86e@nixpkgs.nixlore.dev>
-In-Reply-To: <381987@nixpkgs.nixlore.dev>
-References: <381987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvm_18: fix hash of glibc fix
+Date: Fri, 14 Feb 2025 09:02:07 +0000
+Message-ID: <381988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381987/commits/651d386da86edb5caf96cd67ac015331771f90a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381988
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/descent3-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Closes #381739
 
-diff --git a/pkgs/by-name/de/descent3-unwrapped/package.nix b/pkgs/by-name/de/descent3-unwrapped/package.nix
-index a8a994e29d68..766f28fe4bae 100644
---- a/pkgs/by-name/de/descent3-unwrapped/package.nix
-+++ b/pkgs/by-name/de/descent3-unwrapped/package.nix
-@@ -17,11 +17,11 @@ stdenv.mkDerivation rec {
-   # the wrapped version of Descent 3. Once there’s a stable version of Descent
-   # 3 that supports the -additionaldir command-line option, we can stop using
-   # an unstable version of Descent 3.
--  version = "1.5.0-beta-unstable-2025-01-01";
-+  version = "1.5.0-beta-unstable-2025-02-13";
-   src = fetchFromGitHub {
-     owner = "DescentDevelopers";
-     repo = "Descent3";
--    rev = "11f93221e71201d51a71650a3b190017328cd721";
-+    rev = "10a20d7cb769a08010e7887b4701a0ecfb142492";
-     fetchSubmodules = true;
-     leaveDotGit = true;
-     # Descent 3 is supposed to display its Git commit hash in the bottom right
-@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
-       git rev-parse --verify HEAD | tr --delete '\n' > git-hash.txt
-       rm -r .git
-     '';
--    hash = "sha256-L+Y8Eum9SjGpbbLnBH25uUI4UgCGDwrgE5op19GOAtQ=";
-+    hash = "sha256-Ufu6oHLUn0eI6OTp8cfHRLYpx+tZ3QwX4qz3KpTbQ68=";
-   };
- 
-   hardeningDisable = [ "format" ];
+As mentioned in this ticket, `fetchpatch2` doesn't seem stable without `?full_index=1`.
+
+cc @stefano-m
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381988
+base-commit: 6956fe0ec67163d5b80f38c2fbf2c82555a3a743

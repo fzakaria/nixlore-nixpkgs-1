@@ -1,59 +1,15 @@
-From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
+From: "Djabx" <Djabx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] nixos/tests/mysql-autobackup: fix eval
-Date: Fri, 14 Feb 2025 09:52:15 +0000
-Message-ID: <381997.patch.769a157ef3d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] [Backport release-24.11] garnet: 1.0.53 -> 1.0.54 (#379747)
+Date: Fri, 14 Feb 2025 09:52:16 +0000
+Message-ID: <381997.patch.55fab88cacd0@nixpkgs.nixlore.dev>
 In-Reply-To: <381997@nixpkgs.nixlore.dev>
 References: <381997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/769a157ef3d6af82dfa8efda401aaa3c75d780ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/55fab88cacd0a1d951a21e51bee5992179482e6d
 X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e5f5eff45c5a1cdaca359894455ed2b4f04bd9ab)
----
- nixos/tests/mysql/mysql-autobackup.nix | 28 +++++++++++++++-----------
- 1 file changed, 16 insertions(+), 12 deletions(-)
-
-diff --git a/nixos/tests/mysql/mysql-autobackup.nix b/nixos/tests/mysql/mysql-autobackup.nix
-index 80dbb47adcd2..09de1d46f93c 100644
---- a/nixos/tests/mysql/mysql-autobackup.nix
-+++ b/nixos/tests/mysql/mysql-autobackup.nix
-@@ -20,19 +20,23 @@ let
-       meta.maintainers = [ lib.maintainers.aanderse ];
- 
-       nodes.machine = {
--        services.mysql = {
--          inherit package;
--          enable = true;
--          initialDatabases = [
--            {
--              name = "testdb";
--              schema = ./testdb.sql;
--            }
--          ];
--        };
-+        services = {
-+          mysql = {
-+            inherit package;
-+            enable = true;
-+            initialDatabases = [
-+              {
-+                name = "testdb";
-+                schema = ./testdb.sql;
-+              }
-+            ];
-+          };
- 
--        services.automysqlbackup.enable = true;
--        automysqlbackup.settings.mysql_dump_port = "";
-+          automysqlbackup = {
-+            enable = true;
-+            settings.mysql_dump_port = "";
-+          };
-+        };
-       };
- 
-       testScript = ''
+[nixlore: commit 55fab88cacd0a1d951a21e51bee5992179482e6d is a merge and has no patch of its own.]

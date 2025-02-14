@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] affine: 0.18.1 -> 0.19.6
-Date: Fri, 14 Feb 2025 10:35:12 +0000
-Message-ID: <376156.merged.1739529312@nixpkgs.nixlore.dev>
-In-Reply-To: <376156@nixpkgs.nixlore.dev>
-References: <376156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netbox_4_2: init
+Date: Fri, 14 Feb 2025 13:44:45 +0000
+Message-ID: <376100.c2659377465@nixpkgs.nixlore.dev>
+In-Reply-To: <376100@nixpkgs.nixlore.dev>
+References: <376100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376156
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376100#issuecomment-2659377465
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed3b17fde5b700c018945e3d6c3e1db2d16bf206.
+You're not planning on backporting this to 24.11 right? Without removing version 4.0 it would be possible but I don't think it's a good idea, due to the incompatibility of the plugins.

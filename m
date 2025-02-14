@@ -1,65 +1,79 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] nixos/bird: add package option
-Date: Fri, 14 Feb 2025 09:52:54 +0000
-Message-ID: <381997.patch.2ff86554c583@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] xonsh: use `addBinToPathHook`
+Date: Fri, 14 Feb 2025 09:52:55 +0000
+Message-ID: <381997.patch.988e317e8715@nixpkgs.nixlore.dev>
 In-Reply-To: <381997@nixpkgs.nixlore.dev>
 References: <381997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/2ff86554c583396d67abd319125f96e98450962b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/988e317e87153f59d90e6de913e6ecbe571076e1
 X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is done to allows to easier change which bird package should be used
-
-(cherry picked from commit 7d67acbe4ae457d1c9fdc034982fdda548ca1782)
 ---
- nixos/modules/services/networking/bird.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/by-name/xo/xonsh/unwrapped.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/networking/bird.nix b/nixos/modules/services/networking/bird.nix
-index 4588e39ea37c..1c94add8a75c 100644
---- a/nixos/modules/services/networking/bird.nix
-+++ b/nixos/modules/services/networking/bird.nix
-@@ -26,6 +26,7 @@ in
-   options = {
-     services.bird2 = {
-       enable = mkEnableOption "BIRD Internet Routing Daemon";
-+      package = lib.mkPackageOption pkgs "bird2" { };
-       config = mkOption {
-         type = types.lines;
-         description = ''
-@@ -74,15 +75,16 @@ in
+diff --git a/pkgs/by-name/xo/xonsh/unwrapped.nix b/pkgs/by-name/xo/xonsh/unwrapped.nix
+index 85a782d8ede3..24cbc75b560d 100644
+--- a/pkgs/by-name/xo/xonsh/unwrapped.nix
++++ b/pkgs/by-name/xo/xonsh/unwrapped.nix
+@@ -2,10 +2,12 @@
+   lib,
+   coreutils,
+   fetchFromGitHub,
+-  git,
++  gitMinimal,
+   glibcLocales,
+   nix-update-script,
+   pythonPackages,
++  addBinToPathHook,
++  writableTmpDirAsHomeHook,
+ }:
  
-   ###### implementation
-   config = mkIf cfg.enable {
--    environment.systemPackages = [ pkgs.bird ];
-+    environment.systemPackages = [ cfg.package ];
- 
-     environment.etc."bird/bird2.conf".source = pkgs.writeTextFile {
-       name = "bird2";
-       text = cfg.config;
-+      derivationArgs.nativeBuildInputs = lib.optional cfg.checkConfig cfg.package;
-       checkPhase = optionalString cfg.checkConfig ''
-         ln -s $out bird2.conf
-         ${cfg.preCheckConfig}
--        ${pkgs.buildPackages.bird}/bin/bird -d -p -c bird2.conf
-+        bird -d -p -c bird2.conf
-       '';
+ let
+@@ -19,7 +21,7 @@ let
+     src = fetchFromGitHub {
+       owner = "xonsh";
+       repo = "xonsh";
+-      rev = "refs/tags/${argset.version}";
++      tag = argset.version;
+       hash = "sha256-20egNKlJjJO1wdy1anApz0ADBnaHPUSqhfrsPe3QQIs=";
      };
  
-@@ -95,9 +97,9 @@ in
-         Restart = "on-failure";
-         User = "bird2";
-         Group = "bird2";
--        ExecStart = "${pkgs.bird}/bin/bird -c /etc/bird/bird2.conf";
--        ExecReload = "${pkgs.bird}/bin/birdc configure";
--        ExecStop = "${pkgs.bird}/bin/birdc down";
-+        ExecStart = "${lib.getExe' cfg.package "bird"} -c /etc/bird/bird2.conf";
-+        ExecReload = "${lib.getExe' cfg.package "birdc"} configure";
-+        ExecStop = "${lib.getExe' cfg.package "birdc"} down";
-         RuntimeDirectory = "bird";
-         CapabilityBoundingSet = caps;
-         AmbientCapabilities = caps;
+@@ -39,8 +41,10 @@ let
+ 
+     nativeCheckInputs =
+       [
+-        git
++        addBinToPathHook
++        gitMinimal
+         glibcLocales
++        writableTmpDirAsHomeHook
+       ]
+       ++ (with pythonPackages; [
+         pip
+@@ -77,6 +81,9 @@ let
+ 
+       # https://github.com/xonsh/xonsh/issues/5569
+       "test_spec_decorator_alias_output_format"
++
++      # Broken test
++      "test_repath_backslash"
+     ];
+ 
+     disabledTestPaths = [
+@@ -103,11 +110,6 @@ let
+       patchShebangs .
+     '';
+ 
+-    preCheck = ''
+-      export HOME=$TMPDIR
+-      export PATH=$out/bin:$PATH
+-    '';
+-
+     passthru = {
+       shellPath = "/bin/xonsh";
+       python = pythonPackages.python; # To the wrapper

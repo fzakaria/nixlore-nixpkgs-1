@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pandera: skip failing tests
-Date: Fri, 14 Feb 2025 11:11:37 +0000
-Message-ID: <382002.c2659015027@nixpkgs.nixlore.dev>
-In-Reply-To: <382002@nixpkgs.nixlore.dev>
-References: <382002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dscribe: fix build
+Date: Fri, 14 Feb 2025 11:12:08 +0000
+Message-ID: <382006.c2659015984@nixpkgs.nixlore.dev>
+In-Reply-To: <382006@nixpkgs.nixlore.dev>
+References: <382006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382002#issuecomment-2659015027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382006#issuecomment-2659015984
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,44 +16,46 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 382002`
+Command: `nixpkgs-review pr 382006`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 8 packages built:
 
-- python312Packages.pandera
-- python312Packages.pandera.dist
-- python313Packages.pandera
-- python313Packages.pandera.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pandera
-- python312Packages.pandera.dist
-- python313Packages.pandera
-- python313Packages.pandera.dist
+- molbar (python312Packages.molbar)
+- molbar.dist (python312Packages.molbar.dist)
+- python312Packages.dscribe
+- python312Packages.dscribe.dist
+- python313Packages.dscribe
+- python313Packages.dscribe.dist
+- python313Packages.molbar
+- python313Packages.molbar.dist
 
 ---
 ### `x86_64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :x: 8 packages failed to build:
 
-- python312Packages.pandera
-- python312Packages.pandera.dist
-- python313Packages.pandera
-- python313Packages.pandera.dist
+- molbar (python312Packages.molbar)
+- molbar.dist (python312Packages.molbar.dist)
+- python312Packages.dscribe
+- python312Packages.dscribe.dist
+- python313Packages.dscribe
+- python313Packages.dscribe.dist
+- python313Packages.molbar
+- python313Packages.molbar.dist
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :x: 8 packages failed to build:
 
-- python312Packages.pandera
-- python312Packages.pandera.dist
-- python313Packages.pandera
-- python313Packages.pandera.dist
+- molbar (python312Packages.molbar)
+- molbar.dist (python312Packages.molbar.dist)
+- python312Packages.dscribe
+- python312Packages.dscribe.dist
+- python313Packages.dscribe
+- python313Packages.dscribe.dist
+- python313Packages.molbar
+- python313Packages.molbar.dist

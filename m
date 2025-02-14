@@ -1,17 +1,18 @@
-From: "lasandell" <lasandell@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hamlib_4: 4.5.5 -> 4.6
-Date: Fri, 14 Feb 2025 01:10:17 +0000
-Message-ID: <372230.r2616538676@nixpkgs.nixlore.dev>
-In-Reply-To: <372230@nixpkgs.nixlore.dev>
-References: <372230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: Update logreader warning description
+Date: Fri, 14 Feb 2025 08:31:21 +0000
+Message-ID: <372187.c2658591666@nixpkgs.nixlore.dev>
+In-Reply-To: <372187@nixpkgs.nixlore.dev>
+References: <372187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372230#pullrequestreview-2616538676
-X-GitHub-Login: lasandell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372187#issuecomment-2658591666
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@provokateurin pushed 94307683c174357137ec99c2ea82b6ebe02c29a3. I originally wanted to remove the first sentence only, but then the rest sounded a little weird.
 
-Reviewed-by: lasandell <lasandell@users.noreply.github.com>
+Let me know if you're OK with that change, then I'd merge!
+That said, thanks for the upstream work for that in the logreader app :)

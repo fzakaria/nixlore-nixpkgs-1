@@ -1,19 +1,23 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_dorion:_5.0.1_=E2=86=92_6.7.1;_dorion:_build_fr?= =?utf-8?q?om_source?=
-Date: Fri, 14 Feb 2025 13:48:26 +0000
-Message-ID: <265771.c2659384954@nixpkgs.nixlore.dev>
+Date: Fri, 14 Feb 2025 15:51:51 +0000
+Message-ID: <265771.c2659686199@nixpkgs.nixlore.dev>
 In-Reply-To: <265771@nixpkgs.nixlore.dev>
 References: <265771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265771#issuecomment-2659384954
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265771#issuecomment-2659686199
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Def would appericate it if you could find out :P, I'm pretty clueless on this area tbh
+> > Def would appericate it if you could find out :P, I'm pretty clueless on this area tbh
+> 
+>     1. Init version 1.6 of gupnp-igd as `gupnp-igd_1_6`, depending on `gssdp_1_6` and in turn on `libsoup3`
+> 
+>     2. Update package libnice to use `gupnp-igd_1_6` instead of `gupnp-igd`
+> 
+>     3. Test if a) this builds and b) plays nicely with gstreamer
 
-1. Init version 1.6 of gupnp-igd as `gupnp-igd_1_6`, depending on `gssdp_1_6` and in turn on `libsoup3`
-2. Update package libnice to use `gupnp-igd_1_6` instead of `gupnp-igd`
-3. Test if a) this builds and b) plays nicely with gstreamer
+Should libnice be updated globally to use libsoup3 or just be a override?

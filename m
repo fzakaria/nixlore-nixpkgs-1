@@ -1,33 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.marus25.cortex-debug: 1.6.10 -> 1.12.1
-Date: Fri, 14 Feb 2025 12:40:08 +0000
-Message-ID: <382029.patch.0521237635b8@nixpkgs.nixlore.dev>
-In-Reply-To: <382029@nixpkgs.nixlore.dev>
-References: <382029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dscribe: fix build
+Date: Fri, 14 Feb 2025 12:40:14 +0000
+Message-ID: <382006.c2659238068@nixpkgs.nixlore.dev>
+In-Reply-To: <382006@nixpkgs.nixlore.dev>
+References: <382006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382029/commits/0521237635b870be3e11704287180ecdb61b4cc9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382006#issuecomment-2659238068
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/marus25.cortex-debug/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/marus25.cortex-debug/default.nix b/pkgs/applications/editors/vscode/extensions/marus25.cortex-debug/default.nix
-index e0fcee449198..19fa9e22929e 100644
---- a/pkgs/applications/editors/vscode/extensions/marus25.cortex-debug/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/marus25.cortex-debug/default.nix
-@@ -4,8 +4,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "cortex-debug";
-     publisher = "marus25";
--    version = "1.6.10";
--    hash = "sha256-6b3JDkX6Xd91VE1h7gYyeukxLsBkn/nNzDQgBm0axRA=";
-+    version = "1.12.1";
-+    hash = "sha256-ioK6gwtkaAcfxn11lqpwhrpILSfft/byeEqoEtJIfM0=";
-   };
-   meta = {
-     changelog = "https://marketplace.visualstudio.com/items/marus25.cortex-debug/changelog";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382006`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- molbar (python312Packages.molbar)
+- molbar.dist (python312Packages.molbar.dist)
+- python312Packages.dscribe
+- python312Packages.dscribe.dist
+- python313Packages.dscribe
+- python313Packages.dscribe.dist
+- python313Packages.molbar
+- python313Packages.molbar.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- molbar (python312Packages.molbar)
+- molbar.dist (python312Packages.molbar.dist)
+- python312Packages.dscribe
+- python312Packages.dscribe.dist
+- python313Packages.dscribe
+- python313Packages.dscribe.dist
+- python313Packages.molbar
+- python313Packages.molbar.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- molbar (python312Packages.molbar)
+- molbar.dist (python312Packages.molbar.dist)
+- python312Packages.dscribe
+- python312Packages.dscribe.dist
+- python313Packages.dscribe
+- python313Packages.dscribe.dist
+- python313Packages.molbar
+- python313Packages.molbar.dist

@@ -1,54 +1,55 @@
 From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] rustc: fix combining no_std targets with other targets
-Date: Fri, 14 Feb 2025 23:55:10 +0000
-Message-ID: <382166.patch.3c05014b0d7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] rustc: enable bpfe library targets
+Date: Fri, 14 Feb 2025 23:55:11 +0000
+Message-ID: <382166.patch.d13c171fa5c7@nixpkgs.nixlore.dev>
 In-Reply-To: <382166@nixpkgs.nixlore.dev>
 References: <382166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382166/commits/3c05014b0d7cf44bd783dbf9bedbf6a02138cf2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382166/commits/d13c171fa5c7c53f3d254c3b85a883089191bfd5
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/rust/1_84.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/development/compilers/rust/rustc.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/compilers/rust/1_84.nix b/pkgs/development/compilers/rust/1_84.nix
-index 5a076c84c88c..149d43e99ef7 100644
---- a/pkgs/development/compilers/rust/1_84.nix
-+++ b/pkgs/development/compilers/rust/1_84.nix
-@@ -28,6 +28,7 @@
-   llvm_19,
-   wrapCCWith,
-   overrideCC,
-+  fetchpatch,
- }@args:
- let
-   llvmSharedFor =
-@@ -50,6 +51,16 @@ import ./default.nix
-     rustcVersion = "1.84.1";
-     rustcSha256 = "Xi+11JYopUn3Zxssz5hVqzef1EKDGnwq8W4M3MMbs3U=";
- 
-+    rustcPatches = [
-+      # Fix for including no_std targets by default, shipping in Rust 1.87
-+      # https://github.com/rust-lang/rust/pull/137073
-+      (fetchpatch {
-+        name = "bootstrap-skip-nostd-docs";
-+        url = "https://github.com/rust-lang/rust/commit/97962d7643300b91c102496ba3ab6d9279d2c536.patch";
-+        hash = "sha256-DKl9PWqJP3mX4B1pFeRLQ8/sO6mx1JhbmVLTOOMLZI4=";
-+      })
-+    ];
-+
-     llvmSharedForBuild = llvmSharedFor pkgsBuildBuild;
-     llvmSharedForHost = llvmSharedFor pkgsBuildHost;
-     llvmSharedForTarget = llvmSharedFor pkgsBuildTarget;
-@@ -135,5 +146,6 @@ import ./default.nix
-       "wrapCCWith"
-       "overrideCC"
-       "pkgsHostTarget"
-+      "fetchpatch"
-     ]
-   )
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index e3aa4e772511..6e8dfcc023c9 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -157,23 +157,22 @@ stdenv.mkDerivation (finalAttrs: {
+         concatStringsSep "," (
+           [
+             stdenv.targetPlatform.rust.rustcTargetSpec
+-
+-            # Other targets that don't need any extra dependencies to build.
+           ]
++          # Other targets that don't need any extra dependencies to build.
+           ++ optionals (!fastCross) [
+             "wasm32-unknown-unknown"
+-
+-            # (build!=target): When cross-building a compiler we need to add
+-            # the build platform as well so rustc can compile build.rs
+-            # scripts.
++            "bpfel-unknown-none"
++            "bpfeb-unknown-none"
+           ]
++          # (build!=target): When cross-building a compiler we need to add
++          # the build platform as well so rustc can compile build.rs
++          # scripts.
+           ++ optionals (stdenv.buildPlatform != stdenv.targetPlatform && !fastCross) [
+             stdenv.buildPlatform.rust.rustcTargetSpec
+-
+-            # (host!=target): When building a cross-targeting compiler we
+-            # need to add the host platform as well so rustc can compile
+-            # build.rs scripts.
+           ]
++          # (host!=target): When building a cross-targeting compiler we
++          # need to add the host platform as well so rustc can compile
++          # build.rs scripts.
+           ++ optionals (stdenv.hostPlatform != stdenv.targetPlatform && !fastCross) [
+             stdenv.hostPlatform.rust.rustcTargetSpec
+           ]

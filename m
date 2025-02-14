@@ -1,26 +1,19 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "guitargeek" <guitargeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fractal: 10 -> 10.1
-Date: Fri, 14 Feb 2025 17:56:35 +0000
-Message-ID: <382103.c2659944600@nixpkgs.nixlore.dev>
-In-Reply-To: <382103@nixpkgs.nixlore.dev>
-References: <382103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xrootd: disable features requiring isa-l if not available
+Date: Fri, 14 Feb 2025 18:04:28 +0000
+Message-ID: <382105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382103#issuecomment-2659944600
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382105
+X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Follows up on #371486, which disable isa-l for a specific platform (aarch64-darwin).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382103`
+This makes xrootd and dependent packages like ROOT build again on Apple silicon.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fractal
+GitHub: https://github.com/NixOS/nixpkgs/pull/382105
+base-commit: 795a271ba11f5a7875e314d2d197a7bd361e695f

@@ -1,15 +1,15 @@
-From: "messicyx0820" <messicyx0820@users.noreply.github.com>
+From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] manga-ocr: 0.1.12 -> 0.1.13
-Date: Mon, 10 Feb 2025 03:14:37 +0000
-Message-ID: <350050.c2646826762@nixpkgs.nixlore.dev>
-In-Reply-To: <350050@nixpkgs.nixlore.dev>
-References: <350050@nixpkgs.nixlore.dev>
+Subject: Re: Incus: Creating new containers/vms blocked by apparmor
+Date: Fri, 14 Feb 2025 09:17:08 +0000
+Message-ID: <350012.c2658699430@nixpkgs.nixlore.dev>
+In-Reply-To: <350012@nixpkgs.nixlore.dev>
+References: <350012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350050#issuecomment-2646826762
-X-GitHub-Login: messicyx0820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350012#issuecomment-2658699430
+X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![Uploading 29381f30e924b899cda98b5f31528f9b0b7bf6a7.jpeg…]()
+@NixOS/lxc Maybe someone can take a look at this issue? I tried [some AppArmor profiles](https://discuss.linuxcontainers.org/t/creating-new-containers-vms-blocked-by-apparmor-on-nixos/21908/8?u=makisekurisu) but they do not apply to the gnutar launched by incusd.

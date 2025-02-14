@@ -1,109 +1,47 @@
-From: "linuxmobile" <linuxmobile@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nushell: nushellMsgPackz broken pipe
-Date: Fri, 14 Feb 2025 22:13:20 +0000
-Message-ID: <382152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] system76-firmware: 1.0.50 -> 1.0.69
+Date: Fri, 14 Feb 2025 22:17:15 +0000
+Message-ID: <382153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382152
-X-GitHub-Login: linuxmobile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382153
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Unstable (25.05)
+Updates to 1.0.69 as 1.0.68 updated the public key and causes it to break. This also removes the Cargo.lock file and uses cargoHash instead similar to other Rust packages.
 
-### Describe the bug
-
-I updated today, and apparently Nushell is broken.
-
-### Steps to reproduce
-
-Switch or Use unstable branch, and `nix-shell -p nushell`
-
-### Expected behaviour
-
-Install nushell fine. idk
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-nushellMsgPackz> building '/nix/store/h4vqzxrxdfan0h0zvc3kb7agli87smh1-nushellMsgPackz.drv'
-perl-5.40.0-env> building '/nix/store/ma1r7m1vh5qbxlminx40rkpln1qglvm3-perl-5.40.0-env.drv'
-wireplumber-extra-scrips> created 0 symlinks in user environment
-wireplumber-lv2-plugins> created 0 symlinks in user environment
-nushellMsgPackz> Error: nu::shell::io::broken_pipe
-nushellMsgPackz>
-nushellMsgPackz>   × I/O error
-nushellMsgPackz>   ╰─▶   × PluginWrite could not flush
-nushellMsgPackz>
-nushellMsgPackz>    ╭────
-nushellMsgPackz>  1 │ crates/nu-plugin-core/src/interface/mod.rs:117:17
-nushellMsgPackz>    · ────────────────────────┬────────────────────────
-nushellMsgPackz>    ·                         ╰── Broken pipe
-nushellMsgPackz>    ╰────
-nushellMsgPackz>
-X-Restart-Triggers-reload-systemd-vconsole-setup> building '/nix/store/4f453ka36b3sxsbnwhkygnjz3adha8bj-X-Restart-Triggers-reload-systemd-vconsole-setup.drv'
-perl-5.40.0-env> created 481 symlinks in user environment
-error: builder for '/nix/store/h4vqzxrxdfan0h0zvc3kb7agli87smh1-nushellMsgPackz.drv' failed with exit code 1;
-       last 11 log lines:
-       > Error: nu::shell::io::broken_pipe
-       >
-       >   × I/O error
-       >   ╰─▶   × PluginWrite could not flush
-       >
-       >    ╭────
-       >  1 │ crates/nu-plugin-core/src/interface/mod.rs:117:17
-       >    · ────────────────────────┬────────────────────────
-       >    ·                         ╰── Broken pipe
-       >    ╰────
-       >
-       For full logs, run 'nix log /nix/store/h4vqzxrxdfan0h0zvc3kb7agli87smh1-nushellMsgPackz.drv'.
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-```nu
-●   nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.13.1-cachyos, NixOS, 25.05 (Warbler), 25.05.20250201.3a22805`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.91.1
-System type: x86_64-linux
-Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/linuxmobile/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/linuxmobile/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/linuxmobile/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/linuxmobile/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/zvgjy210k4inc0gwbhy0z83ifvaccs2k-lix-2.91.1/share`
- - nixpkgs: `/nix/store/hjb1rqv2mfs5ny47amj2gsc8xk05x5g6-source`
-```
-
-### Notify maintainers
-
-
-@Br1ght0ne @johntitor @joaquintrinanes 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-_No response_
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/382152
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382153
+base-commit: 1d3bf99c0be4f637107665a6eed6eee761cfb4af

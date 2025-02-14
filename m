@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio-warp: 1.0.8 -> 1.1.0
-Date: Fri, 14 Feb 2025 09:57:41 +0000
-Message-ID: <381999.patch.30d2e2d79684@nixpkgs.nixlore.dev>
-In-Reply-To: <381999@nixpkgs.nixlore.dev>
-References: <381999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openrgb: 0.9 -> 1.0rc1
+Date: Fri, 14 Feb 2025 09:58:23 +0000
+Message-ID: <381881.rc1955872260@nixpkgs.nixlore.dev>
+In-Reply-To: <381881.rc1955711854@nixpkgs.nixlore.dev>
+References: <381881@nixpkgs.nixlore.dev> <381881.rc1955711854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381999/commits/30d2e2d796847a98ad0cf638bcf9a5695abad1e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381881#discussion_r1955872260
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minio-warp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/op/openrgb/package.nix b/pkgs/by-name/op/openrgb/package.nix
+> @@ -14,13 +14,13 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "openrgb";
+> -  version = "0.9";
+> +  version = "0.9-unstable-2025-02-13";
 
-diff --git a/pkgs/by-name/mi/minio-warp/package.nix b/pkgs/by-name/mi/minio-warp/package.nix
-index 6b5ad34ee504..123bc96b7e3e 100644
---- a/pkgs/by-name/mi/minio-warp/package.nix
-+++ b/pkgs/by-name/mi/minio-warp/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "minio-warp";
--  version = "1.0.8";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "warp";
-     rev = "v${version}";
--    hash = "sha256-kME4yafNZtHDF/EAIG8qR4PH6HlokIfdBAJH+ibl5ro=";
-+    hash = "sha256-8GQ0rSy+bzji1IZu6vHEXjYVVuQSLlSCwWmzjLE9a+A=";
-   };
- 
--  vendorHash = "sha256-073ssCOh0CiiJaatwzhNrwpe2QO21iC6GSkwVtsmYjs=";
-+  vendorHash = "sha256-Qyb8ivuZplbOIxoS2cC+2FSZbW7CnChv1jaIKkCzgN4=";
- 
-   # See .goreleaser.yml
-   ldflags = [
+> PS: My PR is in the interest of users.
+> I have no problem managing my apps on my side and supporting them on my version.
+> I am not looking for confrontation on the subject and in no way to disturb you.
+
+Neither am I, we are on the same side here :)
+
+Sorry If my comments made it seem otherwise.
+
+> But I am very very surprised by your answer.
+> I have the impression that you are not aware of the gap in change that there has been in openRGB and I also deplore the fact that it does not make a release.
+
+I'm aware. I use the software. I'm just voicing another perspective.
+
+> But I think that users deserve to be given better hardware support.
+
+And I think they deserve stability ;)
+
+We don't set the default kernel to linuxPackages.latest after all, do we?

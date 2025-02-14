@@ -1,47 +1,21 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ci/eval: make eval for non-native platforms less incorrect
-Date: Fri, 14 Feb 2025 15:43:00 +0000
-Message-ID: <378922.c2659662199@nixpkgs.nixlore.dev>
+Date: Fri, 14 Feb 2025 16:37:43 +0000
+Message-ID: <378922.c2659791313@nixpkgs.nixlore.dev>
 In-Reply-To: <378922@nixpkgs.nixlore.dev>
 References: <378922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378922#issuecomment-2659662199
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378922#issuecomment-2659791313
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you point me to where that happens? I can't find it.
+Ah, thanks. So the `builtins.currentSystem` part happens in the `top-level/release-...` code. From what you wrote in the PR description, I understood this to be somewhere in the expressions for chromedriver, electron etc. - but couldn't find it at all there.
 
-Hm sure, I can try. If you want me to go into more detail, let me know.
+This whole thing seems to be equivalent to "Should we run eval for the different platforms on *those* platforms directly?". Like, right now we run all of the 4 eval jobs on x86_64-linux. We could run them on the other 3 available GitHub runners, though - aarch64-linux, and both as -darwin as well. Would we expect eval to be any worse in that case? Surely not. Clearly, we could only benefit from having `builtins.currentSystem` have the right value.
 
-https://github.com/NixOS/nixpkgs/blob/05397ad81e567553c7abde2b1238d3f07c17269f/ci/eval/default.nix#L91-L102
+If we can achieve the same with this setting and we don't need to switch to other runners (which not be available in the same number as the x86_64 runners) - even better.
 
-calls
-
-https://github.com/NixOS/nixpkgs/blob/66aea4c4e5762ba0e46907059f25630e1ae98f69/pkgs/top-level/release-attrpaths-parallel.nix#L19-L22
-
-which in turn calls 
-
-https://github.com/NixOS/nixpkgs/blob/05397ad81e567553c7abde2b1238d3f07c17269f/pkgs/top-level/release-outpaths.nix#L21-L25
-
-`--arg systems "[ \"$system\" ]"` becomes `supportedSystems` passed to `pkgs/top-level/release.nix`.
-
-https://github.com/NixOS/nixpkgs/blob/66aea4c4e5762ba0e46907059f25630e1ae98f69/pkgs/top-level/release.nix#L12-L15
-
-and there `system` defaults to `builtins.currentSystem`.
-
-Even if multiple `supportedSystems` are passed to `pkgs/top-level/release.nix`, only a single `pkgs` is instantiated for `system` because of performance reasons.
-
-https://github.com/NixOS/nixpkgs/blob/66aea4c4e5762ba0e46907059f25630e1ae98f69/pkgs/top-level/release.nix#L61-L65
-
-https://github.com/NixOS/nixpkgs/blob/66aea4c4e5762ba0e46907059f25630e1ae98f69/pkgs/top-level/release-lib.nix#L40
-
-`pkgs/top-level/release.nix` itself solves the `pkgs.hostPlatform` conditionals based on the passed `system` and then queries the available platforms for the resulting attribute path.
-
-Changing `system ? builtins.currentSystem` to `system ? lib.head supportedSystems` may seem like an easy alternative fix to this PR here, but is brittle in its own ways.
-
-We could also modify the chain of imports to pass `system` from start to end and add that, instead of `systems`.
-
-But then that doesn't fix the impure test I mentioned in my commit and opening comment.
+So I don't see any reason why we should *not* to this.

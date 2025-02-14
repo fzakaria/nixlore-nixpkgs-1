@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] home-assistant: 2025.2.3 -> 2025.2.4
-Date: Fri, 14 Feb 2025 23:08:05 +0000
-Message-ID: <382136.merged.1739574485@nixpkgs.nixlore.dev>
-In-Reply-To: <382136@nixpkgs.nixlore.dev>
-References: <382136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feluda: init at 1.3.0
+Date: Fri, 14 Feb 2025 23:15:25 +0000
+Message-ID: <382154.rc1956830154@nixpkgs.nixlore.dev>
+In-Reply-To: <382154.patch.c9a51490b1db@nixpkgs.nixlore.dev>
+References: <382154@nixpkgs.nixlore.dev> <382154.patch.c9a51490b1db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382136
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382154#discussion_r1956830154
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c74556efb9fc82a89c39ac11854a4e48a241f3dc.
+> diff --git a/pkgs/by-name/fe/feluda/package.nix b/pkgs/by-name/fe/feluda/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  pname = "feluda";
+> +  version = "1.3.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "anistark";
+> +    repo = "feluda";
+> +    tag = "1.3.0";
+> +    hash = "sha256-";
+
+doesn't work like that. You have to put the hash too. sha256- is just the prefix

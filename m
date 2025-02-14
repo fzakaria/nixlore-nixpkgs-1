@@ -1,39 +1,40 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] cargo-lambda: remove with lib; usage
-Date: Fri, 14 Feb 2025 09:53:18 +0000
-Message-ID: <381997.patch.40c4716d8c96@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] gancio: 1.22.0 -> 1.23.1
+Date: Fri, 14 Feb 2025 09:53:19 +0000
+Message-ID: <381997.patch.66355555192e@nixpkgs.nixlore.dev>
 In-Reply-To: <381997@nixpkgs.nixlore.dev>
 References: <381997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/40c4716d8c967b6e02a213531ddeaf9121f6a183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/66355555192e0e76228ed172e710ecc23786d262
 X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d512a965fac44cca8dc98d1feb1a494e2793f038)
+(cherry picked from commit 3607888438881d7a182560e967c11f9896b950dd)
 ---
- pkgs/by-name/ca/cargo-lambda/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ga/gancio/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-lambda/package.nix b/pkgs/by-name/ca/cargo-lambda/package.nix
-index f7d73ced3ba1..45c2adbe541b 100644
---- a/pkgs/by-name/ca/cargo-lambda/package.nix
-+++ b/pkgs/by-name/ca/cargo-lambda/package.nix
-@@ -59,12 +59,12 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/by-name/ga/gancio/package.nix b/pkgs/by-name/ga/gancio/package.nix
+index 6c71be9b1756..cbed41a20d1a 100644
+--- a/pkgs/by-name/ga/gancio/package.nix
++++ b/pkgs/by-name/ga/gancio/package.nix
+@@ -19,14 +19,14 @@
  
-   passthru.updateScript = nix-update-script { };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gancio";
+-  version = "1.22.0";
++  version = "1.23.1";
  
--  meta = with lib; {
-+  meta = {
-     description = "Cargo subcommand to help you work with AWS Lambda";
-     mainProgram = "cargo-lambda";
-     homepage = "https://cargo-lambda.info";
--    license = licenses.mit;
--    maintainers = with maintainers; [
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-       taylor1791
-       calavera
-     ];
+   src = fetchFromGitLab {
+     domain = "framagit.org";
+     owner = "les";
+     repo = "gancio";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-aKZnMtxKEjnvNLoFPnXxxvhj4jmK109+7qF2vZdERpw=";
++    hash = "sha256-mX+6MhuvfrQFiqheM2iWrXZAzQcAzGfjSSVGX60pfXs=";
+   };
+ 
+   offlineCache = fetchYarnDeps {

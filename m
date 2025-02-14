@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-snmp-exporter: 0.26.0 -> 0.28.0
-Date: Fri, 14 Feb 2025 13:54:26 +0000
-Message-ID: <370778.merged.1739541266@nixpkgs.nixlore.dev>
-In-Reply-To: <370778@nixpkgs.nixlore.dev>
-References: <370778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] git: reorder and tidy build process
+Date: Fri, 14 Feb 2025 16:59:05 +0000
+Message-ID: <370888.c2659834874@nixpkgs.nixlore.dev>
+In-Reply-To: <370888@nixpkgs.nixlore.dev>
+References: <370888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370778
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370888#issuecomment-2659834874
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 335958709c637736c44fdfde6f8b7ca5c6bc8da0.
+I'm just watching a build now, and at least for `gitSVN` it seems some of the documentation is still being built during the build phase, which implies _something_ isn't working as expected for this fix just yet.

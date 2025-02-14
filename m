@@ -1,25 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "meator" <meator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: disable telemetry by default
-Date: Fri, 14 Feb 2025 16:12:05 +0000
-Message-ID: <381817.c2659736152@nixpkgs.nixlore.dev>
-In-Reply-To: <381817@nixpkgs.nixlore.dev>
-References: <381817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hxtools: fix shebangs
+Date: Fri, 14 Feb 2025 16:27:57 +0000
+Message-ID: <382023.rc1956418230@nixpkgs.nixlore.dev>
+In-Reply-To: <382023.rc1956138490@nixpkgs.nixlore.dev>
+References: <382023@nixpkgs.nixlore.dev> <382023.rc1956138490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381817#issuecomment-2659736152
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382023#discussion_r1956418230
+X-GitHub-Login: meator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> we could discuss in a topic some kind of SLA/SLO for maintainer review opportunity before getting to merge a change
+> diff --git a/pkgs/by-name/hx/hxtools/package.nix b/pkgs/by-name/hx/hxtools/package.nix
+> @@ -27,6 +29,14 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  preConfigure = ''
+> +    # patchShebangs doesn't pick up smm/extract_dfqshared.pm by default, because
+> +    # it is not executable in source tarball. This file is made executable during
+> +    # the install process.
+> +    chmod +x smm/extract_dfqshared.pm
+> +    patchShebangs .
+> +  '';
+> +
 
-It is already in the [doc]:
-> We also allow other non-maintainer committers to merge changes to the package,
-provided enough time and priority has been given to the maintainer.
-
-> For most packages, we expect committers to wait at least a week before merging
-changes not endorsed by a package maintainer (which may be themselves). This should leave enough time
-for the maintainers to provide feedback.
-
-[doc]: https://github.com/NixOS/nixpkgs/blob/66aea4c4e5762ba0e46907059f25630e1ae98f69/maintainers/README.md?plain=1#L17C1-L22C41
+I didn't know that it worked that way. My misplacement of `perl` in `nativeBuildInputs` has presumably prevented this phase from functioning correctly.

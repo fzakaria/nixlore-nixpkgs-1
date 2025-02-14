@@ -1,27 +1,27 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] androidenv: upgrade to repository2-3
-Date: Fri, 14 Feb 2025 21:36:36 +0000
-Message-ID: <360151.rc1956747076@nixpkgs.nixlore.dev>
-In-Reply-To: <360151.rc1956723209@nixpkgs.nixlore.dev>
-References: <360151@nixpkgs.nixlore.dev> <360151.rc1956723209@nixpkgs.nixlore.dev>
+Date: Fri, 14 Feb 2025 21:37:16 +0000
+Message-ID: <360151.rc1956747607@nixpkgs.nixlore.dev>
+In-Reply-To: <360151.rc1956722253@nixpkgs.nixlore.dev>
+References: <360151@nixpkgs.nixlore.dev> <360151.rc1956722253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360151#discussion_r1956747076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360151#discussion_r1956747607
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
-> @@ -26,10 +26,36 @@
+> diff --git a/pkgs/development/mobile/androidenv/default.nix b/pkgs/development/mobile/androidenv/default.nix
+> @@ -29,9 +29,15 @@ rec {
 > [...]
-> +      || system == "aarch64-darwin";
-> +  includeEmulatorInternal = lib.warnIf (!supportedBinariesInternal && includeEmulator)
-> +    "Emulators are not supported for ${stdenv.hostPlatform.system}"
-> +    (supportedBinariesInternal && includeEmulator);
-> +  includeSystemImagesInternal = lib.warnIf (!supportedBinariesInternal && includeSystemImages)
-> +    "SystemImages are not supported for ${stdenv.hostPlatform.system}"
-> +    (supportedBinariesInternal && includeSystemImages);
-> +  includeNDKInternal =  lib.warnIf (!supportedBinariesInternal && includeNDK)
+> +      with pkgs.stdenv.hostPlatform;
+> +      system == "x86_64-linux" || system == "x86_64-darwin" || system == "aarch64-darwin";
+> +    includeSystemImages =
+> +      with pkgs.stdenv.hostPlatform;
+> +      system == "x86_64-linux" || system == "x86_64-darwin" || system == "aarch64-darwin";
+> +    includeNDK =
+> +      with pkgs.stdenv.hostPlatform;
+> +      system == "x86_64-linux" || system == "x86_64-darwin" || system == "aarch64-darwin";
 
-Yeah, I will need to play around with it over the next day or two, I think
+If there's a NDK package or similar for the current arch, we link it in. Otherwise we just eval warn about it.

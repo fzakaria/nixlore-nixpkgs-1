@@ -1,15 +1,26 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rke: 1.7.1 -> 1.7.2
-Date: Fri, 14 Feb 2025 20:12:10 +0000
-Message-ID: <375722.merged.1739563930@nixpkgs.nixlore.dev>
-In-Reply-To: <375722@nixpkgs.nixlore.dev>
-References: <375722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] juju: 3.6.1 -> 3.6.2
+Date: Fri, 14 Feb 2025 20:25:53 +0000
+Message-ID: <375612.c2660200482@nixpkgs.nixlore.dev>
+In-Reply-To: <375612@nixpkgs.nixlore.dev>
+References: <375612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375612#issuecomment-2660200482
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 134c9771a626f6540a46c8f208420e445c6904b1.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375612`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- juju

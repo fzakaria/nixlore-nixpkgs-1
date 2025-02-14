@@ -1,15 +1,26 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.microsoft-kiota-abstractions: 1.9.1 -> 1.9.2
-Date: Fri, 14 Feb 2025 00:18:31 +0000
-Message-ID: <381902.merged.1739492311@nixpkgs.nixlore.dev>
-In-Reply-To: <381902@nixpkgs.nixlore.dev>
-References: <381902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bucketloot: init at 2.0
+Date: Fri, 14 Feb 2025 00:20:01 +0000
+Message-ID: <381907.c2657979494@nixpkgs.nixlore.dev>
+In-Reply-To: <381907@nixpkgs.nixlore.dev>
+References: <381907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381907#issuecomment-2657979494
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d33421368e2414cb8b10079c3b822757a18662b8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381907`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bucketloot

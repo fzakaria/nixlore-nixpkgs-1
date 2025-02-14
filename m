@@ -1,19 +1,28 @@
-From: "jflanglois" <jflanglois@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kmscon: fix virtual terminal logout bug
-Date: Fri, 14 Feb 2025 17:31:58 +0000
-Message-ID: <381512.r2618424770@nixpkgs.nixlore.dev>
-In-Reply-To: <381512@nixpkgs.nixlore.dev>
-References: <381512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zoom-us: fix memory usage bug, add test, update
+Date: Fri, 14 Feb 2025 17:39:00 +0000
+Message-ID: <381281.rc1956511189@nixpkgs.nixlore.dev>
+In-Reply-To: <381281.patch.4357610c85cc@nixpkgs.nixlore.dev>
+References: <381281@nixpkgs.nixlore.dev> <381281.patch.4357610c85cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381512#pullrequestreview-2618424770
-X-GitHub-Login: jflanglois
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381281#discussion_r1956511189
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
+> @@ -220,6 +228,7 @@ stdenv.mkDerivation {
+>    dontPatchELF = true;
+>  
+>    passthru.updateScript = ./update.sh;
+> +  passthru.tests.startwindow = callPackage ./test.nix { };
 
-[Works for me!](https://github.com/NixOS/nixpkgs/issues/315198#issuecomment-2659897553)
+Future PR: this should do something like this, so that it tests the derivation that it's attached to in the presence of overrides.
 
-Reviewed-by: jflanglois <jflanglois@users.noreply.github.com>
+```suggestion
+  passthru.tests.startwindow = callPackage ./test.nix {
+    zoom-us = finalAttrs.finalPackage;
+  };
+```

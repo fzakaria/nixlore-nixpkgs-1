@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "aftix" <aftix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] posting: init at 2.3.0
-Date: Fri, 14 Feb 2025 00:52:59 +0000
-Message-ID: <353386.merged.1739494379@nixpkgs.nixlore.dev>
-In-Reply-To: <353386@nixpkgs.nixlore.dev>
-References: <353386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.port-scan: init at 1.0.1-unstable-2024-12-23
+Date: Fri, 14 Feb 2025 23:40:37 +0000
+Message-ID: <353224.c2660491956@nixpkgs.nixlore.dev>
+In-Reply-To: <353224@nixpkgs.nixlore.dev>
+References: <353224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353386
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353224#issuecomment-2660491956
+X-GitHub-Login: aftix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bf98eb31e0e96fc2247d427cdc3d69ba724df16.
+Closing as upstream is now deprecated

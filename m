@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruffle: nightly-2025-01-04 -> nightly-2025-01-25
-Date: Fri, 14 Feb 2025 18:12:34 +0000
-Message-ID: <376808.merged.1739556754@nixpkgs.nixlore.dev>
-In-Reply-To: <376808@nixpkgs.nixlore.dev>
-References: <376808@nixpkgs.nixlore.dev>
+Subject: Re: code-cursor: investigate using hashes from API to speed up update.sh
+Date: Fri, 14 Feb 2025 18:25:30 +0000
+Message-ID: <376791.c2660001092@nixpkgs.nixlore.dev>
+In-Reply-To: <376791@nixpkgs.nixlore.dev>
+References: <376791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376808
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376791#issuecomment-2660001092
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56af2136c24df4a83ffdc974c7a6125e0215a0d6.
+Closing due to a lack of interest on the part of the suggester

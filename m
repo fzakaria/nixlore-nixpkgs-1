@@ -1,29 +1,29 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] umu-launcher: 1.1.4 -> 1.2.5 & init pyzstd
-Date: Fri, 14 Feb 2025 08:12:07 +0000
-Message-ID: <381975.c2658550629@nixpkgs.nixlore.dev>
-In-Reply-To: <381975@nixpkgs.nixlore.dev>
-References: <381975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] volta: 1.0.1 -> 2.0.2
+Date: Fri, 14 Feb 2025 08:12:11 +0000
+Message-ID: <381932.rc1955717456@nixpkgs.nixlore.dev>
+In-Reply-To: <381932.patch.4012dc66c081@nixpkgs.nixlore.dev>
+References: <381932@nixpkgs.nixlore.dev> <381932.patch.4012dc66c081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381975#issuecomment-2658550629
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381932#discussion_r1955717456
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/vo/volta/package.nix b/pkgs/by-name/vo/volta/package.nix
+> @@ -9,23 +9,17 @@
+> [...]
+>    pname = "volta";
+> -  version = "1.1.1";
+> +  version = "2.0.2";
+>  
+>    src = fetchFromGitHub {
+>      owner = "volta-cli";
+>      repo = "volta";
+>      rev = "v${version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 381975`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pyzstd
-- python313Packages.pyzstd
-- umu-launcher
-- umu-launcher-unwrapped
+```suggestion
+    tag = "v${version}";
+```

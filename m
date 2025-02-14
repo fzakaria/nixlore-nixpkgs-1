@@ -1,43 +1,50 @@
-From: "r4v3n6101" <raven6107@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] gzdoom: add r4v3n6101 as maintainer zmusic: add r4v3n6101 as maintainer
-Date: Fri, 14 Feb 2025 16:11:00 +0000
-Message-ID: <382087.patch.f01992f743bb@nixpkgs.nixlore.dev>
-In-Reply-To: <382087@nixpkgs.nixlore.dev>
-References: <382087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.textnets: fix build on darwin, python312Packages.blis: fallback to generic architecure when needed
+Date: Fri, 14 Feb 2025 16:14:00 +0000
+Message-ID: <382088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382087/commits/f01992f743bb5ea7eb55300c23896821b16f385d
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382088
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gz/gzdoom/package.nix | 1 +
- pkgs/by-name/zm/zmusic/package.nix | 1 +
- 2 files changed, 2 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/gz/gzdoom/package.nix b/pkgs/by-name/gz/gzdoom/package.nix
-index e0f3fbd2a66e..0a71bda14202 100644
---- a/pkgs/by-name/gz/gzdoom/package.nix
-+++ b/pkgs/by-name/gz/gzdoom/package.nix
-@@ -123,6 +123,7 @@ stdenv.mkDerivation rec {
-       azahi
-       lassulus
-       Gliczy
-+      r4v3n6101
-     ];
-   };
- }
-diff --git a/pkgs/by-name/zm/zmusic/package.nix b/pkgs/by-name/zm/zmusic/package.nix
-index c9f1cf10187d..e68cb3db7368 100644
---- a/pkgs/by-name/zm/zmusic/package.nix
-+++ b/pkgs/by-name/zm/zmusic/package.nix
-@@ -64,6 +64,7 @@ stdenv.mkDerivation rec {
-       azahi
-       lassulus
-       Gliczy
-+      r4v3n6101
-     ];
-   };
- }
+- **python312Packages.blis: fallback to generic architecure when needed**
+- **python312Packages.textnets: fix build on darwin**
+
+cc @jboynyc @NickCao
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382088
+base-commit: d6b73d3212d9987e0488d47a69a3165bbca0b809

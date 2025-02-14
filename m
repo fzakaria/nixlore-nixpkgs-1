@@ -1,15 +1,15 @@
-From: "R1kaB3rN" <R1kaB3rN@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] umu-launcher: 1.1.4 -> 1.2.5 & init pyzstd
-Date: Fri, 14 Feb 2025 16:52:53 +0000
-Message-ID: <381975.r2618327798@nixpkgs.nixlore.dev>
-In-Reply-To: <381975@nixpkgs.nixlore.dev>
-References: <381975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tabby: v0.23.1 -> v0.24.0
+Date: Fri, 14 Feb 2025 16:56:05 +0000
+Message-ID: <381784.c2659828600@nixpkgs.nixlore.dev>
+In-Reply-To: <381784@nixpkgs.nixlore.dev>
+References: <381784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381975#pullrequestreview-2618327798
-X-GitHub-Login: R1kaB3rN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381784#issuecomment-2659828600
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Appreciate your patience, was thinking more like `tabby: set update script` -> `tabby: use useFetchCargoVendor`

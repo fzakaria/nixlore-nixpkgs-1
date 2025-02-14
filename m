@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garnet: 1.0.54 -> 1.0.55
-Date: Fri, 14 Feb 2025 19:30:56 +0000
-Message-ID: <381092.c2660112758@nixpkgs.nixlore.dev>
-In-Reply-To: <381092@nixpkgs.nixlore.dev>
-References: <381092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] v2raya: 2.2.6.3 -> 2.2.6.6
+Date: Fri, 14 Feb 2025 20:02:00 +0000
+Message-ID: <381146.merged.1739563320@nixpkgs.nixlore.dev>
+In-Reply-To: <381146@nixpkgs.nixlore.dev>
+References: <381146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381092#issuecomment-2660112758
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381146
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #382123
+Merged into master as acba631a46ddd30f5fa0172950a9096b1cfe804f.

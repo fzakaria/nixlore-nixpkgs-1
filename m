@@ -1,28 +1,26 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.eth-account: 0.13.4 -> 0.13.5
-Date: Fri, 14 Feb 2025 14:30:02 +0000
-Message-ID: <382069.patch.31f600f01400@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.web3: 7.6.1 -> 7.8.0
+Date: Fri, 14 Feb 2025 14:30:03 +0000
+Message-ID: <382069.patch.05d5ff4d55a0@nixpkgs.nixlore.dev>
 In-Reply-To: <382069@nixpkgs.nixlore.dev>
 References: <382069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382069/commits/31f600f01400298f6ca022de44f4968c6c785bf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382069/commits/05d5ff4d55a0307007f18ae50ea6eb5afe6b0e29
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ethereum/eth-account/compare/refs/tags/v0.13.4...v0.13.5
-
-Changelog: https://github.com/ethereum/eth-account/blob/v0.13.5/docs/release_notes.rst
+Diff: https://github.com/ethereum/web3.py/compare/refs/tags/v7.6.1...v7.8.0
 ---
- .../python-modules/eth-account/default.nix         | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ .../python-modules/web3/default.nix           | 49 +++++++++++++------
+ 1 file changed, 34 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/eth-account/default.nix b/pkgs/development/python-modules/eth-account/default.nix
-index 918100ec7f57..be26789c0623 100644
---- a/pkgs/development/python-modules/eth-account/default.nix
-+++ b/pkgs/development/python-modules/eth-account/default.nix
+diff --git a/pkgs/development/python-modules/web3/default.nix b/pkgs/development/python-modules/web3/default.nix
+index df894986b3ed..282de6e5824a 100644
+--- a/pkgs/development/python-modules/web3/default.nix
++++ b/pkgs/development/python-modules/web3/default.nix
 @@ -2,7 +2,10 @@
    lib,
    buildPythonPackage,
@@ -32,45 +30,122 @@ index 918100ec7f57..be26789c0623 100644
    setuptools,
 +
    # dependencies
-   bitarray,
-   ckzg,
-@@ -14,7 +17,8 @@
+   aiohttp,
+   eth-abi,
+@@ -11,7 +14,6 @@
+   eth-typing,
+   eth-utils,
    hexbytes,
-   rlp,
+-  ipfshttpclient,
+   jsonschema,
+   lru-dict,
+   protobuf,
+@@ -19,37 +21,40 @@
+   requests,
+   types-requests,
    websockets,
 -  # nativeCheckInputs
 +
++  # optional-dependencies
++  ipfshttpclient,
++
 +  # tests
+   eth-tester,
+   flaky,
    hypothesis,
-   pydantic,
-   pytestCheckHook,
-@@ -23,14 +27,14 @@
+   py-evm,
+   pytest-asyncio_0_21,
+-  pytestCheckHook,
+   pytest-mock,
+   pytest-xdist,
++  pytestCheckHook,
+   pyunormalize,
+ }:
  
  buildPythonPackage rec {
-   pname = "eth-account";
--  version = "0.13.4";
-+  version = "0.13.5";
+   pname = "web3";
+-  version = "7.6.1";
++  version = "7.8.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "ethereum";
-     repo = "eth-account";
+     repo = "web3.py";
      tag = "v${version}";
--    hash = "sha256-Y55WCgWJd2AaDNKbyBe9oi1soT19RdUjQWy5884Pcq8=";
-+    hash = "sha256-CBD0vJLYA+3FreOTsVXJlDJhRvPbDUn4X55o6EF+uBA=";
+-    hash = "sha256-rpXSkQtqUZiCLMF2XlElbsjFjJmX+3j/NdAU2oaPU54=";
+-  };
+-
+-  # Note: to reflect the extra_requires in main/setup.py.
+-  optional-dependencies = {
+-    ipfs = [ ipfshttpclient ];
++    hash = "sha256-Rk12QZK47oF0ri1+kCquW4vaqPPPO5UPYOhq4StR1+U=";
    };
  
    build-system = [ setuptools ];
-@@ -60,8 +64,12 @@ buildPythonPackage rec {
-     "test_messages_where_all_3_sigs_match"
-     "test_messages_where_eth_account_matches_ethers_but_not_metamask"
-     "test_messages_where_eth_account_matches_metamask_but_not_ethers"
+ 
++  pythonRelaxDeps = [
++    "websockets"
++  ];
 +
-     # disable flaky fuzzing test
-     "test_compatibility"
+   dependencies =
+     [
+       aiohttp
+@@ -71,39 +76,53 @@ buildPythonPackage rec {
+       websockets
+     ];
+ 
++  # Note: to reflect the extra_requires in main/setup.py.
++  optional-dependencies = {
++    ipfs = [ ipfshttpclient ];
++  };
 +
-+    # Attempts at installing the wheel
-+    "test_install_local_wheel"
+   nativeCheckInputs = [
+     eth-tester
+     flaky
+     hypothesis
+     py-evm
+     pytest-asyncio_0_21
+-    pytestCheckHook
+     pytest-mock
+     pytest-xdist
++    pytestCheckHook
+     pyunormalize
    ];
  
-   pythonImportsCheck = [ "eth_account" ];
+   disabledTests = [
+     # side-effect: runs pip online check and is blocked by sandbox
+     "test_install_local_wheel"
++
+     # not sure why they fail
+-    "test_init_multiple_contracts_performance"
+     "test_async_init_multiple_contracts_performance"
++    "test_init_multiple_contracts_performance"
++
++    # AssertionError: assert '/build/geth.ipc' == '/tmp/geth.ipc
++    "test_get_dev_ipc_path"
++
++    # Require network access
++    "test_websocket_provider_timeout"
+   ];
+ 
+   disabledTestPaths = [
+     # requires geth library and binaries
+     "tests/integration/go_ethereum"
++
+     # requires local running beacon node
+     "tests/beacon"
+   ];
+ 
+   pythonImportsCheck = [ "web3" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Python interface for interacting with the Ethereum blockchain and ecosystem";
+     homepage = "https://web3py.readthedocs.io/";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ hellwolf ];
++    changelog = "https://web3py.readthedocs.io/en/stable/release_notes.html";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ hellwolf ];
+   };
+ }

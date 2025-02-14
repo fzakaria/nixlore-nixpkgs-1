@@ -1,15 +1,54 @@
-From: "Djabx" <Djabx@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] [release-24.11] python313Packages.django_5: 5.1.5 -> 5.1.6 (#380128)
-Date: Fri, 14 Feb 2025 09:53:13 +0000
-Message-ID: <381997.patch.c18a4f5f302b@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] cargo-lambda: remove obsolete darwin frameworks
+Date: Fri, 14 Feb 2025 09:53:14 +0000
+Message-ID: <381997.patch.8c9d8d8fbbd2@nixpkgs.nixlore.dev>
 In-Reply-To: <381997@nixpkgs.nixlore.dev>
 References: <381997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/c18a4f5f302bf9ad82552a8d06c38da38aa5d3fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/8c9d8d8fbbd2fdc0bb0722d7b71c09b653934065
 X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c18a4f5f302bf9ad82552a8d06c38da38aa5d3fd is a merge and has no patch of its own.]
+(cherry picked from commit cf5ff2a9b1d8ac08f961226a9fbd711044192bcd)
+---
+ pkgs/development/tools/rust/cargo-lambda/default.nix | 4 ----
+ pkgs/top-level/all-packages.nix                      | 1 -
+ 2 files changed, 5 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-lambda/default.nix b/pkgs/development/tools/rust/cargo-lambda/default.nix
+index c66e39c01baa..1edf9989294b 100644
+--- a/pkgs/development/tools/rust/cargo-lambda/default.nix
++++ b/pkgs/development/tools/rust/cargo-lambda/default.nix
+@@ -8,8 +8,6 @@
+   pkg-config,
+   openssl,
+   stdenv,
+-  CoreServices,
+-  Security,
+   zig,
+   nix-update-script,
+ }:
+@@ -38,8 +36,6 @@ rustPlatform.buildRustPackage rec {
+     [ openssl ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       curl
+-      CoreServices
+-      Security
+     ];
+ 
+   checkFlags = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0fa4527fd004..d595d989b85d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7012,7 +7012,6 @@ with pkgs;
+   };
+   cargo-lambda = callPackage ../development/tools/rust/cargo-lambda {
+     zig = buildPackages.zig_0_12;
+-    inherit (darwin.apple_sdk.frameworks) CoreServices Security;
+   };
+   cargo-msrv = callPackage ../development/tools/rust/cargo-msrv {
+     inherit (darwin.apple_sdk.frameworks) Security;

@@ -1,17 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/services.mysql: fix wait for galera cluster sync to be done
-Date: Fri, 14 Feb 2025 08:44:54 +0000
-Message-ID: <381333.c2658627057@nixpkgs.nixlore.dev>
-In-Reply-To: <381333@nixpkgs.nixlore.dev>
-References: <381333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olm: add patch removing const statement
+Date: Fri, 14 Feb 2025 09:31:02 +0000
+Message-ID: <381493.c2658732749@nixpkgs.nixlore.dev>
+In-Reply-To: <381493@nixpkgs.nixlore.dev>
+References: <381493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381333#issuecomment-2658627057
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381493#issuecomment-2658732749
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would send the patches for it in a followup pull as the pulls now get squashmerged ...
+Ping @tilpner @oxzi 
 
-I think most committers still do regular merges.
+> no longer builds on nixpkgs for macOS - this sadly still is a critical dependency for a major share of the matrix ecosystem, I'd appreciate to just get the fix merged quickly.
+
+&mdash; https://alpaka.garden/@braid/114001112002435898

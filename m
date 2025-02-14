@@ -1,17 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] petsc: refactor and add petsc4py support
-Date: Fri, 14 Feb 2025 09:35:50 +0000
-Message-ID: <379406.c2658743645@nixpkgs.nixlore.dev>
-In-Reply-To: <379406@nixpkgs.nixlore.dev>
-References: <379406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tree-sitter: 0.24.6 -> 0.25.1
+Date: Fri, 14 Feb 2025 11:04:05 +0000
+Message-ID: <379367.c2658998027@nixpkgs.nixlore.dev>
+In-Reply-To: <379367@nixpkgs.nixlore.dev>
+References: <379367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379406#issuecomment-2658743645
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379367#issuecomment-2658998027
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You mean squash the last three review commit from your suggestion ? @markuskowa
-
-Yes.
+@amadaluzia I'll go ahead and merge this now, you can update the grammars in a different PR.

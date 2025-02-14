@@ -1,36 +1,43 @@
 From: "r4v3n6101" <raven6107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] maintainers: add r4v3n6101
-Date: Fri, 14 Feb 2025 16:10:59 +0000
-Message-ID: <382087.patch.dae82373e6a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] gzdoom: add r4v3n6101 as maintainer zmusic: add r4v3n6101 as maintainer
+Date: Fri, 14 Feb 2025 16:11:00 +0000
+Message-ID: <382087.patch.f01992f743bb@nixpkgs.nixlore.dev>
 In-Reply-To: <382087@nixpkgs.nixlore.dev>
 References: <382087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382087/commits/dae82373e6a879e89b12c4863d54376f2984a740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382087/commits/f01992f743bb5ea7eb55300c23896821b16f385d
 X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/gz/gzdoom/package.nix | 1 +
+ pkgs/by-name/zm/zmusic/package.nix | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b02dee4fe9a9..90e1575b2440 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19200,6 +19200,13 @@
-     githubId = 20760527;
-     name = "Madelyn";
+diff --git a/pkgs/by-name/gz/gzdoom/package.nix b/pkgs/by-name/gz/gzdoom/package.nix
+index e0f3fbd2a66e..0a71bda14202 100644
+--- a/pkgs/by-name/gz/gzdoom/package.nix
++++ b/pkgs/by-name/gz/gzdoom/package.nix
+@@ -123,6 +123,7 @@ stdenv.mkDerivation rec {
+       azahi
+       lassulus
+       Gliczy
++      r4v3n6101
+     ];
    };
-+  r4v3n6101 = {
-+    name = "r4v3n6101";
-+    email = "raven6107@gmail.com";
-+    github = "r4v3n6101";
-+    githubId = 30029970;
-+    keys = [ { fingerprint = "FA05 8A29 B45E 06C0 8FE9  4907 05D2 BE42 F3EC D7CC"; } ];
-+  };
-   raboof = {
-     email = "arnout@bzzt.net";
-     matrix = "@raboof:matrix.org";
+ }
+diff --git a/pkgs/by-name/zm/zmusic/package.nix b/pkgs/by-name/zm/zmusic/package.nix
+index c9f1cf10187d..e68cb3db7368 100644
+--- a/pkgs/by-name/zm/zmusic/package.nix
++++ b/pkgs/by-name/zm/zmusic/package.nix
+@@ -64,6 +64,7 @@ stdenv.mkDerivation rec {
+       azahi
+       lassulus
+       Gliczy
++      r4v3n6101
+     ];
+   };
+ }

@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bucketloot: init at 2.0
-Date: Fri, 14 Feb 2025 03:16:07 +0000
-Message-ID: <381907.r2616668734@nixpkgs.nixlore.dev>
-In-Reply-To: <381907@nixpkgs.nixlore.dev>
-References: <381907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.trimesh: 4.6.1 -> 4.6.2
+Date: Fri, 14 Feb 2025 03:17:55 +0000
+Message-ID: <381891.r2616672150@nixpkgs.nixlore.dev>
+In-Reply-To: <381891@nixpkgs.nixlore.dev>
+References: <381891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381907#pullrequestreview-2616668734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381891#pullrequestreview-2616672150
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,5 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 Changes requested.
 
-When running I get
-`2025/02/13 22:15:49 [Error] Looks like the tool is facing some issue while loading the specified file. [ open blacklist.txt: no such file or directory ]`
+Not blocking, but could we change to fetchFromGitHub, remove `with lib;`, and add `passthru.updateScripts` while we're at it? Fetching from GitHub may also fix that disabledTest.

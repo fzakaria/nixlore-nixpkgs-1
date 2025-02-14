@@ -1,105 +1,141 @@
 From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pyzstd: init at 0.16.2
-Date: Fri, 14 Feb 2025 07:57:33 +0000
-Message-ID: <381975.patch.656aeb87bf55@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] umu-launcher{-unwrapped}: 1.1.4 -> 1.2.5
+Date: Fri, 14 Feb 2025 07:57:34 +0000
+Message-ID: <381975.patch.30d987abf864@nixpkgs.nixlore.dev>
 In-Reply-To: <381975@nixpkgs.nixlore.dev>
 References: <381975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381975/commits/656aeb87bf55e5c9e4d286354d57a5bce692a2fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381975/commits/30d987abf8646522e6f28d19491b3d6a65d97f69
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: PopeRigby <poperigby@mailbox.org>
-Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
----
- .../python-modules/pyzstd/default.nix         | 62 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyzstd/default.nix
+https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.0
+https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.1
+https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.2
+https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.3
+https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.4
+https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.5
 
-diff --git a/pkgs/development/python-modules/pyzstd/default.nix b/pkgs/development/python-modules/pyzstd/default.nix
-new file mode 100644
-index 000000000000..62e77d821d08
---- /dev/null
-+++ b/pkgs/development/python-modules/pyzstd/default.nix
-@@ -0,0 +1,62 @@
-+{
-+  buildPythonPackage,
+Incorporates work done in:
+https://github.com/Open-Wine-Components/umu-launcher/pull/345
+https://github.com/Open-Wine-Components/umu-launcher/pull/384
+---
+ .../no-umu-version-json.patch                 | 13 ----
+ .../um/umu-launcher-unwrapped/package.nix     | 60 +++++++++++--------
+ 2 files changed, 36 insertions(+), 37 deletions(-)
+ delete mode 100644 pkgs/by-name/um/umu-launcher-unwrapped/no-umu-version-json.patch
+
+diff --git a/pkgs/by-name/um/umu-launcher-unwrapped/no-umu-version-json.patch b/pkgs/by-name/um/umu-launcher-unwrapped/no-umu-version-json.patch
+deleted file mode 100644
+index dd4e5af1c278..000000000000
+--- a/pkgs/by-name/um/umu-launcher-unwrapped/no-umu-version-json.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/Makefile.in b/Makefile.in
+-index b82053d..37db8c9 100644
+---- a/Makefile.in
+-+++ b/Makefile.in
+-@@ -50,7 +50,7 @@ fix_shebangs:
+- umu/umu_version.json: umu/umu_version.json.in
+- 	$(info :: Updating $(@) )
+- 	cp $(<) $(<).tmp
+--	sed 's|##UMU_VERSION##|$(shell git describe --always --long --tags)|g' -i $(<).tmp
+-+	sed 's|##UMU_VERSION##|@version@|g' -i $(<).tmp
+- 	mv $(<).tmp $(@)
+- 
+- .PHONY: version
+diff --git a/pkgs/by-name/um/umu-launcher-unwrapped/package.nix b/pkgs/by-name/um/umu-launcher-unwrapped/package.nix
+index 8d37b284ddcb..637b7dda349f 100644
+--- a/pkgs/by-name/um/umu-launcher-unwrapped/package.nix
++++ b/pkgs/by-name/um/umu-launcher-unwrapped/package.nix
+@@ -1,51 +1,63 @@
+ {
+-  python3Packages,
+-  fetchFromGitHub,
+-  lib,
+   bash,
++  cargo,
 +  fetchFromGitHub,
+   hatch,
 +  lib,
-+  pytestCheckHook,
-+  setuptools,
-+  zstd-c,
-+}:
-+buildPythonPackage rec {
-+  pname = "pyzstd";
-+  version = "0.16.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Rogdham";
-+    repo = "pyzstd";
-+    tag = version;
-+    hash = "sha256-Az+0m1XUFxExBZK8bcjK54Zt2d5ZlAKRMZRdr7rPcss=";
++  python3Packages,
++  rustPlatform,
+   scdoc,
+-  replaceVars,
+-  fetchpatch2,
++  withTruststore ? true,
++  withDeltaUpdates ? true,
+ }:
+ python3Packages.buildPythonPackage rec {
+   pname = "umu-launcher-unwrapped";
+-  version = "1.1.4";
++  version = "1.2.5";
+ 
+   src = fetchFromGitHub {
+     owner = "Open-Wine-Components";
+     repo = "umu-launcher";
+     tag = version;
+-    hash = "sha256-TOsVK6o2V8D7CLzVOkLs8AClrZmlVQTfeii32ZIQCu4=";
++    hash = "sha256-bZ6Ywc524NrapkFrwFiWbqmVe1j0hunEH9YKrYQ8R2E=";
+   };
+ 
+-  # Both patches can be safely removed with the next release
+-  patches = [
+-    # Patch to avoid running `git describe`
+-    # Fixed by https://github.com/Open-Wine-Components/umu-launcher/pull/289 upstream
+-    (replaceVars ./no-umu-version-json.patch { inherit version; })
+-    # Patch to use PREFIX in the installer call
+-    (fetchpatch2 {
+-      url = "https://github.com/Open-Wine-Components/umu-launcher/commit/602a2f84a05a63f7b1b1c4d8ca85d99fdaec2cd2.diff";
+-      hash = "sha256-BMinTXr926V3HlzHHabxHKvy8quEvxsZKu1hoTGQT00=";
+-    })
+-  ];
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit src;
++    hash = "sha256-nU4xZn9NPd7NgexiaNYLdo4BCbH98duZ07XYeUiceP0=";
 +  };
-+
-+  postPatch = ''
-+    # pyzst specifies setuptools<74 because 74+ drops `distutils.msvc9compiler`,
-+    # required for Python 3.9 under Windows
-+    substituteInPlace pyproject.toml \
-+        --replace-fail '"setuptools>=64,<74"' '"setuptools"'
-+  '';
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  buildInputs = [
-+    zstd-c
-+  ];
-+
-+  pypaBuildFlags = [
-+    "--config-setting=--global-option=--dynamic-link-zstd"
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "pyzstd"
-+  ];
-+
-+  meta = {
-+    description = "Python bindings to Zstandard (zstd) compression library";
-+    homepage = "https://pyzstd.readthedocs.io";
-+    changelog = "https://github.com/Rogdham/pyzstd/blob/${version}/CHANGELOG.md";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [
-+      MattSturgeon
-+      PopeRigby
+ 
+   nativeBuildInputs = [
+-    python3Packages.build
++    cargo
+     hatch
+-    scdoc
++    python3Packages.build
+     python3Packages.installer
++    rustPlatform.cargoSetupHook
++    scdoc
+   ];
+ 
+-  pythonPath = [
+-    python3Packages.filelock
+-    python3Packages.xlib
+-  ];
++  pythonPath =
++    with python3Packages;
++    [
++      pyzstd
++      urllib3
++      xlib
++    ]
++    ++ lib.optionals withTruststore [
++      truststore
++    ]
++    ++ lib.optionals withDeltaUpdates [
++      cbor2
++      xxhash
 +    ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b98d245a8297..3ab83883e961 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10988,6 +10988,10 @@ self: super: with self; {
  
-   pyzipper = callPackage ../development/python-modules/pyzipper { };
+   pyproject = false;
+   configureScript = "./configure.sh";
  
-+  pyzstd = callPackage ../development/python-modules/pyzstd {
-+    zstd-c = pkgs.zstd;
-+  };
++  configureFlags = [
++    "--use-system-pyzstd"
++    "--use-system-urllib"
++  ];
 +
-   plac = callPackage ../development/python-modules/plac { };
- 
-   plaid-python = callPackage ../development/python-modules/plaid-python { };
+   makeFlags = [
+     "PYTHONDIR=$(PREFIX)/${python3Packages.python.sitePackages}"
+     "PYTHON_INTERPRETER=${lib.getExe python3Packages.python}"

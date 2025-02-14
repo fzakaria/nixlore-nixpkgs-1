@@ -1,26 +1,15 @@
-From: "Djabx" <Djabx@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qwerty-fr: fix xbd support.
-Date: Fri, 14 Feb 2025 20:21:47 +0000
-Message-ID: <381998.c2660193778@nixpkgs.nixlore.dev>
-In-Reply-To: <381998@nixpkgs.nixlore.dev>
-References: <381998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cemu: 2.4 -> 2.5
+Date: Fri, 14 Feb 2025 20:22:33 +0000
+Message-ID: <381931.merged.1739564553@nixpkgs.nixlore.dev>
+In-Reply-To: <381931@nixpkgs.nixlore.dev>
+References: <381931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381998#issuecomment-2660193778
-X-GitHub-Login: Djabx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381931
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 381998`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- qwerty-fr
+Merged into master as c2301aef85e1ea2b4e6b3d785bb1147fa07a8100.

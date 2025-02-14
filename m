@@ -1,17 +1,29 @@
-From: "jakehamilton" <jakehamilton@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Move `lib` to a separate repository
-Date: Fri, 14 Feb 2025 04:13:13 +0000
-Message-ID: <381862.c2658223497@nixpkgs.nixlore.dev>
-In-Reply-To: <381862@nixpkgs.nixlore.dev>
-References: <381862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-nomad: modernize
+Date: Fri, 14 Feb 2025 04:13:45 +0000
+Message-ID: <381942.c2658223994@nixpkgs.nixlore.dev>
+In-Reply-To: <381942@nixpkgs.nixlore.dev>
+References: <381942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381862#issuecomment-2658223497
-X-GitHub-Login: jakehamilton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381942#issuecomment-2658223994
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it helps any I did rewrite the NixPkgs lib as its own standalone library last year. If anything, could be useful for surveying the surface area of things to keep in Nixpkgs.
+## `nixpkgs-review` result
 
-https://git.auxolotl.org/auxolotl/labs/src/branch/main/lib
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381942`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.python-nomad
+- python312Packages.python-nomad.dist
+- python313Packages.python-nomad
+- python313Packages.python-nomad.dist

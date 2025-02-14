@@ -1,52 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] home-assistant: 2025.2.3 -> 2025.2.4
-Date: Fri, 14 Feb 2025 20:48:55 +0000
-Message-ID: <382136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python313Packages.hass-nabucasa: 0.90.0 -> 0.92.0
+Date: Fri, 14 Feb 2025 20:48:56 +0000
+Message-ID: <382136.patch.a253bad5e91c@nixpkgs.nixlore.dev>
+In-Reply-To: <382136@nixpkgs.nixlore.dev>
+References: <382136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382136/commits/a253bad5e91c8d74ce5be438d4b40175aea58606
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-    https://github.com/home-assistant/core/releases/tag/2025.2.4
-    https://github.com/zigpy/zha/releases/tag/0.0.49
-    https://github.com/zigpy/zha-device-handlers/releases/tag/0.0.133
-    https://github.com/shaiu/pyseventeentrack/releases/tag/v1.0.2
-    https://github.com/mib1185/py-synologydsm-api/releases/tag/v2.6.3
-    https://github.com/NabuCasa/hass-nabucasa/releases/tag/0.92.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/NabuCasa/hass-nabucasa/releases/tag/0.92.0
 ---
+ pkgs/development/python-modules/hass-nabucasa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382136
-base-commit: 1d3bf99c0be4f637107665a6eed6eee761cfb4af
+diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
+index 5a60e8a71fff..930cdc526631 100644
+--- a/pkgs/development/python-modules/hass-nabucasa/default.nix
++++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
+@@ -23,7 +23,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "hass-nabucasa";
+-  version = "0.90.0";
++  version = "0.92.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.12";
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+     owner = "nabucasa";
+     repo = "hass-nabucasa";
+     tag = version;
+-    hash = "sha256-OP+KUh0WsE6I0hKUvUBHhzrLCKM7jc5GhO++9OrLh4s=";
++    hash = "sha256-OwU3HxUj8M3/3Xv+9WPNbV8sVVR8S9u9U3mSK/P+4o8=";
+   };
+ 
+   pythonRelaxDeps = [ "acme" ];

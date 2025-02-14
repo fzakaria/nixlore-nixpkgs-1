@@ -1,8 +1,8 @@
 From: "aabccd021" <aabccd021@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/goaccess: init
-Date: Fri, 14 Feb 2025 02:57:25 +0000
-Message-ID: <380575.closed.1739501845@nixpkgs.nixlore.dev>
+Date: Fri, 14 Feb 2025 02:57:42 +0000
+Message-ID: <380575.reopened.1739501862@nixpkgs.nixlore.dev>
 In-Reply-To: <380575@nixpkgs.nixlore.dev>
 References: <380575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

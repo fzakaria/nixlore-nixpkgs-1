@@ -1,87 +1,47 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "aabccd021" <aabccd021@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] unixcw: build cwcp
-Date: Fri, 14 Feb 2025 04:16:40 +0000
-Message-ID: <381948.patch.6288f880889a@nixpkgs.nixlore.dev>
-In-Reply-To: <381948@nixpkgs.nixlore.dev>
-References: <381948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] vimPlugins.winresizer: init at 2022-08-15
+Date: Fri, 14 Feb 2025 04:17:33 +0000
+Message-ID: <381949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381948/commits/6288f880889a22e30696302d55b8e1e0ec4f68f7
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381949
+X-GitHub-Login: aabccd021
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unixcw/package.nix            | 13 ++++++++++++
- pkgs/by-name/un/unixcw/unixcw-3.6-tinfo.patch | 20 +++++++++++++++++++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/un/unixcw/unixcw-3.6-tinfo.patch
+Adds new vim plugin [winresizer.vim](https://github.com/simeji/winresizer)
 
-diff --git a/pkgs/by-name/un/unixcw/package.nix b/pkgs/by-name/un/unixcw/package.nix
-index df8e8fe0469f..fc169b90d32f 100644
---- a/pkgs/by-name/un/unixcw/package.nix
-+++ b/pkgs/by-name/un/unixcw/package.nix
-@@ -6,6 +6,8 @@
-   alsa-lib,
-   pkg-config,
-   qt5,
-+  ncurses,
-+  autoreconfHook,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -19,9 +21,19 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     ./remove-use-of-dlopen.patch
-+
-+    # fix pkg-config searching for ncurses
-+    # yoinked from gentoo (https://gitweb.gentoo.org/repo/gentoo.git/tree/media-radio/unixcw/files/unixcw-3.6-tinfo.patch), with modifications
-+    ./unixcw-3.6-tinfo.patch
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace src/cwcp/Makefile.am \
-+      --replace-fail '-lcurses' '-lncurses'
-+  '';
-+
-   nativeBuildInputs = [
-+    autoreconfHook
-     pkg-config
-     qt5.wrapQtAppsHook
-   ];
-@@ -30,6 +42,7 @@ stdenv.mkDerivation rec {
-     libpulseaudio
-     alsa-lib
-     qt5.qtbase
-+    ncurses
-   ];
- 
-   CFLAGS = "-lasound -lpulse-simple";
-diff --git a/pkgs/by-name/un/unixcw/unixcw-3.6-tinfo.patch b/pkgs/by-name/un/unixcw/unixcw-3.6-tinfo.patch
-new file mode 100644
-index 000000000000..01038fa1fdd8
---- /dev/null
-+++ b/pkgs/by-name/un/unixcw/unixcw-3.6-tinfo.patch
-@@ -0,0 +1,20 @@
-+--- a/configure.ac	2017-03-07 13:31:46.074580930 +0100
-++++ b/configure.ac	2017-03-07 13:33:25.640924331 +0100
-+@@ -347,7 +347,7 @@
-+     AC_DEFINE([LIBCW_WITH_PULSEAUDIO], [1], [Define as 1 if your build machine can support PulseAudio.])
-+ fi
-+ 
-+-
-++PKG_PROG_PKG_CONFIG
-+ 
-+ if test "$enable_cwcp" = "no" ; then
-+    WITH_CWCP='no'
-+@@ -355,6 +355,7 @@
-+     AC_CHECK_LIB(curses, initscr)
-+-    if test $ac_cv_lib_curses_initscr = 'yes' ; then
-++    if true ; then
-+ 	WITH_CWCP='yes'
-++	PKG_CHECK_MODULES(ncurses, ncurses, [NCURSES_LIB="$ncurses_LIBS"], )
-+     else
-+ 	WITH_CWCP='no'
-+ 	AC_MSG_WARN([Cannot find libcurses - unable to build cwcp])
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381949
+base-commit: 996e221e9c18af1d530b03439d33318ce8d8dcdb

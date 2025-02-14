@@ -1,27 +1,27 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openrgb: 0.9 -> 1.0rc1
-Date: Fri, 14 Feb 2025 09:36:58 +0000
-Message-ID: <381881.rc1955838586@nixpkgs.nixlore.dev>
-In-Reply-To: <381881.rc1955711854@nixpkgs.nixlore.dev>
-References: <381881@nixpkgs.nixlore.dev> <381881.rc1955711854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbeaver-bin: fix build on aarch64-linux
+Date: Fri, 14 Feb 2025 09:37:52 +0000
+Message-ID: <381766.rc1955840124@nixpkgs.nixlore.dev>
+In-Reply-To: <381766.rc1955813020@nixpkgs.nixlore.dev>
+References: <381766@nixpkgs.nixlore.dev> <381766.rc1955813020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381881#discussion_r1955838586
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381766#discussion_r1955840124
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openrgb/package.nix b/pkgs/by-name/op/openrgb/package.nix
-> @@ -14,13 +14,13 @@
+> diff --git a/pkgs/by-name/db/dbeaver-bin/package.nix b/pkgs/by-name/db/dbeaver-bin/package.nix
+> @@ -107,9 +110,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
 >  
->  stdenv.mkDerivation rec {
->    pname = "openrgb";
-> -  version = "0.9";
-> +  version = "0.9-unstable-2025-02-13";
+> -  autoPatchelfIgnoreMissingDeps = [
+> -    "libc.so.8"
+> -  ];
+> +  preFixup = ''
+> +    # most directories are for different architectures, only keep what we need
+> +    shopt -s extglob
+> +    pushd $out/opt/dbeaver/plugins/com.sun.jna_5.15.0.v20240915-2000/com/sun/jna/
 
-This has already been requested.
-I don't know the reasons why it won't make any release.
-And thanks for overrideAttrs it's kind of you.
-But I have no problem applying its updates to my system.
-There is a real need to update on OpenRGB if you are a user of it you should know the situation around this project.
+Darwin was still unhappy because there’s an `Eclipse` prefix in the path :cry:

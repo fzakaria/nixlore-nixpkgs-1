@@ -1,15 +1,27 @@
-From: "max-oizys" <max-oizys@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "devenv: disable telemetry by default"
-Date: Fri, 14 Feb 2025 14:06:39 +0000
-Message-ID: <381981.c2659426262@nixpkgs.nixlore.dev>
-In-Reply-To: <381981@nixpkgs.nixlore.dev>
-References: <381981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages: dash-bootstrap-templates: init at 1.3.0
+Date: Fri, 14 Feb 2025 14:09:50 +0000
+Message-ID: <381652.rc1956207041@nixpkgs.nixlore.dev>
+In-Reply-To: <381652.rc1956042303@nixpkgs.nixlore.dev>
+References: <381652@nixpkgs.nixlore.dev> <381652.rc1956042303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381981#issuecomment-2659426262
-X-GitHub-Login: max-oizys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381652#discussion_r1956207041
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you should always ask the end user if they agree with any telemetry.
+> diff --git a/pkgs/development/python-modules/dash-bootstrap-templates/default.nix b/pkgs/development/python-modules/dash-bootstrap-templates/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +buildPythonPackage rec {
+> +  pname = "dash-bootstrap-templates";
+> +  version = "1.3.0";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "AnnMarieW";
+> +    repo = pname;
+
+done

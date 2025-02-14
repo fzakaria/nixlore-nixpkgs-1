@@ -1,15 +1,29 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anki-bin: 24.11 -> 25.02
-Date: Fri, 14 Feb 2025 22:36:02 +0000
-Message-ID: <381828.merged.1739572562@nixpkgs.nixlore.dev>
-In-Reply-To: <381828@nixpkgs.nixlore.dev>
-References: <381828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usacloud: init at 1.14.1
+Date: Fri, 14 Feb 2025 22:42:49 +0000
+Message-ID: <382054.rc1956797006@nixpkgs.nixlore.dev>
+In-Reply-To: <382054.patch.7ef96705d3a6@nixpkgs.nixlore.dev>
+References: <382054@nixpkgs.nixlore.dev> <382054.patch.7ef96705d3a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381828
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382054#discussion_r1956797006
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc0d46eff9becc2e74c274729adf0224d539eb52.
+> diff --git a/pkgs/by-name/us/usacloud/package.nix b/pkgs/by-name/us/usacloud/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    "-w"
+> +    "-X=github.com/sacloud/usacloud/pkg/version.Revision=${src.rev}"
+> +  ];
+> +
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgramArg = [ "--version" ];
+> +
+
+```suggestion
+passthru.updateScript = nix-update-script { };
+```

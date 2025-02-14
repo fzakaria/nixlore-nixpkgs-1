@@ -1,145 +1,32 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "therainisme" <therainisme@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] nextcloud-notify_push.app: move out of automatically generated set
-Date: Fri, 14 Feb 2025 09:52:27 +0000
-Message-ID: <381997.patch.df8a9c950779@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_019/100]_systemd:_fix_typo_in_boot.kernelParams_(hierach?= =?utf-8?q?y_=E2=86=92_hierarchy)?=
+Date: Fri, 14 Feb 2025 09:52:28 +0000
+Message-ID: <381997.patch.917b4eab9ca7@nixpkgs.nixlore.dev>
 In-Reply-To: <381997@nixpkgs.nixlore.dev>
 References: <381997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/df8a9c95077965682a58aeae372de1b6d019bbe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/917b4eab9ca7fa612661013d9ef51c84d8670542
 X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgs.nextcloud-notify_push` and the app
-(`nextcloudPackages.apps.notify_push`) must always have the same
-version. However, the latter is updated automatically. Most recently
-this happened in #374902.
-
-With this change, the app isn't updated automatically anymore, but is
-part of the server-side package (and uses the same version).
-
-(cherry picked from commit b8eb9480dc30bb26b4b84e7312c1b253b84adeb9)
+(cherry picked from commit 0a12b8d03dafe1c07f86ea0f83fc4ed0dacee283)
 ---
- pkgs/servers/nextcloud/notify_push.nix           | 16 ++++++++++++++++
- pkgs/servers/nextcloud/packages/29.json          | 10 ----------
- pkgs/servers/nextcloud/packages/30.json          | 10 ----------
- pkgs/servers/nextcloud/packages/default.nix      |  4 ++++
- .../nextcloud/packages/nextcloud-apps.json       |  1 -
- 5 files changed, 20 insertions(+), 21 deletions(-)
+ nixos/modules/system/boot/systemd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/nextcloud/notify_push.nix b/pkgs/servers/nextcloud/notify_push.nix
-index b4996cfb7fde..c954c85812a0 100644
---- a/pkgs/servers/nextcloud/notify_push.nix
-+++ b/pkgs/servers/nextcloud/notify_push.nix
-@@ -3,10 +3,16 @@
-   fetchFromGitHub,
-   nixosTests,
-   rustPlatform,
-+  fetchNextcloudApp,
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "notify_push";
-+
-+  # NOTE: make sure this is compatible with all Nextcloud versions
-+  # in nixpkgs!
-+  # For that, check the `<dependencies>` section of `appinfo/info.xml`
-+  # in the app (https://github.com/nextcloud/notify_push/blob/main/appinfo/info.xml)
-   version = "1.0.0";
- 
-   src = fetchFromGitHub {
-@@ -19,6 +25,16 @@ rustPlatform.buildRustPackage rec {
-   cargoHash = "sha256-Mk+0LKP55Um5YiCx2O49rUZPwaXtKFnWtRC+WPGBadE=";
- 
-   passthru = rec {
-+    app = fetchNextcloudApp {
-+      appName = "notify_push";
-+      appVersion = version;
-+      hash = "sha256-4yCs4Q25PhYVICAIFlNiRTOFvL0JdmUwR5bNxp54GiA=";
-+      license = "agpl3Plus";
-+      homepage = "https://github.com/nextcloud/notify_push";
-+      url = "https://github.com/nextcloud-releases/notify_push/releases/download/v${version}/notify_push-v${version}.tar.gz";
-+      description = "Push update support for desktop app";
-+    };
-+
-     test_client = rustPlatform.buildRustPackage {
-       pname = "${pname}-test_client";
-       inherit src version;
-diff --git a/pkgs/servers/nextcloud/packages/29.json b/pkgs/servers/nextcloud/packages/29.json
-index 291da4db2929..c77f3e1c8567 100644
---- a/pkgs/servers/nextcloud/packages/29.json
-+++ b/pkgs/servers/nextcloud/packages/29.json
-@@ -209,16 +209,6 @@
-       "agpl"
-     ]
-   },
--  "notify_push": {
--    "hash": "sha256-4yCs4Q25PhYVICAIFlNiRTOFvL0JdmUwR5bNxp54GiA=",
--    "url": "https://github.com/nextcloud-releases/notify_push/releases/download/v1.0.0/notify_push-v1.0.0.tar.gz",
--    "version": "1.0.0",
--    "description": "Push update support for desktop app.\n\nOnce the app is installed, the push binary needs to be setup. You can either use the setup wizard with `occ notify_push:setup` or see the [README](http://github.com/nextcloud/notify_push) for detailed setup instructions",
--    "homepage": "",
--    "licenses": [
--      "agpl"
--    ]
--  },
-   "onlyoffice": {
-     "hash": "sha256-YXj0tHU++S7YDMYj/Eg5KsSX3qBSYtyuPZfiOBQ8cjk=",
-     "url": "https://github.com/ONLYOFFICE/onlyoffice-nextcloud/releases/download/v9.5.0/onlyoffice.tar.gz",
-diff --git a/pkgs/servers/nextcloud/packages/30.json b/pkgs/servers/nextcloud/packages/30.json
-index 055db48628b7..72c55509960b 100644
---- a/pkgs/servers/nextcloud/packages/30.json
-+++ b/pkgs/servers/nextcloud/packages/30.json
-@@ -209,16 +209,6 @@
-       "agpl"
-     ]
-   },
--  "notify_push": {
--    "hash": "sha256-4yCs4Q25PhYVICAIFlNiRTOFvL0JdmUwR5bNxp54GiA=",
--    "url": "https://github.com/nextcloud-releases/notify_push/releases/download/v1.0.0/notify_push-v1.0.0.tar.gz",
--    "version": "1.0.0",
--    "description": "Push update support for desktop app.\n\nOnce the app is installed, the push binary needs to be setup. You can either use the setup wizard with `occ notify_push:setup` or see the [README](http://github.com/nextcloud/notify_push) for detailed setup instructions",
--    "homepage": "",
--    "licenses": [
--      "agpl"
--    ]
--  },
-   "onlyoffice": {
-     "hash": "sha256-YXj0tHU++S7YDMYj/Eg5KsSX3qBSYtyuPZfiOBQ8cjk=",
-     "url": "https://github.com/ONLYOFFICE/onlyoffice-nextcloud/releases/download/v9.5.0/onlyoffice.tar.gz",
-diff --git a/pkgs/servers/nextcloud/packages/default.nix b/pkgs/servers/nextcloud/packages/default.nix
-index 24eeec3c5557..7e0c19c5a60a 100644
---- a/pkgs/servers/nextcloud/packages/default.nix
-+++ b/pkgs/servers/nextcloud/packages/default.nix
-@@ -8,6 +8,7 @@
-   newScope,
-   callPackage,
-   ncVersion,
-+  nextcloud-notify_push,
- }:
- 
- let
-@@ -51,6 +52,9 @@ let
-             inherit pname data;
-           }
-         ) pkgs
-+        // {
-+          notify_push = nextcloud-notify_push.app;
-+        }
-       )
-     ) generatedJson;
- 
-diff --git a/pkgs/servers/nextcloud/packages/nextcloud-apps.json b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
-index 31b44e1143ff..c21d4ff22139 100644
---- a/pkgs/servers/nextcloud/packages/nextcloud-apps.json
-+++ b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
-@@ -22,7 +22,6 @@
- , "music": "agpl3Plus"
- , "news": "agpl3Plus"
- , "notes": "agpl3Plus"
--, "notify_push": "agpl3Plus"
- , "onlyoffice": "asl20"
- , "phonetrack": "agpl3Plus"
- , "polls": "agpl3Plus"
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 9260bc22b13e..65b7f638114c 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -717,7 +717,7 @@ in
+       (mkRemovedOptionModule [ "systemd" "generator-packages" ] "Use systemd.packages instead.")
+       (mkRemovedOptionModule ["systemd" "enableUnifiedCgroupHierarchy"] ''
+           In 256 support for cgroup v1 ('legacy' and 'hybrid' hierarchies) is now considered obsolete and systemd by default will refuse to boot under it.
+-          To forcibly reenable cgroup v1 support, you can set boot.kernelParams = [ "systemd.unified_cgroup_hierachy=0" "SYSTEMD_CGROUP_ENABLE_LEGACY_FORCE=1" ].
++          To forcibly reenable cgroup v1 support, you can set boot.kernelParams = [ "systemd.unified_cgroup_hierarchy=0" "SYSTEMD_CGROUP_ENABLE_LEGACY_FORCE=1" ].
+           NixOS does not officially support this configuration and might cause your system to be unbootable in future versions. You are on your own.
+       '')
+     ];

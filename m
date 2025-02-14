@@ -1,40 +1,32 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] positron-bin: 2024.11.0-116 -> 2025.02.0-137
-Date: Fri, 14 Feb 2025 20:33:23 +0000
-Message-ID: <373551.r2618748884@nixpkgs.nixlore.dev>
-In-Reply-To: <373551@nixpkgs.nixlore.dev>
-References: <373551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] space-station-14-launcher: 0.29.1 -> 0.31.0
+Date: Fri, 14 Feb 2025 22:45:46 +0000
+Message-ID: <373410.r2618944398@nixpkgs.nixlore.dev>
+In-Reply-To: <373410@nixpkgs.nixlore.dev>
+References: <373410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373551#pullrequestreview-2618748884
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373410#pullrequestreview-2618944398
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-I noticed today that I can't save files in the editor on NixOS. Instead of opening up a file browser pop-up, the program crashes with the error: "No GSettings schemas are installed on the system." The fix seems to be just to add `wrapGAppsHook` to `nativeBuildInputs`.
+![image](https://github.com/user-attachments/assets/e8aab346-a69b-477e-9cd8-d89e197d2c06)
 
-```patch
-diff --git a/pkgs/by-name/po/positron-bin/package.nix b/pkgs/by-name/po/positron-bin/package.nix
-index 0e4b9f0a1283..ccf62f2e88a3 100644
---- a/pkgs/by-name/po/positron-bin/package.nix
-+++ b/pkgs/by-name/po/positron-bin/package.nix
-@@ -17,6 +17,7 @@
-   patchelf,
-   stdenv,
-   systemd,
-+  wrapGAppsHook,
-   xorg,
- }:
- let
-@@ -64,6 +65,7 @@ stdenv.mkDerivation {
-     lib.optionals stdenv.hostPlatform.isLinux [
-       autoPatchelfHook
-       dpkg
-+      wrapGAppsHook
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       _7zz
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373410`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- space-station-14-launcher
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

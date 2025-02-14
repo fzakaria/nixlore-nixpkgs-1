@@ -1,26 +1,45 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Move `lib` to a separate repository
-Date: Fri, 14 Feb 2025 09:24:49 +0000
-Message-ID: <381862.c2658718579@nixpkgs.nixlore.dev>
-In-Reply-To: <381862@nixpkgs.nixlore.dev>
-References: <381862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] treewide: fix release-checks
+Date: Fri, 14 Feb 2025 09:25:38 +0000
+Message-ID: <381992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381862#issuecomment-2658718579
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381992
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## Things done
 
-I love the idea and I am very much for it :rocket:, but I keep thinking of various edge-cases the more and more I think about automatic mirroring.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Should `lib->nixpkgs` ports target `master` or `staging`? Can this be automatically determined? What should happen if change A is merged into nixpkgs `master`, but then change B which relies on A has to go through `staging` before it has synced A from `master`?
+---
 
-What should happen if additional changes are merged into the `lib` repo while a `lib->nixpkgs` port PR is still open? Should the port PR be force-pushed (affecting review and CI), or should additional mirroring PRs wait until the previous PR has been merged?
+Add a :+1: [reaction] to [pull requests you find important].
 
-Can `lib` also be mirrored to `release-xx.yy`? Should it? Should we have branches like `master`, `release-xx.yy` in the `lib` repo like in `nixpkgs` and mirror each automatically, or should we instead do backports manually and allow PRs to touch `nixpkgs@release-xx.yy/lib`? 
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Should we support mirroring from `nixpkgs` back to `lib`? If no: what happens if something is merged into `nixpkgs/lib` anyway? This _could_ become neccesary in staging-next, or it could happen through merging some old PR that has yet to run the "don't touch lib pls" CI action.
-
-Should mirroring only sync the files, or should the commits and their messages also be mirrored? Can we do so while preserving commit signatures? Should we rewrite commit messages such that references to PRs and issues reference the correct repo? (i.e. `nixos/nixpkgs#123` and `nixos/lib#123`)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381992
+base-commit: 78e74580ac765643c12c7e27c99f0910e5a52256

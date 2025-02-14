@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "humemm" <humemm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ArchiSteamFarm: 6.1.1.3 -> 6.1.2.3
-Date: Fri, 14 Feb 2025 21:33:04 +0000
-Message-ID: <381514.merged.1739568784@nixpkgs.nixlore.dev>
-In-Reply-To: <381514@nixpkgs.nixlore.dev>
-References: <381514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turbo: 2.3.4 -> 2.4.2
+Date: Fri, 14 Feb 2025 22:04:04 +0000
+Message-ID: <381105.c2660355495@nixpkgs.nixlore.dev>
+In-Reply-To: <381105@nixpkgs.nixlore.dev>
+References: <381105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381514
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381105#issuecomment-2660355495
+X-GitHub-Login: humemm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb55e3c6700cd4467c5b3c6691f8cbeec584052d.
+@getchoo, turbo has bumped another minor version, can you please update this pr?

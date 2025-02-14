@@ -1,27 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python312Packages.textual: skip flaky tests also on linux
-Date: Fri, 14 Feb 2025 11:10:08 +0000
-Message-ID: <382008.rc1955973503@nixpkgs.nixlore.dev>
-In-Reply-To: <382008.patch.ef183ce7b5b1@nixpkgs.nixlore.dev>
-References: <382008@nixpkgs.nixlore.dev> <382008.patch.ef183ce7b5b1@nixpkgs.nixlore.dev>
+Date: Fri, 14 Feb 2025 11:11:14 +0000
+Message-ID: <382008.rc1955974905@nixpkgs.nixlore.dev>
+In-Reply-To: <382008.rc1955970388@nixpkgs.nixlore.dev>
+References: <382008@nixpkgs.nixlore.dev> <382008.rc1955970388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382008#discussion_r1955973503
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382008#discussion_r1955974905
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
-> @@ -35,10 +41,9 @@ buildPythonPackage rec {
->  
->    dependencies =
->      [
-> -      platformdirs
->        markdown-it-py
-> +      platformdirs
->        rich
-> -      typing-extensions
+> @@ -59,15 +64,14 @@ buildPythonPackage rec {
+> [...]
+> -      "tests/test_focus.py"
+> -    ];
+> +  disabledTestPaths = [
+> +    # Snapshot tests require syrupy<4
+> +    "tests/snapshot_tests/test_snapshots.py"
+> +
+> +    # Flaky
+> +    # RuntimeError: There is no current event loop in thread 'MainThread'.
 
-┃        > Checking runtime dependencies for textual-1.0.0-py3-none-any.whl
-┃        >   - typing-extensions not installed
+Thanks for the reminder!

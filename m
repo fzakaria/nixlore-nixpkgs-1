@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] angular-language-server: 19.0.4 -> 19.1.0
-Date: Fri, 14 Feb 2025 12:44:32 +0000
-Message-ID: <381843.r2617699462@nixpkgs.nixlore.dev>
+Date: Fri, 14 Feb 2025 12:44:46 +0000
+Message-ID: <381843.merged.1739537086@nixpkgs.nixlore.dev>
 In-Reply-To: <381843@nixpkgs.nixlore.dev>
 References: <381843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381843#pullrequestreview-2617699462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381843
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as bbdc270b0dc1a3f069844f44ef1782ea9f5a7dc3.

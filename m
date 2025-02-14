@@ -1,75 +1,44 @@
 From: "Manfred Gawlas" <manfredgawlas12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pdftms: init at 1.0.0
-Date: Fri, 14 Feb 2025 14:09:29 +0000
-Message-ID: <382059.patch.bf8b2c34e0b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixfmt and maintainers fix
+Date: Fri, 14 Feb 2025 14:09:30 +0000
+Message-ID: <382059.patch.4597b0d529ee@nixpkgs.nixlore.dev>
 In-Reply-To: <382059@nixpkgs.nixlore.dev>
 References: <382059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382059/commits/bf8b2c34e0b1b5896debf4ac45b01f86cbdc001f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382059/commits/4597b0d529eeef31c9fe30f3cb04075187f8b694
 X-GitHub-Login: pingponghero12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pd/pdftms/package.nix | 50 ++++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/pd/pdftms/package.nix
+ pkgs/by-name/pd/pdftms/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/pd/pdftms/package.nix b/pkgs/by-name/pd/pdftms/package.nix
-new file mode 100644
-index 000000000000..ac433d57e780
---- /dev/null
+index ac433d57e780..47e60d2709bc 100644
+--- a/pkgs/by-name/pd/pdftms/package.nix
 +++ b/pkgs/by-name/pd/pdftms/package.nix
-@@ -0,0 +1,50 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  cmake,
-+  gnumake,
-+  gcc,
-+  yaml-cpp
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "pdftms";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "pingponghero12";
-+    repo = "pdftms";
-+    rev = "main";
-+    sha256 = "sha256-ig7L0/DOcTpKiODbWGfYMmLjlXgb4Am5sPQzf/Eo1hY=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [
-+    gnumake
-+    gcc
-+    yaml-cpp
-+  ];
-+
-+  # Use -B -S to avoid error with normal mkdir -p build etc
-+  configurePhase = ''
-+    cmake -B build -S .
-+  '';
-+
-+  buildPhase = ''
-+    make -C build
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp build/pdftms $out/bin/
-+  '';
-+
-+  meta = with lib; {
-+    description = "PDF TUI Managment System";
-+    homepage = "https://github.com/pingponghero12/pdftms";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.pingponghero12 ];
-+    platforms = platforms.linux;
-+  };
-+}
+@@ -5,10 +5,10 @@
+   cmake,
+   gnumake,
+   gcc,
+-  yaml-cpp
++  yaml-cpp,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "pdftms";
+   version = "1.0.0";
+ 
+@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
+     description = "PDF TUI Managment System";
+     homepage = "https://github.com/pingponghero12/pdftms";
+     license = licenses.mit;
+-    maintainers = [ maintainers.pingponghero12 ];
++    maintainers = with maintainers; [ pingponghero12 ];
+     platforms = platforms.linux;
+   };
+ }

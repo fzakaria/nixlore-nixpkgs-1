@@ -1,109 +1,82 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "bbenne10" <bbenne10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.textual: skip flaky tests also on linux
-Date: Fri, 14 Feb 2025 13:42:06 +0000
-Message-ID: <382008.c2659372096@nixpkgs.nixlore.dev>
-In-Reply-To: <382008@nixpkgs.nixlore.dev>
-References: <382008@nixpkgs.nixlore.dev>
+Subject: Python3Packages.simplekv: Improperly adds pytestCheckHook to dependencies
+Date: Fri, 14 Feb 2025 13:43:08 +0000
+Message-ID: <382050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382008#issuecomment-2659372096
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382050
+X-GitHub-Login: bbenne10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm I get a different error on aarch64-linux for the first time, probably another python package bump broke it in the last few days (after the staging-next merge), I'll investigate soon.
+### Nixpkgs version
 
-I'm not sure what was the issue on aarch64-linux (only with `python311Packages.textual`), couldn't reproduce that since. I ran the build 5 times, even with `stress` using all the CPU cores, it's likely not performance related. My naive guess is I did something in tmux while it was running those TUI tests, but I assume the nix builder has some isolation for this.
+- Stable (24.11)
 
-If we want to be extra safe we can ignore `test_modal_pop_screen`, but I'd try not doing that until it's happening on hydra too.
+### Describe the bug
 
-All other failures are happening on master too.
+simplekv uses `dependencies` to add `buildInputs` to itself. These end up in `propagatedBuildInputs`, which causes everything downstream of this package to end up running pytestCheckHook, even if `doCheck` is false. You can avoid this by setting `dontUsePytestCheck`, but that is poorly documented and will be necessary in *all* consuming packages, which is onerous for consumers.
 
-## `nixpkgs-review` result
+### Steps to reproduce
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+use `python3.buildPythonPackage` to bundle any python library (or `python3.buildPythonApplication` for any python application) and add `simplekv` to `propagatedBuildInputs` and set `doCheck` to `false` (I cannot offer a reproduction repository at this time, I am sorry). You will notice that `pytestCheckPhase` is run in the *dependent* package. 
 
-Command: `nixpkgs-review pr 382008`
+### Expected behaviour
+
+I would expect test behavior to be isolated to the package requesting them
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.14.0-503.22.1.el9_5.x86_64, Red Hat Enterprise Linux, 9.5 (Plow), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.91.1
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/bbennett37/.config/nix/nix.conf:/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/lknx1arna0x37dg61ixsjbdlwcy9dvld-lix-2.91.1/share`
+ - nixpkgs: `/nix/store/56m82shl5xdjl0s54licn6davvpj12as-source`
+
+### Notify maintainers
+
+@fabaff
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :x: 6 packages failed to build:
-
-- browsr
-- browsr.dist
-- harlequin
-- harlequin.dist
-- isponsorblocktv
-- isponsorblocktv.dist
-
-  :white_check_mark: 67 packages built:
-
-- dooit
-- dooit-extras
-- dooit-extras.dist
-- dooit.dist
-- frogmouth
-- frogmouth.dist
-- isd
-- isd.dist
-- memray
-- memray.dist
-- mutmut
-- mutmut.dist
-- oterm
-- oterm.dist
-- posting
-- posting.dist
-- python312Packages.manifestoo
-- python312Packages.manifestoo.dist
-- python312Packages.pytest-textual-snapshot
-- python312Packages.pytest-textual-snapshot.dist
-- python312Packages.textual
-- python312Packages.textual-autocomplete
-- python312Packages.textual-autocomplete.dist
-- python312Packages.textual-dev
-- python312Packages.textual-dev.dist
-- python312Packages.textual-fastdatatable
-- python312Packages.textual-fastdatatable.dist
-- python312Packages.textual-serve
-- python312Packages.textual-serve.dist
-- python312Packages.textual-slider
-- python312Packages.textual-slider.dist
-- python312Packages.textual-textarea
-- python312Packages.textual-textarea.dist
-- python312Packages.textual-universal-directorytree
-- python312Packages.textual-universal-directorytree.dist
-- python312Packages.textual.dist
-- python313Packages.manifestoo
-- python313Packages.manifestoo.dist
-- python313Packages.pytest-textual-snapshot
-- python313Packages.pytest-textual-snapshot.dist
-- python313Packages.textual
-- python313Packages.textual-dev
-- python313Packages.textual-dev.dist
-- python313Packages.textual-fastdatatable
-- python313Packages.textual-fastdatatable.dist
-- python313Packages.textual-serve
-- python313Packages.textual-serve.dist
-- python313Packages.textual-slider
-- python313Packages.textual-slider.dist
-- python313Packages.textual-textarea
-- python313Packages.textual-textarea.dist
-- python313Packages.textual-universal-directorytree
-- python313Packages.textual-universal-directorytree.dist
-- python313Packages.textual.dist
-- rich-cli
-- rich-cli.dist
-- smassh
-- smassh.dist
-- streamcontroller
-- tftui
-- tftui.dist
-- toolong
-- toolong.dist
-- upiano
-- upiano.dist
-- wsrepl
-- wsrepl.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/382050

@@ -1,43 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] skypeforlinux: 8.134.0.202 -> 8.136.0.202
-Date: Fri, 14 Feb 2025 09:53:11 +0000
-Message-ID: <381997.patch.7a09aa47e01e@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] wireplumber: 0.5.7 -> 0.5.8
+Date: Fri, 14 Feb 2025 09:53:12 +0000
+Message-ID: <381997.patch.87306ec29590@nixpkgs.nixlore.dev>
 In-Reply-To: <381997@nixpkgs.nixlore.dev>
 References: <381997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/7a09aa47e01e6a4c36f209ec658d3c4fbfcf8e4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/87306ec2959047046cdf2cb2d83b02102a8f104e
 X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d4d077ddb338008ee4315e2592bbe2d080207695)
+Diff: https://gitlab.freedesktop.org/pipewire/wireplumber/-/compare/0.5.7...0.5.8
+(cherry picked from commit 8af087b47c875cae57139adfd6a96fff7b42ce78)
 ---
- pkgs/by-name/sk/skypeforlinux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/pipewire/wireplumber.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sk/skypeforlinux/package.nix b/pkgs/by-name/sk/skypeforlinux/package.nix
-index f9553fdc6f98..4546c677eaa3 100644
---- a/pkgs/by-name/sk/skypeforlinux/package.nix
-+++ b/pkgs/by-name/sk/skypeforlinux/package.nix
-@@ -42,8 +42,8 @@ let
+diff --git a/pkgs/development/libraries/pipewire/wireplumber.nix b/pkgs/development/libraries/pipewire/wireplumber.nix
+index 958f0d52ab0e..d3f60a42cf7e 100644
+--- a/pkgs/development/libraries/pipewire/wireplumber.nix
++++ b/pkgs/development/libraries/pipewire/wireplumber.nix
+@@ -25,7 +25,7 @@
  
-   # Please keep the version x.y.0.z and do not update to x.y.76.z because the
-   # source of the latter disappears much faster.
--  version = "8.134.0.202";
--  revision = "378";
-+  version = "8.136.0.202";
-+  revision = "380";
+ stdenv.mkDerivation rec {
+   pname = "wireplumber";
+-  version = "0.5.7";
++  version = "0.5.8";
  
-   rpath =
-     lib.makeLibraryPath [
-@@ -103,7 +103,7 @@ let
-       fetchurl {
-         name = "skypeforlinux-${version}-${revision}.snap";
-         url = "https://api.snapcraft.io/api/v1/snaps/download/QRDEfjn4WJYnm0FzDKwqqRZZI77awQEV_${revision}.snap";
--        hash = "sha512-AJ2kPitiDcnpJwJtRO0Yc8ypFdrVEFACwCt2hJM163oKKsQEqdyhUdEBigT43HrFPW74T8kRcoTbRuPLOGw0FQ==";
-+        hash = "sha512-dpPpA9/EeBKf2J48aKoDhYJlDdULirp17WI199MN38ceb/KhCUuen8KslH70cJpAlMgAPMYC7sRlgMKdS8wTdQ==";
-       }
-     else
-       throw "Skype for linux is not supported on ${stdenv.hostPlatform.system}";
+   outputs = [
+     "out"
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+     owner = "pipewire";
+     repo = "wireplumber";
+     rev = version;
+-    hash = "sha256-KZ4ECpDZhTBQKylJwP3OcsyjZ1ktqwWUZFg9j9KvNsM=";
++    hash = "sha256-RILzGhFQEpwGlpLbTzw7qrXIX3uNQZfJJ4d5ftXZzzw=";
+   };
+ 
+   nativeBuildInputs =

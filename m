@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SimbiDevelopments" <SimbiDevelopments@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pkgsStatic.haskellPackages: run checks by default
-Date: Tue, 11 Feb 2025 12:36:34 +0000
-Message-ID: <342094.c2650698648@nixpkgs.nixlore.dev>
-In-Reply-To: <342094@nixpkgs.nixlore.dev>
-References: <342094@nixpkgs.nixlore.dev>
+Subject: Re: messages about fd8 and fd9 leaking during stage 1
+Date: Fri, 14 Feb 2025 13:52:36 +0000
+Message-ID: <342082.c2659394150@nixpkgs.nixlore.dev>
+In-Reply-To: <342082@nixpkgs.nixlore.dev>
+References: <342082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342094#issuecomment-2650698648
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342082#issuecomment-2659394150
+X-GitHub-Login: SimbiDevelopments
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-E.g. `haskellPackages.BNFC` works in `pkgsStatic` with this PR which also uses `hspec-discover`!
+Same here. Is this issue being worked on?

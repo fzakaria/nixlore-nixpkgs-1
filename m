@@ -1,45 +1,76 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "Pamplemousse" <git@xaviermaso.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.neotest-mocha: init at 2024-07-30
-Date: Fri, 14 Feb 2025 10:28:17 +0000
-Message-ID: <382004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.neotest-mocha: init at 2024-07-30
+Date: Fri, 14 Feb 2025 10:28:18 +0000
+Message-ID: <382004.patch.310834fc99db@nixpkgs.nixlore.dev>
+In-Reply-To: <382004@nixpkgs.nixlore.dev>
+References: <382004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382004/commits/310834fc99dbcf38d89546e6e7404aab55621b44
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix |  9 +++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 3 files changed, 23 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382004
-base-commit: bf4cdb20643867328e453067faf1a65b796c05ba
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index b24928ccc94c..ede57857d323 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -8888,6 +8888,19 @@ final: prev:
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  neotest-mocha = buildVimPlugin {
++    pname = "neotest-mocha";
++    version = "2024-07-30";
++    src = fetchFromGitHub {
++      owner = "adrigzr";
++      repo = "neotest-mocha";
++      rev = "8239023d299a692784176f202f6a4a5e0a698ad2";
++      sha256 = "sha256-Fbe7xuu5Qy6GXKsvQbVcE5oG7dgKjghuX470V7sjmqA=";
++    };
++    meta.homepage = "https://github.com/adrigzr/neotest-mocha";
++    meta.hydraPlatforms = [ ];
++  };
++
+   neotest-pest = buildVimPlugin {
+     pname = "neotest-pest";
+     version = "2024-02-16";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 27e72add1390..643d2bdbcab4 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -2041,6 +2041,15 @@ in
+     nvimSkipModule = "neotest-jest-assertions";
+   };
+ 
++  neotest-mocha = super.neotest-mocha.overrideAttrs {
++    dependencies = with self; [
++      neotest
++      nvim-nio
++      nvim-treesitter
++      plenary-nvim
++    ];
++  };
++
+   neotest-minitest = super.neotest-minitest.overrideAttrs {
+     dependencies = with self; [
+       neotest
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 906fa2a8fb61..ac96f782ffa2 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -679,6 +679,7 @@ https://github.com/alfaix/neotest-gtest/,HEAD,
+ https://github.com/MrcJkb/neotest-haskell/,HEAD,
+ https://github.com/rcasia/neotest-java/,HEAD,
+ https://github.com/nvim-neotest/neotest-jest/,HEAD,
++https://github.com/adrigzr/neotest-mocha/,HEAD,
+ https://github.com/zidhuss/neotest-minitest/,HEAD,
+ https://github.com/theutz/neotest-pest/,HEAD,
+ https://github.com/olimorris/neotest-phpunit/,HEAD,

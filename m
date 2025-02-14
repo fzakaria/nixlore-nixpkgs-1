@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] passes: 0.9 -> 0.10
-Date: Fri, 14 Feb 2025 21:20:47 +0000
-Message-ID: <382066.merged.1739568047@nixpkgs.nixlore.dev>
-In-Reply-To: <382066@nixpkgs.nixlore.dev>
-References: <382066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.moviepy: increase test timeout to 60s
+Date: Fri, 14 Feb 2025 21:21:00 +0000
+Message-ID: <382140.merged.1739568060@nixpkgs.nixlore.dev>
+In-Reply-To: <382140@nixpkgs.nixlore.dev>
+References: <382140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382066
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382140
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 5eadcd1c6e51b07ca242c9ce8969493b804d78b2.
+Merged into master as f2dc1a3ff729f2716308db6e87b3b06cdb3b1766.

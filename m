@@ -1,17 +1,17 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kopia: 0.18.2 -> 0.19.0
-Date: Thu, 13 Feb 2025 23:00:19 +0000
-Message-ID: <377435.r2616401714@nixpkgs.nixlore.dev>
-In-Reply-To: <377435@nixpkgs.nixlore.dev>
-References: <377435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] bundler: 2.5.22 -> 2.6.2
+Date: Fri, 14 Feb 2025 03:22:40 +0000
+Message-ID: <377415.c2658177785@nixpkgs.nixlore.dev>
+In-Reply-To: <377415@nixpkgs.nixlore.dev>
+References: <377415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377435#pullrequestreview-2616401714
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377415#issuecomment-2658177785
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+this breaks `nixosTests.gitlab`
 
-Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>
+something like this will do https://github.com/NixOS/nixpkgs/pull/356159

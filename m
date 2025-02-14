@@ -1,15 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencv: switch to openexr_3
-Date: Fri, 14 Feb 2025 08:44:33 +0000
-Message-ID: <375774.c2658626417@nixpkgs.nixlore.dev>
-In-Reply-To: <375774@nixpkgs.nixlore.dev>
-References: <375774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dioxus-cli: 0.6.0 -> 0.6.2
+Date: Fri, 14 Feb 2025 19:37:38 +0000
+Message-ID: <375874.merged.1739561858@nixpkgs.nixlore.dev>
+In-Reply-To: <375874@nixpkgs.nixlore.dev>
+References: <375874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375774#issuecomment-2658626417
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375874
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@basvandijk @SuperSandro2000 can we merge? (it'll unblock part of #367406 )
+Merged into master as 8bcdb5cadf520291789c134ef867ef5d3a4ceea9.

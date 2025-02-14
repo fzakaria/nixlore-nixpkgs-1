@@ -1,8 +1,8 @@
 From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: Prisma
-Date: Fri, 14 Feb 2025 15:38:43 +0000
-Message-ID: <380427.closed.1739547523@nixpkgs.nixlore.dev>
+Date: Fri, 14 Feb 2025 15:38:44 +0000
+Message-ID: <380427.closed.1739547524@nixpkgs.nixlore.dev>
 In-Reply-To: <380427@nixpkgs.nixlore.dev>
 References: <380427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>

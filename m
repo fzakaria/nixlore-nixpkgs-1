@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signal-desktop: 7.41.0 -> 7.42.0; signal-desktop(darwin): 7.41.0 -> 7.42.0
-Date: Fri, 14 Feb 2025 15:41:26 +0000
-Message-ID: <381663.c2659658917@nixpkgs.nixlore.dev>
-In-Reply-To: <381663@nixpkgs.nixlore.dev>
-References: <381663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tabby: v0.23.1 -> v0.24.0
+Date: Fri, 14 Feb 2025 15:47:45 +0000
+Message-ID: <381784.c2659674712@nixpkgs.nixlore.dev>
+In-Reply-To: <381784@nixpkgs.nixlore.dev>
+References: <381784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381663#issuecomment-2659658917
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381784#issuecomment-2659674712
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #382078
+Commits dont look right

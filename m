@@ -1,29 +1,29 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.ohme: 1.2.9 -> 1.3.0
-Date: Fri, 14 Feb 2025 03:36:20 +0000
-Message-ID: <381777.c2658190785@nixpkgs.nixlore.dev>
-In-Reply-To: <381777@nixpkgs.nixlore.dev>
-References: <381777@nixpkgs.nixlore.dev>
+Subject: GCC OpenMP miscompilation that seems to happen only with nixpkgs's g++
+Date: Fri, 14 Feb 2025 03:49:36 +0000
+Message-ID: <381941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381777#issuecomment-2658190785
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381941
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I found an apparent GCC codegen bug when OpenMP is active. It seems to happen only with nixpkgs's g++ `12.3.0` compiler, but not with Ubuntu 24.05's `g++-12 (Ubuntu 12.3.0-17ubuntu1) 12.3.0`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**That is problematic, because it means nixpkgs's GCC may be generally bugged!**
 
-Command: `nixpkgs-review pr 381777`
+I made a minimal, pinned repro:
+
+* https://github.com/nh2/gcc-openmp-loop-bug-repro-2025 (commit `e2c2f85e` as I file this bug)
+
+
+## Help needed
+
+* In order to take this upstream to GCC, it would be great to reproduce this bug with a g++ 12.3.0 **on some other Linux distro**.
+* Could somebody **analyse the assembly** to see what exactly goes wrong? It might give a hint. (I already have some guesses in the `README`).
+* Does nixpkgs patch its GCC, OpenMP, or glibc in some way that might cause this problem, or meddle with some default flags?
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ohme
-- python312Packages.ohme.dist
-- python313Packages.ohme
-- python313Packages.ohme.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/381941

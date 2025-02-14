@@ -1,42 +1,23 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "nessdoor" <nessdoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/kerberos_server: add the "get-keys" ACL permission
-Date: Thu, 13 Feb 2025 23:42:27 +0000
-Message-ID: <337306.rc1955356697@nixpkgs.nixlore.dev>
-In-Reply-To: <337306.patch.f500ae084a09@nixpkgs.nixlore.dev>
-References: <337306@nixpkgs.nixlore.dev> <337306.patch.f500ae084a09@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kerberos_server: split between server roles and make them activatable separately
+Date: Fri, 14 Feb 2025 15:56:12 +0000
+Message-ID: <337364.rc1956372952@nixpkgs.nixlore.dev>
+In-Reply-To: <337364.rc1955334685@nixpkgs.nixlore.dev>
+References: <337364@nixpkgs.nixlore.dev> <337364.rc1955334685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337306#discussion_r1955356697
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337364#discussion_r1956372952
+X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/krb5/krb5-conf-format.nix b/nixos/modules/security/krb5/krb5-conf-format.nix
-> @@ -62,15 +62,24 @@ rec {
-> [...]
->                "add"
->                "cpw"
->                "delete"
-> +              "get-keys"
->                "get"
->                "list"
->                "modify"
->              ])) (enum [ "all" ]);
+> diff --git a/nixos/modules/services/system/kerberos/heimdal.nix b/nixos/modules/services/system/kerberos/heimdal.nix
+> @@ -66,7 +66,7 @@ in
+>          };
+>        });
+>  
+> -    systemd.services.kadmind = {
+> +    systemd.services.kadmind = lib.mkIf cfg.roles.administrationServer {
 
-```suggestion
-            type = coercedTo str singleton (listOf (enum [
-              "all"
-              "add"
-              "cpw"
-              "delete"
-              "get-keys"
-              "get"
-              "list"
-              "modify"
-            ]));
-```
-
-This is getting a mess with "all" being in two places now, I would write this or something similar and then have an assertion that "all" isn't combinable with the others except for get-keys.
-
-Or maybe just silently/with a warning drop the other values if "all" is in the list.
+Actually I really like your way!

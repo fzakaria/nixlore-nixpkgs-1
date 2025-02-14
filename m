@@ -1,47 +1,122 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.dscribe: fix build
-Date: Fri, 14 Feb 2025 10:48:08 +0000
-Message-ID: <382006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.dscribe: fix build
+Date: Fri, 14 Feb 2025 10:48:09 +0000
+Message-ID: <382006.patch.cee816998783@nixpkgs.nixlore.dev>
+In-Reply-To: <382006@nixpkgs.nixlore.dev>
+References: <382006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382006/commits/cee8169987839f8975a720af3108dc7f92683db2
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-cc @sheepforce
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/dscribe/default.nix        | 66 +++++++++++++++----
+ 1 file changed, 52 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382006
-base-commit: 62172c1d3a55eb82a277908f045ebac7db272e9a
+diff --git a/pkgs/development/python-modules/dscribe/default.nix b/pkgs/development/python-modules/dscribe/default.nix
+index 33229ab03075..c2644b3da134 100644
+--- a/pkgs/development/python-modules/dscribe/default.nix
++++ b/pkgs/development/python-modules/dscribe/default.nix
+@@ -1,47 +1,85 @@
+ {
+-  buildPythonPackage,
+   lib,
++  stdenv,
++  buildPythonPackage,
+   fetchFromGitHub,
+-  numpy,
+-  scipy,
++
++  # build-system
++  pybind11,
++  setuptools,
++
++  # dependencies
+   ase,
+   joblib,
+-  sparse,
+-  pybind11,
++  numpy,
+   scikit-learn,
++  scipy,
++  sparse,
++
++  # tests
++  pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "dscribe";
+   version = "2.1.1";
+ 
++  pyproject = true;
++
+   src = fetchFromGitHub {
+     owner = "singroup";
+     repo = "dscribe";
+-    rev = "v${version}";
++    tag = "v${version}";
+     fetchSubmodules = true; # Bundles a specific version of Eigen
+     hash = "sha256-2JY24cR2ie4+4svVWC4rm3Iy6Wfg0n2vkINz032kPWc=";
+   };
+ 
+-  pyproject = true;
+-
+   build-system = [
+     pybind11
++    setuptools
+   ];
+ 
+   dependencies = [
+-    numpy
+-    scipy
+     ase
+     joblib
+-    sparse
++    numpy
+     scikit-learn
++    scipy
++    sparse
+   ];
+ 
+-  meta = with lib; {
++  pythonImportsCheck = [
++    "dscribe"
++    "dscribe.ext"
++  ];
++
++  # Prevents python from loading dscribe from the current working directory instead of using $out
++  preCheck = ''
++    rm -rf dscribe
++  '';
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  disabledTests =
++    [
++      # AttributeError: module 'numpy' has no attribute 'product'
++      "test_extended_system"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # AssertionError on a numerical test
++      "test_cell_list"
++
++      # Fatal Python error: Aborted
++      # matplotlib/backend_bases.py", line 2654 in create_with_canvas
++      "test_examples"
++    ];
++
++  meta = {
+     description = "Machine learning descriptors for atomistic systems";
+     homepage = "https://github.com/SINGROUP/dscribe";
+-    license = licenses.asl20;
+-    maintainers = [ maintainers.sheepforce ];
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.sheepforce ];
+   };
+ }

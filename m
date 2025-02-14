@@ -1,71 +1,47 @@
-From: "K900" <me@0upti.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/moonraker: allow configuring analysis
-Date: Fri, 14 Feb 2025 14:24:22 +0000
-Message-ID: <382068.patch.550696628ccf@nixpkgs.nixlore.dev>
-In-Reply-To: <382068@nixpkgs.nixlore.dev>
-References: <382068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python312Packages.asn1tools: skip failing tests
+Date: Fri, 14 Feb 2025 14:30:00 +0000
+Message-ID: <382069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382068/commits/550696628ccffb598c7cec6491717b0eebe82ed9
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382069
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/moonraker.nix | 28 +++++++++++++++++------
- 1 file changed, 21 insertions(+), 7 deletions(-)
+## Things done
 
-diff --git a/nixos/modules/services/misc/moonraker.nix b/nixos/modules/services/misc/moonraker.nix
-index 620eb71bd74f..43d46a690915 100644
---- a/nixos/modules/services/misc/moonraker.nix
-+++ b/nixos/modules/services/misc/moonraker.nix
-@@ -110,6 +110,8 @@ in
-           for details on what clients are able to do.
-         '';
-       };
-+
-+      analysis.enable = lib.mkEnableOption "Runtime analysis with klipper-estimator";
-     };
-   };
- 
-@@ -170,9 +172,15 @@ in
-       in
-       format.generate "moonraker.cfg" fullConfig;
- 
--    systemd.tmpfiles.rules = [
--      "d '${cfg.stateDir}' - ${cfg.user} ${cfg.group} - -"
--    ] ++ lib.optional (cfg.configDir != null) "d '${cfg.configDir}' - ${cfg.user} ${cfg.group} - -";
-+    systemd.tmpfiles.rules =
-+      [
-+        "d '${cfg.stateDir}' - ${cfg.user} ${cfg.group} - -"
-+      ]
-+      ++ lib.optional (cfg.configDir != null) "d '${cfg.configDir}' - ${cfg.user} ${cfg.group} - -"
-+      ++ lib.optionals cfg.analysis.enable [
-+        "d '${cfg.stateDir}/tools/klipper_estimator' - ${cfg.user} ${cfg.group} - -"
-+        "L+ '${cfg.stateDir}/tools/klipper_estimator/klipper_estimator_linux' - - - - ${lib.getExe pkgs.klipper-estimator}"
-+      ];
- 
-     systemd.services.moonraker = {
-       description = "Moonraker, an API web server for Klipper";
-@@ -206,10 +214,16 @@ in
-       };
-     };
- 
--    # set this to false, otherwise we'll get a warning indicating that `/etc/klipper.cfg`
--    # is not located in the moonraker config directory.
--    services.moonraker.settings = lib.mkIf (!config.services.klipper.mutableConfig) {
--      file_manager.check_klipper_config_path = false;
-+    services.moonraker.settings = {
-+      # set this to false, otherwise we'll get a warning indicating that `/etc/klipper.cfg`
-+      # is not located in the moonraker config directory.
-+      file_manager.check_klipper_config_path = lib.mkIf (!config.services.klipper.mutableConfig) false;
-+
-+      # enable analysis with our own klipper-estimator, disable updating it
-+      analysis = lib.mkIf (cfg.analysis.enable) {
-+        platform = "linux";
-+        enable_estimator_updates = false;
-+      };
-     };
- 
-     security.polkit.extraConfig = lib.optionalString cfg.allowSystemControl ''
+https://github.com/eerimoq/asn1tools/issues/191
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382069
+base-commit: e64bbee2ece2a8fcfd917d0cb6fb45d15df13cfe

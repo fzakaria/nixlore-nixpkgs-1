@@ -1,59 +1,180 @@
-From: "SamLukeYes" <samlukeyes123@gmail.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] xonsh: 0.19.0 -> 0.19.1, use nix-update-script
-Date: Fri, 14 Feb 2025 09:52:50 +0000
-Message-ID: <381997.patch.ecca3b0f30ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] bird: rename bird to bird2
+Date: Fri, 14 Feb 2025 09:52:51 +0000
+Message-ID: <381997.patch.784dcefb3e7a@nixpkgs.nixlore.dev>
 In-Reply-To: <381997@nixpkgs.nixlore.dev>
 References: <381997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/ecca3b0f30ec35344403ae161b68ef5f70647c27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/784dcefb3e7a12da1851044b7c7be5601a47f562
 X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xo/xonsh/unwrapped.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This is done to enable us to introduce bird3 without causing confusion.
 
-diff --git a/pkgs/by-name/xo/xonsh/unwrapped.nix b/pkgs/by-name/xo/xonsh/unwrapped.nix
-index 55fcb1d6af84..85a782d8ede3 100644
---- a/pkgs/by-name/xo/xonsh/unwrapped.nix
-+++ b/pkgs/by-name/xo/xonsh/unwrapped.nix
-@@ -3,8 +3,8 @@
-   coreutils,
-   fetchFromGitHub,
-   git,
--  gitUpdater,
-   glibcLocales,
-+  nix-update-script,
-   pythonPackages,
- }:
- 
-@@ -12,7 +12,7 @@ let
- 
-   argset = {
-     pname = "xonsh";
--    version = "0.19.0";
-+    version = "0.19.1";
-     pyproject = true;
- 
-     # PyPI package ships incomplete tests
-@@ -20,7 +20,7 @@ let
-       owner = "xonsh";
-       repo = "xonsh";
-       rev = "refs/tags/${argset.version}";
--      hash = "sha256-rt402MKnhjC/AYz9Rm6B5RkivcVxveVW2rM/nT/xcNo=";
-+      hash = "sha256-20egNKlJjJO1wdy1anApz0ADBnaHPUSqhfrsPe3QQIs=";
-     };
- 
-     nativeBuildInputs = with pythonPackages; [
-@@ -112,7 +112,7 @@ let
-       shellPath = "/bin/xonsh";
-       python = pythonPackages.python; # To the wrapper
-       wrapper = throw "The top-level xonsh package is now wrapped. Use it directly.";
--      updateScript = gitUpdater { };
-+      updateScript = nix-update-script { };
-     };
- 
-     meta = {
+(cherry picked from commit 2338d14f6256b4a082d89d448481bcea922eff43)
+---
+ .../bi/bird/dont-create-sysconfdir-2.patch    |  6 ---
+ pkgs/by-name/bi/bird/package.nix              | 51 -------------------
+ .../bi/bird2/dont-create-sysconfdir-2.patch   |  6 +++
+ pkgs/by-name/bi/bird2/package.nix             | 51 +++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |  2 +-
+ 5 files changed, 58 insertions(+), 58 deletions(-)
+ delete mode 100644 pkgs/by-name/bi/bird/dont-create-sysconfdir-2.patch
+ delete mode 100644 pkgs/by-name/bi/bird/package.nix
+ create mode 100644 pkgs/by-name/bi/bird2/dont-create-sysconfdir-2.patch
+ create mode 100644 pkgs/by-name/bi/bird2/package.nix
+
+diff --git a/pkgs/by-name/bi/bird/dont-create-sysconfdir-2.patch b/pkgs/by-name/bi/bird/dont-create-sysconfdir-2.patch
+deleted file mode 100644
+index 247164461183..000000000000
+--- a/pkgs/by-name/bi/bird/dont-create-sysconfdir-2.patch
++++ /dev/null
+@@ -1,6 +0,0 @@
+---- a/Makefile.in
+-+++ b/Makefile.in
+-@@ -165,2 +165,2 @@
+- install: all
+--	$(INSTALL) -d $(DESTDIR)/$(sbindir) $(DESTDIR)/$(sysconfdir) $(DESTDIR)/$(runstatedir)
+-+	$(INSTALL) -d $(DESTDIR)/$(sbindir) $(DESTDIR)/$(sysconfdir)
+diff --git a/pkgs/by-name/bi/bird/package.nix b/pkgs/by-name/bi/bird/package.nix
+deleted file mode 100644
+index 238af5251a96..000000000000
+--- a/pkgs/by-name/bi/bird/package.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  flex,
+-  bison,
+-  readline,
+-  libssh,
+-  nixosTests,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "bird";
+-  version = "2.16.1";
+-
+-  src = fetchurl {
+-    url = "ftp://bird.network.cz/pub/bird/${pname}-${version}.tar.gz";
+-    hash = "sha256-9uWcvMrKYmaK6gIGhyS9QnuexEnH4PD8VoFQOYjHNbQ=";
+-  };
+-
+-  nativeBuildInputs = [
+-    flex
+-    bison
+-  ];
+-  buildInputs = [
+-    readline
+-    libssh
+-  ];
+-
+-  patches = [
+-    ./dont-create-sysconfdir-2.patch
+-  ];
+-
+-  CPP = "${stdenv.cc.targetPrefix}cpp -E";
+-
+-  configureFlags = [
+-    "--localstatedir=/var"
+-    "--runstatedir=/run/bird"
+-  ];
+-
+-  passthru.tests = nixosTests.bird;
+-
+-  meta = with lib; {
+-    changelog = "https://gitlab.nic.cz/labs/bird/-/blob/v${version}/NEWS";
+-    description = "BIRD Internet Routing Daemon";
+-    homepage = "http://bird.network.cz";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ herbetom ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/by-name/bi/bird2/dont-create-sysconfdir-2.patch b/pkgs/by-name/bi/bird2/dont-create-sysconfdir-2.patch
+new file mode 100644
+index 000000000000..247164461183
+--- /dev/null
++++ b/pkgs/by-name/bi/bird2/dont-create-sysconfdir-2.patch
+@@ -0,0 +1,6 @@
++--- a/Makefile.in
+++++ b/Makefile.in
++@@ -165,2 +165,2 @@
++ install: all
++-	$(INSTALL) -d $(DESTDIR)/$(sbindir) $(DESTDIR)/$(sysconfdir) $(DESTDIR)/$(runstatedir)
+++	$(INSTALL) -d $(DESTDIR)/$(sbindir) $(DESTDIR)/$(sysconfdir)
+diff --git a/pkgs/by-name/bi/bird2/package.nix b/pkgs/by-name/bi/bird2/package.nix
+new file mode 100644
+index 000000000000..238af5251a96
+--- /dev/null
++++ b/pkgs/by-name/bi/bird2/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  flex,
++  bison,
++  readline,
++  libssh,
++  nixosTests,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "bird";
++  version = "2.16.1";
++
++  src = fetchurl {
++    url = "ftp://bird.network.cz/pub/bird/${pname}-${version}.tar.gz";
++    hash = "sha256-9uWcvMrKYmaK6gIGhyS9QnuexEnH4PD8VoFQOYjHNbQ=";
++  };
++
++  nativeBuildInputs = [
++    flex
++    bison
++  ];
++  buildInputs = [
++    readline
++    libssh
++  ];
++
++  patches = [
++    ./dont-create-sysconfdir-2.patch
++  ];
++
++  CPP = "${stdenv.cc.targetPrefix}cpp -E";
++
++  configureFlags = [
++    "--localstatedir=/var"
++    "--runstatedir=/run/bird"
++  ];
++
++  passthru.tests = nixosTests.bird;
++
++  meta = with lib; {
++    changelog = "https://gitlab.nic.cz/labs/bird/-/blob/v${version}/NEWS";
++    description = "BIRD Internet Routing Daemon";
++    homepage = "http://bird.network.cz";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ herbetom ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index ec2297bb4843..15c5b6a4be52 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -142,7 +142,7 @@ mapAliases {
+   bibata-extra-cursors = throw "bibata-cursors has been removed as it was broken"; # Added 2024-07-15
+   bitcoin-unlimited = throw "bitcoin-unlimited has been removed as it was broken and unmaintained"; # Added 2024-07-15
+   bitcoind-unlimited = throw "bitcoind-unlimited has been removed as it was broken and unmaintained"; # Added 2024-07-15
+-  bird2 = bird; # Added 2022-02-21
++  bird = bird2; # Added 2025-01-11
+   bitwarden = bitwarden-desktop; # Added 2024-02-25
+   blender-with-packages = args:
+     lib.warn "blender-with-packages is deprecated in favor of blender.withPackages, e.g. `blender.withPackages(ps: [ ps.foobar ])`"

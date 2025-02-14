@@ -1,25 +1,25 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openrgb: 0.9 -> 1.0rc1
-Date: Fri, 14 Feb 2025 08:07:16 +0000
-Message-ID: <381881.rc1955711854@nixpkgs.nixlore.dev>
-In-Reply-To: <381881.patch.303c7e526479@nixpkgs.nixlore.dev>
-References: <381881@nixpkgs.nixlore.dev> <381881.patch.303c7e526479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] umu-launcher: 1.1.4 -> 1.2.5 & init pyzstd
+Date: Fri, 14 Feb 2025 08:08:15 +0000
+Message-ID: <381975.c2658543773@nixpkgs.nixlore.dev>
+In-Reply-To: <381975@nixpkgs.nixlore.dev>
+References: <381975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381881#discussion_r1955711854
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381975#issuecomment-2658543773
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openrgb/package.nix b/pkgs/by-name/op/openrgb/package.nix
-> @@ -14,13 +14,13 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "openrgb";
-> -  version = "0.9";
-> +  version = "0.9-unstable-2025-02-13";
+> I don't think a cherry-picked commit from another PR should be merged as a part of this.
 
-Why are we updating to an unreleased version?
+I disagree. It's a minor dependency for that PR, this one, and also a third one.
 
-In general, please explain exceptional changes like this one in the commit message
+Including minor dependencies in a larger PR is fine IMO.
+
+> We should try to get that one merged first, and keep this as a draft until then.
+
+#365111 has been inactive for a few weeks and still needs some cleanup work before being merged. It also has merge conflicts.
+
+#356882 is another PR that packages `pyzstd` as a transitive dependency, but that is even more stale and also has merge conflicts.

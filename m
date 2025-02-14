@@ -1,60 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "qxrein" <qxrein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python313Packages.unicorn: refactor
-Date: Fri, 14 Feb 2025 02:37:17 +0000
-Message-ID: <381926.patch.355ad3b1e189@nixpkgs.nixlore.dev>
-In-Reply-To: <381926@nixpkgs.nixlore.dev>
-References: <381926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tabby: v0.23.1 -> v0.24.0
+Date: Fri, 14 Feb 2025 02:43:34 +0000
+Message-ID: <381784.rc1955482302@nixpkgs.nixlore.dev>
+In-Reply-To: <381784.rc1955008882@nixpkgs.nixlore.dev>
+References: <381784@nixpkgs.nixlore.dev> <381784.rc1955008882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381926/commits/355ad3b1e1891c6523c1e2b057666e1677618541
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381784#discussion_r1955482302
+X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/unicorn/default.nix        | 22 +++++++++++--------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/by-name/ta/tabby/package.nix b/pkgs/by-name/ta/tabby/package.nix
+> @@ -181,15 +150,14 @@ rustPlatform.buildRustPackage {
+>    postInstall = ''
+>      # NOTE: Project contains a subproject for building llama-server
+>      # But, we already have a derivation for this
+> +    rm -f $out/bin/llama-server
 
-diff --git a/pkgs/development/python-modules/unicorn/default.nix b/pkgs/development/python-modules/unicorn/default.nix
-index b1b630c237da..1f0fba4be262 100644
---- a/pkgs/development/python-modules/unicorn/default.nix
-+++ b/pkgs/development/python-modules/unicorn/default.nix
-@@ -2,6 +2,9 @@
-   lib,
-   stdenv,
-   buildPythonPackage,
-+  capstone,
-+  pytestCheckHook,
-+  setuptools-scm,
-   setuptools,
-   unicorn,
- }:
-@@ -32,17 +35,18 @@ buildPythonPackage rec {
-       "macosx_11_0"
-     ];
- 
--  build-system = [ setuptools ];
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
- 
--  checkPhase = ''
--    runHook preCheck
-+  nativeCheckInputs = [
-+    capstone
-+    pytestCheckHook
-+  ];
- 
--    mv unicorn unicorn.hidden
--    patchShebangs sample_*.py shellcode.py
--    sh -e sample_all.sh
--
--    runHook postCheck
--  '';
-+  # this test does not appear to be intended as a pytest-style test
-+  disabledTests = [ "test_i386" ];
- 
-   pythonImportsCheck = [ "unicorn" ];
- 
+i guess we can do that, `llama-cpp-server` is included as a workspace member under crates/llama-cpp-server in tabbyML repo. Since this configuration uses `--workspace` in the cargo build flags, it's building all workspace members, maybe we can bypass this.

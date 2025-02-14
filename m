@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitbutler: 0.14.4 -> 0.14.7
-Date: Fri, 14 Feb 2025 15:41:58 +0000
-Message-ID: <381388.c2659660068@nixpkgs.nixlore.dev>
-In-Reply-To: <381388@nixpkgs.nixlore.dev>
-References: <381388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waytrogen: 0.6.8 -> 0.6.9
+Date: Fri, 14 Feb 2025 15:44:28 +0000
+Message-ID: <381316.merged.1739547868@nixpkgs.nixlore.dev>
+In-Reply-To: <381316@nixpkgs.nixlore.dev>
+References: <381316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381388#issuecomment-2659660068
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381316
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #382079
+Merged into master as c78db596225feba2d28f6076501cafc7a7339a24.

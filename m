@@ -1,45 +1,47 @@
-From: "cameronfyfe" <cameron.j.fyfe@gmail.com>
+From: "amadaluzia" <amadaluzia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] present-cli: 0.2.2 -> 0.2.3
-Date: Fri, 14 Feb 2025 18:39:16 +0000
-Message-ID: <382112.patch.9da02a42615d@nixpkgs.nixlore.dev>
-In-Reply-To: <382112@nixpkgs.nixlore.dev>
-References: <382112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tree-sitter: update all grammars
+Date: Fri, 14 Feb 2025 18:39:28 +0000
+Message-ID: <382113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382112/commits/9da02a42615dcf1564ce4c90df6e02e1883df66e
-X-GitHub-Login: cameronfyfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382113
+X-GitHub-Login: amadaluzia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://github.com/terror/present/compare/0.2.2...43c10253dc31038614eba5824588dbf2716212d6
----
- pkgs/by-name/pr/present-cli/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I have updated the tree-sitter grammars in response to #379367. I also fixed an issue with updating grammars caused by `swift-tree-sitter`.
 
-diff --git a/pkgs/by-name/pr/present-cli/package.nix b/pkgs/by-name/pr/present-cli/package.nix
-index 1898477156fb..0478be4bc8dd 100644
---- a/pkgs/by-name/pr/present-cli/package.nix
-+++ b/pkgs/by-name/pr/present-cli/package.nix
-@@ -6,17 +6,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "present";
--  version = "0.2.2";
-+  version = "0.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "terror";
-     repo = pname;
--    rev = version;
--    sha256 = "+kCHe84ikdCLd7j5YwP2j3xz+XTzzo/kLy+b9YUFDnI=";
-+    rev = "43c10253dc31038614eba5824588dbf2716212d6A";
-+    sha256 = "aMy8Qn1kUM7jmvD9nGjBk1XXQF1rTLfnPDJOh9d4uIg=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-NZUxgS4iCmXsQa2bOdFiw7EqAAT22bgJjYaDZjJgL6I=";
-+  cargoHash = "sha256-rLLhZL8WQs68+nwCrJ9Dej3T1JU9t+ZrBhSMxAdOfbw=";
- 
-   # required for tests
-   postPatch = ''
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382113
+base-commit: 8c5563cc387e5b585ca5976d1b4099dea09a7271

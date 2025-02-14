@@ -1,19 +1,31 @@
-From: "cideM" <cideM@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] volta: cleanup
-Date: Fri, 14 Feb 2025 10:16:15 +0000
-Message-ID: <382001.r2617344885@nixpkgs.nixlore.dev>
-In-Reply-To: <382001@nixpkgs.nixlore.dev>
-References: <382001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwerty-fr: fix xbd support.
+Date: Fri, 14 Feb 2025 10:16:18 +0000
+Message-ID: <381998.rc1955898770@nixpkgs.nixlore.dev>
+In-Reply-To: <381998.patch.e9c2fbdae15e@nixpkgs.nixlore.dev>
+References: <381998@nixpkgs.nixlore.dev> <381998.patch.e9c2fbdae15e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382001#pullrequestreview-2617344885
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381998#discussion_r1955898770
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/qw/qwerty-fr/package.nix b/pkgs/by-name/qw/qwerty-fr/package.nix
+> @@ -15,9 +16,38 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+> +
+> +    mkdir -p $out/share/X11/xkb/rules
+> +    cp $rules_lst $out/share/X11/xkb/rules
+> +    cp $rules_xml $out/share/X11/xkb/rules
+> +    cd $out/share/X11/xkb/rules
+> +    ln -s evdev.lst base.lst
+> +    ln -s evdev.xml base.xml
+>    '';
 
-Works on my `aarch64`. I had never heard of these emulators and there's not much documentation but they seem really neat 👍🏻
+```suggestion
 
-Reviewed-by: cideM <cideM@users.noreply.github.com>
+    runHook postInstall
+  '';
+```

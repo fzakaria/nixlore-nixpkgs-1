@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] frr: 10.1 -> 10.2.1, libyang: 2.1.148 -> 3.4.2
-Date: Thu, 13 Feb 2025 08:40:20 +0000
-Message-ID: <365164.merged.1739436020@nixpkgs.nixlore.dev>
-In-Reply-To: <365164@nixpkgs.nixlore.dev>
-References: <365164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.qcheck-core: 0.22 -> 0.23
+Date: Fri, 14 Feb 2025 12:05:11 +0000
+Message-ID: <365087.merged.1739534711@nixpkgs.nixlore.dev>
+In-Reply-To: <365087@nixpkgs.nixlore.dev>
+References: <365087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365164
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365087
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 757befc1e503606a1ff00284c24d4eeb3184ae3b.
+Merged into master as 62172c1d3a55eb82a277908f045ebac7db272e9a.

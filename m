@@ -1,62 +1,117 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mangayomi: add update script
-Date: Fri, 14 Feb 2025 16:44:31 +0000
-Message-ID: <382094.patch.0be91b8e52bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mangayomi: refactor
+Date: Fri, 14 Feb 2025 16:44:32 +0000
+Message-ID: <382094.patch.a1a6862929e6@nixpkgs.nixlore.dev>
 In-Reply-To: <382094@nixpkgs.nixlore.dev>
 References: <382094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382094/commits/0be91b8e52bc24fc162e0e6852559dc2a92f1a75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382094/commits/a1a6862929e6531132d1128828ccbadadd399d6b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mangayomi/package.nix |  5 +++++
- pkgs/by-name/ma/mangayomi/update.sh   | 20 ++++++++++++++++++++
- 2 files changed, 25 insertions(+)
- create mode 100755 pkgs/by-name/ma/mangayomi/update.sh
+ pkgs/by-name/ma/mangayomi/package.nix | 37 ++++++++++++++++-----------
+ 1 file changed, 22 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/by-name/ma/mangayomi/package.nix b/pkgs/by-name/ma/mangayomi/package.nix
-index daf5e4585f1f..b7347d6f09b6 100644
+index b7347d6f09b6..38d6868fa990 100644
 --- a/pkgs/by-name/ma/mangayomi/package.nix
 +++ b/pkgs/by-name/ma/mangayomi/package.nix
-@@ -104,6 +104,11 @@ flutter324.buildFlutterApplication {
-     --prefix LD_LIBRARY_PATH : "$out/app/${pname}/lib"
-   '';
- 
-+  passthru = {
-+    inherit rustDep;
-+    updateScript = ./update.sh;
+@@ -1,8 +1,7 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  flutter324,
+-  pkg-config,
++  flutter327,
+   webkitgtk_4_1,
+   mpv,
+   rustPlatform,
+@@ -11,27 +10,42 @@
+   makeDesktopItem,
+   replaceVars,
+ }:
++
+ let
+   pname = "mangayomi";
+   version = "0.3.8";
++
+   src = fetchFromGitHub {
+     owner = "kodjodevf";
+     repo = "mangayomi";
+     tag = "v${version}";
+     hash = "sha256-TOCDGmJ5tlpcGS8NeVdIdx946rM1/ItQVY9OnDS6uZ0=";
+   };
++
++  metaCommon = {
++    changelog = "https://github.com/kodjodevf/mangayomi/releases/tag/v${version}";
++    description = "Read manga and stream anime from a variety of sources including BitTorrent";
++    homepage = "https://github.com/kodjodevf/mangayomi";
++    license = with lib.licenses; [ asl20 ];
++    maintainers = with lib.maintainers; [ ];
++    platforms = lib.platforms.linux;
 +  };
 +
-   meta = {
-     changelog = "https://github.com/kodjodevf/mangayomi/releases/tag/v${version}";
-     description = "Read manga and stream anime from a variety of sources including BitTorrent";
-diff --git a/pkgs/by-name/ma/mangayomi/update.sh b/pkgs/by-name/ma/mangayomi/update.sh
-new file mode 100755
-index 000000000000..6fb5e4d57c93
---- /dev/null
-+++ b/pkgs/by-name/ma/mangayomi/update.sh
-@@ -0,0 +1,20 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -I nixpkgs=./. -i bash -p curl gnused jq yq nix bash coreutils nix-update
+   rustDep = rustPlatform.buildRustPackage {
+     inherit pname version src;
+ 
+     sourceRoot = "${src.name}/rust";
+ 
+     useFetchCargoVendor = true;
 +
-+set -eou pipefail
+     cargoHash = "sha256-Qzq1FyWtUy1533/S1KS8XEou5nAnq0O0Vxxlt+Iv8OQ=";
+ 
+     passthru.libraryPath = "lib/librust_lib_mangayomi.so";
 +
-+ROOT="$(dirname "$(readlink -f "$0")")"
-+
-+latestTag=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sL https://api.github.com/repos/kodjodevf/mangayomi/releases/latest | jq --raw-output .tag_name)
-+latestVersion=$(echo "$latestTag" | sed 's/^v//')
-+
-+currentVersion=$(nix-instantiate --eval -E "with import ./. {}; mangayomi.version or (lib.getVersion mangayomi)" | tr -d '"')
-+
-+if [[ "$currentVersion" == "$latestVersion" ]]; then
-+    echo "package is up-to-date: $currentVersion"
-+    exit 0
-+fi
-+
-+nix-update --subpackage rustDep mangayomi
-+
-+curl https://raw.githubusercontent.com/kodjodevf/mangayomi/${latestTag}/pubspec.lock | yq . >$ROOT/pubspec.lock.json
++    meta = metaCommon;
+   };
+ in
+-flutter324.buildFlutterApplication {
++flutter327.buildFlutterApplication {
+   inherit pname version src;
+ 
+   pubspecLock = lib.importJSON ./pubspec.lock.json;
+@@ -63,13 +77,12 @@ flutter324.buildFlutterApplication {
+   gitHashes = {
+     desktop_webview_window = "sha256-wRxQPlJZZe4t2C6+G5dMx3+w8scxWENLwII08dlZ4IA=";
+     flutter_qjs = "sha256-m+Z0bCswylfd1E2Y6X6bdPivkSlXUxO4J0Icbco+/0A=";
+-    media_kit_libs_windows_video = "sha256-SYVVOR6vViAsDH5MclInJk8bTt/Um4ccYgYDFrb5LBk=";
+-    media_kit_native_event_loop = "sha256-SYVVOR6vViAsDH5MclInJk8bTt/Um4ccYgYDFrb5LBk=";
+-    media_kit_video = "sha256-SYVVOR6vViAsDH5MclInJk8bTt/Um4ccYgYDFrb5LBk=";
++    media_kit_libs_windows_video = "sha256-bRwDrK6YdQGuXnxyIaNtvRoubl3i42ksaDsggAwgB80=";
++    media_kit_video = "sha256-bRwDrK6YdQGuXnxyIaNtvRoubl3i42ksaDsggAwgB80=";
++    media_kit = "sha256-bRwDrK6YdQGuXnxyIaNtvRoubl3i42ksaDsggAwgB80=";
+   };
+ 
+   nativeBuildInputs = [
+-    pkg-config
+     copyDesktopItems
+   ];
+ 
+@@ -101,7 +114,7 @@ flutter324.buildFlutterApplication {
+   '';
+ 
+   extraWrapProgramArgs = ''
+-    --prefix LD_LIBRARY_PATH : "$out/app/${pname}/lib"
++    --prefix LD_LIBRARY_PATH : $out/app/mangayomi/lib
+   '';
+ 
+   passthru = {
+@@ -109,13 +122,7 @@ flutter324.buildFlutterApplication {
+     updateScript = ./update.sh;
+   };
+ 
+-  meta = {
+-    changelog = "https://github.com/kodjodevf/mangayomi/releases/tag/v${version}";
+-    description = "Read manga and stream anime from a variety of sources including BitTorrent";
+-    homepage = "https://github.com/kodjodevf/mangayomi";
++  meta = metaCommon // {
+     mainProgram = "mangayomi";
+-    license = with lib.licenses; [ asl20 ];
+-    maintainers = with lib.maintainers; [ ];
+-    platforms = lib.platforms.linux;
+   };
+ }

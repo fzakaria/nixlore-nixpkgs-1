@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] john: fix broken symlinks
-Date: Fri, 14 Feb 2025 09:41:08 +0000
-Message-ID: <381628.r2617246153@nixpkgs.nixlore.dev>
-In-Reply-To: <381628@nixpkgs.nixlore.dev>
-References: <381628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.click: 8.1.7 -> 8.1.8
+Date: Fri, 14 Feb 2025 09:42:23 +0000
+Message-ID: <381664.c2658761187@nixpkgs.nixlore.dev>
+In-Reply-To: <381664@nixpkgs.nixlore.dev>
+References: <381664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381628#pullrequestreview-2617246153
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381664#issuecomment-2658761187
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+fixed by adding flit-core to dependencies

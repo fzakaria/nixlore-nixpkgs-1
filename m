@@ -1,45 +1,74 @@
-From: "Djabx" <Djabx@users.noreply.github.com>
+From: "Alexandre Badez" <alexandre@badez.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qwerty-fr: fix xbd support.
-Date: Fri, 14 Feb 2025 09:55:34 +0000
-Message-ID: <381998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qwerty-fr: fix xbd support.
+Date: Fri, 14 Feb 2025 09:55:35 +0000
+Message-ID: <381998.patch.e9c2fbdae15e@nixpkgs.nixlore.dev>
+In-Reply-To: <381998@nixpkgs.nixlore.dev>
+References: <381998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381998/commits/e9c2fbdae15ebcb245122429a55674a537f6ed62
 X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/qw/qwerty-fr/package.nix | 34 +++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/381998
-base-commit: dfa7783c7da9b9954348538ab27c90ab633ae13d
+diff --git a/pkgs/by-name/qw/qwerty-fr/package.nix b/pkgs/by-name/qw/qwerty-fr/package.nix
+index 31728c89588e..8235bcae522c 100644
+--- a/pkgs/by-name/qw/qwerty-fr/package.nix
++++ b/pkgs/by-name/qw/qwerty-fr/package.nix
+@@ -2,8 +2,32 @@
+   stdenvNoCC,
+   fetchFromGitHub,
+   lib,
++  writeText,
+ }:
+ 
++let
++  # for issue: https://github.com/qwerty-fr/qwerty-fr/issues/49
++  rules_lst = writeText "evdev.lst" ''
++    ! layout
++      us_qwerty-fr	English (US, qwerty-fr)
++  '';
++
++  rules_xml = writeText "evdev.xml" ''
++    <?xml version="1.0" encoding="UTF-8"?>
++    <!DOCTYPE xkbConfigRegistry SYSTEM "xkb.dtd">
++    <xkbConfigRegistry version="1.1">
++      <layoutList>
++        <layout>
++          <configItem>
++            <name>us_qwerty-fr</name>
++            <shortDescription>qwerty-fr</shortDescription>
++            <description>English (US, qwerty-fr)</description>
++          </configItem>
++        </layout>
++      </layoutList>
++    </xkbConfigRegistry>
++  '';
++in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "qwerty-fr";
+   version = "0.7.3";
+@@ -16,8 +40,18 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   };
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/share/X11/xkb/symbols
+     cp $src/linux/us_qwerty-fr $out/share/X11/xkb/symbols
++
++    mkdir -p $out/share/X11/xkb/rules
++    cp ${rules_lst} $out/share/X11/xkb/rules/evdev.lst
++    cp ${rules_xml} $out/share/X11/xkb/rules/evdev.xml
++    ln -sr $out/share/X11/xkb/rules/{evdev,base}.lst
++    ln -sr $out/share/X11/xkb/rules/{evdev,base}.xml
++
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {

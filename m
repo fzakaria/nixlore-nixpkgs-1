@@ -1,27 +1,30 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages: dash-bootstrap-templates: init at 1.3.0
-Date: Fri, 14 Feb 2025 14:09:50 +0000
-Message-ID: <381652.rc1956207041@nixpkgs.nixlore.dev>
-In-Reply-To: <381652.rc1956042303@nixpkgs.nixlore.dev>
-References: <381652@nixpkgs.nixlore.dev> <381652.rc1956042303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpscorrelate: 2.2 -> 2.3
+Date: Fri, 14 Feb 2025 14:10:43 +0000
+Message-ID: <382038.r2617904642@nixpkgs.nixlore.dev>
+In-Reply-To: <382038@nixpkgs.nixlore.dev>
+References: <382038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381652#discussion_r1956207041
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382038#pullrequestreview-2617904642
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dash-bootstrap-templates/default.nix b/pkgs/development/python-modules/dash-bootstrap-templates/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "dash-bootstrap-templates";
-> +  version = "1.3.0";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "AnnMarieW";
-> +    repo = pname;
+Approved.
 
-done
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382038`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gpscorrelate
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

@@ -1,33 +1,17 @@
-From: "Dionysis Grigoropoulos" <dgrig@erethon.com>
+From: "dyfrgi" <dyfrgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] martian-mono: fix build
-Date: Fri, 14 Feb 2025 17:09:50 +0000
-Message-ID: <382101.patch.6825d6f9f634@nixpkgs.nixlore.dev>
-In-Reply-To: <382101@nixpkgs.nixlore.dev>
-References: <382101@nixpkgs.nixlore.dev>
+Subject: Re: pipewire: many rtkit warnings
+Date: Fri, 14 Feb 2025 17:15:25 +0000
+Message-ID: <382076.c2659867446@nixpkgs.nixlore.dev>
+In-Reply-To: <382076@nixpkgs.nixlore.dev>
+References: <382076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382101/commits/6825d6f9f634a9fee82d980b2ef1672c6011e01c
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382076#issuecomment-2659867446
+X-GitHub-Login: dyfrgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream changed the released zip files so the hash changed
-Closes #382089
----
- pkgs/by-name/ma/martian-mono/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Log noise makes debugging other issues harder. I found this while digging through journalctl output for information related to a different issue and the yellow warning text stood out. The other issue is an interaction between systems so I can't look at the logs of just one or two units.
 
-diff --git a/pkgs/by-name/ma/martian-mono/package.nix b/pkgs/by-name/ma/martian-mono/package.nix
-index 223b22009c3e..3b42445e2f2d 100644
---- a/pkgs/by-name/ma/martian-mono/package.nix
-+++ b/pkgs/by-name/ma/martian-mono/package.nix
-@@ -10,7 +10,7 @@ stdenvNoCC.mkDerivation rec {
- 
-   src = fetchzip {
-     url = "https://github.com/evilmartians/mono/releases/download/v${version}/martian-mono-${version}-otf.zip";
--    sha256 = "sha256-L+T9XxTH7+yFJwhZ8UXAlq3rAkPFn/8dRBoGfbiHuGA=";
-+    sha256 = "sha256-W6ewNtFDS1O1fwoAe27tIgNZn7AAKo965dWkZYzsg+o=";
-     stripRoot = false;
-   };
- 
+Looking at the pipewire module-rt code, it will prefer to directly set RT and nice if that's allowed and then will not check for RTKit at all, so I don't think that disabling it would have any user-visible impact except for reducing log noise. Unfortunately their check for whether they can use rtkit only checks for the presence of dbus, not the presence of an RTKit provider on that bus.

@@ -1,30 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] rtabmap: mark as broken
-Date: Fri, 14 Feb 2025 12:15:14 +0000
-Message-ID: <382027.patch.744e64b561bf@nixpkgs.nixlore.dev>
-In-Reply-To: <382027@nixpkgs.nixlore.dev>
-References: <382027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] audacity: fix memory leak
+Date: Fri, 14 Feb 2025 12:20:31 +0000
+Message-ID: <382017.merged.1739535631@nixpkgs.nixlore.dev>
+In-Reply-To: <382017@nixpkgs.nixlore.dev>
+References: <382017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382027/commits/744e64b561bf82a0023028bdf7d56cc98a419d21
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382017
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rt/rtabmap/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/rt/rtabmap/package.nix b/pkgs/by-name/rt/rtabmap/package.nix
-index c3e5f9d5814e..bfa968d43e2e 100644
---- a/pkgs/by-name/rt/rtabmap/package.nix
-+++ b/pkgs/by-name/rt/rtabmap/package.nix
-@@ -90,5 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ marius851000 ];
-     platforms = with lib.platforms; linux;
-+    # pcl/io/io.h: No such file or directory
-+    broken = true;
-   };
- })
+Merged into release-24.11 as 7f7c5351fdef6f5ff615ca3c9f0d0e04388750ad.

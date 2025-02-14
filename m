@@ -1,18 +1,27 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/types: add `types.pathWith`
-Date: Fri, 14 Feb 2025 05:25:10 +0000
-Message-ID: <373287.c2658314750@nixpkgs.nixlore.dev>
-In-Reply-To: <373287@nixpkgs.nixlore.dev>
-References: <373287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/nixpkgs: add option to specify Nixpkgs source path
+Date: Fri, 14 Feb 2025 05:45:47 +0000
+Message-ID: <373201.rc1955589889@nixpkgs.nixlore.dev>
+In-Reply-To: <373201.rc1922726784@nixpkgs.nixlore.dev>
+References: <373201@nixpkgs.nixlore.dev> <373201.rc1922726784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373287#issuecomment-2658314750
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201#discussion_r1955589889
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hsjobeki, I've reworked this into a new, generic `types.pathWith` type. A few things:
+> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+> @@ -218,6 +218,34 @@ runCmd() {
+> [...]
+> +    # Try config.nixpkgs.source from NixOS config
+> +    if nixpkgsPath=$(test -n "$NIXOS_CONFIG" && runCmd nix-instantiate --eval --expr "
+> +     (import <nixpkgs/nixos> {
+> +       configuration = {
+> +         imports = [ $NIXOS_CONFIG ];
+> +         _module.check = false;
+> +       };
+> +     }).config.nixpkgs.source
 
-- I've re-implemented a couple of our `path` types to use this. I didn't try touching our `package` type, let me know if I should.
-- I don't know if/how to document this. Pointers appreciated.
+bump @rnhmjoj

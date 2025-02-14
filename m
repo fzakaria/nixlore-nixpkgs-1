@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtr-exporter: 0.4.0 -> 0.5.0
-Date: Fri, 14 Feb 2025 20:29:32 +0000
-Message-ID: <381929.merged.1739564972@nixpkgs.nixlore.dev>
-In-Reply-To: <381929@nixpkgs.nixlore.dev>
-References: <381929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] haskellPackages: clean up broken packages' configuration
+Date: Fri, 14 Feb 2025 20:33:06 +0000
+Message-ID: <381864.r2618748480@nixpkgs.nixlore.dev>
+In-Reply-To: <381864@nixpkgs.nixlore.dev>
+References: <381864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381929
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381864#pullrequestreview-2618748480
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e06dbff2b7508b373c9ea470985fdd5c1302ee1a.
+Approved.
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>

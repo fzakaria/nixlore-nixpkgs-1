@@ -1,37 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Djabx" <Djabx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] tor: 0.4.8.13 -> 0.4.8.14
-Date: Fri, 14 Feb 2025 09:53:21 +0000
-Message-ID: <381997.patch.f460d2e9a40b@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] [Backport release-24.11] roave-backward-compatibility-check: 8.10.0 -> 8.13.0 (#380191)
+Date: Fri, 14 Feb 2025 09:53:22 +0000
+Message-ID: <381997.patch.86345ae5fc46@nixpkgs.nixlore.dev>
 In-Reply-To: <381997@nixpkgs.nixlore.dev>
 References: <381997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/f460d2e9a40b5d81a1eb58cce00195676726c626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/86345ae5fc4602129ea69f8da62f2b8ee41d06db
 X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f61584f43cf129fb0191b404dd6be46ca52a0e2b)
----
- pkgs/tools/security/tor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+roave-backward-compatibility-check: 8.10.0 -> 8.13.0
 
-diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
-index e2576f02bb5b..04dd656e1f08 100644
---- a/pkgs/tools/security/tor/default.nix
-+++ b/pkgs/tools/security/tor/default.nix
-@@ -50,11 +50,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "tor";
--  version = "0.4.8.13";
-+  version = "0.4.8.14";
+(cherry picked from commit b6a90d896e558208930053a152da603639570e5e)
+
+Co-authored-by: Pol Dellaiera <pol.dellaiera@protonmail.com>
+---
+ .../package.nix                               | 22 +++++++++----------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/ro/roave-backward-compatibility-check/package.nix b/pkgs/by-name/ro/roave-backward-compatibility-check/package.nix
+index df952d702362..09ba07804a16 100644
+--- a/pkgs/by-name/ro/roave-backward-compatibility-check/package.nix
++++ b/pkgs/by-name/ro/roave-backward-compatibility-check/package.nix
+@@ -2,29 +2,27 @@
+   lib,
+   fetchFromGitHub,
+   php,
+-  testers,
+-  roave-backward-compatibility-check,
++  versionCheckHook,
+ }:
  
-   src = fetchurl {
-     url = "https://dist.torproject.org/${pname}-${version}.tar.gz";
--    sha256 = "sha256-m68mw4eiggs5QtpXIUbm63fCvGaGKvYpfNAqB05vuig=";
-+    sha256 = "sha256-UEfh3tEtmqxOuFj3Y0pidxTdWM6ZBT1RdpGkswSmbRA=";
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "roave-backward-compatibility-check";
+-  version = "8.10.0";
++  version = "8.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Roave";
+     repo = "BackwardCompatibilityCheck";
+-    rev = finalAttrs.version;
+-    hash = "sha256-wOqF7FkwOnTxYe7OnAl8R7NyGkdJ37H0OIr5e/1Q03I=";
++    tag = finalAttrs.version;
++    hash = "sha256-bxjrk//n8HdHyYJpsW4qwgHptyeaNqCbiR3wWKJwPiM=";
    };
  
-   outputs = [
+-  vendorHash = "sha256-Xd+SxqLbm5QCROwq4jDm4cWLxF2nraqA+xdrZxW3ILY=";
++  vendorHash = "sha256-fhSByQzSwFrNCKr7KwJ7CYFt4zqbk4iW5JXK3iSVTnM=";
+ 
+-  passthru = {
+-    tests.version = testers.testVersion {
+-      package = roave-backward-compatibility-check;
+-      version = finalAttrs.version;
+-    };
+-  };
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = [ "--version" ];
++  doInstallCheck = true;
+ 
+   meta = {
+     changelog = "https://github.com/Roave/BackwardCompatibilityCheck/releases/tag/${finalAttrs.version}";

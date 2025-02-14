@@ -1,23 +1,57 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.some: build on ghc < 9.8
-Date: Fri, 14 Feb 2025 23:02:31 +0000
-Message-ID: <382159.rc1956823899@nixpkgs.nixlore.dev>
-In-Reply-To: <382159.patch.a0bded86ee67@nixpkgs.nixlore.dev>
-References: <382159@nixpkgs.nixlore.dev> <382159.patch.a0bded86ee67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.islpy: 2025.1 -> 2025.1.1
+Date: Fri, 14 Feb 2025 23:02:36 +0000
+Message-ID: <382157.c2660436062@nixpkgs.nixlore.dev>
+In-Reply-To: <382157@nixpkgs.nixlore.dev>
+References: <382157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382159#discussion_r1956823899
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382157#issuecomment-2660436062
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2740,6 +2740,11 @@ self: super: {
->      })
->    ] super.hailgun;
->  
-> +  some =
-> +    if lib.versionAtLeast pkgs.haskell.packages.ghc96.ghc.version self.ghc.version
+## `nixpkgs-review` result
 
-This should forcefully complain once 9.6 is dropped, helping with garbage collection
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382157`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.islpy
+- python312Packages.islpy.dist
+- python312Packages.loopy
+- python312Packages.loopy.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.islpy
+- python312Packages.islpy.dist
+- python312Packages.loopy
+- python312Packages.loopy.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.islpy
+- python312Packages.islpy.dist
+- python313Packages.islpy
+- python313Packages.islpy.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.islpy
+- python312Packages.islpy.dist

@@ -1,43 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pcl: 1.13.0 -> 1.15.0-rc1, fix, cleanup
-Date: Fri, 14 Feb 2025 13:20:49 +0000
-Message-ID: <382027.c2659324374@nixpkgs.nixlore.dev>
-In-Reply-To: <382027@nixpkgs.nixlore.dev>
-References: <382027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.mathcomp: remove Stdlib dependency
+Date: Fri, 14 Feb 2025 13:21:56 +0000
+Message-ID: <382037.merged.1739539316@nixpkgs.nixlore.dev>
+In-Reply-To: <382037@nixpkgs.nixlore.dev>
+References: <382037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382027#issuecomment-2659324374
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382037
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382027`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- rtabmap
-
-  :white_check_mark: 2 packages built:
-
-- cloudcompare
-- pcl
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- rtabmap
-
-  :white_check_mark: 2 packages built:
-
-- cloudcompare
-- pcl
+Merged into master as c407726f4fbbe6a6c88a78a532ecb47fd9f10e88.

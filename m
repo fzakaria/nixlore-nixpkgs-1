@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: disable telemetry by default
-Date: Fri, 14 Feb 2025 08:37:08 +0000
-Message-ID: <381817.c2658610450@nixpkgs.nixlore.dev>
-In-Reply-To: <381817@nixpkgs.nixlore.dev>
-References: <381817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlr-randr: 0.4.1 -> 0.5.0
+Date: Fri, 14 Feb 2025 08:37:15 +0000
+Message-ID: <381688.r2617075137@nixpkgs.nixlore.dev>
+In-Reply-To: <381688@nixpkgs.nixlore.dev>
+References: <381688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381817#issuecomment-2658610450
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381688#pullrequestreview-2617075137
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've reverted it in https://github.com/NixOS/nixpkgs/pull/381981
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

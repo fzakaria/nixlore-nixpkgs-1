@@ -1,17 +1,15 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.asn1tools: skip failing tests
-Date: Fri, 14 Feb 2025 21:47:28 +0000
-Message-ID: <382069.r2618866473@nixpkgs.nixlore.dev>
-In-Reply-To: <382069@nixpkgs.nixlore.dev>
-References: <382069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] version update for inter font
+Date: Fri, 14 Feb 2025 21:48:36 +0000
+Message-ID: <382142.closed.1739569716@nixpkgs.nixlore.dev>
+In-Reply-To: <382142@nixpkgs.nixlore.dev>
+References: <382142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382069#pullrequestreview-2618866473
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382142
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hellwolf <hellwolf@users.noreply.github.com>
+Closed without merging.

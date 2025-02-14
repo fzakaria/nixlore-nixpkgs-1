@@ -1,79 +1,75 @@
 From: "0x5a4" <bej86nug@hhu.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] nextcloudPackages.apps: add files_automatedtagging
-Date: Fri, 14 Feb 2025 09:53:02 +0000
-Message-ID: <381997.patch.fb922b56cc1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] nextcloudPackages.apps: add files_retention
+Date: Fri, 14 Feb 2025 09:53:03 +0000
+Message-ID: <381997.patch.28e38e6c4012@nixpkgs.nixlore.dev>
 In-Reply-To: <381997@nixpkgs.nixlore.dev>
 References: <381997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/fb922b56cc1e1d9134cd77247257405a17686b94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/28e38e6c4012049b8db253fe5959dbd9e1bb296c
 X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c91664705434fe31350d1adaefc3d8daf2513030)
+(cherry picked from commit 7ba831bcd119c38e26e48646b157d63c640b0daa)
 ---
  pkgs/servers/nextcloud/packages/29.json             | 10 ++++++++++
  pkgs/servers/nextcloud/packages/30.json             | 10 ++++++++++
- pkgs/servers/nextcloud/packages/nextcloud-apps.json |  3 ++-
- 3 files changed, 22 insertions(+), 1 deletion(-)
+ pkgs/servers/nextcloud/packages/nextcloud-apps.json |  1 +
+ 3 files changed, 21 insertions(+)
 
 diff --git a/pkgs/servers/nextcloud/packages/29.json b/pkgs/servers/nextcloud/packages/29.json
-index 05b5101c3f55..552510380993 100644
+index 552510380993..ec5de29de1f1 100644
 --- a/pkgs/servers/nextcloud/packages/29.json
 +++ b/pkgs/servers/nextcloud/packages/29.json
-@@ -89,6 +89,16 @@
+@@ -109,6 +109,16 @@
        "agpl"
      ]
    },
-+  "files_automatedtagging": {
-+    "hash": "sha256-j6NYZga+ygbwsCoTm9B3TvSir/hQLIbGY5HvpVBsWNY=",
-+    "url": "https://github.com/nextcloud-releases/files_automatedtagging/releases/download/v1.19.0/files_automatedtagging-v1.19.0.tar.gz",
-+    "version": "1.19.0",
-+    "description": "An app for Nextcloud that automatically assigns tags to newly uploaded files based on some conditions.\n\nThe tags can later be used to control retention, file access, automatic script execution and more.\n\n## How it works\nTo define tags, administrators can create and manage a set of rule groups. Each rule group consists of one or more rules combined through operators. Rules can include criteria like file type, size, time and more. A request matches a group if all rules evaluate to true. On uploading a file all defined groups are evaluated and when matching, the given tags are assigned to the file.",
-+    "homepage": "https://github.com/nextcloud/files_automatedtagging",
++  "files_retention": {
++    "hash": "sha256-VLgbz9zdEqXYEEvYfzHqWbnbDPyxtSzV8XYRb7M1axM=",
++    "url": "https://github.com/nextcloud-releases/files_retention/releases/download/v1.18.0/files_retention-v1.18.0.tar.gz",
++    "version": "1.18.0",
++    "description": "An app for Nextcloud to control automatic deletion of files after a given time.\nOptionally the users can be informed the day before.",
++    "homepage": "https://github.com/nextcloud/files_retention",
 +    "licenses": [
 +      "agpl"
 +    ]
 +  },
-   "files_mindmap": {
-     "hash": "sha256-SRHkK3oaSEBsrQPhjgWy9WSliubYkrOc89lix5O/fZM=",
-     "url": "https://github.com/ACTom/files_mindmap/releases/download/v0.0.33/files_mindmap-0.0.33.tar.gz",
+   "forms": {
+     "hash": "sha256-Fso4vxcn+4lCuWpgPMmp4dUMMeDaZrXne3CCnt4p7Rg=",
+     "url": "https://github.com/nextcloud-releases/forms/releases/download/v4.3.6/forms-v4.3.6.tar.gz",
 diff --git a/pkgs/servers/nextcloud/packages/30.json b/pkgs/servers/nextcloud/packages/30.json
-index 026179eb1243..885cc310ee45 100644
+index 885cc310ee45..bf7b81a07c00 100644
 --- a/pkgs/servers/nextcloud/packages/30.json
 +++ b/pkgs/servers/nextcloud/packages/30.json
-@@ -89,6 +89,16 @@
+@@ -109,6 +109,16 @@
        "agpl"
      ]
    },
-+  "files_automatedtagging": {
-+    "hash": "sha256-eXLTCtdIW/D0nigyYKnHj9iFQNAxWs8F46vivCUgVYs=",
-+    "url": "https://github.com/nextcloud-releases/files_automatedtagging/releases/download/v1.20.0/files_automatedtagging-v1.20.0.tar.gz",
-+    "version": "1.20.0",
-+    "description": "An app for Nextcloud that automatically assigns tags to newly uploaded files based on some conditions.\n\nThe tags can later be used to control retention, file access, automatic script execution and more.\n\n## How it works\nTo define tags, administrators can create and manage a set of rule groups. Each rule group consists of one or more rules combined through operators. Rules can include criteria like file type, size, time and more. A request matches a group if all rules evaluate to true. On uploading a file all defined groups are evaluated and when matching, the given tags are assigned to the file.",
-+    "homepage": "https://github.com/nextcloud/files_automatedtagging",
++  "files_retention": {
++    "hash": "sha256-krJOb925AjmnwmkFYg00eC4KmICr4Tf3jUANYWTRJdA=",
++    "url": "https://github.com/nextcloud-releases/files_retention/releases/download/v1.19.0/files_retention-v1.19.0.tar.gz",
++    "version": "1.19.0",
++    "description": "An app for Nextcloud to control automatic deletion of files after a given time.\nOptionally the users can be informed the day before.",
++    "homepage": "https://github.com/nextcloud/files_retention",
 +    "licenses": [
 +      "agpl"
 +    ]
 +  },
-   "files_mindmap": {
-     "hash": "sha256-SRHkK3oaSEBsrQPhjgWy9WSliubYkrOc89lix5O/fZM=",
-     "url": "https://github.com/ACTom/files_mindmap/releases/download/v0.0.33/files_mindmap-0.0.33.tar.gz",
+   "forms": {
+     "hash": "sha256-Fso4vxcn+4lCuWpgPMmp4dUMMeDaZrXne3CCnt4p7Rg=",
+     "url": "https://github.com/nextcloud-releases/forms/releases/download/v4.3.6/forms-v4.3.6.tar.gz",
 diff --git a/pkgs/servers/nextcloud/packages/nextcloud-apps.json b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
-index f45c2e59f82c..0e3521ec5ffd 100644
+index 0e3521ec5ffd..3cec04a790d3 100644
 --- a/pkgs/servers/nextcloud/packages/nextcloud-apps.json
 +++ b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
-@@ -8,9 +8,10 @@
- , "cospend": "agpl3Plus"
- , "deck": "agpl3Plus"
- , "end_to_end_encryption": "agpl3Plus"
--, "files_texteditor": "agpl3Plus"
-+, "files_automatedtagging" : "agpl3Plus"
+@@ -11,6 +11,7 @@
+ , "files_automatedtagging" : "agpl3Plus"
  , "files_markdown": "agpl3Plus"
  , "files_mindmap": "agpl3Plus"
-+, "files_texteditor": "agpl3Plus"
++, "files_retention": "agpl3Plus"
+ , "files_texteditor": "agpl3Plus"
  , "forms": "agpl3Plus"
  , "gpoddersync": "agpl3Only"
- , "groupfolders": "agpl3Plus"

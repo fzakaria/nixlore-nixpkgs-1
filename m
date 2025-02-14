@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Djabx" <Djabx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] flyctl: 0.3.68 -> 0.3.75
-Date: Fri, 14 Feb 2025 09:52:19 +0000
-Message-ID: <381997.patch.db8ff6778905@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] [Backport release-24.11] vencord: 1.11.3 -> 1.11.4 (#379914)
+Date: Fri, 14 Feb 2025 09:52:20 +0000
+Message-ID: <381997.patch.63c5cfed69ec@nixpkgs.nixlore.dev>
 In-Reply-To: <381997@nixpkgs.nixlore.dev>
 References: <381997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/db8ff6778905648dc149bff186d4333087be3eb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/63c5cfed69ec1d1a91d1a210322f193055f708c5
 X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e7cc3c651f1895cd50cff71ed7e2612722276be4)
----
- pkgs/by-name/fl/flyctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fl/flyctl/package.nix b/pkgs/by-name/fl/flyctl/package.nix
-index 9dfdfa9628b8..1821b5f6286a 100644
---- a/pkgs/by-name/fl/flyctl/package.nix
-+++ b/pkgs/by-name/fl/flyctl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.3.68";
-+  version = "0.3.75";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-6/84MC7wmMCfCtuV0HJ/zMG96RO55LQxudejI5exVAM=";
-+    hash = "sha256-uNJzJpeJpDNDgnBIzveK2dKVdRpEWFW912c/vZgeXQo=";
-   };
- 
--  vendorHash = "sha256-aKDziIx0xyWOczc9G0YQ7mdWdc5cWHjpjTDyJMsFriM=";
-+  vendorHash = "sha256-ylz8O/HW1rtOCI6/YzIT/byYmSdMkSrF0AX7nIzALTU=";
- 
-   subPackages = [ "." ];
- 
+[nixlore: commit 63c5cfed69ec1d1a91d1a210322f193055f708c5 is a merge and has no patch of its own.]

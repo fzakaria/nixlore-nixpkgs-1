@@ -1,44 +1,20 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tmpfiles: fix docs
-Date: Fri, 14 Feb 2025 08:45:12 +0000
-Message-ID: <381982.patch.4eccb53550e8@nixpkgs.nixlore.dev>
-In-Reply-To: <381982@nixpkgs.nixlore.dev>
-References: <381982@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] nixos/nextcloud: Update logreader warning description
+Date: Fri, 14 Feb 2025 08:47:05 +0000
+Message-ID: <381983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381982/commits/4eccb53550e827dbfabcaf48ee3c1d215105189b
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381983
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #381822
+Bot-based backport to `release-24.11`, triggered by a label in #372187.
 
-Apparently, I swapped `path` and `tmpfiles-type` in
-2be50b1efee6a94bbc7397f1818468fd29f72ced. Sorry about that 🫠
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Also giving
-`systemd.tmpfiles.settings.<config-name>.<path>.<tmpfiles-type>.type` a
-better default in the manual than `‹name›`, i.e. `‹tmpfiles-type›` so
-that it corresponds to the placeholders in the attribute path.
 ---
- nixos/modules/system/boot/systemd/tmpfiles.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
-index 5e35e63e96c1..8e2166785e9f 100644
---- a/nixos/modules/system/boot/systemd/tmpfiles.nix
-+++ b/nixos/modules/system/boot/systemd/tmpfiles.nix
-@@ -29,10 +29,11 @@ let
-       };
-     };
-     default = {};
--    type = attrsWith' "config-name" (attrsWith' "tmpfiles-type" (attrsWith' "path" (types.submodule ({ name, config, ... }: {
-+    type = attrsWith' "config-name" (attrsWith' "path" (attrsWith' "tmpfiles-type" (types.submodule ({ name, config, ... }: {
-       options.type = mkOption {
-         type = types.str;
-         default = name;
-+        defaultText = "‹tmpfiles-type›";
-         example = "d";
-         description = ''
-           The type of operation to perform on the file.
+GitHub: https://github.com/NixOS/nixpkgs/pull/381983
+base-commit: bb46419f9ba02642149c56a4f2233f6775fd4504

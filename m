@@ -1,15 +1,15 @@
-From: "cch000" <cch000@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildLinux: allows overriding the default defconfig file
-Date: Fri, 14 Feb 2025 13:21:58 +0000
-Message-ID: <380281.c2659326614@nixpkgs.nixlore.dev>
-In-Reply-To: <380281@nixpkgs.nixlore.dev>
-References: <380281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyseerr: fix noBrokenSymlinks
+Date: Fri, 14 Feb 2025 13:23:37 +0000
+Message-ID: <380532.merged.1739539417@nixpkgs.nixlore.dev>
+In-Reply-To: <380532@nixpkgs.nixlore.dev>
+References: <380532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380281#issuecomment-2659326614
-X-GitHub-Login: cch000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380532
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still can't get it to work... I feel like there is another issue somewhere else. Thanks for your help and time.
+Merged into master as 294fe51434773af17fc66613844a52715645e1c9.

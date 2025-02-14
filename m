@@ -1,15 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.11] nextcloud: 29.0.11 -> 29.0.12, 30.0.5 -> 30.0.6
-Date: Fri, 14 Feb 2025 08:19:59 +0000
-Message-ID: <381979.merged.1739521199@nixpkgs.nixlore.dev>
-In-Reply-To: <381979@nixpkgs.nixlore.dev>
-References: <381979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] umu-launcher: 1.1.4 -> 1.2.5 & init pyzstd
+Date: Fri, 14 Feb 2025 08:22:40 +0000
+Message-ID: <381975.rc1955730129@nixpkgs.nixlore.dev>
+In-Reply-To: <381975.rc1955719666@nixpkgs.nixlore.dev>
+References: <381975@nixpkgs.nixlore.dev> <381975.rc1955719666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381979
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381975#discussion_r1955730129
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as bb46419f9ba02642149c56a4f2233f6775fd4504.
+> diff --git a/pkgs/development/python-modules/pyzstd/default.nix b/pkgs/development/python-modules/pyzstd/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    pypaInstallHook
+> +    setuptoolsBuildHook
+> +  ];
+> +
+> +  buildInputs = [
+> +    # zstd from top-level scope, not python-modules scope
+> +    pkgs.zstd
+
+This was discussed previously: https://github.com/NixOS/nixpkgs/pull/365111#discussion_r1885009951
+
+This is to do with how package scopes and `callPackage` works.
+
+TL;DR `callPackage` gets it's auto-args from whatever _scope_ it is part of. In this case, the scope is `python3Packages`.

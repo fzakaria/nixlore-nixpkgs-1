@@ -1,49 +1,101 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.ale-py: 0.10.1 -> 0.10.2
-Date: Fri, 14 Feb 2025 14:34:34 +0000
-Message-ID: <382070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.ale-py: 0.10.1 -> 0.10.2
+Date: Fri, 14 Feb 2025 14:34:35 +0000
+Message-ID: <382070.patch.c7032bb4d402@nixpkgs.nixlore.dev>
+In-Reply-To: <382070@nixpkgs.nixlore.dev>
+References: <382070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382070/commits/c7032bb4d4028c63115c3a2d6c4f49a032a7d900
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/Farama-Foundation/Arcade-Learning-Environment/compare/refs/tags/v0.10.1...v0.10.2
 
 Changelog: https://github.com/Farama-Foundation/Arcade-Learning-Environment/releases/tag/v0.10.2
-
-cc @BillHuang2001
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/ale-py/default.nix         | 29 ++++++++++---------
+ 1 file changed, 16 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382070
-base-commit: cc6f31e5b8e0b01b868de9c595c44bdbead63bda
+diff --git a/pkgs/development/python-modules/ale-py/default.nix b/pkgs/development/python-modules/ale-py/default.nix
+index 8eebc721928e..73798537809a 100644
+--- a/pkgs/development/python-modules/ale-py/default.nix
++++ b/pkgs/development/python-modules/ale-py/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+-  pythonOlder,
+   fetchFromGitHub,
+ 
+   # build-system
+@@ -19,25 +19,22 @@
+   importlib-resources,
+   numpy,
+   typing-extensions,
+-  importlib-metadata,
+ 
+-  # checks
++  # tests
+   gymnasium,
+   pytestCheckHook,
+-
+-  stdenv,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "ale-py";
+-  version = "0.10.1";
++  version = "0.10.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Farama-Foundation";
+     repo = "Arcade-Learning-Environment";
+     tag = "v${version}";
+-    hash = "sha256-MDMCYnyLZYbQXwyr5VuPeVEop825nD++yQ7hhsW4BX8=";
++    hash = "sha256-CGUlQFQoQZqs+Jd3IU/o50VwX+tEHrs3KHrcVWahEpo=";
+   };
+ 
+   build-system = [
+@@ -57,7 +54,7 @@ buildPythonPackage rec {
+     importlib-resources
+     numpy
+     typing-extensions
+-  ] ++ lib.optionals (pythonOlder "3.10") [ importlib-metadata ];
++  ];
+ 
+   postPatch =
+     # Relax the pybind11 version
+@@ -75,10 +72,13 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  # test_atari_env.py::test_check_env fails on the majority of the environments because the ROM are missing.
+-  # The user is expected to manually download the roms:
+-  # https://github.com/Farama-Foundation/Arcade-Learning-Environment/blob/v0.9.0/docs/faq.md#i-downloaded-ale-and-i-installed-it-successfully-but-i-cannot-find-any-rom-file-at-roms-do-i-have-to-get-them-somewhere-else
+-  disabledTests = [ "test_check_env" ];
++  disabledTests = [
++    # test_atari_env.py tests fail on the majority of the environments because the ROM are missing.
++    # The user is expected to manually download the roms:
++    # https://github.com/Farama-Foundation/Arcade-Learning-Environment/blob/v0.9.0/docs/faq.md#i-downloaded-ale-and-i-installed-it-successfully-but-i-cannot-find-any-rom-file-at-roms-do-i-have-to-get-them-somewhere-else
++    "test_check_env"
++    "test_sound_obs"
++  ];
+ 
+   meta = {
+     description = "Simple framework that allows researchers and hobbyists to develop AI agents for Atari 2600 games";
+@@ -87,6 +87,9 @@ buildPythonPackage rec {
+     changelog = "https://github.com/Farama-Foundation/Arcade-Learning-Environment/releases/tag/v${version}";
+     license = lib.licenses.gpl2;
+     maintainers = with lib.maintainers; [ billhuang ];
+-    broken = stdenv.hostPlatform.isDarwin; # fails to link with missing library
++    badPlatforms = [
++      # fails to link with missing library
++      lib.systems.inspect.patterns.isDarwin
++    ];
+   };
+ }

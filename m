@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nickel: 1.9.1 -> 1.10.0
-Date: Fri, 14 Feb 2025 17:34:42 +0000
-Message-ID: <382096.c2659904878@nixpkgs.nixlore.dev>
-In-Reply-To: <382096@nixpkgs.nixlore.dev>
-References: <382096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabai: 7.1.9 -> 7.1.10
+Date: Fri, 14 Feb 2025 17:42:31 +0000
+Message-ID: <382083.merged.1739554951@nixpkgs.nixlore.dev>
+In-Reply-To: <382083@nixpkgs.nixlore.dev>
+References: <382083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382096#issuecomment-2659904878
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382083
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5211
+Merged into master as 0158769b8528e8a4eea09c121a0537f683e84994.

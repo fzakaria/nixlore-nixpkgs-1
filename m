@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-alloydb-auth-proxy: 1.12.1 -> 1.12.2
-Date: Fri, 14 Feb 2025 21:22:47 +0000
-Message-ID: <382132.merged.1739568167@nixpkgs.nixlore.dev>
-In-Reply-To: <382132@nixpkgs.nixlore.dev>
-References: <382132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] widevine-cdm: fix eval outside unsupported platforms
+Date: Fri, 14 Feb 2025 21:23:53 +0000
+Message-ID: <382139.r2618829620@nixpkgs.nixlore.dev>
+In-Reply-To: <382139@nixpkgs.nixlore.dev>
+References: <382139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382132
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382139#pullrequestreview-2618829620
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71516a7a6f06a28bca91c3172ac8fa03c1e3ccc4.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

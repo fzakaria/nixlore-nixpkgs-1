@@ -1,17 +1,15 @@
-From: "mahmoudk1000" <mahmoudk1000@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anki-bin: 24.11 -> 25.02
-Date: Fri, 14 Feb 2025 22:06:51 +0000
-Message-ID: <381828.r2618892097@nixpkgs.nixlore.dev>
-In-Reply-To: <381828@nixpkgs.nixlore.dev>
-References: <381828@nixpkgs.nixlore.dev>
+Subject: Re: Package request: atkinson-hyperlegible-next
+Date: Fri, 14 Feb 2025 22:17:02 +0000
+Message-ID: <381689.c2660370798@nixpkgs.nixlore.dev>
+In-Reply-To: <381689@nixpkgs.nixlore.dev>
+References: <381689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381828#pullrequestreview-2618892097
-X-GitHub-Login: mahmoudk1000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381689#issuecomment-2660370798
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mahmoudk1000 <mahmoudk1000@users.noreply.github.com>
+I'll keep an eye on these, they'll be trivial to package if/when the repo is available.

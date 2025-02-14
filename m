@@ -1,49 +1,38 @@
-From: "jonstacks" <jonstacks@users.noreply.github.com>
+From: "Jonathan Stacks" <jonstacks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protoc-gen-es: fix broken symlinks
-Date: Fri, 14 Feb 2025 20:08:12 +0000
-Message-ID: <382131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protoc-gen-es: fix broken symlinks
+Date: Fri, 14 Feb 2025 20:08:13 +0000
+Message-ID: <382131.patch.be3c03dfeb00@nixpkgs.nixlore.dev>
+In-Reply-To: <382131@nixpkgs.nixlore.dev>
+References: <382131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382131/commits/be3c03dfeb00ff936c6ea6b1a3ebc0e2258412f2
 X-GitHub-Login: jonstacks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Root cause: stdenv: add no-broken-symlinks hook https://github.com/NixOS/nixpkgs/pull/370750
-* Currently the `ts.4.*`, `ts.5.*`, and `upstream-protobuf` folders under `node_modules` are broken symlinks.
-* This PR does the same thing that is being done for `@bufbuild` to copy with `-rL` to make sure they aren't broken.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pr/protoc-gen-es/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382131
-base-commit: 7b75c7a591aa1425d5feefa38dc3151b05d17dad
+diff --git a/pkgs/by-name/pr/protoc-gen-es/package.nix b/pkgs/by-name/pr/protoc-gen-es/package.nix
+index d75f34924852..240c5b833b43 100644
+--- a/pkgs/by-name/pr/protoc-gen-es/package.nix
++++ b/pkgs/by-name/pr/protoc-gen-es/package.nix
+@@ -32,6 +32,15 @@ buildNpmPackage rec {
+   # copy npm workspace modules while properly resolving symlinks
+   # TODO: workaround can be removed once this is merged: https://github.com/NixOS/nixpkgs/pull/333759
+   postInstall = ''
++    rm -rf $out/lib/node_modules/protobuf-es/node_modules/ts4.*
++    cp -rL node_modules/ts4.* $out/lib/node_modules/protobuf-es/node_modules/
++
++    rm -rf $out/lib/node_modules/protobuf-es/node_modules/ts5.*
++    cp -rL node_modules/ts5.* $out/lib/node_modules/protobuf-es/node_modules/
++
++    rm -rf $out/lib/node_modules/protobuf-es/node_modules/upstream-protobuf
++    cp -rL node_modules/upstream-protobuf $out/lib/node_modules/protobuf-es/node_modules/
++
+     rm -rf $out/lib/node_modules/protobuf-es/node_modules/@bufbuild
+     cp -rL node_modules/@bufbuild $out/lib/node_modules/protobuf-es/node_modules/
+   '';

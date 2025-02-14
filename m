@@ -1,19 +1,15 @@
-From: "sanderhollaar" <sanderhollaar@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] widevine-cdm: add aarch64 support
-Date: Fri, 14 Feb 2025 09:46:55 +0000
-Message-ID: <343393.r2617260244@nixpkgs.nixlore.dev>
-In-Reply-To: <343393@nixpkgs.nixlore.dev>
-References: <343393@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tijolo 0.9.0 on Darwin
+Date: Fri, 14 Feb 2025 18:25:05 +0000
+Message-ID: <343310.c2660000357@nixpkgs.nixlore.dev>
+In-Reply-To: <343310@nixpkgs.nixlore.dev>
+References: <343310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343393#pullrequestreview-2617260244
-X-GitHub-Login: sanderhollaar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343310#issuecomment-2660000357
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested with chromium in sway on ThinkPad T14s Gen 6 (Snapdragon X Elite X1E-78-100)
-
-Reviewed-by: sanderhollaar <sanderhollaar@users.noreply.github.com>
+`tijolo` removed due to being unmaintained

@@ -1,17 +1,15 @@
-From: "R1kaB3rN" <R1kaB3rN@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] umu-launcher: 1.1.4 -> 1.2.5 & init pyzstd
-Date: Fri, 14 Feb 2025 20:43:10 +0000
-Message-ID: <381975.r2618762432@nixpkgs.nixlore.dev>
-In-Reply-To: <381975@nixpkgs.nixlore.dev>
-References: <381975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: 5.10.7 -> 5.11.1
+Date: Fri, 14 Feb 2025 20:52:32 +0000
+Message-ID: <381872.c2660239903@nixpkgs.nixlore.dev>
+In-Reply-To: <381872@nixpkgs.nixlore.dev>
+References: <381872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381975#pullrequestreview-2618762432
-X-GitHub-Login: R1kaB3rN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381872#issuecomment-2660239903
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: R1kaB3rN <R1kaB3rN@users.noreply.github.com>
+Tested basic functionality.

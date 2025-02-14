@@ -1,26 +1,33 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bucketloot: init at 2.0
+Subject: [PATCH 03/14] darwin.AvailabilityVersions: 143.3 -> 143.6
 Date: Fri, 14 Feb 2025 03:14:50 +0000
-Message-ID: <381907.c2658170120@nixpkgs.nixlore.dev>
-In-Reply-To: <381907@nixpkgs.nixlore.dev>
-References: <381907@nixpkgs.nixlore.dev>
+Message-ID: <381933.patch.a6bb8359b475@nixpkgs.nixlore.dev>
+In-Reply-To: <381933@nixpkgs.nixlore.dev>
+References: <381933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381907#issuecomment-2658170120
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381933/commits/a6bb8359b4754b3aefc37b9b2d914c5c1f6ac5f1
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 381907`
-
+(cherry picked from commit d5a73874afb7378343d7d1bf82af542d826518c2)
 ---
-### `aarch64-darwin`
+ pkgs/os-specific/darwin/apple-source-releases/versions.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- bucketloot
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/versions.json b/pkgs/os-specific/darwin/apple-source-releases/versions.json
+index 8a4a26ba956e..fc8bbdb16aa6 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/versions.json
++++ b/pkgs/os-specific/darwin/apple-source-releases/versions.json
+@@ -1,7 +1,7 @@
+ {
+   "AvailabilityVersions": {
+-    "hash": "sha256-CmFrmbk3XJXhGStc+prNoFTDJiFu4n2wVP3OvMfQwOU=",
+-    "version": "143.3"
++    "hash": "sha256-PT54BPSRkQiIHrpxZCdjo6XvNuWxESabLndCBYjulfs=",
++    "version": "143.6"
+   },
+   "Csu": {
+     "hash": "sha256-l8RI8aiin7ovZuoDh54thDmd/b502w+dtjN5ZoISZBg=",

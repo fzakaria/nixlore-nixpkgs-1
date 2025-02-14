@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.llama-index-readers-file: 0.4.4 -> 0.4.5
-Date: Fri, 14 Feb 2025 07:54:40 +0000
-Message-ID: <381973.patch.152adb157b36@nixpkgs.nixlore.dev>
-In-Reply-To: <381973@nixpkgs.nixlore.dev>
-References: <381973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper: 0.20.0 -> 0.21.1
+Date: Fri, 14 Feb 2025 07:55:53 +0000
+Message-ID: <381876.merged.1739519753@nixpkgs.nixlore.dev>
+In-Reply-To: <381876@nixpkgs.nixlore.dev>
+References: <381876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381973/commits/152adb157b364c4e1f7e300e819827165a88caef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381876
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/llama-index-readers-file/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/llama-index-readers-file/default.nix b/pkgs/development/python-modules/llama-index-readers-file/default.nix
-index f92751824544..5f092dee3231 100644
---- a/pkgs/development/python-modules/llama-index-readers-file/default.nix
-+++ b/pkgs/development/python-modules/llama-index-readers-file/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-readers-file";
--  version = "0.4.4";
-+  version = "0.4.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "llama_index_readers_file";
-     inherit version;
--    hash = "sha256-4Haz+h5o7qFZTUfOwfZLOE+2Bn8ml8qKriK0ohrSfKc=";
-+    hash = "sha256-POXIrX8oW7f/goxbLiAIiFasZc+WZAKH7Kdwtpoh34g=";
-   };
- 
-   pythonRelaxDeps = [
+Merged into master as 181ae685150f816ad186f41a26dc3fb6a45f2fa8.

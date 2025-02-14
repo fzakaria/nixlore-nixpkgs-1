@@ -1,25 +1,74 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Move `lib` to a separate repository
-Date: Fri, 14 Feb 2025 07:57:31 +0000
-Message-ID: <381862.c2658525886@nixpkgs.nixlore.dev>
-In-Reply-To: <381862@nixpkgs.nixlore.dev>
-References: <381862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] umu-launcher: 1.1.4 -> 1.2.5 & init pyzstd
+Date: Fri, 14 Feb 2025 07:57:32 +0000
+Message-ID: <381975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381862#issuecomment-2658525886
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381975
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The one thing I like about working with nixpkgs is that I have a single repository to look at. A single PR to file. A single Hydra jobset to configure (for larger stuff such as glibc updates).
+Changelogs:
+- https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.0
+- https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.1
+- https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.2
+- https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.3
+- https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.4
+- https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.5
 
-A bit more context on that: https://discourse.nixos.org/t/contributor-retention/12412/42
+Incorporates work done in the upstream flake:
+- https://github.com/Open-Wine-Components/umu-launcher/pull/345
+- https://github.com/Open-Wine-Components/umu-launcher/pull/384
 
-Granted, `lib` may be the one thing we could rip out. But whenever I see discussions about the monorepo, the motivation is to not only remove lib, but to split everything into smaller parts (flake or whatever else) which is why I'm pretty wary of these proposals.
+All patches removed.
 
-Wouldn't it be another option to explore tooling like https://josh-project.github.io/josh/faq.html ? AFAIU this would provide both the monorepo experience to maintainers and the polyrepo experience to consumers. Because I fully agree with the motivation from a consumer & contributor perspective, to not fetch a full nixpkgs tarball or to not clone all of nixpkgs when becoming a contributor[1] that only cares about a specific subsystem.
+Now also uses cargo for some dependencies. See [Compiling non-Rust packages that include Rust code](https://nixos.org/manual/nixpkgs/unstable/#compiling-non-rust-packages-that-include-rust-code) in the nixpkgs manual.
 
-However, as a maintainer I must say that I'm afraid that this will make it harder for me to contribute to nixpkgs in the long run.
+Used the new configure flags to specify _"vendored"_ dependencies don't need to be built, since we install them nixpkgs packages.
 
-[1] In fact, my nixpkgs checkout is part of my backup and when I get a new machine, I restore it from the backup because I'm not patient enough to wait for a clone.
+Adds `withTruststore` and `withDeltaUpdates` package args, that allow configuring the new optional dependencies, as-per the upstream flake.
+
+Adds check phase using `pytestCheckHook`.
+
+Includes the dependency `pyzstd`, based on https://github.com/NixOS/nixpkgs/pull/365111.
+
+Package builds ok. I've **not** tested using it at runtime yet.
+
+Fixes https://github.com/NixOS/nixpkgs/issues/381960
+Fixes #371859
+
+cc maintainers @LovingMelody @diniamo
+cc upstream @R1kaB3rN
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/381975
+base-commit: ba752ffe4fab6562ef1848bf7de32cf3cfba481c

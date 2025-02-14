@@ -1,30 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "JBassett" <JBassett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.click: 8.1.7 -> 8.1.8
-Date: Fri, 14 Feb 2025 12:57:06 +0000
-Message-ID: <381664.rc1956109457@nixpkgs.nixlore.dev>
-In-Reply-To: <381664.patch.fc223e48a00c@nixpkgs.nixlore.dev>
-References: <381664@nixpkgs.nixlore.dev> <381664.patch.fc223e48a00c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bump/jetbrains 2024.3.3
+Date: Fri, 14 Feb 2025 12:58:06 +0000
+Message-ID: <381679.c2659278187@nixpkgs.nixlore.dev>
+In-Reply-To: <381679@nixpkgs.nixlore.dev>
+References: <381679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381664#discussion_r1956109457
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381679#issuecomment-2659278187
+X-GitHub-Login: JBassett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/click/default.nix b/pkgs/development/python-modules/click/default.nix
-> @@ -12,23 +12,24 @@
-> [...]
->      repo = "click";
->      tag = version;
-> -    hash = "sha256-8YqIKRyw5MegnRwAO7YTCZateEFQFTH2PHpE8gTPTow=";
-> +    hash = "sha256-pAAqf8jZbDfVZUoltwIFpov/1ys6HSYMyw3WV2qcE/M=";
->    };
->  
-> -  propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
-> +  propagatedBuildInputs = [ flit-core ] ++ (lib.optionals (pythonOlder "3.8") [ importlib-metadata ]);
-
-```suggestion
-  build-system = [ flit-core ];
-  dependencies = lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
-```
+The maintainers are added as reviewers on both PRs.  Outside of getting more maintainers, I'm not sure what else can be done.  I've been on both sides of this as far as first and second PR as well.

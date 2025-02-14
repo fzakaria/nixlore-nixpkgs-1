@@ -1,47 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] volta: cleanup
-Date: Fri, 14 Feb 2025 10:17:53 +0000
-Message-ID: <382001.c2658896897@nixpkgs.nixlore.dev>
+Date: Fri, 14 Feb 2025 10:22:28 +0000
+Message-ID: <382001.r2617358642@nixpkgs.nixlore.dev>
 In-Reply-To: <382001@nixpkgs.nixlore.dev>
 References: <382001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382001#issuecomment-2658896897
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382001#pullrequestreview-2617358642
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382001`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- volta
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- volta
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- volta
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- volta
+Reviewed-by: drupol <drupol@users.noreply.github.com>

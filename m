@@ -1,47 +1,26 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openrgb: 0.9 -> 1.0rc1
-Date: Fri, 14 Feb 2025 11:04:02 +0000
-Message-ID: <381881.rc1955965511@nixpkgs.nixlore.dev>
-In-Reply-To: <381881.rc1955711854@nixpkgs.nixlore.dev>
-References: <381881@nixpkgs.nixlore.dev> <381881.rc1955711854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.textual: skip failing tests on darwin
+Date: Fri, 14 Feb 2025 11:04:10 +0000
+Message-ID: <381825.c2658998324@nixpkgs.nixlore.dev>
+In-Reply-To: <381825@nixpkgs.nixlore.dev>
+References: <381825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381881#discussion_r1955965511
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381825#issuecomment-2658998324
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openrgb/package.nix b/pkgs/by-name/op/openrgb/package.nix
-> @@ -14,13 +14,13 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "openrgb";
-> -  version = "0.9";
-> +  version = "0.9-unstable-2025-02-13";
+> @GaetanLepage Yesterday I didn't pay attention that you made it darwin only, is there a specific reason?
+> 
+> These tests are also flaky on linux, this time I tried to build it and failed, second time it worked, then I can reproduce the failure with `--rebuild`. It's also red on hydra:
+> 
+> ![2025-02-14_11-56](https://private-user-images.githubusercontent.com/29818440/413279709-ef0edf8f-3411-4dca-91d4-c7c396a2dd87.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Mzk1MzEzMDEsIm5iZiI6MTczOTUzMTAwMSwicGF0aCI6Ii8yOTgxODQ0MC80MTMyNzk3MDktZWYwZWRmOGYtMzQxMS00ZGNhLTkxZDQtYzdjMzk2YTJkZDg3LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNTAyMTQlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjUwMjE0VDExMDMyMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTQzNTMzNWZlMjY3Y2EyODA3Mjc3NTA5OWE5NThjNjY2NDRhMmE3ODk0ZDQ1YTU4NGVlN2JkMTRhNDE3ODczYTkmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.drQEtKOlPVtaY6QFXAHnJN1yc5uK0lFivknqL9RysmM)
+> 
+> I suspect the tests passing has to do with CPU load, as running only the failing tests will make them pass pretty much every time.
+> 
+> Edit: I'm working on it
 
-> My point is that it depends on the user.
-
-I see mainly 2 years less hardware support.
-
-> Neither am I, we are on the same side here :)
-
-Absolutely
-
-> Sorry If my comments made it seem otherwise.
-
-No problem
-
-> I'm aware. I use the software. I'm just voicing another perspective.
-
-Ok
-
-> We don't set the default kernel to linuxPackages.latest after all, do we?
-
-We are getting off topic...
-
-> Can we agree on waiting for 1.0 since it seems to be very close?
-
-Not really, it's been a year and still nothing, I know very well that 1.0 is not yet planned. Only the dev will be able to answer us.
-That a last information from the dev : 
-![image](https://github.com/user-attachments/assets/e50eab73-be98-4cb2-ad17-43fc90fa90b7)
+Thanks for the report, I didn't notice any linux failure during my testing.
+I opened https://github.com/NixOS/nixpkgs/pull/382008.

@@ -1,49 +1,53 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ell: 0.71 -> 0.72, iwd: 3.3 -> 3.4
-Date: Fri, 14 Feb 2025 19:49:31 +0000
-Message-ID: <382128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ell: 0.71 -> 0.72
+Date: Fri, 14 Feb 2025 19:49:32 +0000
+Message-ID: <382128.patch.064ef412844a@nixpkgs.nixlore.dev>
+In-Reply-To: <382128@nixpkgs.nixlore.dev>
+References: <382128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382128/commits/064ef412844ab4eca1cd9946c1d5467876a55c31
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- https://git.kernel.org/pub/scm/libs/ell/ell.git/tree/ChangeLog?h=0.72
-- https://git.kernel.org/pub/scm/network/wireless/iwd.git/tree/ChangeLog?h=3.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changes: https://git.kernel.org/pub/scm/libs/ell/ell.git/tree/ChangeLog?h=0.72
 ---
+ pkgs/by-name/el/ell/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382128
-base-commit: f9a8edd8ca686f71ecba5b3e01917e2f22ba5304
+diff --git a/pkgs/by-name/el/ell/package.nix b/pkgs/by-name/el/ell/package.nix
+index 6c78a1c78248..62b246a971ad 100644
+--- a/pkgs/by-name/el/ell/package.nix
++++ b/pkgs/by-name/el/ell/package.nix
+@@ -9,7 +9,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ell";
+-  version = "0.71";
++  version = "0.73";
+ 
+   outputs = [ "out" "dev" ];
+   separateDebugInfo = true;
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+   src = fetchgit {
+     url = "https://git.kernel.org/pub/scm/libs/ell/ell.git";
+     rev = version;
+-    hash = "sha256-nbfWjV0zPPx2kcnD/aRaWSXUGIqrUX7Z4U45ASk5Ric=";
++    hash = "sha256-pwAlRh+rkfPA6dXOGZcIidyCD2ioxVPSJjnyvrWuwow=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -36,6 +36,11 @@ stdenv.mkDerivation rec {
+   # Runs multiple dbus instances on the same port failing the bind.
+   enableParallelChecking = false;
+ 
++  # 'unit/test-hwdb' fails in the sandbox as it relies on
++  # '/etc/udev/hwdb.bin' file presence in the sandbox. `nixpkgs` does
++  # not provide it today in any form. Let's skip the test.
++  env.XFAIL_TESTS = "unit/test-hwdb";
++
+   # tests sporadically fail on musl
+   doCheck = !stdenv.hostPlatform.isMusl;
+ 

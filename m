@@ -1,25 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sonarr: add settings option
-Date: Thu, 13 Feb 2025 22:25:08 +0000
-Message-ID: <373576.rc1955297478@nixpkgs.nixlore.dev>
-In-Reply-To: <373576.rc1915506775@nixpkgs.nixlore.dev>
-References: <373576@nixpkgs.nixlore.dev> <373576.rc1915506775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] a-keys-path: init at 0.7.1
+Date: Fri, 14 Feb 2025 03:38:37 +0000
+Message-ID: <373994.c2658192853@nixpkgs.nixlore.dev>
+In-Reply-To: <373994@nixpkgs.nixlore.dev>
+References: <373994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373576#discussion_r1955297478
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373994#issuecomment-2658192853
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/sonarr.nix b/nixos/modules/services/misc/sonarr.nix
-> @@ -27,6 +36,31 @@ in
->          '';
->        };
->  
-> +      settings = lib.mkOption {
-> +        inherit (settingsFormat) type;
-> +        description = "An attribute set containing Sonarr configuration settings.";
-> +        default = { };
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-resolved via 1c0d92070874ed1637e0c5c711c98f9ec973663c (will be squashed)
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2251

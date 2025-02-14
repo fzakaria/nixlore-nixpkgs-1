@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: krunker
-Date: Wed, 12 Feb 2025 16:47:26 +0000
-Message-ID: <359808.closed.1739378846@nixpkgs.nixlore.dev>
-In-Reply-To: <359808@nixpkgs.nixlore.dev>
-References: <359808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.crewai: init at 0.80.0
+Date: Fri, 14 Feb 2025 18:24:04 +0000
+Message-ID: <359718.c2659998600@nixpkgs.nixlore.dev>
+In-Reply-To: <359718@nixpkgs.nixlore.dev>
+References: <359718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359808
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359718#issuecomment-2659998600
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Fixes #296472

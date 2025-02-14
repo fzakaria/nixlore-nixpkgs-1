@@ -1,97 +1,76 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.asn1tools: skip failing tests
-Date: Fri, 14 Feb 2025 14:30:01 +0000
-Message-ID: <382069.patch.ec6a3fdebbea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.eth-account: 0.13.4 -> 0.13.5
+Date: Fri, 14 Feb 2025 14:30:02 +0000
+Message-ID: <382069.patch.31f600f01400@nixpkgs.nixlore.dev>
 In-Reply-To: <382069@nixpkgs.nixlore.dev>
 References: <382069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382069/commits/ec6a3fdebbea68f250ee716d363f87c0f3dde575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382069/commits/31f600f01400298f6ca022de44f4968c6c785bf2
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/eerimoq/asn1tools/issues/191
----
- .../python-modules/asn1tools/default.nix      | 36 ++++++++++++++-----
- 1 file changed, 27 insertions(+), 9 deletions(-)
+Diff: https://github.com/ethereum/eth-account/compare/refs/tags/v0.13.4...v0.13.5
 
-diff --git a/pkgs/development/python-modules/asn1tools/default.nix b/pkgs/development/python-modules/asn1tools/default.nix
-index 0d1cab628056..57f797c72614 100644
---- a/pkgs/development/python-modules/asn1tools/default.nix
-+++ b/pkgs/development/python-modules/asn1tools/default.nix
-@@ -1,15 +1,23 @@
- {
+Changelog: https://github.com/ethereum/eth-account/blob/v0.13.5/docs/release_notes.rst
+---
+ .../python-modules/eth-account/default.nix         | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/eth-account/default.nix b/pkgs/development/python-modules/eth-account/default.nix
+index 918100ec7f57..be26789c0623 100644
+--- a/pkgs/development/python-modules/eth-account/default.nix
++++ b/pkgs/development/python-modules/eth-account/default.nix
+@@ -2,7 +2,10 @@
    lib,
--  bitstruct,
    buildPythonPackage,
--  diskcache,
    fetchFromGitHub,
--  prompt-toolkit,
 +
 +  # build-system
-+  setuptools,
+   setuptools,
 +
-+  # dependencies
-+  bitstruct,
-   pyparsing,
-+
-+  # optional-dependencies
-+  prompt-toolkit,
-+  diskcache,
+   # dependencies
+   bitarray,
+   ckzg,
+@@ -14,7 +17,8 @@
+   hexbytes,
+   rlp,
+   websockets,
+-  # nativeCheckInputs
 +
 +  # tests
-   pytest-xdist,
+   hypothesis,
+   pydantic,
    pytestCheckHook,
--  pythonOlder,
--  setuptools,
-+  versionCheckHook,
- }:
+@@ -23,14 +27,14 @@
  
  buildPythonPackage rec {
-@@ -17,8 +25,6 @@ buildPythonPackage rec {
-   version = "0.167.0";
+   pname = "eth-account";
+-  version = "0.13.4";
++  version = "0.13.5";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
--
    src = fetchFromGitHub {
-     owner = "eerimoq";
-     repo = "asn1tools";
-@@ -41,7 +47,9 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     pytest-xdist
-     pytestCheckHook
-+    versionCheckHook
-   ] ++ lib.flatten (builtins.attrValues optional-dependencies);
-+  versionCheckProgramArg = [ "--version" ];
+     owner = "ethereum";
+     repo = "eth-account";
+     tag = "v${version}";
+-    hash = "sha256-Y55WCgWJd2AaDNKbyBe9oi1soT19RdUjQWy5884Pcq8=";
++    hash = "sha256-CBD0vJLYA+3FreOTsVXJlDJhRvPbDUn4X55o6EF+uBA=";
+   };
  
-   pythonImportsCheck = [ "asn1tools" ];
- 
-@@ -49,13 +57,23 @@ buildPythonPackage rec {
-     # assert exact error message of pyparsing which changed and no longer matches
-     # https://github.com/eerimoq/asn1tools/issues/167
-     "test_parse_error"
+   build-system = [ setuptools ];
+@@ -60,8 +64,12 @@ buildPythonPackage rec {
+     "test_messages_where_all_3_sigs_match"
+     "test_messages_where_eth_account_matches_ethers_but_not_metamask"
+     "test_messages_where_eth_account_matches_metamask_but_not_ethers"
 +
-+    # IndexError: string index out of range
-+    # https://github.com/eerimoq/asn1tools/issues/191
-+    "test_c_source"
-+    "test_command_line_generate_c_source_oer"
-+    "test_missing_parameterized_value"
-+    "test_parse_parameterization"
-+    # SystemExit: error: string index out of range
-+    "test_command_line_generate_c_source_uper"
-+    "test_command_line_generate_rust_source_uper"
+     # disable flaky fuzzing test
+     "test_compatibility"
++
++    # Attempts at installing the wheel
++    "test_install_local_wheel"
    ];
  
--  meta = with lib; {
-+  meta = {
-     description = "ASN.1 parsing, encoding and decoding";
-     homepage = "https://github.com/eerimoq/asn1tools";
-     changelog = "https://github.com/eerimoq/asn1tools/releases/tag/${version}";
--    license = licenses.mit;
-+    license = lib.licenses.mit;
-     maintainers = [ ];
-     mainProgram = "asn1tools";
-   };
+   pythonImportsCheck = [ "eth_account" ];

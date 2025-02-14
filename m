@@ -1,27 +1,18 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbeaver-bin: fix build on aarch64-linux
-Date: Fri, 14 Feb 2025 09:37:52 +0000
-Message-ID: <381766.rc1955840124@nixpkgs.nixlore.dev>
-In-Reply-To: <381766.rc1955813020@nixpkgs.nixlore.dev>
-References: <381766@nixpkgs.nixlore.dev> <381766.rc1955813020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: disable telemetry by default
+Date: Fri, 14 Feb 2025 09:38:21 +0000
+Message-ID: <381817.c2658749089@nixpkgs.nixlore.dev>
+In-Reply-To: <381817@nixpkgs.nixlore.dev>
+References: <381817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381766#discussion_r1955840124
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381817#issuecomment-2658749089
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/db/dbeaver-bin/package.nix b/pkgs/by-name/db/dbeaver-bin/package.nix
-> @@ -107,9 +110,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
->  
-> -  autoPatchelfIgnoreMissingDeps = [
-> -    "libc.so.8"
-> -  ];
-> +  preFixup = ''
-> +    # most directories are for different architectures, only keep what we need
-> +    shopt -s extglob
-> +    pushd $out/opt/dbeaver/plugins/com.sun.jna_5.15.0.v20240915-2000/com/sun/jna/
+> Hey @GaetanLepage why was this merged without my consent? I'm the maintainer of the package and this doesn't allow the users to allow telemetry data to be processed, which is the only way we can improve the generation.
 
-Darwin was still unhappy because there’s an `Eclipse` prefix in the path :cry:
+Sorry @domenkozar. This was indeed a mistake on my part. I thought that the change made sense for the nixpkgs repo. The correct thing would have been to wait for your approval.
+Feel free to revert this commit.

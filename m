@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.parallel-ssh: 2.13.0 -> 2.14.0
-Date: Fri, 14 Feb 2025 13:38:13 +0000
-Message-ID: <381547.merged.1739540293@nixpkgs.nixlore.dev>
-In-Reply-To: <381547@nixpkgs.nixlore.dev>
-References: <381547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yed: use archive.org link to reproduce even when pruned
+Date: Fri, 14 Feb 2025 13:38:59 +0000
+Message-ID: <381446.rc1956165890@nixpkgs.nixlore.dev>
+In-Reply-To: <381446.rc1952994868@nixpkgs.nixlore.dev>
+References: <381446@nixpkgs.nixlore.dev> <381446.rc1952994868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381547
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381446#discussion_r1956165890
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aacf24bf8c7c9eccc06b8cb2356d5afa856c4b0e.
+> diff --git a/pkgs/by-name/ye/yed/package.nix b/pkgs/by-name/ye/yed/package.nix
+> @@ -13,7 +13,8 @@ stdenv.mkDerivation rec {
+>    version = "3.25";
+>  
+>    src = fetchzip {
+> -    url = "https://www.yworks.com/resources/yed/demo/${pname}-${version}.zip";
+> +    # to update: archive https://www.yworks.com/resources/yed/demo/${pname}-${version}.zip
+> +    url = "https://web.archive.org/web/20250212125159/https://www.yworks.com/resources/yed/demo/${pname}-${version}.zip";
+
+thanks! i squashed to include this change now.

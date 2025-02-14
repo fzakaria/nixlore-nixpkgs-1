@@ -1,15 +1,15 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
-Date: Thu, 13 Feb 2025 21:08:05 +0000
-Message-ID: <367695.c2657713604@nixpkgs.nixlore.dev>
-In-Reply-To: <367695@nixpkgs.nixlore.dev>
-References: <367695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pysolfc: fix desktop entry
+Date: Fri, 14 Feb 2025 20:15:07 +0000
+Message-ID: <368047.merged.1739564107@nixpkgs.nixlore.dev>
+In-Reply-To: <368047@nixpkgs.nixlore.dev>
+References: <368047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#issuecomment-2657713604
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368047
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for this hard work. Is there any chance Zluda might be fixed?
+Merged into master as dc3f81e429b31fdf6f19c1c19faae8f63c80250a.

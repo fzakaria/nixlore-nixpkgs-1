@@ -1,15 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opengist: 1.8.4 -> 1.9.1
-Date: Fri, 14 Feb 2025 18:19:37 +0000
-Message-ID: <381046.merged.1739557177@nixpkgs.nixlore.dev>
-In-Reply-To: <381046@nixpkgs.nixlore.dev>
-References: <381046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owntone: init at 28.11
+Date: Fri, 14 Feb 2025 18:25:47 +0000
+Message-ID: <380701.rc1956564118@nixpkgs.nixlore.dev>
+In-Reply-To: <380701.patch.5501f91084e2@nixpkgs.nixlore.dev>
+References: <380701@nixpkgs.nixlore.dev> <380701.patch.5501f91084e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381046
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380701#discussion_r1956564118
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95457f355bfc17cb2e423fbbab80c75b5d981561.
+> diff --git a/pkgs/by-name/ow/owntone/package.nix b/pkgs/by-name/ow/owntone/package.nix
+> @@ -0,0 +1,89 @@
+> +{
+
+```suggestion
+{
+  config,
+```

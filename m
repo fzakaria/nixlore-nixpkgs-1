@@ -1,31 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] bundler: 2.5.22 -> 2.6.2
-Date: Fri, 14 Feb 2025 13:48:53 +0000
-Message-ID: <377415.rc1956178939@nixpkgs.nixlore.dev>
-In-Reply-To: <377415.patch.77e4ac8216d9@nixpkgs.nixlore.dev>
-References: <377415@nixpkgs.nixlore.dev> <377415.patch.77e4ac8216d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-player: 0.20.3 -> 0.20.4
+Date: Fri, 14 Feb 2025 15:29:14 +0000
+Message-ID: <377530.merged.1739546954@nixpkgs.nixlore.dev>
+In-Reply-To: <377530@nixpkgs.nixlore.dev>
+References: <377530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377415#discussion_r1956178939
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377530
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/bundler/package.nix b/pkgs/by-name/bu/bundler/package.nix
-> @@ -2,46 +2,38 @@
-> [...]
-> -      #!/usr/bin/env nix-shell
-> -      #!nix-shell -i bash -p curl common-updater-scripts jq
-> -
-> -      set -eu -o pipefail
-> +  nativeInstallCheckInputs = [
-> +    versionCheckHook
-> +  ];
-> +  versionCheckProgramArg = [ "--version" ];
-
-```suggestion
-  versionCheckProgramArg = [ "--version" ];
-  doInstallCheck = true;
-```
-Explicitly enable the install checks.
+Merged into master as 0fb03d34936a414e00155270d8da8b4343d24dd0.

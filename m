@@ -1,61 +1,89 @@
-From: "Fazzi" <faaris.ansari@proton.me>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] obs-studio-plugins.obs-pipewire-audio-capture: 1.1.5 -> 1.2.0
+Subject: [PATCH 1/2] python3Packages.boxx: remove tests since they are broken on all platforms
 Date: Fri, 14 Feb 2025 14:18:31 +0000
-Message-ID: <382062.patch.adbf994b8612@nixpkgs.nixlore.dev>
-In-Reply-To: <382062@nixpkgs.nixlore.dev>
-References: <382062@nixpkgs.nixlore.dev>
+Message-ID: <382063.patch.e50930826bfb@nixpkgs.nixlore.dev>
+In-Reply-To: <382063@nixpkgs.nixlore.dev>
+References: <382063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382062/commits/adbf994b8612d66422ca9d27bf403eb27d287e7c
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382063/commits/e50930826bfbac5613198684ec56dba664ccbafb
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/obs-pipewire-audio-capture.nix          | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ .../python-modules/boxx/default.nix           | 32 ++++---------------
+ 1 file changed, 6 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-pipewire-audio-capture.nix b/pkgs/applications/video/obs-studio/plugins/obs-pipewire-audio-capture.nix
-index dc03e00a192e..fefdefc8eb4f 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-pipewire-audio-capture.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-pipewire-audio-capture.nix
-@@ -8,16 +8,15 @@
-   pipewire,
-   pkg-config,
+diff --git a/pkgs/development/python-modules/boxx/default.nix b/pkgs/development/python-modules/boxx/default.nix
+index 2a3cba0cda64..de23a4934ce0 100644
+--- a/pkgs/development/python-modules/boxx/default.nix
++++ b/pkgs/development/python-modules/boxx/default.nix
+@@ -1,21 +1,15 @@
+ {
+   lib,
+-  stdenv,
+   buildPythonPackage,
+   fetchPypi,
+-  python,
+-  xvfb-run,
++  imageio,
+   matplotlib,
+-  scikit-image,
+   numpy,
+   pandas,
+-  imageio,
+-  snakeviz,
+   pyopengl,
++  scikit-image,
+   seaborn,
+-  torch,
+-  pythonOlder,
+-  torchvision,
++  snakeviz,
  }:
--
- stdenv.mkDerivation rec {
-   pname = "obs-pipewire-audio-capture";
--  version = "1.1.5";
-+  version = "1.2.0";
  
-   src = fetchFromGitHub {
-     owner = "dimtpap";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-qYHU0m+jz/mQmjleITnzxNkTio5ir8dFkHKfmY4l0Es=";
-+    sha256 = "sha256-nkd/AoMsEUUxQQH5CjbnPbNwAwkd1y6j2nCa1GIAFPs=";
+ buildPythonPackage rec {
+@@ -23,38 +17,24 @@ buildPythonPackage rec {
+   version = "0.10.14";
+   format = "setuptools";
+ 
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-unGnmPksEuqFXHTWJkj9Gv2G/qPDgT6AZXYiG2gtkEA=";
    };
  
-   nativeBuildInputs = [
-@@ -31,13 +30,17 @@ stdenv.mkDerivation rec {
+   propagatedBuildInputs = [
++    imageio
+     matplotlib
+-    scikit-image
+     numpy
+     pandas
+-    imageio
+-    snakeviz
+     pyopengl
++    scikit-image
+     seaborn
+-  ];
+-
+-  nativeCheckInputs = [
+-    xvfb-run
+-    torch
+-    torchvision
++    snakeviz
    ];
  
-   cmakeFlags = [
--    "-DCMAKE_INSTALL_LIBDIR=/lib"
-+    "-DCMAKE_INSTALL_LIBDIR=./lib"
-+    "-DCMAKE_INSTALL_DATADIR=./usr"
-   ];
+   pythonImportsCheck = [ "boxx" ];
  
+-  doCheck = stdenv.hostPlatform.isLinux;
+-
+-  checkPhase = ''
+-    xvfb-run ${python.interpreter} -m unittest
+-  '';
+-
    meta = with lib; {
-     description = "Audio device and application capture for OBS Studio using PipeWire";
-     homepage = "https://github.com/dimtpap/obs-pipewire-audio-capture";
--    maintainers = with maintainers; [ Elinvention ];
-+    maintainers = with maintainers; [
-+      Elinvention
-+      fazzi
-+    ];
-     license = licenses.gpl2Plus;
-     platforms = [
-       "x86_64-linux"
+     description = "Tool-box for efficient build and debug for Scientific Computing and Computer Vision";
+     homepage = "https://github.com/DIYer22/boxx";

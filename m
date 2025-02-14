@@ -1,29 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-nomad: modernize
-Date: Fri, 14 Feb 2025 22:30:01 +0000
-Message-ID: <381942.c2660385235@nixpkgs.nixlore.dev>
-In-Reply-To: <381942@nixpkgs.nixlore.dev>
-References: <381942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anki-bin: 24.11 -> 25.02
+Date: Fri, 14 Feb 2025 22:36:02 +0000
+Message-ID: <381828.merged.1739572562@nixpkgs.nixlore.dev>
+In-Reply-To: <381828@nixpkgs.nixlore.dev>
+References: <381828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381942#issuecomment-2660385235
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381828
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 381942`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.python-nomad
-- python312Packages.python-nomad.dist
-- python313Packages.python-nomad
-- python313Packages.python-nomad.dist
+Merged into master as fc0d46eff9becc2e74c274729adf0224d539eb52.

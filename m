@@ -1,40 +1,17 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.enocean: remove enum-compat
-Date: Fri, 14 Feb 2025 22:43:34 +0000
-Message-ID: <382155.c2660416907@nixpkgs.nixlore.dev>
-In-Reply-To: <382155@nixpkgs.nixlore.dev>
-References: <382155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] komikku: 1.69.0 -> 1.70.0
+Date: Fri, 14 Feb 2025 22:52:31 +0000
+Message-ID: <382145.r2618949943@nixpkgs.nixlore.dev>
+In-Reply-To: <382145@nixpkgs.nixlore.dev>
+References: <382145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382155#issuecomment-2660416907
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382145#pullrequestreview-2618949943
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382155`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.enocean
-- python312Packages.enocean
-- python312Packages.enocean.dist
-- python313Packages.enocean
-- python313Packages.enocean.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.enocean
-- python312Packages.enocean.dist
-- python313Packages.enocean
-- python313Packages.enocean.dist
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>

@@ -1,43 +1,40 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "EmmChriss" <42001129+EmmChriss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] telegram-desktop: 5.10.6 -> 5.10.7
-Date: Fri, 14 Feb 2025 09:52:45 +0000
-Message-ID: <381997.patch.9ebb6df8e70e@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] fishPlugins.hydro: 2024-03-24 -> 2024-11-02
+Date: Fri, 14 Feb 2025 09:52:46 +0000
+Message-ID: <381997.patch.357afa86266a@nixpkgs.nixlore.dev>
 In-Reply-To: <381997@nixpkgs.nixlore.dev>
 References: <381997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/9ebb6df8e70eec637bb193f26e3f6e09bcf0371a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/357afa86266a4bc5cb4671c6909c7198736240ec
 X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/telegramdesktop/tdesktop/compare/v5.10.6...v5.10.7
-
-Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v5.10.7
-(cherry picked from commit 5ee56624574f5637fe155fd35961468c8bd231ba)
+(cherry picked from commit 85717e613037fdc123b2b0961f6b414b78bfa46c)
 ---
- .../telegram/telegram-desktop/unwrapped.nix                   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/shells/fish/plugins/hydro.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-index bcdedc0babaa..310280934c59 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-@@ -46,14 +46,14 @@
+diff --git a/pkgs/shells/fish/plugins/hydro.nix b/pkgs/shells/fish/plugins/hydro.nix
+index 4b7a7c3eeb40..d5f4d6522133 100644
+--- a/pkgs/shells/fish/plugins/hydro.nix
++++ b/pkgs/shells/fish/plugins/hydro.nix
+@@ -6,13 +6,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "telegram-desktop-unwrapped";
--  version = "5.10.6";
-+  version = "5.10.7";
+ buildFishPlugin rec {
+   pname = "hydro";
+-  version = "0-unstable-2024-03-24";
++  version = "0-unstable-2024-11-02";
  
    src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-ebhedEMXdD3DQDyVHRjs0cNHh4psPDUsNwgosJEVEYI=";
-+    hash = "sha256-lcU2EJQgT7vQa2z0SB8LKhWjhn22Wc+eHi92junY2PY=";
+     owner = "jorgebucaran";
+     repo = "hydro";
+-    rev = "bc31a5ebc687afbfb13f599c9d1cc105040437e1";
+-    hash = "sha256-0MMiM0NRbjZPJLAMDXb+Frgm+du80XpAviPqkwoHjDA=";
++    rev = "9c93b89573bd722f766f2190a862ae55e728f6ba";
++    hash = "sha256-QYq4sU41/iKvDUczWLYRGqDQpVASF/+6brJJ8IxypjE=";
    };
  
-   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+   meta = with lib; {

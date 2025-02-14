@@ -1,26 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apprun-cli: init at 0.0.2
-Date: Fri, 14 Feb 2025 22:49:09 +0000
-Message-ID: <382012.c2660422393@nixpkgs.nixlore.dev>
-In-Reply-To: <382012@nixpkgs.nixlore.dev>
-References: <382012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muffet: 2.10.7 -> 2.10.8
+Date: Fri, 14 Feb 2025 22:50:46 +0000
+Message-ID: <381787.r2618948628@nixpkgs.nixlore.dev>
+In-Reply-To: <381787@nixpkgs.nixlore.dev>
+References: <381787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382012#issuecomment-2660422393
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381787#pullrequestreview-2618948628
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382012`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- apprun-cli
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

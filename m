@@ -1,17 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] vimPlugins.winresizer: init at 2022-08-15
-Date: Fri, 14 Feb 2025 05:37:50 +0000
-Message-ID: <381949.r2616809071@nixpkgs.nixlore.dev>
-In-Reply-To: <381949@nixpkgs.nixlore.dev>
-References: <381949@nixpkgs.nixlore.dev>
+Subject: Re: Move `lib` to a separate repository
+Date: Fri, 14 Feb 2025 05:57:48 +0000
+Message-ID: <381862.c2658352152@nixpkgs.nixlore.dev>
+In-Reply-To: <381862@nixpkgs.nixlore.dev>
+References: <381862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381949#pullrequestreview-2616809071
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381862#issuecomment-2658352152
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Blocked by https://github.com/NixOS/nixpkgs/pull/380691, don't merge it yet
+This is a great idea. I already use [nixpkgs.lib](https://github.com/nix-community/nixpkgs.lib) in a few projects. Let's formalize what's already useful for people who just want lib without downloading an entire nixpkgs tarball!

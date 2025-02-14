@@ -1,39 +1,60 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] unicorn: 2.1.2 -> 2.1.3
-Date: Fri, 14 Feb 2025 02:37:16 +0000
-Message-ID: <381926.patch.b52a2edf379b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python313Packages.unicorn: refactor
+Date: Fri, 14 Feb 2025 02:37:17 +0000
+Message-ID: <381926.patch.355ad3b1e189@nixpkgs.nixlore.dev>
 In-Reply-To: <381926@nixpkgs.nixlore.dev>
 References: <381926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381926/commits/b52a2edf379b284fb4770e5eb5d2e43880c3a2f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381926/commits/355ad3b1e1891c6523c1e2b057666e1677618541
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/unicorn-engine/unicorn/compare/refs/tags/2.1.2...2.1.3
 ---
- pkgs/development/libraries/unicorn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/unicorn/default.nix        | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/unicorn/default.nix b/pkgs/development/libraries/unicorn/default.nix
-index f71af5a0d22a..e9977ff75160 100644
---- a/pkgs/development/libraries/unicorn/default.nix
-+++ b/pkgs/development/libraries/unicorn/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/python-modules/unicorn/default.nix b/pkgs/development/python-modules/unicorn/default.nix
+index b1b630c237da..1f0fba4be262 100644
+--- a/pkgs/development/python-modules/unicorn/default.nix
++++ b/pkgs/development/python-modules/unicorn/default.nix
+@@ -2,6 +2,9 @@
+   lib,
+   stdenv,
+   buildPythonPackage,
++  capstone,
++  pytestCheckHook,
++  setuptools-scm,
+   setuptools,
+   unicorn,
+ }:
+@@ -32,17 +35,18 @@ buildPythonPackage rec {
+       "macosx_11_0"
+     ];
  
- stdenv.mkDerivation rec {
-   pname = "unicorn";
--  version = "2.1.2";
-+  version = "2.1.3";
+-  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
  
-   src = fetchFromGitHub {
-     owner = "unicorn-engine";
-     repo = "unicorn";
-     tag = version;
--    hash = "sha256-qA84xBztyWmt/rUExhhZMkQzvDPx0UE9MAIPG/Su3iE=";
-+    hash = "sha256-vBggblml+lQFhyNrfIp5GKVQ09fd+ccblKHEzWteMbI=";
-   };
+-  checkPhase = ''
+-    runHook preCheck
++  nativeCheckInputs = [
++    capstone
++    pytestCheckHook
++  ];
  
-   nativeBuildInputs =
+-    mv unicorn unicorn.hidden
+-    patchShebangs sample_*.py shellcode.py
+-    sh -e sample_all.sh
+-
+-    runHook postCheck
+-  '';
++  # this test does not appear to be intended as a pytest-style test
++  disabledTests = [ "test_i386" ];
+ 
+   pythonImportsCheck = [ "unicorn" ];
+ 

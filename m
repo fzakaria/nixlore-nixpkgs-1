@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking Issue: Removing GHC 8.10
-Date: Wed, 12 Feb 2025 09:30:49 +0000
-Message-ID: <346214.c2653119828@nixpkgs.nixlore.dev>
-In-Reply-To: <346214@nixpkgs.nixlore.dev>
-References: <346214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages: switch to binary launcher
+Date: Fri, 14 Feb 2025 07:43:31 +0000
+Message-ID: <346502.c2658504380@nixpkgs.nixlore.dev>
+In-Reply-To: <346502@nixpkgs.nixlore.dev>
+References: <346502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346214#issuecomment-2653119828
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346502#issuecomment-2658504380
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, well, there is a problem. I don’t think we announced deprecation in the 24.11 changelog, did we? Then maybe we shouldn’t announce the policy because we don’t intend to conform to it?
+ #381967 should fix this.

@@ -1,47 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] affine: 0.18.1 -> 0.19.6
-Date: Fri, 14 Feb 2025 08:42:02 +0000
-Message-ID: <376156.c2658621541@nixpkgs.nixlore.dev>
-In-Reply-To: <376156@nixpkgs.nixlore.dev>
-References: <376156@nixpkgs.nixlore.dev>
+Date: Fri, 14 Feb 2025 09:55:29 +0000
+Message-ID: <376156.rc1955867940@nixpkgs.nixlore.dev>
+In-Reply-To: <376156.patch.a40c55f88f8e@nixpkgs.nixlore.dev>
+References: <376156@nixpkgs.nixlore.dev> <376156.patch.a40c55f88f8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376156#issuecomment-2658621541
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376156#discussion_r1955867940
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/af/affine/package.nix b/pkgs/by-name/af/affine/package.nix
+> @@ -105,142 +78,157 @@ stdenv.mkDerivation (
+> [...]
+> +      writableTmpDirAsHomeHook
+> +    ]
+> +    ++ lib.optionals hostPlatform.isLinux [
+> +      copyDesktopItems
+> +      makeWrapper
+> +    ];
+> +
+> +  env.CI = "1";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 376156`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- affine
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- affine
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- affine
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- affine
+Optional: Would be nice to have a comment about this.

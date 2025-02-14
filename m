@@ -1,17 +1,26 @@
-From: "montchr" <montchr@users.noreply.github.com>
+From: "Djabx" <Djabx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.librosa on aarch64-linux
-Date: Fri, 14 Feb 2025 20:20:06 +0000
-Message-ID: <381577.c2660191315@nixpkgs.nixlore.dev>
-In-Reply-To: <381577@nixpkgs.nixlore.dev>
-References: <381577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwerty-fr: fix xbd support.
+Date: Fri, 14 Feb 2025 20:21:47 +0000
+Message-ID: <381998.c2660193778@nixpkgs.nixlore.dev>
+In-Reply-To: <381998@nixpkgs.nixlore.dev>
+References: <381998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381577#issuecomment-2660191315
-X-GitHub-Login: montchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381998#issuecomment-2660193778
+X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My guess is that this has something to do with numpy being updated to v2.x.x, while librosa explicitly declares a dependency on numpy v1:
+## `nixpkgs-review` result
 
-https://github.com/librosa/librosa/blame/3f88620f36d6726c3b656e8264828799ea7fa8fe/setup.cfg#L68
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381998`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qwerty-fr

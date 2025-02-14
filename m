@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "R1kaB3rN" <R1kaB3rN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] haskellPackages: clean up broken packages' configuration
-Date: Fri, 14 Feb 2025 20:39:37 +0000
-Message-ID: <381864.merged.1739565577@nixpkgs.nixlore.dev>
-In-Reply-To: <381864@nixpkgs.nixlore.dev>
-References: <381864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] umu-launcher: 1.1.4 -> 1.2.5 & init pyzstd
+Date: Fri, 14 Feb 2025 20:43:10 +0000
+Message-ID: <381975.r2618762432@nixpkgs.nixlore.dev>
+In-Reply-To: <381975@nixpkgs.nixlore.dev>
+References: <381975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381864
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381975#pullrequestreview-2618762432
+X-GitHub-Login: R1kaB3rN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as dbb8e3c96510dd863bc7fa0a34f439a3d919b555.
+Approved.
+
+Reviewed-by: R1kaB3rN <R1kaB3rN@users.noreply.github.com>

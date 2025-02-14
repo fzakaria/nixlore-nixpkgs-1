@@ -1,15 +1,43 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hxtools: fix shebangs
-Date: Fri, 14 Feb 2025 13:19:26 +0000
-Message-ID: <382023.r2617766593@nixpkgs.nixlore.dev>
-In-Reply-To: <382023@nixpkgs.nixlore.dev>
-References: <382023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pcl: 1.13.0 -> 1.15.0-rc1, fix, cleanup
+Date: Fri, 14 Feb 2025 13:20:49 +0000
+Message-ID: <382027.c2659324374@nixpkgs.nixlore.dev>
+In-Reply-To: <382027@nixpkgs.nixlore.dev>
+References: <382027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382023#pullrequestreview-2617766593
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382027#issuecomment-2659324374
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382027`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- rtabmap
+
+  :white_check_mark: 2 packages built:
+
+- cloudcompare
+- pcl
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- rtabmap
+
+  :white_check_mark: 2 packages built:
+
+- cloudcompare
+- pcl

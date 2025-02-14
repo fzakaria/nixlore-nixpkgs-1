@@ -1,47 +1,65 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] ansible: tidy-up using `pythonRelaxBuildDepsHook`
-Date: Fri, 14 Feb 2025 19:39:23 +0000
-Message-ID: <382125.patch.3be5373d2451@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] pythonPackages.pythonRelaxBuildDepsHook: clarify and comment
+Date: Fri, 14 Feb 2025 19:39:24 +0000
+Message-ID: <382125.patch.7317d0f0b4dc@nixpkgs.nixlore.dev>
 In-Reply-To: <382125@nixpkgs.nixlore.dev>
 References: <382125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382125/commits/3be5373d24512f2e9afadbfd75d476259e1c2ec0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382125/commits/7317d0f0b4dc894018fdc5ef1448b96110aaf42a
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also fixed a minor bug: `pythonRelaxBuildDeps` was defaulting to `{}`, not `[]`
 ---
- pkgs/development/python-modules/ansible/core.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ .../hooks/python-relax-build-deps-hook.py     | 30 +++++++++++--------
+ 1 file changed, 17 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
-index 090b58a2411d..69707719c031 100644
---- a/pkgs/development/python-modules/ansible/core.nix
-+++ b/pkgs/development/python-modules/ansible/core.nix
-@@ -48,15 +48,6 @@ buildPythonPackage rec {
-       --replace "[python," "["
+diff --git a/pkgs/development/interpreters/python/hooks/python-relax-build-deps-hook.py b/pkgs/development/interpreters/python/hooks/python-relax-build-deps-hook.py
+index 376df1960d44..18c9ad63db8f 100644
+--- a/pkgs/development/interpreters/python/hooks/python-relax-build-deps-hook.py
++++ b/pkgs/development/interpreters/python/hooks/python-relax-build-deps-hook.py
+@@ -5,24 +5,28 @@ from pathlib import Path
+ import json, tomlkit
  
-     patchShebangs --build packaging/cli-doc/build.py
--
--    SETUPTOOLS_PATTERN='"setuptools[0-9 <>=.,]+"'
--    PYPROJECT=$(cat pyproject.toml)
--    if [[ "$PYPROJECT" =~ $SETUPTOOLS_PATTERN ]]; then
--      echo "setuptools replace: ''${BASH_REMATCH[0]}"
--      echo "''${PYPROJECT//''${BASH_REMATCH[0]}/'"setuptools"'}" > pyproject.toml
--    else
--      exit 2
--    fi
-   '';
  
-   nativeBuildInputs = [
-@@ -89,6 +80,8 @@ buildPythonPackage rec {
-     xmltodict
-   ] ++ lib.optionals windowsSupport [ pywinrm ];
++# JSON input is expected, so the derivation must set __structuredAttrs
+ nixAttrs = json.load(Path(environ['NIX_ATTRS_JSON_FILE']).open())
+ removeDeps = frozenset(nixAttrs.get("pythonRemoveBuildDeps", []))
  
-+  __structuredAttrs = true;  # required for pyRelaxBuildDeps
-+  pythonRelaxBuildDeps = [ "setuptools" ];
-   pythonRelaxDeps = [ "resolvelib" ];
+-relaxDeps = nixAttrs.get("pythonRelaxBuildDeps", {})
+-if isinstance(relaxDeps, list):
+-    relaxDeps = { req.name: req for req in map(Requirement, relaxDeps) }
+-else:
+-    # No support (yet?) for `pythonRelaxBuildDeps.foo = ">1, <2";`; see
+-    #  https://github.com/NixOS/nixpkgs/pull/382125#discussion_r1956658253
+-    raise ValueError(f"Expected a list for `pythonRelaxBuildDeps`, was '{type(relaxDeps)}'")
++match nixAttrs.get("pythonRelaxBuildDeps", []):
++    case [ *requirements ]:
++        relaxDeps = { req.name: req for req in map(Requirement, requirements) }
++    case _:
++        # No support (yet?) for `pythonRelaxBuildDeps.foo = ">1, <2";`; see
++        #  https://github.com/NixOS/nixpkgs/pull/382125#discussion_r1956658253
++        raise ValueError(f"Expected a list for `pythonRelaxBuildDeps`, was '{type(relaxDeps)}'")
  
-   postInstall = ''
+-overlappingDeps = removeDeps.intersection(relaxDeps)
+-if overlappingDeps:
+-    raise ValueError(
+-        "The following dependencies occur in both 'pythonRelaxBuildDeps` and 'pythonRemoveBuildDeps`: " + \
+-        ", ".join(overlappingDeps)
+-    )
++# Quick input validation
++match removeDeps.intersection(relaxDeps):
++    case []: pass
++    case [ *overlap ]:
++        raise ValueError(
++            "The following dependencies occur in both 'pythonRelaxBuildDeps` and 'pythonRemoveBuildDeps`: " + \
++            ", ".join(overlappingDeps)
++        )
+ 
++# Parse pyproject.toml, update as needed, and write back out
+ pyPrjPath = Path("pyproject.toml")
+ pyProject = tomlkit.load(pyPrjPath.open())
+ 

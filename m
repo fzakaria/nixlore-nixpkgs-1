@@ -1,58 +1,220 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] code-cursor: 0.45.8 -> 0.45.11
-Date: Fri, 14 Feb 2025 18:09:27 +0000
-Message-ID: <382107.patch.f6a5e3bab976@nixpkgs.nixlore.dev>
-In-Reply-To: <382107@nixpkgs.nixlore.dev>
-References: <382107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.optuna: 4.2.0 -> 4.2.1
+Date: Fri, 14 Feb 2025 18:12:48 +0000
+Message-ID: <382097.c2659976441@nixpkgs.nixlore.dev>
+In-Reply-To: <382097@nixpkgs.nixlore.dev>
+References: <382097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382107/commits/f6a5e3bab976b0ab0ff3b80637f2a6ea20429def
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382097#issuecomment-2659976441
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/code-cursor/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-index 690f3b019ba8..32bb7de83470 100644
---- a/pkgs/by-name/co/code-cursor/package.nix
-+++ b/pkgs/by-name/co/code-cursor/package.nix
-@@ -9,26 +9,26 @@
- }:
- let
-   pname = "cursor";
--  version = "0.45.8";
-+  version = "0.45.11";
- 
-   inherit (stdenvNoCC) hostPlatform;
- 
-   sources = {
-     x86_64-linux = fetchurl {
--      url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.45.8-build-250201b44xw1x2k-x86_64.AppImage";
--      hash = "sha256-H+9cisa1LWJleqzwaB0WIzJpioYZyfLghelcZthCOvg=";
-+      url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.45.11-build-250207y6nbaw5qc-x86_64.AppImage";
-+      hash = "sha256-kpS4YHlv9C3e7Em4yCl4YS9nNgNNpMsSyXmMlT29hCI=";
-     };
-     aarch64-linux = fetchurl {
--      url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.45.8-build-250201b44xw1x2k-arm64.AppImage";
--      hash = "sha256-GgPt9SvuCA9Hxm7nxm7mz0AvPKaLWCkYXO225taXnLA=";
-+      url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.45.11-build-250207y6nbaw5qc-arm64.AppImage";
-+      hash = "sha256-XyxyXRzqZnb3XQ07XP+U3hVGm2Rq+kjcPMaeoqyqwys=";
-     };
-     x86_64-darwin = fetchurl {
--      url = "https://download.todesktop.com/230313mzl4w4u92/Cursor%200.45.8%20-%20Build%20250201b44xw1x2k-x64.dmg";
--      hash = "sha256-UqwzgxBSZR0itCknKzBClEX3w9aFKFhGIiVUQNYDVEM=";
-+      url = "https://download.todesktop.com/230313mzl4w4u92/Cursor%200.45.11%20-%20Build%20250207y6nbaw5qc-x64.dmg";
-+      hash = "sha256-VehjX0mcngBeUdEbkB6Vpu+mcTXy9YAh7BLAM1K9K+Y=";
-     };
-     aarch64-darwin = fetchurl {
--      url = "https://download.todesktop.com/230313mzl4w4u92/Cursor%200.45.8%20-%20Build%20250201b44xw1x2k-arm64.dmg";
--      hash = "sha256-AUW19xJFsrDGSUNE/bwkC2aN2QyaS+JKCjuxx//kbiI=";
-+      url = "https://download.todesktop.com/230313mzl4w4u92/Cursor%200.45.11%20-%20Build%20250207y6nbaw5qc-arm64.dmg";
-+      hash = "sha256-VeRroXuhJsSnlF8Ys8CjsNRE0LAUgOHPMddVFn8cItI=";
-     };
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382097`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- piper-train
+- piper-train.dist
+
+  :white_check_mark: 44 packages built:
+
+- beets (beetsPackages.beets, beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
+- exo
+- exo.dist
+- pianotrans
+- pianotrans.dist
+- pitivi
+- python312Packages.librosa
+- python312Packages.librosa.dist
+- python312Packages.optuna
+- python312Packages.optuna.dist
+- python312Packages.piano-transcription-inference
+- python312Packages.piano-transcription-inference.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pyannote-pipeline
+- python312Packages.pyannote-pipeline.dist
+- python312Packages.resampy
+- python312Packages.resampy.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python312Packages.torch-audiomentations
+- python312Packages.torch-audiomentations.dist
+- python312Packages.torchcrepe
+- python312Packages.torchcrepe.dist
+- python312Packages.torchlibrosa
+- python312Packages.torchlibrosa.dist
+- python313Packages.optuna
+- python313Packages.optuna.dist
+- python313Packages.pyannote-pipeline
+- python313Packages.pyannote-pipeline.dist
+- python313Packages.resampy
+- python313Packages.resampy.dist
+- supergee
+- tts
+- tts.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- piper-train
+- piper-train.dist
+
+  :x: 30 packages failed to build:
+
+- beets (beetsPackages.beets, beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
+- exo
+- exo.dist
+- pianotrans
+- pianotrans.dist
+- pitivi
+- python312Packages.librosa
+- python312Packages.librosa.dist
+- python312Packages.piano-transcription-inference
+- python312Packages.piano-transcription-inference.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python312Packages.torch-audiomentations
+- python312Packages.torch-audiomentations.dist
+- python312Packages.torchcrepe
+- python312Packages.torchcrepe.dist
+- python312Packages.torchlibrosa
+- python312Packages.torchlibrosa.dist
+- supergee
+- tts
+- tts.dist
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.optuna
+- python312Packages.optuna.dist
+- python312Packages.pyannote-pipeline
+- python312Packages.pyannote-pipeline.dist
+- python312Packages.resampy
+- python312Packages.resampy.dist
+- python313Packages.optuna
+- python313Packages.optuna.dist
+- python313Packages.pyannote-pipeline
+- python313Packages.pyannote-pipeline.dist
+- python313Packages.resampy
+- python313Packages.resampy.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 20 packages failed to build:
+
+- beets (beetsPackages.beets, beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
+- python313Packages.librosa
+- python313Packages.librosa.dist
+- python313Packages.optuna
+- python313Packages.optuna.dist
+- python313Packages.piano-transcription-inference
+- python313Packages.piano-transcription-inference.dist
+- python313Packages.pyannote-pipeline
+- python313Packages.pyannote-pipeline.dist
+- python313Packages.resampy
+- python313Packages.resampy.dist
+- python313Packages.torchlibrosa
+- python313Packages.torchlibrosa.dist
+
+  :white_check_mark: 14 packages built:
+
+- pianotrans
+- pianotrans.dist
+- python312Packages.librosa
+- python312Packages.librosa.dist
+- python312Packages.optuna
+- python312Packages.optuna.dist
+- python312Packages.piano-transcription-inference
+- python312Packages.piano-transcription-inference.dist
+- python312Packages.pyannote-pipeline
+- python312Packages.pyannote-pipeline.dist
+- python312Packages.resampy
+- python312Packages.resampy.dist
+- python312Packages.torchlibrosa
+- python312Packages.torchlibrosa.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- tts
+- tts.dist
+
+  :white_check_mark: 36 packages built:
+
+- beets (beetsPackages.beets, beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
+- pianotrans
+- pianotrans.dist
+- python312Packages.librosa
+- python312Packages.librosa.dist
+- python312Packages.optuna
+- python312Packages.optuna.dist
+- python312Packages.piano-transcription-inference
+- python312Packages.piano-transcription-inference.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pyannote-pipeline
+- python312Packages.pyannote-pipeline.dist
+- python312Packages.resampy
+- python312Packages.resampy.dist
+- python312Packages.torch-audiomentations
+- python312Packages.torch-audiomentations.dist
+- python312Packages.torchcrepe
+- python312Packages.torchcrepe.dist
+- python312Packages.torchlibrosa
+- python312Packages.torchlibrosa.dist
+- python313Packages.optuna
+- python313Packages.optuna.dist
+- python313Packages.pyannote-pipeline
+- python313Packages.pyannote-pipeline.dist
+- python313Packages.resampy
+- python313Packages.resampy.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist

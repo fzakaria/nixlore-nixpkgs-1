@@ -1,50 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] tor-browser: 14.0.4 -> 14.0.5
-Date: Fri, 14 Feb 2025 09:53:10 +0000
-Message-ID: <381997.patch.7f0cf82fa5f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] skypeforlinux: 8.134.0.202 -> 8.136.0.202
+Date: Fri, 14 Feb 2025 09:53:11 +0000
+Message-ID: <381997.patch.7a09aa47e01e@nixpkgs.nixlore.dev>
 In-Reply-To: <381997@nixpkgs.nixlore.dev>
 References: <381997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/7f0cf82fa5f3c5aab7267aa6bd560408a5e3c390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/7a09aa47e01e6a4c36f209ec658d3c4fbfcf8e4c
 X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c3491194b47a6dfb8127e6efe99dfb6eac644e45)
+(cherry picked from commit d4d077ddb338008ee4315e2592bbe2d080207695)
 ---
- pkgs/by-name/to/tor-browser/package.nix | 6 +++---
+ pkgs/by-name/sk/skypeforlinux/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
-index 80372b393e39..a4b7b18b6ed0 100644
---- a/pkgs/by-name/to/tor-browser/package.nix
-+++ b/pkgs/by-name/to/tor-browser/package.nix
-@@ -109,7 +109,7 @@ lib.warnIf (useHardenedMalloc != null)
-         ++ lib.optionals mediaSupport [ ffmpeg ]
-       );
+diff --git a/pkgs/by-name/sk/skypeforlinux/package.nix b/pkgs/by-name/sk/skypeforlinux/package.nix
+index f9553fdc6f98..4546c677eaa3 100644
+--- a/pkgs/by-name/sk/skypeforlinux/package.nix
++++ b/pkgs/by-name/sk/skypeforlinux/package.nix
+@@ -42,8 +42,8 @@ let
  
--      version = "14.0.4";
-+      version = "14.0.5";
+   # Please keep the version x.y.0.z and do not update to x.y.76.z because the
+   # source of the latter disappears much faster.
+-  version = "8.134.0.202";
+-  revision = "378";
++  version = "8.136.0.202";
++  revision = "380";
  
-       sources = {
-         x86_64-linux = fetchurl {
-@@ -119,7 +119,7 @@ lib.warnIf (useHardenedMalloc != null)
-             "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
-             "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
-           ];
--          hash = "sha256-u5UlGYXVeTVSJcIJBJYn2L6+si8XmguB59Pf/bWfj7g=";
-+          hash = "sha256-S+v0w6lMuWnzYoDvIEJ9/7Rus2wcKbwx2/J1LYXOfhw=";
-         };
- 
-         i686-linux = fetchurl {
-@@ -129,7 +129,7 @@ lib.warnIf (useHardenedMalloc != null)
-             "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
-             "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
-           ];
--          hash = "sha256-e1FMcTCgVPUud8hZNwl4r6J2ltATa0gBSiLqx/3DxzQ=";
-+          hash = "sha256-ThGKSb3lTwblUTyKbd54I5ZyA0xXeEiQeXFK3IDhOmw=";
-         };
-       };
- 
+   rpath =
+     lib.makeLibraryPath [
+@@ -103,7 +103,7 @@ let
+       fetchurl {
+         name = "skypeforlinux-${version}-${revision}.snap";
+         url = "https://api.snapcraft.io/api/v1/snaps/download/QRDEfjn4WJYnm0FzDKwqqRZZI77awQEV_${revision}.snap";
+-        hash = "sha512-AJ2kPitiDcnpJwJtRO0Yc8ypFdrVEFACwCt2hJM163oKKsQEqdyhUdEBigT43HrFPW74T8kRcoTbRuPLOGw0FQ==";
++        hash = "sha512-dpPpA9/EeBKf2J48aKoDhYJlDdULirp17WI199MN38ceb/KhCUuen8KslH70cJpAlMgAPMYC7sRlgMKdS8wTdQ==";
+       }
+     else
+       throw "Skype for linux is not supported on ${stdenv.hostPlatform.system}";

@@ -1,15 +1,33 @@
-From: "Djabx" <Djabx@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] [Backport release-24.11] flyctl: 0.3.68 -> 0.3.75 (#379923)
-Date: Fri, 14 Feb 2025 09:52:24 +0000
-Message-ID: <381997.patch.7577fc1e5f72@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] nss_latest: 3.107 -> 3.108
+Date: Fri, 14 Feb 2025 09:52:25 +0000
+Message-ID: <381997.patch.02686572d30a@nixpkgs.nixlore.dev>
 In-Reply-To: <381997@nixpkgs.nixlore.dev>
 References: <381997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/7577fc1e5f7207785c85e34a9e4f39a5e1464ed9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/02686572d30aace07618fca9f899977a402a3d4e
 X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7577fc1e5f7207785c85e34a9e4f39a5e1464ed9 is a merge and has no patch of its own.]
+https://github.com/nss-dev/nss/compare/NSS_3_107_BRANCH...NSS_3_108_RTM
+(cherry picked from commit c25c2933a7a887bd7ab2c62a3904326cdf87303b)
+---
+ pkgs/development/libraries/nss/latest.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
+index fcc739b1c567..28847d10520f 100644
+--- a/pkgs/development/libraries/nss/latest.nix
++++ b/pkgs/development/libraries/nss/latest.nix
+@@ -5,6 +5,6 @@
+ #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+ 
+ import ./generic.nix {
+-  version = "3.107";
+-  hash = "sha256-c6ks/pBvZHipNkmBy784s96zMYP+D9q3VlVrPVSohLw=";
++  version = "3.108";
++  hash = "sha256-L2XRj3D8SsS2QYQFDLwGtaPoZ7tN4kz8hGdVKefFSu8=";
+ }

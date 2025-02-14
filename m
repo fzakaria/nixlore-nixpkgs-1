@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python312Packages.asn1tools: skip failing tests
-Date: Fri, 14 Feb 2025 21:46:57 +0000
-Message-ID: <382069.c2660331136@nixpkgs.nixlore.dev>
+Date: Fri, 14 Feb 2025 21:47:28 +0000
+Message-ID: <382069.r2618866473@nixpkgs.nixlore.dev>
 In-Reply-To: <382069@nixpkgs.nixlore.dev>
 References: <382069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382069#issuecomment-2660331136
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382069#pullrequestreview-2618866473
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> remove echidna change; it conflicts with the haskell-updates PR.
+Approved.
 
-Thanks for the pointer. I removed it.
+Reviewed-by: hellwolf <hellwolf@users.noreply.github.com>

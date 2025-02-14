@@ -1,26 +1,17 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hashcat: use system zlib, fix darwin build
-Date: Fri, 14 Feb 2025 11:37:22 +0000
-Message-ID: <382013.c2659100537@nixpkgs.nixlore.dev>
-In-Reply-To: <382013@nixpkgs.nixlore.dev>
-References: <382013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbeaver-bin: fix build on aarch64-linux
+Date: Fri, 14 Feb 2025 11:37:23 +0000
+Message-ID: <381766.r2617537500@nixpkgs.nixlore.dev>
+In-Reply-To: <381766@nixpkgs.nixlore.dev>
+References: <381766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382013#issuecomment-2659100537
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381766#pullrequestreview-2617537500
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382013`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- hashcat
+Reviewed-by: yzx9 <yzx9@users.noreply.github.com>

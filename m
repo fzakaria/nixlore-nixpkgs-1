@@ -1,8 +1,8 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildkite-agent: 3.87.1 -> 3.89.0
-Date: Fri, 14 Feb 2025 23:55:33 +0000
-Message-ID: <371365.closed.1739577333@nixpkgs.nixlore.dev>
+Date: Fri, 14 Feb 2025 23:56:25 +0000
+Message-ID: <371365.reopened.1739577385@nixpkgs.nixlore.dev>
 In-Reply-To: <371365@nixpkgs.nixlore.dev>
 References: <371365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

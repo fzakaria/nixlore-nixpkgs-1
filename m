@@ -1,33 +1,225 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harlequin: fix build on aarch64-linux
-Date: Fri, 14 Feb 2025 23:21:20 +0000
-Message-ID: <382161.patch.cae84c874841@nixpkgs.nixlore.dev>
-In-Reply-To: <382161@nixpkgs.nixlore.dev>
-References: <382161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.asn1tools: skip failing tests
+Date: Fri, 14 Feb 2025 23:25:28 +0000
+Message-ID: <382069.c2660465310@nixpkgs.nixlore.dev>
+In-Reply-To: <382069@nixpkgs.nixlore.dev>
+References: <382069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382161/commits/cae84c874841e04ae0648a056f302952ada9a8fb
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382069#issuecomment-2660465310
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/harlequin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
-index 2d811b9825b2..6005946cc340 100644
---- a/pkgs/by-name/ha/harlequin/package.nix
-+++ b/pkgs/by-name/ha/harlequin/package.nix
-@@ -79,8 +79,8 @@ python3Packages.buildPythonApplication rec {
-       "test_connect_extensions"
-       "test_connect_prql"
-     ]
--    ++ lib.optionals (stdenv.hostPlatform.system == "aarch64-darwin") [
--      # Test incorrectly tries to load a dylib compiled for x86_64
-+    ++ lib.optionals (!stdenv.hostPlatform.isx86_64) [
-+      # Test incorrectly tries to load a dylib/so compiled for x86_64
-       "test_load_extension"
-     ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382069`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- echidna
+
+  :white_check_mark: 40 packages built:
+
+- asn1editor
+- asn1editor.dist
+- netexec
+- netexec.dist
+- python312Packages.aardwolf
+- python312Packages.aardwolf.dist
+- python312Packages.asn1tools
+- python312Packages.asn1tools.dist
+- python312Packages.eth-account
+- python312Packages.eth-account.dist
+- python312Packages.eth-keyfile
+- python312Packages.eth-keyfile.dist
+- python312Packages.eth-keys
+- python312Packages.eth-keys.dist
+- python312Packages.eth-tester
+- python312Packages.eth-tester.dist
+- python312Packages.py-evm
+- python312Packages.py-evm.dist
+- slither-analyzer (python312Packages.slither-analyzer)
+- slither-analyzer.dist (python312Packages.slither-analyzer.dist)
+- python312Packages.web3
+- python312Packages.web3.dist
+- python313Packages.aardwolf
+- python313Packages.aardwolf.dist
+- python313Packages.asn1tools
+- python313Packages.asn1tools.dist
+- python313Packages.eth-account
+- python313Packages.eth-account.dist
+- python313Packages.eth-keyfile
+- python313Packages.eth-keyfile.dist
+- python313Packages.eth-keys
+- python313Packages.eth-keys.dist
+- python313Packages.eth-tester
+- python313Packages.eth-tester.dist
+- python313Packages.py-evm
+- python313Packages.py-evm.dist
+- python313Packages.slither-analyzer
+- python313Packages.slither-analyzer.dist
+- python313Packages.web3
+- python313Packages.web3.dist
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- echidna
+
+  :white_check_mark: 40 packages built:
+
+- asn1editor
+- asn1editor.dist
+- netexec
+- netexec.dist
+- python312Packages.aardwolf
+- python312Packages.aardwolf.dist
+- python312Packages.asn1tools
+- python312Packages.asn1tools.dist
+- python312Packages.eth-account
+- python312Packages.eth-account.dist
+- python312Packages.eth-keyfile
+- python312Packages.eth-keyfile.dist
+- python312Packages.eth-keys
+- python312Packages.eth-keys.dist
+- python312Packages.eth-tester
+- python312Packages.eth-tester.dist
+- python312Packages.py-evm
+- python312Packages.py-evm.dist
+- slither-analyzer (python312Packages.slither-analyzer)
+- slither-analyzer.dist (python312Packages.slither-analyzer.dist)
+- python312Packages.web3
+- python312Packages.web3.dist
+- python313Packages.aardwolf
+- python313Packages.aardwolf.dist
+- python313Packages.asn1tools
+- python313Packages.asn1tools.dist
+- python313Packages.eth-account
+- python313Packages.eth-account.dist
+- python313Packages.eth-keyfile
+- python313Packages.eth-keyfile.dist
+- python313Packages.eth-keys
+- python313Packages.eth-keys.dist
+- python313Packages.eth-tester
+- python313Packages.eth-tester.dist
+- python313Packages.py-evm
+- python313Packages.py-evm.dist
+- python313Packages.slither-analyzer
+- python313Packages.slither-analyzer.dist
+- python313Packages.web3
+- python313Packages.web3.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- netexec
+- netexec.dist
+
+  :x: 1 package failed to build:
+
+- echidna
+
+  :white_check_mark: 38 packages built:
+
+- asn1editor
+- asn1editor.dist
+- python312Packages.aardwolf
+- python312Packages.aardwolf.dist
+- python312Packages.asn1tools
+- python312Packages.asn1tools.dist
+- python312Packages.eth-account
+- python312Packages.eth-account.dist
+- python312Packages.eth-keyfile
+- python312Packages.eth-keyfile.dist
+- python312Packages.eth-keys
+- python312Packages.eth-keys.dist
+- python312Packages.eth-tester
+- python312Packages.eth-tester.dist
+- python312Packages.py-evm
+- python312Packages.py-evm.dist
+- slither-analyzer (python312Packages.slither-analyzer)
+- slither-analyzer.dist (python312Packages.slither-analyzer.dist)
+- python312Packages.web3
+- python312Packages.web3.dist
+- python313Packages.aardwolf
+- python313Packages.aardwolf.dist
+- python313Packages.asn1tools
+- python313Packages.asn1tools.dist
+- python313Packages.eth-account
+- python313Packages.eth-account.dist
+- python313Packages.eth-keyfile
+- python313Packages.eth-keyfile.dist
+- python313Packages.eth-keys
+- python313Packages.eth-keys.dist
+- python313Packages.eth-tester
+- python313Packages.eth-tester.dist
+- python313Packages.py-evm
+- python313Packages.py-evm.dist
+- python313Packages.slither-analyzer
+- python313Packages.slither-analyzer.dist
+- python313Packages.web3
+- python313Packages.web3.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- netexec
+- netexec.dist
+
+  :x: 1 package failed to build:
+
+- echidna
+
+  :white_check_mark: 38 packages built:
+
+- asn1editor
+- asn1editor.dist
+- python312Packages.aardwolf
+- python312Packages.aardwolf.dist
+- python312Packages.asn1tools
+- python312Packages.asn1tools.dist
+- python312Packages.eth-account
+- python312Packages.eth-account.dist
+- python312Packages.eth-keyfile
+- python312Packages.eth-keyfile.dist
+- python312Packages.eth-keys
+- python312Packages.eth-keys.dist
+- python312Packages.eth-tester
+- python312Packages.eth-tester.dist
+- python312Packages.py-evm
+- python312Packages.py-evm.dist
+- slither-analyzer (python312Packages.slither-analyzer)
+- slither-analyzer.dist (python312Packages.slither-analyzer.dist)
+- python312Packages.web3
+- python312Packages.web3.dist
+- python313Packages.aardwolf
+- python313Packages.aardwolf.dist
+- python313Packages.asn1tools
+- python313Packages.asn1tools.dist
+- python313Packages.eth-account
+- python313Packages.eth-account.dist
+- python313Packages.eth-keyfile
+- python313Packages.eth-keyfile.dist
+- python313Packages.eth-keys
+- python313Packages.eth-keys.dist
+- python313Packages.eth-tester
+- python313Packages.eth-tester.dist
+- python313Packages.py-evm
+- python313Packages.py-evm.dist
+- python313Packages.slither-analyzer
+- python313Packages.slither-analyzer.dist
+- python313Packages.web3
+- python313Packages.web3.dist

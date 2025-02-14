@@ -1,34 +1,50 @@
-From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] virtualboxKvm: 20241220 -> 20250207
-Date: Fri, 14 Feb 2025 09:52:41 +0000
-Message-ID: <381997.patch.25c8fd4a4a29@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] nixos: make initrd-network-ssh test a channel blocker
+Date: Fri, 14 Feb 2025 09:52:42 +0000
+Message-ID: <381997.patch.919c69bc2822@nixpkgs.nixlore.dev>
 In-Reply-To: <381997@nixpkgs.nixlore.dev>
 References: <381997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/25c8fd4a4a29de4f40ef102c621005e66abdfe52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381997/commits/919c69bc28221604e806ac31e3187bd35e17033a
 X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f1b30a0daefb2376c7cfc0634b854b53d7947181)
----
- pkgs/applications/virtualization/virtualbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Last year the initrd sshd broke due to an openssh update which looked
+innocent enough (the change that broke the initrd was mentioned in the
+changelog, but you'd be forgiven for not making the connection):
+- https://github.com/NixOS/nixpkgs/pull/323753
+- https://github.com/NixOS/nixpkgs/pull/323796
 
-diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
-index c41eaae79371..c38ffdc36faf 100644
---- a/pkgs/applications/virtualization/virtualbox/default.nix
-+++ b/pkgs/applications/virtualization/virtualbox/default.nix
-@@ -78,8 +78,8 @@ let
-   virtualboxSubVersion = "a";
-   virtualboxSha256 = "5a7b13066ec71990af0cc00a5eea9c7ec3c71ca5ed99bb549c85494ce2ea395d";
- 
--  kvmPatchVersion = "20241220";
--  kvmPatchHash = "sha256-SYyD79iN6Sp/Mxat+ml3fee9X1vFUFyrwHPnQNboc1c=";
-+  kvmPatchVersion = "20250207";
-+  kvmPatchHash = "sha256-GzRLIXhzWL1NLvaGKcWVBCdvay1IxgJUE4koLX1ze7Y=";
- 
-   # The KVM build is not compatible to VirtualBox's kernel modules. So don't export
-   # modsrc at all.
+Hopefully this won't happen again, the initrd test has been added to
+passthru.tests for openssh since:
+https://github.com/NixOS/nixpkgs/pull/356190
+
+However, it is probably best to also have such an issue block the
+channel. The ssh initrd is probably almost exclusively used on
+remote machines where it is really bad when the initrd sshd
+doesn't come up since it is used to unlock an encrypted volume
+or similar, so it'd be stuck in initrd indefinitely. Also,
+for such systems it is usually very difficult to impossible
+to easily choose a different generation to boot into via
+the boot loader.
+
+(cherry picked from commit bba6b37c9d0898867a7d9c38a1b5b77efcfb07b9)
+---
+ nixos/release-combined.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index 3b1c85a44142..10811f63e5eb 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -167,6 +167,7 @@ rec {
+         (onFullSupported "nixos.tests.nfs4.simple")
+         (onSystems [ "x86_64-linux" ] "nixos.tests.oci-containers.podman")
+         (onFullSupported "nixos.tests.openssh")
++        (onFullSupported "nixos.tests.initrd-network-ssh")
+         (onFullSupported "nixos.tests.pantheon")
+         (onFullSupported "nixos.tests.php.fpm")
+         (onFullSupported "nixos.tests.php.httpd")

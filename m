@@ -1,55 +1,19 @@
-From: "R1kaB3rN" <R1kaB3rN@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_tailscale_1.80.0_=E2=86=92_1.80.2?=
-Date: Fri, 14 Feb 2025 02:54:24 +0000
-Message-ID: <381928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tectonic: move to by-name
+Date: Fri, 14 Feb 2025 02:59:49 +0000
+Message-ID: <381668.c2658155212@nixpkgs.nixlore.dev>
+In-Reply-To: <381668@nixpkgs.nixlore.dev>
+References: <381668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381928
-X-GitHub-Login: R1kaB3rN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381668#issuecomment-2658155212
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> > * The 2nd and the 3rd commits also have a downside: it seems that moving to aliases will make the dependency packages (`tectonic-unwrapped` and `biber-for-tectonic`) invisible to consumers; [they no longer show up in hydra evals](https://github.com/NixOS/nixpkgs/actions/runs/13302608858/attempts/1#summary-37146864727), so probably also not on search.nixos.org.
+> 
+> But the aliases should still have these attributes, so they will become invisible only if someone explicitly disables aliases no?
 
-- Unstable (25.05)
-
-### Package name
-
-tailscale
-
-### Upstream version
-
-1.80.2
-
-### Nixpkgs version
-
-1.80.0
-
-### Changelog
-
-https://tailscale.com/changelog#client
-
-### Notify maintainers
-
-@martinbaillie   @06kellyjac @mfrw @pyrox0 
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/381928
+Yes, aliases are allowed by default so most people using `tectonic-unwrapped` and `biber-for-tectonic` will be able to keep using them; we do have backward compatibility! What I mean is that these attributes will stop being _advertised_ on search.nixos.org or hydra, as these services do not evaluate aliases.

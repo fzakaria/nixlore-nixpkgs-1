@@ -1,47 +1,96 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] moonraker (and friends): update, wire up klipper-estimator analysis support
-Date: Fri, 14 Feb 2025 14:24:18 +0000
-Message-ID: <382068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fluidd: 1.31.4 -> 1.32.3, build from source
+Date: Fri, 14 Feb 2025 14:24:19 +0000
+Message-ID: <382068.patch.a2281c7ac726@nixpkgs.nixlore.dev>
+In-Reply-To: <382068@nixpkgs.nixlore.dev>
+References: <382068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382068/commits/a2281c7ac726715eb21ea08fb25d806ecfe4f406
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![{2DC45A42-E212-46FA-9D0F-21FB693893C5}](https://github.com/user-attachments/assets/7f8191c1-68e5-40df-9537-db9c63a5e68e)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fl/fluidd/hardcode-version.patch | 15 +++++++
+ pkgs/by-name/fl/fluidd/package.nix            | 39 +++++++++++--------
+ 2 files changed, 37 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/by-name/fl/fluidd/hardcode-version.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382068
-base-commit: 8706be35d9159e5be69aa05872a7d89798f63243
+diff --git a/pkgs/by-name/fl/fluidd/hardcode-version.patch b/pkgs/by-name/fl/fluidd/hardcode-version.patch
+new file mode 100644
+index 000000000000..4b12a7823464
+--- /dev/null
++++ b/pkgs/by-name/fl/fluidd/hardcode-version.patch
+@@ -0,0 +1,15 @@
++diff --git a/vite.config.inject-version.ts b/vite.config.inject-version.ts
++index d1321fcf..fb3e4c6d 100644
++--- a/vite.config.inject-version.ts
+++++ b/vite.config.inject-version.ts
++@@ -29,9 +29,7 @@ const vitePluginInjectVersion = (): Plugin => {
++   return {
++     name: 'version',
++     config: () => {
++-      const git_hash = child_process
++-        .execSync('git rev-parse --short HEAD')
++-        .toString()
+++      const git_hash = '@version@'
++
++       return {
++         define: {
+diff --git a/pkgs/by-name/fl/fluidd/package.nix b/pkgs/by-name/fl/fluidd/package.nix
+index 275be923db0e..dea7aeb2f819 100644
+--- a/pkgs/by-name/fl/fluidd/package.nix
++++ b/pkgs/by-name/fl/fluidd/package.nix
+@@ -1,28 +1,33 @@
+-{ lib, stdenvNoCC, fetchurl, unzip, nixosTests }:
+-
+-stdenvNoCC.mkDerivation rec {
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  replaceVars,
++  nixosTests,
++}:
++
++buildNpmPackage rec {
+   pname = "fluidd";
+-  version = "1.31.4";
++  version = "1.32.3";
+ 
+-  src = fetchurl {
+-    name = "fluidd-v${version}.zip";
+-    url = "https://github.com/fluidd-core/fluidd/releases/download/v${version}/fluidd.zip";
+-    sha256 = "sha256-gqwVZg37pZA+XjT3FpTMYkrOIT1KKUN6upg7e1vh1t0=";
++  src = fetchFromGitHub {
++    owner = "fluidd-core";
++    repo = "fluidd";
++    tag = "v${version}";
++    hash = "sha256-3sfjwwfanmRy45hrjG9X0lYVPsC41S2oZkbISz6YzYo=";
+   };
+ 
+-  nativeBuildInputs = [ unzip ];
+-
+-  dontConfigure = true;
+-  dontBuild = true;
++  patches = [
++    (replaceVars ./hardcode-version.patch {
++      inherit version;
++    })
++  ];
+ 
+-  unpackPhase = ''
+-    mkdir fluidd
+-    unzip $src -d fluidd
+-  '';
++  npmDepsHash = "sha256-bwdlBXq1Z6ZoxwGhfMtPQy74/oxRt2aGxh+HXjREWMQ=";
+ 
+   installPhase = ''
+     mkdir -p $out/share/fluidd
+-    cp -r fluidd $out/share/fluidd/htdocs
++    cp -r dist $out/share/fluidd/htdocs
+   '';
+ 
+   passthru.tests = { inherit (nixosTests) fluidd; };

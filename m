@@ -1,15 +1,29 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytdownloader: 3.18.5 -> 3.19.0
-Date: Fri, 14 Feb 2025 13:17:00 +0000
-Message-ID: <380806.merged.1739539020@nixpkgs.nixlore.dev>
-In-Reply-To: <380806@nixpkgs.nixlore.dev>
-References: <380806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyxnat: 1.6.2 -> 1.6.3
+Date: Fri, 14 Feb 2025 13:30:12 +0000
+Message-ID: <381002.c2659344936@nixpkgs.nixlore.dev>
+In-Reply-To: <381002@nixpkgs.nixlore.dev>
+References: <381002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381002#issuecomment-2659344936
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11a214c2308894a4ad5872b97a91c56c2fb1cbc6.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381002`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pyxnat
+- python312Packages.pyxnat.dist
+- python313Packages.pyxnat
+- python313Packages.pyxnat.dist

@@ -1,24 +1,58 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] code-cursor: 0.45.8 -> 0.45.11
-Date: Fri, 14 Feb 2025 18:09:26 +0000
-Message-ID: <382107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] code-cursor: 0.45.8 -> 0.45.11
+Date: Fri, 14 Feb 2025 18:09:27 +0000
+Message-ID: <382107.patch.f6a5e3bab976@nixpkgs.nixlore.dev>
+In-Reply-To: <382107@nixpkgs.nixlore.dev>
+References: <382107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382107/commits/f6a5e3bab976b0ab0ff3b80637f2a6ea20429def
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Brings code-cursor up to its current stable release.
-
-> UPDATE (0.45.1-0.45.11): Fixes issue with older agent conversations, indexing stability, downloading incorrect extension versions, missing package on windows, crash on opening long composer sessions, latency on pasting code.
-> Also adds MCP support, team-configurable blocklists, fixes Composer stuck on generating issue for some windows builds, exit code 5 crashes, and improves MCP UI. Also several improvements to memory usage.
-
-Built and run on x86_64-linux and aarch64-Darwin.
-
-`nixpkgs-review` shows no downstream packages affected.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/382107
-base-commit: 795a271ba11f5a7875e314d2d197a7bd361e695f
+ pkgs/by-name/co/code-cursor/package.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
+index 690f3b019ba8..32bb7de83470 100644
+--- a/pkgs/by-name/co/code-cursor/package.nix
++++ b/pkgs/by-name/co/code-cursor/package.nix
+@@ -9,26 +9,26 @@
+ }:
+ let
+   pname = "cursor";
+-  version = "0.45.8";
++  version = "0.45.11";
+ 
+   inherit (stdenvNoCC) hostPlatform;
+ 
+   sources = {
+     x86_64-linux = fetchurl {
+-      url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.45.8-build-250201b44xw1x2k-x86_64.AppImage";
+-      hash = "sha256-H+9cisa1LWJleqzwaB0WIzJpioYZyfLghelcZthCOvg=";
++      url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.45.11-build-250207y6nbaw5qc-x86_64.AppImage";
++      hash = "sha256-kpS4YHlv9C3e7Em4yCl4YS9nNgNNpMsSyXmMlT29hCI=";
+     };
+     aarch64-linux = fetchurl {
+-      url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.45.8-build-250201b44xw1x2k-arm64.AppImage";
+-      hash = "sha256-GgPt9SvuCA9Hxm7nxm7mz0AvPKaLWCkYXO225taXnLA=";
++      url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.45.11-build-250207y6nbaw5qc-arm64.AppImage";
++      hash = "sha256-XyxyXRzqZnb3XQ07XP+U3hVGm2Rq+kjcPMaeoqyqwys=";
+     };
+     x86_64-darwin = fetchurl {
+-      url = "https://download.todesktop.com/230313mzl4w4u92/Cursor%200.45.8%20-%20Build%20250201b44xw1x2k-x64.dmg";
+-      hash = "sha256-UqwzgxBSZR0itCknKzBClEX3w9aFKFhGIiVUQNYDVEM=";
++      url = "https://download.todesktop.com/230313mzl4w4u92/Cursor%200.45.11%20-%20Build%20250207y6nbaw5qc-x64.dmg";
++      hash = "sha256-VehjX0mcngBeUdEbkB6Vpu+mcTXy9YAh7BLAM1K9K+Y=";
+     };
+     aarch64-darwin = fetchurl {
+-      url = "https://download.todesktop.com/230313mzl4w4u92/Cursor%200.45.8%20-%20Build%20250201b44xw1x2k-arm64.dmg";
+-      hash = "sha256-AUW19xJFsrDGSUNE/bwkC2aN2QyaS+JKCjuxx//kbiI=";
++      url = "https://download.todesktop.com/230313mzl4w4u92/Cursor%200.45.11%20-%20Build%20250207y6nbaw5qc-arm64.dmg";
++      hash = "sha256-VeRroXuhJsSnlF8Ys8CjsNRE0LAUgOHPMddVFn8cItI=";
+     };
+   };
+ 

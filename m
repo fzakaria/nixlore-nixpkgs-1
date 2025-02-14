@@ -1,50 +1,60 @@
-From: "Jonas Rembser" <jonas.rembser@cern.ch>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xrootd: disable features requiring isa-l if not available
-Date: Fri, 14 Feb 2025 18:04:29 +0000
-Message-ID: <382105.patch.9634bf5216c2@nixpkgs.nixlore.dev>
-In-Reply-To: <382105@nixpkgs.nixlore.dev>
-References: <382105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild-ng: fix final output
+Date: Fri, 14 Feb 2025 18:07:06 +0000
+Message-ID: <382106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382105/commits/9634bf5216c29531b9e85a4504a9108f0b440e70
-X-GitHub-Login: guitargeek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382106
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follows up on d230a4e059c38b05dc4, which disable isa-l for a specific platform
-(aarch64-darwin).
+## Things done
 
-This makes xrootd and dependent packages like ROOT build again on Apple silicon.
+When using nixos-rebuild-ng from scripts, the last word of the output is cut off because it is printed to stdout instead of stderr like the rest of the output.
+
+Example:
+```
+Moving mount
++ umount -R /run/secrets.tmp
++ rmdir /run/secrets.tmp
++ umount --lazy /run/secrets
+reloading user units for pinpox...
+reloading user units for root...
+restarting sysinit-reactivation.target
+the following new units were started: NetworkManager-dispatcher.service
+Done. The new configuration is
+Return Code: 0
+```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/xr/xrootd/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/xr/xrootd/package.nix b/pkgs/by-name/xr/xrootd/package.nix
-index 80ebf42778d5..b36594aac04e 100644
---- a/pkgs/by-name/xr/xrootd/package.nix
-+++ b/pkgs/by-name/xr/xrootd/package.nix
-@@ -68,7 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
-     [
-       davix
-       curl
--      isa-l
-       libkrb5
-       libuuid
-       libxcrypt
-@@ -83,6 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
-       fuse
-     ]
-     ++ lib.filter (lib.meta.availableOn stdenv.hostPlatform) [
-+      isa-l # not available on Apple silicon
-       systemd # only available on specific non-static Linux platforms
-       voms # only available on Linux due to gsoap failing to build on Darwin
-     ];
-@@ -122,6 +122,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "ENABLE_SCITOKENS" true)
-     (lib.cmakeBool "ENABLE_TESTS" finalAttrs.finalPackage.doCheck)
-     (lib.cmakeBool "ENABLE_VOMS" stdenv.hostPlatform.isLinux)
-+    (lib.cmakeBool "ENABLE_XRDEC" (lib.meta.availableOn stdenv.hostPlatform isa-l)) # requires isa-l
-   ];
- 
-   # TODO(@ShamrockLee): Enable the checks.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382106
+base-commit: 795a271ba11f5a7875e314d2d197a7bd361e695f

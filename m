@@ -1,15 +1,19 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "enumerizor" <enumerizor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: add option to boot from systemd-stub
-Date: Thu, 02 Jan 2025 17:49:21 +0000
-Message-ID: <265273.closed.1735840161@nixpkgs.nixlore.dev>
-In-Reply-To: <265273@nixpkgs.nixlore.dev>
-References: <265273@nixpkgs.nixlore.dev>
+Subject: Re: Traefik plugins do not work
+Date: Sat, 15 Feb 2025 22:00:16 +0000
+Message-ID: <265496.c2661121839@nixpkgs.nixlore.dev>
+In-Reply-To: <265496@nixpkgs.nixlore.dev>
+References: <265496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265273
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265496#issuecomment-2661121839
+X-GitHub-Login: enumerizor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Based on [this conversation](https://community.traefik.io/t/cant-use-plugins-error-mkdir-plugins-storage-permission-denied/16341/3) in the Traefik forums it seems like by default traefik will try to make /plugins-storage at the system root, and I was able to implement their solution of changing the service working directory by adding the following to my config.
+
+`systemd.services.traefik.serviceConfig.WorkingDirectory = "/var/lib/traefik";`
+
+Unsure if that would be desirable to upstream or not.

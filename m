@@ -1,26 +1,37 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openomf: init at 0.8.1
-Date: Sat, 15 Feb 2025 23:29:30 +0000
-Message-ID: <382398.c2661146026@nixpkgs.nixlore.dev>
-In-Reply-To: <382398@nixpkgs.nixlore.dev>
-References: <382398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tailwindcss_4: init at 4.0.6
+Date: Sat, 15 Feb 2025 23:31:13 +0000
+Message-ID: <382426.rc1957208973@nixpkgs.nixlore.dev>
+In-Reply-To: <382426.patch.9cd477490867@nixpkgs.nixlore.dev>
+References: <382426@nixpkgs.nixlore.dev> <382426.patch.9cd477490867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382398#issuecomment-2661146026
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382426#discussion_r1957208973
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ta/tailwindcss_4/package.nix b/pkgs/by-name/ta/tailwindcss_4/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    description = "Command-line tool for the CSS framework with composable CSS classes, standalone v4 CLI";
+> +    homepage = "https://tailwindcss.com/blog/tailwindcss-v4";
+> +    license = licenses.mit;
+> +    sourceProvenance = [ sourceTypes.binaryNativeCode ];
+> +    maintainers = [ maintainers.adamjhf ];
+> +    mainProgram = "tailwindcss";
+> +    platforms = platforms.darwin ++ platforms.linux;
+> +  };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382398`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- openomf
+```suggestion
+  meta = {
+    description = "Command-line tool for the CSS framework with composable CSS classes, standalone v4 CLI";
+    homepage = "https://tailwindcss.com/blog/tailwindcss-v4";
+    license = lib.licenses.mit;
+    sourceProvenance = [ sourceTypes.binaryNativeCode ];
+    maintainers = [ lib.maintainers.adamjhf ];
+    mainProgram = "tailwindcss";
+    platforms = lib.platforms.darwin ++ lib.platforms.linux;
+  };
+```

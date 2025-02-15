@@ -1,18 +1,94 @@
 From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] poco: 1.13.3 -> 1.14.1
-Date: Sat, 15 Feb 2025 17:41:57 +0000
-Message-ID: <369312.c2661020237@nixpkgs.nixlore.dev>
+Date: Sat, 15 Feb 2025 18:19:09 +0000
+Message-ID: <369312.c2661033211@nixpkgs.nixlore.dev>
 In-Reply-To: <369312@nixpkgs.nixlore.dev>
 References: <369312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369312#issuecomment-2661020237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369312#issuecomment-2661033211
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've looked into the build failures from pothos, and found two problems:
-* I'ts not using c++17 to build, which fails because poco 1.14 requires it. Enabling that gets the build further, until it fails again because [this 5 (!) year old upstream fix](https://github.com/pothosware/PothosBlocks/commit/6ea83d86ca6ad8be83bab4f2d46afeb68690d652#diff-c83b83e00ac990aae05b79ab07233780e4827130fcc357266d46edfb504f317f) does not seem to be part of the release we use
+I actually did get pothos to compile with this patch:
+```diff
+diff --git a/pkgs/applications/radio/pothos/cstring.patch b/pkgs/applications/radio/pothos/cstring.patch
+new file mode 100644
+index 000000000000..4e8957c3f122
+--- /dev/null
++++ b/pkgs/applications/radio/pothos/cstring.patch
+@@ -0,0 +1,50 @@
++Submodule blocks contains modified content
++diff --git a/blocks/file/BinaryFileSink.cpp b/blocks/file/BinaryFileSink.cpp
++index 31c9a41..0083b0d 100644
++--- a/blocks/file/BinaryFileSink.cpp
+++++ b/blocks/file/BinaryFileSink.cpp
++@@ -13,6 +13,7 @@
++ #endif //_MSC_VER
++ #include <stdio.h>
++ #include <cerrno>
+++#include <cstring>
++
++ #ifndef O_BINARY
++ #define O_BINARY 0
++diff --git a/blocks/file/BinaryFileSource.cpp b/blocks/file/BinaryFileSource.cpp
++index 0151231..379d383 100644
++--- a/blocks/file/BinaryFileSource.cpp
+++++ b/blocks/file/BinaryFileSource.cpp
++@@ -13,6 +13,7 @@
++ #endif //_MSC_VER
++ #include <stdio.h>
++ #include <cerrno>
+++#include <cstring>
++
++ #ifndef O_BINARY
++ #define O_BINARY 0
++diff --git a/blocks/file/TextFileSink.cpp b/blocks/file/TextFileSink.cpp
++index b4b2f08..2be66e2 100644
++--- a/blocks/file/TextFileSink.cpp
+++++ b/blocks/file/TextFileSink.cpp
++@@ -6,6 +6,7 @@
++ #include <complex>
++ #include <fstream>
++ #include <cerrno>
+++#include <cstring>
++
++ /***********************************************************************
++  * |PothosDoc Text File Sink
++Submodule soapy contains modified content
++diff --git a/soapy/DemoController.cpp b/soapy/DemoController.cpp
++index 4ce8ead..9a4e742 100644
++--- a/soapy/DemoController.cpp
+++++ b/soapy/DemoController.cpp
++@@ -6,6 +6,7 @@
++ #include <iostream>
++ #include <chrono>
++ #include <algorithm> //min/max
+++#include <cstring>
++
++ /***********************************************************************
++  * |PothosDoc SDR Demo Controller
+diff --git a/pkgs/applications/radio/pothos/default.nix b/pkgs/applications/radio/pothos/default.nix
+index 641df521c7fd..0cb55472d342 100644
+--- a/pkgs/applications/radio/pothos/default.nix
++++ b/pkgs/applications/radio/pothos/default.nix
+@@ -41,8 +41,13 @@ mkDerivation rec {
+       url = "https://github.com/pothosware/PothosCore/commit/092d1209b0fd0aa8a1733706c994fa95e66fd017.patch";
+       hash = "sha256-bZXG8kD4+1LgDV8viZrJ/DMjg8UvW7b5keJQDXurfkA=";
+     })
++    # various source files are missing imports of <cstring>
++    ./cstring.patch
+   ];
+ 
++  # poco 1.14 requires c++17
++  NIX_CFLAGS_COMPILE = [ "-std=gnu++17" ];
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+```
+Caveat: Even though I have a linux builder, I don't (yet) have a linux machine capable of actually testing this package.
 
-That is kind of a shame, as this concrete error is probably easy to fix, and upstream already has some fixes. However, the upstream project looks quite dormant, so I don't have high hopes for an upstream fix. [Even though, I've opened a bug there about the issue](https://github.com/pothosware/PothosBlocks/issues/80)
+@trofi Do you think it viable to include something like that in in this pull request? Do you think fixing the broken packages in this way a viable way forward to get this poco update into nixpkgs?

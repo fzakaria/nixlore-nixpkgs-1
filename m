@@ -1,15 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tinyssh: 20241201 -> 20250201; clean up
-Date: Sat, 15 Feb 2025 22:53:19 +0000
-Message-ID: <382402.merged.1739659999@nixpkgs.nixlore.dev>
-In-Reply-To: <382402@nixpkgs.nixlore.dev>
-References: <382402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpq: fix pg_config --libdir
+Date: Sat, 15 Feb 2025 22:59:06 +0000
+Message-ID: <382380.rc1957205585@nixpkgs.nixlore.dev>
+In-Reply-To: <382380.rc1957192999@nixpkgs.nixlore.dev>
+References: <382380@nixpkgs.nixlore.dev> <382380.rc1957192999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382402
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382380#discussion_r1957205585
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccc8f4e635171409c14aef3fc3eaf569c3fd56af.
+> diff --git a/pkgs/servers/sql/postgresql/libpq.nix b/pkgs/servers/sql/postgresql/libpq.nix
+> @@ -12,6 +12,7 @@
+>    # build dependencies
+>    bison,
+>    flex,
+> +  makeWrapper,
+
+I just would simply use `makeBinaryWrapper` by default everywhere, since if offers better compatibility with Darwin systems. That's the only reason for me. Also, why do you use `makeWrapper` instead of `makeBinaryWrapper` ?

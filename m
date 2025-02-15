@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luau: 0.621 -> 0.661
-Date: Sat, 15 Feb 2025 10:05:55 +0000
-Message-ID: <382279.patch.37967be7fe35@nixpkgs.nixlore.dev>
-In-Reply-To: <382279@nixpkgs.nixlore.dev>
-References: <382279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/test-driver: fix reading command output for other distros
+Date: Sat, 15 Feb 2025 10:07:05 +0000
+Message-ID: <382260.r2619369637@nixpkgs.nixlore.dev>
+In-Reply-To: <382260@nixpkgs.nixlore.dev>
+References: <382260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382279/commits/37967be7fe35a0be2693a05b8115c57e77a3a13f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382260#pullrequestreview-2619369637
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/luau/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/lu/luau/package.nix b/pkgs/by-name/lu/luau/package.nix
-index 532eebdc58ad..58edb02a2fd2 100644
---- a/pkgs/by-name/lu/luau/package.nix
-+++ b/pkgs/by-name/lu/luau/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "luau";
--  version = "0.621";
-+  version = "0.661";
- 
-   src = fetchFromGitHub {
-     owner = "luau-lang";
-     repo = "luau";
-     rev = version;
--    hash = "sha256-bkuYYGYcnMwQDK81ZH+74hA4XaQfVFMWvAKpy+ODCak=";
-+    hash = "sha256-a4kJdUl1cOUFko45qZgmpiks8ufBIli4JhiiifK/FNA=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+I still think the previous behavior is better. IMO, the real fix is to make sure we're always invoking qemu/using the serial console in the same way (namely, where stderr gets printed to qemu's output, rather than the socket the test driver reads).

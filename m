@@ -1,17 +1,15 @@
-From: "randormi" <randormi@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vintagestory: 1.20.3 -> 1.20.4
-Date: Sat, 15 Feb 2025 14:13:58 +0000
-Message-ID: <382203.c2660942497@nixpkgs.nixlore.dev>
-In-Reply-To: <382203@nixpkgs.nixlore.dev>
-References: <382203@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.powernv.boost
+Date: Sat, 15 Feb 2025 14:15:17 +0000
+Message-ID: <382179.c2660942889@nixpkgs.nixlore.dev>
+In-Reply-To: <382179@nixpkgs.nixlore.dev>
+References: <382179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382203#issuecomment-2660942497
-X-GitHub-Login: randormi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382179#issuecomment-2660942889
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If your git commit message needs tweaking, `git commit --amend` should help with changing it and make a new commit and be able to add it to this PR. From there it should give you the option to reopen.
-
-You can make a new PR if that works for you. Though I'd only do this option if there's no recovery.
+Bisect landed on 3aeb9755e933c27809782891cfbed1660894123e `boost: 1.81 -> 1.86`

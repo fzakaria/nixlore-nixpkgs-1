@@ -1,31 +1,40 @@
 From: "Ludanta Spirito" <guardspirit@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] Fix
-Date: Sat, 15 Feb 2025 23:31:38 +0000
-Message-ID: <382436.patch.64c6a2ae5eea@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] Reorder
+Date: Sat, 15 Feb 2025 23:31:39 +0000
+Message-ID: <382436.patch.7c3ab3ffbea9@nixpkgs.nixlore.dev>
 In-Reply-To: <382436@nixpkgs.nixlore.dev>
 References: <382436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382436/commits/64c6a2ae5eeaac6e4297eaf1b52769a95f015d6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382436/commits/7c3ab3ffbea939d10947138ea2e60bad63864230
 X-GitHub-Login: luna-spirito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mo/modrinth-app/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/mo/modrinth-app/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/mo/modrinth-app/package.nix b/pkgs/by-name/mo/modrinth-app/package.nix
-index 494651fecd15..382db0755941 100644
+index 382db0755941..3cfb7e94c290 100644
 --- a/pkgs/by-name/mo/modrinth-app/package.nix
 +++ b/pkgs/by-name/mo/modrinth-app/package.nix
-@@ -34,7 +34,7 @@ symlinkJoin {
+@@ -5,6 +5,8 @@
+   alsa-lib,
+   flite,
+   glib-networking,
++  gsettings-desktop-schemas,
++  gtk3,
+   jdk17,
+   jdk21,
+   jdk8,
+@@ -22,8 +24,6 @@
+   udev,
+   wrapGAppsHook4,
+   xorg,
+-  gsettings-desktop-schemas,
+-  gtk3,
+ }:
  
-   nativeBuildInputs = [ wrapGAppsHook4 ];
- 
--  buildInputs = [ glib-networking gsettings-desktop-schemas ];
-+  buildInputs = [ glib-networking ];
- 
-   runtimeDependencies = lib.optionalString stdenv.hostPlatform.isLinux (
-     lib.makeLibraryPath [
+ symlinkJoin {

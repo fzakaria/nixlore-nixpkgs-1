@@ -1,38 +1,52 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.weblate-language-data: 2024.16 -> 2025.2
-Date: Sat, 15 Feb 2025 15:27:45 +0000
-Message-ID: <382341.patch.3446bd312271@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.django-otp: 1.5.2 -> 1.5.4
+Date: Sat, 15 Feb 2025 15:27:46 +0000
+Message-ID: <382341.patch.85901fb63822@nixpkgs.nixlore.dev>
 In-Reply-To: <382341@nixpkgs.nixlore.dev>
 References: <382341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382341/commits/3446bd3122714d7339dda592463df3a5b0157ba8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382341/commits/85901fb63822439cae3aef81f46c017e41fa322d
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/weblate-language-data/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/django-otp/django-otp/compare/v1.5.2...v1.5.4
 
-diff --git a/pkgs/development/python-modules/weblate-language-data/default.nix b/pkgs/development/python-modules/weblate-language-data/default.nix
-index 12c26e81e323..b1301c6237be 100644
---- a/pkgs/development/python-modules/weblate-language-data/default.nix
-+++ b/pkgs/development/python-modules/weblate-language-data/default.nix
-@@ -8,13 +8,13 @@
+Changelog: https://github.com/django-otp/django-otp/blob/v1.5.4/CHANGES.rst
+---
+ pkgs/development/python-modules/django-otp/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-otp/default.nix b/pkgs/development/python-modules/django-otp/default.nix
+index 791ee2716d32..d58ddda9abdc 100644
+--- a/pkgs/development/python-modules/django-otp/default.nix
++++ b/pkgs/development/python-modules/django-otp/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "weblate-language-data";
--  version = "2024.16";
-+  version = "2025.2";
+   pname = "django-otp";
+-  version = "1.5.2";
++  version = "1.5.4";
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "weblate_language_data";
-     inherit version;
--    hash = "sha256-zPYUsOkYizkaGcN+orrR7mZKAq+4KuSXTZc1arsu/Xw=";
-+    hash = "sha256-T3O107CQ01loE68vlQtcCjeytxCSiu0m5Oj5P06z2NU=";
+   src = fetchFromGitHub {
+     owner = "django-otp";
+     repo = "django-otp";
+-    rev = "v${version}";
+-    hash = "sha256-fn3MptdlnqY0rOLwcPhKiLfrhYvov4YVLZ58Jp/j6zc=";
++    tag = "v${version}";
++    hash = "sha256-Hwi0Z5/e91peGbp+GvL/gCtUI4hcJ4kevJMWe9sFvYk=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [ hatchling ];
+@@ -52,7 +52,7 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     homepage = "https://github.com/django-otp/django-otp";
+-    changelog = "https://github.com/django-otp/django-otp/blob/${src.rev}/CHANGES.rst";
++    changelog = "https://github.com/django-otp/django-otp/blob/${src.tag}/CHANGES.rst";
+     description = "Pluggable framework for adding two-factor authentication to Django using one-time passwords";
+     license = licenses.bsd2;
+     maintainers = [ ];

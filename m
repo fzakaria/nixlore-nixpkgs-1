@@ -1,15 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] poco: 1.13.3 -> 1.14.1
-Date: Sat, 15 Feb 2025 14:41:56 +0000
-Message-ID: <369312.c2660952519@nixpkgs.nixlore.dev>
+Date: Sat, 15 Feb 2025 14:59:08 +0000
+Message-ID: <369312.c2660960737@nixpkgs.nixlore.dev>
 In-Reply-To: <369312@nixpkgs.nixlore.dev>
 References: <369312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369312#issuecomment-2660952519
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369312#issuecomment-2660960737
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated to `1.14.1`, but I suspect that the API change did not go away and most dependencies still break with new release. Ran the `nixpkgs-review 369312` locally.
+I tried doing this update and running nixpkgs-review locally, but I never got it to build just poco and its dependencies, could you perhaps share your workflow for running nixpkgs-review locally? Perhaps I'm missing something obvious.
+
+I've tried `nixpkgs-review rev HEAD` (that built way too much) and `nixpkgs-review rev HEAD --package poco` (that only built poco, no dependent packages). Is there a different way to test local changes without creating a pr first that focuses better on just the packages changed by a pull request?

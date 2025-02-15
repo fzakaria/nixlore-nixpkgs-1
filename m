@@ -1,26 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "arminius-smh" <arminius-smh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubefirst: 2.8.0 -> 2.8.1
-Date: Sat, 15 Feb 2025 11:08:28 +0000
-Message-ID: <380957.c2660873450@nixpkgs.nixlore.dev>
-In-Reply-To: <380957@nixpkgs.nixlore.dev>
-References: <380957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple-scan: install missing icons
+Date: Sat, 15 Feb 2025 11:10:50 +0000
+Message-ID: <381004.c2660874173@nixpkgs.nixlore.dev>
+In-Reply-To: <381004@nixpkgs.nixlore.dev>
+References: <381004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380957#issuecomment-2660873450
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381004#issuecomment-2660874173
+X-GitHub-Login: arminius-smh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hmm I definitely had the same issue and could reproduce this issue before the change at the time when I made the pr, and after my changes all icons started to show...
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+If I now build the package before my changes, the icons show as well
+It seems I may have forcefully fixed something that should have been (or maybe already now is fixed?) somewhere else?
 
-Command: `nixpkgs-review pr 380957`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- kubefirst
+Sorry for the wrong approach to the issue! Yes, please revert then

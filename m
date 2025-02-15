@@ -1,17 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2rayn: 7.7.1 -> 7.8.3
-Date: Sat, 15 Feb 2025 23:45:23 +0000
-Message-ID: <382439.r2619511460@nixpkgs.nixlore.dev>
-In-Reply-To: <382439@nixpkgs.nixlore.dev>
-References: <382439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpi: 5.0.6 -> 5.0.7
+Date: Sat, 15 Feb 2025 23:45:41 +0000
+Message-ID: <382365.rc1957210541@nixpkgs.nixlore.dev>
+In-Reply-To: <382365.rc1957199698@nixpkgs.nixlore.dev>
+References: <382365@nixpkgs.nixlore.dev> <382365.rc1957199698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382439#pullrequestreview-2619511460
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382365#discussion_r1957210541
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/openmpi/package.nix b/pkgs/by-name/op/openmpi/package.nix
+> @@ -83,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      USER = "nixbld";
+>      HOSTNAME = "localhost";
+>      SOURCE_DATE_EPOCH = "0";
+> +    NIX_CFLAGS_COMPILE = "-Wno-error=int-conversion";
+>    };
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+I got a little tired of adding that comment (nixpkgs is now littered with these compile flag statements). It is needed because of gcc-14, which has turned a bunch of different warnings into errors.

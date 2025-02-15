@@ -1,49 +1,146 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "tailwindcss_4: init at 4.0.6 (#380210)"
-Date: Sat, 15 Feb 2025 18:41:53 +0000
-Message-ID: <382388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "tailwindcss_4: init at 4.0.6 (#380210)"
+Date: Sat, 15 Feb 2025 18:41:54 +0000
+Message-ID: <382388.patch.b75500d4113b@nixpkgs.nixlore.dev>
+In-Reply-To: <382388@nixpkgs.nixlore.dev>
+References: <382388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382388/commits/b75500d4113b98438ca0cb0faeba65512544248c
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 4220d1333d6ccdf22cef1845b1dbc3faeb1c4254, reversing changes made to 3082c71e8da4081bea00d655c5d2ff88a6ac3cb8.
-
-The created binary is dynamically linked, therefore not runnable on nixos
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit 4220d1333d6ccdf22cef1845b1dbc3faeb1c4254, reversing
+changes made to 3082c71e8da4081bea00d655c5d2ff88a6ac3cb8.
 ---
+ maintainers/maintainer-list.nix           |  5 --
+ pkgs/by-name/ta/tailwindcss_4/package.nix | 64 -----------------------
+ pkgs/by-name/ta/tailwindcss_4/update.sh   | 30 -----------
+ 3 files changed, 99 deletions(-)
+ delete mode 100644 pkgs/by-name/ta/tailwindcss_4/package.nix
+ delete mode 100755 pkgs/by-name/ta/tailwindcss_4/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382388
-base-commit: a1c6f20cafb70d6043f281861fa2bf846b8f63f8
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b463474ccab5..a438077c23d9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -574,11 +574,6 @@
+     githubId = 2071575;
+     name = "Adam C. Stephens";
+   };
+-  adamjhf = {
+-    github = "adamjhf";
+-    githubId = 50264672;
+-    name = "Adam Freeth";
+-  };
+   adamt = {
+     email = "mail@adamtulinius.dk";
+     github = "adamtulinius";
+diff --git a/pkgs/by-name/ta/tailwindcss_4/package.nix b/pkgs/by-name/ta/tailwindcss_4/package.nix
+deleted file mode 100644
+index 9dfc8a3967b7..000000000000
+--- a/pkgs/by-name/ta/tailwindcss_4/package.nix
++++ /dev/null
+@@ -1,64 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  runCommand,
+-  tailwindcss_4,
+-}:
+-let
+-  version = "4.0.6";
+-  inherit (stdenv.hostPlatform) system;
+-  throwSystem = throw "tailwindcss has not been packaged for ${system} yet.";
+-
+-  plat =
+-    {
+-      aarch64-darwin = "macos-arm64";
+-      aarch64-linux = "linux-arm64";
+-      x86_64-darwin = "macos-x64";
+-      x86_64-linux = "linux-x64";
+-    }
+-    .${system} or throwSystem;
+-
+-  hash =
+-    {
+-      aarch64-darwin = "sha256-FopnfuGYBjjQkfPHdIWacpom9WsAVRwHPQ/14waWR7s=";
+-      aarch64-linux = "sha256-y+9d53skmoSZPhbtk9vUkhKNzIE1A868Lnkw7Cot/PU=";
+-      x86_64-darwin = "sha256-rFjaDtPjJO9W6G//7Uu5CJE+pB0sqLrMByC5pv4FA4E=";
+-      x86_64-linux = "sha256-14EMXenpvPsKlnu5kebNu3MmfWwa7UYfAgEkh5EwVRM=";
+-    }
+-    .${system} or throwSystem;
+-in
+-stdenv.mkDerivation {
+-  inherit version;
+-  pname = "tailwindcss_4";
+-
+-  src = fetchurl {
+-    url =
+-      "https://github.com/tailwindlabs/tailwindcss/releases/download/v${version}/tailwindcss-" + plat;
+-    inherit hash;
+-  };
+-
+-  dontUnpack = true;
+-  dontConfigure = true;
+-  dontBuild = true;
+-  dontFixup = true;
+-
+-  installPhase = ''
+-    install -D $src $out/bin/tailwindcss
+-  '';
+-
+-  passthru.tests.helptext = runCommand "tailwindcss-test-helptext" { } ''
+-    ${tailwindcss_4}/bin/tailwindcss --help > $out
+-  '';
+-  passthru.updateScript = ./update.sh;
+-
+-  meta = with lib; {
+-    description = "Command-line tool for the CSS framework with composable CSS classes, standalone v4 CLI";
+-    homepage = "https://tailwindcss.com/blog/tailwindcss-v4";
+-    license = licenses.mit;
+-    sourceProvenance = [ sourceTypes.binaryNativeCode ];
+-    maintainers = [ maintainers.adamjhf ];
+-    mainProgram = "tailwindcss";
+-    platforms = platforms.darwin ++ platforms.linux;
+-  };
+-}
+diff --git a/pkgs/by-name/ta/tailwindcss_4/update.sh b/pkgs/by-name/ta/tailwindcss_4/update.sh
+deleted file mode 100755
+index bcf057e6e9b9..000000000000
+--- a/pkgs/by-name/ta/tailwindcss_4/update.sh
++++ /dev/null
+@@ -1,30 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl gnused jq nix-prefetch
+-set -eou pipefail
+-
+-ROOT="$(dirname "$(readlink -f "$0")")"
+-
+-CURRENT_VERSION=$(nix-instantiate --eval --strict --json -A tailwindcss.version . | jq -r .)
+-LATEST_VERSION=$(curl --fail --silent https://api.github.com/repos/tailwindlabs/tailwindcss/releases/latest | jq --raw-output .tag_name | sed 's/v//')
+-sed -i "s/version = \".*\"/version = \"${LATEST_VERSION}\"/" "$ROOT/default.nix"
+-
+-if [ "$CURRENT_VERSION" = "$LATEST_VERSION" ]; then
+-    echo "tailwindcss already at latest version $CURRENT_VERSION, exiting"
+-    exit 0
+-fi
+-
+-function updatePlatform() {
+-    NIXPLAT=$1
+-    TAILWINDPLAT=$2
+-    echo "Updating tailwindcss for $NIXPLAT"
+-
+-    URL="https://github.com/tailwindlabs/tailwindcss/releases/download/v${LATEST_VERSION}/tailwindcss-${TAILWINDPLAT}"
+-    HASH=$(nix hash to-sri --type sha256 "$(nix-prefetch-url --type sha256 "$URL")")
+-
+-    sed -i "s,$NIXPLAT = \"sha256.*\",$NIXPLAT = \"${HASH}\"," "$ROOT/default.nix"
+-}
+-
+-updatePlatform aarch64-darwin macos-arm64
+-updatePlatform aarch64-linux linux-arm64
+-updatePlatform x86_64-darwin macos-x64
+-updatePlatform x86_64-linux linux-x64

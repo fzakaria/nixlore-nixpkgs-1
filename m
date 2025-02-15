@@ -1,13 +1,13 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ihm: 1.8 -> 2.2
-Date: Sat, 15 Feb 2025 13:34:37 +0000
-Message-ID: <382275.c2660928293@nixpkgs.nixlore.dev>
-In-Reply-To: <382275@nixpkgs.nixlore.dev>
-References: <382275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] flashrom: 1.3 -> 1.5.1
+Date: Sat, 15 Feb 2025 13:35:29 +0000
+Message-ID: <382143.c2660928581@nixpkgs.nixlore.dev>
+In-Reply-To: <382143@nixpkgs.nixlore.dev>
+References: <382143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382275#issuecomment-2660928293
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382143#issuecomment-2660928581
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,44 +16,34 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 382275`
+Command: `nixpkgs-review pr 382143`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- python312Packages.ihm
-- python312Packages.modelcif
-- python313Packages.ihm
-- python313Packages.modelcif
+- flashrom
+- raspberrypi-eeprom
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- python312Packages.ihm
-- python312Packages.modelcif
-- python313Packages.ihm
-- python313Packages.modelcif
+- flashrom
+- raspberrypi-eeprom
 
 ---
 ### `x86_64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.ihm
-- python312Packages.modelcif
-- python313Packages.ihm
-- python313Packages.modelcif
+- flashrom
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.ihm
-- python312Packages.modelcif
-- python313Packages.ihm
-- python313Packages.modelcif
+- flashrom

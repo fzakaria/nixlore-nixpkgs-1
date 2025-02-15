@@ -1,51 +1,83 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpq: fix pg_config --libdir
-Date: Sat, 15 Feb 2025 18:09:52 +0000
-Message-ID: <382380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpq: fix pg_config --libdir
+Date: Sat, 15 Feb 2025 18:09:53 +0000
+Message-ID: <382380.patch.4b1914205359@nixpkgs.nixlore.dev>
+In-Reply-To: <382380@nixpkgs.nixlore.dev>
+References: <382380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382380/commits/4b1914205359b77f48cc6d50ab5cfcd7de06c618
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the same reasoning as for postgresql's pg_config, we need to make adjustments to libpq's variant. Otherwise it would not return the correct LIBDIR, pointing at the -dev output instead of -out.
-
-Fixes https://github.com/NixOS/nixpkgs/pull/359659#issuecomment-2660995914
-
-@sternenseemann can you confirm?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+With the same reasoning as for postgresql's pg_config, we need to make
+adjustments to libpq's variant. Otherwise it would not return the
+correct LIBDIR, pointing at the -dev output instead of -out.
 ---
+ pkgs/servers/sql/postgresql/libpq.nix | 15 +++++++++++++++
+ pkgs/top-level/php-packages.nix       |  2 --
+ 2 files changed, 15 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382380
-base-commit: 74a63b65efd5c0cafed02bc63779be6c5a37ebc8
+diff --git a/pkgs/servers/sql/postgresql/libpq.nix b/pkgs/servers/sql/postgresql/libpq.nix
+index 0c064e45cf99..59e7bfd8dba0 100644
+--- a/pkgs/servers/sql/postgresql/libpq.nix
++++ b/pkgs/servers/sql/postgresql/libpq.nix
+@@ -12,6 +12,7 @@
+   # build dependencies
+   bison,
+   flex,
++  makeWrapper,
+   perl,
+   pkg-config,
+ 
+@@ -62,6 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     bison
+     flex
++    makeWrapper
+     perl
+     pkg-config
+   ];
+@@ -111,7 +113,20 @@ stdenv.mkDerivation (finalAttrs: {
+     make -C src/interfaces/libpq install
+     make -C src/port install
+ 
++    # Pretend pg_config is located in $out/bin to return correct paths, but
++    # actually have it in -dev to avoid pulling in all other outputs.
+     moveToOutput bin/pg_config "$dev"
++    wrapProgram "$dev/bin/pg_config" --argv0 "$out/bin/pg_config"
++
++    # To prevent a "pg_config: could not find own program executable" error, we fake
++    # pg_config in the default output.
++    mkdir -p "$out/bin"
++    cat << EOF > "$out/bin/pg_config" && chmod +x "$out/bin/pg_config"
++    #!${stdenv.shell}
++    echo The real pg_config can be found in the -dev output.
++    exit 1
++    EOF
++
+     moveToOutput "lib/*.a" "$dev"
+ 
+     rm -rfv $out/share
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 978c42a0d305..8f3add1a34f0 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -636,7 +636,6 @@ lib.makeScope pkgs.newScope (
+               {
+                 name = "pdo_pgsql";
+                 internalDeps = [ php.extensions.pdo ];
+-                buildInputs = [ libpq ];
+                 configureFlags = [ "--with-pdo-pgsql=${lib.getDev libpq}" ];
+                 doCheck = false;
+               }
+@@ -651,7 +650,6 @@ lib.makeScope pkgs.newScope (
+                 name = "pgsql";
+                 buildInputs = [
+                   pcre2
+-                  libpq
+                 ];
+                 configureFlags = [ "--with-pgsql=${lib.getDev libpq}" ];
+                 doCheck = false;

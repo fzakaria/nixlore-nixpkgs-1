@@ -1,23 +1,15 @@
-From: "olebedev" <olebedev@users.noreply.github.com>
+From: "thefenriswolf" <thefenriswolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: fails to start at aarch64-linux
-Date: Sat, 25 Jan 2025 01:50:15 +0000
-Message-ID: <295363.c2613715817@nixpkgs.nixlore.dev>
-In-Reply-To: <295363@nixpkgs.nixlore.dev>
-References: <295363@nixpkgs.nixlore.dev>
+Subject: Re: Package request: uvtools
+Date: Sat, 15 Feb 2025 08:07:50 +0000
+Message-ID: <295517.c2660805201@nixpkgs.nixlore.dev>
+In-Reply-To: <295517@nixpkgs.nixlore.dev>
+References: <295517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295363#issuecomment-2613715817
-X-GitHub-Login: olebedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295517#issuecomment-2660805201
+X-GitHub-Login: thefenriswolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@radex, thanks that worked for me 👍 
-
-I added these lines:
-```diff
-+  # See https://github.com/NixOS/nixpkgs/issues/295363#issuecomment-2611051415
-+  virtualisation.vmVariant.virtualisation.useNixStoreImage = true;
-```
-
-So I can now run it on macOS via virtualisation.
+I found building dotnet projects from source with nix is kind of a pain, thus I decided to wrap the appimage instead: [see here](https://gist.github.com/thefenriswolf/f171a7eb8d69403f5ed8b20b2dc12f66)

@@ -1,17 +1,26 @@
-From: "Pablo1107" <Pablo1107@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shell-gpt: add litellm in propagatedBuildInputs
-Date: Fri, 14 Feb 2025 23:59:51 +0000
-Message-ID: <377205.c2660534072@nixpkgs.nixlore.dev>
-In-Reply-To: <377205@nixpkgs.nixlore.dev>
-References: <377205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] bundler: 2.5.22 -> 2.6.2
+Date: Sat, 15 Feb 2025 01:02:11 +0000
+Message-ID: <377415.r2619189981@nixpkgs.nixlore.dev>
+In-Reply-To: <377415@nixpkgs.nixlore.dev>
+References: <377415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377205#issuecomment-2660534072
-X-GitHub-Login: Pablo1107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377415#pullrequestreview-2619189981
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is that any progress?
+doesn't build
 
-I'm on vacation now so didn't have time. You can apply this PR as patch for nixpkgs locally because it works, it just output that warning on every execution which is tiresome.
+       > Running phase: fixupPhase
+       > shrinking RPATHs of ELF executables and libraries in /nix/store/hba672kq269jwsfrbliq5ckj6jd2w3qs-bundler-2.6.2
+       > checking for references to /build/ in /nix/store/hba672kq269jwsfrbliq5ckj6jd2w3qs-bundler-2.6.2...
+       > gzipping man pages under /nix/store/hba672kq269jwsfrbliq5ckj6jd2w3qs-bundler-2.6.2/share/man/
+       > stripping (with command strip and flags -S -p) in  /nix/store/hba672kq269jwsfrbliq5ckj6jd2w3qs-bundler-2.6.2/lib /nix/store/hba672kq269jwsfrbliq5ckj6jd2w3qs-bundler-2.6.2/bin
+       > rewriting symlink /nix/store/hba672kq269jwsfrbliq5ckj6jd2w3qs-bundler-2.6.2/nix-support/gem-meta/spec to be relative to /nix/store/hba672kq269jwsfrbliq5ckj6jd2w3qs-bundler-2.6.2
+       > Running phase: installCheckPhase
+       > Executing versionCheckPhase
+       > both $pname and $versionCheckProgram are empty, so we don't know which program to run the versionCheckPhase upon
+       For full logs, run 'nix log /nix/store/c1aknjglajkpa7j9n5kv40x84grnkql7-bundler-2.6.2.drv'.

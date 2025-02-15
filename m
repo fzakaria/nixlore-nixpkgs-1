@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windowtolayer: init at 0-unstable-2025-01-26
-Date: Sat, 15 Feb 2025 20:43:53 +0000
-Message-ID: <381601.r2619491816@nixpkgs.nixlore.dev>
-In-Reply-To: <381601@nixpkgs.nixlore.dev>
-References: <381601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hasura-graphql-engine: remove broken package and dependencies
+Date: Sat, 15 Feb 2025 21:15:13 +0000
+Message-ID: <381911.merged.1739654113@nixpkgs.nixlore.dev>
+In-Reply-To: <381911@nixpkgs.nixlore.dev>
+References: <381911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381601#pullrequestreview-2619491816
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381911
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Merged into haskell-updates as 2090a5028625344909b0d5435135fb4e292dc2ac.

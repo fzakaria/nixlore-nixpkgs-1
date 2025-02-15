@@ -1,39 +1,36 @@
-From: "HeNeugier" <HeNeugier@users.noreply.github.com>
+From: "Will" <github.guidable631@passmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vintagestory: 1.20.3 -> 1.20.4
-Date: Sat, 15 Feb 2025 02:28:23 +0000
-Message-ID: <382203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vintagestory: 1.20.3 -> 1.20.4
+Date: Sat, 15 Feb 2025 02:28:24 +0000
+Message-ID: <382203.patch.8fb67d0fd8f0@nixpkgs.nixlore.dev>
+In-Reply-To: <382203@nixpkgs.nixlore.dev>
+References: <382203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382203/commits/8fb67d0fd8f0658bc8cbdc50e64f331c57a069c7
 X-GitHub-Login: HeNeugier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick change to update the Vintage Story package to the latest stable release of 1.20.4 with the hash updated to match.
-
-Changelog from Vintage Story: https://www.vintagestory.at/blog.html/news/v1204-lore-update-the-journey-r398/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/382203
-base-commit: c23e1e248bb03808ff6b3389c7eab3c169c06c53
+ pkgs/by-name/vi/vintagestory/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vi/vintagestory/package.nix b/pkgs/by-name/vi/vintagestory/package.nix
+index ed2d596272d9..8c59ae716d33 100644
+--- a/pkgs/by-name/vi/vintagestory/package.nix
++++ b/pkgs/by-name/vi/vintagestory/package.nix
+@@ -21,11 +21,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vintagestory";
+-  version = "1.20.3";
++  version = "1.20.4";
+ 
+   src = fetchurl {
+     url = "https://cdn.vintagestory.at/gamefiles/stable/vs_client_linux-x64_${version}.tar.gz";
+-    hash = "sha256-+nEyFlLfTAOmd8HrngZOD1rReaXCXX/ficE/PCLcewg=";
++    hash = "sha256-Hgp2u/y2uPnJhAmPpwof76/woFGz4ISUXU+FIRMjMuQ=";
+   };
+ 
+   nativeBuildInputs = [

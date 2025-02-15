@@ -1,29 +1,15 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pandoc-mustache: init at 0.1.0
-Date: Sat, 15 Feb 2025 00:59:47 +0000
-Message-ID: <382100.rc1956962775@nixpkgs.nixlore.dev>
-In-Reply-To: <382100.patch.489769f7c4d7@nixpkgs.nixlore.dev>
-References: <382100@nixpkgs.nixlore.dev> <382100.patch.489769f7c4d7@nixpkgs.nixlore.dev>
+Date: Sat, 15 Feb 2025 00:59:52 +0000
+Message-ID: <382100.r2619187056@nixpkgs.nixlore.dev>
+In-Reply-To: <382100@nixpkgs.nixlore.dev>
+References: <382100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382100#discussion_r1956962775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382100#pullrequestreview-2619187056
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pandoc-mustache/package.nix b/pkgs/by-name/pa/pandoc-mustache/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  dependencies = with python3Packages; [
-> +    panflute
-> +    pystache
-> +    pyyaml
-> +    future
-> +  ];
-> +
-
-```suggestion
-passthru.updateScript = nix-update-script { };
-```
+Changes requested.

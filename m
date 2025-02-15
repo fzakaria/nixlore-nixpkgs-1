@@ -1,119 +1,21 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openomf: init at 0.8.1
-Date: Sat, 15 Feb 2025 19:36:53 +0000
-Message-ID: <382398.patch.fafba57b31e9@nixpkgs.nixlore.dev>
-In-Reply-To: <382398@nixpkgs.nixlore.dev>
-References: <382398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rstudio: fix loading of project-specific .Rprofile
+Date: Sat, 15 Feb 2025 19:38:48 +0000
+Message-ID: <382071.r2619484232@nixpkgs.nixlore.dev>
+In-Reply-To: <382071@nixpkgs.nixlore.dev>
+References: <382071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382398/commits/fafba57b31e97a767c627be324ee0918319b9066
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382071#pullrequestreview-2619484232
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openomf/package.nix | 94 +++++++++++++++++++++++++++++
- 1 file changed, 94 insertions(+)
- create mode 100644 pkgs/by-name/op/openomf/package.nix
+I reproduced the bug, then used the fixed version of RStudio.
 
-diff --git a/pkgs/by-name/op/openomf/package.nix b/pkgs/by-name/op/openomf/package.nix
-new file mode 100644
-index 000000000000..0e55ab5f2ee4
---- /dev/null
-+++ b/pkgs/by-name/op/openomf/package.nix
-@@ -0,0 +1,94 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchurl,
-+  cmake,
-+  argtable,
-+  enet,
-+  git,
-+  libconfuse,
-+  libnatpmp,
-+  libepoxy,
-+  libpng,
-+  libxmp,
-+  miniupnpc,
-+  opusfile,
-+  SDL2,
-+  SDL2_mixer,
-+  unzip,
-+  zlib,
-+  withRemix ? true,
-+}:
-+
-+let
-+  assets = fetchurl {
-+    url = "https://www.omf2097.com/pub/files/omf/openomf-assets.zip";
-+    hash = "sha256-3kcseGrfnmGL9LcaXyy4W7CwkPJ9orMAjzBUU6jepn0=";
-+  };
-+  icons = fetchurl {
-+    url = "https://www.omf2097.com/pub/files/omf/openomf-icons.zip";
-+    hash = "sha256-8LWmrkY3ZiXcuVe0Zj90RQFUTwM27dJ4ev9TiBGoVk0=";
-+  };
-+  remix = fetchurl {
-+    url = "https://github.com/omf2097/openomf/releases/download/0.8.0/ARENA2.ogg";
-+    hash = "sha256-jOIzDaIwQDlwCaPrRZdG5Y0g7bWKwc38mPKP030PGb4=";
-+  };
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "openomf";
-+  version = "0.8.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "omf2097";
-+    repo = "openomf";
-+    tag = finalAttrs.version;
-+    hash = "sha256-c4J/MqVO65+F4rfd8w+J+42jNWROByB1hdAHarwAIVY=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    git
-+    unzip
-+  ];
-+
-+  buildInputs = [
-+    argtable
-+    enet
-+    libconfuse
-+    libepoxy
-+    libnatpmp
-+    libpng
-+    libxmp
-+    miniupnpc
-+    opusfile
-+    SDL2
-+    SDL2_mixer
-+    zlib
-+  ];
-+
-+  postInstall =
-+    ''
-+      mkdir -p $out/share/icons/hicolor/256x256/apps
-+      unzip -j ${assets} -d $out/share/games/openomf
-+      unzip -p ${icons} omf-logo/omf-256x256.png > $out/share/icons/hicolor/256x256/apps/org.openomf.OpenOMF.png
-+      install -Dm644 $src/resources/flatpak/org.openomf.OpenOMF.desktop $out/share/applications/org.openomf.OpenOMF.desktop
-+    ''
-+    + lib.optionalString withRemix ''
-+      ln -s ${remix} $out/share/games/openomf/ARENA2.ogg
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      mkdir -p $out/resources
-+      ln -s $out/share/games/openomf/* $out/resources
-+    '';
-+
-+  meta = {
-+    description = "One Must Fall 2097 Remake";
-+    homepage = "https://www.openomf.org";
-+    changelog = "https://github.com/omf2097/openomf/releases/tag/${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ keenanweaver ];
-+    mainProgram = "openomf";
-+    platforms = lib.platforms.all;
-+  };
-+})
+If local Rprofile was present, it was loaded, otherwise the profile from the user's home was loaded. Just like with the rWrapper. That part looks good.
+
+However, with rstudioServerWrapper, I always got the user .Rprofile, and never the local one. It may be because of the way I start rstudio server:
+
+`rserver  --server-user kupac  --auth-none 1 --server-daemonize 1 --www-port 8787 --server-data-dir ~/.local/rstudio --server-pid-file ~/.local/rstudio/rstudio.pid   --database-config-file ~/.config/rstudio/db.conf`

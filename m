@@ -1,46 +1,41 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elm-land: Rewrite and migrate from elmPackages to pkgs/by-name
-Date: Sat, 15 Feb 2025 17:50:30 +0000
-Message-ID: <382369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elm-land: Rewrite and migrate from elmPackages to pkgs/by-name
+Date: Sat, 15 Feb 2025 17:50:31 +0000
+Message-ID: <382369.patch.9837de0da788@nixpkgs.nixlore.dev>
+In-Reply-To: <382369@nixpkgs.nixlore.dev>
+References: <382369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382369/commits/9837de0da7885ff76628494ba5c97384c3655623
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes: #382339
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ilan Joselevich <personal@ilanjoselevich.com>
 ---
+ .editorconfig                                 |    2 +-
+ pkgs/by-name/el/elm-land/elm-srcs.nix         |   67 +
+ pkgs/by-name/el/elm-land/package.nix          |   71 +
+ pkgs/by-name/el/elm-land/registry.dat         |  Bin 0 -> 349 bytes
+ .../compilers/elm/packages/node/default.nix   |   41 +-
+ .../elm/packages/node/node-composition.nix    |    2 +-
+ .../elm/packages/node/node-packages.json      |    1 -
+ .../elm/packages/node/node-packages.nix       | 4552 ++++++++---------
+ 8 files changed, 2219 insertions(+), 2517 deletions(-)
+ create mode 100644 pkgs/by-name/el/elm-land/elm-srcs.nix
+ create mode 100644 pkgs/by-name/el/elm-land/package.nix
+ create mode 100644 pkgs/by-name/el/elm-land/registry.dat
 
-Add a :+1: [reaction] to [pull requests you find important].
+[nixlore: this patch is 336864 bytes, so its hunks are left out. The file headers below are complete.]
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+diff --git a/.editorconfig b/.editorconfig
+diff --git a/pkgs/by-name/el/elm-land/elm-srcs.nix b/pkgs/by-name/el/elm-land/elm-srcs.nix
+diff --git a/pkgs/by-name/el/elm-land/package.nix b/pkgs/by-name/el/elm-land/package.nix
+diff --git a/pkgs/by-name/el/elm-land/registry.dat b/pkgs/by-name/el/elm-land/registry.dat
+diff --git a/pkgs/development/compilers/elm/packages/node/default.nix b/pkgs/development/compilers/elm/packages/node/default.nix
+diff --git a/pkgs/development/compilers/elm/packages/node/node-composition.nix b/pkgs/development/compilers/elm/packages/node/node-composition.nix
+diff --git a/pkgs/development/compilers/elm/packages/node/node-packages.json b/pkgs/development/compilers/elm/packages/node/node-packages.json
+diff --git a/pkgs/development/compilers/elm/packages/node/node-packages.nix b/pkgs/development/compilers/elm/packages/node/node-packages.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382369
-base-commit: 223499992b3dc653197db83a8a39c6c2be30b624
+The whole patch: https://github.com/NixOS/nixpkgs/commit/9837de0da7885ff76628494ba5c97384c3655623.patch

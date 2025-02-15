@@ -1,47 +1,77 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [PoC] Packaging of Ada language server and others
-Date: Sat, 15 Feb 2025 20:24:45 +0000
-Message-ID: <382408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] libadasat: init at 25.0.0
+Date: Sat, 15 Feb 2025 20:24:46 +0000
+Message-ID: <382408.patch.fe605baa2b94@nixpkgs.nixlore.dev>
+In-Reply-To: <382408@nixpkgs.nixlore.dev>
+References: <382408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382408/commits/fe605baa2b945a25bd7b0d80410a484d85f1c25f
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-During my journey in learning Ada, this PR is used for tracking the process of packaging the Ada language server and probably other useful tools. We might split it up later, but for now this makes it easy.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
+ .../ada-modules/libadasat/default.nix         | 38 +++++++++++++++++++
+ pkgs/top-level/ada-packages.nix               |  1 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/ada-modules/libadasat/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382408
-base-commit: b72e7fe773eb96f28bfe891e9e338af0d673b829
+diff --git a/pkgs/development/ada-modules/libadasat/default.nix b/pkgs/development/ada-modules/libadasat/default.nix
+new file mode 100644
+index 000000000000..d5fd42ce300d
+--- /dev/null
++++ b/pkgs/development/ada-modules/libadasat/default.nix
+@@ -0,0 +1,38 @@
++{
++  fetchFromGitHub,
++  gnat,
++  gprbuild,
++  lib,
++  stdenv,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "libadasat";
++  version = "25.0.0";
++
++  src = fetchFromGitHub {
++    owner = "AdaCore";
++    repo = "AdaSAT";
++    rev = "v${version}";
++    sha256 = "sha256-ahT3HP2n866wFZmsh1nKLz8tVuIYWgInE2HsHroCihk=";
++  };
++
++  nativeBuildInputs = [
++    gnat
++    gprbuild
++  ];
++
++  makeFlags = [
++    "BUILD_MODE=prod"
++    "all-libs"
++    "INSTALL_DIR=$(out)"
++  ];
++
++  meta = with lib; {
++    description = "Implementation of a DPLL-based SAT solver in Ada";
++    homepage = "https://github.com/AdaCore/adasat";
++    maintainers = with maintainers; [ felixsinger ];
++    license = licenses.asl20;
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/ada-packages.nix b/pkgs/top-level/ada-packages.nix
+index d2f86c0c1301..797b82428291 100644
+--- a/pkgs/top-level/ada-packages.nix
++++ b/pkgs/top-level/ada-packages.nix
+@@ -18,6 +18,7 @@ makeScopeWithSplicing' {
+     gprbuild      = self.callPackage ../development/ada-modules/gprbuild { };
+ 
+     xmlada = self.callPackage ../development/ada-modules/xmlada { };
++    libadasat = self.callPackage ../development/ada-modules/libadasat { };
+ 
+     gnatprove = self.callPackage ../development/ada-modules/gnatprove {
+       ocamlPackages = pkgs.ocaml-ng.ocamlPackages_4_14;

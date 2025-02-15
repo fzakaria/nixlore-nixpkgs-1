@@ -1,17 +1,40 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ModProg" <ModProg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] postgresql: 13.18 -> 13.20, 14.15 -> 14.17, 15.10 -> 15.12, 16.6 -> 16.8, 17.2 -> 17.4
-Date: Sat, 15 Feb 2025 11:20:00 +0000
-Message-ID: <382282.c2660876735@nixpkgs.nixlore.dev>
-In-Reply-To: <382282@nixpkgs.nixlore.dev>
-References: <382282@nixpkgs.nixlore.dev>
+Subject: Add a function `lib.not` or `lib.trivial.not`
+Date: Sat, 15 Feb 2025 11:21:17 +0000
+Message-ID: <382289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382282#issuecomment-2660876735
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382289
+X-GitHub-Login: ModProg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a commit for the `postgresqlTestHook` issue, then we can try it out right here.
+Not sure if there has been a feature request for this already, but it's really difficult to search for "not"...
 
-I decided to not fix up the VM tests (they will also build for `postgresqlForTests` right now) since this will resolve itself when the next staging cycle lands on master.
+What I'm proposing is a function like this:
+```nix
+not = a: if builtins.isFunction a then (b: not (a b)) else !a;
+```
+
+It allows "wrapping" any boolean returning function to e.g. simply get things like
+
+```nix
+notNull = not builtins.isNull;
+notAll = not builtins.all;
+```
+
+but can also be used to e.g. `not` with piping
+
+```nix
+null |> bultins.isNull |> not
+```
+
+as well as quite useful to avoid defining lambdas for things like
+
+```nix
+builtins.all (not builtins.isNull) [1 2 3 null]
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/382289

@@ -1,38 +1,74 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python312Packages.dockerspawner: 13.0.0 -> 14.0.0
-Date: Sat, 15 Feb 2025 01:09:06 +0000
-Message-ID: <382180.patch.54d55d16059d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python312Packages.jupyter-events: 0.11.0 -> 0.12.0
+Date: Sat, 15 Feb 2025 01:09:07 +0000
+Message-ID: <382180.patch.2bc7dee2685a@nixpkgs.nixlore.dev>
 In-Reply-To: <382180@nixpkgs.nixlore.dev>
 References: <382180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382180/commits/54d55d16059d0fe591f153925fda5093621c3b48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382180/commits/2bc7dee2685a81759572e2023fafb3672dedea83
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jupyterhub/dockerspawner/blob/14.0.0/docs/source/changelog.md
----
- pkgs/development/python-modules/dockerspawner/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/jupyter/jupyter_events/compare/refs/tags/v0.11.0...v0.12.0
 
-diff --git a/pkgs/development/python-modules/dockerspawner/default.nix b/pkgs/development/python-modules/dockerspawner/default.nix
-index d90710fc3d84..c9649bae45f2 100644
---- a/pkgs/development/python-modules/dockerspawner/default.nix
-+++ b/pkgs/development/python-modules/dockerspawner/default.nix
-@@ -10,12 +10,12 @@
+Changelog: https://github.com/jupyter/jupyter_events/releases/tag/v0.12.0
+---
+ .../python-modules/jupyter-events/default.nix   | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jupyter-events/default.nix b/pkgs/development/python-modules/jupyter-events/default.nix
+index 439de0c2224a..22f5655f9517 100644
+--- a/pkgs/development/python-modules/jupyter-events/default.nix
++++ b/pkgs/development/python-modules/jupyter-events/default.nix
+@@ -2,14 +2,13 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch2,
+-  pythonOlder,
+ 
+   # build
+   hatchling,
+ 
+   # runtime
+   jsonschema,
++  packaging,
+   python-json-logger,
+   pyyaml,
+   referencing,
+@@ -29,29 +28,21 @@
  
  buildPythonPackage rec {
-   pname = "dockerspawner";
--  version = "13.0.0";
-+  version = "14.0.0";
+   pname = "jupyter-events";
+-  version = "0.11.0";
++  version = "0.12.0";
    pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-POlTZ9luS9wQ/vt9w8VMfTEqGzg/DhfB45ePfvnyito=";
-+    hash = "sha256-VkHUdj7MeMGxw8diG/6IwFVZaJPkO+f2buDcysBsHSo=";
+   src = fetchFromGitHub {
+     owner = "jupyter";
+     repo = "jupyter_events";
+     tag = "v${version}";
+-    hash = "sha256-e+BxJc/i5lpljvv6Uwqwrog+nLJ4NOBSqd47Q7DELOE=";
++    hash = "sha256-l/u0XRP6mjqXywVzRXTWSm4E5a6o2oCdOBGGzLb85Ek=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+-  patches = [
+-    # https://github.com/jupyter/jupyter_events/pull/110
+-    (fetchpatch2 {
+-      name = "python-json-logger-compatibility.patch";
+-      url = "https://github.com/jupyter/jupyter_events/commit/6704ea630522f44542d83608f750da0068e41443.patch";
+-      hash = "sha256-PfmOlbXRFdQxhM3SngjjUNsiueuUfCO7xlyLDGSnzj4=";
+-    })
+-  ];
+-
+   build-system = [ hatchling ];
+ 
+   dependencies = [
+     jsonschema
++    packaging
+     python-json-logger
+     pyyaml
+     referencing

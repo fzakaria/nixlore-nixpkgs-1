@@ -1,50 +1,105 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] weblate: 5.9.2 -> 5.10
-Date: Sat, 15 Feb 2025 15:27:43 +0000
-Message-ID: <382341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.drf-standardized-errors: init at 0.14.1
+Date: Sat, 15 Feb 2025 15:27:44 +0000
+Message-ID: <382341.patch.f2cd48bb9c12@nixpkgs.nixlore.dev>
+In-Reply-To: <382341@nixpkgs.nixlore.dev>
+References: <382341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382341/commits/f2cd48bb9c12fba299375e93225a70d4aa2f2680
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog](https://github.com/WeblateOrg/weblate/releases/tag/weblate-5.10)
-
-## Things done
-
-New packages:
-- drf-standardized-errors
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../drf-standardized-errors/default.nix       | 66 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/drf-standardized-errors/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382341
-base-commit: 1b8ddb5384f221c2a6a83bc1e3ead023309d7c80
+diff --git a/pkgs/development/python-modules/drf-standardized-errors/default.nix b/pkgs/development/python-modules/drf-standardized-errors/default.nix
+new file mode 100644
+index 000000000000..c20114c2542f
+--- /dev/null
++++ b/pkgs/development/python-modules/drf-standardized-errors/default.nix
+@@ -0,0 +1,66 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  fetchpatch,
++  flit-core,
++  django,
++  djangorestframework,
++  drf-spectacular,
++  inflection,
++  pytestCheckHook,
++  pytest-django,
++  django-filter,
++}:
++
++buildPythonPackage rec {
++  pname = "drf-standardized-errors";
++  version = "0.14.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "ghazi-git";
++    repo = "drf-standardized-errors";
++    tag = "v${version}";
++    hash = "sha256-Gr4nj2dd0kZTc4IbLhb0i3CnY+VZaNnr3YJctyxIgQU=";
++  };
++
++  patches = [
++    # fix test_openapi_utils test
++    (fetchpatch {
++      url = "https://github.com/ghazi-git/drf-standardized-errors/pull/96/commits/4a2b1be3c97cd6db50543e6ff0303c0df0731d8a.patch";
++      hash = "sha256-8+zVzBX7yDGfpsyvj61auqV+zdG6mIyj2LtR3D8l4jc=";
++    })
++  ];
++
++  build-system = [ flit-core ];
++
++  dependencies = [
++    django
++    djangorestframework
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-django
++    django-filter
++    drf-spectacular
++  ];
++
++  env.DJANGO_SETTINGS_MODULE = "tests.settings";
++
++  pythonImportsCheck = [ "drf_standardized_errors" ];
++
++  optional-dependencies.openapi = [
++    drf-spectacular
++    inflection
++  ];
++
++  meta = with lib; {
++    description = "Standardize your DRF API error responses";
++    homepage = "https://github.com/ghazi-git/drf-standardized-errors";
++    changelog = "https://github.com/ghazi-git/drf-standardized-errors/releases/tag/${src.tag}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ erictapen ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 51bc0c6ba105..1852bf1e842f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3926,6 +3926,8 @@ self: super: with self; {
+ 
+   drf-spectacular-sidecar = callPackage ../development/python-modules/drf-spectacular-sidecar { };
+ 
++  drf-standardized-errors = callPackage ../development/python-modules/drf-standardized-errors { };
++
+   drf-ujson2 = callPackage ../development/python-modules/drf-ujson2 { };
+ 
+   drf-writable-nested = callPackage ../development/python-modules/drf-writable-nested { };

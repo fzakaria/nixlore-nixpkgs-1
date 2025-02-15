@@ -1,17 +1,25 @@
 From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/caddy: validate config on build by default
-Date: Sat, 15 Feb 2025 00:11:41 +0000
-Message-ID: <380894.c2660550559@nixpkgs.nixlore.dev>
-In-Reply-To: <380894@nixpkgs.nixlore.dev>
-References: <380894@nixpkgs.nixlore.dev>
+Date: Sat, 15 Feb 2025 00:15:51 +0000
+Message-ID: <380894.rc1956938517@nixpkgs.nixlore.dev>
+In-Reply-To: <380894.patch.baf722f18d41@nixpkgs.nixlore.dev>
+References: <380894@nixpkgs.nixlore.dev> <380894.patch.baf722f18d41@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380894#issuecomment-2660550559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380894#discussion_r1956938517
 X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ambroisie the error message is now bit harder ... but you still should understand what happens:
+> diff --git a/nixos/tests/caddy.nix b/nixos/tests/caddy.nix
+> @@ -150,6 +161,11 @@ import ./make-test-python.nix (
+>              )
+>              webserver.wait_for_open_port(80)
+>              webserver.succeed("curl http://localhost | grep caddy")
+> +
+> +        with subtest("invalid config fails build when validation is enforced"):
 
-![image](https://github.com/user-attachments/assets/e0c247e2-ed4c-4aef-a70c-b05345e55f0d)
+```suggestion
+        with subtest("invalid config fails to switch to, as validation was not enforced"):
+```

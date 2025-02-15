@@ -1,19 +1,26 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauon: 7.8.3 -> 7.9.0
-Date: Sat, 15 Feb 2025 00:28:33 +0000
-Message-ID: <378686.r2619165994@nixpkgs.nixlore.dev>
-In-Reply-To: <378686@nixpkgs.nixlore.dev>
-References: <378686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sesh: 2.8.0 -> 2.10.0
+Date: Sat, 15 Feb 2025 11:02:46 +0000
+Message-ID: <378609.c2660871515@nixpkgs.nixlore.dev>
+In-Reply-To: <378609@nixpkgs.nixlore.dev>
+References: <378609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378686#pullrequestreview-2619165994
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378609#issuecomment-2660871515
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Stopped using this, but seemed to work from some light testing.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: huantianad <huantianad@users.noreply.github.com>
+Command: `nixpkgs-review pr 378609`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sesh

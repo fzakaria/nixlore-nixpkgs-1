@@ -1,40 +1,30 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] tasks: update source repository owner
-Date: Sat, 15 Feb 2025 15:12:54 +0000
-Message-ID: <382336.patch.9592b65426b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] tasks: add `changelog` to meta
+Date: Sat, 15 Feb 2025 15:12:55 +0000
+Message-ID: <382336.patch.e59e8e9ed339@nixpkgs.nixlore.dev>
 In-Reply-To: <382336@nixpkgs.nixlore.dev>
 References: <382336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382336/commits/9592b65426b7bc647476c09c8062e786fe25c505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382336/commits/e59e8e9ed3396b6f2ed16866a12db91c857704a6
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/tasks/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ta/tasks/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/ta/tasks/package.nix b/pkgs/by-name/ta/tasks/package.nix
-index 3d6490f31f04..c1deb5f03f25 100644
+index c1deb5f03f25..068ec21a4af6 100644
 --- a/pkgs/by-name/ta/tasks/package.nix
 +++ b/pkgs/by-name/ta/tasks/package.nix
-@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage rec {
-   version = "0.1.0";
- 
-   src = fetchFromGitHub {
--    owner = "edfloreshz";
-+    owner = "cosmic-utils";
-     repo = "tasks";
-     tag = version;
-     hash = "sha256-0bXzeKnJ5MIl7vCo+7kyXm3L6QrCdm5sPreca1SPi8U=";
-@@ -89,7 +89,7 @@ rustPlatform.buildRustPackage rec {
+@@ -88,6 +88,7 @@ rustPlatform.buildRustPackage rec {
+   };
  
    meta = {
++    changelog = "https://github.com/cosmic-utils/tasks/releases/tag/${version}";
      description = "Simple task management application for the COSMIC desktop";
--    homepage = "https://github.com/edfloreshz/tasks";
-+    homepage = "https://github.com/cosmic-utils/tasks";
+     homepage = "https://github.com/cosmic-utils/tasks";
      license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-     platforms = lib.platforms.linux;

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: home-assistant build failure for geventhttpclient
-Date: Fri, 14 Feb 2025 20:33:49 +0000
-Message-ID: <372632.closed.1739565229@nixpkgs.nixlore.dev>
-In-Reply-To: <372632@nixpkgs.nixlore.dev>
-References: <372632@nixpkgs.nixlore.dev>
+Subject: Re: Package request: JetBrains Fleet (pkgs.jetbrains.fleet)
+Date: Sat, 15 Feb 2025 12:40:06 +0000
+Message-ID: <373002.c2660903130@nixpkgs.nixlore.dev>
+In-Reply-To: <373002@nixpkgs.nixlore.dev>
+References: <373002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372632
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373002#issuecomment-2660903130
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+closing in favour of duplicate mentioned above

@@ -1,99 +1,51 @@
-From: "happenslol" <happenslol@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: vesktop
-Date: Sat, 15 Feb 2025 18:08:41 +0000
-Message-ID: <382379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libpq: fix pg_config --libdir
+Date: Sat, 15 Feb 2025 18:09:52 +0000
+Message-ID: <382380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382379
-X-GitHub-Login: happenslol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382380
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+With the same reasoning as for postgresql's pg_config, we need to make adjustments to libpq's variant. Otherwise it would not return the correct LIBDIR, pointing at the -dev output instead of -out.
 
-- Unstable (25.05)
+Fixes https://github.com/NixOS/nixpkgs/pull/359659#issuecomment-2660995914
 
-### Steps to reproduce
+@sternenseemann can you confirm?
 
-Build failure happens when enabling the `withMiddleClickScroll` option:
+## Things done
 
-```nix
-(vesktop.override { withMiddleClickScroll = true })
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Can Hydra reproduce this build failure?
-
-No, Hydra cannot reproduce this build failure.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/17qff1mgfgr5l4d9rslld9idhizpw442-source
-source root is source
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-applying patch /nix/store/9dnnv2qbsi3m4k5mcikqhh5jgr89sas1-disable_update_checking.patch
-patching file src/main/index.ts
-Hunk #1 succeeded at 20 with fuzz 1.
-applying patch /nix/store/d1hchf22ds1k1cv757q81j4261ikq2vh-fix_read_only_settings.patch
-patching file src/main/settings.ts
-Hunk #1 succeeded at 27 (offset 1 line).
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-no configure script, doing nothing
-Executing pnpmConfigHook
-Configuring pnpm store
-Installing dependencies
-Lockfile is up to date, resolution step is skipped
-Packages: +666
-
-Progress: resolved 0, reused 1, downloaded 0, added 0
- ERR_PNPM_EAGAIN  EAGAIN: resource temporarily unavailable, copyfile '/build/tmp.E6zKnRrnFD/v3/files/f9/136e7e0b06da74cc7cf349223a95bb17626ca730ed87fdf7415dc7ecf8d5157ad51a360eaf46132f3da555ecdeb05123f11cb337a67179498105e40b18b9d4' -> '/build/source/node_modules/@electron/get_tmp_56/dist/cjs/Cache.js'
-Progress: resolved 0, reused 1, downloaded 0, added 0
-```
-
-### Additional context
-
-The build log is slightly different and fails on a different file each time. However, it can consistently be fixed by removing the option and never fails without it.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.12, NixOS, 25.05 (Warbler), 25.05.20250213.2ff53fe`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.12`
- - nixpkgs: `/nix/store/gbvafd2vji5gy46210ri488asgn296hp-source`
-
-### Notify maintainers
-
-@getchoo @Scrumplex @vgskye @pluiedev
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/382379
+GitHub: https://github.com/NixOS/nixpkgs/pull/382380
+base-commit: 74a63b65efd5c0cafed02bc63779be6c5a37ebc8

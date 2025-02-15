@@ -1,17 +1,32 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suspend/resume broken on NixOS 24.11 when using KVM
-Date: Sat, 15 Feb 2025 05:57:58 +0000
-Message-ID: <369376.c2660760866@nixpkgs.nixlore.dev>
-In-Reply-To: <369376@nixpkgs.nixlore.dev>
-References: <369376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] poco: 1.13.3 -> 1.14.1
+Date: Sat, 15 Feb 2025 12:18:40 +0000
+Message-ID: <369312.c2660895792@nixpkgs.nixlore.dev>
+In-Reply-To: <369312@nixpkgs.nixlore.dev>
+References: <369312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369376#issuecomment-2660760866
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369312#issuecomment-2660895792
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/suspend-resume-broken-after-24-11-update/56906/12
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 369312`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- litebrowser
+- sanjuuni
+
+  :white_check_mark: 2 packages built:
+
+- poco
+- poco.dev

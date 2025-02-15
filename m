@@ -1,21 +1,17 @@
-From: "amadaluzia" <amadaluzia@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.strings: init toSentenceCase
-Date: Sat, 15 Feb 2025 07:06:15 +0000
-Message-ID: <381802.r2619344525@nixpkgs.nixlore.dev>
-In-Reply-To: <381802@nixpkgs.nixlore.dev>
-References: <381802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] victoriametrics: 1.110.0 -> 1.111.0
+Date: Sat, 15 Feb 2025 07:23:45 +0000
+Message-ID: <382042.r2619347911@nixpkgs.nixlore.dev>
+In-Reply-To: <382042@nixpkgs.nixlore.dev>
+References: <382042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381802#pullrequestreview-2619344525
-X-GitHub-Login: amadaluzia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382042#pullrequestreview-2619347911
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff LGTM
-
-Cheers for this, I could see this being useful for my own modules.
-
-Reviewed-by: amadaluzia <amadaluzia@users.noreply.github.com>
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>

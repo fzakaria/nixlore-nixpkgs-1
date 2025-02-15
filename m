@@ -1,15 +1,21 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Move `lib` to a separate repository
-Date: Sat, 15 Feb 2025 11:23:37 +0000
-Message-ID: <381862.c2660877830@nixpkgs.nixlore.dev>
-In-Reply-To: <381862@nixpkgs.nixlore.dev>
-References: <381862@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_micromamba_1.5.8_=E2=86=92_2.0.5?=
+Date: Sat, 15 Feb 2025 11:44:02 +0000
+Message-ID: <381974.c2660884981@nixpkgs.nixlore.dev>
+In-Reply-To: <381974@nixpkgs.nixlore.dev>
+References: <381974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381862#issuecomment-2660877830
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381974#issuecomment-2660884981
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After a night's sleep, I feel like highlighting one more point: one appeal I see in this proposal is that with a separate repository we'd be better incentivized to relax the dependency of Nixpkgs on `lib` (NB: direction reversed wrt previous comments) as well. Namely we'd have to stop assuming that `pkgs` and `nixos` are used with the one revision of `lib`, maybe introduce separate semvers for `pkgs` and `lib`, because they can advance at different paces. I find this desirable. That said, I still don't think the split-off is a way to achieve, an extended CI is (same applies to mixing nixpkgs versions for pkgs and nixos)
+Hi, a couple of things
+
+Firstly I don't use micromamba any more (I've switched to devenv + poetry, maybe later uv when time allows), so I'm unlikely to put much time into this. I can maybe help with some testing or guidance.
+
+I noticed that micromamba is apparently just the static build of mamba? I can't remember if this was also the case before 2.0 but anyway it doesn't make much sense to build micromamba I don't think. I was able to build mamba 2.0.5 but for some reason it doesn't like being linked / renamed to `micromamba`. I'm probably doing something stupid. I guess for compatibility there should be a trivial micromamba package that's just a wrapper over mamba.
+
+Speaking of wrappers I noticed that there's a `libmamba` package that's pretty much a duplicate of this. A mamba package should just be a thin wrapper over libmamba using overrideAttrs to amend some minor details.

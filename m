@@ -1,22 +1,26 @@
-From: "idlip" <idlip@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: atkinson-hyperlegible-next
-Date: Sat, 15 Feb 2025 14:04:40 +0000
-Message-ID: <381689.c2660939215@nixpkgs.nixlore.dev>
-In-Reply-To: <381689@nixpkgs.nixlore.dev>
-References: <381689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handbrake: 1.9.0 -> 1.9.2
+Date: Sat, 15 Feb 2025 14:06:47 +0000
+Message-ID: <381922.c2660939993@nixpkgs.nixlore.dev>
+In-Reply-To: <381922@nixpkgs.nixlore.dev>
+References: <381922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381689#issuecomment-2660939215
-X-GitHub-Login: idlip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381922#issuecomment-2660939993
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also I notice that with new next and mono font there is no ` (grave or back tick) character, bit it exists in original font.
-> 
-> Edit: I noticed this in emacs
+## `nixpkgs-review` result
 
-Idk it was weird. I had download those fonts from braille website.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Now I downloaded from google fonts and it seems to work as expected.
-All good now :)
+Command: `nixpkgs-review pr 381922`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- handbrake

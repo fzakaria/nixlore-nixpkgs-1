@@ -1,32 +1,27 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] space-station-14-launcher: 0.29.1 -> 0.31.0
-Date: Fri, 14 Feb 2025 22:45:46 +0000
-Message-ID: <373410.r2618944398@nixpkgs.nixlore.dev>
-In-Reply-To: <373410@nixpkgs.nixlore.dev>
-References: <373410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: add `types.pathWith`
+Date: Sat, 15 Feb 2025 00:21:41 +0000
+Message-ID: <373287.rc1956943884@nixpkgs.nixlore.dev>
+In-Reply-To: <373287.patch.6d7f6a92cc58@nixpkgs.nixlore.dev>
+References: <373287@nixpkgs.nixlore.dev> <373287.patch.6d7f6a92cc58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373410#pullrequestreview-2618944398
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373287#discussion_r1956943884
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -566,21 +566,42 @@ rec {
+> [...]
+> +          payload = {inherit inStore absolute; };
+> +          binOp = lhs: rhs: if lhs == rhs then lhs else null;
+> +        };
+> +
+> +        check = x:
+> +          let
+> +            isInStore = builtins.match "${builtins.storeDir}/[^.].*" (toString x) != null;
+> +            isAbsolute = builtins.builtins.substring 0 1 (toString x) == "/";
 
-![image](https://github.com/user-attachments/assets/e8aab346-a69b-477e-9cd8-d89e197d2c06)
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 373410`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- space-station-14-launcher
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Typo.

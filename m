@@ -1,97 +1,48 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] tasks: use libcosmicAppHook and just for building
-Date: Sat, 15 Feb 2025 15:12:57 +0000
-Message-ID: <382336.patch.ab1b08f3c70d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] tasks: 0.1.0 -> 0.1.1
+Date: Sat, 15 Feb 2025 15:12:58 +0000
+Message-ID: <382336.patch.19916d96ae74@nixpkgs.nixlore.dev>
 In-Reply-To: <382336@nixpkgs.nixlore.dev>
 References: <382336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382336/commits/ab1b08f3c70db016b98003cdbfea7427e8cc61b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382336/commits/19916d96ae7471ebff8e54e1b3d302521eb95b78
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also removed some unnecessary buildInputs that were not needed
-neither for tasks neither for its dependencies
 ---
- pkgs/by-name/ta/tasks/package.nix | 47 +++++++++++--------------------
- 1 file changed, 16 insertions(+), 31 deletions(-)
+ pkgs/by-name/ta/tasks/package.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/ta/tasks/package.nix b/pkgs/by-name/ta/tasks/package.nix
-index f633835a4991..784696938612 100644
+index 784696938612..fb2f82b1a707 100644
 --- a/pkgs/by-name/ta/tasks/package.nix
 +++ b/pkgs/by-name/ta/tasks/package.nix
-@@ -1,21 +1,13 @@
- {
-   lib,
-+  stdenv,
-   rustPlatform,
-   fetchFromGitHub,
--  pkg-config,
--  wrapGAppsHook3,
--  atk,
--  cairo,
--  gdk-pixbuf,
--  glib,
--  gtk3,
-+  libcosmicAppHook,
-+  just,
-   libsecret,
--  libxkbcommon,
-   openssl,
--  pango,
-   sqlite,
--  vulkan-loader,
--  wayland,
-   nix-update-script,
- }:
+@@ -13,22 +13,17 @@
  
-@@ -39,34 +31,27 @@ rustPlatform.buildRustPackage rec {
-   env.VERGEN_GIT_SHA = "0e8c728c88a9cac1bac130eb083ca0fe58c7121d";
+ rustPlatform.buildRustPackage rec {
+   pname = "tasks";
+-  version = "0.1.0";
++  version = "0.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "cosmic-utils";
+     repo = "tasks";
+     tag = version;
+-    hash = "sha256-0bXzeKnJ5MIl7vCo+7kyXm3L6QrCdm5sPreca1SPi8U=";
++    hash = "sha256-OKXkAJ+TyMnTzvlUPwPU2MWgCTIN3cDiPcVPOzU4WEg=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-9H4xzjgFpUsY5d6IpFt744058tVvMK0YHYvbnMWxNm8=";
+-
+-  # COSMIC applications now uses vergen for the About page
+-  # Update the COMMIT_DATE to match when the commit was made
+-  env.VERGEN_GIT_COMMIT_DATE = "2024-07-03";
+-  env.VERGEN_GIT_SHA = "0e8c728c88a9cac1bac130eb083ca0fe58c7121d";
++  cargoHash = "sha256-3SbqKB9DI1Bl8u8rrAPCO/sPKMByYhQ3YT63K5BDVvE=";
  
    nativeBuildInputs = [
--    pkg-config
--    wrapGAppsHook3
-+    libcosmicAppHook
-+    just
-   ];
- 
-   buildInputs = [
--    atk
--    cairo
--    gdk-pixbuf
--    glib
--    gtk3
-     libsecret
--    libxkbcommon
-     openssl
--    pango
-     sqlite
--    vulkan-loader
--    wayland
-   ];
- 
--  postFixup = ''
--    wrapProgram $out/bin/tasks \
--      --prefix LD_LIBRARY_PATH : "${
--        lib.makeLibraryPath [
--          libxkbcommon
--          wayland
--        ]
--      }"
--  '';
-+  dontUseJustBuild = true;
-+  dontUseJustCheck = true;
-+
-+  justFlags = [
-+    "--set"
-+    "prefix"
-+    (placeholder "out")
-+    "--set"
-+    "bin-src"
-+    "target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/tasks"
-+  ];
- 
-   passthru = {
-     updateScript = nix-update-script { };
+     libcosmicAppHook

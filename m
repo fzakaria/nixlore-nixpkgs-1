@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] candy-icons: 0-unstable-2025-01-29 -> 0-unstable-2025-02-08
-Date: Sat, 15 Feb 2025 15:04:14 +0000
-Message-ID: <382221.merged.1739631854@nixpkgs.nixlore.dev>
-In-Reply-To: <382221@nixpkgs.nixlore.dev>
-References: <382221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: update on 2025-02-15
+Date: Sat, 15 Feb 2025 15:05:43 +0000
+Message-ID: <382327.c2660963272@nixpkgs.nixlore.dev>
+In-Reply-To: <382327@nixpkgs.nixlore.dev>
+References: <382327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382221
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382327#issuecomment-2660963272
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80f9e01a5c2818550ac48f303c6ef0920cb3ea61.
+please don't push into my branches...

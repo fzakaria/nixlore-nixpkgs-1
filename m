@@ -1,48 +1,78 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] python312Packages.boto3: 1.35.99 -> 1.36.21
-Date: Sat, 15 Feb 2025 02:21:02 +0000
-Message-ID: <382202.patch.de5081c70723@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] python312Packages.s3transfer: 0.10.1 -> 0.11.2
+Date: Sat, 15 Feb 2025 02:21:03 +0000
+Message-ID: <382202.patch.609dcd86e06f@nixpkgs.nixlore.dev>
 In-Reply-To: <382202@nixpkgs.nixlore.dev>
 References: <382202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382202/commits/de5081c707237a425517c015c7b16c0ee8dee94e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382202/commits/609dcd86e06f6f1455978cb51aea8d6c84e7139e
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Diff: https://github.com/boto/s3transfer/compare/refs/tags/0.10.1...0.11.2
 
-diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
-index eb783eff8931..ad414dbdecae 100644
---- a/pkgs/development/python-modules/boto3/default.nix
-+++ b/pkgs/development/python-modules/boto3/default.nix
-@@ -25,12 +25,12 @@ buildPythonPackage rec {
+Changelog: https://github.com/boto/s3transfer/blob/0.11.2/CHANGELOG.rst
+---
+ .../python-modules/s3transfer/default.nix     | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/s3transfer/default.nix b/pkgs/development/python-modules/s3transfer/default.nix
+index 97aac3a17bfe..dcf80fc53d4e 100644
+--- a/pkgs/development/python-modules/s3transfer/default.nix
++++ b/pkgs/development/python-modules/s3transfer/default.nix
+@@ -11,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "s3transfer";
+-  version = "0.10.1";
++  version = "0.11.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -20,14 +20,20 @@ buildPythonPackage rec {
      owner = "boto";
-     repo = "boto3";
+     repo = "s3transfer";
      tag = version;
--    hash = "sha256-b08tC8EA6iW0O/7rseD9pTkKh/cJ2fe3xJZkEqxS6VI=";
-+    hash = "sha256-89GUr0isFEKmBevWgPW5z4uU1zOTQ1kM8RX1mlsvdXw=";
+-    hash = "sha256-EHNkYviafnuU8AADp9oyaDuAnoPOdOVNSLCcoONnHPY=";
++    hash = "sha256-59uyCgormgRX1JnOUtZv6wRXQiy5CvM/2sSzSC3h1Rc=";
    };
  
--  build-system = [ setuptools ];
--
--  pythonRelaxDeps = [ "s3transfer" ];
+-  nativeBuildInputs = [ setuptools ];
 +  build-system = [
 +    setuptools
 +  ];
  
-   dependencies = [
-     botocore
-@@ -51,7 +51,7 @@ buildPythonPackage rec {
-   ];
+-  propagatedBuildInputs = [ botocore ];
++  dependencies = [
++    botocore
++  ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
+ 
+   disabledTestPaths =
+     [
+@@ -43,14 +49,14 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "s3transfer" ];
  
    optional-dependencies = {
 -    crt = [ botocore.optional-dependencies.crt ];
 +    crt = botocore.optional-dependencies.crt;
    };
  
-   meta = {
+-  meta = with lib; {
++  meta = {
+     description = "Library for managing Amazon S3 transfers";
+     homepage = "https://github.com/boto/s3transfer";
+     changelog = "https://github.com/boto/s3transfer/blob/${version}/CHANGELOG.rst";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ nickcao ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ nickcao ];
+   };
+ }

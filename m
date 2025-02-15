@@ -1,83 +1,51 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Various small flatpak fixes
-Date: Fri, 14 Feb 2025 23:29:26 +0000
-Message-ID: <381532.r2619018563@nixpkgs.nixlore.dev>
-In-Reply-To: <381532@nixpkgs.nixlore.dev>
-References: <381532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nemo-seahorse: init at 6.4.0
+Date: Sat, 15 Feb 2025 01:02:02 +0000
+Message-ID: <381413.c2660592563@nixpkgs.nixlore.dev>
+In-Reply-To: <381413@nixpkgs.nixlore.dev>
+References: <381413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381532#pullrequestreview-2619018563
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381413#issuecomment-2660592563
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I was able to fix the first issue (without a reboot) by applying the following patch:
+```diff
+--- a/data/meson.build
++++ b/data/meson.build
+@@ -1,10 +1,12 @@
+ dataconf = configuration_data()
+ dataconf.set('VERSION', meson.project_version())
 
-LGTM. Thanks for catching these :)
++schemadir = get_option('prefix') / get_option('datadir') / 'glib-2.0' / 'schemas'
++settings_schemas = [ 'org.nemo.plugins.seahorse.gschema.xml', 'org.nemo.plugins.seahorse.window.gschema.xml' ]
++
+ install_data(
+-    'org.nemo.plugins.seahorse.gschema.xml',
+-    'org.nemo.plugins.seahorse.window.gschema.xml',
++    settings_schemas,
+     install_dir: get_option('datadir') / 'glib-2.0' / 'schemas',
+ )
+-
++meson.add_install_script('glib-compile-schemas', schemadir)
+ install_man('nemo-seahorse-tool.1')
 
-## `nixpkgs-review` result
+```
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I was also able to fix these errors:
+```
+** (nemo-seahorse-tool:4362): WARNING **: 19:53:03.281: dbus call to list keys failed: The name org.gnome.seahorse was not provided by any .service files
 
-Command: `nixpkgs-review pr 381532`
+** (nemo-seahorse-tool:4362): WARNING **: 19:53:03.284: dbus call to list keys failed: The name org.gnome.seahorse was not provided by any .service files
+```
+by adding this to the nixos config:
+```nix
+environment.systemPackages = [pkgs.libcryptui];
+services.dbus.packages = [pkgs.libcryptui];
+```
+(Reason: the nemo plugin needs `seahorse-deamon` that is in `libcryptui` and not `seahorse` (`programs.seahorse.enable`)
 
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- libsForQt5.discover
-- plasma5Packages.discover
-
-  :x: 8 packages failed to build:
-
-- fractal
-- streamcontroller
-- xdg-desktop-portal
-- xdg-desktop-portal-gnome
-- xdg-desktop-portal-gtk
-- xdg-desktop-portal-shana
-- xdg-desktop-portal-xapp
-- xdg-desktop-portal.installedTests
-
-  :white_check_mark: 36 packages built:
-
-- cosmic-store
-- flatpak
-- flatpak-builder
-- flatpak-builder.doc
-- flatpak-builder.installedTests
-- flatpak-builder.man
-- flatpak.debug
-- flatpak.dev
-- flatpak.devdoc
-- flatpak.doc
-- flatpak.man
-- gnome-builder
-- gnome-builder.devdoc
-- gnome-software
-- kdePackages.discover
-- kdePackages.discover.debug
-- kdePackages.discover.dev
-- kdePackages.discover.devtools
-- kdePackages.flatpak-kcm
-- kdePackages.flatpak-kcm.debug
-- kdePackages.flatpak-kcm.dev
-- kdePackages.flatpak-kcm.devtools
-- libsForQt5.flatpak-kcm (plasma5Packages.flatpak-kcm)
-- malcontent-ui
-- malcontent-ui.dev
-- malcontent-ui.lib
-- monitor
-- pantheon.appcenter
-- pantheon.elementary-greeter
-- pantheon.elementary-onboarding
-- pantheon.sideload
-- pantheon.switchboard-plug-applications
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-with-indicators
-- vala-language-server
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+I'll try to fix the other issues in the next days.

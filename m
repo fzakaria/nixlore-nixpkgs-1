@@ -1,63 +1,80 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] python312Packages.moto: 5.0.26 -> 5.0.28
-Date: Sat, 15 Feb 2025 02:21:05 +0000
-Message-ID: <382202.patch.39887b09505c@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] python312Packages.aiobotocore: 2.18.0 -> 2.19.0
+Date: Sat, 15 Feb 2025 02:21:06 +0000
+Message-ID: <382202.patch.0b161bcd9ed5@nixpkgs.nixlore.dev>
 In-Reply-To: <382202@nixpkgs.nixlore.dev>
 References: <382202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382202/commits/39887b09505c6dd0af476ff0efe75177617b5930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382202/commits/0b161bcd9ed574e16e7fe3e5e5a81d996c8a4c0a
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/getmoto/moto/blob/5.0.28/CHANGELOG.md
----
- .../python-modules/moto/default.nix           | 227 +++++++++++++-----
- 1 file changed, 173 insertions(+), 54 deletions(-)
+Diff: https://github.com/aio-libs/aiobotocore/compare/refs/tags/2.18.0...2.19.0
 
-diff --git a/pkgs/development/python-modules/moto/default.nix b/pkgs/development/python-modules/moto/default.nix
-index 970791484b51..d824661a8bcd 100644
---- a/pkgs/development/python-modules/moto/default.nix
-+++ b/pkgs/development/python-modules/moto/default.nix
-@@ -9,15 +9,15 @@
-   crc32c,
-   cryptography,
-   docker,
--  fetchPypi,
+Changelog: https://github.com/aio-libs/aiobotocore/releases/tag/2.19.0
+---
+ .../python-modules/aiobotocore/default.nix    | 72 +++++++++----------
+ 1 file changed, 32 insertions(+), 40 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiobotocore/default.nix b/pkgs/development/python-modules/aiobotocore/default.nix
+index 99c5e9320398..75cbc510ccf0 100644
+--- a/pkgs/development/python-modules/aiobotocore/default.nix
++++ b/pkgs/development/python-modules/aiobotocore/default.nix
+@@ -1,27 +1,30 @@
+ {
+   lib,
++  buildPythonPackage,
 +  fetchFromGitHub,
-   flask-cors,
-   flask,
-   freezegun,
-   graphql-core,
-   jinja2,
-   joserfc,
--  jsondiff,
-   jsonpath-ng,
-+  jsonschema,
-   multipart,
-   openapi-spec-validator,
-   py-partiql-parser,
-@@ -37,17 +37,21 @@
++  pythonOlder,
+   aiohttp,
+   aioitertools,
+   botocore,
+-  buildPythonPackage,
++  python-dateutil,
++  jmespath,
++  multidict,
++  urllib3,
++  wrapt,
+   dill,
+-  fetchFromGitHub,
+-  flask,
+-  flask-cors,
+-  awscli,
+   moto,
++  pytest-asyncio,
++  time-machine,
++  werkzeug,
++  awscli,
+   boto3,
+   setuptools,
+-  pytest-asyncio,
+   pytestCheckHook,
+-  pythonAtLeast,
+-  pythonOlder,
+-  wrapt,
+ }:
  
  buildPythonPackage rec {
-   pname = "moto";
--  version = "5.0.26";
-+  version = "5.0.28";
+   pname = "aiobotocore";
+-  version = "2.18.0";
++  version = "2.19.0";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-aCn1imcKCH58W2P4GDxrctZKFETkIMISJQtzJraakYM=";
-+  src = fetchFromGitHub {
-+    owner = "getmoto";
-+    repo = "moto";
-+    tag = version;
-+    hash = "sha256-++kkPiI3AOTF+VlvPWhjhuiIjiHQPa3M0Nmh3+1PHSE=";
+@@ -30,19 +33,25 @@ buildPythonPackage rec {
+     owner = "aio-libs";
+     repo = "aiobotocore";
+     tag = version;
+-    hash = "sha256-4S0CZtk5k+xke2WVwYrNyvP2up32xrOcdKNP72kO6zQ=";
++    hash = "sha256-8wtWIkGja4zb2OoYALH9hTR6i90sIjIjYWTUulfYIYA=";
    };
+ 
+   # Relax version constraints: aiobotocore works with newer botocore versions
+   # the pinning used to match some `extras_require` we're not using.
+   pythonRelaxDeps = [ "botocore" ];
  
 -  build-system = [ setuptools ];
 +  build-system = [
@@ -65,285 +82,82 @@ index 970791484b51..d824661a8bcd 100644
 +  ];
  
    dependencies = [
-     boto3
-@@ -64,56 +68,54 @@ buildPythonPackage rec {
-   optional-dependencies = {
-     all = [
-       antlr4-python3-runtime
--      aws-xray-sdk
--      cfn-lint
--      docker
--      flask
--      flask-cors
--      graphql-core
-       joserfc
--      jsondiff
-       jsonpath-ng
--      multipart
-+      docker
-+      graphql-core
-+      pyyaml
-+      cfn-lint
-+      jsonschema
-       openapi-spec-validator
--      py-partiql-parser
-       pyparsing
--      pyyaml
-+      py-partiql-parser
-+      aws-xray-sdk
-       setuptools
-+      multipart
-     ];
-     proxy = [
-       antlr4-python3-runtime
--      aws-xray-sdk
--      cfn-lint
--      docker
--      graphql-core
-       joserfc
--      jsondiff
-       jsonpath-ng
--      multipart
-+      docker
-+      graphql-core
-+      pyyaml
-+      cfn-lint
-       openapi-spec-validator
--      py-partiql-parser
-       pyparsing
--      pyyaml
-+      py-partiql-parser
-+      aws-xray-sdk
-       setuptools
-+      multipart
-     ];
-     server = [
-       antlr4-python3-runtime
--      aws-xray-sdk
--      cfn-lint
--      docker
--      flask
--      flask-cors
--      graphql-core
-       joserfc
--      jsondiff
-       jsonpath-ng
-+      docker
-+      graphql-core
-+      pyyaml
-+      cfn-lint
-       openapi-spec-validator
--      py-partiql-parser
-       pyparsing
--      pyyaml
-+      py-partiql-parser
-+      aws-xray-sdk
-       setuptools
-+      flask
-+      flask-cors
-     ];
--    cognitoidp = [ joserfc ];
-+    acm = [ ];
-+    acmpca = [ ];
-+    amp = [ ];
-     apigateway = [
-       pyyaml
-       joserfc
-@@ -123,19 +125,53 @@ buildPythonPackage rec {
-       pyyaml
-       openapi-spec-validator
-     ];
-+    applicationautoscaling = [ ];
-+    appsync = [
-+      graphql-core
-+    ];
-+    athena = [ ];
-+    autoscaling = [ ];
-+    awslambda = [
-+      docker
-+    ];
-+    awslambda_simple = [ ];
-+    backup = [ ];
-+    batch = [
-+      docker
-+    ];
-+    batch_simple = [ ];
-+    budgets = [ ];
-+    ce = [ ];
-     cloudformation = [
--      aws-xray-sdk
--      cfn-lint
-+      joserfc
-       docker
-       graphql-core
--      joserfc
--      jsondiff
-+      pyyaml
-+      cfn-lint
-       openapi-spec-validator
--      py-partiql-parser
-       pyparsing
--      pyyaml
-+      py-partiql-parser
-+      aws-xray-sdk
-       setuptools
-     ];
-+    cloudfront = [ ];
-+    cloudtrail = [ ];
-+    cloudwatch = [ ];
-+    codebuild = [ ];
-+    codecommit = [ ];
-+    codepipeline = [ ];
-+    cognitoidentity = [ ];
-+    cognitoidp = [
-+      joserfc
-+    ];
-+    comprehend = [ ];
-+    config = [ ];
-+    databrew = [ ];
-+    datapipeline = [ ];
-+    datasync = [ ];
-+    dax = [ ];
-+    dms = [ ];
-+    ds = [ ];
-     dynamodb = [
-       docker
-       py-partiql-parser
-@@ -144,33 +180,116 @@ buildPythonPackage rec {
-       docker
-       py-partiql-parser
-     ];
--    events = [ jsonpath-ng ];
--    glue = [ pyparsing ];
--    iotdata = [ jsondiff ];
-+    ebs = [ ];
-+    ec2 = [ ];
-+    ec2instanceconnect = [ ];
-+    ecr = [ ];
-+    ecs = [ ];
-+    efs = [ ];
-+    eks = [ ];
-+    elasticache = [ ];
-+    elasticbeanstalk = [ ];
-+    elastictranscoder = [ ];
-+    elb = [ ];
-+    elbv2 = [ ];
-+    emr = [ ];
-+    emrcontainers = [ ];
-+    emrserverless = [ ];
-+    es = [ ];
-+    events = [
-+      jsonpath-ng
-+    ];
-+    firehose = [ ];
-+    forecast = [ ];
-+    glacier = [ ];
-+    glue = [
-+      pyparsing
-+    ];
-+    greengrass = [ ];
-+    guardduty = [ ];
-+    iam = [ ];
-+    inspector2 = [ ];
-+    iot = [ ];
-+    iotdata = [ ];
-+    ivs = [ ];
-+    kinesis = [ ];
-+    kinesisvideo = [ ];
-+    kinesisvideoarchivedmedia = [ ];
-+    kms = [ ];
-+    logs = [ ];
-+    managedblockchain = [ ];
-+    mediaconnect = [ ];
-+    medialive = [ ];
-+    mediapackage = [ ];
-+    mediastore = [ ];
-+    mediastoredata = [ ];
-+    meteringmarketplace = [ ];
-+    mq = [ ];
-+    opsworks = [ ];
-+    organizations = [ ];
-+    panorama = [ ];
-+    personalize = [ ];
-+    pinpoint = [ ];
-+    polly = [ ];
-+    quicksight = [
-+      jsonschema
-+    ];
-+    ram = [ ];
-+    rds = [ ];
-+    redshift = [ ];
-+    redshiftdata = [ ];
-+    rekognition = [ ];
-+    resourcegroups = [ ];
-     resourcegroupstaggingapi = [
--      cfn-lint
-+      joserfc
-       docker
-       graphql-core
--      joserfc
--      jsondiff
-+      pyyaml
-+      cfn-lint
-       openapi-spec-validator
--      py-partiql-parser
-       pyparsing
--      pyyaml
-+      py-partiql-parser
-     ];
-+    route53 = [ ];
-+    route53resolver = [ ];
-     s3 = [
-       pyyaml
-       py-partiql-parser
-     ];
-+    s3crc32c = [
-+      pyyaml
-+      py-partiql-parser
-+      crc32c
-+    ];
-+    s3control = [ ];
-+    sagemaker = [ ];
-+    sdb = [ ];
-+    scheduler = [ ];
-+    secretsmanager = [ ];
-+    servicediscovery = [ ];
-+    servicequotas = [ ];
-+    ses = [ ];
-+    signer = [ ];
-     sns = [ ];
-+    sqs = [ ];
-+    ssm = [
-+      pyyaml
-+    ];
-+    ssoadmin = [ ];
-     stepfunctions = [
-       antlr4-python3-runtime
-       jsonpath-ng
-     ];
--    s3crc32c = [
--      pyyaml
--      py-partiql-parser
--      crc32c
-+    sts = [ ];
-+    support = [ ];
-+    swf = [ ];
-+    textract = [ ];
-+    timestreamwrite = [ ];
-+    transcribe = [ ];
-+    wafv2 = [ ];
-+    xray = [
-+      aws-xray-sdk
-+      setuptools
-     ];
-   };
+     aiohttp
+     aioitertools
+     botocore
++    python-dateutil
++    jmespath
++    multidict
++    urllib3
+     wrapt
+   ];
  
-@@ -181,7 +300,7 @@ buildPythonPackage rec {
-     pytest-order
-     pytest-xdist
+@@ -53,57 +62,40 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     dill
+-    flask
+-    flask-cors
+     moto
+     pytest-asyncio
++    time-machine
++    werkzeug
      pytestCheckHook
--  ] ++ optional-dependencies.all;
-+  ] ++ optional-dependencies.server;
+-  ];
++  ] ++ moto.optional-dependencies.server;
  
-   # Some tests depend on AWS credentials environment variables to be set.
-   env.AWS_ACCESS_KEY_ID = "ak";
+   pythonImportsCheck = [ "aiobotocore" ];
+ 
+   disabledTestPaths = [
+-    # Tests require network access
+-    "tests/python3.8/"
++    # Test requires network access
++    "tests/test_version.py"
++    # Test not compatible with latest moto
++    "tests/boto_tests/unit/test_eventstream.py"
++    "tests/python3.8/test_eventstreams.py"
+     "tests/test_basic_s3.py"
+     "tests/test_batch.py"
+     "tests/test_dynamodb.py"
+     "tests/test_ec2.py"
+-    "tests/test_eventstreams.py"
+     "tests/test_lambda.py"
+     "tests/test_monitor.py"
+-    "tests/test_mturk.py"
+     "tests/test_patches.py"
+     "tests/test_sns.py"
+     "tests/test_sqs.py"
+-    "tests/test_version.py"
+     "tests/test_waiter.py"
+-    # moto compat issues
+-    "tests/boto_tests/unit/test_signers.py"
+   ];
+ 
+-  disabledTests =
+-    [
+-      "test_get_credential"
+-      "test_load_sso_credentials_without_cache"
+-      "test_load_sso_credentials"
+-      "test_required_config_not_set"
+-      "test_sso_cred_fetcher_raises_helpful_message_on_unauthorized_exception"
+-      "test_sso_credential_fetcher_can_fetch_credentials"
+-    ]
+-    ++ lib.optionals (pythonAtLeast "3.12.") [
+-      # AttributeError: 'called_with' is not a valid assertion. Use a spec for the mock if 'called_with' is meant to be an attribute.
+-      "test_max_rate_updated_on_success_response"
+-      "test_max_rate_cant_exceed_20_percent_max"
+-    ];
+-
+   __darwinAllowLocalNetworking = true;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Python client for amazon services";
+     homepage = "https://github.com/aio-libs/aiobotocore";
+     changelog = "https://github.com/aio-libs/aiobotocore/releases/tag/${src.tag}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ teh ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ teh ];
+   };
+ }

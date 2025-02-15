@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "x10an14" <x10an14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.qcheck-core: 0.22 -> 0.23
-Date: Fri, 14 Feb 2025 12:05:11 +0000
-Message-ID: <365087.merged.1739534711@nixpkgs.nixlore.dev>
-In-Reply-To: <365087@nixpkgs.nixlore.dev>
-References: <365087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Add GnuPG 2.5.2
+Date: Sat, 15 Feb 2025 17:15:37 +0000
+Message-ID: <365221.r2619465041@nixpkgs.nixlore.dev>
+In-Reply-To: <365221@nixpkgs.nixlore.dev>
+References: <365221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365087
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365221#pullrequestreview-2619465041
+X-GitHub-Login: x10an14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62172c1d3a55eb82a277908f045ebac7db272e9a.
+After https://github.com/NixOS/nixpkgs/pull/368275, a change like this might need to wait for 2.5 upstream changes to percolate through the https://gitlab.com/freepg/gnupg source first

@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.hg-git: 1.1.4 -> 1.2.0
-Date: Sat, 15 Feb 2025 02:00:57 +0000
-Message-ID: <381903.merged.1739584857@nixpkgs.nixlore.dev>
-In-Reply-To: <381903@nixpkgs.nixlore.dev>
-References: <381903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] space-grotesk: init at 2.0.0
+Date: Sat, 15 Feb 2025 02:26:45 +0000
+Message-ID: <382019.r2619236366@nixpkgs.nixlore.dev>
+In-Reply-To: <382019@nixpkgs.nixlore.dev>
+References: <382019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381903
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382019#pullrequestreview-2619236366
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a83b945d50ac15ff721bfb16956f33c6f2e781a.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

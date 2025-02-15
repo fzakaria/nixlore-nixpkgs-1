@@ -1,41 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mandown: 0.1.5 -> 1.0.0
-Date: Sat, 15 Feb 2025 01:10:06 +0000
-Message-ID: <382181.patch.dc7d96c0e24f@nixpkgs.nixlore.dev>
-In-Reply-To: <382181@nixpkgs.nixlore.dev>
-References: <382181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Remove broken symlinks in android-ndk-toolchain
+Date: Sat, 15 Feb 2025 01:16:00 +0000
+Message-ID: <382182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382181/commits/dc7d96c0e24f764452a85cde6b72ab4a23bf4902
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382182
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mandown/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixes
 
-diff --git a/pkgs/by-name/ma/mandown/package.nix b/pkgs/by-name/ma/mandown/package.nix
-index 7ddb65f63491..f310b34adbb3 100644
---- a/pkgs/by-name/ma/mandown/package.nix
-+++ b/pkgs/by-name/ma/mandown/package.nix
-@@ -6,15 +6,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mandown";
--  version = "0.1.5";
-+  version = "1.0.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-TgOxRd8s2Vb4pNVPmFt2E5VnRHIEt6YlnTNyr91l6P8=";
-+    hash = "sha256-30AM/t1Qq4xydG12Nh+J1MBKNvxxD/LVTkmTchsZHLw=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-a2RfwS45B2PrId4kxIx1Ko+tjED4ZU+WziOxa79q2/E=";
-+  cargoHash = "sha256-T3cUHyKQIYTL9jMoLsq6jEiIeFZcSZuyCna7TNEjGyU=";
- 
-   meta = with lib; {
-     description = "Markdown to groff (man page) converter";
+`nix-build -A pkgsCross.aarch64-android-prebuilt.buildPackages.androidndkPkgs`
+
+ which was failing with
+
+`ERROR: noBrokenSymlinks: found 2 dangling symlinks and 0 reflexive symlinks`
+
+Looking through the build directory I see 2 broken symlinks, both related to `as`.
+Not sure when these were broken or how.
+
+grepping for `as` shows `llvm-as` and `yasm` besides the dangling symlinks
+```
+lrwxrwxrwx 24 aarch64-unknown-linux-android-as -> aarch64-linux-android-as
+lrwxrwxrwx 24 as -> aarch64-linux-android-as
+-rwxr-xr-x 3.5M llvm-as
+-rwxr-xr-x 881K yasm
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382182
+base-commit: 9fcbf75020e916500ff7d4968685146b0c43f37d

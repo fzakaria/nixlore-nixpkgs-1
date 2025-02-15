@@ -1,39 +1,44 @@
 From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] tinyssh: provide update script
-Date: Sat, 15 Feb 2025 19:53:16 +0000
-Message-ID: <382402.patch.ab59e23be5d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] tinyssh: correct installation path
+Date: Sat, 15 Feb 2025 19:53:17 +0000
+Message-ID: <382402.patch.78fc3ac69446@nixpkgs.nixlore.dev>
 In-Reply-To: <382402@nixpkgs.nixlore.dev>
 References: <382402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382402/commits/ab59e23be5d357173a69b646bb5d9f176eec1eec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382402/commits/78fc3ac69446f584c924e7b84b8b6d4ff104894a
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+With version 20241201 the Makefile was completely re‐written so that the
+previous path configuration through the conf-bin and conf-man files
+would not have any effect. The binaries and man pages would be installed
+with a default prefix of /usr/local.
+
+The installation prefix is now supplied through a PREFIX make variable.
 ---
- pkgs/by-name/ti/tinyssh/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/ti/tinyssh/package.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/ti/tinyssh/package.nix b/pkgs/by-name/ti/tinyssh/package.nix
-index a48838218a2f..0b5f8c56a5de 100644
+index 0b5f8c56a5de..f0d0b8141b6b 100644
 --- a/pkgs/by-name/ti/tinyssh/package.nix
 +++ b/pkgs/by-name/ti/tinyssh/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  nix-update-script,
- }:
+@@ -16,14 +16,9 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-bcQDKDpd7HFnmJAyqcO+BQMGV1pCHuS+OhFPJSOMInI=";
+   };
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -24,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
+-  preConfigure = ''
+-    echo /bin       > conf-bin
+-    echo /share/man > conf-man
+-  '';
+-
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=implicit-function-declaration";
  
-   DESTDIR = placeholder "out";
+-  DESTDIR = placeholder "out";
++  installFlags = [ "PREFIX=${placeholder "out"}" ];
  
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Minimalistic SSH server";
-     homepage = "https://tinyssh.org";
+   passthru.updateScript = nix-update-script { };
+ 

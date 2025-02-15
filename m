@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [24.11] xonsh 0.19.1 -> 0.19.2
+Subject: Re: [PATCH 0/1] elmReview: 2.12.0 -> 2.13.1
 Date: Sat, 15 Feb 2025 13:08:28 +0000
-Message-ID: <382284.merged.1739624908@nixpkgs.nixlore.dev>
-In-Reply-To: <382284@nixpkgs.nixlore.dev>
-References: <382284@nixpkgs.nixlore.dev>
+Message-ID: <382294.c2660920108@nixpkgs.nixlore.dev>
+In-Reply-To: <382294@nixpkgs.nixlore.dev>
+References: <382294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382284
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382294#issuecomment-2660920108
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as a60651b217d2e529729cbc7d989c19f3941b9250.
+great news! thanks @zupo. Testing this now.

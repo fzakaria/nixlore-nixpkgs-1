@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seaweedfs: 3.82 -> 3.84
-Date: Sat, 15 Feb 2025 05:07:01 +0000
-Message-ID: <382228.patch.f2fd95077e34@nixpkgs.nixlore.dev>
-In-Reply-To: <382228@nixpkgs.nixlore.dev>
-References: <382228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] linux_xanmod, linux_xanmod_latest: 2025-02-09
+Date: Sat, 15 Feb 2025 05:12:27 +0000
+Message-ID: <382229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382228/commits/f2fd95077e34b0f364f46a0a1244d2c3c1138a0d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382229
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/seaweedfs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #381723.
 
-diff --git a/pkgs/by-name/se/seaweedfs/package.nix b/pkgs/by-name/se/seaweedfs/package.nix
-index 5eab0c6f72d3..018b64895ecd 100644
---- a/pkgs/by-name/se/seaweedfs/package.nix
-+++ b/pkgs/by-name/se/seaweedfs/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "seaweedfs";
--  version = "3.82";
-+  version = "3.84";
- 
-   src = fetchFromGitHub {
-     owner = "seaweedfs";
-     repo = "seaweedfs";
-     rev = version;
--    hash = "sha256-cjcqPw1RnwMJLvV8JriOG8/AIQTg5PrSjbDFy5IbxqI=";
-+    hash = "sha256-LdwgO+w8DMxZp5n+RxASWp0LvTBSFd9wYOsxr/oSckk=";
-   };
- 
--  vendorHash = "sha256-NgpdANUf8hZDTAc7HAuE6wqqZ/KlQSio+lNN6Uk9fAI=";
-+  vendorHash = "sha256-35+UA6aOwCd077tNoNg6WzrGyS7170bUIugRsBnB5AQ=";
- 
-   subPackages = [ "weed" ];
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382229
+base-commit: 30d4471a8a2a13b716530d3aad60b9846ea5ff83

@@ -1,15 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/hebbot: make hebbot package configurable
-Date: Thu, 13 Feb 2025 16:07:59 +0000
-Message-ID: <355969.closed.1739462879@nixpkgs.nixlore.dev>
-In-Reply-To: <355969@nixpkgs.nixlore.dev>
-References: <355969@nixpkgs.nixlore.dev>
+Subject: Re: Replacing ofBorg with GitHub Actions
+Date: Sat, 15 Feb 2025 23:41:19 +0000
+Message-ID: <355847.c2661149205@nixpkgs.nixlore.dev>
+In-Reply-To: <355847@nixpkgs.nixlore.dev>
+References: <355847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355969
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2661149205
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Let's say I hit the issue mentioned in [this](https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2614027773) comment. How do I restart the [failed job](https://github.com/NixOS/nixpkgs/actions/runs/13348854637/job/37282807210?pr=377863)? Do I need some additional permissions to do so? (I don't see a Re-run button.) Do I have to rebase to re-trigger?

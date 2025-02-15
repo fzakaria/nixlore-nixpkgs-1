@@ -1,100 +1,349 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] awscli: 1.36.40 -> 1.37.21
-Date: Sat, 15 Feb 2025 02:21:04 +0000
-Message-ID: <382202.patch.06deeb63dc93@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] python312Packages.moto: 5.0.26 -> 5.0.28
+Date: Sat, 15 Feb 2025 02:21:05 +0000
+Message-ID: <382202.patch.39887b09505c@nixpkgs.nixlore.dev>
 In-Reply-To: <382202@nixpkgs.nixlore.dev>
 References: <382202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382202/commits/06deeb63dc93fa1a9233dded32b94641596893aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382202/commits/39887b09505c6dd0af476ff0efe75177617b5930
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/aws/aws-cli/blob/1.37.21/CHANGELOG.rst
+Changelog: https://github.com/getmoto/moto/blob/5.0.28/CHANGELOG.md
 ---
- pkgs/by-name/aw/awscli/package.nix | 32 ++++++++++++++++--------------
- 1 file changed, 17 insertions(+), 15 deletions(-)
+ .../python-modules/moto/default.nix           | 227 +++++++++++++-----
+ 1 file changed, 173 insertions(+), 54 deletions(-)
 
-diff --git a/pkgs/by-name/aw/awscli/package.nix b/pkgs/by-name/aw/awscli/package.nix
-index 73925189d362..daa7e88c83e9 100644
---- a/pkgs/by-name/aw/awscli/package.nix
-+++ b/pkgs/by-name/aw/awscli/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
--  python3,
+diff --git a/pkgs/development/python-modules/moto/default.nix b/pkgs/development/python-modules/moto/default.nix
+index 970791484b51..d824661a8bcd 100644
+--- a/pkgs/development/python-modules/moto/default.nix
++++ b/pkgs/development/python-modules/moto/default.nix
+@@ -9,15 +9,15 @@
+   crc32c,
+   cryptography,
+   docker,
 -  fetchPypi,
-+  python3Packages,
 +  fetchFromGitHub,
-   groff,
-   less,
-   nix-update-script,
-@@ -10,36 +10,38 @@
- }:
+   flask-cors,
+   flask,
+   freezegun,
+   graphql-core,
+   jinja2,
+   joserfc,
+-  jsondiff,
+   jsonpath-ng,
++  jsonschema,
+   multipart,
+   openapi-spec-validator,
+   py-partiql-parser,
+@@ -37,17 +37,21 @@
  
- let
--  self = python3.pkgs.buildPythonApplication rec {
-+  self = python3Packages.buildPythonApplication rec {
-     pname = "awscli";
-     # N.B: if you change this, change botocore and boto3 to a matching version too
-     # check e.g. https://github.com/aws/aws-cli/blob/1.33.21/setup.py
--    version = "1.36.40";
-+    version = "1.37.21";
-     pyproject = true;
+ buildPythonPackage rec {
+   pname = "moto";
+-  version = "5.0.26";
++  version = "5.0.28";
+   pyproject = true;
  
--    src = fetchPypi {
--      inherit pname version;
--      hash = "sha256-4qiPiNwW1cDyY3mv1vJUCX5T6LNMghZOWfQWXbbubfo=";
-+    src = fetchFromGitHub {
-+      owner = "aws";
-+      repo = "aws-cli";
-+      tag = version;
-+      hash = "sha256-gKRWhOhZjGhPVIG6KgCyDqxuyBGbaS8bHD7vnJ4gA+o=";
-     };
+   disabled = pythonOlder "3.8";
  
-     pythonRelaxDeps = [
-       # botocore must not be relaxed
--      "colorama"
-       "docutils"
-       "rsa"
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-aCn1imcKCH58W2P4GDxrctZKFETkIMISJQtzJraakYM=";
++  src = fetchFromGitHub {
++    owner = "getmoto";
++    repo = "moto";
++    tag = version;
++    hash = "sha256-++kkPiI3AOTF+VlvPWhjhuiIjiHQPa3M0Nmh3+1PHSE=";
+   };
+ 
+-  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++  ];
+ 
+   dependencies = [
+     boto3
+@@ -64,56 +68,54 @@ buildPythonPackage rec {
+   optional-dependencies = {
+     all = [
+       antlr4-python3-runtime
+-      aws-xray-sdk
+-      cfn-lint
+-      docker
+-      flask
+-      flask-cors
+-      graphql-core
+       joserfc
+-      jsondiff
+       jsonpath-ng
+-      multipart
++      docker
++      graphql-core
++      pyyaml
++      cfn-lint
++      jsonschema
+       openapi-spec-validator
+-      py-partiql-parser
+       pyparsing
+-      pyyaml
++      py-partiql-parser
++      aws-xray-sdk
+       setuptools
++      multipart
      ];
- 
--    build-system = [
--      python3.pkgs.setuptools
-+    build-system = with python3Packages; [
+     proxy = [
+       antlr4-python3-runtime
+-      aws-xray-sdk
+-      cfn-lint
+-      docker
+-      graphql-core
+       joserfc
+-      jsondiff
+       jsonpath-ng
+-      multipart
++      docker
++      graphql-core
++      pyyaml
++      cfn-lint
+       openapi-spec-validator
+-      py-partiql-parser
+       pyparsing
+-      pyyaml
++      py-partiql-parser
++      aws-xray-sdk
+       setuptools
++      multipart
+     ];
+     server = [
+       antlr4-python3-runtime
+-      aws-xray-sdk
+-      cfn-lint
+-      docker
+-      flask
+-      flask-cors
+-      graphql-core
+       joserfc
+-      jsondiff
+       jsonpath-ng
++      docker
++      graphql-core
++      pyyaml
++      cfn-lint
+       openapi-spec-validator
+-      py-partiql-parser
+       pyparsing
+-      pyyaml
++      py-partiql-parser
++      aws-xray-sdk
+       setuptools
++      flask
++      flask-cors
+     ];
+-    cognitoidp = [ joserfc ];
++    acm = [ ];
++    acmpca = [ ];
++    amp = [ ];
+     apigateway = [
+       pyyaml
+       joserfc
+@@ -123,19 +125,53 @@ buildPythonPackage rec {
+       pyyaml
+       openapi-spec-validator
+     ];
++    applicationautoscaling = [ ];
++    appsync = [
++      graphql-core
++    ];
++    athena = [ ];
++    autoscaling = [ ];
++    awslambda = [
++      docker
++    ];
++    awslambda_simple = [ ];
++    backup = [ ];
++    batch = [
++      docker
++    ];
++    batch_simple = [ ];
++    budgets = [ ];
++    ce = [ ];
+     cloudformation = [
+-      aws-xray-sdk
+-      cfn-lint
++      joserfc
+       docker
+       graphql-core
+-      joserfc
+-      jsondiff
++      pyyaml
++      cfn-lint
+       openapi-spec-validator
+-      py-partiql-parser
+       pyparsing
+-      pyyaml
++      py-partiql-parser
++      aws-xray-sdk
+       setuptools
+     ];
++    cloudfront = [ ];
++    cloudtrail = [ ];
++    cloudwatch = [ ];
++    codebuild = [ ];
++    codecommit = [ ];
++    codepipeline = [ ];
++    cognitoidentity = [ ];
++    cognitoidp = [
++      joserfc
++    ];
++    comprehend = [ ];
++    config = [ ];
++    databrew = [ ];
++    datapipeline = [ ];
++    datasync = [ ];
++    dax = [ ];
++    dms = [ ];
++    ds = [ ];
+     dynamodb = [
+       docker
+       py-partiql-parser
+@@ -144,33 +180,116 @@ buildPythonPackage rec {
+       docker
+       py-partiql-parser
+     ];
+-    events = [ jsonpath-ng ];
+-    glue = [ pyparsing ];
+-    iotdata = [ jsondiff ];
++    ebs = [ ];
++    ec2 = [ ];
++    ec2instanceconnect = [ ];
++    ecr = [ ];
++    ecs = [ ];
++    efs = [ ];
++    eks = [ ];
++    elasticache = [ ];
++    elasticbeanstalk = [ ];
++    elastictranscoder = [ ];
++    elb = [ ];
++    elbv2 = [ ];
++    emr = [ ];
++    emrcontainers = [ ];
++    emrserverless = [ ];
++    es = [ ];
++    events = [
++      jsonpath-ng
++    ];
++    firehose = [ ];
++    forecast = [ ];
++    glacier = [ ];
++    glue = [
++      pyparsing
++    ];
++    greengrass = [ ];
++    guardduty = [ ];
++    iam = [ ];
++    inspector2 = [ ];
++    iot = [ ];
++    iotdata = [ ];
++    ivs = [ ];
++    kinesis = [ ];
++    kinesisvideo = [ ];
++    kinesisvideoarchivedmedia = [ ];
++    kms = [ ];
++    logs = [ ];
++    managedblockchain = [ ];
++    mediaconnect = [ ];
++    medialive = [ ];
++    mediapackage = [ ];
++    mediastore = [ ];
++    mediastoredata = [ ];
++    meteringmarketplace = [ ];
++    mq = [ ];
++    opsworks = [ ];
++    organizations = [ ];
++    panorama = [ ];
++    personalize = [ ];
++    pinpoint = [ ];
++    polly = [ ];
++    quicksight = [
++      jsonschema
++    ];
++    ram = [ ];
++    rds = [ ];
++    redshift = [ ];
++    redshiftdata = [ ];
++    rekognition = [ ];
++    resourcegroups = [ ];
+     resourcegroupstaggingapi = [
+-      cfn-lint
++      joserfc
+       docker
+       graphql-core
+-      joserfc
+-      jsondiff
++      pyyaml
++      cfn-lint
+       openapi-spec-validator
+-      py-partiql-parser
+       pyparsing
+-      pyyaml
++      py-partiql-parser
+     ];
++    route53 = [ ];
++    route53resolver = [ ];
+     s3 = [
+       pyyaml
+       py-partiql-parser
+     ];
++    s3crc32c = [
++      pyyaml
++      py-partiql-parser
++      crc32c
++    ];
++    s3control = [ ];
++    sagemaker = [ ];
++    sdb = [ ];
++    scheduler = [ ];
++    secretsmanager = [ ];
++    servicediscovery = [ ];
++    servicequotas = [ ];
++    ses = [ ];
++    signer = [ ];
+     sns = [ ];
++    sqs = [ ];
++    ssm = [
++      pyyaml
++    ];
++    ssoadmin = [ ];
+     stepfunctions = [
+       antlr4-python3-runtime
+       jsonpath-ng
+     ];
+-    s3crc32c = [
+-      pyyaml
+-      py-partiql-parser
+-      crc32c
++    sts = [ ];
++    support = [ ];
++    swf = [ ];
++    textract = [ ];
++    timestreamwrite = [ ];
++    transcribe = [ ];
++    wafv2 = [ ];
++    xray = [
++      aws-xray-sdk
 +      setuptools
      ];
+   };
  
--    dependencies = with python3.pkgs; [
-+    dependencies = with python3Packages; [
-       botocore
-+      docutils
-       s3transfer
-+      pyyaml
-       colorama
--      docutils
-       rsa
--      pyyaml
-+
-       groff
-       less
-     ];
-@@ -59,14 +61,14 @@ let
-     installCheckPhase = ''
-       runHook preInstallCheck
+@@ -181,7 +300,7 @@ buildPythonPackage rec {
+     pytest-order
+     pytest-xdist
+     pytestCheckHook
+-  ] ++ optional-dependencies.all;
++  ] ++ optional-dependencies.server;
  
--      $out/bin/aws --version | grep "${python3.pkgs.botocore.version}"
-+      $out/bin/aws --version | grep "${python3Packages.botocore.version}"
-       $out/bin/aws --version | grep "${version}"
- 
-       runHook postInstallCheck
-     '';
- 
-     passthru = {
--      python = python3; # for aws_shell
-+      python = python3Packages.python; # for aws_shell
-       updateScript = nix-update-script {
-         extraArgs = [ "--version=skip" ];
-       };
+   # Some tests depend on AWS credentials environment variables to be set.
+   env.AWS_ACCESS_KEY_ID = "ak";

@@ -1,10 +1,12 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "leiserfg" <leiserfg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] glslviewer: refactor
-Date: Sat, 15 Feb 2025 21:31:20 +0000
-Message-ID: <382417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] glslviewer: refactor remove embeded glfw
+Date: Sat, 15 Feb 2025 21:31:21 +0000
+Message-ID: <382417.patch.d40fbfd397bf@nixpkgs.nixlore.dev>
+In-Reply-To: <382417@nixpkgs.nixlore.dev>
+References: <382417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382417/commits/d40fbfd397bfdfc01c7f7bbf2ec85b248bfa0765
 X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,62 @@ Content-Transfer-Encoding: 8bit
 
 Replace the embeded glfw with our own, so the buiding is quicker and the
 program runs nativelly in wayland (til now it ran via XWayland).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add myself (leiserfg) as maintainer.
 ---
+ pkgs/development/tools/glslviewer/default.nix | 26 ++++++++-----------
+ 1 file changed, 11 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382417
-base-commit: 6a09f736fbef868438857aa745077408523c9172
+diff --git a/pkgs/development/tools/glslviewer/default.nix b/pkgs/development/tools/glslviewer/default.nix
+index dc2dc3f7c457..0f7e52074f3a 100644
+--- a/pkgs/development/tools/glslviewer/default.nix
++++ b/pkgs/development/tools/glslviewer/default.nix
+@@ -5,15 +5,9 @@
+   lib,
+   fetchFromGitHub,
+   pkg-config,
+-  libX11,
+-  libXrandr,
+-  libXinerama,
+-  libXcursor,
+-  libXi,
+-  libXext,
+-  libGLU,
+   ffmpeg,
+   ncurses,
++  glfw,
+   Cocoa,
+ }:
+ stdenv.mkDerivation rec {
+@@ -32,22 +26,24 @@ stdenv.mkDerivation rec {
+     pkg-config
+   ];
+   buildInputs = [
+-    libX11
+-    libXrandr
+-    libXinerama
+-    libXcursor
+-    libXi
+-    libXext
+-    libGLU
+     ncurses
+     ffmpeg
++    glfw
+   ] ++ lib.optional stdenv.hostPlatform.isDarwin Cocoa;
+ 
++  # This CMakeLists builds a version of glfw that does not work in wayland
++  patchPhase = ''
++    echo "" > ./deps/vera/deps/CMakeLists.txt
++  '';
++
+   meta = with lib; {
+     description = "Live GLSL coding renderer";
+     homepage = "https://patriciogonzalezvivo.com/2015/glslViewer/";
+     license = licenses.bsd3;
+-    maintainers = [ maintainers.hodapp ];
++    maintainers = [
++      maintainers.hodapp
++      maintainers.leiserfg
++    ];
+     platforms = platforms.unix;
+     mainProgram = "glslViewer";
+     # never built on aarch64-darwin since first introduction in nixpkgs

@@ -1,95 +1,58 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.langchain-community: 0.3.15 -> 0.3.17
-Date: Sat, 15 Feb 2025 02:37:59 +0000
-Message-ID: <382206.patch.b8b54fc95c8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.langchain-chroma: 0.2.0 -> 0.2.2
+Date: Sat, 15 Feb 2025 02:38:00 +0000
+Message-ID: <382206.patch.1aba20200a64@nixpkgs.nixlore.dev>
 In-Reply-To: <382206@nixpkgs.nixlore.dev>
 References: <382206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382206/commits/b8b54fc95c8b193b517e3b83aeb9ed0f73c5ebfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382206/commits/1aba20200a64db61585ca17df8956d66351f83f3
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/langchain-ai/langchain/compare/refs/tags/langchain-community==0.3.15...langchain-community==0.3.17
+Diff: https://github.com/langchain-ai/langchain/compare/refs/tags/langchain-chroma==0.2.0...langchain-chroma==0.2.2
 
-Changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-community==0.3.17
+Changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-chroma==0.2.2
 ---
- .../langchain-community/default.nix           | 19 ++++++-------------
- 1 file changed, 6 insertions(+), 13 deletions(-)
+ .../python-modules/langchain-chroma/default.nix           | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
-index f7e43dae3162..0af7ae2e6267 100644
---- a/pkgs/development/python-modules/langchain-community/default.nix
-+++ b/pkgs/development/python-modules/langchain-community/default.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
- 
-   # build-system
+diff --git a/pkgs/development/python-modules/langchain-chroma/default.nix b/pkgs/development/python-modules/langchain-chroma/default.nix
+index 53641f07cf33..f074d7f3f53a 100644
+--- a/pkgs/development/python-modules/langchain-chroma/default.nix
++++ b/pkgs/development/python-modules/langchain-chroma/default.nix
+@@ -6,28 +6,28 @@
+   langchain-core,
+   langchain-tests,
+   numpy,
 -  poetry-core,
 +  pdm-backend,
- 
-   # dependencies
-   aiohttp,
-@@ -13,16 +13,13 @@
-   langchain,
-   langchain-core,
-   langsmith,
-+  numpy,
-   pydantic-settings,
-   pyyaml,
-   requests,
-   sqlalchemy,
-   tenacity,
- 
--  # optional-dependencies
--  typer,
--  numpy,
--
-   # tests
-   httpx,
-   langchain-tests,
-@@ -39,19 +36,19 @@
+   pytestCheckHook,
+   pytest-asyncio,
+ }:
  
  buildPythonPackage rec {
-   pname = "langchain-community";
--  version = "0.3.15";
-+  version = "0.3.17";
+   pname = "langchain-chroma";
+-  version = "0.2.0";
++  version = "0.2.2";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langchain";
-     tag = "langchain-community==${version}";
--    hash = "sha256-2/Zrl/wED/zm1m+NqgAD4AdrEh/LjFOeQoOSSM05e+s=";
-+    hash = "sha256-+10Q8em74G5RU6VtDqhQJuDsjJ4/EjGM4a3xQzs3Qzo=";
+     tag = "langchain-chroma==${version}";
+-    hash = "sha256-9YxWLc8SaxTl7LwbK0FGzl2WtkWJzTHxm3VRYFGB5To=";
++    hash = "sha256-GFDaUA0E25YDHYLwrpsAuOiBWFvHByl61XhwK5NmJbg=";
    };
  
-   sourceRoot = "${src.name}/libs/community";
+   sourceRoot = "${src.name}/libs/partners/chroma";
+ 
+   patches = [ ./001-async-test.patch ];
  
 -  build-system = [ poetry-core ];
 +  build-system = [ pdm-backend ];
  
-   pythonRelaxDeps = [
-     "numpy"
-@@ -66,6 +63,7 @@ buildPythonPackage rec {
-     langchain
-     langchain-core
-     langsmith
-+    numpy
-     pydantic-settings
-     pyyaml
-     requests
-@@ -73,11 +71,6 @@ buildPythonPackage rec {
-     tenacity
-   ];
+   pythonRelaxDeps = [ "numpy" ];
  
--  optional-dependencies = {
--    cli = [ typer ];
--    numpy = [ numpy ];
--  };
--
-   pythonImportsCheck = [ "langchain_community" ];
- 
-   nativeCheckInputs = [

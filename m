@@ -1,142 +1,115 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] python312Packages.s3fs: enable fixed tests
-Date: Sat, 15 Feb 2025 02:21:09 +0000
-Message-ID: <382202.patch.90bfc1de2292@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] python312Packages.gcsfs: 2024.2.0 -> 2025.2.0
+Date: Sat, 15 Feb 2025 02:21:10 +0000
+Message-ID: <382202.patch.ab0eef871df3@nixpkgs.nixlore.dev>
 In-Reply-To: <382202@nixpkgs.nixlore.dev>
 References: <382202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382202/commits/90bfc1de229298c58b8b108912456051136a810a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382202/commits/ab0eef871df33db880bd185f4d41670195414243
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/s3fs/default.nix           | 92 ++-----------------
- 1 file changed, 8 insertions(+), 84 deletions(-)
+Diff: https://github.com/fsspec/gcsfs/compare/refs/tags/2024.2.0...2025.2.0
 
-diff --git a/pkgs/development/python-modules/s3fs/default.nix b/pkgs/development/python-modules/s3fs/default.nix
-index af5ae376c84f..71832865e313 100644
---- a/pkgs/development/python-modules/s3fs/default.nix
-+++ b/pkgs/development/python-modules/s3fs/default.nix
-@@ -3,9 +3,6 @@
-   buildPythonPackage,
+Changelog: https://github.com/fsspec/gcsfs/raw/2025.2.0/docs/source/changelog.rst
+---
+ .../python-modules/gcsfs/default.nix          | 40 ++++++++++---------
+ 1 file changed, 22 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gcsfs/default.nix b/pkgs/development/python-modules/gcsfs/default.nix
+index e1cb3e8cc164..a6d230bbe8d3 100644
+--- a/pkgs/development/python-modules/gcsfs/default.nix
++++ b/pkgs/development/python-modules/gcsfs/default.nix
+@@ -4,51 +4,57 @@
    fetchFromGitHub,
+   pytestCheckHook,
+   pythonOlder,
++  setuptools,
+   google-auth,
+   google-auth-oauthlib,
+   google-cloud-storage,
+   requests,
+   decorator,
+   fsspec,
+-  ujson,
++  fusepy,
+   aiohttp,
+   crcmod,
+   pytest-timeout,
+-  pytest-vcr,
+-  vcrpy,
++  pytest-asyncio,
+ }:
  
--  # buildInputs
--  docutils,
--
-   # build-system
-   setuptools,
+ buildPythonPackage rec {
+   pname = "gcsfs";
+-  version = "2024.2.0";
+-  format = "setuptools";
++  version = "2025.2.0";
++  pyproject = true;
  
-@@ -33,20 +30,21 @@ buildPythonPackage rec {
-     hash = "sha256-nnfvccORDspj54sRxL3d0hn4MpzKYGKE2Kl0v/wLaNw=";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "fsspec";
+-    repo = pname;
++    repo = "gcsfs";
+     tag = version;
+-    hash = "sha256-6O09lP2cWLzeMTBathb3O/tVGZPEHSqujfUPWZIBUJI=";
++    hash = "sha256-1nPhttEmGI8jreMe5hwOZRALJa5QTNOw2McisV+cR54=";
    };
  
--  buildInputs = [ docutils ];
--
--  build-system = [ setuptools ];
--
--  pythonRelaxDeps = [
--    "fsspec"
+-  propagatedBuildInputs = [
 +  build-system = [
 +    setuptools
-   ];
- 
-   dependencies = [
-     aiobotocore
--    aiohttp
++  ];
++
++  dependencies = [
+     aiohttp
+-    crcmod
+     decorator
      fsspec
-+    aiohttp
+     google-auth
+     google-auth-oauthlib
+     google-cloud-storage
+     requests
+-    ujson
    ];
  
 +  optional-dependencies = {
-+    awscli = aiobotocore.optional-dependencies.awscli;
-+    boto3 = aiobotocore.optional-dependencies.boto3;
++    gcsfuse = [ fusepy ];
++    crc = [ crcmod ];
 +  };
 +
-   pythonImportsCheck = [ "s3fs" ];
- 
    nativeCheckInputs = [
-@@ -59,80 +57,6 @@ buildPythonPackage rec {
-   disabledTests = [
-     # require network access
-     "test_async_close"
--
--    # AssertionError: assert ['x', 'y'] == []
--    "test_with_data"
--
--    # AssertionError: assert ['1', 'x', 'y'] == []
--    "test_clear_empty"
--    "test_no_dircache"
--
--    # KeyError: 'ChecksumAlgorithm'
--    "test_info"
--
--    # KeyError:
--    # del d[1]
--    "test_complex_keys"
--
--    # TypeError: string indices must be integers, not 'str'
--    "test_bucket_versioning"
--    "test_bulk_delete"
--    "test_copy_with_source_and_destination_as_list"
--    "test_cp_directory_recursive"
--    "test_dynamic_add_rm"
--    "test_get_directory_to_existing_directory"
--    "test_get_directory_to_new_directory"
--    "test_get_directory_without_files_with_same_name_prefix"
--    "test_get_file_info_with_selector"
--    "test_get_file_to_existing_directory"
--    "test_get_file_to_file_in_existing_directory"
--    "test_get_file_to_file_in_new_directory"
--    "test_get_file_to_new_directory"
--    "test_get_glob_edge_cases"
--    "test_get_glob_to_existing_directory"
--    "test_get_glob_to_new_directory"
--    "test_get_list_of_files_to_existing_directory"
--    "test_get_list_of_files_to_new_directory"
--    "test_get_with_source_and_destination_as_list"
--    "test_move[False]"
--    "test_move[True]"
--    "test_new_bucket"
--    "test_new_bucket_auto"
--    "test_pipe_exclusive"
--    "test_put_directory_recursive"
--    "test_put_directory_to_existing_directory"
--    "test_put_directory_to_new_directory"
--    "test_put_directory_without_files_with_same_name_prefix"
--    "test_put_file_to_existing_directory"
--    "test_put_file_to_file_in_existing_directory"
--    "test_put_file_to_file_in_new_directory"
--    "test_put_file_to_new_directory"
--    "test_put_glob_edge_cases"
--    "test_put_glob_to_existing_directory"
--    "test_put_glob_to_new_directory"
--    "test_put_list_of_files_to_existing_directory"
--    "test_put_list_of_files_to_new_directory"
--    "test_rm"
--    "test_rm_invalidates_cache"
--    "test_rm_recursive_folder"
--    "test_s3_big_ls"
--    "test_s3fs_etag_preserving_multipart_copy"
--    "test_tags"
--
--    # ExceptionGroup: errors while tearing down <Function test_copy_two_files_new_directory> (2 sub-exceptions)
--    "test_copy_directory_to_existing_directory"
--    "test_copy_directory_to_new_directory"
--    "test_copy_directory_without_files_with_same_name_prefix"
--    "test_copy_file_to_existing_directory"
--    "test_copy_file_to_file_in_existing_directory"
--    "test_copy_file_to_file_in_new_directory"
--    "test_copy_file_to_new_directory"
--    "test_copy_glob_edge_cases"
--    "test_copy_glob_to_existing_directory"
--    "test_copy_glob_to_new_directory"
--    "test_copy_list_of_files_to_existing_directory"
--    "test_copy_list_of_files_to_new_directory"
--    "test_copy_two_files_new_directory"
+-    pytest-vcr
+     pytest-timeout
++    pytest-asyncio
+     pytestCheckHook
+-    vcrpy
    ];
  
-   __darwinAllowLocalNetworking = true;
+   disabledTests = [
+@@ -65,15 +71,13 @@ buildPythonPackage rec {
+     "gcsfs/tests/test_inventory_report_listing.py"
+   ];
+ 
+-  pytestFlagsArray = [ "-x" ];
+-
+   pythonImportsCheck = [ "gcsfs" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Convenient Filesystem interface over GCS";
+     homepage = "https://github.com/fsspec/gcsfs";
+     changelog = "https://github.com/fsspec/gcsfs/raw/${version}/docs/source/changelog.rst";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ nbren12 ];
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ nbren12 ];
+   };
+ }

@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: remove redundant fetchCargoVendor section
-Date: Sat, 15 Feb 2025 12:15:17 +0000
-Message-ID: <382296.merged.1739621717@nixpkgs.nixlore.dev>
-In-Reply-To: <382296@nixpkgs.nixlore.dev>
-References: <382296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages: unbreak many packages
+Date: Sat, 15 Feb 2025 12:16:14 +0000
+Message-ID: <382295.rc1957104873@nixpkgs.nixlore.dev>
+In-Reply-To: <382295.patch.2bee06ff1cf4@nixpkgs.nixlore.dev>
+References: <382295@nixpkgs.nixlore.dev> <382295.patch.2bee06ff1cf4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382296
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382295#discussion_r1957104873
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39706cd65f7daa433d2b00c960705673ccd70eb3.
+> diff --git a/maintainers/scripts/haskell/unbreak.nu b/maintainers/scripts/haskell/unbreak.nu
+> @@ -0,0 +1,34 @@
+> [...]
+> +      log info $"($package) is still broken."
+> +      log debug $"($package) build log:\n($res.stderr)"
+> +      return true
+> +    }
+> +}
+> +
+> +def main [] {
+> +    # Technically the par-each + sed -i could cause a race condition accessing that file, but it's unlikely that we get
+
+You can avoid this problem altogether by using `flock(2)` on Linux (and `pkgs.flock` has an implementation that works on macOS apparently) to acquire / wait for an exclusive lock on `broken.yaml` in order to edit it.

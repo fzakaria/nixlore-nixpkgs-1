@@ -1,47 +1,46 @@
-From: "refi64" <refi64@users.noreply.github.com>
+From: "re:fi.64" <hello@refi64.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uv: Use system jemalloc
-Date: Sat, 15 Feb 2025 02:32:37 +0000
-Message-ID: <382205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uv: Use system jemalloc
+Date: Sat, 15 Feb 2025 02:32:38 +0000
+Message-ID: <382205.patch.ccb1480d93f1@nixpkgs.nixlore.dev>
+In-Reply-To: <382205@nixpkgs.nixlore.dev>
+References: <382205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382205/commits/ccb1480d93f16c7034752798c3831d7773d8a021
 X-GitHub-Login: refi64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jemalloc-sys hardcodes the build system's pagesize (#202863), making it incompatible with systems that don't have the standard 4k page size (such as Asahi Linux).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+jemalloc-sys hardcodes the build system's pagesize (#202863), making it
+incompatible with systems that don't have the standard 4k page size
+(such as Asahi Linux).
 ---
+ pkgs/by-name/uv/uv/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382205
-base-commit: cdae5322d760a8c9cd99ad43fbd6c2cd5fb5c962
+diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
+index 39ca6935e304..731cfe04d77d 100644
+--- a/pkgs/by-name/uv/uv/package.nix
++++ b/pkgs/by-name/uv/uv/package.nix
+@@ -4,6 +4,9 @@
+   rustPlatform,
+   fetchFromGitHub,
+ 
++  # buildInputs
++  rust-jemalloc-sys,
++
+   # nativeBuildInputs
+   cmake,
+   installShellFiles,
+@@ -29,6 +32,10 @@ rustPlatform.buildRustPackage rec {
+   useFetchCargoVendor = true;
+   cargoHash = "sha256-dop61TB9w2r+our4DiKzPvw9lI07cx9bT0Ujtvhko1E=";
+ 
++  buildInputs = [
++    rust-jemalloc-sys
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     installShellFiles

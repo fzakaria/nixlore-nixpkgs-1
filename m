@@ -1,43 +1,19 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] whisper-cpp: quote paths
-Date: Sat, 15 Feb 2025 19:17:19 +0000
-Message-ID: <382394.patch.20b19da25782@nixpkgs.nixlore.dev>
-In-Reply-To: <382394@nixpkgs.nixlore.dev>
-References: <382394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ember-language-server: init at 2.30.5
+Date: Sat, 15 Feb 2025 19:18:44 +0000
+Message-ID: <382209.c2661053598@nixpkgs.nixlore.dev>
+In-Reply-To: <382209@nixpkgs.nixlore.dev>
+References: <382209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382394/commits/20b19da257825f31b23dea7a0eb264a504bbf847
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382209#issuecomment-2661053598
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wh/whisper-cpp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Please reorder and squash the commits into this (in this order):
+- `maintainers: add ThaoTranLePhuong`
+- `ember-language-server: init at 2.30.5`
 
-diff --git a/pkgs/by-name/wh/whisper-cpp/package.nix b/pkgs/by-name/wh/whisper-cpp/package.nix
-index 59d6c4d09837..55c0d357e5d8 100644
---- a/pkgs/by-name/wh/whisper-cpp/package.nix
-+++ b/pkgs/by-name/wh/whisper-cpp/package.nix
-@@ -156,9 +156,9 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     # Add "whisper-cpp" prefix before every command
-     mv -v "$out/bin/"{quantize,whisper-quantize}
- 
--    install -v -D -m755 $src/models/download-ggml-model.sh $out/bin/whisper-cpp-download-ggml-model
-+    install -v -D -m755 "$src/models/download-ggml-model.sh" "$out/bin/whisper-cpp-download-ggml-model"
- 
--    wrapProgram $out/bin/whisper-cpp-download-ggml-model \
-+    wrapProgram "$out/bin/whisper-cpp-download-ggml-model" \
-       --prefix PATH : ${lib.makeBinPath [ wget ]}
-   '';
- 
-@@ -168,7 +168,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
- 
-   installCheckPhase = ''
-     runHook preInstallCheck
--    $out/bin/whisper-cli --help >/dev/null
-+    "$out/bin/whisper-cli" --help >/dev/null
-     runHook postInstallCheck
-   '';
- 
+`git rebase -i` can be used to do that

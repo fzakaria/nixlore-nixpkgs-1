@@ -1,32 +1,29 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tailwindcss_4: init at 4.0.6
-Date: Sat, 15 Feb 2025 23:35:47 +0000
-Message-ID: <382426.rc1957209475@nixpkgs.nixlore.dev>
-In-Reply-To: <382426.patch.9cd477490867@nixpkgs.nixlore.dev>
-References: <382426@nixpkgs.nixlore.dev> <382426.patch.9cd477490867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apykuma: init at 1.2.0
+Date: Sat, 15 Feb 2025 23:37:36 +0000
+Message-ID: <382316.c2661148404@nixpkgs.nixlore.dev>
+In-Reply-To: <382316@nixpkgs.nixlore.dev>
+References: <382316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382426#discussion_r1957209475
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382316#issuecomment-2661148404
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tailwindcss_4/package.nix b/pkgs/by-name/ta/tailwindcss_4/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +    wrapProgram $out/bin/tailwindcss --prefix LD_LIBRARY_PATH : ${
-> +      lib.makeLibraryPath [ stdenv.cc.cc.lib ]
-> +    }
-> +  '';
-> +
-> +  passthru.tests.helptext = runCommand "tailwindcss-test-helptext" { } ''
-> +    ${tailwindcss_4}/bin/tailwindcss --help > $out
-> +  '';
+## `nixpkgs-review` result
 
-```suggestion
-  nativeInstallCheckInputs = [ versionCheckHook ];
-  doInstallCheck = true;
-  versionCheckProgramArg = "--help";
-```
-I think using `versionCheckHook` is a better test in this case.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382316`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.apykuma
+- python312Packages.apykuma.dist
+- python313Packages.apykuma
+- python313Packages.apykuma.dist

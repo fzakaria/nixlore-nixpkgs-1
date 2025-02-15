@@ -1,72 +1,106 @@
-From: "nayeko" <196556004+nayeko@users.noreply.github.com>
+From: "deoktr" <deoktr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] android-tools: 35.0.1 -> 35.0.2
-Date: Sat, 15 Feb 2025 18:17:02 +0000
-Message-ID: <382382.patch.55f1687f4730@nixpkgs.nixlore.dev>
-In-Reply-To: <382382@nixpkgs.nixlore.dev>
-References: <382382@nixpkgs.nixlore.dev>
+Subject: nixos/podman: AppArmor enabled but not found by Podman
+Date: Sat, 15 Feb 2025 18:19:27 +0000
+Message-ID: <382383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382382/commits/55f1687f4730c4dca7279dbacb6ec2c19292462e
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382383
+X-GitHub-Login: deoktr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/android-tools/default.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/tools/misc/android-tools/default.nix b/pkgs/tools/misc/android-tools/default.nix
-index dc02d033ce7d..f63575134b34 100644
---- a/pkgs/tools/misc/android-tools/default.nix
-+++ b/pkgs/tools/misc/android-tools/default.nix
-@@ -14,8 +14,9 @@
-   brotli,
-   lz4,
-   zstd,
--  libusb1,
-   pcre2,
-+  fmt,
-+  udev,
- }:
- 
- let
-@@ -24,11 +25,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "android-tools";
--  version = "35.0.1";
-+  version = "35.0.2";
- 
-   src = fetchurl {
-     url = "https://github.com/nmeum/android-tools/releases/download/${version}/android-tools-${version}.tar.xz";
--    hash = "sha256-ZUAwx/ltJdciTNaGH6wUoEPPHTmA9AKIzfviGflP+vk=";
-+    hash = "sha256-0sMiIoAxXzbYv6XALXYytH42W/4ud+maNWT7ZXbwQJc=";
-   };
- 
-   nativeBuildInputs = [
-@@ -46,8 +47,9 @@ stdenv.mkDerivation rec {
-     brotli
-     lz4
-     zstd
--    libusb1
-     pcre2
-+    fmt
-+    udev
-   ];
- 
-   propagatedBuildInputs = [ pythonEnv ];
-@@ -56,6 +58,13 @@ stdenv.mkDerivation rec {
-     export GOCACHE=$TMPDIR/go-cache
-   '';
- 
-+  # android-tools uses libusb API that has not been released yet
-+  # use newer bundled libusb until the new libusb release arrive
-+  cmakeFlags = [
-+    (lib.cmakeBool "ANDROID_TOOLS_LIBUSB_ENABLE_UDEV" true)
-+    (lib.cmakeBool "ANDROID_TOOLS_USE_BUNDLED_LIBUSB" true)
-+  ];
-+
-   meta = {
-     description = "Android SDK platform tools";
-     longDescription = ''
+- Stable (24.11)
+
+### Describe the bug
+
+Podman doesn't find AppArmor to load profile with `--security-opt apparmor=` flag.
+
+### Steps to reproduce
+
+With this Nix config:
+
+```nix
+security.apparmor.enable = true;
+virtualisation.podman.enable = true;
+security.apparmor.policies.foo.profile = ''
+  profile foo {
+    /tmp r,
+  }
+'';
+```
+
+Making sure AppArmor is running and profile `foo` is loaded:
+
+```bash
+sudo aa-status
+apparmor module is loaded.
+# ...
+1 profiles are in complain mode.
+   foo
+```
+
+Run:
+
+```bash
+sudo podman run --rm -it --security-opt apparmor=foo bash
+```
+
+Output:
+
+```
+Error: apparmor profile "foo" specified, but Apparmor is not enabled on this system
+```
+
+### Expected behaviour
+
+Expected the container to start with the Apparmor profile loaded on it.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+Documentation for [--security-opt with Podman](https://docs.podman.io/en/v4.6.0/markdown/options/security-opt.html) and [--security-opt with Apparmor in Docker](https://docs.docker.com/engine/security/apparmor/).
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.11, NixOS, 25.05 (Warbler), 25.05.20250126.852ff1d`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `not found`
+
+### Notify maintainers
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/382383

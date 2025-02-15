@@ -1,19 +1,385 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DELETE THIS WRONG ISSUE IF POSSIBLE
-Date: Sat, 15 Feb 2025 15:34:23 +0000
-Message-ID: <382266.c2660973635@nixpkgs.nixlore.dev>
-In-Reply-To: <382266@nixpkgs.nixlore.dev>
-References: <382266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: update on 2025-02-15
+Date: Sat, 15 Feb 2025 15:35:15 +0000
+Message-ID: <382327.c2660973930@nixpkgs.nixlore.dev>
+In-Reply-To: <382327@nixpkgs.nixlore.dev>
+References: <382327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382266#issuecomment-2660973635
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382327#issuecomment-2660973930
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the option I mentioned: `systemd.packages`.
+## `nixpkgs-review` result
 
-> Yes, I'm not enabling them via `systemctl`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-You wrote a `systemctl enable` command above. As I said, that won't work for any service.
+Command: `nixpkgs-review pr 382327`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- astroid
+
+  :white_check_mark: 83 packages built:
+
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- tests.vim.test_vim_with_vim_nix_using_plug
+- vim-full
+- vim-full.xxd
+- vimPlugins.avante-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.corePlugins
+- vimPlugins.lspecho-nvim
+- vimPlugins.nvim-treesitter-parsers.apex
+- vimPlugins.nvim-treesitter-parsers.asm
+- vimPlugins.nvim-treesitter-parsers.bash
+- vimPlugins.nvim-treesitter-parsers.c
+- vimPlugins.nvim-treesitter-parsers.c_sharp
+- vimPlugins.nvim-treesitter-parsers.cpp
+- vimPlugins.nvim-treesitter-parsers.css
+- vimPlugins.nvim-treesitter-parsers.cue
+- vimPlugins.nvim-treesitter-parsers.desktop
+- vimPlugins.nvim-treesitter-parsers.djot
+- vimPlugins.nvim-treesitter-parsers.dtd
+- vimPlugins.nvim-treesitter-parsers.earthfile
+- vimPlugins.nvim-treesitter-parsers.elixir
+- vimPlugins.nvim-treesitter-parsers.enforce
+- vimPlugins.nvim-treesitter-parsers.erlang
+- vimPlugins.nvim-treesitter-parsers.fsharp
+- vimPlugins.nvim-treesitter-parsers.gleam
+- vimPlugins.nvim-treesitter-parsers.go
+- vimPlugins.nvim-treesitter-parsers.godot_resource
+- vimPlugins.nvim-treesitter-parsers.gotmpl
+- vimPlugins.nvim-treesitter-parsers.gren
+- vimPlugins.nvim-treesitter-parsers.haskell
+- vimPlugins.nvim-treesitter-parsers.heex
+- vimPlugins.nvim-treesitter-parsers.helm
+- vimPlugins.nvim-treesitter-parsers.html
+- vimPlugins.nvim-treesitter-parsers.http
+- vimPlugins.nvim-treesitter-parsers.idl
+- vimPlugins.nvim-treesitter-parsers.janet_simple
+- vimPlugins.nvim-treesitter-parsers.java
+- vimPlugins.nvim-treesitter-parsers.javascript
+- vimPlugins.nvim-treesitter-parsers.jinja
+- vimPlugins.nvim-treesitter-parsers.jinja_inline
+- vimPlugins.nvim-treesitter-parsers.json
+- vimPlugins.nvim-treesitter-parsers.julia
+- vimPlugins.nvim-treesitter-parsers.leo
+- vimPlugins.nvim-treesitter-parsers.lua
+- vimPlugins.nvim-treesitter-parsers.matlab
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.nix
+- vimPlugins.nvim-treesitter-parsers.nu
+- vimPlugins.nvim-treesitter-parsers.objc
+- vimPlugins.nvim-treesitter-parsers.ocaml
+- vimPlugins.nvim-treesitter-parsers.ocaml_interface
+- vimPlugins.nvim-treesitter-parsers.ocamllex
+- vimPlugins.nvim-treesitter-parsers.perl
+- vimPlugins.nvim-treesitter-parsers.php
+- vimPlugins.nvim-treesitter-parsers.php_only
+- vimPlugins.nvim-treesitter-parsers.printf
+- vimPlugins.nvim-treesitter-parsers.python
+- vimPlugins.nvim-treesitter-parsers.query
+- vimPlugins.nvim-treesitter-parsers.razor
+- vimPlugins.nvim-treesitter-parsers.rst
+- vimPlugins.nvim-treesitter-parsers.ruby
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-treesitter-parsers.sflog
+- vimPlugins.nvim-treesitter-parsers.solidity
+- vimPlugins.nvim-treesitter-parsers.soql
+- vimPlugins.nvim-treesitter-parsers.sosl
+- vimPlugins.nvim-treesitter-parsers.superhtml
+- vimPlugins.nvim-treesitter-parsers.swift
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.tsx
+- vimPlugins.nvim-treesitter-parsers.typescript
+- vimPlugins.nvim-treesitter-parsers.typst
+- vimPlugins.nvim-treesitter-parsers.v
+- vimPlugins.nvim-treesitter-parsers.vhdl
+- vimPlugins.nvim-treesitter-parsers.vhs
+- vimPlugins.nvim-treesitter-parsers.xml
+- vimPlugins.nvim-treesitter-parsers.ziggy
+- vimPlugins.nvim-treesitter-parsers.ziggy_schema
+- vimPlugins.syntax-tree-surfer
+- vimPlugins.telescope-fzf-native-nvim
+- vimPluginsUpdater
+- vimacs
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- astroid
+
+  :white_check_mark: 83 packages built:
+
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- tests.vim.test_vim_with_vim_nix_using_plug
+- vim-full
+- vim-full.xxd
+- vimPlugins.avante-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.corePlugins
+- vimPlugins.lspecho-nvim
+- vimPlugins.nvim-treesitter-parsers.apex
+- vimPlugins.nvim-treesitter-parsers.asm
+- vimPlugins.nvim-treesitter-parsers.bash
+- vimPlugins.nvim-treesitter-parsers.c
+- vimPlugins.nvim-treesitter-parsers.c_sharp
+- vimPlugins.nvim-treesitter-parsers.cpp
+- vimPlugins.nvim-treesitter-parsers.css
+- vimPlugins.nvim-treesitter-parsers.cue
+- vimPlugins.nvim-treesitter-parsers.desktop
+- vimPlugins.nvim-treesitter-parsers.djot
+- vimPlugins.nvim-treesitter-parsers.dtd
+- vimPlugins.nvim-treesitter-parsers.earthfile
+- vimPlugins.nvim-treesitter-parsers.elixir
+- vimPlugins.nvim-treesitter-parsers.enforce
+- vimPlugins.nvim-treesitter-parsers.erlang
+- vimPlugins.nvim-treesitter-parsers.fsharp
+- vimPlugins.nvim-treesitter-parsers.gleam
+- vimPlugins.nvim-treesitter-parsers.go
+- vimPlugins.nvim-treesitter-parsers.godot_resource
+- vimPlugins.nvim-treesitter-parsers.gotmpl
+- vimPlugins.nvim-treesitter-parsers.gren
+- vimPlugins.nvim-treesitter-parsers.haskell
+- vimPlugins.nvim-treesitter-parsers.heex
+- vimPlugins.nvim-treesitter-parsers.helm
+- vimPlugins.nvim-treesitter-parsers.html
+- vimPlugins.nvim-treesitter-parsers.http
+- vimPlugins.nvim-treesitter-parsers.idl
+- vimPlugins.nvim-treesitter-parsers.janet_simple
+- vimPlugins.nvim-treesitter-parsers.java
+- vimPlugins.nvim-treesitter-parsers.javascript
+- vimPlugins.nvim-treesitter-parsers.jinja
+- vimPlugins.nvim-treesitter-parsers.jinja_inline
+- vimPlugins.nvim-treesitter-parsers.json
+- vimPlugins.nvim-treesitter-parsers.julia
+- vimPlugins.nvim-treesitter-parsers.leo
+- vimPlugins.nvim-treesitter-parsers.lua
+- vimPlugins.nvim-treesitter-parsers.matlab
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.nix
+- vimPlugins.nvim-treesitter-parsers.nu
+- vimPlugins.nvim-treesitter-parsers.objc
+- vimPlugins.nvim-treesitter-parsers.ocaml
+- vimPlugins.nvim-treesitter-parsers.ocaml_interface
+- vimPlugins.nvim-treesitter-parsers.ocamllex
+- vimPlugins.nvim-treesitter-parsers.perl
+- vimPlugins.nvim-treesitter-parsers.php
+- vimPlugins.nvim-treesitter-parsers.php_only
+- vimPlugins.nvim-treesitter-parsers.printf
+- vimPlugins.nvim-treesitter-parsers.python
+- vimPlugins.nvim-treesitter-parsers.query
+- vimPlugins.nvim-treesitter-parsers.razor
+- vimPlugins.nvim-treesitter-parsers.rst
+- vimPlugins.nvim-treesitter-parsers.ruby
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-treesitter-parsers.sflog
+- vimPlugins.nvim-treesitter-parsers.solidity
+- vimPlugins.nvim-treesitter-parsers.soql
+- vimPlugins.nvim-treesitter-parsers.sosl
+- vimPlugins.nvim-treesitter-parsers.superhtml
+- vimPlugins.nvim-treesitter-parsers.swift
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.tsx
+- vimPlugins.nvim-treesitter-parsers.typescript
+- vimPlugins.nvim-treesitter-parsers.typst
+- vimPlugins.nvim-treesitter-parsers.v
+- vimPlugins.nvim-treesitter-parsers.vhdl
+- vimPlugins.nvim-treesitter-parsers.vhs
+- vimPlugins.nvim-treesitter-parsers.xml
+- vimPlugins.nvim-treesitter-parsers.ziggy
+- vimPlugins.nvim-treesitter-parsers.ziggy_schema
+- vimPlugins.syntax-tree-surfer
+- vimPlugins.telescope-fzf-native-nvim
+- vimPluginsUpdater
+- vimacs
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 84 packages built:
+
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- tests.vim.test_vim_with_vim_nix_using_plug
+- vim-darwin
+- vim-darwin.xxd
+- vim-full
+- vim-full.xxd
+- vimPlugins.avante-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.corePlugins
+- vimPlugins.lspecho-nvim
+- vimPlugins.nvim-treesitter-parsers.apex
+- vimPlugins.nvim-treesitter-parsers.asm
+- vimPlugins.nvim-treesitter-parsers.bash
+- vimPlugins.nvim-treesitter-parsers.c
+- vimPlugins.nvim-treesitter-parsers.c_sharp
+- vimPlugins.nvim-treesitter-parsers.cpp
+- vimPlugins.nvim-treesitter-parsers.css
+- vimPlugins.nvim-treesitter-parsers.cue
+- vimPlugins.nvim-treesitter-parsers.desktop
+- vimPlugins.nvim-treesitter-parsers.djot
+- vimPlugins.nvim-treesitter-parsers.dtd
+- vimPlugins.nvim-treesitter-parsers.earthfile
+- vimPlugins.nvim-treesitter-parsers.elixir
+- vimPlugins.nvim-treesitter-parsers.enforce
+- vimPlugins.nvim-treesitter-parsers.erlang
+- vimPlugins.nvim-treesitter-parsers.fsharp
+- vimPlugins.nvim-treesitter-parsers.gleam
+- vimPlugins.nvim-treesitter-parsers.go
+- vimPlugins.nvim-treesitter-parsers.godot_resource
+- vimPlugins.nvim-treesitter-parsers.gotmpl
+- vimPlugins.nvim-treesitter-parsers.gren
+- vimPlugins.nvim-treesitter-parsers.haskell
+- vimPlugins.nvim-treesitter-parsers.heex
+- vimPlugins.nvim-treesitter-parsers.helm
+- vimPlugins.nvim-treesitter-parsers.html
+- vimPlugins.nvim-treesitter-parsers.http
+- vimPlugins.nvim-treesitter-parsers.idl
+- vimPlugins.nvim-treesitter-parsers.janet_simple
+- vimPlugins.nvim-treesitter-parsers.java
+- vimPlugins.nvim-treesitter-parsers.javascript
+- vimPlugins.nvim-treesitter-parsers.jinja
+- vimPlugins.nvim-treesitter-parsers.jinja_inline
+- vimPlugins.nvim-treesitter-parsers.json
+- vimPlugins.nvim-treesitter-parsers.julia
+- vimPlugins.nvim-treesitter-parsers.leo
+- vimPlugins.nvim-treesitter-parsers.lua
+- vimPlugins.nvim-treesitter-parsers.matlab
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.nix
+- vimPlugins.nvim-treesitter-parsers.nu
+- vimPlugins.nvim-treesitter-parsers.objc
+- vimPlugins.nvim-treesitter-parsers.ocaml
+- vimPlugins.nvim-treesitter-parsers.ocaml_interface
+- vimPlugins.nvim-treesitter-parsers.ocamllex
+- vimPlugins.nvim-treesitter-parsers.perl
+- vimPlugins.nvim-treesitter-parsers.php
+- vimPlugins.nvim-treesitter-parsers.php_only
+- vimPlugins.nvim-treesitter-parsers.printf
+- vimPlugins.nvim-treesitter-parsers.python
+- vimPlugins.nvim-treesitter-parsers.query
+- vimPlugins.nvim-treesitter-parsers.razor
+- vimPlugins.nvim-treesitter-parsers.rst
+- vimPlugins.nvim-treesitter-parsers.ruby
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-treesitter-parsers.sflog
+- vimPlugins.nvim-treesitter-parsers.solidity
+- vimPlugins.nvim-treesitter-parsers.soql
+- vimPlugins.nvim-treesitter-parsers.sosl
+- vimPlugins.nvim-treesitter-parsers.superhtml
+- vimPlugins.nvim-treesitter-parsers.swift
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.tsx
+- vimPlugins.nvim-treesitter-parsers.typescript
+- vimPlugins.nvim-treesitter-parsers.typst
+- vimPlugins.nvim-treesitter-parsers.v
+- vimPlugins.nvim-treesitter-parsers.vhdl
+- vimPlugins.nvim-treesitter-parsers.vhs
+- vimPlugins.nvim-treesitter-parsers.xml
+- vimPlugins.nvim-treesitter-parsers.ziggy
+- vimPlugins.nvim-treesitter-parsers.ziggy_schema
+- vimPlugins.syntax-tree-surfer
+- vimPlugins.telescope-fzf-native-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 84 packages built:
+
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- tests.vim.test_vim_with_vim_nix_using_plug
+- vim-darwin
+- vim-darwin.xxd
+- vim-full
+- vim-full.xxd
+- vimPlugins.avante-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.corePlugins
+- vimPlugins.lspecho-nvim
+- vimPlugins.nvim-treesitter-parsers.apex
+- vimPlugins.nvim-treesitter-parsers.asm
+- vimPlugins.nvim-treesitter-parsers.bash
+- vimPlugins.nvim-treesitter-parsers.c
+- vimPlugins.nvim-treesitter-parsers.c_sharp
+- vimPlugins.nvim-treesitter-parsers.cpp
+- vimPlugins.nvim-treesitter-parsers.css
+- vimPlugins.nvim-treesitter-parsers.cue
+- vimPlugins.nvim-treesitter-parsers.desktop
+- vimPlugins.nvim-treesitter-parsers.djot
+- vimPlugins.nvim-treesitter-parsers.dtd
+- vimPlugins.nvim-treesitter-parsers.earthfile
+- vimPlugins.nvim-treesitter-parsers.elixir
+- vimPlugins.nvim-treesitter-parsers.enforce
+- vimPlugins.nvim-treesitter-parsers.erlang
+- vimPlugins.nvim-treesitter-parsers.fsharp
+- vimPlugins.nvim-treesitter-parsers.gleam
+- vimPlugins.nvim-treesitter-parsers.go
+- vimPlugins.nvim-treesitter-parsers.godot_resource
+- vimPlugins.nvim-treesitter-parsers.gotmpl
+- vimPlugins.nvim-treesitter-parsers.gren
+- vimPlugins.nvim-treesitter-parsers.haskell
+- vimPlugins.nvim-treesitter-parsers.heex
+- vimPlugins.nvim-treesitter-parsers.helm
+- vimPlugins.nvim-treesitter-parsers.html
+- vimPlugins.nvim-treesitter-parsers.http
+- vimPlugins.nvim-treesitter-parsers.idl
+- vimPlugins.nvim-treesitter-parsers.janet_simple
+- vimPlugins.nvim-treesitter-parsers.java
+- vimPlugins.nvim-treesitter-parsers.javascript
+- vimPlugins.nvim-treesitter-parsers.jinja
+- vimPlugins.nvim-treesitter-parsers.jinja_inline
+- vimPlugins.nvim-treesitter-parsers.json
+- vimPlugins.nvim-treesitter-parsers.julia
+- vimPlugins.nvim-treesitter-parsers.leo
+- vimPlugins.nvim-treesitter-parsers.lua
+- vimPlugins.nvim-treesitter-parsers.matlab
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.nix
+- vimPlugins.nvim-treesitter-parsers.nu
+- vimPlugins.nvim-treesitter-parsers.objc
+- vimPlugins.nvim-treesitter-parsers.ocaml
+- vimPlugins.nvim-treesitter-parsers.ocaml_interface
+- vimPlugins.nvim-treesitter-parsers.ocamllex
+- vimPlugins.nvim-treesitter-parsers.perl
+- vimPlugins.nvim-treesitter-parsers.php
+- vimPlugins.nvim-treesitter-parsers.php_only
+- vimPlugins.nvim-treesitter-parsers.printf
+- vimPlugins.nvim-treesitter-parsers.python
+- vimPlugins.nvim-treesitter-parsers.query
+- vimPlugins.nvim-treesitter-parsers.razor
+- vimPlugins.nvim-treesitter-parsers.rst
+- vimPlugins.nvim-treesitter-parsers.ruby
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-treesitter-parsers.sflog
+- vimPlugins.nvim-treesitter-parsers.solidity
+- vimPlugins.nvim-treesitter-parsers.soql
+- vimPlugins.nvim-treesitter-parsers.sosl
+- vimPlugins.nvim-treesitter-parsers.superhtml
+- vimPlugins.nvim-treesitter-parsers.swift
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.tsx
+- vimPlugins.nvim-treesitter-parsers.typescript
+- vimPlugins.nvim-treesitter-parsers.typst
+- vimPlugins.nvim-treesitter-parsers.v
+- vimPlugins.nvim-treesitter-parsers.vhdl
+- vimPlugins.nvim-treesitter-parsers.vhs
+- vimPlugins.nvim-treesitter-parsers.xml
+- vimPlugins.nvim-treesitter-parsers.ziggy
+- vimPlugins.nvim-treesitter-parsers.ziggy_schema
+- vimPlugins.syntax-tree-surfer
+- vimPlugins.telescope-fzf-native-nvim
+- vimPluginsUpdater

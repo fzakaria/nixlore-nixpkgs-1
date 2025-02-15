@@ -1,47 +1,77 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.types-enum34: remove
-Date: Sat, 15 Feb 2025 00:08:57 +0000
-Message-ID: <382168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.types-enum34: remove
+Date: Sat, 15 Feb 2025 00:08:58 +0000
+Message-ID: <382168.patch.e2ea971c1364@nixpkgs.nixlore.dev>
+In-Reply-To: <382168@nixpkgs.nixlore.dev>
+References: <382168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382168/commits/e2ea971c1364ee9a2524b5894dcd1daf8b7877e0
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of efforts to finish #349607.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/types-enum34/default.nix   | 25 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 27 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/types-enum34/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382168
-base-commit: 5553a77a0aed6728ff9cc03d4cbf6389749dcad7
+diff --git a/pkgs/development/python-modules/types-enum34/default.nix b/pkgs/development/python-modules/types-enum34/default.nix
+deleted file mode 100644
+index ace209f28c86..000000000000
+--- a/pkgs/development/python-modules/types-enum34/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "types-enum34";
+-  version = "1.1.8";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0421lr89vv3fpg77kkj5nmzd7z3nmhw4vh8ibsjp6vfh86b7d73g";
+-  };
+-
+-  pythonImportsCheck = [ "enum-python2-stubs" ];
+-
+-  meta = with lib; {
+-    description = "Typing stubs for enum34";
+-    homepage = "https://github.com/python/typeshed";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ jpetrucciani ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 7b137df6efd3..8369c2f18669 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -719,6 +719,7 @@ mapAliases ({
+   twitter-common-log = throw "twitter-common-log has been removed because it is abandoned and unmaintained"; # added 2024-07-14
+   twitter-common-options = throw "twitter-common-options has been removed because it is abandoned and unmaintained"; # added 2024-07-14
+   types-cryptography = throw "types-cryptography has been removed because it is obsolete since cryptography version 3.4.4."; # added 2022-05-30
++  types-enum34 = throw "types-enum34 is obselete since Python 3.4"; # added 2025-02-15
+   types-paramiko = throw "types-paramiko has been removed because it was unused."; # added 2022-05-30
+   ufoLib2 = ufolib2; # added 2024-01-07
+   ukrainealarm = throw "ukrainealarm has been removed, as it has been replaced as a home-assistant dependency by uasiren."; # added 2024-01-05
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 782cf2c469a9..34c3ba4022d3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17579,8 +17579,6 @@ self: super: with self; {
+ 
+   types-docutils = callPackage ../development/python-modules/types-docutils { };
+ 
+-  types-enum34 = callPackage ../development/python-modules/types-enum34 { };
+-
+   types-freezegun = callPackage ../development/python-modules/types-freezegun { };
+ 
+   types-futures = callPackage ../development/python-modules/types-futures { };

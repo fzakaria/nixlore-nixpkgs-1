@@ -1,19 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-enum34: remove
-Date: Sat, 15 Feb 2025 00:40:16 +0000
-Message-ID: <382168.r2619176117@nixpkgs.nixlore.dev>
-In-Reply-To: <382168@nixpkgs.nixlore.dev>
-References: <382168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.enocean: remove enum-compat
+Date: Sat, 15 Feb 2025 00:40:19 +0000
+Message-ID: <382155.rc1956954835@nixpkgs.nixlore.dev>
+In-Reply-To: <382155.rc1956951119@nixpkgs.nixlore.dev>
+References: <382155@nixpkgs.nixlore.dev> <382155.rc1956951119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382168#pullrequestreview-2619176117
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382155#discussion_r1956954835
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/enocean/default.nix b/pkgs/development/python-modules/enocean/default.nix
+> @@ -32,20 +37,21 @@ buildPythonPackage rec {
+> [...]
+> -
+>    pythonImportsCheck = [
+>      "enocean.communicators"
+>      "enocean.protocol.packet"
+>      "enocean.utils"
+>    ];
+>  
+> +  nativeCheckInputs = [ pytestCheckHook ];
 
-Thank you!
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+I also do it that way for new packages but I think it's more important to keep a diff clean.

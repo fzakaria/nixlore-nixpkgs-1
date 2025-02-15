@@ -1,19 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: allow to use bundler from nixpkgs, rather than bundler from
-Date: Sat, 15 Feb 2025 11:09:30 +0000
-Message-ID: <382196.r2619380573@nixpkgs.nixlore.dev>
-In-Reply-To: <382196@nixpkgs.nixlore.dev>
-References: <382196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rustc: enable bpfe library targets
+Date: Sat, 15 Feb 2025 11:09:55 +0000
+Message-ID: <382166.rc1957091687@nixpkgs.nixlore.dev>
+In-Reply-To: <382166.rc1957074337@nixpkgs.nixlore.dev>
+References: <382166@nixpkgs.nixlore.dev> <382166.rc1957074337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382196#pullrequestreview-2619380573
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382166#discussion_r1957091687
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/rust/1_84.nix b/pkgs/development/compilers/rust/1_84.nix
+> @@ -50,6 +47,14 @@ import ./default.nix
+> [...]
+>  
+> +    # The docs stage of Rust's bootstrapping is broken for no_std targets, as
+> +    # for these, it determines an empty set of libraries to build the docs for,
+> +    # which in turn results in an attempt to build docs for all libraries.
+> +    # For rustc only targetting no_std, this was circumvented by passing the
+> +    # `--disable-docs` flag, but when we mix no_std and std targets, we still
+> +    # want docs to be built for just the std targets.
+> +    rustcPatches = [ ./skip-no-std-docs.patch ];
 
-Thanks @kirillrdy !
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+See https://github.com/rust-lang/rust/pull/137073

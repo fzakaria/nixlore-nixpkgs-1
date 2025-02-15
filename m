@@ -1,27 +1,25 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flex-ncat: clean up and provide update script
-Date: Sat, 15 Feb 2025 21:28:28 +0000
-Message-ID: <382026.rc1957194409@nixpkgs.nixlore.dev>
-In-Reply-To: <382026.patch.92ef11c9e1cd@nixpkgs.nixlore.dev>
-References: <382026@nixpkgs.nixlore.dev> <382026.patch.92ef11c9e1cd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flex-ndax: clean up and provide update script
+Date: Sat, 15 Feb 2025 21:29:44 +0000
+Message-ID: <382025.rc1957194542@nixpkgs.nixlore.dev>
+In-Reply-To: <382025.patch.ebc5f97fc87f@nixpkgs.nixlore.dev>
+References: <382025@nixpkgs.nixlore.dev> <382025.patch.ebc5f97fc87f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382026#discussion_r1957194409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382025#discussion_r1957194542
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flex-ncat/package.nix b/pkgs/by-name/fl/flex-ncat/package.nix
-> @@ -17,11 +18,13 @@ buildGoModule rec {
+> diff --git a/pkgs/by-name/fl/flex-ndax/package.nix b/pkgs/by-name/fl/flex-ndax/package.nix
+> @@ -21,12 +22,14 @@ buildGoModule rec {
 >  
->    vendorHash = "sha256-RqQMCP9rmdTG5AXLXkIQz0vE7qF+3RZ1BDdVRYoHHQs=";
+>    vendorHash = "sha256-05LWJm4MoJqjJaFrBZvutKlqSTGl4dSp433AfHHO6LU=";
 >  
 > -  meta = with lib; {
 > +  passthru.updateScript = nix-update-script { };
 
-It seems like r-ryantm can work without this successfully:
+Same here as in https://github.com/NixOS/nixpkgs/pull/382026/files#r1957194409:
 
-https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+flex-ncat+is%3Aclosed+author%3Ar-ryantm
-
-What's the reason you're adding this?
+https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+flex-ndax+is%3Aclosed+author%3Ar-ryantm+

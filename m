@@ -1,17 +1,22 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix final output
-Date: Sat, 15 Feb 2025 06:42:31 +0000
-Message-ID: <382106.c2660774618@nixpkgs.nixlore.dev>
-In-Reply-To: <382106@nixpkgs.nixlore.dev>
-References: <382106@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.powernv.boost
+Date: Sat, 15 Feb 2025 06:43:24 +0000
+Message-ID: <382179.c2660774855@nixpkgs.nixlore.dev>
+In-Reply-To: <382179@nixpkgs.nixlore.dev>
+References: <382179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382106#issuecomment-2660774618
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382179#issuecomment-2660774855
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is proposital, the idea is that if you want to use the output for scripting you can without needing to do weird hacks with `sed` etc.
+Might be related to `float128` / `long double` equivalence on `powerpc64le` as `nixpkgs` builds `gcc` as:
 
-Would it make sense to write it to *both* then?
+```nix
+  "--with-long-double-128"
+  "--with-long-double-format=ieee"
+```
+
+I suspect the newer boost did not define `float128`-based overloads until recently.

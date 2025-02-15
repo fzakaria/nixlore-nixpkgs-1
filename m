@@ -1,33 +1,17 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Lite5h4dow" <Lite5h4dow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ares: 141 -> 143, switch to CMake build system
-Date: Sat, 15 Feb 2025 16:58:52 +0000
-Message-ID: <379702.c2661003875@nixpkgs.nixlore.dev>
-In-Reply-To: <379702@nixpkgs.nixlore.dev>
-References: <379702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] ytermusic: fix build
+Date: Sat, 15 Feb 2025 17:01:10 +0000
+Message-ID: <379621.c2661004704@nixpkgs.nixlore.dev>
+In-Reply-To: <379621@nixpkgs.nixlore.dev>
+References: <379621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379702#issuecomment-2661003875
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379621#issuecomment-2661004704
+X-GitHub-Login: Lite5h4dow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> @codebam I'm unable to add you as a reviewer. Did you ever join the NixOS organization?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 379702`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ares
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ares
+no i didnt, ngl i just made them and opened this pr, out of frustration, but looking to do everything proper this weekend

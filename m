@@ -1,93 +1,16 @@
-From: "pingponghero12" <pingponghero12@users.noreply.github.com>
+From: "artemklevtsov" <artemklevtsov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: yls
-Date: Sat, 15 Feb 2025 18:26:38 +0000
-Message-ID: <381533.c2661036223@nixpkgs.nixlore.dev>
-In-Reply-To: <381533@nixpkgs.nixlore.dev>
-References: <381533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] redpanda-connect: init at 4.47.1
+Date: Sat, 15 Feb 2025 18:49:26 +0000
+Message-ID: <381463.c2661043777@nixpkgs.nixlore.dev>
+In-Reply-To: <381463@nixpkgs.nixlore.dev>
+References: <381463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381533#issuecomment-2661036223
-X-GitHub-Login: pingponghero12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381463#issuecomment-2661043777
+X-GitHub-Login: artemklevtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, so I tried, but got skill issue. For `yls` another pip package is needed, thatis `yari-py`. It is not in nixpkgs. I tried to add it, it kinda builds but I can't make it to work to import in python. The `package.nix` for yari-py:
-```nix
-{
-  lib,
-  python3,
-  fetchPypi,
-}:
-
-python3.pkgs.buildPythonPackage rec {
-  pname = "yari-py";
-  version = "0.2.1";
-  format = "wheel";
-
-  src = python3.pkgs.fetchPypi {
-    pname = "yari_py";
-    inherit version;
-    dist = "cp312";
-    python = "cp312";
-    abi = "cp312";
-    platform = "manylinux_2_17_x86_64.manylinux2014_x86_64";
-    format = "wheel";
-    hash = "sha256-Tki07PJDz3scK4XLO5AirIAkRkOLLmFh90yLqOmQYTc=";
-  };
-
-  propagatedBuildInputs = with python3.pkgs; [
-    yaramod
-  ];
-
-  meta = with lib; {
-    description = "Python bindings for YARI."
-    license = licenses.mit;
-    platforms = platforms.linux;
-  };
-}
-```
-
-This should be need for `yls`. The `package.nix` for yls, should be:
-```nix
-{
-  lib,
-  python3,
-  fetchFromGitHub,
-}:
-
-python3.pkgs.buildPythonPackage rec {
-  pname = "yls";
-  version = "1.4.3";
-  format = "pyproject";
-
-  src = fetchFromGitHub {
-    owner = "avast";
-    repo = pname;
-    rev = "refs/tags/v1.4.3";
-    hash = "sha256-o7hFDhKY1K3KnFLt6FejYSZ7LPTfo+/7OmFWRDQ4IT8=";
-  };
-
-  nativeBuildInputs = with python3.pkgs; [
-    poetry-core
-  ];
-
-  propagatedBuildInputs = with python3.pkgs; [
-    pygls
-    yaramod
-    pluggy
-  ];
-
-  pythonImportsCheck = [ "yls" ];
-
-  meta = with lib; {
-    description = "YARA Language Server";
-    homepage = "https://github.com/avast/yls";
-    license = licenses.mit;
-    mainProgram = "yls";
-  };
-}
-```
-The `yari-py` is needed, it is requirement in `pyproject.toml` and build fails because it lacks it.
-
-If anyone would be kind enough to help me with this, or just finish it, thanks a lot.
+Seems [cmd/redpanda-connect-community/main.go](https://github.com/redpanda-data/connect/blob/main/cmd/redpanda-connect-community/main.go) provides open source build with Apache License.
+Note: rpk package already exists in the nixpkgs with bsl11.

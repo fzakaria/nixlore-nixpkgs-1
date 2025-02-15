@@ -1,26 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome-extension-manager:_0.6.0_=E2=86=92_0.6.1?=
-Date: Sat, 15 Feb 2025 13:08:10 +0000
-Message-ID: <382270.c2660920007@nixpkgs.nixlore.dev>
-In-Reply-To: <382270@nixpkgs.nixlore.dev>
-References: <382270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [24.11] xonsh 0.19.1 -> 0.19.2
+Date: Sat, 15 Feb 2025 13:08:28 +0000
+Message-ID: <382284.merged.1739624908@nixpkgs.nixlore.dev>
+In-Reply-To: <382284@nixpkgs.nixlore.dev>
+References: <382284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382270#issuecomment-2660920007
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382284
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382270`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gnome-extension-manager
+Merged into release-24.11 as a60651b217d2e529729cbc7d989c19f3941b9250.

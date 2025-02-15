@@ -1,17 +1,21 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "amadaluzia" <amadaluzia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mrpack-install: init at 0.16.10
-Date: Sat, 15 Feb 2025 06:16:41 +0000
-Message-ID: <381959.r2619337124@nixpkgs.nixlore.dev>
-In-Reply-To: <381959@nixpkgs.nixlore.dev>
-References: <381959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.strings: init toSentenceCase
+Date: Sat, 15 Feb 2025 07:06:15 +0000
+Message-ID: <381802.r2619344525@nixpkgs.nixlore.dev>
+In-Reply-To: <381802@nixpkgs.nixlore.dev>
+References: <381802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381959#pullrequestreview-2619337124
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381802#pullrequestreview-2619344525
+X-GitHub-Login: amadaluzia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-`rec` expression is a anti-pattern and should be avoid, refers to [best practices](https://nix.dev/guides/best-practices.html#recursive-attribute-set-rec) (#315337)
+Diff LGTM
+
+Cheers for this, I could see this being useful for my own modules.
+
+Reviewed-by: amadaluzia <amadaluzia@users.noreply.github.com>

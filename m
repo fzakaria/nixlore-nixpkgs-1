@@ -1,17 +1,20 @@
-From: "guitargeek" <guitargeek@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xrootd: disable features requiring isa-l if not available
-Date: Sat, 15 Feb 2025 10:44:12 +0000
-Message-ID: <382105.c2660865702@nixpkgs.nixlore.dev>
-In-Reply-To: <382105@nixpkgs.nixlore.dev>
-References: <382105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: Use system jemalloc
+Date: Sat, 15 Feb 2025 10:47:49 +0000
+Message-ID: <382205.r2619377645@nixpkgs.nixlore.dev>
+In-Reply-To: <382205@nixpkgs.nixlore.dev>
+References: <382205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382105#issuecomment-2660865702
-X-GitHub-Login: guitargeek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382205#pullrequestreview-2619377645
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No I didn't do that, just checked that the package compiles on my M1 Mac Mini.
+Approved.
 
-How can I run the tests?
+Great!
+We actually already do this for ruff: https://github.com/NixOS/nixpkgs/blob/90ca0500a33ac0331d8f14fed7da5cf0d1b63a72/pkgs/by-name/ru/ruff/package.nix#L35
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

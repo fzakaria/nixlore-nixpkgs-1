@@ -1,29 +1,29 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.langchain-core: 0.3.31 -> 0.3.35
-Date: Sat, 15 Feb 2025 02:37:56 +0000
-Message-ID: <382206.patch.23fa51cef1e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.langchain-text-splitters: 0.3.5 -> 0.3.6
+Date: Sat, 15 Feb 2025 02:37:57 +0000
+Message-ID: <382206.patch.0cc7d8f0cbd5@nixpkgs.nixlore.dev>
 In-Reply-To: <382206@nixpkgs.nixlore.dev>
 References: <382206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382206/commits/23fa51cef1e6c82d4f3919356ad034923e14b8f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382206/commits/0cc7d8f0cbd5e3352b3565e05ce2c86859363be2
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/langchain-ai/langchain/compare/refs/tags/langchain-core==0.3.31...langchain-core==0.3.35
+Diff: https://github.com/langchain-ai/langchain/compare/refs/tags/langchain-text-splitters==0.3.5...langchain-text-splitters==0.3.6
 
-Changelog: https://github.com/langchain-ai/langchain/releases/tag/v0.3.35
+Changelog: https://github.com/langchain-ai/langchain/releases/tag/langchain-text-splitters==0.3.6
 ---
- .../python-modules/langchain-core/default.nix   | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
+ .../python-modules/langchain-text-splitters/default.nix   | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
-index d1a5c9f77b64..ef6e79ac0220 100644
---- a/pkgs/development/python-modules/langchain-core/default.nix
-+++ b/pkgs/development/python-modules/langchain-core/default.nix
-@@ -5,19 +5,17 @@
+diff --git a/pkgs/development/python-modules/langchain-text-splitters/default.nix b/pkgs/development/python-modules/langchain-text-splitters/default.nix
+index e3088d5acccb..746c953d873b 100644
+--- a/pkgs/development/python-modules/langchain-text-splitters/default.nix
++++ b/pkgs/development/python-modules/langchain-text-splitters/default.nix
+@@ -4,7 +4,7 @@
    fetchFromGitHub,
  
    # build-system
@@ -31,57 +31,27 @@ index d1a5c9f77b64..ef6e79ac0220 100644
 +  pdm-backend,
  
    # dependencies
-   jsonpatch,
-   langsmith,
-   packaging,
-+  pydantic,
-   pyyaml,
-   tenacity,
-   typing-extensions,
- 
--  # optional-dependencies
--  pydantic,
--
-   # tests
-   freezegun,
-   grandalf,
-@@ -37,19 +35,19 @@
+   langchain-core,
+@@ -17,19 +17,19 @@
  
  buildPythonPackage rec {
-   pname = "langchain-core";
--  version = "0.3.31";
-+  version = "0.3.35";
+   pname = "langchain-text-splitters";
+-  version = "0.3.5";
++  version = "0.3.6";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langchain";
-     tag = "langchain-core==${version}";
--    hash = "sha256-u+Za7NtXVP0Mg6K65CuRLx8OrVpBXEe1ayP0uMUNJG4=";
-+    hash = "sha256-bwNSeXQJsfbc4c8mSd0GtlVsQ/HRilNiyP6XLcEzL20=";
+     tag = "langchain-text-splitters==${version}";
+-    hash = "sha256-2IoNUixZ/+o6ONJpqFa3Z5CLpxj6b6z8dh89kxh2rP4=";
++    hash = "sha256-mYaIVE/v+t7TJw/l87IJcFh893OTIew6jl6OVj0gXCo=";
    };
  
-   sourceRoot = "${src.name}/libs/core";
+   sourceRoot = "${src.name}/libs/text-splitters";
  
 -  build-system = [ poetry-core ];
 +  build-system = [ pdm-backend ];
  
-   pythonRelaxDeps = [ "tenacity" ];
+   dependencies = [ langchain-core ];
  
-@@ -57,15 +55,12 @@ buildPythonPackage rec {
-     jsonpatch
-     langsmith
-     packaging
-+    pydantic
-     pyyaml
-     tenacity
-     typing-extensions
-   ];
- 
--  optional-dependencies = {
--    pydantic = [ pydantic ];
--  };
--
-   pythonImportsCheck = [ "langchain_core" ];
- 
-   # avoid infinite recursion

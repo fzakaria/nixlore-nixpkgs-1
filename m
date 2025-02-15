@@ -1,50 +1,43 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] glasgow: simplify PDM_BUILD_SCM_VERSION
-Date: Sat, 15 Feb 2025 16:52:23 +0000
-Message-ID: <382355.patch.e509766da30d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] glasgow: remove passthru.updateScript
+Date: Sat, 15 Feb 2025 16:52:24 +0000
+Message-ID: <382355.patch.33b088b7c3c1@nixpkgs.nixlore.dev>
 In-Reply-To: <382355@nixpkgs.nixlore.dev>
 References: <382355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382355/commits/e509766da30d71f161ef8e49cb7fd6455f0c34dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382355/commits/33b088b7c3c1d3b7d8fa818e8af4c40ecd6b99af
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove one manual step when updating, we don't need to maintain the
-commit counter, as discussed in the glasgow IRC channel.
+This cannot be updated automatically, as we need to manually update the
+commit ID of the latest commit in the `firmware/` subdirectoy.
 ---
- pkgs/by-name/gl/glasgow/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/gl/glasgow/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
 diff --git a/pkgs/by-name/gl/glasgow/package.nix b/pkgs/by-name/gl/glasgow/package.nix
-index ed41e2e22f30..2094b0078281 100644
+index 2094b0078281..b453c54e792a 100644
 --- a/pkgs/by-name/gl/glasgow/package.nix
 +++ b/pkgs/by-name/gl/glasgow/package.nix
-@@ -12,13 +12,13 @@
+@@ -6,7 +6,6 @@
+   yosys,
+   icestorm,
+   nextpnr,
+-  unstableGitUpdater,
+ }:
+ 
  python3.pkgs.buildPythonApplication rec {
-   pname = "glasgow";
-   version = "0-unstable-2025-07-28";
--  # from `pdm show`
--  realVersion =
-+  # Similar to `pdm show`, but without the commit counter
-+  pdmVersion =
-     let
-       tag = builtins.elemAt (lib.splitString "-" version) 0;
-       rev = lib.substring 0 7 src.rev;
-     in
--    "${tag}.1.dev2611+g${rev}";
-+    "${tag}.1.dev0+g${rev}";
-   # the latest commit ID touching the `firmware` directory, can differ from rev!
-   firmwareGitRev = "4fe35360";
+@@ -109,10 +108,6 @@ python3.pkgs.buildPythonApplication rec {
+     "${nextpnr}/bin/nextpnr-ice40"
+   ];
  
-@@ -77,7 +77,7 @@ python3.pkgs.buildPythonApplication rec {
-     cmp -s firmware/glasgow.ihex software/glasgow/hardware/firmware.ihex
- 
-     cd software
--    export PDM_BUILD_SCM_VERSION="${realVersion}"
-+    export PDM_BUILD_SCM_VERSION="${pdmVersion}"
-   '';
- 
-   # installCheck tries to build_ext again
+-  passthru.updateScript = unstableGitUpdater {
+-    hardcodeZeroVersion = true;
+-  };
+-
+   meta = with lib; {
+     description = "Software for Glasgow, a digital interface multitool";
+     homepage = "https://github.com/GlasgowEmbedded/Glasgow";

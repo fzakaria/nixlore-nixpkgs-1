@@ -1,29 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.opentelemetry-instrumentation-sqlalchemy: init at 0.50b0
-Date: Sat, 15 Feb 2025 12:51:26 +0000
-Message-ID: <379424.rc1957112661@nixpkgs.nixlore.dev>
-In-Reply-To: <379424.patch.02e56bc14ba9@nixpkgs.nixlore.dev>
-References: <379424@nixpkgs.nixlore.dev> <379424.patch.02e56bc14ba9@nixpkgs.nixlore.dev>
+Subject: Re: mkSettingsOption or mkConfigFileOption
+Date: Sat, 15 Feb 2025 14:22:50 +0000
+Message-ID: <379148.c2660945847@nixpkgs.nixlore.dev>
+In-Reply-To: <379148@nixpkgs.nixlore.dev>
+References: <379148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379424#discussion_r1957112661
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379148#issuecomment-2660945847
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-sqlalchemy/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-sqlalchemy/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    opentelemetry-test-utils
-> +    pytestCheckHook
-> +  ];
-> +
-> +  pythonImportsCheck = [ "opentelemetry.instrumentation.sqlalchemy" ];
-> +
-> +  meta = opentelemetry-instrumentation.meta // {
-> +    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/instrumentation/${pname}";
+While implementing this, I ran into an issue. I'm using `pkgs.formats.*.generate` for the `apply` function; however, a bunch of modules symlink the configuration files using `.text` instead of `.source`. This is for good reason: multiple options appending to the same configuration file. This use case will not be solved unless we have a way of outputting the generated text instead of whatever `.source` consumes.
 
-```suggestion
-    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/instrumentation/opentelemetry-instrumentation-sqlalchemy";
-```
+Does anyone know of a way to get this? Jotting down a few options of which I do not know the viability:
+- Get text somehow from the output of `pkgs.formats.*.generate`
+- Write a new method/attr in `pkgs.formats.*` to get the text (bad idea probably since this would change the function signature -- though it's only an addition and no removal)

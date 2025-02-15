@@ -1,62 +1,50 @@
-From: "Alexander Sieg" <alex@xanderio.de>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dependency-track: 4.12.2 -> 4.12.5
-Date: Sat, 15 Feb 2025 14:18:37 +0000
-Message-ID: <382319.patch.2dc66dedcb31@nixpkgs.nixlore.dev>
-In-Reply-To: <382319@nixpkgs.nixlore.dev>
-References: <382319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] your_spotify: fix broken symlinks
+Date: Sat, 15 Feb 2025 14:19:08 +0000
+Message-ID: <382320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382319/commits/2dc66dedcb314022e4eae29b3f309ba6094bf775
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382320
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/dependency-track/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+fixes: #382084
 
-diff --git a/pkgs/by-name/de/dependency-track/package.nix b/pkgs/by-name/de/dependency-track/package.nix
-index 41ada6fbcf40..a9ba99b952c2 100644
---- a/pkgs/by-name/de/dependency-track/package.nix
-+++ b/pkgs/by-name/de/dependency-track/package.nix
-@@ -12,7 +12,7 @@
-   nixosTests,
- }:
- let
--  version = "4.12.2";
-+  version = "4.12.5";
- 
-   frontend = buildNpmPackage {
-     pname = "dependency-track-frontend";
-@@ -25,10 +25,10 @@ let
-       owner = "DependencyTrack";
-       repo = "frontend";
-       rev = version;
--      hash = "sha256-M7UtyhIuEi6ebkjO8OM0VVi8LQ+VqeVIzBgQwIzSAzg=";
-+      hash = "sha256-BCnWDu9DbZgzMKONtY5ZRZepvBgbHKAeXD+7n7cop6Q=";
-     };
- 
--    npmDepsHash = "sha256-ZU5D3ZXLaZ1m2YP6uZmpzahP2JQPL9tdOHOyN9fp/XA=";
-+    npmDepsHash = "sha256-RRx3oOAL178fXhEs2ihng3l/OuZnEqk1W7vhHCpWRZQ=";
-     forceGitDeps = true;
-     makeCacheWritable = true;
- 
-@@ -45,7 +45,7 @@ maven.buildMavenPackage rec {
-     owner = "DependencyTrack";
-     repo = "dependency-track";
-     rev = version;
--    hash = "sha256-wn4HnOFhV02oq66LwBIOVzU+ehXemCuzOWcDASG/47c=";
-+    hash = "sha256-nprAY8GinSkzgSIe3KKNQjv5hCXCHQrGcIZEaoWxw6I=";
-   };
- 
-   patches = [
-@@ -60,7 +60,7 @@ maven.buildMavenPackage rec {
-   '';
- 
-   mvnJdk = jre_headless;
--  mvnHash = "sha256-x1/b8LoXyGxCQiu7QB60XSpiufTk/y4492mOraFnRKY=";
-+  mvnHash = "sha256-5R+k+h6biY9xt8g6WdTtQ94sSywluQcrFTcYZbw4JgA=";
-   manualMvnArtifacts = [ "com.coderplus.maven.plugins:copy-rename-maven-plugin:1.0.1" ];
-   buildOffline = true;
- 
+Not sure if this is the best solution as, as far as I know, we're not using the apps so shipping them feels
+kinda wastfull. But then again changing the layout seems also kinda dangerous and prone to break.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382320
+base-commit: 939dd6d831f8da6f978a0038abd0b8c1c59044e8

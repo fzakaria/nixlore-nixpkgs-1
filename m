@@ -1,31 +1,19 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] weblate: cleanup gettext change
-Date: Sat, 15 Feb 2025 15:27:49 +0000
-Message-ID: <382341.patch.c559ae7ea43c@nixpkgs.nixlore.dev>
-In-Reply-To: <382341@nixpkgs.nixlore.dev>
-References: <382341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] elm-land: fix elm-land build
+Date: Sat, 15 Feb 2025 15:28:14 +0000
+Message-ID: <382339.c2660971543@nixpkgs.nixlore.dev>
+In-Reply-To: <382339@nixpkgs.nixlore.dev>
+References: <382339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382341/commits/c559ae7ea43cc1f2314829db9ede94a2155487ae
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382339#issuecomment-2660971543
+X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/weblate/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I confirmed it works on my aarch64 nix-darwin and x86 NixOS VM.
 
-diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
-index 730456373768..050e34c97f38 100644
---- a/pkgs/by-name/we/weblate/package.nix
-+++ b/pkgs/by-name/we/weblate/package.nix
-@@ -48,7 +48,7 @@ python.pkgs.buildPythonApplication rec {
-     ./cache.lock.patch
-   ];
- 
--  build-system = [ gettext ] ++ (with python.pkgs; [ setuptools ]);
-+  build-system = with python.pkgs; [ setuptools ];
- 
-   nativeBuildInputs = [ gettext ];
- 
+![Screenshot 2025-02-15 at 22 27 51](https://github.com/user-attachments/assets/c52c7f05-3c45-44d8-91c5-fdff20b4b5f5)
+
+![Screenshot 2025-02-15 at 22 19 47](https://github.com/user-attachments/assets/3480fd0a-f8ca-4386-b6a9-50d786404b02)

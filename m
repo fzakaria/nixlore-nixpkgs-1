@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazecor: 1.6.3 -> 1.6.4
-Date: Sat, 15 Feb 2025 14:26:29 +0000
-Message-ID: <382116.merged.1739629589@nixpkgs.nixlore.dev>
-In-Reply-To: <382116@nixpkgs.nixlore.dev>
-References: <382116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] dosage-tracker: 1.8.0 -> 1.8.3
+Date: Sat, 15 Feb 2025 14:27:14 +0000
+Message-ID: <382109.merged.1739629634@nixpkgs.nixlore.dev>
+In-Reply-To: <382109@nixpkgs.nixlore.dev>
+References: <382109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382109
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 794483b9e353e9af62a1c432ab44c1aa183ff3b4.
+Merged into release-24.11 as 005dbd6c6ad17e3b70e796d969c614531e12073b.

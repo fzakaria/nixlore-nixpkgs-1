@@ -1,17 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xrootd: disable features requiring isa-l if not available
-Date: Sat, 15 Feb 2025 12:55:14 +0000
-Message-ID: <382105.c2660913697@nixpkgs.nixlore.dev>
-In-Reply-To: <382105@nixpkgs.nixlore.dev>
-References: <382105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_4: 3.4.1 -> 3.4.2
+Date: Sat, 15 Feb 2025 12:58:14 +0000
+Message-ID: <382265.r2619404847@nixpkgs.nixlore.dev>
+In-Reply-To: <382265@nixpkgs.nixlore.dev>
+References: <382265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382105#issuecomment-2660913697
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382265#pullrequestreview-2619404847
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How can I run the tests?
+Approved.
 
-Just build `xrootd.tests`
+Reviewed-by: chvp <chvp@users.noreply.github.com>

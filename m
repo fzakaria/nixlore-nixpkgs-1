@@ -1,15 +1,17 @@
-From: "HeNeugier" <HeNeugier@users.noreply.github.com>
+From: "robbevp" <robbevp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vintagestory: 1.20.3 -> 1.20.4
-Date: Sat, 15 Feb 2025 12:46:13 +0000
-Message-ID: <382203.closed.1739623573@nixpkgs.nixlore.dev>
-In-Reply-To: <382203@nixpkgs.nixlore.dev>
-References: <382203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_4: 3.4.1 -> 3.4.2
+Date: Sat, 15 Feb 2025 12:47:34 +0000
+Message-ID: <382265.rc1957112199@nixpkgs.nixlore.dev>
+In-Reply-To: <382265.rc1957095695@nixpkgs.nixlore.dev>
+References: <382265@nixpkgs.nixlore.dev> <382265.rc1957095695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382203
-X-GitHub-Login: HeNeugier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382265#discussion_r1957112199
+X-GitHub-Login: robbevp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/.worktree/backport-281754-to-release-23.11 b/.worktree/backport-281754-to-release-23.11
+
+huh, yeah, not sure why I even still had this on my master branch

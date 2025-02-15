@@ -1,10 +1,12 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <jost_alemann@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lazygit: 0.45.2 -> 0.46.0
-Date: Sat, 15 Feb 2025 08:37:48 +0000
-Message-ID: <382262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lazygit: 0.45.2 -> 0.46.0
+Date: Sat, 15 Feb 2025 08:37:49 +0000
+Message-ID: <382262.patch.f3f931cd11fe@nixpkgs.nixlore.dev>
+In-Reply-To: <382262@nixpkgs.nixlore.dev>
+References: <382262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382262/commits/f3f931cd11fe24e1fff21e00e87f2b87fff2de3f
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/jesseduffield/lazygit/releases
 Diff: https://github.com/jesseduffield/lazygit/compare/v0.45.2...v0.46.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/la/lazygit/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382262
-base-commit: e7a98efedcc1d0a2a8455580c562b20718c36444
+diff --git a/pkgs/by-name/la/lazygit/package.nix b/pkgs/by-name/la/lazygit/package.nix
+index bd2ea5951233..448616b7bb2b 100644
+--- a/pkgs/by-name/la/lazygit/package.nix
++++ b/pkgs/by-name/la/lazygit/package.nix
+@@ -1,20 +1,19 @@
+ {
+   lib,
+-  buildGo122Module,
++  buildGoModule,
+   fetchFromGitHub,
+   lazygit,
+   testers,
+ }:
+-# Regression in go1.23 see https://github.com/jesseduffield/lazygit/issues/4002
+-buildGo122Module rec {
++buildGoModule rec {
+   pname = "lazygit";
+-  version = "0.45.2";
++  version = "0.46.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jesseduffield";
+     repo = pname;
+     tag = "v${version}";
+-    hash = "sha256-B8z0NqCFdCAYVZnujfDJ9Y4qFXuhy5A/RG51Qb2J4ts=";
++    hash = "sha256-KUJ6+GPtQ5wNbbmCnOopifdxHTo67Y9kW3zwm6f9bXc=";
+   };
+ 
+   vendorHash = null;

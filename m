@@ -1,20 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] linux_xanmod, linux_xanmod_latest: 2025-02-09
-Date: Sat, 15 Feb 2025 05:12:27 +0000
-Message-ID: <382229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_xanmod, linux_xanmod_latest: 2025-02-09
+Date: Sat, 15 Feb 2025 05:12:28 +0000
+Message-ID: <382229.patch.45983e20057b@nixpkgs.nixlore.dev>
+In-Reply-To: <382229@nixpkgs.nixlore.dev>
+References: <382229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382229/commits/45983e20057b723a9e7099594a373b12f924cca5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #381723.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 02cc8ed1934d5f48c989d59dcaad282e50481662)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/382229
-base-commit: 30d4471a8a2a13b716530d3aad60b9846ea5ff83
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index 272ba633d1cf..15a8b1e44c1b 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -14,12 +14,12 @@ let
+   # kernel config in the xanmod version commit
+   variants = {
+     lts = {
+-      version = "6.12.12";
+-      hash = "sha256-k+nRkmqZXqHTYVT4r+Lt7SG9uLDsefM3ivV5Ps6VL8c=";
++      version = "6.12.13";
++      hash = "sha256-1AlkY+7lkOnjvA+h3eP3RHPrV1upydDHhZVPY5ty58A=";
+     };
+     main = {
+-      version = "6.12.12";
+-      hash = "sha256-k+nRkmqZXqHTYVT4r+Lt7SG9uLDsefM3ivV5Ps6VL8c=";
++      version = "6.12.13";
++      hash = "sha256-1AlkY+7lkOnjvA+h3eP3RHPrV1upydDHhZVPY5ty58A=";
+     };
+   };
+ 

@@ -1,15 +1,19 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.aocd-example-parser: 2023.12.20 -> 2024.12.25; python313Packages.aocd: fix build
-Date: Sat, 15 Feb 2025 13:17:06 +0000
-Message-ID: <381160.c2660922829@nixpkgs.nixlore.dev>
-In-Reply-To: <381160@nixpkgs.nixlore.dev>
-References: <381160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: 2024.3.2 -> 2024.3.5
+Date: Sat, 15 Feb 2025 14:38:58 +0000
+Message-ID: <381402.r2619422978@nixpkgs.nixlore.dev>
+In-Reply-To: <381402@nixpkgs.nixlore.dev>
+References: <381402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381160#issuecomment-2660922829
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381402#pullrequestreview-2619422978
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff Done.
+Approved.
+
+Merging this PR, as this updates more IDEs.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

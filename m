@@ -1,12 +1,12 @@
 From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] alertmanager-gotify-bridge: init at 2.3.2
-Date: Sat, 15 Feb 2025 20:32:13 +0000
-Message-ID: <378055.rc1957186484@nixpkgs.nixlore.dev>
+Date: Sat, 15 Feb 2025 20:32:31 +0000
+Message-ID: <378055.rc1957186531@nixpkgs.nixlore.dev>
 In-Reply-To: <378055.patch.6ff535311243@nixpkgs.nixlore.dev>
 References: <378055@nixpkgs.nixlore.dev> <378055.patch.6ff535311243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378055#discussion_r1957186484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378055#discussion_r1957186531
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,15 +26,6 @@ Content-Transfer-Encoding: 8bit
 
 ```suggestion
 
-  ldflags = [
-    "-s"
-    "-w"
-    "-X main.Version=${version}"
-  ];
-
-  nativeInstallCheckInputs = [ versionCheckHook ];
-  versionCheckProgram = "${placeholder "out"}/bin/alertmanager_gotify_bridge";
-  versionCheckProgramArg = "--version";
-  doInstallCheck = true;
+  passthru.updateScript = nix-update-script { };
 
 ```

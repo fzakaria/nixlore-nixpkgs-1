@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hermitcli: 0.42.1 -> 0.44.0
-Date: Sat, 15 Feb 2025 04:58:04 +0000
-Message-ID: <382224.patch.5749c98d588d@nixpkgs.nixlore.dev>
-In-Reply-To: <382224@nixpkgs.nixlore.dev>
-References: <382224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] linuxPackages_latest.prl-tools: 20.2.0-55872 -> 20.2.1-55876
+Date: Sat, 15 Feb 2025 04:58:31 +0000
+Message-ID: <382225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382224/commits/5749c98d588d11a24379a3ff1dccba632e7e6372
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382225
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/hermitcli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #381821.
 
-diff --git a/pkgs/by-name/he/hermitcli/package.nix b/pkgs/by-name/he/hermitcli/package.nix
-index d1fe19e65dea..2a35c1467ef7 100644
---- a/pkgs/by-name/he/hermitcli/package.nix
-+++ b/pkgs/by-name/he/hermitcli/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "hermit";
--  version = "0.42.1";
-+  version = "0.44.0";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "cashapp";
-     repo = "hermit";
--    hash = "sha256-OaYZMqe1bU5CKfs9IfFmTb3LUvJTFDAkU2uojZ9aRmw=";
-+    hash = "sha256-sEgl/DA0W0KNhVkB4zDYWlOS6X4YBaTIqI7Z6tFI33I=";
-   };
- 
-   vendorHash = "sha256-GPIJ3IvTM2da962M1FLHKn8OitHDPZ9zp8nSLaeRq10=";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382225
+base-commit: 30d4471a8a2a13b716530d3aad60b9846ea5ff83

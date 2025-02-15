@@ -1,15 +1,23 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] weblate: 5.9.2 -> 5.10
-Date: Sat, 15 Feb 2025 20:18:24 +0000
-Message-ID: <382341.c2661086960@nixpkgs.nixlore.dev>
-In-Reply-To: <382341@nixpkgs.nixlore.dev>
-References: <382341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sweet-folders: unstable-2023-03-18 -> 0-unstable-2025-02-15
+Date: Sat, 15 Feb 2025 20:19:55 +0000
+Message-ID: <382287.rc1957185153@nixpkgs.nixlore.dev>
+In-Reply-To: <382287.rc1957181377@nixpkgs.nixlore.dev>
+References: <382287@nixpkgs.nixlore.dev> <382287.rc1957181377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382341#issuecomment-2661086960
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382287#discussion_r1957185153
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've created a PR to remove `django-allauth-2fa` #382406 It was unused and therefore should not cause this build to fail. The packets are abundant because `django-allauth` now contains 2fa support itself. I've already talked with @DerDennisOP and he does not need the packet anymore, so this should be fine.
+> diff --git a/pkgs/by-name/sw/sweet-folders/package.nix b/pkgs/by-name/sw/sweet-folders/package.nix
+> @@ -6,13 +6,13 @@
+>  
+>  stdenvNoCC.mkDerivation {
+>    pname = "sweet-folders";
+> -  version = "unstable-2023-03-18";
+> +  version = "unstable-2025-02-15";
+
+Thanks, I fixed.

@@ -1,52 +1,49 @@
-From: "nayeko" <196556004+nayeko@users.noreply.github.com>
+From: "pks-t" <pks-t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] clapper: 0.6.1 -> 0.8.0
-Date: Sat, 15 Feb 2025 18:01:30 +0000
-Message-ID: <382375.patch.77136a98791c@nixpkgs.nixlore.dev>
-In-Reply-To: <382375@nixpkgs.nixlore.dev>
-References: <382375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/steam: allow overriding args passed to Steam in session
+Date: Sat, 15 Feb 2025 18:02:29 +0000
+Message-ID: <382376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382375/commits/77136a98791cbe597512836d009d82de3a35b072
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382376
+X-GitHub-Login: pks-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clapper/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+The Gamescope session executes Steam with a fixed set of arguments, enabling its tenfoot interface. In some cases though one may want to override these arguments, e.g. by using big picture more instead or enabling SteamOS integration.
 
-diff --git a/pkgs/by-name/cl/clapper/package.nix b/pkgs/by-name/cl/clapper/package.nix
-index 17f6dc26406b..b1219422261a 100644
---- a/pkgs/by-name/cl/clapper/package.nix
-+++ b/pkgs/by-name/cl/clapper/package.nix
-@@ -20,17 +20,18 @@
-   libmicrodns,
-   gtuber,
-   glib-networking,
-+  libpeas2,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clapper";
--  version = "0.6.1";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "Rafostar";
-     repo = "clapper";
--    rev = finalAttrs.version;
--    hash = "sha256-IQJTnLB6FzYYPONOqBkvi89iF0U6fx/aWYvNOOJpBvc=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-Yb2fWsdd8jhxkGWKanLn7CAuF4MjyQ27XTrO8ja3hfs=";
-   };
- 
-   nativeBuildInputs = [
-@@ -59,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libadwaita
-     libsoup_3
-     libmicrodns
-+    libpeas2
-   ];
- 
-   postPatch = ''
+Introduce a new option that allows to override these arguments.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382376
+base-commit: 6ca4c0b61bc1cb559215d1c27185da771bb68995

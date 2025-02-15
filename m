@@ -1,48 +1,73 @@
-From: "AdamSutch" <AdamSutch@users.noreply.github.com>
+From: "Adam Sutch" <adamsutch@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] incus.ui: 0.7 -> incus-0.14.6, rename to incus-ui-canonical
-Date: Sat, 15 Feb 2025 23:49:18 +0000
-Message-ID: <382440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] incus.ui: 0.7 -> incus-0.14.6
+Date: Sat, 15 Feb 2025 23:49:19 +0000
+Message-ID: <382440.patch.403827be4624@nixpkgs.nixlore.dev>
+In-Reply-To: <382440@nixpkgs.nixlore.dev>
+References: <382440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382440/commits/403827be4624e26b50f0180f16b3819b3c0b9816
 X-GitHub-Login: AdamSutch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates the Incus web ui from the Canonical version (0.7) to the Zabbly fork as per https://github.com/zabbly/incus/commit/60b24e2672051e9b738da886398f9b26c2814f5c which was moved from a list of patches to a fork. The latest version is now `incus-0.14.6`.
-Removed the patch code as it's no longer needed. (the patches upstream have been removed.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+fix(incus-ui): update version format and tag reference
 ---
+ pkgs/by-name/in/incus/ui.nix | 22 +++++++++-------------
+ 1 file changed, 9 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382440
-base-commit: 2b88ceefff78f11759cefabd36ff0ff57aef46e3
+diff --git a/pkgs/by-name/in/incus/ui.nix b/pkgs/by-name/in/incus/ui.nix
+index 49ae00c05165..5e7dcbed8e80 100644
+--- a/pkgs/by-name/in/incus/ui.nix
++++ b/pkgs/by-name/in/incus/ui.nix
+@@ -12,32 +12,28 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "incus-ui";
+-  version = "0.7";
++  version = "0.14.6";
+ 
+   src = fetchFromGitHub {
+-    owner = "canonical";
+-    repo = "lxd-ui";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-DJLkXZpParmEYHbTpl6KFC9l9y5DqzUTrC0pb2dJXI4=";
++    owner = "zabbly";
++    repo = "incus-ui-canonical";
++    tag = "incus-${version}";
++    hash = "sha256-An2mhIj3D2EdB1Bgnry1l2m6r/GIKTee4anSYNTq8B8=";
+   };
+ 
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${src}/yarn.lock";
+-    hash = "sha256-ckTWE/czzvxbGOF8fsJ3W1sal7+NaHquoSjZSPjkGj4=";
++    hash = "sha256-dkATFNjAPhrPbXhcJ/R4eIpcagKEwBSnRfLwqTPIe6c=";
+   };
+ 
+   zabbly = fetchFromGitHub {
+     owner = "zabbly";
+     repo = "incus";
+-    rev = "c83023587eb0e3b01c99ba26e63f757ac15c6f9c";
+-    hash = "sha256-cWKp4ALrae6nEBLvWcOM1T+Aca7eHLwsRguH9aSb10Y=";
++    rev = "36714d7c38eb3cc3e4e821c7aed44e066e1e84ca";
++    hash = "sha256-H6gjXmwCv3oGXrzn1NENfgO3CWXMnmp94GdJv2Q8n0w=";
+   };
+ 
+   patchPhase = ''
+-    for p in $zabbly/patches/ui-canonical*patch; do
+-      echo "applying patch $p"
+-      git apply -p1 "$p"
+-    done
+     sed -i -f "$zabbly/patches/ui-canonical-renames.sed" src/*/*.ts* src/*/*/*.ts* src/*/*/*/*.ts*
+   '';
+ 
+@@ -80,7 +76,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "Web user interface for Incus, based on LXD webui";
+-    homepage = "https://github.com/canonical/lxd-ui";
++    homepage = "https://github.com/zabbly/incus-ui-canonical";
+     license = lib.licenses.gpl3;
+     maintainers = lib.teams.lxc.members;
+     platforms = lib.platforms.linux;

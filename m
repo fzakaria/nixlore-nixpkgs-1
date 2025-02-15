@@ -1,41 +1,43 @@
 From: "Okko" <okko.contact@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hvm: 2.0.19 -> 2.0.22
-Date: Sat, 15 Feb 2025 15:14:07 +0000
-Message-ID: <382337.patch.c87dcd820cf9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bend: 0.2.36 -> 0.2.37
+Date: Sat, 15 Feb 2025 15:14:08 +0000
+Message-ID: <382337.patch.8343124eba3b@nixpkgs.nixlore.dev>
 In-Reply-To: <382337@nixpkgs.nixlore.dev>
 References: <382337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382337/commits/c87dcd820cf9a5d50344fde10f9aab072c454234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382337/commits/8343124eba3bd452e86370a5f3439d57cb478d09
 X-GitHub-Login: Okkonen-GitHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hv/hvm/package.nix | 6 +++---
+ pkgs/by-name/be/bend/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/hv/hvm/package.nix b/pkgs/by-name/hv/hvm/package.nix
-index 071fbdf149b9..a6a9d39cb309 100644
---- a/pkgs/by-name/hv/hvm/package.nix
-+++ b/pkgs/by-name/hv/hvm/package.nix
-@@ -6,15 +6,15 @@
+diff --git a/pkgs/by-name/be/bend/package.nix b/pkgs/by-name/be/bend/package.nix
+index 0a2a095bd384..7f0c34b0fcc0 100644
+--- a/pkgs/by-name/be/bend/package.nix
++++ b/pkgs/by-name/be/bend/package.nix
+@@ -8,17 +8,17 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "hvm";
--  version = "2.0.19";
-+  version = "2.0.22";
+   pname = "Bend";
+-  version = "0.2.36";
++  version = "0.2.37";
  
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-+Cx+2v4JrQflDBaNZ9Fu8734Zr4rrgtnojUS4dkx7Ck=";
-+    hash = "sha256-AD8mv47m4E6H8BVkxTExyhrR7VEnuB/KxnRl2puPnX4=";
+   src = fetchFromGitHub {
+     owner = "HigherOrderCO";
+     repo = "Bend";
+     tag = version;
+-    hash = "sha256-j4YMdeSxIbhp7xT42L42/y0ZncFPKBkxTh0LgO/RjkY=";
++    hash = "sha256-8uBEI9GKUETk8t6Oanb0OECe3MlJ486QnccOuhIxPuY=";
    };
  
    useFetchCargoVendor = true;
--  cargoHash = "sha256-HpQQLFb9vUAGIEKrkGKOfUUNALYGnKCR3/HqA+qvamw=";
-+  cargoHash = "sha256-nLcT+o6xrxPmQqK7FQpCqTlxOOUA1FzqRGQIypcq4fo=";
+-  cargoHash = "sha256-mGpH08VMmqoxXm8EUPdsBvSW/CFyRPY4bfyr8JI1es0=";
++  cargoHash = "sha256-xac5Gb0hcamT3vymq6SKaMiuEn8NU9Bfhu+t/dcjhTE=";
  
-   meta = with lib; {
-     description = "Massively parallel, optimal functional runtime in Rust";
+   nativeBuildInputs = [
+     hvm

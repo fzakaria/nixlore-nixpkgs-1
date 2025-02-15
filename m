@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/hebbot: make hebbot package configurable
-Date: Sat, 15 Feb 2025 14:40:17 +0000
-Message-ID: <381695.merged.1739630417@nixpkgs.nixlore.dev>
-In-Reply-To: <381695@nixpkgs.nixlore.dev>
-References: <381695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bump/jetbrains 2024.3.3
+Date: Sat, 15 Feb 2025 14:40:48 +0000
+Message-ID: <381679.c2660952155@nixpkgs.nixlore.dev>
+In-Reply-To: <381679@nixpkgs.nixlore.dev>
+References: <381679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381695
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381679#issuecomment-2660952155
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6467d830a06ea7cea27fccf0102d15b2a9bd8e3f.
+There's not much you can do. Generally there's the rule of thumb, that you can mention a PR after a week in #review-requests:nixos.org on Matrix or https://discourse.nixos.org/t/prs-ready-for-review/3032/.

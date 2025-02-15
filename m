@@ -1,34 +1,27 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] ghostty: 1.1.0 -> 1.1.2
-Date: Sat, 15 Feb 2025 00:16:23 +0000
-Message-ID: <382141.r2619154278@nixpkgs.nixlore.dev>
-In-Reply-To: <382141@nixpkgs.nixlore.dev>
-References: <382141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gzdoom: add darwin support
+Date: Sat, 15 Feb 2025 00:17:12 +0000
+Message-ID: <382087.rc1956940143@nixpkgs.nixlore.dev>
+In-Reply-To: <382087.rc1956885763@nixpkgs.nixlore.dev>
+References: <382087@nixpkgs.nixlore.dev> <382087.rc1956885763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382141#pullrequestreview-2619154278
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382087#discussion_r1956940143
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gz/gzdoom/package.nix b/pkgs/by-name/gz/gzdoom/package.nix
+> @@ -107,21 +125,4 @@ stdenv.mkDerivation rec {
+> [...]
+> -    license = lib.licenses.gpl3Plus;
+> -    platforms = lib.platforms.linux;
+> -    maintainers = with lib.maintainers; [
+> -      azahi
+> -      lassulus
+> -      Gliczy
+> -    ];
+> -  };
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382141`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- ghostty
-- ghostty.man
-- ghostty.shell_integration
-- ghostty.terminfo
-- ghostty.vim
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+I forgot to place it back when make the initial version of code. Obviously it is better to put it at the bottom not to distract user looks at file

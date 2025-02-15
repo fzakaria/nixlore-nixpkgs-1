@@ -1,21 +1,24 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microcode-intel: enable building on platforms other than x86_64-linux
-Date: Sat, 15 Feb 2025 16:51:44 +0000
-Message-ID: <380722.c2661001607@nixpkgs.nixlore.dev>
-In-Reply-To: <380722@nixpkgs.nixlore.dev>
-References: <380722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/caddy: validate config on build by default
+Date: Sat, 15 Feb 2025 16:57:07 +0000
+Message-ID: <380894.rc1957156759@nixpkgs.nixlore.dev>
+In-Reply-To: <380894.rc1957115013@nixpkgs.nixlore.dev>
+References: <380894@nixpkgs.nixlore.dev> <380894.rc1957115013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380722#issuecomment-2661001607
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380894#discussion_r1957156759
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Why not adding other platforms to iucode_tool?
-> 
-> iucode-tool uses stuff from cpuid.h at runtime, which is only available for x86-compatible platforms AFAIK.
+> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
+> @@ -53,17 +53,20 @@ let
+>            ${concatMapStringsSep "\n" mkVHostConf virtualHosts}
+>          '';
+>  
+> +        nativeCaddy = lib.getExe pkgs.buildPackages.caddy;
 
-Hm, yeah.. It seems so. I've just installed it and tried it out. Sigh.
+that's  a good question but in this case why was the if statement then there in the first place ...
 
-What's your usecase? What's the advantage here?
+... anyway I will just remove the native input as i think this is more clear as the old syntax

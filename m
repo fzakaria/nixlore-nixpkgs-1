@@ -1,40 +1,23 @@
-From: "Artur Manuel" <amad@atl.tools>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xonsh: 0.19.1 -> 0.19.2
-Date: Sat, 15 Feb 2025 11:06:40 +0000
-Message-ID: <382284.patch.ff12c3a1cfca@nixpkgs.nixlore.dev>
-In-Reply-To: <382284@nixpkgs.nixlore.dev>
-References: <382284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] postgresql: 13.18 -> 13.20, 14.15 -> 14.17, 15.10 -> 15.12, 16.6 -> 16.8, 17.2 -> 17.4
+Date: Sat, 15 Feb 2025 11:07:56 +0000
+Message-ID: <382282.c2660873320@nixpkgs.nixlore.dev>
+In-Reply-To: <382282@nixpkgs.nixlore.dev>
+References: <382282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382284/commits/ff12c3a1cfcaacb4188d282736bbec546112a92f
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382282#issuecomment-2660873320
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xo/xonsh/unwrapped.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Please note that the client update (#382032) is delayed due to a regression in the release (https://www.postgresql.org/about/news/out-of-cycle-release-scheduled-for-february-20-2025-3016/).
 
-diff --git a/pkgs/by-name/xo/xonsh/unwrapped.nix b/pkgs/by-name/xo/xonsh/unwrapped.nix
-index 677b2f49b2d2..3125121bf0a7 100644
---- a/pkgs/by-name/xo/xonsh/unwrapped.nix
-+++ b/pkgs/by-name/xo/xonsh/unwrapped.nix
-@@ -27,7 +27,7 @@
- 
- buildPythonPackage rec {
-   pname = "xonsh";
--  version = "0.19.1";
-+  version = "0.19.2";
-   pyproject = true;
- 
-   # PyPI package ships incomplete tests
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "xonsh";
-     repo = "xonsh";
-     tag = version;
--    hash = "sha256-20egNKlJjJO1wdy1anApz0ADBnaHPUSqhfrsPe3QQIs=";
-+    hash = "sha256-h5WK/7PZQKHajiaj3BTHLeW4TYhSB/IV0eRZPCSD6qg=";
-   };
- 
-   build-system = [
+Since the `postgresql` package exposes `psql` and `libpq` as well, I assume that the regression potentially affects this PR as well.
+
+We could probably just try to backport https://github.com/postgres/postgres/commit/a92db3d02dbd77612adc1a0a83d54dfef7dd8345 for a week until the new release is out. We could do the same with `libpq`, but the usefulness depends a bit on the staging-next cycle.
+
+@vcunat can we get #382032 into the current staging-next cycle? In that case we'd try to backpatch the commit above. If not, then we can also wait for the next release next week (which would probably be too late for staging-next).
+
+Also, what about this PR - master, staging, staging-next? What are our options given https://www.postgresql.org/support/security/CVE-2025-1094/ ?

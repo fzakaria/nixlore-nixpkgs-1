@@ -1,22 +1,17 @@
-From: "Xaver106" <Xaver106@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_lunatask_2.0.13_=E2=86=92_2.0.16?=
-Date: Sat, 15 Feb 2025 12:55:11 +0000
-Message-ID: <382300.c2660913677@nixpkgs.nixlore.dev>
-In-Reply-To: <382300@nixpkgs.nixlore.dev>
-References: <382300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrootd: disable features requiring isa-l if not available
+Date: Sat, 15 Feb 2025 12:55:14 +0000
+Message-ID: <382105.c2660913697@nixpkgs.nixlore.dev>
+In-Reply-To: <382105@nixpkgs.nixlore.dev>
+References: <382105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382300#issuecomment-2660913677
-X-GitHub-Login: Xaver106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382105#issuecomment-2660913697
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I already tried it myself. The download link changed, it now directly downloads from GitHub.
+> How can I run the tests?
 
-The new URL can just be changed to this:
-```nix
-url = "https://github.com/lunatask/lunatask/releases/download/v${version}/Lunatask-${version}.AppImage";
-```
-
-I was able to build it, but the current launch flags seem not to work. Removing them seems to do the trick, but I would consider that a workaround.
+Just build `xrootd.tests`

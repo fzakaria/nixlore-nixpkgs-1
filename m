@@ -1,13 +1,13 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/ntpd-rs: harden systemd service
-Date: Sat, 15 Feb 2025 18:00:21 +0000
-Message-ID: <372009.rc1957166650@nixpkgs.nixlore.dev>
-In-Reply-To: <372009.patch.543db38741cf@nixpkgs.nixlore.dev>
-References: <372009@nixpkgs.nixlore.dev> <372009.patch.543db38741cf@nixpkgs.nixlore.dev>
+Date: Sat, 15 Feb 2025 18:12:43 +0000
+Message-ID: <372009.rc1957168506@nixpkgs.nixlore.dev>
+In-Reply-To: <372009.rc1957166650@nixpkgs.nixlore.dev>
+References: <372009@nixpkgs.nixlore.dev> <372009.rc1957166650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372009#discussion_r1957166650
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372009#discussion_r1957168506
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +          "AF_INET6"
 > +          "AF_NETLINK"
 
-Does ntpd-rs even use Netlink?
+Without `AF_NETLINK` the service fails to start.
+
+```
+systemd[1]: Started Network Time Service (ntpd-rs).
+systemd[1]: ntpd-rs.service: Main process exited, code=exited, status=1/FAILURE
+systemd[1]: ntpd-rs.service: Failed with result 'exit-code'.
+```

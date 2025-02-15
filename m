@@ -1,15 +1,35 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: fix `checkPhase` on case-insensitive filesystems
-Date: Sat, 15 Feb 2025 23:13:14 +0000
-Message-ID: <380774.c2661141977@nixpkgs.nixlore.dev>
-In-Reply-To: <380774@nixpkgs.nixlore.dev>
-References: <380774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oscmix: init at 0-unstable-2025-06-01
+Date: Sat, 15 Feb 2025 23:33:37 +0000
+Message-ID: <380677.c2661147172@nixpkgs.nixlore.dev>
+In-Reply-To: <380677@nixpkgs.nixlore.dev>
+References: <380677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380774#issuecomment-2661141977
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380677#issuecomment-2661147172
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is now [fixed](https://github.com/mikf/gallery-dl/commit/195b52284ab442794d41073bb59261d0d109b317) upstream. Would `fetchpatch` work here?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380677`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- oscmix
+- oscmix.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- oscmix
+- oscmix.man

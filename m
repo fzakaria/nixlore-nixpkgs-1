@@ -1,19 +1,92 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djbdns: Fix compile warnings and errors
-Date: Sat, 15 Feb 2025 20:23:40 +0000
-Message-ID: <381697.r2619489427@nixpkgs.nixlore.dev>
-In-Reply-To: <381697@nixpkgs.nixlore.dev>
-References: <381697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fwupd: 2.0.5 -> 2.0.6
+Date: Sat, 15 Feb 2025 20:32:17 +0000
+Message-ID: <382047.c2661090826@nixpkgs.nixlore.dev>
+In-Reply-To: <382047@nixpkgs.nixlore.dev>
+References: <382047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381697#pullrequestreview-2619489427
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382047#issuecomment-2661090826
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Okay, great, let's go with your version then -- thanks!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: jerith666 <jerith666@users.noreply.github.com>
+Command: `nixpkgs-review pr 382047`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- libsForQt5.discover
+- plasma5Packages.discover
+
+  :white_check_mark: 26 packages built:
+
+- fwupd
+- fwupd.debug
+- fwupd.dev
+- fwupd.devdoc
+- fwupd.installedTests
+- fwupd.lib
+- fwupd.man
+- gnome-firmware
+- gnome-software
+- kdePackages.discover
+- kdePackages.discover.debug
+- kdePackages.discover.dev
+- kdePackages.discover.devtools
+- libsForQt5.kinfocenter (plasma5Packages.kinfocenter)
+- pantheon.elementary-greeter
+- pantheon.elementary-onboarding
+- pantheon.elementary-settings-daemon
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- libsForQt5.discover
+- plasma5Packages.discover
+
+  :white_check_mark: 25 packages built:
+
+- fwupd
+- fwupd.debug
+- fwupd.dev
+- fwupd.devdoc
+- fwupd.installedTests
+- fwupd.lib
+- fwupd.man
+- gnome-firmware
+- kdePackages.discover
+- kdePackages.discover.debug
+- kdePackages.discover.dev
+- kdePackages.discover.devtools
+- libsForQt5.kinfocenter (plasma5Packages.kinfocenter)
+- pantheon.elementary-greeter
+- pantheon.elementary-onboarding
+- pantheon.elementary-settings-daemon
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators

@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Xaver106" <Xaver106@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] valijson: 1.0.3 -> 1.0.4
-Date: Sat, 15 Feb 2025 12:54:21 +0000
-Message-ID: <382301.patch.1822d66fd95e@nixpkgs.nixlore.dev>
-In-Reply-To: <382301@nixpkgs.nixlore.dev>
-References: <382301@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_lunatask_2.0.13_=E2=86=92_2.0.16?=
+Date: Sat, 15 Feb 2025 12:55:11 +0000
+Message-ID: <382300.c2660913677@nixpkgs.nixlore.dev>
+In-Reply-To: <382300@nixpkgs.nixlore.dev>
+References: <382300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382301/commits/1822d66fd95e3b4ddc11692c974251e7c6da2d12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382300#issuecomment-2660913677
+X-GitHub-Login: Xaver106
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/valijson/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I already tried it myself. The download link changed, it now directly downloads from GitHub.
 
-diff --git a/pkgs/by-name/va/valijson/package.nix b/pkgs/by-name/va/valijson/package.nix
-index 0c928e81f08b..a558e5c410f6 100644
---- a/pkgs/by-name/va/valijson/package.nix
-+++ b/pkgs/by-name/va/valijson/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "valijson";
--  version = "1.0.3";
-+  version = "1.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "tristanpenman";
-     repo = "valijson";
-     rev = "v${version}";
--    hash = "sha256-TO+eb1OANq+xPIwF0qPZ7uwoZGAtjCL6y/XbHHohcDU=";
-+    hash = "sha256-nIXcS8PMKoo8D616uUZ+GdIbkGb3VGSlCvg7QqZtz20=";
-   };
- 
-   nativeBuildInputs = [
+The new URL can just be changed to this:
+```nix
+url = "https://github.com/lunatask/lunatask/releases/download/v${version}/Lunatask-${version}.AppImage";
+```
+
+I was able to build it, but the current launch flags seem not to work. Removing them seems to do the trick, but I would consider that a workaround.

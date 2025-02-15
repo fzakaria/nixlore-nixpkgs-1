@@ -1,12 +1,12 @@
 From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] libprettier-ada: init at 25.0.0
-Date: Sat, 15 Feb 2025 20:24:48 +0000
-Message-ID: <382408.patch.d88941d001d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] libmarkdown: init at 25.0.0
+Date: Sat, 15 Feb 2025 20:24:49 +0000
+Message-ID: <382408.patch.5575b4340a63@nixpkgs.nixlore.dev>
 In-Reply-To: <382408@nixpkgs.nixlore.dev>
 References: <382408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382408/commits/d88941d001d6a8cde4343b3945dc19e492cf2db8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382408/commits/5575b4340a6311b5a1c8f50931d4a61549507260
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
- .../ada-modules/libprettier-ada/default.nix   | 44 +++++++++++++++++++
+ .../ada-modules/libmarkdown/default.nix       | 41 +++++++++++++++++++
  pkgs/top-level/ada-packages.nix               |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/ada-modules/libprettier-ada/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/ada-modules/libmarkdown/default.nix
 
-diff --git a/pkgs/development/ada-modules/libprettier-ada/default.nix b/pkgs/development/ada-modules/libprettier-ada/default.nix
+diff --git a/pkgs/development/ada-modules/libmarkdown/default.nix b/pkgs/development/ada-modules/libmarkdown/default.nix
 new file mode 100644
-index 000000000000..ca4421eb20ba
+index 000000000000..bbe29a6ae818
 --- /dev/null
-+++ b/pkgs/development/ada-modules/libprettier-ada/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/ada-modules/libmarkdown/default.nix
+@@ -0,0 +1,41 @@
 +{
 +  fetchFromGitHub,
 +  gnat,
-+  gnatcoll-core,
 +  gprbuild,
 +  lib,
 +  libvss,
@@ -36,18 +35,17 @@ index 000000000000..ca4421eb20ba
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libprettier-ada";
++  pname = "libmarkdown";
 +  version = "25.0.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "AdaCore";
-+    repo = "prettier-ada";
++    repo = "markdown";
 +    rev = "v${version}";
-+    sha256 = "sha256-E8oKHATRkED2VNTBaqJVabb7p8rBxmCqr90LZNHudko=";
++    sha256 = "sha256-kmm1TzlaOEWOZjW4ShBr/rqCQOxPVTKUfApf6oIu+K0=";
 +  };
 +
 +  buildInputs = [
-+    gnatcoll-core
 +    libvss
 +  ];
 +
@@ -57,27 +55,26 @@ index 000000000000..ca4421eb20ba
 +  ];
 +
 +  makeFlags = [
-+    "BUILD_MODE=prod"
 +    "PREFIX=$(out)"
 +  ];
 +
 +  meta = with lib; {
-+    description = "This library allows users to build their own Prettier documents and format it.";
-+    homepage = "https://github.com/AdaCore/prettier-ada";
++    description = "This library provides a markdown parser written in Ada.";
++    homepage = "https://github.com/AdaCore/markdown";
 +    maintainers = with maintainers; [ felixsinger ];
 +    license = licenses.asl20;
 +    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/ada-packages.nix b/pkgs/top-level/ada-packages.nix
-index 8c7cbadd0613..daad3fe02298 100644
+index daad3fe02298..8977d755c2ed 100644
 --- a/pkgs/top-level/ada-packages.nix
 +++ b/pkgs/top-level/ada-packages.nix
-@@ -22,6 +22,8 @@ makeScopeWithSplicing' {
+@@ -24,6 +24,8 @@ makeScopeWithSplicing' {
  
-     libvss = self.callPackage ../development/ada-modules/libvss { };
+     libprettier-ada = self.callPackage ../development/ada-modules/libprettier-ada { };
  
-+    libprettier-ada = self.callPackage ../development/ada-modules/libprettier-ada { };
++    libmarkdown = self.callPackage ../development/ada-modules/libmarkdown { };
 +
      gnatprove = self.callPackage ../development/ada-modules/gnatprove {
        ocamlPackages = pkgs.ocaml-ng.ocamlPackages_4_14;

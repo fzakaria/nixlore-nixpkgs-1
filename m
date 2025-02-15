@@ -1,25 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpq: fix pg_config --libdir
-Date: Sat, 15 Feb 2025 21:16:12 +0000
-Message-ID: <382380.rc1957192372@nixpkgs.nixlore.dev>
-In-Reply-To: <382380.patch.4b1914205359@nixpkgs.nixlore.dev>
-References: <382380@nixpkgs.nixlore.dev> <382380.patch.4b1914205359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ftb-app: init at 1.27.2
+Date: Sat, 15 Feb 2025 21:16:20 +0000
+Message-ID: <382405.rc1957192386@nixpkgs.nixlore.dev>
+In-Reply-To: <382405.patch.ee4f1a853f12@nixpkgs.nixlore.dev>
+References: <382405@nixpkgs.nixlore.dev> <382405.patch.ee4f1a853f12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382380#discussion_r1957192372
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382405#discussion_r1957192386
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-> @@ -636,7 +636,6 @@ lib.makeScope pkgs.newScope (
->                {
->                  name = "pdo_pgsql";
->                  internalDeps = [ php.extensions.pdo ];
-> -                buildInputs = [ libpq ];
->                  configureFlags = [ "--with-pdo-pgsql=${lib.getDev libpq}" ];
+> diff --git a/pkgs/by-name/ft/ftb-app/package.nix b/pkgs/by-name/ft/ftb-app/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +      cp ${desktopItem}/share/applications/* $out/share/applications/
+> +    '';
+> +
+> +    meta = {
+> +      description = "Feed the Beast desktop app";
+> +      homepage = "https://www.feed-the-beast.com/ftb-app";
+> +      changelog = "https://www.feed-the-beast.com/ftb-app/changes#1.27.2";
+> +      license = lib.licenses.lgpl21;
 
-@ma27 we added libpq as a buildInput here as a last fix in https://github.com/NixOS/nixpkgs/pull/359659#issuecomment-2599973745, even though we had it via `--with-pdo-pgsql` already.
+`lib.licenses.lgpl21` is deprecated
 
-This explains why - it now builds fine without passing it as extra buildInput again, because pg_config returns the right values.
+```suggestion
+      license = lib.licenses.lgpl21Only;
+```

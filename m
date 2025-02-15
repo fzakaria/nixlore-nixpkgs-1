@@ -1,29 +1,29 @@
 From: "Carles Rafols" <41967813+karb94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.opentelemetry-instrumentation-sqlalchemy: init at 0.48b0
-Date: Sat, 15 Feb 2025 13:19:57 +0000
-Message-ID: <382307.patch.aa69b7970b89@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.opentelemetry-instrumentation-threading: init at 0.48b0
+Date: Sat, 15 Feb 2025 13:19:58 +0000
+Message-ID: <382307.patch.35609d7c8b18@nixpkgs.nixlore.dev>
 In-Reply-To: <382307@nixpkgs.nixlore.dev>
 References: <382307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382307/commits/aa69b7970b89a92f44567f34dc56518658d3aff1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382307/commits/35609d7c8b18a7c10bddea2ebef4831eda5d7450
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 54 +++++++++++++++++++
+ .../default.nix                               | 46 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-sqlalchemy/default.nix
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-threading/default.nix
 
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-sqlalchemy/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-sqlalchemy/default.nix
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-threading/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-threading/default.nix
 new file mode 100644
-index 000000000000..8505e7e4772e
+index 000000000000..67277b973932
 --- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-sqlalchemy/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation-threading/default.nix
+@@ -0,0 +1,46 @@
 +{
 +  buildPythonPackage,
 +  pythonOlder,
@@ -32,12 +32,8 @@ index 000000000000..8505e7e4772e
 +  hatchling,
 +
 +  # dependencies
-+  aiosqlite,
 +  opentelemetry-api,
 +  opentelemetry-instrumentation,
-+  opentelemetry-semantic-conventions,
-+  packaging,
-+  sqlalchemy,
 +  wrapt,
 +
 +  # tests
@@ -47,7 +43,7 @@ index 000000000000..8505e7e4772e
 +
 +buildPythonPackage rec {
 +  inherit (opentelemetry-instrumentation) version src;
-+  pname = "opentelemetry-instrumentation-sqlalchemy";
++  pname = "opentelemetry-instrumentation-threading";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
@@ -57,12 +53,8 @@ index 000000000000..8505e7e4772e
 +  build-system = [ hatchling ];
 +
 +  dependencies = [
-+    aiosqlite
 +    opentelemetry-api
 +    opentelemetry-instrumentation
-+    opentelemetry-semantic-conventions
-+    packaging
-+    sqlalchemy
 +    wrapt
 +  ];
 +
@@ -71,22 +63,22 @@ index 000000000000..8505e7e4772e
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "opentelemetry.instrumentation.sqlalchemy" ];
++  pythonImportsCheck = [ "opentelemetry.instrumentation.threading" ];
 +
 +  meta = opentelemetry-instrumentation.meta // {
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/instrumentation/${pname}";
-+    description = "sqlalchemy instrumentation for OpenTelemetry";
++    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/${pname}";
++    description = "Threading instrumentation for OpenTelemetry";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7c3c4089b8c3..42736508eb8a 100644
+index 42736508eb8a..851dd25a9051 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9849,6 +9849,8 @@ self: super: with self; {
+@@ -9851,6 +9851,8 @@ self: super: with self; {
  
-   opentelemetry-instrumentation-redis = callPackage ../development/python-modules/opentelemetry-instrumentation-redis { };
+   opentelemetry-instrumentation-sqlalchemy = callPackage ../development/python-modules/opentelemetry-instrumentation-sqlalchemy { };
  
-+  opentelemetry-instrumentation-sqlalchemy = callPackage ../development/python-modules/opentelemetry-instrumentation-sqlalchemy { };
++  opentelemetry-instrumentation-threading = callPackage ../development/python-modules/opentelemetry-instrumentation-threading { };
 +
    opentelemetry-instrumentation-wsgi = callPackage ../development/python-modules/opentelemetry-instrumentation-wsgi { };
  

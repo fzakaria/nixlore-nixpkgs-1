@@ -1,26 +1,17 @@
 From: "amadaluzia" <amadaluzia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flare-signal: 0.15.8 -> 0.15.9
-Date: Sat, 15 Feb 2025 05:20:43 +0000
-Message-ID: <382158.c2660748485@nixpkgs.nixlore.dev>
+Date: Sat, 15 Feb 2025 05:20:56 +0000
+Message-ID: <382158.r2619327371@nixpkgs.nixlore.dev>
 In-Reply-To: <382158@nixpkgs.nixlore.dev>
 References: <382158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382158#issuecomment-2660748485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382158#pullrequestreview-2619327371
 X-GitHub-Login: amadaluzia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382158`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- flare-signal
+Reviewed-by: amadaluzia <amadaluzia@users.noreply.github.com>

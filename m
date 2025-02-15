@@ -1,39 +1,26 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luanti: 5.10.0 -> 5.11.0
-Date: Sat, 15 Feb 2025 15:18:25 +0000
-Message-ID: <382338.patch.7a47f02cde9c@nixpkgs.nixlore.dev>
-In-Reply-To: <382338@nixpkgs.nixlore.dev>
-References: <382338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] tasks: 0.1.0 -> 0.1.1; use libcosmicAppHook; other improvements
+Date: Sat, 15 Feb 2025 15:20:27 +0000
+Message-ID: <382336.c2660968978@nixpkgs.nixlore.dev>
+In-Reply-To: <382336@nixpkgs.nixlore.dev>
+References: <382336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382338/commits/7a47f02cde9c3b8b21d9fb2b659cc12d9c296f71
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382336#issuecomment-2660968978
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/luanti/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lu/luanti/package.nix b/pkgs/by-name/lu/luanti/package.nix
-index 4f895a586999..4ad0536d5a9c 100644
---- a/pkgs/by-name/lu/luanti/package.nix
-+++ b/pkgs/by-name/lu/luanti/package.nix
-@@ -40,13 +40,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "luanti";
--  version = "5.10.0";
-+  version = "5.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "minetest";
-     repo = "minetest";
--    rev = finalAttrs.version;
--    hash = "sha256-sumwm8mJghpSriVflMQSHQM4BTmAhfI/Wl/FroLTVts=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-0PJK7sS2oFTNWex9rLTgVIqaRhwuUb6H5HIlVOGA08k=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382336`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tasks

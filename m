@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/services.mysql: fix wait for galera cluster sync to be done
-Date: Sat, 15 Feb 2025 09:41:39 +0000
-Message-ID: <381333.r2619365804@nixpkgs.nixlore.dev>
-In-Reply-To: <381333@nixpkgs.nixlore.dev>
-References: <381333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scx.full: 1.0.8 -> 1.0.9
+Date: Sat, 15 Feb 2025 11:15:53 +0000
+Message-ID: <381138.c2660875547@nixpkgs.nixlore.dev>
+In-Reply-To: <381138@nixpkgs.nixlore.dev>
+References: <381138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381333#pullrequestreview-2619365804
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381138#issuecomment-2660875547
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The change looks reasonable. Unfortunately I don't have the setup needed to properly test it.
+I added to badPlatforms again.

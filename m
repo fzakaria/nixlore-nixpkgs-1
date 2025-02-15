@@ -1,15 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gromacs: 2024.5 -> 2025.0
-Date: Sat, 15 Feb 2025 18:23:20 +0000
-Message-ID: <382385.c2661034441@nixpkgs.nixlore.dev>
-In-Reply-To: <382385@nixpkgs.nixlore.dev>
-References: <382385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harlequin: fix build on aarch64-linux
+Date: Sat, 15 Feb 2025 18:25:07 +0000
+Message-ID: <382161.c2661035803@nixpkgs.nixlore.dev>
+In-Reply-To: <382161@nixpkgs.nixlore.dev>
+References: <382161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382385#issuecomment-2661034441
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382161#issuecomment-2661035803
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gromacsPlumed gromacsMpi
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382161`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- harlequin
+- harlequin.dist

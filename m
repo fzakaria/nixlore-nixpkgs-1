@@ -1,15 +1,24 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "lfdominguez" <lfdominguez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: 10.10.0 -> 11.0.0
-Date: Sat, 15 Feb 2025 16:54:40 +0000
-Message-ID: <375888.c2661002461@nixpkgs.nixlore.dev>
-In-Reply-To: <375888@nixpkgs.nixlore.dev>
-References: <375888@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia-x11-565.77-6.13
+Date: Sat, 15 Feb 2025 18:07:05 +0000
+Message-ID: <375730.c2661028795@nixpkgs.nixlore.dev>
+In-Reply-To: <375730@nixpkgs.nixlore.dev>
+References: <375730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375888#issuecomment-2661002461
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375730#issuecomment-2661028795
+X-GitHub-Login: lfdominguez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, `github:nixos/nixpkgs/nixos-24.11#python313Packages.guestfs` never built in the first place. So I guess let's open an issue for that? Possibly related #167865 to that problem... The rest LGTM
+For me the error is (on 24.11 and driver 570.86.16):
+```
+./nvpd_rpc.h:9:10: fatal error: 'rpc/rpc.h' file not found
+```
+I think related to removing a dependency of pkg-config because:
+```
+nvidia-open> /nix/store/gwgqdl0242ymlikq9s9s62gkp5cvyal3-bash-5.2p37/bin/bash: line 1: pkg-config: command not found
+```
+
+Issue related https://github.com/NixOS/nixpkgs/issues/378971

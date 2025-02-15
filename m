@@ -1,47 +1,49 @@
-From: "Erethon" <Erethon@users.noreply.github.com>
+From: "Dionysis Grigoropoulos" <dgrig@erethon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.warcio: fix build
-Date: Sat, 15 Feb 2025 21:34:32 +0000
-Message-ID: <382418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.warcio: fix build
+Date: Sat, 15 Feb 2025 21:34:33 +0000
+Message-ID: <382418.patch.e8234072b5a4@nixpkgs.nixlore.dev>
+In-Reply-To: <382418@nixpkgs.nixlore.dev>
+References: <382418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382418/commits/e8234072b5a498764b4f0a763c98ccc0a427456c
 X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build of warcio and closes #382174. Pytest-cov was needed for some newer tests so added it to test dependencies. [hookdns](https://github.com/cle-b/hookdns) is also needed for a test, but isn't packaged in nixpkgs yet, so I ignored the test file that uses it as a workaround.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Closes #382174
 ---
+ pkgs/development/python-modules/warcio/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382418
-base-commit: b0703a09c38a9af6aa48ec35a17eebf4bd8674dd
+diff --git a/pkgs/development/python-modules/warcio/default.nix b/pkgs/development/python-modules/warcio/default.nix
+index 91ddc5ed3d3b..cb9536e18d41 100644
+--- a/pkgs/development/python-modules/warcio/default.nix
++++ b/pkgs/development/python-modules/warcio/default.nix
+@@ -11,6 +11,7 @@
+   setuptools,
+   six,
+   wsgiprox,
++  pytest-cov-stub,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -47,13 +48,12 @@ buildPythonPackage rec {
+     pytestCheckHook
+     requests
+     wsgiprox
++    pytest-cov-stub
+   ];
+ 
+-  pytestFlagsArray = [ "--offline" ];
+-
+-  disabledTests = [
+-    # Tests require network access, see above
+-    "test_get_cache_to_file"
++  pytestFlagsArray = [
++    "--offline"
++    "--ignore=test/test_capture_http_proxy.py"
+   ];
+ 
+   pythonImportsCheck = [ "warcio" ];

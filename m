@@ -1,16 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-casts: 0.8.0 -> 0.9.0
-Date: Fri, 14 Feb 2025 23:47:01 +0000
-Message-ID: <373720.c2660511799@nixpkgs.nixlore.dev>
-In-Reply-To: <373720@nixpkgs.nixlore.dev>
-References: <373720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcsfuse: 2.6.0 -> 2.9.0
+Date: Sat, 15 Feb 2025 14:14:52 +0000
+Message-ID: <373715.c2660942767@nixpkgs.nixlore.dev>
+In-Reply-To: <373715@nixpkgs.nixlore.dev>
+References: <373715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373720#issuecomment-2660511799
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373715#issuecomment-2660942767
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #382163
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373715`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gcsfuse

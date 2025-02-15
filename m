@@ -1,75 +1,45 @@
-From: "Thao Le-Phuong" <tlephuon@ciena.com>
+From: "Thao-Tran" <Thao-Tran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ember-language-server: init at 2.30.5
-Date: Sat, 15 Feb 2025 02:56:51 +0000
-Message-ID: <382209.patch.4ef70a51cc90@nixpkgs.nixlore.dev>
-In-Reply-To: <382209@nixpkgs.nixlore.dev>
-References: <382209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mdx-language-server: init at 0.5.2
+Date: Sat, 15 Feb 2025 02:59:27 +0000
+Message-ID: <382210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382209/commits/4ef70a51cc90b2f2dda2f3d59f674518a48179f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382210
 X-GitHub-Login: Thao-Tran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../em/ember-language-server/package.nix      | 50 +++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/em/ember-language-server/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/em/ember-language-server/package.nix b/pkgs/by-name/em/ember-language-server/package.nix
-new file mode 100644
-index 000000000000..6d2f68815d20
---- /dev/null
-+++ b/pkgs/by-name/em/ember-language-server/package.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchYarnDeps,
-+  nodejs,
-+  yarnConfigHook,
-+  yarnInstallHook,
-+  yarnBuildHook,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ember-language-server";
-+  version = "2.30.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "ember-tooling";
-+    repo = "ember-language-server";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-/6j71pBmZor7C1u9BkptwwQonh6ZWoLmMDCMOGCpMik=";
-+  };
-+
-+  yarnOfflineCache = fetchYarnDeps {
-+    yarnLock = "${finalAttrs.src}/yarn.lock";
-+    hash = "sha256-vWCG+FDf6XTNrgqOQGMnE6xNZ5A8PU5DA+FcTLLurIg=";
-+  };
-+
-+  nativeBuildInputs = [
-+    yarnConfigHook
-+    yarnBuildHook
-+    yarnInstallHook
-+    # Needed for executing package.json scripts
-+    nodejs
-+  ];
-+
-+  yarnBuildScript = "compile";
-+
-+  postInstall = ''
-+    ln -s $out/bin/@ember-tooling/ember-language-server $out/bin/ember-language-server
-+  '';
-+
-+  meta = {
-+    description = "Language Server Protocol implementation for Ember.js projects";
-+    homepage = "https://github.com/ember-tooling/ember-language-server";
-+    changelog = "https://github.com/ember-tooling/ember-language-server/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ThaoTranLePhuong ];
-+    mainProgram = "ember-language-server";
-+  };
-+})
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382210
+base-commit: 1a0f9b1f7c6aeeb02a97310ffcd4ca07c1a8cd69

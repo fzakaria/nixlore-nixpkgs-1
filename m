@@ -1,49 +1,279 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [24.11] xonsh 0.19.1 -> 0.19.2
-Date: Sat, 15 Feb 2025 11:06:38 +0000
-Message-ID: <382284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xonsh: use `addBinToPathHook`
+Date: Sat, 15 Feb 2025 11:06:39 +0000
+Message-ID: <382284.patch.aa6664130f48@nixpkgs.nixlore.dev>
+In-Reply-To: <382284@nixpkgs.nixlore.dev>
+References: <382284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382284/commits/aa6664130f4838c61b6455adb36dc66c3f1c5da3
 X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport commits a229520681acc90fd74805598fb64a698c1b2702 and 23c5bd55d4b41c7c55f46c259a1e769ff04ee2c4 (https://github.com/NixOS/nixpkgs/pull/382223)
-
-Upstream release: https://github.com/xonsh/xonsh/releases/tag/0.19.2
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/xo/xonsh/unwrapped.nix | 247 ++++++++++++++--------------
+ 1 file changed, 126 insertions(+), 121 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382284
-base-commit: 30d4471a8a2a13b716530d3aad60b9846ea5ff83
+diff --git a/pkgs/by-name/xo/xonsh/unwrapped.nix b/pkgs/by-name/xo/xonsh/unwrapped.nix
+index 24cbc75b560d..677b2f49b2d2 100644
+--- a/pkgs/by-name/xo/xonsh/unwrapped.nix
++++ b/pkgs/by-name/xo/xonsh/unwrapped.nix
+@@ -1,130 +1,135 @@
+ {
+   lib,
+-  coreutils,
++  buildPythonPackage,
+   fetchFromGitHub,
++
++  setuptools,
++  ply,
++  prompt-toolkit,
++  pygments,
++
++  addBinToPathHook,
++  writableTmpDirAsHomeHook,
+   gitMinimal,
+   glibcLocales,
++  pip,
++  pyte,
++  pytest-mock,
++  pytest-subprocess,
++  pytestCheckHook,
++  requests,
++
++  coreutils,
++
+   nix-update-script,
+-  pythonPackages,
+-  addBinToPathHook,
+-  writableTmpDirAsHomeHook,
++  python,
+ }:
+ 
+-let
+-
+-  argset = {
+-    pname = "xonsh";
+-    version = "0.19.1";
+-    pyproject = true;
+-
+-    # PyPI package ships incomplete tests
+-    src = fetchFromGitHub {
+-      owner = "xonsh";
+-      repo = "xonsh";
+-      tag = argset.version;
+-      hash = "sha256-20egNKlJjJO1wdy1anApz0ADBnaHPUSqhfrsPe3QQIs=";
+-    };
+-
+-    nativeBuildInputs = with pythonPackages; [
+-      setuptools
+-      wheel
+-    ];
+-
+-    propagatedBuildInputs = (
+-      with pythonPackages;
+-      [
+-        ply
+-        prompt-toolkit
+-        pygments
+-      ]
+-    );
+-
+-    nativeCheckInputs =
+-      [
+-        addBinToPathHook
+-        gitMinimal
+-        glibcLocales
+-        writableTmpDirAsHomeHook
+-      ]
+-      ++ (with pythonPackages; [
+-        pip
+-        pyte
+-        pytest-mock
+-        pytest-subprocess
+-        pytestCheckHook
+-        requests
+-      ]);
+-
+-    disabledTests = [
+-      # fails on sandbox
+-      "test_colorize_file"
+-      "test_loading_correctly"
+-      "test_no_command_path_completion"
+-      "test_bsd_man_page_completions"
+-      "test_xonsh_activator"
+-
+-      # fails on non-interactive shells
+-      "test_capture_always"
+-      "test_casting"
+-      "test_command_pipeline_capture"
+-      "test_dirty_working_directory"
+-      "test_man_completion"
+-      "test_vc_get_branch"
+-      "test_bash_and_is_alias_is_only_functional_alias"
+-
+-      # flaky tests
+-      "test_script"
+-      "test_alias_stability"
+-      "test_alias_stability_exception"
+-      "test_complete_import"
+-      "test_subproc_output_format"
+-
+-      # https://github.com/xonsh/xonsh/issues/5569
+-      "test_spec_decorator_alias_output_format"
+-
+-      # Broken test
+-      "test_repath_backslash"
+-    ];
+-
+-    disabledTestPaths = [
+-      # fails on sandbox
+-      "tests/completers/test_command_completers.py"
+-      "tests/shell/test_ptk_highlight.py"
+-      # fails on non-interactive shells
+-      "tests/prompt/test_gitstatus.py"
+-      "tests/completers/test_bash_completer.py"
+-    ];
+-
+-    # https://github.com/NixOS/nixpkgs/issues/248978
+-    dontWrapPythonPrograms = true;
+-
+-    env.LC_ALL = "en_US.UTF-8";
+-
+-    postPatch = ''
+-      sed -ie 's|/bin/ls|${lib.getExe' coreutils "ls"}|' tests/test_execer.py
+-      sed -ie 's|SHELL=xonsh|SHELL=$out/bin/xonsh|' tests/test_integrations.py
+-
+-      for script in tests/test_integrations.py scripts/xon.sh $(find -name "*.xsh"); do
+-        sed -ie 's|/usr/bin/env|${lib.getExe' coreutils "env"}|' $script
+-      done
+-      patchShebangs .
+-    '';
+-
+-    passthru = {
+-      shellPath = "/bin/xonsh";
+-      python = pythonPackages.python; # To the wrapper
+-      wrapper = throw "The top-level xonsh package is now wrapped. Use it directly.";
+-      updateScript = nix-update-script { };
+-    };
+-
+-    meta = {
+-      homepage = "https://xon.sh/";
+-      description = "Python-ish, BASHwards-compatible shell";
+-      changelog = "https://github.com/xonsh/xonsh/raw/main/CHANGELOG.rst";
+-      license = with lib.licenses; [ bsd3 ];
+-      mainProgram = "xonsh";
+-      maintainers = with lib.maintainers; [ samlukeyes123 ];
+-    };
++buildPythonPackage rec {
++  pname = "xonsh";
++  version = "0.19.1";
++  pyproject = true;
++
++  # PyPI package ships incomplete tests
++  src = fetchFromGitHub {
++    owner = "xonsh";
++    repo = "xonsh";
++    tag = version;
++    hash = "sha256-20egNKlJjJO1wdy1anApz0ADBnaHPUSqhfrsPe3QQIs=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    ply
++    prompt-toolkit
++    pygments
++  ];
++
++  nativeCheckInputs = [
++    addBinToPathHook
++    writableTmpDirAsHomeHook
++    gitMinimal
++    glibcLocales
++    pip
++    pyte
++    pytest-mock
++    pytest-subprocess
++    pytestCheckHook
++    requests
++  ];
++
++  disabledTests = [
++    # fails on sandbox
++    "test_bsd_man_page_completions"
++    "test_colorize_file"
++    "test_loading_correctly"
++    "test_no_command_path_completion"
++    "test_xonsh_activator"
++
++    # fails on non-interactive shells
++    "test_bash_and_is_alias_is_only_functional_alias"
++    "test_capture_always"
++    "test_casting"
++    "test_command_pipeline_capture"
++    "test_dirty_working_directory"
++    "test_man_completion"
++    "test_vc_get_branch"
++
++    # flaky tests
++    "test_alias_stability"
++    "test_alias_stability_exception"
++    "test_complete_import"
++    "test_script"
++    "test_subproc_output_format"
++
++    # broken tests
++    "test_repath_backslash"
++
++    # https://github.com/xonsh/xonsh/issues/5569
++    "test_spec_decorator_alias_output_format"
++  ];
++
++  disabledTestPaths = [
++    # fails on sandbox
++    "tests/completers/test_command_completers.py"
++    "tests/shell/test_ptk_highlight.py"
++
++    # fails on non-interactive shells
++    "tests/prompt/test_gitstatus.py"
++    "tests/completers/test_bash_completer.py"
++  ];
++
++  # https://github.com/NixOS/nixpkgs/issues/248978
++  dontWrapPythonPrograms = true;
++
++  env.LC_ALL = "en_US.UTF-8";
++
++  postPatch = ''
++    sed -i -e 's|/bin/ls|${lib.getExe' coreutils "ls"}|' tests/test_execer.py
++    sed -i -e 's|SHELL=xonsh|SHELL=$out/bin/xonsh|' tests/test_integrations.py
++
++    for script in tests/test_integrations.py scripts/xon.sh $(find -name "*.xsh"); do
++      sed -i -e 's|/usr/bin/env|${lib.getExe' coreutils "env"}|' $script
++    done
++    patchShebangs .
++  '';
++
++  passthru = {
++    inherit python;
++    shellPath = "/bin/xonsh";
++    wrapper = throw "The top-level xonsh package is now wrapped. Use it directly.";
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    homepage = "https://xon.sh/";
++    description = "Python-ish, BASHwards-compatible shell";
++    changelog = "https://github.com/xonsh/xonsh/raw/main/CHANGELOG.rst";
++    license = with lib.licenses; [ bsd3 ];
++    mainProgram = "xonsh";
++    maintainers = with lib.maintainers; [ samlukeyes123 ];
+   };
+-in
+-pythonPackages.buildPythonPackage argset
++}

@@ -1,46 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] libpq: 17.2 -> 17.4
-Date: Sat, 15 Feb 2025 10:32:00 +0000
-Message-ID: <382282.patch.7a8b7390d88f@nixpkgs.nixlore.dev>
-In-Reply-To: <382282@nixpkgs.nixlore.dev>
-References: <382282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_4: 3.4.1 -> 3.4.2
+Date: Sat, 15 Feb 2025 10:32:29 +0000
+Message-ID: <382265.c2660861630@nixpkgs.nixlore.dev>
+In-Reply-To: <382265@nixpkgs.nixlore.dev>
+References: <382265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382282/commits/7a8b7390d88ff3af49ac1749e93314b8d0ff4572
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382265#issuecomment-2660861630
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog:
-https://www.postgresql.org/about/news/postgresql-173-167-1511-1416-and-1319-released-3015/
-https://www.postgresql.org/about/news/out-of-cycle-release-scheduled-for-february-20-2025-3016/
-
-Co-authored-by: Maximilian Bosch <maximilian@mbosch.me>
-Co-authored-by: Wolfgang Walther <walther@technowledgy.de>
----
- pkgs/servers/sql/postgresql/libpq.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/libpq.nix b/pkgs/servers/sql/postgresql/libpq.nix
-index 62e7fc9df6c7..16f361b1f2a2 100644
---- a/pkgs/servers/sql/postgresql/libpq.nix
-+++ b/pkgs/servers/sql/postgresql/libpq.nix
-@@ -29,14 +29,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libpq";
--  version = "17.2";
-+  version = "17.4";
- 
-   src = fetchFromGitHub {
-     owner = "postgres";
-     repo = "postgres";
-     # rev, not tag, on purpose: see generic.nix.
--    rev = "ref/tags/REL_17_2";
--    hash = "sha256-P7IwvMcOI6vW14PiB2R0NEzAEPeaKg0zaUKTw2GJ5DA=";
-+    rev = "f8554dee417ffc4540c94cf357f7bf7d4b6e5d80";
-+    hash = "sha256-TEpvX28chR3CXiOQsNY12t8WfM9ywoZVX1e/6mj9DqE=";
-   };
- 
-   __structuredAttrs = true;
+The PR's base branch is set to staging, but 4 commits from the master branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the master branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to master
+- If the changes should go to the staging branch, rebase your PR onto the merge base with the staging branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 866edf51b8f5b69a3ea648a489ff0c6a0bbd0bab 2acb733684ba4feae068269b388eef76e7d2e31e
+  git push --force-with-lease
+  ```

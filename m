@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hedgedoc: 1.10.1 -> 1.10.2
-Date: Sat, 15 Feb 2025 13:26:43 +0000
-Message-ID: <382277.c2660925815@nixpkgs.nixlore.dev>
-In-Reply-To: <382277@nixpkgs.nixlore.dev>
-References: <382277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] flashrom: 1.3 -> 1.5.1
+Date: Sat, 15 Feb 2025 13:27:29 +0000
+Message-ID: <382143.c2660926011@nixpkgs.nixlore.dev>
+In-Reply-To: <382143@nixpkgs.nixlore.dev>
+References: <382143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382277#issuecomment-2660925815
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382143#issuecomment-2660926011
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> @r-vdp please have a look at #330581 - it seems it contains more fixes than yours PR - it also handles the udev file differently
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-382277-to-release-24.11 origin/release-24.11
-cd .worktree/backport-382277-to-release-24.11
-git switch --create backport-382277-to-release-24.11
-git cherry-pick -x 543745ab7e8840747f6e4db20f1dd758d43fc425
-```
+Great, thanks! I don't know why I didn't find that PR.
+
+I cherry-picked the commits from there and added the 1.5.1 bump on top.

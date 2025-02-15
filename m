@@ -1,15 +1,25 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailmap: add Ethan Carter Edwards
-Date: Sat, 15 Feb 2025 21:39:04 +0000
-Message-ID: <381947.merged.1739655544@nixpkgs.nixlore.dev>
-In-Reply-To: <381947@nixpkgs.nixlore.dev>
-References: <381947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flex-ncat: clean up and provide update script
+Date: Sat, 15 Feb 2025 21:44:41 +0000
+Message-ID: <382026.rc1957196392@nixpkgs.nixlore.dev>
+In-Reply-To: <382026.rc1957194409@nixpkgs.nixlore.dev>
+References: <382026@nixpkgs.nixlore.dev> <382026.rc1957194409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381947
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382026#discussion_r1957196392
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01115de7b890e97ab7bcd500c6c16b6804c843f7.
+> diff --git a/pkgs/by-name/fl/flex-ncat/package.nix b/pkgs/by-name/fl/flex-ncat/package.nix
+> @@ -17,11 +18,13 @@ buildGoModule rec {
+>  
+>    vendorHash = "sha256-RqQMCP9rmdTG5AXLXkIQz0vE7qF+3RZ1BDdVRYoHHQs=";
+>  
+> -  meta = with lib; {
+> +  passthru.updateScript = nix-update-script { };
+
+I was not aware that the update bot’s inability to find newer versions was a precondition to specifying an update script. I understood [the documentation](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#automatic-package-updates) as suggesting to provide an update script unconditionally, to make things explicit.
+
+Is there perhaps some other documentation or discussion around it you could point me to, to provide more context?

@@ -1,21 +1,35 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] haskellPackages: clean up overrides (part 1)
-Date: Sat, 15 Feb 2025 13:34:08 +0000
-Message-ID: <381006.c2660928121@nixpkgs.nixlore.dev>
-In-Reply-To: <381006@nixpkgs.nixlore.dev>
-References: <381006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 7.24.0 -> 7.26.0
+Date: Sat, 15 Feb 2025 13:44:42 +0000
+Message-ID: <380718.c2660931468@nixpkgs.nixlore.dev>
+In-Reply-To: <380718@nixpkgs.nixlore.dev>
+References: <380718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381006#issuecomment-2660928121
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380718#issuecomment-2660931468
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For this, I just went down the file. I looked for two things:
-- either a resolved issue for any given link that I clicked
-- a jailbreak
+## `nixpkgs-review` result
 
-If any of that was present, I tried to build the package with the configuration removed. If it did build or give me a bounds failure different to the one commented, I made a respective change.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-So.. manual labor, here.
+Command: `nixpkgs-review pr 380718`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- calibre
+- unbook
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- calibre
+- unbook

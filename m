@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "R1kaB3rN" <R1kaB3rN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pcl: 1.13.0 -> 1.15.0-rc1, fix, cleanup
-Date: Fri, 14 Feb 2025 23:50:48 +0000
-Message-ID: <382027.merged.1739577048@nixpkgs.nixlore.dev>
-In-Reply-To: <382027@nixpkgs.nixlore.dev>
-References: <382027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] umu-launcher: 1.1.4 -> 1.2.5 & init pyzstd
+Date: Sat, 15 Feb 2025 00:06:48 +0000
+Message-ID: <381975.rc1956920180@nixpkgs.nixlore.dev>
+In-Reply-To: <381975.patch.28d75e82baa6@nixpkgs.nixlore.dev>
+References: <381975@nixpkgs.nixlore.dev> <381975.patch.28d75e82baa6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382027
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381975#discussion_r1956920180
+X-GitHub-Login: R1kaB3rN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10d412d6b2e528464453bad7134874d6ba6f3d30.
+> diff --git a/pkgs/by-name/um/umu-launcher-unwrapped/package.nix b/pkgs/by-name/um/umu-launcher-unwrapped/package.nix
+> @@ -1,51 +1,63 @@
+> [...]
+> +      xlib
+> +    ]
+> +    ++ lib.optionals withTruststore [
+> +      truststore
+> +    ]
+> +    ++ lib.optionals withDeltaUpdates [
+> +      cbor2
+> +      pyzstd
+
+This is not optional. Either let `make` build it or specify the NixOS pyzstd package.

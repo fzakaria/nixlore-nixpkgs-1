@@ -1,12 +1,12 @@
 From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] libadasat: init at 25.0.0
-Date: Sat, 15 Feb 2025 20:24:46 +0000
-Message-ID: <382408.patch.fe605baa2b94@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] libvss: init at 25.0.0
+Date: Sat, 15 Feb 2025 20:24:47 +0000
+Message-ID: <382408.patch.2c2d9ebf56a6@nixpkgs.nixlore.dev>
 In-Reply-To: <382408@nixpkgs.nixlore.dev>
 References: <382408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382408/commits/fe605baa2b945a25bd7b0d80410a484d85f1c25f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382408/commits/2c2d9ebf56a6cc5730f7ef5a0702086fbfa0d4f4
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
- .../ada-modules/libadasat/default.nix         | 38 +++++++++++++++++++
- pkgs/top-level/ada-packages.nix               |  1 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/ada-modules/libadasat/default.nix
+ .../ada-modules/libvss/default.nix            | 36 +++++++++++++++++++
+ pkgs/top-level/ada-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/ada-modules/libvss/default.nix
 
-diff --git a/pkgs/development/ada-modules/libadasat/default.nix b/pkgs/development/ada-modules/libadasat/default.nix
+diff --git a/pkgs/development/ada-modules/libvss/default.nix b/pkgs/development/ada-modules/libvss/default.nix
 new file mode 100644
-index 000000000000..d5fd42ce300d
+index 000000000000..46625ee71f95
 --- /dev/null
-+++ b/pkgs/development/ada-modules/libadasat/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/ada-modules/libvss/default.nix
+@@ -0,0 +1,36 @@
 +{
 +  fetchFromGitHub,
 +  gnat,
@@ -34,14 +34,14 @@ index 000000000000..d5fd42ce300d
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libadasat";
++  pname = "libvss";
 +  version = "25.0.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "AdaCore";
-+    repo = "AdaSAT";
++    repo = "VSS";
 +    rev = "v${version}";
-+    sha256 = "sha256-ahT3HP2n866wFZmsh1nKLz8tVuIYWgInE2HsHroCihk=";
++    sha256 = "sha256-XD5orxMGXFBVvc9UjSLXGb0yP5tDGNubykQ1b0B9o/k=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -50,28 +50,27 @@ index 000000000000..d5fd42ce300d
 +  ];
 +
 +  makeFlags = [
-+    "BUILD_MODE=prod"
-+    "all-libs"
-+    "INSTALL_DIR=$(out)"
++    "PREFIX=$(out)"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Implementation of a DPLL-based SAT solver in Ada";
-+    homepage = "https://github.com/AdaCore/adasat";
++    description = "A high level string and text processing library.";
++    homepage = "https://github.com/AdaCore/VSS";
 +    maintainers = with maintainers; [ felixsinger ];
 +    license = licenses.asl20;
 +    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/ada-packages.nix b/pkgs/top-level/ada-packages.nix
-index d2f86c0c1301..797b82428291 100644
+index 797b82428291..8c7cbadd0613 100644
 --- a/pkgs/top-level/ada-packages.nix
 +++ b/pkgs/top-level/ada-packages.nix
-@@ -18,6 +18,7 @@ makeScopeWithSplicing' {
-     gprbuild      = self.callPackage ../development/ada-modules/gprbuild { };
- 
+@@ -20,6 +20,8 @@ makeScopeWithSplicing' {
      xmlada = self.callPackage ../development/ada-modules/xmlada { };
-+    libadasat = self.callPackage ../development/ada-modules/libadasat { };
+     libadasat = self.callPackage ../development/ada-modules/libadasat { };
  
++    libvss = self.callPackage ../development/ada-modules/libvss { };
++
      gnatprove = self.callPackage ../development/ada-modules/gnatprove {
        ocamlPackages = pkgs.ocaml-ng.ocamlPackages_4_14;
+     };

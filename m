@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zkar: 1.5.0 -> 1.5.1
-Date: Sat, 15 Feb 2025 15:38:29 +0000
-Message-ID: <382343.patch.551454fd675c@nixpkgs.nixlore.dev>
-In-Reply-To: <382343@nixpkgs.nixlore.dev>
-References: <382343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [haskell-updates] haskellPackages: bump hackage to 2025-02-15
+Date: Sat, 15 Feb 2025 15:38:34 +0000
+Message-ID: <382342.merged.1739633914@nixpkgs.nixlore.dev>
+In-Reply-To: <382342@nixpkgs.nixlore.dev>
+References: <382342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382343/commits/551454fd675c76455cbfb10a0b5ae0e414239d2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382342
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zk/zkar/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/zk/zkar/package.nix b/pkgs/by-name/zk/zkar/package.nix
-index 0642a4e938dc..c541c980dc4a 100644
---- a/pkgs/by-name/zk/zkar/package.nix
-+++ b/pkgs/by-name/zk/zkar/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "zkar";
--  version = "1.5.0";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "phith0n";
-     repo = "zkar";
-     tag = "v${version}";
--    hash = "sha256-F4bGGOZ6ftaSDbsPh3ML9qJoXmdSD6TGc7mt4HOuPkU=";
-+    hash = "sha256-xnj3GOZoLPE/kyGgi5i2o61P7Snt0L0JRGHLGNQDLRI=";
-   };
- 
-   vendorHash = "sha256-Eyi22d6RkIsg6S5pHXOqn6kULQ/mLeoaxSxxJJkMgIQ=";
+Merged into haskell-updates as ca49a9ad8574379241d5237e5abd32bd9ac870d2.

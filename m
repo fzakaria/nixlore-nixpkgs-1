@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shellhub-agent: 0.18.0 -> 0.18.3
-Date: Sat, 15 Feb 2025 21:16:27 +0000
-Message-ID: <382414.patch.c5805124edcb@nixpkgs.nixlore.dev>
-In-Reply-To: <382414@nixpkgs.nixlore.dev>
-References: <382414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ftb-app: init at 1.27.2
+Date: Sat, 15 Feb 2025 21:16:54 +0000
+Message-ID: <382405.rc1957192462@nixpkgs.nixlore.dev>
+In-Reply-To: <382405.patch.ee4f1a853f12@nixpkgs.nixlore.dev>
+References: <382405@nixpkgs.nixlore.dev> <382405.patch.ee4f1a853f12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382414/commits/c5805124edcb8b30e379f236580b5a3faf46bdfe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382405#discussion_r1957192462
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shellhub-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ft/ftb-app/package.nix b/pkgs/by-name/ft/ftb-app/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +      mkdir -p $out/share/applications
+> +      cp ${desktopItem}/share/applications/* $out/share/applications/
+> +    '';
+> +
+> +    meta = {
+> +      description = "Feed the Beast desktop app";
+> +      homepage = "https://www.feed-the-beast.com/ftb-app";
+> +      changelog = "https://www.feed-the-beast.com/ftb-app/changes#1.27.2";
 
-diff --git a/pkgs/by-name/sh/shellhub-agent/package.nix b/pkgs/by-name/sh/shellhub-agent/package.nix
-index 84f152c06e07..1131ec60fa85 100644
---- a/pkgs/by-name/sh/shellhub-agent/package.nix
-+++ b/pkgs/by-name/sh/shellhub-agent/package.nix
-@@ -12,13 +12,13 @@
- 
- buildGoModule rec {
-   pname = "shellhub-agent";
--  version = "0.18.0";
-+  version = "0.18.3";
- 
-   src = fetchFromGitHub {
-     owner = "shellhub-io";
-     repo = "shellhub";
-     rev = "v${version}";
--    hash = "sha256-BIcdloW0ab/hNvgUtjL7Xdz2MNFqKmi+umcUjM5gTR8=";
-+    hash = "sha256-ByKj9rnRGS3B+BEqeo7QJvjSxVXytOXydmZMx7lK8Xc=";
-   };
- 
-   modRoot = "./agent";
+You can use the package version instead of hardcoding the changelog version
+
+```suggestion
+      changelog = "https://www.feed-the-beast.com/ftb-app/changes#${version}";
+```

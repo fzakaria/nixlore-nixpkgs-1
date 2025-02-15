@@ -1,45 +1,51 @@
-From: "luna-spirito" <luna-spirito@users.noreply.github.com>
+From: "Ludanta Spirito" <guardspirit@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Fix modrinth-app for non-GTK
-Date: Sat, 15 Feb 2025 23:31:35 +0000
-Message-ID: <382436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] [modrinth-app] Fix for non-GTK
+Date: Sat, 15 Feb 2025 23:31:36 +0000
+Message-ID: <382436.patch.235b5fc77025@nixpkgs.nixlore.dev>
+In-Reply-To: <382436@nixpkgs.nixlore.dev>
+References: <382436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382436/commits/235b5fc770252bec64e081ead19cbe11af27e17a
 X-GitHub-Login: luna-spirito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Modrinth-app didn't have required schemas provided.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mo/modrinth-app/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382436
-base-commit: b7333fdfd6af3a0ef62cd2fda9bd88656f7c6133
+diff --git a/pkgs/by-name/mo/modrinth-app/package.nix b/pkgs/by-name/mo/modrinth-app/package.nix
+index 65ea5598cb1a..494651fecd15 100644
+--- a/pkgs/by-name/mo/modrinth-app/package.nix
++++ b/pkgs/by-name/mo/modrinth-app/package.nix
+@@ -22,6 +22,8 @@
+   udev,
+   wrapGAppsHook4,
+   xorg,
++  gsettings-desktop-schemas,
++  gtk3,
+ }:
+ 
+ symlinkJoin {
+@@ -32,7 +34,7 @@ symlinkJoin {
+ 
+   nativeBuildInputs = [ wrapGAppsHook4 ];
+ 
+-  buildInputs = [ glib-networking ];
++  buildInputs = [ glib-networking gsettings-desktop-schemas ];
+ 
+   runtimeDependencies = lib.optionalString stdenv.hostPlatform.isLinux (
+     lib.makeLibraryPath [
+@@ -65,6 +67,10 @@ symlinkJoin {
+ 
+   postBuild = ''
+     gappsWrapperArgs+=(
++      # Fix GLib-GIO-ERROR **: No GSettings schemas are installed on the system
++      --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}"
++      # Fix GLib-GIO-ERROR **: Settings schema 'org.gtk.Settings.FileChooser' is not installed
++      --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}"
+       --prefix PATH : ${lib.makeSearchPath "bin/java" jdks}
+       ${lib.optionalString stdenv.hostPlatform.isLinux ''
+         --prefix PATH : ${lib.makeBinPath [ xorg.xrandr ]}

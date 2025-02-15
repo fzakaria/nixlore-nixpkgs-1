@@ -1,53 +1,93 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Carles Rafols" <41967813+karb94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python312Packages.lmnr: init at 0.4.60
-Date: Sat, 15 Feb 2025 13:19:56 +0000
-Message-ID: <382307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.opentelemetry-instrumentation-sqlalchemy: init at 0.48b0
+Date: Sat, 15 Feb 2025 13:19:57 +0000
+Message-ID: <382307.patch.aa69b7970b89@nixpkgs.nixlore.dev>
+In-Reply-To: <382307@nixpkgs.nixlore.dev>
+References: <382307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382307/commits/aa69b7970b89a92f44567f34dc56518658d3aff1
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lmnr-ai/lmnr-python
-[Laminar](https://www.lmnr.ai/) is an open-source platform for engineering LLM products. Trace, evaluate, annotate, and analyze LLM data. Bring LLM applications to production with confidence.
-
-https://pypi.org/project/opentelemetry-semantic-conventions-ai/
-OpenTelemetry Semantic Conventions Extension for Large Language Models
-
-blocked by https://github.com/NixOS/nixpkgs/pull/379424, https://github.com/NixOS/nixpkgs/pull/379699 and https://github.com/NixOS/nixpkgs/pull/379698
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../default.nix                               | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-sqlalchemy/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382307
-base-commit: d2544e1a7fa1e95f074ead1cb2552e2c6ec19916
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-sqlalchemy/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-sqlalchemy/default.nix
+new file mode 100644
+index 000000000000..8505e7e4772e
+--- /dev/null
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation-sqlalchemy/default.nix
+@@ -0,0 +1,54 @@
++{
++  buildPythonPackage,
++  pythonOlder,
++
++  # build-system
++  hatchling,
++
++  # dependencies
++  aiosqlite,
++  opentelemetry-api,
++  opentelemetry-instrumentation,
++  opentelemetry-semantic-conventions,
++  packaging,
++  sqlalchemy,
++  wrapt,
++
++  # tests
++  opentelemetry-test-utils,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  inherit (opentelemetry-instrumentation) version src;
++  pname = "opentelemetry-instrumentation-sqlalchemy";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/${pname}";
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    aiosqlite
++    opentelemetry-api
++    opentelemetry-instrumentation
++    opentelemetry-semantic-conventions
++    packaging
++    sqlalchemy
++    wrapt
++  ];
++
++  nativeCheckInputs = [
++    opentelemetry-test-utils
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "opentelemetry.instrumentation.sqlalchemy" ];
++
++  meta = opentelemetry-instrumentation.meta // {
++    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/instrumentation/${pname}";
++    description = "sqlalchemy instrumentation for OpenTelemetry";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7c3c4089b8c3..42736508eb8a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9849,6 +9849,8 @@ self: super: with self; {
+ 
+   opentelemetry-instrumentation-redis = callPackage ../development/python-modules/opentelemetry-instrumentation-redis { };
+ 
++  opentelemetry-instrumentation-sqlalchemy = callPackage ../development/python-modules/opentelemetry-instrumentation-sqlalchemy { };
++
+   opentelemetry-instrumentation-wsgi = callPackage ../development/python-modules/opentelemetry-instrumentation-wsgi { };
+ 
+   opentelemetry-propagator-aws-xray = callPackage ../development/python-modules/opentelemetry-propagator-aws-xray { };

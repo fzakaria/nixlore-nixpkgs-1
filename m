@@ -1,20 +1,33 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrangler: 3.80.1 -> 4.16.0
-Date: Sat, 15 Feb 2025 14:58:23 +0000
-Message-ID: <377334.c2660960506@nixpkgs.nixlore.dev>
-In-Reply-To: <377334@nixpkgs.nixlore.dev>
-References: <377334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinyssh: 20241201 -> 20250201
+Date: Sat, 15 Feb 2025 19:38:31 +0000
+Message-ID: <377461.c2661063137@nixpkgs.nixlore.dev>
+In-Reply-To: <377461@nixpkgs.nixlore.dev>
+References: <377461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377334#issuecomment-2660960506
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377461#issuecomment-2661063137
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is the error I ran into
+## `nixpkgs-review` result
 
-> /private/tmp/nix-build-wrangler-pnpm-deps.drv-0/tmp.7cnV05JXse/Lib
-rary/pnpm/.tools/pnpm/9.12.0/bin/pnpm: line 16: exec: node: not found
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-this appears to be a pnpm error.
+Command: `nixpkgs-review pr 377461`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tinyssh
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tinyssh

@@ -1,51 +1,98 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nemo-seahorse: init at 6.4.0
-Date: Sat, 15 Feb 2025 01:02:02 +0000
-Message-ID: <381413.c2660592563@nixpkgs.nixlore.dev>
-In-Reply-To: <381413@nixpkgs.nixlore.dev>
-References: <381413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.evdev: 1.7.1 -> 1.9.0
+Date: Sat, 15 Feb 2025 03:10:01 +0000
+Message-ID: <381429.c2660685986@nixpkgs.nixlore.dev>
+In-Reply-To: <381429@nixpkgs.nixlore.dev>
+References: <381429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381413#issuecomment-2660592563
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381429#issuecomment-2660685986
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to fix the first issue (without a reboot) by applying the following patch:
-```diff
---- a/data/meson.build
-+++ b/data/meson.build
-@@ -1,10 +1,12 @@
- dataconf = configuration_data()
- dataconf.set('VERSION', meson.project_version())
+## `nixpkgs-review` result
 
-+schemadir = get_option('prefix') / get_option('datadir') / 'glib-2.0' / 'schemas'
-+settings_schemas = [ 'org.nemo.plugins.seahorse.gschema.xml', 'org.nemo.plugins.seahorse.window.gschema.xml' ]
-+
- install_data(
--    'org.nemo.plugins.seahorse.gschema.xml',
--    'org.nemo.plugins.seahorse.window.gschema.xml',
-+    settings_schemas,
-     install_dir: get_option('datadir') / 'glib-2.0' / 'schemas',
- )
--
-+meson.add_install_script('glib-compile-schemas', schemadir)
- install_man('nemo-seahorse-tool.1')
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
+Command: `nixpkgs-review pr 381429`
 
-I was also able to fix these errors:
-```
-** (nemo-seahorse-tool:4362): WARNING **: 19:53:03.281: dbus call to list keys failed: The name org.gnome.seahorse was not provided by any .service files
+---
+### `x86_64-linux`
 
-** (nemo-seahorse-tool:4362): WARNING **: 19:53:03.284: dbus call to list keys failed: The name org.gnome.seahorse was not provided by any .service files
-```
-by adding this to the nixos config:
-```nix
-environment.systemPackages = [pkgs.libcryptui];
-services.dbus.packages = [pkgs.libcryptui];
-```
-(Reason: the nemo plugin needs `seahorse-deamon` that is in `libcryptui` and not `seahorse` (`programs.seahorse.enable`)
+  :white_check_mark: 35 packages built:
 
-I'll try to fix the other issues in the next days.
+- activitywatch
+- aw-watcher-afk
+- bitwarden-menu
+- evdevremapkeys
+- evemu
+- geis
+- handheld-daemon
+- input-remapper
+- joycond-cemuhook
+- keepmenu
+- libratbag
+- solaar.udev (logitech-udev-rules)
+- lutris
+- lutris-free
+- lutris-unwrapped
+- open-interpreter (python312Packages.open-interpreter)
+- oversteer
+- persistent-evdev
+- piper
+- pokete
+- python312Packages.dragonfly
+- python312Packages.ds4drv
+- python312Packages.evdev
+- python312Packages.pynput
+- python313Packages.dragonfly
+- python313Packages.ds4drv
+- python313Packages.evdev
+- python313Packages.open-interpreter
+- python313Packages.pynput
+- remarkable-mouse
+- sc-controller
+- solaar
+- streamcontroller
+- streamdeck-ui
+- xkeysnail
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 32 packages built:
+
+- activitywatch
+- aw-watcher-afk
+- bitwarden-menu
+- evdevremapkeys
+- evemu
+- geis
+- handheld-daemon
+- input-remapper
+- joycond-cemuhook
+- keepmenu
+- libratbag
+- solaar.udev (logitech-udev-rules)
+- open-interpreter (python312Packages.open-interpreter)
+- oversteer
+- persistent-evdev
+- piper
+- pokete
+- python312Packages.dragonfly
+- python312Packages.ds4drv
+- python312Packages.evdev
+- python312Packages.pynput
+- python313Packages.dragonfly
+- python313Packages.ds4drv
+- python313Packages.evdev
+- python313Packages.open-interpreter
+- python313Packages.pynput
+- remarkable-mouse
+- sc-controller
+- solaar
+- streamcontroller
+- streamdeck-ui
+- xkeysnail

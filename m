@@ -1,60 +1,247 @@
-From: =?utf-8?q?Amon_Stopin=C5=A1ek?= <am-on@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/test-driver: fix reading command output for other distros
-Date: Sat, 15 Feb 2025 08:28:58 +0000
-Message-ID: <382260.patch.d81d1190ba88@nixpkgs.nixlore.dev>
-In-Reply-To: <382260@nixpkgs.nixlore.dev>
-References: <382260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.langchain-core: 0.3.31 -> 0.3.35
+Date: Sat, 15 Feb 2025 08:29:56 +0000
+Message-ID: <382206.c2660814335@nixpkgs.nixlore.dev>
+In-Reply-To: <382206@nixpkgs.nixlore.dev>
+References: <382206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382260/commits/d81d1190ba886a79273162410c453cec258aa3a7
-X-GitHub-Login: am-on
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382206#issuecomment-2660814335
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When running the test-driver on other distros (e.g., via
-[https://github.com/numtide/nix-vm-test/](nix-vm-test)) executing a command
-can fail if the driver receives both stdout and stderr.
+## `nixpkgs-review` result
 
-The test-driver’s logic for reading output currently assumes it will only read
-base64 encoded stdout, so any extra stderr content leads to unexpected
-failures.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-This commit fixes the issue by redirecting the stderr to /dev/null, ensuring
-the driver only sees stdout.
+Command: `nixpkgs-review pr 382206`
 
-The tradeoff is losing stderr messages in the machine logs. Users can work
-around this by redirecting stderr to stdout in the command they are sending
-to the machine:
-
-```python
-machine.execute("some_command 2>&1")
-```
-
-Related issues:
-- https://github.com/numtide/nix-vm-test/issues/84
-- https://github.com/numtide/nix-vm-test/issues/5
 ---
- nixos/lib/test-driver/src/test_driver/machine.py | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/nixos/lib/test-driver/src/test_driver/machine.py b/nixos/lib/test-driver/src/test_driver/machine.py
-index 4faa37726508..f1fb3436601c 100644
---- a/nixos/lib/test-driver/src/test_driver/machine.py
-+++ b/nixos/lib/test-driver/src/test_driver/machine.py
-@@ -574,9 +574,12 @@ class Machine:
- 
-         # While sh is bash on NixOS, this is not the case for every distro.
-         # We explicitly call bash here to allow for the driver to boot other distros as well.
--        out_command = (
--            f"{timeout_str} bash -c {shlex.quote(command)} | (base64 -w 0; echo)\n"
--        )
-+        #
-+        # Other distros could send both stdout and stderr to the test-driver. Receiving both
-+        # breaks the code for getting the output since the code assumes it will only receive
-+        # base64 encoded stdout.
-+        # Redirect stderr to /dev/null to avoid these compatibility issues.
-+        out_command = f"{timeout_str} bash -c {shlex.quote(command)} 2> /dev/null | (base64 -w 0; echo)\n"
- 
-         assert self.shell
-         self.shell.send(out_command.encode())
+  :fast_forward: 1 package marked as broken and skipped:
+
+- khoj
+
+  :x: 40 packages failed to build:
+
+- dbx
+- mlflow-server
+- open-webui
+- pentestgpt
+- python312Packages.databricks-sdk
+- python312Packages.langchain-aws <https://gist.github.com/natsukium/f1d92c9dbb1bfddf2ea7ce6651e20fd6>
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-community
+- python312Packages.langchain-groq
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-mongodb <https://gist.github.com/natsukium/df56b907932c9b1c99cdf96bd05b7f6d>
+- python312Packages.langchain-ollama
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.mlflow
+- python312Packages.mmcv
+- python312Packages.mmengine
+- python312Packages.sagemaker-mlflow
+- python313Packages.databricks-sdk
+- python313Packages.langchain
+- python313Packages.langchain-aws
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-community
+- python313Packages.langchain-core
+- python313Packages.langchain-groq
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-ollama
+- python313Packages.langchain-openai
+- python313Packages.langchain-tests
+- python313Packages.langchain-text-splitters
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-duckdb
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.mlflow
+- python313Packages.sagemaker-mlflow
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.langchain
+- python312Packages.langchain-chroma
+- python312Packages.langchain-core
+- python312Packages.langchain-openai
+- python312Packages.langchain-tests
+- python312Packages.langchain-text-splitters
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- khoj
+- python312Packages.langchain-chroma
+
+  :x: 44 packages failed to build:
+
+- dbx
+- mlflow-server
+- pentestgpt
+- python312Packages.databricks-sdk
+- python312Packages.langchain
+- python312Packages.langchain-aws
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-community
+- python312Packages.langchain-core
+- python312Packages.langchain-groq
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-ollama
+- python312Packages.langchain-openai
+- python312Packages.langchain-tests
+- python312Packages.langchain-text-splitters
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.mlflow
+- python312Packages.mmcv
+- python312Packages.mmengine
+- python312Packages.sagemaker-mlflow
+- python313Packages.databricks-sdk
+- python313Packages.langchain
+- python313Packages.langchain-aws
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-community
+- python313Packages.langchain-core
+- python313Packages.langchain-groq
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-ollama
+- python313Packages.langchain-openai
+- python313Packages.langchain-tests
+- python313Packages.langchain-text-splitters
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-duckdb
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.mlflow
+- python313Packages.sagemaker-mlflow
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- khoj
+- python312Packages.mmcv
+- python312Packages.mmengine
+
+  :x: 45 packages failed to build:
+
+- dbx
+- mlflow-server
+- open-webui
+- pentestgpt
+- python312Packages.databricks-sdk
+- python312Packages.langchain
+- python312Packages.langchain-aws
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-chroma
+- python312Packages.langchain-community
+- python312Packages.langchain-core
+- python312Packages.langchain-groq
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-ollama
+- python312Packages.langchain-openai
+- python312Packages.langchain-tests
+- python312Packages.langchain-text-splitters
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.mlflow
+- python312Packages.sagemaker-mlflow
+- python313Packages.databricks-sdk
+- python313Packages.langchain
+- python313Packages.langchain-aws
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-community
+- python313Packages.langchain-core
+- python313Packages.langchain-groq
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-ollama
+- python313Packages.langchain-openai
+- python313Packages.langchain-tests
+- python313Packages.langchain-text-splitters
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-duckdb
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.mlflow
+- python313Packages.sagemaker-mlflow
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- khoj
+- python312Packages.mmcv
+- python312Packages.mmengine
+
+  :x: 45 packages failed to build:
+
+- dbx
+- mlflow-server
+- open-webui
+- pentestgpt
+- python312Packages.databricks-sdk
+- python312Packages.langchain
+- python312Packages.langchain-aws
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-chroma
+- python312Packages.langchain-community
+- python312Packages.langchain-core
+- python312Packages.langchain-groq
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-ollama
+- python312Packages.langchain-openai
+- python312Packages.langchain-tests
+- python312Packages.langchain-text-splitters
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.mlflow
+- python312Packages.sagemaker-mlflow
+- python313Packages.databricks-sdk
+- python313Packages.langchain
+- python313Packages.langchain-aws
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-community
+- python313Packages.langchain-core
+- python313Packages.langchain-groq
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-ollama
+- python313Packages.langchain-openai
+- python313Packages.langchain-tests
+- python313Packages.langchain-text-splitters
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-duckdb
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.mlflow
+- python313Packages.sagemaker-mlflow

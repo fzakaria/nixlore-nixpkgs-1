@@ -1,15 +1,29 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zola: 0.19.2 -> 0.20.0
-Date: Sat, 15 Feb 2025 16:21:14 +0000
-Message-ID: <382216.merged.1739636474@nixpkgs.nixlore.dev>
-In-Reply-To: <382216@nixpkgs.nixlore.dev>
-References: <382216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonRelaxBuildDepsHook: init
+Date: Sat, 15 Feb 2025 16:21:57 +0000
+Message-ID: <382125.rc1957150294@nixpkgs.nixlore.dev>
+In-Reply-To: <382125.patch.e90a930b8c03@nixpkgs.nixlore.dev>
+References: <382125@nixpkgs.nixlore.dev> <382125.patch.e90a930b8c03@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382216
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382125#discussion_r1957150294
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29bdcd068fba381ceab531365ff362d25419e91e.
+> diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
+> @@ -230,6 +230,29 @@ in
+>      } ./python-recompile-bytecode-hook.sh
+>    ) { };
+>  
+> +  pythonRelaxBuildDepsHook = callPackage (
+> +    {
+> +      makePythonHook,
+
+```suggestion
+      makePythonHook,
+      writeTextFile,
+```
+
+BTW, hope that the use of `packaging` and `tomlkit` won't cause circular dependency in the future.

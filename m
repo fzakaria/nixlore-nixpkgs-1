@@ -1,29 +1,29 @@
 From: "Carles Rafols" <41967813+karb94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.opentelemetry-instrumentation-threading: init at 0.48b0
-Date: Sat, 15 Feb 2025 13:19:58 +0000
-Message-ID: <382307.patch.35609d7c8b18@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.opentelemetry-instrumentation-urllib3: init at 0.48b0
+Date: Sat, 15 Feb 2025 13:19:59 +0000
+Message-ID: <382307.patch.19f628ac01fb@nixpkgs.nixlore.dev>
 In-Reply-To: <382307@nixpkgs.nixlore.dev>
 References: <382307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382307/commits/35609d7c8b18a7c10bddea2ebef4831eda5d7450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382307/commits/19f628ac01fb93056fb5dd7717be60cd36219920
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 46 +++++++++++++++++++
+ .../default.nix                               | 54 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-threading/default.nix
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-urllib3/default.nix
 
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-threading/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-threading/default.nix
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-urllib3/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-urllib3/default.nix
 new file mode 100644
-index 000000000000..67277b973932
+index 000000000000..dd648500e72a
 --- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-threading/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation-urllib3/default.nix
+@@ -0,0 +1,54 @@
 +{
 +  buildPythonPackage,
 +  pythonOlder,
@@ -32,8 +32,12 @@ index 000000000000..67277b973932
 +  hatchling,
 +
 +  # dependencies
++  httpretty,
 +  opentelemetry-api,
 +  opentelemetry-instrumentation,
++  opentelemetry-semantic-conventions,
++  opentelemetry-util-http,
++  urllib3,
 +  wrapt,
 +
 +  # tests
@@ -43,7 +47,7 @@ index 000000000000..67277b973932
 +
 +buildPythonPackage rec {
 +  inherit (opentelemetry-instrumentation) version src;
-+  pname = "opentelemetry-instrumentation-threading";
++  pname = "opentelemetry-instrumentation-urllib3";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
@@ -53,8 +57,12 @@ index 000000000000..67277b973932
 +  build-system = [ hatchling ];
 +
 +  dependencies = [
++    httpretty
 +    opentelemetry-api
 +    opentelemetry-instrumentation
++    opentelemetry-semantic-conventions
++    opentelemetry-util-http
++    urllib3
 +    wrapt
 +  ];
 +
@@ -63,23 +71,23 @@ index 000000000000..67277b973932
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "opentelemetry.instrumentation.threading" ];
++  pythonImportsCheck = [ "opentelemetry.instrumentation.urllib3" ];
 +
 +  meta = opentelemetry-instrumentation.meta // {
 +    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/${pname}";
-+    description = "Threading instrumentation for OpenTelemetry";
++    description = "OpenTelemetry urllib3 instrumentation";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 42736508eb8a..851dd25a9051 100644
+index 851dd25a9051..4e11a292a41c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9851,6 +9851,8 @@ self: super: with self; {
+@@ -9841,6 +9841,8 @@ self: super: with self; {
  
-   opentelemetry-instrumentation-sqlalchemy = callPackage ../development/python-modules/opentelemetry-instrumentation-sqlalchemy { };
+   opentelemetry-instrumentation-grpc = callPackage ../development/python-modules/opentelemetry-instrumentation-grpc { };
  
-+  opentelemetry-instrumentation-threading = callPackage ../development/python-modules/opentelemetry-instrumentation-threading { };
++  opentelemetry-instrumentation-urllib3 = callPackage ../development/python-modules/opentelemetry-instrumentation-urllib3 { };
 +
-   opentelemetry-instrumentation-wsgi = callPackage ../development/python-modules/opentelemetry-instrumentation-wsgi { };
+   opentelemetry-instrumentation-logging = callPackage ../development/python-modules/opentelemetry-instrumentation-logging { };
  
-   opentelemetry-propagator-aws-xray = callPackage ../development/python-modules/opentelemetry-propagator-aws-xray { };
+   opentelemetry-instrumentation-psycopg2 = callPackage ../development/python-modules/opentelemetry-instrumentation-psycopg2 { };

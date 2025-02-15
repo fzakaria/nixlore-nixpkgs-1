@@ -1,36 +1,47 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "zestsystem" <zestsystem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elmPackages.elm-test: 0.19.1-revision12 -> 0.19.1-revision13
-Date: Sat, 15 Feb 2025 08:33:41 +0000
-Message-ID: <382234.r2619356756@nixpkgs.nixlore.dev>
-In-Reply-To: <382234@nixpkgs.nixlore.dev>
-References: <382234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eas-cli: fix most functionalities missing and dangling symlink
+Date: Sat, 15 Feb 2025 08:36:05 +0000
+Message-ID: <382261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382234#pullrequestreview-2619356756
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382261
+X-GitHub-Login: zestsystem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails to build on x86_64 Linux:
+Resolves #381256 and #382259
 
-```
---------- Impacted packages on 'x86_64-linux' ---------
-1 package updated:
-elmPackages.elm-test (0.19.1-revision12 → 0.19.1-revision13)
+## Things done
 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-$ nix build --file /nix/store/p38j0qdlqi2f2c2kmsqwy0i3ll11mvp1-nixpkgs-review-3.0.1/lib/python3.12/site-packages/nixpkgs_review/nix/review-shell.nix --nix-path 'nixpkgs=/home/marek/.cache/nixpkgs-review/pr-382234/nixpkgs nixpkgs-overlays=/tmp/nix-shell-2165270-0/tmp9agprytq' --extra-experimental-features 'nix-command no-url-literals' --no-link --keep-going --no-allow-import-from-derivation --option build-use-sandbox relaxed --argstr local-system x86_64-linux --argstr nixpkgs-path /home/marek/.cache/nixpkgs-review/pr-382234/nixpkgs --argstr nixpkgs-config-path /tmp/nix-shell-2165270-0/tmp5r6j5na7.nix --argstr attrs-path /home/marek/.cache/nixpkgs-review/pr-382234/attrs.nix --max-jobs=1
-error: unrecognised flag '--max-jobs=1'
-Try 'nix --help' for more information.
+---
 
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/382234
+Add a :+1: [reaction] to [pull requests you find important].
 
---------- Report for 'x86_64-linux' ---------
-1 package failed to build:
-elmPackages.elm-test
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-error: build log of '/nix/store/35l10gqb9108f8ahldzgyh9lvfzr2hs6-elm-test-0.19.1-revision13.drv^*' is not available
-error: build log of '/nix/store/56fkcf7g5miqr24add34y2n56qkggb4p-elm-test-0.19.1-revision13' is not available
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382261
+base-commit: 63207dc71ae6fc182f2dcc41a48d41a4f0bbc38f

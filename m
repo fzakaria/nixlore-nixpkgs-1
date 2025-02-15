@@ -1,27 +1,27 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] androidenv: upgrade to repository2-3
-Date: Fri, 14 Feb 2025 21:37:16 +0000
-Message-ID: <360151.rc1956747607@nixpkgs.nixlore.dev>
-In-Reply-To: <360151.rc1956722253@nixpkgs.nixlore.dev>
-References: <360151@nixpkgs.nixlore.dev> <360151.rc1956722253@nixpkgs.nixlore.dev>
+Date: Sat, 15 Feb 2025 12:00:58 +0000
+Message-ID: <360151.rc1957101050@nixpkgs.nixlore.dev>
+In-Reply-To: <360151.patch.90c8b98330cc@nixpkgs.nixlore.dev>
+References: <360151@nixpkgs.nixlore.dev> <360151.patch.90c8b98330cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360151#discussion_r1956747607
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360151#discussion_r1957101050
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/default.nix b/pkgs/development/mobile/androidenv/default.nix
-> @@ -29,9 +29,15 @@ rec {
+> diff --git a/pkgs/development/mobile/androidenv/tools.nix b/pkgs/development/mobile/androidenv/tools.nix
+> @@ -1,16 +1,16 @@
 > [...]
-> +      with pkgs.stdenv.hostPlatform;
-> +      system == "x86_64-linux" || system == "x86_64-darwin" || system == "aarch64-darwin";
-> +    includeSystemImages =
-> +      with pkgs.stdenv.hostPlatform;
-> +      system == "x86_64-linux" || system == "x86_64-darwin" || system == "aarch64-darwin";
-> +    includeNDK =
-> +      with pkgs.stdenv.hostPlatform;
-> +      system == "x86_64-linux" || system == "x86_64-darwin" || system == "aarch64-darwin";
+>      ++ lib.optionals (os == "linux") [ autoPatchelfHook ];
+>    buildInputs = lib.optional (os == "linux") (
+>        (with pkgs; [ glibc freetype fontconfig fontconfig.lib
+>          stdenv.cc.cc.libgcc or null # fix for https://github.com/NixOS/nixpkgs/issues/226357
+>        ])
+>        ++ (with pkgs.xorg; [ libX11 libXrender libXext ])
+> -      ++ (with pkgsi686Linux; [ glibc xorg.libX11 xorg.libXrender xorg.libXext fontconfig.lib freetype zlib ])
+> +      ++ lib.optionals (os == "linux" && stdenv.isx86_64) (with pkgsi686Linux; [ glibc xorg.libX11 xorg.libXrender xorg.libXext fontconfig.lib freetype zlib ])
 
-If there's a NDK package or similar for the current arch, we link it in. Otherwise we just eval warn about it.
+aah, can we not use `stdenv.hostPlatform.system == "x86_64-linux"`

@@ -1,105 +1,174 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] python312Packages.aioboto3: 13.1.1 -> 13.4.0
-Date: Sat, 15 Feb 2025 02:21:07 +0000
-Message-ID: <382202.patch.d01c14493612@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] python312Packages.fsspec: 2024.12.0 -> 2025.2.0
+Date: Sat, 15 Feb 2025 02:21:08 +0000
+Message-ID: <382202.patch.84b2a4b8c02e@nixpkgs.nixlore.dev>
 In-Reply-To: <382202@nixpkgs.nixlore.dev>
 References: <382202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382202/commits/d01c14493612983f6c2375318876fed2ef00b3d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382202/commits/84b2a4b8c02eda0268c7090d13f2d1b5e6d419e7
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/terrycain/aioboto3/compare/refs/tags/v13.1.1...v13.4.0
+Diff: https://github.com/fsspec/filesystem_spec/compare/refs/tags/2024.12.0...2025.2.0
 
-Changelog: https://github.com/terrycain/aioboto3/blob/refs/tags/v13.4.0/CHANGELOG.rst
+Changelog: https://github.com/fsspec/filesystem_spec/raw/2025.2.0/docs/source/changelog.rst
 ---
- .../python-modules/aioboto3/default.nix       | 43 ++++++++-----------
- 1 file changed, 18 insertions(+), 25 deletions(-)
+ .../python-modules/fsspec/default.nix         | 85 +++++++------------
+ 1 file changed, 33 insertions(+), 52 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioboto3/default.nix b/pkgs/development/python-modules/aioboto3/default.nix
-index 469573ab4da8..e96167296eab 100644
---- a/pkgs/development/python-modules/aioboto3/default.nix
-+++ b/pkgs/development/python-modules/aioboto3/default.nix
-@@ -13,12 +13,11 @@
-   pytest-asyncio,
-   pytestCheckHook,
-   pythonOlder,
+diff --git a/pkgs/development/python-modules/fsspec/default.nix b/pkgs/development/python-modules/fsspec/default.nix
+index f50260858afd..15da101a6dec 100644
+--- a/pkgs/development/python-modules/fsspec/default.nix
++++ b/pkgs/development/python-modules/fsspec/default.nix
+@@ -1,47 +1,51 @@
+ {
+   lib,
+   stdenv,
+-  aiohttp,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
+   hatchling,
+   hatch-vcs,
+-  numpy,
+-  paramiko,
+-  pytest-asyncio,
+-  pytest-mock,
+-  pytest-vcr,
+-  pytestCheckHook,
+-  pythonOlder,
 -  requests,
+-  smbprotocol,
+-  tqdm,
++
++  # optional-dependencies
+   adlfs,
++  pyarrow,
+   dask,
+   distributed,
++  requests,
+   dropbox,
++  aiohttp,
+   fusepy,
+   gcsfs,
+   libarchive-c,
+   ocifs,
+   panel,
+-  pyarrow,
++  paramiko,
+   pygit2,
+   s3fs,
++  smbprotocol,
++  tqdm,
++
++  # tests
++  numpy,
++  pytest-asyncio,
++  pytest-mock,
++  pytest-vcr,
++  pytestCheckHook,
++  writableTmpDirAsHomeHook,
  }:
  
  buildPythonPackage rec {
-   pname = "aioboto3";
--  version = "13.1.1";
-+  version = "13.4.0";
+   pname = "fsspec";
+-  version = "2024.12.0";
++  version = "2025.2.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -27,16 +26,18 @@ buildPythonPackage rec {
-     owner = "terrycain";
-     repo = "aioboto3";
-     tag = "v${version}";
--    hash = "sha256-g86RKQxTcfG1CIH3gfgn9Vl9JxUkeC1ztmLk4q/MVn0=";
-+    hash = "sha256-o3PynPW6nPvbBrsw+HU2fJheVRpCHCb0EnJdmseorsE=";
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "fsspec";
+     repo = "filesystem_spec";
+     tag = version;
+-    hash = "sha256-Vc0vBayPg6zZ4+pxJsHChSGg0kjA0Q16+Gk0bO0IEpI=";
++    hash = "sha256-vJYnPbGbEMAe1p0EUBxSRZYtvBdJzjzDOesyTJsFJbU=";
    };
  
-+  pythonRelaxDeps = [
-+    "aiobotocore"
-+  ];
-+
    build-system = [
-     poetry-core
-     poetry-dynamic-versioning
+@@ -58,9 +62,9 @@ buildPythonPackage rec {
+       distributed
+     ];
+     dropbox = [
+-      # missing dropboxdrivefs
+-      requests
+       dropbox
++      # dropboxdrivefs
++      requests
+     ];
+     entrypoints = [ ];
+     full = [
+@@ -90,10 +94,7 @@ buildPythonPackage rec {
+     gs = [ gcsfs ];
+     gui = [ panel ];
+     hdfs = [ pyarrow ];
+-    http = [
+-      aiohttp
+-      requests
+-    ];
++    http = [ aiohttp ];
+     libarchive = [ libarchive-c ];
+     oci = [ ocifs ];
+     s3 = [ s3fs ];
+@@ -110,39 +111,19 @@ buildPythonPackage rec {
+     pytest-mock
+     pytest-vcr
+     pytestCheckHook
++    writableTmpDirAsHomeHook
    ];
  
--  pythonRelaxDeps = [ "aiobotocore" ];
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-  '';
 -
-   dependencies = [
-     aiobotocore
-     aiofiles
-@@ -47,31 +48,23 @@ buildPythonPackage rec {
-     s3cse = [ cryptography ];
-   };
+   __darwinAllowLocalNetworking = true;
  
--  nativeCheckInputs = [
--    dill
--    moto
--    pytest-asyncio
--    pytestCheckHook
--    requests
--  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
-+  nativeCheckInputs =
-+    [
-+      dill
-+      moto
-+      pytest-asyncio
-+      pytestCheckHook
-+    ]
-+    ++ moto.optional-dependencies.server
-+    ++ lib.flatten (builtins.attrValues optional-dependencies);
- 
-   pythonImportsCheck = [ "aioboto3" ];
- 
--  disabledTests = [
--    # Our moto package is not ready to support more tests
--    "encrypt_decrypt_aes_cbc"
--    "test_chalice_async"
--    "test_dynamo"
--    "test_flush_doesnt_reset_item_buffer"
--    "test_kms"
--    "test_s3"
--  ];
+-  disabledTests =
+-    [
+-      # Test assumes user name is part of $HOME
+-      # AssertionError: assert 'nixbld' in '/homeless-shelter/foo/bar'
+-      "test_strip_protocol_expanduser"
+-      # test accesses this remote ftp server:
+-      # https://ftp.fau.de/debian-cd/current/amd64/log/success
+-      "test_find"
+-      # Tests want to access S3
+-      "test_urlpath_inference_errors"
+-      "test_mismatch"
+-    ]
+-    ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
+-      # works locally on APFS, fails on hydra with AssertionError comparing timestamps
+-      # darwin hydra builder uses HFS+ and has only one second timestamp resolution
+-      # this two tests however, assume nanosecond resolution
+-      "test_modified"
+-      "test_touch"
+-      # tries to access /home, ignores $HOME
+-      "test_directories"
+-    ];
 -
--  meta = with lib; {
-+  meta = {
-     description = "Wrapper to use boto3 resources with the aiobotocore async backend";
-     homepage = "https://github.com/terrycain/aioboto3";
-     changelog = "https://github.com/terrycain/aioboto3/blob/${src.rev}/CHANGELOG.rst";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ mbalatsko ];
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ mbalatsko ];
+-  disabledTestPaths = [
+-    # JSON decoding issues
+-    "fsspec/implementations/tests/test_dbfs.py"
++  disabledTests = lib.optionals (stdenv.hostPlatform.isDarwin) [
++    # works locally on APFS, fails on hydra with AssertionError comparing timestamps
++    # darwin hydra builder uses HFS+ and has only one second timestamp resolution
++    # this two tests however, assume nanosecond resolution
++    "test_modified"
++    "test_touch"
++    # tries to access /home, ignores $HOME
++    "test_directories"
+   ];
+ 
+   pythonImportsCheck = [ "fsspec" ];
+@@ -152,6 +133,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/fsspec/filesystem_spec";
+     changelog = "https://github.com/fsspec/filesystem_spec/raw/${version}/docs/source/changelog.rst";
+     license = lib.licenses.bsd3;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ nickcao ];
    };
  }

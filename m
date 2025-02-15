@@ -1,17 +1,17 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver-bin: 24.3.3 -> 24.3.4
-Date: Sat, 15 Feb 2025 15:14:12 +0000
-Message-ID: <382329.r2619430507@nixpkgs.nixlore.dev>
-In-Reply-To: <382329@nixpkgs.nixlore.dev>
-References: <382329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pysol-cards: 0.18.0 -> 0.18.1
+Date: Sat, 15 Feb 2025 15:14:20 +0000
+Message-ID: <382264.r2619430525@nixpkgs.nixlore.dev>
+In-Reply-To: <382264@nixpkgs.nixlore.dev>
+References: <382264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382329#pullrequestreview-2619430507
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382264#pullrequestreview-2619430525
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: yzx9 <yzx9@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

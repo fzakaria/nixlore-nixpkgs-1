@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.tensordict: 0.6.2 -> 0.7.0; python312Packages.torchrl: 0.6.0 -> 0.7.0
-Date: Fri, 14 Feb 2025 00:50:27 +0000
-Message-ID: <350282.merged.1739494227@nixpkgs.nixlore.dev>
-In-Reply-To: <350282@nixpkgs.nixlore.dev>
-References: <350282@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs_22 on darwin
+Date: Sat, 15 Feb 2025 15:00:11 +0000
+Message-ID: <350410.c2660961087@nixpkgs.nixlore.dev>
+In-Reply-To: <350410@nixpkgs.nixlore.dev>
+References: <350410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350282
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350410#issuecomment-2660961087
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3793149ab2e04794e5bc03d9503f8de9266b8851.
+Looks like nodejs is defaulting to 23.X on unstable now and so the default nodejs is broken for x86_64-darwin.

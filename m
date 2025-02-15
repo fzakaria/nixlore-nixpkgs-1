@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcp: 0.23.0 -> 0.23.1
-Date: Sat, 15 Feb 2025 14:39:47 +0000
-Message-ID: <382215.merged.1739630387@nixpkgs.nixlore.dev>
-In-Reply-To: <382215@nixpkgs.nixlore.dev>
-References: <382215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonarr: 4.0.12.2823 -> 4.0.13.2932
+Date: Sat, 15 Feb 2025 14:43:08 +0000
+Message-ID: <382293.r2619423847@nixpkgs.nixlore.dev>
+In-Reply-To: <382293@nixpkgs.nixlore.dev>
+References: <382293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382215
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382293#pullrequestreview-2619423847
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24b9bed0ce0265a420944fc542aea801469699fd.
+Approved.
+
+Reviewed-by: kevincox <kevincox@users.noreply.github.com>

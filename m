@@ -1,48 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget: 3.13.25 -> 3.15.7
-Date: Sat, 15 Feb 2025 17:46:12 +0000
-Message-ID: <382366.patch.2d9957c16753@nixpkgs.nixlore.dev>
-In-Reply-To: <382366@nixpkgs.nixlore.dev>
-References: <382366@nixpkgs.nixlore.dev>
+Subject: Package request: openomf
+Date: Sat, 15 Feb 2025 17:46:24 +0000
+Message-ID: <382367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382366/commits/2d9957c16753bfd1338e1bbd934f988d5938584e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382367
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flexget/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/fl/flexget/package.nix b/pkgs/by-name/fl/flexget/package.nix
-index 26e91a9e323c..5218360a902f 100644
---- a/pkgs/by-name/fl/flexget/package.nix
-+++ b/pkgs/by-name/fl/flexget/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.13.25";
-+  version = "3.15.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Flexget";
-     repo = "Flexget";
-     tag = "v${version}";
--    hash = "sha256-4VDMVJPzp6mCiO092iRn9e/3Jed3g29tLZa+TNYkYoI=";
-+    hash = "sha256-vMg4HimS+/QSbuwwVfKAroux8VHrKsm1wPGZDWN33g8=";
-   };
- 
-   pythonRelaxDeps = true;
-@@ -157,7 +157,7 @@ python3Packages.buildPythonApplication rec {
- 
-   meta = {
-     homepage = "https://flexget.com/";
--    changelog = "https://github.com/Flexget/Flexget/releases/tag/v${version}";
-+    changelog = "https://github.com/Flexget/Flexget/releases/tag/${src.tag}";
-     description = "Multipurpose automation tool for all of your media";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ pbsds ];
+- Unstable (25.05)
+
+### Describe the package
+
+OpenOMF is a Open Source remake of "One Must Fall 2097" by Diversions Entertainment.
+
+### Upstream homepage
+
+https://www.openomf.org
+
+### Source URL
+
+https://github.com/omf2097/openomf
+
+### License
+
+MIT
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/382367

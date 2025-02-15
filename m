@@ -1,40 +1,20 @@
-From: "Fournux" <fournux@outlook.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_discord-stable:_0.0.84_=E2=86=92_0.0.85?=
-Date: Sat, 15 Feb 2025 16:48:37 +0000
-Message-ID: <382354.patch.bc678c423c47@nixpkgs.nixlore.dev>
-In-Reply-To: <382354@nixpkgs.nixlore.dev>
-References: <382354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/test-driver: fix reading command output for other distros
+Date: Sat, 15 Feb 2025 16:50:04 +0000
+Message-ID: <382260.c2661001097@nixpkgs.nixlore.dev>
+In-Reply-To: <382260@nixpkgs.nixlore.dev>
+References: <382260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382354/commits/bc678c423c471ed87fab5584af6a63f294634e3d
-X-GitHub-Login: Fournux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382260#issuecomment-2661001097
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Dug into this a bit with @mic92's help:
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 8a17fadd08bc..40e5a50b8c79 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -9,7 +9,7 @@ let
-   versions =
-     if stdenv.hostPlatform.isLinux then
-       {
--        stable = "0.0.84";
-+        stable = "0.0.85";
-         ptb = "0.0.130";
-         canary = "0.0.585";
-         development = "0.0.68";
-@@ -26,7 +26,7 @@ let
-     x86_64-linux = {
-       stable = fetchurl {
-         url = "https://stable.dl2.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
--        hash = "sha256-Gbxa8Yekjx8a3BkPBfUAdLW5gdnq3WMcwW3rzVgZjog=";
-+        hash = "sha256-XxEiwekRXeO9+snvUuyz+dbrP3cyVYfI8i/n/u5SE7E=";
-       };
-       ptb = fetchurl {
-         url = "https://ptb.dl2.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
+- Here's where the "backdoor root shell" redirects its stderr: https://github.com/nixos/nixpkgs/blob/6d7f6a92cc5830f28dc56e4de8a4dc18c7ceda69/nixos/modules/testing/test-instrumentation.nix#L45
+- There's analogous code in nix-vim-test here: https://github.com/numtide/nix-vm-test/blob/cfaa0ac4b085866d18afc886971b9e89ea662e90/generic/default.nix#L57
+
+I tried spinning up a nix-vm-test myself (following [these instructions](https://github.com/numtide/nix-vm-test/blob/main/doc/getting-started.md)) and was unable to reproduce the issue you're hitting, so I'm a little confused. Would be nice to have a simple repro to poke at.

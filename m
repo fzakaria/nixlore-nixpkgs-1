@@ -1,17 +1,15 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "Brawl345" <Brawl345@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stress: refactor
-Date: Sat, 15 Feb 2025 23:02:31 +0000
-Message-ID: <382409.r2619507361@nixpkgs.nixlore.dev>
-In-Reply-To: <382409@nixpkgs.nixlore.dev>
-References: <382409@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gallery-dl
+Date: Sat, 15 Feb 2025 23:03:08 +0000
+Message-ID: <382427.c2661139553@nixpkgs.nixlore.dev>
+In-Reply-To: <382427@nixpkgs.nixlore.dev>
+References: <382427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382409#pullrequestreview-2619507361
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382427#issuecomment-2661139553
+X-GitHub-Login: Brawl345
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
+Yes this PR works, thanks. Didn't see that there was already one, sorry!

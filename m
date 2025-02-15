@@ -1,15 +1,15 @@
-From: "robbevp" <robbevp@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_3_2: 3.2.6 -> 3.2.7
-Date: Sat, 15 Feb 2025 07:40:31 +0000
-Message-ID: <381311.c2660794703@nixpkgs.nixlore.dev>
-In-Reply-To: <381311@nixpkgs.nixlore.dev>
-References: <381311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport release 24.11] gradle 8.10.2 -> 8.12
+Date: Sat, 15 Feb 2025 09:39:25 +0000
+Message-ID: <381494.c2660843072@nixpkgs.nixlore.dev>
+In-Reply-To: <381494@nixpkgs.nixlore.dev>
+References: <381494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381311#issuecomment-2660794703
-X-GitHub-Login: robbevp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381494#issuecomment-2660843072
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to build this ruby on aarch64-darwin and x86_64-linux
+Okay, it sounds like we should stick with 8.10.2 on release-24.11, although people will miss quite some Gradle releases until 25.05 is released.

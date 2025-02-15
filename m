@@ -1,20 +1,29 @@
-From: "felixalbrigtsen" <felixalbrigtsen@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hashcat: use system zlib, fix darwin build
-Date: Sat, 15 Feb 2025 18:22:20 +0000
-Message-ID: <382013.r2619474577@nixpkgs.nixlore.dev>
-In-Reply-To: <382013@nixpkgs.nixlore.dev>
-References: <382013@nixpkgs.nixlore.dev>
+Subject: Re: Move `lib` to a separate repository
+Date: Sat, 15 Feb 2025 18:22:27 +0000
+Message-ID: <381862.c2661034202@nixpkgs.nixlore.dev>
+In-Reply-To: <381862@nixpkgs.nixlore.dev>
+References: <381862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382013#pullrequestreview-2619474577
-X-GitHub-Login: felixalbrigtsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381862#issuecomment-2661034202
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The cost of moving from one repository to two is very large; larger than the cost of splitting up repositories further once you already have two. The monorepo allows us to have one consistent checkout of Nixpkgs development with one consistent version of all the code in the tree, to bisect changes across the entire tree in the environment they were originally made in, and to manage issues and contributions that have cross‐cutting concerns across Nixpkgs. To the extent that we enforce cross‐CI and rigid synchronization between the two to preserve these properties, I believe the split repository will not give the advantages in organization and autonomy that it is meant to provide; and to the extent that we try to obtain those advantages by splitting the repository, I believe those properties will weaken and cause pain for Nixpkgs and the ecosystem that depends on it. That is not to say that the problems trying to be solved are invalid or unsolvable, and I’ll address them later, but I first want to speak about potential issues with the split that I think haven’t been adequately covered.
 
-Looks great, thanks!
-Tested and working on aarch64-darwin and x86_64-linux.
+Speaking as a nix-darwin maintainer and therefore a major downstream consumer of both `lib` and `pkgs`, we have regularly run into thorny issues relating to `lib` being out of sync with `pkgs`. I have also helped users of NixOS with problems that turned out to be related to mixing versions of `lib` and `pkgs`. It’s true that some of this has involved things like `lib.systems` that shouldn’t be in there to begin with and would be left behind in any potential split, but the problems of version mixing are more elaborate than that. For instance, take `lib.version`: either `lib` and `pkgs` are tightly coupled and must always be on the same version – in which case sync will be complicated and splitting the repositories will magnify the opportunities to end up with a mismatch – or downstream consumers will need separate notions of `lib` version and `pkgs` version and have to deal with variation betweeen the two. `lib` vs. `pkgs.lib` can also be a source of confusion and issues here.
 
-Reviewed-by: felixalbrigtsen <felixalbrigtsen@users.noreply.github.com>
+So a big question here is about the level of coupling. Of course it’s fair to say that `lib` should have strong backwards‐compatibility guarantees anyway and that Nixpkgs should therefore be okay getting a different `lib` version, but (a) this does not address forward‐compatibility, which admittedly can produce less hazardous results (mostly things like missing field errors) but still ones that are very confusing for users, and (b) as `lib` contributors and maintainers know, Hyrum’s law is the rule of the land, and even [semantically‐equivalent changes](https://github.com/NixOS/nixpkgs/pull/333744) can break things across the entire ecosystem. Such breaking changes are a problem in general, of course, but they will get significantly worse when `lib`’s main consumer is decoupled from its development.
+
+Testing evaluation of Nixpkgs in `lib` CI won’t really solve this, because the split will introduce new opportunities to have the versions in use drift, and I think the very desire to decouple development processes will inevitably, in Conway’s law fashion, cause additional overhead in communication and divergence in priorities between the two halves – even though `lib` is designed around Nixpkgs’ needs to begin with and Nixpkgs critically relies on `lib`. I think turning `lib` into more of a silo with its own repository and practices will also increase the already‐high barrier to entry of contributing to `lib`, and encourage proliferation of more of the mini‐libraries across the Nixpkgs tree that we already have to some extent, even when they are implementing generic helper code that could be useful across the tree.
+
+I’d also like to address how splitting the repository relates to the desired advantages.
+
+Consumers wanting to use `lib` independently of Nixpkgs is a valid and significant use‐case. However, this can be accomplished in multiple ways that would provide a first‐class experience to downstream consumers without affecting the development model; obvious ones already discussed include automatic synchronization *out* of the monorepo into a split repo (as is used by many large corporations already to publish code from their internal monorepos, and that consequently has extensive existing tooling and automation we could use for the purpose, not to mention an existing implementation in the form of the nixpkgs.lib repository), and support in Nix implementations for partial clones.
+
+The other significant advantage raised was triage of development tasks and issues. A separate repository may solve this for `lib` (perhaps at the expense of having to ping‐pong issues between Nixpkgs and `lib` when they interact), but this is also a more general problem we have with GitHub’s anaemic tooling; we will eventually also have to solve it for other parts of the tree where splitting them into separate repositories would have significantly higher costs due to lacking `lib`’s advantage of not having any dependencies on the rest of Nixpkgs. We should work on addressing this, for sure, but we are going to have to tackle it in ways other than splitting up repositories anyway, unless we want to turn Nixpkgs into an archipelago of dozens or hundreds of repositories (a move I would personally strongly oppose, but anyway one that I think is well beyond the scope of this proposal).
+
+I’ve tried to keep this comment to primarily discussing significant trade‐offs that haven’t yet been discussed in depth here, but obviously you can infer that I think that the benefits are not balanced by what I consider to be significant and underestimated costs.

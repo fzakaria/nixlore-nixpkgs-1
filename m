@@ -1,47 +1,134 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pax-britannica: init at 1.0.0-5
-Date: Sat, 15 Feb 2025 17:07:23 +0000
-Message-ID: <382358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pax-britannica: init at 1.0.0-5
+Date: Sat, 15 Feb 2025 17:07:24 +0000
+Message-ID: <382358.patch.8208e5b36286@nixpkgs.nixlore.dev>
+In-Reply-To: <382358@nixpkgs.nixlore.dev>
+References: <382358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382358/commits/8208e5b36286c9043c56a0c5c2235d85aaa08ee4
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds one of my favorite multi-player games from Debian. Not my first attempt at packaging it, I managed to get it to work based on Debian's patches.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pa/pax-britannica/package.nix | 109 +++++++++++++++++++++
+ 1 file changed, 109 insertions(+)
+ create mode 100644 pkgs/by-name/pa/pax-britannica/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382358
-base-commit: c23e1e248bb03808ff6b3389c7eab3c169c06c53
+diff --git a/pkgs/by-name/pa/pax-britannica/package.nix b/pkgs/by-name/pa/pax-britannica/package.nix
+new file mode 100644
+index 000000000000..bb99f2a5f510
+--- /dev/null
++++ b/pkgs/by-name/pa/pax-britannica/package.nix
+@@ -0,0 +1,109 @@
++{
++  lib,
++  stdenv,
++  copyDesktopItems,
++  fetchFromGitLab,
++  fetchpatch,
++  pkg-config,
++  luajit_2_0,
++  libGL,
++  libGLU,
++  alsa-lib,
++  xorg,
++  glfw2,
++  glfw3,
++  useGlfw3 ? false,
++}:
++
++stdenv.mkDerivation {
++  pname = "pax-britannica";
++  version = "1.0.0-5";
++
++  src = fetchFromGitLab {
++    domain = "salsa.debian.org";
++    owner = "games-team";
++    repo = "pax-britannica";
++    rev = "00ccbac5";
++    hash = "sha256-j69di+3P+vaFzv8Zke1MdABMkLtknTNvlfPk1YVUfmU=";
++  };
++
++  patches =
++    [
++      (fetchpatch {
++        url = "https://sources.debian.org/data/main/p/pax-britannica/1.0.0-5/debian/patches/compile_for_linux.patch";
++        hash = "sha256-XncjmJrBakz5/w90O6rDif2rWSoAVKzuPEj9wN2VNvQ=";
++      })
++      (fetchpatch {
++        url = "https://sources.debian.org/data/main/p/pax-britannica/1.0.0-5/debian/patches/add_manpage.patch";
++        hash = "sha256-c8O6t0Zv/ln7WiPdbN3sYGsb7SL9Rmeo+94DsjpfgvY=";
++      })
++      (fetchpatch {
++        url = "https://sources.debian.org/data/main/p/pax-britannica/1.0.0-5/debian/patches/load_resources_from_usr_share.patch";
++        hash = "sha256-61Yt4Rq1I/Ofu640XsDDo0il275B+ozqH0Z6P18XT6Q=";
++      })
++      (fetchpatch {
++        url = "https://sources.debian.org/data/main/p/pax-britannica/1.0.0-5/debian/patches/add_desktop_entry.patch";
++        hash = "sha256-QSQEBoCw7KTOLgy7TaFvQRpR17HoggTOCxhfTG+kIOA=";
++      })
++    ]
++    ++ lib.optional useGlfw3 (fetchpatch {
++      url = "https://sources.debian.org/data/main/p/pax-britannica/1.0.0-5/debian/patches/glfw3.patch";
++      hash = "sha256-hj00vnW/i7lxFc4CGlRz6Havkg45gGgIg6MmCXcMsSg=";
++    });
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace-fail '-DEXTRA_LOADERS=\"../extra_loaders.h\"' '-DEXTRA_LOADERS=\\\"../extra_loaders.h\\\"'
++    substituteInPlace dokidoki-support/Makefile \
++      --replace-fail '$(STATIC_LINK)' "" \
++      --replace-fail '-llua' '-lluajit-5.1'
++    substituteInPlace dokidoki-support/minlua.c \
++      --replace-fail /usr/share/pax-britannica $out/share/pax-britannica
++  '';
++
++  nativeBuildInputs = [
++    pkg-config
++    copyDesktopItems
++  ];
++  buildInputs = [
++    luajit_2_0
++    libGL
++    libGLU
++    alsa-lib
++    xorg.libX11
++    xorg.libXrandr
++    (if useGlfw3 then glfw3 else glfw2)
++  ];
++  makeFlags =
++    if stdenv.hostPlatform.isLinux then
++      [ "linux" ]
++    else if stdenv.hostPlatform.isDarwin then
++      [ "macosx" ]
++    else if stdenv.hostPlatform.isMinGW then
++      [ "mingw" ]
++    else
++      throw "Unsupported hostPlatform";
++
++  preBuild = ''
++    makeFlagsArray+=(
++      EXTRA_LDFLAGS="$(pkg-config --libs alsa x11 xrandr)"
++    )
++  '';
++
++  desktopItems = [ "pax-britannica.desktop" ];
++
++  installPhase = ''
++    mkdir -p $out/{bin,share/pax-britannica,share/pixmaps}
++    cp -ar *.lua audio components dokidoki scripts sprites $out/share/pax-britannica/
++    cp pax-britannica.png $out/share/pixmaps/
++    cp pax-britannica $out/bin/
++  '';
++
++  meta = {
++    description = "One-button multi-player real-time strategy game";
++    homepage = "http://gangles.ca/games/pax-britannica/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ astro ];
++    platforms = with lib.platforms; linux ++ darwin ++ windows;
++    mainProgram = "pax-britannica";
++  };
++}

@@ -1,39 +1,37 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopeed: 1.6.8 -> 1.6.9
-Date: Sat, 15 Feb 2025 16:01:06 +0000
-Message-ID: <381438.c2660982541@nixpkgs.nixlore.dev>
-In-Reply-To: <381438@nixpkgs.nixlore.dev>
-References: <381438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gopass-jsonapi: add native messaging manifest
+Date: Sat, 15 Feb 2025 16:02:52 +0000
+Message-ID: <381123.rc1957146243@nixpkgs.nixlore.dev>
+In-Reply-To: <381123.patch.07d57afa9f21@nixpkgs.nixlore.dev>
+References: <381123@nixpkgs.nixlore.dev> <381123.patch.07d57afa9f21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381438#issuecomment-2660982541
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381123#discussion_r1957146243
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/go/gopass-jsonapi/package.nix b/pkgs/by-name/go/gopass-jsonapi/package.nix
+> @@ -44,6 +45,47 @@ buildGoModule rec {
+> [...]
+> +      --print=false \
+> +      --global \
+> +      --libpath "$out"/lib
+> +    # Set $PATH for the wrapper script manually. gopass-jsonapi's own `$PATH`
+> +    # is already provided by `wrapProgram` above.
+> +    sed -e '/^export PATH=/d' -i "$out"/lib/gopass_wrapper.sh
+> +    wrapProgram "$out"/lib/gopass_wrapper.sh \
+> +      --prefix PATH : ${lib.makeBinPath [ "\"$out\"" gnupg ]}
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I think the following is quite clean and we do not need a custom option `programs.firefox.nativeMessagingHosts.gopass`:
 
-Command: `nixpkgs-review pr 381438`
+```nix
+{
+  programs.firefox = {
+    nativeMessagingHosts.packages = [ pkgs.gopass-jsonapi ];
+  };
+}
+```
 
-Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/13346516296
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- gopeed
-- gopeed.debug
-- gopeed.pubcache
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- gopeed
-- gopeed.debug
-- gopeed.pubcache
+How about we add a custom `gopass_wrapper.sh` to nixpkgs and just `cp ./gopass_wrapper.sh "$out"/lib/gopass_wrapper.sh` it above?

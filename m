@@ -1,20 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins: update on 2025-02-15
-Date: Sat, 15 Feb 2025 15:07:12 +0000
-Message-ID: <382327.c2660963816@nixpkgs.nixlore.dev>
-In-Reply-To: <382327@nixpkgs.nixlore.dev>
-References: <382327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scala-cli: 1.6.1 -> 1.6.2
+Date: Sat, 15 Feb 2025 15:07:59 +0000
+Message-ID: <382276.merged.1739632079@nixpkgs.nixlore.dev>
+In-Reply-To: <382276@nixpkgs.nixlore.dev>
+References: <382276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382327#issuecomment-2660963816
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382276
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> please don't push into my branches...
-
-Then uncheck this
-https://github.com/user-attachments/assets/83ea0cca-62c5-4e4e-bbaf-78af52545da1
-
-Was just fixing the eval errors to see what we were dealing with...
+Merged into master as 694b0019a448105690049e96e24c757446d256e5.

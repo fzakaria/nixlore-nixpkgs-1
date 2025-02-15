@@ -1,54 +1,44 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "Jeremy Fleischman" <jeremyfleischman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.step-ca: wait for caddy to finish ACME dance
-Date: Sat, 15 Feb 2025 03:06:45 +0000
-Message-ID: <382212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.step-ca: wait for caddy to finish ACME dance
+Date: Sat, 15 Feb 2025 03:06:46 +0000
+Message-ID: <382212.patch.7f9ea915ff56@nixpkgs.nixlore.dev>
+In-Reply-To: <382212@nixpkgs.nixlore.dev>
+References: <382212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382212/commits/7f9ea915ff561518a1b21899bda0596e4c0f952a
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my machine, I see that this `curl` command often fails. This is because the caddy server hasn't finished the ACME dance with the step-ca server yet.
+On my machine, I see that this `curl` command often fails. This is
+because the caddy server hasn't finished the ACME dance with the step-ca
+server yet.
 
-This seems like the simplest fix. Alternatives I considered (and would be happy to implement if folks prefer):
+This seems like the simplest fix. Alternatives I considered (and would
+be happy to implement if folks prefer):
 
 - Use `wait_for_file` to wait for the certificate to appear
-- Increase caddy's log level and scrape its logs for the "certificate obtained" message.
-
-refs: https://github.com/Thaigersprint/thaigersprint-2025/issues/1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Increase caddy's log level and scrape its logs for the "certificate obtained"
+  message.
 ---
+ nixos/tests/step-ca.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382212
-base-commit: 2f3bc1af1a26fac7806cc18b87f65dc73fe94f96
+diff --git a/nixos/tests/step-ca.nix b/nixos/tests/step-ca.nix
+index 68364e278d56..67beacf7a49e 100644
+--- a/nixos/tests/step-ca.nix
++++ b/nixos/tests/step-ca.nix
+@@ -95,6 +95,10 @@ import ./make-test-python.nix ({ pkgs, ... }:
+         catester.succeed("curl https://caclient/ | grep \"Welcome to nginx!\"")
+ 
+         caclientcaddy.wait_for_unit("caddy.service")
+-        catester.succeed("curl https://caclientcaddy/ | grep \"Welcome to Caddy!\"")
++
++        # It's hard to know when caddy has finished the ACME
++        # dance with step-ca, so we keep trying to curl
++        # until succeess.
++        catester.wait_until_succeeds("curl https://caclientcaddy/ | grep \"Welcome to Caddy!\"")
+       '';
+   })

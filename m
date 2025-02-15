@@ -1,15 +1,19 @@
-From: "Brawl345" <Brawl345@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gallery-dl
-Date: Sat, 15 Feb 2025 23:03:08 +0000
-Message-ID: <382427.c2661139553@nixpkgs.nixlore.dev>
-In-Reply-To: <382427@nixpkgs.nixlore.dev>
-References: <382427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-web-devicons: use buildNeovimPlugin instead
+Date: Sat, 15 Feb 2025 23:04:17 +0000
+Message-ID: <382353.r2619507559@nixpkgs.nixlore.dev>
+In-Reply-To: <382353@nixpkgs.nixlore.dev>
+References: <382353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382427#issuecomment-2661139553
-X-GitHub-Login: Brawl345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382353#pullrequestreview-2619507559
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes this PR works, thanks. Didn't see that there was already one, sorry!
+Approved.
+
+Rebuilt on my system, works
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>

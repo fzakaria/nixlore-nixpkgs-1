@@ -1,48 +1,119 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openomf: init at 0.8.1
-Date: Sat, 15 Feb 2025 19:36:52 +0000
-Message-ID: <382398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openomf: init at 0.8.1
+Date: Sat, 15 Feb 2025 19:36:53 +0000
+Message-ID: <382398.patch.fafba57b31e9@nixpkgs.nixlore.dev>
+In-Reply-To: <382398@nixpkgs.nixlore.dev>
+References: <382398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382398/commits/fafba57b31e97a767c627be324ee0918319b9066
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Closes https://github.com/NixOS/nixpkgs/issues/382367
-
-Did not test on non-x86_64-linux.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/openomf/package.nix | 94 +++++++++++++++++++++++++++++
+ 1 file changed, 94 insertions(+)
+ create mode 100644 pkgs/by-name/op/openomf/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382398
-base-commit: d81c84d217556f05a3b88534311f2fb0f2e5b25b
+diff --git a/pkgs/by-name/op/openomf/package.nix b/pkgs/by-name/op/openomf/package.nix
+new file mode 100644
+index 000000000000..0e55ab5f2ee4
+--- /dev/null
++++ b/pkgs/by-name/op/openomf/package.nix
+@@ -0,0 +1,94 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchurl,
++  cmake,
++  argtable,
++  enet,
++  git,
++  libconfuse,
++  libnatpmp,
++  libepoxy,
++  libpng,
++  libxmp,
++  miniupnpc,
++  opusfile,
++  SDL2,
++  SDL2_mixer,
++  unzip,
++  zlib,
++  withRemix ? true,
++}:
++
++let
++  assets = fetchurl {
++    url = "https://www.omf2097.com/pub/files/omf/openomf-assets.zip";
++    hash = "sha256-3kcseGrfnmGL9LcaXyy4W7CwkPJ9orMAjzBUU6jepn0=";
++  };
++  icons = fetchurl {
++    url = "https://www.omf2097.com/pub/files/omf/openomf-icons.zip";
++    hash = "sha256-8LWmrkY3ZiXcuVe0Zj90RQFUTwM27dJ4ev9TiBGoVk0=";
++  };
++  remix = fetchurl {
++    url = "https://github.com/omf2097/openomf/releases/download/0.8.0/ARENA2.ogg";
++    hash = "sha256-jOIzDaIwQDlwCaPrRZdG5Y0g7bWKwc38mPKP030PGb4=";
++  };
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "openomf";
++  version = "0.8.1";
++
++  src = fetchFromGitHub {
++    owner = "omf2097";
++    repo = "openomf";
++    tag = finalAttrs.version;
++    hash = "sha256-c4J/MqVO65+F4rfd8w+J+42jNWROByB1hdAHarwAIVY=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    git
++    unzip
++  ];
++
++  buildInputs = [
++    argtable
++    enet
++    libconfuse
++    libepoxy
++    libnatpmp
++    libpng
++    libxmp
++    miniupnpc
++    opusfile
++    SDL2
++    SDL2_mixer
++    zlib
++  ];
++
++  postInstall =
++    ''
++      mkdir -p $out/share/icons/hicolor/256x256/apps
++      unzip -j ${assets} -d $out/share/games/openomf
++      unzip -p ${icons} omf-logo/omf-256x256.png > $out/share/icons/hicolor/256x256/apps/org.openomf.OpenOMF.png
++      install -Dm644 $src/resources/flatpak/org.openomf.OpenOMF.desktop $out/share/applications/org.openomf.OpenOMF.desktop
++    ''
++    + lib.optionalString withRemix ''
++      ln -s ${remix} $out/share/games/openomf/ARENA2.ogg
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      mkdir -p $out/resources
++      ln -s $out/share/games/openomf/* $out/resources
++    '';
++
++  meta = {
++    description = "One Must Fall 2097 Remake";
++    homepage = "https://www.openomf.org";
++    changelog = "https://github.com/omf2097/openomf/releases/tag/${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ keenanweaver ];
++    mainProgram = "openomf";
++    platforms = lib.platforms.all;
++  };
++})

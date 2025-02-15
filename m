@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang-tools: add meta.mainProgram
-Date: Sat, 15 Feb 2025 15:09:03 +0000
-Message-ID: <382325.c2660964472@nixpkgs.nixlore.dev>
-In-Reply-To: <382325@nixpkgs.nixlore.dev>
-References: <382325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pbs-installer: 2025.02.05 -> 2025.02.12
+Date: Sat, 15 Feb 2025 15:09:08 +0000
+Message-ID: <382272.merged.1739632148@nixpkgs.nixlore.dev>
+In-Reply-To: <382272@nixpkgs.nixlore.dev>
+References: <382272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382325#issuecomment-2660964472
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382272
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not really obvious that this should give `clangd` or any other specific executable for that matter, so I'm not sure it makes sense to set `mainProgram` at all.
+Merged into master as b57c0485a7c243a51152b34ffa58e854e9cb0d75.

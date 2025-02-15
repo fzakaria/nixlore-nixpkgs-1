@@ -1,13 +1,13 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] androidenv: upgrade to repository2-3
-Date: Sat, 15 Feb 2025 22:12:44 +0000
-Message-ID: <360151.rc1957200144@nixpkgs.nixlore.dev>
+Date: Sat, 15 Feb 2025 23:58:10 +0000
+Message-ID: <360151.rc1957211970@nixpkgs.nixlore.dev>
 In-Reply-To: <360151.rc1956723209@nixpkgs.nixlore.dev>
 References: <360151@nixpkgs.nixlore.dev> <360151.rc1956723209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360151#discussion_r1957200144
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360151#discussion_r1957211970
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (supportedBinariesInternal && includeSystemImages);
 > +  includeNDKInternal =  lib.warnIf (!supportedBinariesInternal && includeNDK)
 
-I pushed again! Please check [1c0661a](https://github.com/NixOS/nixpkgs/pull/360151/commits/1c0661a0f1f11e778308afa1e047b97d75affc71)
+Thanks, will do Hadi!

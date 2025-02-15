@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slsa-verifier: 2.6.0 -> 2.7.0
-Date: Sat, 15 Feb 2025 15:12:55 +0000
-Message-ID: <380246.merged.1739632375@nixpkgs.nixlore.dev>
-In-Reply-To: <380246@nixpkgs.nixlore.dev>
-References: <380246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isabelle: don't check for broken symlinks
+Date: Sat, 15 Feb 2025 15:15:27 +0000
+Message-ID: <380551.c2660966798@nixpkgs.nixlore.dev>
+In-Reply-To: <380551@nixpkgs.nixlore.dev>
+References: <380551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380246
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380551#issuecomment-2660966798
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d23bbca3ef41c3f0b1db109cd8b2ac7cf73d6063.
+Isabelle's own source is needed, however these are the sources of the prebuilt external theorem provers. So I would instead to this:
+```diff
+     for comp in contrib/jdk* contrib/polyml-* contrib/verit-* contrib/vampire-* contrib/e-*; do
+       rm -rf $comp/${if stdenv.hostPlatform.isx86 then "x86" else "arm"}*
+     done
++    rm -rf contrib/*/src
+```

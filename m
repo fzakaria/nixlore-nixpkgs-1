@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clinfo: 3.0.23.01.25 -> 3.0.25.02.14
-Date: Sat, 15 Feb 2025 00:45:27 +0000
-Message-ID: <382176.patch.2f5acdf8d6f3@nixpkgs.nixlore.dev>
-In-Reply-To: <382176@nixpkgs.nixlore.dev>
-References: <382176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyquerylist: init at 0-unstable-2025-03-03
+Date: Sat, 15 Feb 2025 00:45:39 +0000
+Message-ID: <382170.rc1956957377@nixpkgs.nixlore.dev>
+In-Reply-To: <382170.patch.218abf69722d@nixpkgs.nixlore.dev>
+References: <382170@nixpkgs.nixlore.dev> <382170.patch.218abf69722d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382176/commits/2f5acdf8d6f3f9091b08a1c91a9d7e22c5a2d071
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382170#discussion_r1956957377
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/clinfo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyquerylist/default.nix b/pkgs/development/python-modules/pyquerylist/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  checkInputs = [
+> +    coverage
+> +    flake8
+> +    nose2
+> +  ];
+> +
+> +  pyproject = true;
 
-diff --git a/pkgs/tools/system/clinfo/default.nix b/pkgs/tools/system/clinfo/default.nix
-index 48b5d4672b8a..4db3a1d780ba 100644
---- a/pkgs/tools/system/clinfo/default.nix
-+++ b/pkgs/tools/system/clinfo/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clinfo";
--  version = "3.0.23.01.25";
-+  version = "3.0.25.02.14";
- 
-   src = fetchFromGitHub {
-     owner = "Oblomov";
-     repo = "clinfo";
-     rev = version;
--    sha256 = "sha256-1jZP4SnLIHh3vQJLBp+j/eQ1c8XBGFR2hjYxflhpWAU=";
-+    sha256 = "sha256-UkkrRpmY5vZtTeEqPNYfxAGaJDoTSrNUG9N1Bknozow=";
-   };
- 
-   buildInputs =
+pyproject is typically put just below the version

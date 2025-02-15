@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbox: add option to listen on Unix socket
-Date: Sat, 15 Feb 2025 17:53:33 +0000
-Message-ID: <379919.c2661024118@nixpkgs.nixlore.dev>
-In-Reply-To: <379919@nixpkgs.nixlore.dev>
-References: <379919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ares: 141 -> 143, switch to CMake build system
+Date: Sat, 15 Feb 2025 18:26:51 +0000
+Message-ID: <379702.c2661036292@nixpkgs.nixlore.dev>
+In-Reply-To: <379702@nixpkgs.nixlore.dev>
+References: <379702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379919#issuecomment-2661024118
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379702#issuecomment-2661036292
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Do you perhaps have no X server available? (e.g. no XWayland, `DISPLAY` unset, or something along those lines.) I know hiro does not handle this case gracefully.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5215
+That is indeed the case.
+
+Looking at the source code, I see that it is unlikely to work on Wayland, even though I would expect more graceful handling of this case. But that is an upstream issue and not something requiring a fix in nixpkgs.

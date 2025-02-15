@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.11]_webkitgtk:_2.46.5_?= =?utf-8?q?=E2=86=92_2.46.6?=
-Date: Sat, 15 Feb 2025 11:06:50 +0000
-Message-ID: <380437.merged.1739617610@nixpkgs.nixlore.dev>
-In-Reply-To: <380437@nixpkgs.nixlore.dev>
-References: <380437@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bitwarden-cli and swagger-cli (nodejs: noBrokenSymlinks)
+Date: Sat, 15 Feb 2025 11:17:36 +0000
+Message-ID: <380227.c2660876044@nixpkgs.nixlore.dev>
+In-Reply-To: <380227@nixpkgs.nixlore.dev>
+References: <380227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380437
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380227#issuecomment-2660876044
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 5bac9dd4d72c62f5627a6aa7a5fcc9d2d437fddd.
+> sweet-folders GTK theme suffers from this. [@D3vil0p3r](https://github.com/D3vil0p3r) fixed with a `dontCheckForBrokenSymlinks = true` override
+
+Here the fix for Sweet Folder. It has been fixed upstream so I created the PR for the latest commit, please review: https://github.com/NixOS/nixpkgs/pull/382287

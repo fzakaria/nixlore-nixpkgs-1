@@ -1,15 +1,17 @@
-From: "HeNeugier" <HeNeugier@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vintagestory: 1.20.3 -> 1.20.4
-Date: Sat, 15 Feb 2025 17:23:28 +0000
-Message-ID: <382203.c2661013235@nixpkgs.nixlore.dev>
-In-Reply-To: <382203@nixpkgs.nixlore.dev>
-References: <382203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] publicsuffix-list: 0-unstable-2025-01-16 -> 0-unstable-2025-02-12
+Date: Sat, 15 Feb 2025 17:26:56 +0000
+Message-ID: <382332.r2619466900@nixpkgs.nixlore.dev>
+In-Reply-To: <382332@nixpkgs.nixlore.dev>
+References: <382332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382203#issuecomment-2661013235
-X-GitHub-Login: HeNeugier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382332#pullrequestreview-2619466900
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, had to just give up on that hole that I dug myself and dig a new one. Once again, thanks for your patience with me :)
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

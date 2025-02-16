@@ -1,15 +1,15 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "hakujin" <hakujin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart-sass: 1.83.4 -> 1.85.0
-Date: Sun, 16 Feb 2025 15:20:05 +0000
-Message-ID: <382499.c2661478770@nixpkgs.nixlore.dev>
-In-Reply-To: <382499@nixpkgs.nixlore.dev>
-References: <382499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: adding hakujin
+Date: Sun, 16 Feb 2025 15:20:13 +0000
+Message-ID: <382460.c2661478826@nixpkgs.nixlore.dev>
+In-Reply-To: <382460@nixpkgs.nixlore.dev>
+References: <382460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382499#issuecomment-2661478770
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382460#issuecomment-2661478826
+X-GitHub-Login: hakujin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Thanks, I mistakenly thought I'd need to add myself first, then tag myself as a maintainer in the `shen-sbcl` package. Closing this PR in favor of doing both in https://github.com/NixOS/nixpkgs/pull/380807.

@@ -1,15 +1,27 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bun.fetchDeps & bun.ConfigHook
-Date: Fri, 24 Jan 2025 04:47:26 +0000
-Message-ID: <335534.c2611575838@nixpkgs.nixlore.dev>
-In-Reply-To: <335534@nixpkgs.nixlore.dev>
-References: <335534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.dragonmapper: init at 0.2.7
+Date: Sun, 16 Feb 2025 21:59:25 +0000
+Message-ID: <335514.rc1957424078@nixpkgs.nixlore.dev>
+In-Reply-To: <335514.patch.e84e2dc4ab8e@nixpkgs.nixlore.dev>
+References: <335514@nixpkgs.nixlore.dev> <335514.patch.e84e2dc4ab8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335534#issuecomment-2611575838
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335514#discussion_r1957424078
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Implemented, I will have a pr shortly but I will be putting it in draft and wait for helix-gpt issue to be solved: https://github.com/leona/helix-gpt/issues/76
+> diff --git a/pkgs/development/python-modules/dragonmapper/default.nix b/pkgs/development/python-modules/dragonmapper/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  pname = "dragonmapper";
+> +  version = "0.2.7";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "tsroten";
+> +    repo = "dragonmapper";
+> +    rev = "v${version}";
+
+tag

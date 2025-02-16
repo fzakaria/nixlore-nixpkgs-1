@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.monty: cleanup & add missing test dependency
-Date: Sun, 16 Feb 2025 21:21:18 +0000
-Message-ID: <382662.r2619720551@nixpkgs.nixlore.dev>
-In-Reply-To: <382662@nixpkgs.nixlore.dev>
-References: <382662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.helium: init at 5.1.1
+Date: Sun, 16 Feb 2025 21:23:16 +0000
+Message-ID: <382605.rc1957417619@nixpkgs.nixlore.dev>
+In-Reply-To: <382605.rc1957382969@nixpkgs.nixlore.dev>
+References: <382605@nixpkgs.nixlore.dev> <382605.rc1957382969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382662#pullrequestreview-2619720551
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382605#discussion_r1957417619
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`postPatch` can be dropped, `tqdm` is no longer a required dependency, `optional-dependencies` should be set, and the disabled tests were fixed.
+> diff --git a/pkgs/development/python-modules/helium/default.nix b/pkgs/development/python-modules/helium/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  patches = [
+> +    ./fix_helium_firefox_profile.patch # see https://github.com/mherrmann/helium/pull/132
+> +  ];
+> +
+> +  propagatedBuildInputs = with python3Packages; [
+> +    selenium
+> +  ];
+
+dependencies is for buildPythonPackage

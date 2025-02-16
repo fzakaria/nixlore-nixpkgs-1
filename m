@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sidmoreoss" <sidmoreoss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: add `pkgsCross.aarch64-multiplatform` build to `passthru.tests`
-Date: Sun, 16 Feb 2025 12:22:01 +0000
-Message-ID: <381078.merged.1739708521@nixpkgs.nixlore.dev>
-In-Reply-To: <381078@nixpkgs.nixlore.dev>
-References: <381078@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tela-icon-theme
+Date: Sun, 16 Feb 2025 12:35:17 +0000
+Message-ID: <381521.c2661412497@nixpkgs.nixlore.dev>
+In-Reply-To: <381521@nixpkgs.nixlore.dev>
+References: <381521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381078
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381521#issuecomment-2661412497
+X-GitHub-Login: sidmoreoss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13a639ff0b00c45f51a857afaca0d8d9e8ff4d23.
+tela-icon-theme is also affected
+![Image](https://github.com/user-attachments/assets/7f6680e3-8885-4151-9199-af6c81760edc)
+nixos-rebuild stuck here for last 30 min, if I remove tela-icon-theme from packages the rebuild is instant.

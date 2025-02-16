@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appstream: fix static
-Date: Sun, 16 Feb 2025 17:30:01 +0000
-Message-ID: <381251.merged.1739727001@nixpkgs.nixlore.dev>
-In-Reply-To: <381251@nixpkgs.nixlore.dev>
-References: <381251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libguestfs-appliance-debian: init at 1.54.1
+Date: Sun, 16 Feb 2025 19:12:50 +0000
+Message-ID: <381224.c2661575684@nixpkgs.nixlore.dev>
+In-Reply-To: <381224@nixpkgs.nixlore.dev>
+References: <381224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381251
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381224#issuecomment-2661575684
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as eed6b13aafce28564c85f6eaa0f6b52eeafcc9bd.
+Thanks! The latest commit now builds a qcow2 appliance.
+
+> If we do this, I would also like to keep the existing libguestfs-appliance as is
+
+May I ask why? Functionally it should be the same as the new one, right?

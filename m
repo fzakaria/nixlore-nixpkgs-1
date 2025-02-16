@@ -1,17 +1,29 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/mobilizon: update nginx config, mobilizon: fix media proxy
-Date: Sun, 16 Feb 2025 14:51:47 +0000
-Message-ID: <374273.r2619647675@nixpkgs.nixlore.dev>
-In-Reply-To: <374273@nixpkgs.nixlore.dev>
-References: <374273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liana: 8.0 -> 9.0
+Date: Sun, 16 Feb 2025 14:53:48 +0000
+Message-ID: <374471.rc1957344883@nixpkgs.nixlore.dev>
+In-Reply-To: <374471.patch.7154e9c82947@nixpkgs.nixlore.dev>
+References: <374471@nixpkgs.nixlore.dev> <374471.patch.7154e9c82947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374273#pullrequestreview-2619647675
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374471#discussion_r1957344883
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/li/liana/package.nix b/pkgs/by-name/li/liana/package.nix
+> @@ -39,17 +39,17 @@ let
+> [...]
+>    pname = "liana";
+> -  version = "8.0"; # keep in sync with lianad
+> +  version = "9.0"; # keep in sync with lianad
+>  
+>    src = fetchFromGitHub {
+>      owner = "wizardsardine";
+>      repo = "liana";
+>      rev = "v${version}";
 
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+```suggestion
+    tag = "v${version}";
+```

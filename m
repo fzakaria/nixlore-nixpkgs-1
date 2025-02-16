@@ -1,49 +1,69 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] droidcam-obs: 2.0.2 -> 2.3.4; modernize
-Date: Sun, 16 Feb 2025 13:26:18 +0000
-Message-ID: <382559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] droidcam-obs: modernize package
+Date: Sun, 16 Feb 2025 13:26:19 +0000
+Message-ID: <382559.patch.f3e1b53fbe3b@nixpkgs.nixlore.dev>
+In-Reply-To: <382559@nixpkgs.nixlore.dev>
+References: <382559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382559/commits/f3e1b53fbe3b594426561524e23fb324e1862cd2
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Gets rid of `rec` and nested `with lib`. Also replaces `rev` with `tag`.
-
-Closes #382509, though that is moreso related to the update in obs-studio.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../plugins/droidcam-obs/default.nix          | 21 +++++++++----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382559
-base-commit: 37acb94c0bc18c18e277b6232080d5ec431962dc
+diff --git a/pkgs/applications/video/obs-studio/plugins/droidcam-obs/default.nix b/pkgs/applications/video/obs-studio/plugins/droidcam-obs/default.nix
+index 9497f8451854..172832cc16f0 100644
+--- a/pkgs/applications/video/obs-studio/plugins/droidcam-obs/default.nix
++++ b/pkgs/applications/video/obs-studio/plugins/droidcam-obs/default.nix
+@@ -10,22 +10,22 @@
+   libplist,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "droidcam-obs";
+   version = "2.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "dev47apps";
+     repo = "droidcam-obs-plugin";
+-    rev = version;
++    tag = finalAttrs.version;
+     sha256 = "sha256-YtfWwgBhyQYx6QfrKld7p6qUf8BEV/kkQX4QcdHuaYU=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace ./linux/linux.mk \
+-      --replace "-limobiledevice" "-limobiledevice-1.0" \
+-      --replace "-I/usr/include/obs" "-I${obs-studio}/include/obs" \
+-      --replace "-I/usr/include/ffmpeg" "-I${ffmpeg}/include"
++      --replace-fail "-limobiledevice" "-limobiledevice-1.0" \
++      --replace-fail "-I/usr/include/obs" "-I${obs-studio}/include/obs" \
++      --replace-fail "-I/usr/include/ffmpeg" "-I${ffmpeg}/include"
+   '';
+ 
+   preBuild = ''
+@@ -61,12 +61,11 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = false;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "DroidCam OBS";
+     homepage = "https://github.com/dev47apps/droidcam-obs-plugin";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ ulrikstrid ];
+-    platforms = platforms.linux;
+-    broken = true;
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ ulrikstrid ];
++    platforms = lib.platforms.linux;
+   };
+-}
++})

@@ -1,40 +1,56 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] musl: apply patch for CVE-2025-26519
-Date: Sun, 16 Feb 2025 15:27:43 +0000
-Message-ID: <382587.patch.4330382f3b1e@nixpkgs.nixlore.dev>
-In-Reply-To: <382587@nixpkgs.nixlore.dev>
-References: <382587@nixpkgs.nixlore.dev>
+Subject: Package request: pen
+Date: Sun, 16 Feb 2025 15:29:12 +0000
+Message-ID: <382588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382587/commits/4330382f3b1ed6f110d3259a4cace3eca4672c2a
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382588
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openwall.com/lists/musl/2025/02/13/1
----
- pkgs/by-name/mu/musl/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+### Describe the package
 
-diff --git a/pkgs/by-name/mu/musl/package.nix b/pkgs/by-name/mu/musl/package.nix
-index d3b080173c8c..d2227dd12a49 100644
---- a/pkgs/by-name/mu/musl/package.nix
-+++ b/pkgs/by-name/mu/musl/package.nix
-@@ -78,6 +78,16 @@ stdenv.mkDerivation rec {
-       url = "https://raw.githubusercontent.com/openwrt/openwrt/87606e25afac6776d1bbc67ed284434ec5a832b4/toolchain/musl/patches/300-relative.patch";
-       sha256 = "0hfadrycb60sm6hb6by4ycgaqc9sgrhh42k39v8xpmcvdzxrsq2n";
-     })
-+    (fetchurl {
-+      name = "CVE-2025-26519_0.patch";
-+      url = "https://www.openwall.com/lists/musl/2025/02/13/1/1";
-+      hash = "sha256-CJb821El2dByP04WXxPCCYMOcEWnXLpOhYBgg3y3KS4=";
-+    })
-+    (fetchurl {
-+      name = "CVE-2025-26519_1.patch";
-+      url = "https://www.openwall.com/lists/musl/2025/02/13/1/2";
-+      hash = "sha256-BiD87k6KTlLr4ep14rUdIZfr2iQkicBYaSTq+p6WBqE=";
-+    })
-   ];
-   CFLAGS = [
-     "-fstack-protector-strong"
+Pen is a load balancer for udp and tcp based protocols such as dns, http or smtp. It allows several servers to appear as one to the outside and automatically detects servers that are down and distributes clients among the available servers. This gives high availability and scalable performance.
+
+### Upstream homepage
+
+https://github.com/UlricE/pen
+
+### Source URL
+
+https://github.com/UlricE/pen
+
+### License
+
+GPL v2
+
+### Platforms
+
+x86_64-linux, aarch64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/382588

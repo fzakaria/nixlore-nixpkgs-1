@@ -1,51 +1,81 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.napari*: update and fix
-Date: Sun, 16 Feb 2025 10:50:46 +0000
-Message-ID: <382536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.napari-console: 0.0.9 -> 0.1.3
+Date: Sun, 16 Feb 2025 10:50:47 +0000
+Message-ID: <382536.patch.8fb03d916b0c@nixpkgs.nixlore.dev>
+In-Reply-To: <382536@nixpkgs.nixlore.dev>
+References: <382536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382536/commits/8fb03d916b0ca1f8db534a416614c48da305c482
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python312Packages.napari-console: 0.0.9 -> 0.1.3**
-- **python312Packages.napari: 0.5.5 -> 0.5.6**
-- **python312Packages.napari-svg: 0.1.10 -> 0.2.1**
-
-cc @SomeoneSerge
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/napari/napari-console/compare/refs/tags/v0.0.9...v0.1.3
 ---
+ .../python-modules/napari-console/default.nix | 27 ++++++++++---------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382536
-base-commit: 54e206b1d4d2d6b621d43c330b8759de4dc29bc8
+diff --git a/pkgs/development/python-modules/napari-console/default.nix b/pkgs/development/python-modules/napari-console/default.nix
+index de39909b2b93..f69b410f5a62 100644
+--- a/pkgs/development/python-modules/napari-console/default.nix
++++ b/pkgs/development/python-modules/napari-console/default.nix
+@@ -2,29 +2,34 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
++  setuptools,
++  setuptools-scm,
++
++  # dependencies
+   ipykernel,
+   ipython,
+-  pythonOlder,
+   qtconsole,
+   qtpy,
+-  setuptools-scm,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "napari-console";
+-  version = "0.0.9";
++  version = "0.1.3";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "napari";
+     repo = "napari-console";
+     tag = "v${version}";
+-    hash = "sha256-3gOfiPx06G5c4eaLQ5kP45hUr6yw91esznJFacpO66Q=";
++    hash = "sha256-Hvo9YMDf7CjeGn1kT7m9Y5klH0cD/SWxDQOHkYspGpQ=";
+   };
+ 
+-  build-system = [ setuptools-scm ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
+ 
+   dependencies = [
+     ipykernel
+@@ -36,12 +41,10 @@ buildPythonPackage rec {
+   # Circular dependency: napari
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "napari_console" ];
+-
+-  meta = with lib; {
++  meta = {
+     description = "Plugin that adds a console to napari";
+     homepage = "https://github.com/napari/napari-console";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ SomeoneSerge ];
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ SomeoneSerge ];
+   };
+ }

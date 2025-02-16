@@ -1,73 +1,47 @@
-From: "Jo-Blade" <bladeur13@free.fr>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.helium: init at 5.1.1
-Date: Sun, 16 Feb 2025 16:07:45 +0000
-Message-ID: <382605.patch.cee7d95f1f29@nixpkgs.nixlore.dev>
-In-Reply-To: <382605@nixpkgs.nixlore.dev>
-References: <382605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] btrfs-progs: 6.12 -> 6.13
+Date: Sun, 16 Feb 2025 16:07:51 +0000
+Message-ID: <382606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382605/commits/cee7d95f1f2929fb934a92b3c1a1d947120132e5
-X-GitHub-Login: Jo-Blade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382606
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/helium/default.nix         | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/helium/default.nix
+Changes: https://github.com/kdave/btrfs-progs/releases/tag/v6.13
 
-diff --git a/pkgs/development/python-modules/helium/default.nix b/pkgs/development/python-modules/helium/default.nix
-new file mode 100644
-index 000000000000..4d70cc8e4b8d
---- /dev/null
-+++ b/pkgs/development/python-modules/helium/default.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  python3Packages,
-+  fetchFromGitHub,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "helium";
-+  version = "5.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "mherrmann";
-+    repo = "helium";
-+    tag = "v${version}";
-+    hash = "sha256-6RvHlcOhO9vnT7QF1Zl/R23ZdY6fSa63wwyRwSXS8J8=";
-+  };
-+
-+  dependencies = [
-+    python3Packages.selenium
-+  ];
-+
-+  pythonImportsCheck = [ "helium" ];
-+
-+  meta = {
-+    description = "Lighter web automation with Python";
-+    homepage = "https://github.com/mherrmann/helium";
-+    changelog = "https://github.com/mherrmann/helium/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = [
-+      lib.maintainers.joblade
-+    ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dddf89675f97..cbbfdb7d50b9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5900,6 +5900,8 @@ self: super: with self; {
- 
-   hebg = callPackage ../development/python-modules/hebg { };
- 
-+  helium = callPackage ../development/python-modules/helium { };
-+
-   help2man = callPackage ../development/python-modules/help2man { };
- 
-   helpdev = callPackage ../development/python-modules/helpdev { };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382606
+base-commit: e0ad638ace1542ee00026629b3429494cf6afa31

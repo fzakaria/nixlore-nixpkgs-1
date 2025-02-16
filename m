@@ -1,48 +1,35 @@
-From: "Jo-Blade" <Jo-Blade@users.noreply.github.com>
+From: "Jo-Blade" <bladeur13@free.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.helium: init at 5.1.1
-Date: Sun, 16 Feb 2025 16:07:43 +0000
-Message-ID: <382605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add joblade
+Date: Sun, 16 Feb 2025 16:07:44 +0000
+Message-ID: <382605.patch.6719fdce8000@nixpkgs.nixlore.dev>
+In-Reply-To: <382605@nixpkgs.nixlore.dev>
+References: <382605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382605/commits/6719fdce800029a908a4265012c34d922f986e3b
 X-GitHub-Login: Jo-Blade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds [helium](https://pypi.org/project/helium/) python package which is a wrapper around selenium to automate web browsers.
-homepage: https://github.com/mherrmann/helium
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382605
-base-commit: c95b088856c2650f21c56844d0e2fedb8944312a
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1fecf569fb57..7e7c338f426d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11201,6 +11201,12 @@
+     githubId = 1385934;
+     keys = [ { fingerprint = "3A13 5C15 E1D5 850D 2F90  AB25 6E14 46DD 451C 6BAF"; } ];
+   };
++  joblade = {
++    email = "bladeur13@free.fr";
++    github = "Jo-Blade";
++    githubId = 59778661;
++    name = "Jo Blade";
++  };
+   jobojeha = {
+     email = "jobojeha@jeppener.de";
+     github = "jobojeha";

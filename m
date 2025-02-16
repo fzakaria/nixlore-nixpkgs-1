@@ -1,19 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Move `lib` to a separate repository
-Date: Sun, 16 Feb 2025 22:01:08 +0000
-Message-ID: <381862.c2661637744@nixpkgs.nixlore.dev>
-In-Reply-To: <381862@nixpkgs.nixlore.dev>
-References: <381862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unity-test:init at 2.61
+Date: Sun, 16 Feb 2025 22:09:26 +0000
+Message-ID: <381665.rc1957425957@nixpkgs.nixlore.dev>
+In-Reply-To: <381665.patch.baccfe894040@nixpkgs.nixlore.dev>
+References: <381665@nixpkgs.nixlore.dev> <381665.patch.baccfe894040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381862#issuecomment-2661637744
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381665#discussion_r1957425957
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 
+> diff --git a/pkgs/by-name/un/unity-test/package.nix b/pkgs/by-name/un/unity-test/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "unity-test";
+> +  version = "master";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ThrowTheSwitch";
+> +    repo = "Unity";
+> +    rev = "${finalAttrs.version}";
 
-> Granted, lib may be the one thing we could rip out. But whenever I see discussions about the monorepo, the motivation is to not only remove lib, but to split everything into smaller parts (flake or whatever else) which is why I'm pretty wary of these proposals.
-
-I just want to say I am for this, and I am against every other "split Nixpkgs" proposal I can recall reading. It is *not* a slippery slope for me. :)
+tag

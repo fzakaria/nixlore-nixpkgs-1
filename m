@@ -1,15 +1,17 @@
-From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-latest-unwrapped: 133.0 -> 135.0
-Date: Sun, 16 Feb 2025 17:15:08 +0000
-Message-ID: <382444.c2661531066@nixpkgs.nixlore.dev>
-In-Reply-To: <382444@nixpkgs.nixlore.dev>
-References: <382444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] electron{-source,-bin,-chromedriver}: 32.3.0 -> 32.3.1, 33.4.0 -> 33.4.1, 34.1.1 -> 34.2.0
+Date: Sun, 16 Feb 2025 17:48:20 +0000
+Message-ID: <382361.r2619683306@nixpkgs.nixlore.dev>
+In-Reply-To: <382361@nixpkgs.nixlore.dev>
+References: <382361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382444#issuecomment-2661531066
-X-GitHub-Login: MithicSpirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382361#pullrequestreview-2619683306
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh yup. Same issue here. Guess I need to try 134.0 then.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

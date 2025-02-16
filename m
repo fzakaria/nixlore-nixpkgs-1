@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "W95Psp" <W95Psp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lix_2_92: init at 2.92.0
-Date: Sun, 16 Feb 2025 16:58:44 +0000
-Message-ID: <375030.rc1957369811@nixpkgs.nixlore.dev>
-In-Reply-To: <375030.rc1921832446@nixpkgs.nixlore.dev>
-References: <375030@nixpkgs.nixlore.dev> <375030.rc1921832446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fstar: 2024.09.05 -> 2025.03.25
+Date: Sun, 16 Feb 2025 17:11:20 +0000
+Message-ID: <374917.c2661529680@nixpkgs.nixlore.dev>
+In-Reply-To: <374917@nixpkgs.nixlore.dev>
+References: <374917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375030#discussion_r1957369811
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374917#issuecomment-2661529680
+X-GitHub-Login: W95Psp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/lix/common.nix b/pkgs/tools/package-management/lix/common.nix
-
-Ah no, I'm tired, let me check again.
+Yeah, moving that derivation into the F* derivation sounds like a good idea!

@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.browserforge: init at 1.1.0
-Date: Sun, 16 Feb 2025 07:38:55 +0000
-Message-ID: <382506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.browserforge: init at 1.1.0
+Date: Sun, 16 Feb 2025 07:38:56 +0000
+Message-ID: <382506.patch.d82f85b92605@nixpkgs.nixlore.dev>
+In-Reply-To: <382506@nixpkgs.nixlore.dev>
+References: <382506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382506/commits/d82f85b92605f7ff85ef88c5c7ee907757a55907
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,77 @@ Content-Transfer-Encoding: 8bit
 Intelligent browser header & fingerprint generator
 
 https://github.com/daijro/browserforge
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/browserforge/default.nix   | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/browserforge/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382506
-base-commit: 3b2377f691180b470e7a0a116f058f47de40cf7b
+diff --git a/pkgs/development/python-modules/browserforge/default.nix b/pkgs/development/python-modules/browserforge/default.nix
+new file mode 100644
+index 000000000000..a9c9b50ac338
+--- /dev/null
++++ b/pkgs/development/python-modules/browserforge/default.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  aiofiles,
++  buildPythonPackage,
++  click,
++  fetchFromGitHub,
++  httpx,
++  orjson,
++  poetry-core,
++  pythonOlder,
++  rich,
++}:
++
++buildPythonPackage rec {
++  pname = "browserforge";
++  version = "1.1.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.11";
++
++  src = fetchFromGitHub {
++    owner = "daijro";
++    repo = "browserforge";
++    tag = "v${version}";
++    hash = "sha256-+uBKVugPScr0gggYaxAdelLKKrmXGY6rWTwhFqBMTcA=";
++  };
++
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    aiofiles
++    click
++    httpx
++    orjson
++    rich
++  ];
++
++  # Module has no test
++  doCheck = false;
++
++  pythonImportsCheck = [ "browserforge" ];
++
++  meta = {
++    description = "Intelligent browser header & fingerprint generator";
++    homepage = "https://github.com/daijro/browserforge";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 34c3ba4022d3..65303f03893b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1938,6 +1938,8 @@ self: super: with self; {
+ 
+   browser-cookie3 = callPackage ../development/python-modules/browser-cookie3 { };
+ 
++  browserforge = callPackage ../development/python-modules/browserforge { };
++
+   brunt = callPackage ../development/python-modules/brunt { };
+ 
+   bsddb3 = callPackage ../development/python-modules/bsddb3 { };

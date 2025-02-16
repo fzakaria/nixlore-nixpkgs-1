@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-web: 0.9.16 -> 0.9.97
-Date: Sun, 16 Feb 2025 19:55:44 +0000
-Message-ID: <381899.merged.1739735744@nixpkgs.nixlore.dev>
-In-Reply-To: <381899@nixpkgs.nixlore.dev>
-References: <381899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.openai: 1.61.1 -> 1.63.0
+Date: Sun, 16 Feb 2025 20:16:10 +0000
+Message-ID: <381861.c2661598476@nixpkgs.nixlore.dev>
+In-Reply-To: <381861@nixpkgs.nixlore.dev>
+References: <381861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381899
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381861#issuecomment-2661598476
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 362aa03864fe7c0eb63cc36e7081efbf82669ca7.
+No, as the rebuild was 100s of packages.

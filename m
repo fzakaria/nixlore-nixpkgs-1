@@ -1,25 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.{sumo,numericalunits}: fix build
-Date: Sun, 16 Feb 2025 20:36:58 +0000
-Message-ID: <382481.rc1957408919@nixpkgs.nixlore.dev>
-In-Reply-To: <382481.rc1957408149@nixpkgs.nixlore.dev>
-References: <382481@nixpkgs.nixlore.dev> <382481.rc1957408149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonplus: 0.4.20 -> 0.4.23
+Date: Sun, 16 Feb 2025 20:37:15 +0000
+Message-ID: <382495.merged.1739738235@nixpkgs.nixlore.dev>
+In-Reply-To: <382495@nixpkgs.nixlore.dev>
+References: <382495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382481#discussion_r1957408919
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382495
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sumo/default.nix b/pkgs/development/python-modules/sumo/default.nix
-> @@ -31,30 +32,35 @@ buildPythonPackage rec {
->      hash = "sha256-WoOW+JPo5x9V6LN+e8Vf3Q3ohHhQVK81s0Qk7oPn1Tk=";
->    };
->  
-> -  nativeBuildInputs = [ cython ];
-> +  nativeBuildInputs = [
-> +    cython
-> +  ];
-
-Indeed, fixed. Rather cython is not needed.
+Merged into master as ac98bead5384e2a88397f0d7119336b23eb04dc8.

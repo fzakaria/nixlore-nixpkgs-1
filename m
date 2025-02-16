@@ -1,17 +1,27 @@
-From: "sidmoreoss" <sidmoreoss@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: tela-icon-theme
-Date: Sun, 16 Feb 2025 12:35:17 +0000
-Message-ID: <381521.c2661412497@nixpkgs.nixlore.dev>
-In-Reply-To: <381521@nixpkgs.nixlore.dev>
-References: <381521@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gitkraken:_10.6.3_=E2=86=92_10.7.0?=
+Date: Sun, 16 Feb 2025 13:34:35 +0000
+Message-ID: <381244.c2661435410@nixpkgs.nixlore.dev>
+In-Reply-To: <381244@nixpkgs.nixlore.dev>
+References: <381244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381521#issuecomment-2661412497
-X-GitHub-Login: sidmoreoss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381244#issuecomment-2661435410
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tela-icon-theme is also affected
-![Image](https://github.com/user-attachments/assets/7f6680e3-8885-4151-9199-af6c81760edc)
-nixos-rebuild stuck here for last 30 min, if I remove tela-icon-theme from packages the rebuild is instant.
+> > LGTM but please use the correct format for commit message and PR title (ie. do not use "→", use "->").
+> 
+> Hello 👋
+> 
+> Well its allowed according to the [guidelines](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions) 🤭?
+> Unless i am misunderstanding somewhere.
+> 
+> Here you go
+> 
+> > (using "→" instead of "->" is also accepted)
+> 
+
+TIL. Thanks!

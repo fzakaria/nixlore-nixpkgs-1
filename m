@@ -1,495 +1,4171 @@
 From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] matrix-appservice-slack: move out of matrix-synapse package
-Date: Sun, 16 Feb 2025 20:53:30 +0000
-Message-ID: <382659.patch.3be0734c12f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] matrix-synapse: move to pkgs/by-name
+Date: Sun, 16 Feb 2025 20:53:31 +0000
+Message-ID: <382659.patch.4c963433da62@nixpkgs.nixlore.dev>
 In-Reply-To: <382659@nixpkgs.nixlore.dev>
 References: <382659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382659/commits/3be0734c12f6d9db75944835c50dd0c8eb2973d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382659/commits/4c963433da624f1f764468b20f5aad53c3c4b294
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ma/matrix-appservice-slack/package.json   | 96 +++++++++++++++++++
- .../ma/matrix-appservice-slack/package.nix    | 63 ++++++++++++
- .../ma/matrix-appservice-slack/pin.json       |  5 +
- .../ma/matrix-appservice-slack/update.sh      | 36 +++++++
- .../matrix-appservice-slack/default.nix       | 61 ------------
- .../matrix-appservice-slack/package.json      | 96 -------------------
- .../matrix-appservice-slack/pin.json          |  5 -
- .../matrix-appservice-slack/update.sh         | 36 -------
- pkgs/top-level/all-packages.nix               |  4 -
- 9 files changed, 200 insertions(+), 202 deletions(-)
- create mode 100644 pkgs/by-name/ma/matrix-appservice-slack/package.json
- create mode 100644 pkgs/by-name/ma/matrix-appservice-slack/package.nix
- create mode 100644 pkgs/by-name/ma/matrix-appservice-slack/pin.json
- create mode 100755 pkgs/by-name/ma/matrix-appservice-slack/update.sh
- delete mode 100644 pkgs/servers/matrix-synapse/matrix-appservice-slack/default.nix
- delete mode 100644 pkgs/servers/matrix-synapse/matrix-appservice-slack/package.json
- delete mode 100644 pkgs/servers/matrix-synapse/matrix-appservice-slack/pin.json
- delete mode 100755 pkgs/servers/matrix-synapse/matrix-appservice-slack/update.sh
+ .../ma/matrix-synapse-unwrapped/package.nix   |  190 +++
+ .../plugins/default.nix                       |   10 +
+ .../plugins/ldap3.nix                         |   55 +
+ .../plugins/mjolnir-antispam.nix              |   39 +
+ .../matrix-synapse-unwrapped/plugins/pam.nix  |   36 +
+ .../plugins/rendezvous-Cargo.lock             | 1463 +++++++++++++++++
+ .../plugins/rendezvous.nix                    |   50 +
+ .../plugins/s3-storage-provider.nix           |   63 +
+ .../plugins/shared-secret-auth.nix            |   32 +
+ pkgs/by-name/ma/matrix-synapse/package.nix    |   52 +
+ pkgs/servers/matrix-synapse/default.nix       |  190 ---
+ .../matrix-synapse/plugins/default.nix        |   10 -
+ pkgs/servers/matrix-synapse/plugins/ldap3.nix |   55 -
+ .../plugins/mjolnir-antispam.nix              |   39 -
+ pkgs/servers/matrix-synapse/plugins/pam.nix   |   36 -
+ .../plugins/rendezvous-Cargo.lock             | 1463 -----------------
+ .../matrix-synapse/plugins/rendezvous.nix     |   50 -
+ .../plugins/s3-storage-provider.nix           |   63 -
+ .../plugins/shared-secret-auth.nix            |   32 -
+ pkgs/servers/matrix-synapse/wrapper.nix       |   52 -
+ pkgs/top-level/all-packages.nix               |    2 -
+ 21 files changed, 1990 insertions(+), 1992 deletions(-)
+ create mode 100644 pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+ create mode 100644 pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/default.nix
+ create mode 100644 pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/ldap3.nix
+ create mode 100644 pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/mjolnir-antispam.nix
+ create mode 100644 pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/pam.nix
+ create mode 100644 pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/rendezvous-Cargo.lock
+ create mode 100644 pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/rendezvous.nix
+ create mode 100644 pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/s3-storage-provider.nix
+ create mode 100644 pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/shared-secret-auth.nix
+ create mode 100644 pkgs/by-name/ma/matrix-synapse/package.nix
+ delete mode 100644 pkgs/servers/matrix-synapse/default.nix
+ delete mode 100644 pkgs/servers/matrix-synapse/plugins/default.nix
+ delete mode 100644 pkgs/servers/matrix-synapse/plugins/ldap3.nix
+ delete mode 100644 pkgs/servers/matrix-synapse/plugins/mjolnir-antispam.nix
+ delete mode 100644 pkgs/servers/matrix-synapse/plugins/pam.nix
+ delete mode 100644 pkgs/servers/matrix-synapse/plugins/rendezvous-Cargo.lock
+ delete mode 100644 pkgs/servers/matrix-synapse/plugins/rendezvous.nix
+ delete mode 100644 pkgs/servers/matrix-synapse/plugins/s3-storage-provider.nix
+ delete mode 100644 pkgs/servers/matrix-synapse/plugins/shared-secret-auth.nix
+ delete mode 100644 pkgs/servers/matrix-synapse/wrapper.nix
 
-diff --git a/pkgs/by-name/ma/matrix-appservice-slack/package.json b/pkgs/by-name/ma/matrix-appservice-slack/package.json
+diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
 new file mode 100644
-index 000000000000..d4a27436aea1
+index 000000000000..080bdd66bbc9
 --- /dev/null
-+++ b/pkgs/by-name/ma/matrix-appservice-slack/package.json
-@@ -0,0 +1,96 @@
-+{
-+  "name": "matrix-appservice-slack",
-+  "version": "2.1.2",
-+  "description": "A Matrix <--> Slack bridge",
-+  "engines": {
-+    "node": ">=16 <=18"
-+  },
-+  "main": "app.js",
-+  "scripts": {
-+    "prepare": "yarn build",
-+    "start": "node ./lib/app.js",
-+    "build": "yarn build:app && yarn build:widget",
-+    "build:app": "tsc --build",
-+    "build:widget": "vite build --config widget/vite.config.ts",
-+    "test": "yarn test:unit && yarn test:integration",
-+    "test:unit": "mocha --require ts-node/register --recursive tests/unit/*.ts",
-+    "test:integration": "mocha --exit --reporter list --ui bdd --require ts-node/register --recursive tests/integration/*.ts",
-+    "test:postgres": "SLACKBRIDGE_TEST_ENABLEPG=yes mocha --reporter list --ui bdd --require ts-node/register --recursive tests/integration/PgDatastoreTest.ts",
-+    "lint": "eslint -c .eslintrc.js ./src && eslint -c ./widget/.eslintrc.js 'widget/src/**/*.{ts,tsx}'"
-+  },
-+  "repository": {
-+    "type": "git",
-+    "url": "git+https://github.com/matrix-org/matrix-appservice-slack.git"
-+  },
-+  "keywords": [
-+    "matrix-org",
-+    "slack"
-+  ],
-+  "author": "Matrix.org",
-+  "license": "Apache-2.0",
-+  "bugs": {
-+    "url": "https://github.com/matrix-org/matrix-appservice-slack/issues"
-+  },
-+  "homepage": "https://github.com/matrix-org/matrix-appservice-slack#readme",
-+  "dependencies": {
-+    "@alloc/quick-lru": "^5.2.0",
-+    "@slack/logger": "^3.0.0",
-+    "@slack/rtm-api": "^6.0.0",
-+    "@slack/web-api": "^6.7.2",
-+    "Slackdown": "git+https://Half-Shot@github.com/half-shot/slackdown.git",
-+    "ajv": "^8.12.0",
-+    "axios": "^0.27.2",
-+    "classnames": "^2.3.2",
-+    "escape-string-regexp": "^4.0.0",
-+    "https-proxy-agent": "^5.0.1",
-+    "matrix-appservice-bridge": "^8.1.2",
-+    "matrix-widget-api": "^1.1.1",
-+    "minimist": "^1.2.6",
-+    "nedb": "^1.8.0",
-+    "node-emoji": "^1.10.0",
-+    "nunjucks": "^3.2.4",
-+    "p-queue": "^6.0.0",
-+    "pg-promise": "^10.11.1",
-+    "randomstring": "^1.2.1",
-+    "react": "^18.2.0",
-+    "react-dom": "^18.2.0",
-+    "url-join": "^5.0.0",
-+    "uuid": "^8.3.2",
-+    "yargs": "17.5.1"
-+  },
-+  "devDependencies": {
-+    "@tailwindcss/forms": "^0.5.3",
-+    "@tsconfig/node16": "^1.0.3",
-+    "@types/chai": "^4.2.21",
-+    "@types/js-yaml": "^4.0.2",
-+    "@types/mocha": "^9.1.1",
-+    "@types/nedb": "^1.8.12",
-+    "@types/node": "^18.6.1",
-+    "@types/node-emoji": "^1.8.1",
-+    "@types/nunjucks": "^3.1.5",
-+    "@types/randomstring": "^1.1.7",
-+    "@types/react": "^18.0.27",
-+    "@types/react-dom": "^18.0.10",
-+    "@types/uuid": "^8.3.1",
-+    "@types/yargs": "17.0.10",
-+    "@typescript-eslint/eslint-plugin": "^5.0.0",
-+    "@typescript-eslint/parser": "^5.50.0",
-+    "@vitejs/plugin-react": "^3.1.0",
-+    "autoprefixer": "^10.4.13",
-+    "chai": "^4.3.4",
-+    "eslint": "^8.20.0",
-+    "eslint-plugin-jsdoc": "^39.3.3",
-+    "eslint-plugin-prefer-arrow": "^1.2.3",
-+    "eslint-plugin-react": "^7.32.2",
-+    "eslint-plugin-react-hooks": "^4.6.0",
-+    "js-yaml": "^4.1.0",
-+    "mocha": "^10.0.0",
-+    "postcss": "^8.4.21",
-+    "prom-client": "^14.0.1",
-+    "source-map-support": "^0.5.19",
-+    "tailwindcss": "^3.2.4",
-+    "ts-node": "^10.1.0",
-+    "typescript": "^4.4.3",
-+    "vite": "^4.1.1"
-+  }
-+}
-diff --git a/pkgs/by-name/ma/matrix-appservice-slack/package.nix b/pkgs/by-name/ma/matrix-appservice-slack/package.nix
-new file mode 100644
-index 000000000000..c4f5f168e2e0
---- /dev/null
-+++ b/pkgs/by-name/ma/matrix-appservice-slack/package.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+@@ -0,0 +1,190 @@
 +{
 +  lib,
++  stdenv,
 +  fetchFromGitHub,
-+  fetchYarnDeps,
-+  makeWrapper,
-+  matrix-sdk-crypto-nodejs-0_1_0-beta_3,
-+  mkYarnPackage,
-+  nodejs_18,
++  python3,
++  openssl,
++  libiconv,
++  cargo,
++  rustPlatform,
++  rustc,
++  nixosTests,
++  callPackage,
 +}:
 +
 +let
-+  data = lib.importJSON ./pin.json;
-+  matrix-sdk-crypto-nodejs = matrix-sdk-crypto-nodejs-0_1_0-beta_3;
-+  nodejs = nodejs_18;
++  plugins = python3.pkgs.callPackage ./plugins { };
 +in
-+mkYarnPackage rec {
-+  inherit nodejs;
++python3.pkgs.buildPythonApplication rec {
++  pname = "matrix-synapse";
++  version = "1.124.0";
++  format = "pyproject";
 +
-+  pname = "matrix-appservice-slack";
-+  version = data.version;
-+
-+  packageJSON = ./package.json;
 +  src = fetchFromGitHub {
-+    owner = "matrix-org";
-+    repo = "matrix-appservice-slack";
-+    rev = data.version;
-+    hash = data.srcHash;
++    owner = "element-hq";
++    repo = "synapse";
++    rev = "v${version}";
++    hash = "sha256-hL1MdngaAVqgdN8GS9m3jn4twsbX0GPFa5cq+SCJ1oI=";
 +  };
 +
-+  offlineCache = fetchYarnDeps {
-+    yarnLock = src + "/yarn.lock";
-+    sha256 = data.yarnHash;
-+  };
-+  packageResolutions = {
-+    "@matrix-org/matrix-sdk-crypto-nodejs" =
-+      "${matrix-sdk-crypto-nodejs}/lib/node_modules/@matrix-org/matrix-sdk-crypto-nodejs";
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-OIrjBhjSavJubpcMtHLrfuK7uhfNd+AHKUmHno32yo4=";
 +  };
 +
-+  nativeBuildInputs = [ makeWrapper ];
++  postPatch = ''
++    # Remove setuptools_rust from runtime dependencies
++    # https://github.com/element-hq/synapse/blob/v1.69.0/pyproject.toml#L177-L185
++    sed -i '/^setuptools_rust =/d' pyproject.toml
 +
-+  buildPhase = ''
-+    runHook preBuild
-+    yarn run build
-+    runHook postBuild
++    # Remove version pin on build dependencies. Upstream does this on purpose to
++    # be extra defensive, but we don't want to deal with updating this
++    sed -i 's/"poetry-core>=\([0-9.]*\),<=[0-9.]*"/"poetry-core>=\1"/' pyproject.toml
++    sed -i 's/"setuptools_rust>=\([0-9.]*\),<=[0-9.]*"/"setuptools_rust>=\1"/' pyproject.toml
++
++    # Don't force pillow to be 10.0.1 because we already have patched it, and
++    # we don't use the pillow wheels.
++    sed -i 's/Pillow = ".*"/Pillow = ">=5.4.0"/' pyproject.toml
++
++    # https://github.com/element-hq/synapse/pull/17878#issuecomment-2575412821
++    substituteInPlace tests/storage/databases/main/test_events_worker.py \
++      --replace-fail "def test_recovery" "def no_test_recovery"
 +  '';
 +
-+  postInstall = ''
-+    makeWrapper '${nodejs}/bin/node' "$out/bin/matrix-appservice-slack" --add-flags \
-+        "$out/libexec/matrix-appservice-slack/deps/matrix-appservice-slack/lib/app.js"
++  nativeBuildInputs = with python3.pkgs; [
++    poetry-core
++    rustPlatform.cargoSetupHook
++    setuptools-rust
++    cargo
++    rustc
++  ];
++
++  buildInputs =
++    [
++      openssl
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      libiconv
++    ];
++
++  propagatedBuildInputs =
++    with python3.pkgs;
++    [
++      attrs
++      bcrypt
++      bleach
++      canonicaljson
++      cryptography
++      ijson
++      immutabledict
++      jinja2
++      jsonschema
++      matrix-common
++      msgpack
++      python-multipart
++      netaddr
++      packaging
++      phonenumbers
++      pillow
++      prometheus-client
++      pyasn1
++      pyasn1-modules
++      pydantic
++      pymacaroons
++      pyopenssl
++      pyyaml
++      service-identity
++      signedjson
++      sortedcontainers
++      treq
++      twisted
++      typing-extensions
++      unpaddedbase64
++    ]
++    ++ twisted.optional-dependencies.tls;
++
++  optional-dependencies = with python3.pkgs; {
++    postgres =
++      if isPyPy then
++        [
++          psycopg2cffi
++        ]
++      else
++        [
++          psycopg2
++        ];
++    saml2 = [
++      pysaml2
++    ];
++    oidc = [
++      authlib
++    ];
++    systemd = [
++      systemd
++    ];
++    url-preview = [
++      lxml
++    ];
++    sentry = [
++      sentry-sdk
++    ];
++    jwt = [
++      authlib
++    ];
++    redis = [
++      hiredis
++      txredisapi
++    ];
++    cache-memory = [
++      pympler
++    ];
++    user-search = [
++      pyicu
++    ];
++  };
++
++  nativeCheckInputs =
++    [
++      openssl
++    ]
++    ++ (with python3.pkgs; [
++      mock
++      parameterized
++    ])
++    ++ builtins.filter (p: !p.meta.broken) (lib.flatten (lib.attrValues optional-dependencies));
++
++  doCheck = !stdenv.hostPlatform.isDarwin;
++
++  checkPhase = ''
++    runHook preCheck
++
++    # remove src module, so tests use the installed module instead
++    rm -rf ./synapse
++
++    # high parallelisem makes test suite unstable
++    # upstream uses 2 cores but 4 seems to be also stable
++    # https://github.com/element-hq/synapse/blob/develop/.github/workflows/latest_deps.yml#L103
++    if (( $NIX_BUILD_CORES > 4)); then
++      NIX_BUILD_CORES=4
++    fi
++
++    PYTHONPATH=".:$PYTHONPATH" ${python3.interpreter} -m twisted.trial -j $NIX_BUILD_CORES tests
++
++    runHook postCheck
 +  '';
 +
-+  doDist = false;
++  passthru = {
++    tests = { inherit (nixosTests) matrix-synapse matrix-synapse-workers; };
++    inherit plugins;
++    python = python3;
++  };
 +
 +  meta = with lib; {
-+    description = "Matrix <--> Slack bridge";
-+    mainProgram = "matrix-appservice-slack";
-+    maintainers = with maintainers; [
-+      beardhatcode
-+      chvp
-+    ];
-+    license = licenses.asl20;
++    homepage = "https://matrix.org";
++    changelog = "https://github.com/element-hq/synapse/releases/tag/v${version}";
++    description = "Matrix reference homeserver";
++    license = licenses.agpl3Plus;
++    maintainers = with lib.maintainers; teams.matrix.members ++ [ sumnerevans ];
 +  };
 +}
-diff --git a/pkgs/by-name/ma/matrix-appservice-slack/pin.json b/pkgs/by-name/ma/matrix-appservice-slack/pin.json
+diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/default.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/default.nix
 new file mode 100644
-index 000000000000..3adfcbabae62
+index 000000000000..1f35ae050241
 --- /dev/null
-+++ b/pkgs/by-name/ma/matrix-appservice-slack/pin.json
-@@ -0,0 +1,5 @@
++++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/default.nix
+@@ -0,0 +1,10 @@
++{ callPackage }:
++
 +{
-+  "version": "2.1.2",
-+  "srcHash": "sha256-e9k+5xvgHkVt/fKAr0XhYjbEzHYwdGRdqiPWWbT0T5M=",
-+  "yarnHash": "0266rrfx0fnrhn64ivy4iygf6nl5vc5i08j6h72k2zrh3rg203kz"
++  matrix-http-rendezvous-synapse = callPackage ./rendezvous.nix { };
++  matrix-synapse-ldap3 = callPackage ./ldap3.nix { };
++  matrix-synapse-mjolnir-antispam = callPackage ./mjolnir-antispam.nix { };
++  matrix-synapse-pam = callPackage ./pam.nix { };
++  matrix-synapse-s3-storage-provider = callPackage ./s3-storage-provider.nix { };
++  matrix-synapse-shared-secret-auth = callPackage ./shared-secret-auth.nix { };
 +}
-diff --git a/pkgs/by-name/ma/matrix-appservice-slack/update.sh b/pkgs/by-name/ma/matrix-appservice-slack/update.sh
-new file mode 100755
-index 000000000000..dc3bab3311f2
+diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/ldap3.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/ldap3.nix
+new file mode 100644
+index 000000000000..fa38d1f7b772
 --- /dev/null
-+++ b/pkgs/by-name/ma/matrix-appservice-slack/update.sh
++++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/ldap3.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchpatch,
++  fetchPypi,
++  ldap3,
++  ldaptor,
++  matrix-synapse-unwrapped,
++  pytestCheckHook,
++  service-identity,
++  setuptools,
++  twisted,
++}:
++
++buildPythonPackage rec {
++  pname = "matrix-synapse-ldap3";
++  version = "0.2.2";
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-s4jZVpNIbu9pra79D9noRGPVL+F7AhSgDvyqZptzy3Q=";
++  };
++
++  patches = [
++    # add support to read bind_password from file
++    (fetchpatch {
++      url = "https://github.com/matrix-org/matrix-synapse-ldap3/commit/c65e8cbd27a5cd935ce12e7c4b92143cdf795c86.patch";
++      sha256 = "sha256-0g150TW631cuupSRECXL9A261nj45HclDkHBUbKT7jE=";
++    })
++  ];
++
++  nativeBuildInputs = [ setuptools ];
++
++  propagatedBuildInputs = [
++    service-identity
++    ldap3
++    twisted
++  ];
++
++  nativeCheckInputs = [
++    ldaptor
++    matrix-synapse-unwrapped
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "ldap_auth_provider" ];
++
++  meta = with lib; {
++    description = "LDAP3 auth provider for Synapse";
++    homepage = "https://github.com/matrix-org/matrix-synapse-ldap3";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ ] ++ teams.c3d2.members;
++  };
++}
+diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/mjolnir-antispam.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/mjolnir-antispam.nix
+new file mode 100644
+index 000000000000..0aab990f3c22
+--- /dev/null
++++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/mjolnir-antispam.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  fetchFromGitHub,
++  matrix-synapse-unwrapped,
++}:
++
++buildPythonPackage rec {
++  pname = "matrix-synapse-mjolnir-antispam";
++  version = "1.8.3";
++
++  src = fetchFromGitHub {
++    owner = "matrix-org";
++    repo = "mjolnir";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-yD7QGsS2Em8Z95po9pGRUDmHgHe4z0j0Jnvy3IG7xKY=";
++  };
++
++  sourceRoot = "${src.name}/synapse_antispam";
++
++  buildInputs = [ matrix-synapse-unwrapped ];
++
++  doCheck = false; # no tests
++  pythonImportsCheck = [ "mjolnir" ];
++
++  meta = with lib; {
++    description = "AntiSpam / Banlist plugin to be used with mjolnir";
++    longDescription = ''
++      Primarily meant to block invites from undesired homeservers/users,
++      Mjolnir's Synapse module is a way to interpret ban lists and apply
++      them to your entire homeserver.
++    '';
++    homepage = "https://github.com/matrix-org/mjolnir/blob/main/docs/synapse_module.md";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ jojosch ];
++    broken = stdenv.hostPlatform.isDarwin;
++  };
++}
+diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/pam.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/pam.nix
+new file mode 100644
+index 000000000000..5f535a6be4d7
+--- /dev/null
++++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/pam.nix
 @@ -0,0 +1,36 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -I nixpkgs=../../../../ -i bash -p nix curl jq prefetch-yarn-deps nix-prefetch-github nix-prefetch-git
-+
-+if [ "$#" -gt 1 ] || [[ "$1" == -* ]]; then
-+  echo "Regenerates packaging data for matrix-appservice-slack."
-+  echo "Usage: $0 [git release tag]"
-+  exit 1
-+fi
-+
-+version="$1"
-+
-+set -euo pipefail
-+
-+if [ -z "$version" ]; then
-+  version="$(curl "https://api.github.com/repos/matrix-org/matrix-appservice-slack/releases?per_page=1" | jq -r '.[0].tag_name')"
-+fi
-+
-+src="https://raw.githubusercontent.com/matrix-org/matrix-appservice-slack/$version"
-+src_hash=$(nix-prefetch-github matrix-org matrix-appservice-slack --rev ${version} | jq -r .hash)
-+
-+tmpdir=$(mktemp -d)
-+trap 'rm -rf "$tmpdir"' EXIT
-+
-+pushd $tmpdir
-+curl -O "$src/yarn.lock"
-+yarn_hash=$(prefetch-yarn-deps yarn.lock)
-+popd
-+
-+curl -O "$src/package.json"
-+cat > pin.json << EOF
 +{
-+  "version": "$version",
-+  "srcHash": "$src_hash",
-+  "yarnHash": "$yarn_hash"
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  twisted,
++  python-pam,
++}:
++
++buildPythonPackage rec {
++  pname = "matrix-synapse-pam";
++  version = "0.1.3";
++
++  src = fetchFromGitHub {
++    owner = "14mRh4X0r";
++    repo = "matrix-synapse-pam";
++    rev = "v${version}";
++    sha256 = "0jgz49cwiyih5cg3hr4byva04zjnq8aj7rima9874la9fc5sd2wf";
++  };
++
++  propagatedBuildInputs = [
++    twisted
++    python-pam
++  ];
++
++  # has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "pam_auth_provider" ];
++
++  meta = with lib; {
++    description = "PAM auth provider for the Synapse Matrix server";
++    homepage = "https://github.com/14mRh4X0r/matrix-synapse-pam";
++    license = licenses.eupl12;
++    maintainers = [ ];
++  };
 +}
-+EOF
-diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-slack/default.nix b/pkgs/servers/matrix-synapse/matrix-appservice-slack/default.nix
+diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/rendezvous-Cargo.lock b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/rendezvous-Cargo.lock
+new file mode 100644
+index 000000000000..aea0259ed839
+--- /dev/null
++++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/rendezvous-Cargo.lock
+@@ -0,0 +1,1463 @@
++# This file is automatically @generated by Cargo.
++# It is not intended for manual editing.
++version = 3
++
++[[package]]
++name = "anyhow"
++version = "1.0.69"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "224afbd727c3d6e4b90103ece64b8d1b67fbb1973b1046c2281eed3f3803f800"
++
++[[package]]
++name = "arc-swap"
++version = "1.6.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bddcadddf5e9015d310179a59bb28c4d4b9920ad0f11e8e14dbadf654890c9a6"
++
++[[package]]
++name = "async-trait"
++version = "0.1.64"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1cd7fce9ba8c3c042128ce72d8b2ddbf3a05747efb67ea0313c635e10bda47a2"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn",
++]
++
++[[package]]
++name = "autocfg"
++version = "1.1.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d468802bab17cbc0cc575e9b053f41e72aa36bfa6b7f55e3529ffa43161b97fa"
++
++[[package]]
++name = "axum"
++version = "0.6.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2fb79c228270dcf2426e74864cabc94babb5dbab01a4314e702d2f16540e1591"
++dependencies = [
++ "async-trait",
++ "axum-core",
++ "bitflags",
++ "bytes",
++ "futures-util",
++ "headers",
++ "http",
++ "http-body",
++ "hyper",
++ "itoa",
++ "matchit",
++ "memchr",
++ "mime",
++ "percent-encoding",
++ "pin-project-lite",
++ "rustversion",
++ "serde",
++ "serde_json",
++ "serde_path_to_error",
++ "serde_urlencoded",
++ "sync_wrapper",
++ "tokio",
++ "tower",
++ "tower-http",
++ "tower-layer",
++ "tower-service",
++]
++
++[[package]]
++name = "axum-core"
++version = "0.3.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1cae3e661676ffbacb30f1a824089a8c9150e71017f7e1e38f2aa32009188d34"
++dependencies = [
++ "async-trait",
++ "bytes",
++ "futures-util",
++ "http",
++ "http-body",
++ "mime",
++ "rustversion",
++ "tower-layer",
++ "tower-service",
++]
++
++[[package]]
++name = "base64"
++version = "0.13.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9e1b586273c5702936fe7b7d6896644d8be71e6314cfe09d3167c95f712589e8"
++
++[[package]]
++name = "base64ct"
++version = "1.5.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b645a089122eccb6111b4f81cbc1a49f5900ac4666bb93ac027feaecf15607bf"
++
++[[package]]
++name = "bitflags"
++version = "1.3.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bef38d45163c2f1dde094a7dfd33ccf595c92905c8f8f4fdc18d06fb1037718a"
++
++[[package]]
++name = "block-buffer"
++version = "0.10.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "69cce20737498f97b993470a6e536b8523f0af7892a4f928cceb1ac5e52ebe7e"
++dependencies = [
++ "generic-array",
++]
++
++[[package]]
++name = "bytes"
++version = "1.4.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "89b2fd2a0dcf38d7971e2194b6b6eebab45ae01067456a7fd93d5547a61b70be"
++
++[[package]]
++name = "bytesize"
++version = "1.1.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "6c58ec36aac5066d5ca17df51b3e70279f5670a72102f5752cb7e7c856adfc70"
++dependencies = [
++ "serde",
++]
++
++[[package]]
++name = "cc"
++version = "1.0.79"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "50d30906286121d95be3d479533b458f87493b30a4b5f79a607db8f5d11aa91f"
++
++[[package]]
++name = "cfg-if"
++version = "1.0.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd"
++
++[[package]]
++name = "clap"
++version = "4.1.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ec0b0588d44d4d63a87dbd75c136c166bbfd9a86a31cb89e09906521c7d3f5e3"
++dependencies = [
++ "bitflags",
++ "clap_derive",
++ "clap_lex",
++ "is-terminal",
++ "once_cell",
++ "strsim",
++ "termcolor",
++]
++
++[[package]]
++name = "clap_derive"
++version = "4.1.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "684a277d672e91966334af371f1a7b5833f9aa00b07c84e92fbce95e00208ce8"
++dependencies = [
++ "heck",
++ "proc-macro-error",
++ "proc-macro2",
++ "quote",
++ "syn",
++]
++
++[[package]]
++name = "clap_lex"
++version = "0.3.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "783fe232adfca04f90f56201b26d79682d4cd2625e0bc7290b95123afe558ade"
++dependencies = [
++ "os_str_bytes",
++]
++
++[[package]]
++name = "cpufeatures"
++version = "0.2.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "28d997bd5e24a5928dd43e46dc529867e207907fe0b239c3477d924f7f2ca320"
++dependencies = [
++ "libc",
++]
++
++[[package]]
++name = "crypto-common"
++version = "0.1.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1bfb12502f3fc46cca1bb51ac28df9d618d813cdc3d2f25b9fe775a34af26bb3"
++dependencies = [
++ "generic-array",
++ "typenum",
++]
++
++[[package]]
++name = "digest"
++version = "0.10.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8168378f4e5023e7218c89c891c0fd8ecdb5e5e4f18cb78f38cf245dd021e76f"
++dependencies = [
++ "block-buffer",
++ "crypto-common",
++]
++
++[[package]]
++name = "errno"
++version = "0.2.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f639046355ee4f37944e44f60642c6f3a7efa3cf6b78c78a0d989a8ce6c396a1"
++dependencies = [
++ "errno-dragonfly",
++ "libc",
++ "winapi",
++]
++
++[[package]]
++name = "errno-dragonfly"
++version = "0.1.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "aa68f1b12764fab894d2755d2518754e71b4fd80ecfb822714a1206c2aab39bf"
++dependencies = [
++ "cc",
++ "libc",
++]
++
++[[package]]
++name = "fnv"
++version = "1.0.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
++
++[[package]]
++name = "form_urlencoded"
++version = "1.1.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a9c384f161156f5260c24a097c56119f9be8c798586aecc13afbcbe7b7e26bf8"
++dependencies = [
++ "percent-encoding",
++]
++
++[[package]]
++name = "futures"
++version = "0.3.26"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "13e2792b0ff0340399d58445b88fd9770e3489eff258a4cbc1523418f12abf84"
++dependencies = [
++ "futures-channel",
++ "futures-core",
++ "futures-executor",
++ "futures-io",
++ "futures-sink",
++ "futures-task",
++ "futures-util",
++]
++
++[[package]]
++name = "futures-channel"
++version = "0.3.26"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2e5317663a9089767a1ec00a487df42e0ca174b61b4483213ac24448e4664df5"
++dependencies = [
++ "futures-core",
++ "futures-sink",
++]
++
++[[package]]
++name = "futures-core"
++version = "0.3.26"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ec90ff4d0fe1f57d600049061dc6bb68ed03c7d2fbd697274c41805dcb3f8608"
++
++[[package]]
++name = "futures-executor"
++version = "0.3.26"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e8de0a35a6ab97ec8869e32a2473f4b1324459e14c29275d14b10cb1fd19b50e"
++dependencies = [
++ "futures-core",
++ "futures-task",
++ "futures-util",
++]
++
++[[package]]
++name = "futures-io"
++version = "0.3.26"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bfb8371b6fb2aeb2d280374607aeabfc99d95c72edfe51692e42d3d7f0d08531"
++
++[[package]]
++name = "futures-macro"
++version = "0.3.26"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "95a73af87da33b5acf53acfebdc339fe592ecf5357ac7c0a7734ab9d8c876a70"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn",
++]
++
++[[package]]
++name = "futures-sink"
++version = "0.3.26"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f310820bb3e8cfd46c80db4d7fb8353e15dfff853a127158425f31e0be6c8364"
++
++[[package]]
++name = "futures-task"
++version = "0.3.26"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "dcf79a1bf610b10f42aea489289c5a2c478a786509693b80cd39c44ccd936366"
++
++[[package]]
++name = "futures-util"
++version = "0.3.26"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9c1d6de3acfef38d2be4b1f543f553131788603495be83da675e180c8d6b7bd1"
++dependencies = [
++ "futures-channel",
++ "futures-core",
++ "futures-io",
++ "futures-macro",
++ "futures-sink",
++ "futures-task",
++ "memchr",
++ "pin-project-lite",
++ "pin-utils",
++ "slab",
++]
++
++[[package]]
++name = "generic-array"
++version = "0.14.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bff49e947297f3312447abdca79f45f4738097cc82b06e72054d2223f601f1b9"
++dependencies = [
++ "typenum",
++ "version_check",
++]
++
++[[package]]
++name = "getrandom"
++version = "0.2.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c05aeb6a22b8f62540c194aac980f2115af067bfe15a0734d7277a768d396b31"
++dependencies = [
++ "cfg-if",
++ "libc",
++ "wasi",
++]
++
++[[package]]
++name = "headers"
++version = "0.3.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f3e372db8e5c0d213e0cd0b9be18be2aca3d44cf2fe30a9d46a65581cd454584"
++dependencies = [
++ "base64",
++ "bitflags",
++ "bytes",
++ "headers-core",
++ "http",
++ "httpdate",
++ "mime",
++ "sha1",
++]
++
++[[package]]
++name = "headers-core"
++version = "0.2.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e7f66481bfee273957b1f20485a4ff3362987f85b2c236580d81b4eb7a326429"
++dependencies = [
++ "http",
++]
++
++[[package]]
++name = "heck"
++version = "0.4.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "95505c38b4572b2d910cecb0281560f54b440a19336cbbcb27bf6ce6adc6f5a8"
++
++[[package]]
++name = "hermit-abi"
++version = "0.2.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ee512640fe35acbfb4bb779db6f0d80704c2cacfa2e39b601ef3e3f47d1ae4c7"
++dependencies = [
++ "libc",
++]
++
++[[package]]
++name = "hermit-abi"
++version = "0.3.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "fed44880c466736ef9a5c5b5facefb5ed0785676d0c02d612db14e54f0d84286"
++
++[[package]]
++name = "http"
++version = "0.2.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bd6effc99afb63425aff9b05836f029929e345a6148a14b7ecd5ab67af944482"
++dependencies = [
++ "bytes",
++ "fnv",
++ "itoa",
++]
++
++[[package]]
++name = "http-body"
++version = "0.4.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d5f38f16d184e36f2408a55281cd658ecbd3ca05cce6d6510a176eca393e26d1"
++dependencies = [
++ "bytes",
++ "http",
++ "pin-project-lite",
++]
++
++[[package]]
++name = "http-range-header"
++version = "0.3.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0bfe8eed0a9285ef776bb792479ea3834e8b94e13d615c2f66d03dd50a435a29"
++
++[[package]]
++name = "httparse"
++version = "1.8.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d897f394bad6a705d5f4104762e116a75639e470d80901eed05a860a95cb1904"
++
++[[package]]
++name = "httpdate"
++version = "1.0.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c4a1e36c821dbe04574f602848a19f742f4fb3c98d40449f11bcad18d6b17421"
++
++[[package]]
++name = "humantime"
++version = "2.1.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9a3a5bfb195931eeb336b2a7b4d761daec841b97f947d34394601737a7bba5e4"
++
++[[package]]
++name = "humantime-serde"
++version = "1.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "57a3db5ea5923d99402c94e9feb261dc5ee9b4efa158b0315f788cf549cc200c"
++dependencies = [
++ "humantime",
++ "serde",
++]
++
++[[package]]
++name = "hyper"
++version = "0.14.24"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5e011372fa0b68db8350aa7a248930ecc7839bf46d8485577d69f117a75f164c"
++dependencies = [
++ "bytes",
++ "futures-channel",
++ "futures-core",
++ "futures-util",
++ "http",
++ "http-body",
++ "httparse",
++ "httpdate",
++ "itoa",
++ "pin-project-lite",
++ "socket2",
++ "tokio",
++ "tower-service",
++ "tracing",
++ "want",
++]
++
++[[package]]
++name = "indoc"
++version = "1.0.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bfa799dd5ed20a7e349f3b4639aa80d74549c81716d9ec4f994c9b5815598306"
++
++[[package]]
++name = "io-lifetimes"
++version = "1.0.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1abeb7a0dd0f8181267ff8adc397075586500b81b28a73e8a0208b00fc170fb3"
++dependencies = [
++ "libc",
++ "windows-sys 0.45.0",
++]
++
++[[package]]
++name = "is-terminal"
++version = "0.4.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "22e18b0a45d56fe973d6db23972bf5bc46f988a4a2385deac9cc29572f09daef"
++dependencies = [
++ "hermit-abi 0.3.1",
++ "io-lifetimes",
++ "rustix",
++ "windows-sys 0.45.0",
++]
++
++[[package]]
++name = "itoa"
++version = "1.0.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "fad582f4b9e86b6caa621cabeb0963332d92eea04729ab12892c2533951e6440"
++
++[[package]]
++name = "lazy_static"
++version = "1.4.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e2abad23fbc42b3700f2f279844dc832adb2b2eb069b2df918f455c4e18cc646"
++
++[[package]]
++name = "libc"
++version = "0.2.139"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "201de327520df007757c1f0adce6e827fe8562fbc28bfd9c15571c66ca1f5f79"
++
++[[package]]
++name = "linux-raw-sys"
++version = "0.1.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f051f77a7c8e6957c0696eac88f26b0117e54f52d3fc682ab19397a8812846a4"
++
++[[package]]
++name = "lock_api"
++version = "0.4.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "435011366fe56583b16cf956f9df0095b405b82d76425bc8981c0e22e60ec4df"
++dependencies = [
++ "autocfg",
++ "scopeguard",
++]
++
++[[package]]
++name = "log"
++version = "0.4.17"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "abb12e687cfb44aa40f41fc3978ef76448f9b6038cad6aef4259d3c095a2382e"
++dependencies = [
++ "cfg-if",
++]
++
++[[package]]
++name = "matchit"
++version = "0.7.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b87248edafb776e59e6ee64a79086f65890d3510f2c656c000bf2a7e8a0aea40"
++
++[[package]]
++name = "matrix-http-rendezvous"
++version = "0.1.12"
++dependencies = [
++ "axum",
++ "base64ct",
++ "bytes",
++ "headers",
++ "hyper",
++ "mime",
++ "sha2",
++ "time",
++ "tokio",
++ "tower",
++ "tower-http",
++ "tracing",
++ "ulid",
++]
++
++[[package]]
++name = "matrix-http-rendezvous-server"
++version = "0.1.12"
++dependencies = [
++ "bytesize",
++ "clap",
++ "humantime",
++ "hyper",
++ "matrix-http-rendezvous",
++ "tokio",
++ "tracing",
++ "tracing-subscriber",
++]
++
++[[package]]
++name = "matrix-http-rendezvous-synapse"
++version = "0.1.12"
++dependencies = [
++ "anyhow",
++ "bytesize",
++ "http-body",
++ "humantime",
++ "humantime-serde",
++ "matrix-http-rendezvous",
++ "pyo3",
++ "pyo3-asyncio",
++ "pyo3-log",
++ "pyo3-matrix-synapse-module",
++ "serde",
++ "tokio",
++ "tower",
++ "tracing",
++]
++
++[[package]]
++name = "memchr"
++version = "2.5.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2dffe52ecf27772e601905b7522cb4ef790d2cc203488bbd0e2fe85fcb74566d"
++
++[[package]]
++name = "memoffset"
++version = "0.8.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d61c719bcfbcf5d62b3a09efa6088de8c54bc0bfcd3ea7ae39fcc186108b8de1"
++dependencies = [
++ "autocfg",
++]
++
++[[package]]
++name = "mime"
++version = "0.3.16"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2a60c7ce501c71e03a9c9c0d35b861413ae925bd979cc7a4e30d060069aaac8d"
++
++[[package]]
++name = "mio"
++version = "0.8.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5b9d9a46eff5b4ff64b45a9e316a6d1e0bc719ef429cbec4dc630684212bfdf9"
++dependencies = [
++ "libc",
++ "log",
++ "wasi",
++ "windows-sys 0.45.0",
++]
++
++[[package]]
++name = "nu-ansi-term"
++version = "0.46.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "77a8165726e8236064dbb45459242600304b42a5ea24ee2948e18e023bf7ba84"
++dependencies = [
++ "overload",
++ "winapi",
++]
++
++[[package]]
++name = "num_cpus"
++version = "1.15.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0fac9e2da13b5eb447a6ce3d392f23a29d8694bff781bf03a16cd9ac8697593b"
++dependencies = [
++ "hermit-abi 0.2.6",
++ "libc",
++]
++
++[[package]]
++name = "once_cell"
++version = "1.17.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b7e5500299e16ebb147ae15a00a942af264cf3688f47923b8fc2cd5858f23ad3"
++
++[[package]]
++name = "os_str_bytes"
++version = "6.4.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9b7820b9daea5457c9f21c69448905d723fbd21136ccf521748f23fd49e723ee"
++
++[[package]]
++name = "overload"
++version = "0.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b15813163c1d831bf4a13c3610c05c0d03b39feb07f7e09fa234dac9b15aaf39"
++
++[[package]]
++name = "parking_lot"
++version = "0.12.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3742b2c103b9f06bc9fff0a37ff4912935851bee6d36f3c02bcc755bcfec228f"
++dependencies = [
++ "lock_api",
++ "parking_lot_core",
++]
++
++[[package]]
++name = "parking_lot_core"
++version = "0.9.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9069cbb9f99e3a5083476ccb29ceb1de18b9118cafa53e90c9551235de2b9521"
++dependencies = [
++ "cfg-if",
++ "libc",
++ "redox_syscall",
++ "smallvec",
++ "windows-sys 0.45.0",
++]
++
++[[package]]
++name = "percent-encoding"
++version = "2.2.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "478c572c3d73181ff3c2539045f6eb99e5491218eae919370993b890cdbdd98e"
++
++[[package]]
++name = "pin-project"
++version = "1.0.12"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ad29a609b6bcd67fee905812e544992d216af9d755757c05ed2d0e15a74c6ecc"
++dependencies = [
++ "pin-project-internal",
++]
++
++[[package]]
++name = "pin-project-internal"
++version = "1.0.12"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "069bdb1e05adc7a8990dce9cc75370895fbe4e3d58b9b73bf1aee56359344a55"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn",
++]
++
++[[package]]
++name = "pin-project-lite"
++version = "0.2.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e0a7ae3ac2f1173085d398531c705756c94a4c56843785df85a60c1a0afac116"
++
++[[package]]
++name = "pin-utils"
++version = "0.1.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8b870d8c151b6f2fb93e84a13146138f05d02ed11c7e7c54f8826aaaf7c9f184"
++
++[[package]]
++name = "ppv-lite86"
++version = "0.2.17"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5b40af805b3121feab8a3c29f04d8ad262fa8e0561883e7653e024ae4479e6de"
++
++[[package]]
++name = "proc-macro-error"
++version = "1.0.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "da25490ff9892aab3fcf7c36f08cfb902dd3e71ca0f9f9517bea02a73a5ce38c"
++dependencies = [
++ "proc-macro-error-attr",
++ "proc-macro2",
++ "quote",
++ "syn",
++ "version_check",
++]
++
++[[package]]
++name = "proc-macro-error-attr"
++version = "1.0.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a1be40180e52ecc98ad80b184934baf3d0d29f979574e439af5a55274b35f869"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "version_check",
++]
++
++[[package]]
++name = "proc-macro2"
++version = "1.0.51"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5d727cae5b39d21da60fa540906919ad737832fe0b1c165da3a34d6548c849d6"
++dependencies = [
++ "unicode-ident",
++]
++
++[[package]]
++name = "pyo3"
++version = "0.18.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "06a3d8e8a46ab2738109347433cb7b96dffda2e4a218b03ef27090238886b147"
++dependencies = [
++ "anyhow",
++ "cfg-if",
++ "indoc",
++ "libc",
++ "memoffset",
++ "parking_lot",
++ "pyo3-build-config",
++ "pyo3-ffi",
++ "pyo3-macros",
++ "unindent",
++]
++
++[[package]]
++name = "pyo3-asyncio"
++version = "0.18.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d3564762e37035cfc486228e10b0528460fa026d681b5763873c693aa0d5c260"
++dependencies = [
++ "futures",
++ "once_cell",
++ "pin-project-lite",
++ "pyo3",
++ "tokio",
++]
++
++[[package]]
++name = "pyo3-build-config"
++version = "0.18.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "75439f995d07ddfad42b192dfcf3bc66a7ecfd8b4a1f5f6f046aa5c2c5d7677d"
++dependencies = [
++ "once_cell",
++ "target-lexicon",
++]
++
++[[package]]
++name = "pyo3-ffi"
++version = "0.18.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "839526a5c07a17ff44823679b68add4a58004de00512a95b6c1c98a6dcac0ee5"
++dependencies = [
++ "libc",
++ "pyo3-build-config",
++]
++
++[[package]]
++name = "pyo3-log"
++version = "0.8.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f9c8b57fe71fb5dcf38970ebedc2b1531cf1c14b1b9b4c560a182a57e115575c"
++dependencies = [
++ "arc-swap",
++ "log",
++ "pyo3",
++]
++
++[[package]]
++name = "pyo3-macros"
++version = "0.18.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bd44cf207476c6a9760c4653559be4f206efafb924d3e4cbf2721475fc0d6cc5"
++dependencies = [
++ "proc-macro2",
++ "pyo3-macros-backend",
++ "quote",
++ "syn",
++]
++
++[[package]]
++name = "pyo3-macros-backend"
++version = "0.18.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "dc1f43d8e30460f36350d18631ccf85ded64c059829208fe680904c65bcd0a4c"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn",
++]
++
++[[package]]
++name = "pyo3-matrix-synapse-module"
++version = "0.1.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e2662b4194d2d4c9fb7557d6dbe9194aadcc869168c1d934a06f8115db70d251"
++dependencies = [
++ "bytes",
++ "http",
++ "http-body",
++ "pyo3",
++ "pyo3-asyncio",
++ "pyo3-twisted-web",
++ "serde",
++ "serde_json",
++ "serde_path_to_error",
++ "tower-service",
++ "tracing",
++]
++
++[[package]]
++name = "pyo3-twisted-web"
++version = "0.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d2fcbe795dddc1b3f4c0ded59b91bbcdcf605abc4e808a9a0b1b93882ea1390a"
++dependencies = [
++ "bytes",
++ "futures-util",
++ "http",
++ "http-body",
++ "pyo3",
++ "pyo3-asyncio",
++ "tower",
++]
++
++[[package]]
++name = "quote"
++version = "1.0.23"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8856d8364d252a14d474036ea1358d63c9e6965c8e5c1885c18f73d70bff9c7b"
++dependencies = [
++ "proc-macro2",
++]
++
++[[package]]
++name = "rand"
++version = "0.8.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "34af8d1a0e25924bc5b7c43c079c942339d8f0a8b57c39049bef581b46327404"
++dependencies = [
++ "libc",
++ "rand_chacha",
++ "rand_core",
++]
++
++[[package]]
++name = "rand_chacha"
++version = "0.3.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e6c10a63a0fa32252be49d21e7709d4d4baf8d231c2dbce1eaa8141b9b127d88"
++dependencies = [
++ "ppv-lite86",
++ "rand_core",
++]
++
++[[package]]
++name = "rand_core"
++version = "0.6.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c"
++dependencies = [
++ "getrandom",
++]
++
++[[package]]
++name = "redox_syscall"
++version = "0.2.16"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "fb5a58c1855b4b6819d59012155603f0b22ad30cad752600aadfcb695265519a"
++dependencies = [
++ "bitflags",
++]
++
++[[package]]
++name = "rustix"
++version = "0.36.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f43abb88211988493c1abb44a70efa56ff0ce98f233b7b276146f1f3f7ba9644"
++dependencies = [
++ "bitflags",
++ "errno",
++ "io-lifetimes",
++ "libc",
++ "linux-raw-sys",
++ "windows-sys 0.45.0",
++]
++
++[[package]]
++name = "rustversion"
++version = "1.0.11"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5583e89e108996506031660fe09baa5011b9dd0341b89029313006d1fb508d70"
++
++[[package]]
++name = "ryu"
++version = "1.0.12"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7b4b9743ed687d4b4bcedf9ff5eaa7398495ae14e61cba0a295704edbc7decde"
++
++[[package]]
++name = "scopeguard"
++version = "1.1.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d29ab0c6d3fc0ee92fe66e2d99f700eab17a8d57d1c1d3b748380fb20baa78cd"
++
++[[package]]
++name = "serde"
++version = "1.0.152"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bb7d1f0d3021d347a83e556fc4683dea2ea09d87bccdf88ff5c12545d89d5efb"
++dependencies = [
++ "serde_derive",
++]
++
++[[package]]
++name = "serde_derive"
++version = "1.0.152"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "af487d118eecd09402d70a5d72551860e788df87b464af30e5ea6a38c75c541e"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn",
++]
++
++[[package]]
++name = "serde_json"
++version = "1.0.93"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "cad406b69c91885b5107daf2c29572f6c8cdb3c66826821e286c533490c0bc76"
++dependencies = [
++ "itoa",
++ "ryu",
++ "serde",
++]
++
++[[package]]
++name = "serde_path_to_error"
++version = "0.1.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "26b04f22b563c91331a10074bda3dd5492e3cc39d56bd557e91c0af42b6c7341"
++dependencies = [
++ "serde",
++]
++
++[[package]]
++name = "serde_urlencoded"
++version = "0.7.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d3491c14715ca2294c4d6a88f15e84739788c1d030eed8c110436aafdaa2f3fd"
++dependencies = [
++ "form_urlencoded",
++ "itoa",
++ "ryu",
++ "serde",
++]
++
++[[package]]
++name = "sha1"
++version = "0.10.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f04293dc80c3993519f2d7f6f511707ee7094fe0c6d3406feb330cdb3540eba3"
++dependencies = [
++ "cfg-if",
++ "cpufeatures",
++ "digest",
++]
++
++[[package]]
++name = "sha2"
++version = "0.10.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "82e6b795fe2e3b1e845bafcb27aa35405c4d47cdfc92af5fc8d3002f76cebdc0"
++dependencies = [
++ "cfg-if",
++ "cpufeatures",
++ "digest",
++]
++
++[[package]]
++name = "sharded-slab"
++version = "0.1.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "900fba806f70c630b0a382d0d825e17a0f19fcd059a2ade1ff237bcddf446b31"
++dependencies = [
++ "lazy_static",
++]
++
++[[package]]
++name = "signal-hook-registry"
++version = "1.4.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d8229b473baa5980ac72ef434c4415e70c4b5e71b423043adb4ba059f89c99a1"
++dependencies = [
++ "libc",
++]
++
++[[package]]
++name = "slab"
++version = "0.4.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "6528351c9bc8ab22353f9d776db39a20288e8d6c37ef8cfe3317cf875eecfc2d"
++dependencies = [
++ "autocfg",
++]
++
++[[package]]
++name = "smallvec"
++version = "1.10.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a507befe795404456341dfab10cef66ead4c041f62b8b11bbb92bffe5d0953e0"
++
++[[package]]
++name = "socket2"
++version = "0.4.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "02e2d2db9033d13a1567121ddd7a095ee144db4e1ca1b1bda3419bc0da294ebd"
++dependencies = [
++ "libc",
++ "winapi",
++]
++
++[[package]]
++name = "strsim"
++version = "0.10.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "73473c0e59e6d5812c5dfe2a064a6444949f089e20eec9a2e5506596494e4623"
++
++[[package]]
++name = "syn"
++version = "1.0.107"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1f4064b5b16e03ae50984a5a8ed5d4f8803e6bc1fd170a3cda91a1be4b18e3f5"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "unicode-ident",
++]
++
++[[package]]
++name = "sync_wrapper"
++version = "0.1.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2047c6ded9c721764247e62cd3b03c09ffc529b2ba5b10ec482ae507a4a70160"
++
++[[package]]
++name = "target-lexicon"
++version = "0.12.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8ae9980cab1db3fceee2f6c6f643d5d8de2997c58ee8d25fb0cc8a9e9e7348e5"
++
++[[package]]
++name = "termcolor"
++version = "1.2.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "be55cf8942feac5c765c2c993422806843c9a9a45d4d5c407ad6dd2ea95eb9b6"
++dependencies = [
++ "winapi-util",
++]
++
++[[package]]
++name = "thread_local"
++version = "1.1.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3fdd6f064ccff2d6567adcb3873ca630700f00b5ad3f060c25b5dcfd9a4ce152"
++dependencies = [
++ "cfg-if",
++ "once_cell",
++]
++
++[[package]]
++name = "time"
++version = "0.3.19"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "53250a3b3fed8ff8fd988587d8925d26a83ac3845d9e03b220b37f34c2b8d6c2"
++dependencies = [
++ "serde",
++ "time-core",
++]
++
++[[package]]
++name = "time-core"
++version = "0.1.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2e153e1f1acaef8acc537e68b44906d2db6436e2b35ac2c6b42640fff91f00fd"
++
++[[package]]
++name = "tokio"
++version = "1.25.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c8e00990ebabbe4c14c08aca901caed183ecd5c09562a12c824bb53d3c3fd3af"
++dependencies = [
++ "autocfg",
++ "libc",
++ "mio",
++ "num_cpus",
++ "pin-project-lite",
++ "signal-hook-registry",
++ "socket2",
++ "tokio-macros",
++ "windows-sys 0.42.0",
++]
++
++[[package]]
++name = "tokio-macros"
++version = "1.8.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d266c00fde287f55d3f1c3e96c500c362a2b8c695076ec180f27918820bc6df8"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn",
++]
++
++[[package]]
++name = "tower"
++version = "0.4.13"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b8fa9be0de6cf49e536ce1851f987bd21a43b771b09473c3549a6c853db37c1c"
++dependencies = [
++ "futures-core",
++ "futures-util",
++ "pin-project",
++ "pin-project-lite",
++ "tokio",
++ "tower-layer",
++ "tower-service",
++ "tracing",
++]
++
++[[package]]
++name = "tower-http"
++version = "0.3.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f873044bf02dd1e8239e9c1293ea39dad76dc594ec16185d0a1bf31d8dc8d858"
++dependencies = [
++ "bitflags",
++ "bytes",
++ "futures-core",
++ "futures-util",
++ "http",
++ "http-body",
++ "http-range-header",
++ "pin-project-lite",
++ "tower",
++ "tower-layer",
++ "tower-service",
++]
++
++[[package]]
++name = "tower-layer"
++version = "0.3.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c20c8dbed6283a09604c3e69b4b7eeb54e298b8a600d4d5ecb5ad39de609f1d0"
++
++[[package]]
++name = "tower-service"
++version = "0.3.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b6bc1c9ce2b5135ac7f93c72918fc37feb872bdc6a5533a8b85eb4b86bfdae52"
++
++[[package]]
++name = "tracing"
++version = "0.1.37"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8ce8c33a8d48bd45d624a6e523445fd21ec13d3653cd51f681abf67418f54eb8"
++dependencies = [
++ "cfg-if",
++ "log",
++ "pin-project-lite",
++ "tracing-attributes",
++ "tracing-core",
++]
++
++[[package]]
++name = "tracing-attributes"
++version = "0.1.23"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4017f8f45139870ca7e672686113917c71c7a6e02d4924eda67186083c03081a"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn",
++]
++
++[[package]]
++name = "tracing-core"
++version = "0.1.30"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "24eb03ba0eab1fd845050058ce5e616558e8f8d8fca633e6b163fe25c797213a"
++dependencies = [
++ "once_cell",
++ "valuable",
++]
++
++[[package]]
++name = "tracing-log"
++version = "0.1.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "78ddad33d2d10b1ed7eb9d1f518a5674713876e97e5bb9b7345a7984fbb4f922"
++dependencies = [
++ "lazy_static",
++ "log",
++ "tracing-core",
++]
++
++[[package]]
++name = "tracing-subscriber"
++version = "0.3.16"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a6176eae26dd70d0c919749377897b54a9276bd7061339665dd68777926b5a70"
++dependencies = [
++ "nu-ansi-term",
++ "sharded-slab",
++ "smallvec",
++ "thread_local",
++ "tracing-core",
++ "tracing-log",
++]
++
++[[package]]
++name = "try-lock"
++version = "0.2.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3528ecfd12c466c6f163363caf2d02a71161dd5e1cc6ae7b34207ea2d42d81ed"
++
++[[package]]
++name = "typenum"
++version = "1.16.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "497961ef93d974e23eb6f433eb5fe1b7930b659f06d12dec6fc44a8f554c0bba"
++
++[[package]]
++name = "ulid"
++version = "1.0.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "13a3aaa69b04e5b66cc27309710a569ea23593612387d67daaf102e73aa974fd"
++dependencies = [
++ "rand",
++ "serde",
++]
++
++[[package]]
++name = "unicode-ident"
++version = "1.0.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "84a22b9f218b40614adcb3f4ff08b703773ad44fa9423e4e0d346d5db86e4ebc"
++
++[[package]]
++name = "unindent"
++version = "0.1.11"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e1766d682d402817b5ac4490b3c3002d91dfa0d22812f341609f97b08757359c"
++
++[[package]]
++name = "valuable"
++version = "0.1.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "830b7e5d4d90034032940e4ace0d9a9a057e7a45cd94e6c007832e39edb82f6d"
++
++[[package]]
++name = "version_check"
++version = "0.9.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "49874b5167b65d7193b8aba1567f5c7d93d001cafc34600cee003eda787e483f"
++
++[[package]]
++name = "want"
++version = "0.3.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1ce8a968cb1cd110d136ff8b819a556d6fb6d919363c61534f6860c7eb172ba0"
++dependencies = [
++ "log",
++ "try-lock",
++]
++
++[[package]]
++name = "wasi"
++version = "0.11.0+wasi-snapshot-preview1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9c8d87e72b64a3b4db28d11ce29237c246188f4f51057d65a7eab63b7987e423"
++
++[[package]]
++name = "winapi"
++version = "0.3.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5c839a674fcd7a98952e593242ea400abe93992746761e38641405d28b00f419"
++dependencies = [
++ "winapi-i686-pc-windows-gnu",
++ "winapi-x86_64-pc-windows-gnu",
++]
++
++[[package]]
++name = "winapi-i686-pc-windows-gnu"
++version = "0.4.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6"
++
++[[package]]
++name = "winapi-util"
++version = "0.1.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "70ec6ce85bb158151cae5e5c87f95a8e97d2c0c4b001223f33a334e3ce5de178"
++dependencies = [
++ "winapi",
++]
++
++[[package]]
++name = "winapi-x86_64-pc-windows-gnu"
++version = "0.4.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
++
++[[package]]
++name = "windows-sys"
++version = "0.42.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5a3e1820f08b8513f676f7ab6c1f99ff312fb97b553d30ff4dd86f9f15728aa7"
++dependencies = [
++ "windows_aarch64_gnullvm",
++ "windows_aarch64_msvc",
++ "windows_i686_gnu",
++ "windows_i686_msvc",
++ "windows_x86_64_gnu",
++ "windows_x86_64_gnullvm",
++ "windows_x86_64_msvc",
++]
++
++[[package]]
++name = "windows-sys"
++version = "0.45.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "75283be5efb2831d37ea142365f009c02ec203cd29a3ebecbc093d52315b66d0"
++dependencies = [
++ "windows-targets",
++]
++
++[[package]]
++name = "windows-targets"
++version = "0.42.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8e2522491fbfcd58cc84d47aeb2958948c4b8982e9a2d8a2a35bbaed431390e7"
++dependencies = [
++ "windows_aarch64_gnullvm",
++ "windows_aarch64_msvc",
++ "windows_i686_gnu",
++ "windows_i686_msvc",
++ "windows_x86_64_gnu",
++ "windows_x86_64_gnullvm",
++ "windows_x86_64_msvc",
++]
++
++[[package]]
++name = "windows_aarch64_gnullvm"
++version = "0.42.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8c9864e83243fdec7fc9c5444389dcbbfd258f745e7853198f365e3c4968a608"
++
++[[package]]
++name = "windows_aarch64_msvc"
++version = "0.42.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4c8b1b673ffc16c47a9ff48570a9d85e25d265735c503681332589af6253c6c7"
++
++[[package]]
++name = "windows_i686_gnu"
++version = "0.42.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "de3887528ad530ba7bdbb1faa8275ec7a1155a45ffa57c37993960277145d640"
++
++[[package]]
++name = "windows_i686_msvc"
++version = "0.42.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bf4d1122317eddd6ff351aa852118a2418ad4214e6613a50e0191f7004372605"
++
++[[package]]
++name = "windows_x86_64_gnu"
++version = "0.42.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c1040f221285e17ebccbc2591ffdc2d44ee1f9186324dd3e84e99ac68d699c45"
++
++[[package]]
++name = "windows_x86_64_gnullvm"
++version = "0.42.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "628bfdf232daa22b0d64fdb62b09fcc36bb01f05a3939e20ab73aaf9470d0463"
++
++[[package]]
++name = "windows_x86_64_msvc"
++version = "0.42.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "447660ad36a13288b1db4d4248e857b510e8c3a225c822ba4fb748c0aafecffd"
+diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/rendezvous.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/rendezvous.nix
+new file mode 100644
+index 000000000000..ab4bb4aa8e78
+--- /dev/null
++++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/rendezvous.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  rustPlatform,
++  setuptools-rust,
++}:
++
++buildPythonPackage rec {
++  pname = "matrix-http-rendezvous-synapse";
++  version = "0.1.12";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "matrix-org";
++    repo = "rust-http-rendezvous-server";
++    rev = "v${version}";
++    sha256 = "sha256-minwa+7HLTNSBtBtt5pnoHsFnNEh834nsVw80+FIQi8=";
++  };
++
++  postPatch = ''
++    cp ${./rendezvous-Cargo.lock} Cargo.lock
++  '';
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit src postPatch;
++    name = "${pname}-${version}";
++    hash = "sha256-CDUyH08s96xUy0VhK+4ym0w9IgAq9P1UjUipVjlpl9c=";
++  };
++
++  nativeBuildInputs =
++    [
++      setuptools-rust
++    ]
++    ++ (with rustPlatform; [
++      cargoSetupHook
++      maturinBuildHook
++    ]);
++
++  buildAndTestSubdir = "synapse";
++
++  pythonImportsCheck = [ "matrix_http_rendezvous_synapse" ];
++
++  meta = with lib; {
++    description = "Implementation of MSC3886: Simple rendezvous capability";
++    homepage = "https://github.com/matrix-org/rust-http-rendezvous-server";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ SuperSandro2000 ];
++  };
++}
+diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/s3-storage-provider.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/s3-storage-provider.nix
+new file mode 100644
+index 000000000000..82a8d0046b3e
+--- /dev/null
++++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/s3-storage-provider.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  boto3,
++  buildPythonPackage,
++  fetchFromGitHub,
++  humanize,
++  matrix-synapse-unwrapped,
++  pythonOlder,
++  tqdm,
++  twisted,
++  psycopg2,
++}:
++
++buildPythonPackage rec {
++  pname = "matrix-synapse-s3-storage-provider";
++  version = "1.5.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "matrix-org";
++    repo = "synapse-s3-storage-provider";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-Nv8NkzOcUDX17N7Lyx/NT1vXztiRNaTYIAWNPHxgxJ4=";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "humanize>=0.5.1,<0.6" "humanize>=0.5.1"
++  '';
++
++  buildInputs = [
++    matrix-synapse-unwrapped
++  ];
++
++  propagatedBuildInputs =
++    [
++      boto3
++      humanize
++      tqdm
++      twisted
++      psycopg2
++    ]
++    # For the s3_media_upload script
++    ++ matrix-synapse-unwrapped.propagatedBuildInputs;
++
++  # Tests need network access
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "s3_storage_provider"
++  ];
++
++  meta = with lib; {
++    description = "Synapse storage provider to fetch and store media in Amazon S3";
++    mainProgram = "s3_media_upload";
++    homepage = "https://github.com/matrix-org/synapse-s3-storage-provider";
++    changelog = "https://github.com/matrix-org/synapse-s3-storage-provider/releases/tag/v${version}";
++    license = licenses.asl20;
++    maintainers = [ ];
++  };
++}
+diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/shared-secret-auth.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/shared-secret-auth.nix
+new file mode 100644
+index 000000000000..d2455a0009b2
+--- /dev/null
++++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/shared-secret-auth.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  matrix-synapse-unwrapped,
++  twisted,
++}:
++
++buildPythonPackage rec {
++  pname = "matrix-synapse-shared-secret-auth";
++  version = "2.0.2";
++
++  src = fetchFromGitHub {
++    owner = "devture";
++    repo = "matrix-synapse-shared-secret-auth";
++    rev = version;
++    sha256 = "sha256-qzXKwTEOMtdvsxoU3Xh3vQyhK+Q18LfkeSts7EyDIXE=";
++  };
++
++  doCheck = false;
++  pythonImportsCheck = [ "shared_secret_authenticator" ];
++
++  buildInputs = [ matrix-synapse-unwrapped ];
++  propagatedBuildInputs = [ twisted ];
++
++  meta = with lib; {
++    description = "Shared Secret Authenticator password provider module for Matrix Synapse";
++    homepage = "https://github.com/devture/matrix-synapse-shared-secret-auth";
++    license = licenses.agpl3Plus;
++    maintainers = with maintainers; [ sumnerevans ];
++  };
++}
+diff --git a/pkgs/by-name/ma/matrix-synapse/package.nix b/pkgs/by-name/ma/matrix-synapse/package.nix
+new file mode 100644
+index 000000000000..084816b1f383
+--- /dev/null
++++ b/pkgs/by-name/ma/matrix-synapse/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  stdenv,
++  makeWrapper,
++  matrix-synapse-unwrapped,
++  extras ?
++    [
++      "postgres"
++      "url-preview"
++      "user-search"
++    ]
++    ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform matrix-synapse-unwrapped.python.pkgs.systemd) "systemd",
++  plugins ? [ ],
++  ...
++}:
++
++let
++  extraPackages = lib.concatMap (extra: matrix-synapse-unwrapped.optional-dependencies.${extra}) (
++    lib.unique extras
++  );
++
++  pythonEnv = matrix-synapse-unwrapped.python.buildEnv.override {
++    extraLibs = extraPackages ++ plugins;
++  };
++
++  searchPath = "${pythonEnv}/${matrix-synapse-unwrapped.python.sitePackages}";
++in
++stdenv.mkDerivation {
++  name = (lib.appendToName "wrapped" matrix-synapse-unwrapped).name;
++
++  nativeBuildInputs = [
++    makeWrapper
++  ];
++
++  buildCommand = ''
++    for bin in ${matrix-synapse-unwrapped}/bin/*; do
++      echo $bin
++      makeWrapper "$bin" "$out/bin/$(basename $bin)" \
++        --set PYTHONPATH ${searchPath}
++    done;
++  '';
++
++  passthru = {
++    unwrapped = matrix-synapse-unwrapped;
++
++    # for backward compatibility
++    inherit (matrix-synapse-unwrapped) plugins tests tools;
++  };
++
++  # Carry the maintainer, licenses, and various useful information.
++  inherit (matrix-synapse-unwrapped) meta;
++}
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
 deleted file mode 100644
-index 1407bda88886..000000000000
---- a/pkgs/servers/matrix-synapse/matrix-appservice-slack/default.nix
+index c5677fe48d3a..000000000000
+--- a/pkgs/servers/matrix-synapse/default.nix
 +++ /dev/null
-@@ -1,61 +0,0 @@
+@@ -1,190 +0,0 @@
 -{
 -  lib,
+-  stdenv,
 -  fetchFromGitHub,
--  fetchYarnDeps,
--  makeWrapper,
--  matrix-sdk-crypto-nodejs,
--  mkYarnPackage,
--  nodejs,
+-  python3,
+-  openssl,
+-  libiconv,
+-  cargo,
+-  rustPlatform,
+-  rustc,
+-  nixosTests,
+-  callPackage,
 -}:
 -
 -let
--  data = lib.importJSON ./pin.json;
+-  plugins = python3.pkgs.callPackage ./plugins { };
 -in
--mkYarnPackage rec {
--  inherit nodejs;
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "matrix-synapse";
+-  version = "1.124.0";
+-  format = "pyproject";
 -
--  pname = "matrix-appservice-slack";
--  version = data.version;
--
--  packageJSON = ./package.json;
 -  src = fetchFromGitHub {
--    owner = "matrix-org";
--    repo = "matrix-appservice-slack";
--    rev = data.version;
--    hash = data.srcHash;
+-    owner = "element-hq";
+-    repo = "synapse";
+-    rev = "v${version}";
+-    hash = "sha256-hL1MdngaAVqgdN8GS9m3jn4twsbX0GPFa5cq+SCJ1oI=";
 -  };
 -
--  offlineCache = fetchYarnDeps {
--    yarnLock = src + "/yarn.lock";
--    sha256 = data.yarnHash;
--  };
--  packageResolutions = {
--    "@matrix-org/matrix-sdk-crypto-nodejs" =
--      "${matrix-sdk-crypto-nodejs}/lib/node_modules/@matrix-org/matrix-sdk-crypto-nodejs";
+-  cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit src;
+-    name = "${pname}-${version}";
+-    hash = "sha256-OIrjBhjSavJubpcMtHLrfuK7uhfNd+AHKUmHno32yo4=";
 -  };
 -
--  nativeBuildInputs = [ makeWrapper ];
+-  postPatch = ''
+-    # Remove setuptools_rust from runtime dependencies
+-    # https://github.com/element-hq/synapse/blob/v1.69.0/pyproject.toml#L177-L185
+-    sed -i '/^setuptools_rust =/d' pyproject.toml
 -
--  buildPhase = ''
--    runHook preBuild
--    yarn run build
--    runHook postBuild
+-    # Remove version pin on build dependencies. Upstream does this on purpose to
+-    # be extra defensive, but we don't want to deal with updating this
+-    sed -i 's/"poetry-core>=\([0-9.]*\),<=[0-9.]*"/"poetry-core>=\1"/' pyproject.toml
+-    sed -i 's/"setuptools_rust>=\([0-9.]*\),<=[0-9.]*"/"setuptools_rust>=\1"/' pyproject.toml
+-
+-    # Don't force pillow to be 10.0.1 because we already have patched it, and
+-    # we don't use the pillow wheels.
+-    sed -i 's/Pillow = ".*"/Pillow = ">=5.4.0"/' pyproject.toml
+-
+-    # https://github.com/element-hq/synapse/pull/17878#issuecomment-2575412821
+-    substituteInPlace tests/storage/databases/main/test_events_worker.py \
+-      --replace-fail "def test_recovery" "def no_test_recovery"
 -  '';
 -
--  postInstall = ''
--    makeWrapper '${nodejs}/bin/node' "$out/bin/matrix-appservice-slack" --add-flags \
--        "$out/libexec/matrix-appservice-slack/deps/matrix-appservice-slack/lib/app.js"
+-  nativeBuildInputs = with python3.pkgs; [
+-    poetry-core
+-    rustPlatform.cargoSetupHook
+-    setuptools-rust
+-    cargo
+-    rustc
+-  ];
+-
+-  buildInputs =
+-    [
+-      openssl
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      libiconv
+-    ];
+-
+-  propagatedBuildInputs =
+-    with python3.pkgs;
+-    [
+-      attrs
+-      bcrypt
+-      bleach
+-      canonicaljson
+-      cryptography
+-      ijson
+-      immutabledict
+-      jinja2
+-      jsonschema
+-      matrix-common
+-      msgpack
+-      python-multipart
+-      netaddr
+-      packaging
+-      phonenumbers
+-      pillow
+-      prometheus-client
+-      pyasn1
+-      pyasn1-modules
+-      pydantic
+-      pymacaroons
+-      pyopenssl
+-      pyyaml
+-      service-identity
+-      signedjson
+-      sortedcontainers
+-      treq
+-      twisted
+-      typing-extensions
+-      unpaddedbase64
+-    ]
+-    ++ twisted.optional-dependencies.tls;
+-
+-  optional-dependencies = with python3.pkgs; {
+-    postgres =
+-      if isPyPy then
+-        [
+-          psycopg2cffi
+-        ]
+-      else
+-        [
+-          psycopg2
+-        ];
+-    saml2 = [
+-      pysaml2
+-    ];
+-    oidc = [
+-      authlib
+-    ];
+-    systemd = [
+-      systemd
+-    ];
+-    url-preview = [
+-      lxml
+-    ];
+-    sentry = [
+-      sentry-sdk
+-    ];
+-    jwt = [
+-      authlib
+-    ];
+-    redis = [
+-      hiredis
+-      txredisapi
+-    ];
+-    cache-memory = [
+-      pympler
+-    ];
+-    user-search = [
+-      pyicu
+-    ];
+-  };
+-
+-  nativeCheckInputs =
+-    [
+-      openssl
+-    ]
+-    ++ (with python3.pkgs; [
+-      mock
+-      parameterized
+-    ])
+-    ++ builtins.filter (p: !p.meta.broken) (lib.flatten (lib.attrValues optional-dependencies));
+-
+-  doCheck = !stdenv.hostPlatform.isDarwin;
+-
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    # remove src module, so tests use the installed module instead
+-    rm -rf ./synapse
+-
+-    # high parallelisem makes test suite unstable
+-    # upstream uses 2 cores but 4 seems to be also stable
+-    # https://github.com/element-hq/synapse/blob/develop/.github/workflows/latest_deps.yml#L103
+-    if (( $NIX_BUILD_CORES > 4)); then
+-      NIX_BUILD_CORES=4
+-    fi
+-
+-    PYTHONPATH=".:$PYTHONPATH" ${python3.interpreter} -m twisted.trial -j $NIX_BUILD_CORES tests
+-
+-    runHook postCheck
 -  '';
 -
--  doDist = false;
+-  passthru = {
+-    tests = { inherit (nixosTests) matrix-synapse matrix-synapse-workers; };
+-    inherit plugins tools;
+-    python = python3;
+-  };
 -
 -  meta = with lib; {
--    description = "Matrix <--> Slack bridge";
--    mainProgram = "matrix-appservice-slack";
--    maintainers = with maintainers; [
--      beardhatcode
--      chvp
--    ];
--    license = licenses.asl20;
+-    homepage = "https://matrix.org";
+-    changelog = "https://github.com/element-hq/synapse/releases/tag/v${version}";
+-    description = "Matrix reference homeserver";
+-    license = licenses.agpl3Plus;
+-    maintainers = with lib.maintainers; teams.matrix.members ++ [ sumnerevans ];
 -  };
 -}
-diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-slack/package.json b/pkgs/servers/matrix-synapse/matrix-appservice-slack/package.json
+diff --git a/pkgs/servers/matrix-synapse/plugins/default.nix b/pkgs/servers/matrix-synapse/plugins/default.nix
 deleted file mode 100644
-index d4a27436aea1..000000000000
---- a/pkgs/servers/matrix-synapse/matrix-appservice-slack/package.json
+index 1f35ae050241..000000000000
+--- a/pkgs/servers/matrix-synapse/plugins/default.nix
 +++ /dev/null
-@@ -1,96 +0,0 @@
+@@ -1,10 +0,0 @@
+-{ callPackage }:
+-
 -{
--  "name": "matrix-appservice-slack",
--  "version": "2.1.2",
--  "description": "A Matrix <--> Slack bridge",
--  "engines": {
--    "node": ">=16 <=18"
--  },
--  "main": "app.js",
--  "scripts": {
--    "prepare": "yarn build",
--    "start": "node ./lib/app.js",
--    "build": "yarn build:app && yarn build:widget",
--    "build:app": "tsc --build",
--    "build:widget": "vite build --config widget/vite.config.ts",
--    "test": "yarn test:unit && yarn test:integration",
--    "test:unit": "mocha --require ts-node/register --recursive tests/unit/*.ts",
--    "test:integration": "mocha --exit --reporter list --ui bdd --require ts-node/register --recursive tests/integration/*.ts",
--    "test:postgres": "SLACKBRIDGE_TEST_ENABLEPG=yes mocha --reporter list --ui bdd --require ts-node/register --recursive tests/integration/PgDatastoreTest.ts",
--    "lint": "eslint -c .eslintrc.js ./src && eslint -c ./widget/.eslintrc.js 'widget/src/**/*.{ts,tsx}'"
--  },
--  "repository": {
--    "type": "git",
--    "url": "git+https://github.com/matrix-org/matrix-appservice-slack.git"
--  },
--  "keywords": [
--    "matrix-org",
--    "slack"
--  ],
--  "author": "Matrix.org",
--  "license": "Apache-2.0",
--  "bugs": {
--    "url": "https://github.com/matrix-org/matrix-appservice-slack/issues"
--  },
--  "homepage": "https://github.com/matrix-org/matrix-appservice-slack#readme",
--  "dependencies": {
--    "@alloc/quick-lru": "^5.2.0",
--    "@slack/logger": "^3.0.0",
--    "@slack/rtm-api": "^6.0.0",
--    "@slack/web-api": "^6.7.2",
--    "Slackdown": "git+https://Half-Shot@github.com/half-shot/slackdown.git",
--    "ajv": "^8.12.0",
--    "axios": "^0.27.2",
--    "classnames": "^2.3.2",
--    "escape-string-regexp": "^4.0.0",
--    "https-proxy-agent": "^5.0.1",
--    "matrix-appservice-bridge": "^8.1.2",
--    "matrix-widget-api": "^1.1.1",
--    "minimist": "^1.2.6",
--    "nedb": "^1.8.0",
--    "node-emoji": "^1.10.0",
--    "nunjucks": "^3.2.4",
--    "p-queue": "^6.0.0",
--    "pg-promise": "^10.11.1",
--    "randomstring": "^1.2.1",
--    "react": "^18.2.0",
--    "react-dom": "^18.2.0",
--    "url-join": "^5.0.0",
--    "uuid": "^8.3.2",
--    "yargs": "17.5.1"
--  },
--  "devDependencies": {
--    "@tailwindcss/forms": "^0.5.3",
--    "@tsconfig/node16": "^1.0.3",
--    "@types/chai": "^4.2.21",
--    "@types/js-yaml": "^4.0.2",
--    "@types/mocha": "^9.1.1",
--    "@types/nedb": "^1.8.12",
--    "@types/node": "^18.6.1",
--    "@types/node-emoji": "^1.8.1",
--    "@types/nunjucks": "^3.1.5",
--    "@types/randomstring": "^1.1.7",
--    "@types/react": "^18.0.27",
--    "@types/react-dom": "^18.0.10",
--    "@types/uuid": "^8.3.1",
--    "@types/yargs": "17.0.10",
--    "@typescript-eslint/eslint-plugin": "^5.0.0",
--    "@typescript-eslint/parser": "^5.50.0",
--    "@vitejs/plugin-react": "^3.1.0",
--    "autoprefixer": "^10.4.13",
--    "chai": "^4.3.4",
--    "eslint": "^8.20.0",
--    "eslint-plugin-jsdoc": "^39.3.3",
--    "eslint-plugin-prefer-arrow": "^1.2.3",
--    "eslint-plugin-react": "^7.32.2",
--    "eslint-plugin-react-hooks": "^4.6.0",
--    "js-yaml": "^4.1.0",
--    "mocha": "^10.0.0",
--    "postcss": "^8.4.21",
--    "prom-client": "^14.0.1",
--    "source-map-support": "^0.5.19",
--    "tailwindcss": "^3.2.4",
--    "ts-node": "^10.1.0",
--    "typescript": "^4.4.3",
--    "vite": "^4.1.1"
--  }
+-  matrix-http-rendezvous-synapse = callPackage ./rendezvous.nix { };
+-  matrix-synapse-ldap3 = callPackage ./ldap3.nix { };
+-  matrix-synapse-mjolnir-antispam = callPackage ./mjolnir-antispam.nix { };
+-  matrix-synapse-pam = callPackage ./pam.nix { };
+-  matrix-synapse-s3-storage-provider = callPackage ./s3-storage-provider.nix { };
+-  matrix-synapse-shared-secret-auth = callPackage ./shared-secret-auth.nix { };
 -}
-diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-slack/pin.json b/pkgs/servers/matrix-synapse/matrix-appservice-slack/pin.json
+diff --git a/pkgs/servers/matrix-synapse/plugins/ldap3.nix b/pkgs/servers/matrix-synapse/plugins/ldap3.nix
 deleted file mode 100644
-index 3adfcbabae62..000000000000
---- a/pkgs/servers/matrix-synapse/matrix-appservice-slack/pin.json
+index fa38d1f7b772..000000000000
+--- a/pkgs/servers/matrix-synapse/plugins/ldap3.nix
 +++ /dev/null
-@@ -1,5 +0,0 @@
+@@ -1,55 +0,0 @@
 -{
--  "version": "2.1.2",
--  "srcHash": "sha256-e9k+5xvgHkVt/fKAr0XhYjbEzHYwdGRdqiPWWbT0T5M=",
--  "yarnHash": "0266rrfx0fnrhn64ivy4iygf6nl5vc5i08j6h72k2zrh3rg203kz"
+-  lib,
+-  buildPythonPackage,
+-  fetchpatch,
+-  fetchPypi,
+-  ldap3,
+-  ldaptor,
+-  matrix-synapse-unwrapped,
+-  pytestCheckHook,
+-  service-identity,
+-  setuptools,
+-  twisted,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "matrix-synapse-ldap3";
+-  version = "0.2.2";
+-  format = "pyproject";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-s4jZVpNIbu9pra79D9noRGPVL+F7AhSgDvyqZptzy3Q=";
+-  };
+-
+-  patches = [
+-    # add support to read bind_password from file
+-    (fetchpatch {
+-      url = "https://github.com/matrix-org/matrix-synapse-ldap3/commit/c65e8cbd27a5cd935ce12e7c4b92143cdf795c86.patch";
+-      sha256 = "sha256-0g150TW631cuupSRECXL9A261nj45HclDkHBUbKT7jE=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [ setuptools ];
+-
+-  propagatedBuildInputs = [
+-    service-identity
+-    ldap3
+-    twisted
+-  ];
+-
+-  nativeCheckInputs = [
+-    ldaptor
+-    matrix-synapse-unwrapped
+-    pytestCheckHook
+-  ];
+-
+-  pythonImportsCheck = [ "ldap_auth_provider" ];
+-
+-  meta = with lib; {
+-    description = "LDAP3 auth provider for Synapse";
+-    homepage = "https://github.com/matrix-org/matrix-synapse-ldap3";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ ] ++ teams.c3d2.members;
+-  };
 -}
-diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-slack/update.sh b/pkgs/servers/matrix-synapse/matrix-appservice-slack/update.sh
-deleted file mode 100755
-index dc3bab3311f2..000000000000
---- a/pkgs/servers/matrix-synapse/matrix-appservice-slack/update.sh
+diff --git a/pkgs/servers/matrix-synapse/plugins/mjolnir-antispam.nix b/pkgs/servers/matrix-synapse/plugins/mjolnir-antispam.nix
+deleted file mode 100644
+index 0aab990f3c22..000000000000
+--- a/pkgs/servers/matrix-synapse/plugins/mjolnir-antispam.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  matrix-synapse-unwrapped,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "matrix-synapse-mjolnir-antispam";
+-  version = "1.8.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "matrix-org";
+-    repo = "mjolnir";
+-    rev = "refs/tags/v${version}";
+-    sha256 = "sha256-yD7QGsS2Em8Z95po9pGRUDmHgHe4z0j0Jnvy3IG7xKY=";
+-  };
+-
+-  sourceRoot = "${src.name}/synapse_antispam";
+-
+-  buildInputs = [ matrix-synapse-unwrapped ];
+-
+-  doCheck = false; # no tests
+-  pythonImportsCheck = [ "mjolnir" ];
+-
+-  meta = with lib; {
+-    description = "AntiSpam / Banlist plugin to be used with mjolnir";
+-    longDescription = ''
+-      Primarily meant to block invites from undesired homeservers/users,
+-      Mjolnir's Synapse module is a way to interpret ban lists and apply
+-      them to your entire homeserver.
+-    '';
+-    homepage = "https://github.com/matrix-org/mjolnir/blob/main/docs/synapse_module.md";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ jojosch ];
+-    broken = stdenv.hostPlatform.isDarwin;
+-  };
+-}
+diff --git a/pkgs/servers/matrix-synapse/plugins/pam.nix b/pkgs/servers/matrix-synapse/plugins/pam.nix
+deleted file mode 100644
+index 5f535a6be4d7..000000000000
+--- a/pkgs/servers/matrix-synapse/plugins/pam.nix
 +++ /dev/null
 @@ -1,36 +0,0 @@
--#!/usr/bin/env nix-shell
--#!nix-shell -I nixpkgs=../../../../ -i bash -p nix curl jq prefetch-yarn-deps nix-prefetch-github nix-prefetch-git
--
--if [ "$#" -gt 1 ] || [[ "$1" == -* ]]; then
--  echo "Regenerates packaging data for matrix-appservice-slack."
--  echo "Usage: $0 [git release tag]"
--  exit 1
--fi
--
--version="$1"
--
--set -euo pipefail
--
--if [ -z "$version" ]; then
--  version="$(curl "https://api.github.com/repos/matrix-org/matrix-appservice-slack/releases?per_page=1" | jq -r '.[0].tag_name')"
--fi
--
--src="https://raw.githubusercontent.com/matrix-org/matrix-appservice-slack/$version"
--src_hash=$(nix-prefetch-github matrix-org matrix-appservice-slack --rev ${version} | jq -r .hash)
--
--tmpdir=$(mktemp -d)
--trap 'rm -rf "$tmpdir"' EXIT
--
--pushd $tmpdir
--curl -O "$src/yarn.lock"
--yarn_hash=$(prefetch-yarn-deps yarn.lock)
--popd
--
--curl -O "$src/package.json"
--cat > pin.json << EOF
 -{
--  "version": "$version",
--  "srcHash": "$src_hash",
--  "yarnHash": "$yarn_hash"
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  twisted,
+-  python-pam,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "matrix-synapse-pam";
+-  version = "0.1.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "14mRh4X0r";
+-    repo = "matrix-synapse-pam";
+-    rev = "v${version}";
+-    sha256 = "0jgz49cwiyih5cg3hr4byva04zjnq8aj7rima9874la9fc5sd2wf";
+-  };
+-
+-  propagatedBuildInputs = [
+-    twisted
+-    python-pam
+-  ];
+-
+-  # has no tests
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "pam_auth_provider" ];
+-
+-  meta = with lib; {
+-    description = "PAM auth provider for the Synapse Matrix server";
+-    homepage = "https://github.com/14mRh4X0r/matrix-synapse-pam";
+-    license = licenses.eupl12;
+-    maintainers = [ ];
+-  };
 -}
--EOF
+diff --git a/pkgs/servers/matrix-synapse/plugins/rendezvous-Cargo.lock b/pkgs/servers/matrix-synapse/plugins/rendezvous-Cargo.lock
+deleted file mode 100644
+index aea0259ed839..000000000000
+--- a/pkgs/servers/matrix-synapse/plugins/rendezvous-Cargo.lock
++++ /dev/null
+@@ -1,1463 +0,0 @@
+-# This file is automatically @generated by Cargo.
+-# It is not intended for manual editing.
+-version = 3
+-
+-[[package]]
+-name = "anyhow"
+-version = "1.0.69"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "224afbd727c3d6e4b90103ece64b8d1b67fbb1973b1046c2281eed3f3803f800"
+-
+-[[package]]
+-name = "arc-swap"
+-version = "1.6.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bddcadddf5e9015d310179a59bb28c4d4b9920ad0f11e8e14dbadf654890c9a6"
+-
+-[[package]]
+-name = "async-trait"
+-version = "0.1.64"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1cd7fce9ba8c3c042128ce72d8b2ddbf3a05747efb67ea0313c635e10bda47a2"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "autocfg"
+-version = "1.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d468802bab17cbc0cc575e9b053f41e72aa36bfa6b7f55e3529ffa43161b97fa"
+-
+-[[package]]
+-name = "axum"
+-version = "0.6.7"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2fb79c228270dcf2426e74864cabc94babb5dbab01a4314e702d2f16540e1591"
+-dependencies = [
+- "async-trait",
+- "axum-core",
+- "bitflags",
+- "bytes",
+- "futures-util",
+- "headers",
+- "http",
+- "http-body",
+- "hyper",
+- "itoa",
+- "matchit",
+- "memchr",
+- "mime",
+- "percent-encoding",
+- "pin-project-lite",
+- "rustversion",
+- "serde",
+- "serde_json",
+- "serde_path_to_error",
+- "serde_urlencoded",
+- "sync_wrapper",
+- "tokio",
+- "tower",
+- "tower-http",
+- "tower-layer",
+- "tower-service",
+-]
+-
+-[[package]]
+-name = "axum-core"
+-version = "0.3.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1cae3e661676ffbacb30f1a824089a8c9150e71017f7e1e38f2aa32009188d34"
+-dependencies = [
+- "async-trait",
+- "bytes",
+- "futures-util",
+- "http",
+- "http-body",
+- "mime",
+- "rustversion",
+- "tower-layer",
+- "tower-service",
+-]
+-
+-[[package]]
+-name = "base64"
+-version = "0.13.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9e1b586273c5702936fe7b7d6896644d8be71e6314cfe09d3167c95f712589e8"
+-
+-[[package]]
+-name = "base64ct"
+-version = "1.5.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b645a089122eccb6111b4f81cbc1a49f5900ac4666bb93ac027feaecf15607bf"
+-
+-[[package]]
+-name = "bitflags"
+-version = "1.3.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bef38d45163c2f1dde094a7dfd33ccf595c92905c8f8f4fdc18d06fb1037718a"
+-
+-[[package]]
+-name = "block-buffer"
+-version = "0.10.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "69cce20737498f97b993470a6e536b8523f0af7892a4f928cceb1ac5e52ebe7e"
+-dependencies = [
+- "generic-array",
+-]
+-
+-[[package]]
+-name = "bytes"
+-version = "1.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "89b2fd2a0dcf38d7971e2194b6b6eebab45ae01067456a7fd93d5547a61b70be"
+-
+-[[package]]
+-name = "bytesize"
+-version = "1.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6c58ec36aac5066d5ca17df51b3e70279f5670a72102f5752cb7e7c856adfc70"
+-dependencies = [
+- "serde",
+-]
+-
+-[[package]]
+-name = "cc"
+-version = "1.0.79"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "50d30906286121d95be3d479533b458f87493b30a4b5f79a607db8f5d11aa91f"
+-
+-[[package]]
+-name = "cfg-if"
+-version = "1.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd"
+-
+-[[package]]
+-name = "clap"
+-version = "4.1.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ec0b0588d44d4d63a87dbd75c136c166bbfd9a86a31cb89e09906521c7d3f5e3"
+-dependencies = [
+- "bitflags",
+- "clap_derive",
+- "clap_lex",
+- "is-terminal",
+- "once_cell",
+- "strsim",
+- "termcolor",
+-]
+-
+-[[package]]
+-name = "clap_derive"
+-version = "4.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "684a277d672e91966334af371f1a7b5833f9aa00b07c84e92fbce95e00208ce8"
+-dependencies = [
+- "heck",
+- "proc-macro-error",
+- "proc-macro2",
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "clap_lex"
+-version = "0.3.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "783fe232adfca04f90f56201b26d79682d4cd2625e0bc7290b95123afe558ade"
+-dependencies = [
+- "os_str_bytes",
+-]
+-
+-[[package]]
+-name = "cpufeatures"
+-version = "0.2.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "28d997bd5e24a5928dd43e46dc529867e207907fe0b239c3477d924f7f2ca320"
+-dependencies = [
+- "libc",
+-]
+-
+-[[package]]
+-name = "crypto-common"
+-version = "0.1.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1bfb12502f3fc46cca1bb51ac28df9d618d813cdc3d2f25b9fe775a34af26bb3"
+-dependencies = [
+- "generic-array",
+- "typenum",
+-]
+-
+-[[package]]
+-name = "digest"
+-version = "0.10.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8168378f4e5023e7218c89c891c0fd8ecdb5e5e4f18cb78f38cf245dd021e76f"
+-dependencies = [
+- "block-buffer",
+- "crypto-common",
+-]
+-
+-[[package]]
+-name = "errno"
+-version = "0.2.8"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f639046355ee4f37944e44f60642c6f3a7efa3cf6b78c78a0d989a8ce6c396a1"
+-dependencies = [
+- "errno-dragonfly",
+- "libc",
+- "winapi",
+-]
+-
+-[[package]]
+-name = "errno-dragonfly"
+-version = "0.1.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "aa68f1b12764fab894d2755d2518754e71b4fd80ecfb822714a1206c2aab39bf"
+-dependencies = [
+- "cc",
+- "libc",
+-]
+-
+-[[package]]
+-name = "fnv"
+-version = "1.0.7"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
+-
+-[[package]]
+-name = "form_urlencoded"
+-version = "1.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a9c384f161156f5260c24a097c56119f9be8c798586aecc13afbcbe7b7e26bf8"
+-dependencies = [
+- "percent-encoding",
+-]
+-
+-[[package]]
+-name = "futures"
+-version = "0.3.26"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "13e2792b0ff0340399d58445b88fd9770e3489eff258a4cbc1523418f12abf84"
+-dependencies = [
+- "futures-channel",
+- "futures-core",
+- "futures-executor",
+- "futures-io",
+- "futures-sink",
+- "futures-task",
+- "futures-util",
+-]
+-
+-[[package]]
+-name = "futures-channel"
+-version = "0.3.26"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2e5317663a9089767a1ec00a487df42e0ca174b61b4483213ac24448e4664df5"
+-dependencies = [
+- "futures-core",
+- "futures-sink",
+-]
+-
+-[[package]]
+-name = "futures-core"
+-version = "0.3.26"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ec90ff4d0fe1f57d600049061dc6bb68ed03c7d2fbd697274c41805dcb3f8608"
+-
+-[[package]]
+-name = "futures-executor"
+-version = "0.3.26"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e8de0a35a6ab97ec8869e32a2473f4b1324459e14c29275d14b10cb1fd19b50e"
+-dependencies = [
+- "futures-core",
+- "futures-task",
+- "futures-util",
+-]
+-
+-[[package]]
+-name = "futures-io"
+-version = "0.3.26"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bfb8371b6fb2aeb2d280374607aeabfc99d95c72edfe51692e42d3d7f0d08531"
+-
+-[[package]]
+-name = "futures-macro"
+-version = "0.3.26"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "95a73af87da33b5acf53acfebdc339fe592ecf5357ac7c0a7734ab9d8c876a70"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "futures-sink"
+-version = "0.3.26"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f310820bb3e8cfd46c80db4d7fb8353e15dfff853a127158425f31e0be6c8364"
+-
+-[[package]]
+-name = "futures-task"
+-version = "0.3.26"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "dcf79a1bf610b10f42aea489289c5a2c478a786509693b80cd39c44ccd936366"
+-
+-[[package]]
+-name = "futures-util"
+-version = "0.3.26"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9c1d6de3acfef38d2be4b1f543f553131788603495be83da675e180c8d6b7bd1"
+-dependencies = [
+- "futures-channel",
+- "futures-core",
+- "futures-io",
+- "futures-macro",
+- "futures-sink",
+- "futures-task",
+- "memchr",
+- "pin-project-lite",
+- "pin-utils",
+- "slab",
+-]
+-
+-[[package]]
+-name = "generic-array"
+-version = "0.14.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bff49e947297f3312447abdca79f45f4738097cc82b06e72054d2223f601f1b9"
+-dependencies = [
+- "typenum",
+- "version_check",
+-]
+-
+-[[package]]
+-name = "getrandom"
+-version = "0.2.8"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c05aeb6a22b8f62540c194aac980f2115af067bfe15a0734d7277a768d396b31"
+-dependencies = [
+- "cfg-if",
+- "libc",
+- "wasi",
+-]
+-
+-[[package]]
+-name = "headers"
+-version = "0.3.8"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f3e372db8e5c0d213e0cd0b9be18be2aca3d44cf2fe30a9d46a65581cd454584"
+-dependencies = [
+- "base64",
+- "bitflags",
+- "bytes",
+- "headers-core",
+- "http",
+- "httpdate",
+- "mime",
+- "sha1",
+-]
+-
+-[[package]]
+-name = "headers-core"
+-version = "0.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7f66481bfee273957b1f20485a4ff3362987f85b2c236580d81b4eb7a326429"
+-dependencies = [
+- "http",
+-]
+-
+-[[package]]
+-name = "heck"
+-version = "0.4.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "95505c38b4572b2d910cecb0281560f54b440a19336cbbcb27bf6ce6adc6f5a8"
+-
+-[[package]]
+-name = "hermit-abi"
+-version = "0.2.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ee512640fe35acbfb4bb779db6f0d80704c2cacfa2e39b601ef3e3f47d1ae4c7"
+-dependencies = [
+- "libc",
+-]
+-
+-[[package]]
+-name = "hermit-abi"
+-version = "0.3.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fed44880c466736ef9a5c5b5facefb5ed0785676d0c02d612db14e54f0d84286"
+-
+-[[package]]
+-name = "http"
+-version = "0.2.9"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bd6effc99afb63425aff9b05836f029929e345a6148a14b7ecd5ab67af944482"
+-dependencies = [
+- "bytes",
+- "fnv",
+- "itoa",
+-]
+-
+-[[package]]
+-name = "http-body"
+-version = "0.4.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d5f38f16d184e36f2408a55281cd658ecbd3ca05cce6d6510a176eca393e26d1"
+-dependencies = [
+- "bytes",
+- "http",
+- "pin-project-lite",
+-]
+-
+-[[package]]
+-name = "http-range-header"
+-version = "0.3.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0bfe8eed0a9285ef776bb792479ea3834e8b94e13d615c2f66d03dd50a435a29"
+-
+-[[package]]
+-name = "httparse"
+-version = "1.8.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d897f394bad6a705d5f4104762e116a75639e470d80901eed05a860a95cb1904"
+-
+-[[package]]
+-name = "httpdate"
+-version = "1.0.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c4a1e36c821dbe04574f602848a19f742f4fb3c98d40449f11bcad18d6b17421"
+-
+-[[package]]
+-name = "humantime"
+-version = "2.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9a3a5bfb195931eeb336b2a7b4d761daec841b97f947d34394601737a7bba5e4"
+-
+-[[package]]
+-name = "humantime-serde"
+-version = "1.1.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "57a3db5ea5923d99402c94e9feb261dc5ee9b4efa158b0315f788cf549cc200c"
+-dependencies = [
+- "humantime",
+- "serde",
+-]
+-
+-[[package]]
+-name = "hyper"
+-version = "0.14.24"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5e011372fa0b68db8350aa7a248930ecc7839bf46d8485577d69f117a75f164c"
+-dependencies = [
+- "bytes",
+- "futures-channel",
+- "futures-core",
+- "futures-util",
+- "http",
+- "http-body",
+- "httparse",
+- "httpdate",
+- "itoa",
+- "pin-project-lite",
+- "socket2",
+- "tokio",
+- "tower-service",
+- "tracing",
+- "want",
+-]
+-
+-[[package]]
+-name = "indoc"
+-version = "1.0.9"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bfa799dd5ed20a7e349f3b4639aa80d74549c81716d9ec4f994c9b5815598306"
+-
+-[[package]]
+-name = "io-lifetimes"
+-version = "1.0.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1abeb7a0dd0f8181267ff8adc397075586500b81b28a73e8a0208b00fc170fb3"
+-dependencies = [
+- "libc",
+- "windows-sys 0.45.0",
+-]
+-
+-[[package]]
+-name = "is-terminal"
+-version = "0.4.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "22e18b0a45d56fe973d6db23972bf5bc46f988a4a2385deac9cc29572f09daef"
+-dependencies = [
+- "hermit-abi 0.3.1",
+- "io-lifetimes",
+- "rustix",
+- "windows-sys 0.45.0",
+-]
+-
+-[[package]]
+-name = "itoa"
+-version = "1.0.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fad582f4b9e86b6caa621cabeb0963332d92eea04729ab12892c2533951e6440"
+-
+-[[package]]
+-name = "lazy_static"
+-version = "1.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e2abad23fbc42b3700f2f279844dc832adb2b2eb069b2df918f455c4e18cc646"
+-
+-[[package]]
+-name = "libc"
+-version = "0.2.139"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "201de327520df007757c1f0adce6e827fe8562fbc28bfd9c15571c66ca1f5f79"
+-
+-[[package]]
+-name = "linux-raw-sys"
+-version = "0.1.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f051f77a7c8e6957c0696eac88f26b0117e54f52d3fc682ab19397a8812846a4"
+-
+-[[package]]
+-name = "lock_api"
+-version = "0.4.9"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "435011366fe56583b16cf956f9df0095b405b82d76425bc8981c0e22e60ec4df"
+-dependencies = [
+- "autocfg",
+- "scopeguard",
+-]
+-
+-[[package]]
+-name = "log"
+-version = "0.4.17"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "abb12e687cfb44aa40f41fc3978ef76448f9b6038cad6aef4259d3c095a2382e"
+-dependencies = [
+- "cfg-if",
+-]
+-
+-[[package]]
+-name = "matchit"
+-version = "0.7.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b87248edafb776e59e6ee64a79086f65890d3510f2c656c000bf2a7e8a0aea40"
+-
+-[[package]]
+-name = "matrix-http-rendezvous"
+-version = "0.1.12"
+-dependencies = [
+- "axum",
+- "base64ct",
+- "bytes",
+- "headers",
+- "hyper",
+- "mime",
+- "sha2",
+- "time",
+- "tokio",
+- "tower",
+- "tower-http",
+- "tracing",
+- "ulid",
+-]
+-
+-[[package]]
+-name = "matrix-http-rendezvous-server"
+-version = "0.1.12"
+-dependencies = [
+- "bytesize",
+- "clap",
+- "humantime",
+- "hyper",
+- "matrix-http-rendezvous",
+- "tokio",
+- "tracing",
+- "tracing-subscriber",
+-]
+-
+-[[package]]
+-name = "matrix-http-rendezvous-synapse"
+-version = "0.1.12"
+-dependencies = [
+- "anyhow",
+- "bytesize",
+- "http-body",
+- "humantime",
+- "humantime-serde",
+- "matrix-http-rendezvous",
+- "pyo3",
+- "pyo3-asyncio",
+- "pyo3-log",
+- "pyo3-matrix-synapse-module",
+- "serde",
+- "tokio",
+- "tower",
+- "tracing",
+-]
+-
+-[[package]]
+-name = "memchr"
+-version = "2.5.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2dffe52ecf27772e601905b7522cb4ef790d2cc203488bbd0e2fe85fcb74566d"
+-
+-[[package]]
+-name = "memoffset"
+-version = "0.8.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d61c719bcfbcf5d62b3a09efa6088de8c54bc0bfcd3ea7ae39fcc186108b8de1"
+-dependencies = [
+- "autocfg",
+-]
+-
+-[[package]]
+-name = "mime"
+-version = "0.3.16"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2a60c7ce501c71e03a9c9c0d35b861413ae925bd979cc7a4e30d060069aaac8d"
+-
+-[[package]]
+-name = "mio"
+-version = "0.8.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5b9d9a46eff5b4ff64b45a9e316a6d1e0bc719ef429cbec4dc630684212bfdf9"
+-dependencies = [
+- "libc",
+- "log",
+- "wasi",
+- "windows-sys 0.45.0",
+-]
+-
+-[[package]]
+-name = "nu-ansi-term"
+-version = "0.46.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "77a8165726e8236064dbb45459242600304b42a5ea24ee2948e18e023bf7ba84"
+-dependencies = [
+- "overload",
+- "winapi",
+-]
+-
+-[[package]]
+-name = "num_cpus"
+-version = "1.15.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0fac9e2da13b5eb447a6ce3d392f23a29d8694bff781bf03a16cd9ac8697593b"
+-dependencies = [
+- "hermit-abi 0.2.6",
+- "libc",
+-]
+-
+-[[package]]
+-name = "once_cell"
+-version = "1.17.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b7e5500299e16ebb147ae15a00a942af264cf3688f47923b8fc2cd5858f23ad3"
+-
+-[[package]]
+-name = "os_str_bytes"
+-version = "6.4.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9b7820b9daea5457c9f21c69448905d723fbd21136ccf521748f23fd49e723ee"
+-
+-[[package]]
+-name = "overload"
+-version = "0.1.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b15813163c1d831bf4a13c3610c05c0d03b39feb07f7e09fa234dac9b15aaf39"
+-
+-[[package]]
+-name = "parking_lot"
+-version = "0.12.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3742b2c103b9f06bc9fff0a37ff4912935851bee6d36f3c02bcc755bcfec228f"
+-dependencies = [
+- "lock_api",
+- "parking_lot_core",
+-]
+-
+-[[package]]
+-name = "parking_lot_core"
+-version = "0.9.7"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9069cbb9f99e3a5083476ccb29ceb1de18b9118cafa53e90c9551235de2b9521"
+-dependencies = [
+- "cfg-if",
+- "libc",
+- "redox_syscall",
+- "smallvec",
+- "windows-sys 0.45.0",
+-]
+-
+-[[package]]
+-name = "percent-encoding"
+-version = "2.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "478c572c3d73181ff3c2539045f6eb99e5491218eae919370993b890cdbdd98e"
+-
+-[[package]]
+-name = "pin-project"
+-version = "1.0.12"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ad29a609b6bcd67fee905812e544992d216af9d755757c05ed2d0e15a74c6ecc"
+-dependencies = [
+- "pin-project-internal",
+-]
+-
+-[[package]]
+-name = "pin-project-internal"
+-version = "1.0.12"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "069bdb1e05adc7a8990dce9cc75370895fbe4e3d58b9b73bf1aee56359344a55"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "pin-project-lite"
+-version = "0.2.9"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e0a7ae3ac2f1173085d398531c705756c94a4c56843785df85a60c1a0afac116"
+-
+-[[package]]
+-name = "pin-utils"
+-version = "0.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8b870d8c151b6f2fb93e84a13146138f05d02ed11c7e7c54f8826aaaf7c9f184"
+-
+-[[package]]
+-name = "ppv-lite86"
+-version = "0.2.17"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5b40af805b3121feab8a3c29f04d8ad262fa8e0561883e7653e024ae4479e6de"
+-
+-[[package]]
+-name = "proc-macro-error"
+-version = "1.0.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "da25490ff9892aab3fcf7c36f08cfb902dd3e71ca0f9f9517bea02a73a5ce38c"
+-dependencies = [
+- "proc-macro-error-attr",
+- "proc-macro2",
+- "quote",
+- "syn",
+- "version_check",
+-]
+-
+-[[package]]
+-name = "proc-macro-error-attr"
+-version = "1.0.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a1be40180e52ecc98ad80b184934baf3d0d29f979574e439af5a55274b35f869"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "version_check",
+-]
+-
+-[[package]]
+-name = "proc-macro2"
+-version = "1.0.51"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5d727cae5b39d21da60fa540906919ad737832fe0b1c165da3a34d6548c849d6"
+-dependencies = [
+- "unicode-ident",
+-]
+-
+-[[package]]
+-name = "pyo3"
+-version = "0.18.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "06a3d8e8a46ab2738109347433cb7b96dffda2e4a218b03ef27090238886b147"
+-dependencies = [
+- "anyhow",
+- "cfg-if",
+- "indoc",
+- "libc",
+- "memoffset",
+- "parking_lot",
+- "pyo3-build-config",
+- "pyo3-ffi",
+- "pyo3-macros",
+- "unindent",
+-]
+-
+-[[package]]
+-name = "pyo3-asyncio"
+-version = "0.18.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d3564762e37035cfc486228e10b0528460fa026d681b5763873c693aa0d5c260"
+-dependencies = [
+- "futures",
+- "once_cell",
+- "pin-project-lite",
+- "pyo3",
+- "tokio",
+-]
+-
+-[[package]]
+-name = "pyo3-build-config"
+-version = "0.18.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "75439f995d07ddfad42b192dfcf3bc66a7ecfd8b4a1f5f6f046aa5c2c5d7677d"
+-dependencies = [
+- "once_cell",
+- "target-lexicon",
+-]
+-
+-[[package]]
+-name = "pyo3-ffi"
+-version = "0.18.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "839526a5c07a17ff44823679b68add4a58004de00512a95b6c1c98a6dcac0ee5"
+-dependencies = [
+- "libc",
+- "pyo3-build-config",
+-]
+-
+-[[package]]
+-name = "pyo3-log"
+-version = "0.8.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f9c8b57fe71fb5dcf38970ebedc2b1531cf1c14b1b9b4c560a182a57e115575c"
+-dependencies = [
+- "arc-swap",
+- "log",
+- "pyo3",
+-]
+-
+-[[package]]
+-name = "pyo3-macros"
+-version = "0.18.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bd44cf207476c6a9760c4653559be4f206efafb924d3e4cbf2721475fc0d6cc5"
+-dependencies = [
+- "proc-macro2",
+- "pyo3-macros-backend",
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "pyo3-macros-backend"
+-version = "0.18.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "dc1f43d8e30460f36350d18631ccf85ded64c059829208fe680904c65bcd0a4c"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "pyo3-matrix-synapse-module"
+-version = "0.1.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e2662b4194d2d4c9fb7557d6dbe9194aadcc869168c1d934a06f8115db70d251"
+-dependencies = [
+- "bytes",
+- "http",
+- "http-body",
+- "pyo3",
+- "pyo3-asyncio",
+- "pyo3-twisted-web",
+- "serde",
+- "serde_json",
+- "serde_path_to_error",
+- "tower-service",
+- "tracing",
+-]
+-
+-[[package]]
+-name = "pyo3-twisted-web"
+-version = "0.1.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d2fcbe795dddc1b3f4c0ded59b91bbcdcf605abc4e808a9a0b1b93882ea1390a"
+-dependencies = [
+- "bytes",
+- "futures-util",
+- "http",
+- "http-body",
+- "pyo3",
+- "pyo3-asyncio",
+- "tower",
+-]
+-
+-[[package]]
+-name = "quote"
+-version = "1.0.23"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8856d8364d252a14d474036ea1358d63c9e6965c8e5c1885c18f73d70bff9c7b"
+-dependencies = [
+- "proc-macro2",
+-]
+-
+-[[package]]
+-name = "rand"
+-version = "0.8.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "34af8d1a0e25924bc5b7c43c079c942339d8f0a8b57c39049bef581b46327404"
+-dependencies = [
+- "libc",
+- "rand_chacha",
+- "rand_core",
+-]
+-
+-[[package]]
+-name = "rand_chacha"
+-version = "0.3.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e6c10a63a0fa32252be49d21e7709d4d4baf8d231c2dbce1eaa8141b9b127d88"
+-dependencies = [
+- "ppv-lite86",
+- "rand_core",
+-]
+-
+-[[package]]
+-name = "rand_core"
+-version = "0.6.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c"
+-dependencies = [
+- "getrandom",
+-]
+-
+-[[package]]
+-name = "redox_syscall"
+-version = "0.2.16"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fb5a58c1855b4b6819d59012155603f0b22ad30cad752600aadfcb695265519a"
+-dependencies = [
+- "bitflags",
+-]
+-
+-[[package]]
+-name = "rustix"
+-version = "0.36.8"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f43abb88211988493c1abb44a70efa56ff0ce98f233b7b276146f1f3f7ba9644"
+-dependencies = [
+- "bitflags",
+- "errno",
+- "io-lifetimes",
+- "libc",
+- "linux-raw-sys",
+- "windows-sys 0.45.0",
+-]
+-
+-[[package]]
+-name = "rustversion"
+-version = "1.0.11"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5583e89e108996506031660fe09baa5011b9dd0341b89029313006d1fb508d70"
+-
+-[[package]]
+-name = "ryu"
+-version = "1.0.12"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7b4b9743ed687d4b4bcedf9ff5eaa7398495ae14e61cba0a295704edbc7decde"
+-
+-[[package]]
+-name = "scopeguard"
+-version = "1.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d29ab0c6d3fc0ee92fe66e2d99f700eab17a8d57d1c1d3b748380fb20baa78cd"
+-
+-[[package]]
+-name = "serde"
+-version = "1.0.152"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bb7d1f0d3021d347a83e556fc4683dea2ea09d87bccdf88ff5c12545d89d5efb"
+-dependencies = [
+- "serde_derive",
+-]
+-
+-[[package]]
+-name = "serde_derive"
+-version = "1.0.152"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "af487d118eecd09402d70a5d72551860e788df87b464af30e5ea6a38c75c541e"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "serde_json"
+-version = "1.0.93"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cad406b69c91885b5107daf2c29572f6c8cdb3c66826821e286c533490c0bc76"
+-dependencies = [
+- "itoa",
+- "ryu",
+- "serde",
+-]
+-
+-[[package]]
+-name = "serde_path_to_error"
+-version = "0.1.9"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "26b04f22b563c91331a10074bda3dd5492e3cc39d56bd557e91c0af42b6c7341"
+-dependencies = [
+- "serde",
+-]
+-
+-[[package]]
+-name = "serde_urlencoded"
+-version = "0.7.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d3491c14715ca2294c4d6a88f15e84739788c1d030eed8c110436aafdaa2f3fd"
+-dependencies = [
+- "form_urlencoded",
+- "itoa",
+- "ryu",
+- "serde",
+-]
+-
+-[[package]]
+-name = "sha1"
+-version = "0.10.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f04293dc80c3993519f2d7f6f511707ee7094fe0c6d3406feb330cdb3540eba3"
+-dependencies = [
+- "cfg-if",
+- "cpufeatures",
+- "digest",
+-]
+-
+-[[package]]
+-name = "sha2"
+-version = "0.10.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "82e6b795fe2e3b1e845bafcb27aa35405c4d47cdfc92af5fc8d3002f76cebdc0"
+-dependencies = [
+- "cfg-if",
+- "cpufeatures",
+- "digest",
+-]
+-
+-[[package]]
+-name = "sharded-slab"
+-version = "0.1.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "900fba806f70c630b0a382d0d825e17a0f19fcd059a2ade1ff237bcddf446b31"
+-dependencies = [
+- "lazy_static",
+-]
+-
+-[[package]]
+-name = "signal-hook-registry"
+-version = "1.4.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d8229b473baa5980ac72ef434c4415e70c4b5e71b423043adb4ba059f89c99a1"
+-dependencies = [
+- "libc",
+-]
+-
+-[[package]]
+-name = "slab"
+-version = "0.4.8"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6528351c9bc8ab22353f9d776db39a20288e8d6c37ef8cfe3317cf875eecfc2d"
+-dependencies = [
+- "autocfg",
+-]
+-
+-[[package]]
+-name = "smallvec"
+-version = "1.10.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a507befe795404456341dfab10cef66ead4c041f62b8b11bbb92bffe5d0953e0"
+-
+-[[package]]
+-name = "socket2"
+-version = "0.4.7"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "02e2d2db9033d13a1567121ddd7a095ee144db4e1ca1b1bda3419bc0da294ebd"
+-dependencies = [
+- "libc",
+- "winapi",
+-]
+-
+-[[package]]
+-name = "strsim"
+-version = "0.10.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "73473c0e59e6d5812c5dfe2a064a6444949f089e20eec9a2e5506596494e4623"
+-
+-[[package]]
+-name = "syn"
+-version = "1.0.107"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1f4064b5b16e03ae50984a5a8ed5d4f8803e6bc1fd170a3cda91a1be4b18e3f5"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "unicode-ident",
+-]
+-
+-[[package]]
+-name = "sync_wrapper"
+-version = "0.1.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2047c6ded9c721764247e62cd3b03c09ffc529b2ba5b10ec482ae507a4a70160"
+-
+-[[package]]
+-name = "target-lexicon"
+-version = "0.12.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8ae9980cab1db3fceee2f6c6f643d5d8de2997c58ee8d25fb0cc8a9e9e7348e5"
+-
+-[[package]]
+-name = "termcolor"
+-version = "1.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "be55cf8942feac5c765c2c993422806843c9a9a45d4d5c407ad6dd2ea95eb9b6"
+-dependencies = [
+- "winapi-util",
+-]
+-
+-[[package]]
+-name = "thread_local"
+-version = "1.1.7"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3fdd6f064ccff2d6567adcb3873ca630700f00b5ad3f060c25b5dcfd9a4ce152"
+-dependencies = [
+- "cfg-if",
+- "once_cell",
+-]
+-
+-[[package]]
+-name = "time"
+-version = "0.3.19"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "53250a3b3fed8ff8fd988587d8925d26a83ac3845d9e03b220b37f34c2b8d6c2"
+-dependencies = [
+- "serde",
+- "time-core",
+-]
+-
+-[[package]]
+-name = "time-core"
+-version = "0.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2e153e1f1acaef8acc537e68b44906d2db6436e2b35ac2c6b42640fff91f00fd"
+-
+-[[package]]
+-name = "tokio"
+-version = "1.25.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c8e00990ebabbe4c14c08aca901caed183ecd5c09562a12c824bb53d3c3fd3af"
+-dependencies = [
+- "autocfg",
+- "libc",
+- "mio",
+- "num_cpus",
+- "pin-project-lite",
+- "signal-hook-registry",
+- "socket2",
+- "tokio-macros",
+- "windows-sys 0.42.0",
+-]
+-
+-[[package]]
+-name = "tokio-macros"
+-version = "1.8.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d266c00fde287f55d3f1c3e96c500c362a2b8c695076ec180f27918820bc6df8"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "tower"
+-version = "0.4.13"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b8fa9be0de6cf49e536ce1851f987bd21a43b771b09473c3549a6c853db37c1c"
+-dependencies = [
+- "futures-core",
+- "futures-util",
+- "pin-project",
+- "pin-project-lite",
+- "tokio",
+- "tower-layer",
+- "tower-service",
+- "tracing",
+-]
+-
+-[[package]]
+-name = "tower-http"
+-version = "0.3.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f873044bf02dd1e8239e9c1293ea39dad76dc594ec16185d0a1bf31d8dc8d858"
+-dependencies = [
+- "bitflags",
+- "bytes",
+- "futures-core",
+- "futures-util",
+- "http",
+- "http-body",
+- "http-range-header",
+- "pin-project-lite",
+- "tower",
+- "tower-layer",
+- "tower-service",
+-]
+-
+-[[package]]
+-name = "tower-layer"
+-version = "0.3.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c20c8dbed6283a09604c3e69b4b7eeb54e298b8a600d4d5ecb5ad39de609f1d0"
+-
+-[[package]]
+-name = "tower-service"
+-version = "0.3.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b6bc1c9ce2b5135ac7f93c72918fc37feb872bdc6a5533a8b85eb4b86bfdae52"
+-
+-[[package]]
+-name = "tracing"
+-version = "0.1.37"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8ce8c33a8d48bd45d624a6e523445fd21ec13d3653cd51f681abf67418f54eb8"
+-dependencies = [
+- "cfg-if",
+- "log",
+- "pin-project-lite",
+- "tracing-attributes",
+- "tracing-core",
+-]
+-
+-[[package]]
+-name = "tracing-attributes"
+-version = "0.1.23"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4017f8f45139870ca7e672686113917c71c7a6e02d4924eda67186083c03081a"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "tracing-core"
+-version = "0.1.30"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "24eb03ba0eab1fd845050058ce5e616558e8f8d8fca633e6b163fe25c797213a"
+-dependencies = [
+- "once_cell",
+- "valuable",
+-]
+-
+-[[package]]
+-name = "tracing-log"
+-version = "0.1.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "78ddad33d2d10b1ed7eb9d1f518a5674713876e97e5bb9b7345a7984fbb4f922"
+-dependencies = [
+- "lazy_static",
+- "log",
+- "tracing-core",
+-]
+-
+-[[package]]
+-name = "tracing-subscriber"
+-version = "0.3.16"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a6176eae26dd70d0c919749377897b54a9276bd7061339665dd68777926b5a70"
+-dependencies = [
+- "nu-ansi-term",
+- "sharded-slab",
+- "smallvec",
+- "thread_local",
+- "tracing-core",
+- "tracing-log",
+-]
+-
+-[[package]]
+-name = "try-lock"
+-version = "0.2.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3528ecfd12c466c6f163363caf2d02a71161dd5e1cc6ae7b34207ea2d42d81ed"
+-
+-[[package]]
+-name = "typenum"
+-version = "1.16.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "497961ef93d974e23eb6f433eb5fe1b7930b659f06d12dec6fc44a8f554c0bba"
+-
+-[[package]]
+-name = "ulid"
+-version = "1.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "13a3aaa69b04e5b66cc27309710a569ea23593612387d67daaf102e73aa974fd"
+-dependencies = [
+- "rand",
+- "serde",
+-]
+-
+-[[package]]
+-name = "unicode-ident"
+-version = "1.0.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "84a22b9f218b40614adcb3f4ff08b703773ad44fa9423e4e0d346d5db86e4ebc"
+-
+-[[package]]
+-name = "unindent"
+-version = "0.1.11"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e1766d682d402817b5ac4490b3c3002d91dfa0d22812f341609f97b08757359c"
+-
+-[[package]]
+-name = "valuable"
+-version = "0.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "830b7e5d4d90034032940e4ace0d9a9a057e7a45cd94e6c007832e39edb82f6d"
+-
+-[[package]]
+-name = "version_check"
+-version = "0.9.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "49874b5167b65d7193b8aba1567f5c7d93d001cafc34600cee003eda787e483f"
+-
+-[[package]]
+-name = "want"
+-version = "0.3.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1ce8a968cb1cd110d136ff8b819a556d6fb6d919363c61534f6860c7eb172ba0"
+-dependencies = [
+- "log",
+- "try-lock",
+-]
+-
+-[[package]]
+-name = "wasi"
+-version = "0.11.0+wasi-snapshot-preview1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9c8d87e72b64a3b4db28d11ce29237c246188f4f51057d65a7eab63b7987e423"
+-
+-[[package]]
+-name = "winapi"
+-version = "0.3.9"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5c839a674fcd7a98952e593242ea400abe93992746761e38641405d28b00f419"
+-dependencies = [
+- "winapi-i686-pc-windows-gnu",
+- "winapi-x86_64-pc-windows-gnu",
+-]
+-
+-[[package]]
+-name = "winapi-i686-pc-windows-gnu"
+-version = "0.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6"
+-
+-[[package]]
+-name = "winapi-util"
+-version = "0.1.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "70ec6ce85bb158151cae5e5c87f95a8e97d2c0c4b001223f33a334e3ce5de178"
+-dependencies = [
+- "winapi",
+-]
+-
+-[[package]]
+-name = "winapi-x86_64-pc-windows-gnu"
+-version = "0.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
+-
+-[[package]]
+-name = "windows-sys"
+-version = "0.42.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5a3e1820f08b8513f676f7ab6c1f99ff312fb97b553d30ff4dd86f9f15728aa7"
+-dependencies = [
+- "windows_aarch64_gnullvm",
+- "windows_aarch64_msvc",
+- "windows_i686_gnu",
+- "windows_i686_msvc",
+- "windows_x86_64_gnu",
+- "windows_x86_64_gnullvm",
+- "windows_x86_64_msvc",
+-]
+-
+-[[package]]
+-name = "windows-sys"
+-version = "0.45.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "75283be5efb2831d37ea142365f009c02ec203cd29a3ebecbc093d52315b66d0"
+-dependencies = [
+- "windows-targets",
+-]
+-
+-[[package]]
+-name = "windows-targets"
+-version = "0.42.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8e2522491fbfcd58cc84d47aeb2958948c4b8982e9a2d8a2a35bbaed431390e7"
+-dependencies = [
+- "windows_aarch64_gnullvm",
+- "windows_aarch64_msvc",
+- "windows_i686_gnu",
+- "windows_i686_msvc",
+- "windows_x86_64_gnu",
+- "windows_x86_64_gnullvm",
+- "windows_x86_64_msvc",
+-]
+-
+-[[package]]
+-name = "windows_aarch64_gnullvm"
+-version = "0.42.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8c9864e83243fdec7fc9c5444389dcbbfd258f745e7853198f365e3c4968a608"
+-
+-[[package]]
+-name = "windows_aarch64_msvc"
+-version = "0.42.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4c8b1b673ffc16c47a9ff48570a9d85e25d265735c503681332589af6253c6c7"
+-
+-[[package]]
+-name = "windows_i686_gnu"
+-version = "0.42.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "de3887528ad530ba7bdbb1faa8275ec7a1155a45ffa57c37993960277145d640"
+-
+-[[package]]
+-name = "windows_i686_msvc"
+-version = "0.42.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bf4d1122317eddd6ff351aa852118a2418ad4214e6613a50e0191f7004372605"
+-
+-[[package]]
+-name = "windows_x86_64_gnu"
+-version = "0.42.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c1040f221285e17ebccbc2591ffdc2d44ee1f9186324dd3e84e99ac68d699c45"
+-
+-[[package]]
+-name = "windows_x86_64_gnullvm"
+-version = "0.42.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "628bfdf232daa22b0d64fdb62b09fcc36bb01f05a3939e20ab73aaf9470d0463"
+-
+-[[package]]
+-name = "windows_x86_64_msvc"
+-version = "0.42.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "447660ad36a13288b1db4d4248e857b510e8c3a225c822ba4fb748c0aafecffd"
+diff --git a/pkgs/servers/matrix-synapse/plugins/rendezvous.nix b/pkgs/servers/matrix-synapse/plugins/rendezvous.nix
+deleted file mode 100644
+index ab4bb4aa8e78..000000000000
+--- a/pkgs/servers/matrix-synapse/plugins/rendezvous.nix
++++ /dev/null
+@@ -1,50 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  rustPlatform,
+-  setuptools-rust,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "matrix-http-rendezvous-synapse";
+-  version = "0.1.12";
+-  format = "pyproject";
+-
+-  src = fetchFromGitHub {
+-    owner = "matrix-org";
+-    repo = "rust-http-rendezvous-server";
+-    rev = "v${version}";
+-    sha256 = "sha256-minwa+7HLTNSBtBtt5pnoHsFnNEh834nsVw80+FIQi8=";
+-  };
+-
+-  postPatch = ''
+-    cp ${./rendezvous-Cargo.lock} Cargo.lock
+-  '';
+-
+-  cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit src postPatch;
+-    name = "${pname}-${version}";
+-    hash = "sha256-CDUyH08s96xUy0VhK+4ym0w9IgAq9P1UjUipVjlpl9c=";
+-  };
+-
+-  nativeBuildInputs =
+-    [
+-      setuptools-rust
+-    ]
+-    ++ (with rustPlatform; [
+-      cargoSetupHook
+-      maturinBuildHook
+-    ]);
+-
+-  buildAndTestSubdir = "synapse";
+-
+-  pythonImportsCheck = [ "matrix_http_rendezvous_synapse" ];
+-
+-  meta = with lib; {
+-    description = "Implementation of MSC3886: Simple rendezvous capability";
+-    homepage = "https://github.com/matrix-org/rust-http-rendezvous-server";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ SuperSandro2000 ];
+-  };
+-}
+diff --git a/pkgs/servers/matrix-synapse/plugins/s3-storage-provider.nix b/pkgs/servers/matrix-synapse/plugins/s3-storage-provider.nix
+deleted file mode 100644
+index 82a8d0046b3e..000000000000
+--- a/pkgs/servers/matrix-synapse/plugins/s3-storage-provider.nix
++++ /dev/null
+@@ -1,63 +0,0 @@
+-{
+-  lib,
+-  boto3,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  humanize,
+-  matrix-synapse-unwrapped,
+-  pythonOlder,
+-  tqdm,
+-  twisted,
+-  psycopg2,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "matrix-synapse-s3-storage-provider";
+-  version = "1.5.0";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchFromGitHub {
+-    owner = "matrix-org";
+-    repo = "synapse-s3-storage-provider";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-Nv8NkzOcUDX17N7Lyx/NT1vXztiRNaTYIAWNPHxgxJ4=";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "humanize>=0.5.1,<0.6" "humanize>=0.5.1"
+-  '';
+-
+-  buildInputs = [
+-    matrix-synapse-unwrapped
+-  ];
+-
+-  propagatedBuildInputs =
+-    [
+-      boto3
+-      humanize
+-      tqdm
+-      twisted
+-      psycopg2
+-    ]
+-    # For the s3_media_upload script
+-    ++ matrix-synapse-unwrapped.propagatedBuildInputs;
+-
+-  # Tests need network access
+-  doCheck = false;
+-
+-  pythonImportsCheck = [
+-    "s3_storage_provider"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Synapse storage provider to fetch and store media in Amazon S3";
+-    mainProgram = "s3_media_upload";
+-    homepage = "https://github.com/matrix-org/synapse-s3-storage-provider";
+-    changelog = "https://github.com/matrix-org/synapse-s3-storage-provider/releases/tag/v${version}";
+-    license = licenses.asl20;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/servers/matrix-synapse/plugins/shared-secret-auth.nix b/pkgs/servers/matrix-synapse/plugins/shared-secret-auth.nix
+deleted file mode 100644
+index d2455a0009b2..000000000000
+--- a/pkgs/servers/matrix-synapse/plugins/shared-secret-auth.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  matrix-synapse-unwrapped,
+-  twisted,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "matrix-synapse-shared-secret-auth";
+-  version = "2.0.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "devture";
+-    repo = "matrix-synapse-shared-secret-auth";
+-    rev = version;
+-    sha256 = "sha256-qzXKwTEOMtdvsxoU3Xh3vQyhK+Q18LfkeSts7EyDIXE=";
+-  };
+-
+-  doCheck = false;
+-  pythonImportsCheck = [ "shared_secret_authenticator" ];
+-
+-  buildInputs = [ matrix-synapse-unwrapped ];
+-  propagatedBuildInputs = [ twisted ];
+-
+-  meta = with lib; {
+-    description = "Shared Secret Authenticator password provider module for Matrix Synapse";
+-    homepage = "https://github.com/devture/matrix-synapse-shared-secret-auth";
+-    license = licenses.agpl3Plus;
+-    maintainers = with maintainers; [ sumnerevans ];
+-  };
+-}
+diff --git a/pkgs/servers/matrix-synapse/wrapper.nix b/pkgs/servers/matrix-synapse/wrapper.nix
+deleted file mode 100644
+index 084816b1f383..000000000000
+--- a/pkgs/servers/matrix-synapse/wrapper.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  makeWrapper,
+-  matrix-synapse-unwrapped,
+-  extras ?
+-    [
+-      "postgres"
+-      "url-preview"
+-      "user-search"
+-    ]
+-    ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform matrix-synapse-unwrapped.python.pkgs.systemd) "systemd",
+-  plugins ? [ ],
+-  ...
+-}:
+-
+-let
+-  extraPackages = lib.concatMap (extra: matrix-synapse-unwrapped.optional-dependencies.${extra}) (
+-    lib.unique extras
+-  );
+-
+-  pythonEnv = matrix-synapse-unwrapped.python.buildEnv.override {
+-    extraLibs = extraPackages ++ plugins;
+-  };
+-
+-  searchPath = "${pythonEnv}/${matrix-synapse-unwrapped.python.sitePackages}";
+-in
+-stdenv.mkDerivation {
+-  name = (lib.appendToName "wrapped" matrix-synapse-unwrapped).name;
+-
+-  nativeBuildInputs = [
+-    makeWrapper
+-  ];
+-
+-  buildCommand = ''
+-    for bin in ${matrix-synapse-unwrapped}/bin/*; do
+-      echo $bin
+-      makeWrapper "$bin" "$out/bin/$(basename $bin)" \
+-        --set PYTHONPATH ${searchPath}
+-    done;
+-  '';
+-
+-  passthru = {
+-    unwrapped = matrix-synapse-unwrapped;
+-
+-    # for backward compatibility
+-    inherit (matrix-synapse-unwrapped) plugins tests tools;
+-  };
+-
+-  # Carry the maintainer, licenses, and various useful information.
+-  inherit (matrix-synapse-unwrapped) meta;
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5fa2de85822b..0cc0c3af25f5 100644
+index 0cc0c3af25f5..278cc5f41844 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3943,10 +3943,6 @@ with pkgs;
-   matrix-synapse-unwrapped = callPackage ../servers/matrix-synapse/default.nix { };
+@@ -3939,8 +3939,6 @@ with pkgs;
+ 
+   maskromtool = qt6Packages.callPackage ../tools/graphics/maskromtool { };
+ 
+-  matrix-synapse = callPackage ../servers/matrix-synapse/wrapper.nix { };
+-  matrix-synapse-unwrapped = callPackage ../servers/matrix-synapse/default.nix { };
    matrix-synapse-plugins = recurseIntoAttrs matrix-synapse-unwrapped.plugins;
  
--  matrix-appservice-slack = callPackage ../servers/matrix-synapse/matrix-appservice-slack {
--    matrix-sdk-crypto-nodejs = matrix-sdk-crypto-nodejs-0_1_0-beta_3;
--    nodejs = nodejs_18;
--
    matrix-appservice-discord = callPackage ../servers/matrix-appservice-discord { };
- 
-   maubot = with python3Packages; toPythonApplication maubot;

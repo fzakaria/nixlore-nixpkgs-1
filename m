@@ -1,13 +1,13 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trilinos: remove dangling symlink to fix build
-Date: Sun, 16 Feb 2025 23:39:38 +0000
-Message-ID: <382649.c2661679674@nixpkgs.nixlore.dev>
-In-Reply-To: <382649@nixpkgs.nixlore.dev>
-References: <382649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedrive: 2.5.3 -> 2.5.4
+Date: Sun, 16 Feb 2025 23:39:40 +0000
+Message-ID: <382671.c2661679692@nixpkgs.nixlore.dev>
+In-Reply-To: <382671@nixpkgs.nixlore.dev>
+References: <382671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382649#issuecomment-2661679674
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382671#issuecomment-2661679692
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 382649`
+Command: `nixpkgs-review pr 382671`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :fast_forward: 4 packages marked as broken and skipped:
+  :white_check_mark: 5 packages built:
 
-- xyce
-- xyce-parallel
-- xyce-parallel.doc
-- xyce.doc
-
-  :x: 2 packages failed to build:
-
-- trilinos
-- trilinos-mpi
+- onedrive
+- onedrive.doc
+- onedrive.man
+- onedrivegui
+- onedrivegui.dist

@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chezmoi: 2.59.0 -> 2.59.1
-Date: Sun, 16 Feb 2025 10:09:50 +0000
-Message-ID: <382528.patch.bd4149c9c628@nixpkgs.nixlore.dev>
-In-Reply-To: <382528@nixpkgs.nixlore.dev>
-References: <382528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elm-land: Rewrite and migrate from elmPackages to pkgs/by-name
+Date: Sun, 16 Feb 2025 10:15:38 +0000
+Message-ID: <382369.c2661359907@nixpkgs.nixlore.dev>
+In-Reply-To: <382369@nixpkgs.nixlore.dev>
+References: <382369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382528/commits/bd4149c9c62857a482b667b68dea3e6bff5827df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382369#issuecomment-2661359907
+X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chezmoi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> lsof -i :1234
 
-diff --git a/pkgs/by-name/ch/chezmoi/package.nix b/pkgs/by-name/ch/chezmoi/package.nix
-index 24844e9279fa..d0fa856548e6 100644
---- a/pkgs/by-name/ch/chezmoi/package.nix
-+++ b/pkgs/by-name/ch/chezmoi/package.nix
-@@ -8,16 +8,16 @@
- let
-   argset = {
-     pname = "chezmoi";
--    version = "2.59.0";
-+    version = "2.59.1";
- 
-     src = fetchFromGitHub {
-       owner = "twpayne";
-       repo = "chezmoi";
-       rev = "v${argset.version}";
--      hash = "sha256-IppCF5WWYgGOLIN9cJiyj2YwzVt0QLnEVwcTySu9oTM=";
-+      hash = "sha256-JLs/Okimh7E1Q3eaJSSbAO7LX9UWw6lEnKn0EycHdKA=";
-     };
- 
--    vendorHash = "sha256-fgwrh1o4Y1DUr9DFFS/zgJ0ibw0AtaqQxib2CQ36Ykw=";
-+    vendorHash = "sha256-iiXCg0x9Y/xRs+biLqKPCS7NHYP49Uk436bfWHLvqYk=";
- 
-     nativeBuildInputs = [
-       installShellFiles
+```
+COMMAND     PID USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+node       7231 zupo   13u  IPv4 0xf221e680ffb1b9d6      0t0  TCP *:search-agent (LISTEN)
+ssh       87800 zupo    5u  IPv6 0x8dc076cf21014dda      0t0  TCP localhost:search-agent (LISTEN)
+ssh       87800 zupo    6u  IPv4 0x16cc71eabb3ccfdf      0t0  TCP localhost:search-agent (LISTEN)
+Google    99313 zupo   38u  IPv6 0x731ae9acde4f50c3      0t0  TCP localhost:49474->localhost:search-agent (CLOSE_WAIT)
+```
+
+`elm-land build` seems to work fine.

@@ -1,15 +1,17 @@
-From: "Xaver106" <Xaver106@users.noreply.github.com>
+From: "XBagon" <XBagon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunatask: 2.0.13 -> 2.0.16
-Date: Sun, 16 Feb 2025 16:25:49 +0000
-Message-ID: <382330.c2661510687@nixpkgs.nixlore.dev>
-In-Reply-To: <382330@nixpkgs.nixlore.dev>
-References: <382330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proto: 0.44.4 -> 0.46.0
+Date: Sun, 16 Feb 2025 16:34:38 +0000
+Message-ID: <382538.r2619669333@nixpkgs.nixlore.dev>
+In-Reply-To: <382538@nixpkgs.nixlore.dev>
+References: <382538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382330#issuecomment-2661510687
-X-GitHub-Login: Xaver106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382538#pullrequestreview-2619669333
+X-GitHub-Login: XBagon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will do. Thanks for checking.
+Approved.
+
+Reviewed-by: XBagon <XBagon@users.noreply.github.com>

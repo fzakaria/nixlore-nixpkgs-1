@@ -1,51 +1,27 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] igir: 2.11.0 -> 3.0.2, adding support for darwin
-Date: Sat, 15 Feb 2025 10:27:02 +0000
-Message-ID: <372184.r2619372373@nixpkgs.nixlore.dev>
-In-Reply-To: <372184@nixpkgs.nixlore.dev>
-References: <372184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bs-manager: init at 1.5.2
+Date: Sun, 16 Feb 2025 19:11:31 +0000
+Message-ID: <372403.rc1957393426@nixpkgs.nixlore.dev>
+In-Reply-To: <372403.patch.b712cb147338@nixpkgs.nixlore.dev>
+References: <372403@nixpkgs.nixlore.dev> <372403.patch.b712cb147338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372184#pullrequestreview-2619372373
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372403#discussion_r1957393426
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/bs/bs-manager/package.nix b/pkgs/by-name/bs/bs-manager/package.nix
+> @@ -0,0 +1,170 @@
+> [...]
+> +    changelog = "https://github.com/Zagrios/bs-manager/blob/master/CHANGELOG.md";
+> +    description = "Your Beat Saber Assistant";
+> +    homepage = "https://github.com/Zagrios/bs-manager";
+> +    license = lib.licenses.gpl3Only;
+> +    mainProgram = "bs-manager";
+> +    maintainers = with lib.maintainers; [ mistyttm ];
+> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+> +  };
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 372184`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- igir
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- igir
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- igir
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- igir
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+This should declare `meta.platforms = [ "x86_64-linux" ];`

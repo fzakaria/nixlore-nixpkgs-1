@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.openai: 1.61.1 -> 1.63.0
-Date: Sun, 16 Feb 2025 20:16:10 +0000
-Message-ID: <381861.c2661598476@nixpkgs.nixlore.dev>
-In-Reply-To: <381861@nixpkgs.nixlore.dev>
-References: <381861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lerna: repackage with buildNpmPackage
+Date: Sun, 16 Feb 2025 20:36:49 +0000
+Message-ID: <381617.c2661606668@nixpkgs.nixlore.dev>
+In-Reply-To: <381617@nixpkgs.nixlore.dev>
+References: <381617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381861#issuecomment-2661598476
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381617#issuecomment-2661606668
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, as the rebuild was 100s of packages.
+Since we now commit the lockfile, do we really need to keep 2 versions? is version 8 not enough?

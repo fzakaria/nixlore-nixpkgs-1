@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djbdns: Fix compile warnings and errors
-Date: Sun, 16 Feb 2025 12:50:01 +0000
-Message-ID: <381697.c2661417768@nixpkgs.nixlore.dev>
-In-Reply-To: <381697@nixpkgs.nixlore.dev>
-References: <381697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.24.3 -> 0.25.0
+Date: Sun, 16 Feb 2025 13:06:35 +0000
+Message-ID: <381690.merged.1739711195@nixpkgs.nixlore.dev>
+In-Reply-To: <381690@nixpkgs.nixlore.dev>
+References: <381690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381697#issuecomment-2661417768
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381690
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As this patch is quite large (at least to me, as I am not a C person at all), I would like to have someone from the security team perhaps have a look? Not sure how widely used the package is, so... :shrug: 
-
-@mweinelt maybe?
+Merged into master as 3ad95c1f8d12a40ae59a76a80945539adba0dcca.

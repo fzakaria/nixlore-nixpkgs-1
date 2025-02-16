@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashmq: 1.19.0 -> 1.20.0
-Date: Sun, 16 Feb 2025 03:23:46 +0000
-Message-ID: <382461.merged.1739676226@nixpkgs.nixlore.dev>
-In-Reply-To: <382461@nixpkgs.nixlore.dev>
-References: <382461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.xfce4-whiskermenu-plugin: 2.9.0 -> 2.9.1
+Date: Sun, 16 Feb 2025 03:32:06 +0000
+Message-ID: <382278.merged.1739676726@nixpkgs.nixlore.dev>
+In-Reply-To: <382278@nixpkgs.nixlore.dev>
+References: <382278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382461
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382278
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50c956358dd73c9a5ca42f07ff17d2fdcc6e62e9.
+Merged into master as 357cd862734b2df280f5bb59d9ec11e371e37523.

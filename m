@@ -1,17 +1,27 @@
-From: "ZAZPRO" <ZAZPRO@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FreeCAD v1.0.0 fails to start - segmentation fault
-Date: Wed, 12 Feb 2025 09:20:09 +0000
-Message-ID: <366299.c2653093371@nixpkgs.nixlore.dev>
-In-Reply-To: <366299@nixpkgs.nixlore.dev>
-References: <366299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.metaflow: init at 2.13.7
+Date: Sun, 16 Feb 2025 21:49:27 +0000
+Message-ID: <366237.rc1957422301@nixpkgs.nixlore.dev>
+In-Reply-To: <366237.patch.d9759cfd78a0@nixpkgs.nixlore.dev>
+References: <366237@nixpkgs.nixlore.dev> <366237.patch.d9759cfd78a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366299#issuecomment-2653093371
-X-GitHub-Login: ZAZPRO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366237#discussion_r1957422301
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have the same issue on my home pc with RTX 3080.
+> diff --git a/pkgs/development/python-modules/metaflow/default.nix b/pkgs/development/python-modules/metaflow/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  version = "2.13.7";
+> +
+> +  disabled = pythonOlder "3.6";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Netflix";
+> +    repo = "metaflow";
+> +    rev = "refs/tags/${version}";
 
-What I have noticed is that if you run FreeCAD/KiCAD with "strace" it doesn't segfault.
+use `tag = "${version}"`

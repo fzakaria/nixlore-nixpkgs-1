@@ -1,17 +1,19 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gitkraken:_10.6.3_=E2=86=92_10.7.0?=
-Date: Sun, 16 Feb 2025 13:35:35 +0000
-Message-ID: <381244.r2619630295@nixpkgs.nixlore.dev>
-In-Reply-To: <381244@nixpkgs.nixlore.dev>
-References: <381244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libguestfs-appliance-debian: init at 1.54.1
+Date: Sun, 16 Feb 2025 16:01:18 +0000
+Message-ID: <381224.c2661498464@nixpkgs.nixlore.dev>
+In-Reply-To: <381224@nixpkgs.nixlore.dev>
+References: <381224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381244#pullrequestreview-2619630295
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381224#issuecomment-2661498464
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I could not build this on x86_64 as the deb-closure.nix file currently only lists arm64 packages.
 
-Reviewed-by: nicolas-goudry <nicolas-goudry@users.noreply.github.com>
+Whoops, I've pushed a fix.
+
+As for producing an appliance in qcow2 format, can you point me to some documentation? I couldn't find any information in the manual pages.

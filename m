@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.flax: 0.10.1 -> 0.10.2
-Date: Tue, 11 Feb 2025 20:43:16 +0000
-Message-ID: <357410.merged.1739306596@nixpkgs.nixlore.dev>
-In-Reply-To: <357410@nixpkgs.nixlore.dev>
-References: <357410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] entangled: init at 2.1.12
+Date: Sun, 16 Feb 2025 21:55:50 +0000
+Message-ID: <357554.rc1957423444@nixpkgs.nixlore.dev>
+In-Reply-To: <357554.patch.389800381191@nixpkgs.nixlore.dev>
+References: <357554@nixpkgs.nixlore.dev> <357554.patch.389800381191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357410
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357554#discussion_r1957423444
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d42a772c376a9108135e06b598b54e4b78d6438a.
+> diff --git a/pkgs/by-name/br/brei/package.nix b/pkgs/by-name/br/brei/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "brei";
+> +  version = "0.2.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "entangled";
+> +    repo = "brei";
+> +    rev = "v${version}";
+
+use tag

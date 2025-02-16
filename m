@@ -1,19 +1,33 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: droidcam-obs
-Date: Sun, 16 Feb 2025 13:28:55 +0000
-Message-ID: <382509.c2661433316@nixpkgs.nixlore.dev>
-In-Reply-To: <382509@nixpkgs.nixlore.dev>
-References: <382509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove broken symlinks in android-ndk-toolchain
+Date: Sun, 16 Feb 2025 13:32:01 +0000
+Message-ID: <382182.rc1957327556@nixpkgs.nixlore.dev>
+In-Reply-To: <382182.rc1957194186@nixpkgs.nixlore.dev>
+References: <382182@nixpkgs.nixlore.dev> <382182.rc1957194186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382509#issuecomment-2661433316
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382182#discussion_r1957327556
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/382559
+> diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+> @@ -133,10 +133,6 @@ rec {
+>            ln -sf $tool $(echo $tool | sed 's/llvm-//')
+>          done)
+>  
+> -      # handle last, as llvm-as is for llvm bytecode
+> -      ln -sf $out/bin/${targetInfo.triple}-as $out/bin/${targetPrefix}as
+> -      ln -sf $out/bin/${targetInfo.triple}-as $out/bin/as
+> -
 
-Looks like the library is still missing. I think https://github.com/obsproject/obs-studio/commit/a1ba3247c6a46909cdeac764f2eb017be7976d06 might be related, since obs-ffmpeg-compat.h is missing in the `obs-studio` build. I'll try again when obs-studio build hits unstable.
+This?
 
-https://nixpk.gs/pr-tracker.html?pr=369193
+```diff
+-      # handle last, as llvm-as is for llvm bytecode
+-      ln -sf $out/bin/${targetInfo.triple}-as $out/bin/${targetPrefix}as
+-      ln -sf $out/bin/${targetInfo.triple}-as $out/bin/as
++      ln -sf $out/bin/yasm $out/bin/${targetPrefix}as
++      ln -sf $out/bin/yasm $out/bin/as
+```

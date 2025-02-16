@@ -1,17 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ares: 141 -> 143, switch to CMake build system
-Date: Sun, 16 Feb 2025 18:58:33 +0000
-Message-ID: <379702.r2619680948@nixpkgs.nixlore.dev>
-In-Reply-To: <379702@nixpkgs.nixlore.dev>
-References: <379702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmk: 1.1.5 -> 1.1.6
+Date: Sun, 16 Feb 2025 19:35:28 +0000
+Message-ID: <380053.merged.1739734528@nixpkgs.nixlore.dev>
+In-Reply-To: <380053@nixpkgs.nixlore.dev>
+References: <380053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379702#pullrequestreview-2619680948
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380053
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: illdefined <illdefined@users.noreply.github.com>
+Merged into master as 47f92261d9e0e6bdad2637dd3ac26c8bf4ae27d2.

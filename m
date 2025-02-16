@@ -1,47 +1,113 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mealie: 2.3.0 -> 2.6.0
-Date: Sun, 16 Feb 2025 16:06:57 +0000
-Message-ID: <382604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mealie: format with nixfmt
+Date: Sun, 16 Feb 2025 16:06:58 +0000
+Message-ID: <382604.patch.7e80079af151@nixpkgs.nixlore.dev>
+In-Reply-To: <382604@nixpkgs.nixlore.dev>
+References: <382604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382604/commits/7e80079af151c82cb0a0d5c092439b84edb05f7e
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mealie-recipes/mealie/releases
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/me/mealie/package.nix | 72 ++++++++++++++++--------------
+ 1 file changed, 39 insertions(+), 33 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382604
-base-commit: 7a9c269000a37b9a1619f64594dcdb8e51229924
+diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
+index b3c785eb4575..850b9caa0c61 100644
+--- a/pkgs/by-name/me/mealie/package.nix
++++ b/pkgs/by-name/me/mealie/package.nix
+@@ -1,11 +1,12 @@
+-{ lib
+-, stdenv
+-, callPackage
+-, fetchFromGitHub
+-, makeWrapper
+-, nixosTests
+-, python3Packages
+-, writeShellScript
++{
++  lib,
++  stdenv,
++  callPackage,
++  fetchFromGitHub,
++  makeWrapper,
++  nixosTests,
++  python3Packages,
++  writeShellScript,
+ }:
+ 
+ let
+@@ -107,31 +108,33 @@ pythonpkgs.buildPythonApplication rec {
+       --replace-fail '"script_location", path.join(PROJECT_DIR, "alembic")' '"script_location", "${src}/alembic"'
+   '';
+ 
+-  postInstall = let
+-    start_script = writeShellScript "start-mealie" ''
+-      ${lib.getExe pythonpkgs.gunicorn} "$@" -k uvicorn.workers.UvicornWorker mealie.app:app;
++  postInstall =
++    let
++      start_script = writeShellScript "start-mealie" ''
++        ${lib.getExe pythonpkgs.gunicorn} "$@" -k uvicorn.workers.UvicornWorker mealie.app:app;
++      '';
++      init_db = writeShellScript "init-mealie-db" ''
++        ${python.interpreter} $OUT/${python.sitePackages}/mealie/scripts/install_model.py
++        ${python.interpreter} $OUT/${python.sitePackages}/mealie/db/init_db.py
++      '';
++    in
++    ''
++      mkdir -p $out/bin $out/libexec
++      rm -f $out/bin/*
++
++      substitute ${src}/alembic.ini $out/alembic.ini \
++        --replace-fail 'script_location = alembic' 'script_location = ${src}/alembic'
++
++      makeWrapper ${start_script} $out/bin/mealie \
++        --set PYTHONPATH "$out/${python.sitePackages}:${pythonpkgs.makePythonPath dependencies}" \
++        --set LD_LIBRARY_PATH "${crfpp}/lib" \
++        --set STATIC_FILES "${frontend}" \
++        --set PATH "${lib.makeBinPath [ crfpp ]}"
++
++      makeWrapper ${init_db} $out/libexec/init_db \
++        --set PYTHONPATH "$out/${python.sitePackages}:${pythonpkgs.makePythonPath dependencies}" \
++        --set OUT "$out"
+     '';
+-    init_db = writeShellScript "init-mealie-db" ''
+-      ${python.interpreter} $OUT/${python.sitePackages}/mealie/scripts/install_model.py
+-      ${python.interpreter} $OUT/${python.sitePackages}/mealie/db/init_db.py
+-    '';
+-  in ''
+-    mkdir -p $out/bin $out/libexec
+-    rm -f $out/bin/*
+-
+-    substitute ${src}/alembic.ini $out/alembic.ini \
+-      --replace-fail 'script_location = alembic' 'script_location = ${src}/alembic'
+-
+-    makeWrapper ${start_script} $out/bin/mealie \
+-      --set PYTHONPATH "$out/${python.sitePackages}:${pythonpkgs.makePythonPath dependencies}" \
+-      --set LD_LIBRARY_PATH "${crfpp}/lib" \
+-      --set STATIC_FILES "${frontend}" \
+-      --set PATH "${lib.makeBinPath [ crfpp ]}"
+-
+-    makeWrapper ${init_db} $out/libexec/init_db \
+-      --set PYTHONPATH "$out/${python.sitePackages}:${pythonpkgs.makePythonPath dependencies}" \
+-      --set OUT "$out"
+-  '';
+ 
+   nativeCheckInputs = with pythonpkgs; [ pytestCheckHook ];
+ 
+@@ -160,7 +163,10 @@ pythonpkgs.buildPythonApplication rec {
+     homepage = "https://mealie.io";
+     changelog = "https://github.com/mealie-recipes/mealie/releases/tag/${src.rev}";
+     license = licenses.agpl3Only;
+-    maintainers = with maintainers; [ litchipi anoa ];
++    maintainers = with maintainers; [
++      litchipi
++      anoa
++    ];
+     mainProgram = "mealie";
+   };
+ }

@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Jo-Blade" <Jo-Blade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint: 1.64.4 -> 1.64.5
-Date: Sun, 16 Feb 2025 20:49:34 +0000
-Message-ID: <382625.merged.1739738974@nixpkgs.nixlore.dev>
-In-Reply-To: <382625@nixpkgs.nixlore.dev>
-References: <382625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gotify: init at 0.6.0
+Date: Sun, 16 Feb 2025 20:50:52 +0000
+Message-ID: <382608.rc1957411685@nixpkgs.nixlore.dev>
+In-Reply-To: <382608.rc1957381874@nixpkgs.nixlore.dev>
+References: <382608@nixpkgs.nixlore.dev> <382608.rc1957381874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382625
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382608#discussion_r1957411685
+X-GitHub-Login: Jo-Blade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79450c0d20c2d5df5aa57fcd8f4c238e2ed8a514.
+> diff --git a/pkgs/development/python-modules/gotify/default.nix b/pkgs/development/python-modules/gotify/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  pname = "gotify";
+> +  version = "0.6.0";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-R73AMyFDzVwlHihP+kh0Z0KcYkodQK77ATd09vTdS30=";
+> +  };
+
+Finally, I decided to just disable pytest for this package for the moment.

@@ -1,116 +1,47 @@
-From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] micromamba: 1.5.8 -> 2.1.0
-Date: Sun, 16 Feb 2025 16:03:46 +0000
-Message-ID: <382599.patch.64f6a72ab691@nixpkgs.nixlore.dev>
-In-Reply-To: <382599@nixpkgs.nixlore.dev>
-References: <382599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fheroes2: 1.1.5 -> 1.1.6
+Date: Sun, 16 Feb 2025 16:04:20 +0000
+Message-ID: <382600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382599/commits/64f6a72ab69111c2f8f8e7c84b587162bcf257f2
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382600
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/micromamba/package.nix | 81 +++++---------------------
- 1 file changed, 13 insertions(+), 68 deletions(-)
+Changes: https://github.com/ihhub/fheroes2/releases/tag/1.1.6
 
-diff --git a/pkgs/by-name/mi/micromamba/package.nix b/pkgs/by-name/mi/micromamba/package.nix
-index fa003a439763..792aabefc629 100644
---- a/pkgs/by-name/mi/micromamba/package.nix
-+++ b/pkgs/by-name/mi/micromamba/package.nix
-@@ -1,80 +1,25 @@
- {
-   lib,
-   stdenv,
--  fetchFromGitHub,
--  fetchpatch,
--  bzip2,
--  cli11,
--  cmake,
--  curl,
--  ghc_filesystem,
--  libarchive,
--  libsolv,
--  yaml-cpp,
--  nlohmann_json,
--  python3,
--  reproc,
--  spdlog,
--  tl-expected,
-+  mamba-cpp,
- }:
- 
--let
--  libsolv' = libsolv.overrideAttrs (oldAttrs: {
--    cmakeFlags = oldAttrs.cmakeFlags ++ [
--      "-DENABLE_CONDA=true"
--    ];
--
--    patches = [
--      # Apply the same patch as in the "official" boa-forge build:
--      # https://github.com/mamba-org/boa-forge/tree/master/libsolv
--      (fetchpatch {
--        url = "https://raw.githubusercontent.com/mamba-org/boa-forge/20530f80e2e15012078d058803b6e2c75ed54224/libsolv/conda_variant_priorization.patch";
--        sha256 = "1iic0yx7h8s662hi2jqx68w5kpyrab4fr017vxd4wyxb6wyk35dd";
--      })
--    ];
--  });
--in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "micromamba";
--  version = "1.5.8";
--
--  src = fetchFromGitHub {
--    owner = "mamba-org";
--    repo = "mamba";
--    rev = "micromamba-" + version;
--    hash = "sha256-sxZDlMFoMLq2EAzwBVO++xvU1C30JoIoZXEX/sqkXS0=";
--  };
-+  version = mamba-cpp.version;
- 
--  nativeBuildInputs = [ cmake ];
-+  dontUnpack = true;
-+  dontBuild = true;
-+  dontConfigure = true;
- 
--  buildInputs = [
--    bzip2
--    cli11
--    nlohmann_json
--    curl
--    libarchive
--    yaml-cpp
--    libsolv'
--    reproc
--    spdlog
--    ghc_filesystem
--    python3
--    tl-expected
--  ];
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    ln -s ${mamba-cpp}/bin/mamba $out/bin/micromamba
-+  '';
- 
--  cmakeFlags = [
--    "-DBUILD_LIBMAMBA=ON"
--    "-DBUILD_SHARED=ON"
--    "-DBUILD_MICROMAMBA=ON"
--    # "-DCMAKE_VERBOSE_MAKEFILE:BOOL=ON"
--  ];
--
--  meta = with lib; {
--    description = "Reimplementation of the conda package manager";
--    homepage = "https://github.com/mamba-org/mamba";
--    license = licenses.bsd3;
--    platforms = platforms.all;
--    maintainers = with maintainers; [ mausch ];
-+  meta = mamba-cpp.meta // {
-+    maintainers = with lib.maintainers; [ mausch ];
-     mainProgram = "micromamba";
-   };
-+
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382600
+base-commit: 93a30762503ba27d8876b7ec7dbf5799e70f4abe

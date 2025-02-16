@@ -1,47 +1,69 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] buildRustPackage: avoid global assertions
-Date: Sun, 16 Feb 2025 12:30:44 +0000
-Message-ID: <382550.patch.016ba92a4322@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] buildRustPackage: restructure with lib.extendMkDerivation
+Date: Sun, 16 Feb 2025 12:30:45 +0000
+Message-ID: <382550.patch.7609cbad7cfb@nixpkgs.nixlore.dev>
 In-Reply-To: <382550@nixpkgs.nixlore.dev>
 References: <382550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382550/commits/016ba92a432222dbbaa249720373d1c4386d4523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382550/commits/7609cbad7cfbee711150ce754c51f6a2ca5fce28
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move assertions down to the corresponding attribute value.
+Support fixed-point arguments with lib.extendMkDerivation
 
-Avoid adding assertions to the whole argument set.
+Postpone formatting for more concise diff.
 ---
- pkgs/build-support/rust/build-rust-package/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ .../rust/build-rust-package/default.nix       | 26 +++++++++++--------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
-index cd7faf84fb5d..d79f669f4914 100644
+index d79f669f4914..e7238634845b 100644
 --- a/pkgs/build-support/rust/build-rust-package/default.nix
 +++ b/pkgs/build-support/rust/build-rust-package/default.nix
-@@ -62,12 +62,6 @@
-   ...
- }@args:
+@@ -18,6 +18,18 @@
+   windows,
+ }:
  
--assert
--  cargoVendorDir == null && cargoDeps == null && cargoLock == null
--  ->
--    !(args ? cargoSha256 && args.cargoSha256 != null) && !(args ? cargoHash && args.cargoHash != null)
--  -> throw "cargoHash, cargoVendorDir, cargoDeps, or cargoLock must be set";
++lib.extendMkDerivation {
++  constructDrv = stdenv.mkDerivation;
++
++  excludeDrvArgNames = [
++    "depsExtraArgs"
++    "cargoUpdateHook"
++    "cargoDeps"
++    "cargoLock"
++  ];
++
++  extendDrvArgs =
++    finalAttrs:
+ {
+   name ? "${args.pname}-${args.version}",
+ 
+@@ -119,15 +131,7 @@ let
+   target = stdenv.hostPlatform.rust.rustcTargetSpec;
+   targetIsJSON = lib.hasSuffix ".json" target;
+ in
 -
- let
- 
-   cargoDeps' =
-@@ -77,6 +71,8 @@ let
-       cargoDeps
-     else if cargoLock != null then
-       importCargoLock cargoLock
-+    else if (args.cargoHash or null == null) && (args.cargoSha256 or null == null) then
-+      throw "cargoHash, cargoVendorDir, cargoDeps, or cargoLock must be set"
-     else if useFetchCargoVendor then
-       fetchCargoVendor (
-         {
+-stdenv.mkDerivation (
+-  (removeAttrs args [
+-    "depsExtraArgs"
+-    "cargoUpdateHook"
+-    "cargoDeps"
+-    "cargoLock"
+-  ])
+-  // lib.optionalAttrs (stdenv.hostPlatform.isDarwin && buildType == "debug") {
++  lib.optionalAttrs (stdenv.hostPlatform.isDarwin && buildType == "debug") {
+     RUSTFLAGS = "-C split-debuginfo=packed " + (args.RUSTFLAGS or "");
+   }
+   // {
+@@ -194,5 +198,5 @@ stdenv.mkDerivation (
+       # default to Rust's platforms
+       platforms = lib.intersectLists meta.platforms or lib.platforms.all rustc.targetPlatforms;
+     };
+-  }
+-)
++  };
++}

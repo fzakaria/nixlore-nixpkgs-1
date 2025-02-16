@@ -1,105 +1,73 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.sumo: modernize
-Date: Sun, 16 Feb 2025 03:16:18 +0000
-Message-ID: <382481.patch.79e6c758eb11@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.numericalunits: fix build
+Date: Sun, 16 Feb 2025 03:16:19 +0000
+Message-ID: <382481.patch.1215ea96c555@nixpkgs.nixlore.dev>
 In-Reply-To: <382481@nixpkgs.nixlore.dev>
 References: <382481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382481/commits/79e6c758eb11eb7037d1282c3a38922ca7d1a26b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382481/commits/1215ea96c55576e55a40fa32374fe427987faa2a
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sumo/default.nix           | 48 +++++++++++--------
- 1 file changed, 27 insertions(+), 21 deletions(-)
+ .../python-modules/numericalunits/default.nix | 35 +++++++++++++------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sumo/default.nix b/pkgs/development/python-modules/sumo/default.nix
-index 3cf6e4150683..6f94f35451f3 100644
---- a/pkgs/development/python-modules/sumo/default.nix
-+++ b/pkgs/development/python-modules/sumo/default.nix
-@@ -3,24 +3,25 @@
+diff --git a/pkgs/development/python-modules/numericalunits/default.nix b/pkgs/development/python-modules/numericalunits/default.nix
+index 5fc21a89e878..5f62372502f6 100644
+--- a/pkgs/development/python-modules/numericalunits/default.nix
++++ b/pkgs/development/python-modules/numericalunits/default.nix
+@@ -1,26 +1,39 @@
+ {
+   lib,
    buildPythonPackage,
-   fetchFromGitHub,
-   pythonOlder,
--  cython,
--  h5py,
--  matplotlib,
+-  fetchPypi,
+-  isPy3k,
++  fetchFromGitHub,
 +  setuptools,
-+  spglib,
-   numpy,
--  phonopy,
--  pymatgen,
-   scipy,
-+  h5py,
-+  pymatgen,
-+  phonopy,
-+  matplotlib,
-   seekpath,
--  spglib,
-   castepxbin,
--  pytestCheckHook,
-   colormath,
-+  importlib-resources,
 +  pytestCheckHook,
  }:
  
  buildPythonPackage rec {
-   pname = "sumo";
-   version = "2.3.10";
+-  version = "1.26";
 -  format = "setuptools";
+   pname = "numericalunits";
++  version = "1.26";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
-@@ -31,30 +32,35 @@ buildPythonPackage rec {
-     hash = "sha256-WoOW+JPo5x9V6LN+e8Vf3Q3ohHhQVK81s0Qk7oPn1Tk=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-igtplF3WXqz27vjIaLzTKY10OfWIL1B7tgYOwgxyPhI=";
++  src = fetchFromGitHub {
++    owner = "sbyrnes321";
++    repo = "numericalunits";
++    tag = "numericalunits-${version}";
++    hash = "sha256-vPB1r+j+p9n+YLnBjHuk2t+QSr+adEOjyC45QSbeb4M=";
    };
  
--  nativeBuildInputs = [ cython ];
+-  disabled = !isPy3k;
 +  build-system = [
 +    setuptools
 +  ];
- 
--  propagatedBuildInputs = [
--    castepxbin
--    colormath
--    h5py
--    matplotlib
-+  dependencies = [
-+    spglib
-     numpy
--    phonopy
--    pymatgen
-     scipy
-+    h5py
-+    pymatgen
-+    phonopy
-+    matplotlib
-     seekpath
--    spglib
-+    castepxbin
-+    colormath
-+    importlib-resources
-   ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
++
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ];
- 
-   pythonImportsCheck = [ "sumo" ];
++
++  pytestFlagsArray = [
++    "tests/tests.py"
++  ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "Toolkit for plotting and analysis of ab initio solid-state calculation data";
-     homepage = "https://github.com/SMTG-UCL/sumo";
-     changelog = "https://github.com/SMTG-Bham/sumo/releases/tag/v${version}";
+     homepage = "http://pypi.python.org/pypi/numericalunits";
+     description = "Package that lets you define quantities with unit";
 -    license = licenses.mit;
--    maintainers = with maintainers; [ psyanticy ];
+-    maintainers = [ ];
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ psyanticy ];
++    maintainers = with lib.maintainers; [ nickcao ];
    };
  }

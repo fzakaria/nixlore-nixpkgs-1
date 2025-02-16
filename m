@@ -1,27 +1,25 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.helium: init at 5.1.1
-Date: Sun, 16 Feb 2025 21:23:16 +0000
-Message-ID: <382605.rc1957417619@nixpkgs.nixlore.dev>
-In-Reply-To: <382605.rc1957382969@nixpkgs.nixlore.dev>
-References: <382605@nixpkgs.nixlore.dev> <382605.rc1957382969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flatpak: fix static
+Date: Sun, 16 Feb 2025 21:26:18 +0000
+Message-ID: <382627.rc1957418260@nixpkgs.nixlore.dev>
+In-Reply-To: <382627.rc1957409770@nixpkgs.nixlore.dev>
+References: <382627@nixpkgs.nixlore.dev> <382627.rc1957409770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382605#discussion_r1957417619
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382627#discussion_r1957418260
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/helium/default.nix b/pkgs/development/python-modules/helium/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  patches = [
-> +    ./fix_helium_firefox_profile.patch # see https://github.com/mherrmann/helium/pull/132
-> +  ];
-> +
-> +  propagatedBuildInputs = with python3Packages; [
-> +    selenium
-> +  ];
+> diff --git a/pkgs/development/libraries/malcontent/default.nix b/pkgs/development/libraries/malcontent/default.nix
+> @@ -101,6 +101,6 @@ stdenv.mkDerivation rec {
+>      homepage = "https://gitlab.freedesktop.org/pwithnall/malcontent";
+>      license = licenses.lgpl21Plus;
+>      maintainers = with maintainers; [ jtojnar ];
+> -    platforms = platforms.unix;
+> +    inherit (polkit.meta) platforms badPlatforms;
 
-dependencies is for buildPythonPackage
+> I am not sure how related this project to polkit is.
+
+Heavily, as I explained in the commit message.

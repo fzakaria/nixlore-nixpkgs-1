@@ -1,13 +1,13 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mealie: 2.3.0 -> 2.6.0
-Date: Sun, 16 Feb 2025 20:25:34 +0000
-Message-ID: <382604.c2661601771@nixpkgs.nixlore.dev>
-In-Reply-To: <382604@nixpkgs.nixlore.dev>
-References: <382604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lzextras: add tests
+Date: Sun, 16 Feb 2025 20:27:27 +0000
+Message-ID: <382644.c2661602347@nixpkgs.nixlore.dev>
+In-Reply-To: <382644@nixpkgs.nixlore.dev>
+References: <382644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382604#issuecomment-2661601771
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382644#issuecomment-2661602347
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 382604`
+Command: `nixpkgs-review pr 382644`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 6 packages built:
 
-- mealie
-- mealie.dist
+- lua51Packages.lzextras
+- luaPackages.lzextras (lua52Packages.lzextras)
+- lua53Packages.lzextras
+- lua54Packages.lzextras
+- luajitPackages.lzextras
+- vimPlugins.lzextras

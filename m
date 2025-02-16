@@ -1,15 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grafanaPlugins.victoriametrics-metrics-datasource: init at 0.13.1
-Date: Sun, 16 Feb 2025 14:40:48 +0000
-Message-ID: <377809.merged.1739716848@nixpkgs.nixlore.dev>
+Date: Sun, 16 Feb 2025 14:41:18 +0000
+Message-ID: <377809.c2661462178@nixpkgs.nixlore.dev>
 In-Reply-To: <377809@nixpkgs.nixlore.dev>
 References: <377809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377809
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377809#issuecomment-2661462178
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef773b282402c45106a5399acd137d05a6a2a57b.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-377809-to-release-24.11 origin/release-24.11
+cd .worktree/backport-377809-to-release-24.11
+git switch --create backport-377809-to-release-24.11
+git cherry-pick -x 97e24c6a937bf90d2bb05ae688e531c6e2479215
+```

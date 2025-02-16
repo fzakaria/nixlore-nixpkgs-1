@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6Packages.stdenv: use lib.warnOnInstantiate
-Date: Sun, 16 Feb 2025 12:33:33 +0000
-Message-ID: <380958.r2619616497@nixpkgs.nixlore.dev>
-In-Reply-To: <380958@nixpkgs.nixlore.dev>
-References: <380958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpclient: decouples from gpauth
+Date: Sun, 16 Feb 2025 12:35:15 +0000
+Message-ID: <380850.r2619616854@nixpkgs.nixlore.dev>
+In-Reply-To: <380850@nixpkgs.nixlore.dev>
+References: <380850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380958#pullrequestreview-2619616497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380850#pullrequestreview-2619616854
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

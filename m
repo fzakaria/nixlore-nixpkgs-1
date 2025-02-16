@@ -1,17 +1,21 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shader-slang: 2025.4 -> 2025.6.1
-Date: Sun, 16 Feb 2025 16:16:16 +0000
-Message-ID: <380203.c2661505368@nixpkgs.nixlore.dev>
-In-Reply-To: <380203@nixpkgs.nixlore.dev>
-References: <380203@nixpkgs.nixlore.dev>
+Subject: Re: python3{9,10}: build python3{9,10}-doc error
+Date: Sun, 16 Feb 2025 16:20:11 +0000
+Message-ID: <380291.c2661507173@nixpkgs.nixlore.dev>
+In-Reply-To: <380291@nixpkgs.nixlore.dev>
+References: <380291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380203#issuecomment-2661505368
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380291#issuecomment-2661507173
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This workaround has been working for me
+> @SuperSandro2000 python 3.10 too?
 
-The better alternative would probably be to re-enable vendoring if spirv-headers.version is below `1.4.305`, as the compatible version is already vendored in shader-slang. We already did this for a previous version of shader-slang depending on unreleased headers.
+I am not sure, probably not yet 
+
+> please record the last time
+
+I don't understand what you mean.

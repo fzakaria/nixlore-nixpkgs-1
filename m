@@ -1,13 +1,13 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/mobilizon: update nginx config, mobilizon: fix media proxy
-Date: Sun, 16 Feb 2025 13:04:42 +0000
-Message-ID: <374273.rc1957321916@nixpkgs.nixlore.dev>
+Date: Sun, 16 Feb 2025 14:11:08 +0000
+Message-ID: <374273.rc1957336111@nixpkgs.nixlore.dev>
 In-Reply-To: <374273.rc1957315491@nixpkgs.nixlore.dev>
 References: <374273@nixpkgs.nixlore.dev> <374273.rc1957315491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374273#discussion_r1957321916
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374273#discussion_r1957336111
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  launchers = pkgs.stdenv.mkDerivation rec {
 > +  launchers = pkgs.stdenv.mkDerivation {
 
-This could just use `runCommand`, right?
+Thx, addressed in 16fda46db7f39b608388a222f4072708c80eca28

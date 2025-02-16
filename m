@@ -1,26 +1,17 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] simpleproxy: fix build
-Date: Sun, 16 Feb 2025 06:27:53 +0000
-Message-ID: <381537.c2661275809@nixpkgs.nixlore.dev>
+Date: Sun, 16 Feb 2025 06:29:28 +0000
+Message-ID: <381537.r2619548935@nixpkgs.nixlore.dev>
 In-Reply-To: <381537@nixpkgs.nixlore.dev>
 References: <381537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381537#issuecomment-2661275809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381537#pullrequestreview-2619548935
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 381537`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- simpleproxy
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

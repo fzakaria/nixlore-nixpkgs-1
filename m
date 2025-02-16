@@ -1,34 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] rcu: 2024.001q -> 2025.001r
-Date: Sun, 16 Feb 2025 13:28:47 +0000
-Message-ID: <382447.r2619628814@nixpkgs.nixlore.dev>
-In-Reply-To: <382447@nixpkgs.nixlore.dev>
-References: <382447@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: droidcam-obs
+Date: Sun, 16 Feb 2025 13:28:55 +0000
+Message-ID: <382509.c2661433316@nixpkgs.nixlore.dev>
+In-Reply-To: <382509@nixpkgs.nixlore.dev>
+References: <382509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382447#pullrequestreview-2619628814
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382509#issuecomment-2661433316
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/NixOS/nixpkgs/pull/382559
 
-## `nixpkgs-review` result
+Looks like the library is still missing. I think https://github.com/obsproject/obs-studio/commit/a1ba3247c6a46909cdeac764f2eb017be7976d06 might be related, since obs-ffmpeg-compat.h is missing in the `obs-studio` build. I'll try again when obs-studio build hits unstable.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382447`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rcu
-
----
-
-![image](https://github.com/user-attachments/assets/e9eaa70a-9474-4414-b7cf-6c9a3c96c35f)
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+https://nixpk.gs/pr-tracker.html?pr=369193

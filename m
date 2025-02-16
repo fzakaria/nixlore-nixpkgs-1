@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: fix eval
-Date: Sun, 16 Feb 2025 19:12:12 +0000
-Message-ID: <382642.c2661575410@nixpkgs.nixlore.dev>
-In-Reply-To: <382642@nixpkgs.nixlore.dev>
-References: <382642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus: add missing dns_sd_configs types
+Date: Sun, 16 Feb 2025 19:15:15 +0000
+Message-ID: <382617.r2619697386@nixpkgs.nixlore.dev>
+In-Reply-To: <382617@nixpkgs.nixlore.dev>
+References: <382617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382642#issuecomment-2661575410
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382617#pullrequestreview-2619697386
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One hour isn't a long time for this.  The latency of `trunk-combined/tested` is pretty high.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "orzklv" <orzklv@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] e-imzo: init at 4.64
-Date: Sun, 16 Feb 2025 15:38:42 +0000
-Message-ID: <381582.rc1957354311@nixpkgs.nixlore.dev>
+Date: Sun, 16 Feb 2025 15:39:31 +0000
+Message-ID: <381582.rc1957354568@nixpkgs.nixlore.dev>
 In-Reply-To: <381582.rc1957233243@nixpkgs.nixlore.dev>
 References: <381582@nixpkgs.nixlore.dev> <381582.rc1957233243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381582#discussion_r1957354311
-X-GitHub-Login: orzklv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381582#discussion_r1957354568
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +  ext = if stdenv.hostPlatform.isDarwin then ".dylib" else ".so";
 
-Is this available within stdenvNoCC too?
+Yes

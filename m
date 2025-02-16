@@ -1,49 +1,198 @@
-From: "samlich" <samlich@users.noreply.github.com>
+From: "samlich" <1349989+samlich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pymol: 3.0.0 -> 3.1.0, fix msgpack on non-Darwin
-Date: Sun, 16 Feb 2025 21:30:43 +0000
-Message-ID: <382665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pymol: 3.0.0 -> 3.1.0, fix msgpack on non-Darwin
+Date: Sun, 16 Feb 2025 21:30:44 +0000
+Message-ID: <382665.patch.f03da2128b98@nixpkgs.nixlore.dev>
+In-Reply-To: <382665@nixpkgs.nixlore.dev>
+References: <382665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382665/commits/f03da2128b987e374995552d653cf5e17b082c65
 X-GitHub-Login: samlich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-`mmtf-cpp` was added, as it is required for `msgpack` support. `msgpack` support was previously not being enabled, as the `PREFIX_PATH` variable needed to be set.
-
-Fixes #371046
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/chemistry/pymol/default.nix       | 79 ++++++++++++-------
+ .../pymol/script-already-exists.patch         | 23 ++++++
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 3 files changed, 73 insertions(+), 33 deletions(-)
+ create mode 100644 pkgs/applications/science/chemistry/pymol/script-already-exists.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382665
-base-commit: 8eeddb20a0ca47f99bf7ad7412dc3b9607b354a3
+diff --git a/pkgs/applications/science/chemistry/pymol/default.nix b/pkgs/applications/science/chemistry/pymol/default.nix
+index 2a02d4aed2f7..27cedfb1e044 100644
+--- a/pkgs/applications/science/chemistry/pymol/default.nix
++++ b/pkgs/applications/science/chemistry/pymol/default.nix
+@@ -3,6 +3,7 @@
+   lib,
+   fetchFromGitHub,
+   makeDesktopItem,
++  cmake,
+   python3Packages,
+   netcdf,
+   glew,
+@@ -10,6 +11,7 @@
+   libpng,
+   libxml2,
+   freetype,
++  mmtf-cpp,
+   msgpack,
+   qt5,
+ }:
+@@ -43,37 +45,51 @@ let
+ in
+ python3Packages.buildPythonApplication rec {
+   inherit pname;
+-  version = "3.0.0";
++  version = "3.1.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "schrodinger";
+     repo = "pymol-open-source";
+     rev = "v${version}";
+-    hash = "sha256-GhTHxacjGN7XklZ6gileBMRZAGq4Pp4JknNL+qGqrVE=";
++    hash = "sha256-2C9kUpNfK9g7ehmk83iUVqqz4gn4wKO3lW5rSduFP6U=";
+   };
+ 
++  # A script is already created by the `[project.scripts]` directive
++  # in `pyproject.toml`.
++  patches = [ ./script-already-exists.patch ];
++
+   postPatch = ''
+     substituteInPlace setup.py \
+       --replace-fail "self.install_libbase" '"${placeholder "out"}/${python3Packages.python.sitePackages}"'
+   '';
+ 
+-  build-system = [
+-    python3Packages.setuptools
+-  ];
++  env.PREFIX_PATH = lib.optionalString (!stdenv.hostPlatform.isDarwin) "${msgpack}";
++  build-system = [ python3Packages.setuptools ];
++  dontUseCmakeConfigure = true;
+ 
+-  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
+-  buildInputs = [
+-    python3Packages.numpy
+-    python3Packages.pyqt5
+-    glew
+-    glm
+-    libpng
+-    libxml2
+-    freetype
+-    msgpack
+-    netcdf
++  nativeBuildInputs = [
++    cmake
++    qt5.wrapQtAppsHook
+   ];
++
++  buildInputs =
++    [
++      python3Packages.numpy_1
++      python3Packages.pyqt5
++      qt5.qtbase
++      glew
++      glm
++      libpng
++      libxml2
++      freetype
++      netcdf
++    ]
++    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
++      mmtf-cpp
++      msgpack
++    ];
++
+   env.NIX_CFLAGS_COMPILE = "-I ${libxml2.dev}/include/libxml2";
+ 
+   postInstall =
+@@ -94,9 +110,7 @@ python3Packages.buildPythonApplication rec {
+       cp -r "${desktopItem}/share/applications/" "$out/share/"
+     '';
+ 
+-  pythonImportsCheck = [
+-    "pymol"
+-  ];
++  pythonImportsCheck = [ "pymol" ];
+ 
+   nativeCheckInputs = with python3Packages; [
+     python3Packages.msgpack
+@@ -112,17 +126,22 @@ python3Packages.buildPythonApplication rec {
+     "tests/api/seqalign.py"
+   ];
+ 
+-  disabledTests = [
+-    # the output image does not exactly match
+-    "test_commands"
+-    # touch the network
+-    "testFetch"
+-    # requires collada2gltf which is not included in nixpkgs
+-    "testglTF"
+-    # require mmtf-cpp which does not support darwin
+-    "testMMTF"
+-    "testSave_symmetry__mmtf"
+-  ];
++  disabledTests =
++    [
++      # the output image does not exactly match
++      "test_commands"
++      # touch the network
++      "testFetch"
++      # requires collada2gltf which is not included in nixpkgs
++      "testglTF"
++    ]
++    ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
++      # require mmtf-cpp which does not support darwin
++      "test_bcif"
++      "test_bcif_array"
++      "testMMTF"
++      "testSave_symmetry__mmtf"
++    ];
+ 
+   preCheck = ''
+     cd testing
+diff --git a/pkgs/applications/science/chemistry/pymol/script-already-exists.patch b/pkgs/applications/science/chemistry/pymol/script-already-exists.patch
+new file mode 100644
+index 000000000000..d1ab6a5bc0de
+--- /dev/null
++++ b/pkgs/applications/science/chemistry/pymol/script-already-exists.patch
+@@ -0,0 +1,23 @@
++diff --git a/setup.py b/setup.py
++index 507dd32d..bf258897 100644
++--- a/setup.py
+++++ b/setup.py
++@@ -435,9 +435,6 @@ class install_pymol(install):
++         super().run()
++         self.install_pymol_path()
++ 
++-        if not self.no_launcher:
++-            self.make_launch_script()
++-
++         if self.bundled_pmw:
++             raise Exception(
++                 "--bundled-pmw has been removed, please install Pmw from "
++@@ -487,7 +484,7 @@ class install_pymol(install):
++         launch_script = os.path.join(self.install_scripts, launch_script)
++ 
++         python_exe = os.path.abspath(sys.executable)
++-        site_packages_dir = sysconfig.get_path('purelib')
+++        site_packages_dir = sysconfig.get_path("purelib")
++         pymol_file = self.unchroot(
++             os.path.join(site_packages_dir, "pymol", "__init__.py")
++         )
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a5d9e8ce8a00..55fc5d6331ae 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16774,9 +16774,7 @@ with pkgs;
+ 
+   pdb2pqr = with python3Packages; toPythonApplication pdb2pqr;
+ 
+-  pymol = callPackage ../applications/science/chemistry/pymol {
+-    python3Packages = python311Packages;
+-  };
++  pymol = callPackage ../applications/science/chemistry/pymol { };
+ 
+   quantum-espresso = callPackage ../applications/science/chemistry/quantum-espresso {
+     hdf5 = hdf5-fortran;

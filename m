@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "psyclyx" <psyclyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simpleproxy: fix build
-Date: Sun, 16 Feb 2025 06:42:52 +0000
-Message-ID: <381537.merged.1739688172@nixpkgs.nixlore.dev>
-In-Reply-To: <381537@nixpkgs.nixlore.dev>
-References: <381537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cljstyle: init at 0.17.642
+Date: Sun, 16 Feb 2025 06:57:25 +0000
+Message-ID: <381461.c2661286174@nixpkgs.nixlore.dev>
+In-Reply-To: <381461@nixpkgs.nixlore.dev>
+References: <381461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381537
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381461#issuecomment-2661286174
+X-GitHub-Login: psyclyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 245e59c358716e5fd4626340e9926cae282942f8.
+Thanks for the review! I've made the suggested changes, and locally tested them on aarch64-darwin and x86_64-linux.

@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.elasticsearch8: 8.17.0 -> 8.17.1
-Date: Sun, 16 Feb 2025 20:08:24 +0000
-Message-ID: <382648.patch.ac2a998f66a4@nixpkgs.nixlore.dev>
-In-Reply-To: <382648@nixpkgs.nixlore.dev>
-References: <382648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pex: drop phaer from maintainers
+Date: Sun, 16 Feb 2025 20:09:51 +0000
+Message-ID: <382636.c2661596125@nixpkgs.nixlore.dev>
+In-Reply-To: <382636@nixpkgs.nixlore.dev>
+References: <382636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382648/commits/ac2a998f66a4cf56eefe03e7a7d31cda59e1bb87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382636#issuecomment-2661596125
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/elasticsearch8/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/elasticsearch8/default.nix b/pkgs/development/python-modules/elasticsearch8/default.nix
-index bf1a53874e68..7319090d0cd0 100644
---- a/pkgs/development/python-modules/elasticsearch8/default.nix
-+++ b/pkgs/development/python-modules/elasticsearch8/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "elasticsearch8";
--  version = "8.17.0";
-+  version = "8.17.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-YssNx9OsCHFQpcqcVi3nW0CPPP3aOWgCh8nTq83e3Ho=";
-+    hash = "sha256-u0FLfj2Dh2l5RiCPDwtuXnm88WXNAhI0sux+UgDTNpA=";
-   };
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382636`
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.pex
+- python312Packages.pex.dist
+- python313Packages.pex
+- python313Packages.pex.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.pex
+- python312Packages.pex.dist
+- python313Packages.pex
+- python313Packages.pex.dist

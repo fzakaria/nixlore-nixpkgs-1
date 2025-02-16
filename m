@@ -1,52 +1,85 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python312Packages.pytest-textual-snapshot: install resources
-Date: Sun, 16 Feb 2025 12:32:17 +0000
-Message-ID: <382551.patch.f2e350b5b30b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python312Packages.pytest-textual-snapshot: cleanup
+Date: Sun, 16 Feb 2025 12:32:18 +0000
+Message-ID: <382551.patch.81ce54444e21@nixpkgs.nixlore.dev>
 In-Reply-To: <382551@nixpkgs.nixlore.dev>
 References: <382551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382551/commits/f2e350b5b30b68d54d9b3a3924c8f54aace95ad0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382551/commits/81ce54444e21d3bbfd0f84d706466fcdb462ee87
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-textual-snapshot/default.nix          | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ .../pytest-textual-snapshot/default.nix       | 21 ++++++++++---------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pytest-textual-snapshot/default.nix b/pkgs/development/python-modules/pytest-textual-snapshot/default.nix
-index 30ffa1b09144..0ca041371171 100644
+index 0ca041371171..89040cc6c7bd 100644
 --- a/pkgs/development/python-modules/pytest-textual-snapshot/default.nix
 +++ b/pkgs/development/python-modules/pytest-textual-snapshot/default.nix
-@@ -28,6 +28,17 @@ buildPythonPackage rec {
-   nativeBuildInputs = [ poetry-core ];
- 
-   buildInputs = [ pytest ];
-+  # The script looks for `resources/snapshot_report_template.jinja2` in the parent folder which
-+  # is lib/python3.X/site-packages
-+  # Let's avoid to have a random 'resources' folder in the PYTHONPATH.
-+  # Instead, we move this `resources` folder in `$out/share` (see postInstall below) and patch the
-+  # path in the script.
-+  postPatch = ''
-+    substituteInPlace pytest_textual_snapshot.py \
-+      --replace-fail \
-+        "this_file_path.parent" \
-+        "Path('$out/share/pytest-textual-snapshot/')"
-+  '';
- 
-   propagatedBuildInputs = [
-     jinja2
-@@ -45,6 +56,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "pytest_textual_snapshot" ];
- 
-+  postInstall = ''
-+    mkdir -p $out/share/pytest-textual-snapshot/
-+    cp -r resources $out/share/pytest-textual-snapshot/
-+  '';
+@@ -2,11 +2,14 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
 +
-   meta = with lib; {
++  # build-system
+   poetry-core,
++
++  # dependencies
+   jinja2,
+   pytest,
+   rich,
+-  pythonOlder,
+   syrupy,
+   textual,
+ }:
+@@ -16,8 +19,6 @@ buildPythonPackage rec {
+   version = "1.1.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "Textualize";
+     repo = "pytest-textual-snapshot";
+@@ -25,9 +26,6 @@ buildPythonPackage rec {
+     hash = "sha256-ItwwaODnlya/T0Fk5DOPRLoBOwkUN5wq69cELuvy/Js=";
+   };
+ 
+-  nativeBuildInputs = [ poetry-core ];
+-
+-  buildInputs = [ pytest ];
+   # The script looks for `resources/snapshot_report_template.jinja2` in the parent folder which
+   # is lib/python3.X/site-packages
+   # Let's avoid to have a random 'resources' folder in the PYTHONPATH.
+@@ -40,8 +38,11 @@ buildPythonPackage rec {
+         "Path('$out/share/pytest-textual-snapshot/')"
+   '';
+ 
+-  propagatedBuildInputs = [
++  build-system = [ poetry-core ];
++
++  dependencies = [
+     jinja2
++    pytest
+     rich
+     syrupy
+     textual
+@@ -61,11 +62,11 @@ buildPythonPackage rec {
+     cp -r resources $out/share/pytest-textual-snapshot/
+   '';
+ 
+-  meta = with lib; {
++  meta = {
      description = "Snapshot testing for Textual applications";
      homepage = "https://github.com/Textualize/pytest-textual-snapshot";
+     changelog = "https://github.com/Textualize/pytest-textual-snapshot/releases/tag/v${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ fab ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
+   };
+ }

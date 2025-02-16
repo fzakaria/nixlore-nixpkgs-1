@@ -1,15 +1,23 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_conda_4.11.0_=E2=86=92_py312=5F24.11.1-0?=
-Date: Sun, 16 Feb 2025 12:59:51 +0000
-Message-ID: <374495.c2661421540@nixpkgs.nixlore.dev>
-In-Reply-To: <374495@nixpkgs.nixlore.dev>
-References: <374495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/mobilizon: update nginx config, mobilizon: fix media proxy
+Date: Sun, 16 Feb 2025 13:04:42 +0000
+Message-ID: <374273.rc1957321916@nixpkgs.nixlore.dev>
+In-Reply-To: <374273.rc1957315491@nixpkgs.nixlore.dev>
+References: <374273@nixpkgs.nixlore.dev> <374273.rc1957315491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374495#issuecomment-2661421540
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374273#discussion_r1957321916
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`conda` was updated on unstable. Let's backport https://github.com/NixOS/nixpkgs/pull/359910 and https://github.com/NixOS/nixpkgs/pull/382370 (after it is merged).
+> diff --git a/nixos/modules/services/web-apps/mobilizon.nix b/nixos/modules/services/web-apps/mobilizon.nix
+> @@ -20,7 +28,7 @@ let
+>    # Make a package containing launchers with the correct envirenment, instead of
+>    # setting it with systemd services, so that the user can also use them without
+>    # troubles
+> -  launchers = pkgs.stdenv.mkDerivation rec {
+> +  launchers = pkgs.stdenv.mkDerivation {
+
+This could just use `runCommand`, right?

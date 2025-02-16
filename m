@@ -1,51 +1,35 @@
-From: "joyanhui" <joyanhui@users.noreply.github.com>
+From: "joyanhui" <joyanhui@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] another-redis-desktop-manager: init at 1.7.1
-Date: Sun, 16 Feb 2025 23:07:52 +0000
-Message-ID: <382686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add joyanhui
+Date: Sun, 16 Feb 2025 23:07:53 +0000
+Message-ID: <382686.patch.f1561c7de324@nixpkgs.nixlore.dev>
+In-Reply-To: <382686@nixpkgs.nixlore.dev>
+References: <382686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382686/commits/f1561c7de324df14e05458a42447224d79482c03
 X-GitHub-Login: joyanhui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the Another RedisDesktop Manager package at 1.7.1. Also adds @joyanhui as a maintainer of the package.
-
-Another Redis Desktop Manager offers functionalities similar to RedisInsight, yet it provides more user-friendly and convenient management for JSON and other formatted string keys.
-
-Another RedisDesktop Manager : https://github.com/qishibo/AnotherRedisDesktopManager
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382686
-base-commit: f50252f0897977bed6e04251060a32c99089f5bb
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 24188ffc74c5..adef38ab054d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11501,6 +11501,12 @@
+     githubId = 3170771;
+     name = "Jo Vandeginste";
+   };
++  joyanhui = {
++    email = "leiyanhui@gmail.com";
++    github = "joyanhui";
++    githubId = 40133116;
++    name = "Lei Yanhui";
++  };
+   jpagex = {
+     name = "Jérémy Pagé";
+     email = "contact@jeremypage.me";

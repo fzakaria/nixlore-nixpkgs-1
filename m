@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edukai: 4.0 -> 5.0
-Date: Sun, 16 Feb 2025 13:59:28 +0000
-Message-ID: <382315.merged.1739714368@nixpkgs.nixlore.dev>
-In-Reply-To: <382315@nixpkgs.nixlore.dev>
-References: <382315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multicharge: 0.3.0 -> 0.3.1
+Date: Sun, 16 Feb 2025 14:00:36 +0000
+Message-ID: <382314.r2619636164@nixpkgs.nixlore.dev>
+In-Reply-To: <382314@nixpkgs.nixlore.dev>
+References: <382314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382314#pullrequestreview-2619636164
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f52beef571ca61181993d6a291e0de4a1306195d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

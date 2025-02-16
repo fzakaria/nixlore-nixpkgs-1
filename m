@@ -1,15 +1,29 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmk: 1.1.5 -> 1.1.6
-Date: Sun, 16 Feb 2025 19:35:28 +0000
-Message-ID: <380053.merged.1739734528@nixpkgs.nixlore.dev>
-In-Reply-To: <380053@nixpkgs.nixlore.dev>
-References: <380053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ares: 141 -> 143, switch to CMake build system
+Date: Sun, 16 Feb 2025 20:23:56 +0000
+Message-ID: <379702.rc1957406540@nixpkgs.nixlore.dev>
+In-Reply-To: <379702.patch.01cf1a2ae913@nixpkgs.nixlore.dev>
+References: <379702@nixpkgs.nixlore.dev> <379702.patch.01cf1a2ae913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380053
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379702#discussion_r1957406540
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47f92261d9e0e6bdad2637dd3ac26c8bf4ae27d2.
+> diff --git a/pkgs/by-name/ar/ares/package.nix b/pkgs/by-name/ar/ares/package.nix
+> @@ -11,49 +12,52 @@
+> [...]
+>    pname = "ares";
+> -  version = "141";
+> +  version = "143";
+>  
+>    src = fetchFromGitHub {
+>      owner = "ares-emulator";
+>      repo = "ares";
+>      rev = "v${finalAttrs.version}";
+
+```suggestion
+    tag = "v${finalAttrs.version}";
+```

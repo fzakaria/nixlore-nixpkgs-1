@@ -1,12 +1,12 @@
-From: "Jeff Labonte" <jefflabonte@protonmail.com>
+From: "Jean-Francois Labonte" <jefflabonte@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] vscode:1.96.4 -->1.97.0 (#379962)
-Date: Sun, 16 Feb 2025 22:56:06 +0000
-Message-ID: <382682.patch.57da61e6ffea@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] vscode: 1.97.0 -> 1.97.1
+Date: Sun, 16 Feb 2025 22:56:07 +0000
+Message-ID: <382682.patch.3555f839ca57@nixpkgs.nixlore.dev>
 In-Reply-To: <382682@nixpkgs.nixlore.dev>
 References: <382682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382682/commits/57da61e6ffea5743d5ec71c9912c6e818c871412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382682/commits/3555f839ca571259e5185a0fe72ae0a83f631dee
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,36 +17,36 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index 4d6b66c0c224..8f8948429251 100644
+index 8f8948429251..a82406dd1e6d 100644
 --- a/pkgs/applications/editors/vscode/vscode.nix
 +++ b/pkgs/applications/editors/vscode/vscode.nix
 @@ -36,22 +36,22 @@ let
  
    sha256 =
      {
--      x86_64-linux = "0grp4295kdamdc7w7bf06dzp4fcx41ry2jif9yx983dd0wgcgbrn";
--      x86_64-darwin = "0yjjf5zqrgpj27kivn03i77by8f0535xxa6l5767d274jx35dj4s";
--      aarch64-linux = "1a8b53bd687sfdvfqzdgrf2ij4969zv9f15qy9wihkc4vzrjlgf9";
--      aarch64-darwin = "12zxvwqhavs6srvx5alhxcfwicayqs5caxmf2wcjb2qjxrlij6ik";
--      armv7l-linux = "08bpcylq6izac4dp5xalgrxzm06jpcm245qdrp95qf0c5gb6rlp2";
-+      x86_64-linux = "0a4siy3is9bzbzmhhaf4l2djabv1yxjb20yp48i094wk0lpwbgcm";
-+      x86_64-darwin = "1pdx07ibylfk8zx71cjfjmsd8650kpd8rvkknixg1nm1jar9zsb3";
-+      aarch64-linux = "0x2qg7ixgkq637qvd218zk8ykfq97l55az17fqgp9dm9g73xn85f";
-+      aarch64-darwin = "0jlfkkc99wv875n2h5v3lnyhjhh74w53yd07jp02fbg4hs8sds92";
-+      armv7l-linux = "13a7s1il860g7v41wwdac3zdawc9w0bkrg9yif99s5ll0nakfs88";
+-      x86_64-linux = "0a4siy3is9bzbzmhhaf4l2djabv1yxjb20yp48i094wk0lpwbgcm";
+-      x86_64-darwin = "1pdx07ibylfk8zx71cjfjmsd8650kpd8rvkknixg1nm1jar9zsb3";
+-      aarch64-linux = "0x2qg7ixgkq637qvd218zk8ykfq97l55az17fqgp9dm9g73xn85f";
+-      aarch64-darwin = "0jlfkkc99wv875n2h5v3lnyhjhh74w53yd07jp02fbg4hs8sds92";
+-      armv7l-linux = "13a7s1il860g7v41wwdac3zdawc9w0bkrg9yif99s5ll0nakfs88";
++      x86_64-linux = "0gr2z4vzms6fv4kcc8dzc7l3inpb5hasnzdfr1zc2n4i3nl8z8vw";
++      x86_64-darwin = "1qplpjazjds5kns0kmp5qa6zfix30cqa93bl4bcpvblb2x9fh1v8";
++      aarch64-linux = "1jhrmwrnxzwvhqgfrs35kyd5hhg2b7dyq3p5k88jhm8607nkds79";
++      aarch64-darwin = "072lg4nvq3cdjzrwngaxnz9p952zkxsknsb39zjh55vzrij55g9x";
++      armv7l-linux = "06bvh72bq4ippr2k8ifcfqhkhhh6na4vxsz1k50swr1k2kzwwr5d";
      }
      .${system} or throwSystem;
  in
  callPackage ./generic.nix rec {
    # Please backport all compatible updates to the stable release.
    # This is important for the extension ecosystem.
--  version = "1.96.4";
-+  version = "1.97.0";
+-  version = "1.97.0";
++  version = "1.97.1";
    pname = "vscode" + lib.optionalString isInsiders "-insiders";
  
    # This is used for VS Code - Remote SSH test
--  rev = "cd4ee3b1c348a13bafd8f9ad8060705f6d4b9cba";
-+  rev = "33fc5a94a3f99ebe7087e8fe79fbe1d37a251016";
+-  rev = "33fc5a94a3f99ebe7087e8fe79fbe1d37a251016";
++  rev = "e249dada235c2083c83813bd65b7f4707fb97b76";
  
    executableName = "code" + lib.optionalString isInsiders "-insiders";
    longName = "Visual Studio Code" + lib.optionalString isInsiders " - Insiders";
@@ -54,8 +54,8 @@ index 4d6b66c0c224..8f8948429251 100644
      src = fetchurl {
        name = "vscode-server-${rev}.tar.gz";
        url = "https://update.code.visualstudio.com/commit:${rev}/server-linux-x64/stable";
--      sha256 = "115dhhcbn0lnk09m4w6cqc0wa1f8wrriwxf5vfjqffxbm8pj6d3g";
-+      sha256 = "1vqqrcyrb8kigdwap5rkpil8lrahngix16hyqpvsmf0gsyjh46h0";
+-      sha256 = "1vqqrcyrb8kigdwap5rkpil8lrahngix16hyqpvsmf0gsyjh46h0";
++      sha256 = "01snzahh794ygpgwh4r57c8mnisp6a4fc3v5x76cdhxw2hd9s26n";
      };
      stdenv = stdenvNoCC;
    };

@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/{vwifi,kismet}: init modules
-Date: Sun, 16 Feb 2025 10:58:13 +0000
-Message-ID: <380819.c2661376444@nixpkgs.nixlore.dev>
-In-Reply-To: <380819@nixpkgs.nixlore.dev>
-References: <380819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/autobrr: update service configuration
+Date: Sun, 16 Feb 2025 12:23:34 +0000
+Message-ID: <380826.c2661407858@nixpkgs.nixlore.dev>
+In-Reply-To: <380826@nixpkgs.nixlore.dev>
+References: <380826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380819#issuecomment-2661376444
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380826#issuecomment-2661407858
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Rendered docs](https://github.com/NixOS/nixpkgs/blob/8f752e07e5f08313b655596999c6c2f34a89e85a/nixos/doc/manual/development/testing-hardware-features.section.md)
+Sorry, I had completely missed this PR when I made mine 🤦‍♂️ if I had noticed I wouldn't have made it since it seems like it basically all that mine did, sorry!

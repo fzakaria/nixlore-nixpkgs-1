@@ -1,47 +1,48 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mautrix-signal: 0.7.5 -> 0.8.0
-Date: Sun, 16 Feb 2025 16:39:03 +0000
-Message-ID: <382616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mautrix-signal: 0.7.5 -> 0.8.0
+Date: Sun, 16 Feb 2025 16:39:04 +0000
+Message-ID: <382616.patch.1b5032fc66b7@nixpkgs.nixlore.dev>
+In-Reply-To: <382616@nixpkgs.nixlore.dev>
+References: <382616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382616/commits/1b5032fc66b7449a37a02aefdad2750e55b41b7e
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mautrix/signal/releases/v0.8.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mautrix-signal/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382616
-base-commit: 19a2126f95c3bd5e417a54e9aeb1bdd2fe762aaf
+diff --git a/pkgs/servers/mautrix-signal/default.nix b/pkgs/servers/mautrix-signal/default.nix
+index 3a295d272dab..5c0f89638dc4 100644
+--- a/pkgs/servers/mautrix-signal/default.nix
++++ b/pkgs/servers/mautrix-signal/default.nix
+@@ -16,13 +16,13 @@
+ 
+ buildGoModule rec {
+   pname = "mautrix-signal";
+-  version = "0.7.5";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mautrix";
+     repo = "signal";
+-    rev = "v${version}";
+-    hash = "sha256-iBZoVfHec9g+W7xaBAAew/aY9h/errwLdC05biFaZ78=";
++    tag = "v${version}";
++    hash = "sha256-/x71et9lqx8VTOz6G4R5Rz54vjZT7CzXy72m9Mc6pUI=";
+   };
+ 
+   buildInputs =
+@@ -38,7 +38,7 @@ buildGoModule rec {
+ 
+   CGO_LDFLAGS = lib.optional withGoolm [ "-lstdc++" ];
+ 
+-  vendorHash = "sha256-RKBewWc98+WpdpXF4QA/ULyZXDR0CKym8KdyeSMd0KA=";
++  vendorHash = "sha256-nulCcnnQD3cgk4ntWeUwY/+izTxhJCLV0XJRx1h8emY=";
+ 
+   doCheck = true;
+   preCheck =

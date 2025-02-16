@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "orowith2os" <orowith2os@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.aiven: 4.34.0 -> 4.34.2
-Date: Sun, 16 Feb 2025 01:21:56 +0000
-Message-ID: <382462.patch.5c62831c73ba@nixpkgs.nixlore.dev>
-In-Reply-To: <382462@nixpkgs.nixlore.dev>
-References: <382462@nixpkgs.nixlore.dev>
+Subject: Support for disabling X11 or Wayland sessions
+Date: Sun, 16 Feb 2025 01:24:02 +0000
+Message-ID: <382463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382462/commits/5c62831c73babfb31b4ab4d72b40dd04f4c2057f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382463
+X-GitHub-Login: orowith2os
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+GNOME and KDE both provide Wayland and X11 sessions, and some other distributions (like Fedora) are disabling the X11 sessions out of the box.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index da2363af3bda..602ddebe1e8d 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -27,13 +27,13 @@
-     "vendorHash": "sha256-jK7JuARpoxq7hvq5+vTtUwcYot0YqlOZdtDwq4IqKvk="
-   },
-   "aiven": {
--    "hash": "sha256-hvGLHjdvFVFH1gMivC4uTPA7Yf2j1+Niw2dMF9bwFoA=",
-+    "hash": "sha256-Odrs9MXYhfb4F5LjWxKyEA8+BQtzsBCB3lMQNqRMWXw=",
-     "homepage": "https://registry.terraform.io/providers/aiven/aiven",
-     "owner": "aiven",
-     "repo": "terraform-provider-aiven",
--    "rev": "v4.34.0",
-+    "rev": "v4.34.2",
-     "spdx": "MIT",
--    "vendorHash": "sha256-kux6AYEVA0VytEJsEjLjFvGGygW1zsTv+AQt4YdaZyA="
-+    "vendorHash": "sha256-0Tbns4vIMxmDUxN8NbCFsTwRoGB6PBzMnrstffbVm7s="
-   },
-   "akamai": {
-     "hash": "sha256-acGLXJclAfg43AkJRoROReIOjBEnhgSpDRgvO6LumIY=",
+This is achieved by splitting the sessions into their own packages, and having users install the X11 sessions explicitly: https://packages.fedoraproject.org/pkgs/gnome-session/gnome-session-wayland-session/
+
+I think it would be useful for nixpkgs to provide options for the desktop/displayManagers to disable or enable x11 or Wayland, as desired. This wouldn't need to be a complete rebuild, but rather just removing the files required for those specific sessions (for X11, you'd remove the xserver and x11 session file, and for Wayland, only the Wayland session file, since that's built into the compositor.) 
+
+The cases where a user would want these are varied, and I'm not going to bother listing them out here. All I know is that I want to disable the X11 session so it doesn't show in GDM and I only have Xwayland on my system. 
+
+IMO the nuclear option here is to rebuild the entire system without X11, which isn't far fetched, but unnecessary for my concerns here. And doing so leads to things like https://github.com/NixOS/nixpkgs/issues/370371, which is weird. But being able to build without any X11 backends for apps would be nice.
+
+It looks like some relevant bits are the following:
+
+https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/display-managers/default.nix#L150
+
+https://github.com/NixOS/nixpkgs/blob/nixos-24.11/nixos/modules/services/x11/xserver.nix#L696
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/382463

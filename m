@@ -1,34 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpq: fix pg_config --libdir
-Date: Sun, 16 Feb 2025 12:51:27 +0000
-Message-ID: <382380.rc1957319143@nixpkgs.nixlore.dev>
-In-Reply-To: <382380.patch.4b1914205359@nixpkgs.nixlore.dev>
-References: <382380@nixpkgs.nixlore.dev> <382380.patch.4b1914205359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tailwindcss_4: init at 4.0.6
+Date: Sun, 16 Feb 2025 12:54:26 +0000
+Message-ID: <382426.c2661419666@nixpkgs.nixlore.dev>
+In-Reply-To: <382426@nixpkgs.nixlore.dev>
+References: <382426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382380#discussion_r1957319143
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382426#issuecomment-2661419666
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/libpq.nix b/pkgs/servers/sql/postgresql/libpq.nix
-> @@ -111,7 +113,20 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    # To prevent a "pg_config: could not find own program executable" error, we fake
-> +    # pg_config in the default output.
-> +    mkdir -p "$out/bin"
-> +    cat << EOF > "$out/bin/pg_config" && chmod +x "$out/bin/pg_config"
-> +    #!${stdenv.shell}
-> +    echo The real pg_config can be found in the -dev output.
-> +    exit 1
-> +    EOF
+## `nixpkgs-review` result
 
-```suggestion
-    cat << EOF > "$out/bin/pg_config"
-    #!${stdenv.shell}
-    echo The real pg_config can be found in the -dev output.
-    exit 1
-    EOF
-    chmod +x "$out/bin/pg_config"
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382426`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tailwindcss_4

@@ -1,29 +1,27 @@
-From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/acme: Refactor test suite
-Date: Sun, 16 Feb 2025 21:27:03 +0000
-Message-ID: <378705.rc1957418369@nixpkgs.nixlore.dev>
-In-Reply-To: <378705.patch.229640ed3a1d@nixpkgs.nixlore.dev>
-References: <378705@nixpkgs.nixlore.dev> <378705.patch.229640ed3a1d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nodezator: init at 1.5.4
+Date: Sun, 16 Feb 2025 21:42:30 +0000
+Message-ID: <378920.rc1957421113@nixpkgs.nixlore.dev>
+In-Reply-To: <378920.patch.474b88cab98d@nixpkgs.nixlore.dev>
+References: <378920@nixpkgs.nixlore.dev> <378920.patch.474b88cab98d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378705#discussion_r1957418369
-X-GitHub-Login: ThinkChaos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378920#discussion_r1957421113
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/caddy/package.nix b/pkgs/by-name/ca/caddy/package.nix
-> @@ -77,9 +77,10 @@ buildGoModule {
->          command = "${caddy}/bin/caddy version";
->          package = caddy;
->        };
-> +      acme-integration = nixosTests.acme.caddy;
->      };
->      withPlugins = callPackage ./plugins.nix { inherit caddy; };
-> -  };
-> +};
+> diff --git a/pkgs/by-name/no/nodezator/package.nix b/pkgs/by-name/no/nodezator/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  lib,
+> +  python3Packages,
+> +  fetchPypi,
+> +}:
+> +let
+> +  pname = "nodezator";
+> +  version = "1.5.3";
+> +in
 
-Looks like an accidental indent change:
-```suggestion
-  };
-```
+not worth it, just use rec

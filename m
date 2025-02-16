@@ -1,42 +1,26 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protonplus: 0.4.20 -> 0.4.23
-Date: Sun, 16 Feb 2025 20:37:47 +0000
-Message-ID: <382656.patch.d13e1da0d4e6@nixpkgs.nixlore.dev>
-In-Reply-To: <382656@nixpkgs.nixlore.dev>
-References: <382656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flatpak: fix static
+Date: Sun, 16 Feb 2025 20:38:13 +0000
+Message-ID: <382627.rc1957409123@nixpkgs.nixlore.dev>
+In-Reply-To: <382627.rc1957384331@nixpkgs.nixlore.dev>
+References: <382627@nixpkgs.nixlore.dev> <382627.rc1957384331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382656/commits/d13e1da0d4e694b245908fc00f7a6a05e0c5161a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382627#discussion_r1957409123
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Vysp3r/protonplus/compare/v0.4.20...v0.4.23
+> diff --git a/pkgs/by-name/os/ostree/package.nix b/pkgs/by-name/os/ostree/package.nix
+> @@ -59,6 +60,13 @@ in stdenv.mkDerivation rec {
+>      sha256 = "sha256-VOM4fe4f8WAxoGeayitg2pCrf0omwhGCIzPH8jAAq+4=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "static-pkg-config.patch";
+> +      url = "https://github.com/ostreedev/ostree/pull/3382.patch";
+> +      hash = "sha256-VCQLq4OqmojtB7WFHNNV82asgXPGq5tKoJun66eUntY=";
 
-Changelog: https://github.com/Vysp3r/ProtonPlus/releases/tag/v0.4.23
-(cherry picked from commit 8d6a40b72b6169efd8768c3a84ef9f8f1d53e4b5)
----
- pkgs/by-name/pr/protonplus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pr/protonplus/package.nix b/pkgs/by-name/pr/protonplus/package.nix
-index a6f442e055b0..9e38380dbb2a 100644
---- a/pkgs/by-name/pr/protonplus/package.nix
-+++ b/pkgs/by-name/pr/protonplus/package.nix
-@@ -20,13 +20,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "protonplus";
--  version = "0.4.20";
-+  version = "0.4.23";
- 
-   src = fetchFromGitHub {
-     owner = "Vysp3r";
-     repo = "protonplus";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-nnobk1N+r1tLekc8CLiAULsEQFjgzoQQvRz3F8vVjzU=";
-+    hash = "sha256-axVtURzMLPv+CgDJZj/TM4sfysW+GJWZ+MEe9Z6DhHE=";
-   };
- 
-   nativeBuildInputs = [
+Since the PR is merged, we can do that

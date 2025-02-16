@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel 6.x: Hardware Acceleration fails on Wayland on Electron apps and Chromium browsers
-Date: Sun, 16 Feb 2025 23:45:03 +0000
-Message-ID: <382612.c2661681630@nixpkgs.nixlore.dev>
-In-Reply-To: <382612@nixpkgs.nixlore.dev>
-References: <382612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stats: 2.11.30 -> 2.11.31
+Date: Sun, 16 Feb 2025 23:45:05 +0000
+Message-ID: <382591.merged.1739749505@nixpkgs.nixlore.dev>
+In-Reply-To: <382591@nixpkgs.nixlore.dev>
+References: <382591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382612#issuecomment-2661681630
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382591
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dupe of https://github.com/NixOS/nixpkgs/issues/334175?
+Merged into master as ab74c65c027ff2367c882d46b0b6424cd79241de.

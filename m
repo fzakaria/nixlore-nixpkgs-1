@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubeshark: 52.3.96 -> 52.4.2
-Date: Sun, 16 Feb 2025 20:12:49 +0000
-Message-ID: <382650.patch.ce80578cb2db@nixpkgs.nixlore.dev>
-In-Reply-To: <382650@nixpkgs.nixlore.dev>
-References: <382650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gotify: init at 0.6.0
+Date: Sun, 16 Feb 2025 20:16:57 +0000
+Message-ID: <382608.rc1957405333@nixpkgs.nixlore.dev>
+In-Reply-To: <382608.rc1957381874@nixpkgs.nixlore.dev>
+References: <382608@nixpkgs.nixlore.dev> <382608.rc1957381874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382650/commits/ce80578cb2db423c7f4bb7f4157edfaa1cff118f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382608#discussion_r1957405333
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubeshark/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/gotify/default.nix b/pkgs/development/python-modules/gotify/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  pname = "gotify";
+> +  version = "0.6.0";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-R73AMyFDzVwlHihP+kh0Z0KcYkodQK77ATd09vTdS30=";
+> +  };
 
-diff --git a/pkgs/by-name/ku/kubeshark/package.nix b/pkgs/by-name/ku/kubeshark/package.nix
-index 105fdfd62593..8381b40cda5b 100644
---- a/pkgs/by-name/ku/kubeshark/package.nix
-+++ b/pkgs/by-name/ku/kubeshark/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule rec {
-   pname = "kubeshark";
--  version = "52.3.96";
-+  version = "52.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "kubeshark";
-     repo = "kubeshark";
-     rev = "v${version}";
--    hash = "sha256-o0Rzo7+gT+bj1b5YhfJMKSpeo4tkEof8QHNMzYbtpQw=";
-+    hash = "sha256-FipypVdHAB62pfLk5mMezRLPiPKe0NbWkzlfoWC9D4w=";
-   };
- 
-   vendorHash = "sha256-kzyQW4bVE7oMOlHVG7LKG1AMTRYa5GLiiEhdarIhMSo=";
+Disable that test specifically. Networking doesn't work in nix sandbox.

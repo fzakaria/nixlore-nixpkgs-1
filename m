@@ -1,15 +1,30 @@
-From: "arminius-smh" <arminius-smh@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.10-mistune
-Date: Sun, 16 Feb 2025 10:49:20 +0000
-Message-ID: <381110.c2661373475@nixpkgs.nixlore.dev>
-In-Reply-To: <381110@nixpkgs.nixlore.dev>
-References: <381110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.lzextras: init at 0.1.19
+Date: Sun, 16 Feb 2025 11:21:33 +0000
+Message-ID: <381371.r2619602042@nixpkgs.nixlore.dev>
+In-Reply-To: <381371@nixpkgs.nixlore.dev>
+References: <381371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381110#issuecomment-2661373475
-X-GitHub-Login: arminius-smh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381371#pullrequestreview-2619602042
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made a pr to fix mistune, should have done that in the first place as well, sorry!
+Approved.
+
+> > I wouldn't merge anything until #380691
+> 
+> I think that we changed strategy and decided to:
+> 
+>     * merge the plugin additions
+> 
+>     * update the plugins with the current updater
+> 
+> 
+> before merging the rewrite.
+
+Okay, then sure
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>

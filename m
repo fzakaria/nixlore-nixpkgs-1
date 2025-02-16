@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyhomee: 1.2.5 -> 1.2.7
-Date: Sun, 16 Feb 2025 22:18:05 +0000
-Message-ID: <382673.merged.1739744285@nixpkgs.nixlore.dev>
-In-Reply-To: <382673@nixpkgs.nixlore.dev>
-References: <382673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] humblebundle-downloader: init at 0.4.3
+Date: Sun, 16 Feb 2025 22:18:27 +0000
+Message-ID: <382653.rc1957427738@nixpkgs.nixlore.dev>
+In-Reply-To: <382653.rc1957425176@nixpkgs.nixlore.dev>
+References: <382653@nixpkgs.nixlore.dev> <382653.rc1957425176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382673
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382653#discussion_r1957427738
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 996e221e9c18af1d530b03439d33318ce8d8dcdb.
+> diff --git a/pkgs/by-name/hu/humblebundle-downloader/package.nix b/pkgs/by-name/hu/humblebundle-downloader/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    parsel
+> +    requests
+> +  ];
+> +
+> +  meta = {
+> +    description = "Download your Humble Bundle Library";
+> +    mainProgram = "hbd";
+> +    homepage = "https://github.com/xtream1101/humblebundle-downloader";
+
+They're functionally identical, but sure

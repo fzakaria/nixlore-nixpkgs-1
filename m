@@ -1,27 +1,29 @@
 From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ares: 141 -> 143, switch to CMake build system
-Date: Sun, 16 Feb 2025 17:34:27 +0000
-Message-ID: <379702.rc1957376253@nixpkgs.nixlore.dev>
-In-Reply-To: <379702.patch.f045d50d4e3b@nixpkgs.nixlore.dev>
-References: <379702@nixpkgs.nixlore.dev> <379702.patch.f045d50d4e3b@nixpkgs.nixlore.dev>
+Date: Sun, 16 Feb 2025 17:42:18 +0000
+Message-ID: <379702.rc1957377699@nixpkgs.nixlore.dev>
+In-Reply-To: <379702.patch.01cf1a2ae913@nixpkgs.nixlore.dev>
+References: <379702@nixpkgs.nixlore.dev> <379702.patch.01cf1a2ae913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379702#discussion_r1957376253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379702#discussion_r1957377699
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libretro-shaders-slang/package.nix b/pkgs/by-name/li/libretro-shaders-slang/package.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/by-name/ar/ares/package.nix b/pkgs/by-name/ar/ares/package.nix
+> @@ -68,31 +72,48 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +    repo = "slang-shaders";
-> +    rev = "130f589cd5a2f3e5df1d6607b82b6771bc8b8446";
-> +    hash = "sha256-ig+cE6MZNeY1Rx6ciSvLuxU0UyLPQLP5c5+lKpq4skA=";
-> +  };
-> +
-> +  dontConfigure = true;
-> +  dontBuild = true;
-> +  installFlags = "PREFIX=$(out)";
+> +      ''
+> +        patchelf $out/bin/.ares-wrapped \
+> +          --add-rpath ${
+> +            lib.makeLibraryPath [
+> +              librashader
+> +              vulkan-loader
+> +            ]
+> +          }
 
-This works, but only if there is no variable `out` in the Makefile. Otherwise the make variable will be preferred over the environment variable.
+I have successfully used forced compile‐time linking against libraries loaded with `dlopen()`: https://github.com/NixOS/nixpkgs/pull/375029/commits/3b14303c5955c413cb7ad942b8c4e68b60146d43#diff-4bb540a8ffe2b955d9b57eae3693ec90974a41c764d1176d2bc4388f2fb602a2R149
+
+Just as a hint – I don’t know if this would even work in this case.

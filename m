@@ -1,17 +1,27 @@
-From: "XBagon" <XBagon@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proto: 0.44.4 -> 0.46.0
-Date: Sun, 16 Feb 2025 16:34:38 +0000
-Message-ID: <382538.r2619669333@nixpkgs.nixlore.dev>
-In-Reply-To: <382538@nixpkgs.nixlore.dev>
-References: <382538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] whisper-cpp: 1.7.2 -> 1.7.5
+Date: Sun, 16 Feb 2025 16:41:50 +0000
+Message-ID: <382394.c2661517744@nixpkgs.nixlore.dev>
+In-Reply-To: <382394@nixpkgs.nixlore.dev>
+References: <382394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382538#pullrequestreview-2619669333
-X-GitHub-Login: XBagon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382394#issuecomment-2661517744
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: XBagon <XBagon@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382394`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- whisper-cpp
+- whisper-cpp-vulkan

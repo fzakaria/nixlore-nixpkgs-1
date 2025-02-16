@@ -1,24 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] oxipng: fix build on aarch64-linux
-Date: Sun, 16 Feb 2025 19:02:34 +0000
-Message-ID: <382544.rc1957391855@nixpkgs.nixlore.dev>
-In-Reply-To: <382544.rc1957350905@nixpkgs.nixlore.dev>
-References: <382544@nixpkgs.nixlore.dev> <382544.rc1957350905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] changedetection-io: 0.49.0 -> 0.49.1
+Date: Sun, 16 Feb 2025 19:03:36 +0000
+Message-ID: <382434.r2619695490@nixpkgs.nixlore.dev>
+In-Reply-To: <382434@nixpkgs.nixlore.dev>
+References: <382434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382544#discussion_r1957391855
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382434#pullrequestreview-2619695490
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ox/oxipng/package.nix b/pkgs/by-name/ox/oxipng/package.nix
-> @@ -21,8 +19,11 @@ rustPlatform.buildRustPackage rec {
->    useFetchCargoVendor = true;
->    cargoHash = "sha256-Z0otTCFwtGuSC1XBM3jcgGDFPZuMzQikZaYCnR+S6Us=";
->  
-> -  # See https://github.com/shssoichiro/oxipng/blob/14b8b0e93a/.cargo/config.toml#L5
-> -  nativeCheckInputs = [ qemu ];
-> +  # don't require qemu for aarch64-linux tests
+Approved.
 
-Oh I see, I thought the comment is regarding dropped line.
+Reviewed-by: MikaelFangel <MikaelFangel@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/ISSUE_TEMPLATE: fix fields for package request
-Date: Sun, 16 Feb 2025 12:36:48 +0000
-Message-ID: <380800.merged.1739709408@nixpkgs.nixlore.dev>
-In-Reply-To: <380800@nixpkgs.nixlore.dev>
-References: <380800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc_multi: add output "static"
+Date: Sun, 16 Feb 2025 14:08:36 +0000
+Message-ID: <380756.c2661449715@nixpkgs.nixlore.dev>
+In-Reply-To: <380756@nixpkgs.nixlore.dev>
+References: <380756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380800
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380756#issuecomment-2661449715
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3dcb8103396d6303e6e46dd3ebeab2ce97bfbc0.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5216

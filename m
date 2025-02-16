@@ -1,15 +1,17 @@
-From: "motiejus" <motiejus@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: frigate: NixOS-only high detector CPU usage when Coral is present
-Date: Sun, 16 Feb 2025 21:02:26 +0000
-Message-ID: <381280.c2661616526@nixpkgs.nixlore.dev>
-In-Reply-To: <381280@nixpkgs.nixlore.dev>
-References: <381280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-buildpackage: init at 0.9.37
+Date: Sun, 16 Feb 2025 22:14:06 +0000
+Message-ID: <381474.r2619730584@nixpkgs.nixlore.dev>
+In-Reply-To: <381474@nixpkgs.nixlore.dev>
+References: <381474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381280#issuecomment-2661616526
-X-GitHub-Login: motiejus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381474#pullrequestreview-2619730584
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`usbtop` shows significant traffic to coral, at least we know it's not idling.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

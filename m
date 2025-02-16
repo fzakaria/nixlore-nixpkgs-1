@@ -1,15 +1,37 @@
-From: "psyclyx" <psyclyx@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cljstyle: init at 0.17.642
-Date: Sun, 16 Feb 2025 06:57:25 +0000
-Message-ID: <381461.c2661286174@nixpkgs.nixlore.dev>
-In-Reply-To: <381461@nixpkgs.nixlore.dev>
-References: <381461@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/12]_akkoma:_3.14.1_=E2=86=92_3.15.1?=
+Date: Sun, 16 Feb 2025 08:10:12 +0000
+Message-ID: <381201.c2661310794@nixpkgs.nixlore.dev>
+In-Reply-To: <381201@nixpkgs.nixlore.dev>
+References: <381201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381461#issuecomment-2661286174
-X-GitHub-Login: psyclyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381201#issuecomment-2661310794
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review! I've made the suggested changes, and locally tested them on aarch64-darwin and x86_64-linux.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381201`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- akkoma
+- akkoma-frontends.admin-fe
+- akkoma-frontends.akkoma-fe
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- akkoma
+- akkoma-frontends.admin-fe
+- akkoma-frontends.akkoma-fe

@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terramate: 0.11.8 -> 0.11.9
-Date: Sun, 16 Feb 2025 15:11:57 +0000
-Message-ID: <382476.merged.1739718717@nixpkgs.nixlore.dev>
-In-Reply-To: <382476@nixpkgs.nixlore.dev>
-References: <382476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] bilibili: 1.16.2-2 -> 1.16.2-3
+Date: Sun, 16 Feb 2025 15:12:16 +0000
+Message-ID: <382475.merged.1739718736@nixpkgs.nixlore.dev>
+In-Reply-To: <382475@nixpkgs.nixlore.dev>
+References: <382475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382475
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58d5451371b86f4790751bec94df99eb959dd575.
+Merged into release-24.11 as d00f826f9bd241e3e300531e95f6a9283b3dfb92.

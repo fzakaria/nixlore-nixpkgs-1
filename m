@@ -1,44 +1,29 @@
-From: "Andrea Ciceri" <andrea.ciceri@autistici.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] writeShellApplication: optionally do not inherit PATH
-Date: Sun, 16 Feb 2025 07:42:28 +0000
-Message-ID: <382507.patch.82b26280e3f2@nixpkgs.nixlore.dev>
-In-Reply-To: <382507@nixpkgs.nixlore.dev>
-References: <382507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.browserforge: init at 1.1.0
+Date: Sun, 16 Feb 2025 07:46:52 +0000
+Message-ID: <382506.c2661302114@nixpkgs.nixlore.dev>
+In-Reply-To: <382506@nixpkgs.nixlore.dev>
+References: <382506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382507/commits/82b26280e3f2b931bfe8fa01c5adda20ba494ac1
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382506#issuecomment-2661302114
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/trivial-builders/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index be67b7b177ac..d2c200d19cec 100644
---- a/pkgs/build-support/trivial-builders/default.nix
-+++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -269,6 +269,12 @@ rec {
-          Type: AttrSet
-        */
-       derivationArgs ? { },
-+      /*
-+         Whether to inherit the current `$PATH` in the script.
-+
-+         Type: Bool
-+      */
-+      inheritPath ? true
-     }:
-     writeTextFile {
-       inherit name meta passthru derivationArgs;
-@@ -289,7 +295,7 @@ rec {
-             runtimeEnv))
-       + lib.optionalString (runtimeInputs != [ ]) ''
- 
--        export PATH="${lib.makeBinPath runtimeInputs}:$PATH"
-+        export PATH="${lib.makeBinPath runtimeInputs}${lib.optionalString inheritPath ":$PATH"}"
-       '' + ''
- 
-         ${text}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382506`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.browserforge
+- python312Packages.browserforge.dist
+- python313Packages.browserforge
+- python313Packages.browserforge.dist

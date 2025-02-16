@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] lomiri.lomiri-calendar-app: init at 1.1.2
-Date: Sun, 16 Feb 2025 13:30:07 +0000
-Message-ID: <366949.r2619628683@nixpkgs.nixlore.dev>
+Date: Sun, 16 Feb 2025 13:30:15 +0000
+Message-ID: <366949.merged.1739712615@nixpkgs.nixlore.dev>
 In-Reply-To: <366949@nixpkgs.nixlore.dev>
 References: <366949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366949#pullrequestreview-2619628683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366949
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as bbea96f543523b41b22b81763c9cb151e8bfcf5a.

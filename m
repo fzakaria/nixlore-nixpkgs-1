@@ -1,15 +1,25 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Cloudef" <Cloudef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.143.0 -> 0.143.1
-Date: Sun, 16 Feb 2025 11:14:16 +0000
-Message-ID: <382532.c2661382194@nixpkgs.nixlore.dev>
-In-Reply-To: <382532@nixpkgs.nixlore.dev>
-References: <382532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove broken symlinks in android-ndk-toolchain
+Date: Sun, 16 Feb 2025 11:15:30 +0000
+Message-ID: <382182.rc1957301246@nixpkgs.nixlore.dev>
+In-Reply-To: <382182.rc1957194186@nixpkgs.nixlore.dev>
+References: <382182@nixpkgs.nixlore.dev> <382182.rc1957194186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382532#issuecomment-2661382194
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382182#discussion_r1957301246
+X-GitHub-Login: Cloudef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+> @@ -133,10 +133,6 @@ rec {
+>            ln -sf $tool $(echo $tool | sed 's/llvm-//')
+>          done)
+>  
+> -      # handle last, as llvm-as is for llvm bytecode
+> -      ln -sf $out/bin/${targetInfo.triple}-as $out/bin/${targetPrefix}as
+> -      ln -sf $out/bin/${targetInfo.triple}-as $out/bin/as
+> -
+
+Yeah, I agree it's better to not have the as than have broken one. Is as removed from the upstream toolchain?

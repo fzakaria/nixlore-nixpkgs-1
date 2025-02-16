@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.artifactory: 12.8.3 -> 12.8.4
-Date: Sun, 16 Feb 2025 15:04:16 +0000
-Message-ID: <382438.merged.1739718256@nixpkgs.nixlore.dev>
-In-Reply-To: <382438@nixpkgs.nixlore.dev>
-References: <382438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xan: 0.43.0 -> 0.45.0
+Date: Sun, 16 Feb 2025 15:06:03 +0000
+Message-ID: <382422.merged.1739718363@nixpkgs.nixlore.dev>
+In-Reply-To: <382422@nixpkgs.nixlore.dev>
+References: <382422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382422
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 842e00d0dfe6120f6f8bf23adb1c22dcf659139d.
+Merged into master as 3eb12aefb05c657c13bd41be7c3cdc8e63ae174b.

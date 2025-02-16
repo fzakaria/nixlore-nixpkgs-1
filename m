@@ -1,19 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shards: 0.17.4 -> 0.19.1; migrate to pkgs/by-name
-Date: Sun, 16 Feb 2025 22:59:30 +0000
-Message-ID: <380841.r2619743900@nixpkgs.nixlore.dev>
-In-Reply-To: <380841@nixpkgs.nixlore.dev>
-References: <380841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-tui: 1.1.0 -> 1.1.1
+Date: Sun, 16 Feb 2025 23:18:10 +0000
+Message-ID: <380803.merged.1739747890@nixpkgs.nixlore.dev>
+In-Reply-To: <380803@nixpkgs.nixlore.dev>
+References: <380803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380841#pullrequestreview-2619743900
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380803
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Appreciate all the work done here. Ideally use multiple commits to preserve the git move history but not a blocker if that's too much work for this one
-
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+Merged into master as b0db270b92e185886e2a09672629e165a9f95883.

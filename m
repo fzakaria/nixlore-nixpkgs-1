@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: add lsof dependency on darwin
-Date: Sun, 16 Feb 2025 13:35:32 +0000
-Message-ID: <375407.merged.1739712932@nixpkgs.nixlore.dev>
-In-Reply-To: <375407@nixpkgs.nixlore.dev>
-References: <375407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv.emulateApp: add meta.mainProgram
+Date: Sun, 16 Feb 2025 14:53:17 +0000
+Message-ID: <375483.merged.1739717597@nixpkgs.nixlore.dev>
+In-Reply-To: <375483@nixpkgs.nixlore.dev>
+References: <375483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375407
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375483
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f38100379742410f771e36045912a3bc5aa65118.
+Merged into master as bd9639381506d6fc1c33a20eba4f784611c54e48.

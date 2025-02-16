@@ -1,43 +1,37 @@
-From: "Ivan Trubach" <mr.trubach@icloud.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] pulumiPackages.pulumi-language-nodejs: update meta
+Subject: [PATCH 1/1] arc-browser: 1.81.0-58533 -> 1.82.1-58845
 Date: Sun, 16 Feb 2025 15:44:16 +0000
-Message-ID: <382594.patch.1348ad901f57@nixpkgs.nixlore.dev>
-In-Reply-To: <382594@nixpkgs.nixlore.dev>
-References: <382594@nixpkgs.nixlore.dev>
+Message-ID: <382595.patch.ba58d8a68f59@nixpkgs.nixlore.dev>
+In-Reply-To: <382595@nixpkgs.nixlore.dev>
+References: <382595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382594/commits/1348ad901f5705d41793d83d0f4e1662eee6ad10
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382595/commits/ba58d8a68f59924e2554464657a5de38c937c081
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://arc.net/e/22647123-1ABC-48AB-A4C5-9EB704D87AEB
 ---
- .../admin/pulumi-packages/pulumi-language-nodejs.nix  | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/by-name/ar/arc-browser/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/pulumi-packages/pulumi-language-nodejs.nix b/pkgs/tools/admin/pulumi-packages/pulumi-language-nodejs.nix
-index 3fcd92e58d21..5e7d27beab78 100644
---- a/pkgs/tools/admin/pulumi-packages/pulumi-language-nodejs.nix
-+++ b/pkgs/tools/admin/pulumi-packages/pulumi-language-nodejs.nix
-@@ -1,4 +1,5 @@
- {
-+  lib,
-   buildGoModule,
-   pulumi,
-   nodejs,
-@@ -28,4 +29,14 @@ buildGoModule rec {
-   nativeCheckInputs = [
-     nodejs
-   ];
-+
-+  meta = {
-+    homepage = "https://www.pulumi.com/docs/iac/languages-sdks/javascript/";
-+    description = "Language host for Pulumi programs written in TypeScript & JavaScript (Node.js)";
-+    license = lib.licenses.asl20;
-+    mainProgram = "pulumi-language-nodejs";
-+    maintainers = with lib.maintainers; [
-+      tie
-+    ];
-+  };
- }
+diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
+index 7549aa197695..dc2dd8e866d7 100644
+--- a/pkgs/by-name/ar/arc-browser/package.nix
++++ b/pkgs/by-name/ar/arc-browser/package.nix
+@@ -10,11 +10,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "arc-browser";
+-  version = "1.81.0-58533";
++  version = "1.82.1-58845";
+ 
+   src = fetchurl {
+     url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
+-    hash = "sha256-FrgarnGFxaB+R9BGRTAIVr8W8GmNHZeVyBxs2mHpU2I=";
++    hash = "sha256-RsNCPibndoscdlnBe70jmbsa1GrgwpN89+BTywPCBB4=";
+   };
+ 
+   nativeBuildInputs = [ undmg ];

@@ -1,64 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "jl1990" <jl1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] firefox, thunderbird: enable wrapped derivations for darwin
-Date: Sat, 15 Feb 2025 23:31:11 +0000
-Message-ID: <377863.c2661146460@nixpkgs.nixlore.dev>
-In-Reply-To: <377863@nixpkgs.nixlore.dev>
-References: <377863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katago: Migrate to new CUDA modules
+Date: Sun, 16 Feb 2025 00:33:58 +0000
+Message-ID: <377652.c2661165351@nixpkgs.nixlore.dev>
+In-Reply-To: <377652@nixpkgs.nixlore.dev>
+References: <377652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377863#issuecomment-2661146460
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377652#issuecomment-2661165351
+X-GitHub-Login: jl1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hi, PR looks good to me, who should approve this to be merged?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 377863`
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- midori
-
-  :x: 1 package failed to build:
-
-- sitespeed-io
-
-  :white_check_mark: 31 packages built:
-
-- adoptopenjdk-icedtea-web
-- eyewitness
-- firefox
-- firefox-beta
-- firefox-beta-unwrapped
-- firefox-beta-unwrapped.debug
-- firefox-beta-unwrapped.symbols
-- firefox-devedition
-- firefox-devedition-unwrapped
-- firefox-devedition-unwrapped.debug
-- firefox-devedition-unwrapped.symbols
-- firefox-esr
-- firefox-esr-128-unwrapped
-- firefox-esr-128-unwrapped.debug
-- firefox-esr-128-unwrapped.symbols
-- firefox-mobile
-- firefox-unwrapped
-- firefox-unwrapped.debug
-- firefox-unwrapped.symbols
-- firefoxpwa
-- floorp
-- librewolf
-- thunderbird (thunderbird-128, thunderbird-esr)
-- thunderbird-128-unwrapped
-- thunderbird-128-unwrapped.debug
-- thunderbird-128-unwrapped.symbols
-- thunderbird-latest
-- thunderbird-latest-unwrapped
-- thunderbird-latest-unwrapped.debug
-- thunderbird-latest-unwrapped.symbols
-- vimb
+Thanks!

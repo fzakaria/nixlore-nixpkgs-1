@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-extension-manager: 0.6.0 -> 0.6.1
-Date: Sun, 16 Feb 2025 14:08:59 +0000
-Message-ID: <382267.closed.1739714939@nixpkgs.nixlore.dev>
-In-Reply-To: <382267@nixpkgs.nixlore.dev>
-References: <382267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gaugePlugins.dotnet: 0.7.4 -> 0.7.5
+Date: Sun, 16 Feb 2025 14:10:47 +0000
+Message-ID: <382362.r2619638494@nixpkgs.nixlore.dev>
+In-Reply-To: <382362@nixpkgs.nixlore.dev>
+References: <382362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382362#pullrequestreview-2619638494
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

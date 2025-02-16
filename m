@@ -1,25 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] oxipng: fix build on aarch64-linux
-Date: Sun, 16 Feb 2025 15:21:55 +0000
-Message-ID: <382544.rc1957350905@nixpkgs.nixlore.dev>
-In-Reply-To: <382544.patch.53c92507665e@nixpkgs.nixlore.dev>
-References: <382544@nixpkgs.nixlore.dev> <382544.patch.53c92507665e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cohere: 5.13.11 -> 5.13.12
+Date: Sun, 16 Feb 2025 15:22:27 +0000
+Message-ID: <382540.r2619654534@nixpkgs.nixlore.dev>
+In-Reply-To: <382540@nixpkgs.nixlore.dev>
+References: <382540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382544#discussion_r1957350905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382540#pullrequestreview-2619654534
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ox/oxipng/package.nix b/pkgs/by-name/ox/oxipng/package.nix
-> @@ -21,8 +19,11 @@ rustPlatform.buildRustPackage rec {
->    useFetchCargoVendor = true;
->    cargoHash = "sha256-Z0otTCFwtGuSC1XBM3jcgGDFPZuMzQikZaYCnR+S6Us=";
->  
-> -  # See https://github.com/shssoichiro/oxipng/blob/14b8b0e93a/.cargo/config.toml#L5
-> -  nativeCheckInputs = [ qemu ];
-> +  # don't require qemu for aarch64-linux tests
+Approved.
 
-```suggestion
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

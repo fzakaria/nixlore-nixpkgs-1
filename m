@@ -1,13 +1,13 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [staging-next] oxipng: fix build on aarch64-linux
-Date: Sun, 16 Feb 2025 19:01:30 +0000
-Message-ID: <382544.rc1957391616@nixpkgs.nixlore.dev>
+Date: Sun, 16 Feb 2025 19:02:34 +0000
+Message-ID: <382544.rc1957391855@nixpkgs.nixlore.dev>
 In-Reply-To: <382544.rc1957350905@nixpkgs.nixlore.dev>
 References: <382544@nixpkgs.nixlore.dev> <382544.rc1957350905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382544#discussion_r1957391616
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382544#discussion_r1957391855
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,7 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -  nativeCheckInputs = [ qemu ];
 > +  # don't require qemu for aarch64-linux tests
 
-Not sure about this. This is intended to show that there are two reasons this file needs to be changed/removed
-
-* qemu for aarch64-linux tests
-* linker for aarch64-linux
+Oh I see, I thought the comment is regarding dropped line.

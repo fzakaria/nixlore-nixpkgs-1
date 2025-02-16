@@ -1,49 +1,65 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.explorerscript: 0.2.1.post2 -> 0.2.3
-Date: Sun, 16 Feb 2025 23:53:05 +0000
-Message-ID: <382696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.explorerscript: 0.2.1.post2 -> 0.2.3
+Date: Sun, 16 Feb 2025 23:53:06 +0000
+Message-ID: <382696.patch.1a379815bb9a@nixpkgs.nixlore.dev>
+In-Reply-To: <382696@nixpkgs.nixlore.dev>
+References: <382696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382696/commits/1a379815bb9a330585abba05df47468527c1bb4f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/SkyTemple/explorerscript/compare/refs/tags/0.2.1.post2...0.2.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @marius851000
-
 ---
+ .../python-modules/explorerscript/default.nix    | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382696
-base-commit: 3fd28f9f8a94062f4608d15215285f619e9307b8
+diff --git a/pkgs/development/python-modules/explorerscript/default.nix b/pkgs/development/python-modules/explorerscript/default.nix
+index 76d92bb173c2..329e6baf2149 100644
+--- a/pkgs/development/python-modules/explorerscript/default.nix
++++ b/pkgs/development/python-modules/explorerscript/default.nix
+@@ -14,14 +14,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "explorerscript";
+-  version = "0.2.1.post2";
++  version = "0.2.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "SkyTemple";
+     repo = "explorerscript";
+     tag = version;
+-    hash = "sha256-cKEceWr7XmZbuomPOmjQ32ptAjz3LZDQBWAgZEFadDY=";
++    hash = "sha256-fh40HCU12AVA3cZ5xvRott+93qo8VzHFsbPzTkoV3x4=";
+     # Include a pinned antlr4 fork used as a C++ library
+     fetchSubmodules = true;
+   };
+@@ -29,19 +29,17 @@ buildPythonPackage rec {
+   build-system = [
+     setuptools
+     scikit-build-core
+-    ninja
+-    cmake
+     pybind11
+   ];
+ 
++  nativeBuildInputs = [
++    cmake
++    ninja
++  ];
++
+   # The source include some auto-generated ANTLR code that could be recompiled, but trying that resulted in a crash while decompiling unionall.ssb.
+   # We thus do not rebuild them.
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "scikit-build-core<=0.9.8" scikit-build-core
+-  '';
+-
+   dontUseCmakeConfigure = true;
+ 
+   pythonRelaxDeps = [

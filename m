@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus: add missing dns_sd_configs types
-Date: Sun, 16 Feb 2025 19:15:32 +0000
-Message-ID: <382617.merged.1739733332@nixpkgs.nixlore.dev>
-In-Reply-To: <382617@nixpkgs.nixlore.dev>
-References: <382617@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.11]_discord-stable:_0.0.84?= =?utf-8?q?_=E2=86=92_0.0.85?=
+Date: Sun, 16 Feb 2025 19:16:45 +0000
+Message-ID: <382643.merged.1739733405@nixpkgs.nixlore.dev>
+In-Reply-To: <382643@nixpkgs.nixlore.dev>
+References: <382643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382617
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382643
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9486edb6513b1c9628e9676006a2f4935e80a8a6.
+Merged into release-24.11 as 2da5f8b08284964d1a32d920e7d4eecfc0c763fa.

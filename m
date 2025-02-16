@@ -1,27 +1,30 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nodezator: init at 1.5.4
-Date: Sun, 16 Feb 2025 21:45:36 +0000
-Message-ID: <378920.c2661632240@nixpkgs.nixlore.dev>
-In-Reply-To: <378920@nixpkgs.nixlore.dev>
-References: <378920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/acme: Refactor test suite
+Date: Sun, 16 Feb 2025 21:46:30 +0000
+Message-ID: <378705.rc1957421704@nixpkgs.nixlore.dev>
+In-Reply-To: <378705.patch.229640ed3a1d@nixpkgs.nixlore.dev>
+References: <378705@nixpkgs.nixlore.dev> <378705.patch.229640ed3a1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378920#issuecomment-2661632240
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378705#discussion_r1957421704
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/tests/common/acme/server/default.nix b/nixos/tests/common/acme/server/default.nix
+> @@ -100,28 +60,46 @@ in
+> [...]
+> -      127.0.0.1 ${domain}
+> -      ${config.networking.primaryIPAddress} ${domain}
+> -    '';
+> +      # Extend /etc/hosts to resolve all configured certificates to their hosts.
+> +      # This way, no DNS server will be needed to validate HTTP-01 certs.
+> +      hosts = lib.attrsets.concatMapAttrs (_: node: let
+> +        inherit (node.networking) primaryIPAddress primaryIPv6Address;
+> +        ips = builtins.filter (ip: ip != "") [primaryIPAddress primaryIPv6Address];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 378920`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- nodezator
-- nodezator.dist
+To match the rest of the file:
+```suggestion
+        ips = builtins.filter (ip: ip != "") [ primaryIPAddress primaryIPv6Address ];
+```

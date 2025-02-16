@@ -1,17 +1,39 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ansible-compat: 25.1.1 -> 25.1.2
-Date: Sun, 16 Feb 2025 21:40:37 +0000
-Message-ID: <382651.r2619724199@nixpkgs.nixlore.dev>
-In-Reply-To: <382651@nixpkgs.nixlore.dev>
-References: <382651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pex: drop phaer from maintainers
+Date: Sun, 16 Feb 2025 21:41:54 +0000
+Message-ID: <382636.c2661630857@nixpkgs.nixlore.dev>
+In-Reply-To: <382636@nixpkgs.nixlore.dev>
+References: <382636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382651#pullrequestreview-2619724199
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382636#issuecomment-2661630857
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382636`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pex
+- python312Packages.pex.dist
+- python313Packages.pex
+- python313Packages.pex.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pex
+- python312Packages.pex.dist
+- python313Packages.pex
+- python313Packages.pex.dist

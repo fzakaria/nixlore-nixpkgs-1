@@ -1,15 +1,15 @@
-From: "lowlevl" <lowlevl@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yate: evalutation warning: getExe: Package "yate-6.4.0-1" does not have the meta.mainProgram
-Date: Sun, 16 Feb 2025 20:52:08 +0000
-Message-ID: <382657.c2661612925@nixpkgs.nixlore.dev>
-In-Reply-To: <382657@nixpkgs.nixlore.dev>
-References: <382657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.unstructured-inference: 0.8.6 -> 0.8.7
+Date: Sun, 16 Feb 2025 20:52:09 +0000
+Message-ID: <382640.merged.1739739129@nixpkgs.nixlore.dev>
+In-Reply-To: <382640@nixpkgs.nixlore.dev>
+References: <382640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382657#issuecomment-2661612925
-X-GitHub-Login: lowlevl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382640
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can do a PR if you like :)
+Merged into master as 1a1bcd2d8121ca38406337344d739c97b0c16744.

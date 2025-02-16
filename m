@@ -1,44 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clouddrive2: 0.8.7 -> 0.8.9
-Date: Sat, 15 Feb 2025 23:58:11 +0000
-Message-ID: <382443.patch.5913382ad716@nixpkgs.nixlore.dev>
-In-Reply-To: <382443@nixpkgs.nixlore.dev>
-References: <382443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thunderbird-latest-unwrapped: 133.0 -> 135.0
+Date: Sun, 16 Feb 2025 00:00:59 +0000
+Message-ID: <382444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382443/commits/5913382ad7165e631ecb77a220f4a261e0554919
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382444
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clouddrive2/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+https://www.thunderbird.net/en-US/thunderbird/134.0/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2025-04/
 
-diff --git a/pkgs/by-name/cl/clouddrive2/package.nix b/pkgs/by-name/cl/clouddrive2/package.nix
-index 62cd23dc8954..45fb6347303f 100644
---- a/pkgs/by-name/cl/clouddrive2/package.nix
-+++ b/pkgs/by-name/cl/clouddrive2/package.nix
-@@ -11,16 +11,16 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clouddrive2";
--  version = "0.8.7";
-+  version = "0.8.9";
- 
-   src = fetchurl {
-     url = "https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v${finalAttrs.version}/clouddrive-2-${os}-${arch}-${finalAttrs.version}.tgz";
-     hash =
-       {
--        x86_64-linux = "sha256-N5zZHBX0Vl4Ib3V2O4gXDQcNDibGInGDNNls226jMB0=";
--        aarch64-linux = "sha256-Tk5tNJbwI8hq8ajYa2/oDWvKJaLI8E/estuWKVB17jg=";
--        x86_64-darwin = "sha256-ySq8aXpCMQtU9jJFi7kJaPCRDtqZXyBRv9Zx3m3Ymms=";
--        aarch64-darwin = "sha256-KMobDLbZ38tAetqP2DrHe9oClzzYpuTEyMV3oOgPVHI=";
-+        x86_64-linux = "sha256-8ZLDDRq3PzK25v0Gm6HdOruzFtCJVTR+fWGN5pXqk+A=";
-+        aarch64-linux = "sha256-WF/d/wtvrO5BfqMhQ5189h1qB0GauttKQIHaGZOXUKo=";
-+        x86_64-darwin = "sha256-uhYmRVukSLvAA08AEoHIgzsP/U3v8fTmlaP22HeYcL4=";
-+        aarch64-darwin = "sha256-Il2dWcX8W1qhqaipqmPQU7oU7Dr3i5pY/+xQE8G3ix8=";
-       }
-       .${stdenv.hostPlatform.system} or (throw "unsupported system ${stdenv.hostPlatform.system}");
-   };
+https://www.thunderbird.net/en-US/thunderbird/135.0/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2025-11/
+
+Fixes: CVE-2025-50336, CVE-2025-0237, CVE-2025-0238, CVE-2025-0239,
+  CVE-2025-0240, CVE-2025-0241, CVE-2025-0242, CVE-2025-0243,
+  CVE-2025-0247, CVE-2025-1009, CVE-2025-1010, CVE-2025-1018,
+  CVE-2025-1011, CVE-2025-1012, CVE-2025-1019, CVE-2025-1013,
+  CVE-2025-1014, CVE-2025-0510, CVE-2025-1016, CVE-2025-1017,
+  CVE-2025-1020
+
+I haven't built/tested this yet, since thunderbird takes forever to build on my machine.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382444
+base-commit: 350c5970da85b883b4b220e8dc9c2b2437b9cc6d

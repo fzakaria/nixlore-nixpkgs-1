@@ -1,99 +1,51 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "joyanhui" <joyanhui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tailwindcss_[34]: split and fix updater scripts
-Date: Sun, 16 Feb 2025 23:04:58 +0000
-Message-ID: <382685.patch.285bd8dd46ff@nixpkgs.nixlore.dev>
-In-Reply-To: <382685@nixpkgs.nixlore.dev>
-References: <382685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] another-redis-desktop-manager: init at 1.7.1
+Date: Sun, 16 Feb 2025 23:07:52 +0000
+Message-ID: <382686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382685/commits/285bd8dd46ff90b5572cdbf51e6658eacc780b17
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382686
+X-GitHub-Login: joyanhui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tailwindcss_3/update.sh | 14 +++++++-------
- pkgs/by-name/ta/tailwindcss_4/update.sh | 12 ++++++------
- 2 files changed, 13 insertions(+), 13 deletions(-)
- mode change 100644 => 100755 pkgs/by-name/ta/tailwindcss_4/update.sh
+Adds the Another RedisDesktop Manager package at 1.7.1. Also adds @joyanhui as a maintainer of the package.
 
-diff --git a/pkgs/by-name/ta/tailwindcss_3/update.sh b/pkgs/by-name/ta/tailwindcss_3/update.sh
-index b3a9ccf37819..1a5f68d74f07 100755
---- a/pkgs/by-name/ta/tailwindcss_3/update.sh
-+++ b/pkgs/by-name/ta/tailwindcss_3/update.sh
-@@ -1,27 +1,27 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p curl gnused jq nix-prefetch
-+#!nix-shell -i bash -p common-updater-scripts gnused jq nix-prefetch
- set -eou pipefail
- 
- ROOT="$(dirname "$(readlink -f "$0")")"
- 
--CURRENT_VERSION=$(nix-instantiate --eval --strict --json -A tailwindcss.version . | jq -r .)
--LATEST_VERSION=$(curl --fail --silent https://api.github.com/repos/tailwindlabs/tailwindcss/releases/latest | jq --raw-output .tag_name | sed 's/v//')
--sed -i "s/version = \".*\"/version = \"${LATEST_VERSION}\"/" "$ROOT/default.nix"
-+CURRENT_VERSION=$(nix-instantiate --eval --strict --json -A tailwindcss_3.version . | jq -r .)
-+LATEST_VERSION=$(list-git-tags --url=https://github.com/tailwindlabs/tailwindcss | rg 'v3[0-9\.]*$' | sed -e 's/^v//' | sort -V | tail -n 1)
-+sed -i "s/version = \".*\"/version = \"${LATEST_VERSION}\"/" "$ROOT/package.nix"
- 
- if [ "$CURRENT_VERSION" = "$LATEST_VERSION" ]; then
--    echo "tailwindcss already at latest version $CURRENT_VERSION, exiting"
-+    echo "tailwindcss_3 already at latest version $CURRENT_VERSION, exiting"
-     exit 0
- fi
- 
- function updatePlatform() {
-     NIXPLAT=$1
-     TAILWINDPLAT=$2
--    echo "Updating tailwindcss for $NIXPLAT"
-+    echo "Updating tailwindcss_3 for $NIXPLAT"
- 
-     URL="https://github.com/tailwindlabs/tailwindcss/releases/download/v${LATEST_VERSION}/tailwindcss-${TAILWINDPLAT}"
-     HASH=$(nix hash to-sri --type sha256 "$(nix-prefetch-url --type sha256 "$URL")")
- 
--    sed -i "s,$NIXPLAT = \"sha256.*\",$NIXPLAT = \"${HASH}\"," "$ROOT/default.nix"
-+    sed -i "s,$NIXPLAT = \"sha256.*\",$NIXPLAT = \"${HASH}\"," "$ROOT/package.nix"
- }
- 
- updatePlatform aarch64-darwin macos-arm64
-diff --git a/pkgs/by-name/ta/tailwindcss_4/update.sh b/pkgs/by-name/ta/tailwindcss_4/update.sh
-old mode 100644
-new mode 100755
-index bcf057e6e9b9..3f50e10768e1
---- a/pkgs/by-name/ta/tailwindcss_4/update.sh
-+++ b/pkgs/by-name/ta/tailwindcss_4/update.sh
-@@ -1,27 +1,27 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p curl gnused jq nix-prefetch
-+#!nix-shell -i bash -p common-updater-scripts gnused jq nix-prefetch
- set -eou pipefail
- 
- ROOT="$(dirname "$(readlink -f "$0")")"
- 
- CURRENT_VERSION=$(nix-instantiate --eval --strict --json -A tailwindcss.version . | jq -r .)
--LATEST_VERSION=$(curl --fail --silent https://api.github.com/repos/tailwindlabs/tailwindcss/releases/latest | jq --raw-output .tag_name | sed 's/v//')
--sed -i "s/version = \".*\"/version = \"${LATEST_VERSION}\"/" "$ROOT/default.nix"
-+LATEST_VERSION=$(list-git-tags --url=https://github.com/tailwindlabs/tailwindcss | rg 'v4[0-9\.]*$' | sed -e 's/^v//' | sort -V | tail -n 1)
-+sed -i "s/version = \".*\"/version = \"${LATEST_VERSION}\"/" "$ROOT/package.nix"
- 
- if [ "$CURRENT_VERSION" = "$LATEST_VERSION" ]; then
--    echo "tailwindcss already at latest version $CURRENT_VERSION, exiting"
-+    echo "tailwindcss_4 already at latest version $CURRENT_VERSION, exiting"
-     exit 0
- fi
- 
- function updatePlatform() {
-     NIXPLAT=$1
-     TAILWINDPLAT=$2
--    echo "Updating tailwindcss for $NIXPLAT"
-+    echo "Updating tailwindcss_4 for $NIXPLAT"
- 
-     URL="https://github.com/tailwindlabs/tailwindcss/releases/download/v${LATEST_VERSION}/tailwindcss-${TAILWINDPLAT}"
-     HASH=$(nix hash to-sri --type sha256 "$(nix-prefetch-url --type sha256 "$URL")")
- 
--    sed -i "s,$NIXPLAT = \"sha256.*\",$NIXPLAT = \"${HASH}\"," "$ROOT/default.nix"
-+    sed -i "s,$NIXPLAT = \"sha256.*\",$NIXPLAT = \"${HASH}\"," "$ROOT/package.nix"
- }
- 
- updatePlatform aarch64-darwin macos-arm64
+Another Redis Desktop Manager offers functionalities similar to RedisInsight, yet it provides more user-friendly and convenient management for JSON and other formatted string keys.
+
+Another RedisDesktop Manager : https://github.com/qishibo/AnotherRedisDesktopManager
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [X] x86_64-darwin
+  - [X] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382686
+base-commit: f50252f0897977bed6e04251060a32c99089f5bb

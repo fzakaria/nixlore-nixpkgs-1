@@ -1,16 +1,17 @@
-From: "Saeverix" <Saeverix@users.noreply.github.com>
+From: "noah-thor" <noah-thor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd-boot: Add rememberLastChoice option.
-Date: Sat, 15 Feb 2025 22:51:04 +0000
-Message-ID: <286672.c2661136408@nixpkgs.nixlore.dev>
+Date: Sun, 16 Feb 2025 05:17:00 +0000
+Message-ID: <286672.c2661251504@nixpkgs.nixlore.dev>
 In-Reply-To: <286672@nixpkgs.nixlore.dev>
 References: <286672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286672#issuecomment-2661136408
-X-GitHub-Login: Saeverix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286672#issuecomment-2661251504
+X-GitHub-Login: noah-thor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@micha4w that looks like a great addition to this PR, but then automated when you enable the new `rememberLastChoice ` option.
-Primary use for me is that I want to bootloader to stay on Windows after reboot. Especially useful when Windows is installing updates. And your solution also seems to work just fine when building a new NixOS generation.
+Sure I will add some testing for this code path.
+
+The original outcome was just to enable this systemd-boot feature without any modifications, aka `default @saved`. However this will lead to the last selected generation being the default boot option for next boot cycle. I could add logic similar to what @micha4w has shown, which updates the `@saved` EFI var to be the latest NixOS generation. Although I am not sure how people feel about editing EFI vars as part of the build.

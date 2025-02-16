@@ -1,32 +1,27 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "lukts30" <lukts30@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/12]_akkoma:_3.14.1_=E2=86=92_3.15.1?=
-Date: Sun, 16 Feb 2025 16:06:47 +0000
-Message-ID: <381201.r2619663942@nixpkgs.nixlore.dev>
-In-Reply-To: <381201@nixpkgs.nixlore.dev>
-References: <381201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libguestfs-appliance-debian: init at 1.54.1
+Date: Sun, 16 Feb 2025 16:38:20 +0000
+Message-ID: <381224.c2661515969@nixpkgs.nixlore.dev>
+In-Reply-To: <381224@nixpkgs.nixlore.dev>
+References: <381224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381201#pullrequestreview-2619663942
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381224#issuecomment-2661515969
+X-GitHub-Login: lukts30
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Something like this should do it.  https://github.com/libguestfs/libguestfs/commit/3cad943a85c473f766aded8cc8299ed6e3e850cb
+```
+mkdir appliance
+libguestfs-make-fixed-appliance appliance/
+${pkgs.qemu-utils}/bin/qemu-img convert -f raw -O qcow2 appliance/root root.qcow2
 
-## `nixpkgs-review` result
+install -m444 -D appliance/kernel $out/
+install -m444 -D appliance/initrd $out/
+install -m444 -D root.qcow2 $out/root
+install -m444 -D appliance/README.fixed $out/
+```
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 381201`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- akkoma
-- akkoma-frontends.admin-fe
-- akkoma-frontends.akkoma-fe
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+But for this to work `libguestfs/package.nix` `--enable-appliance-format-auto` must also be appended to the `configureFlags`.

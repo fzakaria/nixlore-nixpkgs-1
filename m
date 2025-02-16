@@ -1,15 +1,22 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lomiri-qt6.lomiri-weather-app: init at 6.2.0-unstable-2026-03-21
-Date: Sun, 16 Feb 2025 00:08:24 +0000
-Message-ID: <381300.c2661156290@nixpkgs.nixlore.dev>
-In-Reply-To: <381300@nixpkgs.nixlore.dev>
-References: <381300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kmscon: fix virtual terminal logout bug
+Date: Sun, 16 Feb 2025 00:15:14 +0000
+Message-ID: <381512.rc1957213675@nixpkgs.nixlore.dev>
+In-Reply-To: <381512.rc1957196358@nixpkgs.nixlore.dev>
+References: <381512@nixpkgs.nixlore.dev> <381512.rc1957196358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381300#issuecomment-2661156290
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381512#discussion_r1957213675
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Worked around the verification issue. Not great, but at least it somewhat works for now. Hoping that we'll get a better solution by upstream eventually.
+> diff --git a/pkgs/by-name/km/kmscon/package.nix b/pkgs/by-name/km/kmscon/package.nix
+> @@ -63,6 +63,11 @@ stdenv.mkDerivation rec {
+>        url = "https://github.com/Aetf/kmscon/commit/b65f4269b03de580923ab390bde795e7956b633f.patch";
+>        sha256 = "sha256-ngflPwmNMM/2JzhV+hHiH3efQyoSULfqEywzWox9iAQ=";
+>      })
+> +    (fetchpatch {
+
+Done.

@@ -1,51 +1,52 @@
-From: "dweee" <dweee@users.noreply.github.com>
+From: "dave" <git@d.monke.fail>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_sigtop:_from_0.12.0_=E2=86=92_to_0.18.0?=
-Date: Sun, 16 Feb 2025 10:31:55 +0000
-Message-ID: <382530@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_sigtop:_from_0.12.0_=E2=86=92_to_0.18.0?=
+Date: Sun, 16 Feb 2025 10:31:56 +0000
+Message-ID: <382530.patch.9e4a2fca3255@nixpkgs.nixlore.dev>
+In-Reply-To: <382530@nixpkgs.nixlore.dev>
+References: <382530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382530/commits/9e4a2fca3255cba88d9b351ab81da3e363862c94
 X-GitHub-Login: dweee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Various updates from upstream supporting newer version of Signal Desktop and key storage methods
-
-This is my first commit, I tried to follow the contributors guide so apologies if there are any issues! nix-update was used (thanks Mic92)
-Related issue: #382480
-Cc: @fricklerhandwerk
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/si/sigtop/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382530
-base-commit: 319a7661f36729418d27cff0553fffff644aad02
+diff --git a/pkgs/by-name/si/sigtop/package.nix b/pkgs/by-name/si/sigtop/package.nix
+index 0935e9900b36..6fbfe532c363 100644
+--- a/pkgs/by-name/si/sigtop/package.nix
++++ b/pkgs/by-name/si/sigtop/package.nix
+@@ -2,20 +2,25 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++  pkg-config,
++  libsecret,
+ }:
+ 
+ buildGoModule rec {
+   name = "sigtop";
+-  version = "0.12.0";
++  version = "0.18.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tbvdm";
+     repo = "sigtop";
+     rev = "v${version}";
+-    sha256 = "sha256-qNcfnXQmccEnUFtaR3y79yFRZ5xHeOUQ6hEY9LZxm7w=";
++    sha256 = "sha256-wZdQq5u44AcZs2CWRQ92wih5WBzZFywt78+slVBYseg=";
+   };
+ 
+-  vendorHash = "sha256-IFF7zTrHHoEmPoHGOkTHrb7o+9D5PC8Q+MWHSR2EXog=";
++  vendorHash = "sha256-EWppsnZ/Ch7JjltkejOYKepZUfKNZY9+F7VbzjNCYNU=";
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ libsecret ];
+ 
+   makeFlags = [
+     "PREFIX=\${out}"

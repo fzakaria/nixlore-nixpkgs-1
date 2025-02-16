@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "k3yss" <k3yss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.sagemaker: 2.239.0 -> 2.239.1
-Date: Sun, 16 Feb 2025 06:50:10 +0000
-Message-ID: <382503.patch.34b10cb2d3e0@nixpkgs.nixlore.dev>
-In-Reply-To: <382503@nixpkgs.nixlore.dev>
-References: <382503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bend: 0.2.36 -> 0.2.37, hvm: 2.0.19 -> 2.0.22
+Date: Sun, 16 Feb 2025 06:55:27 +0000
+Message-ID: <382337.c2661285689@nixpkgs.nixlore.dev>
+In-Reply-To: <382337@nixpkgs.nixlore.dev>
+References: <382337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382503/commits/34b10cb2d3e0097a4dda2696fbe0dc10b33fb227
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382337#issuecomment-2661285689
+X-GitHub-Login: k3yss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sagemaker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/sagemaker/default.nix b/pkgs/development/python-modules/sagemaker/default.nix
-index 8f02edb5c2d5..4758ed71ca37 100644
---- a/pkgs/development/python-modules/sagemaker/default.nix
-+++ b/pkgs/development/python-modules/sagemaker/default.nix
-@@ -40,14 +40,14 @@
- 
- buildPythonPackage rec {
-   pname = "sagemaker";
--  version = "2.239.0";
-+  version = "2.239.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "sagemaker-python-sdk";
-     tag = "v${version}";
--    hash = "sha256-KE3EWCxl4Q90pChswYjmBwtPazAjVw2MaAjNesQoWiM=";
-+    hash = "sha256-cjKuxTocWzNintsD/7lKluOk1+1FADg6LM0+M59LEo0=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382337`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- bend
+- hvm

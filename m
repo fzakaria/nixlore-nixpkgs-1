@@ -1,47 +1,118 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu C." <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.oil-nvim: rebuild via lua51Packages
-Date: Sun, 16 Feb 2025 20:20:40 +0000
-Message-ID: <382652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.oil-nvim: rebuild via lua51Packages
+Date: Sun, 16 Feb 2025 20:20:41 +0000
+Message-ID: <382652.patch.9cd7492b3e09@nixpkgs.nixlore.dev>
+In-Reply-To: <382652@nixpkgs.nixlore.dev>
+References: <382652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382652/commits/9cd7492b3e093c8e5a8000db49ac015984504704
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 I tried to run the tests but got ~13 errors so I gave up
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../editors/vim/plugins/generated.nix         | 14 -----------
+ .../editors/vim/plugins/overrides.nix         |  1 +
+ .../editors/vim/plugins/vim-plugin-names      |  1 -
+ .../lua-modules/generated-packages.nix        | 23 +++++++++++++++++++
+ 5 files changed, 25 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382652
-base-commit: d74a2335ac9c133d6bbec9fc98d91a77f1604c1f
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 51bb9442fca5..ac2e23de5076 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -125,6 +125,7 @@ nvim-cmp,https://raw.githubusercontent.com/hrsh7th/nvim-cmp/main/nvim-cmp-scm-1.
+ nvim-dbee,,,,,,perchun
+ nvim-nio,,,,,,mrcjkb
+ nvim-web-devicons,,,,,,
++oil.nvim,,,,,,
+ orgmode,,,,,,
+ papis-nvim,,,,,,GaetanLepage
+ pathlib.nvim,,,,,,
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 2b0b8404db39..f1db474c130a 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -11020,20 +11020,6 @@ final: prev:
+     meta.hydraPlatforms = [ ];
+   };
+ 
+-  oil-nvim = buildVimPlugin {
+-    pname = "oil.nvim";
+-    version = "2025-02-13";
+-    src = fetchFromGitHub {
+-      owner = "stevearc";
+-      repo = "oil.nvim";
+-      rev = "7cde5aab10f564408e9ac349d457d755422d58cd";
+-      sha256 = "0x6vaapj5x7a4jhdc8mvzb701cfvziyb9ywj9sshsyfdhw9q8phs";
+-      fetchSubmodules = true;
+-    };
+-    meta.homepage = "https://github.com/stevearc/oil.nvim/";
+-    meta.hydraPlatforms = [ ];
+-  };
+-
+   ollama-nvim = buildVimPlugin {
+     pname = "ollama.nvim";
+     version = "2024-06-09";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 81eef75d4928..ccb33ff54c39 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -4018,6 +4018,7 @@ in
+       "nvim-dbee"
+       "nvim-nio"
+       "nvim-web-devicons"
++      "oil-nvim"
+       "orgmode"
+       "papis-nvim"
+       "rest-nvim"
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 377dbae12979..608a12bc4c57 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -846,7 +846,6 @@ https://github.com/epwalsh/obsidian.nvim/,HEAD,
+ https://github.com/nvimdev/oceanic-material/,,
+ https://github.com/mhartington/oceanic-next/,,
+ https://github.com/pwntester/octo.nvim/,,
+-https://github.com/stevearc/oil.nvim/,HEAD,
+ https://github.com/nomnivore/ollama.nvim/,HEAD,
+ https://github.com/yonlu/omni.vim/,,
+ https://github.com/Hoffs/omnisharp-extended-lsp.nvim/,HEAD,
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index b4036c32c473..91584dd50a49 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -2977,6 +2977,29 @@ buildLuarocksPackage {
+   };
+ }) {};
+ 
++oil-nvim = callPackage({ buildLuarocksPackage, fetchurl, fetchzip, luaOlder, nvim-web-devicons }:
++buildLuarocksPackage {
++  pname = "oil.nvim";
++  version = "2.15.0-1";
++  knownRockspec = (fetchurl {
++    url    = "mirror://luarocks/oil.nvim-2.15.0-1.rockspec";
++    sha256 = "0xkych23rn6jpj4hbam1j7ca1gwb9z3lzfm7id3dvcqj8aysv77j";
++  }).outPath;
++  src = fetchzip {
++    url    = "https://github.com/stevearc/oil.nvim/archive/v2.15.0.zip";
++    sha256 = "0rrv7wg0nwfj5fd6byxs4np1p18xxdzyv11ba6vqqh3s6z0qwawc";
++  };
++
++  disabled = luaOlder "5.1";
++  propagatedBuildInputs = [ nvim-web-devicons ];
++
++  meta = {
++    homepage = "https://github.com/stevearc/oil.nvim";
++    description = "Neovim file explorer: edit your filesystem like a buffer";
++    license.fullName = "MIT";
++  };
++}) {};
++
+ orgmode = callPackage({ buildLuarocksPackage, fetchurl, fetchzip, luaOlder, tree-sitter-orgmode }:
+ buildLuarocksPackage {
+   pname = "orgmode";

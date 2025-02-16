@@ -1,15 +1,29 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openssh: add post-quantum KexAlgorithms introduced in v9.9
-Date: Sun, 16 Feb 2025 21:23:45 +0000
-Message-ID: <378875.c2661624460@nixpkgs.nixlore.dev>
-In-Reply-To: <378875@nixpkgs.nixlore.dev>
-References: <378875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/acme: Refactor test suite
+Date: Sun, 16 Feb 2025 21:27:03 +0000
+Message-ID: <378705.rc1957418369@nixpkgs.nixlore.dev>
+In-Reply-To: <378705.patch.229640ed3a1d@nixpkgs.nixlore.dev>
+References: <378705@nixpkgs.nixlore.dev> <378705.patch.229640ed3a1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378875#issuecomment-2661624460
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378705#discussion_r1957418369
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would also add the Kex string `sntrup761x25519-sha512`.
+> diff --git a/pkgs/by-name/ca/caddy/package.nix b/pkgs/by-name/ca/caddy/package.nix
+> @@ -77,9 +77,10 @@ buildGoModule {
+>          command = "${caddy}/bin/caddy version";
+>          package = caddy;
+>        };
+> +      acme-integration = nixosTests.acme.caddy;
+>      };
+>      withPlugins = callPackage ./plugins.nix { inherit caddy; };
+> -  };
+> +};
+
+Looks like an accidental indent change:
+```suggestion
+  };
+```

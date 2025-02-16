@@ -1,18 +1,23 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "jsirois" <jsirois@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pex: drop phaer from maintainers
-Date: Sun, 16 Feb 2025 23:25:04 +0000
-Message-ID: <382636.rc1957441185@nixpkgs.nixlore.dev>
-In-Reply-To: <382636.rc1957416102@nixpkgs.nixlore.dev>
-References: <382636@nixpkgs.nixlore.dev> <382636.rc1957416102@nixpkgs.nixlore.dev>
+Date: Sun, 16 Feb 2025 23:26:19 +0000
+Message-ID: <382636.rc1957441463@nixpkgs.nixlore.dev>
+In-Reply-To: <382636.rc1957437158@nixpkgs.nixlore.dev>
+References: <382636@nixpkgs.nixlore.dev> <382636.rc1957437158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382636#discussion_r1957441185
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382636#discussion_r1957441463
+X-GitHub-Login: jsirois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
-> @@ -8,14 +8,14 @@
+> @@ -2,23 +2,26 @@
+>    lib,
+>    buildPythonPackage,
+>    fetchPypi,
+> -  hatchling,
+> +  setuptools,
 
-@bengsparks Happy to review a PR and close this one in favor of yours - just include the commit which drops me from the maintainers list pls.
+Ok. So you're aware, these are a general and official thing in the Python world: https://peps.python.org/pep-0517/#in-tree-build-backends

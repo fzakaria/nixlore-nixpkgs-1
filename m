@@ -1,30 +1,23 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nodezator: init at 1.5.4
-Date: Sun, 16 Feb 2025 21:44:04 +0000
-Message-ID: <378920.rc1957421335@nixpkgs.nixlore.dev>
-In-Reply-To: <378920.patch.474b88cab98d@nixpkgs.nixlore.dev>
-References: <378920@nixpkgs.nixlore.dev> <378920.patch.474b88cab98d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/acme: Refactor test suite
+Date: Sun, 16 Feb 2025 21:44:06 +0000
+Message-ID: <378705.rc1957421339@nixpkgs.nixlore.dev>
+In-Reply-To: <378705.patch.229640ed3a1d@nixpkgs.nixlore.dev>
+References: <378705@nixpkgs.nixlore.dev> <378705.patch.229640ed3a1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378920#discussion_r1957421335
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378705#discussion_r1957421339
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nodezator/package.nix b/pkgs/by-name/no/nodezator/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  dependencies = with python3Packages; [
-> +    pygame-ce
-> +    numpy
-> +  ];
-> +
-> +  meta = {
-> +    description = "Generalist Python node editor";
-> +    homepage = "https://nodezator.com";
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -105,7 +105,7 @@ in {
+>  
+>    _3proxy = runTest ./3proxy.nix;
+>    aaaaxy = runTest ./aaaaxy.nix;
+> -  acme = runTest ./acme.nix;
+> +  acme = import ./acme/default.nix { inherit runTest; };
 
-```suggestion
-    homepage = "https://nodezator.com";
-    downloadPage = "https://github.com/IndiePython/nodezator";
-```
+I'm not very familiar with how this is structured, but it looks like there's already established patterns for nesting tests, see `installed-tests` and `incus{,-lts}` for instance. Can we follow that?

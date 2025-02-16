@@ -1,21 +1,17 @@
-From: "alapshin" <alapshin@users.noreply.github.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/sonarr: add settings option
-Date: Sun, 16 Feb 2025 08:34:53 +0000
-Message-ID: <373576.c2661320696@nixpkgs.nixlore.dev>
+Date: Sun, 16 Feb 2025 11:43:14 +0000
+Message-ID: <373576.c2661392336@nixpkgs.nixlore.dev>
 In-Reply-To: <373576@nixpkgs.nixlore.dev>
 References: <373576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373576#issuecomment-2661320696
-X-GitHub-Login: alapshin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373576#issuecomment-2661392336
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be possible to incorporate these changes into other *arr apps (the ones based on Sonarr such as Radarr, Lidarr, Readarr and Prowlarr)? I had made an attempt at this at my personal config and it works for me, but didn't get around to upstreaming it to NixOS:
+> Would it be possible to incorporate these changes into other *arr apps [...}
 
-https://github.com/alapshin/nixos-config/blob/master/modules/nixos/services/misc/servarr/app.nix
-
-https://github.com/alapshin/nixos-config/blob/master/modules/nixos/services/misc/servarr/default.nix
-
-If there some interest for this approach I would try and find time to upstream it.
+I wonder if it would be worthwile to have these modules all under a common configuration, and just have a function that generates the options modules, similar to how Linux kernels are all generated from the same basic config. It otherwise seems like it might be a lot of repetition.

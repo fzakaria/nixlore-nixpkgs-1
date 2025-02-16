@@ -1,31 +1,32 @@
 From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] amdgpu_top: don't use repo = pname
-Date: Sun, 16 Feb 2025 18:13:55 +0000
-Message-ID: <382631.patch.be41cea44239@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] amdgpu_top: install tui desktop file
+Date: Sun, 16 Feb 2025 18:13:56 +0000
+Message-ID: <382631.patch.5470fadd4d6f@nixpkgs.nixlore.dev>
 In-Reply-To: <382631@nixpkgs.nixlore.dev>
 References: <382631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382631/commits/be41cea44239a6e169f1b29c622fe519232c47b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382631/commits/5470fadd4d6ff7e497ed867dc20017cbb1b2490b
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/am/amdgpu_top/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/am/amdgpu_top/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/am/amdgpu_top/package.nix b/pkgs/by-name/am/amdgpu_top/package.nix
-index 80d375f2cf75..215af4d14648 100644
+index 215af4d14648..714a48ce4992 100644
 --- a/pkgs/by-name/am/amdgpu_top/package.nix
 +++ b/pkgs/by-name/am/amdgpu_top/package.nix
-@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage rec {
+@@ -41,7 +41,8 @@ rustPlatform.buildRustPackage rec {
+   ];
  
-   src = fetchFromGitHub {
-     owner = "Umio-Yasuno";
--    repo = pname;
-+    repo = "amdgpu_top";
-     rev = "v${version}";
-     hash = "sha256-9PHMPyL2yg36vG+wax0Lb/LFT7CQWnBnZ+t38hr01PE=";
-   };
+   postInstall = ''
+-    install -D ./assets/${pname}.desktop -t $out/share/applications/
++    install -D ./assets/amdgpu_top.desktop -t $out/share/applications/
++    install -D ./assets/amdgpu_top-tui.desktop -t $out/share/applications/
+   '';
+ 
+   postFixup = ''

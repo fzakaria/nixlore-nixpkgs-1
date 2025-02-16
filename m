@@ -1,21 +1,29 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] surrealdb: 2.0.2 -> 2.2.0
-Date: Sun, 16 Feb 2025 12:41:27 +0000
-Message-ID: <382512.c2661414672@nixpkgs.nixlore.dev>
-In-Reply-To: <382512@nixpkgs.nixlore.dev>
-References: <382512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] incus.ui: 0.7 -> incus-0.14.6, rename to incus-ui-canonical
+Date: Sun, 16 Feb 2025 12:41:44 +0000
+Message-ID: <382440.rc1957317175@nixpkgs.nixlore.dev>
+In-Reply-To: <382440.patch.ad53a8451f80@nixpkgs.nixlore.dev>
+References: <382440@nixpkgs.nixlore.dev> <382440.patch.ad53a8451f80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382512#issuecomment-2661414672
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382440#discussion_r1957317175
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You will also want to format via `nixfmt`.
+> diff --git a/pkgs/by-name/in/incus/ui.nix b/pkgs/by-name/in/incus/ui.nix
+> @@ -12,32 +12,28 @@
+> [...]
+> +  version = "incus-0.14.6";
+>  
+>    src = fetchFromGitHub {
+> -    owner = "canonical";
+> -    repo = "lxd-ui";
+> +    owner = "zabbly";
+> +    repo = "incus-ui-canonical";
+>      rev = "refs/tags/${version}";
 
-```bash
-nix-shell -p nixfmt-rfc-style --run "nixfmt pkgs/by-name/su/surrealdb/package.nix"
+```suggestion
+    tag = "incus-${version}";
 ```
-
-That should calm the formatter CI.

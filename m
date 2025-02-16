@@ -1,19 +1,32 @@
-From: "Anomalocaridid" <Anomalocaridid@users.noreply.github.com>
+From: "Pleune" <Pleune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaylock-plugin: init at unstable-2025-01-28
-Date: Fri, 14 Feb 2025 17:34:14 +0000
-Message-ID: <352330.c2659904052@nixpkgs.nixlore.dev>
-In-Reply-To: <352330@nixpkgs.nixlore.dev>
-References: <352330@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: immich-machine-learning-1.118.2
+Date: Sun, 16 Feb 2025 14:57:32 +0000
+Message-ID: <352113.c2661468824@nixpkgs.nixlore.dev>
+In-Reply-To: <352113@nixpkgs.nixlore.dev>
+References: <352113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352330#issuecomment-2659904052
-X-GitHub-Login: Anomalocaridid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352113#issuecomment-2661468824
+X-GitHub-Login: Pleune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think we should wrap **all** the plugins, I'd assume the user not to use all of them by default. But that's debatable, I'm open to add them if you think I'm wrong on that one.
+> fails cause of mxnet-1.9.1 is marked as broken.
 
-I agree. To my understanding, the plugins listed on the README.md are just examples of wallpaper programs one can use and `swaybg` is just the one that is hard-coded as a fallback.
+Here is my overlay to "fix" mxnet. The cuda acceleration is not needed AFAIK. 
 
-Also I think you can only have one command set a time anyways.
+```
+  # https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue%20mxnet
+  # https://github.com/NixOS/nixpkgs/commit/b96c7caea612ea494806f109b76e05e81220dcbb
+  # It's possible to get mxnet to compile with cuda 11, but this will be removed from nix very soon, so just turn off cuda completely.
+  # However, leave cudaSupport = true, so opencv can still compile with cuda enabled.
+  mxnet =
+    prev.mxnet.overrideAttrs
+      (old: {
+        meta.broken = false;
+        cmakeFlags = old.cmakeFlags ++ [ "-DUSE_CUDA=OFF" ];
+      });
+```
+
+Now I'm back to the original build failure

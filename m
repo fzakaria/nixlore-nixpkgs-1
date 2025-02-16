@@ -1,27 +1,27 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/matrix-alertmanager: init module
-Date: Sun, 16 Feb 2025 18:00:55 +0000
-Message-ID: <378966.rc1957380988@nixpkgs.nixlore.dev>
-In-Reply-To: <378966.rc1957362095@nixpkgs.nixlore.dev>
-References: <378966@nixpkgs.nixlore.dev> <378966.rc1957362095@nixpkgs.nixlore.dev>
+Date: Sun, 16 Feb 2025 18:09:24 +0000
+Message-ID: <378966.rc1957382323@nixpkgs.nixlore.dev>
+In-Reply-To: <378966.rc1957380575@nixpkgs.nixlore.dev>
+References: <378966@nixpkgs.nixlore.dev> <378966.rc1957380575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378966#discussion_r1957380988
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378966#discussion_r1957382323
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/matrix-alertmanager.nix b/nixos/modules/services/matrix/matrix-alertmanager.nix
-> @@ -0,0 +1,92 @@
+> diff --git a/nixos/tests/matrix/matrix-alertmanager.nix b/nixos/tests/matrix/matrix-alertmanager.nix
+> @@ -0,0 +1,150 @@
 > [...]
-> +      type = lib.types.str;
-> +      description = "Matrix user to use for the bot.";
-> +      example = "@alertmanageruser:example.com";
-> +    };
-> +    matrixRooms = lib.mkOption {
-> +      type = lib.types.listOf lib.types.str;
-> +      description = ''
-> +        Combination of Alertmanager receiver(s) and rooms for the bot to join.
+> +            secretFile = pkgs.writeText "secret.txt" "wontbeused";
+> +            homeserverUrl = "http://homeserver:8448";
+> +            matrixRooms = [
+> +              {
+> +                receivers = [ "matrix" ];
+> +                roomId = "!room_id:homeserver";
+> +              }
+> +            ]; # Not needed for matrix-alertmanager to start so use a fake one.
 
-I'm honestly not sure how consistent we are about this sort of thing in nixpkgs. This smells reasonable to me, though!
+The comment should say "Doesn't need to exist for matrix-alertmanager to start". I rephrased it in a better way, thanks for catching it.

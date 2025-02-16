@@ -1,39 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyhomee: 1.2.5 -> 1.2.7
-Date: Sun, 16 Feb 2025 21:59:25 +0000
-Message-ID: <382673.patch.55e7df622b1a@nixpkgs.nixlore.dev>
-In-Reply-To: <382673@nixpkgs.nixlore.dev>
-References: <382673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua51Packages.lualine-nvim: init
+Date: Sun, 16 Feb 2025 22:00:19 +0000
+Message-ID: <382668.c2661637381@nixpkgs.nixlore.dev>
+In-Reply-To: <382668@nixpkgs.nixlore.dev>
+References: <382668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382673/commits/55e7df622b1acc46b822920ed1237f572e06ed45
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382668#issuecomment-2661637381
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyhomee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyhomee/default.nix b/pkgs/development/python-modules/pyhomee/default.nix
-index ee6feb85e487..c6658224f056 100644
---- a/pkgs/development/python-modules/pyhomee/default.nix
-+++ b/pkgs/development/python-modules/pyhomee/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyhomee";
--  version = "1.2.5";
-+  version = "1.2.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Taraman17";
-     repo = "pyHomee";
-     tag = "v${version}";
--    hash = "sha256-cwiV2GvoWeFQ4YrwwHW7ZHk2ZjvBKSAff4xY7+iUpAk=";
-+    hash = "sha256-ZXb8xDSV6LNcMRUlbLQgK3QTEpiA3pof8sl7uD0blbY=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382668`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- lua51Packages.lualine-nvim
+- luaPackages.lualine-nvim (lua52Packages.lualine-nvim)
+- lua53Packages.lualine-nvim
+- lua54Packages.lualine-nvim
+- luajitPackages.lualine-nvim
+- vimPlugins.lualine-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- lua51Packages.lualine-nvim
+- luaPackages.lualine-nvim (lua52Packages.lualine-nvim)
+- lua53Packages.lualine-nvim
+- lua54Packages.lualine-nvim
+- luajitPackages.lualine-nvim
+- vimPlugins.lualine-nvim
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- lua51Packages.lualine-nvim
+- luaPackages.lualine-nvim (lua52Packages.lualine-nvim)
+- lua53Packages.lualine-nvim
+- lua54Packages.lualine-nvim
+- luajitPackages.lualine-nvim
+- vimPlugins.lualine-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- lua51Packages.lualine-nvim
+- luaPackages.lualine-nvim (lua52Packages.lualine-nvim)
+- lua53Packages.lualine-nvim
+- lua54Packages.lualine-nvim
+- luajitPackages.lualine-nvim
+- vimPlugins.lualine-nvim
+- vimPluginsUpdater

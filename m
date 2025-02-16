@@ -1,37 +1,43 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arc-browser: 1.81.0-58533 -> 1.82.1-58845
-Date: Sun, 16 Feb 2025 15:44:16 +0000
-Message-ID: <382595.patch.ba58d8a68f59@nixpkgs.nixlore.dev>
-In-Reply-To: <382595@nixpkgs.nixlore.dev>
-References: <382595@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] pulumiPackages.pulumi-language-python: update meta
+Date: Sun, 16 Feb 2025 15:44:17 +0000
+Message-ID: <382594.patch.5e736861f638@nixpkgs.nixlore.dev>
+In-Reply-To: <382594@nixpkgs.nixlore.dev>
+References: <382594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382595/commits/ba58d8a68f59924e2554464657a5de38c937c081
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382594/commits/5e736861f638f64b94ebc0b01c3e1dd9efaef4d5
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://arc.net/e/22647123-1ABC-48AB-A4C5-9EB704D87AEB
 ---
- pkgs/by-name/ar/arc-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../admin/pulumi-packages/pulumi-language-python.nix  | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
-index 7549aa197695..dc2dd8e866d7 100644
---- a/pkgs/by-name/ar/arc-browser/package.nix
-+++ b/pkgs/by-name/ar/arc-browser/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "arc-browser";
--  version = "1.81.0-58533";
-+  version = "1.82.1-58845";
- 
-   src = fetchurl {
-     url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
--    hash = "sha256-FrgarnGFxaB+R9BGRTAIVr8W8GmNHZeVyBxs2mHpU2I=";
-+    hash = "sha256-RsNCPibndoscdlnBe70jmbsa1GrgwpN89+BTywPCBB4=";
-   };
- 
-   nativeBuildInputs = [ undmg ];
+diff --git a/pkgs/tools/admin/pulumi-packages/pulumi-language-python.nix b/pkgs/tools/admin/pulumi-packages/pulumi-language-python.nix
+index b685a8ff6335..3f38abaa32ad 100644
+--- a/pkgs/tools/admin/pulumi-packages/pulumi-language-python.nix
++++ b/pkgs/tools/admin/pulumi-packages/pulumi-language-python.nix
+@@ -1,4 +1,5 @@
+ {
++  lib,
+   buildGoModule,
+   pulumi,
+   python3,
+@@ -33,4 +34,14 @@ buildGoModule rec {
+     cp ../../dist/pulumi-resource-pulumi-python $out/bin
+     cp ../../dist/pulumi-analyzer-policy-python $out/bin
+   '';
++
++  meta = {
++    homepage = "https://www.pulumi.com/docs/iac/languages-sdks/python/";
++    description = "Language host for Pulumi programs written in Python";
++    license = lib.licenses.asl20;
++    mainProgram = "pulumi-language-python";
++    maintainers = with lib.maintainers; [
++      tie
++    ];
++  };
+ }

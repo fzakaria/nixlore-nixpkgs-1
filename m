@@ -1,56 +1,56 @@
 From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] droidcam-obs: 2.0.2 -> 2.3.4
-Date: Sun, 16 Feb 2025 13:26:20 +0000
-Message-ID: <382559.patch.aa31678d29ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] droidcam-obs: explicit make flags
+Date: Sun, 16 Feb 2025 13:26:21 +0000
+Message-ID: <382559.patch.7778a2649e87@nixpkgs.nixlore.dev>
 In-Reply-To: <382559@nixpkgs.nixlore.dev>
 References: <382559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382559/commits/aa31678d29ed5b184c0bed6de7669b685265c1e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382559/commits/7778a2649e875c5c899efde2ac87be2790067c67
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../obs-studio/plugins/droidcam-obs/default.nix     | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ .../obs-studio/plugins/droidcam-obs/default.nix     | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/video/obs-studio/plugins/droidcam-obs/default.nix b/pkgs/applications/video/obs-studio/plugins/droidcam-obs/default.nix
-index 172832cc16f0..6374ead07ec0 100644
+index 6374ead07ec0..87ca4a0a0ad3 100644
 --- a/pkgs/applications/video/obs-studio/plugins/droidcam-obs/default.nix
 +++ b/pkgs/applications/video/obs-studio/plugins/droidcam-obs/default.nix
-@@ -12,22 +12,15 @@
- 
+@@ -8,8 +8,8 @@
+   libimobiledevice,
+   libusbmuxd,
+   libplist,
++  pkg-config,
+ }:
+-
  stdenv.mkDerivation (finalAttrs: {
    pname = "droidcam-obs";
--  version = "2.0.2";
-+  version = "2.3.4";
+   version = "2.3.4";
+@@ -34,13 +34,22 @@ stdenv.mkDerivation (finalAttrs: {
+     ffmpeg
+   ];
  
-   src = fetchFromGitHub {
-     owner = "dev47apps";
-     repo = "droidcam-obs-plugin";
-     tag = finalAttrs.version;
--    sha256 = "sha256-YtfWwgBhyQYx6QfrKld7p6qUf8BEV/kkQX4QcdHuaYU=";
-+    sha256 = "sha256-KWMLhddK561xA+EjvoG4tXRW4xoLil31JcTTfppblmA=";
-   };
- 
--  postPatch = ''
--    substituteInPlace ./linux/linux.mk \
--      --replace-fail "-limobiledevice" "-limobiledevice-1.0" \
--      --replace-fail "-I/usr/include/obs" "-I${obs-studio}/include/obs" \
--      --replace-fail "-I/usr/include/ffmpeg" "-I${ffmpeg}/include"
--  '';
--
-   preBuild = ''
-     mkdir ./build
-   '';
-@@ -46,6 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  # Flag reference in regard to:
++  # https://github.com/dev47apps/droidcam-obs-plugin/blob/master/linux/linux.mk
+   makeFlags = [
+     "ALLOW_STATIC=no"
      "JPEG_DIR=${lib.getDev libjpeg}"
      "JPEG_LIB=${lib.getLib libjpeg}/lib"
-     "IMOBILEDEV_DIR=${libimobiledevice}"
-+    "LIBOBS_INCLUDES=${obs-studio}/include/obs"
-+    "FFMPEG_INCLUDES=${lib.getLib ffmpeg}"
+-    "IMOBILEDEV_DIR=${libimobiledevice}"
++    "IMOBILEDEV_DIR=${lib.getDev libimobiledevice}"
++    "IMOBILEDEV_DIR=${lib.getLib libimobiledevice}"
+     "LIBOBS_INCLUDES=${obs-studio}/include/obs"
+     "FFMPEG_INCLUDES=${lib.getLib ffmpeg}"
++    "LIBUSBMUXD=libusbmuxd-2.0"
++    "LIBIMOBILEDEV=libimobiledevice-1.0"
    ];
  
    installPhase = ''

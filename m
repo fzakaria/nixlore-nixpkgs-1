@@ -1,24 +1,35 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pex: drop phaer from maintainers
-Date: Sun, 16 Feb 2025 23:13:56 +0000
-Message-ID: <382636.rc1957438935@nixpkgs.nixlore.dev>
-In-Reply-To: <382636.rc1957437158@nixpkgs.nixlore.dev>
-References: <382636@nixpkgs.nixlore.dev> <382636.rc1957437158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ktailctl: 0.19.1 -> 0.19.3
+Date: Sun, 16 Feb 2025 23:14:49 +0000
+Message-ID: <382663.c2661670331@nixpkgs.nixlore.dev>
+In-Reply-To: <382663@nixpkgs.nixlore.dev>
+References: <382663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382636#discussion_r1957438935
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382663#issuecomment-2661670331
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
-> @@ -2,23 +2,26 @@
->    lib,
->    buildPythonPackage,
->    fetchPypi,
-> -  hatchling,
-> +  setuptools,
+## `nixpkgs-review` result
 
-A related topic is that the pex_build build system is unsuited to nix, due to its fetching of dependencies during build time.
-A nix-compatible solution would be to create a package for the pex_build package so we can plug it into the `build-system` field. This package would then be responsible for fetching the EXEs, instead of the packages it is meant to be building
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 382663`
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/13359691739
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ktailctl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ktailctl

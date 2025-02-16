@@ -1,29 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.browserforge: init at 1.1.0
-Date: Sun, 16 Feb 2025 07:46:52 +0000
-Message-ID: <382506.c2661302114@nixpkgs.nixlore.dev>
-In-Reply-To: <382506@nixpkgs.nixlore.dev>
-References: <382506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ioc-scan: 2.0.0 -> 3.0.0
+Date: Sun, 16 Feb 2025 07:48:46 +0000
+Message-ID: <382318.r2619559335@nixpkgs.nixlore.dev>
+In-Reply-To: <382318@nixpkgs.nixlore.dev>
+References: <382318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382506#issuecomment-2661302114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382318#pullrequestreview-2619559335
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 382506`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.browserforge
-- python312Packages.browserforge.dist
-- python313Packages.browserforge
-- python313Packages.browserforge.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

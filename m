@@ -1,15 +1,17 @@
-From: "bubblepipe" <bubblepipe@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] image2display: init at 1.1.6.0
-Date: Sun, 16 Feb 2025 11:20:07 +0000
-Message-ID: <382537.reopened.1739704807@nixpkgs.nixlore.dev>
-In-Reply-To: <382537@nixpkgs.nixlore.dev>
-References: <382537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: update on 2025-02-15
+Date: Sun, 16 Feb 2025 11:21:58 +0000
+Message-ID: <382327.c2661384933@nixpkgs.nixlore.dev>
+In-Reply-To: <382327@nixpkgs.nixlore.dev>
+References: <382327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382537
-X-GitHub-Login: bubblepipe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382327#issuecomment-2661384933
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> @PerchunPak thanks for chasing the last regressions. Can you rebase on master and solve conflicts?
+
+Done!

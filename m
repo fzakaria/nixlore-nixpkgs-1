@@ -1,48 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.textual: 1.0.0 -> 2.1.2
-Date: Sun, 16 Feb 2025 18:16:12 +0000
-Message-ID: <382632.patch.071bbf7bf149@nixpkgs.nixlore.dev>
-In-Reply-To: <382632@nixpkgs.nixlore.dev>
-References: <382632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flatpak: fix static
+Date: Sun, 16 Feb 2025 18:17:29 +0000
+Message-ID: <382627.rc1957383837@nixpkgs.nixlore.dev>
+In-Reply-To: <382627.patch.750c376688ff@nixpkgs.nixlore.dev>
+References: <382627@nixpkgs.nixlore.dev> <382627.patch.750c376688ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382632/commits/071bbf7bf149a636c35f2579779d4e6926ecbb2c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382627#discussion_r1957383837
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/textual/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/fl/flatpak/package.nix b/pkgs/by-name/fl/flatpak/package.nix
+> @@ -89,43 +103,53 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -  ];
+> +      (fetchpatch {
+> +        name = "static.patch";
+> +        url = "https://github.com/flatpak/flatpak/commit/114c22e814fc28243585915321b8e943471c377f.patch";
+> +        hash = "sha256-3JLzG74myBTssXQau0Ei5rpthy93Va7xb2MHRnJ3kaI=";
+> +      })
+> +    ]
+> +    ++ lib.optionals finalAttrs.doCheck [
 
-diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
-index 288d4d1e297f..05eab5d29367 100644
---- a/pkgs/development/python-modules/textual/default.nix
-+++ b/pkgs/development/python-modules/textual/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "textual";
--  version = "1.0.0";
-+  version = "2.1.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Textualize";
-     repo = "textual";
-     tag = "v${version}";
--    hash = "sha256-3pNUDkkq9X3W9DdWp4M4h4ddHN+GzUxLCFNJJdAtRJM=";
-+    hash = "sha256-VKo1idLu5sYGtuK8yZzVE6QrrMOciYIesbGVlqzNjfk=";
-   };
- 
-   build-system = [ poetry-core ];
-@@ -105,7 +105,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "TUI framework for Python inspired by modern web development";
-     homepage = "https://github.com/Textualize/textual";
--    changelog = "https://github.com/Textualize/textual/releases/tag/v${version}";
-+    changelog = "https://github.com/Textualize/textual/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ gepbird ];
-   };
+```suggestion
+    ++ lib.optionals finalAttrs.finalPackage.doCheck [
+```
+This way we can ensure `stdenv.buildPlatform.canExecute stdenv.hostPlatform` is always true

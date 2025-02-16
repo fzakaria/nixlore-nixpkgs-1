@@ -1,13 +1,13 @@
-From: "orzklv" <orzklv@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] e-imzo: init at 4.64
-Date: Sun, 16 Feb 2025 16:05:31 +0000
-Message-ID: <381582.rc1957360052@nixpkgs.nixlore.dev>
+Date: Sun, 16 Feb 2025 16:07:57 +0000
+Message-ID: <381582.rc1957360504@nixpkgs.nixlore.dev>
 In-Reply-To: <381582.rc1957233331@nixpkgs.nixlore.dev>
 References: <381582@nixpkgs.nixlore.dev> <381582.rc1957233331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381582#discussion_r1957360052
-X-GitHub-Login: orzklv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381582#discussion_r1957360504
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    cp ./truststore.jks $out/lib/
 > +    cp -r "${exec}" $out/bin/e-imzo
 
-Is this fine?
-
-![telegram-cloud-photo-size-2-5301047584359573510-m](https://github.com/user-attachments/assets/bbd228e4-c808-40af-b388-4cb13c10337f)
+Yes but what is that other lib for inside of `lib/e-imzo`?

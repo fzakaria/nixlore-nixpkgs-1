@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chezmoi: 2.59.0 -> 2.59.1
-Date: Sun, 16 Feb 2025 15:23:33 +0000
-Message-ID: <382528.merged.1739719413@nixpkgs.nixlore.dev>
-In-Reply-To: <382528@nixpkgs.nixlore.dev>
-References: <382528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dioxus-cli: 0.6.2 -> 0.6.3
+Date: Sun, 16 Feb 2025 15:25:19 +0000
+Message-ID: <382340.r2619655182@nixpkgs.nixlore.dev>
+In-Reply-To: <382340@nixpkgs.nixlore.dev>
+References: <382340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382528
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382340#pullrequestreview-2619655182
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 880b8fda217f85615e3a24a525829da4bb8eb859.
+Approved.
+
+Reviewed-by: CathalMullan <CathalMullan@users.noreply.github.com>

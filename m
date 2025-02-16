@@ -1,26 +1,23 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "jsirois" <jsirois@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oils-for-unix: 0.26.0 -> 0.27.0
-Date: Sun, 16 Feb 2025 23:07:55 +0000
-Message-ID: <382680.c2661667700@nixpkgs.nixlore.dev>
-In-Reply-To: <382680@nixpkgs.nixlore.dev>
-References: <382680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pex: drop phaer from maintainers
+Date: Sun, 16 Feb 2025 23:08:00 +0000
+Message-ID: <382636.rc1957437779@nixpkgs.nixlore.dev>
+In-Reply-To: <382636.rc1957437158@nixpkgs.nixlore.dev>
+References: <382636@nixpkgs.nixlore.dev> <382636.rc1957437158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382680#issuecomment-2661667700
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382636#discussion_r1957437779
+X-GitHub-Login: jsirois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
+> @@ -2,23 +2,26 @@
+>    lib,
+>    buildPythonPackage,
+>    fetchPypi,
+> -  hatchling,
+> +  setuptools,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382680`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- oils-for-unix
+Ah - right, no good. The uv distribution is fake, just a binary blob. So this won't work.

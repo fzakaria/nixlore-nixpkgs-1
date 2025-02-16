@@ -1,17 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_discord-stable:_0.0.84_=E2=86=92_0.0.85?=
-Date: Sun, 16 Feb 2025 14:12:56 +0000
-Message-ID: <382354.r2619638974@nixpkgs.nixlore.dev>
-In-Reply-To: <382354@nixpkgs.nixlore.dev>
-References: <382354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.ns1: 2.5.0 -> 2.5.1
+Date: Sun, 16 Feb 2025 14:13:18 +0000
+Message-ID: <382350.r2619639034@nixpkgs.nixlore.dev>
+In-Reply-To: <382350@nixpkgs.nixlore.dev>
+References: <382350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382354#pullrequestreview-2619638974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382350#pullrequestreview-2619639034
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Hashes for other platforms are not updated.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

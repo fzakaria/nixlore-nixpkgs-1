@@ -1,18 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mautrix-signal: 0.7.5 -> 0.8.0
-Date: Sun, 16 Feb 2025 16:39:49 +0000
-Message-ID: <382616.c2661516539@nixpkgs.nixlore.dev>
-In-Reply-To: <382616@nixpkgs.nixlore.dev>
-References: <382616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio-client: 2025-01-17T23-25-50Z -> 2025-02-08T19-14-21Z
+Date: Sun, 16 Feb 2025 16:42:11 +0000
+Message-ID: <382613.merged.1739724131@nixpkgs.nixlore.dev>
+In-Reply-To: <382613@nixpkgs.nixlore.dev>
+References: <382613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382616#issuecomment-2661516539
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382613
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We might also want to consider turning on `withGoolm` by default at this point, so the package can be used out of the box without having to allow insecure packages again. I have been using it on my own instance without any issues thus far.
-
-Edit: I've enabled goolm by default in e99f08f0a932 now, let me know if we want to keep this change @Ma27
-Edit 2: Another reason for moving from libolm to goolm by default is that breaking changes concerning libolm (such as https://github.com/NixOS/nixpkgs/pull/381493) now slip into nixpkgs much easier, since it's not built by hydra anymore
+Merged into master as 5b2a6ebed19546dbf25aea6512f1071cf056dac9.

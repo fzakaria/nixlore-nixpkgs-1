@@ -1,183 +1,30 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python312Packages.textual: 1.0.0 -> 2.1.2
-Date: Sun, 16 Feb 2025 13:07:16 +0000
-Message-ID: <382551.c2661424465@nixpkgs.nixlore.dev>
-In-Reply-To: <382551@nixpkgs.nixlore.dev>
-References: <382551@nixpkgs.nixlore.dev>
+Date: Sun, 16 Feb 2025 13:08:39 +0000
+Message-ID: <382551.rc1957322681@nixpkgs.nixlore.dev>
+In-Reply-To: <382551.patch.1338c002dd61@nixpkgs.nixlore.dev>
+References: <382551@nixpkgs.nixlore.dev> <382551.patch.1338c002dd61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382551#issuecomment-2661424465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382551#discussion_r1957322681
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
+> @@ -87,6 +87,9 @@ buildPythonPackage rec {
+>        # https://github.com/Textualize/textual/issues/5449
+>        "test_setting_unknown_language"
+>        "test_update_highlight_query"
+> +
+> +      # Flaky, depends on CPU load
+> +      "test_auto_refresh"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382551`
-
----
-### `x86_64-linux`
-
-  :x: 49 packages failed to build:
-
-- browsr
-- browsr.dist
-- frogmouth
-- frogmouth.dist
-- harlequin
-- harlequin.dist
-- isd
-- isd.dist
-- isponsorblocktv
-- isponsorblocktv.dist
-- memray
-- memray.dist
-- mutmut
-- mutmut.dist
-- oterm
-- oterm.dist
-- posting
-- posting.dist
-- python312Packages.manifestoo
-- python312Packages.manifestoo.dist
-- python312Packages.pytest-textual-snapshot
-- python312Packages.pytest-textual-snapshot.dist
-- python312Packages.textual
-- python312Packages.textual-autocomplete
-- python312Packages.textual-autocomplete.dist
-- python312Packages.textual-dev
-- python312Packages.textual-dev.dist
-- python312Packages.textual-fastdatatable
-- python312Packages.textual-fastdatatable.dist
-- python312Packages.textual-serve
-- python312Packages.textual-serve.dist
-- python312Packages.textual-slider
-- python312Packages.textual-slider.dist
-- python312Packages.textual-textarea
-- python312Packages.textual-textarea.dist
-- python312Packages.textual-universal-directorytree
-- python312Packages.textual-universal-directorytree.dist
-- python312Packages.textual.dist
-- python313Packages.textual-textarea
-- python313Packages.textual-textarea.dist
-- rich-cli
-- rich-cli.dist
-- streamcontroller
-- tftui
-- tftui.dist
-- upiano
-- upiano.dist
-- wsrepl
-- wsrepl.dist
-
-  :white_check_mark: 24 packages built:
-
-- dooit
-- dooit-extras
-- dooit-extras.dist
-- dooit.dist
-- python313Packages.manifestoo
-- python313Packages.manifestoo.dist
-- python313Packages.pytest-textual-snapshot
-- python313Packages.pytest-textual-snapshot.dist
-- python313Packages.textual
-- python313Packages.textual-dev
-- python313Packages.textual-dev.dist
-- python313Packages.textual-fastdatatable
-- python313Packages.textual-fastdatatable.dist
-- python313Packages.textual-serve
-- python313Packages.textual-serve.dist
-- python313Packages.textual-slider
-- python313Packages.textual-slider.dist
-- python313Packages.textual-universal-directorytree
-- python313Packages.textual-universal-directorytree.dist
-- python313Packages.textual.dist
-- smassh
-- smassh.dist
-- toolong
-- toolong.dist
-
----
-### `aarch64-linux`
-
-  :x: 10 packages failed to build:
-
-- harlequin
-- harlequin.dist
-- isponsorblocktv
-- isponsorblocktv.dist
-- memray
-- memray.dist
-- python312Packages.textual-textarea
-- python312Packages.textual-textarea.dist
-- python313Packages.textual-textarea
-- python313Packages.textual-textarea.dist
-
-  :white_check_mark: 63 packages built:
-
-- browsr
-- browsr.dist
-- dooit
-- dooit-extras
-- dooit-extras.dist
-- dooit.dist
-- frogmouth
-- frogmouth.dist
-- isd
-- isd.dist
-- mutmut
-- mutmut.dist
-- oterm
-- oterm.dist
-- posting
-- posting.dist
-- python312Packages.manifestoo
-- python312Packages.manifestoo.dist
-- python312Packages.pytest-textual-snapshot
-- python312Packages.pytest-textual-snapshot.dist
-- python312Packages.textual
-- python312Packages.textual-autocomplete
-- python312Packages.textual-autocomplete.dist
-- python312Packages.textual-dev
-- python312Packages.textual-dev.dist
-- python312Packages.textual-fastdatatable
-- python312Packages.textual-fastdatatable.dist
-- python312Packages.textual-serve
-- python312Packages.textual-serve.dist
-- python312Packages.textual-slider
-- python312Packages.textual-slider.dist
-- python312Packages.textual-universal-directorytree
-- python312Packages.textual-universal-directorytree.dist
-- python312Packages.textual.dist
-- python313Packages.manifestoo
-- python313Packages.manifestoo.dist
-- python313Packages.pytest-textual-snapshot
-- python313Packages.pytest-textual-snapshot.dist
-- python313Packages.textual
-- python313Packages.textual-dev
-- python313Packages.textual-dev.dist
-- python313Packages.textual-fastdatatable
-- python313Packages.textual-fastdatatable.dist
-- python313Packages.textual-serve
-- python313Packages.textual-serve.dist
-- python313Packages.textual-slider
-- python313Packages.textual-slider.dist
-- python313Packages.textual-universal-directorytree
-- python313Packages.textual-universal-directorytree.dist
-- python313Packages.textual.dist
-- rich-cli
-- rich-cli.dist
-- smassh
-- smassh.dist
-- streamcontroller
-- tftui
-- tftui.dist
-- toolong
-- toolong.dist
-- upiano
-- upiano.dist
-- wsrepl
-- wsrepl.dist
+       >         elapsed = app.run(auto_pilot=quit_after, headless=True)
+       >         assert elapsed is not None
+       >         # CI can run slower, so we need to give this a bit of margin
+       > >       assert 0.2 <= elapsed < 0.8
+       > E       assert 0.8156728744506836 < 0.8
+       >
+       > tests/test_auto_refresh.py:33: AssertionError

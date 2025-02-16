@@ -1,33 +1,42 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove broken symlinks in android-ndk-toolchain
-Date: Sun, 16 Feb 2025 13:32:01 +0000
-Message-ID: <382182.rc1957327556@nixpkgs.nixlore.dev>
-In-Reply-To: <382182.rc1957194186@nixpkgs.nixlore.dev>
-References: <382182@nixpkgs.nixlore.dev> <382182.rc1957194186@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_sigtop:_from_0.12.0_=E2=86=92_to_0.18.0?=
+Date: Sun, 16 Feb 2025 13:35:06 +0000
+Message-ID: <382530.c2661435575@nixpkgs.nixlore.dev>
+In-Reply-To: <382530@nixpkgs.nixlore.dev>
+References: <382530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382182#discussion_r1957327556
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382530#issuecomment-2661435575
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-> @@ -133,10 +133,6 @@ rec {
->            ln -sf $tool $(echo $tool | sed 's/llvm-//')
->          done)
->  
-> -      # handle last, as llvm-as is for llvm bytecode
-> -      ln -sf $out/bin/${targetInfo.triple}-as $out/bin/${targetPrefix}as
-> -      ln -sf $out/bin/${targetInfo.triple}-as $out/bin/as
-> -
+## `nixpkgs-review` result
 
-This?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-```diff
--      # handle last, as llvm-as is for llvm bytecode
--      ln -sf $out/bin/${targetInfo.triple}-as $out/bin/${targetPrefix}as
--      ln -sf $out/bin/${targetInfo.triple}-as $out/bin/as
-+      ln -sf $out/bin/yasm $out/bin/${targetPrefix}as
-+      ln -sf $out/bin/yasm $out/bin/as
-```
+Command: `nixpkgs-review pr 382530`
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/13355496771
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sigtop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sigtop
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sigtop

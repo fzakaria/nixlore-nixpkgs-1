@@ -1,50 +1,88 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.phonopy: 2.34.1 -> 2.37.0
-Date: Sun, 16 Feb 2025 18:30:32 +0000
-Message-ID: <382633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.symfc: init at 1.0.1
+Date: Sun, 16 Feb 2025 18:30:33 +0000
+Message-ID: <382633.patch.f5615c1eb0c2@nixpkgs.nixlore.dev>
+In-Reply-To: <382633@nixpkgs.nixlore.dev>
+References: <382633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382633/commits/f5615c1eb0c292836c211eeed56f4952dd6f35d0
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python312Packages.symfc: init at 1.0.1**
-- **python312Packages.phonopy: 2.34.1 -> 2.37.0**
-
-cc @PsyanticY
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/symfc/default.nix          | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/symfc/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382633
-base-commit: 9caba2b8af2a1c597883a5eebc82b079e6e2c6b0
+diff --git a/pkgs/development/python-modules/symfc/default.nix b/pkgs/development/python-modules/symfc/default.nix
+new file mode 100644
+index 000000000000..ce8f4cd947bb
+--- /dev/null
++++ b/pkgs/development/python-modules/symfc/default.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  numpy,
++  scipy,
++  spglib,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "symfc";
++  version = "1.3.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "symfc";
++    repo = "symfc";
++    tag = "v${version}";
++    hash = "sha256-ec/HFs3txVtu46llTmcfDF8j0+mTkozdu7+RsZXaAGE=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    numpy
++    scipy
++    spglib
++  ];
++
++  pythonImportsCheck = [
++    "symfc"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  meta = {
++    description = "Generate symmetrized force constants";
++    homepage = "https://github.com/symfc/symfc";
++    changelog = "https://github.com/symfc/symfc/releases/tag/v${version}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dddf89675f97..f95226f17c0f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15943,6 +15943,8 @@ self: super: with self; {
+     inherit (pkgs) symengine;
+   };
+ 
++  symfc = callPackage ../development/python-modules/symfc { };
++
+   sympy = callPackage ../development/python-modules/sympy { };
+ 
+   symspellpy = callPackage ../development/python-modules/symspellpy { };

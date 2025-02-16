@@ -1,10 +1,12 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] simple-scan: Backport fix for RDNN app ID
-Date: Sun, 16 Feb 2025 00:39:29 +0000
-Message-ID: <382452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] simple-scan: Backport fix for RDNN app ID
+Date: Sun, 16 Feb 2025 00:39:30 +0000
+Message-ID: <382452.patch.17107cf4da04@nixpkgs.nixlore.dev>
+In-Reply-To: <382452@nixpkgs.nixlore.dev>
+References: <382452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382452/commits/17107cf4da04881c48a389ca6ae262379443b536
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,29 +14,48 @@ Content-Transfer-Encoding: 8bit
 
 Otherwise GResourced icons are not used.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: f61ee035c46008e0ddbae7bcb08ed9bddc330108
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/382452
-base-commit: 4b5dc2b3df51a31926c7e3f4900e088ac4d40962
+ pkgs/by-name/si/simple-scan/package.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/si/simple-scan/package.nix b/pkgs/by-name/si/simple-scan/package.nix
+index 03059cf0ab0f..7136a31ac404 100644
+--- a/pkgs/by-name/si/simple-scan/package.nix
++++ b/pkgs/by-name/si/simple-scan/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   meson,
+   ninja,
+   pkg-config,
+@@ -34,6 +35,15 @@ stdenv.mkDerivation rec {
+     hash = "sha256-wW5lkBQv5WO+UUMSKzu7U/awCn2p2VL2HEf6Jve08Kk=";
+   };
+ 
++  patches = [
++    # simple-scan: Use RDNN app ID
++    # https://gitlab.gnome.org/GNOME/simple-scan/-/issues/390
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/simple-scan/-/commit/c09a6def153e52494072a36233c7e7b3307b67bf.patch";
++      hash = "sha256-deyssrsVwPAfT5ru6c0LFwR2pEFnZ0v8wMqoi96tw8s=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     meson
+     ninja
+@@ -64,11 +74,6 @@ stdenv.mkDerivation rec {
+     patchShebangs data/meson_compile_gschema.py
+   '';
+ 
+-  postInstall = ''
+-    mkdir -p $out/share/icons/hicolor/scalable/actions/
+-    install -m 444 ../data/icons/scalable/actions/* $out/share/icons/hicolor/scalable/actions/
+-  '';
+-
+   doCheck = true;
+ 
+   passthru = {

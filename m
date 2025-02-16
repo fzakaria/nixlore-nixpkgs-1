@@ -1,17 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add Tail-tray
-Date: Sun, 16 Feb 2025 21:23:21 +0000
-Message-ID: <380047.r2619720865@nixpkgs.nixlore.dev>
-In-Reply-To: <380047@nixpkgs.nixlore.dev>
-References: <380047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-backup-extractor: 20210909062443-4c55371 -> 0-unstable-2025-01-15-62310d4
+Date: Sun, 16 Feb 2025 21:42:30 +0000
+Message-ID: <379853.rc1957421112@nixpkgs.nixlore.dev>
+In-Reply-To: <379853.rc1956724852@nixpkgs.nixlore.dev>
+References: <379853@nixpkgs.nixlore.dev> <379853.rc1956724852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380047#pullrequestreview-2619720865
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379853#discussion_r1957421112
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/an/android-backup-extractor/package.nix b/pkgs/by-name/an/android-backup-extractor/package.nix
+> @@ -6,13 +6,13 @@
+>    jre,
+>  }:
+>  
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation {
+>    pname = "android-backup-extractor";
+> -  version = "20210909062443-4c55371";
+> +  version = "unstable-2025-01-15-62310d4";
 
-Can you squash all the package commits together to one init commit?
+I updated it.
+
+Is this convention documented somewhere, by the way?

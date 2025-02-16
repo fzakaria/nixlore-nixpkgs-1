@@ -1,39 +1,17 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pex: drop phaer from maintainers
-Date: Sun, 16 Feb 2025 20:09:51 +0000
-Message-ID: <382636.c2661596125@nixpkgs.nixlore.dev>
-In-Reply-To: <382636@nixpkgs.nixlore.dev>
-References: <382636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: fix eval
+Date: Sun, 16 Feb 2025 20:11:33 +0000
+Message-ID: <382642.c2661596698@nixpkgs.nixlore.dev>
+In-Reply-To: <382642@nixpkgs.nixlore.dev>
+References: <382642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382636#issuecomment-2661596125
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382642#issuecomment-2661596698
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+/nix/store/jpfwmdcp4bj8ar17pg5ixvaz0q3bz0in-nixpkgs-tarball-25.05pre56789.gfedcba
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382636`
-
----
-### `aarch64-linux`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.pex
-- python312Packages.pex.dist
-- python313Packages.pex
-- python313Packages.pex.dist
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.pex
-- python312Packages.pex.dist
-- python313Packages.pex
-- python313Packages.pex.dist
+took 14m.

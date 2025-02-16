@@ -1,85 +1,78 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python312Packages.pytest-textual-snapshot: cleanup
-Date: Sun, 16 Feb 2025 12:32:18 +0000
-Message-ID: <382551.patch.81ce54444e21@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python312Packages.textual-autocomplete: 3.0.0a13 -> 4.0.0a0
+Date: Sun, 16 Feb 2025 12:32:19 +0000
+Message-ID: <382551.patch.8ccf4d5aaee1@nixpkgs.nixlore.dev>
 In-Reply-To: <382551@nixpkgs.nixlore.dev>
 References: <382551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382551/commits/81ce54444e21d3bbfd0f84d706466fcdb462ee87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382551/commits/8ccf4d5aaee1b52cfc3b5f102c5c5d68979a0e96
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-textual-snapshot/default.nix       | 21 ++++++++++---------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+ .../textual-autocomplete/default.nix          | 28 +++++++++----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-textual-snapshot/default.nix b/pkgs/development/python-modules/pytest-textual-snapshot/default.nix
-index 0ca041371171..89040cc6c7bd 100644
---- a/pkgs/development/python-modules/pytest-textual-snapshot/default.nix
-+++ b/pkgs/development/python-modules/pytest-textual-snapshot/default.nix
-@@ -2,11 +2,14 @@
+diff --git a/pkgs/development/python-modules/textual-autocomplete/default.nix b/pkgs/development/python-modules/textual-autocomplete/default.nix
+index c609a33b77b0..193154863332 100644
+--- a/pkgs/development/python-modules/textual-autocomplete/default.nix
++++ b/pkgs/development/python-modules/textual-autocomplete/default.nix
+@@ -1,31 +1,28 @@
+ {
    lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+
-+  # build-system
+-  python3,
+-  fetchFromGitHub,
++  buildPythonPackage,
++  fetchPypi,
    poetry-core,
-+
-+  # dependencies
-   jinja2,
-   pytest,
-   rich,
--  pythonOlder,
-   syrupy,
    textual,
+   typing-extensions,
+   hatchling,
  }:
-@@ -16,8 +19,6 @@ buildPythonPackage rec {
-   version = "1.1.0";
+-python3.pkgs.buildPythonPackage rec {
+-  pname = "textual_autocomplete";
+-  version = "3.0.0a13";
++buildPythonPackage rec {
++  pname = "textual-autocomplete";
++  version = "4.0.0a0";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "Textualize";
-     repo = "pytest-textual-snapshot";
-@@ -25,9 +26,6 @@ buildPythonPackage rec {
-     hash = "sha256-ItwwaODnlya/T0Fk5DOPRLoBOwkUN5wq69cELuvy/Js=";
+-  src = fetchFromGitHub {
+-    owner = "darrenburns";
+-    repo = "textual-autocomplete";
+-    rev = "2cb572bf5b1ea0554b396d0833dfb398cb45dc9b";
+-    hash = "sha256-jfGYC3xDspwEr+KGApGB05VFuzluDe5S9a/Sjg5HtdI=";
++  src = fetchPypi {
++    pname = "textual_autocomplete";
++    inherit version;
++    hash = "sha256-wsjmgODvFgfbyqxW3jsH88JC8z0TZQOChLgics7wAHY=";
    };
  
--  nativeBuildInputs = [ poetry-core ];
--
--  buildInputs = [ pytest ];
-   # The script looks for `resources/snapshot_report_template.jinja2` in the parent folder which
-   # is lib/python3.X/site-packages
-   # Let's avoid to have a random 'resources' folder in the PYTHONPATH.
-@@ -40,8 +38,11 @@ buildPythonPackage rec {
-         "Path('$out/share/pytest-textual-snapshot/')"
-   '';
+-  nativeBuildInputs = [
++  build-system = [
+     poetry-core
+     hatchling
+   ];
  
--  propagatedBuildInputs = [
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [
-     jinja2
-+    pytest
-     rich
-     syrupy
+-  pythonRelaxDeps = true;
+-
+   dependencies = [
      textual
-@@ -61,11 +62,11 @@ buildPythonPackage rec {
-     cp -r resources $out/share/pytest-textual-snapshot/
-   '';
+     typing-extensions
+@@ -36,9 +33,12 @@ python3.pkgs.buildPythonPackage rec {
+     "typing_extensions"
+   ];
  
--  meta = with lib; {
-+  meta = {
-     description = "Snapshot testing for Textual applications";
-     homepage = "https://github.com/Textualize/pytest-textual-snapshot";
-     changelog = "https://github.com/Textualize/pytest-textual-snapshot/releases/tag/v${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ fab ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
++  # No tests in the Pypi archive
++  doCheck = false;
++
+   meta = {
+     description = "Python library that provides autocomplete capabilities to textual";
+-    homepage = "https://pypi.org/project/textual-autocomplete";
++    homepage = "https://github.com/darrenburns/textual-autocomplete";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ jorikvanveen ];
    };
- }

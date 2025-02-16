@@ -1,87 +1,46 @@
-From: "inclyc" <inclyc@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: `fluent-icon-theme`
-Date: Sun, 16 Feb 2025 05:55:54 +0000
-Message-ID: <382496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] electron_34-bin: fix read out of range on aarch64 16k pages systems
+Date: Sun, 16 Feb 2025 06:02:42 +0000
+Message-ID: <382497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382496
-X-GitHub-Login: inclyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382497
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Previously in chromium (source build): #365364 (608b73b8be01613fcf4fb817204c7be1caef77b2)
 
-- Unstable (25.05)
+This works around a regression in chromium M131-134 that causes electron v33 and v34 on aarch64-linux with 16k pagesize (e.g. Asahi Linux) to crash.
 
-### Steps to reproduce
+This commit applies this workaround only to electron v34, as v33.4.1, for which we have a soon to be merged PR open (#382361), already carries the workaround upstream.
 
-1. Build `pkgs.fluent-icon-theme` on `nixos-unstable`
+Ref #379886, #380991 and #380617.
 
-### Can Hydra reproduce this build failure?
+## Things done
 
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/289974280
-
-### Relevant log output
-
-```console
-Fluent-icon-theme> Running phase: fixupPhase
-Fluent-icon-theme> Symlinking parent icon themes...
-Fluent-icon-theme>   theme: Fluent-dark
-Fluent-icon-theme>     parent: hicolor  -> /nix/store/yp2hvdjkz9xky0nf9lq4dydsfcavas9i-hicolor-icon-theme-0.18/share/icons/hicolor
-Fluent-icon-theme>   theme: Fluent-light
-Fluent-icon-theme>     parent: hicolor  -> /nix/store/yp2hvdjkz9xky0nf9lq4dydsfcavas9i-hicolor-icon-theme-0.18/share/icons/hicolor
-Fluent-icon-theme>   theme: Fluent
-Fluent-icon-theme>     parent: hicolor  -> /nix/store/yp2hvdjkz9xky0nf9lq4dydsfcavas9i-hicolor-icon-theme-0.18/share/icons/hicolor
-Fluent-icon-theme> checking for references to /build/ in /nix/store/nh2ajy1fhvnjl813zm0i29vv6qxvmp82-Fluent-icon-theme-2024-02-25...
-Fluent-icon-theme> patching script interpreter paths in /nix/store/nh2ajy1fhvnjl813zm0i29vv6qxvmp82-Fluent-icon-theme-2024-02-25
-Fluent-icon-theme> ERROR: noBrokenSymlinks: the symlink /nix/store/nh2ajy1fhvnjl813zm0i29vv6qxvmp82-Fluent-icon-theme-2024-02-25/share/icons/Fluent/24/places/certificate-server.svg points to a missing target /nix/store/nh2ajy1fhvnjl813zm0i29vv6qxvmp82-Fluent-icon-theme-2024-02-25/share/icons/Fluent/24/places/folder-locked.svg
-Fluent-icon-theme> ERROR: noBrokenSymlinks: the symlink /nix/store/nh2ajy1fhvnjl813zm0i29vv6qxvmp82-Fluent-icon-theme-2024-02-25/share/icons/Fluent/24/places/folder-encrypted.svg points to a missing target /nix/store/nh2ajy1fhvnjl813zm0i29vv6qxvmp82-Fluent-icon-theme-2024-02-25/share/icons/Fluent/24/places/folder-locked.svg
-Fluent-icon-theme> ERROR: noBrokenSymlinks: the symlink /nix/store/nh2ajy1fhvnjl813zm0i29vv6qxvmp82-Fluent-icon-theme-2024-02-25/share/icons/Fluent/24/places/folder-onedrive.svg points to a missing target /nix/store/nh2ajy1fhvnjl813zm0i29vv6qxvmp82-Fluent-icon-theme-2024-02-25/share/icons/Fluent/24/places/folder-cloud.svg
-Fluent-icon-theme> ERROR: noBrokenSymlinks: the symlink /nix/store/nh2ajy1fhvnjl813zm0i29vv6qxvmp82-Fluent-icon-theme-2024-02-25/share/icons/Fluent/24/places/server-database.svg points to a missing target /nix/store/nh2ajy1fhvnjl813zm0i29vv6qxvmp82-Fluent-icon-theme-2024-02-25/share/icons/Fluent/24/places/network-server-database.svg
-Fluent-icon-theme> ERROR: noBrokenSymlinks: the symlink /nix/store/nh2ajy1fhvnjl813zm0i29vv6qxvmp82-Fluent-icon-theme-2024-02-25/share/icons/Fluent/24/places/folder-decrypted.svg points to a missing target /nix/store/nh2ajy1fhvnjl813zm0i29vv6qxvmp82-Fluent-icon-theme-2024-02-25/share/icons/Fluent/24/places/folder-unlocked.svg
-Fluent-icon-theme> ERROR: noBrokenSymlinks: the symlink /nix/store/nh2ajy1fhvnjl813zm0i29vv6qxvmp82-Fluent-icon-theme-2024-02-25/share/icons/Fluent/64/applets/preferences-system-tabbox.svg points to a missing target /nix/store/nh2ajy1fhvnjl813zm0i29vv6qxvmp82-Fluent-icon-theme-2024-02-25/share/icons/Fluent/64/applets/preferences-system-windows-effect-flipswitch.svg
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.13.2, NixOS, 25.05 (Warbler), 25.05.20250213.2ff53fe`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.12`
- - nixpkgs: `/nix/store/brjzz8wv5k09bq0yrvhc1j4hd8677k21-source`
-```
-
-### Notify maintainers
-
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/382496
+GitHub: https://github.com/NixOS/nixpkgs/pull/382497
+base-commit: 5c6ca3c5aaba4ba12b5e18021745bc65c5999b03

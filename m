@@ -1,15 +1,30 @@
-From: "jf-uu" <jf-uu@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: messages about fd8 and fd9 leaking during stage 1
-Date: Fri, 14 Feb 2025 14:37:27 +0000
-Message-ID: <342082.c2659499763@nixpkgs.nixlore.dev>
-In-Reply-To: <342082@nixpkgs.nixlore.dev>
-References: <342082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _2ship2harkinian: 1.0.2 -> 3.0.1
+Date: Sun, 16 Feb 2025 02:36:07 +0000
+Message-ID: <342171.r2619527303@nixpkgs.nixlore.dev>
+In-Reply-To: <342171@nixpkgs.nixlore.dev>
+References: <342171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342082#issuecomment-2659499763
-X-GitHub-Login: jf-uu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342171#pullrequestreview-2619527303
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This message doesn't cause any issues, it's just a diagnostic message from lvm. The open issue/PR hasn't been acknowledged by LVM yet: https://gitlab.com/lvmteam/lvm2/-/issues/20 https://gitlab.com/lvmteam/lvm2/-/merge_requests/17
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 342171`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _2ship2harkinian
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

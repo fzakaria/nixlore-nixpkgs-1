@@ -1,58 +1,112 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] androidenv: upgrade to repository2-3
-Date: Sun, 16 Feb 2025 00:32:28 +0000
-Message-ID: <360151.c2661164845@nixpkgs.nixlore.dev>
+Date: Sun, 16 Feb 2025 00:42:10 +0000
+Message-ID: <360151.c2661167719@nixpkgs.nixlore.dev>
 In-Reply-To: <360151@nixpkgs.nixlore.dev>
 References: <360151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360151#issuecomment-2661164845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360151#issuecomment-2661167719
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Evals locally on x86_64 and on the aarch64-{linux,darwin} community builders while running:
-
-`NIXPKGS_ACCEPT_ANDROID_SDK_LICENSE=1 NIXPKGS_ALLOW_UNFREE=1 nix-build -A androidenv.androidPkgs.androidsdk`
-
-And things even work on both x86_64-linux and aarch64-darwin!
-
-Though this happens on aarch64-linux:
-
+Oh dear it's worse than I thought. Here's an example where host-arch is completely missing for one copy of the NDK.
+```xml
+  <remotePackage path="ndk;16.1.4479499">
+    <type-details xsi:type="generic:genericDetailsType"/>
+    <revision>
+      <major>16</major>
+      <minor>1</minor>
+      <micro>4479499</micro>
+    </revision>
+    <display-name>NDK (Side by side) 16.1.4479499</display-name>
+    <uses-license ref="android-sdk-license"/>
+    <channelRef ref="channel-0"/>
+    <archives>
+      <archive>
+        <complete>
+          <size>839630771</size>
+          <checksum type="sha1">e51e615449b98c716cf912057e2682e75d55e2de</checksum>
+          <url>android-ndk-r16b-darwin-aarch64.zip</url>
+        </complete>
+        <host-os>macosx</host-os>
+        <host-arch>aarch64</host-arch>
+      </archive>
+      <archive>
+        <complete>
+          <size>839630771</size>
+          <checksum type="sha1">e51e615449b98c716cf912057e2682e75d55e2de</checksum>
+          <url>android-ndk-r16b-darwin-x86_64.zip</url>
+        </complete>
+        <host-os>macosx</host-os>
+        <host-arch>x64</host-arch>
+      </archive>
+      <archive>
+        <complete>
+          <size>852525873</size>
+          <checksum type="sha1">42aa43aae89a50d1c66c3f9fdecd676936da6128</checksum>
+          <url>android-ndk-r16b-linux-x86_64.zip</url>
+        </complete>
+        <host-os>linux</host-os>
+        <host-arch>x64</host-arch>
+      </archive>
+      <archive>
+        <complete>
+          <size>656720029</size>
+          <checksum type="sha1">becaf3d445a4877ca1a9300a62f0934a4838c7fa</checksum>
+          <url>android-ndk-r16b-windows-x86.zip</url>
+        </complete>
+        <host-os>windows</host-os>
+        <host-arch>x86</host-arch>
+      </archive>
+      <archive>
+        <complete>
+          <size>723301086</size>
+          <checksum type="sha1">f3f1909ed1052e98dda2c79d11c22f3da28daf25</checksum>
+          <url>android-ndk-r16b-windows-x86_64.zip</url>
+        </complete>
+        <host-os>windows</host-os>
+        <host-arch>x64</host-arch>
+      </archive>
+    </archives>
+  </remotePackage>
+  <remotePackage path="ndk;26.2.11394342">
+    <type-details xsi:type="generic:genericDetailsType"/>
+    <revision>
+      <major>26</major>
+      <minor>2</minor>
+      <micro>11394342</micro>
+    </revision>
+    <display-name>NDK (Side by side) 26.2.11394342</display-name>
+    <uses-license ref="android-sdk-license"/>
+    <channelRef ref="channel-0"/>
+    <archives>
+      <archive>
+        <complete>
+          <size>983592055</size>
+          <checksum type="sha1">ceb609baf514614015279b5eee7dffc859426952</checksum>
+          <url>android-ndk-r26c-darwin.zip</url>
+        </complete>
+        <host-os>macosx</host-os>
+      </archive>
+      <archive>
+        <complete>
+          <size>668556021</size>
+          <checksum type="sha1">7faebe2ebd3590518f326c82992603170f07c96e</checksum>
+          <url>android-ndk-r26c-linux.zip</url>
+        </complete>
+        <host-os>linux</host-os>
+      </archive>
+      <archive>
+        <complete>
+          <size>660158794</size>
+          <checksum type="sha1">f8c8aa6135241954461b2e3629cada4722e13ee7</checksum>
+          <url>android-ndk-r26c-windows.zip</url>
+        </complete>
+        <host-os>windows</host-os>
+      </archive>
+    </archives>
+  </remotePackage>
 ```
-./result/libexec/android-sdk/build-tools/35.0.0/aapt2
--bash: ./result/libexec/android-sdk/build-tools/35.0.0/aapt2: cannot execute binary file: Exec format error
-```
-
-Confused, I looked at the repo.json and discovered that the repos misrepresent things like the build-tools as arch "all" and this happens with cmake too but _not_ the NDK :man_facepalming:. No wonder this problem was confusing. It'd probably work with binfmt_misc emulating an x64 machine though.
-
-![Screenshot_20250215_162507](https://github.com/user-attachments/assets/2edb612c-9428-4c75-9bdf-c3ce3e591ae2)
-
-----
-
-And indeed I get warnings on aarch64-linux and Darwin while running:
-
-`NIXPKGS_ACCEPT_ANDROID_SDK_LICENSE=1 NIXPKGS_ALLOW_UNFREE=1 nix-build -A androidenv.test-suite`
-
-Though the test suite does fail to run there and passes locally, but is also looking for arch-specific packages. The error was super weird on aarch64-linux though, it failed to build in general:
-
-```
-error: builder for '/nix/store/c7h9bb9gb9al9s01pjyzdmq46jrpv4k2-android-sdk-cmake-3.6.4111459.drv' failed with exit code 1;
-       last 9 log lines:
-       > Running phase: unpackPhase
-       > Running phase: patchPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > no configure script, doing nothing
-       > Running phase: buildPhase
-       > no Makefile or custom buildPhase, doing nothing
-       > Running phase: installPhase
-       > /nix/store/apz6fmxvk7h8fd5qm4nlnf5xjd19n0zg-stdenv-linux/setup: line 1767: cd: /build/extractedzip-0: No such file or directory
-```
-
-This is likely best explained with cmake and the other tools being marked as platform "all" when that is simply not true.
-
-----
-
-I think the combination of this and #379534 will fix the issues we have with updates, I'll rebase it right after this lands. Maybe I'll look into the test issues too, though I'm good with the approach we've come up with in the meantime. In the long term I'll probably do a nixfmt and best-practices pass on all this code since there are certainly some things I'd do differently compared to how androidenv was originally written. But man the Google repos are not helping the cross-arch compatibility here :-(

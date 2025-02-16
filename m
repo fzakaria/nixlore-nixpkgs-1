@@ -1,24 +1,29 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tectonic: move to by-name
-Date: Sun, 16 Feb 2025 06:55:22 +0000
-Message-ID: <381668.rc1957254962@nixpkgs.nixlore.dev>
-In-Reply-To: <381668.rc1957254766@nixpkgs.nixlore.dev>
-References: <381668@nixpkgs.nixlore.dev> <381668.rc1957254766@nixpkgs.nixlore.dev>
+Date: Sun, 16 Feb 2025 06:59:48 +0000
+Message-ID: <381668.rc1957255588@nixpkgs.nixlore.dev>
+In-Reply-To: <381668.rc1957253926@nixpkgs.nixlore.dev>
+References: <381668@nixpkgs.nixlore.dev> <381668.rc1957253926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381668#discussion_r1957254962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381668#discussion_r1957255588
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/biber-for-tectonic/package.nix b/pkgs/by-name/bi/biber-for-tectonic/package.nix
-> @@ -0,0 +1,4 @@
-> +/**
-> +  refer to `pkgs.tectonic` for the definition
-> +*/
-> +{ tectonic }: tectonic.biber
+> diff --git a/pkgs/by-name/te/tectonic/package.nix b/pkgs/by-name/te/tectonic/package.nix
+> @@ -53,6 +53,14 @@ symlinkJoin {
+> [...]
+> +    longDescription =
+> +      (tectonic.unwrapped.longDescription or "")
+> +      + ''
+> +        Note that:
+> +        - `tectonic` by default provides `tectonic` bundled with the compatible `biber`
+> +        - `tectonic.biber` is the compatible `biber` executable
+> +        - `tectonic.unwrapped` provides the unwrapped `tectonic` package
+> +      '';
 
-> By `pkgs/by-name` stubs I mean e.g. this
+> Indeed there is some inconsistency here... Maybe we simply drop this `longDescription`? This now just adds noise to the consumer. With the `pkgs/by-name/` stubs we can achieve full backward compatibility, so we just keep the long names (`tectonic-unwrapped`, `biber-for-tectonic`) as "public interfaces"?
 
-Yea I understand :) :+1: .
+OK that's fine with me :).

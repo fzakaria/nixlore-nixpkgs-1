@@ -1,19 +1,20 @@
-From: "zupo" <zupo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elm-land: Rewrite and migrate from elmPackages to pkgs/by-name
-Date: Sun, 16 Feb 2025 04:14:03 +0000
-Message-ID: <382369.c2661233609@nixpkgs.nixlore.dev>
-In-Reply-To: <382369@nixpkgs.nixlore.dev>
-References: <382369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] sonarr: 4.0.12.2823 -> 4.0.13.2932
+Date: Sun, 16 Feb 2025 04:14:34 +0000
+Message-ID: <382486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382369#issuecomment-2661233609
-X-GitHub-Login: zupo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382486
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't seem to work on nix-darwin. 
+Bot-based backport to `release-24.11`, triggered by a label in #382293.
 
-`../result/bin/elm-land server` does say `Elm Land (v0.20.1) is ready at http://localhost:1234`, but nothing happens in my browser when I do to this address.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-![Uploading Screenshot 2025-02-16 at 11.14.20.png…]()
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382486
+base-commit: 470549237555fb64c3c8052dd50b63de403c03ad

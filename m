@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ares: 141 -> 143, switch to CMake build system
-Date: Sun, 16 Feb 2025 20:29:20 +0000
-Message-ID: <379702.rc1957407754@nixpkgs.nixlore.dev>
-In-Reply-To: <379702.rc1957377699@nixpkgs.nixlore.dev>
-References: <379702@nixpkgs.nixlore.dev> <379702.rc1957377699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Tail-tray
+Date: Sun, 16 Feb 2025 21:22:43 +0000
+Message-ID: <380047.rc1957417480@nixpkgs.nixlore.dev>
+In-Reply-To: <380047.patch.dfd2eb6184e0@nixpkgs.nixlore.dev>
+References: <380047@nixpkgs.nixlore.dev> <380047.patch.dfd2eb6184e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379702#discussion_r1957407754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380047#discussion_r1957417480
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/ares/package.nix b/pkgs/by-name/ar/ares/package.nix
-> @@ -68,31 +72,48 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/ta/tail-tray/package.nix b/pkgs/by-name/ta/tail-tray/package.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +      ''
-> +        patchelf $out/bin/.ares-wrapped \
-> +          --add-rpath ${
-> +            lib.makeLibraryPath [
-> +              librashader
-> +              vulkan-loader
-> +            ]
-> +          }
+> +  stdenv,
+> +  fetchpatch,
+> +  pkg-config,
+> +  kdePackages,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "tail-tray";
 
-I think that basically does the same but we do the change via patchelf.
+```suggestion
+  pname = "tail-tray";
+```

@@ -1,15 +1,22 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kmscon: fix virtual terminal logout bug
-Date: Sun, 16 Feb 2025 00:21:47 +0000
-Message-ID: <381512.c2661160804@nixpkgs.nixlore.dev>
-In-Reply-To: <381512@nixpkgs.nixlore.dev>
-References: <381512@nixpkgs.nixlore.dev>
+Date: Sun, 16 Feb 2025 00:22:34 +0000
+Message-ID: <381512.rc1957214408@nixpkgs.nixlore.dev>
+In-Reply-To: <381512.rc1957196358@nixpkgs.nixlore.dev>
+References: <381512@nixpkgs.nixlore.dev> <381512.rc1957196358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381512#issuecomment-2661160804
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381512#discussion_r1957214408
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sweet, I'll merge once the checks are done.
+> diff --git a/pkgs/by-name/km/kmscon/package.nix b/pkgs/by-name/km/kmscon/package.nix
+> @@ -63,6 +63,11 @@ stdenv.mkDerivation rec {
+>        url = "https://github.com/Aetf/kmscon/commit/b65f4269b03de580923ab390bde795e7956b633f.patch";
+>        sha256 = "sha256-ngflPwmNMM/2JzhV+hHiH3efQyoSULfqEywzWox9iAQ=";
+>      })
+> +    (fetchpatch {
+
+Alright, let me link it

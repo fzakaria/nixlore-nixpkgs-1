@@ -1,52 +1,43 @@
-From: "nezu81" <nezu81@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_krusader_2.8.1_=E2=86=92_2.9.0?=
-Date: Sun, 16 Feb 2025 10:41:43 +0000
-Message-ID: <382533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove broken symlinks in android-ndk-toolchain
+Date: Sun, 16 Feb 2025 10:42:32 +0000
+Message-ID: <382182.rc1957295365@nixpkgs.nixlore.dev>
+In-Reply-To: <382182.rc1957194186@nixpkgs.nixlore.dev>
+References: <382182@nixpkgs.nixlore.dev> <382182.rc1957194186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382533
-X-GitHub-Login: nezu81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382182#discussion_r1957295365
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+> @@ -133,10 +133,6 @@ rec {
+>            ln -sf $tool $(echo $tool | sed 's/llvm-//')
+>          done)
+>  
+> -      # handle last, as llvm-as is for llvm bytecode
+> -      ln -sf $out/bin/${targetInfo.triple}-as $out/bin/${targetPrefix}as
+> -      ln -sf $out/bin/${targetInfo.triple}-as $out/bin/as
+> -
 
-- Unstable (25.05)
+So after this change, we'll have this instead:
 
-### Package name
+```
+lrwxrwxrwx 1 nixbld nixbld         7 Feb 16 10:38 aarch64-unknown-linux-android-as -> llvm-as
+lrwxrwxrwx 1 nixbld nixbld         7 Feb 16 10:38 as -> llvm-as
+```
 
-krusader
+Shall we better do this change?
 
-### Upstream version
+```diff
+-      # handle last, as llvm-as is for llvm bytecode
+-      ln -sf $out/bin/${targetInfo.triple}-as $out/bin/${targetPrefix}as
+-      ln -sf $out/bin/${targetInfo.triple}-as $out/bin/as
++      # llvm-as is for llvm bytecode
++      rm $out/bin/${targetPrefix}as
++      rm $out/bin/as
+```
 
-2.9.0
-
-### Nixpkgs version
-
-2.8.1
-
-### Changelog
-
-https://krusader.org/release/2.9.0/changelog.txt
-
-### Notify maintainers
-@sander
-
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/382533
+Failing to find `as` could possibly be easier to debug later on than running the wrong one.

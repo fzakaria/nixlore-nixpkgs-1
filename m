@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openssh: add post-quantum KexAlgorithms introduced in v9.9
-Date: Sun, 16 Feb 2025 22:23:20 +0000
-Message-ID: <378875.r2619732440@nixpkgs.nixlore.dev>
-In-Reply-To: <378875@nixpkgs.nixlore.dev>
-References: <378875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovftool: 4.6.2 -> 4.6.3
+Date: Sun, 16 Feb 2025 22:24:40 +0000
+Message-ID: <378697.c2661646501@nixpkgs.nixlore.dev>
+In-Reply-To: <378697@nixpkgs.nixlore.dev>
+References: <378697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378875#pullrequestreview-2619732440
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378697#issuecomment-2661646501
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Still haven't been able to figure out installCheckPhase on macOS on the community builder. @thanegill do you remember how you debugged this?

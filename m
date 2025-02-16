@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] changedetection-io: 0.49.0 -> 0.49.1
-Date: Sun, 16 Feb 2025 19:04:00 +0000
-Message-ID: <382434.c2661572342@nixpkgs.nixlore.dev>
-In-Reply-To: <382434@nixpkgs.nixlore.dev>
-References: <382434@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_discord-stable:_0.0.84_=E2=86=92_0.0.85?=
+Date: Sun, 16 Feb 2025 19:06:49 +0000
+Message-ID: <382354.r2619696030@nixpkgs.nixlore.dev>
+In-Reply-To: <382354@nixpkgs.nixlore.dev>
+References: <382354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382434#issuecomment-2661572342
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382354#pullrequestreview-2619696030
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

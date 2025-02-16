@@ -1,15 +1,15 @@
-From: "aabccd021" <aabccd021@users.noreply.github.com>
+From: "offsetcyan" <offsetcyan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] vimPlugins.winresizer: init at 2022-08-15
-Date: Sun, 16 Feb 2025 22:21:58 +0000
-Message-ID: <381949.closed.1739744518@nixpkgs.nixlore.dev>
-In-Reply-To: <381949@nixpkgs.nixlore.dev>
-References: <381949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-goblins: 0.14.0 -> 0.15.0
+Date: Sun, 16 Feb 2025 22:31:54 +0000
+Message-ID: <382052.c2661650014@nixpkgs.nixlore.dev>
+In-Reply-To: <382052@nixpkgs.nixlore.dev>
+References: <382052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381949
-X-GitHub-Login: aabccd021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382052#issuecomment-2661650014
+X-GitHub-Login: offsetcyan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Seems sound enough but I don't want to approve without eval, but should be harmless. If you re-push this branch (`git commit --amend --no-edit` followed by `git push -f`) it'll probably eval

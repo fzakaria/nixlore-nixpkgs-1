@@ -1,23 +1,29 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable LIBCLANG_BUILD_STATIC
-Date: Fri, 31 Jan 2025 09:50:42 +0000
-Message-ID: <316578.c2626790667@nixpkgs.nixlore.dev>
-In-Reply-To: <316578@nixpkgs.nixlore.dev>
-References: <316578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/grub: add new implementation of `install-grub.pl`
+Date: Sun, 16 Feb 2025 11:43:41 +0000
+Message-ID: <317026.rc1957306217@nixpkgs.nixlore.dev>
+In-Reply-To: <317026.patch.26a858c1c37c@nixpkgs.nixlore.dev>
+References: <317026@nixpkgs.nixlore.dev> <317026.patch.26a858c1c37c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316578#issuecomment-2626790667
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317026#discussion_r1957306217
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm unclear if we want nixpkgs to provide this in the base clang build, since it will bloat it. Perhaps it would be useful as its own derivation or output? Similar to glibc.static.
+> diff --git a/pkgs/by-name/in/install-grub-ng/src/grub.rs b/pkgs/by-name/in/install-grub-ng/src/grub.rs
+> @@ -0,0 +1,305 @@
+> [...]
+> +		let mut best = Self::default();
+> +		let mount_info = BufReader::new(fs::File::open("/proc/self/mountinfo")?);
+> +
+> +		for line in mount_info.lines() {
+> +			let line = line?;
+> +
+> +			let mut fields = line.split(' ');
+> +			let Some(mount_point) = fields.nth(4).map(Path::new) else {
 
-Edit:
-* I see that I slightly misunderstood; it's about the combined .a file.
-* Similar discussion in:
-  * https://github.com/NixOS/nixpkgs/issues/230616
-  * https://github.com/NixOS/nixpkgs/issues/164141
+At least the root, mount point, and device fields in `/proc/$PID/mountinfo` are POSIX paths, meaning they are strings of bytes that do not contain a null byte. Given that the format of`/proc/$PID/mountinfo` relies on space-separated fields in line-separated records, it escapes several items in path-type fields by replacing them with a `\` followed by three octal digits encoding the byte (e.g. a UTF-8 newline is replaced by `\012`). You'll need to decode these escapes before using the resulting `OsString` to construct a `Path` object, if you want to be robust against weird paths. `install-grub.pl` doesn't do this, but it's buggy overall.
 
-Idea: what if we had a downstream derivivation which combined the existing .a files. Main risk is if there is something special about how libclang.a is built other than putting all the symbols together.
+Possibly some of the other fields have this kind of escaping also, not sure.

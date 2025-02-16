@@ -1,19 +1,35 @@
-From: "fortydeux" <fortydeux@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE: Multiple issues on latest unstable
-Date: Sun, 16 Feb 2025 19:17:35 +0000
-Message-ID: <380479.c2661577380@nixpkgs.nixlore.dev>
-In-Reply-To: <380479@nixpkgs.nixlore.dev>
-References: <380479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shader-slang: 2025.4 -> 2025.6.1
+Date: Sun, 16 Feb 2025 20:51:48 +0000
+Message-ID: <380203.rc1957411801@nixpkgs.nixlore.dev>
+In-Reply-To: <380203.patch.912bc9a0f0fb@nixpkgs.nixlore.dev>
+References: <380203@nixpkgs.nixlore.dev> <380203.patch.912bc9a0f0fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380479#issuecomment-2661577380
-X-GitHub-Login: fortydeux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380203#discussion_r1957411801
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting, back @dchrist22 
+> diff --git a/pkgs/by-name/sh/shader-slang/package.nix b/pkgs/by-name/sh/shader-slang/package.nix
+> @@ -76,8 +80,10 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -      spirv-headers
+>      ]
+> +    ++ (lib.optionals devendorSpirvHeaders [
+> +      spirv-headers
+> +    ])
+>      ++ (lib.optionals stdenv.hostPlatform.isLinux [
+>        libX11
+>      ])
 
-Stylix was my next suspicion as well. I'm thinking it's likely an incompatibility between the new Plasma 6.3 release and the current unstable version of Stylix.
-
-Doing a little research from that assumption, I think this is likely related to: danth/stylix#835
+```suggestion
+    ++ lib.optionals devendorSpirvHeaders [
+      spirv-headers
+    ]
+    ++ lib.optionals stdenv.hostPlatform.isLinux [
+      libX11
+    ]
+```
+that is unnecessary code

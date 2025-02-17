@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] misconfig-mapper: 1.13.0 -> 1.13.5
-Date: Mon, 17 Feb 2025 15:12:53 +0000
-Message-ID: <382571.merged.1739805173@nixpkgs.nixlore.dev>
-In-Reply-To: <382571@nixpkgs.nixlore.dev>
-References: <382571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.elasticsearch8: 8.17.0 -> 8.17.1
+Date: Mon, 17 Feb 2025 15:13:15 +0000
+Message-ID: <382648.r2621338694@nixpkgs.nixlore.dev>
+In-Reply-To: <382648@nixpkgs.nixlore.dev>
+References: <382648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382648#pullrequestreview-2621338694
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eedabef03a69de6a12271ad74aa597920b343b33.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

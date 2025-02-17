@@ -1,15 +1,19 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] longcat: init at 0.0.12
-Date: Mon, 17 Feb 2025 15:27:33 +0000
-Message-ID: <380813.c2663441535@nixpkgs.nixlore.dev>
-In-Reply-To: <380813@nixpkgs.nixlore.dev>
-References: <380813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shen-sbcl: 3.0.3 -> 39.1
+Date: Mon, 17 Feb 2025 15:32:16 +0000
+Message-ID: <380807.r2621122343@nixpkgs.nixlore.dev>
+In-Reply-To: <380807@nixpkgs.nixlore.dev>
+References: <380807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380813#issuecomment-2663441535
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380807#pullrequestreview-2621122343
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't worry about it! ofBorg often gets stuck, and we actually don’t provide tests. It's not a problem. If you want to get merged quickly, try following the [guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#i-opened-a-pr-how-do-i-get-it-merged)
+Please create multiple commits to follow [contributing guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions). Make sure that the maintainer commit comes before adding yourself as a maintainer of the package.
+
+- maintainers: add hakujin
+- shen-sbcl: 3.0.3 -> 39.1
+- shen-sbcl: add hakujin as maintainer

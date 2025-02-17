@@ -1,56 +1,24 @@
-From: "Sntx626" <Sntx626@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: flamelens
-Date: Mon, 17 Feb 2025 12:52:49 +0000
-Message-ID: <382809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Linux kernels 2025-02-17
+Date: Mon, 17 Feb 2025 12:52:59 +0000
+Message-ID: <382806.c2663036404@nixpkgs.nixlore.dev>
+In-Reply-To: <382806@nixpkgs.nixlore.dev>
+References: <382806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382809
-X-GitHub-Login: Sntx626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382806#issuecomment-2663036404
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-Flamegraph viewer in the terminal.
-
-### Upstream homepage
-
-https://github.com/YS-L/flamelens
-
-### Source URL
-
-https://github.com/YS-L/flamelens
-
-### License
-
-MIT
-
-### Platforms
-
-x86_64-linux, x86_64-darwin, aarch64-linux, aarch64-darwin
-
-### Additional context
-
-_No response_
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/382809
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-382806-to-release-24.11 origin/release-24.11
+cd .worktree/backport-382806-to-release-24.11
+git switch --create backport-382806-to-release-24.11
+git cherry-pick -x 4c5af6cdcdc6a371f811dbd6f5c91a0db5fafcb3 e6e7843606653fe4f0ba8b9118b31f3b26865da7 11fce8c32625ce70f3254e081797e5e1b4389304 d3a03c8ea9690da048a482ec2f3da9e546338591 7e8817eebdbcc3ab428159ae1962a93f29b6b74c eab7660870b755a087beb08c7e522bdbf9fa2286
+```

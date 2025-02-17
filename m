@@ -1,27 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.orgmode: fix tree-sitter-org error
-Date: Mon, 17 Feb 2025 18:40:11 +0000
-Message-ID: <382882.rc1958672767@nixpkgs.nixlore.dev>
-In-Reply-To: <382882.rc1958669137@nixpkgs.nixlore.dev>
-References: <382882@nixpkgs.nixlore.dev> <382882.rc1958669137@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_signal-desktop(aarch64-linux)_7.36.0_?= =?utf-8?q?=E2=86=92_7.42.0?=
+Date: Mon, 17 Feb 2025 18:41:58 +0000
+Message-ID: <382881.c2663872487@nixpkgs.nixlore.dev>
+In-Reply-To: <382881@nixpkgs.nixlore.dev>
+References: <382881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382882#discussion_r1958672767
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382881#issuecomment-2663872487
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-> @@ -1110,6 +1110,16 @@ in
-> [...]
->  
-> +  orgmode = prev.orgmode.overrideAttrs (oa: {
-> +    # Patch in tree-sitter-orgmode dependency
-> +    postPatch = ''
-> +      substituteInPlace lua/orgmode/config/init.lua \
-> +        --replace-fail \
-> +          "pcall(vim.treesitter.language.add, 'org')" \
-> +          "pcall(function() vim.treesitter.language.add('org', { path = '${final.tree-sitter-orgmode}/lib/lua/${(final.tree-sitter-orgmode.lua.luaversion)}/parser/org.so'}) end)"
+I’m a bit uneasy about our reliance on a third‐party Signal build that is regularly out of date. Maybe we’d be better off dropping the AArch64 package entirely :(
 
-Leftover from previous code before finding the `luaversion` property.
+(I wish we had a source build instead. I believe @uninsane has worked on that.)

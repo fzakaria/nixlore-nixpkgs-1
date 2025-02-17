@@ -1,17 +1,17 @@
-From: "wspyams" <wspyams@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Nvidia] obs-studio: nvenc not working
-Date: Mon, 17 Feb 2025 16:43:48 +0000
-Message-ID: <382666.c2663623463@nixpkgs.nixlore.dev>
-In-Reply-To: <382666@nixpkgs.nixlore.dev>
-References: <382666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beam*: add beam team as code owners
+Date: Mon, 17 Feb 2025 16:46:29 +0000
+Message-ID: <382689.r2621551797@nixpkgs.nixlore.dev>
+In-Reply-To: <382689@nixpkgs.nixlore.dev>
+References: <382689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382666#issuecomment-2663623463
-X-GitHub-Login: wspyams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382689#pullrequestreview-2621551797
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yep, unfortunately also have this same issue after updating my packages
+Approved.
 
-![Image](https://github.com/user-attachments/assets/28bedd91-eaa0-400b-9935-ca50d80bb132)
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

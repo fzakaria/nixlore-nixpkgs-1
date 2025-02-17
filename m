@@ -1,123 +1,118 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] magma: 2.7.2 -> 2.9.0
-Date: Mon, 17 Feb 2025 19:28:12 +0000
-Message-ID: <382904.patch.98195c034005@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] magma: build latest with rocmPackages_6
+Date: Mon, 17 Feb 2025 19:28:13 +0000
+Message-ID: <382904.patch.5a8d0803baa6@nixpkgs.nixlore.dev>
 In-Reply-To: <382904@nixpkgs.nixlore.dev>
 References: <382904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382904/commits/98195c034005ac5b426d8316c292842a36b0f432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382904/commits/5a8d0803baa6bee0a8778b3af41676674575baf4
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/science/math/magma/generic.nix  | 23 +++++++------
- .../libraries/science/math/magma/releases.nix | 33 ++++++++++++++++++-
- 2 files changed, 45 insertions(+), 11 deletions(-)
+ .../libraries/science/math/magma/generic.nix  | 46 +++++++++++++------
+ 1 file changed, 33 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/development/libraries/science/math/magma/generic.nix b/pkgs/development/libraries/science/math/magma/generic.nix
-index 467bb07f53e1..6f0cdf91c52a 100644
+index 6f0cdf91c52a..39062859f2bc 100644
 --- a/pkgs/development/libraries/science/math/magma/generic.nix
 +++ b/pkgs/development/libraries/science/math/magma/generic.nix
-@@ -91,7 +91,7 @@ let
-       cudaArchitectures = (builtins.map flags.dropDot flags.cudaCapabilities);
-       minArch' = builtins.head (builtins.sort strings.versionOlder cudaArchitectures);
-     in
--    # "75" -> "750"  Cf. https://bitbucket.org/icl/magma/src/f4ec79e2c13a2347eff8a77a3be6f83bc2daec20/CMakeLists.txt#lines-273
-+    # "75" -> "750"  Cf. https://github.com/icl-utk-edu/magma/blob/v2.9.0/CMakeLists.txt#L200-L201
-     "${minArch'}0";
+@@ -13,9 +13,11 @@
+   cudaPackages,
+   cudaSupport ? config.cudaSupport,
+   fetchurl,
++  fetchpatch,
+   gfortran,
+   gpuTargets ? [ ], # Non-CUDA targets, that is HIP
+-  rocmPackages_5,
++  rocmPackages_5 ? null,
++  rocmPackages,
+   lapack,
+   lib,
+   libpthreadstubs,
+@@ -46,8 +48,8 @@ let
  
- in
-@@ -116,13 +116,16 @@ stdenv.mkDerivation {
+   inherit (effectiveCudaPackages) cudaAtLeast flags cudaOlder;
+ 
+-  # move to newer ROCm version once supported
+-  rocmPackages = rocmPackages_5;
++  effectiveRocmPackages =
++    if strings.versionOlder version "2.8.0" then rocmPackages_5 else rocmPackages;
+ 
+   # NOTE: The lists.subtractLists function is perhaps a bit unintuitive. It subtracts the elements
+   #   of the first list *from* the second list. That means:
+@@ -57,7 +59,7 @@ let
+   # NOTE: The hip.gpuTargets are prefixed with "gfx" instead of "sm" like flags.realArches.
+   #   For some reason, Magma's CMakeLists.txt file does not handle the "gfx" prefix, so we must
+   #   remove it.
+-  rocmArches = lists.map (x: strings.removePrefix "gfx" x) rocmPackages.clr.gpuTargets;
++  rocmArches = lists.map (x: strings.removePrefix "gfx" x) effectiveRocmPackages.clr.gpuTargets;
+   supportedRocmArches = lists.intersectLists rocmArches supportedGpuTargets;
+   unsupportedRocmArches = lists.subtractLists supportedRocmArches rocmArches;
+ 
+@@ -115,6 +117,15 @@ stdenv.mkDerivation {
+     "test"
    ];
  
++  patches = lib.optionals (version == "2.9.0") [
++    # get ROCm version directly
++    # https://github.com/icl-utk-edu/magma/pull/27
++    (fetchpatch {
++      url = "https://github.com/icl-utk-edu/magma/commit/10fe816b763c41099fa1c978a79d6869246671cf.patch";
++      hash = "sha256-qSY5ACMHyHofJdQKyPqx8sI8GbPD6IZezmCd8qOS5OM=";
++    })
++  ];
++
    # Fixup for the python test runners
--  postPatch = ''
--    patchShebangs ./testing/run_{tests,summarize}.py
--    substituteInPlace ./testing/run_tests.py \
--      --replace-fail \
--        "print >>sys.stderr, cmdp, \"doesn't exist (original name: \" + cmd + \", precision: \" + precision + \")\"" \
--        "print(f\"{cmdp} doesn't exist (original name: {cmd}, precision: {precision})\", file=sys.stderr)"
--  '';
-+  postPatch =
-+    ''
-+      patchShebangs ./testing/run_{tests,summarize}.py
-+    ''
-+    + lib.optionalString (strings.versionOlder version "2.9.0") ''
-+      substituteInPlace ./testing/run_tests.py \
-+        --replace-fail \
-+          "print >>sys.stderr, cmdp, \"doesn't exist (original name: \" + cmd + \", precision: \" + precision + \")\"" \
-+          "print(f\"{cmdp} doesn't exist (original name: {cmd}, precision: {precision})\", file=sys.stderr)"
-+    '';
+   postPatch =
+     ''
+@@ -163,12 +174,15 @@ stdenv.mkDerivation {
+         cuda_cccl # <nv/target>
+       ]
+     )
+-    ++ lists.optionals rocmSupport [
+-      rocmPackages.clr
+-      rocmPackages.hipblas
+-      rocmPackages.hipsparse
+-      rocmPackages.llvm.openmp
+-    ];
++    ++ lists.optionals rocmSupport (
++      with effectiveRocmPackages;
++      [
++        clr
++        hipblas
++        hipsparse
++        llvm.openmp
++      ]
++    );
  
-   nativeBuildInputs =
+   cmakeFlags =
      [
-@@ -230,7 +233,8 @@ stdenv.mkDerivation {
-   meta = with lib; {
-     description = "Matrix Algebra on GPU and Multicore Architectures";
-     license = licenses.bsd3;
--    homepage = "http://icl.cs.utk.edu/magma/index.html";
-+    homepage = "https://icl.utk.edu/magma/";
-+    changelog = "https://github.com/icl-utk-edu/magma/blob/v${version}/ReleaseNotes";
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ connorbaker ];
+@@ -189,8 +203,8 @@ stdenv.mkDerivation {
+       (strings.cmakeFeature "MIN_ARCH" minArch) # Disarms magma's asserts
+     ]
+     ++ lists.optionals rocmSupport [
+-      (strings.cmakeFeature "CMAKE_C_COMPILER" "${rocmPackages.clr}/bin/hipcc")
+-      (strings.cmakeFeature "CMAKE_CXX_COMPILER" "${rocmPackages.clr}/bin/hipcc")
++      (strings.cmakeFeature "CMAKE_C_COMPILER" "${effectiveRocmPackages.clr}/bin/hipcc")
++      (strings.cmakeFeature "CMAKE_CXX_COMPILER" "${effectiveRocmPackages.clr}/bin/hipcc")
+     ];
  
-@@ -240,7 +244,6 @@ stdenv.mkDerivation {
+   # Magma doesn't have a test suite we can easily run, just loose executables, all of which require a GPU.
+@@ -244,6 +258,12 @@ stdenv.mkDerivation {
        (cudaSupport && !static)
        || !(cudaSupport || rocmSupport) # At least one back-end enabled
        || (cudaSupport && rocmSupport) # Mutually exclusive
--      || (cudaSupport && cudaOlder "9.0")
-       || (cudaSupport && strings.versionOlder version "2.7.1" && cudaPackages_11 == null);
+-      || (cudaSupport && strings.versionOlder version "2.7.1" && cudaPackages_11 == null);
++      || (cudaSupport && strings.versionOlder version "2.7.1" && cudaPackages_11 == null)
++      || (rocmSupport && strings.versionOlder version "2.8.0" && rocmPackages_5 == null)
++      || (
++        rocmSupport
++        && strings.versionAtLeast version "2.8.0"
++        && strings.versionOlder rocmPackages.clr.version "6.3"
++      );
    };
  }
-diff --git a/pkgs/development/libraries/science/math/magma/releases.nix b/pkgs/development/libraries/science/math/magma/releases.nix
-index 59f495d67109..beb1559e3762 100644
---- a/pkgs/development/libraries/science/math/magma/releases.nix
-+++ b/pkgs/development/libraries/science/math/magma/releases.nix
-@@ -1,7 +1,7 @@
- # NOTE: Order matters! Put the oldest version first, and the newest version last.
- # NOTE: Make sure the supportedGpuTargets are in order of oldest to newest.
- #   You can update the supportedGpuTargets by looking at the CMakeLists.txt file.
--#   HIP is here: https://bitbucket.org/icl/magma/src/f4ec79e2c13a2347eff8a77a3be6f83bc2daec20/CMakeLists.txt#lines-386
-+#   HIP is here: https://github.com/icl-utk-edu/magma/blob/v2.9.0/CMakeLists.txt#L290
- #   CUDA works around magma's wrappers and uses FindCUDAToolkit directly
- [
-   {
-@@ -66,4 +66,35 @@
-       "1033"
-     ];
-   }
-+  {
-+    version = "2.9.0";
-+    hash = "sha256-/3f9Nyaz3+w7+1V5CwZICqXMOEOWwts1xW/a5KgsZBw=";
-+    supportedGpuTargets = [
-+      "700"
-+      "701"
-+      "702"
-+      "703"
-+      "704"
-+      "705"
-+      "801"
-+      "802"
-+      "803"
-+      "805"
-+      "810"
-+      "900"
-+      "902"
-+      "904"
-+      "906"
-+      "908"
-+      "909"
-+      "90c"
-+      "1010"
-+      "1011"
-+      "1012"
-+      "1030"
-+      "1031"
-+      "1032"
-+      "1033"
-+    ];
-+  }
- ]

@@ -1,19 +1,36 @@
-From: "DaRacci" <DaRacci@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] LycheeSlicer: init at 7.3.1
-Date: Mon, 17 Feb 2025 11:25:47 +0000
-Message-ID: <378845.c2662831747@nixpkgs.nixlore.dev>
-In-Reply-To: <378845@nixpkgs.nixlore.dev>
-References: <378845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tpm2-pkcs11: 1.9.0 -> 1.9.1 + adopt
+Date: Mon, 17 Feb 2025 13:14:33 +0000
+Message-ID: <378737.rc1958219227@nixpkgs.nixlore.dev>
+In-Reply-To: <378737.patch.1488556bd438@nixpkgs.nixlore.dev>
+References: <378737@nixpkgs.nixlore.dev> <378737.patch.1488556bd438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378845#issuecomment-2662831747
-X-GitHub-Login: DaRacci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378737#discussion_r1958219227
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried running this but received this error.
+> diff --git a/pkgs/by-name/tp/tpm2-pkcs11/package.nix b/pkgs/by-name/tp/tpm2-pkcs11/package.nix
+> @@ -1,109 +1,195 @@
+> [...]
+> -        $out/lib/libtpm2_pkcs11.so.0.0.0
+> +      # Enable tests to load TCTI modules
+> +      export LD_LIBRARY_PATH+=":${
+> +        lib.makeLibraryPath [
+> +          swtpm
+> +          tpm2-abrmd
+> +          tpm2-tools
+> +        ]
 
-```
-/nix/store/y3vmpva5fdm3f9i1m8gyviw02f4h00d7-lycheeSlicer-7.2.0-extracted/lycheeslicer: error while loading shared libraries: libxshmfence.so.1: cannot open shared object file: No such file or directory
+```suggestion
+        lib.makeLibraryPath [
+          swtpm
+          tpm2-tools
+        ] ++ lib.optionals (!abrmdSupport) [
+          # Only add this if userspace‐resource manager support has been disabled to check
+          # during testing whether it has been properly linked at compile time during.
+          tpm2-abrmd
+        ]
 ```

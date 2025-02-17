@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s2geometry: 0.11.1 -> 0.12.0
-Date: Mon, 17 Feb 2025 16:02:39 +0000
-Message-ID: <382864.patch.46fd635ab11d@nixpkgs.nixlore.dev>
-In-Reply-To: <382864@nixpkgs.nixlore.dev>
-References: <382864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport release-24.11] electron{-source,-bin,-chromedriver}: 32.3.0 -> 32.3.1, 33.4.0 -> 33.4.1, 34.1.1 -> 34.2.0, electron_34-bin: fix read out of range on aarch64 16k pages systems
+Date: Mon, 17 Feb 2025 16:12:05 +0000
+Message-ID: <382813.r2621481482@nixpkgs.nixlore.dev>
+In-Reply-To: <382813@nixpkgs.nixlore.dev>
+References: <382813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382864/commits/46fd635ab11d6f9224ac2dcebb519d4cd262dd6b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382813#pullrequestreview-2621481482
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/s2/s2geometry/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/s2/s2geometry/package.nix b/pkgs/by-name/s2/s2geometry/package.nix
-index 32733aacccd3..bf3d1ea673f9 100644
---- a/pkgs/by-name/s2/s2geometry/package.nix
-+++ b/pkgs/by-name/s2/s2geometry/package.nix
-@@ -13,13 +13,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "s2geometry";
--  version = "0.11.1";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "s2geometry";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-VjgGcGgQlKmjUq+JU0JpyhOZ9pqwPcBUFEPGV9XoHc0=";
-+    sha256 = "sha256-stH1iO4AEL+VZizntUzhvADNOKX333o3QSOz+WOBZ5Q=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

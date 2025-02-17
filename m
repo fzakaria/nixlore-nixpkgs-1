@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-meta: 0.4.3 -> 0.4.4
-Date: Mon, 17 Feb 2025 14:14:03 +0000
-Message-ID: <382695.merged.1739801643@nixpkgs.nixlore.dev>
-In-Reply-To: <382695@nixpkgs.nixlore.dev>
-References: <382695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pex: 2.29.0 -> 2.33.1
+Date: Mon, 17 Feb 2025 14:14:04 +0000
+Message-ID: <382697.rc1958309880@nixpkgs.nixlore.dev>
+In-Reply-To: <382697.rc1958084661@nixpkgs.nixlore.dev>
+References: <382697@nixpkgs.nixlore.dev> <382697.rc1958084661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382695
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382697#discussion_r1958309880
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 126018cca024a605304fd02d1da884629aeb32a0.
+> diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
+> @@ -2,25 +2,56 @@
+> [...]
+> +    cp ${uv-trampoline.x86_64-gui} pex/windows/stubs/uv-trampoline-x86_64-gui.exe
+> +    cp ${uv-trampoline.x86_64-console} pex/windows/stubs/uv-trampoline-x86_64-console.exe
+> +  '';
+> +
+> +  build-system = [ setuptools ];
+>  
+> -  # A few more dependencies I don't want to handle right now...
+> +  # Module has no tests
+
+Even with python-xdist, running these tests takes a very long time; with 8 processes and 30m passed, the tests aren't beyond 50% completion. At this point, I recommend retaining `doCheck = false`

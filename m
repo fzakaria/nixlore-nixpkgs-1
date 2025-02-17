@@ -1,42 +1,27 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] firefox, thunderbird: enable wrapped derivations for darwin
-Date: Mon, 17 Feb 2025 17:23:40 +0000
-Message-ID: <377863.c2663720309@nixpkgs.nixlore.dev>
-In-Reply-To: <377863@nixpkgs.nixlore.dev>
-References: <377863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] alertmanager-gotify-bridge: init at 2.3.2
+Date: Mon, 17 Feb 2025 22:23:17 +0000
+Message-ID: <378055.rc1958820337@nixpkgs.nixlore.dev>
+In-Reply-To: <378055.rc1957416285@nixpkgs.nixlore.dev>
+References: <378055@nixpkgs.nixlore.dev> <378055.rc1957416285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377863#issuecomment-2663720309
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378055#discussion_r1958820337
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/monitoring/prometheus/alertmanager-gotify-bridge.nix b/nixos/modules/services/monitoring/prometheus/alertmanager-gotify-bridge.nix
+> @@ -0,0 +1,194 @@
+> [...]
+> +    package = mkPackageOption pkgs "alertmanager-gotify-bridge" { };
+> +    bindAddress = mkOption {
+> +      type = types.str;
+> +      default = "0.0.0.0";
+> +      description = "The address the server will listen on (bind address).";
+> +    };
+> +    defaultPriority = mkOption {
+> +      type = types.int;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 377863`
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- thunderbird-unwrapped (thunderbird-128-unwrapped, thunderbirdPackages.thunderbird, thunderbirdPackages.thunderbird-128, thunderbirdPackages.thunderbird-esr)
-- thunderbird-unwrapped.symbols (thunderbird-128-unwrapped.symbols, thunderbirdPackages.thunderbird-128.symbols, thunderbirdPackages.thunderbird-esr.symbols, thunderbirdPackages.thunderbird.symbols)
-
-  :white_check_mark: 12 packages built:
-
-- firefox-beta-unwrapped
-- firefox-beta-unwrapped.symbols
-- firefox-devedition-unwrapped
-- firefox-devedition-unwrapped.symbols
-- firefox-esr-unwrapped (firefox-esr-128-unwrapped)
-- firefox-esr-unwrapped.symbols (firefox-esr-128-unwrapped.symbols)
-- firefox-unwrapped
-- firefox-unwrapped.symbols
-- floorp-unwrapped
-- librewolf-unwrapped
-- thunderbird-latest-unwrapped (thunderbirdPackages.thunderbird-latest)
-- thunderbird-latest-unwrapped.symbols (thunderbirdPackages.thunderbird-latest.symbols)
+Then fine for me.

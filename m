@@ -1,31 +1,34 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "covercash2" <covercash2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] files-to-prompt: 0.4 -> 0.5
-Date: Mon, 17 Feb 2025 20:48:20 +0000
-Message-ID: <382789.r2621925573@nixpkgs.nixlore.dev>
-In-Reply-To: <382789@nixpkgs.nixlore.dev>
-References: <382789@nixpkgs.nixlore.dev>
+Subject: Bug in Adguard Home host/port configuration
+Date: Mon, 17 Feb 2025 20:48:33 +0000
+Message-ID: <382926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382789#pullrequestreview-2621925573
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382926
+X-GitHub-Login: covercash2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/NixOS/nixpkgs/blob/d74a2335ac9c133d6bbec9fc98d91a77f1604c1f/nixos/modules/services/networking/adguardhome.nix#L36
 
-## `nixpkgs-review` result
+https://github.com/NixOS/nixpkgs/blob/d74a2335ac9c133d6bbec9fc98d91a77f1604c1f/nixos/modules/services/networking/adguardhome.nix#L21C1-L36C12
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+If the `services.adguard.settings` object is `null` then the `host` and `port` options are ignored completely, binding to port 80 instead of the default 3000, which, as you might imagine, can cause some frustration. 
 
-Command: `nixpkgs-review pr 382789`
+my workaround:
+
+```nix
+services.adguardhome = {
+  enable = true;
+  openFirewall = true;
+  mutableSettings = true;
+  port = 3000; # this is the default port, as an example
+  settings = {}; # this is the workaround
+};
+```
+
+an empty `settings` object can be added such that the false branch of `if (cfg.settings != null)` cannot be reached. i believe the idiomatic thing to do would be to return the empty object, `{}`, in the upstream code rather than require that downstream.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- files-to-prompt
-- files-to-prompt.dist
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/issues/382926

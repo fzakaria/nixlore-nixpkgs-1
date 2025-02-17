@@ -1,13 +1,13 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildNeovimPlugin: apply luarocks -> plugin conversion to dependencies
-Date: Mon, 17 Feb 2025 18:06:26 +0000
-Message-ID: <303927.rc1958646365@nixpkgs.nixlore.dev>
-In-Reply-To: <303927.patch.39e6d85890d5@nixpkgs.nixlore.dev>
-References: <303927@nixpkgs.nixlore.dev> <303927.patch.39e6d85890d5@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2025 18:20:59 +0000
+Message-ID: <303927.rc1958657808@nixpkgs.nixlore.dev>
+In-Reply-To: <303927.rc1958646365@nixpkgs.nixlore.dev>
+References: <303927@nixpkgs.nixlore.dev> <303927.rc1958646365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303927#discussion_r1958646365
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303927#discussion_r1958657808
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            lua.pkgs.luarocksMoveDataFolder
 > +          ];
 
-This seems we need to selectively apply ? I was trying to change out locally and it was causing luajit to fail to build.
+Hmm, I guess so, since luarocks doesn't actually have official support for luajit, afaict (there's no `--lua-version jit` option, for instance).

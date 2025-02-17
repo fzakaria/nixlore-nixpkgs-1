@@ -1,48 +1,235 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] grafana-loki: 3.4.0 -> 3.4.2
-Date: Mon, 17 Feb 2025 00:30:33 +0000
-Message-ID: <382699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] grafana-loki, promtail: move to by-name
+Date: Mon, 17 Feb 2025 00:30:34 +0000
+Message-ID: <382699.patch.1146c444a9ce@nixpkgs.nixlore.dev>
+In-Reply-To: <382699@nixpkgs.nixlore.dev>
+References: <382699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382699/commits/1146c444a9ce48358af9351ce925e5a33219a6b6
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/grafana/loki/releases/tag/v3.4.2
-https://github.com/grafana/loki/releases/tag/v3.4.1
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gr/grafana-loki/package.nix  | 83 +++++++++++++++++++++++
+ pkgs/by-name/pr/promtail/package.nix      |  9 +++
+ pkgs/servers/monitoring/loki/default.nix  | 70 -------------------
+ pkgs/servers/monitoring/loki/promtail.nix |  9 ---
+ pkgs/top-level/all-packages.nix           |  3 -
+ 5 files changed, 92 insertions(+), 82 deletions(-)
+ create mode 100644 pkgs/by-name/gr/grafana-loki/package.nix
+ create mode 100644 pkgs/by-name/pr/promtail/package.nix
+ delete mode 100644 pkgs/servers/monitoring/loki/default.nix
+ delete mode 100644 pkgs/servers/monitoring/loki/promtail.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382699
-base-commit: d84dd13504efea30bb1f22fa287640799edd80c3
+diff --git a/pkgs/by-name/gr/grafana-loki/package.nix b/pkgs/by-name/gr/grafana-loki/package.nix
+new file mode 100644
+index 000000000000..a5f68648c243
+--- /dev/null
++++ b/pkgs/by-name/gr/grafana-loki/package.nix
+@@ -0,0 +1,83 @@
++{
++  stdenv,
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  makeWrapper,
++  nixosTests,
++  systemd,
++  testers,
++  grafana-loki,
++}:
++
++buildGoModule rec {
++  version = "3.4.0";
++  pname = "grafana-loki";
++
++  src = fetchFromGitHub {
++    owner = "grafana";
++    repo = "loki";
++    rev = "v${version}";
++    hash = "sha256-fFdp2QZQgrLPcgzY833TfGvW7QPR/Omq0wwvcejMXac=";
++  };
++
++  vendorHash = null;
++
++  subPackages = [
++    # TODO split every executable into its own package
++    "cmd/loki"
++    "cmd/loki-canary"
++    "clients/cmd/promtail"
++    "cmd/logcli"
++    "cmd/lokitool"
++  ];
++
++  tags = [ "promtail_journal_enabled" ];
++
++  nativeBuildInputs = [ makeWrapper ];
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ systemd.dev ];
++
++  preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
++    wrapProgram $out/bin/promtail \
++      --prefix LD_LIBRARY_PATH : "${lib.getLib systemd}/lib"
++  '';
++
++  passthru.tests = {
++    inherit (nixosTests) loki;
++    version = testers.testVersion {
++      command = "loki --version";
++      package = grafana-loki;
++    };
++  };
++
++  ldflags =
++    let
++      t = "github.com/grafana/loki/v3/pkg/util/build";
++    in
++    [
++      "-s"
++      "-w"
++      "-X ${t}.Version=${version}"
++      "-X ${t}.BuildUser=nix@nixpkgs"
++      "-X ${t}.BuildDate=unknown"
++      "-X ${t}.Branch=unknown"
++      "-X ${t}.Revision=unknown"
++    ];
++
++  meta = with lib; {
++    description = "Like Prometheus, but for logs";
++    mainProgram = "promtail";
++    license = with licenses; [
++      agpl3Only
++      asl20
++    ];
++    homepage = "https://grafana.com/oss/loki/";
++    changelog = "https://github.com/grafana/loki/releases/tag/v${version}";
++    maintainers = with maintainers; [
++      willibutz
++      globin
++      mmahut
++      emilylange
++    ];
++  };
++}
+diff --git a/pkgs/by-name/pr/promtail/package.nix b/pkgs/by-name/pr/promtail/package.nix
+new file mode 100644
+index 000000000000..1058ceed3e48
+--- /dev/null
++++ b/pkgs/by-name/pr/promtail/package.nix
+@@ -0,0 +1,9 @@
++{ grafana-loki }:
++
++grafana-loki.overrideAttrs (previousAttrs: {
++  pname = "promtail";
++  subPackages = [ "clients/cmd/promtail" ];
++  env = previousAttrs.env or { } // {
++    CGO_ENABLED = 1;
++  };
++})
+diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
+deleted file mode 100644
+index d5434daeef38..000000000000
+--- a/pkgs/servers/monitoring/loki/default.nix
++++ /dev/null
+@@ -1,70 +0,0 @@
+-{ stdenv
+-, lib
+-, buildGoModule
+-, fetchFromGitHub
+-, makeWrapper
+-, nixosTests
+-, systemd
+-, testers
+-, grafana-loki
+-}:
+-
+-buildGoModule rec {
+-  version = "3.4.0";
+-  pname = "grafana-loki";
+-
+-  src = fetchFromGitHub {
+-    owner = "grafana";
+-    repo = "loki";
+-    rev = "v${version}";
+-    hash = "sha256-fFdp2QZQgrLPcgzY833TfGvW7QPR/Omq0wwvcejMXac=";
+-  };
+-
+-  vendorHash = null;
+-
+-  subPackages = [
+-    # TODO split every executable into its own package
+-    "cmd/loki"
+-    "cmd/loki-canary"
+-    "clients/cmd/promtail"
+-    "cmd/logcli"
+-    "cmd/lokitool"
+-  ];
+-
+-  tags = ["promtail_journal_enabled"];
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ systemd.dev ];
+-
+-  preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+-    wrapProgram $out/bin/promtail \
+-      --prefix LD_LIBRARY_PATH : "${lib.getLib systemd}/lib"
+-  '';
+-
+-  passthru.tests = {
+-    inherit (nixosTests) loki;
+-    version = testers.testVersion {
+-      command = "loki --version";
+-      package = grafana-loki;
+-    };
+-  };
+-
+-  ldflags = let t = "github.com/grafana/loki/v3/pkg/util/build"; in [
+-    "-s"
+-    "-w"
+-    "-X ${t}.Version=${version}"
+-    "-X ${t}.BuildUser=nix@nixpkgs"
+-    "-X ${t}.BuildDate=unknown"
+-    "-X ${t}.Branch=unknown"
+-    "-X ${t}.Revision=unknown"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Like Prometheus, but for logs";
+-    mainProgram = "promtail";
+-    license = with licenses; [ agpl3Only asl20 ];
+-    homepage = "https://grafana.com/oss/loki/";
+-    changelog = "https://github.com/grafana/loki/releases/tag/v${version}";
+-    maintainers = with maintainers; [ willibutz globin mmahut emilylange ];
+-  };
+-}
+diff --git a/pkgs/servers/monitoring/loki/promtail.nix b/pkgs/servers/monitoring/loki/promtail.nix
+deleted file mode 100644
+index 1058ceed3e48..000000000000
+--- a/pkgs/servers/monitoring/loki/promtail.nix
++++ /dev/null
+@@ -1,9 +0,0 @@
+-{ grafana-loki }:
+-
+-grafana-loki.overrideAttrs (previousAttrs: {
+-  pname = "promtail";
+-  subPackages = [ "clients/cmd/promtail" ];
+-  env = previousAttrs.env or { } // {
+-    CGO_ENABLED = 1;
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 84e92b4eab81..f9d8d3139c04 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11261,9 +11261,6 @@ with pkgs;
+   grafana = callPackage ../servers/monitoring/grafana { };
+   grafanaPlugins = callPackages ../servers/monitoring/grafana/plugins { };
+ 
+-  grafana-loki = callPackage ../servers/monitoring/loki { };
+-  promtail = callPackage ../servers/monitoring/loki/promtail.nix { };
+-
+   hasura-graphql-engine = haskell.lib.compose.justStaticExecutables haskell.packages.ghc810.graphql-engine;
+ 
+   hasura-cli = callPackage ../servers/hasura/cli.nix { };

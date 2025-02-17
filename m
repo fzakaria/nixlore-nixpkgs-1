@@ -1,17 +1,33 @@
-From: "FredeHoey" <FredeHoey@users.noreply.github.com>
+From: "Frede Braendstrup" <frederikbraendstrup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: update fredeb
-Date: Mon, 17 Feb 2025 14:16:47 +0000
-Message-ID: <382833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: update fredeb
+Date: Mon, 17 Feb 2025 14:16:48 +0000
+Message-ID: <382833.patch.e10f7fc96c4d@nixpkgs.nixlore.dev>
+In-Reply-To: <382833@nixpkgs.nixlore.dev>
+References: <382833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382833/commits/e10f7fc96c4d0447b973ffb70dac3731b12bb695
 X-GitHub-Login: FredeHoey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update fredeb's email and github
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/382833
-base-commit: f9b81f4f84a7819b5d26518ee8878e0720b0b3a5
+ maintainers/maintainer-list.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5653007c42b0..7d0b60a881a9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7987,8 +7987,8 @@
+     githubId = 53809656;
+   };
+   fredeb = {
+-    email = "im@fredeb.dev";
+-    github = "FredeEB";
++    email = "frederikbraendstrup@gmail.com";
++    github = "FredeHoey";
+     githubId = 7551358;
+     name = "Frede Emil";
+   };

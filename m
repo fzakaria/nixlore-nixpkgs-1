@@ -1,15 +1,17 @@
-From: "2hexed" <2hexed@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode theme extension: illixion.vscode-vibrancy-continued
-Date: Mon, 17 Feb 2025 07:33:00 +0000
-Message-ID: <382759.closed.1739777580@nixpkgs.nixlore.dev>
-In-Reply-To: <382759@nixpkgs.nixlore.dev>
-References: <382759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: 0.2.5 -> 0.2.7
+Date: Mon, 17 Feb 2025 07:56:26 +0000
+Message-ID: <382740.r2620276677@nixpkgs.nixlore.dev>
+In-Reply-To: <382740@nixpkgs.nixlore.dev>
+References: <382740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382759
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382740#pullrequestreview-2620276677
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

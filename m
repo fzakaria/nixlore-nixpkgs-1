@@ -1,39 +1,16 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luaPackages.orgmode: fix tree-sitter-org error
-Date: Mon, 17 Feb 2025 17:58:21 +0000
-Message-ID: <382882.patch.11377d720972@nixpkgs.nixlore.dev>
-In-Reply-To: <382882@nixpkgs.nixlore.dev>
-References: <382882@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_signal-desktop(aarch64-linux)_7.36.0_?= =?utf-8?q?=E2=86=92_7.42.0?=
+Date: Mon, 17 Feb 2025 18:00:50 +0000
+Message-ID: <382881.c2663804324@nixpkgs.nixlore.dev>
+In-Reply-To: <382881@nixpkgs.nixlore.dev>
+References: <382881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382882/commits/11377d720972e54450cd916305522b00af807ec7
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382881#issuecomment-2663804324
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lua-modules/overrides.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index aba68e183815..60fe3e744c45 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -1110,6 +1110,16 @@ in
-       ];
-   });
- 
-+  orgmode = prev.orgmode.overrideAttrs (oa: {
-+    # Patch in tree-sitter-orgmode dependency
-+    postPatch = ''
-+      substituteInPlace lua/orgmode/config/init.lua \
-+        --replace-fail \
-+          "pcall(vim.treesitter.language.add, 'org')" \
-+          "pcall(function() vim.treesitter.language.add('org', { path = '${final.tree-sitter-orgmode}/lib/lua/${final.tree-sitter-orgmode.lua.luaversion}/parser/org.so'}) end)"
-+    '';
-+  });
-+
-   tree-sitter-orgmode = prev.tree-sitter-orgmode.overrideAttrs (oa: {
-     propagatedBuildInputs =
-       let
+Signal doesn't provide an official `aarch64-linux` build.
+The one we use is from https://github.com/0mniteck/Signal-Desktop-Mobian which is currently on version `7.36.0`.

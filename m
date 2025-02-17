@@ -1,91 +1,47 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "FredeHoey" <FredeHoey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.qcodes: 0.50.1 -> 0.51.0
-Date: Mon, 17 Feb 2025 09:49:11 +0000
-Message-ID: <382790.patch.eaca584353c3@nixpkgs.nixlore.dev>
-In-Reply-To: <382790@nixpkgs.nixlore.dev>
-References: <382790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ginko: init at 0.0.8
+Date: Mon, 17 Feb 2025 09:52:31 +0000
+Message-ID: <382791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382790/commits/eaca584353c3be2c81a20c64da3126523d1ac818
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382791
+X-GitHub-Login: FredeHoey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/microsoft/Qcodes/compare/refs/tags/v0.50.1...v0.51.0
+Device tree language server: https://github.com/schottkyc137/ginko
 
-Changelog: https://github.com/QCoDeS/Qcodes/releases/tag/v0.51.0
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/qcodes/default.nix         | 26 +++++++------------
- 1 file changed, 10 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qcodes/default.nix b/pkgs/development/python-modules/qcodes/default.nix
-index f2528a213b08..757e82e773ff 100644
---- a/pkgs/development/python-modules/qcodes/default.nix
-+++ b/pkgs/development/python-modules/qcodes/default.nix
-@@ -45,7 +45,7 @@
-   sphinx-issues,
-   towncrier,
- 
--  # checks
-+  # tests
-   deepdiff,
-   hypothesis,
-   lxml,
-@@ -55,20 +55,26 @@
-   pytest-rerunfailures,
-   pytest-xdist,
-   pytestCheckHook,
-+  writableTmpDirAsHomeHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "qcodes";
--  version = "0.50.1";
-+  version = "0.51.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "Qcodes";
-     tag = "v${version}";
--    hash = "sha256-oNJVOz2FMMhUkYIajeWwRmHzLcXu5qTSQzjk0gciOnE=";
-+    hash = "sha256-QgCMoZrC3ZCo8yayRXw9fvBj5xi+XH2x/E1MuQFULPo=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'default-version = "0.0"' 'default-version = "${version}"'
-+  '';
-+
-   build-system = [
-     setuptools
-     versioningit
-@@ -142,6 +148,7 @@ buildPythonPackage rec {
-     pytestCheckHook
-     pyvisa-sim
-     sphinx
-+    writableTmpDirAsHomeHook
-   ];
- 
-   __darwinAllowLocalNetworking = true;
-@@ -182,19 +189,6 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "qcodes" ];
- 
--  # Remove the `asyncio_default_fixture_loop_scope` option as it has been introduced in newer `pytest-asyncio` v0.24
--  # which is not in nixpkgs yet:
--  # pytest.PytestConfigWarning: Unknown config option: asyncio_default_fixture_loop_scope
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail 'default-version = "0.0"' 'default-version = "${version}"' \
--      --replace-fail 'asyncio_default_fixture_loop_scope = "function"' ""
--  '';
--
--  postInstall = ''
--    export HOME="$TMPDIR"
--  '';
--
-   meta = {
-     description = "Python-based data acquisition framework";
-     changelog = "https://github.com/QCoDeS/Qcodes/releases/tag/v${version}";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382791
+base-commit: 7a5fff39418b56edd2e61e02b70d2c603d0d4c96

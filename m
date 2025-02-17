@@ -1,47 +1,53 @@
-From: "FredeHoey" <FredeHoey@users.noreply.github.com>
+From: "Frede Braendstrup" <frederikbraendstrup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ginko: init at 0.0.8
-Date: Mon, 17 Feb 2025 09:52:31 +0000
-Message-ID: <382791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ginko: init at 0.0.8
+Date: Mon, 17 Feb 2025 09:52:32 +0000
+Message-ID: <382791.patch.0270ce345450@nixpkgs.nixlore.dev>
+In-Reply-To: <382791@nixpkgs.nixlore.dev>
+References: <382791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382791/commits/0270ce345450e9bbdb6470158f08ab18940d3778
 X-GitHub-Login: FredeHoey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Device tree language server: https://github.com/schottkyc137/ginko
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gi/ginko/package.nix | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/gi/ginko/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382791
-base-commit: 7a5fff39418b56edd2e61e02b70d2c603d0d4c96
+diff --git a/pkgs/by-name/gi/ginko/package.nix b/pkgs/by-name/gi/ginko/package.nix
+new file mode 100644
+index 000000000000..fc73e339f3c4
+--- /dev/null
++++ b/pkgs/by-name/gi/ginko/package.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "ginko";
++  version = "0.0.8";
++
++  src = fetchFromGitHub {
++    owner = "Schottkyc137";
++    repo = "ginko";
++    tag = "v${version}";
++    hash = "sha256-lk+iZclni6jAkvN5/62YobFBAdwTUOfd5v7Fs8M6MQo=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-7VwvFDjwUZechUrkxnXPFN6aMkr9KJkV81rpOZJHr8E=";
++
++  meta = {
++    description = "Device-tree source parser, analyzer and language server";
++    maintainers = [ lib.maintainers.fredeb ];
++    license = lib.licenses.mit;
++    homepage = "https://github.com/Schottkyc137/ginko";
++    changelog = "https://github.com/Schottkyc137/ginko/releases/tag/v${version}/CHANGELOG.md";
++  };
++}

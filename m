@@ -1,52 +1,106 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.docling: 2.20.0 -> 2.23.0
-Date: Mon, 17 Feb 2025 17:26:57 +0000
-Message-ID: <382876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.docling-core: 2.18.1 -> 2.19.1
+Date: Mon, 17 Feb 2025 17:26:58 +0000
+Message-ID: <382876.patch.3cd3f5eb5669@nixpkgs.nixlore.dev>
+In-Reply-To: <382876@nixpkgs.nixlore.dev>
+References: <382876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382876/commits/3cd3f5eb5669fe1b18a55c5d7bd745b958c78776
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/DS4SD/docling-core/compare/refs/tags/v2.18.1...v2.19.1
 
-- **python312Packages.docling-core: 2.18.1 -> 2.19.1**
-    Changelog: https://github.com/DS4SD/docling-core/blob/v2.19.1/CHANGELOG.md
-- **python312Packages.docling: 2.20.0 -> 2.23.0**
-    Changelog: https://github.com/DS4SD/docling/blob/refs/tags/v2.23.0/CHANGELOG.md
-
-cc @drupol @happysalada
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/DS4SD/docling-core/blob/v2.19.1/CHANGELOG.md
 ---
+ .../python-modules/docling-core/default.nix   | 31 +++++++++++--------
+ 1 file changed, 18 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382876
-base-commit: 5f30488d37f91fd41f0d40437621a8563a70b285
+diff --git a/pkgs/development/python-modules/docling-core/default.nix b/pkgs/development/python-modules/docling-core/default.nix
+index b5d80274de60..4733371c982f 100644
+--- a/pkgs/development/python-modules/docling-core/default.nix
++++ b/pkgs/development/python-modules/docling-core/default.nix
+@@ -2,35 +2,40 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
+   poetry-core,
++
+   # dependencies
+   jsonref,
+   jsonschema,
++  latex2mathml,
+   pandas,
+   pillow,
+   pydantic,
+-  tabulate,
+   pyyaml,
+   semchunk,
+-  typing-extensions,
++  tabulate,
+   transformers,
+   typer,
+-  latex2mathml,
++  typing-extensions,
++
++  # tests
+   jsondiff,
+-  requests,
+   pytestCheckHook,
++  requests,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "docling-core";
+-  version = "2.18.1";
++  version = "2.19.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "DS4SD";
+     repo = "docling-core";
+     tag = "v${version}";
+-    hash = "sha256-ymFBR+nz/zq6EFgCbSQPfZDQ/Gk8QeJrkeVQ7KZ9bmo=";
++    hash = "sha256-SBPk9DF9M1rY6YOqO1FOfnAcaGLQrJnMaBUG1JLWYFU=";
+   };
+ 
+   build-system = [
+@@ -38,18 +43,18 @@ buildPythonPackage rec {
+   ];
+ 
+   dependencies = [
+-    jsonschema
+-    pydantic
+     jsonref
+-    tabulate
++    jsonschema
++    latex2mathml
+     pandas
+     pillow
++    pydantic
+     pyyaml
+-    typing-extensions
+-    transformers
+     semchunk
++    tabulate
++    transformers
+     typer
+-    latex2mathml
++    typing-extensions
+   ];
+ 
+   pythonRelaxDeps = [
+@@ -73,7 +78,7 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = {
+-    changelog = "https://github.com/DS4SD/docling-core/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/DS4SD/docling-core/blob/v${version}/CHANGELOG.md";
+     description = "Python library to define and validate data types in Docling";
+     homepage = "https://github.com/DS4SD/docling-core";
+     license = lib.licenses.mit;

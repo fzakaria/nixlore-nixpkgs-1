@@ -1,15 +1,19 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ida-free: 8.4.240320 -> 9.0sp1
-Date: Mon, 17 Feb 2025 07:34:36 +0000
-Message-ID: <382513.c2662278072@nixpkgs.nixlore.dev>
-In-Reply-To: <382513@nixpkgs.nixlore.dev>
-References: <382513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tally: 1.0.57 -> 1.0.58
+Date: Mon, 17 Feb 2025 07:43:52 +0000
+Message-ID: <382456.r2620254576@nixpkgs.nixlore.dev>
+In-Reply-To: <382456@nixpkgs.nixlore.dev>
+References: <382456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382513#issuecomment-2662278072
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382456#pullrequestreview-2620254576
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also a nit, but to comply with the commit conventions, you'd want to remove the `.` suffix from the commit and PR title.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

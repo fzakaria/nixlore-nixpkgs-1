@@ -1,47 +1,53 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.deid: 0.3.25 -> 0.4.0; unbreak
-Date: Mon, 17 Feb 2025 02:13:29 +0000
-Message-ID: <382720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.deid: 0.3.25 -> 0.4.0
+Date: Mon, 17 Feb 2025 02:13:30 +0000
+Message-ID: <382720.patch.dd5525d9530e@nixpkgs.nixlore.dev>
+In-Reply-To: <382720@nixpkgs.nixlore.dev>
+References: <382720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382720/commits/dd5525d9530ed81016bfe3e428f580c46b20e5a0
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Routine update and unbreaks the package against pydicom v3. [changelog](https://github.com/pydicom/deid/blob/14d1e4eb70f2c9fda43fca411794be9d8a5a8516/CHANGELOG.md)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/deid/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382720
-base-commit: e87f54c6fe92729deb248cd20531b0ba58a38b2b
+diff --git a/pkgs/development/python-modules/deid/default.nix b/pkgs/development/python-modules/deid/default.nix
+index 8d60dd9aa3e9..68b20170e77f 100644
+--- a/pkgs/development/python-modules/deid/default.nix
++++ b/pkgs/development/python-modules/deid/default.nix
+@@ -39,18 +39,16 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "deid";
+-  version = "0.3.25";
++  version = "0.4.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+   # Pypi version has no tests
+   src = fetchFromGitHub {
+     owner = "pydicom";
+     repo = pname;
+     # the github repo does not contain Pypi version tags:
+-    rev = "830966d52846c6b721fabb4cc1c75f39eabd55cc";
+-    hash = "sha256-+slwnQSeRHpoCsvZ24Gq7rOBpQL37a6Iqrj4Mqj6PCo=";
++    rev = "14d1e4eb70f2c9fda43fca411794be9d8a5a8516";
++    hash = "sha256-YsLWHIO6whcBQriMYb0tDD9s/RrxlfeKGORF1UCOilI=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -71,7 +69,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Best-effort anonymization for medical images";
+     mainProgram = "deid";
+-    changelog = "https://github.com/pydicom/deid/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/pydicom/deid/blob/${src.rev}/CHANGELOG.md";
+     homepage = "https://pydicom.github.io/deid";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ bcdarwin ];

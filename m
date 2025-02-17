@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ente-web: Enable package update script
-Date: Sun, 16 Feb 2025 19:55:45 +0000
-Message-ID: <377165.closed.1739735745@nixpkgs.nixlore.dev>
-In-Reply-To: <377165@nixpkgs.nixlore.dev>
-References: <377165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.highdicom: 0.23.1 -> 0.24.0
+Date: Mon, 17 Feb 2025 01:25:23 +0000
+Message-ID: <377429.merged.1739755523@nixpkgs.nixlore.dev>
+In-Reply-To: <377429@nixpkgs.nixlore.dev>
+References: <377429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377165
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377429
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 4c405fb29dd690af260d500d70363708bbdae86e.

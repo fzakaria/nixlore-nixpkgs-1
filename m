@@ -1,15 +1,25 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: skip tests broken on aarch64
-Date: Mon, 17 Feb 2025 15:18:50 +0000
-Message-ID: <382645.c2663420598@nixpkgs.nixlore.dev>
-In-Reply-To: <382645@nixpkgs.nixlore.dev>
-References: <382645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trilinos: remove dangling symlink to fix build
+Date: Mon, 17 Feb 2025 15:44:24 +0000
+Message-ID: <382649.rc1958443658@nixpkgs.nixlore.dev>
+In-Reply-To: <382649.rc1957442607@nixpkgs.nixlore.dev>
+References: <382649@nixpkgs.nixlore.dev> <382649.rc1957442607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382645#issuecomment-2663420598
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382649#discussion_r1958443658
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c, it seems like nix-owners didn't pick you up automatically, could you review it?
+> diff --git a/pkgs/development/libraries/science/math/trilinos/default.nix b/pkgs/development/libraries/science/math/trilinos/default.nix
+> @@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
+>    src = fetchFromGitHub {
+>      owner = "trilinos";
+>      repo = "Trilinos";
+> -    rev = "${pname}-release-${lib.replaceStrings [ "." ] [ "-" ] version}";
+> +    rev = "trilinos-release-${lib.replaceStrings [ "." ] [ "-" ] version}";
+
+```suggestion
+    tag = "trilinos-release-${lib.replaceStrings [ "." ] [ "-" ] version}";
+```

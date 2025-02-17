@@ -1,51 +1,49 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mattermost: disable Darwin support
-Date: Mon, 17 Feb 2025 01:34:31 +0000
-Message-ID: <382711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mattermost: disable Darwin support
+Date: Mon, 17 Feb 2025 01:34:32 +0000
+Message-ID: <382711.patch.c7e14db3ba71@nixpkgs.nixlore.dev>
+In-Reply-To: <382711@nixpkgs.nixlore.dev>
+References: <382711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382711/commits/c7e14db3ba71deb86b9eece97a717db0f8d837a4
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://mattermost.com/download/ does not list macOS support.
-
-While it compiles, it's not worth supporting. The tests are a mixed bag in the sandbox, seemingly only a few failing on Hydra but running into issues on the community builder.
-
-Fixes some ZHF issues.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+While it compiles, it's not worth supporting.
 ---
+ pkgs/by-name/ma/mattermost/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382711
-base-commit: 0fa988b55c9f4c445e2dfee8ac8d55ac650eab9d
+diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
+index 03763b6f3f16..eec0732b6f73 100644
+--- a/pkgs/by-name/ma/mattermost/package.nix
++++ b/pkgs/by-name/ma/mattermost/package.nix
+@@ -246,20 +246,21 @@ buildMattermost rec {
+     };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Mattermost is an open source platform for secure collaboration across the entire software development lifecycle";
+     homepage = "https://www.mattermost.org";
+-    license = with licenses; [
++    license = with lib.licenses; [
+       agpl3Only
+       asl20
+     ];
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       ryantm
+       numinit
+       kranzes
+       mgdelacroix
+       fsagbuya
+     ];
++    platforms = lib.platforms.linux;
+     mainProgram = "mattermost";
+   };
+ }

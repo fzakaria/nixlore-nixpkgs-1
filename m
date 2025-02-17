@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] playwright-test: Add PLAYWRIGHT_BROWSERS_PATH to build environment
-Date: Fri, 14 Feb 2025 07:46:39 +0000
-Message-ID: <368391.c2658508757@nixpkgs.nixlore.dev>
-In-Reply-To: <368391@nixpkgs.nixlore.dev>
-References: <368391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2Packages.pygtk: fix build with `-fpermissive`
+Date: Mon, 17 Feb 2025 00:32:32 +0000
+Message-ID: <368107.c2661711706@nixpkgs.nixlore.dev>
+In-Reply-To: <368107@nixpkgs.nixlore.dev>
+References: <368107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368391#issuecomment-2658508757
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368107#issuecomment-2661711706
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Things like e.g. urlwatch have playwright as an optional dependency, where the code path isn't hit unless you use a specific configuration (which also specifies the browser to use). With this change, the default config will pull in an entire Chromium, even if it's entirely unused.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368107 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }' --package python2Packages.pygtk`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python2Packages.pygtk
+- python2Packages.pygtk.dev (python2Packages.pygtk.dev.dev)

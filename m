@@ -1,56 +1,106 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python312Packages.gradio-pdf: 0.0.19 -> 0.0.22
-Date: Mon, 17 Feb 2025 23:21:20 +0000
-Message-ID: <382974.patch.78f5404eb7c7@nixpkgs.nixlore.dev>
-In-Reply-To: <382974@nixpkgs.nixlore.dev>
-References: <382974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.blosc2: torch is not used when testing wheels
+Date: Mon, 17 Feb 2025 23:24:28 +0000
+Message-ID: <382961.c2664221039@nixpkgs.nixlore.dev>
+In-Reply-To: <382961@nixpkgs.nixlore.dev>
+References: <382961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382974/commits/78f5404eb7c708b7ce0a6104d2e5ef9e102c393e
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382961#issuecomment-2664221039
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/gradio-pdf/default.nix       | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/gradio-pdf/default.nix b/pkgs/development/python-modules/gradio-pdf/default.nix
-index 0bcfd0586459..1b86c84fbef3 100644
---- a/pkgs/development/python-modules/gradio-pdf/default.nix
-+++ b/pkgs/development/python-modules/gradio-pdf/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   hatch-fancy-pypi-readme,
-   hatch-requirements-txt,
-   hatchling,
-@@ -9,15 +9,18 @@
-   gradio-client,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage {
-   pname = "gradio-pdf";
--  version = "0.0.19";
-+  version = "0.0.22";
-   pyproject = true;
- 
--  src = fetchPypi {
--    pname = "gradio_pdf";
--    inherit version;
--    hash = "sha256-UVHNyKU2cl/0HZqntnyBOFmgeIJ6UjJejEqKqFIPdoo=";
-+  src = fetchFromGitHub {
-+    owner = "freddyaboulton";
-+    repo = "gradio-pdf";
-+    # No source release on Pypi
-+    # No tags on GitHub
-+    rev = "8833e9cd419d2a5eeff98e3ae8cbe690913bcfce";
-+    hash = "sha256-z9rfVnH2qANDp2ukUGSogADbwqQQzCkB7Cp/04UtEpM=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382961`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.elegy
+- python312Packages.elegy.dist
+
+  :x: 6 packages failed to build:
+
+- python312Packages.mayavi
+- python312Packages.mayavi.dist
+- python312Packages.sfepy
+- python312Packages.sfepy.dist
+- python313Packages.mayavi
+- python313Packages.mayavi.dist
+
+  :white_check_mark: 67 packages built:
+
+- python312Packages.apptools
+- python312Packages.apptools.dist
+- python312Packages.blosc2
+- python312Packages.blosc2.dist
+- python312Packages.deepdish
+- python312Packages.deepdish.dist
+- python312Packages.envisage
+- python312Packages.envisage.dist
+- python312Packages.flammkuchen
+- python312Packages.flammkuchen.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.mdtraj
+- python312Packages.mdtraj.dist
+- python312Packages.meshtastic
+- python312Packages.meshtastic.dist
+- python312Packages.pandantic
+- python312Packages.pandantic.dist
+- python312Packages.pandas-stubs
+- python312Packages.pandas-stubs.dist
+- python312Packages.pandera
+- python312Packages.pandera.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python312Packages.pyseries
+- python312Packages.pyseries.dist
+- python312Packages.stytra
+- python312Packages.stytra.dist
+- python312Packages.tables
+- python312Packages.tables.dist
+- python312Packages.unstructured-inference
+- python312Packages.unstructured-inference.dist
+- python313Packages.apptools
+- python313Packages.apptools.dist
+- python313Packages.blosc2
+- python313Packages.blosc2.dist
+- python313Packages.deepdish
+- python313Packages.deepdish.dist
+- python313Packages.envisage
+- python313Packages.envisage.dist
+- python313Packages.flammkuchen
+- python313Packages.flammkuchen.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.mdtraj
+- python313Packages.mdtraj.dist
+- python313Packages.meshtastic
+- python313Packages.meshtastic.dist
+- python313Packages.pandantic
+- python313Packages.pandantic.dist
+- python313Packages.pandas-stubs
+- python313Packages.pandas-stubs.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.pyseries
+- python313Packages.pyseries.dist
+- python313Packages.stytra
+- python313Packages.stytra.dist
+- python313Packages.tables
+- python313Packages.tables.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- tocpdf
+- tocpdf.dist
+- unstructured-api

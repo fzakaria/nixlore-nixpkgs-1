@@ -1,27 +1,17 @@
 From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bs-manager: init at 1.5.2
-Date: Mon, 17 Feb 2025 09:03:02 +0000
-Message-ID: <372403.rc1957854584@nixpkgs.nixlore.dev>
-In-Reply-To: <372403.rc1957850553@nixpkgs.nixlore.dev>
-References: <372403@nixpkgs.nixlore.dev> <372403.rc1957850553@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2025 09:07:33 +0000
+Message-ID: <372403.c2662476375@nixpkgs.nixlore.dev>
+In-Reply-To: <372403@nixpkgs.nixlore.dev>
+References: <372403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372403#discussion_r1957854584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372403#issuecomment-2662476375
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bs/bs-manager/package.nix b/pkgs/by-name/bs/bs-manager/package.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +    homepage = "https://github.com/Zagrios/bs-manager";
-> +    license = lib.licenses.gpl3Only;
-> +    mainProgram = "bs-manager";
-> +    maintainers = with lib.maintainers; [
-> +      mistyttm
-> +      Scrumplex
-> +    ];
-> +    meta.platforms = [ "x86_64-linux" ];
+> Do you know where their fork is located? We could apply their patches to our DepotDownloader derivation.
 
-Oh, right, of course, that's mb, my head is going everywhere atm, will fix that.
+I have genuinley no clue, It just kinda,,,, exists,,,, in the output, and I haven't managed to find any actual place where the executable is built as I'm not too familiar with the project internals

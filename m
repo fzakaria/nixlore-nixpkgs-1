@@ -1,37 +1,19 @@
-From: "Defelo" <mail@defelo.de>
+From: "ipsavitsky" <ipsavitsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linuxPackages.rtl8821ce: remove hhm from maintainers
-Date: Mon, 17 Feb 2025 23:19:15 +0000
-Message-ID: <382972.patch.4aed11df255f@nixpkgs.nixlore.dev>
-In-Reply-To: <382972@nixpkgs.nixlore.dev>
-References: <382972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tandoor_recipes: use static user and group instead of DynamicUser
+Date: Mon, 17 Feb 2025 23:19:48 +0000
+Message-ID: <382858.c2664216879@nixpkgs.nixlore.dev>
+In-Reply-To: <382858@nixpkgs.nixlore.dev>
+References: <382858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382972/commits/4aed11df255f1ccc1821455b7bce3437e296e70a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382858#issuecomment-2664216879
+X-GitHub-Login: ipsavitsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-due to several years of inactivity
+> Why does Tandoor need a dedicated user, not a dynamic one?
 
-(cherry picked from commit 686d5b17e4a8ef56317eeb0011ea10ab5d78b387)
----
- pkgs/os-specific/linux/rtl8821ce/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+Tandoor needs a media root directory, which sometimes may be hard to set for a dynamic user. People set a static user and override DynamicUser to set it.
 
-diff --git a/pkgs/os-specific/linux/rtl8821ce/default.nix b/pkgs/os-specific/linux/rtl8821ce/default.nix
-index f71b76d297ca..fd4eb273f613 100644
---- a/pkgs/os-specific/linux/rtl8821ce/default.nix
-+++ b/pkgs/os-specific/linux/rtl8821ce/default.nix
-@@ -41,10 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/tomaspinho/rtl8821ce";
-     license = lib.licenses.gpl2Only;
-     platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [
--      hhm
--      defelo
--    ];
-+    maintainers = with lib.maintainers; [ defelo ];
-     broken =
-       stdenv.hostPlatform.isAarch64
-       || ((lib.versions.majorMinor kernel.version) == "5.4" && kernel.isHardened);
+e.g. [here](https://github.com/jvanbruegge/server-config/blob/e797c8bc3cd7f7222722972bf38acd58eb5fa8f4/vps/services/tandoor.nix) and [here](github.com/ipsavitsky/ipsavitsky/blob/main/nix/hosts/demeter/tandoor.nix)

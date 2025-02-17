@@ -1,77 +1,94 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python312Packages.pyorthanc: 1.19.0 -> 1.19.1
-Date: Mon, 17 Feb 2025 09:41:40 +0000
-Message-ID: <382788.patch.6412c1cc6ddf@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] python312Packages.pydicom-seg: mark as broken
+Date: Mon, 17 Feb 2025 09:41:41 +0000
+Message-ID: <382788.patch.d82a1958bb71@nixpkgs.nixlore.dev>
 In-Reply-To: <382788@nixpkgs.nixlore.dev>
 References: <382788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382788/commits/6412c1cc6ddfacf62b8ac8e875fd718d64a70943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382788/commits/d82a1958bb7154754dd7cfb2c9a7043ef6052af1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gacou54/pyorthanc/compare/refs/tags/v1.19.0...v1.19.1
-
-Changelog: https://github.com/gacou54/pyorthanc/releases/tag/v1.19.1
 ---
- .../python-modules/pyorthanc/default.nix      | 20 ++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ .../python-modules/pydicom-seg/default.nix    | 30 ++++++++++++-------
+ 1 file changed, 19 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyorthanc/default.nix b/pkgs/development/python-modules/pyorthanc/default.nix
-index 09ef97b0b058..3e84ec6edf34 100644
---- a/pkgs/development/python-modules/pyorthanc/default.nix
-+++ b/pkgs/development/python-modules/pyorthanc/default.nix
-@@ -2,7 +2,6 @@
-   lib,
+diff --git a/pkgs/development/python-modules/pydicom-seg/default.nix b/pkgs/development/python-modules/pydicom-seg/default.nix
+index 420c4505e706..0797548a190f 100644
+--- a/pkgs/development/python-modules/pydicom-seg/default.nix
++++ b/pkgs/development/python-modules/pydicom-seg/default.nix
+@@ -3,13 +3,18 @@
    buildPythonPackage,
    fetchFromGitHub,
+   fetchpatch,
 -  pythonOlder,
+-  pytest7CheckHook,
++
++  # build-system
    poetry-core,
-   httpx,
++
++  # dependencies
+   jsonschema,
+   numpy,
    pydicom,
-@@ -10,20 +9,23 @@
+   simpleitk,
++
++  # tests
++  pytestCheckHook,
+ }:
  
  buildPythonPackage rec {
-   pname = "pyorthanc";
--  version = "1.19.0";
--  disabled = pythonOlder "3.8";
-+  version = "1.19.1";
- 
+@@ -17,14 +22,12 @@ buildPythonPackage rec {
+   version = "0.4.1";
    pyproject = true;
  
+-  disabled = pythonOlder "3.7";
+-
    src = fetchFromGitHub {
-     owner = "gacou54";
+     owner = "razorx89";
 -    repo = pname;
-+    repo = "pyorthanc";
++    repo = "pydicom-seg";
      tag = "v${version}";
--    hash = "sha256-6//kmkurtaXRGvnYnk/kU2j9F6V1Aui6IEdl+3DHGH0=";
-+    hash = "sha256-97i341NXb7QsgN0X808mtz1rSKYSP+SMoGJy43Tkwug=";
+-    hash = "sha256-2Y3fZHKfZqdp5EU8HfVsmJ5JFfVGZuAR7+Kj7qaTiPM=";
+     fetchSubmodules = true;
++    hash = "sha256-2Y3fZHKfZqdp5EU8HfVsmJ5JFfVGZuAR7+Kj7qaTiPM=";
    };
+ 
+   patches = [
+@@ -36,7 +39,10 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-  pythonRelaxDeps = [ "jsonschema" ];
++  pythonRelaxDeps = [
++    "jsonschema"
++    "numpy"
++  ];
  
    build-system = [ poetry-core ];
  
-+  pythonRelaxDeps = [
-+    "pydicom"
-+  ];
-+
-   dependencies = [
-     httpx
-     pydicom
-@@ -33,11 +35,11 @@ buildPythonPackage rec {
+@@ -47,15 +53,17 @@ buildPythonPackage rec {
+     simpleitk
+   ];
  
-   pythonImportsCheck = [ "pyorthanc" ];
+-  nativeCheckInputs = [ pytest7CheckHook ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "pydicom_seg" ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "Python library that wraps the Orthanc REST API";
-     homepage = "https://github.com/gacou54/pyorthanc";
--    changelog = "https://github.com/gacou54/pyorthanc/releases/tag/${src.tag}";
+     description = "Medical segmentation file reading and writing";
+     homepage = "https://github.com/razorx89/pydicom-seg";
+     changelog = "https://github.com/razorx89/pydicom-seg/releases/tag/v${version}";
 -    license = licenses.mit;
 -    maintainers = with maintainers; [ bcdarwin ];
-+    changelog = "https://github.com/gacou54/pyorthanc/releases/tag/v${version}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ bcdarwin ];
++    # ModuleNotFoundError: No module named 'pydicom._storage_sopclass_uids'
++    broken = true;
    };
  }

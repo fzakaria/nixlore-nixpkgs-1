@@ -1,17 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tpm2-pkcs11: 1.9.0 -> 1.9.1 + adopt
-Date: Mon, 17 Feb 2025 13:18:05 +0000
-Message-ID: <378737.c2663116462@nixpkgs.nixlore.dev>
-In-Reply-To: <378737@nixpkgs.nixlore.dev>
-References: <378737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] delineate: init at 0.1.0
+Date: Mon, 17 Feb 2025 22:52:06 +0000
+Message-ID: <378882.merged.1739832726@nixpkgs.nixlore.dev>
+In-Reply-To: <378882@nixpkgs.nixlore.dev>
+References: <378882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378737#issuecomment-2663116462
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378882
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suggested a small change to check during testing that the tabrmd TCTI module has been properly linked, by omitting it from `LD_LIBRARY_PATH` if `abrmdSupport` is disabled.
-
-Otherwise this looks good to me.
+Merged into master as 16afea59f4607ad51639faf5f87dbc10f4a80028.

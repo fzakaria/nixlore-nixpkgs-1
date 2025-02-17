@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] calligraplan: init at 3.3.0
-Date: Mon, 17 Feb 2025 06:30:24 +0000
-Message-ID: <376426.rc1957683448@nixpkgs.nixlore.dev>
-In-Reply-To: <376426.patch.8612d22fc7fb@nixpkgs.nixlore.dev>
-References: <376426@nixpkgs.nixlore.dev> <376426.patch.8612d22fc7fb@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2025 06:42:45 +0000
+Message-ID: <376426.rc1957693569@nixpkgs.nixlore.dev>
+In-Reply-To: <376426.rc1957683448@nixpkgs.nixlore.dev>
+References: <376426@nixpkgs.nixlore.dev> <376426.rc1957683448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376426#discussion_r1957683448
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376426#discussion_r1957693569
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,7 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +  stdenv,
 > +  lib,
 
-```suggestion
-  lib,
-  stdenv,
-```
+@GaetanLepage Done.

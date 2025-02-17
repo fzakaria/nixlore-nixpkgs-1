@@ -1,26 +1,26 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tandoor_recipes: use static user and group instead of DynamicUser
-Date: Mon, 17 Feb 2025 18:11:59 +0000
-Message-ID: <382858.rc1958650761@nixpkgs.nixlore.dev>
-In-Reply-To: <382858.patch.fe2727c45b7c@nixpkgs.nixlore.dev>
-References: <382858@nixpkgs.nixlore.dev> <382858.patch.fe2727c45b7c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmtiles: 1.25.0 -> 1.25.1
+Date: Mon, 17 Feb 2025 18:12:14 +0000
+Message-ID: <382844.c2663827307@nixpkgs.nixlore.dev>
+In-Reply-To: <382844@nixpkgs.nixlore.dev>
+References: <382844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382858#discussion_r1958650761
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382844#issuecomment-2663827307
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/tandoor-recipes.nix b/nixos/modules/services/misc/tandoor-recipes.nix
-> @@ -88,8 +111,8 @@ in
->          '';
->          Restart = "on-failure";
->  
-> -        User = "tandoor_recipes";
-> -        Group = "tandoor_recipes";
-> +        User = cfg.user;
-> +        Group = cfg.group;
->          DynamicUser = true;
+## `nixpkgs-review` result
 
-It'd be `DynamicUser = false` then.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382844`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pmtiles

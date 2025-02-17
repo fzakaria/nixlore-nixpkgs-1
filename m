@@ -1,15 +1,15 @@
-From: "samlich" <samlich@users.noreply.github.com>
+From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Pymol
-Date: Sun, 16 Feb 2025 21:32:40 +0000
-Message-ID: <371046.c2661627568@nixpkgs.nixlore.dev>
-In-Reply-To: <371046@nixpkgs.nixlore.dev>
-References: <371046@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: lazyjj
+Date: Mon, 17 Feb 2025 00:26:22 +0000
+Message-ID: <370890.c2661706337@nixpkgs.nixlore.dev>
+In-Reply-To: <370890@nixpkgs.nixlore.dev>
+References: <370890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371046#issuecomment-2661627568
-X-GitHub-Login: samlich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370890#issuecomment-2661706337
+X-GitHub-Login: jlbribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, should be fixed in #382665
+#382420 should resolve this.

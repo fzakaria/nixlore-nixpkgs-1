@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FredeHoey" <FredeHoey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] fcitx5: 5.1.11 -> 5.1.12
-Date: Mon, 17 Feb 2025 13:58:25 +0000
-Message-ID: <382800.r2621152567@nixpkgs.nixlore.dev>
-In-Reply-To: <382800@nixpkgs.nixlore.dev>
-References: <382800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ginko: init at 0.0.8
+Date: Mon, 17 Feb 2025 13:59:07 +0000
+Message-ID: <382791.c2663217405@nixpkgs.nixlore.dev>
+In-Reply-To: <382791@nixpkgs.nixlore.dev>
+References: <382791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382800#pullrequestreview-2621152567
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382791#issuecomment-2663217405
+X-GitHub-Login: FredeHoey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @FredeEB you'll have to squash all these commits
 
-LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Done :)

@@ -1,18 +1,29 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mautrix-signal: 0.7.5 -> 0.8.0
-Date: Mon, 17 Feb 2025 10:17:57 +0000
-Message-ID: <382616.c2662656439@nixpkgs.nixlore.dev>
-In-Reply-To: <382616@nixpkgs.nixlore.dev>
-References: <382616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flatpak: fix static
+Date: Mon, 17 Feb 2025 10:22:33 +0000
+Message-ID: <382627.rc1957978453@nixpkgs.nixlore.dev>
+In-Reply-To: <382627.rc1957409271@nixpkgs.nixlore.dev>
+References: <382627@nixpkgs.nixlore.dev> <382627.rc1957409271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382616#issuecomment-2662656439
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382627#discussion_r1957978453
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We might also want to consider turning on `withGoolm` by default at this point, so the package can be used out of the box without having to allow insecure packages again. I have been using it on my own instance without any issues thus far.
-> 
+> diff --git a/pkgs/by-name/fl/flatpak/package.nix b/pkgs/by-name/fl/flatpak/package.nix
+> @@ -163,29 +188,31 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      fuse3
+> +      gdk-pixbuf
+> +      gpgme
+> +      gsettings-desktop-schemas
+> +      json-glib
+> +      libarchive
+> +      libcap
+> +      librsvg # for flatpak-validate-icon
 
-+1 on this. I've been using it w/ enabled `withGoolm` for about have a year now, seems perfectly stable.
+No? It's a library used by a program built by this package for the host system. Why would it be a native build input?
+
+It's also unrelated to this PR — the only reason it shows up in the diff is that the formatter moved things around.

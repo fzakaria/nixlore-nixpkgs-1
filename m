@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsurf: 1.2.6 -> 1.3.4
-Date: Mon, 17 Feb 2025 07:15:31 +0000
-Message-ID: <382758.r2620205070@nixpkgs.nixlore.dev>
-In-Reply-To: <382758@nixpkgs.nixlore.dev>
-References: <382758@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: home-assistant-custom-components.midea_ac_lan switch upstream repo
+Date: Mon, 17 Feb 2025 07:16:06 +0000
+Message-ID: <382761.c2662247218@nixpkgs.nixlore.dev>
+In-Reply-To: <382761@nixpkgs.nixlore.dev>
+References: <382761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382758#pullrequestreview-2620205070
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382761#issuecomment-2662247218
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Already done on unstable, don't think we can do it on stable as it would require backporting all of home-assistant.

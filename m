@@ -1,27 +1,18 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flatpak: fix static
-Date: Mon, 17 Feb 2025 10:17:30 +0000
-Message-ID: <382627.rc1957970600@nixpkgs.nixlore.dev>
-In-Reply-To: <382627.rc1957383837@nixpkgs.nixlore.dev>
-References: <382627@nixpkgs.nixlore.dev> <382627.rc1957383837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mautrix-signal: 0.7.5 -> 0.8.0
+Date: Mon, 17 Feb 2025 10:17:57 +0000
+Message-ID: <382616.c2662656439@nixpkgs.nixlore.dev>
+In-Reply-To: <382616@nixpkgs.nixlore.dev>
+References: <382616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382627#discussion_r1957970600
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382616#issuecomment-2662656439
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flatpak/package.nix b/pkgs/by-name/fl/flatpak/package.nix
-> @@ -89,43 +103,53 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -  ];
-> +      (fetchpatch {
-> +        name = "static.patch";
-> +        url = "https://github.com/flatpak/flatpak/commit/114c22e814fc28243585915321b8e943471c377f.patch";
-> +        hash = "sha256-3JLzG74myBTssXQau0Ei5rpthy93Va7xb2MHRnJ3kaI=";
-> +      })
-> +    ]
-> +    ++ lib.optionals finalAttrs.doCheck [
+> We might also want to consider turning on `withGoolm` by default at this point, so the package can be used out of the box without having to allow insecure packages again. I have been using it on my own instance without any issues thus far.
+> 
 
-I actually noticed this was wrong for the installedTests output, but wanted to limit unrelated changes.  I can fix it though.
++1 on this. I've been using it w/ enabled `withGoolm` for about have a year now, seems perfectly stable.

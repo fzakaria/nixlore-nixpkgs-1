@@ -1,12 +1,12 @@
 From: "ruro" <ruro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] fix `release-cuda` eval errors
-Date: Mon, 17 Feb 2025 16:57:10 +0000
-Message-ID: <379768.rc1958542809@nixpkgs.nixlore.dev>
-In-Reply-To: <379768.rc1954417548@nixpkgs.nixlore.dev>
-References: <379768@nixpkgs.nixlore.dev> <379768.rc1954417548@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2025 17:04:30 +0000
+Message-ID: <379768.rc1958553936@nixpkgs.nixlore.dev>
+In-Reply-To: <379768.rc1954416168@nixpkgs.nixlore.dev>
+References: <379768@nixpkgs.nixlore.dev> <379768.rc1954416168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379768#discussion_r1958542809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379768#discussion_r1958553936
 X-GitHub-Login: ruro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/top-level/release-cuda.nix b/pkgs/top-level/release-cuda.nix
 > @@ -69,98 +72,147 @@ let
 > [...]
->    packageSets = builtins.filter (lib.strings.hasPrefix "cudaPackages") (builtins.attrNames pkgs);
-> -  evalPackageSet = pset: mapTestOn { ${pset} = packagePlatforms pkgs.${pset}; };
-> +  evalPackageSetPlatforms = lib.genAttrs packageSets (pset: packagePlatforms pkgs.${pset});
+> +      (drv: matchCudaPackageByName "tensorrt[^\.]*")
 > +
-> +  # Explicitly select additional packages to also evaluate
-> +  # The desired platforms must be set explicitly here
-> +  evalIndividualPackagePlatforms = {
-> +    blas = linux;
+> +      # It is expected that some combinations of CUDA and cuDNN versions aren't compatible,
+> +      # so we don't want to count these "broken" derivations as eval errors
+> +      (
+> +        drv: path:
+> +        matchCudaPackageByName "cudnn[^\.]*" path
+> +        && knownBrokenConditions [ "CUDA version is too old" "CUDA version is too new" ] drv
 
-Did I answer your question? If so, please mark this as resolved.
+Thinking about this a bit more, I am a bit hesitant to mess with the generic code in `multiplex.nix` (unless you are familiar with it).
+
+It seems that marking the packages as broken when the CUDA version doesn't match is a common pattern, not just something cudnn-specific. For example, `tensorrt` and `nsight_systems` also do something similar. This pattern probably stems from the fact that there is no simple way to indicate "this package should only exist if ..." once you are already inside a `callPackage`-like context where you are expected to return a derivation.
+
+Do you have any ideas for how to fix this?

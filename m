@@ -1,20 +1,15 @@
-From: "W95Psp" <W95Psp@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fstar: 2024.09.05 -> 2025.03.25
-Date: Mon, 17 Feb 2025 08:02:56 +0000
-Message-ID: <374917.r2620288612@nixpkgs.nixlore.dev>
-In-Reply-To: <374917@nixpkgs.nixlore.dev>
-References: <374917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] GNOME staging updates 2025-01-18
+Date: Mon, 17 Feb 2025 09:05:32 +0000
+Message-ID: <374714.c2662471511@nixpkgs.nixlore.dev>
+In-Reply-To: <374714@nixpkgs.nixlore.dev>
+References: <374714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374917#pullrequestreview-2620288612
-X-GitHub-Login: W95Psp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374714#issuecomment-2662471511
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-That looks good to me!
-(I don't know wether my approval worth anything though 🤷)
-
-Reviewed-by: W95Psp <W95Psp@users.noreply.github.com>
+@jtojnar This doesn't look like a typical (`--no-ff`) Git merge, and the cherry-pick check at #382775 fails for this reason. Did you merge this PR by rebasing?

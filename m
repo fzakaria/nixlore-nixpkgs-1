@@ -1,31 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yunfachi" <yunfachi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jdk8: 8u432-b06 -> 8u442-b06
-Date: Mon, 17 Feb 2025 13:03:43 +0000
-Message-ID: <382817.patch.c025652ded68@nixpkgs.nixlore.dev>
-In-Reply-To: <382817@nixpkgs.nixlore.dev>
-References: <382817@nixpkgs.nixlore.dev>
+Subject: Package request: audioling
+Date: Mon, 17 Feb 2025 13:05:31 +0000
+Message-ID: <382818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382817/commits/c025652ded68dbd9e538e75f1d3d52c3c3b45485
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382818
+X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/openjdk/8/source.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/development/compilers/openjdk/8/source.json b/pkgs/development/compilers/openjdk/8/source.json
-index 6cedef5ccb7b..70986db98119 100644
---- a/pkgs/development/compilers/openjdk/8/source.json
-+++ b/pkgs/development/compilers/openjdk/8/source.json
-@@ -1,6 +1,6 @@
- {
--  "hash": "sha256-48DyJXD7D28LFa+4ONeMgSddqrCLn6FLwEGWGeP4upM=",
-+  "hash": "sha256-y+YFPDSkPopIi0++rTwf2fsehzBdW1eR3tEWGGV5Yqk=",
-   "owner": "openjdk",
-   "repo": "jdk8u",
--  "rev": "refs/tags/jdk8u432-b06"
-+  "rev": "refs/tags/jdk8u442-b06"
- }
+Audio player with a focus on self-hosted music server support 
+
+### Upstream homepage
+
+https://github.com/audioling/audioling
+
+### Source URL
+
+https://github.com/audioling/audioling
+
+### License
+
+GPL-3.0
+
+### Platforms
+
+x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/382818

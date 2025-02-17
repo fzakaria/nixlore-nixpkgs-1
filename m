@@ -1,40 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python312Packages.commitizen: 4.2.2 -> 4.4.1
-Date: Mon, 17 Feb 2025 14:43:51 +0000
-Message-ID: <382840.patch.db29c8208801@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] agorakit: avoid using finalAttrs.pname
+Date: Mon, 17 Feb 2025 14:43:52 +0000
+Message-ID: <382840.patch.396d33115c6f@nixpkgs.nixlore.dev>
 In-Reply-To: <382840@nixpkgs.nixlore.dev>
 References: <382840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382840/commits/db29c8208801ef68b5ca1ec849a39b8450df3259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382840/commits/396d33115c6f3a67d3af9b31e247a8bb6b6df435
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/commitizen/default.nix | 4 ++--
+ pkgs/by-name/ag/agorakit/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/commitizen/default.nix b/pkgs/development/python-modules/commitizen/default.nix
-index 919d8ff0b29d..242d6cb855d2 100644
---- a/pkgs/development/python-modules/commitizen/default.nix
-+++ b/pkgs/development/python-modules/commitizen/default.nix
-@@ -31,7 +31,7 @@
+diff --git a/pkgs/by-name/ag/agorakit/package.nix b/pkgs/by-name/ag/agorakit/package.nix
+index f68fb9393e79..0d23000df9fb 100644
+--- a/pkgs/by-name/ag/agorakit/package.nix
++++ b/pkgs/by-name/ag/agorakit/package.nix
+@@ -10,8 +10,8 @@ php.buildComposerProject2 (finalAttrs: {
+   version = "1.9.3";
  
- buildPythonPackage rec {
-   pname = "commitizen";
--  version = "4.2.2";
-+  version = "4.4.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-     owner = "commitizen-tools";
-     repo = "commitizen";
-     tag = "v${version}";
--    hash = "sha256-mdN9HTL3g59jdap1VU9pLFCHQowbHxZFaRLtiBiIIQI=";
-+    hash = "sha256-nKX5mMqcUcQfL0r0uVj2tFTW3qaSCx42roSV6qaf0yU=";
+   src = fetchFromGitHub {
+-    owner = finalAttrs.pname;
+-    repo = finalAttrs.pname;
++    owner = "agorakit";
++    repo = "agorakit";
+     tag = finalAttrs.version;
+     sha256 = "sha256-mBBl/8nXG3FsMeecbERLyY2tGFhh+5nS8A4nd7HI+8c=";
    };
- 
-   pythonRelaxDeps = [

@@ -1,39 +1,27 @@
-From: "Moraxyc" <i@qaq.li>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.bilibili-api-python: add updateScript
-Date: Mon, 17 Feb 2025 02:16:50 +0000
-Message-ID: <382721.patch.f99b1ff6299d@nixpkgs.nixlore.dev>
-In-Reply-To: <382721@nixpkgs.nixlore.dev>
-References: <382721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kube-review: init at 0.4.0
+Date: Mon, 17 Feb 2025 02:17:44 +0000
+Message-ID: <382713.rc1957500678@nixpkgs.nixlore.dev>
+In-Reply-To: <382713.patch.ebd23f3d766f@nixpkgs.nixlore.dev>
+References: <382713@nixpkgs.nixlore.dev> <382713.patch.ebd23f3d766f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382721/commits/f99b1ff6299d08a8d211e4beb4c8a5ead4993e2a
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382713#discussion_r1957500678
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/bilibili-api-python/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/by-name/ku/kube-review/package.nix b/pkgs/by-name/ku/kube-review/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "kube-review";
+> +  version = "0.4.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "anderseknert";
+> +    repo = pname;
+> +    rev = "v${version}";
 
-diff --git a/pkgs/development/python-modules/bilibili-api-python/default.nix b/pkgs/development/python-modules/bilibili-api-python/default.nix
-index bf6e411467aa..439d3c095ab2 100644
---- a/pkgs/development/python-modules/bilibili-api-python/default.nix
-+++ b/pkgs/development/python-modules/bilibili-api-python/default.nix
-@@ -20,6 +20,7 @@
-   setuptools-scm,
-   tqdm,
-   yarl,
-+  nix-update-script,
- }:
- buildPythonPackage rec {
-   pname = "bilibili-api-python";
-@@ -67,6 +68,8 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "bilibili_api" ];
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     changelog = "https://github.com/Nemo2011/bilibili-api/releases/tag/${version}";
-     description = "Python module providing convenient integration for various Bilibili API along with some additional common features";
+use tag

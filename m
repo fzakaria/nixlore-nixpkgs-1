@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kube-review: init at 0.4.0
-Date: Mon, 17 Feb 2025 23:08:32 +0000
-Message-ID: <382713.c2664206520@nixpkgs.nixlore.dev>
-In-Reply-To: <382713@nixpkgs.nixlore.dev>
-References: <382713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cherry-studio: init at 1.0.1
+Date: Mon, 17 Feb 2025 23:44:55 +0000
+Message-ID: <382728.c2664238769@nixpkgs.nixlore.dev>
+In-Reply-To: <382728@nixpkgs.nixlore.dev>
+References: <382728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382713#issuecomment-2664206520
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382728#issuecomment-2664238769
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #382969
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5220

@@ -1,44 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Benno_F=C3=BCnfst=C3=BCck?= <git@benno.five.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prowlarr: 1.28.2.4885 -> 1.29.2.4915
+Subject: [PATCH 1/1] prl-tools: add wayland dependency
 Date: Mon, 17 Feb 2025 08:20:54 +0000
-Message-ID: <382770.patch.58aee8124fe4@nixpkgs.nixlore.dev>
-In-Reply-To: <382770@nixpkgs.nixlore.dev>
-References: <382770@nixpkgs.nixlore.dev>
+Message-ID: <382771.patch.fa99d1c74542@nixpkgs.nixlore.dev>
+In-Reply-To: <382771@nixpkgs.nixlore.dev>
+References: <382771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382770/commits/58aee8124fe4d49d6af41e23b9382d6035188a9e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382771/commits/fa99d1c7454292a9ae06583da03023eeb5fe2d59
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b70e60ed75d38ddaab1fabdd1bb99a8d8ff55a63)
----
- pkgs/servers/prowlarr/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+This is required for prlcc to function correctly in wayland sessions.
 
-diff --git a/pkgs/servers/prowlarr/default.nix b/pkgs/servers/prowlarr/default.nix
-index b248f7749160..fdddc1aee248 100644
---- a/pkgs/servers/prowlarr/default.nix
-+++ b/pkgs/servers/prowlarr/default.nix
-@@ -21,15 +21,15 @@ let
-   }.${stdenv.hostPlatform.system} or unsupported;
+Previously, when using wayland, prlcc did not detect the session.
+Features such as 'Use all displays in Full Screen' and adjusting the
+resolution based on host window size were thus not available in Wayland
+sessions.
+---
+ pkgs/os-specific/linux/prl-tools/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/prl-tools/default.nix b/pkgs/os-specific/linux/prl-tools/default.nix
+index 935fcb4001fc..0de175e9025a 100644
+--- a/pkgs/os-specific/linux/prl-tools/default.nix
++++ b/pkgs/os-specific/linux/prl-tools/default.nix
+@@ -20,6 +20,7 @@
+   netcat,
+   timetrap,
+   util-linux,
++  wayland,
+ }:
  
-   hash = {
--    aarch64-darwin = "sha256-cGHmreI6M9CI2CsL2iC9O0dOcyvdlYQDpJ8NRG1Yt2U=";
--    aarch64-linux = "sha256-vXFQL6Sifjin3NoEhvjH9pTbcBy7aqwA9LI6T7sJQyI=";
--    x86_64-darwin = "sha256-+OB+OBj9W2c9b655gUMcDg12iWePKC4gDa5pubsNImA=";
--    x86_64-linux = "sha256-h1mwt8iAv9z9Qg+zUgEkB698lsoTtcOocAJz5kKmKQI=";
-+    aarch64-darwin = "sha256-N5BDsx9iunG5qUau6gJvdSFscPkNe5/35zMMfsvM+eE=";
-+    aarch64-linux = "sha256-cqSakzwokb4ym8852MYsoyAV3vS9eSyU4/xhHPtsD4o=";
-+    x86_64-darwin = "sha256-2x4k5c1HdNFzDmoEsrrQ3+s41+3wukSMJPHZJJKd/eE=";
-+    x86_64-linux = "sha256-OqZo+kFMTSklwPlj2hr7sAOXCh0HvqbeXWzfmScWXKU=";
-   }.${stdenv.hostPlatform.system} or unsupported;
- 
- in stdenv.mkDerivation rec {
-   inherit pname;
--  version = "1.28.2.4885";
-+  version = "1.29.2.4915";
- 
-   src = fetchurl {
-     url = "https://github.com/Prowlarr/Prowlarr/releases/download/v${version}/Prowlarr.master.${version}.${os}-core-${arch}.tar.gz";
+ let
+@@ -29,6 +30,7 @@ let
+   libPath = lib.concatStringsSep ":" [
+     "${glib.out}/lib"
+     "${xorg.libXrandr}/lib"
++    "${wayland.out}/lib"
+   ];
+   scriptPath = lib.concatStringsSep ":" [
+     "${bash}/bin"

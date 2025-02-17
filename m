@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "tiferrei" <tiferrei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] add ocamlPackages.nice_parser
-Date: Mon, 17 Feb 2025 12:05:28 +0000
-Message-ID: <382305.rc1958121297@nixpkgs.nixlore.dev>
-In-Reply-To: <382305.patch.0c1bca2d442c@nixpkgs.nixlore.dev>
-References: <382305@nixpkgs.nixlore.dev> <382305.patch.0c1bca2d442c@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2025 12:10:56 +0000
+Message-ID: <382305.rc1958128152@nixpkgs.nixlore.dev>
+In-Reply-To: <382305.rc1958121297@nixpkgs.nixlore.dev>
+References: <382305@nixpkgs.nixlore.dev> <382305.rc1958121297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382305#discussion_r1958121297
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382305#discussion_r1958128152
+X-GitHub-Login: tiferrei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  stdio,
 > +  odoc,
 
-```suggestion
-  stdio,
-```
-
-The unused arguments can be removed, and some of the intermediate commits squashed into a single one.
+Apologies, I missed those!

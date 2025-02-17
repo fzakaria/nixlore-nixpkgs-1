@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geogram: 1.8.6 -> 1.9.2
-Date: Mon, 17 Feb 2025 01:28:34 +0000
-Message-ID: <377005.merged.1739755714@nixpkgs.nixlore.dev>
-In-Reply-To: <377005@nixpkgs.nixlore.dev>
-References: <377005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.crc32c: 2.4 -> 2.7.1
+Date: Mon, 17 Feb 2025 01:53:26 +0000
+Message-ID: <376816.merged.1739757206@nixpkgs.nixlore.dev>
+In-Reply-To: <376816@nixpkgs.nixlore.dev>
+References: <376816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376816
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcd3f1b160d2f5e45602ed620f6d668bc0a88b98.
+Merged into master as 6db77d7e0da9a5d43987dc5403ad4a82a64016a9.

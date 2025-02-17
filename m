@@ -1,57 +1,60 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] vscode-extensions.ms-python.flake8: move extension in its own directory, bump
-Date: Mon, 17 Feb 2025 09:39:49 +0000
-Message-ID: <382787.patch.f958cc05fb53@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] vscode-extensions.ms-python.black-formatter: move extension in its own directory, bump
+Date: Mon, 17 Feb 2025 09:39:50 +0000
+Message-ID: <382787.patch.a1ec3f39024c@nixpkgs.nixlore.dev>
 In-Reply-To: <382787@nixpkgs.nixlore.dev>
 References: <382787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382787/commits/f958cc05fb5359c342387e6c7cf1055d9db609ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382787/commits/a1ec3f39024cdc450c817107c0fbbb4080634a6f
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vscode/extensions/default.nix     | 17 +-------------
- .../extensions/ms-python.flake8/default.nix   | 22 +++++++++++++++++++
- 2 files changed, 23 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/applications/editors/vscode/extensions/ms-python.flake8/default.nix
+ .../editors/vscode/extensions/default.nix     | 20 +--------------
+ .../ms-python.black-formatter/default.nix     | 25 +++++++++++++++++++
+ 2 files changed, 26 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/ms-python.black-formatter/default.nix
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 6c9c1a861bb4..52bc266f05f2 100644
+index 52bc266f05f2..e14391b857e1 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3444,22 +3444,7 @@ let
-         };
-       };
+@@ -3424,25 +3424,7 @@ let
  
--      ms-python.flake8 = buildVscodeMarketplaceExtension {
+       ms-pyright.pyright = callPackage ./ms-pyright.pyright { };
+ 
+-      ms-python.black-formatter = buildVscodeMarketplaceExtension {
 -        mktplcRef = {
--          name = "flake8";
+-          name = "black-formatter";
 -          publisher = "ms-python";
--          version = "2023.10.0";
--          hash = "sha256-4Vjw8yJPrxLg0hcoTw8AEBEcmQ9sEUNqFaHLxICks0E=";
+-          version = "2024.2.0";
+-          hash = "sha256-qIO+YqTXjwgznzUlnPSts1R2BM6iN8B9vESkelGPgZM=";
 -        };
 -        meta = {
--          changelog = "https://marketplace.visualstudio.com/items/ms-python.flake8/changelog";
--          description = "Python linting support for VS Code using Flake8";
--          downloadPage = "https://marketplace.visualstudio.com/items?itemName=ms-python.flake8";
--          homepage = "https://github.com/microsoft/vscode-flake8";
+-          changelog = "https://marketplace.visualstudio.com/items/ms-python.black-formatter/changelog";
+-          description = "Formatter extension for Visual Studio Code using black";
+-          downloadPage = "https://marketplace.visualstudio.com/items?itemName=ms-python.black-formatter";
+-          homepage = "https://github.com/microsoft/vscode-black-formatter";
 -          license = lib.licenses.mit;
--          maintainers = [ lib.maintainers.amadejkastelic ];
+-          maintainers = with lib.maintainers; [
+-            amadejkastelic
+-            sikmir
+-          ];
 -        };
 -      };
-+      ms-python.flake8 = callPackage ./ms-python.flake8 { };
++      ms-python.black-formatter = callPackage ./ms-python.black-formatter { };
  
-       ms-python.isort = callPackage ./ms-python.isort { };
+       ms-python.flake8 = callPackage ./ms-python.flake8 { };
  
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.flake8/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.flake8/default.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.black-formatter/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.black-formatter/default.nix
 new file mode 100644
-index 000000000000..c667d8bd8fae
+index 000000000000..01fc206f6217
 --- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/ms-python.flake8/default.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/applications/editors/vscode/extensions/ms-python.black-formatter/default.nix
+@@ -0,0 +1,25 @@
 +{
 +  lib,
 +  vscode-utils,
@@ -60,17 +63,20 @@ index 000000000000..c667d8bd8fae
 +vscode-utils.buildVscodeMarketplaceExtension {
 +  mktplcRef = {
 +    publisher = "ms-python";
-+    name = "flake8";
-+    version = "2025.1.10441012";
-+    hash = "sha256-Ed5cojxQzH0+j3oW7EnEk4ptsngYwTLz52Pcb3G6bNs=";
++    name = "black-formatter";
++    version = "2024.6.0";
++    hash = "sha256-Waw+WhazNqVoihC/K/tPFH4tCeYYVOFDBfg+AWvs3q4=";
 +  };
 +
 +  meta = {
-+    changelog = "https://marketplace.visualstudio.com/items/ms-python.flake8/changelog";
-+    description = "Python linting support for VS Code using Flake8";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=ms-python.flake8";
-+    homepage = "https://github.com/microsoft/vscode-flake8";
++    changelog = "https://marketplace.visualstudio.com/items/ms-python.black-formatter/changelog";
++    description = "Formatter extension for Visual Studio Code using black";
++    downloadPage = "https://marketplace.visualstudio.com/items?itemName=ms-python.black-formatter";
++    homepage = "https://github.com/microsoft/vscode-black-formatter";
 +    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.amadejkastelic ];
++    maintainers = with lib.maintainers; [
++      amadejkastelic
++      sikmir
++    ];
 +  };
 +}

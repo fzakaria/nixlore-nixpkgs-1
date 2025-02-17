@@ -1,55 +1,103 @@
-From: "sudoer777" <sudoer777@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_signal-desktop(aarch64-linux)_7.36.0_=E2=86=92_?= =?utf-8?q?7.42.0?=
-Date: Mon, 17 Feb 2025 17:53:24 +0000
-Message-ID: <382881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.docling: 2.20.0 -> 2.23.0
+Date: Mon, 17 Feb 2025 17:53:28 +0000
+Message-ID: <382876.c2663791230@nixpkgs.nixlore.dev>
+In-Reply-To: <382876@nixpkgs.nixlore.dev>
+References: <382876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382881
-X-GitHub-Login: sudoer777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382876#issuecomment-2663791230
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-signal-desktop(aarch64-linux)
-
-### Upstream version
-
-7.42.0
-
-### Nixpkgs version
-
-7.36.0
-
-### Changelog
-
-https://github.com/signalapp/Signal-Desktop/releases
-
-### Notify maintainers
-
-@Mic92 @equirosa @urandom2 @bkchr @teutat3s @emilazy @Gliczy 
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Command: `nixpkgs-review pr 382876`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/382881
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- docling (python312Packages.docling)
+- docling.dist (python312Packages.docling.dist)
+- python312Packages.deepsearch-toolkit
+- python312Packages.deepsearch-toolkit.dist
+- python312Packages.docling-core
+- python312Packages.docling-core.dist
+- python312Packages.docling-parse
+- python312Packages.docling-parse.dist
+- python313Packages.deepsearch-toolkit
+- python313Packages.deepsearch-toolkit.dist
+- python313Packages.docling
+- python313Packages.docling-core
+- python313Packages.docling-core.dist
+- python313Packages.docling-parse
+- python313Packages.docling-parse.dist
+- python313Packages.docling.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.deepsearch-toolkit
+- python312Packages.deepsearch-toolkit.dist
+- python312Packages.docling-core
+- python312Packages.docling-core.dist
+- python312Packages.docling-parse
+- python312Packages.docling-parse.dist
+- python313Packages.deepsearch-toolkit
+- python313Packages.deepsearch-toolkit.dist
+- python313Packages.docling-core
+- python313Packages.docling-core.dist
+- python313Packages.docling-parse
+- python313Packages.docling-parse.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- docling (python312Packages.docling)
+- docling.dist (python312Packages.docling.dist)
+- python312Packages.deepsearch-toolkit
+- python312Packages.deepsearch-toolkit.dist
+- python312Packages.docling-core
+- python312Packages.docling-core.dist
+- python312Packages.docling-parse
+- python312Packages.docling-parse.dist
+- python313Packages.deepsearch-toolkit
+- python313Packages.deepsearch-toolkit.dist
+- python313Packages.docling
+- python313Packages.docling-core
+- python313Packages.docling-core.dist
+- python313Packages.docling-parse
+- python313Packages.docling-parse.dist
+- python313Packages.docling.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- docling (python312Packages.docling)
+- docling.dist (python312Packages.docling.dist)
+- python312Packages.deepsearch-toolkit
+- python312Packages.deepsearch-toolkit.dist
+- python312Packages.docling-core
+- python312Packages.docling-core.dist
+- python312Packages.docling-parse
+- python312Packages.docling-parse.dist
+- python313Packages.deepsearch-toolkit
+- python313Packages.deepsearch-toolkit.dist
+- python313Packages.docling
+- python313Packages.docling-core
+- python313Packages.docling-core.dist
+- python313Packages.docling-parse
+- python313Packages.docling-parse.dist
+- python313Packages.docling.dist

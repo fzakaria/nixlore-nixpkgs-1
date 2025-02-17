@@ -1,45 +1,90 @@
-From: "peterromfeldhk" <peterromfeldhk@users.noreply.github.com>
+From: "Peter Romfeld" <peter.romfeld.hk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pysigma-backend-loki: init at 0.12.3
-Date: Mon, 17 Feb 2025 08:12:22 +0000
-Message-ID: <382768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pysigma-backend-loki: init at 0.12.3
+Date: Mon, 17 Feb 2025 08:12:23 +0000
+Message-ID: <382768.patch.7de5a08d36a5@nixpkgs.nixlore.dev>
+In-Reply-To: <382768@nixpkgs.nixlore.dev>
+References: <382768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382768/commits/7de5a08d36a55dfd10998e74d02678c3fa03e0f9
 X-GitHub-Login: peterromfeldhk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/si/sigma-cli/package.nix         |  1 +
+ .../pysigma-backend-loki/default.nix          | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pysigma-backend-loki/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382768
-base-commit: 9aedd0b711aaaa67280613270ab459736bea7aa4
+diff --git a/pkgs/by-name/si/sigma-cli/package.nix b/pkgs/by-name/si/sigma-cli/package.nix
+index 2dec38c22050..0b23e7b71ff5 100644
+--- a/pkgs/by-name/si/sigma-cli/package.nix
++++ b/pkgs/by-name/si/sigma-cli/package.nix
+@@ -33,6 +33,7 @@ python3.pkgs.buildPythonApplication rec {
+     pysigma-backend-opensearch
+     pysigma-backend-qradar
+     pysigma-backend-splunk
++    pysigma-backend-loki
+     pysigma-pipeline-crowdstrike
+     pysigma-pipeline-sysmon
+     pysigma-pipeline-windows
+diff --git a/pkgs/development/python-modules/pysigma-backend-loki/default.nix b/pkgs/development/python-modules/pysigma-backend-loki/default.nix
+new file mode 100644
+index 000000000000..86675b22a6bf
+--- /dev/null
++++ b/pkgs/development/python-modules/pysigma-backend-loki/default.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  poetry-core,
++  pysigma,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "pysigma-backend-loki";
++  version = "0.12.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "grafana";
++    repo = "pySigma-backend-loki";
++    tag = "v${version}";
++    hash = "sha256-tsAtD98vWU8mB+Y3ePp2S54dSDu5R7DIDYDin+JJgSg=";
++  };
++
++  build-system = [ poetry-core ];
++
++  dependencies = [ pysigma ];
++
++  pythonRelaxDeps = [ "pysigma" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "sigma.backends.loki" ];
++
++  meta = with lib; {
++    description = "Library to support the loki backend for pySigma";
++    homepage = "https://github.com/grafana/pySigma-backend-loki";
++    license = with licenses; [ lgpl21Only ];
++    maintainers = with maintainers; [ peterromfeldhk ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dff69ccf21bc..cccc5d6c0b51 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12788,6 +12788,8 @@ self: super: with self; {
+ 
+   pysigma-backend-insightidr = callPackage ../development/python-modules/pysigma-backend-insightidr { };
+ 
++  pysigma-backend-loki = callPackage ../development/python-modules/pysigma-backend-loki { };
++
+   pysigma-pipeline-crowdstrike = callPackage ../development/python-modules/pysigma-pipeline-crowdstrike { };
+ 
+   pysigma-pipeline-sysmon = callPackage ../development/python-modules/pysigma-pipeline-sysmon { };

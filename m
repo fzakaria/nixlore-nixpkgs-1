@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3{9,10}: build python3{9,10}-doc error
-Date: Sun, 16 Feb 2025 23:33:22 +0000
-Message-ID: <380291.closed.1739748802@nixpkgs.nixlore.dev>
-In-Reply-To: <380291@nixpkgs.nixlore.dev>
-References: <380291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmff2: 0.82 -> 0.82-unstable-2025-02-03
+Date: Mon, 17 Feb 2025 00:27:27 +0000
+Message-ID: <380244.c2661707271@nixpkgs.nixlore.dev>
+In-Reply-To: <380244@nixpkgs.nixlore.dev>
+References: <380244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380291
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380244#issuecomment-2661707271
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Is the version defined anywhere? Consider setting the version to `0.82-unstable-2025-02-04` and setting `unstableGitUpdater` as the `updateScript`

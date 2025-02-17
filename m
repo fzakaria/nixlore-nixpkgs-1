@@ -1,15 +1,15 @@
-From: "ImUrX" <ImUrX@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vesktop: revert to electron_33
-Date: Mon, 17 Feb 2025 04:09:04 +0000
-Message-ID: <380991.c2661926339@nixpkgs.nixlore.dev>
-In-Reply-To: <380991@nixpkgs.nixlore.dev>
-References: <380991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 7.24.0 -> 7.26.0
+Date: Mon, 17 Feb 2025 08:25:50 +0000
+Message-ID: <380718.merged.1739780750@nixpkgs.nixlore.dev>
+In-Reply-To: <380718@nixpkgs.nixlore.dev>
+References: <380718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380991#issuecomment-2661926339
-X-GitHub-Login: ImUrX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380718
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see some weird behavior with notifications when clicking on them, the app kinda breaks and requires you to press escape while using the app to fix it with `electron_34-bin`. Do you have any idea what could it be?
+Merged into master as 69191b1a90442c9c4f766df9ce6334fde2dd915a.

@@ -1,27 +1,15 @@
-From: "tiferrei" <tiferrei@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add ocamlPackages.nice_parser
-Date: Mon, 17 Feb 2025 09:33:29 +0000
-Message-ID: <382305.rc1957901172@nixpkgs.nixlore.dev>
-In-Reply-To: <382305.rc1957649283@nixpkgs.nixlore.dev>
-References: <382305@nixpkgs.nixlore.dev> <382305.rc1957649283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/h2o: module init
+Date: Mon, 17 Feb 2025 09:37:54 +0000
+Message-ID: <382527.c2662554668@nixpkgs.nixlore.dev>
+In-Reply-To: <382527@nixpkgs.nixlore.dev>
+References: <382527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382305#discussion_r1957901172
-X-GitHub-Login: tiferrei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382527#issuecomment-2662554668
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/nice_parser/default.nix b/pkgs/development/ocaml-modules/nice_parser/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  stdio,
-> +  odoc,
-> +}:
-> +
-> +buildDunePackage rec {
-> +  pname = "nice_parser";
-> +  version = "1.0.0";
-> +  minimalOCamlVersion = "4.05";
-
-Got it!
+The next step will be to look at ACME

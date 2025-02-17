@@ -1,64 +1,29 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.devito: 4.8.11 -> 4.8.12
-Date: Mon, 17 Feb 2025 14:19:09 +0000
-Message-ID: <382834.patch.2c462b531d7a@nixpkgs.nixlore.dev>
-In-Reply-To: <382834@nixpkgs.nixlore.dev>
-References: <382834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310/python311: fix failing tests with openssl >= 3.4
+Date: Mon, 17 Feb 2025 14:19:23 +0000
+Message-ID: <382794.rc1958317786@nixpkgs.nixlore.dev>
+In-Reply-To: <382794.patch.964b5727cb21@nixpkgs.nixlore.dev>
+References: <382794@nixpkgs.nixlore.dev> <382794.patch.964b5727cb21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382834/commits/2c462b531d7a013af46cfb2e7372ea3396cbbbd2
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382794#discussion_r1958317786
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/devitocodes/devito/compare/refs/tags/v4.8.11...v4.8.12
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -299,6 +299,13 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+>    ] ++ optionals (pythonOlder "3.12") [
+>      # https://github.com/python/cpython/issues/90656
+>      ./loongarch-support.patch
+> +  ] ++ optionals (pythonAtLeast "3.11" && pythonOlder "3.12") [
+> +    # fix failing tests with openssl >= 3.4
+> +    # https://github.com/python/cpython/pull/127361
+> +    (fetchpatch {
+> +      url = "https://github.com/python/cpython/commit/11e0523eb363b7def4bc64d24a04e88d8670a691.patch";
 
-Changelog: https://github.com/devitocodes/devito/releases/tag/v4.8.12
----
- .../python-modules/devito/default.nix           | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/development/python-modules/devito/default.nix b/pkgs/development/python-modules/devito/default.nix
-index a69ae736a22a..70dc31735c67 100644
---- a/pkgs/development/python-modules/devito/default.nix
-+++ b/pkgs/development/python-modules/devito/default.nix
-@@ -31,25 +31,16 @@
- 
- buildPythonPackage rec {
-   pname = "devito";
--  version = "4.8.11";
-+  version = "4.8.12";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "devitocodes";
-     repo = "devito";
-     tag = "v${version}";
--    hash = "sha256-c8/b2dRwfH4naSVRaRon6/mBDva7RSDmi/TJUJp26g0=";
-+    hash = "sha256-Eqyq96mVB5ZhPaLASesWhzjjHcXz/tAIOPP//8yGoBM=";
-   };
- 
--  # packaging.metadata.InvalidMetadata: 'python_version_3.8_' is invalid for 'provides-extra'
--  postPatch = ''
--    substituteInPlace requirements-testing.txt \
--      --replace-fail 'pooch; python_version >= "3.8"' "pooch"
--
--    substituteInPlace tests/test_builtins.py \
--      --replace-fail "from scipy.misc import ascent" "from scipy.datasets import ascent"
--  '';
--
-   pythonRemoveDeps = [ "pip" ];
- 
-   pythonRelaxDeps = true;
-@@ -125,6 +116,10 @@ buildPythonPackage rec {
-       # Numerical tests
-       "test_lm_fb"
-       "test_lm_ds"
-+    ]
-+    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-+      # Numerical error
-+      "test_pow_precision"
-     ];
- 
-   disabledTestPaths =
+```suggestion
+      url = "https://github.com/python/cpython/commit/f4b31edf2d9d72878dab1f66a36913b5bcc848ec.patch";
+```
+we should probably take the final commit that got merged

@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Request: home-assistant-custom-components.midea_ac_lan switch upstream repo
-Date: Mon, 17 Feb 2025 07:16:12 +0000
-Message-ID: <382761.closed.1739776572@nixpkgs.nixlore.dev>
-In-Reply-To: <382761@nixpkgs.nixlore.dev>
-References: <382761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.2.6 -> 1.3.4
+Date: Mon, 17 Feb 2025 07:21:02 +0000
+Message-ID: <382758.r2620213731@nixpkgs.nixlore.dev>
+In-Reply-To: <382758@nixpkgs.nixlore.dev>
+References: <382758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382761
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382758#pullrequestreview-2620213731
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

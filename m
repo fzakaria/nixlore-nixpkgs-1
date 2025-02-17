@@ -1,49 +1,44 @@
-From: "korrat" <korrat@users.noreply.github.com>
+From: "Korrat" <korrat@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prettypst: unstable-2024-10-20 -> 2.0.0
-Date: Mon, 17 Feb 2025 19:00:00 +0000
-Message-ID: <382895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prettypst: unstable-2024-10-20 -> 2.0.0
+Date: Mon, 17 Feb 2025 19:00:01 +0000
+Message-ID: <382895.patch.530356848507@nixpkgs.nixlore.dev>
+In-Reply-To: <382895@nixpkgs.nixlore.dev>
+References: <382895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382895/commits/53035684850779c37996434738694ad28ffb8adc
 X-GitHub-Login: korrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR updates `prettypst` to version 2.0.0, which was released in January.
-
-According to the [changelog](https://github.com/antonWetzel/prettypst/blob/master/changelog.md#20241211), a typo in the configuration has been fixed (`"seperate"` → `"separate"`), which constitutes a breaking change.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pr/prettypst/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382895
-base-commit: 1062db4d5871746c0245889973dd4d1d388c6479
+diff --git a/pkgs/by-name/pr/prettypst/package.nix b/pkgs/by-name/pr/prettypst/package.nix
+index c71a5eac7f4b..cc821c9f4834 100644
+--- a/pkgs/by-name/pr/prettypst/package.nix
++++ b/pkgs/by-name/pr/prettypst/package.nix
+@@ -6,17 +6,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "prettypst";
+-  version = "unstable-2024-10-20";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "antonWetzel";
+     repo = "prettypst";
+-    rev = "a724b56de0527faf0f1f1eecb17d0b847872411c";
+-    hash = "sha256-CVvcrytEG2q6kPiGBMfy/oQCD63Gm2AenvLUhCUx6fw=";
++    rev = "2.0.0";
++    hash = "sha256-fGm3HDMJ12HlVOjLtaS2hcAzVl/jl4nqMYly0aBVRxw=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-NxCc5DGbeHJ3M2V4h/u0lvzEkSbFU+rMcSnu+kJ0rXM=";
++  cargoHash = "sha256-zfx6SDtvn5waKWZB1gVxcvCzP+Rp7+J+txaRHoRfaBM=";
+ 
+   meta = {
+     changelog = "https://github.com/antonWetzel/prettypst/blob/${src.rev}/changelog.md";

@@ -1,51 +1,31 @@
 From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] imager: init at 4.4-01
-Date: Mon, 17 Feb 2025 21:12:55 +0000
-Message-ID: <367248.c2664083609@nixpkgs.nixlore.dev>
-In-Reply-To: <367248@nixpkgs.nixlore.dev>
-References: <367248@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2025 21:24:15 +0000
+Message-ID: <367248.rc1958785734@nixpkgs.nixlore.dev>
+In-Reply-To: <367248.patch.f651ab9b7b13@nixpkgs.nixlore.dev>
+References: <367248@nixpkgs.nixlore.dev> <367248.patch.f651ab9b7b13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367248#issuecomment-2664083609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367248#discussion_r1958785734
 X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Did you rebase on this PR on `staging-next` somehow?
-> 
-> I did not. Let me try building `lesstif` from `master` on x86_64-linux…
+> diff --git a/pkgs/by-name/im/imager/package.nix b/pkgs/by-name/im/imager/package.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +  lib,
+> +  stdenv,
+> +  fetchurl,
+> +  gtk2-x11,
+> +  pkg-config,
+> +  python3,
+> +  gfortran,
+> +  lesstif,
 
-I'm getting the same error on current `master` (c1198e1ada08783699063bd2f982570edb6a4488), so it's definitely not a change introduced by this PR:
+@smaret It seems that lesstif has been deprecated for over a decade and recommends using motif (which is already [packaged](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/mo/motif/package.nix)) instead. From <https://lesstif.sourceforge.net/>:
 
-```console
-$ nix build .#lesstif
-error: builder for '/nix/store/vdclldg44pj30srj4jrsza77j8cv4h7p-lesstif-0.95.2.drv' failed with exit code 2;
-       last 25 log lines:
-       > libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I. -I../../include -I../../include/Motif-2.1 -I../../include/Motif-2.1 -I/nix/store/9f70v16k4l89g7hfwkyl0gz8hg7ac1qb-freetype-2.13.3-dev/include/freetype2 -g -O2 -c BaseClass.c  -fPIC -DPIC -o .libs/BaseClass.o
-       > /nix/store/fd118hwh7d1ncib4mdw56ylv3g9k0iyj-bash-5.2p37/bin/bash ../../libtool --tag=CC --mode=compile gcc -DHAVE_CONFIG_H -I. -I. -I../../include  -I../../include/Motif-2.1 -I../../include/Motif-2.1  -I/nix/store/9f70v16k4l89g7hfwkyl0gz8hg7ac1qb-freetype-2.13.3-dev/include/freetype2  -g -O2 -c -o BulletinBoard.lo BulletinBoard.c
-       > libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I. -I../../include -I../../include/Motif-2.1 -I../../include/Motif-2.1 -I/nix/store/9f70v16k4l89g7hfwkyl0gz8hg7ac1qb-freetype-2.13.3-dev/include/freetype2 -g -O2 -c BulletinBoard.c  -fPIC -DPIC -o .libs/BulletinBoard.o
-       > BulletinBoard.c:321:37: warning: initialization discards 'const' qualifier from pointer target type []
-       >   321 |         /* tm_table              */ _XmBulletinB_defaultTranslations,
-       >       |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-       > /nix/store/fd118hwh7d1ncib4mdw56ylv3g9k0iyj-bash-5.2p37/bin/bash ../../libtool --tag=CC --mode=compile gcc -DHAVE_CONFIG_H -I. -I. -I../../include  -I../../include/Motif-2.1 -I../../include/Motif-2.1  -I/nix/store/9f70v16k4l89g7hfwkyl0gz8hg7ac1qb-freetype-2.13.3-dev/include/freetype2  -g -O2 -c -o Cache.lo Cache.c
-       > libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I. -I../../include -I../../include/Motif-2.1 -I../../include/Motif-2.1 -I/nix/store/9f70v16k4l89g7hfwkyl0gz8hg7ac1qb-freetype-2.13.3-dev/include/freetype2 -g -O2 -c Cache.c  -fPIC -DPIC -o .libs/Cache.o
-       > /nix/store/fd118hwh7d1ncib4mdw56ylv3g9k0iyj-bash-5.2p37/bin/bash ../../libtool --tag=CC --mode=compile gcc -DHAVE_CONFIG_H -I. -I. -I../../include  -I../../include/Motif-2.1 -I../../include/Motif-2.1  -I/nix/store/9f70v16k4l89g7hfwkyl0gz8hg7ac1qb-freetype-2.13.3-dev/include/freetype2  -g -O2 -c -o CascadeB.lo CascadeB.c
-       > libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I. -I../../include -I../../include/Motif-2.1 -I../../include/Motif-2.1 -I/nix/store/9f70v16k4l89g7hfwkyl0gz8hg7ac1qb-freetype-2.13.3-dev/include/freetype2 -g -O2 -c CascadeB.c  -fPIC -DPIC -o .libs/CascadeB.o
-       > /nix/store/fd118hwh7d1ncib4mdw56ylv3g9k0iyj-bash-5.2p37/bin/bash ../../libtool --tag=CC --mode=compile gcc -DHAVE_CONFIG_H -I. -I. -I../../include  -I../../include/Motif-2.1 -I../../include/Motif-2.1  -I/nix/store/9f70v16k4l89g7hfwkyl0gz8hg7ac1qb-freetype-2.13.3-dev/include/freetype2  -g -O2 -c -o CascadeBG.lo CascadeBG.c
-       > libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I. -I../../include -I../../include/Motif-2.1 -I../../include/Motif-2.1 -I/nix/store/9f70v16k4l89g7hfwkyl0gz8hg7ac1qb-freetype-2.13.3-dev/include/freetype2 -g -O2 -c CascadeBG.c  -fPIC -DPIC -o .libs/CascadeBG.o
-       > /nix/store/fd118hwh7d1ncib4mdw56ylv3g9k0iyj-bash-5.2p37/bin/bash ../../libtool --tag=CC --mode=compile gcc -DHAVE_CONFIG_H -I. -I. -I../../include  -I../../include/Motif-2.1 -I../../include/Motif-2.1  -I/nix/store/9f70v16k4l89g7hfwkyl0gz8hg7ac1qb-freetype-2.13.3-dev/include/freetype2  -g -O2 -c -o Command.lo Command.c
-       > libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I. -I../../include -I../../include/Motif-2.1 -I../../include/Motif-2.1 -I/nix/store/9f70v16k4l89g7hfwkyl0gz8hg7ac1qb-freetype-2.13.3-dev/include/freetype2 -g -O2 -c Command.c  -fPIC -DPIC -o .libs/Command.o
-       > /nix/store/fd118hwh7d1ncib4mdw56ylv3g9k0iyj-bash-5.2p37/bin/bash ../../libtool --tag=CC --mode=compile gcc -DHAVE_CONFIG_H -I. -I. -I../../include  -I../../include/Motif-2.1 -I../../include/Motif-2.1  -I/nix/store/9f70v16k4l89g7hfwkyl0gz8hg7ac1qb-freetype-2.13.3-dev/include/freetype2  -g -O2 -c -o CutPaste.lo CutPaste.c
-       > libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I. -I../../include -I../../include/Motif-2.1 -I../../include/Motif-2.1 -I/nix/store/9f70v16k4l89g7hfwkyl0gz8hg7ac1qb-freetype-2.13.3-dev/include/freetype2 -g -O2 -c CutPaste.c  -fPIC -DPIC -o .libs/CutPaste.o
-       > CutPaste.c: In function '_XmClipboardReplaceItem':
-       > CutPaste.c:1031:25: error: assignment to 'long int *' from incompatible pointer type 'char *' []
-       >  1031 |             convert_buf = XtMalloc(len * sizeof(long));
-       >       |                         ^
-       > make[2]: *** [Makefile:477: CutPaste.lo] Error 1
-       > make[2]: Leaving directory '/build/lesstif-0.95.2/lib/Xm-2.1'
-       > make[1]: *** [Makefile:312: all-recursive] Error 1
-       > make[1]: Leaving directory '/build/lesstif-0.95.2/lib'
-       > make: *** [Makefile:397: all-recursive] Error 1
-       For full logs, run 'nix log /nix/store/vdclldg44pj30srj4jrsza77j8cv4h7p-lesstif-0.95.2.drv'.
-```
+> For a long time [motif](http://motif.ics.com/motif) has been the de-facto standard widgetset in the professional world. This had one major issue, and that being that the source of motif was not free. We, the [Hungry Programmers](http://www.hungry.com/) implemented a replacement called lesstif under a free license to provide a way to use free programs written for the motif widgetset. In 2012, the motif source has been relicensed to [LGPL](http://www.gnu.org/licenses/lgpl.html), making the lesstif source redundant and obsolete, as its goal has been achieved, a free motif. As lesstif is practically unmaintained and has serious bugs in the copy/paste realm, I advice to use the Motif source instead of this source.
+
+Would you be willing to try replacing lesstif with motif here?

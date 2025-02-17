@@ -1,17 +1,16 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "m1dugh" <m1dugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go, buildGoModule: default to 1.24
-Date: Mon, 17 Feb 2025 09:09:59 +0000
-Message-ID: <381448.c2662483891@nixpkgs.nixlore.dev>
-In-Reply-To: <381448@nixpkgs.nixlore.dev>
-References: <381448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re-flex_3: inits at version 3.2.11
+Date: Mon, 17 Feb 2025 09:59:07 +0000
+Message-ID: <381176.c2662608099@nixpkgs.nixlore.dev>
+In-Reply-To: <381176@nixpkgs.nixlore.dev>
+References: <381176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381448#issuecomment-2662483891
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381176#issuecomment-2662608099
+X-GitHub-Login: m1dugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I usually prefer to wait for `.1` but if you're happy to deal with any issues that turn up I don't object to merging.
-
-We should decide and document a process here, I'm tired of having the same discussions on every release (not with you @zowoq, in general). We have packages in need of the newer Go version (see https://github.com/NixOS/nixpkgs/pull/382567) and some candidates that frequently break on update. We should try to align here so the process is clear to everyone and we have less friction during maintenance. I'll try write something up. :)
+hello @Tert0 , If I recall well `nix-update-script` is unnecessary, and the default option if put in `pkgs/by-name/`.
+The rest should be good.

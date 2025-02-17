@@ -1,15 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: droidcam-obs
-Date: Mon, 17 Feb 2025 13:38:49 +0000
-Message-ID: <382509.c2663169306@nixpkgs.nixlore.dev>
-In-Reply-To: <382509@nixpkgs.nixlore.dev>
-References: <382509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bend: 0.2.36 -> 0.2.37, hvm: 2.0.19 -> 2.0.22
+Date: Mon, 17 Feb 2025 13:42:05 +0000
+Message-ID: <382337.merged.1739799725@nixpkgs.nixlore.dev>
+In-Reply-To: <382337@nixpkgs.nixlore.dev>
+References: <382337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382509#issuecomment-2663169306
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382337
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've rebased, and updated to `2.3.4`. Builds fine, but I haven't tested if the plugin works as intended. Please let me know if it works for you.
+Merged into master as ab88ce168428b1615e8a877db5adc1f420b5554c.

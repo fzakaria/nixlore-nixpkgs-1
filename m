@@ -1,17 +1,62 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] vscode-extensions: bump `ms-*.*` extensions related to python
-Date: Mon, 17 Feb 2025 12:17:00 +0000
-Message-ID: <382787.r2620895093@nixpkgs.nixlore.dev>
-In-Reply-To: <382787@nixpkgs.nixlore.dev>
-References: <382787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] fcitx5: 5.1.11 -> 5.1.12
+Date: Mon, 17 Feb 2025 12:17:22 +0000
+Message-ID: <382800.c2662949838@nixpkgs.nixlore.dev>
+In-Reply-To: <382800@nixpkgs.nixlore.dev>
+References: <382800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382787#pullrequestreview-2620895093
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382800#issuecomment-2662949838
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: amadejkastelic <amadejkastelic@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382800`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 37 packages built:
+
+- fcitx5
+- fcitx5-anthy
+- fcitx5-bamboo
+- fcitx5-chewing
+- fcitx5-gtk
+- fcitx5-gtk.dev
+- fcitx5-hangul
+- fcitx5-lua
+- fcitx5-m17n
+- fcitx5-mcbopomofo
+- fcitx5-mozc
+- fcitx5-mozc-ut
+- fcitx5-openbangla-keyboard
+- fcitx5-rime
+- fcitx5-skk
+- fcitx5-table-extra
+- fcitx5-table-other
+- kdePackages.fcitx5-chinese-addons (qt6Packages.fcitx5-chinese-addons)
+- kdePackages.fcitx5-configtool (qt6Packages.fcitx5-configtool)
+- kdePackages.fcitx5-qt (qt6Packages.fcitx5-qt)
+- kdePackages.fcitx5-skk-qt (qt6Packages.fcitx5-skk-qt)
+- kdePackages.fcitx5-unikey (qt6Packages.fcitx5-unikey)
+- kdePackages.fcitx5-with-addons (qt6Packages.fcitx5-with-addons)
+- libime
+- libsForQt5.fcitx5-chinese-addons (plasma5Packages.fcitx5-chinese-addons)
+- libsForQt5.fcitx5-configtool (plasma5Packages.fcitx5-configtool)
+- libsForQt5.fcitx5-qt (plasma5Packages.fcitx5-qt)
+- libsForQt5.fcitx5-skk-qt (plasma5Packages.fcitx5-skk-qt)
+- libsForQt5.fcitx5-unikey (plasma5Packages.fcitx5-unikey)
+- libsForQt5.fcitx5-with-addons (plasma5Packages.fcitx5-with-addons)
+- mlterm
+- mlterm-wayland
+- sdl2-compat
+- sdl2-compat.dev
+- sdl3
+- sdl3.dev
+- sdl3.lib

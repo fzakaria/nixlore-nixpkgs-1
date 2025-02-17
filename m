@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "yunz-dev" <yunz-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplex-chat-desktop: 6.2.4 -> 6.2.5
-Date: Mon, 17 Feb 2025 01:41:37 +0000
-Message-ID: <382478.merged.1739756497@nixpkgs.nixlore.dev>
-In-Reply-To: <382478@nixpkgs.nixlore.dev>
-References: <382478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bunster: init at 0.8.0
+Date: Mon, 17 Feb 2025 03:06:12 +0000
+Message-ID: <382239.rc1957524929@nixpkgs.nixlore.dev>
+In-Reply-To: <382239.rc1957107509@nixpkgs.nixlore.dev>
+References: <382239@nixpkgs.nixlore.dev> <382239.rc1957107509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382478
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382239#discussion_r1957524929
+X-GitHub-Login: yunz-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fa988b55c9f4c445e2dfee8ac8d55ac650eab9d.
+> diff --git a/pkgs/by-name/bu/bunster/package.nix b/pkgs/by-name/bu/bunster/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    owner = "yassinebenaid";
+> +    repo = "bunster";
+> +    rev = "v${version}";
+> +    hash = "sha256-ZooaM9zi6tC7Y6Oks7OEtMPX0+4kd1UaBGzfNLgCj10=";
+> +  };
+> +
+> +  vendorHash = "sha256-Gs+8J+yEVynsBte3Hnx7jnYRPa/61CIISDbMyDKhPRE=";
+> +  doCheck = false;
+
+thank you

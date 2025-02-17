@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Virtualbox: failed to load libGL.so.1: VERR_FILE_NOT_FOUND
-Date: Mon, 17 Feb 2025 01:08:28 +0000
-Message-ID: <382233.c2661741096@nixpkgs.nixlore.dev>
-In-Reply-To: <382233@nixpkgs.nixlore.dev>
-References: <382233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages: unbreak many packages
+Date: Mon, 17 Feb 2025 01:08:35 +0000
+Message-ID: <382295.c2661741187@nixpkgs.nixlore.dev>
+In-Reply-To: <382295@nixpkgs.nixlore.dev>
+References: <382295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382233#issuecomment-2661741096
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382295#issuecomment-2661741187
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://discourse.nixos.org/t/problem-with-sway-in-nixos-rebuild-build-vm-how-to-configure-vm/20263/3 perhaps? (I didn't test it.)
+I've cherry picked your commits onto haskell-updates and dealt with the merge cnoflict. I've also taken the liberty to squash a package set regeneration into your last commit.

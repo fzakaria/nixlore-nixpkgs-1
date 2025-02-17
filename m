@@ -1,15 +1,16 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "definfo" <definfo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tailwindcss: make v4 default, move tailwindcss_3 to by-name
-Date: Mon, 17 Feb 2025 03:07:49 +0000
-Message-ID: <382685.merged.1739761669@nixpkgs.nixlore.dev>
-In-Reply-To: <382685@nixpkgs.nixlore.dev>
-References: <382685@nixpkgs.nixlore.dev>
+Subject: Re: Package request: moonbit
+Date: Mon, 17 Feb 2025 03:08:04 +0000
+Message-ID: <382607.c2661862179@nixpkgs.nixlore.dev>
+In-Reply-To: <382607@nixpkgs.nixlore.dev>
+References: <382607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382685
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382607#issuecomment-2661862179
+X-GitHub-Login: definfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2de5752fe89a9c7dbea162ff51e678fe25f0bc4.
+AFAIK this can be used for development https://github.com/jetjinser/moonbit-overlay
+However most of moonbit official projects rely on a bootstrap toolchain at `$HOME/.moon` configured by the official script.

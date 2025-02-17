@@ -1,15 +1,26 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] vencord: 1.11.4 -> 1.11.5
-Date: Mon, 17 Feb 2025 09:04:19 +0000
-Message-ID: <382782.merged.1739783059@nixpkgs.nixlore.dev>
-In-Reply-To: <382782@nixpkgs.nixlore.dev>
-References: <382782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snpguest: 0.8.0 -> 0.8.3
+Date: Mon, 17 Feb 2025 09:10:39 +0000
+Message-ID: <382723.c2662485519@nixpkgs.nixlore.dev>
+In-Reply-To: <382723@nixpkgs.nixlore.dev>
+References: <382723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382782
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382723#issuecomment-2662485519
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 65e7e741571565f1dca90f99b63088f4bc48c89c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382723`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- snpguest

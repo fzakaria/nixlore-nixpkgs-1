@@ -1,121 +1,122 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] python312Packages.dicom2nifti: cleanup & fix
-Date: Mon, 17 Feb 2025 09:41:43 +0000
-Message-ID: <382788.patch.8d16040dacc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] python312Packages.torchio: 0.20.3 -> 0.20.4
+Date: Mon, 17 Feb 2025 09:41:44 +0000
+Message-ID: <382788.patch.3e78b6ac4c19@nixpkgs.nixlore.dev>
 In-Reply-To: <382788@nixpkgs.nixlore.dev>
 References: <382788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382788/commits/8d16040dacc36bd872bd0c4f95a5559d730b5265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382788/commits/3e78b6ac4c19501f809b303e6176eba63f774785
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/fepegar/torchio/compare/refs/tags/v0.20.3...v0.20.4
 ---
- .../python-modules/dicom2nifti/default.nix    | 54 +++++++++++++------
- 1 file changed, 38 insertions(+), 16 deletions(-)
+ .../python-modules/torchio/default.nix        | 43 +++++++++++++------
+ 1 file changed, 29 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dicom2nifti/default.nix b/pkgs/development/python-modules/dicom2nifti/default.nix
-index 6df9a652fb6f..bb426fd4d483 100644
---- a/pkgs/development/python-modules/dicom2nifti/default.nix
-+++ b/pkgs/development/python-modules/dicom2nifti/default.nix
-@@ -2,16 +2,22 @@
+diff --git a/pkgs/development/python-modules/torchio/default.nix b/pkgs/development/python-modules/torchio/default.nix
+index 9a2c22ffc736..3627c923ad6f 100644
+--- a/pkgs/development/python-modules/torchio/default.nix
++++ b/pkgs/development/python-modules/torchio/default.nix
+@@ -1,42 +1,54 @@
+ {
+-  stdenv,
    lib,
++  stdenv,
    buildPythonPackage,
    fetchFromGitHub,
--  pythonOlder,
 -  pytestCheckHook,
+-  pythonOlder,
 +
 +  # build-system
-+  setuptools,
++  hatchling,
 +
 +  # dependencies
-   gdcm,
+   deprecated,
+-  humanize,
+   matplotlib,
    nibabel,
    numpy,
-   pydicom,
-+  scipy,
+-  parameterized,
++  packaging,
++  rich,
+   scipy,
+   simpleitk,
+   torch,
+   tqdm,
+   typer,
 +
 +  # tests
-+  pillow,
-   pylibjpeg,
-   pylibjpeg-libjpeg,
--  scipy,
--  setuptools,
++  humanize,
++  parameterized,
 +  pytestCheckHook,
  }:
  
  buildPythonPackage rec {
-@@ -19,8 +25,6 @@ buildPythonPackage rec {
-   version = "2.5.1";
+   pname = "torchio";
+-  version = "0.20.3";
++  version = "0.20.4";
    pyproject = true;
  
--  disabled = pythonOlder "3.6";
+-  disabled = pythonOlder "3.8";
 -
-   # no tests in PyPI dist
    src = fetchFromGitHub {
-     owner = "icometrix";
-@@ -29,9 +33,14 @@ buildPythonPackage rec {
-     hash = "sha256-lPaBKqYO8B138fCgeKH6vpwGQhN3JCOnDj5PgaYfRPA=";
+     owner = "fepegar";
+     repo = "torchio";
+     tag = "v${version}";
+-    hash = "sha256-I91KcrCwHkjY7oh5RFWfV93pRgd4iQVCBVTtd4TqXGo=";
++    hash = "sha256-pcUc0pnpb3qQLMOYU9yh7cljyCQ+Ngf8fJDcrRrK8LQ=";
    };
  
-+  postPatch = ''
-+    substituteInPlace tests/test_generic.py --replace-fail "from common" "from dicom2nifti.common"
-+    substituteInPlace tests/test_ge.py --replace-fail "import convert_generic" "import dicom2nifti.convert_generic as convert_generic"
-+  '';
-+
-   build-system = [ setuptools ];
- 
 -  propagatedBuildInputs = [
++  build-system = [
++    hatchling
++  ];
++
 +  dependencies = [
-     gdcm
+     deprecated
+     humanize
      nibabel
      numpy
-@@ -39,24 +48,37 @@ buildPythonPackage rec {
++    packaging
++    rich
      scipy
+     simpleitk
+     torch
+@@ -45,10 +57,11 @@ buildPythonPackage rec {
    ];
- 
--  postPatch = ''
--    substituteInPlace tests/test_generic.py --replace-fail "from common" "from dicom2nifti.common"
--    substituteInPlace tests/test_ge.py --replace-fail "import convert_generic" "import dicom2nifti.convert_generic as convert_generic"
--  '';
-+  pythonImportsCheck = [ "dicom2nifti" ];
  
    nativeCheckInputs = [
 -    pytestCheckHook
-+    pillow
-     pylibjpeg
-     pylibjpeg-libjpeg
+     matplotlib
+     parameterized
 +    pytestCheckHook
    ];
- 
--  pythonImportsCheck = [ "dicom2nifti" ];
-+  disabledTests = [
-+    # OverflowError: Python integer -1024 out of bounds for uint16
-+    "test_not_a_volume"
-+    "test_resampling"
-+    "test_validate_orthogonal_disabled"
 +
-+    # RuntimeError: Unable to decompress 'JPEG 2000 Image Compression (Lossless O...
-+    "test_anatomical"
-+    "test_compressed_j2k"
-+    "test_main_function"
-+    "test_rgb"
+   disabledTests =
+     [
+       # tries to download models:
+@@ -58,15 +71,17 @@ buildPythonPackage rec {
+       # RuntimeError: DataLoader worker (pid(s) <...>) exited unexpectedly
+       "test_queue_multiprocessing"
+     ];
 +
-+    # Missing script 'dicom2nifti_scrip'
-+    "test_gantry_option"
-+    "test_gantry_resampling"
-+  ];
+   pythonImportsCheck = [
+     "torchio"
+     "torchio.data"
+   ];
  
 -  meta = with lib; {
 +  meta = {
-     homepage = "https://github.com/icometrix/dicom2nifti";
-     description = "Library for converting dicom files to nifti";
-     mainProgram = "dicom2nifti";
--    license = licenses.mit;
--    maintainers = with maintainers; [ bcdarwin ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ bcdarwin ];
+     description = "Medical imaging toolkit for deep learning";
+     homepage = "https://torchio.readthedocs.io";
+-    license = licenses.asl20;
+-    maintainers = [ maintainers.bcdarwin ];
++    changelog = "https://github.com/TorchIO-project/torchio/blob/v${version}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.bcdarwin ];
    };
  }

@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.elasticsearch8: 8.17.0 -> 8.17.1
-Date: Mon, 17 Feb 2025 15:13:15 +0000
-Message-ID: <382648.r2621338694@nixpkgs.nixlore.dev>
-In-Reply-To: <382648@nixpkgs.nixlore.dev>
-References: <382648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: skip tests broken on aarch64
+Date: Mon, 17 Feb 2025 15:18:50 +0000
+Message-ID: <382645.c2663420598@nixpkgs.nixlore.dev>
+In-Reply-To: <382645@nixpkgs.nixlore.dev>
+References: <382645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382648#pullrequestreview-2621338694
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382645#issuecomment-2663420598
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+@7c6f434c, it seems like nix-owners didn't pick you up automatically, could you review it?

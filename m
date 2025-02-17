@@ -1,12 +1,12 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] firefox, thunderbird: enable wrapped derivations for darwin
-Date: Mon, 17 Feb 2025 17:01:37 +0000
-Message-ID: <377863.c2663663348@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2025 17:23:40 +0000
+Message-ID: <377863.c2663720309@nixpkgs.nixlore.dev>
 In-Reply-To: <377863@nixpkgs.nixlore.dev>
 References: <377863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377863#issuecomment-2663663348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377863#issuecomment-2663720309
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,46 +19,24 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 377863`
 
 ---
-### `aarch64-linux`
+### `aarch64-darwin`
 
-  :fast_forward: 1 package marked as broken and skipped:
+  :x: 2 packages failed to build:
 
-- midori
+- thunderbird-unwrapped (thunderbird-128-unwrapped, thunderbirdPackages.thunderbird, thunderbirdPackages.thunderbird-128, thunderbirdPackages.thunderbird-esr)
+- thunderbird-unwrapped.symbols (thunderbird-128-unwrapped.symbols, thunderbirdPackages.thunderbird-128.symbols, thunderbirdPackages.thunderbird-esr.symbols, thunderbirdPackages.thunderbird.symbols)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 12 packages built:
 
-- sitespeed-io
-
-  :white_check_mark: 31 packages built:
-
-- adoptopenjdk-icedtea-web
-- eyewitness
-- firefox
-- firefox-beta
 - firefox-beta-unwrapped
-- firefox-beta-unwrapped.debug
 - firefox-beta-unwrapped.symbols
-- firefox-devedition
 - firefox-devedition-unwrapped
-- firefox-devedition-unwrapped.debug
 - firefox-devedition-unwrapped.symbols
-- firefox-esr
-- firefox-esr-128-unwrapped
-- firefox-esr-128-unwrapped.debug
-- firefox-esr-128-unwrapped.symbols
-- firefox-mobile
+- firefox-esr-unwrapped (firefox-esr-128-unwrapped)
+- firefox-esr-unwrapped.symbols (firefox-esr-128-unwrapped.symbols)
 - firefox-unwrapped
-- firefox-unwrapped.debug
 - firefox-unwrapped.symbols
-- firefoxpwa
-- floorp
-- librewolf
-- thunderbird (thunderbird-128, thunderbird-esr)
-- thunderbird-128-unwrapped
-- thunderbird-128-unwrapped.debug
-- thunderbird-128-unwrapped.symbols
-- thunderbird-latest
-- thunderbird-latest-unwrapped
-- thunderbird-latest-unwrapped.debug
-- thunderbird-latest-unwrapped.symbols
-- vimb
+- floorp-unwrapped
+- librewolf-unwrapped
+- thunderbird-latest-unwrapped (thunderbirdPackages.thunderbird-latest)
+- thunderbird-latest-unwrapped.symbols (thunderbirdPackages.thunderbird-latest.symbols)

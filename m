@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] openapi-changes: 0.0.75 -> 0.0.76 (#387738)
-Date: Mon, 17 Feb 2025 14:45:24 +0000
-Message-ID: <382840.patch.bf0747081d2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] beam26Packages.elixir-ls: 0.26.4 -> 0.27.1 (#387758)
+Date: Mon, 17 Feb 2025 14:45:25 +0000
+Message-ID: <382840.patch.5c6bec2e1122@nixpkgs.nixlore.dev>
 In-Reply-To: <382840@nixpkgs.nixlore.dev>
 References: <382840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382840/commits/bf0747081d2af1f4ab4628f011b470873ef67439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382840/commits/5c6bec2e112256ad41740b37e9238860c95acac0
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bf0747081d2af1f4ab4628f011b470873ef67439 is a merge and has no patch of its own.]
+[nixlore: commit 5c6bec2e112256ad41740b37e9238860c95acac0 is a merge and has no patch of its own.]

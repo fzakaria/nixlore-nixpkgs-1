@@ -1,15 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmtiles: 1.25.0 -> 1.25.1
-Date: Mon, 17 Feb 2025 18:36:39 +0000
-Message-ID: <382844.merged.1739817399@nixpkgs.nixlore.dev>
-In-Reply-To: <382844@nixpkgs.nixlore.dev>
-References: <382844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.orgmode: fix tree-sitter-org error
+Date: Mon, 17 Feb 2025 18:40:11 +0000
+Message-ID: <382882.rc1958672767@nixpkgs.nixlore.dev>
+In-Reply-To: <382882.rc1958669137@nixpkgs.nixlore.dev>
+References: <382882@nixpkgs.nixlore.dev> <382882.rc1958669137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382844
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382882#discussion_r1958672767
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24ec199cf4b0f3121cb8a54403109b4aa39752a5.
+> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+> @@ -1110,6 +1110,16 @@ in
+> [...]
+>  
+> +  orgmode = prev.orgmode.overrideAttrs (oa: {
+> +    # Patch in tree-sitter-orgmode dependency
+> +    postPatch = ''
+> +      substituteInPlace lua/orgmode/config/init.lua \
+> +        --replace-fail \
+> +          "pcall(vim.treesitter.language.add, 'org')" \
+> +          "pcall(function() vim.treesitter.language.add('org', { path = '${final.tree-sitter-orgmode}/lib/lua/${(final.tree-sitter-orgmode.lua.luaversion)}/parser/org.so'}) end)"
+
+Leftover from previous code before finding the `luaversion` property.

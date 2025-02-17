@@ -1,93 +1,56 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "DaRacci" <DaRacci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brush: init at 0.2.15
-Date: Mon, 17 Feb 2025 10:53:33 +0000
-Message-ID: <382795.patch.be7b55de83a8@nixpkgs.nixlore.dev>
-In-Reply-To: <382795@nixpkgs.nixlore.dev>
-References: <382795@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_ideamaker_4.3.3.6560_=E2=86=92_5.1.4.8480?=
+Date: Mon, 17 Feb 2025 10:55:40 +0000
+Message-ID: <382796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382795/commits/be7b55de83a8950d71d28642a5a5b58b674ef078
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382796
+X-GitHub-Login: DaRacci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brush/package.nix | 68 +++++++++++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
- create mode 100644 pkgs/by-name/br/brush/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/br/brush/package.nix b/pkgs/by-name/br/brush/package.nix
-new file mode 100644
-index 000000000000..34dc141a49bd
---- /dev/null
-+++ b/pkgs/by-name/br/brush/package.nix
-@@ -0,0 +1,68 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  testers,
-+  runCommand,
-+  writeText,
-+  nix-update-script,
-+  brush,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "brush";
-+  version = "0.2.15";
-+
-+  src = fetchFromGitHub {
-+    owner = "reubeno";
-+    repo = "brush";
-+    tag = "brush-shell-v${version}";
-+    hash = "sha256-hPF2nXYXAM+5Lz2VJw9vZ6RFZ40y+YkO94Jc/sLUYsg=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-A4v4i6U6BwUMNTI/TO7wTQvNVtQYKGiQfDXOCy8hFTE=";
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
-+  versionCheckProgramArg = [ "--version" ];
-+
-+  # Found argument '--test-threads' which wasn't expected, or isn't valid in this context
-+  doCheck = false;
-+
-+  passthru = {
-+    tests = {
-+      complete = testers.testEqualContents {
-+        assertion = "brushinfo performs to inspect completions";
-+        expected = writeText "expected" ''
-+          brush
-+          brushctl
-+          brushinfo
-+        '';
-+        actual =
-+          runCommand "actual"
-+            {
-+              nativeBuildInputs = [ brush ];
-+            }
-+            ''
-+              brush -c 'brushinfo complete line bru' >$out
-+            '';
-+      };
-+    };
-+
-+    updateScript = nix-update-script { extraArgs = [ "--version-regex=brush-shell-v([\\d\\.]+)" ]; };
-+  };
-+
-+  meta = {
-+    description = "Bash/POSIX-compatible shell implemented in Rust";
-+    homepage = "https://github.com/reubeno/brush";
-+    changelog = "https://github.com/reubeno/brush/blob/${src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ kachick ];
-+    mainProgram = "brush";
-+  };
-+}
+- Unstable (25.05)
+
+### Package name
+
+ideamaker
+
+### Upstream version
+
+5.1.4.8480
+
+### Nixpkgs version
+
+4.3.3.6560
+
+### Changelog
+
+_No response_
+
+### Notify maintainers
+
+@cjshearer 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/382796

@@ -1,16 +1,15 @@
-From: "m1dugh" <m1dugh@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re-flex_3: inits at version 3.2.11
-Date: Mon, 17 Feb 2025 09:59:07 +0000
-Message-ID: <381176.c2662608099@nixpkgs.nixlore.dev>
-In-Reply-To: <381176@nixpkgs.nixlore.dev>
-References: <381176@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tela-icon-theme
+Date: Mon, 17 Feb 2025 10:16:46 +0000
+Message-ID: <381521.c2662653422@nixpkgs.nixlore.dev>
+In-Reply-To: <381521@nixpkgs.nixlore.dev>
+References: <381521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381176#issuecomment-2662608099
-X-GitHub-Login: m1dugh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381521#issuecomment-2662653422
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hello @Tert0 , If I recall well `nix-update-script` is unnecessary, and the default option if put in `pkgs/by-name/`.
-The rest should be good.
+Fixed by #380933

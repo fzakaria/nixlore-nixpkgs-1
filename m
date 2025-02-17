@@ -1,15 +1,22 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.owslib: 3.32.0 -> 3.32.1
-Date: Mon, 17 Feb 2025 08:52:55 +0000
-Message-ID: <382661.merged.1739782375@nixpkgs.nixlore.dev>
-In-Reply-To: <382661@nixpkgs.nixlore.dev>
-References: <382661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.11] GNOME staging updates 2025-01-18 (partial, patch-release-only)
+Date: Mon, 17 Feb 2025 08:53:46 +0000
+Message-ID: <382775.c2662444386@nixpkgs.nixlore.dev>
+In-Reply-To: <382775@nixpkgs.nixlore.dev>
+References: <382775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382661
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382775#issuecomment-2662444386
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd90b8b0e835fe76bb7a9df5577c493fdc3958c4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382775 --package gtk4 --package glib-networking --package at-spi2-core --package libsecret --skip-package-regex .*`
+
+---
+### `x86_64-linux`

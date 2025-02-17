@@ -1,27 +1,37 @@
-From: "Pleune" <Pleune@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: immich-machine-learning-1.118.2
-Date: Sun, 16 Feb 2025 15:19:34 +0000
-Message-ID: <352113.c2661478522@nixpkgs.nixlore.dev>
-In-Reply-To: <352113@nixpkgs.nixlore.dev>
-References: <352113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaylock-plugin: init at unstable-2025-01-28
+Date: Mon, 17 Feb 2025 09:25:11 +0000
+Message-ID: <352330.rc1957887681@nixpkgs.nixlore.dev>
+In-Reply-To: <352330.patch.40386f1a37ac@nixpkgs.nixlore.dev>
+References: <352330@nixpkgs.nixlore.dev> <352330.patch.40386f1a37ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352113#issuecomment-2661478522
-X-GitHub-Login: Pleune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352330#discussion_r1957887681
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/by-name/sw/swaylock-plugin/package.nix b/pkgs/by-name/sw/swaylock-plugin/package.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +    pam
+> +    systemd
+> +    wayland
+> +    wayland-protocols
+> +  ];
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/swaylock-plugin --suffix PATH : ${lib.getBin swaybg}
+
+Currently seeing
+
 ```
-  # https://github.com/NixOS/nixpkgs/issues/352113
-  immich-machine-learning = prev.immich-machine-learning.overrideAttrs (old: {
-    disabledTests = (old.disabledTests or [ ]) ++ [
-      # This tries to setup a GPU context
-      "test_sets_default_sess_options"
-    ];
-  });
+$ ./result/bin/swaylock-plugin 
+Forked background plugin (pid = 10994): swaybg -c '#ffffff' -o '*' -i '/nix/store/lknmh8fb86r2if9czmr9k57sd8p77syl-pastel.png' -m fill
+sh: line 1: swaybg: command not found
 ```
 
-Seems to work. I'll submit a PR once I get everything tested
-
-Edit: it compiles and runs fine, but is not actually using cuda. I'll keep looking in to it
+```suggestion
+    wrapProgram $out/bin/swaylock-plugin --suffix PATH : ${lib.getBin swaybg}/bin
+```

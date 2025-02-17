@@ -1,30 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/modules/config/nix-channel.nix: doesn't create /nix/var/nix/profiles/per-user/root/channels
-Date: Mon, 17 Feb 2025 17:17:24 +0000
-Message-ID: <382714.c2663707597@nixpkgs.nixlore.dev>
-In-Reply-To: <382714@nixpkgs.nixlore.dev>
-References: <382714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 4621 -> 4731
+Date: Mon, 17 Feb 2025 17:17:48 +0000
+Message-ID: <382746.merged.1739812668@nixpkgs.nixlore.dev>
+In-Reply-To: <382746@nixpkgs.nixlore.dev>
+References: <382746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382714#issuecomment-2663707597
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382746
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently I use unstable but process should be the same except https url
-
-```
-[kcynk@77a5a1:~]$ sudo nix-channel --list 
-nixos https://nixos.org/channels/nixos-unstable
-
-[kcynk@77a5a1:~]$ nix-channel --list 
-
-[kcynk@77a5a1:~]$ 
-
-```
-
-```
-sudo nix-channel --add https://nixos.org/channels/nixos-unstable nixos
-sudo nix-channel --update
-```
+Merged into master as 13838eaa39d71717d298e627ad0f2031f76c77b9.

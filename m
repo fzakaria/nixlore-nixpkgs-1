@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: telegram-desktop: UI glitches after certain actions
-Date: Mon, 17 Feb 2025 23:08:02 +0000
-Message-ID: <382955.c2664206080@nixpkgs.nixlore.dev>
-In-Reply-To: <382955@nixpkgs.nixlore.dev>
-References: <382955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] kube-review: init at 0.4.0
+Date: Mon, 17 Feb 2025 23:08:31 +0000
+Message-ID: <382969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382955#issuecomment-2664206080
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382969
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly related: https://github.com/NixOS/nixpkgs/issues/382543
+Bot-based backport to `release-24.11`, triggered by a label in #382713.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382969
+base-commit: 85142e3f1f7483ffbbacdccbb2257f5b35259da4

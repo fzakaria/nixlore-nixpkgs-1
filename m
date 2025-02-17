@@ -1,17 +1,15 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] committed: 1.1.2 -> 1.1.5
-Date: Sat, 15 Feb 2025 22:09:10 +0000
-Message-ID: <376192.r2619501902@nixpkgs.nixlore.dev>
-In-Reply-To: <376192@nixpkgs.nixlore.dev>
-References: <376192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mc: 4.8.32 -> 4.8.33
+Date: Mon, 17 Feb 2025 00:29:19 +0000
+Message-ID: <376252.merged.1739752159@nixpkgs.nixlore.dev>
+In-Reply-To: <376252@nixpkgs.nixlore.dev>
+References: <376252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376192#pullrequestreview-2619501902
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376252
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
+Merged into master as 03a2973c4ba8658b68de7a1e415d3ad565ef4f68.

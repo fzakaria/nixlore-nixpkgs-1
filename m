@@ -1,19 +1,26 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9s: 0.32.7 -> 0.40.3
-Date: Mon, 17 Feb 2025 08:41:28 +0000
-Message-ID: <382777.r2620369843@nixpkgs.nixlore.dev>
-In-Reply-To: <382777@nixpkgs.nixlore.dev>
-References: <382777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftop: 0.5.2 -> 0.6.0
+Date: Mon, 17 Feb 2025 08:44:17 +0000
+Message-ID: <382706.c2662423258@nixpkgs.nixlore.dev>
+In-Reply-To: <382706@nixpkgs.nixlore.dev>
+References: <382706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382777#pullrequestreview-2620369843
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382706#issuecomment-2662423258
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: markus1189 <markus1189@users.noreply.github.com>
+Command: `nixpkgs-review pr 382706`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bpftop

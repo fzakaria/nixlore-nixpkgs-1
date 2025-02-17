@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "aashish2057" <aashish2057@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.clr-loader: fix build
-Date: Mon, 17 Feb 2025 16:42:25 +0000
-Message-ID: <381763.merged.1739810545@nixpkgs.nixlore.dev>
-In-Reply-To: <381763@nixpkgs.nixlore.dev>
-References: <381763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostty: 1.1.0 -> 1.1.2
+Date: Mon, 17 Feb 2025 17:41:01 +0000
+Message-ID: <381855.c2663769652@nixpkgs.nixlore.dev>
+In-Reply-To: <381855@nixpkgs.nixlore.dev>
+References: <381855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381763
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381855#issuecomment-2663769652
+X-GitHub-Login: aashish2057
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de54c3f0316806e27cbd8009b942b32a998299fe.
+The aarch64-darwin build of this [failed](https://github.com/NixOS/nixpkgs/pull/381855#issuecomment-2657848013), and currently you cannot build ghostty 1.1.2 with nix-darwin as it has been marked broken.

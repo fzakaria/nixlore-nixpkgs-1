@@ -1,39 +1,47 @@
 From: "Vonfry" <dev@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] fcitx5-unikey: 5.1.5 -> 5.1.6
-Date: Mon, 17 Feb 2025 11:25:22 +0000
-Message-ID: <382800.patch.267fdbca4203@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] fcitx5-mcbopomofo: 2.8.1 -> 2.9.0
+Date: Mon, 17 Feb 2025 11:25:23 +0000
+Message-ID: <382800.patch.40f304af0dd0@nixpkgs.nixlore.dev>
 In-Reply-To: <382800@nixpkgs.nixlore.dev>
 References: <382800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382800/commits/267fdbca4203c29240d1d643f365b335a5944c06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382800/commits/40f304af0dd040fbf6df97b774612409e97f6f4e
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fcitx/fcitx5-unikey/compare/5.1.5...5.1.6
 ---
- pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fc/fcitx5-mcbopomofo/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix
-index 07ae7b36fb77..c6b43043956b 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/by-name/fc/fcitx5-mcbopomofo/package.nix b/pkgs/by-name/fc/fcitx5-mcbopomofo/package.nix
+index e5b499f20f8a..fe64e911576b 100644
+--- a/pkgs/by-name/fc/fcitx5-mcbopomofo/package.nix
++++ b/pkgs/by-name/fc/fcitx5-mcbopomofo/package.nix
+@@ -15,13 +15,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "fcitx5-unikey";
--  version = "5.1.5";
-+  version = "5.1.6";
+   pname = "fcitx5-mcbopomofo";
+-  version = "2.8.1";
++  version = "2.9.0";
  
    src = fetchFromGitHub {
-     owner = "fcitx";
-     repo = "fcitx5-unikey";
+     owner = "openvanilla";
+     repo = "fcitx5-mcbopomofo";
      rev = version;
--    hash = "sha256-CcyDK+knBXh2P+g3aB0Cv8F5BX7uCRbYwHjMEYo9k8A=";
-+    hash = "sha256-hx3GXoloO3eQP9yhLY8v1ahwvOTCe5XcBey+ZbReRjE=";
+-    hash = "sha256-4z6kSzmtuypbT7oXBJqiOMwU6PVRH+vEBYcBWtv4fGE=";
++    hash = "sha256-xW3nxAfhdW7S0UJNl/NKhB1vzm0mMd92cA5ksPn7+QI=";
    };
  
    nativeBuildInputs = [
+@@ -39,8 +39,6 @@ stdenv.mkDerivation rec {
+     json_c
+   ];
+ 
+-  strictDeps = true;
+-
+   cmakeFlags = [
+     "-DCMAKE_BUILD_TYPE=Release"
+   ];

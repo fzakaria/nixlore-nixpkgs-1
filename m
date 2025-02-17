@@ -1,34 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php84: 8.4.3 -> 8.4.4
-Date: Mon, 17 Feb 2025 20:28:20 +0000
-Message-ID: <382917.patch.99ca386d43bd@nixpkgs.nixlore.dev>
-In-Reply-To: <382917@nixpkgs.nixlore.dev>
-References: <382917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.23.2 -> 1.23.3
+Date: Mon, 17 Feb 2025 20:28:21 +0000
+Message-ID: <382910.r2621904346@nixpkgs.nixlore.dev>
+In-Reply-To: <382910@nixpkgs.nixlore.dev>
+References: <382910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382917/commits/99ca386d43bdb0f0f1eb24062e4adfaa8e1ec4d7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382910#pullrequestreview-2621904346
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 337756615375efc27d8c745629781011924c1632)
----
- pkgs/development/interpreters/php/8.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/interpreters/php/8.4.nix b/pkgs/development/interpreters/php/8.4.nix
-index 84dadc68968e..48c7aa01d9d2 100644
---- a/pkgs/development/interpreters/php/8.4.nix
-+++ b/pkgs/development/interpreters/php/8.4.nix
-@@ -4,8 +4,8 @@ let
-   base = callPackage ./generic.nix (
-     _args
-     // {
--      version = "8.4.3";
--      hash = "sha256-1rEjedHx3yFtGTKECjGxT+0eD8fo2x6dF5X3Wh516tk=";
-+      version = "8.4.4";
-+      hash = "sha256-GSoyX9PKCbbFKN1gFO4H2APDFiUU1LsNPgmB0ArHAOw=";
-     }
-   );
- in
+```console
+$ nix build -f nixpkgs/ gitea.passthru.tests --print-out-paths
+/nix/store/kynnjf6l9dslikz3ibhkbrnk5h9k9ymw-vm-test-run-gitea-postgres
+/nix/store/4iz3nzd61rngwri1nh671yb2y16yhg44-vm-test-run-gitea-mysql
+/nix/store/8a5jklp4qbssvqb0mjhsh55wnhaxfgf0-vm-test-run-gitea-sqlite3
+```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382910`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gitea
+- gitea.data
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

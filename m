@@ -1,15 +1,40 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_004/100]_libretro.nestopia:_0-unstable-2025-01-19_->_0-u?= =?utf-8?q?nstable-2025-02-22_(#3=E2=80=A6?=
-Date: Mon, 17 Feb 2025 14:43:50 +0000
-Message-ID: <382840.patch.92a278b6b222@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python312Packages.commitizen: 4.2.2 -> 4.4.1
+Date: Mon, 17 Feb 2025 14:43:51 +0000
+Message-ID: <382840.patch.db29c8208801@nixpkgs.nixlore.dev>
 In-Reply-To: <382840@nixpkgs.nixlore.dev>
 References: <382840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382840/commits/92a278b6b2221079e6ef1125a98b05011facdd2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382840/commits/db29c8208801ef68b5ca1ec849a39b8450df3259
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 92a278b6b2221079e6ef1125a98b05011facdd2d is a merge and has no patch of its own.]
+---
+ pkgs/development/python-modules/commitizen/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/commitizen/default.nix b/pkgs/development/python-modules/commitizen/default.nix
+index 919d8ff0b29d..242d6cb855d2 100644
+--- a/pkgs/development/python-modules/commitizen/default.nix
++++ b/pkgs/development/python-modules/commitizen/default.nix
+@@ -31,7 +31,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "commitizen";
+-  version = "4.2.2";
++  version = "4.4.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -40,7 +40,7 @@ buildPythonPackage rec {
+     owner = "commitizen-tools";
+     repo = "commitizen";
+     tag = "v${version}";
+-    hash = "sha256-mdN9HTL3g59jdap1VU9pLFCHQowbHxZFaRLtiBiIIQI=";
++    hash = "sha256-nKX5mMqcUcQfL0r0uVj2tFTW3qaSCx42roSV6qaf0yU=";
+   };
+ 
+   pythonRelaxDeps = [

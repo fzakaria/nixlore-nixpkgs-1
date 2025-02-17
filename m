@@ -1,19 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owncast: 0.1.3 -> 0.2.0
-Date: Sun, 16 Feb 2025 21:15:17 +0000
-Message-ID: <373095.c2661621518@nixpkgs.nixlore.dev>
-In-Reply-To: <373095@nixpkgs.nixlore.dev>
-References: <373095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: add `types.pathWith`
+Date: Mon, 17 Feb 2025 02:56:18 +0000
+Message-ID: <373287.c2661845564@nixpkgs.nixlore.dev>
+In-Reply-To: <373287@nixpkgs.nixlore.dev>
+References: <373287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373095#issuecomment-2661621518
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373287#issuecomment-2661845564
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub API error (#371492):
-@MayNiklas merge failed:
-```
-403 Forbidden: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"403"}
-```
+Looking good to me. Thanks for the improvements.
+
+The error in case of `inStore = false, value = ./some/path` is sitll a little confusing. But that should be fixed in the module system by improving type error handling in a different PR.

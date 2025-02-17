@@ -1,15 +1,56 @@
-From: "sudoer777" <sudoer777@users.noreply.github.com>
+From: "Keyhoh" <Keyhoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_signal-desktop(aarch64-linux)_7.36.0_?= =?utf-8?q?=E2=86=92_7.42.0?=
-Date: Mon, 17 Feb 2025 23:38:45 +0000
-Message-ID: <382881.c2664233580@nixpkgs.nixlore.dev>
-In-Reply-To: <382881@nixpkgs.nixlore.dev>
-References: <382881@nixpkgs.nixlore.dev>
+Subject: Package request: NOTONOTO35, NOTONOTO Console
+Date: Mon, 17 Feb 2025 23:39:37 +0000
+Message-ID: <382976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382881#issuecomment-2664233580
-X-GitHub-Login: sudoer777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382976
+X-GitHub-Login: Keyhoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's aarch64 builds for Fedora that are up-to-date, which is what I was using previously: https://copr.fedorainfracloud.org/coprs/useidel/signal-desktop/build/8650608/ It's the wrong platform though so I don't know if this is useful at all.
+### Describe the package
+
+Options for NOTONOTO built with `--35` or `--console` like notonoto-hs
+
+### Upstream homepage
+
+https://github.com/yuru7/NOTONOTO
+
+### Source URL
+
+https://github.com/yuru7/NOTONOTO
+
+### License
+
+SIL Open Font License 1.1
+
+### Platforms
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/382976

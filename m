@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koto: init at 0.15.2
-Date: Mon, 17 Feb 2025 23:20:16 +0000
-Message-ID: <382328.c2664217249@nixpkgs.nixlore.dev>
-In-Reply-To: <382328@nixpkgs.nixlore.dev>
-References: <382328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.{sumo,numericalunits}: fix build
+Date: Mon, 17 Feb 2025 23:26:28 +0000
+Message-ID: <382481.merged.1739834788@nixpkgs.nixlore.dev>
+In-Reply-To: <382481@nixpkgs.nixlore.dev>
+References: <382481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382328#issuecomment-2664217249
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382481
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #382973
+Merged into master as 421be36d5cac150afff90685b801994ce4ecf9a4.

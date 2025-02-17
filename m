@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libosmocore: 1.10.1 -> 1.11.0
-Date: Mon, 17 Feb 2025 14:08:45 +0000
-Message-ID: <382830.patch.983ef339d086@nixpkgs.nixlore.dev>
-In-Reply-To: <382830@nixpkgs.nixlore.dev>
-References: <382830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backblaze-b2: 4.2.0 -> 4.3.0
+Date: Mon, 17 Feb 2025 14:09:26 +0000
+Message-ID: <382803.merged.1739801366@nixpkgs.nixlore.dev>
+In-Reply-To: <382803@nixpkgs.nixlore.dev>
+References: <382803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382830/commits/983ef339d08621e1ec16c958b90bc0739959bf7e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382803
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libosmocore/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libosmocore/package.nix b/pkgs/by-name/li/libosmocore/package.nix
-index 1a7a4a5b1683..368853d48455 100644
---- a/pkgs/by-name/li/libosmocore/package.nix
-+++ b/pkgs/by-name/li/libosmocore/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libosmocore";
--  version = "1.10.1";
-+  version = "1.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "osmocom";
-     repo = "libosmocore";
-     rev = version;
--    hash = "sha256-CIbmCZJA/F86L1v3J1mpB15kHVDFUbhFUxaYFys8xCQ=";
-+    hash = "sha256-W5XLiIgevGtHRjrRTx/7rnPYacOAW9QJW0rocyWgFt4=";
-   };
- 
-   postPatch = ''
+Merged into master as ac7095121910b8264b8c40560f79b483ad4ef16c.

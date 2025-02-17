@@ -1,31 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aliyun-cli: 3.0.211 -> 3.0.252
-Date: Mon, 17 Feb 2025 00:57:41 +0000
-Message-ID: <382384.rc1957466265@nixpkgs.nixlore.dev>
-In-Reply-To: <382384.patch.bc241eb40573@nixpkgs.nixlore.dev>
-References: <382384@nixpkgs.nixlore.dev> <382384.patch.bc241eb40573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] postgresql: 13.18 -> 13.20, 14.15 -> 14.17, 15.10 -> 15.12, 16.6 -> 16.8, 17.2 -> 17.4
+Date: Mon, 17 Feb 2025 01:04:44 +0000
+Message-ID: <382282.c2661737950@nixpkgs.nixlore.dev>
+In-Reply-To: <382282@nixpkgs.nixlore.dev>
+References: <382282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382384#discussion_r1957466265
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382282#issuecomment-2661737950
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/aliyun-cli/package.nix b/pkgs/by-name/al/aliyun-cli/package.nix
-> @@ -26,16 +28,20 @@ buildGoModule rec {
->      "-X github.com/aliyun/aliyun-cli/cli.Version=${version}"
->    ];
->  
-> +  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
-> +
->    postInstall = ''
-> -    mv $out/bin/main $out/bin/aliyun
-> +    install -Dm755 $out/bin/main $out/bin/aliyun
+https://www.postgresql.org/message-id/272abbd9-d24c-49f1-8b61-83721906aa3b@postgresql.org
 
-```
-/nix/store/m95mdvs86kfb1f9qnapvls200dilzxj8-aliyun-cli-3.0.252
-└── bin
-    ├── aliyun
-    └── main
-```
+Looks like the security fix introduced a regression.

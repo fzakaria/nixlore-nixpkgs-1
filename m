@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lightspark: 0.8.7 -> 0.9.0
-Date: Mon, 17 Feb 2025 01:05:13 +0000
-Message-ID: <382705.patch.3c55515b3166@nixpkgs.nixlore.dev>
-In-Reply-To: <382705@nixpkgs.nixlore.dev>
-References: <382705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] textual: disable failing test
+Date: Mon, 17 Feb 2025 01:08:28 +0000
+Message-ID: <382679.rc1957469912@nixpkgs.nixlore.dev>
+In-Reply-To: <382679.patch.db80889893b8@nixpkgs.nixlore.dev>
+References: <382679@nixpkgs.nixlore.dev> <382679.patch.db80889893b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382705/commits/3c55515b3166ae28db52b4e7908249f0391777a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382679#discussion_r1957469912
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lightspark/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
+> @@ -92,6 +92,8 @@ buildPythonPackage rec {
+>        # https://github.com/Textualize/textual/issues/5327
+>        "test_cursor_page_up"
+>        "test_cursor_page_down"
+> +
+> +      "test_async_reactive_watch_callbacks_go_on_the_watcher"
 
-diff --git a/pkgs/by-name/li/lightspark/package.nix b/pkgs/by-name/li/lightspark/package.nix
-index 4f73bf561ef2..89d6900fba94 100644
---- a/pkgs/by-name/li/lightspark/package.nix
-+++ b/pkgs/by-name/li/lightspark/package.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lightspark";
--  version = "0.8.7";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "lightspark";
-     repo = "lightspark";
-     rev = version;
--    hash = "sha256-qX/ft9slWTbvuSyi2jB6YC7D7QTtCybL/dTo1dJp3pQ=";
-+    hash = "sha256-2+Kmwj2keCMR7UbKbY6UvrkX4CnW61elres8ltiZuUg=";
-   };
- 
-   postPatch = ''
+The error message shows that the test fails on Python3.12, but this set of ignored tests is only added for Python >= 3.13, so I don't think this is correct.
+
+Furthermore I'm not sure that this is the correct list to add the ignored test to (assuming you mean to show that issue 5327 is the root-cause?)
+The error messages in that issue don't match this one (RuntimeError: There is no current event loop in thread 'MainThread'.)
+I think issue 5511 would be a better match; you'd have to add a new list for that, if you wish to indicate the cause of the failing test. I'm open to correction ofc :)

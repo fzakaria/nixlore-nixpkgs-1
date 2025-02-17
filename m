@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mdtraj: 1.10.2 -> 1.10.3
-Date: Mon, 17 Feb 2025 22:53:29 +0000
-Message-ID: <382552.merged.1739832809@nixpkgs.nixlore.dev>
-In-Reply-To: <382552@nixpkgs.nixlore.dev>
-References: <382552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] image2display: init at 1.1.6.0
+Date: Mon, 17 Feb 2025 22:53:49 +0000
+Message-ID: <382537.rc1958836579@nixpkgs.nixlore.dev>
+In-Reply-To: <382537.patch.9c5f86aa9a50@nixpkgs.nixlore.dev>
+References: <382537@nixpkgs.nixlore.dev> <382537.patch.9c5f86aa9a50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382552
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382537#discussion_r1958836579
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 425ba87a7da673be748a68cda24f6055e364e54b.
+> diff --git a/pkgs/by-name/im/image2display/package.nix b/pkgs/by-name/im/image2display/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  projectFile = "Image2Display/Image2Display/Image2Display.csproj";
+> +
+> +  postFixup = ''
+> +    rm $out/bin/libAvaloniaNative.*
+> +    rm $out/bin/libHarfBuzzSharp.*
+> +    rm $out/bin/libSkiaSharp.*
+
+One of those rm is not matching any files

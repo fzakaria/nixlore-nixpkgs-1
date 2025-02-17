@@ -1,51 +1,21 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] firefox, thunderbird: enable wrapped derivations for darwin
-Date: Mon, 17 Feb 2025 03:52:47 +0000
-Message-ID: <377863.c2661907823@nixpkgs.nixlore.dev>
-In-Reply-To: <377863@nixpkgs.nixlore.dev>
-References: <377863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_12_6: init at 12.6.0
+Date: Mon, 17 Feb 2025 09:04:46 +0000
+Message-ID: <377991.c2662469665@nixpkgs.nixlore.dev>
+In-Reply-To: <377991@nixpkgs.nixlore.dev>
+References: <377991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377863#issuecomment-2661907823
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377991#issuecomment-2662469665
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Rebased.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> Makes a lot of sense. Is there a compatibility list somewhere?
 
-Command: `nixpkgs-review pr 377863`
+Torch builds against a wide range of versions, but only provides prebuilt binaries for (typically) three CUDA versions. We are experimenting with using Nix to build Python extensions for non-Nix systems (because Nix makes it so much easier to build against multiple versions, old glibc, etc.), but to support users on non-Nix systems we have to build for the CUDA versions that the Torch project provides precompiled wheels for. E.g.:
 
----
-### `aarch64-darwin`
-
-  :x: 3 packages failed to build:
-
-- thunderbird (thunderbird-128, thunderbird-esr)
-- thunderbird-128-unwrapped
-- thunderbird-128-unwrapped.symbols
-
-  :white_check_mark: 20 packages built:
-
-- firefox
-- firefox-beta
-- firefox-beta-unwrapped
-- firefox-beta-unwrapped.symbols
-- firefox-devedition
-- firefox-devedition-unwrapped
-- firefox-devedition-unwrapped.symbols
-- firefox-esr
-- firefox-esr-128-unwrapped
-- firefox-esr-128-unwrapped.symbols
-- firefox-mobile
-- firefox-unwrapped
-- firefox-unwrapped.symbols
-- floorp
-- floorp-unwrapped
-- librewolf
-- librewolf-unwrapped
-- thunderbird-latest
-- thunderbird-latest-unwrapped
-- thunderbird-latest-unwrapped.symbols
+https://huggingface.co/kernels-community/activation/tree/main/build

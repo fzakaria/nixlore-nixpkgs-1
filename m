@@ -1,94 +1,86 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] python312Packages.pydicom-seg: mark as broken
-Date: Mon, 17 Feb 2025 09:41:41 +0000
-Message-ID: <382788.patch.d82a1958bb71@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] python312Packages.deid: 0.3.25 -> 0.4.0
+Date: Mon, 17 Feb 2025 09:41:42 +0000
+Message-ID: <382788.patch.efbeabd3cc08@nixpkgs.nixlore.dev>
 In-Reply-To: <382788@nixpkgs.nixlore.dev>
 References: <382788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382788/commits/d82a1958bb7154754dd7cfb2c9a7043ef6052af1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382788/commits/efbeabd3cc08989430b5235151f9a961f1cd9693
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pydicom-seg/default.nix    | 30 ++++++++++++-------
- 1 file changed, 19 insertions(+), 11 deletions(-)
+Diff:
+https://github.com/pydicom/deid/compare/830966d52846c6b721fabb4cc1c75f39eabd55cc...14d1e4eb70f2c9fda43fca411794be9d8a5a8516
 
-diff --git a/pkgs/development/python-modules/pydicom-seg/default.nix b/pkgs/development/python-modules/pydicom-seg/default.nix
-index 420c4505e706..0797548a190f 100644
---- a/pkgs/development/python-modules/pydicom-seg/default.nix
-+++ b/pkgs/development/python-modules/pydicom-seg/default.nix
-@@ -3,13 +3,18 @@
+Changelog: https://github.com/pydicom/deid/blob/0.4.0/CHANGELOG.md
+---
+ .../python-modules/deid/default.nix           | 22 +++++++++----------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/deid/default.nix b/pkgs/development/python-modules/deid/default.nix
+index 8d60dd9aa3e9..4158e30b6948 100644
+--- a/pkgs/development/python-modules/deid/default.nix
++++ b/pkgs/development/python-modules/deid/default.nix
+@@ -2,22 +2,20 @@
+   lib,
    buildPythonPackage,
    fetchFromGitHub,
-   fetchpatch,
 -  pythonOlder,
--  pytest7CheckHook,
-+
-+  # build-system
-   poetry-core,
-+
-+  # dependencies
-   jsonschema,
-   numpy,
+-  pytestCheckHook,
++  setuptools,
+   matplotlib,
    pydicom,
-   simpleitk,
-+
-+  # tests
+   python-dateutil,
+-  setuptools,
 +  pytestCheckHook,
++  versionCheckHook,
  }:
  
+ let
+-  deid-data = buildPythonPackage rec {
++  deid-data = buildPythonPackage {
+     pname = "deid-data";
+     version = "unstable-2022-12-06";
+     pyproject = true;
+ 
+-    disabled = pythonOlder "3.7";
+-
+     build-system = [ setuptools ];
+ 
+     dependencies = [ pydicom ];
+@@ -39,18 +37,16 @@ let
+ in
  buildPythonPackage rec {
-@@ -17,14 +22,12 @@ buildPythonPackage rec {
-   version = "0.4.1";
+   pname = "deid";
+-  version = "0.3.25";
++  version = "0.4.0";
    pyproject = true;
  
 -  disabled = pythonOlder "3.7";
 -
+   # Pypi version has no tests
    src = fetchFromGitHub {
-     owner = "razorx89";
+     owner = "pydicom";
 -    repo = pname;
-+    repo = "pydicom-seg";
-     tag = "v${version}";
--    hash = "sha256-2Y3fZHKfZqdp5EU8HfVsmJ5JFfVGZuAR7+Kj7qaTiPM=";
-     fetchSubmodules = true;
-+    hash = "sha256-2Y3fZHKfZqdp5EU8HfVsmJ5JFfVGZuAR7+Kj7qaTiPM=";
++    repo = "deid";
+     # the github repo does not contain Pypi version tags:
+-    rev = "830966d52846c6b721fabb4cc1c75f39eabd55cc";
+-    hash = "sha256-+slwnQSeRHpoCsvZ24Gq7rOBpQL37a6Iqrj4Mqj6PCo=";
++    rev = "14d1e4eb70f2c9fda43fca411794be9d8a5a8516";
++    hash = "sha256-YsLWHIO6whcBQriMYb0tDD9s/RrxlfeKGORF1UCOilI=";
    };
  
-   patches = [
-@@ -36,7 +39,10 @@ buildPythonPackage rec {
-     })
+   build-system = [ setuptools ];
+@@ -64,7 +60,9 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     deid-data
+     pytestCheckHook
++    versionCheckHook
    ];
++  versionCheckProgramArg = [ "--version" ];
  
--  pythonRelaxDeps = [ "jsonschema" ];
-+  pythonRelaxDeps = [
-+    "jsonschema"
-+    "numpy"
-+  ];
+   pythonImportsCheck = [ "deid" ];
  
-   build-system = [ poetry-core ];
- 
-@@ -47,15 +53,17 @@ buildPythonPackage rec {
-     simpleitk
-   ];
- 
--  nativeCheckInputs = [ pytest7CheckHook ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "pydicom_seg" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Medical segmentation file reading and writing";
-     homepage = "https://github.com/razorx89/pydicom-seg";
-     changelog = "https://github.com/razorx89/pydicom-seg/releases/tag/v${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ bcdarwin ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ bcdarwin ];
-+    # ModuleNotFoundError: No module named 'pydicom._storage_sopclass_uids'
-+    broken = true;
-   };
- }

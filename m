@@ -1,15 +1,17 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.pygtk: fix build with `-fpermissive`
-Date: Mon, 17 Feb 2025 05:33:32 +0000
-Message-ID: <368107.c2662100326@nixpkgs.nixlore.dev>
-In-Reply-To: <368107@nixpkgs.nixlore.dev>
-References: <368107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nekoray: 3.26 -> 4.0.1
+Date: Mon, 17 Feb 2025 06:06:22 +0000
+Message-ID: <368385.r2620104723@nixpkgs.nixlore.dev>
+In-Reply-To: <368385@nixpkgs.nixlore.dev>
+References: <368385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368107#issuecomment-2662100326
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368385#pullrequestreview-2620104723
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice! Thank you for picking this up!
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

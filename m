@@ -1,15 +1,39 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nhost-cli: 1.29.1 -> 1.29.3
-Date: Mon, 17 Feb 2025 00:15:00 +0000
-Message-ID: <382678.c2661697155@nixpkgs.nixlore.dev>
-In-Reply-To: <382678@nixpkgs.nixlore.dev>
-References: <382678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pex: 2.29.0 -> 2.33.1
+Date: Mon, 17 Feb 2025 00:17:41 +0000
+Message-ID: <382697.c2661699069@nixpkgs.nixlore.dev>
+In-Reply-To: <382697@nixpkgs.nixlore.dev>
+References: <382697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382678#issuecomment-2661697155
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382697#issuecomment-2661699069
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382697`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pex
+- python312Packages.pex.dist
+- python313Packages.pex
+- python313Packages.pex.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pex
+- python312Packages.pex.dist
+- python313Packages.pex
+- python313Packages.pex.dist

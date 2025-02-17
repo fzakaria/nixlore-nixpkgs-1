@@ -1,17 +1,29 @@
-From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2025-02-09
-Date: Mon, 17 Feb 2025 21:16:15 +0000
-Message-ID: <380680.c2664087680@nixpkgs.nixlore.dev>
-In-Reply-To: <380680@nixpkgs.nixlore.dev>
-References: <380680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfortivpn: 1.22.1 -> 1.23.1
+Date: Mon, 17 Feb 2025 22:34:51 +0000
+Message-ID: <380879.rc1958826639@nixpkgs.nixlore.dev>
+In-Reply-To: <380879.patch.3196edb3c7ef@nixpkgs.nixlore.dev>
+References: <380879@nixpkgs.nixlore.dev> <380879.patch.3196edb3c7ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380680#issuecomment-2664087680
-X-GitHub-Login: lafrenierejm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380879#discussion_r1958826639
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `lesstif` fails to build on `x86_64-linux` and `aarch-linux` (see #367248): https://hydra.nixos.org/build/289829017 https://hydra.nixos.org/build/289829015 Can this be fixed?
+> diff --git a/pkgs/by-name/op/openfortivpn/package.nix b/pkgs/by-name/op/openfortivpn/package.nix
+> @@ -12,13 +12,13 @@
+> [...]
+>    pname = "openfortivpn";
+> -  version = "1.22.1";
+> +  version = "1.23.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "adrienverge";
+>      repo = pname;
+>      rev = "v${version}";
 
-@smaret Just to clarify, the `lesstif` build is also failing on the current HEAD of `master` (c1198e1ada08783699063bd2f982570edb6a4488). That failure seems to be unrelated to any changes in staging.
+```suggestion
+    tag = "v${version}";
+```

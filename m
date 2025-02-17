@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sord: 0.16.16 -> 0.16.18
-Date: Mon, 17 Feb 2025 22:33:35 +0000
-Message-ID: <375253.c2664172652@nixpkgs.nixlore.dev>
-In-Reply-To: <375253@nixpkgs.nixlore.dev>
-References: <375253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boxflat: init at 1.27.1
+Date: Mon, 17 Feb 2025 22:49:03 +0000
+Message-ID: <375229.rc1958834348@nixpkgs.nixlore.dev>
+In-Reply-To: <375229.patch.214f6bd2bb6b@nixpkgs.nixlore.dev>
+References: <375229@nixpkgs.nixlore.dev> <375229.patch.214f6bd2bb6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375253#issuecomment-2664172652
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375229#discussion_r1958834348
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/bo/boxflat/package.nix b/pkgs/by-name/bo/boxflat/package.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +    copyDesktopItems
+> +    wrapGAppsHook4
+> +    gobject-introspection
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace requirements.txt \
+> +        --replace "psutil==6.1.0" "psutil==6.1.1"
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5219
+```suggestion
+      --replace-fail "psutil==6.1.0" "psutil==6.1.1"
+```

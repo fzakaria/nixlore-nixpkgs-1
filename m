@@ -1,103 +1,52 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "am-on" <am-on@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.textual: 1.0.0 -> 2.1.2
-Date: Mon, 17 Feb 2025 11:34:31 +0000
-Message-ID: <382551.c2662852397@nixpkgs.nixlore.dev>
-In-Reply-To: <382551@nixpkgs.nixlore.dev>
-References: <382551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/test-driver: fix reading command output for other distros
+Date: Mon, 17 Feb 2025 11:46:30 +0000
+Message-ID: <382260.c2662880115@nixpkgs.nixlore.dev>
+In-Reply-To: <382260@nixpkgs.nixlore.dev>
+References: <382260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382551#issuecomment-2662852397
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382260#issuecomment-2662880115
+X-GitHub-Login: am-on
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the 2.0.1 failure was fixed in 2.0.3
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382551`
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- isponsorblocktv
-- isponsorblocktv.dist
-
-  :white_check_mark: 71 packages built:
-
-- browsr
-- browsr.dist
-- dooit
-- dooit-extras
-- dooit-extras.dist
-- dooit.dist
-- frogmouth
-- frogmouth.dist
-- harlequin
-- harlequin.dist
-- isd
-- isd.dist
-- memray
-- memray.dist
-- mutmut
-- mutmut.dist
-- oterm
-- oterm.dist
-- posting
-- posting.dist
-- python312Packages.manifestoo
-- python312Packages.manifestoo.dist
-- python312Packages.pytest-textual-snapshot
-- python312Packages.pytest-textual-snapshot.dist
-- python312Packages.textual
-- python312Packages.textual-autocomplete
-- python312Packages.textual-autocomplete.dist
-- python312Packages.textual-dev
-- python312Packages.textual-dev.dist
-- python312Packages.textual-fastdatatable
-- python312Packages.textual-fastdatatable.dist
-- python312Packages.textual-serve
-- python312Packages.textual-serve.dist
-- python312Packages.textual-slider
-- python312Packages.textual-slider.dist
-- python312Packages.textual-textarea
-- python312Packages.textual-textarea.dist
-- python312Packages.textual-universal-directorytree
-- python312Packages.textual-universal-directorytree.dist
-- python312Packages.textual.dist
-- python313Packages.manifestoo
-- python313Packages.manifestoo.dist
-- python313Packages.pytest-textual-snapshot
-- python313Packages.pytest-textual-snapshot.dist
-- python313Packages.textual
-- python313Packages.textual-dev
-- python313Packages.textual-dev.dist
-- python313Packages.textual-fastdatatable
-- python313Packages.textual-fastdatatable.dist
-- python313Packages.textual-serve
-- python313Packages.textual-serve.dist
-- python313Packages.textual-slider
-- python313Packages.textual-slider.dist
-- python313Packages.textual-textarea
-- python313Packages.textual-textarea.dist
-- python313Packages.textual-universal-directorytree
-- python313Packages.textual-universal-directorytree.dist
-- python313Packages.textual.dist
-- rich-cli
-- rich-cli.dist
-- smassh
-- smassh.dist
-- streamcontroller
-- tftui
-- tftui.dist
-- toolong
-- toolong.dist
-- upiano
-- upiano.dist
-- wsrepl
-- wsrepl.dist
+Finally figured out a minimal example. The error is triggered only when running with sudo on ubuntu vm.
+```
+vm.execute("sudo bash -c \"echo 'Created foo → bar.\n' >&2 && echo 'foo' \"")
+```
+With this code it fails on:
+```
+Traceback (most recent call last):
+  File "/nix/store/0l539chjmcq5kdd43j6dgdjky4sjl7hl-python3-3.12.8/lib/python3.12/base64.py", line 37, in _bytes_from_decode_data
+    return s.encode('ascii')
+additionally exposed symbols:
+           ^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'ascii' codec can't encode character '\u2192' in position 12: ordinal not in range(128)
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "/nix/store/ahpc056hlclhnv4qrdlfb525pk3shnxw-nixos-test-driver-1.1/bin/.nixos-test-driver-wrapped", line 9, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/nix/store/ahpc056hlclhnv4qrdlfb525pk3shnxw-nixos-test-driver-1.1/lib/python3.12/site-packages/test_driver/__init__.py", line 146, in main
+    driver.run_tests()
+  File "/nix/store/ahpc056hlclhnv4qrdlfb525pk3shnxw-nixos-test-driver-1.1/lib/python3.12/site-packages/test_driver/driver.py", line 174, in run_tests
+    vm,
+    self.test_script()
+  File "/nix/store/ahpc056hlclhnv4qrdlfb525pk3shnxw-nixos-test-driver-1.1/lib/python3.12/site-packages/test_driver/driver.py", line 166, in test_script
+    exec(self.tests, symbols, None)
+  File "<string>", line 2, in <module>
+  File "/nix/store/ahpc056hlclhnv4qrdlfb525pk3shnxw-nixos-test-driver-1.1/lib/python3.12/site-packages/test_driver/machine.py", line 588, in execute
+    output = base64.b64decode(self._next_newline_closed_block_from_shell())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/0l539chjmcq5kdd43j6dgdjky4sjl7hl-python3-3.12.8/lib/python3.12/base64.py", line 83, in b64decode
+    s = _bytes_from_decode_data(s)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/0l539chjmcq5kdd43j6dgdjky4sjl7hl-python3-3.12.8/lib/python3.12/base64.py", line 39, in _bytes_from_decode_data
+    raise ValueError('string argument should contain only ASCII characters')
+ValueError: string argument should contain only ASCII characters
+    vlan1,
+    start_all, test_script, machines, vlans, driver, log, os, create_machine, subtest, run_tests, join_all, retry, serial_stdout_off, serial_stdout_on, polling_condition, Machine
+```
+Because it gets stderr that isn't base64 encoded and tries to decode it.

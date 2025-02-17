@@ -1,30 +1,20 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mxnet: don't try to build on darwin
-Date: Mon, 17 Feb 2025 18:44:50 +0000
-Message-ID: <382891.patch.2563f38d01ea@nixpkgs.nixlore.dev>
-In-Reply-To: <382891@nixpkgs.nixlore.dev>
-References: <382891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] outline: 0.81.1 -> 0.82.0
+Date: Mon, 17 Feb 2025 18:45:08 +0000
+Message-ID: <382892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382891/commits/2563f38d01ea1f18c8044d9395fcfb2bd61f33ad
-X-GitHub-Login: Pleune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382892
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/mxnet/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.11`, triggered by a label in #382347.
 
-diff --git a/pkgs/applications/science/math/mxnet/default.nix b/pkgs/applications/science/math/mxnet/default.nix
-index 64486df41151..83e20d2c129f 100644
---- a/pkgs/applications/science/math/mxnet/default.nix
-+++ b/pkgs/applications/science/math/mxnet/default.nix
-@@ -94,6 +94,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://mxnet.incubator.apache.org/";
-     maintainers = with maintainers; [ abbradar ];
-     license = licenses.asl20;
--    platforms = platforms.unix;
-+    platforms = platforms.linux;
-   };
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382892
+base-commit: 41bc1723c8789e9c46a1bb4897022f80d2cf147d

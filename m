@@ -1,27 +1,22 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages.jasmin: init at 2024.07.2
-Date: Mon, 17 Feb 2025 08:09:00 +0000
-Message-ID: <382064.rc1957780542@nixpkgs.nixlore.dev>
-In-Reply-To: <382064@nixpkgs.nixlore.dev>
-References: <382064@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2025 08:10:09 +0000
+Message-ID: <382064.rc1957781833@nixpkgs.nixlore.dev>
+In-Reply-To: <382064.patch.ab2c7b30fafd@nixpkgs.nixlore.dev>
+References: <382064@nixpkgs.nixlore.dev> <382064.patch.ab2c7b30fafd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382064#discussion_r1957780542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382064#discussion_r1957781833
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/jasmin-proofs/default.nix b/pkgs/development/coq-modules/jasmin-proofs/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  owner = "jasmin-lang";
-> +  repo = "jasmin";
-> +
-> +  inherit version;
-> +  defaultVersion =
-> +    with lib.versions;
-> +    lib.switch [ coq.version mathcomp.version ] [
-> +      { cases = [ (range "8.20" "8.20") (range "2.3" "2.3") ];
+> diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+> @@ -88,6 +88,7 @@ let
+>        ITree = callPackage ../development/coq-modules/ITree { };
+>        itree-io = callPackage ../development/coq-modules/itree-io { };
+>        json = callPackage ../development/coq-modules/json {};
+> +      jasmin-proofs = callPackage ../development/coq-modules/jasmin-proofs {};
 
-This is a bit restrictive. You can include Coq 8.19 for sure.
+Why `jasmin-proofs`? IMHO, `jasmin` would be more appropriate.

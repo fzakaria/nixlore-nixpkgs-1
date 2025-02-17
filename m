@@ -1,15 +1,27 @@
-From: "BANanaD3V" <BANanaD3V@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: audioling
-Date: Mon, 17 Feb 2025 13:16:43 +0000
-Message-ID: <382818.c2663113120@nixpkgs.nixlore.dev>
-In-Reply-To: <382818@nixpkgs.nixlore.dev>
-References: <382818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ginko: init at 0.0.8
+Date: Mon, 17 Feb 2025 13:17:24 +0000
+Message-ID: <382791.rc1958224715@nixpkgs.nixlore.dev>
+In-Reply-To: <382791.patch.0270ce345450@nixpkgs.nixlore.dev>
+References: <382791@nixpkgs.nixlore.dev> <382791.patch.0270ce345450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382818#issuecomment-2663113120
-X-GitHub-Login: BANanaD3V
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382791#discussion_r1958224715
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can package it once it's more usable or before that if a lot of people show interest
+> diff --git a/pkgs/by-name/gi/ginko/package.nix b/pkgs/by-name/gi/ginko/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "ginko";
+> +  version = "0.0.8";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Schottkyc137";
+> +    repo = "ginko";
+> +    rev = "v${version}";
+
+tag

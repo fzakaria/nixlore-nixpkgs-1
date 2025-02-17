@@ -1,15 +1,15 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dicom2nifti: fix build and add osbm as maintainer
-Date: Mon, 17 Feb 2025 21:19:21 +0000
-Message-ID: <381453.closed.1739827161@nixpkgs.nixlore.dev>
-In-Reply-To: <381453@nixpkgs.nixlore.dev>
-References: <381453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/services.mysql: fix wait for galera cluster sync to be done
+Date: Mon, 17 Feb 2025 21:27:50 +0000
+Message-ID: <381333.c2664102332@nixpkgs.nixlore.dev>
+In-Reply-To: <381333@nixpkgs.nixlore.dev>
+References: <381333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381453
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381333#issuecomment-2664102332
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+thanks for the update - I can wait :) (I was just not sure what your message meant, thx for clarification)

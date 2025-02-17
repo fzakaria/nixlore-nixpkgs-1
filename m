@@ -1,13 +1,13 @@
-From: "josh" <josh@users.noreply.github.com>
+From: "Foxboron" <Foxboron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] age-plugin-tpm: 0.2.0 -> 0.3.0
-Date: Mon, 17 Feb 2025 17:34:55 +0000
-Message-ID: <382630.rc1958600152@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2025 17:37:12 +0000
+Message-ID: <382630.rc1958605008@nixpkgs.nixlore.dev>
 In-Reply-To: <382630.rc1958314648@nixpkgs.nixlore.dev>
 References: <382630@nixpkgs.nixlore.dev> <382630.rc1958314648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382630#discussion_r1958600152
-X-GitHub-Login: josh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382630#discussion_r1958605008
+X-GitHub-Login: Foxboron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -    platforms = platforms.linux;
 > +    platforms = platforms.all;
 
-> If platforms.unix includes platforms without TPM support it's wrong.
+`age` is not dependent on hardware support though. `go-tpm` (which `age-plugin-tpm` uses) support Linux and Windows, so encrypt+decrypt *probably* works? Apple platforms does not support TPMs at all.
 
-@Foxboron Could someone use age + age-plugin-tpm on Windows to encrypt though? Decryption aside.
+Note I don't run Windows nor test things I write on there.

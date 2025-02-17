@@ -1,53 +1,123 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] magma: 2.7.2 -> 2.9.0
-Date: Mon, 17 Feb 2025 19:28:11 +0000
-Message-ID: <382904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] magma: 2.7.2 -> 2.9.0
+Date: Mon, 17 Feb 2025 19:28:12 +0000
+Message-ID: <382904.patch.98195c034005@nixpkgs.nixlore.dev>
+In-Reply-To: <382904@nixpkgs.nixlore.dev>
+References: <382904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382904/commits/98195c034005ac5b426d8316c292842a36b0f432
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- version update 2.7.2 -> 2.9.0
-  - magma-cuda-static builds just fine and also pytorch using this works fine
-
-- build 2.9.0 with rocmPackages_6
-  - magma-hip build is currently broken with rocmPackages_5 and rocmPackages_5 are going to be removed soon
-  - once rocmPackages_6 are updated to 6.3, the build should work
-  - the current build is broken anyway, so this is not worse than the current state
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/science/math/magma/generic.nix  | 23 +++++++------
+ .../libraries/science/math/magma/releases.nix | 33 ++++++++++++++++++-
+ 2 files changed, 45 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382904
-base-commit: 50e8d72ba23524ce78b95814a71ab3395f6453e5
+diff --git a/pkgs/development/libraries/science/math/magma/generic.nix b/pkgs/development/libraries/science/math/magma/generic.nix
+index 467bb07f53e1..6f0cdf91c52a 100644
+--- a/pkgs/development/libraries/science/math/magma/generic.nix
++++ b/pkgs/development/libraries/science/math/magma/generic.nix
+@@ -91,7 +91,7 @@ let
+       cudaArchitectures = (builtins.map flags.dropDot flags.cudaCapabilities);
+       minArch' = builtins.head (builtins.sort strings.versionOlder cudaArchitectures);
+     in
+-    # "75" -> "750"  Cf. https://bitbucket.org/icl/magma/src/f4ec79e2c13a2347eff8a77a3be6f83bc2daec20/CMakeLists.txt#lines-273
++    # "75" -> "750"  Cf. https://github.com/icl-utk-edu/magma/blob/v2.9.0/CMakeLists.txt#L200-L201
+     "${minArch'}0";
+ 
+ in
+@@ -116,13 +116,16 @@ stdenv.mkDerivation {
+   ];
+ 
+   # Fixup for the python test runners
+-  postPatch = ''
+-    patchShebangs ./testing/run_{tests,summarize}.py
+-    substituteInPlace ./testing/run_tests.py \
+-      --replace-fail \
+-        "print >>sys.stderr, cmdp, \"doesn't exist (original name: \" + cmd + \", precision: \" + precision + \")\"" \
+-        "print(f\"{cmdp} doesn't exist (original name: {cmd}, precision: {precision})\", file=sys.stderr)"
+-  '';
++  postPatch =
++    ''
++      patchShebangs ./testing/run_{tests,summarize}.py
++    ''
++    + lib.optionalString (strings.versionOlder version "2.9.0") ''
++      substituteInPlace ./testing/run_tests.py \
++        --replace-fail \
++          "print >>sys.stderr, cmdp, \"doesn't exist (original name: \" + cmd + \", precision: \" + precision + \")\"" \
++          "print(f\"{cmdp} doesn't exist (original name: {cmd}, precision: {precision})\", file=sys.stderr)"
++    '';
+ 
+   nativeBuildInputs =
+     [
+@@ -230,7 +233,8 @@ stdenv.mkDerivation {
+   meta = with lib; {
+     description = "Matrix Algebra on GPU and Multicore Architectures";
+     license = licenses.bsd3;
+-    homepage = "http://icl.cs.utk.edu/magma/index.html";
++    homepage = "https://icl.utk.edu/magma/";
++    changelog = "https://github.com/icl-utk-edu/magma/blob/v${version}/ReleaseNotes";
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ connorbaker ];
+ 
+@@ -240,7 +244,6 @@ stdenv.mkDerivation {
+       (cudaSupport && !static)
+       || !(cudaSupport || rocmSupport) # At least one back-end enabled
+       || (cudaSupport && rocmSupport) # Mutually exclusive
+-      || (cudaSupport && cudaOlder "9.0")
+       || (cudaSupport && strings.versionOlder version "2.7.1" && cudaPackages_11 == null);
+   };
+ }
+diff --git a/pkgs/development/libraries/science/math/magma/releases.nix b/pkgs/development/libraries/science/math/magma/releases.nix
+index 59f495d67109..beb1559e3762 100644
+--- a/pkgs/development/libraries/science/math/magma/releases.nix
++++ b/pkgs/development/libraries/science/math/magma/releases.nix
+@@ -1,7 +1,7 @@
+ # NOTE: Order matters! Put the oldest version first, and the newest version last.
+ # NOTE: Make sure the supportedGpuTargets are in order of oldest to newest.
+ #   You can update the supportedGpuTargets by looking at the CMakeLists.txt file.
+-#   HIP is here: https://bitbucket.org/icl/magma/src/f4ec79e2c13a2347eff8a77a3be6f83bc2daec20/CMakeLists.txt#lines-386
++#   HIP is here: https://github.com/icl-utk-edu/magma/blob/v2.9.0/CMakeLists.txt#L290
+ #   CUDA works around magma's wrappers and uses FindCUDAToolkit directly
+ [
+   {
+@@ -66,4 +66,35 @@
+       "1033"
+     ];
+   }
++  {
++    version = "2.9.0";
++    hash = "sha256-/3f9Nyaz3+w7+1V5CwZICqXMOEOWwts1xW/a5KgsZBw=";
++    supportedGpuTargets = [
++      "700"
++      "701"
++      "702"
++      "703"
++      "704"
++      "705"
++      "801"
++      "802"
++      "803"
++      "805"
++      "810"
++      "900"
++      "902"
++      "904"
++      "906"
++      "908"
++      "909"
++      "90c"
++      "1010"
++      "1011"
++      "1012"
++      "1030"
++      "1031"
++      "1032"
++      "1033"
++    ];
++  }
+ ]

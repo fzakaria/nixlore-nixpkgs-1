@@ -1,22 +1,26 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "VeilSilence" <VeilSilence@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.jasmin: init at 2024.07.2
-Date: Mon, 17 Feb 2025 17:19:45 +0000
-Message-ID: <382064.rc1958578905@nixpkgs.nixlore.dev>
-In-Reply-To: <382064.rc1958459946@nixpkgs.nixlore.dev>
-References: <382064@nixpkgs.nixlore.dev> <382064.rc1958459946@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: droidcam-obs
+Date: Mon, 17 Feb 2025 18:01:16 +0000
+Message-ID: <382509.c2663806536@nixpkgs.nixlore.dev>
+In-Reply-To: <382509@nixpkgs.nixlore.dev>
+References: <382509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382064#discussion_r1958578905
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382509#issuecomment-2663806536
+X-GitHub-Login: VeilSilence
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-> @@ -88,6 +88,7 @@ let
->        ITree = callPackage ../development/coq-modules/ITree { };
->        itree-io = callPackage ../development/coq-modules/itree-io { };
->        json = callPackage ../development/coq-modules/json {};
-> +      jasmin = callPackage ../development/coq-modules/jasmin {};
+> I've rebased, and updated to `2.3.4`. Builds fine, but I haven't tested if the plugin works as intended. Please let me know if it works for you.
 
-Apparently, I need to go back to ground school ;-)
+Build successfully, but plugin missing in obs. 
+```console
+20:45:31.394: os_dlopen(/nix/store/gnlyy6231dfazgdgz9n69jpj1qp1zgy6-obs-studio-plugins/lib/obs-plugins/droidcam-obs.so->/nix/store/gnlyy6231dfazgdgz9n69jpj1qp1zgy6-obs-studio-plugins/lib/obs-plugins/droidcam-obs.so): /nix/store/gnlyy6231dfazgdgz9n69jpj1qp1zgy6-obs-studio-plugins/lib/obs-plugins/droidcam-obs.so: undefined symbol: lockdownd_client_new
+20:45:31.394: 
+20:45:31.399: os_dlopen(/nix/store/gnlyy6231dfazgdgz9n69jpj1qp1zgy6-obs-studio-plugins/lib/obs-plugins/droidcam-obs.so->/nix/store/gnlyy6231dfazgdgz9n69jpj1qp1zgy6-obs-studio-plugins/lib/obs-plugins/droidcam-obs.so): /nix/store/gnlyy6231dfazgdgz9n69jpj1qp1zgy6-obs-studio-plugins/lib/obs-plugins/droidcam-obs.so: undefined symbol: lockdownd_client_new
+20:45:31.399: 
+20:45:31.399: Module '/nix/store/gnlyy6231dfazgdgz9n69jpj1qp1zgy6-obs-studio-plugins/lib/obs-plugins/droidcam-obs.so' not loaded
+```
+I have many other issues with the current OBS Studio in nixpkgs, so I'm not sure if this issue is in droidcam-obs or in the OBS. It looks like droidcam need `libimobiledevice` or smth?
+I'll try older obs version a bit later on

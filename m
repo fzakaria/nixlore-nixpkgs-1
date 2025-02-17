@@ -1,17 +1,31 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amnezia-vpn: 4.8.3.1 -> 4.8.3.2
-Date: Mon, 17 Feb 2025 05:40:00 +0000
-Message-ID: <382237.r2620073022@nixpkgs.nixlore.dev>
-In-Reply-To: <382237@nixpkgs.nixlore.dev>
-References: <382237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add ocamlPackages.nice_parser
+Date: Mon, 17 Feb 2025 05:46:15 +0000
+Message-ID: <382305.rc1957648926@nixpkgs.nixlore.dev>
+In-Reply-To: <382305.patch.0c1bca2d442c@nixpkgs.nixlore.dev>
+References: <382305@nixpkgs.nixlore.dev> <382305.patch.0c1bca2d442c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382237#pullrequestreview-2620073022
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382305#discussion_r1957648926
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/ocaml-modules/nice_parser/default.nix b/pkgs/development/ocaml-modules/nice_parser/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    menhir
+> +    ppx_jane
+> +    base
+> +    stdio
+> +    odoc
 
-Reviewed-by: sund3RRR <sund3RRR@users.noreply.github.com>
+```suggestion
+    stdio
+```
+
+The other libraries are not needed (see for instance https://raw.githubusercontent.com/smolkaj/nice-parser/refs/tags/1.0.0/src/dune).

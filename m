@@ -1,75 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "cjshearer" <cjshearer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.qcodes: 0.50.1 -> 0.51.0
-Date: Mon, 17 Feb 2025 16:12:33 +0000
-Message-ID: <382790.c2663555167@nixpkgs.nixlore.dev>
-In-Reply-To: <382790@nixpkgs.nixlore.dev>
-References: <382790@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_ideamaker_4.3.3.6560_=E2=86=92_5.1.4.8480?=
+Date: Mon, 17 Feb 2025 16:15:55 +0000
+Message-ID: <382796.c2663562858@nixpkgs.nixlore.dev>
+In-Reply-To: <382796@nixpkgs.nixlore.dev>
+References: <382796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382790#issuecomment-2663555167
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382796#issuecomment-2663562858
+X-GitHub-Login: cjshearer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382790`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.qcodes
-- python312Packages.qcodes-contrib-drivers
-- python312Packages.qcodes-contrib-drivers.dist
-- python312Packages.qcodes.dist
-- python313Packages.qcodes
-- python313Packages.qcodes-contrib-drivers
-- python313Packages.qcodes-contrib-drivers.dist
-- python313Packages.qcodes.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.qcodes
-- python312Packages.qcodes-contrib-drivers
-- python312Packages.qcodes-contrib-drivers.dist
-- python312Packages.qcodes.dist
-- python313Packages.qcodes
-- python313Packages.qcodes-contrib-drivers
-- python313Packages.qcodes-contrib-drivers.dist
-- python313Packages.qcodes.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.qcodes
-- python312Packages.qcodes-contrib-drivers
-- python312Packages.qcodes-contrib-drivers.dist
-- python312Packages.qcodes.dist
-- python313Packages.qcodes
-- python313Packages.qcodes-contrib-drivers
-- python313Packages.qcodes-contrib-drivers.dist
-- python313Packages.qcodes.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.qcodes
-- python312Packages.qcodes-contrib-drivers
-- python312Packages.qcodes-contrib-drivers.dist
-- python312Packages.qcodes.dist
-- python313Packages.qcodes
-- python313Packages.qcodes-contrib-drivers
-- python313Packages.qcodes-contrib-drivers.dist
-- python313Packages.qcodes.dist
+I've been working it recently - this one is rather tricky and I may just fallback to just wrapping the appimage so it runs in a FHS environment.

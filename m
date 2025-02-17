@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.weblate-language-data: 2024.16 -> 2025.2
-Date: Mon, 17 Feb 2025 11:27:08 +0000
-Message-ID: <369156.merged.1739791628@nixpkgs.nixlore.dev>
-In-Reply-To: <369156@nixpkgs.nixlore.dev>
-References: <369156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] poco: 1.13.3 -> 1.14.1
+Date: Mon, 17 Feb 2025 20:19:12 +0000
+Message-ID: <369312.c2664007399@nixpkgs.nixlore.dev>
+In-Reply-To: <369312@nixpkgs.nixlore.dev>
+References: <369312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369156
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369312#issuecomment-2664007399
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fd33fe51f40286627c65c7048e2e3fc1cec39a3.
+[And another one for mumble](https://github.com/trofi/nixpkgs/pull/8)
+
+As I was not yet able to find good documentation: At what time would I consider using a `propagatedBuildInput` for something like `utf8proc`? If all the libraries that use `poco` need it, should it then become a propagated dependency?

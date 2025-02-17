@@ -1,27 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "tiferrei" <tiferrei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/h2o: module init
-Date: Mon, 17 Feb 2025 09:24:45 +0000
-Message-ID: <382527.rc1957886907@nixpkgs.nixlore.dev>
-In-Reply-To: <382527.rc1957886496@nixpkgs.nixlore.dev>
-References: <382527@nixpkgs.nixlore.dev> <382527.rc1957886496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add ocamlPackages.nice_parser
+Date: Mon, 17 Feb 2025 09:33:14 +0000
+Message-ID: <382305.rc1957900821@nixpkgs.nixlore.dev>
+In-Reply-To: <382305.rc1957648926@nixpkgs.nixlore.dev>
+References: <382305@nixpkgs.nixlore.dev> <382305.rc1957648926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382527#discussion_r1957886907
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382305#discussion_r1957900821
+X-GitHub-Login: tiferrei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/h2o/vhost-options.nix b/nixos/modules/services/web-servers/h2o/vhost-options.nix
-> @@ -0,0 +1,129 @@
+> diff --git a/pkgs/development/ocaml-modules/nice_parser/default.nix b/pkgs/development/ocaml-modules/nice_parser/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> +          };
-> +        }
-> +      );
-> +      default = null;
-> +      description = "TLS options for virtual host";
-> +    };
+> +  };
 > +
-> +    config = mkOption {
+> +  propagatedBuildInputs = [
+> +    menhir
+> +    ppx_jane
+> +    base
+> +    stdio
+> +    odoc
 
-maybe config is also fine, if upstream uses that name :)
+Oh, indeed! I was being misguided by the [opam file](https://raw.githubusercontent.com/smolkaj/nice-parser/refs/tags/1.0.0/nice_parser.opam).

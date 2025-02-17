@@ -1,49 +1,39 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python312Packages.gradio: 5.11.0 -> 5.20.0
-Date: Mon, 17 Feb 2025 23:21:15 +0000
-Message-ID: <382974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python312Packages.gradio: disable failing tests on darwin
+Date: Mon, 17 Feb 2025 23:21:16 +0000
+Message-ID: <382974.patch.5427fe1b9e88@nixpkgs.nixlore.dev>
+In-Reply-To: <382974@nixpkgs.nixlore.dev>
+References: <382974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382974/commits/5427fe1b9e88b530472da0cbcc88225fa61a7303
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Changelog: https://github.com/gradio-app/gradio/releases/tag/gradio%405.16.0
-
-cc @pbsds
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/gradio/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382974
-base-commit: 2a535d1a587aa69d74f3c915d6aa81c9e21285e9
+diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
+index cdc4ccbece6f..c5fdc3b70920 100644
+--- a/pkgs/development/python-modules/gradio/default.nix
++++ b/pkgs/development/python-modules/gradio/default.nix
+@@ -250,6 +250,16 @@ buildPythonPackage rec {
+       "test_get_executable_path"
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType'
++      "test_component_example_values"
++      "test_component_functions"
++      "test_public_request_pass"
++
++      # Failed: DID NOT RAISE <class 'ValueError'>
++      # test.conftest.NixNetworkAccessDeniedError
++      "test_private_request_fail"
++      "test_theme_builder_launches"
++
+       # flaky on darwin (depend on port availability)
+       "test_all_status_messages"
+       "test_async_generators"

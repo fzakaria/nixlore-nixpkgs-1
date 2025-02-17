@@ -1,12 +1,12 @@
 From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pex: 2.29.0 -> 2.33.1
-Date: Mon, 17 Feb 2025 11:37:28 +0000
-Message-ID: <382697.rc1958084661@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2025 11:39:08 +0000
+Message-ID: <382697.rc1958086574@nixpkgs.nixlore.dev>
 In-Reply-To: <382697.patch.2f9691732e44@nixpkgs.nixlore.dev>
 References: <382697@nixpkgs.nixlore.dev> <382697.patch.2f9691732e44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382697#discussion_r1958084661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382697#discussion_r1958086574
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
 > @@ -2,25 +2,56 @@
 > [...]
-> +    cp ${uv-trampoline.x86_64-gui} pex/windows/stubs/uv-trampoline-x86_64-gui.exe
-> +    cp ${uv-trampoline.x86_64-console} pex/windows/stubs/uv-trampoline-x86_64-console.exe
-> +  '';
-> +
-> +  build-system = [ setuptools ];
->  
-> -  # A few more dependencies I don't want to handle right now...
-> +  # Module has no tests
+>  }:
+> +let
+> +  # 4 binaries which require vendoring, as otherwise
+> +  # the build system behind pex will attempt to fetch
+> +  # them during at build time
+> +  uv-trampoline = {
+> +    aarch64-gui = fetchurl {
+> +      url = "https://raw.githubusercontent.com/astral-sh/uv/refs/tags/0.5.29/crates/uv-trampoline/trampolines/uv-trampoline-aarch64-gui.exe";
 
-This doesn't seem correct, pex has lots of tests upstream
+Maybe move the version to a variable?

@@ -1,19 +1,44 @@
-From: "sigonze" <sigonze@users.noreply.github.com>
+From: "edgar-vincent" <edgar-vincent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: hid-fanatecff
-Date: Mon, 20 Jan 2025 11:30:43 +0000
-Message-ID: <271117.c2602175874@nixpkgs.nixlore.dev>
-In-Reply-To: <271117@nixpkgs.nixlore.dev>
-References: <271117@nixpkgs.nixlore.dev>
+Subject: Re: squeezelite service cannot connect to Pulseaudio
+Date: Mon, 17 Feb 2025 13:06:20 +0000
+Message-ID: <271442.c2663068700@nixpkgs.nixlore.dev>
+In-Reply-To: <271442@nixpkgs.nixlore.dev>
+References: <271442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271117#issuecomment-2602175874
-X-GitHub-Login: sigonze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271442#issuecomment-2663068700
+X-GitHub-Login: edgar-vincent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still using the code from @PhilT my side and it is still ok. (for instance it worked perfectly on Assetto Corsa Evo yesterday)
-I only made few changes to the original code. Only to activate it using an option and to extract the version in json file to make it more convenient for updates.
-It is available here: https://github.com/sigonze/nixos-config/tree/main/src/drivers
-What is needed are the fanatec.nix file and hid-fanatecff folder.
-Hope it will help.
+> You need `hardware.pulseaudio.systemWide' for squeezelite to be able to connect. Please note that this is for the “dedicated squeezelite applicance” use-case and not for use on your normal workstation.
+
+@peterhoeg I've just tried installing NixOS unstable on one of my machines which I'd like to use only as a sound server (for running squeezelite and a ROC receiver, but I'm doing some testing with squeezelite only for now). I'm using this configuration:
+
+```
+  services.pulseaudio = {
+    enable = true;
+    systemWide = true;
+  };
+
+  services.squeezelite = {
+      enable = true;
+      pulseAudio = true;
+    };
+```
+
+And I still get the following error when I rebuild my configuration:
+
+```
+Feb 17 14:02:37 adynamia systemd[1]: Started Software Squeezebox emulator.
+Feb 17 14:02:37 adynamia squeezelite-pulse[1734257]: Failed to create secure directory (//.config/pulse): No such file or directory
+Feb 17 14:02:37 adynamia squeezelite-pulse[1734257]: Failed to load cookie file from cookie: No such file or directory
+Feb 17 14:02:37 adynamia systemd[1]: squeezelite.service: Main process exited, code=exited, status=1/FAILURE
+Feb 17 14:02:37 adynamia systemd[1]: squeezelite.service: Failed with result 'exit-code'.
+warning: error(s) occurred while switching to the new configuration
+```
+
+Is this because the dynamic user which the squeezelite process runs as isn't part of the `pulse-access` group?
+
+Thanks!

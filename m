@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "ruro" <ruro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.python-on-whales @ 0.75.1
-Date: Mon, 17 Feb 2025 16:14:00 +0000
-Message-ID: <379906.closed.1739808840@nixpkgs.nixlore.dev>
-In-Reply-To: <379906@nixpkgs.nixlore.dev>
-References: <379906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] fix `release-cuda` eval errors
+Date: Mon, 17 Feb 2025 16:54:47 +0000
+Message-ID: <379768.c2663649353@nixpkgs.nixlore.dev>
+In-Reply-To: <379768@nixpkgs.nixlore.dev>
+References: <379768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379906
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379768#issuecomment-2663649353
+X-GitHub-Login: ruro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Rebased to fix merge conflict.

@@ -1,48 +1,177 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nayeko" <196556004+nayeko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cherry-studio: init at 1.0.1
-Date: Mon, 17 Feb 2025 02:58:50 +0000
-Message-ID: <382728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cherry-studio: init at 1.0.1
+Date: Mon, 17 Feb 2025 02:58:51 +0000
+Message-ID: <382728.patch.bceedda59e65@nixpkgs.nixlore.dev>
+In-Reply-To: <382728@nixpkgs.nixlore.dev>
+References: <382728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382728/commits/bceedda59e65e3f6d0d7024f638906197c022ffc
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Cherry Studio is a desktop client that supports for multiple LLM providers. Support deepseek-r1. https://github.com/CherryHQ/cherry-studio
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ch/cherry-studio/package.nix | 152 ++++++++++++++++++++++
+ 1 file changed, 152 insertions(+)
+ create mode 100644 pkgs/by-name/ch/cherry-studio/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382728
-base-commit: 04236f5a5f9478406bb9efa5a6cb0e41b5c75759
+diff --git a/pkgs/by-name/ch/cherry-studio/package.nix b/pkgs/by-name/ch/cherry-studio/package.nix
+new file mode 100644
+index 000000000000..212986c344eb
+--- /dev/null
++++ b/pkgs/by-name/ch/cherry-studio/package.nix
+@@ -0,0 +1,152 @@
++{
++  lib,
++  stdenv,
++  stdenvNoCC,
++  fetchFromGitHub,
++  cacert,
++  yarn-berry,
++  nodejs,
++  electron,
++  makeWrapper,
++  writableTmpDirAsHomeHook,
++  makeDesktopItem,
++  copyDesktopItems,
++  nix-update-script,
++  commandLineArgs ? "",
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "cherry-studio";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "CherryHQ";
++    repo = "cherry-studio";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-C8D0XCwIFWG+5WakAK+TmI4VVuIYJBSgkv5ynM2Ewkc=";
++  };
++
++  yarnOfflineCache = stdenvNoCC.mkDerivation {
++    name = "${finalAttrs.pname}-${finalAttrs.version}-offline-cache";
++    inherit (finalAttrs) src;
++
++    nativeBuildInputs = [
++      cacert
++      yarn-berry
++      writableTmpDirAsHomeHook
++    ];
++
++    postConfigure =
++      let
++        supportedArchitectures = builtins.toJSON {
++          os = [
++            "darwin"
++            "linux"
++          ];
++          cpu = [
++            "x64"
++            "ia32"
++            "arm64"
++          ];
++          libc = [
++            "glibc"
++            "musl"
++          ];
++        };
++      in
++      ''
++        yarn config set enableTelemetry false
++        yarn config set enableGlobalCache false
++        yarn config set supportedArchitectures --json '${supportedArchitectures}'
++        yarn config set cacheFolder $out
++      '';
++
++    buildPhase = ''
++      runHook preBuild
++
++      yarn install --mode=skip-build
++
++      runHook postBuild
++    '';
++
++    outputHashMode = "recursive";
++    outputHash = "sha256-DrEkaXkbaY40uYH7niT10OFJH+PD7ip3A4OCwbKmtz8=";
++  };
++
++  nativeBuildInputs = [
++    yarn-berry
++    makeWrapper
++    writableTmpDirAsHomeHook
++    copyDesktopItems
++  ];
++
++  env = {
++    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
++    npm_config_build_from_source = "true";
++    npm_config_nodedir = nodejs;
++  };
++
++  postConfigure = ''
++    yarn config set enableTelemetry false
++    yarn config set enableGlobalCache false
++    export cachePath=$(mktemp -d)
++    cp -r $yarnOfflineCache/* $cachePath
++    yarn config set cacheFolder $cachePath
++    yarn install --mode=skip-build
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    yarn run electron-vite build
++    yarn run electron-builder --linux --dir \
++      --config electron-builder.yml \
++      -c.electronDist="${electron}/libexec/electron" \
++      -c.electronVersion=${electron.version}
++
++    runHook postBuild
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "cherry-studio";
++      desktopName = "Cherry Studio";
++      comment = "A powerful AI assistant for producer.";
++      exec = "cherry-studio --no-sandbox %U";
++      terminal = false;
++      icon = "cherry-studio";
++      startupWMClass = "Cherry Studio";
++      categories = [ "Utility" ];
++    })
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib/cherry-studio
++    cp -r dist/linux-unpacked/{resources,LICENSE*} $out/lib/cherry-studio
++    install -Dm644 build/icon.png $out/share/pixmaps/cherry-studio.png
++    makeWrapper "${lib.getExe electron}" $out/bin/cherry-studio \
++      --inherit-argv0 \
++      --add-flags $out/lib/cherry-studio/resources/app.asar \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
++      --add-flags ${lib.escapeShellArg commandLineArgs}
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Desktop client that supports for multiple LLM providers";
++    homepage = "https://github.com/CherryHQ/cherry-studio";
++    changelog = "https://github.com/CherryHQ/cherry-studio/releases/tag/v${finalAttrs.version}";
++    mainProgram = "cherry-studio";
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ nayeko ];
++    license = with lib.licenses; [
++      asl20
++      unfree
++    ];
++  };
++})

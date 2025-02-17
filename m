@@ -1,15 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint: 0.48.0 -> 0.49.0 with fixing the checkPhase
-Date: Mon, 17 Feb 2025 00:00:09 +0000
-Message-ID: <382541.merged.1739750409@nixpkgs.nixlore.dev>
-In-Reply-To: <382541@nixpkgs.nixlore.dev>
-References: <382541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.warcio: fix build
+Date: Mon, 17 Feb 2025 00:08:09 +0000
+Message-ID: <382418.rc1957451160@nixpkgs.nixlore.dev>
+In-Reply-To: <382418.rc1957448775@nixpkgs.nixlore.dev>
+References: <382418@nixpkgs.nixlore.dev> <382418.rc1957448775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382541
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382418#discussion_r1957451160
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e573b086559dcdc9320517487af91180d04b0c0c.
+> diff --git a/pkgs/development/python-modules/warcio/default.nix b/pkgs/development/python-modules/warcio/default.nix
+> @@ -47,13 +48,12 @@ buildPythonPackage rec {
+>      pytestCheckHook
+>      requests
+>      wsgiprox
+> +    pytest-cov
+
+TIL about this stub, applied, thanks!

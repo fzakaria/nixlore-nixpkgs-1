@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pex: 2.29.0 -> 2.33.1
+Subject: Re: [PATCH 0/1] suitesparse-graphblas: 9.4.2 -> 9.4.4
 Date: Mon, 17 Feb 2025 14:07:42 +0000
-Message-ID: <382697.rc1958300195@nixpkgs.nixlore.dev>
-In-Reply-To: <382697.patch.2f9691732e44@nixpkgs.nixlore.dev>
-References: <382697@nixpkgs.nixlore.dev> <382697.patch.2f9691732e44@nixpkgs.nixlore.dev>
+Message-ID: <382733.c2663239012@nixpkgs.nixlore.dev>
+In-Reply-To: <382733@nixpkgs.nixlore.dev>
+References: <382733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382697#discussion_r1958300195
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382733#issuecomment-2663239012
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
-> @@ -2,25 +2,56 @@
-> [...]
->  
-> -  build-system = [ hatchling ];
-> +  preBuild = ''
-> +    mkdir -p pex/windows/stubs
-> +    cp ${uv-trampoline.aarch64-gui} pex/windows/stubs/uv-trampoline-aarch64-gui.exe
-> +    cp ${uv-trampoline.aarch64-console} pex/windows/stubs/uv-trampoline-aarch64-console.exe
-> +    cp ${uv-trampoline.x86_64-gui} pex/windows/stubs/uv-trampoline-x86_64-gui.exe
-> +    cp ${uv-trampoline.x86_64-console} pex/windows/stubs/uv-trampoline-x86_64-console.exe
-
-Do we even support windows?
+@NixOS/nixpkgs-merge-bot merge

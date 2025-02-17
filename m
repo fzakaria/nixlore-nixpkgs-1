@@ -1,47 +1,31 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant-custom-components.xiaomi_miot: 1.0.8 -> 1.0.9; Ignore pre-release
-Date: Mon, 17 Feb 2025 03:35:36 +0000
-Message-ID: <382732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] home-assistant-custom-components.xiaomi_miot: Ignore pre-release for nix-update
+Date: Mon, 17 Feb 2025 03:35:37 +0000
+Message-ID: <382732.patch.144c05d42f8d@nixpkgs.nixlore.dev>
+In-Reply-To: <382732@nixpkgs.nixlore.dev>
+References: <382732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382732/commits/144c05d42f8dffdda488b39cc97973a88ded847d
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersede https://github.com/NixOS/nixpkgs/pull/382416
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../home-assistant/custom-components/xiaomi_miot/package.nix    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382732
-base-commit: 54d9bb9cf79642b36d5fbb3687d18ab307d51122
+diff --git a/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix b/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
+index 58a5fae706d7..0f3c2f4b34c0 100644
+--- a/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
+@@ -28,7 +28,7 @@ buildHomeAssistantComponent rec {
+ 
+   dontBuild = true;
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=^v([0-9.]+)$" ]; };
+ 
+   meta = {
+     changelog = "https://github.com/al-one/hass-xiaomi-miot/releases/tag/v${version}";

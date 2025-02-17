@@ -1,15 +1,15 @@
-From: "wlcx" <wlcx@users.noreply.github.com>
+From: "bcyran" <bcyran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/victorialogs: init module
-Date: Mon, 17 Feb 2025 20:31:32 +0000
-Message-ID: <376834.c2664022725@nixpkgs.nixlore.dev>
-In-Reply-To: <376834@nixpkgs.nixlore.dev>
-References: <376834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timewall: 1.3.0 -> 1.4.0
+Date: Mon, 17 Feb 2025 20:33:55 +0000
+Message-ID: <376672.c2664025812@nixpkgs.nixlore.dev>
+In-Reply-To: <376672@nixpkgs.nixlore.dev>
+References: <376672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376834#issuecomment-2664022725
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376672#issuecomment-2664025812
+X-GitHub-Login: bcyran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was thinking of implementing the options stuff, but maybe better for another pr. could add it for victoriametrics at the same time perhaps?
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/382919

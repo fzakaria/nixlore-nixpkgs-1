@@ -1,124 +1,91 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] python312Packages.niworkflows: 1.12.0 -> 1.12.2
-Date: Mon, 17 Feb 2025 09:41:38 +0000
-Message-ID: <382788.patch.68f695de6733@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] python312Packaegs.pydicom: cleanup & mark as broken on darwin
+Date: Mon, 17 Feb 2025 09:41:39 +0000
+Message-ID: <382788.patch.a795c06ab7e9@nixpkgs.nixlore.dev>
 In-Reply-To: <382788@nixpkgs.nixlore.dev>
 References: <382788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382788/commits/68f695de67334f3bf1bfb81a91c495aaf88c5afd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382788/commits/a795c06ab7e9c66d5ec7c7377ce6649968604b2b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nipreps/niworkflows/compare/refs/tags/1.12.0...1.12.2
-
-Changelog: https://github.com/nipreps/niworkflows/blob/1.12.2/CHANGES.rst
 ---
- .../python-modules/niworkflows/default.nix    | 46 +++++++++++++------
- 1 file changed, 33 insertions(+), 13 deletions(-)
+ .../python-modules/pydicom/default.nix        | 25 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/niworkflows/default.nix b/pkgs/development/python-modules/niworkflows/default.nix
-index 05e21f2834ab..5811062df376 100644
---- a/pkgs/development/python-modules/niworkflows/default.nix
-+++ b/pkgs/development/python-modules/niworkflows/default.nix
-@@ -2,9 +2,13 @@
-   lib,
+diff --git a/pkgs/development/python-modules/pydicom/default.nix b/pkgs/development/python-modules/pydicom/default.nix
+index 13fbb8e4d0d5..f1c42f7579c9 100644
+--- a/pkgs/development/python-modules/pydicom/default.nix
++++ b/pkgs/development/python-modules/pydicom/default.nix
+@@ -3,7 +3,6 @@
+   stdenv,
    buildPythonPackage,
    fetchFromGitHub,
-+
-+  # build-system
-   hatch-vcs,
-   hatchling,
--  pytestCheckHook,
-+
-+  # dependencies
-+  acres,
-   attrs,
-   importlib-resources,
-   jinja2,
-@@ -26,18 +30,24 @@
-   templateflow,
-   traits,
-   transforms3d,
-+
-+  # tests
-+  pytest-cov-stub,
-+  pytest-env,
-+  pytestCheckHook,
+-  pythonOlder,
+   flit-core,
+   numpy,
+   pytestCheckHook,
+@@ -11,8 +10,8 @@
+   # optional/test dependencies
+   gdcm,
+   pillow,
+-  pylibjpeg,
+   pylibjpeg-libjpeg,
 +  writableTmpDirAsHomeHook,
  }:
- 
- buildPythonPackage rec {
-   pname = "niworkflows";
--  version = "1.12.0";
-+  version = "1.12.2";
+ let
+   # Pydicom needs pydicom-data to run some tests. If these files aren't downloaded
+@@ -29,8 +28,6 @@ buildPythonPackage rec {
+   version = "3.0.1";
    pyproject = true;
  
+-  disabled = pythonOlder "3.10";
+-
    src = fetchFromGitHub {
-     owner = "nipreps";
-     repo = "niworkflows";
-     tag = version;
--    hash = "sha256-OWsfz5YDPy1qPpXomr4YiuCDf40Fy1pW8cNHPjHfqp4=";
-+    hash = "sha256-rgnfp12SHlL3LFFMSrHlTd0tWNnA4ekxZ9kKYRvZWlw=";
+     owner = "pydicom";
+     repo = "pydicom";
+@@ -55,13 +52,15 @@ buildPythonPackage rec {
+     ];
    };
  
-   pythonRelaxDeps = [ "traits" ];
-@@ -48,6 +58,7 @@ buildPythonPackage rec {
-   ];
- 
-   dependencies = [
-+    acres
-     attrs
-     importlib-resources
-     jinja2
-@@ -73,29 +84,38 @@ buildPythonPackage rec {
- 
-   env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
- 
--  nativeCheckInputs = [ pytestCheckHook ];
--  preCheck = ''export HOME=$(mktemp -d)'';
+-  nativeCheckInputs = [ pytestCheckHook ] ++ optional-dependencies.pixeldata;
 +  nativeCheckInputs = [
-+    pytest-cov-stub
-+    pytest-env
 +    pytestCheckHook
 +    writableTmpDirAsHomeHook
-+  ];
-+
-   pytestFlagsArray = [ "niworkflows" ];
--  # try to download data:
-+
-   disabledTests = [
--    "test_GenerateCifti"
-+    # try to download data:
-     "ROIsPlot"
-     "ROIsPlot2"
-+    "niworkflows.interfaces.cifti._prepare_cifti"
-+    "niworkflows.utils.misc.get_template_specs"
-+    "test_GenerateCifti"
-     "test_SimpleShowMaskRPT"
-     "test_cifti_surfaces_plot"
--    "niworkflows.utils.misc.get_template_specs"
--    "niworkflows.interfaces.cifti._prepare_cifti"
-   ];
--  disabledTestPaths = [ "niworkflows/tests/test_registration.py" ];
-+
-+  disabledTestPaths = [
-+    "niworkflows/tests/test_registration.py"
-+  ];
++  ] ++ optional-dependencies.pixeldata;
  
-   pythonImportsCheck = [ "niworkflows" ];
+   # Setting $HOME to prevent pytest to try to create a folder inside
+   # /homeless-shelter which is read-only.
+   # Linking pydicom-data dicom files to $HOME/.pydicom/data
+   preCheck = ''
+-    export HOME=$TMP/test-home
+     mkdir -p $HOME/.pydicom/
+     ln -s ${test_data}/data_store/data $HOME/.pydicom/data
+   '';
+@@ -90,12 +89,20 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "pydicom" ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "Common workflows for MRI (anatomical, functional, diffusion, etc.)";
-     mainProgram = "niworkflows-boldref";
-     homepage = "https://github.com/nipreps/niworkflows";
-     changelog = "https://github.com/nipreps/niworkflows/blob/${src.tag}/CHANGES.rst";
--    license = licenses.asl20;
+     description = "Python package for working with DICOM files";
+     mainProgram = "pydicom";
+     homepage = "https://pydicom.github.io";
+     changelog = "https://github.com/pydicom/pydicom/releases/tag/v${version}";
+-    license = licenses.mit;
 -    maintainers = with maintainers; [ bcdarwin ];
-+    license = lib.licenses.asl20;
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ bcdarwin ];
++    badPlatforms = [
++      # > 200 tests are failing with errors like:
++      # AttributeError: 'FileDataset' object has no attribute 'BitsStored'
++      # AttributeError: 'FileDataset' object has no attribute 'Rows'
++      # AttributeError: The dataset has no 'Pixel Data', 'Float Pixel Data' or 'Double Float Pixel Data' element, no pixel data to decode
++      # pydicom.errors.InvalidDicomError: File is missing DICOM File Meta Information header or the 'DICM' prefix is missing from the header.
++      lib.systems.inspect.patterns.isDarwin
++    ];
    };
  }

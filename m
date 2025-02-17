@@ -1,19 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] postgresql: 13.18 -> 13.20, 14.15 -> 14.17, 15.10 -> 15.12, 16.6 -> 16.8, 17.2 -> 17.4
-Date: Mon, 17 Feb 2025 07:21:52 +0000
-Message-ID: <382282.c2662256737@nixpkgs.nixlore.dev>
-In-Reply-To: <382282@nixpkgs.nixlore.dev>
-References: <382282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ida-free: 8.4.240320 -> 9.0sp1
+Date: Mon, 17 Feb 2025 07:31:27 +0000
+Message-ID: <382513.rc1957739922@nixpkgs.nixlore.dev>
+In-Reply-To: <382513.patch.3e7b4c2888fb@nixpkgs.nixlore.dev>
+References: <382513@nixpkgs.nixlore.dev> <382513.patch.3e7b4c2888fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382282#issuecomment-2662256737
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382513#discussion_r1957739922
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like the security fix introduced a regression.
+> diff --git a/pkgs/by-name/id/ida-free/package.nix b/pkgs/by-name/id/ida-free/package.nix
+> @@ -16,51 +15,25 @@
+> [...]
+> +  version = "9.0sp1";
+>  
+> -  src = fetchurl {
+> -    inherit (srcs.${stdenv.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}"))
+> -      urls
+> -      sha256
+> -      ;
+> +  src = requireFile {
 
-Yes, we've been discussing this upthread a little bit and also in #382032.
-
-The idea was to apply the patch to fix the regression, but at this stage we might just as well wait for the new release. While technically the release is made on Thursday, it should be "stamped" (tagged in git) later today already. So by tomorrow morning the latest we should be able to update to 17.4 etc. and be done with it afterwards.
+Why not put this on the web archive? Having a `requireFile` means a breaking change here, which I'd like not to have.

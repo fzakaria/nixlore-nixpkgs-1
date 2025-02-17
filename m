@@ -1,29 +1,17 @@
-From: "hakujin" <hakujin@users.noreply.github.com>
+From: "Rosalie241" <Rosalie241@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shen-sbcl: 3.0.3 -> 39.1
-Date: Mon, 17 Feb 2025 16:22:30 +0000
-Message-ID: <380807.rc1958500713@nixpkgs.nixlore.dev>
-In-Reply-To: <380807.rc1958401031@nixpkgs.nixlore.dev>
-References: <380807@nixpkgs.nixlore.dev> <380807.rc1958401031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmg: 0.6.7 -> 0.7.5
+Date: Mon, 17 Feb 2025 17:47:01 +0000
+Message-ID: <380614.c2663780149@nixpkgs.nixlore.dev>
+In-Reply-To: <380614@nixpkgs.nixlore.dev>
+References: <380614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380807#discussion_r1958500713
-X-GitHub-Login: hakujin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380614#issuecomment-2663780149
+X-GitHub-Login: Rosalie241
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shen-sbcl/package.nix b/pkgs/by-name/sh/shen-sbcl/package.nix
-> @@ -1,43 +1,36 @@
-> [...]
-> -
-> +  version = "0-${kernel-version}";
->    nativeBuildInputs = [ sbcl ];
-> -
-> -  preBuild = ''
-> -    ln -s ${shen-sources} kernel
-> +  src = fetchzip {
-> +    url = "https://www.shenlanguage.org/Download/${kernel-version}.zip";
+I do want to note the `RMG_WAYLAND` variable has been renamed to `RMG_ALLOW_WAYLAND`, I mentioned it in the release notes of v0.7.3: https://github.com/Rosalie241/RMG/releases/tag/v0.7.3
 
-> Are these sources available in a git repository?
-
-Sources are only officially available from the language's website.
+Sadly the wayland experience still has issues, many of which depend on the compositor, so I cannot default to wayland yet.

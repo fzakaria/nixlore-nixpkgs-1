@@ -1,26 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vinegar: 1.7.8 -> 1.8.1
-Date: Mon, 17 Feb 2025 01:33:39 +0000
-Message-ID: <380662.c2661762372@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2025 01:33:50 +0000
+Message-ID: <380662.merged.1739756030@nixpkgs.nixlore.dev>
 In-Reply-To: <380662@nixpkgs.nixlore.dev>
 References: <380662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380662#issuecomment-2661762372
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380662
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380662`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vinegar
+Merged into master as 6f06c3b4b02821f5bfd8f20946c322fffa071c6e.

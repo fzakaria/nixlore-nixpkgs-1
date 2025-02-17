@@ -1,62 +1,49 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] fcitx5: 5.1.11 -> 5.1.12
-Date: Mon, 17 Feb 2025 14:06:14 +0000
-Message-ID: <382800.c2663235257@nixpkgs.nixlore.dev>
-In-Reply-To: <382800@nixpkgs.nixlore.dev>
-References: <382800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flaca: 3.2.0 -> 3.2.3
+Date: Mon, 17 Feb 2025 14:06:27 +0000
+Message-ID: <382829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382800#issuecomment-2663235257
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382829
+X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changlog: https://github.com/Blobfolio/flaca/releases/tag/v3.2.3
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff: https://github.com/Blobfolio/flaca/compare/v3.2.0...v3.2.3
 
-Command: `nixpkgs-review pr 382800`
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 37 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- fcitx5
-- fcitx5-anthy
-- fcitx5-bamboo
-- fcitx5-chewing
-- fcitx5-gtk
-- fcitx5-gtk.dev
-- fcitx5-hangul
-- fcitx5-lua
-- fcitx5-m17n
-- fcitx5-mcbopomofo
-- fcitx5-mozc
-- fcitx5-mozc-ut
-- fcitx5-openbangla-keyboard
-- fcitx5-rime
-- fcitx5-skk
-- fcitx5-table-extra
-- fcitx5-table-other
-- kdePackages.fcitx5-chinese-addons (qt6Packages.fcitx5-chinese-addons)
-- kdePackages.fcitx5-configtool (qt6Packages.fcitx5-configtool)
-- kdePackages.fcitx5-qt (qt6Packages.fcitx5-qt)
-- kdePackages.fcitx5-skk-qt (qt6Packages.fcitx5-skk-qt)
-- kdePackages.fcitx5-unikey (qt6Packages.fcitx5-unikey)
-- kdePackages.fcitx5-with-addons (qt6Packages.fcitx5-with-addons)
-- libime
-- libsForQt5.fcitx5-chinese-addons (plasma5Packages.fcitx5-chinese-addons)
-- libsForQt5.fcitx5-configtool (plasma5Packages.fcitx5-configtool)
-- libsForQt5.fcitx5-qt (plasma5Packages.fcitx5-qt)
-- libsForQt5.fcitx5-skk-qt (plasma5Packages.fcitx5-skk-qt)
-- libsForQt5.fcitx5-unikey (plasma5Packages.fcitx5-unikey)
-- libsForQt5.fcitx5-with-addons (plasma5Packages.fcitx5-with-addons)
-- mlterm
-- mlterm-wayland
-- sdl2-compat
-- sdl2-compat.dev
-- sdl3
-- sdl3.dev
-- sdl3.lib
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382829
+base-commit: 6b71766b7aa31023eabaa010822c7a24763c730a

@@ -1,15 +1,40 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] windsurf: 1.2.6 -> 1.3.4
-Date: Mon, 17 Feb 2025 07:21:22 +0000
-Message-ID: <382758.merged.1739776882@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2025 07:27:42 +0000
+Message-ID: <382758.c2662266458@nixpkgs.nixlore.dev>
 In-Reply-To: <382758@nixpkgs.nixlore.dev>
 References: <382758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382758
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382758#issuecomment-2662266458
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ead14e49dfa47e91e68df64ef3dbf036809c742.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382758`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- windsurf
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- windsurf
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- windsurf

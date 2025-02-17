@@ -1,15 +1,15 @@
-From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tlp: fix NetworkManager RDW dispatcher script location (again)
-Date: Sun, 16 Feb 2025 15:29:58 +0000
-Message-ID: <362161.c2661484470@nixpkgs.nixlore.dev>
-In-Reply-To: <362161@nixpkgs.nixlore.dev>
-References: <362161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-container: add support for --private-users
+Date: Mon, 17 Feb 2025 23:09:56 +0000
+Message-ID: <362210.merged.1739833796@nixpkgs.nixlore.dev>
+In-Reply-To: <362210@nixpkgs.nixlore.dev>
+References: <362210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362161#issuecomment-2661484470
-X-GitHub-Login: MithicSpirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362210
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs rebase
+Merged into master as 86f9eeb816734006861858aa57165c8ea459e552.

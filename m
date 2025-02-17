@@ -1,28 +1,17 @@
-From: "litchipi" <litchipi@users.noreply.github.com>
+From: "wspyams" <wspyams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mealie: 2.3.0 -> 2.6.0
-Date: Mon, 17 Feb 2025 16:35:31 +0000
-Message-ID: <382604.rc1958517228@nixpkgs.nixlore.dev>
-In-Reply-To: <382604.rc1957799256@nixpkgs.nixlore.dev>
-References: <382604@nixpkgs.nixlore.dev> <382604.rc1957799256@nixpkgs.nixlore.dev>
+Subject: Re: [Nvidia] obs-studio: nvenc not working
+Date: Mon, 17 Feb 2025 16:43:48 +0000
+Message-ID: <382666.c2663623463@nixpkgs.nixlore.dev>
+In-Reply-To: <382666@nixpkgs.nixlore.dev>
+References: <382666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382604#discussion_r1958517228
-X-GitHub-Login: litchipi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382666#issuecomment-2663623463
+X-GitHub-Login: wspyams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
-> @@ -1,25 +1,38 @@
-> [...]
->    };
->  
->    frontend = callPackage (import ./mealie-frontend.nix src version) { };
->  
-> -  pythonpkgs = python3Packages;
-> +  pythonpkgs = python3Packages.override {
-> +    overrides = _self: super: {
-> +      openai = super.openai.overridePythonAttrs (_old: rec {
+yep, unfortunately also have this same issue after updating my packages
 
-Actually from what I can see on [NixOS Packages](https://search.nixos.org/packages?channel=unstable&show=python313Packages.openai&from=0&size=50&sort=relevance&type=packages&query=openai), it's already on version `1.63.0`.
-Or is there something I'm missing ?
+![Image](https://github.com/user-attachments/assets/28bedd91-eaa0-400b-9935-ca50d80bb132)

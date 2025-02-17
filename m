@@ -1,17 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
-Date: Mon, 17 Feb 2025 08:53:05 +0000
-Message-ID: <380691.c2662442736@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2025 09:03:44 +0000
+Message-ID: <380691.c2662467023@nixpkgs.nixlore.dev>
 In-Reply-To: <380691@nixpkgs.nixlore.dev>
 References: <380691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#issuecomment-2662442736
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#issuecomment-2662467023
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure I understand this response. I don't think that' what the fix should entail? We could be looking up a plugin by name and getting the metadata necessary to update it to pass to the script, no?
+> I could allow both `https://github.com/<plugin>` and `<plugin>`, but that would be tricky to parse
 
-Sorry, I thought about another feature I wanted to add. Currently, in `vim-plugins-updater add <plugin>` and `vim-plugins-updater update <plugin>` get parsed by the same function, this is why we lose functionality. I could allow both `https://github.com/<plugin>` and `<plugin>`, but that would be tricky to parse
+For an initial over-simplified implementation, could you assume a string that contains `"/"` is a URL, while a string that does not is a plugin name?

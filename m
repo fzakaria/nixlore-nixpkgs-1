@@ -1,26 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onlyoffice-desktopeditors: 8.2.0 -> 8.3.0
-Date: Mon, 17 Feb 2025 12:27:55 +0000
-Message-ID: <382516.c2662975178@nixpkgs.nixlore.dev>
-In-Reply-To: <382516@nixpkgs.nixlore.dev>
-References: <382516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bunster: init at 0.8.0
+Date: Mon, 17 Feb 2025 12:29:32 +0000
+Message-ID: <382239.r2620924197@nixpkgs.nixlore.dev>
+In-Reply-To: <382239@nixpkgs.nixlore.dev>
+References: <382239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382516#issuecomment-2662975178
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382239#pullrequestreview-2620924197
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 382516`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- onlyoffice-desktopeditors
+Reviewed-by: Tert0 <Tert0@users.noreply.github.com>

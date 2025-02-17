@@ -1,19 +1,20 @@
-From: "ipsavitsky" <ipsavitsky@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tandoor_recipes: use static user and group instead of DynamicUser
-Date: Mon, 17 Feb 2025 23:19:48 +0000
-Message-ID: <382858.c2664216879@nixpkgs.nixlore.dev>
-In-Reply-To: <382858@nixpkgs.nixlore.dev>
-References: <382858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] koto: init at 0.15.2
+Date: Mon, 17 Feb 2025 23:20:15 +0000
+Message-ID: <382973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382858#issuecomment-2664216879
-X-GitHub-Login: ipsavitsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382973
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why does Tandoor need a dedicated user, not a dynamic one?
+Bot-based backport to `release-24.11`, triggered by a label in #382328.
 
-Tandoor needs a media root directory, which sometimes may be hard to set for a dynamic user. People set a static user and override DynamicUser to set it.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-e.g. [here](https://github.com/jvanbruegge/server-config/blob/e797c8bc3cd7f7222722972bf38acd58eb5fa8f4/vps/services/tandoor.nix) and [here](github.com/ipsavitsky/ipsavitsky/blob/main/nix/hosts/demeter/tandoor.nix)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382973
+base-commit: 85142e3f1f7483ffbbacdccbb2257f5b35259da4

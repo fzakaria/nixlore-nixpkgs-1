@@ -1,36 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "waliori" <waliori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.rundeck: 0.4.9 -> 0.5.0
-Date: Mon, 17 Feb 2025 10:02:18 +0000
-Message-ID: <382792.patch.61beca9d8f6d@nixpkgs.nixlore.dev>
-In-Reply-To: <382792@nixpkgs.nixlore.dev>
-References: <382792@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_firefoxpwa_2.13.2_=E2=86=92_2.13.3?=
+Date: Mon, 17 Feb 2025 10:09:16 +0000
+Message-ID: <382793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382792/commits/61beca9d8f6dba53113546630ab545f2d970ca14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382793
+X-GitHub-Login: waliori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 7136c6928e93..2c2372bacae2 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1084,11 +1084,11 @@
-     "vendorHash": "sha256-lkooWo0DbpL4zjNQ20TRw+hsHXWZP9u7u95n1WyzTQk="
-   },
-   "rundeck": {
--    "hash": "sha256-PdMesiJh6DwFfgucle8GgWBcJRKFRWJW1oMvKLhVQp0=",
-+    "hash": "sha256-OyXIuQu0/NLPIZUzOdnTq2M5Qg6AwOdYG2WozWDmOoQ=",
-     "homepage": "https://registry.terraform.io/providers/rundeck/rundeck",
-     "owner": "rundeck",
-     "repo": "terraform-provider-rundeck",
--    "rev": "v0.4.9",
-+    "rev": "v0.5.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+- Unstable (25.05)
+
+### Package name
+
+firefoxpwa
+
+### Upstream version
+
+2.13.3
+
+### Nixpkgs version
+
+2.13.2
+
+### Changelog
+
+https://github.com/filips123/PWAsForFirefox/releases/tag/v2.13.3
+
+### Notify maintainers
+
+Thank you
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/382793

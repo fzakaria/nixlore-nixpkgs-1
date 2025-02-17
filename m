@@ -1,26 +1,30 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opcua-commander: fix build on darwin
-Date: Mon, 17 Feb 2025 10:14:55 +0000
-Message-ID: <382748.c2662648311@nixpkgs.nixlore.dev>
-In-Reply-To: <382748@nixpkgs.nixlore.dev>
-References: <382748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flatpak: fix static
+Date: Mon, 17 Feb 2025 10:16:45 +0000
+Message-ID: <382627.rc1957969394@nixpkgs.nixlore.dev>
+In-Reply-To: <382627.rc1957384142@nixpkgs.nixlore.dev>
+References: <382627@nixpkgs.nixlore.dev> <382627.rc1957384142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382748#issuecomment-2662648311
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382627#discussion_r1957969394
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fl/flatpak/package.nix b/pkgs/by-name/fl/flatpak/package.nix
+> @@ -58,11 +60,23 @@
+>    xorg,
+>    zstd,
+>    withAutoSideloading ? false,
+> +  withDconf ? lib.meta.availableOn stdenv.hostPlatform dconf,
+>    withDocbookDocs ? true,
+> -  withGtkDoc ? withDocbookDocs && stdenv.buildPlatform.canExecute stdenv.hostPlatform,
+> +  withGlibNetworking ? lib.meta.availableOn stdenv.hostPlatform glib-networking,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Seems to work — I tested:
 
-Command: `nixpkgs-review pr 382748`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- opcua-commander
+```sh
+flatpak remote-add flathub-beta https://flathub.org/beta-repo/flathub-beta.flatpakrepo --user
+flatpak remote-ls flathub-beta --user
+```

@@ -1,17 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ipsavitsky" <ipsavitsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.treescope: 0.1.8 -> 0.1.9
-Date: Mon, 17 Feb 2025 23:11:26 +0000
-Message-ID: <382960.r2622071338@nixpkgs.nixlore.dev>
-In-Reply-To: <382960@nixpkgs.nixlore.dev>
-References: <382960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tandoor_recipes: use static user and group instead of DynamicUser
+Date: Mon, 17 Feb 2025 23:11:27 +0000
+Message-ID: <382858.rc1958845054@nixpkgs.nixlore.dev>
+In-Reply-To: <382858.rc1958650761@nixpkgs.nixlore.dev>
+References: <382858@nixpkgs.nixlore.dev> <382858.rc1958650761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382960#pullrequestreview-2622071338
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382858#discussion_r1958845054
+X-GitHub-Login: ipsavitsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/tandoor-recipes.nix b/nixos/modules/services/misc/tandoor-recipes.nix
+> @@ -88,8 +111,8 @@ in
+>          '';
+>          Restart = "on-failure";
+>  
+> -        User = "tandoor_recipes";
+> -        Group = "tandoor_recipes";
+> +        User = cfg.user;
+> +        Group = cfg.group;
+>          DynamicUser = true;
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Fixed, I am not sure if I missed any other bits related to dynamic user

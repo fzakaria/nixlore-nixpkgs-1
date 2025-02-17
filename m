@@ -1,27 +1,19 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pex: 2.29.0 -> 2.33.1
-Date: Mon, 17 Feb 2025 11:39:08 +0000
-Message-ID: <382697.rc1958086574@nixpkgs.nixlore.dev>
-In-Reply-To: <382697.patch.2f9691732e44@nixpkgs.nixlore.dev>
-References: <382697@nixpkgs.nixlore.dev> <382697.patch.2f9691732e44@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kube-review: init at 0.4.0
+Date: Mon, 17 Feb 2025 11:39:57 +0000
+Message-ID: <382713.r2620812020@nixpkgs.nixlore.dev>
+In-Reply-To: <382713@nixpkgs.nixlore.dev>
+References: <382713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382697#discussion_r1958086574
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382713#pullrequestreview-2620812020
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
-> @@ -2,25 +2,56 @@
-> [...]
->  }:
-> +let
-> +  # 4 binaries which require vendoring, as otherwise
-> +  # the build system behind pex will attempt to fetch
-> +  # them during at build time
-> +  uv-trampoline = {
-> +    aarch64-gui = fetchurl {
-> +      url = "https://raw.githubusercontent.com/astral-sh/uv/refs/tags/0.5.29/crates/uv-trampoline/trampolines/uv-trampoline-aarch64-gui.exe";
+Approved.
 
-Maybe move the version to a variable?
+LGTM
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] erlang_28: init at 28.0-rc1
-Date: Mon, 17 Feb 2025 14:55:59 +0000
-Message-ID: <382722.c2663362779@nixpkgs.nixlore.dev>
-In-Reply-To: <382722@nixpkgs.nixlore.dev>
-References: <382722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flatpak: fix static
+Date: Mon, 17 Feb 2025 15:08:31 +0000
+Message-ID: <382627.c2663395282@nixpkgs.nixlore.dev>
+In-Reply-To: <382627@nixpkgs.nixlore.dev>
+References: <382627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382722#issuecomment-2663362779
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382627#issuecomment-2663395282
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,135 +16,77 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 382722`
+Command: `nixpkgs-review pr 382627`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 58 packages built:
+  :fast_forward: 2 packages marked as broken and skipped:
 
-- beam25Packages.ex_doc
-- beam26Packages.ex_doc
-- elixir (beam27Packages.elixir, elixir_1_18)
-- elixir-ls (beam27Packages.elixir-ls)
-- elixir_1_17 (beam27Packages.elixir_1_17)
-- elvis-erlang (beam27Packages.elvis-erlang)
-- erlang (beam27Packages.erlang, erlang_27)
-- erlang-ls (beam27Packages.erlang-ls)
-- erlfmt (beam27Packages.erlfmt)
-- ex_doc (beam27Packages.ex_doc)
-- beam27Packages.hex
-- lfe (beam27Packages.lfe, lfe_2_1)
-- beam27Packages.pc
-- rebar (beam27Packages.rebar)
-- rebar3 (beam27Packages.rebar3)
-- beam27Packages.rebar3-nix
-- beam27Packages.rebar3-proper
-- beam27Packages.webdriver
-- beamMinimal25Packages.ex_doc
-- beamMinimal26Packages.ex_doc
-- beamMinimal27Packages.elixir (beamMinimal27Packages.elixir_1_18)
-- beamMinimal27Packages.elixir-ls
-- beamMinimal27Packages.elixir_1_17
-- beamMinimal27Packages.elvis-erlang
-- beamMinimal27Packages.erlang
-- beamMinimal27Packages.erlang-ls
-- beamMinimal27Packages.erlfmt
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.hex
-- beamMinimal27Packages.lfe (beamMinimal27Packages.lfe_2_1)
-- beamMinimal27Packages.pc
-- beamMinimal27Packages.rebar
-- beamMinimal27Packages.rebar3
-- beamMinimal27Packages.rebar3-nix
-- beamMinimal27Packages.rebar3-proper
-- beamMinimal27Packages.webdriver
-- cl
-- couchdb3
-- ejabberd
-- erlang_28
-- erlang_nox
-- gleam
-- lexical
-- livebook
-- mercury
-- mix2nix
-- next-ls
-- notmuch-bower
-- plausible
-- pleroma
-- protoc-gen-elixir
-- rabbitmq-server
-- rabbitmq-server.doc
-- rabbitmq-server.man
-- sonic-pi
-- tsung
-- wings
-- yaws
+- libsForQt5.discover
+- plasma5Packages.discover
 
----
-### `aarch64-linux`
+  :white_check_mark: 62 packages built:
 
-  :x: 1 package failed to build:
-
-- erlang-ls (beam27Packages.erlang-ls)
-
-  :white_check_mark: 57 packages built:
-
-- beam25Packages.ex_doc
-- beam26Packages.ex_doc
-- elixir (beam27Packages.elixir, elixir_1_18)
-- elixir-ls (beam27Packages.elixir-ls)
-- elixir_1_17 (beam27Packages.elixir_1_17)
-- elvis-erlang (beam27Packages.elvis-erlang)
-- erlang (beam27Packages.erlang, erlang_27)
-- erlfmt (beam27Packages.erlfmt)
-- ex_doc (beam27Packages.ex_doc)
-- beam27Packages.hex
-- lfe (beam27Packages.lfe, lfe_2_1)
-- beam27Packages.pc
-- rebar (beam27Packages.rebar)
-- rebar3 (beam27Packages.rebar3)
-- beam27Packages.rebar3-nix
-- beam27Packages.rebar3-proper
-- beam27Packages.webdriver
-- beamMinimal25Packages.ex_doc
-- beamMinimal26Packages.ex_doc
-- beamMinimal27Packages.elixir (beamMinimal27Packages.elixir_1_18)
-- beamMinimal27Packages.elixir-ls
-- beamMinimal27Packages.elixir_1_17
-- beamMinimal27Packages.elvis-erlang
-- beamMinimal27Packages.erlang
-- beamMinimal27Packages.erlang-ls
-- beamMinimal27Packages.erlfmt
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.hex
-- beamMinimal27Packages.lfe (beamMinimal27Packages.lfe_2_1)
-- beamMinimal27Packages.pc
-- beamMinimal27Packages.rebar
-- beamMinimal27Packages.rebar3
-- beamMinimal27Packages.rebar3-nix
-- beamMinimal27Packages.rebar3-proper
-- beamMinimal27Packages.webdriver
-- cl
-- couchdb3
-- ejabberd
-- erlang_28
-- erlang_nox
-- gleam
-- lexical
-- livebook
-- mercury
-- mix2nix
-- next-ls
-- notmuch-bower
-- plausible
-- pleroma
-- protoc-gen-elixir
-- rabbitmq-server
-- rabbitmq-server.doc
-- rabbitmq-server.man
-- sonic-pi
-- tsung
-- wings
-- yaws
+- bootc
+- cosmic-store
+- flatpak
+- flatpak-builder
+- flatpak-builder.doc
+- flatpak-builder.installedTests
+- flatpak-builder.man
+- flatpak.debug
+- flatpak.dev
+- flatpak.devdoc
+- flatpak.doc
+- flatpak.man
+- fractal
+- gnome-builder
+- gnome-builder.devdoc
+- gnome-software
+- haskellPackages.gi-ostree
+- haskellPackages.gi-ostree.doc
+- haskellPackages.ostree-pin
+- haskellPackages.ostree-pin.doc
+- kdePackages.discover
+- kdePackages.discover.debug
+- kdePackages.discover.dev
+- kdePackages.discover.devtools
+- kdePackages.flatpak-kcm
+- kdePackages.flatpak-kcm.debug
+- kdePackages.flatpak-kcm.dev
+- kdePackages.flatpak-kcm.devtools
+- libsForQt5.flatpak-kcm (plasma5Packages.flatpak-kcm)
+- malcontent-ui
+- malcontent-ui.dev
+- malcontent-ui.lib
+- monitor
+- ostree
+- ostree-full
+- ostree-full.dev
+- ostree-full.installedTests
+- ostree-full.man
+- ostree-rs-ext
+- ostree.dev
+- ostree.installedTests
+- ostree.man
+- pantheon.appcenter
+- pantheon.elementary-greeter
+- pantheon.elementary-onboarding
+- pantheon.sideload
+- pantheon.switchboard-plug-applications
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+- rpm-ostree
+- rpm-ostree.dev
+- rpm-ostree.devdoc
+- rpm-ostree.man
+- streamcontroller
+- vala-language-server
+- xdg-desktop-portal
+- xdg-desktop-portal-gnome
+- xdg-desktop-portal-gtk
+- xdg-desktop-portal-shana
+- xdg-desktop-portal-xapp
+- xdg-desktop-portal.installedTests

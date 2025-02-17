@@ -1,67 +1,48 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] electron_34-bin: fix read out of range on aarch64 16k pages systems
-Date: Mon, 17 Feb 2025 13:02:21 +0000
-Message-ID: <382813.patch.3c297577c9c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] electron_32-bin: 32.3.0 -> 32.3.1
+Date: Mon, 17 Feb 2025 13:02:22 +0000
+Message-ID: <382813.patch.507189eee528@nixpkgs.nixlore.dev>
 In-Reply-To: <382813@nixpkgs.nixlore.dev>
 References: <382813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382813/commits/3c297577c9c5885dc3f6e466b4d93c2cdf8e2b6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382813/commits/507189eee5281472d9b09965af310501b2b4275a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously in chromium (source build): 608b73b8be01613fcf4fb817204c7be1caef77b2
+- Changelog: https://github.com/electron/electron/releases/tag/v32.3.1
+- Diff: https://github.com/electron/electron/compare/refs/tags/v32.3.0...v32.3.1
 
-This works around a regression in chromium M131-134 that causes electron
-v33 and v34 on aarch64-linux with 16k pagesize (e.g. Asahi Linux) to
-crash.
-
-This commit applies this workaround only to electron v34, as v33.4.1,
-for which we have a soon to be merged PR open, already carries the
-workaround upstream.
-
-(cherry picked from commit 69bab478d5d612f31860c1690fb6c6f899b35b2a)
+(cherry picked from commit e9e80851ca89e5c5f956a767bd88e1e59b8e2e08)
 ---
- .../tools/electron/binary/generic.nix         | 20 +++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ pkgs/development/tools/electron/binary/info.json | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/binary/generic.nix b/pkgs/development/tools/electron/binary/generic.nix
-index 6d5b47f3aea8..18e714c87c41 100644
---- a/pkgs/development/tools/electron/binary/generic.nix
-+++ b/pkgs/development/tools/electron/binary/generic.nix
-@@ -131,6 +131,13 @@ let
-     ]
-   );
- 
-+  # Fix read out of range on aarch64 16k pages builds
-+  # https://github.com/NixOS/nixpkgs/pull/365364
-+  # https://github.com/NixOS/nixpkgs/pull/380991
-+  # Can likely be removed when v34.2.1 (or v32.3.0?) releases:
-+  # https://github.com/electron/electron/pull/45571
-+  needsAarch64PageSizeFix = lib.versionAtLeast version "34" && stdenv.hostPlatform.isAarch64;
-+
-   linux = finalAttrs: {
-     buildInputs = [
-       glib
-@@ -153,6 +160,19 @@ let
-       chmod u-x $out/libexec/electron/*.so*
-     '';
- 
-+    # We use null here to not cause unnecessary rebuilds.
-+    dontWrapGApps = if needsAarch64PageSizeFix then true else null;
-+    preFixup =
-+      if needsAarch64PageSizeFix then
-+        ''
-+          wrapProgram "$out/libexec/electron/chrome_crashpad_handler" "''${gappsWrapperArgs[@]}"
-+          wrapProgram "$out/libexec/electron/chrome-sandbox" "''${gappsWrapperArgs[@]}"
-+          wrapProgram "$out/libexec/electron/electron" "''${gappsWrapperArgs[@]}" \
-+            --add-flags "--js-flags=--no-decommit-pooled-pages"
-+        ''
-+      else
-+        null;
-+
-     postFixup = ''
-       patchelf \
-         --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
+index f817e8020dec..213cb00aa147 100644
+--- a/pkgs/development/tools/electron/binary/info.json
++++ b/pkgs/development/tools/electron/binary/info.json
+@@ -67,14 +67,14 @@
+     },
+     "32": {
+         "hashes": {
+-            "aarch64-darwin": "7b0071f5162fe81cc020e76b3e71aa18e5e888edacca6a0c92f389199097534c",
+-            "aarch64-linux": "292740690b445bf8e3b13c37c74ff2c9820e8d30f6d0ac8e03a62421746f189c",
+-            "armv7l-linux": "efc6bfdbd92e76cde23bfa0967809593ae32e74ed1897765f1105e3761db9478",
+-            "headers": "0pmgcns26pvvp7ihqkl9llpdr8l871p7m6r72scia93siwnyvrvv",
+-            "x86_64-darwin": "a7070ea98e5a4c5d53b2184229428d29109682165be62b17faf0bcdd9547174f",
+-            "x86_64-linux": "8fb72c1d19a51552438eb42fdaae915643c2e310fa3090d8d5293ad6fc94b8c5"
++            "aarch64-darwin": "9d2de7531f8b4baa513c8622f37415855c889b0e99e59cbdc9570f8056f148fe",
++            "aarch64-linux": "63aca27373f86044d82bb54a531288d94cb5a248438d222ee3fe4e2282667ea7",
++            "armv7l-linux": "d6152c0e36ddeea3d23fd945c6c382507fdb95bf8f0a4d2f2b00966ce59aca66",
++            "headers": "0j87666by9hbqkb3c0wxcjp5g8b7da807al9j4gjrspzp3r96a91",
++            "x86_64-darwin": "9221ca22b8902508092581c59c9910abd9324e9234699107566e5913bccebc1b",
++            "x86_64-linux": "4619dd27038abd1165c4f84caa013a0826445428c11cc29d524c5737476edaa3"
+         },
+-        "version": "32.3.0"
++        "version": "32.3.1"
+     },
+     "33": {
+         "hashes": {

@@ -1,13 +1,13 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] fcitx5: 5.1.11 -> 5.1.12
-Date: Mon, 17 Feb 2025 12:17:22 +0000
-Message-ID: <382800.c2662949838@nixpkgs.nixlore.dev>
-In-Reply-To: <382800@nixpkgs.nixlore.dev>
-References: <382800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] vscode-extensions: bump `ms-*.*` extensions related to python
+Date: Mon, 17 Feb 2025 12:17:25 +0000
+Message-ID: <382787.c2662950016@nixpkgs.nixlore.dev>
+In-Reply-To: <382787@nixpkgs.nixlore.dev>
+References: <382787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382800#issuecomment-2662949838
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382787#issuecomment-2662950016
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,47 +16,60 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 382800`
+Command: `nixpkgs-review pr 382787`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 37 packages built:
+  :white_check_mark: 8 packages built:
 
-- fcitx5
-- fcitx5-anthy
-- fcitx5-bamboo
-- fcitx5-chewing
-- fcitx5-gtk
-- fcitx5-gtk.dev
-- fcitx5-hangul
-- fcitx5-lua
-- fcitx5-m17n
-- fcitx5-mcbopomofo
-- fcitx5-mozc
-- fcitx5-mozc-ut
-- fcitx5-openbangla-keyboard
-- fcitx5-rime
-- fcitx5-skk
-- fcitx5-table-extra
-- fcitx5-table-other
-- kdePackages.fcitx5-chinese-addons (qt6Packages.fcitx5-chinese-addons)
-- kdePackages.fcitx5-configtool (qt6Packages.fcitx5-configtool)
-- kdePackages.fcitx5-qt (qt6Packages.fcitx5-qt)
-- kdePackages.fcitx5-skk-qt (qt6Packages.fcitx5-skk-qt)
-- kdePackages.fcitx5-unikey (qt6Packages.fcitx5-unikey)
-- kdePackages.fcitx5-with-addons (qt6Packages.fcitx5-with-addons)
-- libime
-- libsForQt5.fcitx5-chinese-addons (plasma5Packages.fcitx5-chinese-addons)
-- libsForQt5.fcitx5-configtool (plasma5Packages.fcitx5-configtool)
-- libsForQt5.fcitx5-qt (plasma5Packages.fcitx5-qt)
-- libsForQt5.fcitx5-skk-qt (plasma5Packages.fcitx5-skk-qt)
-- libsForQt5.fcitx5-unikey (plasma5Packages.fcitx5-unikey)
-- libsForQt5.fcitx5-with-addons (plasma5Packages.fcitx5-with-addons)
-- mlterm
-- mlterm-wayland
-- sdl2-compat
-- sdl2-compat.dev
-- sdl3
-- sdl3.dev
-- sdl3.lib
+- vscode-extensions.ms-pyright.pyright
+- vscode-extensions.ms-python.black-formatter
+- vscode-extensions.ms-python.flake8
+- vscode-extensions.ms-python.isort
+- vscode-extensions.ms-python.mypy-type-checker
+- vscode-extensions.ms-python.pylint
+- vscode-extensions.ms-python.python
+- vscode-extensions.visualjj.visualjj
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- vscode-extensions.ms-pyright.pyright
+- vscode-extensions.ms-python.black-formatter
+- vscode-extensions.ms-python.flake8
+- vscode-extensions.ms-python.isort
+- vscode-extensions.ms-python.mypy-type-checker
+- vscode-extensions.ms-python.pylint
+- vscode-extensions.ms-python.python
+- vscode-extensions.visualjj.visualjj
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- vscode-extensions.ms-pyright.pyright
+- vscode-extensions.ms-python.black-formatter
+- vscode-extensions.ms-python.flake8
+- vscode-extensions.ms-python.isort
+- vscode-extensions.ms-python.mypy-type-checker
+- vscode-extensions.ms-python.pylint
+- vscode-extensions.ms-python.python
+- vscode-extensions.visualjj.visualjj
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- vscode-extensions.ms-pyright.pyright
+- vscode-extensions.ms-python.black-formatter
+- vscode-extensions.ms-python.flake8
+- vscode-extensions.ms-python.isort
+- vscode-extensions.ms-python.mypy-type-checker
+- vscode-extensions.ms-python.pylint
+- vscode-extensions.ms-python.python
+- vscode-extensions.visualjj.visualjj

@@ -1,23 +1,25 @@
-From: "Al2Klimov" <Al2Klimov@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icingaweb2: include schema dir in $out/
-Date: Mon, 17 Feb 2025 16:07:21 +0000
-Message-ID: <380065.rc1958482111@nixpkgs.nixlore.dev>
-In-Reply-To: <380065.rc1957838373@nixpkgs.nixlore.dev>
-References: <380065@nixpkgs.nixlore.dev> <380065.rc1957838373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steel: init at 0.6.0-unstable-2025-02-27
+Date: Mon, 17 Feb 2025 18:04:00 +0000
+Message-ID: <380503.c2663812501@nixpkgs.nixlore.dev>
+In-Reply-To: <380503@nixpkgs.nixlore.dev>
+References: <380503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380065#discussion_r1958482111
-X-GitHub-Login: Al2Klimov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380503#issuecomment-2663812501
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/icingaweb2/default.nix b/pkgs/servers/icingaweb2/default.nix
-> @@ -23,7 +23,7 @@ stdenvNoCC.mkDerivation rec {
->    installPhase = ''
->      mkdir -p $out/share
->      cp -ra application bin etc library modules public $out
-> -    cp -ra doc $out/share
-> +    cp -ra doc schema $out/share
+> ```
+> Unable to create repl history file "/home/mik/.steel/history"
+> 
+> [...]
+> 
+> Failed to save REPL history: No such file or directory (os error 2)
+> ```
+> 
+> It does not work if `~/.steel` does not exist. (Seems to work when cloning the repo and running it with cargo)
 
-Yes... and sometimes the PHP application presents you a stacktrace in a dashlet (out of the box) because a hook doesn't find its schema. 🤷‍♂️
+I decided to remove the patch, as it would cause inconsistencies, specially in the future, as more thing could depend on `STEEL_HOME`. The history not being saved, can be easily fixed by setting STEEL_HOME manually (as it is not forced), to another value and then installing the library manually. I don't think there is any better solution than this, but I am open to ideas

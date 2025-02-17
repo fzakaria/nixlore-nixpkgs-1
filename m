@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] matrix-synapse: split into multiple packages in by-name
-Date: Mon, 17 Feb 2025 23:07:08 +0000
-Message-ID: <382659.r2622068417@nixpkgs.nixlore.dev>
-In-Reply-To: <382659@nixpkgs.nixlore.dev>
-References: <382659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kube-review: init at 0.4.0
+Date: Mon, 17 Feb 2025 23:08:32 +0000
+Message-ID: <382713.c2664206520@nixpkgs.nixlore.dev>
+In-Reply-To: <382713@nixpkgs.nixlore.dev>
+References: <382713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382659#pullrequestreview-2622068417
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382713#issuecomment-2664206520
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we have the changes on each package in their individual commits?
+Successfully created backport PR for `release-24.11`:
+- #382969

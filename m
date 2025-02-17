@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pysigma-backend-loki: init at 0.12.3
-Date: Mon, 17 Feb 2025 13:43:20 +0000
-Message-ID: <382768.rc1958265191@nixpkgs.nixlore.dev>
-In-Reply-To: <382768.patch.7de5a08d36a5@nixpkgs.nixlore.dev>
-References: <382768@nixpkgs.nixlore.dev> <382768.patch.7de5a08d36a5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suitesparse-graphblas: 9.4.2 -> 9.4.4
+Date: Mon, 17 Feb 2025 13:43:36 +0000
+Message-ID: <382733.c2663180661@nixpkgs.nixlore.dev>
+In-Reply-To: <382733@nixpkgs.nixlore.dev>
+References: <382733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382768#discussion_r1958265191
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382733#issuecomment-2663180661
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysigma-backend-loki/default.nix b/pkgs/development/python-modules/pysigma-backend-loki/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +
-> +buildPythonPackage rec {
-> +  pname = "pysigma-backend-loki";
-> +  version = "0.12.3";
-> +  format = "pyproject";
-> +
-> +  disabled = pythonOlder "3.8";
-> +
+## `nixpkgs-review` result
 
-```suggestion
-```
-not supported anway
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382733`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- suitesparse-graphblas
+- suitesparse-graphblas.dev

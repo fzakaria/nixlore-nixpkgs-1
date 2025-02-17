@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simple64-netplay-server: 2025.01.3 -> 2025.02.3
-Date: Mon, 17 Feb 2025 16:52:45 +0000
-Message-ID: <382589.merged.1739811165@nixpkgs.nixlore.dev>
-In-Reply-To: <382589@nixpkgs.nixlore.dev>
-References: <382589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix: add nix.settings.extra-system-features
+Date: Mon, 17 Feb 2025 17:17:13 +0000
+Message-ID: <382766.r2621627498@nixpkgs.nixlore.dev>
+In-Reply-To: <382766@nixpkgs.nixlore.dev>
+References: <382766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382589
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382766#pullrequestreview-2621627498
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c285cd43368c7fc3cf1ce1815b6e9ec47faabfc4.
+Diff LGTM but I fail to understand why is that attribute needed.

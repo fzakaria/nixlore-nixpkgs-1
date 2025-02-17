@@ -1,22 +1,55 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "sudoer777" <sudoer777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: strip-nondeterminism: doesn't work without setting the type
-Date: Mon, 17 Feb 2025 17:46:32 +0000
-Message-ID: <382824.c2663779221@nixpkgs.nixlore.dev>
-In-Reply-To: <382824@nixpkgs.nixlore.dev>
-References: <382824@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_signal-desktop(aarch64-linux)_7.36.0_=E2=86=92_?= =?utf-8?q?7.42.0?=
+Date: Mon, 17 Feb 2025 17:53:24 +0000
+Message-ID: <382881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382824#issuecomment-2663779221
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382881
+X-GitHub-Login: sudoer777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ file deadnix-main.zip
-deadnix-main.zip: Zip archive data, at least v1.0 to extract, compression method=store
-$ file test.zip
-test.zip: xBase (0x50) MDX, creation-date 75-3-4, update-date 00-3-1, 28/0 tags * 11, 1st tag ""
-```
+### Nixpkgs version
 
-https://salsa.debian.org/reproducible-builds/strip-nondeterminism/-/blob/master/lib/File/StripNondeterminism.pm?ref_type=heads#L109
+- Unstable (25.05)
+
+### Package name
+
+signal-desktop(aarch64-linux)
+
+### Upstream version
+
+7.42.0
+
+### Nixpkgs version
+
+7.36.0
+
+### Changelog
+
+https://github.com/signalapp/Signal-Desktop/releases
+
+### Notify maintainers
+
+@Mic92 @equirosa @urandom2 @bkchr @teutat3s @emilazy @Gliczy 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/382881

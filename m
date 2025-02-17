@@ -1,30 +1,31 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jsonschema-cli: init at 0.29.0
-Date: Mon, 17 Feb 2025 13:26:26 +0000
-Message-ID: <382774.rc1958238694@nixpkgs.nixlore.dev>
-In-Reply-To: <382774.rc1958196869@nixpkgs.nixlore.dev>
-References: <382774@nixpkgs.nixlore.dev> <382774.rc1958196869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pysigma-backend-loki: init at 0.12.3
+Date: Mon, 17 Feb 2025 13:26:42 +0000
+Message-ID: <382768.rc1958239116@nixpkgs.nixlore.dev>
+In-Reply-To: <382768.patch.7de5a08d36a5@nixpkgs.nixlore.dev>
+References: <382768@nixpkgs.nixlore.dev> <382768.patch.7de5a08d36a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382774#discussion_r1958238694
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382768#discussion_r1958239116
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/js/jsonschema-cli/package.nix b/pkgs/by-name/js/jsonschema-cli/package.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/pkgs/development/python-modules/pysigma-backend-loki/default.nix b/pkgs/development/python-modules/pysigma-backend-loki/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +  useFetchCargoVendor = true;
-> +  cargoHash = "sha256-Yti1KKJDRXMhDo84/ymZk2AkWp9HtU2LW2h63gfzIGY=";
+> +  pytestCheckHook,
+> +  pythonOlder,
+> +}:
 > +
-> +  nativeInstallCheckInputs = [
-> +    versionCheckHook
-> +  ];
-> +  doInstallCheck = true;
-> +  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
+> +buildPythonPackage rec {
+> +  pname = "pysigma-backend-loki";
+> +  version = "0.12.3";
+> +  format = "pyproject";
 
-https://github.com/NixOS/nixpkgs/blob/6d0e5aea88d0f8fa0d0e1258c65c4f799c46717e/doc/hooks/versionCheckHook.section.md?plain=1#L34
+```suggestion
+  pyproject = true;
+```
 
-
-The default depends on `pname`. It sounds robust to me to specify `meta.mainProgram`.
+https://nixos.org/manual/nixpkgs/stable/#buildpythonpackage-parameters

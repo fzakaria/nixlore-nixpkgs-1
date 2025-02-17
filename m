@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maa-assistant-arknights: 5.12.3 -> 5.13.1
-Date: Mon, 17 Feb 2025 00:45:09 +0000
-Message-ID: <382667.c2661721668@nixpkgs.nixlore.dev>
-In-Reply-To: <382667@nixpkgs.nixlore.dev>
-References: <382667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grafana-loki: 3.4.0 -> 3.4.2
+Date: Mon, 17 Feb 2025 00:46:44 +0000
+Message-ID: <382699.c2661722867@nixpkgs.nixlore.dev>
+In-Reply-To: <382699@nixpkgs.nixlore.dev>
+References: <382699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382667#issuecomment-2661721668
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382699#issuecomment-2661722867
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+x86_64-linux tests
+/nix/store/jnd27ak7id0r0rx2k75plj0fpmfh4cyf-vm-test-run-loki
+/nix/store/0rmp0xkv6l7rldrvlfpfaaw7bixa69w7-grafana-loki-3.4.2-test-version

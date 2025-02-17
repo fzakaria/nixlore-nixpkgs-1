@@ -1,19 +1,651 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.devito: 4.8.11 -> 4.8.12
-Date: Mon, 17 Feb 2025 15:47:27 +0000
-Message-ID: <382834.r2621417584@nixpkgs.nixlore.dev>
-In-Reply-To: <382834@nixpkgs.nixlore.dev>
-References: <382834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages: use writableTmpDirAsHomeHook
+Date: Mon, 17 Feb 2025 15:49:26 +0000
+Message-ID: <382857.c2663495141@nixpkgs.nixlore.dev>
+In-Reply-To: <382857@nixpkgs.nixlore.dev>
+References: <382857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382834#pullrequestreview-2621417584
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382857#issuecomment-2663495141
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Command: `nixpkgs-review pr 382857`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 13 packages marked as broken and skipped:
+
+- lua52Packages.telescope-manix
+- lua52Packages.telescope-nvim
+- lua53Packages.telescope-manix
+- lua53Packages.telescope-nvim
+- lua54Packages.neorg
+- lua54Packages.neotest
+- lua54Packages.papis-nvim
+- lua54Packages.plenary-nvim
+- lua54Packages.sqlite
+- lua54Packages.telescope-manix
+- lua54Packages.telescope-nvim
+- luaPackages.telescope-manix
+- luaPackages.telescope-nvim
+
+  :white_check_mark: 136 packages built:
+
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.lualine-nvim
+- lua51Packages.lz-n
+- lua51Packages.lze
+- lua51Packages.lzextras
+- lua51Packages.lzn-auto-require
+- lua51Packages.neorg
+- lua51Packages.neotest
+- lua51Packages.nvim-nio
+- lua51Packages.orgmode
+- lua51Packages.papis-nvim
+- lua51Packages.pathlib-nvim
+- lua51Packages.plenary-nvim
+- lua51Packages.rest-nvim
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rtp-nvim
+- lua51Packages.rustaceanvim
+- lua51Packages.sqlite
+- lua51Packages.telescope-manix
+- lua51Packages.telescope-nvim
+- lua51Packages.tree-sitter-http
+- lua51Packages.tree-sitter-orgmode
+- luaPackages.haskell-tools-nvim (lua52Packages.haskell-tools-nvim)
+- luaPackages.lualine-nvim (lua52Packages.lualine-nvim)
+- luaPackages.lz-n (lua52Packages.lz-n)
+- luaPackages.lze (lua52Packages.lze)
+- luaPackages.lzn-auto-require (lua52Packages.lzn-auto-require)
+- luaPackages.neorg (lua52Packages.neorg)
+- luaPackages.neotest (lua52Packages.neotest)
+- luaPackages.nvim-nio (lua52Packages.nvim-nio)
+- luaPackages.orgmode (lua52Packages.orgmode)
+- luaPackages.papis-nvim (lua52Packages.papis-nvim)
+- luaPackages.pathlib-nvim (lua52Packages.pathlib-nvim)
+- luaPackages.plenary-nvim (lua52Packages.plenary-nvim)
+- luaPackages.rest-nvim (lua52Packages.rest-nvim)
+- luaPackages.rocks-config-nvim (lua52Packages.rocks-config-nvim)
+- luaPackages.rocks-dev-nvim (lua52Packages.rocks-dev-nvim)
+- luaPackages.rocks-git-nvim (lua52Packages.rocks-git-nvim)
+- luaPackages.rocks-nvim (lua52Packages.rocks-nvim)
+- luaPackages.rtp-nvim (lua52Packages.rtp-nvim)
+- luaPackages.rustaceanvim (lua52Packages.rustaceanvim)
+- luaPackages.sqlite (lua52Packages.sqlite)
+- luaPackages.tree-sitter-http (lua52Packages.tree-sitter-http)
+- luaPackages.tree-sitter-orgmode (lua52Packages.tree-sitter-orgmode)
+- lua53Packages.haskell-tools-nvim
+- lua53Packages.lualine-nvim
+- lua53Packages.lz-n
+- lua53Packages.lze
+- lua53Packages.lzn-auto-require
+- lua53Packages.neorg
+- lua53Packages.neotest
+- lua53Packages.nvim-nio
+- lua53Packages.orgmode
+- lua53Packages.papis-nvim
+- lua53Packages.pathlib-nvim
+- lua53Packages.plenary-nvim
+- lua53Packages.rest-nvim
+- lua53Packages.rocks-config-nvim
+- lua53Packages.rocks-dev-nvim
+- lua53Packages.rocks-git-nvim
+- lua53Packages.rocks-nvim
+- lua53Packages.rtp-nvim
+- lua53Packages.rustaceanvim
+- lua53Packages.sqlite
+- lua53Packages.tree-sitter-http
+- lua53Packages.tree-sitter-orgmode
+- lua54Packages.haskell-tools-nvim
+- lua54Packages.lualine-nvim
+- lua54Packages.lz-n
+- lua54Packages.lze
+- lua54Packages.lzn-auto-require
+- lua54Packages.nvim-nio
+- lua54Packages.orgmode
+- lua54Packages.pathlib-nvim
+- lua54Packages.rest-nvim
+- lua54Packages.rocks-config-nvim
+- lua54Packages.rocks-dev-nvim
+- lua54Packages.rocks-git-nvim
+- lua54Packages.rocks-nvim
+- lua54Packages.rtp-nvim
+- lua54Packages.rustaceanvim
+- lua54Packages.tree-sitter-http
+- lua54Packages.tree-sitter-orgmode
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.lualine-nvim
+- luajitPackages.lz-n
+- luajitPackages.lze
+- luajitPackages.lzextras
+- luajitPackages.lzn-auto-require
+- luajitPackages.neorg
+- luajitPackages.neotest
+- luajitPackages.nvim-nio
+- luajitPackages.orgmode
+- luajitPackages.papis-nvim
+- luajitPackages.pathlib-nvim
+- luajitPackages.plenary-nvim
+- luajitPackages.rest-nvim
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rtp-nvim
+- luajitPackages.rustaceanvim
+- luajitPackages.sqlite
+- luajitPackages.telescope-manix
+- luajitPackages.telescope-nvim
+- luajitPackages.tree-sitter-http
+- luajitPackages.tree-sitter-orgmode
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.lz-n
+- vimPlugins.lze
+- vimPlugins.lzextras
+- vimPlugins.lzn-auto-require
+- vimPlugins.neorg
+- vimPlugins.neotest
+- vimPlugins.nvim-nio
+- vimPlugins.nvim-spectre
+- vimPlugins.orgmode
+- vimPlugins.papis-nvim
+- vimPlugins.plenary-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.rtp-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.sg-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-manix
+- vimPlugins.telescope-nvim
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 13 packages marked as broken and skipped:
+
+- lua52Packages.telescope-manix
+- lua52Packages.telescope-nvim
+- lua53Packages.telescope-manix
+- lua53Packages.telescope-nvim
+- lua54Packages.neorg
+- lua54Packages.neotest
+- lua54Packages.papis-nvim
+- lua54Packages.plenary-nvim
+- lua54Packages.sqlite
+- lua54Packages.telescope-manix
+- lua54Packages.telescope-nvim
+- luaPackages.telescope-manix
+- luaPackages.telescope-nvim
+
+  :white_check_mark: 136 packages built:
+
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.lualine-nvim
+- lua51Packages.lz-n
+- lua51Packages.lze
+- lua51Packages.lzextras
+- lua51Packages.lzn-auto-require
+- lua51Packages.neorg
+- lua51Packages.neotest
+- lua51Packages.nvim-nio
+- lua51Packages.orgmode
+- lua51Packages.papis-nvim
+- lua51Packages.pathlib-nvim
+- lua51Packages.plenary-nvim
+- lua51Packages.rest-nvim
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rtp-nvim
+- lua51Packages.rustaceanvim
+- lua51Packages.sqlite
+- lua51Packages.telescope-manix
+- lua51Packages.telescope-nvim
+- lua51Packages.tree-sitter-http
+- lua51Packages.tree-sitter-orgmode
+- luaPackages.haskell-tools-nvim (lua52Packages.haskell-tools-nvim)
+- luaPackages.lualine-nvim (lua52Packages.lualine-nvim)
+- luaPackages.lz-n (lua52Packages.lz-n)
+- luaPackages.lze (lua52Packages.lze)
+- luaPackages.lzn-auto-require (lua52Packages.lzn-auto-require)
+- luaPackages.neorg (lua52Packages.neorg)
+- luaPackages.neotest (lua52Packages.neotest)
+- luaPackages.nvim-nio (lua52Packages.nvim-nio)
+- luaPackages.orgmode (lua52Packages.orgmode)
+- luaPackages.papis-nvim (lua52Packages.papis-nvim)
+- luaPackages.pathlib-nvim (lua52Packages.pathlib-nvim)
+- luaPackages.plenary-nvim (lua52Packages.plenary-nvim)
+- luaPackages.rest-nvim (lua52Packages.rest-nvim)
+- luaPackages.rocks-config-nvim (lua52Packages.rocks-config-nvim)
+- luaPackages.rocks-dev-nvim (lua52Packages.rocks-dev-nvim)
+- luaPackages.rocks-git-nvim (lua52Packages.rocks-git-nvim)
+- luaPackages.rocks-nvim (lua52Packages.rocks-nvim)
+- luaPackages.rtp-nvim (lua52Packages.rtp-nvim)
+- luaPackages.rustaceanvim (lua52Packages.rustaceanvim)
+- luaPackages.sqlite (lua52Packages.sqlite)
+- luaPackages.tree-sitter-http (lua52Packages.tree-sitter-http)
+- luaPackages.tree-sitter-orgmode (lua52Packages.tree-sitter-orgmode)
+- lua53Packages.haskell-tools-nvim
+- lua53Packages.lualine-nvim
+- lua53Packages.lz-n
+- lua53Packages.lze
+- lua53Packages.lzn-auto-require
+- lua53Packages.neorg
+- lua53Packages.neotest
+- lua53Packages.nvim-nio
+- lua53Packages.orgmode
+- lua53Packages.papis-nvim
+- lua53Packages.pathlib-nvim
+- lua53Packages.plenary-nvim
+- lua53Packages.rest-nvim
+- lua53Packages.rocks-config-nvim
+- lua53Packages.rocks-dev-nvim
+- lua53Packages.rocks-git-nvim
+- lua53Packages.rocks-nvim
+- lua53Packages.rtp-nvim
+- lua53Packages.rustaceanvim
+- lua53Packages.sqlite
+- lua53Packages.tree-sitter-http
+- lua53Packages.tree-sitter-orgmode
+- lua54Packages.haskell-tools-nvim
+- lua54Packages.lualine-nvim
+- lua54Packages.lz-n
+- lua54Packages.lze
+- lua54Packages.lzn-auto-require
+- lua54Packages.nvim-nio
+- lua54Packages.orgmode
+- lua54Packages.pathlib-nvim
+- lua54Packages.rest-nvim
+- lua54Packages.rocks-config-nvim
+- lua54Packages.rocks-dev-nvim
+- lua54Packages.rocks-git-nvim
+- lua54Packages.rocks-nvim
+- lua54Packages.rtp-nvim
+- lua54Packages.rustaceanvim
+- lua54Packages.tree-sitter-http
+- lua54Packages.tree-sitter-orgmode
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.lualine-nvim
+- luajitPackages.lz-n
+- luajitPackages.lze
+- luajitPackages.lzextras
+- luajitPackages.lzn-auto-require
+- luajitPackages.neorg
+- luajitPackages.neotest
+- luajitPackages.nvim-nio
+- luajitPackages.orgmode
+- luajitPackages.papis-nvim
+- luajitPackages.pathlib-nvim
+- luajitPackages.plenary-nvim
+- luajitPackages.rest-nvim
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rtp-nvim
+- luajitPackages.rustaceanvim
+- luajitPackages.sqlite
+- luajitPackages.telescope-manix
+- luajitPackages.telescope-nvim
+- luajitPackages.tree-sitter-http
+- luajitPackages.tree-sitter-orgmode
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.lz-n
+- vimPlugins.lze
+- vimPlugins.lzextras
+- vimPlugins.lzn-auto-require
+- vimPlugins.neorg
+- vimPlugins.neotest
+- vimPlugins.nvim-nio
+- vimPlugins.nvim-spectre
+- vimPlugins.orgmode
+- vimPlugins.papis-nvim
+- vimPlugins.plenary-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.rtp-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.sg-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-manix
+- vimPlugins.telescope-nvim
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 11 packages marked as broken and skipped:
+
+- lua52Packages.telescope-manix
+- lua52Packages.telescope-nvim
+- lua53Packages.telescope-manix
+- lua53Packages.telescope-nvim
+- lua54Packages.neorg
+- lua54Packages.neotest
+- lua54Packages.plenary-nvim
+- lua54Packages.telescope-manix
+- lua54Packages.telescope-nvim
+- luaPackages.telescope-manix
+- luaPackages.telescope-nvim
+
+  :white_check_mark: 138 packages built:
+
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.lualine-nvim
+- lua51Packages.lz-n
+- lua51Packages.lze
+- lua51Packages.lzextras
+- lua51Packages.lzn-auto-require
+- lua51Packages.neorg
+- lua51Packages.neotest
+- lua51Packages.nvim-nio
+- lua51Packages.orgmode
+- lua51Packages.papis-nvim
+- lua51Packages.pathlib-nvim
+- lua51Packages.plenary-nvim
+- lua51Packages.rest-nvim
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rtp-nvim
+- lua51Packages.rustaceanvim
+- lua51Packages.sqlite
+- lua51Packages.telescope-manix
+- lua51Packages.telescope-nvim
+- lua51Packages.tree-sitter-http
+- lua51Packages.tree-sitter-orgmode
+- luaPackages.haskell-tools-nvim (lua52Packages.haskell-tools-nvim)
+- luaPackages.lualine-nvim (lua52Packages.lualine-nvim)
+- luaPackages.lz-n (lua52Packages.lz-n)
+- luaPackages.lze (lua52Packages.lze)
+- luaPackages.lzn-auto-require (lua52Packages.lzn-auto-require)
+- luaPackages.neorg (lua52Packages.neorg)
+- luaPackages.neotest (lua52Packages.neotest)
+- luaPackages.nvim-nio (lua52Packages.nvim-nio)
+- luaPackages.orgmode (lua52Packages.orgmode)
+- luaPackages.papis-nvim (lua52Packages.papis-nvim)
+- luaPackages.pathlib-nvim (lua52Packages.pathlib-nvim)
+- luaPackages.plenary-nvim (lua52Packages.plenary-nvim)
+- luaPackages.rest-nvim (lua52Packages.rest-nvim)
+- luaPackages.rocks-config-nvim (lua52Packages.rocks-config-nvim)
+- luaPackages.rocks-dev-nvim (lua52Packages.rocks-dev-nvim)
+- luaPackages.rocks-git-nvim (lua52Packages.rocks-git-nvim)
+- luaPackages.rocks-nvim (lua52Packages.rocks-nvim)
+- luaPackages.rtp-nvim (lua52Packages.rtp-nvim)
+- luaPackages.rustaceanvim (lua52Packages.rustaceanvim)
+- luaPackages.sqlite (lua52Packages.sqlite)
+- luaPackages.tree-sitter-http (lua52Packages.tree-sitter-http)
+- luaPackages.tree-sitter-orgmode (lua52Packages.tree-sitter-orgmode)
+- lua53Packages.haskell-tools-nvim
+- lua53Packages.lualine-nvim
+- lua53Packages.lz-n
+- lua53Packages.lze
+- lua53Packages.lzn-auto-require
+- lua53Packages.neorg
+- lua53Packages.neotest
+- lua53Packages.nvim-nio
+- lua53Packages.orgmode
+- lua53Packages.papis-nvim
+- lua53Packages.pathlib-nvim
+- lua53Packages.plenary-nvim
+- lua53Packages.rest-nvim
+- lua53Packages.rocks-config-nvim
+- lua53Packages.rocks-dev-nvim
+- lua53Packages.rocks-git-nvim
+- lua53Packages.rocks-nvim
+- lua53Packages.rtp-nvim
+- lua53Packages.rustaceanvim
+- lua53Packages.sqlite
+- lua53Packages.tree-sitter-http
+- lua53Packages.tree-sitter-orgmode
+- lua54Packages.haskell-tools-nvim
+- lua54Packages.lualine-nvim
+- lua54Packages.lz-n
+- lua54Packages.lze
+- lua54Packages.lzn-auto-require
+- lua54Packages.nvim-nio
+- lua54Packages.orgmode
+- lua54Packages.papis-nvim
+- lua54Packages.pathlib-nvim
+- lua54Packages.rest-nvim
+- lua54Packages.rocks-config-nvim
+- lua54Packages.rocks-dev-nvim
+- lua54Packages.rocks-git-nvim
+- lua54Packages.rocks-nvim
+- lua54Packages.rtp-nvim
+- lua54Packages.rustaceanvim
+- lua54Packages.sqlite
+- lua54Packages.tree-sitter-http
+- lua54Packages.tree-sitter-orgmode
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.lualine-nvim
+- luajitPackages.lz-n
+- luajitPackages.lze
+- luajitPackages.lzextras
+- luajitPackages.lzn-auto-require
+- luajitPackages.neorg
+- luajitPackages.neotest
+- luajitPackages.nvim-nio
+- luajitPackages.orgmode
+- luajitPackages.papis-nvim
+- luajitPackages.pathlib-nvim
+- luajitPackages.plenary-nvim
+- luajitPackages.rest-nvim
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rtp-nvim
+- luajitPackages.rustaceanvim
+- luajitPackages.sqlite
+- luajitPackages.telescope-manix
+- luajitPackages.telescope-nvim
+- luajitPackages.tree-sitter-http
+- luajitPackages.tree-sitter-orgmode
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.lz-n
+- vimPlugins.lze
+- vimPlugins.lzextras
+- vimPlugins.lzn-auto-require
+- vimPlugins.neorg
+- vimPlugins.neotest
+- vimPlugins.nvim-nio
+- vimPlugins.nvim-spectre
+- vimPlugins.orgmode
+- vimPlugins.papis-nvim
+- vimPlugins.plenary-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.rtp-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.sg-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-manix
+- vimPlugins.telescope-nvim
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 11 packages marked as broken and skipped:
+
+- lua52Packages.telescope-manix
+- lua52Packages.telescope-nvim
+- lua53Packages.telescope-manix
+- lua53Packages.telescope-nvim
+- lua54Packages.neorg
+- lua54Packages.neotest
+- lua54Packages.plenary-nvim
+- lua54Packages.telescope-manix
+- lua54Packages.telescope-nvim
+- luaPackages.telescope-manix
+- luaPackages.telescope-nvim
+
+  :white_check_mark: 138 packages built:
+
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.lualine-nvim
+- lua51Packages.lz-n
+- lua51Packages.lze
+- lua51Packages.lzextras
+- lua51Packages.lzn-auto-require
+- lua51Packages.neorg
+- lua51Packages.neotest
+- lua51Packages.nvim-nio
+- lua51Packages.orgmode
+- lua51Packages.papis-nvim
+- lua51Packages.pathlib-nvim
+- lua51Packages.plenary-nvim
+- lua51Packages.rest-nvim
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rtp-nvim
+- lua51Packages.rustaceanvim
+- lua51Packages.sqlite
+- lua51Packages.telescope-manix
+- lua51Packages.telescope-nvim
+- lua51Packages.tree-sitter-http
+- lua51Packages.tree-sitter-orgmode
+- luaPackages.haskell-tools-nvim (lua52Packages.haskell-tools-nvim)
+- luaPackages.lualine-nvim (lua52Packages.lualine-nvim)
+- luaPackages.lz-n (lua52Packages.lz-n)
+- luaPackages.lze (lua52Packages.lze)
+- luaPackages.lzn-auto-require (lua52Packages.lzn-auto-require)
+- luaPackages.neorg (lua52Packages.neorg)
+- luaPackages.neotest (lua52Packages.neotest)
+- luaPackages.nvim-nio (lua52Packages.nvim-nio)
+- luaPackages.orgmode (lua52Packages.orgmode)
+- luaPackages.papis-nvim (lua52Packages.papis-nvim)
+- luaPackages.pathlib-nvim (lua52Packages.pathlib-nvim)
+- luaPackages.plenary-nvim (lua52Packages.plenary-nvim)
+- luaPackages.rest-nvim (lua52Packages.rest-nvim)
+- luaPackages.rocks-config-nvim (lua52Packages.rocks-config-nvim)
+- luaPackages.rocks-dev-nvim (lua52Packages.rocks-dev-nvim)
+- luaPackages.rocks-git-nvim (lua52Packages.rocks-git-nvim)
+- luaPackages.rocks-nvim (lua52Packages.rocks-nvim)
+- luaPackages.rtp-nvim (lua52Packages.rtp-nvim)
+- luaPackages.rustaceanvim (lua52Packages.rustaceanvim)
+- luaPackages.sqlite (lua52Packages.sqlite)
+- luaPackages.tree-sitter-http (lua52Packages.tree-sitter-http)
+- luaPackages.tree-sitter-orgmode (lua52Packages.tree-sitter-orgmode)
+- lua53Packages.haskell-tools-nvim
+- lua53Packages.lualine-nvim
+- lua53Packages.lz-n
+- lua53Packages.lze
+- lua53Packages.lzn-auto-require
+- lua53Packages.neorg
+- lua53Packages.neotest
+- lua53Packages.nvim-nio
+- lua53Packages.orgmode
+- lua53Packages.papis-nvim
+- lua53Packages.pathlib-nvim
+- lua53Packages.plenary-nvim
+- lua53Packages.rest-nvim
+- lua53Packages.rocks-config-nvim
+- lua53Packages.rocks-dev-nvim
+- lua53Packages.rocks-git-nvim
+- lua53Packages.rocks-nvim
+- lua53Packages.rtp-nvim
+- lua53Packages.rustaceanvim
+- lua53Packages.sqlite
+- lua53Packages.tree-sitter-http
+- lua53Packages.tree-sitter-orgmode
+- lua54Packages.haskell-tools-nvim
+- lua54Packages.lualine-nvim
+- lua54Packages.lz-n
+- lua54Packages.lze
+- lua54Packages.lzn-auto-require
+- lua54Packages.nvim-nio
+- lua54Packages.orgmode
+- lua54Packages.papis-nvim
+- lua54Packages.pathlib-nvim
+- lua54Packages.rest-nvim
+- lua54Packages.rocks-config-nvim
+- lua54Packages.rocks-dev-nvim
+- lua54Packages.rocks-git-nvim
+- lua54Packages.rocks-nvim
+- lua54Packages.rtp-nvim
+- lua54Packages.rustaceanvim
+- lua54Packages.sqlite
+- lua54Packages.tree-sitter-http
+- lua54Packages.tree-sitter-orgmode
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.lualine-nvim
+- luajitPackages.lz-n
+- luajitPackages.lze
+- luajitPackages.lzextras
+- luajitPackages.lzn-auto-require
+- luajitPackages.neorg
+- luajitPackages.neotest
+- luajitPackages.nvim-nio
+- luajitPackages.orgmode
+- luajitPackages.papis-nvim
+- luajitPackages.pathlib-nvim
+- luajitPackages.plenary-nvim
+- luajitPackages.rest-nvim
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rtp-nvim
+- luajitPackages.rustaceanvim
+- luajitPackages.sqlite
+- luajitPackages.telescope-manix
+- luajitPackages.telescope-nvim
+- luajitPackages.tree-sitter-http
+- luajitPackages.tree-sitter-orgmode
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.lz-n
+- vimPlugins.lze
+- vimPlugins.lzextras
+- vimPlugins.lzn-auto-require
+- vimPlugins.neorg
+- vimPlugins.neotest
+- vimPlugins.nvim-nio
+- vimPlugins.nvim-spectre
+- vimPlugins.orgmode
+- vimPlugins.papis-nvim
+- vimPlugins.plenary-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.rtp-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.sg-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-manix
+- vimPlugins.telescope-nvim

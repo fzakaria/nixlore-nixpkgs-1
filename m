@@ -1,43 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rmpc: 0.7.0 -> 0.8.0
-Date: Mon, 17 Feb 2025 01:30:13 +0000
-Message-ID: <382709.patch.841e3428f870@nixpkgs.nixlore.dev>
-In-Reply-To: <382709@nixpkgs.nixlore.dev>
-References: <382709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] textual: disable failing test
+Date: Mon, 17 Feb 2025 01:32:33 +0000
+Message-ID: <382679.rc1957480537@nixpkgs.nixlore.dev>
+In-Reply-To: <382679.rc1957469912@nixpkgs.nixlore.dev>
+References: <382679@nixpkgs.nixlore.dev> <382679.rc1957469912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382709/commits/841e3428f870230fd6f3f158b47d33897a297230
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382679#discussion_r1957480537
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rm/rmpc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
+> @@ -92,6 +92,8 @@ buildPythonPackage rec {
+>        # https://github.com/Textualize/textual/issues/5327
+>        "test_cursor_page_up"
+>        "test_cursor_page_down"
+> +
+> +      "test_async_reactive_watch_callbacks_go_on_the_watcher"
 
-diff --git a/pkgs/by-name/rm/rmpc/package.nix b/pkgs/by-name/rm/rmpc/package.nix
-index 4be8297ac6ba..5f1f700c4593 100644
---- a/pkgs/by-name/rm/rmpc/package.nix
-+++ b/pkgs/by-name/rm/rmpc/package.nix
-@@ -9,17 +9,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rmpc";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "mierak";
-     repo = "rmpc";
-     rev = "v${version}";
--    hash = "sha256-IgkYUl1ccwzFgooqZGxmpJFzACEz3wmblostPsTnzSQ=";
-+    hash = "sha256-RfYaWoVGdeE5y/hkRH+gZgnc0Hrp9V+Pttvjcu3Q14g=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-s8aXDDERy4IxUrXVEFMGny5B5HGE8xsi6I+b/HCHc6w=";
-+  cargoHash = "sha256-m25lo7mufGS7m1QSnhYdXMaXfjdqtJ8hVLdbuRsxbKY=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Why do we think that disabling `test_async_reactive_watch_callbacks_go_on_the_watcher` is the fix for this issue? I was able to build the package on darwin, with the same warning occurring in the test output.
+
+Can you post more of the logs you got from textual failing to build on your system?

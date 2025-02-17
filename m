@@ -1,67 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luaPackages.orgmode: fix tree-sitter-org error
-Date: Mon, 17 Feb 2025 18:48:46 +0000
-Message-ID: <382882.c2663881723@nixpkgs.nixlore.dev>
-In-Reply-To: <382882@nixpkgs.nixlore.dev>
-References: <382882@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2025 18:49:51 +0000
+Message-ID: <382882.rc1958680227@nixpkgs.nixlore.dev>
+In-Reply-To: <382882.rc1958678162@nixpkgs.nixlore.dev>
+References: <382882@nixpkgs.nixlore.dev> <382882.rc1958678162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382882#issuecomment-2663881723
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382882#discussion_r1958680227
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+> @@ -1110,6 +1110,16 @@ in
+> [...]
+>  
+> +  orgmode = prev.orgmode.overrideAttrs (oa: {
+> +    # Patch in tree-sitter-orgmode dependency
+> +    postPatch = ''
+> +      substituteInPlace lua/orgmode/config/init.lua \
+> +        --replace-fail \
+> +          "pcall(vim.treesitter.language.add, 'org')" \
+> +          "pcall(function() vim.treesitter.language.add('org', { path = '${final.tree-sitter-orgmode}/lib/lua/${final.tree-sitter-orgmode.lua.luaversion}/parser/org.so'}) end)"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382882`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- lua51Packages.orgmode
-- luaPackages.orgmode (lua52Packages.orgmode)
-- lua53Packages.orgmode
-- lua54Packages.orgmode
-- luajitPackages.orgmode
-- vimPlugins.orgmode
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- lua51Packages.orgmode
-- luaPackages.orgmode (lua52Packages.orgmode)
-- lua53Packages.orgmode
-- lua54Packages.orgmode
-- luajitPackages.orgmode
-- vimPlugins.orgmode
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- lua51Packages.orgmode
-- luaPackages.orgmode (lua52Packages.orgmode)
-- lua53Packages.orgmode
-- lua54Packages.orgmode
-- luajitPackages.orgmode
-- vimPlugins.orgmode
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- lua51Packages.orgmode
-- luaPackages.orgmode (lua52Packages.orgmode)
-- lua53Packages.orgmode
-- lua54Packages.orgmode
-- luajitPackages.orgmode
-- vimPlugins.orgmode
+Yes, neovim only works with `.so` libraries. https://github.com/neovim/neovim/issues/21749

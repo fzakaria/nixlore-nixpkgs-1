@@ -1,33 +1,27 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] droidcam-obs: 2.0.2 -> 2.3.4; modernize
-Date: Mon, 17 Feb 2025 14:06:56 +0000
-Message-ID: <382559.c2663237014@nixpkgs.nixlore.dev>
-In-Reply-To: <382559@nixpkgs.nixlore.dev>
-References: <382559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pex: 2.29.0 -> 2.33.1
+Date: Mon, 17 Feb 2025 14:07:42 +0000
+Message-ID: <382697.rc1958300195@nixpkgs.nixlore.dev>
+In-Reply-To: <382697.patch.2f9691732e44@nixpkgs.nixlore.dev>
+References: <382697@nixpkgs.nixlore.dev> <382697.patch.2f9691732e44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382559#issuecomment-2663237014
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382697#discussion_r1958300195
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
+> @@ -2,25 +2,56 @@
+> [...]
+>  
+> -  build-system = [ hatchling ];
+> +  preBuild = ''
+> +    mkdir -p pex/windows/stubs
+> +    cp ${uv-trampoline.aarch64-gui} pex/windows/stubs/uv-trampoline-aarch64-gui.exe
+> +    cp ${uv-trampoline.aarch64-console} pex/windows/stubs/uv-trampoline-aarch64-console.exe
+> +    cp ${uv-trampoline.x86_64-gui} pex/windows/stubs/uv-trampoline-x86_64-gui.exe
+> +    cp ${uv-trampoline.x86_64-console} pex/windows/stubs/uv-trampoline-x86_64-console.exe
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382559`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- obs-studio-plugins.droidcam-obs
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- obs-studio-plugins.droidcam-obs
+Do we even support windows?

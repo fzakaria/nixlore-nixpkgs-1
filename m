@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] GNOME staging updates 2025-01-18
-Date: Mon, 17 Feb 2025 21:24:03 +0000
-Message-ID: <374714.c2664097941@nixpkgs.nixlore.dev>
-In-Reply-To: <374714@nixpkgs.nixlore.dev>
-References: <374714@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsLLVM.gfortran
+Date: Mon, 17 Feb 2025 22:03:19 +0000
+Message-ID: <374950.c2664142545@nixpkgs.nixlore.dev>
+In-Reply-To: <374950@nixpkgs.nixlore.dev>
+References: <374950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374714#issuecomment-2664097941
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374950#issuecomment-2664142545
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#382775 is now ready.
+Fixed by #382889

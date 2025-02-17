@@ -1,17 +1,15 @@
-From: "jcollie" <jcollie@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostty: 1.1.0 -> 1.1.2
-Date: Mon, 17 Feb 2025 17:45:29 +0000
-Message-ID: <381855.c2663777241@nixpkgs.nixlore.dev>
-In-Reply-To: <381855@nixpkgs.nixlore.dev>
-References: <381855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.openai: 1.61.1 -> 1.63.0
+Date: Mon, 17 Feb 2025 18:58:01 +0000
+Message-ID: <381861.c2663894643@nixpkgs.nixlore.dev>
+In-Reply-To: <381861@nixpkgs.nixlore.dev>
+References: <381861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381855#issuecomment-2663777241
-X-GitHub-Login: jcollie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381861#issuecomment-2663894643
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The aarch64-darwin build of this [failed](https://github.com/NixOS/nixpkgs/pull/381855#issuecomment-2657848013), and currently you cannot build ghostty 1.1.2 with nix-darwin as it has been marked broken.
-
-This is a known issue with building Ghostty on Darwin. It requires updates in NixOS to xcodebuild and possibly other packages as well. I am not a macOS user so I don't know the full details of what is needed.
+FWIW, I tried running `nixpkgs-review` but it kept handing on `python312Packages.s3fs` :(

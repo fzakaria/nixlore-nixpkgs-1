@@ -1,84 +1,124 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python312Packages.acres: init at 0.2.0
-Date: Mon, 17 Feb 2025 09:41:37 +0000
-Message-ID: <382788.patch.e331616f171d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python312Packages.niworkflows: 1.12.0 -> 1.12.2
+Date: Mon, 17 Feb 2025 09:41:38 +0000
+Message-ID: <382788.patch.68f695de6733@nixpkgs.nixlore.dev>
 In-Reply-To: <382788@nixpkgs.nixlore.dev>
 References: <382788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382788/commits/e331616f171da38addbf8230f9f8c6c5fc2972da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382788/commits/68f695de67334f3bf1bfb81a91c495aaf88c5afd
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/acres/default.nix          | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/acres/default.nix
+Diff: https://github.com/nipreps/niworkflows/compare/refs/tags/1.12.0...1.12.2
 
-diff --git a/pkgs/development/python-modules/acres/default.nix b/pkgs/development/python-modules/acres/default.nix
-new file mode 100644
-index 000000000000..666299b4dd31
---- /dev/null
-+++ b/pkgs/development/python-modules/acres/default.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pdm-backend,
-+  importlib-resources,
+Changelog: https://github.com/nipreps/niworkflows/blob/1.12.2/CHANGES.rst
+---
+ .../python-modules/niworkflows/default.nix    | 46 +++++++++++++------
+ 1 file changed, 33 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/niworkflows/default.nix b/pkgs/development/python-modules/niworkflows/default.nix
+index 05e21f2834ab..5811062df376 100644
+--- a/pkgs/development/python-modules/niworkflows/default.nix
++++ b/pkgs/development/python-modules/niworkflows/default.nix
+@@ -2,9 +2,13 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
+   hatch-vcs,
+   hatchling,
+-  pytestCheckHook,
++
++  # dependencies
++  acres,
+   attrs,
+   importlib-resources,
+   jinja2,
+@@ -26,18 +30,24 @@
+   templateflow,
+   traits,
+   transforms3d,
++
++  # tests
++  pytest-cov-stub,
++  pytest-env,
 +  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "acres";
-+  version = "0.2.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "nipreps";
-+    repo = "acres";
-+    tag = version;
-+    hash = "sha256-DSDTOUNInLMR6C1P4NT+121sU+BYBLw67xRCtKobEaM=";
-+  };
-+
-+  build-system = [
-+    pdm-backend
-+  ];
-+
-+  dependencies = [
-+    importlib-resources
-+  ];
-+
-+  pythonImportsCheck = [
-+    "acres"
-+  ];
-+
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "niworkflows";
+-  version = "1.12.0";
++  version = "1.12.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "nipreps";
+     repo = "niworkflows";
+     tag = version;
+-    hash = "sha256-OWsfz5YDPy1qPpXomr4YiuCDf40Fy1pW8cNHPjHfqp4=";
++    hash = "sha256-rgnfp12SHlL3LFFMSrHlTd0tWNnA4ekxZ9kKYRvZWlw=";
+   };
+ 
+   pythonRelaxDeps = [ "traits" ];
+@@ -48,6 +58,7 @@ buildPythonPackage rec {
+   ];
+ 
+   dependencies = [
++    acres
+     attrs
+     importlib-resources
+     jinja2
+@@ -73,29 +84,38 @@ buildPythonPackage rec {
+ 
+   env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
+-  preCheck = ''export HOME=$(mktemp -d)'';
 +  nativeCheckInputs = [
++    pytest-cov-stub
++    pytest-env
 +    pytestCheckHook
++    writableTmpDirAsHomeHook
 +  ];
 +
-+  meta = {
-+    description = "Data-loading utility for Python";
-+    homepage = "https://github.com/nipreps/acres";
-+    changelog = "https://github.com/nipreps/acres/blob/${version}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e702b2102235..9dfa577307f2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -51,6 +51,8 @@ self: super: with self; {
- 
-   acquire = callPackage ../development/python-modules/acquire { };
- 
-+  acres = callPackage ../development/python-modules/acres { };
+   pytestFlagsArray = [ "niworkflows" ];
+-  # try to download data:
 +
-   actdiag = callPackage ../development/python-modules/actdiag { };
+   disabledTests = [
+-    "test_GenerateCifti"
++    # try to download data:
+     "ROIsPlot"
+     "ROIsPlot2"
++    "niworkflows.interfaces.cifti._prepare_cifti"
++    "niworkflows.utils.misc.get_template_specs"
++    "test_GenerateCifti"
+     "test_SimpleShowMaskRPT"
+     "test_cifti_surfaces_plot"
+-    "niworkflows.utils.misc.get_template_specs"
+-    "niworkflows.interfaces.cifti._prepare_cifti"
+   ];
+-  disabledTestPaths = [ "niworkflows/tests/test_registration.py" ];
++
++  disabledTestPaths = [
++    "niworkflows/tests/test_registration.py"
++  ];
  
-   acunetix = callPackage ../development/python-modules/acunetix { };
+   pythonImportsCheck = [ "niworkflows" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Common workflows for MRI (anatomical, functional, diffusion, etc.)";
+     mainProgram = "niworkflows-boldref";
+     homepage = "https://github.com/nipreps/niworkflows";
+     changelog = "https://github.com/nipreps/niworkflows/blob/${src.tag}/CHANGES.rst";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ bcdarwin ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ bcdarwin ];
+   };
+ }

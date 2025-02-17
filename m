@@ -1,29 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flatpak: fix static
-Date: Mon, 17 Feb 2025 10:22:33 +0000
-Message-ID: <382627.rc1957978453@nixpkgs.nixlore.dev>
-In-Reply-To: <382627.rc1957409271@nixpkgs.nixlore.dev>
-References: <382627@nixpkgs.nixlore.dev> <382627.rc1957409271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: 0.2.5 -> 0.2.7
+Date: Mon, 17 Feb 2025 10:22:42 +0000
+Message-ID: <382740.r2620628683@nixpkgs.nixlore.dev>
+In-Reply-To: <382740@nixpkgs.nixlore.dev>
+References: <382740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382627#discussion_r1957978453
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382740#pullrequestreview-2620628683
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flatpak/package.nix b/pkgs/by-name/fl/flatpak/package.nix
-> @@ -163,29 +188,31 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      fuse3
-> +      gdk-pixbuf
-> +      gpgme
-> +      gsettings-desktop-schemas
-> +      json-glib
-> +      libarchive
-> +      libcap
-> +      librsvg # for flatpak-validate-icon
+Approved.
 
-No? It's a library used by a program built by this package for the host system. Why would it be a native build input?
-
-It's also unrelated to this PR — the only reason it shows up in the diff is that the formatter moved things around.
+Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>

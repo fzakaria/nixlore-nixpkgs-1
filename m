@@ -1,15 +1,26 @@
-From: "DaRacci" <DaRacci@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boxflat: init at 1.27.1
-Date: Mon, 17 Feb 2025 04:19:16 +0000
-Message-ID: <375229.c2661943583@nixpkgs.nixlore.dev>
-In-Reply-To: <375229@nixpkgs.nixlore.dev>
-References: <375229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib/types: types deprecate functor.wrapped in favor of functor.payload.elemType for trivial cases
+Date: Mon, 17 Feb 2025 14:16:35 +0000
+Message-ID: <375084.rc1958313648@nixpkgs.nixlore.dev>
+In-Reply-To: <375084.patch.4f123107b47e@nixpkgs.nixlore.dev>
+References: <375084@nixpkgs.nixlore.dev> <375084.patch.4f123107b47e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375229#issuecomment-2661943583
-X-GitHub-Login: DaRacci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375084#discussion_r1958313648
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems like there are updates being made to the python dependencies, boxflat has them all pinned to a specific version is the way forward just to use the new versions and ensure it works or is there a way to use those specific versions?
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -1116,7 +1122,9 @@ rec {
+>          getSubModules = finalType.getSubModules;
+>          substSubModules = m: coercedTo coercedType coerceFunc (finalType.substSubModules m);
+>          typeMerge = t: null;
+> -        functor = (defaultFunctor name) // { wrapped = finalType; };
+> +        functor = elemTypeFunctor name { elemType = finalType; } // {
+
+```suggestion
+        # TODO: Refactor this, we don't actually need anything from elemTypeFunctor here other than the wrappedDeprecationMessage.
+        functor = elemTypeFunctor name { elemType = finalType; } // {
+```

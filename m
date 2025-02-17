@@ -1,17 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.173.9 -> 0.173.10
-Date: Mon, 17 Feb 2025 09:43:39 +0000
-Message-ID: <382149.c2662568673@nixpkgs.nixlore.dev>
-In-Reply-To: <382149@nixpkgs.nixlore.dev>
-References: <382149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.jasmin: init at 2024.07.2
+Date: Mon, 17 Feb 2025 09:54:46 +0000
+Message-ID: <382064.rc1957936264@nixpkgs.nixlore.dev>
+In-Reply-To: <382064.rc1957781833@nixpkgs.nixlore.dev>
+References: <382064@nixpkgs.nixlore.dev> <382064.rc1957781833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382149#issuecomment-2662568673
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382064#discussion_r1957936264
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> could it be backported to stable 24.11?
+> diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+> @@ -88,6 +88,7 @@ let
+>        ITree = callPackage ../development/coq-modules/ITree { };
+>        itree-io = callPackage ../development/coq-modules/itree-io { };
+>        json = callPackage ../development/coq-modules/json {};
+> +      jasmin-proofs = callPackage ../development/coq-modules/jasmin-proofs {};
 
-No sorry, we don't backport the zed updates to stable as the rust compiler there is often too old.
+I guess because it's compiling the `proofs` directory. But you certainly know better than me (to be honest, jasmin is currently just a CI entry among others for me).

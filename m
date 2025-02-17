@@ -1,31 +1,17 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/oauth2-proxy-nginx: match files in location block exactly
-Date: Mon, 17 Feb 2025 16:30:10 +0000
-Message-ID: <382869.patch.d149dabb5442@nixpkgs.nixlore.dev>
-In-Reply-To: <382869@nixpkgs.nixlore.dev>
-References: <382869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapcraft: 8.6.1 -> 8.7.0
+Date: Mon, 17 Feb 2025 16:35:58 +0000
+Message-ID: <382798.c2663607224@nixpkgs.nixlore.dev>
+In-Reply-To: <382798@nixpkgs.nixlore.dev>
+References: <382798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382869/commits/d149dabb544274b742df8c535ccb1ff8ca0e06e0
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382798#issuecomment-2663607224
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/oauth2-proxy-nginx.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> @jnsgruk Please stop requesting my review on snap-related packages. I just helped unbreak them once but I'm not a user. Happy to help if there's another issue with overriding etc.
 
-diff --git a/nixos/modules/services/security/oauth2-proxy-nginx.nix b/nixos/modules/services/security/oauth2-proxy-nginx.nix
-index af1878cd09dc..307d73adea3d 100644
---- a/nixos/modules/services/security/oauth2-proxy-nginx.nix
-+++ b/nixos/modules/services/security/oauth2-proxy-nginx.nix
-@@ -105,7 +105,7 @@ in
-               add_header Set-Cookie $auth_cookie;
-             '';
- 
--            "/oauth2/auth" =
-+            "= /oauth2/auth" =
-               let
-                 maybeQueryArg =
-                   name: value:
+Fair enough, thanks for the help earlier either way! 🙏🏻

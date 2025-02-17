@@ -1,80 +1,115 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python312Packages.groovy: init at 0.1.2
-Date: Mon, 17 Feb 2025 23:21:17 +0000
-Message-ID: <382974.patch.bc0e5c9d9a8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python312Packages.gradio-client: 1.5.3 -> 1.7.2
+Date: Mon, 17 Feb 2025 23:21:18 +0000
+Message-ID: <382974.patch.f7f0434d2912@nixpkgs.nixlore.dev>
 In-Reply-To: <382974@nixpkgs.nixlore.dev>
 References: <382974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382974/commits/bc0e5c9d9a8dab7ec897493557cd039a3f836095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382974/commits/f7f0434d2912caaa7719778a72e3030956e9abad
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/groovy/default.nix         | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/groovy/default.nix
+Diff: https://github.com/gradio-app/gradio/compare/refs/tags/gradio_client@1.5.3...1.7.2
 
-diff --git a/pkgs/development/python-modules/groovy/default.nix b/pkgs/development/python-modules/groovy/default.nix
-new file mode 100644
-index 000000000000..6a616a754e6e
---- /dev/null
-+++ b/pkgs/development/python-modules/groovy/default.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  hatchling,
+Changelog: https://github.com/gradio-app/gradio/releases/tag/gradio_client@1.7.2
+---
+ .../python-modules/gradio/client.nix          | 40 +++++++++----------
+ 1 file changed, 20 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gradio/client.nix b/pkgs/development/python-modules/gradio/client.nix
+index beb94dd7eb25..ae0f5f94e01f 100644
+--- a/pkgs/development/python-modules/gradio/client.nix
++++ b/pkgs/development/python-modules/gradio/client.nix
+@@ -4,12 +4,13 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   nix-update-script,
+-  pythonOlder,
+-  # pyproject
++
++  # build-system
+   hatchling,
+   hatch-requirements-txt,
+   hatch-fancy-pypi-readme,
+-  # runtime
++
++  # dependencies
+   setuptools,
+   fsspec,
+   httpx,
+@@ -17,23 +18,23 @@
+   packaging,
+   typing-extensions,
+   websockets,
+-  # checkInputs
+-  pytestCheckHook,
+-  pytest-asyncio,
++
++  # tests
 +  gradio,
+   pydub,
++  pytest-asyncio,
 +  pytestCheckHook,
-+}:
+   rich,
+-  tomlkit,
+-  gradio,
+   safehttpx,
++  tomlkit,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "gradio-client";
+-  version = "1.5.3";
++  version = "1.7.2";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
+-
+   # no tests on pypi
+   src = fetchFromGitHub {
+     owner = "gradio-app";
+@@ -41,11 +42,10 @@ buildPythonPackage rec {
+     # not to be confused with @gradio/client@${version}
+     tag = "gradio_client@${version}";
+     sparseCheckout = [ "client/python" ];
+-    hash = "sha256-u4GQYtCeAMDqRRbZGtjfqIHwuHyxUpw6kRE75SJMALg=";
++    hash = "sha256-9hEls6f3aBNg7W2RGhu68mJSGlUScpNqMGsdHxTGyRY=";
+   };
+-  prePatch = ''
+-    cd client/python
+-  '';
 +
-+buildPythonPackage rec {
-+  pname = "groovy";
-+  version = "0.1.2";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-JcHcCbP51+KSRYqnYsa+uW6gNwcb9ekX/IH7eNIjEIM=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  pythonImportsCheck = [ "groovy" ];
-+
-+  nativeCheckInputs = [
-+    gradio
++  sourceRoot = "${src.name}/client/python";
+ 
+   # upstream adds upper constraints because they can, not because the need to
+   # https://github.com/gradio-app/gradio/pull/4885
+@@ -71,20 +71,20 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
+-    pytestCheckHook
+-    pytest-asyncio
++    gradio.sans-reverse-dependencies
+     pydub
++    pytest-asyncio
 +    pytestCheckHook
-+  ];
-+
-+  # Attempts to load a cert file
-+  # FileNotFoundError: [Errno 2] No such file or directory
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Small Python library created to help developers protect their applications from Server Side Request Forgery (SSRF) attacks";
-+    homepage = "https://pypi.org/project/groovy";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ccc3fb12e80c..b427816903d0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5724,6 +5724,8 @@ self: super: with self; {
+     rich
+-    tomlkit
+     safehttpx
+-    gradio.sans-reverse-dependencies
++    tomlkit
++    writableTmpDirAsHomeHook
+   ];
+   # ensuring we don't propagate this intermediate build
+   disallowedReferences = [ gradio.sans-reverse-dependencies ];
  
-   groestlcoin-hash = callPackage ../development/python-modules/groestlcoin-hash { };
+   # Add a pytest hook skipping tests that access network, marking them as "Expected fail" (xfail).
+   preCheck = ''
+-    export HOME=$TMPDIR
+     cat ${./conftest-skip-network-errors.py} >> test/conftest.py
+   '';
  
-+  groovy = callPackage ../development/python-modules/groovy { };
-+
-   grpc-google-iam-v1 = callPackage ../development/python-modules/grpc-google-iam-v1 { };
- 
-   grpc-interceptor = callPackage ../development/python-modules/grpc-interceptor { };

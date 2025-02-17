@@ -1,108 +1,49 @@
-From: "happysalada" <raphael@megzari.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rustus: 1.1.1 -> 1.2.0
-Date: Mon, 17 Feb 2025 21:20:59 +0000
-Message-ID: <382941.patch.3fa7e2552197@nixpkgs.nixlore.dev>
-In-Reply-To: <382941@nixpkgs.nixlore.dev>
-References: <382941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protonplus: 0.4.23 -> 0.4.24
+Date: Mon, 17 Feb 2025 21:21:25 +0000
+Message-ID: <382942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382941/commits/3fa7e2552197fd9cff0c2084724e1453cbad8355
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382942
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustus/package.nix | 48 +++++++++++++++---------------
- 1 file changed, 24 insertions(+), 24 deletions(-)
+Diff: https://github.com/Vysp3r/ProtonPlus/compare/v0.4.23...v0.4.24
 
-diff --git a/pkgs/by-name/ru/rustus/package.nix b/pkgs/by-name/ru/rustus/package.nix
-index 7145f03f3d11..01ede983f4d8 100644
---- a/pkgs/by-name/ru/rustus/package.nix
-+++ b/pkgs/by-name/ru/rustus/package.nix
-@@ -7,11 +7,12 @@
-   pkg-config,
-   openssl,
-   darwin,
-+  rdkafka,
- }:
- 
- let
-   pname = "rustus";
--  version = "1.1.1";
-+  version = "1.1.2";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -20,14 +21,17 @@ rustPlatform.buildRustPackage {
-     owner = "s3rius";
-     repo = "rustus";
-     tag = version;
--    hash = "sha256-TEZGZWaO86BxmgK3bNTstSAKhXnDk9zTKL3RZz457A8=";
-+    hash = "sha256-GgivjhgM1jl6fCNO5tPjtQmQl/me8FxXskZ4laTnkVE=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-qK8c/iEy7R544cMfBY2NMDAHq6RaJIS/mp9Ij6fO3Tg=";
-+  cargoHash = "sha256-dDcdGTtwReplQgkvDjZKvQ71tdTvyXaF2vXWgOd6Eio=";
- 
-   env.OPENSSL_NO_VENDOR = 1;
- 
-+  # needed to dynamically link rdkafka
-+  CARGO_FEATURE_DYNAMIC_LINKING = 1;
-+
-   nativeBuildInputs = [
-     pkg-config
-   ];
-@@ -35,6 +39,7 @@ rustPlatform.buildRustPackage {
-   buildInputs =
-     [
-       openssl
-+      rdkafka
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       darwin.apple_sdk.frameworks.Security
-@@ -42,27 +47,22 @@ rustPlatform.buildRustPackage {
- 
-   passthru.updateScript = nix-update-script { };
- 
--  # too many tests fail for now
--  # doCheck = false;
--  # checkFlags = [
--  #   # tries to make a network access
--  #   "--skip=tests::curl_http_ockam"
--  #   "--skip=medium_file_transfer"
--  #   "--skip=medium_file_transfer_large_chunks"
--  #   "--skip=medium_file_transfer_small_chunks"
--  #   "--skip=tiny_file_transfer"
--  #   "--skip=tiny_file_transfer_small_chunks"
--  #   # tries to do IO
--  #   "--skip=cli_state::tests::integration"
--  #   "--skip=cli_state::tests::test_create_default_identity_state"
--  #   "--skip=cli_state::tests::test_create_named_identity_state"
--  #   "--skip=kafka::integration_test::test::producer__flow_with_mock_kafka__content_encryption_and_decryption"
--  #   "--skip=kafka::portal_worker::test::kafka_portal_worker__metadata_exchange__response_changed"
--  #   "--skip=full_flow"
--  #   "--skip=run::parser::tests::detect_circular_dependency"
--  #   "--skip=run::parser::tests::test_parse_config_with_depends_on"
--  #   "--skip=util::tests::test_process_multi_addr"
--  # ];
-+  checkFlags = [
-+    # tries to make a network access
-+    "--skip=data_storage::impls::s3_storage::test::test_successfull_create_upload"
-+    "--skip=data_storage::impls::s3_storage::test::test_successfull_delete"
-+    "--skip=data_storage::impls::s3_storage::test::test_successfull_mime"
-+    "--skip=data_storage::impls::s3_storage::test::test_successfull_upload"
-+    "--skip=info_storage::impls::redis_storage::tests::deletion_success"
-+    "--skip=info_storage::impls::redis_storage::tests::success"
-+    "--skip=notifiers::impls::amqp_notifier::tests::success"
-+    "--skip=notifiers::impls::http_notifier::tests::forwarded_header"
-+    "--skip=notifiers::impls::http_notifier::tests::success_request"
-+    "--skip=notifiers::impls::http_notifier::tests::timeout_request"
-+    "--skip=notifiers::impls::http_notifier::tests::unknown_url"
-+    "--skip=notifiers::impls::kafka_notifier::test::simple_success_on_prefix"
-+    "--skip=notifiers::impls::kafka_notifier::test::simple_success_on_topic"
-+  ];
- 
-   meta = {
-     description = "TUS protocol implementation in Rust";
+Changelog: https://github.com/Vysp3r/ProtonPlus/releases/tag/v0.4.24
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382942
+base-commit: c1198e1ada08783699063bd2f982570edb6a4488

@@ -1,39 +1,99 @@
-From: "Defelo" <mail@defelo.de>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ytdl-sub: 2025.02.05 -> 2025.02.17
-Date: Mon, 17 Feb 2025 14:22:10 +0000
-Message-ID: <382836.patch.fbce22ff3f2f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytdl-sub: 2025.02.05 -> 2025.02.17
+Date: Mon, 17 Feb 2025 14:36:44 +0000
+Message-ID: <382836.c2663312198@nixpkgs.nixlore.dev>
 In-Reply-To: <382836@nixpkgs.nixlore.dev>
 References: <382836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382836/commits/fbce22ff3f2f5eb0d76f9d5a6ac79cff270e863f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382836#issuecomment-2663312198
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yt/ytdl-sub/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/yt/ytdl-sub/package.nix b/pkgs/by-name/yt/ytdl-sub/package.nix
-index c0f15842904b..e47275974de2 100644
---- a/pkgs/by-name/yt/ytdl-sub/package.nix
-+++ b/pkgs/by-name/yt/ytdl-sub/package.nix
-@@ -8,14 +8,14 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "ytdl-sub";
--  version = "2025.02.05";
-+  version = "2025.02.17";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jmbannon";
-     repo = "ytdl-sub";
-     tag = version;
--    hash = "sha256-HGAzug8GetDMJYLSzSl+B8mA6PLHTyexJeDFnM6Fh+I=";
-+    hash = "sha256-YCzA6M3X+LF8AvTk/JcmomxOkpgTKy+/xXYJuTRXLRo=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 382836`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/13372410120
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-382836-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/4l508r413sbhxy9j6lr5agsm0sja1hy2-ytdl-sub-2025.02.17 \
+  /nix/store/kgq63llxk39v70miwdsyc1nqq3mkl3m3-ytdl-sub-2025.02.17-dist
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-382836-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/vwszi73krbakvzzjy97x1rnc9qbzyqjm-ytdl-sub-2025.02.17 \
+  /nix/store/v59rl5jshlqd9gbwcqqa4gxywgw1ck8r-ytdl-sub-2025.02.17-dist
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-382836-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/i38i20zgk5hrhh2zyj7j0440w4rz2m2b-ytdl-sub-2025.02.17 \
+  /nix/store/l64rasvzzx2kia1cqlbhkf5qav14z4y2-ytdl-sub-2025.02.17-dist
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-382836-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/aniaz4rdd72b1yavdv0a2wxviiis9hlc-ytdl-sub-2025.02.17 \
+  /nix/store/bygvjjpz1a904wraqzn0is11yw02pnns-ytdl-sub-2025.02.17-dist
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ytdl-sub
+- ytdl-sub.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ytdl-sub
+- ytdl-sub.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- ytdl-sub
+- ytdl-sub.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- ytdl-sub
+- ytdl-sub.dist

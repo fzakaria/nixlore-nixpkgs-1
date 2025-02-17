@@ -1,33 +1,17 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "offsetcyan" <offsetcyan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] greed: init at 4.3
-Date: Mon, 17 Feb 2025 04:55:59 +0000
-Message-ID: <381720.c2662004093@nixpkgs.nixlore.dev>
-In-Reply-To: <381720@nixpkgs.nixlore.dev>
-References: <381720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-goblins: 0.14.0 -> 0.15.0
+Date: Mon, 17 Feb 2025 05:59:15 +0000
+Message-ID: <382052.r2620095331@nixpkgs.nixlore.dev>
+In-Reply-To: <382052@nixpkgs.nixlore.dev>
+References: <382052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381720#issuecomment-2662004093
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382052#pullrequestreview-2620095331
+X-GitHub-Login: offsetcyan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 381720`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- greed
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- greed
+Reviewed-by: offsetcyan <offsetcyan@users.noreply.github.com>

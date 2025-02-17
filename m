@@ -1,41 +1,33 @@
 From: "SharzyL" <me@sharzy.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Revert "python3Packages.beancount: 2.3.6 -> 3.0.0"
-Date: Mon, 17 Feb 2025 13:08:03 +0000
-Message-ID: <382819.patch.389ad083cdfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] beancount: set passthru.skipBulkUpdate
+Date: Mon, 17 Feb 2025 13:08:04 +0000
+Message-ID: <382819.patch.454c64c5104b@nixpkgs.nixlore.dev>
 In-Reply-To: <382819@nixpkgs.nixlore.dev>
 References: <382819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382819/commits/389ad083cdfecc49a313e237681bfa8b9c1ee56d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382819/commits/454c64c5104b7adb7ab68689778b9e389ac45622
 X-GitHub-Login: SharzyL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit c0c242eb9e39f3303ccfc7f88d538bea35d54dbc.
 ---
- pkgs/development/python-modules/beancount/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/beancount/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/beancount/default.nix b/pkgs/development/python-modules/beancount/default.nix
-index d621cf7ed7f6..e530a39933c1 100644
+index e530a39933c1..0422014ac36f 100644
 --- a/pkgs/development/python-modules/beancount/default.nix
 +++ b/pkgs/development/python-modules/beancount/default.nix
-@@ -18,7 +18,7 @@
- }:
+@@ -49,6 +49,10 @@ buildPythonPackage rec {
+     pytest
+   ];
  
- buildPythonPackage rec {
--  version = "3.0.0";
-+  version = "2.3.6";
-   format = "setuptools";
-   pname = "beancount";
- 
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-z2aGhpx+o+78CU7hPthmv196K7DGHk1PXfPjX4Rs/98=";
-+    hash = "sha256-gB+Tvta1fS4iQ2aIxInVob8fduIQ887RhoB1fmDTR1o=";
-   };
- 
-   # Tests require files not included in the PyPI archive.
++  # beancount cannot be directly bumped to 3.x
++  # e.g. https://github.com/NixOS/nixpkgs/issues/380197
++  passthru.skipBulkUpdate = true;
++
+   meta = with lib; {
+     homepage = "https://github.com/beancount/beancount";
+     description = "Double-entry bookkeeping computer language";

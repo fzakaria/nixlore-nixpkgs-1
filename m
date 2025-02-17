@@ -1,27 +1,15 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imager: init at 4.4-01
-Date: Mon, 17 Feb 2025 20:16:52 +0000
-Message-ID: <367248.c2664004446@nixpkgs.nixlore.dev>
-In-Reply-To: <367248@nixpkgs.nixlore.dev>
-References: <367248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlc: pin ffmpeg to 4.x to fix VAAPI
+Date: Mon, 17 Feb 2025 21:01:42 +0000
+Message-ID: <367290.c2664069543@nixpkgs.nixlore.dev>
+In-Reply-To: <367290@nixpkgs.nixlore.dev>
+References: <367290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367248#issuecomment-2664004446
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367290#issuecomment-2664069543
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 367248`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- gildas
-- imager
+Could this be backported to 24.11? Would be nice to get hardware decoding to work.

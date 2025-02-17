@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] files-cli: 2.13.239 -> 2.13.247
-Date: Mon, 17 Feb 2025 21:04:09 +0000
-Message-ID: <382745.merged.1739826249@nixpkgs.nixlore.dev>
-In-Reply-To: <382745@nixpkgs.nixlore.dev>
-References: <382745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.11] GNOME staging updates 2025-01-18 (partial, patch-release-only)
+Date: Mon, 17 Feb 2025 21:22:09 +0000
+Message-ID: <382775.c2664095840@nixpkgs.nixlore.dev>
+In-Reply-To: <382775@nixpkgs.nixlore.dev>
+References: <382775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382745
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382775#issuecomment-2664095840
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f37c36c4fef516fc0cb589391e8bdfa27bc0e92.
+All four packages build on x86_64-linux.

@@ -1,31 +1,29 @@
 From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/firezone: init module and packages
-Date: Mon, 17 Feb 2025 22:43:28 +0000
-Message-ID: <374647.rc1958831373@nixpkgs.nixlore.dev>
-In-Reply-To: <374647.rc1958743223@nixpkgs.nixlore.dev>
-References: <374647@nixpkgs.nixlore.dev> <374647.rc1958743223@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2025 22:45:51 +0000
+Message-ID: <374647.rc1958832671@nixpkgs.nixlore.dev>
+In-Reply-To: <374647.rc1958743801@nixpkgs.nixlore.dev>
+References: <374647@nixpkgs.nixlore.dev> <374647.rc1958743801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374647#discussion_r1958831373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374647#discussion_r1958832671
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/firezone/headless-client.nix b/nixos/modules/services/networking/firezone/headless-client.nix
-> @@ -0,0 +1,148 @@
+> diff --git a/nixos/modules/services/networking/firezone/relay.nix b/nixos/modules/services/networking/firezone/relay.nix
+> @@ -0,0 +1,202 @@
 > [...]
-> +        Type = "exec";
-> +        LoadCredential = [ "firezone-token:${cfg.tokenFile}" ];
+> +          This file will be passed via systemd credentials, it should only be accessible
+> +          by the root user.
+> +        '';
+> +      };
 > +
-> +        DeviceAllow = "/dev/net/tun";
-> +        AmbientCapabilities = [ "CAP_NET_ADMIN" ];
-> +        CapabilityBoundingSet = [ "CAP_NET_ADMIN" ];
-> +
-> +        # Hardcoded values in the client :(
+> +      logLevel = mkOption {
+> +        type = types.str;
+> +        default = "firezone_relay=info,firezone_tunnel=info,connlib_shared=info,tunnel_state=info,phoenix_channel=info,snownet=info,str0m=info,warn";
 
-IMO the username should not have a default but should instead be supplied to the application explicitly. Most applications I've dealt with also require you to pass the specific directories via cli args or env variables, or at least allow the defaults to be overwritten that way. If you only need a state directory, assuming the current working directory as the state directory is also a good thing to do without requiring any configuration.
+Oh I thought this was intended, Firezone suggests this value in the UI: https://github.com/firezone/firezone/blob/33c707dbf6a7d07a053702e572983d5c1ebeacd4/elixir/apps/web/lib/web/live/relay_groups/new_token.ex#L238-L246
 
-But none of this is a big issue really, relying on hardcoded values just takes away some flexibility from the user/system running the software. For example we don't usually use dotted notation like `dev.firezone.client` for state directories in systemd, but instead would use `firezone-client-ipc` in line with systemd service names to make it clear what this belongs to.
-
-Any hardcoded directory also makes it impossible to run multiple instances on the same machine, which I would have liked to allow for clients, so i can have two distinct Firezone VPNs active at the same time - (e.g. one at my own home, one at my parents). As your coworker pointed out in https://github.com/firezone/firezone/pull/8042 there are some other internal design decisions which prevent using multiple clients at the same time right now, so this probably isn't a good example in this case.
+I've changed it to `info`, thanks :)

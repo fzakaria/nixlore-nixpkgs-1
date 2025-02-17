@@ -1,15 +1,31 @@
-From: "yunz-dev" <yunz-dev@users.noreply.github.com>
+From: "mattangus" <mattangus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bunster: init at 0.8.0
-Date: Mon, 17 Feb 2025 03:06:38 +0000
-Message-ID: <382239.c2661860650@nixpkgs.nixlore.dev>
-In-Reply-To: <382239@nixpkgs.nixlore.dev>
-References: <382239@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cudaPackages.tensorrt
+Date: Mon, 17 Feb 2025 03:10:48 +0000
+Message-ID: <382169.c2661865317@nixpkgs.nixlore.dev>
+In-Reply-To: <382169@nixpkgs.nixlore.dev>
+References: <382169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382239#issuecomment-2661860650
-X-GitHub-Login: yunz-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382169#issuecomment-2661865317
+X-GitHub-Login: mattangus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything else that needs to get done before this gets merged in?
+I was able to get your overlay to work with a teak to formatting:
+```
+(self: super: {
+      cudaPackages = super.cudaPackages // {
+        tensorrt_10_3 = super.cudaPackages.tensorrt_10_3.overrideAttrs
+          (oldAttrs: rec {
+            dontCheckForBrokenSymlinks = true;
+            outputs = [ "out" ];
+            fixupPhase = ''
+              ${
+                oldAttrs.fixupPhase or ""
+              } # Remove broken symlinks in the main output
+               find $out -type l ! -exec test -e \{} \; -delete || true'';
+          });
+      };
+    })
+```

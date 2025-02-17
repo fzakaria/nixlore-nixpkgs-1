@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "famfo" <famfo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-tui: 1.1.0 -> 1.1.1
-Date: Sun, 16 Feb 2025 23:18:10 +0000
-Message-ID: <380803.merged.1739747890@nixpkgs.nixlore.dev>
-In-Reply-To: <380803@nixpkgs.nixlore.dev>
-References: <380803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add famfo; carapace-bridge: init at 1.2.3
+Date: Mon, 17 Feb 2025 00:17:58 +0000
+Message-ID: <380979.c2661699276@nixpkgs.nixlore.dev>
+In-Reply-To: <380979@nixpkgs.nixlore.dev>
+References: <380979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380803
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380979#issuecomment-2661699276
+X-GitHub-Login: famfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0db270b92e185886e2a09672629e165a9f95883.
+> Some suggestions
+
+Good catch, thanks. Have applied them in my latest commit.

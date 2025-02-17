@@ -1,8 +1,8 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: warcio fails to build on latest unstable
-Date: Mon, 17 Feb 2025 01:37:28 +0000
-Message-ID: <382174.closed.1739756248@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2025 01:37:29 +0000
+Message-ID: <382174.closed.1739756249@nixpkgs.nixlore.dev>
 In-Reply-To: <382174@nixpkgs.nixlore.dev>
 References: <382174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>

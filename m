@@ -1,15 +1,19 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] owncast: 0.1.3 -> 0.2.0
-Date: Mon, 17 Feb 2025 10:01:58 +0000
-Message-ID: <373095.c2662615360@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2025 10:02:07 +0000
+Message-ID: <373095.c2662615727@nixpkgs.nixlore.dev>
 In-Reply-To: <373095@nixpkgs.nixlore.dev>
 References: <373095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373095#issuecomment-2662615360
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373095#issuecomment-2662615727
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+GitHub API error (#371492):
+@MayNiklas merge failed:
+```
+403 Forbidden: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"403"}
+```

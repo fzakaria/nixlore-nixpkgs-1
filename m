@@ -1,98 +1,49 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] php84Extensions.pdo_oci: fix build with PHP >= 8.4
-Date: Mon, 17 Feb 2025 20:48:52 +0000
-Message-ID: <382927.patch.108b5eec8fe7@nixpkgs.nixlore.dev>
-In-Reply-To: <382927@nixpkgs.nixlore.dev>
-References: <382927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idmail: init at 1.0.1
+Date: Mon, 17 Feb 2025 20:49:15 +0000
+Message-ID: <382928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382927/commits/108b5eec8fe7683684e5bb981f986e249ad29e1c
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382928
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../php-packages/pdo_oci/default.nix          | 29 +++++++++++++++++++
- pkgs/top-level/php-packages.nix               | 28 ++++++++++--------
- 2 files changed, 45 insertions(+), 12 deletions(-)
- create mode 100644 pkgs/development/php-packages/pdo_oci/default.nix
+An email alias and account management interface for self-hosted mailservers.
 
-diff --git a/pkgs/development/php-packages/pdo_oci/default.nix b/pkgs/development/php-packages/pdo_oci/default.nix
-new file mode 100644
-index 000000000000..f4e4bb2856d8
---- /dev/null
-+++ b/pkgs/development/php-packages/pdo_oci/default.nix
-@@ -0,0 +1,29 @@
-+{
-+  buildPecl,
-+  lib,
-+  oracle-instantclient,
-+  php,
-+}:
-+
-+buildPecl {
-+  version = "1.1.0";
-+  pname = "pdo_oci";
-+
-+  hash = "sha256-XKtpWH6Rn8s19Wlu15eb/6dcCpJ7Bc/pr9Pxi8L4S8c=";
-+
-+  buildInputs = [ oracle-instantclient ];
-+  configureFlags = [ "--with-pdo-oci=instantclient,${oracle-instantclient.lib}/lib" ];
-+
-+  internalDeps = [ php.extensions.pdo ];
-+  postPatch = ''
-+    sed -i -e 's|OCISDKMANINC=`.*$|OCISDKMANINC="${oracle-instantclient.dev}/include"|' config.m4
-+  '';
-+
-+  meta = {
-+    changelog = "https://pecl.php.net/package-changelog.php?package=PDO_OCI";
-+    description = "The PHP PDO_OCI extension lets you access Oracle Database";
-+    license = lib.licenses.php301;
-+    homepage = "https://pecl.php.net/package/pdo_oci";
-+    maintainers = lib.teams.php.members;
-+  };
-+}
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 978c42a0d305..b7d13f2a9637 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -342,22 +342,26 @@ lib.makeScope pkgs.newScope (
- 
-         pcov = callPackage ../development/php-packages/pcov { };
- 
--        pdo_oci = buildPecl rec {
--          inherit (php.unwrapped) src version;
-+        pdo_oci =
-+          if (lib.versionAtLeast php.version "8.4") then
-+            callPackage ../development/php-packages/pdo_oci { }
-+          else
-+            buildPecl rec {
-+              inherit (php.unwrapped) src version;
- 
--          pname = "pdo_oci";
--          sourceRoot = "php-${version}/ext/pdo_oci";
-+              pname = "pdo_oci";
-+              sourceRoot = "php-${version}/ext/pdo_oci";
- 
--          buildInputs = [ pkgs.oracle-instantclient ];
--          configureFlags = [ "--with-pdo-oci=instantclient,${pkgs.oracle-instantclient.lib}/lib" ];
-+              buildInputs = [ pkgs.oracle-instantclient ];
-+              configureFlags = [ "--with-pdo-oci=instantclient,${pkgs.oracle-instantclient.lib}/lib" ];
- 
--          internalDeps = [ php.extensions.pdo ];
--          postPatch = ''
--            sed -i -e 's|OCISDKMANINC=`.*$|OCISDKMANINC="${pkgs.oracle-instantclient.dev}/include"|' config.m4
--          '';
-+              internalDeps = [ php.extensions.pdo ];
-+              postPatch = ''
-+                sed -i -e 's|OCISDKMANINC=`.*$|OCISDKMANINC="${pkgs.oracle-instantclient.dev}/include"|' config.m4
-+              '';
- 
--          meta.maintainers = lib.teams.php.members;
--        };
-+              meta.maintainers = lib.teams.php.members;
-+            };
- 
-         pdo_sqlsrv = callPackage ../development/php-packages/pdo_sqlsrv { };
- 
+https://github.com/oddlama/idmail
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/382928
+base-commit: 089f146df584652ee1e6cf154432208035380adb

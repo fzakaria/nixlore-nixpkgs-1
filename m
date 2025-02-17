@@ -1,13 +1,13 @@
-From: "Foxboron" <Foxboron@users.noreply.github.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] age-plugin-tpm: 0.2.0 -> 0.3.0
-Date: Mon, 17 Feb 2025 17:29:58 +0000
-Message-ID: <382630.rc1958588622@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2025 17:32:25 +0000
+Message-ID: <382630.rc1958592188@nixpkgs.nixlore.dev>
 In-Reply-To: <382630.rc1958314648@nixpkgs.nixlore.dev>
 References: <382630@nixpkgs.nixlore.dev> <382630.rc1958314648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382630#discussion_r1958588622
-X-GitHub-Login: Foxboron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382630#discussion_r1958592188
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -    platforms = platforms.linux;
 > +    platforms = platforms.all;
 
-If `platforms.unix` includes platforms without TPM support it's wrong.
+Sure thing.
+
+The package is just pure go is it _probably_ works on weird platforms and maybe Windows. The [`age` package itself doesn't set any platform](https://github.com/NixOS/nixpkgs/blob/nixos-24.11/pkgs/by-name/ag/age/package.nix#L50), does that mean `all` by default?

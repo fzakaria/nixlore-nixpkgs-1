@@ -1,49 +1,106 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "Patrick" <patrick@failmail.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] idmail: init at 1.0.1
-Date: Mon, 17 Feb 2025 20:49:15 +0000
-Message-ID: <382928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] idmail: init at 1.0.1
+Date: Mon, 17 Feb 2025 20:49:16 +0000
+Message-ID: <382928.patch.2484fd54d1df@nixpkgs.nixlore.dev>
+In-Reply-To: <382928@nixpkgs.nixlore.dev>
+References: <382928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382928/commits/2484fd54d1df17497efddb4e96e0c2cfc3619032
 X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An email alias and account management interface for self-hosted mailservers.
-
-https://github.com/oddlama/idmail
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/id/idmail/package.nix | 81 ++++++++++++++++++++++++++++++
+ 1 file changed, 81 insertions(+)
+ create mode 100644 pkgs/by-name/id/idmail/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382928
-base-commit: 089f146df584652ee1e6cf154432208035380adb
+diff --git a/pkgs/by-name/id/idmail/package.nix b/pkgs/by-name/id/idmail/package.nix
+new file mode 100644
+index 000000000000..039ce22b3ccc
+--- /dev/null
++++ b/pkgs/by-name/id/idmail/package.nix
+@@ -0,0 +1,81 @@
++{
++  binaryen,
++  cargo-leptos,
++  fetchFromGitHub,
++  lib,
++  rustc,
++  makeWrapper,
++  nix-update-script,
++  nodePackages,
++  rustPlatform,
++  tailwindcss_3,
++  wasm-bindgen-cli_0_2_100,
++}:
++let
++  tailwindcss = tailwindcss_3.overrideAttrs (_prev: {
++    plugins = [
++      nodePackages."@tailwindcss/aspect-ratio"
++      nodePackages."@tailwindcss/forms"
++      nodePackages."@tailwindcss/line-clamp"
++      nodePackages."@tailwindcss/typography"
++    ];
++  });
++in
++rustPlatform.buildRustPackage rec {
++  pname = "idmail";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "oddlama";
++    repo = "idmail";
++    tag = "v${version}";
++    hash = "sha256-9rl2UG8DeWd8hVh3N+dqyV5gO0LErok+kZ1vQZnVAe8=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-UcS2gAoa2fzPu6hh8I5sXSHHbAmzsecT44Ju2CVsK0Q=";
++
++  RUSTC_BOOTSTRAP = 1;
++  RUSTFLAGS = "--cfg=web_sys_unstable_apis";
++
++  nativeBuildInputs = [
++    wasm-bindgen-cli_0_2_100
++    binaryen
++    cargo-leptos
++    rustc.llvmPackages.lld
++    tailwindcss
++    makeWrapper
++  ];
++  buildPhase = ''
++    runHook preBuild
++
++    cargo leptos build --release
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/share
++    cp target/release/idmail $out/bin
++    cp -r target/site $out/share
++    wrapProgram $out/bin/idmail --set LEPTOS_SITE_ROOT $out/share/site
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Email alias and account management interface for self-hosted mailservers";
++    homepage = "https://github.com/oddlama/idmail";
++    changelog = "https://github.com/oddlama/idmail/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      oddlama
++      patrickdag
++    ];
++    mainProgram = "idmail";
++  };
++}

@@ -1,13 +1,13 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nushellPlugins.file: init at 0.13.0
-Date: Mon, 17 Feb 2025 14:30:00 +0000
-Message-ID: <350416.rc1958333465@nixpkgs.nixlore.dev>
+Date: Mon, 17 Feb 2025 14:31:53 +0000
+Message-ID: <350416.rc1958336217@nixpkgs.nixlore.dev>
 In-Reply-To: <350416.rc1947334070@nixpkgs.nixlore.dev>
 References: <350416@nixpkgs.nixlore.dev> <350416.rc1947334070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350416#discussion_r1958333465
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350416#discussion_r1958336217
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "A nushell plugin that will inspect a file and return information based on it's magic number.";
 > +    mainProgram = "nu_plugin_file";
 
-Where did you see the changelog to reference?
+`https://github.com/fdncred/nu_plugin_file/releases/tag/v${version}/CHANGELOG.md`

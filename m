@@ -1,51 +1,139 @@
-From: "onnimonni" <onnimonni@users.noreply.github.com>
+From: "Onni Hakala" <onni@flaky.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] age-plugin-se: init at 0.1.4
-Date: Mon, 17 Feb 2025 19:20:20 +0000
-Message-ID: <382902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] age-plugin-se: init at 0.1.4
+Date: Mon, 17 Feb 2025 19:20:21 +0000
+Message-ID: <382902.patch.0012df53404c@nixpkgs.nixlore.dev>
+In-Reply-To: <382902@nixpkgs.nixlore.dev>
+References: <382902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382902/commits/0012df53404ccaf45407b356a01db4403bb5d09d
 X-GitHub-Login: onnimonni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a plugin for [age](https://github.com/FiloSottile/age) to create and use private keys using Apple's secure enclave coprocessor. This is my first time packaging anything into nix but I was able to see how others were using `swift-crypto` and swift programs in general and the make flags from [corresponding homebrew formula](https://github.com/Homebrew/homebrew-core/blob/a2abb29891dfa464594a3f1d538489adfcd09e31/Formula/a/age-plugin-se.rb).
-
-Please teach me if there's a better way to reference the `swift-crypto` dependency.
-
-I builded this on my machine and it works fine. Closes #382877.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix           | 11 ++++
+ pkgs/by-name/ag/age-plugin-se/package.nix | 63 +++++++++++++++++++++++
+ pkgs/by-name/ag/age/package.nix           |  2 +
+ 3 files changed, 76 insertions(+)
+ create mode 100644 pkgs/by-name/ag/age-plugin-se/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382902
-base-commit: 7c9ee40e3ef06f9aaa3274ce585606a9b6aa9476
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e5b22f2d6af7..0a05226b6fd6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18055,6 +18055,12 @@
+     githubId = 817073;
+     name = "Yc. Shen";
+   };
++  onnimonni = {
++    email = "onni@flaky.build";
++    github = "onnimonni";
++    githubId = 5691777;
++    name = "Onni Hakala";
++  };
+   onny = {
+     email = "onny@project-insanity.org";
+     github = "onny";
+@@ -20386,6 +20392,11 @@
+     githubId = 4196789;
+     name = "Nathan Ringo";
+   };
++  remko = {
++    github = "remko";
++    githubId = 12300;
++    name = "Remko Tronçon";
++  };
+   remyvv = {
+     name = "Remy van Velthuijsen";
+     email = "remy@remysplace.de";
+diff --git a/pkgs/by-name/ag/age-plugin-se/package.nix b/pkgs/by-name/ag/age-plugin-se/package.nix
+new file mode 100644
+index 000000000000..1be525dfd59d
+--- /dev/null
++++ b/pkgs/by-name/ag/age-plugin-se/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  fetchFromGitHub,
++  swiftPackages,
++  swift,
++  swiftpm,
++  nix-update-script,
++}:
++let
++  inherit (swiftPackages) stdenv;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "age-plugin-se";
++  version = "0.1.4";
++
++  src = fetchFromGitHub {
++    owner = "remko";
++    repo = "age-plugin-se";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-sg73DzlW4aXNbIIePZox4JkF10OfsMtPw0q/0DWwgDk=";
++  };
++
++  nativeBuildInputs = [
++    swift
++    swiftpm
++  ];
++
++  postPatch =
++    let
++      swift-crypto = fetchFromGitHub {
++        owner = "apple";
++        repo = "swift-crypto";
++        # FIXME: Update to a newer version once https://github.com/NixOS/nixpkgs/issues/343210 is fixed
++        # This is the last version to support swift tools 5.8 which is newest version supported by nixpkgs:
++        # https://github.com/apple/swift-crypto/commit/35703579f63c2518fc929a1ce49805ba6134137c
++        tag = "3.7.1";
++        hash = "sha256-zxmHxTryAezgqU5qjXlFFThJlfUsPxb1KRBan4DSm9A=";
++      };
++    in
++    ''
++      ln -s ${swift-crypto} swift-crypto
++      substituteInPlace Package.swift --replace-fail 'url: "https://github.com/apple/swift-crypto.git"' 'path: "./swift-crypto"), //'
++    '';
++
++  makeFlags = [
++    "PREFIX=$(out)"
++    "RELEASE=1"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Age plugin for Apple's Secure Enclave";
++    homepage = "https://github.com/remko/age-plugin-se/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      onnimonni
++      remko
++    ];
++    mainProgram = "age-plugin-se";
++    platforms = lib.platforms.darwin;
++  };
++})
+diff --git a/pkgs/by-name/ag/age/package.nix b/pkgs/by-name/ag/age/package.nix
+index 5041f3ba66b5..bccae445b5ca 100644
+--- a/pkgs/by-name/ag/age/package.nix
++++ b/pkgs/by-name/ag/age/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   installShellFiles,
+   age-plugin-tpm,
++  age-plugin-se,
+   age-plugin-sss,
+   age-plugin-ledger,
+   age-plugin-yubikey,
+@@ -59,6 +60,7 @@ buildGoModule (final: {
+   passthru.plugins = {
+     inherit
+       age-plugin-tpm
++      age-plugin-se
+       age-plugin-sss
+       age-plugin-ledger
+       age-plugin-yubikey

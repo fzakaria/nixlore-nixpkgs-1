@@ -1,56 +1,57 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] vscode-extensions.ms-python.isort: move extension in its own directory, bump
-Date: Mon, 17 Feb 2025 09:39:48 +0000
-Message-ID: <382787.patch.60cd7fb8c853@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] vscode-extensions.ms-python.flake8: move extension in its own directory, bump
+Date: Mon, 17 Feb 2025 09:39:49 +0000
+Message-ID: <382787.patch.f958cc05fb53@nixpkgs.nixlore.dev>
 In-Reply-To: <382787@nixpkgs.nixlore.dev>
 References: <382787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382787/commits/60cd7fb8c853415cb2ed78ed7660b41dcc8f3437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382787/commits/f958cc05fb5359c342387e6c7cf1055d9db609ea
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vscode/extensions/default.nix     | 16 +--------------
- .../extensions/ms-python.isort/default.nix    | 20 +++++++++++++++++++
- 2 files changed, 21 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/applications/editors/vscode/extensions/ms-python.isort/default.nix
+ .../editors/vscode/extensions/default.nix     | 17 +-------------
+ .../extensions/ms-python.flake8/default.nix   | 22 +++++++++++++++++++
+ 2 files changed, 23 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/ms-python.flake8/default.nix
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index c3346d0a7d83..6c9c1a861bb4 100644
+index 6c9c1a861bb4..52bc266f05f2 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3461,21 +3461,7 @@ let
+@@ -3444,22 +3444,7 @@ let
          };
        };
  
--      ms-python.isort = buildVscodeMarketplaceExtension {
+-      ms-python.flake8 = buildVscodeMarketplaceExtension {
 -        mktplcRef = {
--          name = "isort";
+-          name = "flake8";
 -          publisher = "ms-python";
--          version = "2023.10.1";
--          hash = "sha256-NRsS+mp0pIhGZiqxAMXNZ7SwLno9Q8pj+RS1WB92HzU=";
+-          version = "2023.10.0";
+-          hash = "sha256-4Vjw8yJPrxLg0hcoTw8AEBEcmQ9sEUNqFaHLxICks0E=";
 -        };
--        meta = with lib; {
--          description = "Import sorting extension for Visual Studio Code using isort";
--          downloadPage = "https://marketplace.visualstudio.com/items?itemName=ms-python.isort";
--          homepage = "https://github.com/microsoft/vscode-isort";
--          license = licenses.mit;
--          maintainers = with maintainers; [ sikmir ];
+-        meta = {
+-          changelog = "https://marketplace.visualstudio.com/items/ms-python.flake8/changelog";
+-          description = "Python linting support for VS Code using Flake8";
+-          downloadPage = "https://marketplace.visualstudio.com/items?itemName=ms-python.flake8";
+-          homepage = "https://github.com/microsoft/vscode-flake8";
+-          license = lib.licenses.mit;
+-          maintainers = [ lib.maintainers.amadejkastelic ];
 -        };
 -      };
-+      ms-python.isort = callPackage ./ms-python.isort { };
++      ms-python.flake8 = callPackage ./ms-python.flake8 { };
  
-       ms-python.pylint = callPackage ./ms-python.pylint { };
+       ms-python.isort = callPackage ./ms-python.isort { };
  
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.isort/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.isort/default.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.flake8/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.flake8/default.nix
 new file mode 100644
-index 000000000000..06b7c1dceab7
+index 000000000000..c667d8bd8fae
 --- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/ms-python.isort/default.nix
-@@ -0,0 +1,20 @@
++++ b/pkgs/applications/editors/vscode/extensions/ms-python.flake8/default.nix
+@@ -0,0 +1,22 @@
 +{
 +  lib,
 +  vscode-utils,
@@ -59,15 +60,17 @@ index 000000000000..06b7c1dceab7
 +vscode-utils.buildVscodeMarketplaceExtension {
 +  mktplcRef = {
 +    publisher = "ms-python";
-+    name = "isort";
-+    version = "2023.13.13171013";
-+    hash = "sha256-UBV9i3LPVv60+toy+kJvESAuJHRmH/uEIwjTidYUXLc=";
++    name = "flake8";
++    version = "2025.1.10441012";
++    hash = "sha256-Ed5cojxQzH0+j3oW7EnEk4ptsngYwTLz52Pcb3G6bNs=";
 +  };
-+  meta = with lib; {
-+    description = "Import sorting extension for Visual Studio Code using isort";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=ms-python.isort";
-+    homepage = "https://github.com/microsoft/vscode-isort";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ sikmir ];
++
++  meta = {
++    changelog = "https://marketplace.visualstudio.com/items/ms-python.flake8/changelog";
++    description = "Python linting support for VS Code using Flake8";
++    downloadPage = "https://marketplace.visualstudio.com/items?itemName=ms-python.flake8";
++    homepage = "https://github.com/microsoft/vscode-flake8";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.amadejkastelic ];
 +  };
 +}

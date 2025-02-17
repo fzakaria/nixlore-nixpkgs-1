@@ -1,49 +1,102 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-24.11] GNOME staging updates 2025-01-18 (partial, patch-release-only)
-Date: Mon, 17 Feb 2025 08:26:26 +0000
-Message-ID: <382775@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/4]_libsecret:_0.21.4_=E2=86=92_0.21.6?=
+Date: Mon, 17 Feb 2025 08:26:27 +0000
+Message-ID: <382775.patch.d200e09e30a7@nixpkgs.nixlore.dev>
+In-Reply-To: <382775@nixpkgs.nixlore.dev>
+References: <382775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382775/commits/d200e09e30a714bb2973248426ed1da75904cc77
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a partial backport of #374714, where the pango updates are excluded.
-
-It includes the `gtk4` updates to 4.16.12, which prevents GNOME Console from crashing when the Orca screen reader is on (see [the discussion on the GNOME Console project issue 414](https://gitlab.gnome.org/GNOME/console/-/issues/414#note_2352513) for detail).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.gnome.org/GNOME/libsecret/-/compare/0.21.4...0.21.6
+(cherry picked from commit c2df62d50e280933c9fbc88528a078e3baebfe7f)
 ---
+ pkgs/by-name/li/libsecret/package.nix | 27 +++++++++++----------------
+ 1 file changed, 11 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/382775
-base-commit: 84c95be7ccd842d4c72085d3a5b55e7b65b3055b
+diff --git a/pkgs/by-name/li/libsecret/package.nix b/pkgs/by-name/li/libsecret/package.nix
+index d0792d0b5b94..e9af2a5ed2ef 100644
+--- a/pkgs/by-name/li/libsecret/package.nix
++++ b/pkgs/by-name/li/libsecret/package.nix
+@@ -2,7 +2,6 @@
+   stdenv,
+   lib,
+   fetchurl,
+-  fetchpatch2,
+   glib,
+   meson,
+   ninja,
+@@ -28,7 +27,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libsecret";
+-  version = "0.21.4";
++  version = "0.21.6";
+ 
+   outputs = [
+     "out"
+@@ -36,18 +35,10 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optional withIntrospection "devdoc";
+ 
+   src = fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-Fj0I14O+bUq5qXnOtaT+y8HZZg08NBaMWBMBzVORKyA=";
++    url = "mirror://gnome/sources/libsecret/${lib.versions.majorMinor version}/libsecret-${version}.tar.xz";
++    hash = "sha256-dHuMF1vhCMiA0637nDU36mblIOStLcz13OWAA67soJA=";
+   };
+ 
+-  patches = [
+-    # https://gitlab.gnome.org/GNOME/libsecret/-/merge_requests/141
+-    (fetchpatch2 {
+-      url = "https://gitlab.gnome.org/GNOME/libsecret/-/commit/208989323211c756dff690115e5cbde5ef7491ce.patch";
+-      hash = "sha256-DtRbqyyoMttEYf6B16m9O72Yjurv6rpbnqH7AlrAU4k=";
+-    })
+-  ];
+-
+   depsBuildBuild = [
+     pkg-config
+   ];
+@@ -89,6 +80,7 @@ stdenv.mkDerivation rec {
+   mesonFlags = [
+     (lib.mesonBool "introspection" withIntrospection)
+     (lib.mesonBool "gtk_doc" withIntrospection)
++    (lib.mesonOption "bashcompdir" "share/bash-completion/completions")
+   ];
+ 
+   doCheck = stdenv.hostPlatform.isLinux && withIntrospection;
+@@ -96,6 +88,11 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     patchShebangs ./tool/test-*.sh
++
++    # dbus-run-session defaults to FHS path
++    substituteInPlace meson.build --replace-fail \
++      "exe_wrapper: dbus_run_session," \
++      "exe_wrapper: [dbus_run_session, '--config-file=${dbus}/share/dbus-1/session.conf'],"
+   '';
+ 
+   preCheck = ''
+@@ -111,9 +108,7 @@ stdenv.mkDerivation rec {
+   checkPhase = ''
+     runHook preCheck
+ 
+-    dbus-run-session \
+-      --config-file=${dbus}/share/dbus-1/session.conf \
+-      meson test --print-errorlogs --timeout-multiplier 0
++    meson test --print-errorlogs --timeout-multiplier 0
+ 
+     runHook postCheck
+   '';
+@@ -130,7 +125,7 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     updateScript = gnome.updateScript {
+-      packageName = pname;
++      packageName = "libsecret";
+       # Does not seem to use the odd-unstable policy: https://gitlab.gnome.org/GNOME/libsecret/issues/30
+       versionPolicy = "none";
+     };

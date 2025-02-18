@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uv: 0.6.0 -> 0.6.1
-Date: Tue, 18 Feb 2025 08:53:39 +0000
-Message-ID: <383003.merged.1739868819@nixpkgs.nixlore.dev>
-In-Reply-To: <383003@nixpkgs.nixlore.dev>
-References: <383003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinty: 0.26.0 -> 0.26.1
+Date: Tue, 18 Feb 2025 08:54:35 +0000
+Message-ID: <383048.c2664981111@nixpkgs.nixlore.dev>
+In-Reply-To: <383048@nixpkgs.nixlore.dev>
+References: <383048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383003
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383048#issuecomment-2664981111
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1928fe5f7263f5208b065bc04671daed03f0b1c2.
+@NixOS/nixpkgs-merge-bot merge

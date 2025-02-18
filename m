@@ -1,15 +1,15 @@
-From: "alapshin" <alapshin@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.beancount: 2.3.6 -> 3.1.0
-Date: Tue, 18 Feb 2025 08:13:13 +0000
-Message-ID: <371541.c2664893811@nixpkgs.nixlore.dev>
-In-Reply-To: <371541@nixpkgs.nixlore.dev>
-References: <371541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.snakemake-interface-executor-plugins: 9.3.2 -> 9.3.3
+Date: Tue, 18 Feb 2025 09:18:30 +0000
+Message-ID: <371317.c2665038543@nixpkgs.nixlore.dev>
+In-Reply-To: <371317@nixpkgs.nixlore.dev>
+References: <371317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371541#issuecomment-2664893811
-X-GitHub-Login: alapshin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371317#issuecomment-2665038543
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated Beancount to 3.1.0
+Result of `nixpkgs-review pr 371317` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)

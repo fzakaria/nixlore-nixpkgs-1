@@ -1,55 +1,45 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "iosmanthus" <iosmanthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jellyfin: 10.10.5 -> 10.10.6
-Date: Tue, 18 Feb 2025 08:29:25 +0000
-Message-ID: <383050.patch.ccc822f949af@nixpkgs.nixlore.dev>
-In-Reply-To: <383050@nixpkgs.nixlore.dev>
-References: <383050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] follow: 0.2.0-beta.2 -> 0.3.7
+Date: Tue, 18 Feb 2025 08:29:28 +0000
+Message-ID: <383051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383050/commits/ccc822f949af37eb6f664e82f8bc9be4fea53ea9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383051
+X-GitHub-Login: iosmanthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7a797c2a28780fdf729766a8e38f0bae4c03ab32)
----
- pkgs/by-name/je/jellyfin/nuget-deps.json | 4 ++--
- pkgs/by-name/je/jellyfin/package.nix     | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/je/jellyfin/nuget-deps.json b/pkgs/by-name/je/jellyfin/nuget-deps.json
-index c3532ce18f53..699cc8c76b3a 100644
---- a/pkgs/by-name/je/jellyfin/nuget-deps.json
-+++ b/pkgs/by-name/je/jellyfin/nuget-deps.json
-@@ -1246,8 +1246,8 @@
-   },
-   {
-     "pname": "z440.atl.core",
--    "version": "6.11.0",
--    "hash": "sha256-V1r1ftZ/Ud0pw/qwnqpJodRaGi9FyG3uIy3ykJUvxjg="
-+    "version": "6.16.0",
-+    "hash": "sha256-J8Orzt/H84IscHZ9p7hEja7bkweuLsZNqu9XzmUjQM0="
-   },
-   {
-     "pname": "zlib.net-mutliplatform",
-diff --git a/pkgs/by-name/je/jellyfin/package.nix b/pkgs/by-name/je/jellyfin/package.nix
-index 90e509d30bcd..487c6fd34ecd 100644
---- a/pkgs/by-name/je/jellyfin/package.nix
-+++ b/pkgs/by-name/je/jellyfin/package.nix
-@@ -13,13 +13,13 @@
- 
- buildDotnetModule rec {
-   pname = "jellyfin";
--  version = "10.10.5"; # ensure that jellyfin-web has matching version
-+  version = "10.10.6"; # ensure that jellyfin-web has matching version
- 
-   src = fetchFromGitHub {
-     owner = "jellyfin";
-     repo = "jellyfin";
-     rev = "v${version}";
--    hash = "sha256-fXjQ8h//C0Ox5pyyFazpcuVLZibKAbnXcY6OHLI2bDQ=";
-+    hash = "sha256-QFXZtmdR07xIjh4wKgbx1usXgRg5X0jfzzLjsxKMniU=";
-   };
- 
-   propagatedBuildInputs = [ sqlite ];
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383051
+base-commit: 64ddb39f9909a0e09fa4398350d522e78f898290

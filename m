@@ -1,32 +1,30 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Katherine Jamison" <axertheaxe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxKernel.kernels.linux_{lqx,zen}: add axertheaxe as maintainer
-Date: Tue, 18 Feb 2025 03:22:25 +0000
-Message-ID: <383004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxKernel.kernels.linux_{lqx,zen}: add axertheaxe as maintainer
+Date: Tue, 18 Feb 2025 03:22:26 +0000
+Message-ID: <383004.patch.23a1c8add3b5@nixpkgs.nixlore.dev>
+In-Reply-To: <383004@nixpkgs.nixlore.dev>
+References: <383004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383004/commits/23a1c8add3b5a89087ac0182f5124f4d7d8f2496
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I would like to add myself as an maintainer for Zen and Lqx. I am a user of the LQZ kernel on NixOS and would like to be able to update the package regularly.
-
-This PR just adds myself to the maintainers set of `zen-kernels.nix`.
-
-I am already in `maintainer-list.nix`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383004
-base-commit: a9d988e38530d38fedbc724e4cdeb8a6321dcabf
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index b3c123022de9..fc5c2ab5b2f4 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -140,6 +140,7 @@ let
+           maintainers = with lib.maintainers; [
+             thiagokokada
+             jerrysm64
++            axertheaxe
+           ];
+           description =
+             "Built using the best configuration and kernel sources for desktop, multimedia, and gaming workloads."

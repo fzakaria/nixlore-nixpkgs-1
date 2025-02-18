@@ -1,15 +1,30 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nix-required-mounts: module overrides system features
-Date: Tue, 18 Feb 2025 08:31:47 +0000
-Message-ID: <380601.c2664932089@nixpkgs.nixlore.dev>
-In-Reply-To: <380601@nixpkgs.nixlore.dev>
-References: <380601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geonkick: 3.5.1 -> 3.5.2
+Date: Tue, 18 Feb 2025 09:14:00 +0000
+Message-ID: <380795.r2622893885@nixpkgs.nixlore.dev>
+In-Reply-To: <380795@nixpkgs.nixlore.dev>
+References: <380795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380601#issuecomment-2664932089
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380795#pullrequestreview-2622893885
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/383052
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380795`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- geonkick
+
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>

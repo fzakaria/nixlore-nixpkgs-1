@@ -1,15 +1,30 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.bitv: 1.3 -> 2.0
-Date: Tue, 18 Feb 2025 03:39:25 +0000
-Message-ID: <373646.merged.1739849965@nixpkgs.nixlore.dev>
-In-Reply-To: <373646@nixpkgs.nixlore.dev>
-References: <373646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.bigstringaf: 0.9.0 -> 0.10.0
+Date: Tue, 18 Feb 2025 03:58:42 +0000
+Message-ID: <373638.rc1959025413@nixpkgs.nixlore.dev>
+In-Reply-To: <373638.patch.12732826b270@nixpkgs.nixlore.dev>
+References: <373638@nixpkgs.nixlore.dev> <373638.patch.12732826b270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373638#discussion_r1959025413
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2b85d4ef550b8dd77b04ee58769114f674b5c4d.
+> diff --git a/pkgs/development/ocaml-modules/bigstringaf/default.nix b/pkgs/development/ocaml-modules/bigstringaf/default.nix
+> @@ -4,28 +4,44 @@
+> [...]
+>  
+>  buildDunePackage rec {
+>    pname = "bigstringaf";
+> -  version = "0.9.0";
+> +  version = "0.10.0";
+>  
+>    minimalOCamlVersion = "4.08";
+>    duneVersion = "3";
+
+```suggestion
+```
+
+This redundant line can be removed.

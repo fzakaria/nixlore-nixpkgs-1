@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veridian: init at 0-unstable-2024-12-25
-Date: Tue, 18 Feb 2025 13:58:02 +0000
-Message-ID: <382957.c2665797425@nixpkgs.nixlore.dev>
-In-Reply-To: <382957@nixpkgs.nixlore.dev>
-References: <382957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanidm: add home_mount_prefix to BindPaths if set
+Date: Tue, 18 Feb 2025 14:06:52 +0000
+Message-ID: <382915.c2665820241@nixpkgs.nixlore.dev>
+In-Reply-To: <382915@nixpkgs.nixlore.dev>
+References: <382915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382957#issuecomment-2665797425
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382915#issuecomment-2665820241
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5221
+Ahh, it looks like the issue is kanidm is failing to create the home directory. Makes sense that this is needed.

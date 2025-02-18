@@ -1,94 +1,95 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] Revert "darwin.ICU: enable the C++ API by default"
-Date: Tue, 18 Feb 2025 17:02:30 +0000
-Message-ID: <383155.patch.f3cb6dcdc085@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] Revert "darwin.ICU: use char16_t instead of uint16_t in the C++ API"
+Date: Tue, 18 Feb 2025 17:02:31 +0000
+Message-ID: <383155.patch.c5912ba233b4@nixpkgs.nixlore.dev>
 In-Reply-To: <383155@nixpkgs.nixlore.dev>
 References: <383155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383155/commits/f3cb6dcdc08533e796fa039561d2cdd56281a674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383155/commits/c5912ba233b4201f89d9c44a25ec4128444f0487
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts out commit 49936d62185923e0a0c5752bd64c325139638b49.
+This reverts out commit 56fc42191ee4b43c2adacf7b36cc7cc4c896857f.
 ---
- .../apple-source-releases/ICU/package.nix     |  2 -
- .../patches/enable-cxx-api-by-default.patch   | 54 -------------------
- 2 files changed, 56 deletions(-)
- delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/ICU/patches/enable-cxx-api-by-default.patch
+ .../apple-source-releases/ICU/package.nix     |  4 --
+ .../patches/define-uchar-as-char16_t.patch    | 53 -------------------
+ 2 files changed, 57 deletions(-)
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/ICU/patches/define-uchar-as-char16_t.patch
 
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/ICU/package.nix b/pkgs/os-specific/darwin/apple-source-releases/ICU/package.nix
-index c2a326c99ba9..8b660a99b09b 100644
+index 8b660a99b09b..a4a5cb497524 100644
 --- a/pkgs/os-specific/darwin/apple-source-releases/ICU/package.nix
 +++ b/pkgs/os-specific/darwin/apple-source-releases/ICU/package.nix
-@@ -28,8 +28,6 @@ let
-       # but nixpkgs needs `char16_t` for compatibility with packages that expect upstream ICU with `char16_t`.
-       # According to `unicode/umachine.h`, these types are bit-compatible but distinct in C++.
-       ./patches/define-uchar-as-char16_t.patch
--      # Enable the C++ API by default to match the upstream ICU packaging in nixpkgs
--      ./patches/enable-cxx-api-by-default.patch
+@@ -24,10 +24,6 @@ let
+     sourceRoot = "source/icu/icu4c/source";
+ 
+     patches = [
+-      # Apple defaults to `uint16_t` for compatibility with building one of their private frameworks,
+-      # but nixpkgs needs `char16_t` for compatibility with packages that expect upstream ICU with `char16_t`.
+-      # According to `unicode/umachine.h`, these types are bit-compatible but distinct in C++.
+-      ./patches/define-uchar-as-char16_t.patch
        # Skip MessageFormatTest test, which is known to crash sometimes and should be suppressed if it does.
        ./patches/suppress-icu-check-crash.patch
      ];
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/ICU/patches/enable-cxx-api-by-default.patch b/pkgs/os-specific/darwin/apple-source-releases/ICU/patches/enable-cxx-api-by-default.patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/ICU/patches/define-uchar-as-char16_t.patch b/pkgs/os-specific/darwin/apple-source-releases/ICU/patches/define-uchar-as-char16_t.patch
 deleted file mode 100644
-index 3b324aeca4ec..000000000000
---- a/pkgs/os-specific/darwin/apple-source-releases/ICU/patches/enable-cxx-api-by-default.patch
+index 65437d4cb5f2..000000000000
+--- a/pkgs/os-specific/darwin/apple-source-releases/ICU/patches/define-uchar-as-char16_t.patch
 +++ /dev/null
-@@ -1,54 +0,0 @@
--diff --git a/icu/icu4c/source/common/unicode/utypes.h b/icu/icu4c/source/common/unicode/utypes.h
--index a3e0ec911c..e361c658ef 100644
----- a/common/unicode/utypes.h
--+++ b/common/unicode/utypes.h
--@@ -66,20 +66,6 @@
--  * \def U_SHOW_CPLUSPLUS_API
--  * @internal
+@@ -1,53 +0,0 @@
+-diff --git a/icu/icu4c/source/common/unicode/umachine.h b/icu/icu4c/source/common/unicode/umachine.h
+-index 9483031569..e451ad7c02 100644
+---- a/common/unicode/umachine.h
+-+++ b/common/unicode/umachine.h
+-@@ -387,39 +387,6 @@
+-  * @stable ICU 4.4
 -  */
+- 
 --#if APPLE_ICU_CHANGES
---// rdar://60884991 #58 Replace installsrc patching with changes directly in header files
---// Apple modifies the default to be 0, not 1
---#ifdef __cplusplus
---#   ifndef U_SHOW_CPLUSPLUS_API
---#       define U_SHOW_CPLUSPLUS_API 0
---#   endif
+--// rdar://121241618 (StarlightE: VideosUI-883.40.54#24 has failed to build in install; cannot initialize a variable of type 'const UChar *' (aka 'const char16_t)
+--#if 0
+-- // #if 1 is normal (Apple uses 0 to force us to still use uint16_t). UChar defaults to char16_t in C++.
+-- // For configuration testing of UChar=uint16_t temporarily change this to #if 0.
+-- // The intltest Makefile #defines UCHAR_TYPE=char16_t,
+-- // so we only #define it to uint16_t if it is undefined so far.
+--#elif !defined(UCHAR_TYPE)
+--#   define UCHAR_TYPE uint16_t
+--#endif
+--
+--#if defined(U_COMBINED_IMPLEMENTATION) || defined(U_COMMON_IMPLEMENTATION) || \
+--        defined(U_I18N_IMPLEMENTATION) || defined(U_IO_IMPLEMENTATION) || \
+--        defined (U_TOOLUTIL_IMPLEMENTATION)
+--    // Inside the ICU library code, never configurable.
+--    typedef char16_t UChar;
+--#elif defined(T_CTEST_IMPLEMENTATION)
+--    // internally to ctestfw, we want to use char16_t in C++ and uint_16 in C
+--    #if U_CPLUSPLUS_VERSION != 0
+--        typedef char16_t UChar;  // C++
+--    #else
+--        typedef uint16_t UChar;  // C
+--    #endif
+--#elif defined(UCHAR_TYPE)
+--    typedef UCHAR_TYPE UChar;
+--#elif U_CPLUSPLUS_VERSION != 0
+--    typedef char16_t UChar;  // C++
 --#else
---#   undef U_SHOW_CPLUSPLUS_API
---#   define U_SHOW_CPLUSPLUS_API 0
+--    typedef uint16_t UChar;  // C
 --#endif
 --
 --#else
 --
-- #ifdef __cplusplus
-- #   ifndef U_SHOW_CPLUSPLUS_API
-- #       define U_SHOW_CPLUSPLUS_API 1
--@@ -89,28 +75,6 @@
-- #   define U_SHOW_CPLUSPLUS_API 0
+- #if 1
+-     // #if 1 is normal. UChar defaults to char16_t in C++.
+-     // For configuration testing of UChar=uint16_t temporarily change this to #if 0.
+-@@ -441,8 +408,6 @@
+-     typedef uint16_t UChar;  // C
 - #endif
 - 
 --#endif // APPLE_ICU_CHANGES
 --
---
---#if APPLE_ICU_CHANGES
---// rdar://30624081 64b8ed9b89.. Add #if U_SHOW_CPLUSPLUS_API..#endif around C++ interfaces that don’t have it
---// rdar://24075048 0f5f76d43c.. update ICU for AAS to use VS2015, remove old ICU 4.0 shims, fix build issues
---/* 
--- * Apple-specific warning if U_SHOW_CPLUSPLUS_API set and the compile
--- * is not for a build of ICU itself (ICU_DATA_DIR is always defined
--- * for ICU builds, and is unlikely to be defined for client builds).
--- * Windows VSC compliler does not like #warning, skip for it.
--- */
---#if U_SHOW_CPLUSPLUS_API
---#ifndef ICU_DATA_DIR
---#if U_PLATFORM!=U_PF_WINDOWS
---#warning Do not set U_SHOW_CPLUSPLUS_API for code that ships with the OS, it is only for local tools.
---#warning ICU C++ functionality may not be used by any OS client, it is not binary compatible across updates.
---#endif
---#endif
---#endif
---#endif // APPLE_ICU_CHANGES
---
-- /** @{ API visibility control */
-- 
 - /**
+-  * \var OldUChar
+-  * Default ICU 58 definition of UChar.

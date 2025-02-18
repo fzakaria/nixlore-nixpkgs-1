@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] structorizer: 3.32-25 -> 3.32-26
-Date: Tue, 18 Feb 2025 21:45:06 +0000
-Message-ID: <383054.c2666995327@nixpkgs.nixlore.dev>
-In-Reply-To: <383054@nixpkgs.nixlore.dev>
-References: <383054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptomator: 1.15.0 -> 1.15.1
+Date: Tue, 18 Feb 2025 21:45:34 +0000
+Message-ID: <383030.r2625104190@nixpkgs.nixlore.dev>
+In-Reply-To: <383030@nixpkgs.nixlore.dev>
+References: <383030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383054#issuecomment-2666995327
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383030#pullrequestreview-2625104190
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+GUI opens, changes LGTM
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

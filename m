@@ -1,31 +1,17 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aggregate6: 1.0.12 -> 1.0.14
-Date: Tue, 18 Feb 2025 18:34:47 +0000
-Message-ID: <383160.c2666567425@nixpkgs.nixlore.dev>
-In-Reply-To: <383160@nixpkgs.nixlore.dev>
-References: <383160@nixpkgs.nixlore.dev>
+Subject: Re: kdepackages.kate: missing icons on non-kde / gnome
+Date: Tue, 18 Feb 2025 18:34:50 +0000
+Message-ID: <383116.c2666567515@nixpkgs.nixlore.dev>
+In-Reply-To: <383116@nixpkgs.nixlore.dev>
+References: <383116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383160#issuecomment-2666567425
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383116#issuecomment-2666567515
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> A weird thing kiconthemes has no dependency on breeze-icons(...)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 383160`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- aggregate6 (python312Packages.aggregate6)
-- aggregate6.dist (python312Packages.aggregate6.dist)
-- arouteserver
-- arouteserver.dist
-- python313Packages.aggregate6
-- python313Packages.aggregate6.dist
+`nix repl` tells me its a propagatedBuildInput of `kiconthemes`

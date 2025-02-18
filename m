@@ -1,33 +1,19 @@
-From: "arakan94" <arakan94@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hardware.nvidia-container-toolkit.enable works not as intended
-Date: Tue, 18 Feb 2025 10:18:19 +0000
-Message-ID: <363505.c2665190781@nixpkgs.nixlore.dev>
-In-Reply-To: <363505@nixpkgs.nixlore.dev>
-References: <363505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/getty: only include if `config.console.enable == true`
+Date: Tue, 18 Feb 2025 10:44:11 +0000
+Message-ID: <363533.r2623134507@nixpkgs.nixlore.dev>
+In-Reply-To: <363533@nixpkgs.nixlore.dev>
+References: <363533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363505#issuecomment-2665190781
-X-GitHub-Login: arakan94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363533#pullrequestreview-2623134507
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need to run it with
-```
---device nvidia.com/gpu=all
-```
+Approved.
 
-`--gpus all` is the old nvidia runtime..
+Looks good now. I tested kmscon and a bunch of `console` settings, everything appears to be working fine.
 
-And if you want to use docker compose, use this
-```
-deploy:
-  resources:
-    reservations:
-      devices:
-        - driver: cdi
-          device_ids:
-            - nvidia.com/gpu=all
-          capabilities:
-            - all
-```
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>

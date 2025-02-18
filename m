@@ -1,44 +1,15 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mealie: 2.3.0 -> 2.6.0
-Date: Tue, 18 Feb 2025 13:06:24 +0000
-Message-ID: <382604.r2623508938@nixpkgs.nixlore.dev>
-In-Reply-To: <382604@nixpkgs.nixlore.dev>
-References: <382604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmpc: 0.7.0 -> 0.8.0
+Date: Tue, 18 Feb 2025 13:23:09 +0000
+Message-ID: <382709.c2665706594@nixpkgs.nixlore.dev>
+In-Reply-To: <382709@nixpkgs.nixlore.dev>
+References: <382709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382604#pullrequestreview-2623508938
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382709#issuecomment-2665706594
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM now!
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382604`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mealie
-- mealie.dist
-
----
-
-Command: `nixpkgs-review pr 382604 --package nixosTests.mealie`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.mealie
-
-Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>
+Upstream said we can skip the test so if someone has time feel free to make a PR

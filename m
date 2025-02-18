@@ -1,27 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-your-shell: Add generate-config script
-Date: Tue, 18 Feb 2025 20:12:32 +0000
-Message-ID: <383164.rc1960527991@nixpkgs.nixlore.dev>
-In-Reply-To: <383164.patch.7f2af7e2a61f@nixpkgs.nixlore.dev>
-References: <383164@nixpkgs.nixlore.dev> <383164.patch.7f2af7e2a61f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudachi-rs: update outdated lockfile
+Date: Tue, 18 Feb 2025 20:12:37 +0000
+Message-ID: <383171.c2666837861@nixpkgs.nixlore.dev>
+In-Reply-To: <383171@nixpkgs.nixlore.dev>
+References: <383171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383164#discussion_r1960527991
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383171#issuecomment-2666837861
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-your-shell/package.nix b/pkgs/by-name/ni/nix-your-shell/package.nix
-> @@ -2,30 +2,45 @@
-> [...]
-> +      description = "`nix` and `nix-shell` wrapper for shells other than `bash`";
-> +      homepage = "https://github.com/MercuryTechnologies/nix-your-shell";
-> +      changelog = "https://github.com/MercuryTechnologies/nix-your-shell/releases/tags/v${version}";
-> +      license = [ lib.licenses.mit ];
-> +      maintainers = with lib.maintainers; [ _9999years ];
-> +    };
-> +
-> +    passthru = {
+## `nixpkgs-review` result
 
-Optional: Usually `passthru` attribute is added just before `meta`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383171`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sudachi-rs

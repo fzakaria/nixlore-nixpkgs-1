@@ -1,15 +1,15 @@
-From: "josh" <josh@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] age-plugin-tpm: 0.2.0 -> 0.3.0
-Date: Tue, 18 Feb 2025 18:13:31 +0000
-Message-ID: <382630.c2666515216@nixpkgs.nixlore.dev>
-In-Reply-To: <382630@nixpkgs.nixlore.dev>
-References: <382630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmpc: 0.7.0 -> 0.8.0
+Date: Tue, 18 Feb 2025 19:53:21 +0000
+Message-ID: <382709.c2666800530@nixpkgs.nixlore.dev>
+In-Reply-To: <382709@nixpkgs.nixlore.dev>
+References: <382709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382630#issuecomment-2666515216
-X-GitHub-Login: josh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382709#issuecomment-2666800530
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed changes applying feedback. Thanks all!
+Superseded by https://github.com/NixOS/nixpkgs/pull/383147

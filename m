@@ -1,27 +1,27 @@
-From: "GovanifY" <GovanifY@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ghidra: init
-Date: Tue, 18 Feb 2025 08:53:39 +0000
-Message-ID: <375831.rc1959314739@nixpkgs.nixlore.dev>
-In-Reply-To: <375831.rc1959287502@nixpkgs.nixlore.dev>
-References: <375831@nixpkgs.nixlore.dev> <375831.rc1959287502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixVersions.nix_2_26: init at 2.26.1
+Date: Tue, 18 Feb 2025 10:06:54 +0000
+Message-ID: <375856.rc1959434290@nixpkgs.nixlore.dev>
+In-Reply-To: <375856.patch.ae7447170667@nixpkgs.nixlore.dev>
+References: <375856@nixpkgs.nixlore.dev> <375856.patch.ae7447170667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375831#discussion_r1959314739
-X-GitHub-Login: GovanifY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375856#discussion_r1959434290
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/ghidra.nix b/nixos/modules/programs/ghidra.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/tools/package-management/nix/2_26/dependencies.nix b/pkgs/tools/package-management/nix/2_26/dependencies.nix
+> @@ -0,0 +1,182 @@
 > [...]
-> +  cfg = config.programs.ghidra;
-> +in
-> +{
-> +  options.programs.ghidra = {
-> +    enable = lib.mkEnableOption "Ghidra, a software reverse engineering (SRE) suite of tools";
+> +  # The Nix flake uses fileset.toSource for this.
+> +  filesetToSource = { root, fileset }: resolvePath root;
 > +
-> +    gdb = lib.mkOption {
-> +      default = false;
+> +  /**
+> +    Given a set of layers, create a mkDerivation-like function
+> +  */
+> +  mkPackageBuilder =
+> +    exts: userFn: stdenv.mkDerivation (lib.extends (lib.composeManyExtensions exts) userFn);
 
-fair enough, thanks! I applied the diff
+Might worth extending this to a general helper function. This looks better than the implementation of various custom builders currently, and can make builders follow `mkDerivation` rules more, like `finalAttrs`

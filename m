@@ -1,15 +1,18 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdepackages.kate: missing icons on non-kde / gnome
-Date: Tue, 18 Feb 2025 14:35:11 +0000
-Message-ID: <383116.c2665896673@nixpkgs.nixlore.dev>
-In-Reply-To: <383116@nixpkgs.nixlore.dev>
-References: <383116@nixpkgs.nixlore.dev>
+Subject: yazi: add manpage
+Date: Tue, 18 Feb 2025 14:35:33 +0000
+Message-ID: <383119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383116#issuecomment-2665896673
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383119
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And style via KStyleManager::initStyle()
+running unstable d74a2335ac9c133d6bbec9fc98d91a77f1604c1f, I couldn't find the manpage for yazi but an official one is available at https://github.com/yazi-rs/manpages/blob/main/yazi.1 
+
+cc @eljamm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/383119

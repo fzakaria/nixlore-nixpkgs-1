@@ -1,20 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Svenum" <s.ziegler@holypenguin.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] Add Tail-tray
-Date: Tue, 18 Feb 2025 10:15:41 +0000
-Message-ID: <383072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add Svenum
+Date: Tue, 18 Feb 2025 10:15:42 +0000
+Message-ID: <383072.patch.a18621338edc@nixpkgs.nixlore.dev>
+In-Reply-To: <383072@nixpkgs.nixlore.dev>
+References: <383072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383072/commits/a18621338edc5b036aca034f63b804c6f967521a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #380047.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 2fff9666354259af44b29f13f879f121bf6d8f7c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/383072
-base-commit: c54cd6209bf1a2f244dc75c3162babbfb9420cd6
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2c55c9bdc09d..709cb0c9d72e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -21371,6 +21371,12 @@
+     githubId = 98333944;
+     name = "Sven Over";
+   };
++  Svenum = {
++    email = "s.ziegler@holypenguin.net";
++    github = "Svenum";
++    githubId = 43136984;
++    name = "Sven Ziegler";
++  };
+   svrana = {
+     email = "shaw@vranix.com";
+     github = "svrana";

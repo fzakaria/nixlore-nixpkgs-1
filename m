@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] postgresql: 13.18 -> 13.20, 14.15 -> 14.17, 15.10 -> 15.12, 16.6 -> 16.8, 17.2 -> 17.4
-Date: Tue, 18 Feb 2025 09:43:27 +0000
-Message-ID: <382282.c2665099874@nixpkgs.nixlore.dev>
-In-Reply-To: <382282@nixpkgs.nixlore.dev>
-References: <382282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rustc: enable bpfe library targets
+Date: Tue, 18 Feb 2025 09:54:19 +0000
+Message-ID: <382166.rc1959413276@nixpkgs.nixlore.dev>
+In-Reply-To: <382166.rc1957074337@nixpkgs.nixlore.dev>
+References: <382166@nixpkgs.nixlore.dev> <382166.rc1957074337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382282#issuecomment-2665099874
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382166#discussion_r1959413276
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timeline?  I don't think it matters much.  All linux binaries are ready now.  So even if `staging-next` got merged to `master` before this PR, merging to `master` within days after that would be about the same in terms of rebuilds.
+> diff --git a/pkgs/development/compilers/rust/1_84.nix b/pkgs/development/compilers/rust/1_84.nix
+> @@ -50,6 +47,14 @@ import ./default.nix
+> [...]
+>  
+> +    # The docs stage of Rust's bootstrapping is broken for no_std targets, as
+> +    # for these, it determines an empty set of libraries to build the docs for,
+> +    # which in turn results in an attempt to build docs for all libraries.
+> +    # For rustc only targetting no_std, this was circumvented by passing the
+> +    # `--disable-docs` flag, but when we mix no_std and std targets, we still
+> +    # want docs to be built for just the std targets.
+> +    rustcPatches = [ ./skip-no-std-docs.patch ];
+
+Done

@@ -1,20 +1,26 @@
-From: "smissingham" <smissingham@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] filen-desktop: init at 3.0.41
-Date: Tue, 18 Feb 2025 20:24:04 +0000
-Message-ID: <368948.c2666857009@nixpkgs.nixlore.dev>
+Date: Tue, 18 Feb 2025 21:02:23 +0000
+Message-ID: <368948.c2666922874@nixpkgs.nixlore.dev>
 In-Reply-To: <368948@nixpkgs.nixlore.dev>
 References: <368948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368948#issuecomment-2666857009
-X-GitHub-Login: smissingham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368948#issuecomment-2666922874
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the reviews, I'll get those merged this week.
+## `nixpkgs-review` result
 
-For any interested, I'm still working on getting it to build from source, and supporting multiple platforms.
-Currently struggling with cert signing...
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/smissingham/nix/blob/packages/filen-desktop/packages/filen-desktop/package.nix
+Command: `nixpkgs-review pr 368948`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- filen-desktop

@@ -1,27 +1,51 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "am-on" <am-on@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustc: enable bpfe library targets
-Date: Tue, 18 Feb 2025 06:16:24 +0000
-Message-ID: <382166.rc1959130299@nixpkgs.nixlore.dev>
-In-Reply-To: <382166.rc1957074337@nixpkgs.nixlore.dev>
-References: <382166@nixpkgs.nixlore.dev> <382166.rc1957074337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/test-driver: fix reading command output for other distros
+Date: Tue, 18 Feb 2025 07:10:10 +0000
+Message-ID: <382260.c2664786047@nixpkgs.nixlore.dev>
+In-Reply-To: <382260@nixpkgs.nixlore.dev>
+References: <382260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382166#discussion_r1959130299
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382260#issuecomment-2664786047
+X-GitHub-Login: am-on
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/1_84.nix b/pkgs/development/compilers/rust/1_84.nix
-> @@ -50,6 +47,14 @@ import ./default.nix
-> [...]
->  
-> +    # The docs stage of Rust's bootstrapping is broken for no_std targets, as
-> +    # for these, it determines an empty set of libraries to build the docs for,
-> +    # which in turn results in an attempt to build docs for all libraries.
-> +    # For rustc only targetting no_std, this was circumvented by passing the
-> +    # `--disable-docs` flag, but when we mix no_std and std targets, we still
-> +    # want docs to be built for just the std targets.
-> +    rustcPatches = [ ./skip-no-std-docs.patch ];
+In Ubuntu VM, the stderr is sent to `/dev/ttyS0` for normal commands. When using `sudo` this changes to `/dev/pts/0`.
 
-it merged; we can backport now. @niklaskorz @alyssais
+### Normal command
+```
+bash -c 'echo $$; ls -l /proc/$$/fd'
+```
+
+```
+lr-x------ 1 root root 64 Feb 18 06:10 0 -> /dev/hvc0
+l-wx------ 1 root root 64 Feb 18 06:10 1 -> pipe:[20942]
+l-wx------ 1 root root 64 Feb 18 06:10 2 -> /dev/ttyS0
+lr-x------ 1 root root 64 Feb 18 06:10 3 -> /proc/664/fd
+```
+
+### Using `sudo`
+```
+sudo bash -c 'echo $$; ls -l /proc/$$/fd
+```
+
+```
+lrwx------ 1 root root 64 Feb 18 06:10 0 -> /dev/pts/0
+l-wx------ 1 root root 64 Feb 18 06:10 1 -> pipe:[20943]
+lrwx------ 1 root root 64 Feb 18 06:10 2 -> /dev/pts/0
+lr-x------ 1 root root 64 Feb 18 06:10 3 -> /proc/670/fd
+```
+
+---
+
+This can be changed in Ubuntu VM by setting:
+
+```bash
+sudo bash -c 'echo -e "Defaults !requiretty\\nDefaults !use_pty" > /etc/sudoers.d/disable-pty \
+&& visudo -cf /etc/sudoers.d/disable-pty \
+&& chmod 440 /etc/sudoers.d/disable-pty'
+```
+
+As a general solution the changes in this PR makes the code more reliable for different distros.

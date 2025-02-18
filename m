@@ -1,47 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] revive: 1.6.0 -> 1.7.0
-Date: Tue, 18 Feb 2025 11:54:48 +0000
-Message-ID: <383086.patch.b21b23dc0cec@nixpkgs.nixlore.dev>
-In-Reply-To: <383086@nixpkgs.nixlore.dev>
-References: <383086@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_luakit_2.3.3_=E2=86=92_2.4.0?=
+Date: Tue, 18 Feb 2025 11:54:49 +0000
+Message-ID: <383087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383086/commits/b21b23dc0cecb961e5a35235d971415a8c000a38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383087
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/revive/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/re/revive/package.nix b/pkgs/by-name/re/revive/package.nix
-index 7676a05c8f78..615552e00fce 100644
---- a/pkgs/by-name/re/revive/package.nix
-+++ b/pkgs/by-name/re/revive/package.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "revive";
--  version = "1.6.0";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "mgechev";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-MiD5b5cLUY+ORrHtyqynM/kdFKIHb/4CMWd6Dq+6TcY=";
-+    hash = "sha256-omG3fLsrl8wrfp4EFBYdagKEBn2SRPE/MVrLMs6gGds=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -18,7 +18,7 @@ buildGoModule rec {
-       rm -rf $out/.git
-     '';
-   };
--  vendorHash = "sha256-KFLnc7PFKbZ8VOUOx0EnRLyMYQzZVFZphDhk2KNRiIc=";
-+  vendorHash = "sha256-emR8QR/OYQIWZBMcSU2VzWb5kazSVGGudLAJL9uGDNw=";
- 
-   ldflags = [
-     "-s"
+- Unstable (25.05)
+
+### Package name
+
+luakit
+
+### Upstream version
+
+2.4.0
+
+### Nixpkgs version
+
+2.3.3
+
+### Changelog
+
+https://luakit.github.io/news/luakit-2.4.0.html
+
+### Notify maintainers
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/383087

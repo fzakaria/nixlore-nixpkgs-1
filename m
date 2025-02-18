@@ -1,21 +1,21 @@
-From: "alapshin" <alapshin@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.beancount: 2.3.6 -> 3.1.0
-Date: Tue, 18 Feb 2025 14:54:20 +0000
-Message-ID: <371541.c2665950832@nixpkgs.nixlore.dev>
+Date: Tue, 18 Feb 2025 16:18:46 +0000
+Message-ID: <371541.c2666198259@nixpkgs.nixlore.dev>
 In-Reply-To: <371541@nixpkgs.nixlore.dev>
 References: <371541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371541#issuecomment-2665950832
-X-GitHub-Login: alapshin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371541#issuecomment-2666198259
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > please drop the commit adding beancount3
-> 
-> Still there.
+From the [contributing guidelines for python packaging](https://nixos.org/manual/nixpkgs/stable/#contributing-guidelines):
 
-Do you mean to replace beancount v2 with beancount v3 in existing beancount package? The idea to add separate package for v3 was motivated by the fact that beancount v3 added new importers framework called `beangulp` that isn't backwards compatible with old one. As a result users updating to v3 would be forced to rewrite their importers.
+> Packages from sources such as GitHub and GitLab that do not exist on PyPI should not use a name that is already used on PyPI. When possible, they should use the package repository name prefixed with the owner (e.g. organization) name and using a - as delimiter.
 
-Fava supports both beancount v2 and beancount v3. This way user can specify which version of beancount to use using overlay.
+My reading is that it is not _necessary_ for a package to be on PyPI to be included in `python3Packages`. Historically, I recall us having both `django_4` and `django_5` packaged in the package set, as an example.
+
+EDIT: I'd probably recommend calling the package `beancount_3`.

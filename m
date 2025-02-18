@@ -1,15 +1,47 @@
-From: "srounce" <srounce@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freecad-wayland: The FEM module is built without NETGEN support. Meshing will not work!!!
-Date: Tue, 18 Feb 2025 09:10:06 +0000
-Message-ID: <382847.c2665018112@nixpkgs.nixlore.dev>
-In-Reply-To: <382847@nixpkgs.nixlore.dev>
-References: <382847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.colorful-menu-nvim: init at 2025-02-17
+Date: Tue, 18 Feb 2025 09:11:05 +0000
+Message-ID: <382999.c2665020472@nixpkgs.nixlore.dev>
+In-Reply-To: <382999@nixpkgs.nixlore.dev>
+References: <382999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382847#issuecomment-2665018112
-X-GitHub-Login: srounce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382999#issuecomment-2665020472
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for highlighting this. I'll hopefully get a chance to take a proper look at it over the weekend. Any PRs fixing it before then are welcome, just tag me and I'll review.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382999 --package vimPlugins.colorful-menu-nvim`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.colorful-menu-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.colorful-menu-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.colorful-menu-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.colorful-menu-nvim

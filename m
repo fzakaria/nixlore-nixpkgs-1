@@ -1,19 +1,27 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_conda_4.11.0_=E2=86=92_py312=5F24.11.1-0?=
-Date: Tue, 18 Feb 2025 14:12:45 +0000
-Message-ID: <374495.c2665835674@nixpkgs.nixlore.dev>
-In-Reply-To: <374495@nixpkgs.nixlore.dev>
-References: <374495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv: 4.9.0 -> 4.11.0
+Date: Tue, 18 Feb 2025 17:19:10 +0000
+Message-ID: <374246.rc1960178530@nixpkgs.nixlore.dev>
+In-Reply-To: <374246.rc1959541621@nixpkgs.nixlore.dev>
+References: <374246@nixpkgs.nixlore.dev> <374246.rc1959541621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374495#issuecomment-2665835674
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374246#discussion_r1960178530
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can it be made so that the `conda-install` command doesn't need to be run separately after installation, but rather its effects be committed during installation?
+> diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+> @@ -140,16 +140,16 @@ let
+>      src = fetchFromGitHub {
+>        owner = "opencv";
+>        repo = "opencv_3rdparty";
+> -      rev = "0cc4aa06bf2bef4b05d237c69a5a96b9cd0cb85a";
+> -      hash = "sha256-/kHivOgCkY9YdcRRaVgytXal3ChE9xFfGAB0CfFO5ec=";
+> +      rev = "7f55c0c26be418d494615afca15218566775c725";
+> +      hash = "";
 
-It automatically runs at the first time `conda-shell` is started.
+> Also when looking at https://github.com/opencv/opencv/blob/4.11.0/3rdparty/ippicv/ippicv.cmake#L7, I see a different rev for darwin. I think we should honor that here too.
 
-https://github.com/NixOS/nixpkgs/blob/c618e28f70257593de75a7044438efc1c1fc0791/pkgs/by-name/co/conda/package.nix#L81-L83
+You are right. I'm not too familiar with the derivation. Do you know what should be done about this?

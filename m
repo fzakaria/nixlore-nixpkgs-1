@@ -1,29 +1,35 @@
-From: "thomaseizinger" <thomaseizinger@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/firezone: init module and packages
-Date: Tue, 18 Feb 2025 01:15:19 +0000
-Message-ID: <374647.rc1958917429@nixpkgs.nixlore.dev>
-In-Reply-To: <374647.rc1958745337@nixpkgs.nixlore.dev>
-References: <374647@nixpkgs.nixlore.dev> <374647.rc1958745337@nixpkgs.nixlore.dev>
+Date: Tue, 18 Feb 2025 01:54:42 +0000
+Message-ID: <374647.rc1958956167@nixpkgs.nixlore.dev>
+In-Reply-To: <374647.rc1958743223@nixpkgs.nixlore.dev>
+References: <374647@nixpkgs.nixlore.dev> <374647.rc1958743223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374647#discussion_r1958917429
-X-GitHub-Login: thomaseizinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374647#discussion_r1958956167
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/firezone-gateway/package.nix b/pkgs/by-name/fi/firezone-gateway/package.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/nixos/modules/services/networking/firezone/headless-client.nix b/nixos/modules/services/networking/firezone/headless-client.nix
+> @@ -0,0 +1,148 @@
 > [...]
-> +  };
+> +        Type = "exec";
+> +        LoadCredential = [ "firezone-token:${cfg.tokenFile}" ];
 > +
-> +  useFetchCargoVendor = true;
-> +  cargoHash = "sha256-5L8jhT4qoF6gkSW0TD+fe114Kl/BZvVaFA5UoqQWudc=";
-> +  sourceRoot = "${src.name}/rust";
-> +  buildAndTestSubdir = "gateway";
+> +        DeviceAllow = "/dev/net/tun";
+> +        AmbientCapabilities = [ "CAP_NET_ADMIN" ];
+> +        CapabilityBoundingSet = [ "CAP_NET_ADMIN" ];
 > +
-> +  # Required to remove profiling arguments which conflict with this builder
+> +        # Hardcoded values in the client :(
 
-> Since this is a release build we won't have the full debug information in the binary anyway
+> other than the naming (which is pretty minor) I don't see any actual issue here.
 
-But together with spit debug-info and frame-pointers, you still get nice stack traces.
+Oh I totally agree, I did not want to insinuate that there's a problem. It's just a bit easier to maintain for me in general if there are no hardcoded users/directories.
+
+> just make two different sites and deploy a Gateway in each
+
+Maybe the example wasn't too good, what I really meant was: What do I do if I don't control both server instances? Imagine the following, I use Firezone (hosted on my own infra) to get access to my self hosted services. My friend also host's a Firezone VPN on their infra for their services, and I have access to some of them. Now I can't simultaneously use my services and their services.
+
+You can replace friend by employer or any other entity which also hosts services that I want to have access to, while using my phone/PC.

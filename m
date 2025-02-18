@@ -1,31 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/firezone: init module and packages
-Date: Tue, 18 Feb 2025 09:51:53 +0000
-Message-ID: <374647.rc1959409151@nixpkgs.nixlore.dev>
-In-Reply-To: <374647.patch.dabc45ca83fe@nixpkgs.nixlore.dev>
-References: <374647@nixpkgs.nixlore.dev> <374647.patch.dabc45ca83fe@nixpkgs.nixlore.dev>
+Date: Tue, 18 Feb 2025 11:39:29 +0000
+Message-ID: <374647.rc1959570984@nixpkgs.nixlore.dev>
+In-Reply-To: <374647.rc1958743223@nixpkgs.nixlore.dev>
+References: <374647@nixpkgs.nixlore.dev> <374647.rc1958743223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374647#discussion_r1959409151
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374647#discussion_r1959570984
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/firezone-relay/package.nix b/pkgs/by-name/fi/firezone-relay/package.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/nixos/modules/services/networking/firezone/headless-client.nix b/nixos/modules/services/networking/firezone/headless-client.nix
+> @@ -0,0 +1,148 @@
 > [...]
-> +  buildAndTestSubdir = "relay";
-> +  RUSTFLAGS = "--cfg system_certs";
+> +        Type = "exec";
+> +        LoadCredential = [ "firezone-token:${cfg.tokenFile}" ];
 > +
-> +  # Required to remove profiling arguments which conflict with this builder
-> +  postPatch = ''
-> +    rm .cargo/config.toml
-> +  '';
+> +        DeviceAllow = "/dev/net/tun";
+> +        AmbientCapabilities = [ "CAP_NET_ADMIN" ];
+> +        CapabilityBoundingSet = [ "CAP_NET_ADMIN" ];
 > +
+> +        # Hardcoded values in the client :(
 
-```nix
-passthru = {
-  updateScript = unstableGitUpdater { };
-};
-```
+Fair enough :)

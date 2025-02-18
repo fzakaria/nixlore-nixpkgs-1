@@ -1,17 +1,19 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvi
-Date: Tue, 18 Feb 2025 20:04:33 +0000
-Message-ID: <382978.c2666821801@nixpkgs.nixlore.dev>
-In-Reply-To: <382978@nixpkgs.nixlore.dev>
-References: <382978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.blosc2: torch is not used when testing wheels
+Date: Tue, 18 Feb 2025 20:10:32 +0000
+Message-ID: <382961.c2666834133@nixpkgs.nixlore.dev>
+In-Reply-To: <382961@nixpkgs.nixlore.dev>
+References: <382961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382978#issuecomment-2666821801
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382961#issuecomment-2666834133
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, it broke after this staging-next merge: https://github.com/nixOS/nixpkgs/pull/361878
+@risicle thank you for the insight
 
-Probably the gcc13 -> gcc14 bump is the issue
+motivation is not to build `torch` when building `tables`, given it's not a runtime dependency. 
+
+we can bring it back but allow users to disable it via `override`

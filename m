@@ -1,49 +1,63 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] excalidraw_export: bump nan version to fix build
-Date: Tue, 18 Feb 2025 13:12:11 +0000
-Message-ID: <383101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] excalidraw_export: bump nan version to fix build
+Date: Tue, 18 Feb 2025 13:12:12 +0000
+Message-ID: <383101.patch.4d21ce1058d5@nixpkgs.nixlore.dev>
+In-Reply-To: <383101@nixpkgs.nixlore.dev>
+References: <383101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383101/commits/4d21ce1058d5fa2193e526fe26261e51c311aecf
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/382838
-
-I also removed the `meta.broken` field since darwin seems fine now. (Probably was marked as broken since it was made before the new `apple-sdk` refactor)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ex/excalidraw_export/bump-nan.patch        | 18 ++++++++++++++++++
+ pkgs/by-name/ex/excalidraw_export/package.nix  |  8 +++++++-
+ 2 files changed, 25 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/ex/excalidraw_export/bump-nan.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383101
-base-commit: e812a70605ee5391861f84a445d22c82787e3291
+diff --git a/pkgs/by-name/ex/excalidraw_export/bump-nan.patch b/pkgs/by-name/ex/excalidraw_export/bump-nan.patch
+new file mode 100644
+index 000000000000..db257d139d8c
+--- /dev/null
++++ b/pkgs/by-name/ex/excalidraw_export/bump-nan.patch
+@@ -0,0 +1,18 @@
++diff --git a/package-lock.json b/package-lock.json
++index 89dd54f..2f364e4 100644
++--- a/package-lock.json
+++++ b/package-lock.json
++@@ -805,9 +805,10 @@
++       "integrity": "sha512-sGkPx+VjMtmA6MX27oA4FBFELFCZZ4S4XqeGOXCv68tT+jb3vk/RyaKWP0PTKyWtmLSM0b+adUTEvbs1PEaH2w=="
++     },
++     "node_modules/nan": {
++-      "version": "2.18.0",
++-      "resolved": "https://registry.npmjs.org/nan/-/nan-2.18.0.tgz",
++-      "integrity": "sha512-W7tfG7vMOGtD30sHoZSSc/JVYiyDPEyQVso/Zz+/uQd0B0L46gtC+pHha5FFMRpil6fm/AoEcRWyOVi4+E/f8w=="
+++      "version": "2.22.0",
+++      "resolved": "https://registry.npmjs.org/nan/-/nan-2.22.0.tgz",
+++      "integrity": "sha512-nbajikzWTMwsW+eSsNm3QwlOs7het9gGJU5dDZzRTQGk03vyBOauxgI4VakDzE0PtsGTmXPsXTbbjVhRwR5mpw==",
+++      "license": "MIT"
++     },
++     "node_modules/node-fetch": {
++       "version": "2.7.0",
+diff --git a/pkgs/by-name/ex/excalidraw_export/package.nix b/pkgs/by-name/ex/excalidraw_export/package.nix
+index f0180e09e907..afc691e4ba36 100644
+--- a/pkgs/by-name/ex/excalidraw_export/package.nix
++++ b/pkgs/by-name/ex/excalidraw_export/package.nix
+@@ -19,7 +19,13 @@ buildNpmPackage {
+     hash = "sha256-E5kYI8+hzObd2WNVBd0aQDKMH1Sns539loCQfClJs1Q=";
+   };
+ 
+-  npmDepsHash = "sha256-5yec7BCi1c/e+y00TqxIeoazs49+WdKdfsskAqnVkFs=";
++  patches = [
++    # for compatibility with nodejs_22
++    # generated by running: `npm update nan`
++    ./bump-nan.patch
++  ];
++
++  npmDepsHash = "sha256-bU+q83Pmw6+mCF5rTR0DyYstUYVN+YxH9T9H7ZA15so=";
+ 
+   npmBuildScript = "compile";
+ 

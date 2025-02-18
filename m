@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] jellyfin{,-web}: 10.10.5 -> 10.10.6
-Date: Tue, 18 Feb 2025 17:07:25 +0000
-Message-ID: <383050.merged.1739898445@nixpkgs.nixlore.dev>
-In-Reply-To: <383050@nixpkgs.nixlore.dev>
-References: <383050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ragenix: init at 0-unstable-2024-09-19
+Date: Tue, 18 Feb 2025 17:07:48 +0000
+Message-ID: <383042.rc1960160688@nixpkgs.nixlore.dev>
+In-Reply-To: <383042.rc1959641180@nixpkgs.nixlore.dev>
+References: <383042@nixpkgs.nixlore.dev> <383042.rc1959641180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383050
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383042#discussion_r1960160688
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 6ea0896978f7464747618e8d1a1a750c6bf7ab58.
+> diff --git a/pkgs/by-name/ra/ragenix/package.nix b/pkgs/by-name/ra/ragenix/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    homepage = "https://github.com/yaxitech/ragenix";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [
+> +      aciceri
+> +    ];
+> +    platforms = platforms.linux ++ platforms.darwin;
+> +    mainProgram = "ragenix";
+> +  };
+
+This is not the same situation. https://github.com/NixOS/nixpkgs/issues/208242

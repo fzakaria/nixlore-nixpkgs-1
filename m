@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tailwindcss: make v4 default, move tailwindcss_3 to by-name
-Date: Tue, 18 Feb 2025 03:12:49 +0000
-Message-ID: <382685.c2664509055@nixpkgs.nixlore.dev>
-In-Reply-To: <382685@nixpkgs.nixlore.dev>
-References: <382685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix: add nix.settings.extra-system-features
+Date: Tue, 18 Feb 2025 03:19:36 +0000
+Message-ID: <382766.c2664515513@nixpkgs.nixlore.dev>
+In-Reply-To: <382766@nixpkgs.nixlore.dev>
+References: <382766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382685#issuecomment-2664509055
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382766#issuecomment-2664515513
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I'm on board with reverting the default. Here it is https://github.com/NixOS/nixpkgs/pull/383000
+Thank you for the review, @drupol. Of course, this is not motivated by need. This is a drive-by PR motivated by my usage of this nix option. Fits in the "nice to have" category. Nix configuration options don't change frequently, so I think we can afford to include options for all of them. But that's obviously not what is implemented here.

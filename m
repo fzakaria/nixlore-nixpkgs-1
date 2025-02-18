@@ -1,46 +1,15 @@
-From: "oddlama" <oddlama@oddlama.org>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/kanidm: add home_mount_prefix to BindPaths if set
-Date: Tue, 18 Feb 2025 14:07:55 +0000
-Message-ID: <383113.patch.60e03389b19b@nixpkgs.nixlore.dev>
-In-Reply-To: <383113@nixpkgs.nixlore.dev>
-References: <383113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv: add missing hash for ipp support
+Date: Tue, 18 Feb 2025 14:11:51 +0000
+Message-ID: <383097.merged.1739887911@nixpkgs.nixlore.dev>
+In-Reply-To: <383097@nixpkgs.nixlore.dev>
+References: <383097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383113/commits/60e03389b19b09d2d6ac73c27aeb81d27cca21cf
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383097
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2f45486c6c4362cf107bed4bbd96daa066999386)
----
- nixos/modules/services/security/kanidm.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
-
-diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
-index 67218eb29880..3ccc29c518b1 100644
---- a/nixos/modules/services/security/kanidm.nix
-+++ b/nixos/modules/services/security/kanidm.nix
-@@ -842,12 +842,16 @@ in
-           User = "kanidm";
-           Group = "kanidm";
- 
--          BindPaths = [
--            # To create the socket
--            "/run/kanidmd:/run/kanidmd"
--            # To store backups
--            cfg.serverSettings.online_backup.path
--          ];
-+          BindPaths =
-+            [
-+              # To create the socket
-+              "/run/kanidmd:/run/kanidmd"
-+              # To store backups
-+              cfg.serverSettings.online_backup.path
-+            ]
-+            ++ optional (
-+              cfg.enablePam && cfg.unixSettings ? home_mount_prefix
-+            ) cfg.unixSettings.home_mount_prefix;
- 
-           AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-           CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
+Merged into staging-next as 9313d9bd4fe0480e369300cc2c8aa30ce9ab44ce.

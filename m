@@ -1,59 +1,15 @@
-From: "Lumenights" <Lumenights@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_rpcs3_0.0.34-17265_=E2=86=92_0.0.34-17498?=
-Date: Tue, 18 Feb 2025 07:38:04 +0000
-Message-ID: <383035@nixpkgs.nixlore.dev>
+Subject: Re: strip-nondeterminism: doesn't work without setting the type
+Date: Tue, 18 Feb 2025 07:38:52 +0000
+Message-ID: <382824.c2664832687@nixpkgs.nixlore.dev>
+In-Reply-To: <382824@nixpkgs.nixlore.dev>
+References: <382824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383035
-X-GitHub-Login: Lumenights
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382824#issuecomment-2664832687
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (25.05)
-
-### Package name
-
-rpcs3
-
-### Upstream version
-
-0.0.34-17498
-
-### Nixpkgs version
-
-0.0.34-17265
-
-### Changelog
-
-latest version required for netplay to function
-
-### Notify maintainers
-
-@abbradar 
-@neonfuz  
-@ilian 
-@vs49688 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/383035
+I'm not sure what you mean. Is the problem fixed?

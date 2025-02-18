@@ -1,17 +1,15 @@
-From: "yunfachi" <yunfachi@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/alist: init
-Date: Mon, 17 Feb 2025 11:44:06 +0000
-Message-ID: <355716.r2620823198@nixpkgs.nixlore.dev>
-In-Reply-To: <355716@nixpkgs.nixlore.dev>
-References: <355716@nixpkgs.nixlore.dev>
+Subject: Re: kanidm: set `BindPaths` when `home_mount_prefix` is set
+Date: Tue, 18 Feb 2025 14:06:58 +0000
+Message-ID: <356028.closed.1739887618@nixpkgs.nixlore.dev>
+In-Reply-To: <356028@nixpkgs.nixlore.dev>
+References: <356028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355716#pullrequestreview-2620823198
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356028
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: yunfachi <yunfachi@users.noreply.github.com>
+Closed.

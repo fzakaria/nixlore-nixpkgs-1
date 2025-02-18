@@ -1,95 +1,63 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] Revert "darwin.ICU: use char16_t instead of uint16_t in the C++ API"
-Date: Tue, 18 Feb 2025 17:02:31 +0000
-Message-ID: <383155.patch.c5912ba233b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] Revert "python312Packages.pyicu: skip test for sjd locale"
+Date: Tue, 18 Feb 2025 17:02:32 +0000
+Message-ID: <383155.patch.593da3b9c697@nixpkgs.nixlore.dev>
 In-Reply-To: <383155@nixpkgs.nixlore.dev>
 References: <383155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383155/commits/c5912ba233b4201f89d9c44a25ec4128444f0487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383155/commits/593da3b9c697e4cba9e05b7494dcf28fdcedb0c6
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts out commit 56fc42191ee4b43c2adacf7b36cc7cc4c896857f.
+This reverts commit c015fc274fb877c991d02d740863a61f5a5b6f93.
 ---
- .../apple-source-releases/ICU/package.nix     |  4 --
- .../patches/define-uchar-as-char16_t.patch    | 53 -------------------
- 2 files changed, 57 deletions(-)
- delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/ICU/patches/define-uchar-as-char16_t.patch
+ pkgs/development/python-modules/pyicu/default.nix   |  7 -------
+ .../python-modules/pyicu/skip-sjd-local.diff        | 13 -------------
+ 2 files changed, 20 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pyicu/skip-sjd-local.diff
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/ICU/package.nix b/pkgs/os-specific/darwin/apple-source-releases/ICU/package.nix
-index 8b660a99b09b..a4a5cb497524 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/ICU/package.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/ICU/package.nix
-@@ -24,10 +24,6 @@ let
-     sourceRoot = "source/icu/icu4c/source";
+diff --git a/pkgs/development/python-modules/pyicu/default.nix b/pkgs/development/python-modules/pyicu/default.nix
+index 81a8a7df239f..7702f8c027b3 100644
+--- a/pkgs/development/python-modules/pyicu/default.nix
++++ b/pkgs/development/python-modules/pyicu/default.nix
+@@ -1,5 +1,4 @@
+ {
+-  stdenv,
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+@@ -19,12 +18,6 @@ buildPythonPackage rec {
+     hash = "sha256-rMfrkr1cVU7VdyScaXhFCk/toKpvAUcBUrOns4KgITI=";
+   };
  
-     patches = [
--      # Apple defaults to `uint16_t` for compatibility with building one of their private frameworks,
--      # but nixpkgs needs `char16_t` for compatibility with packages that expect upstream ICU with `char16_t`.
--      # According to `unicode/umachine.h`, these types are bit-compatible but distinct in C++.
--      ./patches/define-uchar-as-char16_t.patch
-       # Skip MessageFormatTest test, which is known to crash sometimes and should be suppressed if it does.
-       ./patches/suppress-icu-check-crash.patch
-     ];
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/ICU/patches/define-uchar-as-char16_t.patch b/pkgs/os-specific/darwin/apple-source-releases/ICU/patches/define-uchar-as-char16_t.patch
+-  patches = lib.optionals stdenv.hostPlatform.isDarwin [
+-    # fails testExemplarSet2 test due to sjd locale not having an auxiliary
+-    # esType. icuReal doesn't have an sjd locale
+-    ./skip-sjd-local.diff
+-  ];
+-
+   nativeBuildInputs = [ icu ]; # for icu-config, but should be replaced with pkg-config
+   buildInputs = [ icu ];
+   nativeCheckInputs = [
+diff --git a/pkgs/development/python-modules/pyicu/skip-sjd-local.diff b/pkgs/development/python-modules/pyicu/skip-sjd-local.diff
 deleted file mode 100644
-index 65437d4cb5f2..000000000000
---- a/pkgs/os-specific/darwin/apple-source-releases/ICU/patches/define-uchar-as-char16_t.patch
+index 995b0d5f57dc..000000000000
+--- a/pkgs/development/python-modules/pyicu/skip-sjd-local.diff
 +++ /dev/null
-@@ -1,53 +0,0 @@
--diff --git a/icu/icu4c/source/common/unicode/umachine.h b/icu/icu4c/source/common/unicode/umachine.h
--index 9483031569..e451ad7c02 100644
----- a/common/unicode/umachine.h
--+++ b/common/unicode/umachine.h
--@@ -387,39 +387,6 @@
--  * @stable ICU 4.4
--  */
-- 
---#if APPLE_ICU_CHANGES
---// rdar://121241618 (StarlightE: VideosUI-883.40.54#24 has failed to build in install; cannot initialize a variable of type 'const UChar *' (aka 'const char16_t)
---#if 0
--- // #if 1 is normal (Apple uses 0 to force us to still use uint16_t). UChar defaults to char16_t in C++.
--- // For configuration testing of UChar=uint16_t temporarily change this to #if 0.
--- // The intltest Makefile #defines UCHAR_TYPE=char16_t,
--- // so we only #define it to uint16_t if it is undefined so far.
---#elif !defined(UCHAR_TYPE)
---#   define UCHAR_TYPE uint16_t
---#endif
---
---#if defined(U_COMBINED_IMPLEMENTATION) || defined(U_COMMON_IMPLEMENTATION) || \
---        defined(U_I18N_IMPLEMENTATION) || defined(U_IO_IMPLEMENTATION) || \
---        defined (U_TOOLUTIL_IMPLEMENTATION)
---    // Inside the ICU library code, never configurable.
---    typedef char16_t UChar;
---#elif defined(T_CTEST_IMPLEMENTATION)
---    // internally to ctestfw, we want to use char16_t in C++ and uint_16 in C
---    #if U_CPLUSPLUS_VERSION != 0
---        typedef char16_t UChar;  // C++
---    #else
---        typedef uint16_t UChar;  // C
---    #endif
---#elif defined(UCHAR_TYPE)
---    typedef UCHAR_TYPE UChar;
---#elif U_CPLUSPLUS_VERSION != 0
---    typedef char16_t UChar;  // C++
---#else
---    typedef uint16_t UChar;  // C
---#endif
---
---#else
---
-- #if 1
--     // #if 1 is normal. UChar defaults to char16_t in C++.
--     // For configuration testing of UChar=uint16_t temporarily change this to #if 0.
--@@ -441,8 +408,6 @@
--     typedef uint16_t UChar;  // C
-- #endif
-- 
---#endif // APPLE_ICU_CHANGES
---
-- /**
--  * \var OldUChar
--  * Default ICU 58 definition of UChar.
+@@ -1,13 +0,0 @@
+-diff --git a/test/test_LocaleData.py b/test/test_LocaleData.py
+-index 76410e7..7db6f13 100644
+---- a/test/test_LocaleData.py
+-+++ b/test/test_LocaleData.py
+-@@ -126,6 +126,7 @@ class TestLocaleData(TestCase):
+-             ld = LocaleData(locale)
+-             scriptCodes = Script.getCode(locale)
+-             exemplarSets = []
+-+            if locale == 'sjd': continue
+-             for k in range(2): # for casing option in (normal, uncased)
+-                 # it seems USET_CASE_INSENSITIVE = 2
+-                 option = 0 if k == 0 else 2
+-

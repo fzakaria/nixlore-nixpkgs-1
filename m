@@ -1,17 +1,30 @@
 From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocelot-desktop: init at 1.13.1
-Date: Tue, 18 Feb 2025 22:26:03 +0000
-Message-ID: <374463.c2667062479@nixpkgs.nixlore.dev>
-In-Reply-To: <374463@nixpkgs.nixlore.dev>
-References: <374463@nixpkgs.nixlore.dev>
+Date: Tue, 18 Feb 2025 22:27:49 +0000
+Message-ID: <374463.rc1960680182@nixpkgs.nixlore.dev>
+In-Reply-To: <374463.rc1959801469@nixpkgs.nixlore.dev>
+References: <374463@nixpkgs.nixlore.dev> <374463.rc1959801469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374463#issuecomment-2667062479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374463#discussion_r1960680182
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Runs fine on x86_64-darwin:
+> diff --git a/pkgs/by-name/oc/ocelot-desktop/package.nix b/pkgs/by-name/oc/ocelot-desktop/package.nix
+> @@ -0,0 +1,147 @@
+> [...]
+> +    description = "An advanced OpenComputers emulator";
+> +    homepage = "https://ocelot.fomalhaut.me/desktop";
+> +    changelog = "https://gitlab.com/cc-ru/ocelot/ocelot-desktop/-/releases/v${finalAttrs.version}";
+> +    license = lib.licenses.mit;
+> +    mainProgram = "ocelot-desktop";
+> +    platforms = with lib.platforms; linux ++ darwin;
+> +    # (unable to test on darwin so haven't even tried to make it work)
+> +    broken = stdenv.hostPlatform.isDarwin;
 
-https://github.com/user-attachments/assets/ce50811f-1b37-4a9c-9611-217a440fdf0c
+```suggestion
+    # missing compatible lwjgl.dylib
+    badPlatforms = [ "aarch64-darwin" ];
+```

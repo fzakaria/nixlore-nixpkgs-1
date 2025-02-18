@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jooooscha" <jooooscha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mokuro: AttributeError: module 'numpy' has no attribute 'bool8'. Did you mean: 'bool'?
-Date: Tue, 18 Feb 2025 21:38:54 +0000
-Message-ID: <380380.closed.1739914734@nixpkgs.nixlore.dev>
-In-Reply-To: <380380@nixpkgs.nixlore.dev>
-References: <380380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qtile: package option ignored
+Date: Tue, 18 Feb 2025 21:56:27 +0000
+Message-ID: <380376.c2667013041@nixpkgs.nixlore.dev>
+In-Reply-To: <380376@nixpkgs.nixlore.dev>
+References: <380376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380380
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380376#issuecomment-2667013041
+X-GitHub-Login: jooooscha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Done

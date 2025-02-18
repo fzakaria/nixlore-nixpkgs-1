@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sydbox: 3.30.1 -> 3.32.2
-Date: Tue, 18 Feb 2025 20:20:49 +0000
-Message-ID: <382946.c2666851763@nixpkgs.nixlore.dev>
+Date: Tue, 18 Feb 2025 20:20:51 +0000
+Message-ID: <382946.c2666851822@nixpkgs.nixlore.dev>
 In-Reply-To: <382946@nixpkgs.nixlore.dev>
 References: <382946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382946#issuecomment-2666851763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382946#issuecomment-2666851822
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

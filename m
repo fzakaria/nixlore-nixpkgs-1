@@ -1,49 +1,71 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yazi-unwrapped: add man pages
-Date: Tue, 18 Feb 2025 15:10:14 +0000
-Message-ID: <383128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yazi-unwrapped: add man pages
+Date: Tue, 18 Feb 2025 15:10:15 +0000
+Message-ID: <383128.patch.4be578e7dd9e@nixpkgs.nixlore.dev>
+In-Reply-To: <383128@nixpkgs.nixlore.dev>
+References: <383128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383128/commits/4be578e7dd9e81b258f67925bf2275e8bd1a7e72
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #383119
-
-Adds man pages for yazi (yazi.1 and yazi-config.5)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ya/yazi-unwrapped/package.nix | 28 ++++++++++++++++++----
+ 1 file changed, 23 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383128
-base-commit: a19a1340eeb00344cdb22eadadd4fd9d3e20c859
+diff --git a/pkgs/by-name/ya/yazi-unwrapped/package.nix b/pkgs/by-name/ya/yazi-unwrapped/package.nix
+index 574b9207f9a0..5b21ada86a24 100644
+--- a/pkgs/by-name/ya/yazi-unwrapped/package.nix
++++ b/pkgs/by-name/ya/yazi-unwrapped/package.nix
+@@ -8,18 +8,34 @@
+   Foundation,
+   rust-jemalloc-sys,
+ }:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "yazi";
++let
+   version = "25.2.11";
+ 
+-  src = fetchFromGitHub {
++  code_src = fetchFromGitHub {
+     owner = "sxyazi";
+     repo = "yazi";
+-    rev = "v${version}";
++    tag = "v${version}";
+     hash = "sha256-yVpSoEmEA+/XF/jlJqKdkj86m8IZLAbrxDxz5ZnmP78=";
+   };
+ 
++  man_src = fetchFromGitHub {
++    name = "manpages"; # needed to ensure name is unique
++    owner = "yazi-rs";
++    repo = "manpages";
++    rev = "8950e968f4a1ad0b83d5836ec54a070855068dbf";
++    hash = "sha256-kEVXejDg4ChFoMNBvKlwdFEyUuTcY2VuK9j0PdafKus=";
++  };
++in
++rustPlatform.buildRustPackage rec {
++  pname = "yazi";
++  inherit version;
++
++  srcs = [
++    code_src
++    man_src
++  ];
++  sourceRoot = code_src.name;
++
+   useFetchCargoVendor = true;
+   cargoHash = "sha256-AfXi68PNrYj6V6CYIPZT0t2l5KYTYrIzJgrcEPLW8FM=";
+ 
+@@ -36,6 +52,8 @@ rustPlatform.buildRustPackage rec {
+       --fish ./yazi-boot/completions/yazi.fish \
+       --zsh  ./yazi-boot/completions/_yazi
+ 
++    installManPage ../${man_src.name}/yazi{.1,-config.5}
++
+     install -Dm444 assets/yazi.desktop -t $out/share/applications
+     install -Dm444 assets/logo.png $out/share/pixmaps/yazi.png
+   '';

@@ -1,17 +1,35 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make nix.settings.system-features default mergeable again
-Date: Tue, 18 Feb 2025 11:14:25 +0000
-Message-ID: <383052.c2665336455@nixpkgs.nixlore.dev>
-In-Reply-To: <383052@nixpkgs.nixlore.dev>
-References: <383052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sydbox: 3.30.1 -> 3.32.2
+Date: Tue, 18 Feb 2025 11:44:31 +0000
+Message-ID: <382946.c2665432133@nixpkgs.nixlore.dev>
+In-Reply-To: <382946@nixpkgs.nixlore.dev>
+References: <382946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383052#issuecomment-2665336455
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382946#issuecomment-2665432133
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wanted to see which rebuilds this change was triggered. 
+## `nixpkgs-review` result
 
-I just realized I am also getting the same error in nixpkgs/master so my screenshot may not be related to this PR.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382946`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sydbox
+- sydbox.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sydbox
+- sydbox.man

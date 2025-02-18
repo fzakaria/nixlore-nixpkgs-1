@@ -1,15 +1,16 @@
 From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_open-web-calendar_1.42_=E2=86=92_1.46?=
-Date: Tue, 18 Feb 2025 13:36:28 +0000
-Message-ID: <383089.c2665741560@nixpkgs.nixlore.dev>
-In-Reply-To: <383089@nixpkgs.nixlore.dev>
-References: <383089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-24.11] nixos/mobilizon: update nginx config, mobilizon: fix media proxy
+Date: Tue, 18 Feb 2025 13:40:39 +0000
+Message-ID: <383106.c2665751815@nixpkgs.nixlore.dev>
+In-Reply-To: <383106@nixpkgs.nixlore.dev>
+References: <383106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383089#issuecomment-2665741560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383106#issuecomment-2665751815
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have some wip code in https://github.com/erictapen/nixpkgs/tree/open-web-calendar, but still need to package mergecal, which looks to be a bit more involved.
+Wait do we really want to backport this, @niklaskorz @SuperSandro2000 ?
+My pov would be that the change is too involved and the current module is not broken enough to ship this to stable users.

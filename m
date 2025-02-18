@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] alertmanager-gotify-bridge: init at 2.3.2
-Date: Tue, 18 Feb 2025 09:46:48 +0000
-Message-ID: <378055.c2665108200@nixpkgs.nixlore.dev>
-In-Reply-To: <378055@nixpkgs.nixlore.dev>
-References: <378055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nixos/pdns-recursor: generate configuration in YAML
+Date: Tue, 18 Feb 2025 11:44:07 +0000
+Message-ID: <377801.c2665431079@nixpkgs.nixlore.dev>
+In-Reply-To: <377801@nixpkgs.nixlore.dev>
+References: <377801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378055#issuecomment-2665108200
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377801#issuecomment-2665431079
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #383066
+Looks generally good, thank you! Two points:
+
+1. I would keep the existing options because they're convenient, even if they can be mapped 1:1 to YAML settings (I didn't remove them when implementing RFC 042 with the INI settings).
+
+2. ncdns is broken because the `forward_zones_recurse` is no longer a string.

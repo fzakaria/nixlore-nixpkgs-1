@@ -1,19 +1,332 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.blosc2: make torch tests optional, enabled by default
-Date: Tue, 18 Feb 2025 22:58:27 +0000
-Message-ID: <383173.r2625232572@nixpkgs.nixlore.dev>
+Date: Tue, 18 Feb 2025 22:58:39 +0000
+Message-ID: <383173.c2667113079@nixpkgs.nixlore.dev>
 In-Reply-To: <383173@nixpkgs.nixlore.dev>
 References: <383173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383173#pullrequestreview-2625232572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383173#issuecomment-2667113079
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Command: `nixpkgs-review pr 383173`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.elegy
+- python312Packages.elegy.dist
+
+  :white_check_mark: 71 packages built:
+
+- python312Packages.apptools
+- python312Packages.apptools.dist
+- python312Packages.blosc2
+- python312Packages.blosc2.dist
+- python312Packages.deepdish
+- python312Packages.deepdish.dist
+- python312Packages.envisage
+- python312Packages.envisage.dist
+- python312Packages.flammkuchen
+- python312Packages.flammkuchen.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.mayavi
+- python312Packages.mayavi.dist
+- python312Packages.mdtraj
+- python312Packages.mdtraj.dist
+- python312Packages.meshtastic
+- python312Packages.meshtastic.dist
+- python312Packages.pandantic
+- python312Packages.pandantic.dist
+- python312Packages.pandas-stubs
+- python312Packages.pandas-stubs.dist
+- python312Packages.pandera
+- python312Packages.pandera.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python312Packages.pyseries
+- python312Packages.pyseries.dist
+- python312Packages.sfepy
+- python312Packages.sfepy.dist
+- python312Packages.stytra
+- python312Packages.stytra.dist
+- python312Packages.tables
+- python312Packages.tables.dist
+- python312Packages.unstructured-inference
+- python312Packages.unstructured-inference.dist
+- python313Packages.apptools
+- python313Packages.apptools.dist
+- python313Packages.blosc2
+- python313Packages.blosc2.dist
+- python313Packages.deepdish
+- python313Packages.deepdish.dist
+- python313Packages.envisage
+- python313Packages.envisage.dist
+- python313Packages.flammkuchen
+- python313Packages.flammkuchen.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.mdtraj
+- python313Packages.mdtraj.dist
+- python313Packages.meshtastic
+- python313Packages.meshtastic.dist
+- python313Packages.pandantic
+- python313Packages.pandantic.dist
+- python313Packages.pandas-stubs
+- python313Packages.pandas-stubs.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.pyseries
+- python313Packages.pyseries.dist
+- python313Packages.stytra
+- python313Packages.stytra.dist
+- python313Packages.tables
+- python313Packages.tables.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- tocpdf
+- tocpdf.dist
+- unstructured-api
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.elegy
+- python312Packages.elegy.dist
+
+  :white_check_mark: 66 packages built:
+
+- python312Packages.apptools
+- python312Packages.apptools.dist
+- python312Packages.blosc2
+- python312Packages.blosc2.dist
+- python312Packages.deepdish
+- python312Packages.deepdish.dist
+- python312Packages.envisage
+- python312Packages.envisage.dist
+- python312Packages.flammkuchen
+- python312Packages.flammkuchen.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.mayavi
+- python312Packages.mayavi.dist
+- python312Packages.mdtraj
+- python312Packages.mdtraj.dist
+- python312Packages.meshtastic
+- python312Packages.meshtastic.dist
+- python312Packages.pandantic
+- python312Packages.pandantic.dist
+- python312Packages.pandas-stubs
+- python312Packages.pandas-stubs.dist
+- python312Packages.pandera
+- python312Packages.pandera.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python312Packages.pyseries
+- python312Packages.pyseries.dist
+- python312Packages.sfepy
+- python312Packages.sfepy.dist
+- python312Packages.stytra
+- python312Packages.stytra.dist
+- python312Packages.tables
+- python312Packages.tables.dist
+- python313Packages.apptools
+- python313Packages.apptools.dist
+- python313Packages.blosc2
+- python313Packages.blosc2.dist
+- python313Packages.deepdish
+- python313Packages.deepdish.dist
+- python313Packages.envisage
+- python313Packages.envisage.dist
+- python313Packages.flammkuchen
+- python313Packages.flammkuchen.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.mdtraj
+- python313Packages.mdtraj.dist
+- python313Packages.meshtastic
+- python313Packages.meshtastic.dist
+- python313Packages.pandantic
+- python313Packages.pandantic.dist
+- python313Packages.pandas-stubs
+- python313Packages.pandas-stubs.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.pyseries
+- python313Packages.pyseries.dist
+- python313Packages.stytra
+- python313Packages.stytra.dist
+- python313Packages.tables
+- python313Packages.tables.dist
+- tocpdf
+- tocpdf.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.mayavi
+- python312Packages.mayavi.dist
+
+  :white_check_mark: 65 packages built:
+
+- python312Packages.apptools
+- python312Packages.apptools.dist
+- python312Packages.blosc2
+- python312Packages.blosc2.dist
+- python312Packages.deepdish
+- python312Packages.deepdish.dist
+- python312Packages.envisage
+- python312Packages.envisage.dist
+- python312Packages.flammkuchen
+- python312Packages.flammkuchen.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.mdtraj
+- python312Packages.mdtraj.dist
+- python312Packages.pandantic
+- python312Packages.pandantic.dist
+- python312Packages.pandas-stubs
+- python312Packages.pandas-stubs.dist
+- python312Packages.pandera
+- python312Packages.pandera.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python312Packages.pyseries
+- python312Packages.pyseries.dist
+- python312Packages.sfepy
+- python312Packages.sfepy.dist
+- python312Packages.stytra
+- python312Packages.stytra.dist
+- python312Packages.tables
+- python312Packages.tables.dist
+- python312Packages.unstructured-inference
+- python312Packages.unstructured-inference.dist
+- python313Packages.apptools
+- python313Packages.apptools.dist
+- python313Packages.blosc2
+- python313Packages.blosc2.dist
+- python313Packages.deepdish
+- python313Packages.deepdish.dist
+- python313Packages.envisage
+- python313Packages.envisage.dist
+- python313Packages.flammkuchen
+- python313Packages.flammkuchen.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.mdtraj
+- python313Packages.mdtraj.dist
+- python313Packages.pandantic
+- python313Packages.pandantic.dist
+- python313Packages.pandas-stubs
+- python313Packages.pandas-stubs.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.pyseries
+- python313Packages.pyseries.dist
+- python313Packages.stytra
+- python313Packages.stytra.dist
+- python313Packages.tables
+- python313Packages.tables.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- tocpdf
+- tocpdf.dist
+- unstructured-api
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.mayavi
+- python312Packages.mayavi.dist
+
+  :white_check_mark: 65 packages built:
+
+- python312Packages.apptools
+- python312Packages.apptools.dist
+- python312Packages.blosc2
+- python312Packages.blosc2.dist
+- python312Packages.deepdish
+- python312Packages.deepdish.dist
+- python312Packages.envisage
+- python312Packages.envisage.dist
+- python312Packages.flammkuchen
+- python312Packages.flammkuchen.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.mdtraj
+- python312Packages.mdtraj.dist
+- python312Packages.pandantic
+- python312Packages.pandantic.dist
+- python312Packages.pandas-stubs
+- python312Packages.pandas-stubs.dist
+- python312Packages.pandera
+- python312Packages.pandera.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python312Packages.pyseries
+- python312Packages.pyseries.dist
+- python312Packages.sfepy
+- python312Packages.sfepy.dist
+- python312Packages.stytra
+- python312Packages.stytra.dist
+- python312Packages.tables
+- python312Packages.tables.dist
+- python312Packages.unstructured-inference
+- python312Packages.unstructured-inference.dist
+- python313Packages.apptools
+- python313Packages.apptools.dist
+- python313Packages.blosc2
+- python313Packages.blosc2.dist
+- python313Packages.deepdish
+- python313Packages.deepdish.dist
+- python313Packages.envisage
+- python313Packages.envisage.dist
+- python313Packages.flammkuchen
+- python313Packages.flammkuchen.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.mdtraj
+- python313Packages.mdtraj.dist
+- python313Packages.pandantic
+- python313Packages.pandantic.dist
+- python313Packages.pandas-stubs
+- python313Packages.pandas-stubs.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.pyseries
+- python313Packages.pyseries.dist
+- python313Packages.stytra
+- python313Packages.stytra.dist
+- python313Packages.tables
+- python313Packages.tables.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- tocpdf
+- tocpdf.dist
+- unstructured-api

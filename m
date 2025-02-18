@@ -1,15 +1,15 @@
-From: "gam-phon" <gam-phon@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ta-lib: 0.4.0 -> 0.6.2
-Date: Mon, 17 Feb 2025 21:27:21 +0000
-Message-ID: <370195.c2664101786@nixpkgs.nixlore.dev>
-In-Reply-To: <370195@nixpkgs.nixlore.dev>
-References: <370195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcft: 3.1.9 -> 3.1.10
+Date: Tue, 18 Feb 2025 15:30:32 +0000
+Message-ID: <370442.c2666059839@nixpkgs.nixlore.dev>
+In-Reply-To: <370442@nixpkgs.nixlore.dev>
+References: <370442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370195#issuecomment-2664101786
-X-GitHub-Login: gam-phon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370442#issuecomment-2666059839
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also I suggest to change the maintainer to you @bachp ^_^
+Done in #380179.

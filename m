@@ -1,49 +1,90 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "griffi-gh" <prasol258@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luakit: 2.3.3 -> 2.4.0, add maintainer
-Date: Tue, 18 Feb 2025 12:20:17 +0000
-Message-ID: <383092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luakit: 2.3.3 -> 2.4.0, add maintainer
+Date: Tue, 18 Feb 2025 12:20:18 +0000
+Message-ID: <383092.patch.51e6b12df39f@nixpkgs.nixlore.dev>
+In-Reply-To: <383092@nixpkgs.nixlore.dev>
+References: <383092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383092/commits/51e6b12df39f1733f4ff35603250c8e77d7d4a81
 X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update `luakit` to 2.4.0, added myself as a maintainer
-
-closes #383087
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-2505.section.md |  2 ++
+ pkgs/by-name/lu/luakit/package.nix                | 14 ++++++++------
+ 2 files changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383092
-base-commit: ccb73a4cad2be5fc9b905fd7630337b93bce4034
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index f69de1860a60..4a296b1891dd 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -429,6 +429,8 @@
+ 
+ - `services.homepage-dashboard` now requires the `allowedHosts` option to be set in accordance with the [documentation](https://gethomepage.dev/installation/#homepage_allowed_hosts).
+ 
++- `luakit` has been updated to 2.4.0. If you use any website which uses IndexedDB or local storage and wish to retain the saved information, [some manual intervention may be required](https://luakit.github.io/news/luakit-2.4.0.html)
++
+ - `services.netbird.tunnels` was renamed to [`services.netbird.clients`](#opt-services.netbird.clients),
+   hardened (using dedicated less-privileged users) and significantly extended.
+ 
+diff --git a/pkgs/by-name/lu/luakit/package.nix b/pkgs/by-name/lu/luakit/package.nix
+index 7222f712b1dd..49b42cfd826a 100644
+--- a/pkgs/by-name/lu/luakit/package.nix
++++ b/pkgs/by-name/lu/luakit/package.nix
+@@ -10,22 +10,21 @@
+   pkg-config,
+   sqlite,
+   stdenv,
+-  webkitgtk_4_0,
++  webkitgtk_4_1,
+   wrapGAppsHook3,
+ }:
+-
+ let
+   inherit (luajitPackages) luafilesystem;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "luakit";
+-  version = "2.3.3";
++  version = "2.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "luakit";
+     repo = "luakit";
+     rev = finalAttrs.version;
+-    hash = "sha256-DtoixcLq+ddbacTAo+Qq6q4k1i6thirACw1zqUeOxXo=";
++    hash = "sha256-6OPcGwWQyP+xWVKGjwEfE8Xnf1gcwwbO+FbvA1x0c8M=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -41,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+       gtk3
+       luafilesystem
+       sqlite
+-      webkitgtk_4_0
++      webkitgtk_4_1
+     ]
+     ++ (with gst_all_1; [
+       gst-libav
+@@ -65,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+   makeFlags = [
+     "DEVELOPMENT_PATHS=0"
+     "USE_LUAJIT=1"
++    "LUA_BIN_NAME=luajit"
+     "INSTALLDIR=${placeholder "out"}"
+     "PREFIX=${placeholder "out"}"
+     "USE_GTK3=1"
+@@ -95,7 +95,9 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     license = lib.licenses.gpl3Only;
+     mainProgram = "luakit";
+-    maintainers = with lib.maintainers; [ ];
++    maintainers = with lib.maintainers; [
++      griffi-gh
++    ];
+     platforms = lib.platforms.unix;
+   };
+ })

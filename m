@@ -1,45 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinty: 0.26.0 -> 0.26.1
-Date: Tue, 18 Feb 2025 08:18:14 +0000
-Message-ID: <383048.patch.61b1a1af71cb@nixpkgs.nixlore.dev>
-In-Reply-To: <383048@nixpkgs.nixlore.dev>
-References: <383048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vscode-extensions.rust-lang.rust-analyzer: fix build and bump version
+Date: Tue, 18 Feb 2025 08:24:59 +0000
+Message-ID: <383049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383048/commits/61b1a1af71cb6a7002c8a69f1ca551925789f1f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383049
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tinty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+With #382557, rust-analyzer started failing to build. This seems to be some sort of issue within node2nix. This pull request fixes the build and also updates it to a newer version.
 
-diff --git a/pkgs/by-name/ti/tinty/package.nix b/pkgs/by-name/ti/tinty/package.nix
-index 0f9a6892160c..01932c021c38 100644
---- a/pkgs/by-name/ti/tinty/package.nix
-+++ b/pkgs/by-name/ti/tinty/package.nix
-@@ -6,7 +6,7 @@
-   nix-update-script,
- }:
- let
--  version = "0.26.0";
-+  version = "0.26.1";
- in
- rustPlatform.buildRustPackage {
-   pname = "tinty";
-@@ -16,11 +16,11 @@ rustPlatform.buildRustPackage {
-     owner = "tinted-theming";
-     repo = "tinty";
-     tag = "v${version}";
--    hash = "sha256-tQW8z0Gtxh0cnMwm9oN3PyOQW7YFVXG2LDkljudMDp0=";
-+    hash = "sha256-+HTdmAKsm9YXyLktAfjPenbRi1RrrCusc6+ZarCI7Ac=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-2S2M5AoppPoHIgEGGsCxrztTGXVAZIBax4VRQMH+5CE=";
-+  cargoHash = "sha256-7erxE5sfEMsZiOh/VPfQYsowUub9nefkNaGYjNr0Pyg=";
- 
-   # Pretty much all tests require internet access
-   doCheck = false;
+This fixes #382845, and implements the changes proposed in #229475.
+
+I also updated the extension as it was like half a year old, but also to show how future update PRs should look.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`) [the extension itself]
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383049
+base-commit: 1e64ae7beed416e68f9059a31e2ae880a72a4991

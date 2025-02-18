@@ -1,27 +1,17 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ragenix: init at 0-unstable-2024-09-19
-Date: Tue, 18 Feb 2025 17:07:48 +0000
-Message-ID: <383042.rc1960160688@nixpkgs.nixlore.dev>
-In-Reply-To: <383042.rc1959641180@nixpkgs.nixlore.dev>
-References: <383042@nixpkgs.nixlore.dev> <383042.rc1959641180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itch-dl: init at 0.5.2
+Date: Tue, 18 Feb 2025 17:15:30 +0000
+Message-ID: <382898.r2624333733@nixpkgs.nixlore.dev>
+In-Reply-To: <382898@nixpkgs.nixlore.dev>
+References: <382898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383042#discussion_r1960160688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382898#pullrequestreview-2624333733
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/ragenix/package.nix b/pkgs/by-name/ra/ragenix/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    homepage = "https://github.com/yaxitech/ragenix";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [
-> +      aciceri
-> +    ];
-> +    platforms = platforms.linux ++ platforms.darwin;
-> +    mainProgram = "ragenix";
-> +  };
+Approved.
 
-This is not the same situation. https://github.com/NixOS/nixpkgs/issues/208242
+Reviewed-by: ghost <ghost@users.noreply.github.com>

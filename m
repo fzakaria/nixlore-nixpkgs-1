@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slimevr: fix libappindicator patching
-Date: Tue, 18 Feb 2025 09:22:25 +0000
-Message-ID: <382752.merged.1739870545@nixpkgs.nixlore.dev>
-In-Reply-To: <382752@nixpkgs.nixlore.dev>
-References: <382752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wivrn: 0.23 -> 0.23.2
+Date: Tue, 18 Feb 2025 09:32:44 +0000
+Message-ID: <382629.c2665073346@nixpkgs.nixlore.dev>
+In-Reply-To: <382629@nixpkgs.nixlore.dev>
+References: <382629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382752
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382629#issuecomment-2665073346
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8d07b9f5ac4a01b24be360fa93a802450f8b48d.
+Going to give this a try tonight to see if any issue's I had with the last build still exist :)

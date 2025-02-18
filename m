@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-your-shell: Add generate-config script
-Date: Tue, 18 Feb 2025 21:47:15 +0000
-Message-ID: <383164.r2625107368@nixpkgs.nixlore.dev>
-In-Reply-To: <383164@nixpkgs.nixlore.dev>
-References: <383164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages.coqeal: 2.0.3 -> 2.1.0
+Date: Tue, 18 Feb 2025 21:49:49 +0000
+Message-ID: <383144.merged.1739915389@nixpkgs.nixlore.dev>
+In-Reply-To: <383144@nixpkgs.nixlore.dev>
+References: <383144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383164#pullrequestreview-2625107368
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383144
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as e9422823b88e174b694c8bdbd5b4dddac60a7ee6.

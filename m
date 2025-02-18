@@ -1,15 +1,27 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into chow-multitool
-Date: Tue, 18 Feb 2025 22:26:12 +0000
-Message-ID: <383187.patch.bd22065a2752@nixpkgs.nixlore.dev>
-In-Reply-To: <383187@nixpkgs.nixlore.dev>
-References: <383187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfds: init at 0.5.0
+Date: Tue, 18 Feb 2025 22:27:02 +0000
+Message-ID: <383140.rc1960679474@nixpkgs.nixlore.dev>
+In-Reply-To: <383140.patch.3daceab3ef04@nixpkgs.nixlore.dev>
+References: <383140@nixpkgs.nixlore.dev> <383140.patch.3daceab3ef04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383187/commits/bd22065a2752fc20d4fe1e8e0210d3128db51ea9
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383140#discussion_r1960679474
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bd22065a2752fc20d4fe1e8e0210d3128db51ea9 is a merge and has no patch of its own.]
+> diff --git a/pkgs/by-name/li/libfds/package.nix b/pkgs/by-name/li/libfds/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    lz4
+> +    zstd
+> +  ];
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  meta = {
+> +    description = "Components for parsing and processing IPFIX Messages";
+> +    homepage = "https://github.com/CESNET/libfds";
+
+Add change log

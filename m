@@ -1,16 +1,50 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.coqeal: 2.0.3 -> 2.1.0
-Date: Tue, 18 Feb 2025 19:46:26 +0000
-Message-ID: <383144.c2666784668@nixpkgs.nixlore.dev>
-In-Reply-To: <383144@nixpkgs.nixlore.dev>
-References: <383144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmpc: 0.7.0 -> 0.8.0 ; skipping one test
+Date: Tue, 18 Feb 2025 19:50:23 +0000
+Message-ID: <383147.c2666794330@nixpkgs.nixlore.dev>
+In-Reply-To: <383147@nixpkgs.nixlore.dev>
+References: <383147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383144#issuecomment-2666784668
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383147#issuecomment-2666794330
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl CI green both here and on https://github.com/coq-community/coq-nix-toolbox/pull/327
-I took the opportunity to fix the overidability of coq-elpi (CI was green and I only discovered the issue when doing an overlay in the CI of mathcomp)
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 383147`
+
+Logs: https://github.com/donovanglover/nixpkgs-review-gha/actions/runs/13398718113
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rmpc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rmpc
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rmpc
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rmpc

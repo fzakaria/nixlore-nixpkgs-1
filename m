@@ -1,97 +1,31 @@
-From: "Rebecca Turner" <rbt@sent.as>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-your-shell: Add generate-config script
-Date: Tue, 18 Feb 2025 18:30:27 +0000
-Message-ID: <383164.patch.7f2af7e2a61f@nixpkgs.nixlore.dev>
-In-Reply-To: <383164@nixpkgs.nixlore.dev>
-References: <383164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aggregate6: 1.0.12 -> 1.0.14
+Date: Tue, 18 Feb 2025 18:34:47 +0000
+Message-ID: <383160.c2666567425@nixpkgs.nixlore.dev>
+In-Reply-To: <383160@nixpkgs.nixlore.dev>
+References: <383160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383164/commits/7f2af7e2a61f31f605863beab3b5c930caa0c901
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383160#issuecomment-2666567425
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This lets users generate a shell configuration file from Nix, for use
-with `home-manager` and similar:
+## `nixpkgs-review` result
 
-    { config, pkgs, ... }: {
-      home.file."${config.xdg.configHome}/nushell/nix-your-shell.nu".source =
-        pkgs.nix-your-shell.generate-config "nu";
-    }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-See: https://github.com/MercuryTechnologies/nix-your-shell/issues/81
+Command: `nixpkgs-review pr 383160`
+
 ---
- pkgs/by-name/ni/nix-your-shell/package.nix | 55 ++++++++++++++--------
- 1 file changed, 35 insertions(+), 20 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ni/nix-your-shell/package.nix b/pkgs/by-name/ni/nix-your-shell/package.nix
-index bda305c30d35..adc147a7eaa8 100644
---- a/pkgs/by-name/ni/nix-your-shell/package.nix
-+++ b/pkgs/by-name/ni/nix-your-shell/package.nix
-@@ -2,30 +2,45 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  runCommand,
-   nix-update-script,
- }:
--rustPlatform.buildRustPackage rec {
--  pname = "nix-your-shell";
-+let
-+  generate-config =
-+    shell:
-+    runCommand "nix-your-shell-config" { } ''
-+      ${lib.getExe pkg} ${lib.escapeShellArg shell} >> "$out"
-+    '';
-+
-   version = "1.4.6";
- 
--  src = fetchFromGitHub {
--    owner = "MercuryTechnologies";
--    repo = "nix-your-shell";
--    rev = "v${version}";
--    hash = "sha256-FjGjLq/4qeZz9foA7pfz1hiXvsdmbnzB3BpiTESLE1c=";
--  };
-+  pkg = rustPlatform.buildRustPackage {
-+    pname = "nix-your-shell";
-+    version = "1.4.6";
- 
--  useFetchCargoVendor = true;
--  cargoHash = "sha256-zQpK13iudyWDZbpAN8zm9kKmz8qy3yt8JxT4lwq4YF0=";
-+    src = fetchFromGitHub {
-+      owner = "MercuryTechnologies";
-+      repo = "nix-your-shell";
-+      tag = "v${version}";
-+      hash = "sha256-FjGjLq/4qeZz9foA7pfz1hiXvsdmbnzB3BpiTESLE1c=";
-+    };
- 
--  meta = {
--    mainProgram = "nix-your-shell";
--    description = "`nix` and `nix-shell` wrapper for shells other than `bash`";
--    homepage = "https://github.com/MercuryTechnologies/nix-your-shell";
--    changelog = "https://github.com/MercuryTechnologies/nix-your-shell/releases/tags/v${version}";
--    license = [ lib.licenses.mit ];
--    maintainers = with lib.maintainers; [ _9999years ];
--  };
-+    useFetchCargoVendor = true;
-+    cargoHash = "sha256-zQpK13iudyWDZbpAN8zm9kKmz8qy3yt8JxT4lwq4YF0=";
- 
--  passthru.updateScript = nix-update-script { };
--}
-+    passthru = {
-+      inherit generate-config;
-+      updateScript = nix-update-script { };
-+    };
-+
-+    meta = {
-+      mainProgram = "nix-your-shell";
-+      description = "`nix` and `nix-shell` wrapper for shells other than `bash`";
-+      homepage = "https://github.com/MercuryTechnologies/nix-your-shell";
-+      changelog = "https://github.com/MercuryTechnologies/nix-your-shell/releases/tags/v${version}";
-+      license = [ lib.licenses.mit ];
-+      maintainers = with lib.maintainers; [ _9999years ];
-+    };
-+  };
-+in
-+pkg
+  :white_check_mark: 6 packages built:
+
+- aggregate6 (python312Packages.aggregate6)
+- aggregate6.dist (python312Packages.aggregate6.dist)
+- arouteserver
+- arouteserver.dist
+- python313Packages.aggregate6
+- python313Packages.aggregate6.dist

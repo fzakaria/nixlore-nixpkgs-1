@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] positron-bin: 2024.11.0-116 -> 2025.02.0-137
-Date: Tue, 18 Feb 2025 16:13:46 +0000
-Message-ID: <373551.c2666185014@nixpkgs.nixlore.dev>
+Date: Tue, 18 Feb 2025 16:16:30 +0000
+Message-ID: <373551.r2624172596@nixpkgs.nixlore.dev>
 In-Reply-To: <373551@nixpkgs.nixlore.dev>
 References: <373551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373551#issuecomment-2666185014
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373551#pullrequestreview-2624172596
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2255
+Reviewed-by: detroyejr <detroyejr@users.noreply.github.com>

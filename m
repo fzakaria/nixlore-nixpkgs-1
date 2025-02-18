@@ -1,44 +1,30 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] bun: ensure that only libicucore.dylib is in DYLD_LIBRARY_PATH
-Date: Tue, 18 Feb 2025 17:02:33 +0000
-Message-ID: <383155.patch.027345fc85cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] icuReal: add to aliases.nix
+Date: Tue, 18 Feb 2025 17:02:34 +0000
+Message-ID: <383155.patch.13de18d40283@nixpkgs.nixlore.dev>
 In-Reply-To: <383155@nixpkgs.nixlore.dev>
 References: <383155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383155/commits/027345fc85cc977d4ae4081b65ec580cc9de1971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383155/commits/13de18d402837124dfa9cc64b2d581b7539e27ef
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bu/bun/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/top-level/aliases.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/bu/bun/package.nix b/pkgs/by-name/bu/bun/package.nix
-index ca220dac871c..acee5b4816d7 100644
---- a/pkgs/by-name/bu/bun/package.nix
-+++ b/pkgs/by-name/bu/bun/package.nix
-@@ -10,7 +10,9 @@
- , curl
- , jq
- , common-updater-scripts
-+, cctools
- , darwin
-+, rcodesign
- }:
- 
- stdenvNoCC.mkDerivation rec {
-@@ -43,8 +45,9 @@ stdenvNoCC.mkDerivation rec {
-   postPhases = [ "postPatchelf"];
-   postPatchelf =
-     lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
--      wrapProgram $out/bin/bun \
--        --prefix DYLD_LIBRARY_PATH : ${lib.makeLibraryPath [ darwin.ICU ]}
-+      '${lib.getExe' cctools "${cctools.targetPrefix}install_name_tool"}' $out/bin/bun \
-+        -change /usr/lib/libicucore.A.dylib '${lib.getLib darwin.ICU}/lib/libicucore.A.dylib'
-+      '${lib.getExe rcodesign}' sign --code-signature-flags linker-signed $out/bin/bun
-     ''
-     # We currently cannot generate completions for x86_64-darwin because bun requires avx support to run, which is:
-     # 1. Not currently supported by the version of Rosetta on our aarch64 builders
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index b72754e4697d..ca82d35e6252 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -596,6 +596,7 @@ mapAliases {
+   i3nator = throw "'i3nator' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
+   ib-tws = throw "ib-tws has been removed from nixpkgs as it was broken"; # Added 2024-07-15
+   ib-controller = throw "ib-controller has been removed from nixpkgs as it was broken"; # Added 2024-07-15
++  icuReal = throw "icuReal has been removed from nixpkgs as a mistake"; # Added 2025-02-18
+   imagemagick7Big = throw "'imagemagick7Big' has been renamed to/replaced by 'imagemagickBig'"; # Converted to throw 2024-10-17
+   imagemagick7 = throw "'imagemagick7' has been renamed to/replaced by 'imagemagick'"; # Converted to throw 2024-10-17
+   imagemagick7_light = throw "'imagemagick7_light' has been renamed to/replaced by 'imagemagick_light'"; # Converted to throw 2024-10-17

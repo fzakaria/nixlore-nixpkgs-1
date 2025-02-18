@@ -1,48 +1,59 @@
-From: "Preston Pan" <ret2pop@gmail.com>
+From: "Lumenights" <Lumenights@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add ret2pop
-Date: Tue, 18 Feb 2025 07:36:05 +0000
-Message-ID: <383034.patch.a7dee58c3909@nixpkgs.nixlore.dev>
-In-Reply-To: <383034@nixpkgs.nixlore.dev>
-References: <383034@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_rpcs3_0.0.34-17265_=E2=86=92_0.0.34-17498?=
+Date: Tue, 18 Feb 2025 07:38:04 +0000
+Message-ID: <383035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383034/commits/a7dee58c3909be61a073b34cd31b89f6f985e269
-X-GitHub-Login: ret2pop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383035
+X-GitHub-Login: Lumenights
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                             | 6 ++++++
- .../networking/octodns/providers/cloudflare/default.nix     | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 848715a38ba7..486c2380238b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19729,6 +19729,12 @@
-     github = "Reputable2772";
-     githubId = 153411261;
-   };
-+  ret2pop = {
-+    email = "ret2pop@gmail.com";
-+    github = "ret2pop";
-+    githubId = 135050157;
-+    name = "Preston Pan";
-+  };
-   rettetdemdativ = {
-     email = "michael@koeppl.dev";
-     github = "rettetdemdativ";
-diff --git a/pkgs/tools/networking/octodns/providers/cloudflare/default.nix b/pkgs/tools/networking/octodns/providers/cloudflare/default.nix
-index d2311ac859ba..11e924e57a10 100644
---- a/pkgs/tools/networking/octodns/providers/cloudflare/default.nix
-+++ b/pkgs/tools/networking/octodns/providers/cloudflare/default.nix
-@@ -43,6 +43,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/octodns/octodns-cloudflare/";
-     changelog = "https://github.com/octodns/octodns-cloudflare/blob/${version}/CHANGELOG.md";
-     license = lib.licenses.mit;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ ret2pop ];
-   };
- }
+- Unstable (25.05)
+
+### Package name
+
+rpcs3
+
+### Upstream version
+
+0.0.34-17498
+
+### Nixpkgs version
+
+0.0.34-17265
+
+### Changelog
+
+latest version required for netplay to function
+
+### Notify maintainers
+
+@abbradar 
+@neonfuz  
+@ilian 
+@vs49688 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/383035

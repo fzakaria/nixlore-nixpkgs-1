@@ -1,17 +1,17 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] droidcam-obs: 2.0.2 -> 2.3.4; modernize
-Date: Tue, 18 Feb 2025 02:40:33 +0000
-Message-ID: <382559.r2622306195@nixpkgs.nixlore.dev>
-In-Reply-To: <382559@nixpkgs.nixlore.dev>
-References: <382559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] humblebundle-downloader: init at 0.4.3
+Date: Tue, 18 Feb 2025 02:46:59 +0000
+Message-ID: <382653.r2622317118@nixpkgs.nixlore.dev>
+In-Reply-To: <382653@nixpkgs.nixlore.dev>
+References: <382653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382559#pullrequestreview-2622306195
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382653#pullrequestreview-2622317118
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: pinpox <pinpox@users.noreply.github.com>
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

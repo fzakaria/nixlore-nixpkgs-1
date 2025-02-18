@@ -1,105 +1,47 @@
-From: "Marcel" <me@m4rc3l.de>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aggregate6: 1.0.12 -> 1.0.14
-Date: Tue, 18 Feb 2025 18:16:07 +0000
-Message-ID: <383160.patch.4e3354b6f931@nixpkgs.nixlore.dev>
-In-Reply-To: <383160@nixpkgs.nixlore.dev>
-References: <383160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vlc: ffmpeg_4 -> ffmpeg_6
+Date: Tue, 18 Feb 2025 18:18:48 +0000
+Message-ID: <383161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383160/commits/4e3354b6f931c595b989925fcf4c5b7ee85108de
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383161
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../0001-setup-remove-nose-coverage.patch     | 31 -------------------
- .../python-modules/aggregate6/default.nix     | 13 ++++----
- 2 files changed, 7 insertions(+), 37 deletions(-)
- delete mode 100644 pkgs/development/python-modules/aggregate6/0001-setup-remove-nose-coverage.patch
+The upstream VLC 3 branch now support hardware video decoding using VAAPI with newer FFmpeg versions too. Cherry-pick the relevant patch and bump to FFmpeg 6. Support for version 7 would require several more cherry-picks, so it is not done here.
 
-diff --git a/pkgs/development/python-modules/aggregate6/0001-setup-remove-nose-coverage.patch b/pkgs/development/python-modules/aggregate6/0001-setup-remove-nose-coverage.patch
-deleted file mode 100644
-index feaddc465032..000000000000
---- a/pkgs/development/python-modules/aggregate6/0001-setup-remove-nose-coverage.patch
-+++ /dev/null
-@@ -1,31 +0,0 @@
--From d20c7039316ea7c76da86963b266d3c34001b9f7 Mon Sep 17 00:00:00 2001
--From: Marcel <me@m4rc3l.de>
--Date: Sat, 2 Nov 2024 21:13:37 +0100
--Subject: [PATCH] setup: remove nose, coverage
--
-----
-- setup.py | 3 +--
-- 1 file changed, 1 insertion(+), 2 deletions(-)
--
--diff --git a/setup.py b/setup.py
--index b880f27..7a47360 100644
----- a/setup.py
--+++ b/setup.py
--@@ -70,7 +70,7 @@ setup(
--         'Programming Language :: Python :: 3',
--         'Programming Language :: Python :: 3.6'
--     ],
---    setup_requires=["nose", "coverage", "mock"],
--+    setup_requires=["mock"],
--     install_requires=["py-radix==0.10.0"] + (
--         ["future", "ipaddress"] if sys.version_info.major == 2 else []
--     ),
--@@ -78,5 +78,4 @@ setup(
--     entry_points={'console_scripts':
--                   ['aggregate6 = aggregate6.aggregate6:main']},
--     data_files = [('man/man7', ['aggregate6.7'])],
---    test_suite='nose.collector'
-- )
---- 
--2.44.1
--
-diff --git a/pkgs/development/python-modules/aggregate6/default.nix b/pkgs/development/python-modules/aggregate6/default.nix
-index 1d5efc304dad..a57bc4c1667a 100644
---- a/pkgs/development/python-modules/aggregate6/default.nix
-+++ b/pkgs/development/python-modules/aggregate6/default.nix
-@@ -4,25 +4,25 @@
-   fetchFromGitHub,
-   setuptools,
-   py-radix-sr,
-+  versionCheckHook,
-   pytestCheckHook,
--  mock,
- }:
- 
- buildPythonPackage rec {
-   pname = "aggregate6";
--  version = "1.0.12";
-+  version = "1.0.14";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "job";
-     repo = "aggregate6";
-     rev = version;
--    hash = "sha256-tBo9LSmEu/0KPSeg17dlh7ngUvP9GyW6b01qqpr5Bx0=";
-+    hash = "sha256-sF5F4AIIQuMTuWE3zoBE1akJX9QSmAaRp1qgoHzSJMo=";
-   };
- 
--  patches = [ ./0001-setup-remove-nose-coverage.patch ];
--
-   # py-radix-sr is a fork, with fixes
-+  # NOTE: it should be worth switching to py-radix again in the future as there
-+  #       is still development sadly currently without a new release.
-   postPatch = ''
-     substituteInPlace setup.py --replace-fail 'py-radix==0.10.0' 'py-radix-sr'
-   '';
-@@ -33,10 +33,11 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pytestCheckHook
--    mock
-+    versionCheckHook
-   ];
- 
-   pythonImportsCheck = [ "aggregate6" ];
-+  versionCheckProgramArg = "-V";
- 
-   meta = {
-     description = "IPv4 and IPv6 prefix aggregation tool";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383161
+base-commit: 1ab9b7f2e746eb143afcfa3decbb6d5d0f9dd8ad

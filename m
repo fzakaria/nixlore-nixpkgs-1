@@ -1,19 +1,15 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-container: avoid subshell when testing $PRIVATE_USERS
-Date: Tue, 18 Feb 2025 13:51:55 +0000
-Message-ID: <383056.r2623644233@nixpkgs.nixlore.dev>
-In-Reply-To: <383056@nixpkgs.nixlore.dev>
-References: <383056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-24.11] nixos/mobilizon: update nginx config, mobilizon: fix media proxy
+Date: Tue, 18 Feb 2025 13:56:25 +0000
+Message-ID: <383106.c2665793208@nixpkgs.nixlore.dev>
+In-Reply-To: <383106@nixpkgs.nixlore.dev>
+References: <383106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383056#pullrequestreview-2623644233
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383106#issuecomment-2665793208
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: azuwis <azuwis@users.noreply.github.com>
+Without these changes, Mobilizon is semi broken on NixOS 24.11 too, which already ships nginx 1.26 (and thus is incompatible with Mobilizon's media proxy)

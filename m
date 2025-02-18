@@ -1,65 +1,17 @@
-From: "Enric Morales" <me@enric.me>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joomla: init at 5.2.3
-Date: Tue, 18 Feb 2025 20:59:39 +0000
-Message-ID: <383176.patch.e279a1e267a4@nixpkgs.nixlore.dev>
-In-Reply-To: <383176@nixpkgs.nixlore.dev>
-References: <383176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] poco: 1.13.3 -> 1.14.1; fix build with new poco in dependent packages
+Date: Tue, 18 Feb 2025 21:09:02 +0000
+Message-ID: <383163.c2666934247@nixpkgs.nixlore.dev>
+In-Reply-To: <383163@nixpkgs.nixlore.dev>
+References: <383163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383176/commits/e279a1e267a4cb77d5acaaab0b4dd3a6ed8c505e
-X-GitHub-Login: kiike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383163#issuecomment-2666934247
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jo/joomla/package.nix | 40 ++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/jo/joomla/package.nix
+> @trofi One open question I had, is that it seems all downstream users of poco now need utf8proc as a dependency. At what point should this become part of the `propagatedBuildInputs`? I haven't been able to find any enlightening documentation on that topic yet, so I would love some advice.
 
-diff --git a/pkgs/by-name/jo/joomla/package.nix b/pkgs/by-name/jo/joomla/package.nix
-new file mode 100644
-index 000000000000..b340f57de65a
---- /dev/null
-+++ b/pkgs/by-name/jo/joomla/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  fetchurl,
-+  lib,
-+  stdenv,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "joomla";
-+  version = "5.2.3";
-+
-+  src = fetchurl {
-+    url = "https://downloads.joomla.org/cms/joomla${lib.versions.major finalAttrs.version}/${
-+      lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version
-+    }/Joomla_${
-+      lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version
-+    }-Stable-Full_Package.tar.gz?format=gz";
-+    sha256 = "sha256-j8qToPPxqLuxRkvCdqrVJNDO341PVDex/Vh9+ZV5HAA=";
-+  };
-+
-+  sourceRoot = ".";
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir $out
-+    cp -r * $out/
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Open Source CMS Software";
-+    homepage = "https://www.joomla.org";
-+    maintainers = with lib.maintainers; [
-+      kiike
-+    ];
-+    license = lib.licenses.gpl2;
-+    platforms = lib.platforms.all;
-+  };
-+})
+The typical use case for `propagatedBuildInputs` is when a `.dev` output requires another `.dev` output. That could happen if `poco`'s public headers use public headers of `utf8string` or installed `poco`'s `.pc` file refers `utf8string` `.pc` files. I think it's a natural effect of fixed unbundling.

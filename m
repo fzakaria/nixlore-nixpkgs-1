@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdepackages.kate: missing icons on non-kde / gnome
-Date: Tue, 18 Feb 2025 14:26:13 +0000
-Message-ID: <383116.c2665871777@nixpkgs.nixlore.dev>
-In-Reply-To: <383116@nixpkgs.nixlore.dev>
-References: <383116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-24.11] nixos/mobilizon: update nginx config, mobilizon: fix media proxy
+Date: Tue, 18 Feb 2025 14:28:06 +0000
+Message-ID: <383106.c2665876672@nixpkgs.nixlore.dev>
+In-Reply-To: <383106@nixpkgs.nixlore.dev>
+References: <383106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383116#issuecomment-2665871777
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383106#issuecomment-2665876672
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you using an SVG icon theme? In that case you probably want to install qtsvg.
+Okay let me try to test this a bit more thoroughly than I did with the PR to master.

@@ -1,49 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.stumpy: mark as broken on aarch64-linux
-Date: Tue, 18 Feb 2025 23:51:22 +0000
-Message-ID: <383200.c2667180562@nixpkgs.nixlore.dev>
-In-Reply-To: <383200@nixpkgs.nixlore.dev>
-References: <383200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] otb: fix build for unstable branch
+Date: Tue, 18 Feb 2025 23:51:55 +0000
+Message-ID: <383071.c2667181221@nixpkgs.nixlore.dev>
+In-Reply-To: <383071@nixpkgs.nixlore.dev>
+References: <383071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383200#issuecomment-2667180562
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383071#issuecomment-2667181221
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 383200`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.stumpy
-- python312Packages.stumpy.dist
-- python313Packages.stumpy
-- python313Packages.stumpy.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.stumpy
-- python312Packages.stumpy.dist
-- python313Packages.stumpy
-- python313Packages.stumpy.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.stumpy
-- python312Packages.stumpy.dist
-- python313Packages.stumpy
-- python313Packages.stumpy.dist
+Strange it still seems like it is building for `aarch64-darwin` , even after adding platform as `linux`.

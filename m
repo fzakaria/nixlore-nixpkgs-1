@@ -1,47 +1,61 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vlc: ffmpeg_4 -> ffmpeg_6
-Date: Tue, 18 Feb 2025 18:18:48 +0000
-Message-ID: <383161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vlc: ffmpeg_4 -> ffmpeg_6
+Date: Tue, 18 Feb 2025 18:18:49 +0000
+Message-ID: <383161.patch.f7dda0a89387@nixpkgs.nixlore.dev>
+In-Reply-To: <383161@nixpkgs.nixlore.dev>
+References: <383161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383161/commits/f7dda0a89387b9c2b0c8a482386183995e5cea87
 X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream VLC 3 branch now support hardware video decoding using VAAPI with newer FFmpeg versions too. Cherry-pick the relevant patch and bump to FFmpeg 6. Support for version 7 would require several more cherry-picks, so it is not done here.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The upstream VLC 3 branch now support hardware video decoding using VAAPI with
+newer FFmpeg versions too. Cherry-pick the relevant patch and bump to FFmpeg 6.
+Support for version 7 would require several more cherry-picks, so it is not
+done here.
 ---
+ pkgs/by-name/vl/vlc/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383161
-base-commit: 1ab9b7f2e746eb143afcfa3decbb6d5d0f9dd8ad
+diff --git a/pkgs/by-name/vl/vlc/package.nix b/pkgs/by-name/vl/vlc/package.nix
+index 4b9269bf4b90..5f94bf6516df 100644
+--- a/pkgs/by-name/vl/vlc/package.nix
++++ b/pkgs/by-name/vl/vlc/package.nix
+@@ -12,11 +12,7 @@
+   fetchpatch,
+   fetchurl,
+   # Please unpin FFmpeg on the next upstream release.
+-  # Currently FFmpeg is pinned to 4.x because VAAPI acceleration is broken when
+-  # building with newer versions:
+-  # https://code.videolan.org/videolan/vlc/-/issues/26772
+-  # This is intentional by upstream but VLC 4.0 will support newer FFmpeg.
+-  ffmpeg_4,
++  ffmpeg_6,
+   flac,
+   fluidsynth,
+   freefont_ttf,
+@@ -143,7 +139,7 @@ stdenv.mkDerivation (finalAttrs: {
+       avahi
+       dbus
+       faad2
+-      ffmpeg_4
++      ffmpeg_6
+       flac
+       fluidsynth
+       fribidi
+@@ -247,6 +243,12 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://code.videolan.org/videolan/vlc/uploads/eb1c313d2d499b8a777314f789794f9d/0001-Add-lssl-and-lcrypto-to-liblive555_plugin_la_LIBADD.patch";
+       hash = "sha256-qs3gY1ksCZlf931TSZyMuT2JD0sqrmcRCZwL+wVG0U8=";
+     })
++    # support VAAPI hardware video decoding with newer ffmpeg
++    # upstream merge request: https://code.videolan.org/videolan/vlc/-/merge_requests/6606 (will be included in the next release)
++    (fetchpatch {
++      url = "https://code.videolan.org/videolan/vlc/-/commit/ba5dc03aecc1d96f81b76838f845ebde7348cf62.diff";
++      hash = "sha256-s6AI9O0V3AKOyw9LbQ9CgjaCi5m5+nLacKNLl5ZLC6Q=";
++    })
+   ];
+ 
+   postPatch =

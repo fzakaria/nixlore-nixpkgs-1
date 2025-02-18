@@ -1,59 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.apache-beam: 2.62.0 -> 2.63.0
-Date: Tue, 18 Feb 2025 16:10:43 +0000
-Message-ID: <383135.c2666177164@nixpkgs.nixlore.dev>
-In-Reply-To: <383135@nixpkgs.nixlore.dev>
-References: <383135@nixpkgs.nixlore.dev>
+Subject: Re: bisq2: tor not installed error
+Date: Tue, 18 Feb 2025 16:11:36 +0000
+Message-ID: <383121.c2666179537@nixpkgs.nixlore.dev>
+In-Reply-To: <383121@nixpkgs.nixlore.dev>
+References: <383121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383135#issuecomment-2666177164
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383121#issuecomment-2666179537
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I need you to check something for me.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+1. Run bisq2 from a terminal.
+2. After you get the error, go ahead and exit Bisq.
+3. Go back to the terminal and scroll up to the beginning of the log.
+4. Check to see if you see the following: `line 7: rm: No such file or directory`
 
-Command: `nixpkgs-review pr 383135`
-
----
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.apache-beam
-- python312Packages.apache-beam.dist
-- python313Packages.apache-beam
-- python313Packages.apache-beam.dist
-
----
-### `aarch64-linux`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.apache-beam
-- python312Packages.apache-beam.dist
-- python313Packages.apache-beam
-- python313Packages.apache-beam.dist
-
----
-### `x86_64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.apache-beam
-- python312Packages.apache-beam.dist
-- python313Packages.apache-beam
-- python313Packages.apache-beam.dist
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.apache-beam
-- python312Packages.apache-beam.dist
-- python313Packages.apache-beam
-- python313Packages.apache-beam.dist
+In short, there's an impurity in the launcher script; coreutils is missing. Tor is already a dependency, but there's another missing dependency which I haven't found yet.

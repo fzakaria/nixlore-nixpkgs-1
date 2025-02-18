@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmpc: 0.7.0 -> 0.8.0 ; skipping one test
-Date: Tue, 18 Feb 2025 18:38:00 +0000
-Message-ID: <383147.r2624566033@nixpkgs.nixlore.dev>
-In-Reply-To: <383147@nixpkgs.nixlore.dev>
-References: <383147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages: Plasma 6.3.0 -> 6.3.1
+Date: Tue, 18 Feb 2025 18:39:30 +0000
+Message-ID: <383133.merged.1739903970@nixpkgs.nixlore.dev>
+In-Reply-To: <383133@nixpkgs.nixlore.dev>
+References: <383133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383147#pullrequestreview-2624566033
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383133
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! LGTM after fixing the `cargoHash`
+Merged into master as 50e8d72ba23524ce78b95814a71ab3395f6453e5.

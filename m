@@ -1,23 +1,25 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "edgar-vincent" <edgar-vincent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: squeezelite service cannot connect to Pulseaudio
-Date: Tue, 18 Feb 2025 14:14:55 +0000
-Message-ID: <271442.c2665841425@nixpkgs.nixlore.dev>
+Date: Tue, 18 Feb 2025 14:48:31 +0000
+Message-ID: <271442.c2665934856@nixpkgs.nixlore.dev>
 In-Reply-To: <271442@nixpkgs.nixlore.dev>
 References: <271442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271442#issuecomment-2665841425
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271442#issuecomment-2665934856
+X-GitHub-Login: edgar-vincent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That error looks like it's because the user doesn't have `$HOME` set, but that could be a distraction and not the problem. If they need to be in `pulse-access`, then we should condition this list of groups:
+Thank you for your reply.
 
-https://github.com/NixOS/nixpkgs/blob/d74a2335ac9c133d6bbec9fc98d91a77f1604c1f/nixos/modules/services/audio/squeezelite.nix#L55
+I still get the same error, even after adding the `SupplementaryGroups`.
 
-If it's just the group, you could try it locally with:
-
-```nix
-systemd.services.squeezelite.serviceConfig.SupplementaryGroups = lib.mkForce [ "audio" "pulse-access" ];
+In case it can be of any use, here is `squeezelite-pulse`'s output when I get it to list audio devices:
+```
+$ /nix/store/4yh6gi2zb7qb6j6h1llx1zxlzra4ncwc-squeezelite-pulse-2.0.0.1518/bin/squeezelite-pulse -l
+Failed to create secure directory (/run/user/1000/pulse): Operation not permitted
+Output devices:
+  alsa_output.REDACTED
 ```

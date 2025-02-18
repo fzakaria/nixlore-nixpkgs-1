@@ -1,15 +1,17 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdepackages.kate: missing icons on non-kde / gnome
-Date: Tue, 18 Feb 2025 16:25:42 +0000
-Message-ID: <383116.c2666216758@nixpkgs.nixlore.dev>
-In-Reply-To: <383116@nixpkgs.nixlore.dev>
-References: <383116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openfortivpn: 1.22.1 -> 1.23.1
+Date: Tue, 18 Feb 2025 16:27:14 +0000
+Message-ID: <383130.r2624202710@nixpkgs.nixlore.dev>
+In-Reply-To: <383130@nixpkgs.nixlore.dev>
+References: <383130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383116#issuecomment-2666216758
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383130#pullrequestreview-2624202710
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i guess if qtsvg was a propagatedBuildInputs of kiconthemes then this worked
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

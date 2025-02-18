@@ -1,41 +1,37 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aggregate6: 1.0.12 -> 1.0.14
-Date: Tue, 18 Feb 2025 19:02:08 +0000
-Message-ID: <383160.c2666665363@nixpkgs.nixlore.dev>
-In-Reply-To: <383160@nixpkgs.nixlore.dev>
-References: <383160@nixpkgs.nixlore.dev>
+Subject: gtk*: built with debug flags
+Date: Tue, 18 Feb 2025 19:05:22 +0000
+Message-ID: <383166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383160#issuecomment-2666665363
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383166
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason `versionCheckHook` doesn ot get executed:
-```
-python3.12-aggregate6> wrapping `/nix/store/g8qw80fjjx1vvf1mrk3ck6h7aklf05sl-python3.12-aggregate6-1.0.14/bin/aggregate6'...
-python3.12-aggregate6> Executing pythonRemoveTestsDir
-python3.12-aggregate6> Finished executing pythonRemoveTestsDir
-python3.12-aggregate6> Running phase: installCheckPhase
-python3.12-aggregate6> no Makefile or custom installCheckPhase, doing nothing
-python3.12-aggregate6> Running phase: pythonCatchConflictsPhase
-python3.12-aggregate6> Running phase: pythonRemoveBinBytecodePhase
-python3.12-aggregate6> Running phase: pythonImportsCheckPhase
-python3.12-aggregate6> Executing pythonImportsCheckPhase
-python3.12-aggregate6> Check whether the following modules can be imported: aggregate6
-python3.12-aggregate6> Running phase: pytestCheckPhase
-python3.12-aggregate6> Executing pytestCheckPhase
-python3.12-aggregate6> pytest flags: -m pytest
-python3.12-aggregate6> ============================= test session starts ==============================
-python3.12-aggregate6> platform linux -- Python 3.12.8, pytest-8.3.4, pluggy-1.5.0
-python3.12-aggregate6> rootdir: /build/source
-python3.12-aggregate6> collected 15 items
-python3.12-aggregate6>
-python3.12-aggregate6> tests/test_regression.py ...............                                 [100%]
-python3.12-aggregate6>
-python3.12-aggregate6> ============================== 15 passed in 0.07s ==============================
-python3.12-aggregate6> Finished executing pytestCheckPhase
-python3.12-aggregate6> Running phase: pytestcachePhase
-python3.12-aggregate6> Running phase: pytestRemoveBytecodePhase
-```
+This is a question regarding the packaging of GTK in Nixpkgs rather than a bug report.
+A while ago I've tried to run `walker` and ran into a strange issue, which is documented [here](https://github.com/abenz1267/walker/issues/235).
+
+It was ruled out that Nixpkgs is at fault for the bug, due to building GTK4 with debug flags. When built in debug mode, GTK has [several assertions enabled](https://github.com/GNOME/gtk/blob/17ef4a92c2c08360da9f7a50f3d2283eeead8c04/gtk/gtkwindow.c#L5056), which cause `walker` to crash.
+
+I'm curious about the decision to build GTK with debug flags, and what can be done to solve the issue, either here or in `walker` code.
+
+Relevant links:
+- GTK4 debug flags
+https://github.com/NixOS/nixpkgs/blob/1ab9b7f2e746eb143afcfa3decbb6d5d0f9dd8ad/pkgs/development/libraries/gtk/4.x.nix#L182-L185
+Updated dead link
+https://docs.gtk.org/gtk4/building.html#debug-builds
+
+- GTK3 debug flags
+https://github.com/NixOS/nixpkgs/blob/1ab9b7f2e746eb143afcfa3decbb6d5d0f9dd8ad/pkgs/development/libraries/gtk/3.x.nix#L177-L179
+Updated dead link
+https://docs.gtk.org/gtk3/building.html#extra-configuration-options
+
+## Notify Maintainers
+
+@NixOS/gnome
+@raskin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/383166

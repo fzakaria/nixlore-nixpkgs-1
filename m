@@ -1,17 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Shavyn" <Shavyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] walker: 0.12.13 -> 0.12.15
-Date: Tue, 18 Feb 2025 09:54:26 +0000
-Message-ID: <383024.r2623004884@nixpkgs.nixlore.dev>
-In-Reply-To: <383024@nixpkgs.nixlore.dev>
-References: <383024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snx-rs: 3.0.3 -> 3.0.6
+Date: Tue, 18 Feb 2025 09:59:12 +0000
+Message-ID: <382980.r2623017916@nixpkgs.nixlore.dev>
+In-Reply-To: <382980@nixpkgs.nixlore.dev>
+References: <382980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383024#pullrequestreview-2623004884
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382980#pullrequestreview-2623017916
+X-GitHub-Login: Shavyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+Reviewed-by: Shavyn <Shavyn@users.noreply.github.com>

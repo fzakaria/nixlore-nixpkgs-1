@@ -1,20 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] dependency-track: 4.12.2 -> 4.12.5
-Date: Tue, 18 Feb 2025 08:13:49 +0000
-Message-ID: <383047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dependency-track: nix-update specify frontend subpackage
+Date: Tue, 18 Feb 2025 08:13:50 +0000
+Message-ID: <383047.patch.162c199180bd@nixpkgs.nixlore.dev>
+In-Reply-To: <383047@nixpkgs.nixlore.dev>
+References: <383047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383047/commits/162c199180bd69b214e8f58ebc14200f13594f3c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #382319.
+exec
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit d40f8a170b6c70fff374937242344ddbff72bdcd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/383047
-base-commit: 6e81a3d138985d86710f5fdc4c857be3d1348118
+ pkgs/by-name/de/dependency-track/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/de/dependency-track/package.nix b/pkgs/by-name/de/dependency-track/package.nix
+index 579fb99badf0..41ada6fbcf40 100644
+--- a/pkgs/by-name/de/dependency-track/package.nix
++++ b/pkgs/by-name/de/dependency-track/package.nix
+@@ -106,11 +106,16 @@ maven.buildMavenPackage rec {
+ 
+   passthru = {
+     # passthru for nix-update
+-    inherit (frontend) npmDeps;
++    inherit frontend;
+     tests = {
+       inherit (nixosTests) dependency-track;
+     };
+-    updateScript = nix-update-script { };
++    updateScript = nix-update-script {
++      extraArgs = [
++        "-s"
++        "frontend"
++      ];
++    };
+   };
+ 
+   meta = {

@@ -1,27 +1,29 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openfortivpn: 1.22.1 -> 1.23.1
-Date: Tue, 18 Feb 2025 16:21:05 +0000
-Message-ID: <383130.c2666204428@nixpkgs.nixlore.dev>
-In-Reply-To: <383130@nixpkgs.nixlore.dev>
-References: <383130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.dyld: reinit at 1241.17
+Date: Tue, 18 Feb 2025 16:23:24 +0000
+Message-ID: <383137.rc1960089325@nixpkgs.nixlore.dev>
+In-Reply-To: <383137.patch.9420d0686124@nixpkgs.nixlore.dev>
+References: <383137@nixpkgs.nixlore.dev> <383137.patch.9420d0686124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383130#issuecomment-2666204428
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383137#discussion_r1960089325
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/os-specific/darwin/apple-source-releases/dyld/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/dyld/meson.build.in
+> @@ -0,0 +1,205 @@
+> [...]
+> +    'c', 'cpp',
+> +    default_options : { 'cpp_std': 'c++20' },
+> +    version : '@version@'
+> +)
+> +add_project_arguments(
+> +    # Prevent build failures due to these targets not being defined
+> +    '-DTARGET_OS_BRIDGE=0',
+> +    '-DTARGET_OS_EXCLAVEKIT=0',
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I *think* these shouldn’t be required as of LLVM 19? Is this a bootstrap tools issue?
 
-Command: `nixpkgs-review pr 383130`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- networkmanager-fortisslvpn
-- openfortivpn
+(Will check the rest later.)

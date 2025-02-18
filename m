@@ -1,21 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] postgresql: 13.18 -> 13.20, 14.15 -> 14.17, 15.10 -> 15.12, 16.6 -> 16.8, 17.2 -> 17.4
-Date: Tue, 18 Feb 2025 09:00:59 +0000
-Message-ID: <382282.c2664995686@nixpkgs.nixlore.dev>
-In-Reply-To: <382282@nixpkgs.nixlore.dev>
-References: <382282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rustc: enable bpfe library targets
+Date: Tue, 18 Feb 2025 09:03:42 +0000
+Message-ID: <382166.rc1959330205@nixpkgs.nixlore.dev>
+In-Reply-To: <382166.rc1957074337@nixpkgs.nixlore.dev>
+References: <382166@nixpkgs.nixlore.dev> <382166.rc1957074337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382282#issuecomment-2664995686
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382166#discussion_r1959330205
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I guess that was my bad. I understood the time of the "Stamp" commit to be the time of "tag", but that's not true. They "stamped" the release: https://github.com/postgres/postgres/commit/f8554dee417ffc4540c94cf357f7bf7d4b6e5d80
+> diff --git a/pkgs/development/compilers/rust/1_84.nix b/pkgs/development/compilers/rust/1_84.nix
+> @@ -50,6 +47,14 @@ import ./default.nix
+> [...]
+>  
+> +    # The docs stage of Rust's bootstrapping is broken for no_std targets, as
+> +    # for these, it determines an empty set of libraries to build the docs for,
+> +    # which in turn results in an attempt to build docs for all libraries.
+> +    # For rustc only targetting no_std, this was circumvented by passing the
+> +    # `--disable-docs` flag, but when we mix no_std and std targets, we still
+> +    # want docs to be built for just the std targets.
+> +    rustcPatches = [ ./skip-no-std-docs.patch ];
 
-But they didn't push the tarballs, yet, and didn't tag this commit, yet. This will happen Thursday.
-
-What's the timeline for current staging-next?
-
-With the stamp done, we could temporarily update to a specific git revision, it would still carry the right version number etc. - I can work on that immediately.
+Will do in a sec :)

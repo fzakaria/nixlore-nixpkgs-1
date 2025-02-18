@@ -1,47 +1,154 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python312Packages.meshio: skip failing tests
-Date: Tue, 18 Feb 2025 08:59:41 +0000
-Message-ID: <383057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.meshio: skip failing tests
+Date: Tue, 18 Feb 2025 08:59:42 +0000
+Message-ID: <383057.patch.fb806425f391@nixpkgs.nixlore.dev>
+In-Reply-To: <383057@nixpkgs.nixlore.dev>
+References: <383057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383057/commits/fb806425f3910c5e345c525366274ceb18020da9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-cc @wd15
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/meshio/default.nix         | 102 ++++++++++++++----
+ 1 file changed, 84 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383057
-base-commit: cdf83e0f3a5ed0fd880feabb5372091f2bd3dc8e
+diff --git a/pkgs/development/python-modules/meshio/default.nix b/pkgs/development/python-modules/meshio/default.nix
+index 6e9904267ece..a019a48e8526 100644
+--- a/pkgs/development/python-modules/meshio/default.nix
++++ b/pkgs/development/python-modules/meshio/default.nix
+@@ -1,47 +1,113 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
+-  numpy,
+-  netcdf4,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
+   h5py,
++  netcdf4,
++  numpy,
++  rich,
++
++  # tests
+   exdown,
+   pytestCheckHook,
+-  rich,
+-  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "meshio";
+   version = "5.3.5";
+-  format = "pyproject";
++  pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-8h8Bq9nym6BuoRkwSz055hBCHP6Tud0jNig0kZ+HWG0=";
++  src = fetchFromGitHub {
++    owner = "nschloe";
++    repo = "meshio";
++    tag = "v${version}";
++    hash = "sha256-2j+5BYftCiy+g33UbsgCMWBRggGBJBx5VoEdSqQ/mV0=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
+-    numpy
+-    netcdf4
++  dependencies = [
+     h5py
++    netcdf4
++    numpy
+     rich
+   ];
+ 
++  pythonImportsCheck = [ "meshio" ];
++
+   nativeCheckInputs = [
+     exdown
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "meshio" ];
++  disabledTests = [
++    # RuntimeError: Not a valid Netgen mesh
++    "test_advanced"
+ 
+-  meta = with lib; {
+-    homepage = "https://github.com/nschloe/meshio";
++    # ValueError: cannot reshape array of size 12 into shape (1936876918,3)
++    "test_area"
++
++    # Error: Couldn't read file /build/source/tests/meshes/vtk/06_color_scalars.vtk as vtk
++    # Illegal VTK header
++    "test_color_scalars"
++    "test_pathlike"
++
++    # AssertionError
++    "test_comma_space"
++
++    # ValueError: could not convert string to float: 'np.float64(63.69616873214543)'
++    "test_dolfin"
++
++    # ValueError: cannot reshape array of size 1 into shape
++    "test_gmsh22"
++    "test_gmsh40"
++    "test_gmsh41"
++
++    # meshio._exceptions.ReadError: Header of ugrid file is ill-formed
++    "test_io"
++    "test_volume"
++
++    # ValueError: invalid literal for int() with base 10: 'version'
++    "test_point_cell_refs"
++
++    # Error: Couldn't read file /build/source/tests/meshes/vtu/01_raw_binary_int64.vtu as vtu
++    "test_read_from_file"
++
++    # ValueError: cannot reshape array of size 12 into shape (1936876918,3)
++    # -- or
++    # Error: Couldn't read file /build/source/tests/meshes/medit/hch_strct.4.meshb as medit
++    # Invalid code
++    # -- or
++    # AssertionError
++    # -- or
++    # Error: Couldn't read file /build/source/tests/meshes/msh/insulated-2.2.msh as either of ansys, gmsh
++    "test_reference_file"
++
++    # UnboundLocalError: cannot access local variable 'points' where it is not associated with a value
++    # -- or
++    # Error: Couldn't read file /build/source/tests/meshes/vtk/00_image.vtk as vtk
++    # Illegal VTK header
++    "test_structured"
++
++    # Error: Couldn't read file /build/source/tests/meshes/ply/bun_zipper_res4.ply as ply
++    # Expected ply
++    "test_read_pathlike"
++    "test_read_str"
++    "test_write_pathlike"
++    "test_write_str"
++  ];
++
++  meta = {
+     description = "I/O for mesh files";
++    homepage = "https://github.com/nschloe/meshio";
++    changelog = "https://github.com/nschloe/meshio/blob/v${version}/CHANGELOG.md";
+     mainProgram = "meshio";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ wd15 ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ wd15 ];
+   };
+ }

@@ -1,28 +1,17 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocelot-desktop: init at 1.13.1
-Date: Tue, 18 Feb 2025 19:00:16 +0000
-Message-ID: <374463.rc1960374441@nixpkgs.nixlore.dev>
-In-Reply-To: <374463.rc1959801469@nixpkgs.nixlore.dev>
-References: <374463@nixpkgs.nixlore.dev> <374463.rc1959801469@nixpkgs.nixlore.dev>
+Date: Tue, 18 Feb 2025 21:31:38 +0000
+Message-ID: <374463.c2666972056@nixpkgs.nixlore.dev>
+In-Reply-To: <374463@nixpkgs.nixlore.dev>
+References: <374463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374463#discussion_r1960374441
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374463#issuecomment-2666972056
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/oc/ocelot-desktop/package.nix b/pkgs/by-name/oc/ocelot-desktop/package.nix
-> @@ -0,0 +1,147 @@
-> [...]
-> +    description = "An advanced OpenComputers emulator";
-> +    homepage = "https://ocelot.fomalhaut.me/desktop";
-> +    changelog = "https://gitlab.com/cc-ru/ocelot/ocelot-desktop/-/releases/v${finalAttrs.version}";
-> +    license = lib.licenses.mit;
-> +    mainProgram = "ocelot-desktop";
-> +    platforms = with lib.platforms; linux ++ darwin;
-> +    # (unable to test on darwin so haven't even tried to make it work)
-> +    broken = stdenv.hostPlatform.isDarwin;
+I don't have a mac with desktop access, but at least it builds fine, so you can unmark it as broken.
 
-that would be great.  
-idk anything abt macos maybe needs some of their frameworks or w/e
+@niklaskorz could you please try to run this package (on darwin)?

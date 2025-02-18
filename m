@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telepresence: fix compilation error
-Date: Tue, 18 Feb 2025 02:38:59 +0000
-Message-ID: <372616.merged.1739846339@nixpkgs.nixlore.dev>
-In-Reply-To: <372616@nixpkgs.nixlore.dev>
-References: <372616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pugixml: 1.14 -> 1.15
+Date: Tue, 18 Feb 2025 08:05:40 +0000
+Message-ID: <372823.r2622726278@nixpkgs.nixlore.dev>
+In-Reply-To: <372823@nixpkgs.nixlore.dev>
+References: <372823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372616
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372823#pullrequestreview-2622726278
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5066c58b2d8bd48f3c637127e51fda16a50ea632.
+Approved.
+
+Reviewed-by: vs49688 <vs49688@users.noreply.github.com>

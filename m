@@ -1,17 +1,26 @@
-From: "nmouha" <nmouha@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openvino: enable ENABLE_INTEL_NPU where available
-Date: Tue, 18 Feb 2025 02:06:15 +0000
-Message-ID: <382754.c2664444489@nixpkgs.nixlore.dev>
-In-Reply-To: <382754@nixpkgs.nixlore.dev>
-References: <382754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] droidcam-obs: 2.0.2 -> 2.3.4; modernize
+Date: Tue, 18 Feb 2025 02:40:06 +0000
+Message-ID: <382559.c2664477438@nixpkgs.nixlore.dev>
+In-Reply-To: <382559@nixpkgs.nixlore.dev>
+References: <382559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382754#issuecomment-2664444489
-X-GitHub-Login: nmouha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382559#issuecomment-2664477438
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just noticed that there is now a newer PR (#382967) that overlaps with some of my proposed changes.
+## `nixpkgs-review` result
 
-If #382967 is merged first, then I will update this PR to omit the changes that are no longer needed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382559`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-studio-plugins.droidcam-obs

@@ -1,311 +1,38 @@
 From: =?utf-8?q?Martin_Ha=CC=88cker?= <mhaecker@mac.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] mumble: format in standard nix format.
-Date: Tue, 18 Feb 2025 18:27:02 +0000
-Message-ID: <383163.patch.9576655173d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] mumble: fix build against poco 1.14.1
+Date: Tue, 18 Feb 2025 18:27:03 +0000
+Message-ID: <383163.patch.00e7e2644c91@nixpkgs.nixlore.dev>
 In-Reply-To: <383163@nixpkgs.nixlore.dev>
 References: <383163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383163/commits/9576655173d019172731c4e5e8fe5f86641c60b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383163/commits/00e7e2644c915578b50743b04846e5619d0e6362
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/mumble/default.nix             | 275 +++++++++++-------
- 1 file changed, 168 insertions(+), 107 deletions(-)
+ pkgs/applications/networking/mumble/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
-index ddca7c3bad51..43f91c227027 100644
+index 43f91c227027..3205630ce61c 100644
 --- a/pkgs/applications/networking/mumble/default.nix
 +++ b/pkgs/applications/networking/mumble/default.nix
-@@ -1,111 +1,171 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, pkg-config, qt5, cmake
--, avahi, boost, libopus, libsndfile, protobuf, speex, libcap
--, alsa-lib, python3
--, rnnoise
--, nixosTests
--, poco
--, flac
--, libogg
--, libvorbis
--, stdenv_32bit
--, iceSupport ? true, zeroc-ice
--, jackSupport ? false, libjack2
--, pipewireSupport ? true, pipewire
--, pulseSupport ? true, libpulseaudio
--, speechdSupport ? false, speechd-minimal
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  pkg-config,
-+  qt5,
-+  cmake,
-+  avahi,
-+  boost,
-+  libopus,
-+  libsndfile,
-+  protobuf,
-+  speex,
-+  libcap,
-+  alsa-lib,
-+  python3,
-+  rnnoise,
-+  nixosTests,
-+  poco,
-+  flac,
-+  libogg,
-+  libvorbis,
-+  stdenv_32bit,
-+  iceSupport ? true,
-+  zeroc-ice,
-+  jackSupport ? false,
-+  libjack2,
-+  pipewireSupport ? true,
-+  pipewire,
-+  pulseSupport ? true,
-+  libpulseaudio,
-+  speechdSupport ? false,
-+  speechd-minimal,
- }:
- 
- let
--  generic = overrides: source: (overrides.stdenv or stdenv).mkDerivation (source // overrides // {
--    pname = overrides.type;
--    version = source.version;
--
--    nativeBuildInputs = [ cmake pkg-config python3 qt5.wrapQtAppsHook qt5.qttools ]
--      ++ (overrides.nativeBuildInputs or [ ]);
--
--    buildInputs = [ avahi boost poco protobuf ]
--      ++ (overrides.buildInputs or [ ]);
--
--    cmakeFlags = [
--      "-D g15=OFF"
--      "-D CMAKE_CXX_STANDARD=17" # protobuf >22 requires C++ 17
--    ] ++ (overrides.configureFlags or [ ]);
--
--    preConfigure = ''
--       patchShebangs scripts
--    '';
--
--    passthru.tests.connectivity = nixosTests.mumble;
--
--    meta = with lib; {
--      description = "Low-latency, high quality voice chat software";
--      homepage = "https://mumble.info";
--      license = licenses.bsd3;
--      maintainers = with maintainers; [ felixsinger lilacious ];
--      platforms = platforms.linux;
--    };
--  });
--
--  client = source: generic {
--    type = "mumble";
--
--    nativeBuildInputs = [ qt5.qttools ];
--    buildInputs = [ flac libogg libopus libsndfile libvorbis qt5.qtsvg rnnoise speex ]
--      ++ lib.optional (!jackSupport) alsa-lib
--      ++ lib.optional jackSupport libjack2
--      ++ lib.optional speechdSupport speechd-minimal
--      ++ lib.optional pulseSupport libpulseaudio
--      ++ lib.optional pipewireSupport pipewire;
--
--    configureFlags = [
--      "-D server=OFF"
--      "-D bundled-celt=ON"
--      "-D bundled-opus=OFF"
--      "-D bundled-speex=OFF"
--      "-D bundle-qt-translations=OFF"
--      "-D update=OFF"
--      "-D overlay-xcompile=OFF"
--      "-D oss=OFF"
--      "-D warnings-as-errors=OFF" # conversion error workaround
--    ] ++ lib.optional (!speechdSupport) "-D speechd=OFF"
--      ++ lib.optional (!pulseSupport) "-D pulseaudio=OFF"
--      ++ lib.optional (!pipewireSupport) "-D pipewire=OFF"
--      ++ lib.optional jackSupport "-D alsa=OFF -D jackaudio=ON";
--
--    env.NIX_CFLAGS_COMPILE = lib.optionalString speechdSupport "-I${speechd-minimal}/include/speech-dispatcher";
--
--    postFixup = ''
--      wrapProgram $out/bin/mumble \
--        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath (lib.optional pulseSupport libpulseaudio ++ lib.optional pipewireSupport pipewire)}"
--    '';
--  } source;
--
--  server = source: generic {
--    type = "murmur";
--
--    configureFlags = [
--      "-D client=OFF"
--    ] ++ lib.optional (!iceSupport) "-D ice=OFF"
--      ++ lib.optionals iceSupport [
--        "-D Ice_HOME=${lib.getDev zeroc-ice};${lib.getLib zeroc-ice}"
--        "-D CMAKE_PREFIX_PATH=${lib.getDev zeroc-ice};${lib.getLib zeroc-ice}"
--        "-D Ice_SLICE_DIR=${lib.getDev zeroc-ice}/share/ice/slice"
-+  generic =
-+    overrides: source:
-+    (overrides.stdenv or stdenv).mkDerivation (
-+      source
-+      // overrides
-+      // {
-+        pname = overrides.type;
-+        version = source.version;
-+
-+        nativeBuildInputs = [
-+          cmake
-+          pkg-config
-+          python3
-+          qt5.wrapQtAppsHook
-+          qt5.qttools
-+        ] ++ (overrides.nativeBuildInputs or [ ]);
-+
-+        buildInputs = [
-+          avahi
-+          boost
-+          poco
-+          protobuf
-+        ] ++ (overrides.buildInputs or [ ]);
-+
-+        cmakeFlags = [
-+          "-D g15=OFF"
-+          "-D CMAKE_CXX_STANDARD=17" # protobuf >22 requires C++ 17
-+        ] ++ (overrides.configureFlags or [ ]);
-+
-+        preConfigure = ''
-+          patchShebangs scripts
-+        '';
-+
-+        passthru.tests.connectivity = nixosTests.mumble;
-+
-+        meta = with lib; {
-+          description = "Low-latency, high quality voice chat software";
-+          homepage = "https://mumble.info";
-+          license = licenses.bsd3;
-+          maintainers = with maintainers; [
-+            felixsinger
-+            lilacious
-+          ];
-+          platforms = platforms.linux;
-+        };
-+      }
-+    );
-+
-+  client =
-+    source:
-+    generic {
-+      type = "mumble";
-+
-+      nativeBuildInputs = [ qt5.qttools ];
-+      buildInputs =
-+        [
-+          flac
-+          libogg
-+          libopus
-+          libsndfile
-+          libvorbis
-+          qt5.qtsvg
-+          rnnoise
-+          speex
-+        ]
-+        ++ lib.optional (!jackSupport) alsa-lib
-+        ++ lib.optional jackSupport libjack2
-+        ++ lib.optional speechdSupport speechd-minimal
-+        ++ lib.optional pulseSupport libpulseaudio
-+        ++ lib.optional pipewireSupport pipewire;
-+
-+      configureFlags =
-+        [
-+          "-D server=OFF"
-+          "-D bundled-celt=ON"
-+          "-D bundled-opus=OFF"
-+          "-D bundled-speex=OFF"
-+          "-D bundle-qt-translations=OFF"
-+          "-D update=OFF"
-+          "-D overlay-xcompile=OFF"
-+          "-D oss=OFF"
-+          "-D warnings-as-errors=OFF" # conversion error workaround
-+        ]
-+        ++ lib.optional (!speechdSupport) "-D speechd=OFF"
-+        ++ lib.optional (!pulseSupport) "-D pulseaudio=OFF"
-+        ++ lib.optional (!pipewireSupport) "-D pipewire=OFF"
-+        ++ lib.optional jackSupport "-D alsa=OFF -D jackaudio=ON";
-+
-+      env.NIX_CFLAGS_COMPILE = lib.optionalString speechdSupport "-I${speechd-minimal}/include/speech-dispatcher";
-+
-+      postFixup = ''
-+        wrapProgram $out/bin/mumble \
-+          --prefix LD_LIBRARY_PATH : "${
-+            lib.makeLibraryPath (
-+              lib.optional pulseSupport libpulseaudio ++ lib.optional pipewireSupport pipewire
-+            )
-+          }"
-+      '';
-+    } source;
-+
-+  server =
-+    source:
-+    generic {
-+      type = "murmur";
-+
-+      configureFlags =
-+        [
-+          "-D client=OFF"
-+        ]
-+        ++ lib.optional (!iceSupport) "-D ice=OFF"
-+        ++ lib.optionals iceSupport [
-+          "-D Ice_HOME=${lib.getDev zeroc-ice};${lib.getLib zeroc-ice}"
-+          "-D CMAKE_PREFIX_PATH=${lib.getDev zeroc-ice};${lib.getLib zeroc-ice}"
-+          "-D Ice_SLICE_DIR=${lib.getDev zeroc-ice}/share/ice/slice"
-+        ];
-+
-+      buildInputs = [ libcap ] ++ lib.optional iceSupport zeroc-ice;
-+    } source;
-+
-+  overlay =
-+    source:
-+    generic {
-+      stdenv = stdenv_32bit;
-+      type = "mumble-overlay";
-+
-+      configureFlags = [
-+        "-D server=OFF"
-+        "-D client=OFF"
-+        "-D overlay=ON"
-       ];
--
--    buildInputs = [ libcap ]
--      ++ lib.optional iceSupport zeroc-ice;
--  } source;
--
--  overlay = source: generic {
--    stdenv = stdenv_32bit;
--    type = "mumble-overlay";
--
--    configureFlags = [
--      "-D server=OFF"
--      "-D client=OFF"
--      "-D overlay=ON"
--    ];
--  } source;
-+    } source;
- 
-   source = rec {
-     version = "1.5.735";
-@@ -119,8 +179,9 @@ let
-       fetchSubmodules = true;
-     };
-   };
--in {
--  mumble  = lib.recursiveUpdate (client source) {meta.mainProgram = "mumble";};
--  murmur  = lib.recursiveUpdate (server source) {meta.mainProgram = "mumble-server";};
-+in
-+{
-+  mumble = lib.recursiveUpdate (client source) { meta.mainProgram = "mumble"; };
-+  murmur = lib.recursiveUpdate (server source) { meta.mainProgram = "mumble-server"; };
-   overlay = overlay source;
- }
+@@ -13,6 +13,7 @@
+   protobuf,
+   speex,
+   libcap,
++  utf8proc,
+   alsa-lib,
+   python3,
+   rnnoise,
+@@ -99,6 +100,7 @@ let
+           qt5.qtsvg
+           rnnoise
+           speex
++          utf8proc
+         ]
+         ++ lib.optional (!jackSupport) alsa-lib
+         ++ lib.optional jackSupport libjack2

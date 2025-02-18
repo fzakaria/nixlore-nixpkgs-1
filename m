@@ -1,15 +1,47 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gosmee: 0.22.3 -> 0.22.4
-Date: Tue, 18 Feb 2025 22:16:06 +0000
-Message-ID: <383136.merged.1739916966@nixpkgs.nixlore.dev>
-In-Reply-To: <383136@nixpkgs.nixlore.dev>
-References: <383136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] otb: fix build for unstable branch
+Date: Tue, 18 Feb 2025 22:16:13 +0000
+Message-ID: <383071.c2667044949@nixpkgs.nixlore.dev>
+In-Reply-To: <383071@nixpkgs.nixlore.dev>
+References: <383071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383136
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383071#issuecomment-2667044949
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bae871061e5011513c8a400fdd218154419d7bbc.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383071`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- otb
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- otb
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- otb
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- otb

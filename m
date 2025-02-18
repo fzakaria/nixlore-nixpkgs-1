@@ -1,49 +1,44 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] todesk: bind tmpfs on /opt/todesk
-Date: Tue, 18 Feb 2025 06:19:47 +0000
-Message-ID: <383023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] todesk: bind tmpfs on /opt/todesk
+Date: Tue, 18 Feb 2025 06:19:48 +0000
+Message-ID: <383023.patch.4a565d6b1fa9@nixpkgs.nixlore.dev>
+In-Reply-To: <383023@nixpkgs.nixlore.dev>
+References: <383023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383023/commits/4a565d6b1fa930b69b8a4a79f036dfd1e6493726
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK. I don't know when it breaks.
-```
-bwrap: Can't mkdir /opt/todesk/config: Read-only file system
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/to/todesk/package.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383023
-base-commit: b58e19b11fe72175fd7a9e014a4786a91e99da5f
+diff --git a/pkgs/by-name/to/todesk/package.nix b/pkgs/by-name/to/todesk/package.nix
+index 7891ca6e656e..fdd21d78e122 100644
+--- a/pkgs/by-name/to/todesk/package.nix
++++ b/pkgs/by-name/to/todesk/package.nix
+@@ -41,12 +41,8 @@ let
+     pname = "todesk-unwrapped";
+     version = version;
+     src = fetchurl {
+-      url = "https://newdl.todesk.com/linux/todesk-v${finalAttrs.version}-amd64.deb";
++      url = "https://web.archive.org/web/20250302114501if_/https://newdl.todesk.com/linux/todesk-v4.7.2.0-amd64.deb";
+       hash = "sha256-v7VpXXFVaKI99RpzUWfAc6eE7NHGJeFrNeUTbVuX+yg=";
+-      curlOptsList = [
+-        "--user-agent"
+-        "Mozilla/5.0"
+-      ];
+     };
+     nativeBuildInputs = [ dpkg ];
+ 
+@@ -108,6 +104,7 @@ buildFHSEnv {
+     libva
+   ];
+   extraBwrapArgs = [
++    "--tmpfs /opt/todesk"
+     "--bind /var/lib/todesk /opt/todesk/config" # create the folder before bind to avoid permission denided.
+     "--bind ${todesk-unwrapped}/bin /opt/todesk/bin"
+     "--bind /var/lib/todesk /etc/todesk" # service write uuid here. Such a pain!

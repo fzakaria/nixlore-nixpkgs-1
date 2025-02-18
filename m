@@ -1,27 +1,33 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustc: enable bpfe library targets
-Date: Tue, 18 Feb 2025 08:39:43 +0000
-Message-ID: <382166.rc1959293730@nixpkgs.nixlore.dev>
-In-Reply-To: <382166.rc1957074337@nixpkgs.nixlore.dev>
-References: <382166@nixpkgs.nixlore.dev> <382166.rc1957074337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3altlayout: remove enum-compat
+Date: Tue, 18 Feb 2025 08:42:26 +0000
+Message-ID: <382160.r2622813417@nixpkgs.nixlore.dev>
+In-Reply-To: <382160@nixpkgs.nixlore.dev>
+References: <382160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382166#discussion_r1959293730
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382160#pullrequestreview-2622813417
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/1_84.nix b/pkgs/development/compilers/rust/1_84.nix
-> @@ -50,6 +47,14 @@ import ./default.nix
-> [...]
->  
-> +    # The docs stage of Rust's bootstrapping is broken for no_std targets, as
-> +    # for these, it determines an empty set of libraries to build the docs for,
-> +    # which in turn results in an attempt to build docs for all libraries.
-> +    # For rustc only targetting no_std, this was circumvented by passing the
-> +    # `--disable-docs` flag, but when we mix no_std and std targets, we still
-> +    # want docs to be built for just the std targets.
-> +    rustcPatches = [ ./skip-no-std-docs.patch ];
+Approved.
 
-Yes! Change this to a fetchpatch of the upstream commit and this is good to go.
+builds and runs!
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382160`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- i3altlayout
+- i3altlayout.dist
+
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>

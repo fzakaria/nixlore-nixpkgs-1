@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv: do not add withIpp to passthru.tests on darwin
-Date: Tue, 18 Feb 2025 16:54:39 +0000
-Message-ID: <383114.merged.1739897679@nixpkgs.nixlore.dev>
-In-Reply-To: <383114@nixpkgs.nixlore.dev>
-References: <383114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pygreat: pythonRemoveDeps backports.functools_lru_cache fix
+Date: Tue, 18 Feb 2025 16:56:22 +0000
+Message-ID: <383124.r2624282528@nixpkgs.nixlore.dev>
+In-Reply-To: <383124@nixpkgs.nixlore.dev>
+References: <383124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383114
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383124#pullrequestreview-2624282528
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 1717e8a93d7861e55d30b9c5493467a5c2a31b86.
+Missing prefix in commit message

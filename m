@@ -1,47 +1,78 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.faust-nvim: init at 2022-06-01
-Date: Tue, 18 Feb 2025 10:05:20 +0000
-Message-ID: <383070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.faust-nvim: init at 2022-06-01
+Date: Tue, 18 Feb 2025 10:05:21 +0000
+Message-ID: <383070.patch.36016cf26b68@nixpkgs.nixlore.dev>
+In-Reply-To: <383070@nixpkgs.nixlore.dev>
+References: <383070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383070/commits/36016cf26b686e44c0f332d57669082e8a3b3748
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [faust-nvim](https://github.com/madskjeldgaard/faust-nvim).
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix | 11 +++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 3 files changed, 25 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383070
-base-commit: c37b58631a502686ee87d4a7c1194a6d79471e46
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index aacd40cc52ed..837b66b77dd8 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -4496,6 +4496,19 @@ final: prev:
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  faust-nvim = buildVimPlugin {
++    pname = "faust-nvim";
++    version = "2022-06-01";
++    src = fetchFromGitHub {
++      owner = "madskjeldgaard";
++      repo = "faust-nvim";
++      rev = "d6e8b1658233df74ac8dc1dc84a3f7568dc00586";
++      sha256 = "0zf8zfc6baxd93w5iyhldcda5izb5ldrxb0wkcxqkp95azsc871w";
++    };
++    meta.homepage = "https://github.com/madskjeldgaard/faust-nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   fcitx-vim = buildVimPlugin {
+     pname = "fcitx.vim";
+     version = "2024-04-21";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index dca05fc8405e..2bd78cecc1f1 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1099,6 +1099,17 @@ in
+     dependencies = [ self.nui-nvim ];
+   };
+ 
++  faust-nvim = super.faust-nvim.overrideAttrs {
++    dependencies = with self; [
++      luasnip
++      nvim-fzf
++    ];
++    nvimSkipModule = [
++      # E5108: Error executing lua vim/_init_packages.lua:0: ...in-faust-nvim-2022-06-01/lua/faust-nvim/autosnippets.lua:3: '=' expected near 'wd'
++      "faust-nvim.autosnippets"
++    ];
++  };
++
+   fcitx-vim = super.fcitx-vim.overrideAttrs {
+     passthru.python3Dependencies = ps: with ps; [ dbus-python ];
+     meta = {
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index ca4e3f7122cc..7a9502155352 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -344,6 +344,7 @@ https://github.com/brooth/far.vim/,,
+ https://github.com/Chaitanyabsprip/fastaction.nvim/,HEAD,
+ https://github.com/pteroctopus/faster.nvim/,HEAD,
+ https://github.com/konfekt/fastfold/,,
++https://github.com/madskjeldgaard/faust-nvim/,HEAD,
+ https://github.com/lilydjwg/fcitx.vim/,fcitx5,
+ https://github.com/bakpakin/fennel.vim/,,
+ https://github.com/wincent/ferret/,,

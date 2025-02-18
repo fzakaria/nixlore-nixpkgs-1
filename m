@@ -1,45 +1,138 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/openfortivpn: init
-Date: Tue, 18 Feb 2025 15:55:49 +0000
-Message-ID: <383138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/openfortivpn: init
+Date: Tue, 18 Feb 2025 15:55:50 +0000
+Message-ID: <383138.patch.0c5305cf2643@nixpkgs.nixlore.dev>
+In-Reply-To: <383138@nixpkgs.nixlore.dev>
+References: <383138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383138/commits/0c5305cf2643fede04075f3906cf46fb817a5333
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/networking/openfortivpn.nix      | 113 ++++++++++++++++++
+ 1 file changed, 113 insertions(+)
+ create mode 100644 nixos/modules/services/networking/openfortivpn.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383138
-base-commit: dea873294a3d1f0bf6b973c9e8f8dca830c8c6da
+diff --git a/nixos/modules/services/networking/openfortivpn.nix b/nixos/modules/services/networking/openfortivpn.nix
+new file mode 100644
+index 000000000000..c81fc2ca65e3
+--- /dev/null
++++ b/nixos/modules/services/networking/openfortivpn.nix
+@@ -0,0 +1,113 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.services.openfortivpn;
++
++  settingsType =
++    with lib.types;
++    attrsOf (oneOf [
++      bool
++      int
++      str
++      (listOf str)
++    ]);
++
++  formatValue =
++    v:
++    if lib.isBool v then
++      if v then "1" else "0"
++    else if lib.isList v then
++      lib.concatStringsSep "\n" (map (x: "${v} = ${x}") v)
++    else
++      toString v;
++
++  configContent = lib.concatStringsSep "\n" (
++    lib.mapAttrsToList (k: v: "${k} = ${formatValue v}") cfg.settings
++  );
++
++  configFile = pkgs.writeText "openfortivpn.cfg" configContent;
++
++in
++{
++  options = {
++    services.openfortivpn = {
++      enable = lib.mkEnableOption "OpenFortiVPN client";
++
++      package = lib.mkPackageOption pkgs "openfortivpn" { };
++
++      settings = lib.mkOption {
++        type = settingsType;
++        default = { };
++        description = lib.mdDoc ''
++          OpenFortiVPN configuration options.
++          The 'host', 'port', and at least one 'trusted-cert' are mandatory.
++
++          For a full list of options, see `man openfortivpn(1)`.
++        '';
++        example = lib.literalExpression ''
++          {
++            host = "vpn.example.com";
++            port = 443;
++            username = "user";
++            trusted-cert = [
++              "42c1e812b8657f89c777cf2f450ce930917791959c65ff2c6931c7f3075143cf"
++              "othercertificatedigest6631bf..."
++            ];
++            set-dns = false;
++            pppd-use-peerdns = false;
++            persistent = 60;
++          }
++        '';
++      };
++
++      extraOptions = lib.mkOption {
++        type = with lib.types; listOf str;
++        default = [ ];
++        description = lib.mdDoc ''
++          Additional command line options to pass to openfortivpn.
++        '';
++        example = [
++          "--no-ftm-push"
++          "--cipher-list=AES256-GCM-SHA384"
++        ];
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    assertions = [
++      {
++        assertion = cfg.settings ? host;
++        message = "OpenFortiVPN requires a host to be configured in services.openfortivpn.settings.host";
++      }
++      {
++        assertion = cfg.settings ? "trusted-cert";
++        message = "OpenFortiVPN requires at least one trusted certificate in services.openfortivpn.settings.trusted-cert";
++      }
++    ];
++
++    environment.systemPackages = [ cfg.package ];
++
++    systemd.services.openfortivpn = {
++      description = "OpenFortiVPN Client";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++
++      serviceConfig = {
++        ExecStart = lib.concatStringsSep " " (
++          [
++            "${lib.getExe cfg.package}"
++            "-c ${configFile}"
++          ]
++          ++ cfg.extraOptions
++        );
++        Restart = "on-failure";
++      };
++    };
++  };
++}

@@ -1,12 +1,12 @@
 From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/akkoma: remove IFD
-Date: Tue, 18 Feb 2025 17:19:16 +0000
-Message-ID: <382944.rc1960178652@nixpkgs.nixlore.dev>
+Date: Tue, 18 Feb 2025 17:23:52 +0000
+Message-ID: <382944.rc1960185899@nixpkgs.nixlore.dev>
 In-Reply-To: <382944.rc1960017147@nixpkgs.nixlore.dev>
 References: <382944@nixpkgs.nixlore.dev> <382944.rc1960017147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382944#discussion_r1960178652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382944#discussion_r1960185899
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      in
 > +      "{${lib.concatStringsSep "," parsed}}";
 
-I wrote some tests for the original parser, https://gist.github.com/isabelroses/29fa2c486be8caf8e126b3c6d368e2e1. I'm noticing your changes cause it to fail. Feel free to correct me if I'm wrong.
+also the match is not running against any data`lib.match "^[0-9]$"` -> `lib.match "^[0-9]$" x`.

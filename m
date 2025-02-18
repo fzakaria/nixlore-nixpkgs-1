@@ -1,29 +1,16 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "niggowai" <niggowai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mealie: 2.3.0 -> 2.6.0
-Date: Tue, 18 Feb 2025 11:34:02 +0000
-Message-ID: <382604.rc1959563573@nixpkgs.nixlore.dev>
-In-Reply-To: <382604.patch.1feaad04030d@nixpkgs.nixlore.dev>
-References: <382604@nixpkgs.nixlore.dev> <382604.patch.1feaad04030d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] droidcam-obs: 2.0.2 -> 2.3.4; modernize
+Date: Tue, 18 Feb 2025 12:20:15 +0000
+Message-ID: <382559.c2665549564@nixpkgs.nixlore.dev>
+In-Reply-To: <382559@nixpkgs.nixlore.dev>
+References: <382559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382604#discussion_r1959563573
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382559#issuecomment-2665549564
+X-GitHub-Login: niggowai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
-> @@ -1,25 +1,38 @@
-> [...]
->  
->  let
-> -  version = "2.3.0";
-> +  version = "2.6.0";
->    src = fetchFromGitHub {
->      owner = "mealie-recipes";
->      repo = "mealie";
->      rev = "v${version}";
-
-```suggestion
-    tag = "v${version}";
-```
+Tested with b6c623263f0ca0232cf0fcdcd1c21dd6c208a076,
+plugin works :+1:

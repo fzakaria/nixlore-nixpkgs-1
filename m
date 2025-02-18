@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland-protocols: 1.40 -> 1.41
-Date: Tue, 18 Feb 2025 02:21:22 +0000
-Message-ID: <382812.c2664459150@nixpkgs.nixlore.dev>
-In-Reply-To: <382812@nixpkgs.nixlore.dev>
-References: <382812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-node-exporter: 1.8.2 -> 1.9.0
+Date: Tue, 18 Feb 2025 02:21:43 +0000
+Message-ID: <382821.r2622285922@nixpkgs.nixlore.dev>
+In-Reply-To: <382821@nixpkgs.nixlore.dev>
+References: <382821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382812#issuecomment-2664459150
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382821#pullrequestreview-2622285922
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message lacks motivation/changelog reference.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

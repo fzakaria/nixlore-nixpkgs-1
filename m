@@ -1,26 +1,16 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wivrn: 0.23 -> 0.23.2
-Date: Tue, 18 Feb 2025 10:04:31 +0000
-Message-ID: <382629.c2665154337@nixpkgs.nixlore.dev>
-In-Reply-To: <382629@nixpkgs.nixlore.dev>
-References: <382629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micromamba: 1.5.8 -> 2.1.0
+Date: Tue, 18 Feb 2025 10:21:54 +0000
+Message-ID: <382599.c2665199193@nixpkgs.nixlore.dev>
+In-Reply-To: <382599@nixpkgs.nixlore.dev>
+References: <382599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382629#issuecomment-2665154337
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382599#issuecomment-2665199193
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382629`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wivrn
+I found there's already a package PR for `mamba` https://github.com/NixOS/nixpkgs/pull/352030
+After that gets merged this should become a trivial wrapper for backward compatibility.

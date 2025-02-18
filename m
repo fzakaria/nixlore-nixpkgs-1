@@ -1,30 +1,23 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rivet: 4.0.2 -> 4.0.3
-Date: Tue, 18 Feb 2025 11:01:11 +0000
-Message-ID: <383055.c2665301813@nixpkgs.nixlore.dev>
-In-Reply-To: <383055@nixpkgs.nixlore.dev>
-References: <383055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/akkoma: remove IFD
+Date: Tue, 18 Feb 2025 11:06:28 +0000
+Message-ID: <382944.rc1959525599@nixpkgs.nixlore.dev>
+In-Reply-To: <382944.rc1959431845@nixpkgs.nixlore.dev>
+References: <382944@nixpkgs.nixlore.dev> <382944.rc1959431845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383055#issuecomment-2665301813
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382944#discussion_r1959525599
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 383055` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-apps/akkoma.nix b/nixos/modules/services/web-apps/akkoma.nix
+> @@ -149,7 +148,7 @@ let
+>            if isAbsolutePath addr
+>              then mkTuple
+>                [ (mkAtom ":local") addr ]
+> -            else mkRaw (erlAddr addr);
+> +            else mkRaw (fileContents (erlAddr addr));
 
-  12 packages built:
-
-- fastnlo-toolkit
-- herwig
-- professor
-- python312Packages.fastnlo-toolkit
-- rivet (python312Packages.rivet)
-- yoda (python312Packages.yoda)
-- python313Packages.fastnlo-toolkit
-- python313Packages.rivet
-- python313Packages.yoda
-- sherpa
-- thepeg
-- yoda-with-root
+It’s a workaround. How difficult do you think it would be to implement the address converter in pure Nix?

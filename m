@@ -1,110 +1,47 @@
-From: "oddlama" <oddlama@oddlama.org>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] influxdb3: init at 0-unstable-2025-02-17
-Date: Tue, 18 Feb 2025 22:25:23 +0000
-Message-ID: <383186.patch.df9b5b808a33@nixpkgs.nixlore.dev>
-In-Reply-To: <383186@nixpkgs.nixlore.dev>
-References: <383186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] chow-multitool: init at 1.1.0
+Date: Tue, 18 Feb 2025 22:26:10 +0000
+Message-ID: <383187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383186/commits/df9b5b808a335f30fbf1bd6450ede4b01d9e8e29
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383187
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/influxdb3/package.nix | 85 +++++++++++++++++++++++++++
- 1 file changed, 85 insertions(+)
- create mode 100644 pkgs/by-name/in/influxdb3/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/in/influxdb3/package.nix b/pkgs/by-name/in/influxdb3/package.nix
-new file mode 100644
-index 000000000000..4a75148dcb68
---- /dev/null
-+++ b/pkgs/by-name/in/influxdb3/package.nix
-@@ -0,0 +1,85 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  protobuf,
-+  python3,
-+  rust-jemalloc-sys-unprefixed,
-+  rustc,
-+  makeWrapper,
-+  nix-update-script,
-+}:
-+rustPlatform.buildRustPackage {
-+  pname = "influxdb3";
-+  version = "0-unstable-2025-02-17";
-+  src = fetchFromGitHub {
-+    owner = "influxdata";
-+    repo = "influxdb";
-+    rev = "8daccb7ee8f82ffae99b25236af9645fd60e448b";
-+    hash = "sha256-tHnLD5W3KQ1cILRHNmXAi4lvQQSBVUPxYCXmXLMLwIs=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-KnmaIbK/2tRXjCpOLHcadIX8Od7lVDOwZ+FgE+yFE+Q=";
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    protobuf
-+    rustc.llvmPackages.lld
-+  ];
-+
-+  buildInputs = [
-+    rust-jemalloc-sys-unprefixed
-+    python3
-+  ];
-+
-+  env = {
-+    GIT_HASH = "000000000000000000000000000000000000000000000000000";
-+    GIT_HASH_SHORT = "0000000";
-+    PYO3_PYTHON = lib.getExe python3;
-+  };
-+
-+  postPatch = ''
-+    # We provide GIT_HASH and GIT_HASH_SHORT ourselves
-+    rm influxdb3_process/build.rs
-+  '';
-+
-+  buildNoDefaultFeatures = true;
-+  buildFeatures = [
-+    "aws"
-+    "gcp"
-+    "azure"
-+    "jemalloc_replacing_malloc"
-+    "system-py"
-+  ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/influxdb3 \
-+      --set PYTHONHOME ${python3} \
-+      --suffix LD_LIBRARY_PATH : ${
-+        lib.makeLibraryPath [
-+          rust-jemalloc-sys-unprefixed
-+          python3
-+        ]
-+      }
-+  '';
-+
-+  # Tests require running instance
-+  doCheck = false;
-+
-+  passthru.updateScript = nix-update-script {
-+    # Switch to "--version-regex" "v(3.*)" once the first real release tag is added
-+    extraArgs = [ "--version=branch" ];
-+  };
-+
-+  meta = {
-+    description = "Scalable datastore for metrics, events, and real-time analytics";
-+    homepage = "https://github.com/influxdata/influxdb";
-+    license = with lib.licenses; [
-+      asl20
-+      mit
-+    ];
-+    maintainers = with lib.maintainers; [ oddlama ];
-+    mainProgram = "influxdb3";
-+  };
-+}
+Mostly copied from https://github.com/polygon/audio.nix/blob/master/chow/chow-multitool.nix
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383187
+base-commit: d952b8c870e5d94996fe4571b5d7aa015ccf31f5

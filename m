@@ -1,15 +1,18 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocelot-desktop: init at 1.13.1
-Date: Tue, 18 Feb 2025 13:03:28 +0000
-Message-ID: <374463.c2665657939@nixpkgs.nixlore.dev>
-In-Reply-To: <374463@nixpkgs.nixlore.dev>
-References: <374463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/mobilizon: update nginx config, mobilizon: fix media proxy
+Date: Tue, 18 Feb 2025 13:33:38 +0000
+Message-ID: <374273.c2665733609@nixpkgs.nixlore.dev>
+In-Reply-To: <374273@nixpkgs.nixlore.dev>
+References: <374273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374463#issuecomment-2665657939
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374273#issuecomment-2665733609
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 1.13.1
+Oops, looks like I should read our own contributors docs sometimes :see_no_evil: 
+I always consider it good practice to fetch the patch from the PR, even though it's not merged yet.
+
+Thanks for showing some love to the mobilizon module!

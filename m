@@ -1,15 +1,27 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "mvillafuertem" <mvillafuertem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-unittest: 0.7.1 -> 0.7.2
-Date: Tue, 18 Feb 2025 20:46:26 +0000
-Message-ID: <380643.merged.1739911586@nixpkgs.nixlore.dev>
-In-Reply-To: <380643@nixpkgs.nixlore.dev>
-References: <380643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfortivpn: 1.22.1 -> 1.23.1
+Date: Tue, 18 Feb 2025 23:31:22 +0000
+Message-ID: <380879.rc1960734012@nixpkgs.nixlore.dev>
+In-Reply-To: <380879.rc1958826639@nixpkgs.nixlore.dev>
+References: <380879@nixpkgs.nixlore.dev> <380879.rc1958826639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380643
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380879#discussion_r1960734012
+X-GitHub-Login: mvillafuertem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a283ed4c75b930e51fb138640a4efb3558bbb7d2.
+> diff --git a/pkgs/by-name/op/openfortivpn/package.nix b/pkgs/by-name/op/openfortivpn/package.nix
+> @@ -12,13 +12,13 @@
+> [...]
+>    pname = "openfortivpn";
+> -  version = "1.22.1";
+> +  version = "1.23.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "adrienverge";
+>      repo = pname;
+>      rev = "v${version}";
+
+✅

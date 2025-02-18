@@ -1,50 +1,27 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "alinarielle" <alinarielle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.blosc2: make torch tests optional, enabled by default
-Date: Tue, 18 Feb 2025 20:21:46 +0000
-Message-ID: <383173.patch.5cf57e19690d@nixpkgs.nixlore.dev>
-In-Reply-To: <383173@nixpkgs.nixlore.dev>
-References: <383173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/synapse-auto-compressor: init
+Date: Tue, 18 Feb 2025 20:23:35 +0000
+Message-ID: <383168.rc1960541581@nixpkgs.nixlore.dev>
+In-Reply-To: <383168.r2624874300@nixpkgs.nixlore.dev>
+References: <383168@nixpkgs.nixlore.dev> <383168.r2624874300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383173/commits/5cf57e19690d06e4ff1a129ef8075f7ef5e18446
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383168#discussion_r1960541581
+X-GitHub-Login: alinarielle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update pkgs/development/python-modules/blosc2/default.nix
+> diff --git a/nixos/modules/services/matrix/rust-synapse-state-compress.nix b/nixos/modules/services/matrix/rust-synapse-state-compress.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +in {
+> +  options = {
+> +    services.synapse-auto-compressor = {
+> +      enable = lib.mkEnableOption "synapse-auto-compressor";
+> +      package = lib.mkPackageOption pkgs "rust-synapse-state-compress";
+> +      startAt = lib.mkOption {
+> +        default = "@weekly";
+> +        type = types.either types.str (types.listOf type.str);
 
-Co-authored-by: Nick Cao <nickcao@nichi.co>
----
- pkgs/development/python-modules/blosc2/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/blosc2/default.nix b/pkgs/development/python-modules/blosc2/default.nix
-index 611303a52016..e0dfb4974072 100644
---- a/pkgs/development/python-modules/blosc2/default.nix
-+++ b/pkgs/development/python-modules/blosc2/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -24,6 +25,8 @@
-   # tests
-   psutil,
-   pytestCheckHook,
-+  torch,
-+  runTorchTests ? lib.meta.availableOn stdenv.hostPlatform torch,
- }:
- 
- buildPythonPackage rec {
-@@ -68,7 +71,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     psutil
-     pytestCheckHook
--  ];
-+  ] ++ lib.optionals runTorchTests [ torch ];
- 
-   disabledTests = [
-     # RuntimeError: Error while getting the slice
+types isn't in scope, lots of calls to attributes of `lib` follow but you forgot the `with lib;` (which is discouraged anyway for performance reasons, so just inherit the attributes at the beginning instead)

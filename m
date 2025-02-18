@@ -1,15 +1,26 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eww: 0.6.0-unstable-2025-01-14 -> 0.6.0-unstable-2025-02-16
-Date: Tue, 18 Feb 2025 09:32:01 +0000
-Message-ID: <383018.c2665071502@nixpkgs.nixlore.dev>
-In-Reply-To: <383018@nixpkgs.nixlore.dev>
-References: <383018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imhex: 1.36.2 -> 1.37.0
+Date: Tue, 18 Feb 2025 09:37:25 +0000
+Message-ID: <383001.c2665085003@nixpkgs.nixlore.dev>
+In-Reply-To: <383001@nixpkgs.nixlore.dev>
+References: <383001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383018#issuecomment-2665071502
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383001#issuecomment-2665085003
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383001`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- imhex

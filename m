@@ -1,43 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slumber: 2.5.0 -> 3.0.0
-Date: Tue, 18 Feb 2025 01:23:09 +0000
-Message-ID: <382989.patch.e060e50334d3@nixpkgs.nixlore.dev>
-In-Reply-To: <382989@nixpkgs.nixlore.dev>
-References: <382989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] cosmic-applibrary: 0-unstable-2024-02-09 -> 1.0.0-alpha.6, use libcosmicAppHook and refactor
+Date: Tue, 18 Feb 2025 01:24:01 +0000
+Message-ID: <382935.c2664350732@nixpkgs.nixlore.dev>
+In-Reply-To: <382935@nixpkgs.nixlore.dev>
+References: <382935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382989/commits/e060e50334d3e13fd88eb9370c125979c1024f24
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382935#issuecomment-2664350732
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slumber/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > I think this can be made into 3 commits, the refactoring, the update, and adding yourself as maintainer (or even 2 commits tbh with adding yourself as maintainer as part of the refactoring)
+> 
+> Thanks for the suggestion! I can see how combining them might make commits shorter, but I usually like keeping each change in its own commit so it stays super clear what changed. Wouldn't mind changing it, if you really want to.
 
-diff --git a/pkgs/by-name/sl/slumber/package.nix b/pkgs/by-name/sl/slumber/package.nix
-index ace04ecc42db..de7d8d15d82e 100644
---- a/pkgs/by-name/sl/slumber/package.nix
-+++ b/pkgs/by-name/sl/slumber/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "slumber";
--  version = "2.5.0";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "LucasPickering";
-     repo = "slumber";
-     tag = "v${version}";
--    hash = "sha256-ojHVH/GE2FonqqxpGK6t/AmCaeOS1TkWMt89iUt5i1s=";
-+    hash = "sha256-iahhmoRcUvyX2QMW7SuIXcS1a7NXg/df8XarPHrTP8o=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-1xWSFM1LSFKTaGWgAK9M2TI5Gqes29A/L1WMDj+GSIA=";
-+  cargoHash = "sha256-v8yl71rpePlqNwXRU3Ak3x5796qYtO95H3ipvwEeFww=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.AppKit ];
- 
+I prefer done like I said, but this is fine too if you really want to keep it :P never seen it done b4 (so not sure if committers are into the idea)

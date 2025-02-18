@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "fccapria" <fccapria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backrest: 1.5.0 -> 1.7.1
-Date: Sat, 15 Feb 2025 14:58:34 +0000
-Message-ID: <351262.merged.1739631514@nixpkgs.nixlore.dev>
-In-Reply-To: <351262@nixpkgs.nixlore.dev>
-References: <351262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] appflowy: 0.7.1 -> 0.8.6
+Date: Tue, 18 Feb 2025 16:04:13 +0000
+Message-ID: <351509.c2666159867@nixpkgs.nixlore.dev>
+In-Reply-To: <351509@nixpkgs.nixlore.dev>
+References: <351509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351262
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351509#issuecomment-2666159867
+X-GitHub-Login: fccapria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 271f714cacd5b1351d621b6ec03490630d2c14a0.
+[v0.8.4](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.8.4) out! :)

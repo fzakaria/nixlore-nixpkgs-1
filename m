@@ -1,21 +1,17 @@
-From: "heywoodlh" <heywoodlh@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: nixStatic (bash: Argument list too long)
-Date: Tue, 18 Feb 2025 06:35:34 +0000
-Message-ID: <357949.c2664738399@nixpkgs.nixlore.dev>
+Date: Tue, 18 Feb 2025 06:40:45 +0000
+Message-ID: <357949.c2664745324@nixpkgs.nixlore.dev>
 In-Reply-To: <357949@nixpkgs.nixlore.dev>
 References: <357949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357949#issuecomment-2664738399
-X-GitHub-Login: heywoodlh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357949#issuecomment-2664745324
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've noticed this URL scheme works on newer releases -- but it'd be nice to not have to know the major release number:
+It seems that the latest job in the Hydra job [`nix:master:buildStatic:x86_64-linux`](https://hydra.nixos.org/job/nix/master/buildStatic.x86_64-linux) is indeed from 2024-06-11.
 
-```
-https://hydra.nixos.org/job/nix/maintenance-2.25/buildStatic.nix.$(arch)-linux/latest/download-by-type/file/binary-dist
-```
-
-So, if you have any other suggestions on getting the absolute latest version, I'd appreciate it :smile: Hydra is kind of a beast to navigate.
+The relevant job seems to be [`nix:master:buildStatic.nix-everything.x86_64-linux`](https://hydra.nixos.org/job/nix/master/buildStatic.nix-everything.x86_64-linux). It doesn't seem to provide download URL like before.

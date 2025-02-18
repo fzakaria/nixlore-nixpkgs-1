@@ -1,15 +1,42 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rivet: 4.0.2 -> 4.0.3
-Date: Tue, 18 Feb 2025 15:32:46 +0000
-Message-ID: <383055.merged.1739892766@nixpkgs.nixlore.dev>
-In-Reply-To: <383055@nixpkgs.nixlore.dev>
-References: <383055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/akkoma: remove IFD
+Date: Tue, 18 Feb 2025 15:45:10 +0000
+Message-ID: <382944.rc1960017147@nixpkgs.nixlore.dev>
+In-Reply-To: <382944.patch.f0d623dea258@nixpkgs.nixlore.dev>
+References: <382944@nixpkgs.nixlore.dev> <382944.patch.f0d623dea258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383055
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382944#discussion_r1960017147
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dea873294a3d1f0bf6b973c9e8f8dca830c8c6da.
+> diff --git a/nixos/modules/services/web-apps/akkoma.nix b/nixos/modules/services/web-apps/akkoma.nix
+> @@ -129,17 +128,21 @@ let
+> [...]
+> +    else if isIpv6Localhost then
+> +      "{0,0,0,0,0,0,0,1}"
+> +    else
+> +      let
+> +        inherit (lib.network.ipv6.fromString addr) address;
+> +        parsed = lib.map (x: if x != "0" then "16#${x}" else x) (lib.splitString ":" address);
+> +      in
+> +      "{${lib.concatStringsSep "," parsed}}";
+
+Excellent! What do you think of generalising this a bit?
+
+```suggestion
+  erlAddr = addr:
+    let
+      isIPv4 = (lib.match "^([0-9]+\\.){3}[0-9]+$" addr) != null;
+    in
+    if isIPv4 then
+      "{${lib.concatStringsSep "," (lib.splitString "." addr)}}"
+    else
+      let
+        inherit (lib.network.ipv6.fromString addr) address;
+        parsed = lib.map (x: "16#${x}") (lib.splitString ":" address);
+      in
+      "{${lib.concatStringsSep "," parsed}}";
+```

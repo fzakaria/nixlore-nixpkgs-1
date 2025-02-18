@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iniparser: 4.2.4 -> 4.2.5
-Date: Mon, 17 Feb 2025 22:33:33 +0000
-Message-ID: <373126.c2664172620@nixpkgs.nixlore.dev>
-In-Reply-To: <373126@nixpkgs.nixlore.dev>
-References: <373126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/nixpkgs: add option to specify Nixpkgs source path
+Date: Tue, 18 Feb 2025 07:05:43 +0000
+Message-ID: <373201.rc1959175834@nixpkgs.nixlore.dev>
+In-Reply-To: <373201.rc1922726784@nixpkgs.nixlore.dev>
+References: <373201@nixpkgs.nixlore.dev> <373201.rc1922726784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373126#issuecomment-2664172620
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373201#discussion_r1959175834
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+> @@ -218,6 +218,34 @@ runCmd() {
+> [...]
+> +    # Try config.nixpkgs.source from NixOS config
+> +    if nixpkgsPath=$(test -n "$NIXOS_CONFIG" && runCmd nix-instantiate --eval --expr "
+> +     (import <nixpkgs/nixos> {
+> +       configuration = {
+> +         imports = [ $NIXOS_CONFIG ];
+> +         _module.check = false;
+> +       };
+> +     }).config.nixpkgs.source
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5219
+@nyabinary There's not much else to say as infinisil NAKed this idea.
+From a UX point of view I think my solution is better, but the implementation is really hacky, so I'm ok with https://github.com/NixOS/nixpkgs/pull/333788 being chosen.

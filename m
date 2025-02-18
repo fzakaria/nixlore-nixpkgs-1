@@ -1,15 +1,27 @@
-From: "docbobo" <docbobo@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmpc: 0.7.0 -> 0.8.0
-Date: Tue, 18 Feb 2025 16:04:09 +0000
-Message-ID: <382709.c2666159683@nixpkgs.nixlore.dev>
-In-Reply-To: <382709@nixpkgs.nixlore.dev>
-References: <382709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] matrix-synapse: split into multiple packages in by-name
+Date: Tue, 18 Feb 2025 16:13:03 +0000
+Message-ID: <382659.rc1960072243@nixpkgs.nixlore.dev>
+In-Reply-To: <382659.rc1958879127@nixpkgs.nixlore.dev>
+References: <382659@nixpkgs.nixlore.dev> <382659.rc1958879127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382709#issuecomment-2666159683
-X-GitHub-Login: docbobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382659#discussion_r1960072243
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I got a solution for skipping the test. What's the best way to get this added into this PR?
+> diff --git a/pkgs/by-name/ma/matrix-appservice-slack/package.nix b/pkgs/by-name/ma/matrix-appservice-slack/package.nix
+> @@ -3,13 +3,15 @@
+> [...]
+>    mkYarnPackage,
+> -  nodejs,
+> +  nodejs_18,
+>  }:
+>  
+>  let
+>    data = lib.importJSON ./pin.json;
+> +  matrix-sdk-crypto-nodejs = matrix-sdk-crypto-nodejs-0_1_0-beta_3;
+
+I moved the library into the directory aswell, but was unsure wether to rename it, since `matrix-sdk-crypto-nodejs-0_1_0-beta_3` atleast clearly indicates a specific pinned version (compared to f.ex. just `matrix-sdk-crypto-nodejs`). Any suggestions / ideas? :)

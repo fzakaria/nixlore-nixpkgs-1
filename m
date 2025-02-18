@@ -1,51 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.173.10 -> 0.173.11
-Date: Tue, 18 Feb 2025 18:59:39 +0000
-Message-ID: <383142.c2666654830@nixpkgs.nixlore.dev>
-In-Reply-To: <383142@nixpkgs.nixlore.dev>
-References: <383142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi-unwrapped: add man pages
+Date: Tue, 18 Feb 2025 19:00:05 +0000
+Message-ID: <383128.r2624674778@nixpkgs.nixlore.dev>
+In-Reply-To: <383128@nixpkgs.nixlore.dev>
+References: <383128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383142#issuecomment-2666654830
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383128#pullrequestreview-2624674778
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+thanks worked nicely for me. Will let maintainers comment/merge
 
-Command: `nixpkgs-review pr 383142`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- zed-editor
-- zed-editor.remote_server
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- zed-editor
-- zed-editor.remote_server
-
----
-### `x86_64-darwin`
-
-  :x: 2 packages failed to build:
-
-- zed-editor
-- zed-editor.remote_server
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- zed-editor
-- zed-editor.remote_server
+Reviewed-by: teto <teto@users.noreply.github.com>

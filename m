@@ -1,48 +1,48 @@
-From: "docbobo" <docbobo@users.noreply.github.com>
+From: =?utf-8?q?Boris_Pr=C3=BC=C3=9Fmann?= <docbobo@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rmpc: 0.7.0 -> 0.8.0 ; skipping one test
-Date: Tue, 18 Feb 2025 16:37:27 +0000
-Message-ID: <383147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rmpc: 0.7.0 -> 0.8.0
+Date: Tue, 18 Feb 2025 16:37:28 +0000
+Message-ID: <383147.patch.cdf6aac5b5ee@nixpkgs.nixlore.dev>
+In-Reply-To: <383147@nixpkgs.nixlore.dev>
+References: <383147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383147/commits/cdf6aac5b5eedca56608c37548a1273014e73417
 X-GitHub-Login: docbobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated version of #382709 which disables one particular, newly introduced test case which is broken upstream.
-Disabling test case was recommended in https://github.com/mierak/rmpc/issues/254
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rm/rmpc/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383147
-base-commit: 407109eebe63e440dc4b70a64842e7ee3bf9720a
+diff --git a/pkgs/by-name/rm/rmpc/package.nix b/pkgs/by-name/rm/rmpc/package.nix
+index 4be8297ac6ba..f124d38c0dc7 100644
+--- a/pkgs/by-name/rm/rmpc/package.nix
++++ b/pkgs/by-name/rm/rmpc/package.nix
+@@ -9,17 +9,22 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rmpc";
+-  version = "0.7.0";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mierak";
+     repo = "rmpc";
+     rev = "v${version}";
+-    hash = "sha256-IgkYUl1ccwzFgooqZGxmpJFzACEz3wmblostPsTnzSQ=";
++    hash = "sha256-RfYaWoVGdeE5y/hkRH+gZgnc0Hrp9V+Pttvjcu3Q14g=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-s8aXDDERy4IxUrXVEFMGny5B5HGE8xsi6I+b/HCHc6w=";
++  cargoHash = "sha256-m25lo7mufGS7m1QSnhYdXMaXfjdqtJ8hVLdbuRsxbKY=";
++
++  checkFlags = [
++    # Test currently broken, needs to be removed. See https://github.com/mierak/rmpc/issues/254
++    "--skip=core::scheduler::tests::interleaves_repeated_and_scheduled_jobs"
++  ];
+ 
+   nativeBuildInputs = [
+     installShellFiles

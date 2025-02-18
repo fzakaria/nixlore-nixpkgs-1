@@ -1,15 +1,19 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cinny-{unwrapped,desktop}: 4.3.0/4.3.1 -> 4.3.2
-Date: Tue, 18 Feb 2025 20:13:49 +0000
-Message-ID: <382804.merged.1739909629@nixpkgs.nixlore.dev>
-In-Reply-To: <382804@nixpkgs.nixlore.dev>
-References: <382804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_{lqx,zen}: add axertheaxe as maintainer
+Date: Tue, 18 Feb 2025 20:17:12 +0000
+Message-ID: <383004.r2624940460@nixpkgs.nixlore.dev>
+In-Reply-To: <383004@nixpkgs.nixlore.dev>
+References: <383004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382804
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383004#pullrequestreview-2624940460
+X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7272af8d7ca5b9f414dcde5efe3a7107d4a26d2.
+Approved.
+
+LGTM, having a third maintainer would be nice so Zen and lqx get more frequent updates. I'm currently busy with my projects (Which also require me to not run NixOS), hence my absence currently.
+
+Reviewed-by: JerrySM64 <JerrySM64@users.noreply.github.com>

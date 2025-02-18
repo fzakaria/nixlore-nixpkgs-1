@@ -1,19 +1,17 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elm-land: Rewrite and migrate from elmPackages to pkgs/by-name
-Date: Tue, 18 Feb 2025 15:01:53 +0000
-Message-ID: <382369.r2623882862@nixpkgs.nixlore.dev>
-In-Reply-To: <382369@nixpkgs.nixlore.dev>
-References: <382369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] android-tools: 35.0.1 -> 35.0.2
+Date: Tue, 18 Feb 2025 15:22:48 +0000
+Message-ID: <382382.c2666035880@nixpkgs.nixlore.dev>
+In-Reply-To: <382382@nixpkgs.nixlore.dev>
+References: <382382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382369#pullrequestreview-2623882862
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382382#issuecomment-2666035880
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Diff LGTM.
-
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5220

@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mtroberts" <mtroberts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.11] libtasn1: 4.19.0 -> 4.20.0
-Date: Tue, 18 Feb 2025 17:39:54 +0000
-Message-ID: <380313.merged.1739900394@nixpkgs.nixlore.dev>
-In-Reply-To: <380313@nixpkgs.nixlore.dev>
-References: <380313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mokuro: 0.2.1 -> 0.2.2
+Date: Tue, 18 Feb 2025 20:28:01 +0000
+Message-ID: <380446.rc1960547644@nixpkgs.nixlore.dev>
+In-Reply-To: <380446.rc1948119752@nixpkgs.nixlore.dev>
+References: <380446@nixpkgs.nixlore.dev> <380446.rc1948119752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380313
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380446#discussion_r1960547644
+X-GitHub-Login: mtroberts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.11 as e7bcb2a575b47c6d2c9d29ffaf90e586811105d8.
+> diff --git a/pkgs/by-name/mo/mokuro/package.nix b/pkgs/by-name/mo/mokuro/package.nix
+> @@ -45,6 +43,7 @@ python3Packages.buildPythonApplication rec {
+>    doCheck = false;
+>  
+>    meta = {
+> +    changelog = "https://github.com/kha-white/mokuro/releases/tag/${src.tag}";
+
+Appreciate your work on this.

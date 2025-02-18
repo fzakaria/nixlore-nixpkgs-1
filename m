@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libfds: init at 0.5.0
-Date: Tue, 18 Feb 2025 22:27:02 +0000
-Message-ID: <383140.rc1960679474@nixpkgs.nixlore.dev>
+Date: Tue, 18 Feb 2025 22:27:28 +0000
+Message-ID: <383140.rc1960679866@nixpkgs.nixlore.dev>
 In-Reply-To: <383140.patch.3daceab3ef04@nixpkgs.nixlore.dev>
 References: <383140@nixpkgs.nixlore.dev> <383140.patch.3daceab3ef04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383140#discussion_r1960679474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383140#discussion_r1960679866
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/li/libfds/package.nix b/pkgs/by-name/li/libfds/package.nix
 > @@ -0,0 +1,36 @@
 > [...]
+> +
+> +  buildInputs = [
+> +    libxml2
 > +    lz4
 > +    zstd
 > +  ];
 > +  nativeBuildInputs = [ cmake ];
 > +
-> +  meta = {
-> +    description = "Components for parsing and processing IPFIX Messages";
-> +    homepage = "https://github.com/CESNET/libfds";
 
-Add change log
+Add passthru.updateScript

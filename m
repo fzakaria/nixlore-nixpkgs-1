@@ -1,31 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "TimvHerpen" <TimvHerpen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfixadmin: 3.3.13 -> 3.3.15
-Date: Mon, 17 Feb 2025 03:56:36 +0000
-Message-ID: <367821.rc1957549213@nixpkgs.nixlore.dev>
-In-Reply-To: <367821.patch.e8c99baedce6@nixpkgs.nixlore.dev>
-References: <367821@nixpkgs.nixlore.dev> <367821.patch.e8c99baedce6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-3ds: init at 0.1.3
+Date: Tue, 18 Feb 2025 19:34:54 +0000
+Message-ID: <367583.c2666757937@nixpkgs.nixlore.dev>
+In-Reply-To: <367583@nixpkgs.nixlore.dev>
+References: <367583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367821#discussion_r1957549213
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367583#issuecomment-2666757937
+X-GitHub-Login: TimvHerpen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/postfixadmin/package.nix b/pkgs/by-name/po/postfixadmin/package.nix
-> @@ -2,13 +2,13 @@
-> [...]
->      owner = pname;
->      repo = pname;
->      rev = "${pname}-${version}";
-> -    sha256 = "sha256-46bc34goAcRvaiyW7z0AvIcd8n61TL6vgLQ+y7nNKBQ=";
-> +    sha256 = "sha256-dKdJS9WQ/pPYITP53/Aynls8ZgVF7tAqL9gQEw+u8TM=";
->    };
->  
->    installPhase = ''
-
-```suggestion
-  installPhase = ''
-    runHook preInstall
-
+Somehow the following happened on my MBP: 
 ```
+$ nix-env --upgrade
+upgrading 'cargo-1.83.0' to 'cargo-3ds-0.1.3'
+```
+i don't think it's supposed to do this.
+Happened using nix-env on aarch64-darwin.

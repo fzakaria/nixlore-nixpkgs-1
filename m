@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-music: 3.7.2 -> 3.7.4
-Date: Tue, 18 Feb 2025 20:20:38 +0000
-Message-ID: <382945.merged.1739910038@nixpkgs.nixlore.dev>
-In-Reply-To: <382945@nixpkgs.nixlore.dev>
-References: <382945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sydbox: 3.30.1 -> 3.32.2
+Date: Tue, 18 Feb 2025 20:20:41 +0000
+Message-ID: <382946.c2666851559@nixpkgs.nixlore.dev>
+In-Reply-To: <382946@nixpkgs.nixlore.dev>
+References: <382946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382945
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382946#issuecomment-2666851559
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b73e8911f6df72afb5fac878ed0b4d8e0c2a999.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-382946-to-release-24.11 origin/release-24.11
+cd .worktree/backport-382946-to-release-24.11
+git switch --create backport-382946-to-release-24.11
+git cherry-pick -x 90a3babd36ef56d1d63ebc624c2040c348d87b46
+```

@@ -1,16 +1,17 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] micromamba: 1.5.8 -> 2.1.0
-Date: Tue, 18 Feb 2025 10:21:54 +0000
-Message-ID: <382599.c2665199193@nixpkgs.nixlore.dev>
-In-Reply-To: <382599@nixpkgs.nixlore.dev>
-References: <382599@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: percona-server
+Date: Tue, 18 Feb 2025 10:25:43 +0000
+Message-ID: <382556.c2665208336@nixpkgs.nixlore.dev>
+In-Reply-To: <382556@nixpkgs.nixlore.dev>
+References: <382556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382599#issuecomment-2665199193
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382556#issuecomment-2665208336
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found there's already a package PR for `mamba` https://github.com/NixOS/nixpkgs/pull/352030
-After that gets merged this should become a trivial wrapper for backward compatibility.
+There are two different problems:
+* master: broken symlink
+* staging-next: clang compile error

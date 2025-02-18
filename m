@@ -1,48 +1,93 @@
-From: "FraGag" <FraGag@users.noreply.github.com>
+From: =?utf-8?q?Francis_Gagn=C3=A9?= <fragag1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vscode-extensions.vadimcn.vscode-lldb: 1.10.0 -> 1.11.4
-Date: Tue, 18 Feb 2025 05:01:59 +0000
-Message-ID: <383013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vscode-extensions.vadimcn.vscode-lldb: Fix update.sh
+Date: Tue, 18 Feb 2025 05:02:00 +0000
+Message-ID: <383013.patch.a3e3458f4bc6@nixpkgs.nixlore.dev>
+In-Reply-To: <383013@nixpkgs.nixlore.dev>
+References: <383013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383013/commits/a3e3458f4bc6f3646adec9ce2aeab56d086bf3be
 X-GitHub-Login: FraGag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* vscode-extensions.vadimcn.vscode-lldb: Fix update.sh (fixes #204311)
-* vscode-extensions.vadimcn.vscode-lldb: 1.10.0 -> 1.11.4
+- Fix nix-shell invocation (`-p packages` and `path` are mutually
+  exclusive)
+- Patch hashes in the correct files
+- Use nurl instead of nix-prefetch (the latter currently fails due to
+  <https://github.com/msteen/nix-prefetch/issues/54>)
+- Update GitHub repo name
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of ~~all binary files (usually in `./result/bin/`)~~ the extension in VSCode
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes #204311
 ---
+ .../vadimcn.vscode-lldb/update-shell.nix        | 17 +++++++++++++++++
+ .../extensions/vadimcn.vscode-lldb/update.sh    | 14 ++++++++------
+ 2 files changed, 25 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/update-shell.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383013
-base-commit: 7850571d67c4ccfb0a34598480cc002276b3c72e
+diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/update-shell.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/update-shell.nix
+new file mode 100644
+index 000000000000..a10cfb9d366e
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/update-shell.nix
+@@ -0,0 +1,17 @@
++{
++  pkgs ? import ../../../../../.. { },
++}:
++
++# Ideally, pkgs points to default.nix file of Nixpkgs official tree
++with pkgs;
++
++mkShell {
++  inputsFrom = [
++    (import ../../update-shell.nix { inherit pkgs; })
++  ];
++  packages = [
++    nix-prefetch-github
++    nurl
++    prefetch-npm-deps
++  ];
++}
+diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/update.sh b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/update.sh
+index c6cce01e6d3a..27269014a6c6 100755
+--- a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/update.sh
++++ b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/update.sh
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env nix-shell
+-#! nix-shell ../../update-shell.nix -i bash -p nix-prefetch-github prefetch-npm-deps
++#! nix-shell update-shell.nix -i bash
+ 
+ set -eo pipefail
+ cd "$(dirname "${BASH_SOURCE[0]}")"
+@@ -12,8 +12,10 @@ of https://github.com/vadimcn/llvm-project and update lldb with correct version
+ # Ideally, nixpkgs points to default.nix file of Nixpkgs official tree
+ nixpkgs=../../../../../..
+ nixFile=./default.nix
++adapterNixFile=./adapter.nix
++nodeDepsNixFile=./node_deps.nix
+ owner=vadimcn
+-repo=vscode-lldb
++repo=codelldb
+ version="$1"
+ if [[ $# -ne 1 ]]; then
+     # no version specified, find the newest one
+@@ -34,14 +36,14 @@ echo "$old_version -> $version"
+ 
+ # update hashes
+ sed -E 's/\bversion = ".*?"/version = "'$version'"/' --in-place "$nixFile"
+-srcHash=$(nix-prefetch-github vadimcn vscode-lldb --rev "v$version" | jq --raw-output .hash)
++srcHash=$(nix-prefetch-github vadimcn codelldb --rev "v$version" | jq --raw-output .hash)
+ sed -E 's#\bhash = ".*?"#hash = "'$srcHash'"#' --in-place "$nixFile"
+-cargoHash=$(nix-prefetch "{ sha256 }: (import $nixpkgs {}).vscode-extensions.vadimcn.vscode-lldb.adapter.cargoDeps.overrideAttrs (_: { outputHash = sha256; })")
+-sed -E 's#\bcargoHash = ".*?"#cargoHash = "'$cargoHash'"#' --in-place "$nixFile"
++cargoHash=$(nurl --expr "(import $nixpkgs {}).vscode-extensions.vadimcn.vscode-lldb.adapter.cargoDeps.vendorStaging")
++sed -E 's#\bcargoHash = ".*?"#cargoHash = "'$cargoHash'"#' --in-place "$adapterNixFile"
+ 
+ pushd $TMPDIR
+ curl -LO https://raw.githubusercontent.com/$owner/$repo/v${version}/package-lock.json
+ npmDepsHash=$(prefetch-npm-deps ./package-lock.json)
+ popd
+-sed -E 's#\bnpmDepsHash = ".*?"#npmDepsHash = "'$npmDepsHash'"#' --in-place "$nixFile"
++sed -E 's#\bnpmDepsHash = ".*?"#npmDepsHash = "'$npmDepsHash'"#' --in-place "$nodeDepsNixFile"
+ 

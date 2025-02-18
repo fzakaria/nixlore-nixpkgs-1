@@ -1,15 +1,15 @@
 From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: kdepackages.kate: missing icons on non-kde / gnome
-Date: Tue, 18 Feb 2025 14:33:25 +0000
-Message-ID: <383116.c2665891811@nixpkgs.nixlore.dev>
+Date: Tue, 18 Feb 2025 14:35:11 +0000
+Message-ID: <383116.c2665896673@nixpkgs.nixlore.dev>
 In-Reply-To: <383116@nixpkgs.nixlore.dev>
 References: <383116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383116#issuecomment-2665891811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383116#issuecomment-2665896673
 X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A bunch of KDE applications hardcode breeze for non-KDE now via KIconTheme::initTheme().
+And style via KStyleManager::initStyle()

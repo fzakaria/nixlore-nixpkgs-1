@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages: Plasma 6.3.0 -> 6.3.1
-Date: Tue, 18 Feb 2025 18:39:30 +0000
-Message-ID: <383133.merged.1739903970@nixpkgs.nixlore.dev>
-In-Reply-To: <383133@nixpkgs.nixlore.dev>
-References: <383133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] poco: 1.13.3 -> 1.14.1; fix build with new poco in dependent packages
+Date: Tue, 18 Feb 2025 18:40:19 +0000
+Message-ID: <383163.c2666582889@nixpkgs.nixlore.dev>
+In-Reply-To: <383163@nixpkgs.nixlore.dev>
+References: <383163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383133
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383163#issuecomment-2666582889
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50e8d72ba23524ce78b95814a71ab3395f6453e5.
+Sorry, forgot to mark it as draft immediately, as there are still some dependents I haven't gotten around to fixing.

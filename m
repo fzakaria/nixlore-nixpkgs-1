@@ -1,15 +1,27 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clinfo: 3.0.23.01.25 -> 3.0.25.02.14
-Date: Tue, 18 Feb 2025 05:47:12 +0000
-Message-ID: <382176.merged.1739857632@nixpkgs.nixlore.dev>
-In-Reply-To: <382176@nixpkgs.nixlore.dev>
-References: <382176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rustc: enable bpfe library targets
+Date: Tue, 18 Feb 2025 06:16:24 +0000
+Message-ID: <382166.rc1959130299@nixpkgs.nixlore.dev>
+In-Reply-To: <382166.rc1957074337@nixpkgs.nixlore.dev>
+References: <382166@nixpkgs.nixlore.dev> <382166.rc1957074337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382176
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382166#discussion_r1959130299
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44f250575af81f4a2d7de53cdeceb8edf906469f.
+> diff --git a/pkgs/development/compilers/rust/1_84.nix b/pkgs/development/compilers/rust/1_84.nix
+> @@ -50,6 +47,14 @@ import ./default.nix
+> [...]
+>  
+> +    # The docs stage of Rust's bootstrapping is broken for no_std targets, as
+> +    # for these, it determines an empty set of libraries to build the docs for,
+> +    # which in turn results in an attempt to build docs for all libraries.
+> +    # For rustc only targetting no_std, this was circumvented by passing the
+> +    # `--disable-docs` flag, but when we mix no_std and std targets, we still
+> +    # want docs to be built for just the std targets.
+> +    rustcPatches = [ ./skip-no-std-docs.patch ];
+
+it merged; we can backport now. @niklaskorz @alyssais

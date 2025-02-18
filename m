@@ -1,38 +1,38 @@
 From: =?utf-8?q?Martin_Ha=CC=88cker?= <mhaecker@mac.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] mumble: fix build against poco 1.14.1
-Date: Tue, 18 Feb 2025 18:27:03 +0000
-Message-ID: <383163.patch.00e7e2644c91@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] multipass: fix build against poco-1.14.1
+Date: Tue, 18 Feb 2025 18:27:04 +0000
+Message-ID: <383163.patch.33f6d24bad78@nixpkgs.nixlore.dev>
 In-Reply-To: <383163@nixpkgs.nixlore.dev>
 References: <383163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383163/commits/00e7e2644c915578b50743b04846e5619d0e6362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383163/commits/33f6d24bad78dd77d3085a5936d269504c0e8ee1
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/mumble/default.nix | 2 ++
+ pkgs/by-name/mu/multipass/multipassd.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
-index 43f91c227027..3205630ce61c 100644
---- a/pkgs/applications/networking/mumble/default.nix
-+++ b/pkgs/applications/networking/mumble/default.nix
-@@ -13,6 +13,7 @@
-   protobuf,
-   speex,
-   libcap,
+diff --git a/pkgs/by-name/mu/multipass/multipassd.nix b/pkgs/by-name/mu/multipass/multipassd.nix
+index 2cc6f9b6fb06..e328ca783914 100644
+--- a/pkgs/by-name/mu/multipass/multipassd.nix
++++ b/pkgs/by-name/mu/multipass/multipassd.nix
+@@ -24,6 +24,7 @@
+   qt6,
+   slang,
+   stdenv,
 +  utf8proc,
-   alsa-lib,
-   python3,
-   rnnoise,
-@@ -99,6 +100,7 @@ let
-           qt5.qtsvg
-           rnnoise
-           speex
-+          utf8proc
-         ]
-         ++ lib.optional (!jackSupport) alsa-lib
-         ++ lib.optional jackSupport libjack2
+   xterm,
+ }:
+ 
+@@ -120,6 +121,7 @@ stdenv.mkDerivation {
+     protobuf
+     qt6.qtbase
+     qt6.qtwayland
++    utf8proc
+   ];
+ 
+   nativeBuildInputs = [

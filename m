@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GovanifY" <GovanifY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/ghidra: init
-Date: Tue, 18 Feb 2025 08:35:24 +0000
-Message-ID: <375831.rc1959287502@nixpkgs.nixlore.dev>
-In-Reply-To: <375831.patch.6a3f025e54d8@nixpkgs.nixlore.dev>
-References: <375831@nixpkgs.nixlore.dev> <375831.patch.6a3f025e54d8@nixpkgs.nixlore.dev>
+Date: Tue, 18 Feb 2025 08:53:39 +0000
+Message-ID: <375831.rc1959314739@nixpkgs.nixlore.dev>
+In-Reply-To: <375831.rc1959287502@nixpkgs.nixlore.dev>
+References: <375831@nixpkgs.nixlore.dev> <375831.rc1959287502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375831#discussion_r1959287502
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375831#discussion_r1959314739
+X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    gdb = lib.mkOption {
 > +      default = false;
 
-Since this is the only significant thing this module does, should not just make it the default?
-
-```suggestion
-      default = true;
-```
+fair enough, thanks! I applied the diff

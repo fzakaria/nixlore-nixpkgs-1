@@ -1,47 +1,287 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rivet: 4.0.2 -> 4.0.3
-Date: Tue, 18 Feb 2025 08:50:55 +0000
-Message-ID: <383055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rivet: move to pkgs/by-name
+Date: Tue, 18 Feb 2025 08:50:56 +0000
+Message-ID: <383055.patch.fd786ff3805e@nixpkgs.nixlore.dev>
+In-Reply-To: <383055@nixpkgs.nixlore.dev>
+References: <383055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383055/commits/fd786ff3805efea7611eca20d4fff2a13cd79117
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Mostly fixes to get yoda/rivet compiling on darwin.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ri/rivet/package.nix             | 119 ++++++++++++++++++
+ .../libraries/physics/rivet/default.nix       | 119 ------------------
+ pkgs/top-level/all-packages.nix               |   4 -
+ 3 files changed, 119 insertions(+), 123 deletions(-)
+ create mode 100644 pkgs/by-name/ri/rivet/package.nix
+ delete mode 100644 pkgs/development/libraries/physics/rivet/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383055
-base-commit: ed5c2a4e9d1232a987b818a8c9905d748ca9ac32
+diff --git a/pkgs/by-name/ri/rivet/package.nix b/pkgs/by-name/ri/rivet/package.nix
+new file mode 100644
+index 000000000000..cb7ceda22827
+--- /dev/null
++++ b/pkgs/by-name/ri/rivet/package.nix
+@@ -0,0 +1,119 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  fastjet,
++  fastjet-contrib,
++  ghostscript,
++  graphicsmagick-imagemagick-compat,
++  hdf5,
++  hepmc3,
++  highfive,
++  less,
++  pkg-config,
++  python3,
++  rsync,
++  texliveBasic,
++  yoda,
++  which,
++  makeWrapper,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "rivet";
++  version = "4.0.2";
++
++  src = fetchurl {
++    url = "https://www.hepforge.org/archive/rivet/Rivet-${version}.tar.bz2";
++    hash = "sha256-ZaOzb0K/94LtJ2eTDmaeCbFAiZYF15cvyPd3hbSogsA=";
++  };
++
++  latex = texliveBasic.withPackages (
++    ps: with ps; [
++      collection-pstricks
++      collection-fontsrecommended
++      l3kernel
++      l3packages
++      mathastext
++      pgf
++      relsize
++      sansmath
++      sfmath
++      siunitx
++      xcolor
++      xkeyval
++      xstring
++    ]
++  );
++
++  nativeBuildInputs = [
++    rsync
++    makeWrapper
++    pkg-config
++  ];
++  buildInputs = [
++    graphicsmagick-imagemagick-compat
++    hepmc3
++    highfive
++    python3
++    latex
++    python3.pkgs.yoda
++  ];
++  propagatedBuildInputs = [
++    hdf5
++    fastjet
++    fastjet-contrib
++  ];
++
++  preConfigure = ''
++    substituteInPlace configure \
++      --replace-fail 'if test $HEPMC_VERSION -le 310; then' 'if false; then'
++    substituteInPlace bin/rivet-build.in \
++      --replace-fail 'num_jobs=$(getconf _NPROCESSORS_ONLN)' 'num_jobs=''${NIX_BUILD_CORES:-$(getconf _NPROCESSORS_ONLN)}' \
++      --replace-fail 'which' '"${which}/bin/which"' \
++      --replace-fail 'mycxx=' 'mycxx=${stdenv.cc}/bin/${
++        if stdenv.cc.isClang or false then "clang++" else "g++"
++      }  #' \
++      --replace-fail 'mycxxflags="' "mycxxflags=\"$NIX_CFLAGS_COMPILE $NIX_CXXSTDLIB_COMPILE $NIX_CFLAGS_LINK "
++  '';
++
++  preInstall = ''
++    substituteInPlace bin/make-plots \
++      --replace-fail '"which"' '"${which}/bin/which"' \
++      --replace-fail '"latex"' '"'$latex'/bin/latex"' \
++      --replace-fail '"dvips"' '"'$latex'/bin/dvips"' \
++      --replace-fail '"ps2pdf"' '"${ghostscript}/bin/ps2pdf"' \
++      --replace-fail '"ps2eps"' '"${ghostscript}/bin/ps2eps"' \
++      --replace-fail '"kpsewhich"' '"'$latex'/bin/kpsewhich"' \
++      --replace-fail '"convert"' '"${graphicsmagick-imagemagick-compat.out}/bin/convert"'
++    substituteInPlace bin/rivet \
++      --replace-fail '"less"' '"${less}/bin/less"'
++    substituteInPlace bin/rivet-mkhtml-tex \
++      --replace-fail '"make-plots"' \"$out/bin/make-plots\" \
++      --replace-fail '"rivet-cmphistos"' \"$out/bin/rivet-cmphistos\" \
++      --replace-fail 'ch_cmd = [sys.executable, os.path.join(os.path.dirname(__file__),' 'ch_cmd = [('
++  '';
++
++  configureFlags = [
++    "--with-fastjet=${fastjet}"
++    "--with-yoda=${yoda}"
++    "--with-hepmc3=${hepmc3}"
++    "--with-highfive=${highfive}"
++  ];
++
++  enableParallelBuilding = true;
++
++  postInstall = ''
++    for prog in "$out"/bin/*; do
++      wrapProgram "$prog" --set PYTHONPATH $PYTHONPATH:$(toPythonPath "$out")
++    done
++  '';
++
++  meta = {
++    description = "Framework for comparison of experimental measurements from high-energy particle colliders to theory predictions";
++    license = lib.licenses.gpl3;
++    homepage = "https://rivet.hepforge.org";
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ veprbl ];
++  };
++}
+diff --git a/pkgs/development/libraries/physics/rivet/default.nix b/pkgs/development/libraries/physics/rivet/default.nix
+deleted file mode 100644
+index adf5ae595efe..000000000000
+--- a/pkgs/development/libraries/physics/rivet/default.nix
++++ /dev/null
+@@ -1,119 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  fastjet,
+-  fastjet-contrib,
+-  ghostscript,
+-  hdf5,
+-  hepmc3,
+-  highfive,
+-  imagemagick,
+-  less,
+-  pkg-config,
+-  python3,
+-  rsync,
+-  texliveBasic,
+-  yoda,
+-  which,
+-  makeWrapper,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "rivet";
+-  version = "4.0.2";
+-
+-  src = fetchurl {
+-    url = "https://www.hepforge.org/archive/rivet/Rivet-${version}.tar.bz2";
+-    hash = "sha256-ZaOzb0K/94LtJ2eTDmaeCbFAiZYF15cvyPd3hbSogsA=";
+-  };
+-
+-  latex = texliveBasic.withPackages (
+-    ps: with ps; [
+-      collection-pstricks
+-      collection-fontsrecommended
+-      l3kernel
+-      l3packages
+-      mathastext
+-      pgf
+-      relsize
+-      sansmath
+-      sfmath
+-      siunitx
+-      xcolor
+-      xkeyval
+-      xstring
+-    ]
+-  );
+-
+-  nativeBuildInputs = [
+-    rsync
+-    makeWrapper
+-    pkg-config
+-  ];
+-  buildInputs = [
+-    hepmc3
+-    highfive
+-    imagemagick
+-    python3
+-    latex
+-    python3.pkgs.yoda
+-  ];
+-  propagatedBuildInputs = [
+-    hdf5
+-    fastjet
+-    fastjet-contrib
+-  ];
+-
+-  preConfigure = ''
+-    substituteInPlace configure \
+-      --replace-fail 'if test $HEPMC_VERSION -le 310; then' 'if false; then'
+-    substituteInPlace bin/rivet-build.in \
+-      --replace-fail 'num_jobs=$(getconf _NPROCESSORS_ONLN)' 'num_jobs=''${NIX_BUILD_CORES:-$(getconf _NPROCESSORS_ONLN)}' \
+-      --replace-fail 'which' '"${which}/bin/which"' \
+-      --replace-fail 'mycxx=' 'mycxx=${stdenv.cc}/bin/${
+-        if stdenv.cc.isClang or false then "clang++" else "g++"
+-      }  #' \
+-      --replace-fail 'mycxxflags="' "mycxxflags=\"$NIX_CFLAGS_COMPILE $NIX_CXXSTDLIB_COMPILE $NIX_CFLAGS_LINK "
+-  '';
+-
+-  preInstall = ''
+-    substituteInPlace bin/make-plots \
+-      --replace-fail '"which"' '"${which}/bin/which"' \
+-      --replace-fail '"latex"' '"'$latex'/bin/latex"' \
+-      --replace-fail '"dvips"' '"'$latex'/bin/dvips"' \
+-      --replace-fail '"ps2pdf"' '"${ghostscript}/bin/ps2pdf"' \
+-      --replace-fail '"ps2eps"' '"${ghostscript}/bin/ps2eps"' \
+-      --replace-fail '"kpsewhich"' '"'$latex'/bin/kpsewhich"' \
+-      --replace-fail '"convert"' '"${imagemagick.out}/bin/convert"'
+-    substituteInPlace bin/rivet \
+-      --replace-fail '"less"' '"${less}/bin/less"'
+-    substituteInPlace bin/rivet-mkhtml-tex \
+-      --replace-fail '"make-plots"' \"$out/bin/make-plots\" \
+-      --replace-fail '"rivet-cmphistos"' \"$out/bin/rivet-cmphistos\" \
+-      --replace-fail 'ch_cmd = [sys.executable, os.path.join(os.path.dirname(__file__),' 'ch_cmd = [('
+-  '';
+-
+-  configureFlags = [
+-    "--with-fastjet=${fastjet}"
+-    "--with-yoda=${yoda}"
+-    "--with-hepmc3=${hepmc3}"
+-    "--with-highfive=${highfive}"
+-  ];
+-
+-  enableParallelBuilding = true;
+-
+-  postInstall = ''
+-    for prog in "$out"/bin/*; do
+-      wrapProgram "$prog" --set PYTHONPATH $PYTHONPATH:$(toPythonPath "$out")
+-    done
+-  '';
+-
+-  meta = with lib; {
+-    description = "Framework for comparison of experimental measurements from high-energy particle colliders to theory predictions";
+-    license = licenses.gpl3;
+-    homepage = "https://rivet.hepforge.org";
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ veprbl ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bb69df388926..e289c52ded44 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17364,10 +17364,6 @@ with pkgs;
+     hepmc = hepmc2;
+   };
+ 
+-  rivet = callPackage ../development/libraries/physics/rivet {
+-    imagemagick = graphicsmagick-imagemagick-compat;
+-  };
+-
+   yoda-with-root = lowPrio (yoda.override {
+     withRootSupport = true;
+   });

@@ -1,15 +1,16 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdepackages.kate: missing icons on non-kde / gnome
-Date: Tue, 18 Feb 2025 23:07:20 +0000
-Message-ID: <383116.c2667125692@nixpkgs.nixlore.dev>
-In-Reply-To: <383116@nixpkgs.nixlore.dev>
-References: <383116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.whisperx: init at 3.3.2
+Date: Tue, 18 Feb 2025 23:10:18 +0000
+Message-ID: <383191.c2667129612@nixpkgs.nixlore.dev>
+In-Reply-To: <383191@nixpkgs.nixlore.dev>
+References: <383191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383116#issuecomment-2667125692
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383191#issuecomment-2667129612
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i dont think so, since the icon theme works as is in a non-kde context (i just tried it in gnome without qtsvg and no issues as well as no difference to installing qtsvg
+
+https://github.com/user-attachments/assets/2215e41e-5749-496e-ac55-f1e7275955af

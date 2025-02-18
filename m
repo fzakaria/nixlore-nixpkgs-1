@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JoaquinTrinanes" <JoaquinTrinanes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.{sumo,numericalunits}: fix build
-Date: Mon, 17 Feb 2025 23:26:28 +0000
-Message-ID: <382481.merged.1739834788@nixpkgs.nixlore.dev>
-In-Reply-To: <382481@nixpkgs.nixlore.dev>
-References: <382481@nixpkgs.nixlore.dev>
+Subject: Re: Nushell: nushellMsgPackz broken pipe
+Date: Tue, 18 Feb 2025 01:07:17 +0000
+Message-ID: <382152.c2664328879@nixpkgs.nixlore.dev>
+In-Reply-To: <382152@nixpkgs.nixlore.dev>
+References: <382152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382481
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382152#issuecomment-2664328879
+X-GitHub-Login: JoaquinTrinanes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 421be36d5cac150afff90685b801994ce4ecf9a4.
+It looks more like an issue with the home-manager integration. There's probably a plugin is failing to register (https://github.com/nix-community/home-manager/blob/6c93eea85daddd0dc8d4a3a687473461f3122961/modules/programs/nushell.nix#L126)
+
+If that's the case, try commenting them out and see if the issue persists.

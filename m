@@ -1,47 +1,72 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdevctl: fix script dir location
-Date: Tue, 18 Feb 2025 14:03:06 +0000
-Message-ID: <383111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdevctl: fix script dir location
+Date: Tue, 18 Feb 2025 14:03:07 +0000
+Message-ID: <383111.patch.a3fff1098b16@nixpkgs.nixlore.dev>
+In-Reply-To: <383111@nixpkgs.nixlore.dev>
+References: <383111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383111/commits/a3fff1098b16176c3524441265d3a7fedf9b8004
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #378646.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/mdevctl.nix       |  5 +++--
+ pkgs/by-name/md/mdevctl/package.nix      |  5 +++++
+ pkgs/by-name/md/mdevctl/script-dir.patch | 13 +++++++++++++
+ 3 files changed, 21 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/md/mdevctl/script-dir.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383111
-base-commit: f8f410cbc10ab9320d49a22530c4a51db021cc02
+diff --git a/nixos/modules/programs/mdevctl.nix b/nixos/modules/programs/mdevctl.nix
+index f967b7487b2a..e96aca9185ca 100644
+--- a/nixos/modules/programs/mdevctl.nix
++++ b/nixos/modules/programs/mdevctl.nix
+@@ -16,8 +16,9 @@ in
+   config = lib.mkIf cfg.enable {
+     environment.systemPackages = with pkgs; [ mdevctl ];
+ 
+-    environment.etc."mdevctl.d/scripts.d/notifiers/.keep".text = "";
+-    environment.etc."mdevctl.d/scripts.d/callouts/.keep".text = "";
++    environment.etc."mdevctl.d/.keep".text = "";
++    environment.etc."mdevctl/scripts.d/notifiers/.keep".text = "";
++    environment.etc."mdevctl/scripts.d/callouts/.keep".text = "";
+ 
+   };
+ }
+diff --git a/pkgs/by-name/md/mdevctl/package.nix b/pkgs/by-name/md/mdevctl/package.nix
+index 616293be2e46..194abe7b4c1d 100644
+--- a/pkgs/by-name/md/mdevctl/package.nix
++++ b/pkgs/by-name/md/mdevctl/package.nix
+@@ -15,6 +15,11 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-4K4NW3DOTtzZJ7Gg0mnRPr88YeqEjTtKX+C4P8i923E=";
+   };
+ 
++  # https://github.com/mdevctl/mdevctl/issues/111
++  patches = [
++    ./script-dir.patch
++  ];
++
+   useFetchCargoVendor = true;
+   cargoHash = "sha256-xfrW7WiKBM9Hz49he/42z9gBrwZ3sKGH/u105hcyln0=";
+ 
+diff --git a/pkgs/by-name/md/mdevctl/script-dir.patch b/pkgs/by-name/md/mdevctl/script-dir.patch
+new file mode 100644
+index 000000000000..0c2a3df2c5c2
+--- /dev/null
++++ b/pkgs/by-name/md/mdevctl/script-dir.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/environment.rs b/src/environment.rs
++index 3db5933..f6da56c 100644
++--- a/src/environment.rs
+++++ b/src/environment.rs
++@@ -35,7 +35,7 @@ pub trait Environment {
++     }
++ 
++     fn scripts_base(&self) -> PathBuf {
++-        self.root().join("usr/lib/mdevctl/scripts.d")
+++        self.root().join("etc/mdevctl/scripts.d")
++     }
++ 
++     fn callout_dir(&self) -> PathBuf {

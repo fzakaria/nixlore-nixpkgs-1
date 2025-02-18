@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gurk-rs: 0.6.1 -> 0.6.2
-Date: Tue, 18 Feb 2025 22:32:39 +0000
-Message-ID: <383180.c2667072285@nixpkgs.nixlore.dev>
-In-Reply-To: <383180@nixpkgs.nixlore.dev>
-References: <383180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.blosc2: make torch tests optional, enabled by default
+Date: Tue, 18 Feb 2025 22:34:12 +0000
+Message-ID: <383173.c2667074391@nixpkgs.nixlore.dev>
+In-Reply-To: <383173@nixpkgs.nixlore.dev>
+References: <383173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383180#issuecomment-2667072285
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383173#issuecomment-2667074391
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> my motivation is to be able to disable it on platforms where torch is availible eg darwin/linux
+
+But the current change effectively makes the entire package unusable on platforms where torch is not available.

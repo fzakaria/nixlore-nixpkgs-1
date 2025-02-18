@@ -1,19 +1,20 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libtorrent-rasterbar-1_2_x
-Date: Tue, 18 Feb 2025 14:28:14 +0000
-Message-ID: <375940.c2665877002@nixpkgs.nixlore.dev>
-In-Reply-To: <375940@nixpkgs.nixlore.dev>
-References: <375940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixVersions.nix_2_26: init at 2.26.1
+Date: Tue, 18 Feb 2025 15:14:06 +0000
+Message-ID: <375856.c2666009897@nixpkgs.nixlore.dev>
+In-Reply-To: <375856@nixpkgs.nixlore.dev>
+References: <375856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375940#issuecomment-2665877002
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375856#issuecomment-2666009897
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is caused by boost187. See https://github.com/arvidn/libtorrent/issues/7796.
+Cooking up a solution at https://github.com/NixOS/nix/pull/12503, to keep the expressions harmonized. (Useful when your patches aren't merged _and_ you want to skip forward to a git revision, for example)
 
-The only use-site of libtorrent-rasterbar-1_2_x in nixpkgs is `tribler`, but that recently updated to v2 (https://github.com/Tribler/tribler/pull/8371). Maybe we could try to apply https://github.com/Tribler/tribler/commit/9388f4aa0e75c58ef85aa9510fa709b3dd77fe43?
-
-@xvapx @mkg20001
+When merged and upstreamed:
+```nix
+nix.appendPatches [ ./foo.patch (fetchpatch2 { ... }) ]
+```

@@ -1,15 +1,28 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrfs-progs: 6.12 -> 6.13
-Date: Tue, 18 Feb 2025 11:17:30 +0000
-Message-ID: <382606.merged.1739877450@nixpkgs.nixlore.dev>
-In-Reply-To: <382606@nixpkgs.nixlore.dev>
-References: <382606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty: 0.15.0 -> 0.15.1
+Date: Tue, 18 Feb 2025 11:32:26 +0000
+Message-ID: <382690.c2665398390@nixpkgs.nixlore.dev>
+In-Reply-To: <382690@nixpkgs.nixlore.dev>
+References: <382690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382606
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382690#issuecomment-2665398390
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3605311e7f0e0681df995b15bc1808c9b49aa2ea.
+> > > Where do you see this warning? In journalctl?
+> > 
+> > 
+> > No, when launching it from another (different and not different) terminal emulator.
+> 
+> So you just run `alacritty` inside another terminal window? I just tried that but I don't get any such message.
+> 
+> Maybe better to open an upstream issue and see what they say?
+
+Done:
+
+- https://github.com/alacritty/alacritty/issues/8489
+
+Merging..

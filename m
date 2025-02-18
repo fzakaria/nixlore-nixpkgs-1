@@ -1,33 +1,69 @@
-From: "Philipp Otterbein" <potterbein@blockstream.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libblake3: build as dynamic library if hostPlatform is not static
-Date: Tue, 18 Feb 2025 12:16:24 +0000
-Message-ID: <383091.patch.e2a363a3e433@nixpkgs.nixlore.dev>
-In-Reply-To: <383091@nixpkgs.nixlore.dev>
-References: <383091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.tensordict: 0.7.0 -> 0.7.1
+Date: Tue, 18 Feb 2025 12:17:45 +0000
+Message-ID: <383079.c2665542265@nixpkgs.nixlore.dev>
+In-Reply-To: <383079@nixpkgs.nixlore.dev>
+References: <383079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383091/commits/e2a363a3e433341c71b2c1739345a25334e4308d
-X-GitHub-Login: NaN-git
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383079#issuecomment-2665542265
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libblake3/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libblake3/package.nix b/pkgs/by-name/li/libblake3/package.nix
-index 4351d246fdd5..23b9af5f0caa 100644
---- a/pkgs/by-name/li/libblake3/package.nix
-+++ b/pkgs/by-name/li/libblake3/package.nix
-@@ -22,6 +22,10 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-   ];
- 
-+  cmakeFlags = [
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-+  ];
-+
-   meta = {
-     description = "Official C implementation of BLAKE3";
-     homepage = "https://github.com/BLAKE3-team/BLAKE3/tree/master/c";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383079`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python313Packages.tensordict
+- python313Packages.tensordict.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python313Packages.tensordict
+- python313Packages.tensordict.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python313Packages.tensordict
+- python313Packages.tensordict.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python313Packages.tensordict
+- python313Packages.tensordict.dist

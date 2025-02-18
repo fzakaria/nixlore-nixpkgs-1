@@ -1,34 +1,65 @@
 From: "jaroslavpesek" <jaroslav.pesek@fit.cvut.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add jaroslavpesek
-Date: Tue, 18 Feb 2025 15:57:26 +0000
-Message-ID: <383140.patch.afca0bd1b938@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libfds: init at 0.5.0
+Date: Tue, 18 Feb 2025 15:57:27 +0000
+Message-ID: <383140.patch.3daceab3ef04@nixpkgs.nixlore.dev>
 In-Reply-To: <383140@nixpkgs.nixlore.dev>
 References: <383140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383140/commits/afca0bd1b938d5140c5dbfa1c9bfd95ff4303f79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383140/commits/3daceab3ef04f753d0eb266da5fc09dee24813f4
 X-GitHub-Login: jaroslavpesek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/li/libfds/package.nix | 40 ++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/li/libfds/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index fa58894ad190..9224b7d13c0c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10551,6 +10551,11 @@
-     github = "jaredmontoya";
-     githubId = 49511278;
-   };
-+  jaroslavpesek = {
-+    name = "Jaroslav Pesek";
-+    github = "jaroslavpesek";
-+    githubId = 81391249;
+diff --git a/pkgs/by-name/li/libfds/package.nix b/pkgs/by-name/li/libfds/package.nix
+new file mode 100644
+index 000000000000..877b6cef3b69
+--- /dev/null
++++ b/pkgs/by-name/li/libfds/package.nix
+@@ -0,0 +1,40 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  cmake,
++  libxml2,
++  lz4,
++  zstd,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "libfds";
++  version = "0.5.0";
++
++  src = fetchFromGitHub {
++    owner = "CESNET";
++    repo = "libfds";
++    tag = "v${version}";
++    hash = "sha256-rYEUjMnKPxE0HxPZZ58DwrhPb89NpIjEnftqbsfkvTU=";
 +  };
-   jasoncarr = {
-     email = "jcarr250@gmail.com";
-     github = "jasoncarr0";
++
++  buildInputs = [
++    libxml2
++    lz4
++    zstd
++  ];
++  nativeBuildInputs = [ cmake ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Components for parsing and processing IPFIX Messages";
++    homepage = "https://github.com/CESNET/libfds";
++    changelog = "https://github.com/CESNET/libfds/releases/tag/v${version}";
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ jaroslavpesek ];
++  };
++}

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "i01011001" <i01011001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] unixcw: refactor, by-name, and build missing binary (cwcp)
-Date: Tue, 18 Feb 2025 03:26:26 +0000
-Message-ID: <381948.merged.1739849186@nixpkgs.nixlore.dev>
-In-Reply-To: <381948@nixpkgs.nixlore.dev>
-References: <381948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unity-test:init at 2.61
+Date: Tue, 18 Feb 2025 04:40:43 +0000
+Message-ID: <381665.c2664593343@nixpkgs.nixlore.dev>
+In-Reply-To: <381665@nixpkgs.nixlore.dev>
+References: <381665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381948
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381665#issuecomment-2664593343
+X-GitHub-Login: i01011001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 385231d7650569e9141bc7e035b32caa58742c30.
+forgot to add myself as the maintainer..

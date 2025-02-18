@@ -1,27 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustc: enable bpfe library targets
-Date: Tue, 18 Feb 2025 09:54:19 +0000
-Message-ID: <382166.rc1959413276@nixpkgs.nixlore.dev>
-In-Reply-To: <382166.rc1957074337@nixpkgs.nixlore.dev>
-References: <382166@nixpkgs.nixlore.dev> <382166.rc1957074337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elm-land: Rewrite and migrate from elmPackages to pkgs/by-name
+Date: Tue, 18 Feb 2025 09:54:46 +0000
+Message-ID: <382369.c2665129061@nixpkgs.nixlore.dev>
+In-Reply-To: <382369@nixpkgs.nixlore.dev>
+References: <382369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382166#discussion_r1959413276
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382369#issuecomment-2665129061
+X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/1_84.nix b/pkgs/development/compilers/rust/1_84.nix
-> @@ -50,6 +47,14 @@ import ./default.nix
-> [...]
->  
-> +    # The docs stage of Rust's bootstrapping is broken for no_std targets, as
-> +    # for these, it determines an empty set of libraries to build the docs for,
-> +    # which in turn results in an attempt to build docs for all libraries.
-> +    # For rustc only targetting no_std, this was circumvented by passing the
-> +    # `--disable-docs` flag, but when we mix no_std and std targets, we still
-> +    # want docs to be built for just the std targets.
-> +    rustcPatches = [ ./skip-no-std-docs.patch ];
-
-Done
+Verified the latest commit works on macOS!

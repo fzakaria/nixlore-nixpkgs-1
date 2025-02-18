@@ -1,17 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.beancount: 2.3.6 -> 3.1.0
-Date: Tue, 18 Feb 2025 19:45:37 +0000
-Message-ID: <371541.rc1960483863@nixpkgs.nixlore.dev>
-In-Reply-To: <371541.rc1960103218@nixpkgs.nixlore.dev>
-References: <371541@nixpkgs.nixlore.dev> <371541.rc1960103218@nixpkgs.nixlore.dev>
+Date: Tue, 18 Feb 2025 19:54:15 +0000
+Message-ID: <371541.rc1960498335@nixpkgs.nixlore.dev>
+In-Reply-To: <371541.rc1960099307@nixpkgs.nixlore.dev>
+References: <371541@nixpkgs.nixlore.dev> <371541.rc1960099307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371541#discussion_r1960483863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371541#discussion_r1960498335
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/petl/default.nix b/pkgs/development/python-modules/petl/default.nix
+> diff --git a/pkgs/development/python-modules/beangulp/default.nix b/pkgs/development/python-modules/beangulp/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    regex
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "beangulp"
+> +  ];
+> +
+> +  meta = {
 
-e.g. `pytestCheckHook`
+I see. In that case there's no need for a changelog.

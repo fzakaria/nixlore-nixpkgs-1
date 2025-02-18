@@ -1,22 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.mayavi: fix build, pin to numpy_1
-Date: Tue, 18 Feb 2025 07:09:39 +0000
-Message-ID: <382970.rc1959179767@nixpkgs.nixlore.dev>
-In-Reply-To: <382970.rc1959178503@nixpkgs.nixlore.dev>
-References: <382970@nixpkgs.nixlore.dev> <382970.rc1959178503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.whisper: cleanup
+Date: Tue, 18 Feb 2025 07:10:28 +0000
+Message-ID: <382964.rc1959180531@nixpkgs.nixlore.dev>
+In-Reply-To: <382964.rc1958856053@nixpkgs.nixlore.dev>
+References: <382964@nixpkgs.nixlore.dev> <382964.rc1958856053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382970#discussion_r1959179767
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382964#discussion_r1959180531
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mayavi/default.nix b/pkgs/development/python-modules/mayavi/default.nix
-> @@ -59,5 +59,6 @@ buildPythonPackage rec {
->      license = licenses.bsdOriginal;
->      maintainers = with maintainers; [ ];
->      mainProgram = "mayavi2";
-> +    broken = stdenv.hostPlatform.isDarwin;
+> diff --git a/pkgs/development/python-modules/openai-whisper/default.nix b/pkgs/development/python-modules/openai-whisper/default.nix
+> @@ -23,18 +23,19 @@
+> [...]
+>    src = fetchFromGitHub {
+>      owner = "openai";
+>      repo = "whisper";
+> -    rev = "517a43ecd132a2089d85f4ebc044728a71d49f6e";
+> -    hash = "sha256-RYcQC70E27gtW4gzoPJU132Dm7CnSg8d2/GEfyUyXU4=";
+> +    tag = "v${version}";
+> +    hash = "sha256-6wfHJM2pg+y1qUfVF1VRG86G3CtQ+UNIwMXR8pPi2k4=";
+>    };
 
-i thought i did :-)
+Ok, I thought that the tag did not exist when you packaged this version. I'm reverting this then.

@@ -1,15 +1,15 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elm-land: Rewrite and migrate from elmPackages to pkgs/by-name
-Date: Tue, 18 Feb 2025 12:50:47 +0000
-Message-ID: <382369.c2665627626@nixpkgs.nixlore.dev>
-In-Reply-To: <382369@nixpkgs.nixlore.dev>
-References: <382369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple-scan: Backport fix for RDNN app ID
+Date: Tue, 18 Feb 2025 13:05:48 +0000
+Message-ID: <382452.merged.1739883948@nixpkgs.nixlore.dev>
+In-Reply-To: <382452@nixpkgs.nixlore.dev>
+References: <382452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382369#issuecomment-2665627626
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382452
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Kranzes is there anything missing? I see this is still ina Draft.
+Merged into master as cff9cabd8c7ee26e3320840b6ccb637fe38c5745.

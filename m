@@ -1,287 +1,145 @@
 From: "daspk04" <dpratyush.k@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] otb: update otb-itk 4.13 -> 5.3
-Date: Tue, 18 Feb 2025 10:09:11 +0000
-Message-ID: <383071.patch.c9472b3a93af@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] otb: 9.1.0 -> unstable
+Date: Tue, 18 Feb 2025 10:09:12 +0000
+Message-ID: <383071.patch.ed7f817ad0f3@nixpkgs.nixlore.dev>
 In-Reply-To: <383071@nixpkgs.nixlore.dev>
 References: <383071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383071/commits/c9472b3a93af4dc69b60164cc2bbc26fe4658821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383071/commits/ed7f817ad0f32486d49df63c10b7b0ab64ad7eec
 X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Replaced ITK 4.13 with ITK 5.3 for the OTB package to comply with updated requirements.
-* Refactored to use override to build the ITK version needed for OTB.
-* Removed old ITK patches and added new ones for GCC 13 and ITK-specific configurations.
+* Update to version 10.0-unstable, incorporating updated dependencies and patches for compatibility with GDAL 10.
+* The cmake flags are restructured for better clarity and configurability, with Python support disabled by default.
 ---
- pkgs/by-name/ot/otb/itk-1-fftw-all.diff       |  32 ++++
- .../ot/otb/itk-2-totalprogress-all.diff       |   9 +
- pkgs/by-name/ot/otb/package.nix               | 176 ++++++++++++++++--
- 3 files changed, 201 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/by-name/ot/otb/itk-1-fftw-all.diff
- create mode 100644 pkgs/by-name/ot/otb/itk-2-totalprogress-all.diff
+ pkgs/by-name/ot/otb/package.nix | 61 +++++++++++++++++++++------------
+ 1 file changed, 40 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/by-name/ot/otb/itk-1-fftw-all.diff b/pkgs/by-name/ot/otb/itk-1-fftw-all.diff
-new file mode 100644
-index 000000000000..58b31759c4b0
---- /dev/null
-+++ b/pkgs/by-name/ot/otb/itk-1-fftw-all.diff
-@@ -0,0 +1,32 @@
-+diff -burN ITK-5.0.0.orig/CMake/FindFFTW.cmake ITK-5.0.0/CMake/FindFFTW.cmake
-+--- ITK-5.0.0.orig/CMake/FindFFTW.cmake	2019-05-22 17:54:36.000000000 +0200
-++++ ITK-5.0.0/CMake/FindFFTW.cmake	2019-06-24 16:45:46.316235664 +0200
-+@@ -59,7 +59,7 @@
-+   if(ITK_USE_CUFFTW)
-+     find_path(CUFFTW_INCLUDE_PATH cufftw.h ${FFTW_INC_SEARCHPATH})
-+   else()
-+-    find_path(FFTW_INCLUDE_PATH fftw3.h ${FFTW_INC_SEARCHPATH})
-++    find_path(FFTW_INCLUDE_PATH fftw3.h NO_DEFAULT_PATH)
-+   endif()
-+ 
-+   if(FFTW_INCLUDE_PATH)
-+@@ -183,7 +189,7 @@
-+     if(ITK_USE_FFTWD)
-+       mark_as_advanced(FFTWD_BASE_LIB FFTWD_THREADS_LIB FFTWD_LIBRARIES)
-+-      find_library(FFTWD_BASE_LIB fftw3 ${FFTW_LIB_SEARCHPATH}) #Double Precision Lib
-+-      find_library(FFTWD_THREADS_LIB fftw3_threads ${FFTW_LIB_SEARCHPATH}) #Double Precision Lib only if compiled with threads support
-++      find_library(FFTWD_BASE_LIB fftw3 ${FFTW_LIB_SEARCHPATH}  NO_DEFAULT_PATH) #Double Precision Lib
-++      find_library(FFTWD_THREADS_LIB fftw3_threads ${FFTW_LIB_SEARCHPATH}  NO_DEFAULT_PATH) #Double Precision Lib only if compiled with threads support
-+ 
-+       if(FFTWD_BASE_LIB)
-+         set(FFTWD_FOUND 1)
-+@@ -203,7 +209,7 @@
-+     if(ITK_USE_FFTWF)
-+       mark_as_advanced(FFTWF_BASE_LIB FFTWF_THREADS_LIB FFTWF_LIBRARIES)
-+-      find_library(FFTWF_BASE_LIB fftw3f ${FFTW_LIB_SEARCHPATH}) #Single Precision Lib
-+-      find_library(FFTWF_THREADS_LIB fftw3f_threads ${FFTW_LIB_SEARCHPATH}) #Single Precision Lib only if compiled with threads support
-++      find_library(FFTWF_BASE_LIB fftw3f ${FFTW_LIB_SEARCHPATH}  NO_DEFAULT_PATH) #Single Precision Lib
-++      find_library(FFTWF_THREADS_LIB fftw3f_threads ${FFTW_LIB_SEARCHPATH}  NO_DEFAULT_PATH) #Single Precision Lib only if compiled with threads support
-+ 
-+       if(FFTWF_BASE_LIB)
-+         set(FFTWF_FOUND 1)
-diff --git a/pkgs/by-name/ot/otb/itk-2-totalprogress-all.diff b/pkgs/by-name/ot/otb/itk-2-totalprogress-all.diff
-new file mode 100644
-index 000000000000..65ae77e6559c
---- /dev/null
-+++ b/pkgs/by-name/ot/otb/itk-2-totalprogress-all.diff
-@@ -0,0 +1,9 @@
-+diff -burN ITK-5.3.0.orig/Modules/Filtering/MathematicalMorphology/include/itkVanHerkGilWermanErodeDilateImageFilter.hxx ITK-5.3.0/Modules/Filtering/MathematicalMorphology/include/itkVanHerkGilWermanErodeDilateImageFilter.hxx
-+--- ITK-5.3.0.orig/Modules/Filtering/MathematicalMorphology/include/itkVanHerkGilWermanErodeDilateImageFilter.hxx	2024-08-23 17:54:36.000000000 +0200
-++++ ITK-5.3.0/Modules/Filtering/MathematicalMorphology/include/itkVanHerkGilWermanErodeDilateImageFilter.hxx	2024-08-23 16:45:46.316235664 +0200
-+@@ -21,4 +21,4 @@
-+#include "itkImageRegionIterator.h"
-+
-+#include "itkVanHerkGilWermanUtilities.h"
-+-
-++#include "itkTotalProgressReporter.h"
 diff --git a/pkgs/by-name/ot/otb/package.nix b/pkgs/by-name/ot/otb/package.nix
-index 921e00d29e6b..a18fbe34cd56 100644
+index a18fbe34cd56..fb9936c05cec 100644
 --- a/pkgs/by-name/ot/otb/package.nix
 +++ b/pkgs/by-name/ot/otb/package.nix
-@@ -2,6 +2,7 @@
-   cmake,
-   callPackage,
-   fetchFromGitHub,
-+  fetchpatch,
+@@ -6,8 +6,9 @@
    makeWrapper,
    lib,
    stdenv,
-@@ -9,7 +10,10 @@
+-  swig,
    which,
++
++  # build dependencies
    boost,
    curl,
-+  eigen,
-+  fftwFloat,
-   gdal,
-+  itk,
-   libsvm,
-   libgeotiff,
-   muparser,
-@@ -36,7 +40,144 @@ let
-   pythonInputs =
-     optionals enablePython (with python3.pkgs; [ numpy ]) ++ (extraPythonPackages python3.pkgs);
- 
--  otb-itk = callPackage ./itk_4_13/package.nix { };
-+  # ITK configs for OTB requires 5.3.0 and
-+  # filter out gdcm, libminc from list of ITK deps as it's not needed for OTB
-+  itkVersion = "5.3.0";
-+  itkDepsToRemove = [
-+    "gdcm"
-+    "libminc"
-+  ];
-+  itkIsInDepsToRemove = dep: builtins.any (d: d == dep.name) itkDepsToRemove;
+   eigen,
+@@ -22,18 +23,23 @@
+   perl,
+   python3,
+   shark,
++  swig,
+   tinyxml,
 +
-+  # override the ITK version with OTB version
-+  # https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/blob/develop/SuperBuild/CMake/External_itk.cmake?ref_type=heads#L145
-+  otb-itk = (itk.override { enableRtk = false; }).overrideAttrs (oldArgs: {
-+    version = itkVersion;
-+    src = fetchFromGitHub {
-+      owner = "InsightSoftwareConsortium";
-+      repo = "ITK";
-+      tag = "v${itkVersion}";
-+      hash = "sha256-+qCd8Jzpl5fEPTUpLyjjFBkfgCn3+Lf4pi8QnjCwofs=";
-+    };
-+
-+    # https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/tree/develop/SuperBuild/patches/ITK?ref_type=heads
-+    patches = oldArgs.patches or [ ] ++ [
-+      ./itk-1-fftw-all.diff
-+      ./itk-2-totalprogress-all.diff
-+      # add gcc13 patch for itk 5.3.0 as well
-+      (fetchpatch {
-+        name = "fix-gcc13-build";
-+        url = "https://github.com/InsightSoftwareConsortium/ITK/commit/9a719a0d2f5f489eeb9351b0ef913c3693147a4f.patch";
-+        hash = "sha256-dDyqYOzo91afR8W7k2N64X6l7t6Ws1C9iuRkWHUe0fg=";
-+      })
-+    ];
-+
-+    cmakeFlags = oldArgs.cmakeFlags or [ ] ++ [
-+      (lib.cmakeBool "ITK_USE_SYSTEM_EIGEN" true)
-+
-+      # turn off all the itk modules from nixpkgs
-+      (lib.cmakeBool "ITK_USE_SYSTEM_GDCM" false)
-+      (lib.cmakeBool "ITK_USE_SYSTEM_MINC" false)
-+      (lib.cmakeBool "Module_ITKMINC" false)
-+      (lib.cmakeBool "Module_ITKIOMINC" false)
-+      (lib.cmakeBool "Module_ITKIOTransformMINC" false)
-+      (lib.cmakeBool "Module_SimpleITKFilters" false)
-+      (lib.cmakeBool "Module_ITKReview" false)
-+      (lib.cmakeBool "Module_MGHIO" false)
-+      (lib.cmakeBool "Module_AdaptiveDenoising" false)
-+      (lib.cmakeBool "Module_GenericLabelInterpolator" false)
-+
-+      # enable itk modules for otb
-+      # https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/blob/develop/SuperBuild/CMake/External_itk.cmake?ref_type=heads
-+      # https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/blob/develop/SuperBuild/CMake/External_itk.cmake?ref_type=heads#L143
-+      (lib.cmakeBool "BUILD_TESTING" false)
-+      (lib.cmakeBool "ITK_BUILD_DEFAULT_MODULES" false)
-+      (lib.cmakeBool "ITKGroup_Core" false)
-+      (lib.cmakeBool "Module_ITKCommon" true)
-+      (lib.cmakeBool "Module_ITKFiniteDifference" true)
-+      (lib.cmakeBool "Module_ITKGPUCommon" true)
-+      (lib.cmakeBool "Module_ITKGPUFiniteDifference" true)
-+      (lib.cmakeBool "Module_ITKImageAdaptors" true)
-+      (lib.cmakeBool "Module_ITKImageFunction" true)
-+      (lib.cmakeBool "Module_ITKMesh" true)
-+      (lib.cmakeBool "Module_ITKQuadEdgeMesh" true)
-+      (lib.cmakeBool "Module_ITKSpatialObjects" true)
-+      (lib.cmakeBool "Module_ITKTransform" true)
-+      (lib.cmakeBool "Module_ITKAnisotropicSmoothing" true)
-+      (lib.cmakeBool "Module_ITKAntiAlias" true)
-+      (lib.cmakeBool "Module_ITKBiasCorrection" true)
-+      (lib.cmakeBool "Module_ITKBinaryMathematicalMorphology" true)
-+      (lib.cmakeBool "Module_ITKColormap" true)
-+      (lib.cmakeBool "Module_ITKConvolution" true)
-+      (lib.cmakeBool "Module_ITKCurvatureFlow" true)
-+      (lib.cmakeBool "Module_ITKDeconvolution" true)
-+      (lib.cmakeBool "Module_ITKDenoising" true)
-+      (lib.cmakeBool "Module_ITKDisplacementField" true)
-+      (lib.cmakeBool "Module_ITKDistanceMap" true)
-+      (lib.cmakeBool "Module_ITKFastMarching" true)
-+      (lib.cmakeBool "Module_ITKFFT" true)
-+      (lib.cmakeBool "Module_ITKGPUAnisotropicSmoothing" true)
-+      (lib.cmakeBool "Module_ITKGPUImageFilterBase" true)
-+      (lib.cmakeBool "Module_ITKGPUSmoothing" true)
-+      (lib.cmakeBool "Module_ITKGPUThresholding" true)
-+      (lib.cmakeBool "Module_ITKImageCompare" true)
-+      (lib.cmakeBool "Module_ITKImageCompose" true)
-+      (lib.cmakeBool "Module_ITKImageFeature" true)
-+      (lib.cmakeBool "Module_ITKImageFilterBase" true)
-+      (lib.cmakeBool "Module_ITKImageFusion" true)
-+      (lib.cmakeBool "Module_ITKImageGradient" true)
-+      (lib.cmakeBool "Module_ITKImageGrid" true)
-+      (lib.cmakeBool "Module_ITKImageIntensity" true)
-+      (lib.cmakeBool "Module_ITKImageLabel" true)
-+      (lib.cmakeBool "Module_ITKImageSources" true)
-+      (lib.cmakeBool "Module_ITKImageStatistics" true)
-+      (lib.cmakeBool "Module_ITKLabelMap" true)
-+      (lib.cmakeBool "Module_ITKMathematicalMorphology" true)
-+      (lib.cmakeBool "Module_ITKPath" true)
-+      (lib.cmakeBool "Module_ITKQuadEdgeMeshFiltering" true)
-+      (lib.cmakeBool "Module_ITKSmoothing" true)
-+      (lib.cmakeBool "Module_ITKSpatialFunction" true)
-+      (lib.cmakeBool "Module_ITKThresholding" true)
-+      (lib.cmakeBool "Module_ITKEigen" true)
-+      (lib.cmakeBool "Module_ITKNarrowBand" true)
-+      (lib.cmakeBool "Module_ITKOptimizers" true)
-+      (lib.cmakeBool "Module_ITKOptimizersv4" true)
-+      (lib.cmakeBool "Module_ITKPolynomials" true)
-+      (lib.cmakeBool "Module_ITKStatistics" true)
-+      (lib.cmakeBool "Module_ITKRegistrationCommon" true)
-+      (lib.cmakeBool "Module_ITKGPURegistrationCommon" true)
-+      (lib.cmakeBool "Module_ITKGPUPDEDeformableRegistration" true)
-+      (lib.cmakeBool "Module_ITKMetricsv4" true)
-+      (lib.cmakeBool "Module_ITKPDEDeformableRegistration" true)
-+      (lib.cmakeBool "Module_ITKRegistrationMethodsv4" true)
-+      (lib.cmakeBool "Module_ITKClassifiers" true)
-+      (lib.cmakeBool "Module_ITKConnectedComponents" true)
-+      (lib.cmakeBool "Module_ITKDeformableMesh" true)
-+      (lib.cmakeBool "Module_ITKKLMRegionGrowing" true)
-+      (lib.cmakeBool "Module_ITKLabelVoting" true)
-+      (lib.cmakeBool "Module_ITKLevelSets" true)
-+      (lib.cmakeBool "Module_ITKLevelSetsv4" true)
-+      (lib.cmakeBool "Module_ITKMarkovRandomFieldsClassifiers" true)
-+      (lib.cmakeBool "Module_ITKRegionGrowing" true)
-+      (lib.cmakeBool "Module_ITKSignedDistanceFunction" true)
-+      (lib.cmakeBool "Module_ITKVoronoi" true)
-+      (lib.cmakeBool "Module_ITKWatersheds" true)
-+    ];
-+
-+    buildInputs = oldArgs.buildInputs or [ ] ++ [
-+      # add eigen as well as itk nixpkgs doesn't add it for version lower than 5.4.0
-+      eigen
-+    ];
-+
-+    propagatedBuildInputs =
-+      lib.lists.filter (pkg: !(itkIsInDepsToRemove pkg)) oldArgs.propagatedBuildInputs or [ ]
-+      ++ [
-+        # the only missing dependency for OTB from itk propagated list
-+        fftwFloat
-+      ];
-+
-+  });
-+
-   otb-shark = shark.override { enableOpenMP = enableOpenMP; };
- 
++  # otb modules
+   enableFeatureExtraction ? true,
+   enableHyperspectral ? true,
+   enableLearning ? true,
+   enableMiscellaneous ? true,
+   enableOpenMP ? false,
+-  enablePython ? true,
++  enablePython ? false,
+   extraPythonPackages ? ps: with ps; [ ],
+   enableRemote ? true,
++  enableShark ? true,
+   enableSAR ? true,
+   enableSegmentation ? true,
+   enableStereoProcessing ? true,
++  enableThirdParty ? true,
+ }:
+ let
+   inherit (lib) optionalString optionals optional;
+@@ -183,15 +189,24 @@ let
  in
-@@ -73,21 +214,24 @@ stdenv.mkDerivation (finalAttrs: {
-     ++ optional enablePython "-DOTB_WRAP_PYTHON=ON"
-     ++ optional finalAttrs.doInstallCheck "-DBUILD_TESTING=ON";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "otb";
+-  version = "9.1.0";
++  version = "10.0-unstable-2025-02-13";
  
--  propagatedBuildInputs = [
--    boost
--    curl
--    gdal
--    libgeotiff
--    libsvm
--    muparser
--    muparserx
--    opencv
--    otb-itk
--    otb-shark
--    perl
--    swig
--    tinyxml
--  ] ++ optionals enablePython ([ python3 ] ++ pythonInputs);
-+  propagatedBuildInputs =
-+    [
-+      boost
-+      curl
-+      gdal
-+      libgeotiff
-+      libsvm
-+      muparser
-+      muparserx
-+      opencv
-+      otb-itk
-+      otb-shark
-+      perl
-+      swig
-+      tinyxml
-+    ]
-+    ++ otb-itk.propagatedBuildInputs
-+    ++ optionals enablePython ([ python3 ] ++ pythonInputs);
+   src = fetchFromGitHub {
+     owner = "orfeotoolbox";
+     repo = "otb";
+-    rev = finalAttrs.version;
+-    hash = "sha256-NRyq6WTGxtPpBHXBXLCQyq60n0cJ/575xPs7QYSziYo=";
++    rev = "34c96ef53bb94985a1358d5c3de1a5ac6dfecf18";
++    hash = "sha256-QCLuUryVi+r8sQGxvrh9G91uLxuRju6l3LxVJO3VzXM=";
+   };
  
-   doInstallCheck = false;
++  patches = [
++    # fixes for gdal 10
++    # https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/merge_requests/1056
++    (fetchpatch {
++      url = "https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/merge_requests/1056/diffs.patch";
++      hash = "sha256-Zj/wkx0vxn5vqj0hszn7NxoYW1yf63G3HPVKbSdZIOY=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     makeWrapper
+@@ -201,18 +216,22 @@ stdenv.mkDerivation (finalAttrs: {
  
+   # https://www.orfeo-toolbox.org/CookBook/CompilingOTBFromSource.html#native-build-with-system-dependencies
+   # activates all modules and python by default
+-  cmakeFlags =
+-    optional enableFeatureExtraction "-DOTB_BUILD_FeaturesExtraction=ON"
+-    ++ optional enableHyperspectral "-DOTB_BUILD_Hyperspectral=ON"
+-    ++ optional enableLearning "-DOTB_BUILD_Learning=ON"
+-    ++ optional enableMiscellaneous "-DOTB_BUILD_Miscellaneous=ON"
+-    ++ optional enableOpenMP "-DOTB_USE_OPENMP=ON"
+-    ++ optional enableRemote "-DOTB_BUILD_RemoteModules=ON"
+-    ++ optional enableSAR "-DOTB_BUILD_SAR=ON"
+-    ++ optional enableSegmentation "-DOTB_BUILD_Segmentation=ON"
+-    ++ optional enableStereoProcessing "-DOTB_BUILD_StereoProcessing=ON"
+-    ++ optional enablePython "-DOTB_WRAP_PYTHON=ON"
+-    ++ optional finalAttrs.doInstallCheck "-DBUILD_TESTING=ON";
++  cmakeFlags = [
++    (lib.cmakeBool "OTBGroup_Core" true)
++    (lib.cmakeBool "OTB_BUILD_FeaturesExtraction" enableFeatureExtraction)
++    (lib.cmakeBool "OTB_BUILD_Hyperspectral" enableHyperspectral)
++    (lib.cmakeBool "OTB_BUILD_Learning" enableLearning)
++    (lib.cmakeBool "OTB_BUILD_Miscellaneous" enableMiscellaneous)
++    (lib.cmakeBool "OTB_USE_OPENMP" enableOpenMP)
++    (lib.cmakeBool "OTB_BUILD_RemoteModules" enableRemote)
++    (lib.cmakeBool "OTB_BUILD_SAR" enableSAR)
++    (lib.cmakeBool "OTB_USE_SHARK" enableShark)
++    (lib.cmakeBool "OTB_BUILD_Segmentation" enableSegmentation)
++    (lib.cmakeBool "OTB_BUILD_StereoProcessing" enableStereoProcessing)
++    (lib.cmakeBool "OTBGroup_ThirdParty" enableThirdParty)
++    (lib.cmakeBool "OTB_WRAP_PYTHON" enablePython)
++    (lib.cmakeBool "BUILD_TESTING" finalAttrs.doInstallCheck)
++  ];
+ 
+   propagatedBuildInputs =
+     [
+@@ -231,11 +250,10 @@ stdenv.mkDerivation (finalAttrs: {
+       tinyxml
+     ]
+     ++ otb-itk.propagatedBuildInputs
+-    ++ optionals enablePython ([ python3 ] ++ pythonInputs);
+-
+-  doInstallCheck = false;
++    ++ optionals enablePython ([ python3 ] ++ pythonInputs)
++    ++ optionals enableShark [ otb-shark ];
+ 
+-  pythonPath = optionals enablePython pythonInputs;
++  doInstallCheck = true;
+ 
+   postInstall = ''
+     wrapProgram $out/bin/otbcli \
+@@ -248,5 +266,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://www.orfeo-toolbox.org/";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ daspk04 ];
++    platforms = lib.platforms.linux;
+   };
+ })

@@ -1,45 +1,59 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "cswimr" <cswimr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: rustowl
-Date: Tue, 18 Feb 2025 19:54:41 +0000
-Message-ID: <383059.c2666803082@nixpkgs.nixlore.dev>
-In-Reply-To: <383059@nixpkgs.nixlore.dev>
-References: <383059@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_ytmdesktop_2.0.6_=E2=86=92_2.07?=
+Date: Tue, 18 Feb 2025 19:56:30 +0000
+Message-ID: <383172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383059#issuecomment-2666803082
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383172
+X-GitHub-Login: cswimr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't build on our version of rust:
-See logs:
-```
-   Compiling tokio-util v0.7.13
-   Compiling icu_properties v1.5.1
-   Compiling models v0.1.0 (/build/source/rustowl/models)
-   Compiling icu_normalizer v1.5.0
-   Compiling idna_adapter v1.2.0
-   Compiling idna v1.0.3
-   Compiling url v2.5.4
-   Compiling rustowl-core v0.1.0 (/build/source/rustowl/rustowl-core)
-error[E0554]: `#![feature]` may not be used on the stable release channel
- --> rustowl-core/src/lib.rs:1:1
-  |
-1 | #![feature(rustc_private)]
-  | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+### Nixpkgs version
 
-   Compiling lsp-types v0.94.1
-error[E0616]: field `local_map` of struct `rustc_borrowck::borrow_set::BorrowSet` is private
-   --> rustowl-core/src/analyze.rs:108:18
-    |
-108 |                 .local_map
-    |                  ^^^^^^^^^ private field
+- Unstable (25.05)
 
-Some errors have detailed explanations: E0554, E0616.
-For more information about an error, try `rustc --explain E0554`.
-error: could not compile `rustowl-core` (lib) due to 2 previous errors
-```
+### Package name
 
-If we set `env.RUSTC_BOOTSTRAP = "1";` it gets rid of the first error, but not the second.
-Maybe there's a workaround, but I don't know about it.
+ytmdesktop
+
+### Upstream version
+
+2.0.7
+
+### Nixpkgs version
+
+2.0.6
+
+### Changelog
+
+https://github.com/ytmdesktop/ytmdesktop/releases/tag/v2.0.7
+
+### Note
+
+It's worth noting that this version of YTMDesktop changes the bundler from Webpack to Vite. This is mentioned in the changelog as well.
+
+### Notify maintainers
+
+@cjshearer
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/383172

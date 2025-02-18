@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circup: 2.1.1 -> 2.1.2
-Date: Tue, 18 Feb 2025 22:12:18 +0000
-Message-ID: <383080.merged.1739916738@nixpkgs.nixlore.dev>
-In-Reply-To: <383080@nixpkgs.nixlore.dev>
-References: <383080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfds: init at 0.5.0
+Date: Tue, 18 Feb 2025 22:13:02 +0000
+Message-ID: <383140.r2625163682@nixpkgs.nixlore.dev>
+In-Reply-To: <383140@nixpkgs.nixlore.dev>
+References: <383140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383080
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383140#pullrequestreview-2625163682
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8fa63400188c96ac09e9d52da0a7cdf0353af2a.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

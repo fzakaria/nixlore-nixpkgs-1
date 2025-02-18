@@ -1,16 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.9.1 -> 3.9.2
-Date: Tue, 18 Feb 2025 16:47:55 +0000
-Message-ID: <382738.c2666277623@nixpkgs.nixlore.dev>
-In-Reply-To: <382738@nixpkgs.nixlore.dev>
-References: <382738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] age-plugin-tpm: 0.2.0 -> 0.3.0
+Date: Tue, 18 Feb 2025 17:58:40 +0000
+Message-ID: <382630.rc1960249619@nixpkgs.nixlore.dev>
+In-Reply-To: <382630.rc1958697031@nixpkgs.nixlore.dev>
+References: <382630@nixpkgs.nixlore.dev> <382630.rc1958697031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382738#issuecomment-2666277623
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382630#discussion_r1960249619
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #383150
+> diff --git a/nixos/tests/age-plugin-tpm-decrypt.nix b/nixos/tests/age-plugin-tpm-decrypt.nix
+> @@ -0,0 +1,33 @@
+> +import ./make-test-python.nix (
+> +  { pkgs, ... }:
+> +  {
+> +    name = "age-plugin-tpm-decrypt";
+> +    meta = with pkgs.lib.maintainers; {
+> +      maintainers = [ sgo ];
+
+Awesome! I'd be honored

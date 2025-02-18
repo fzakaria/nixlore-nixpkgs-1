@@ -1,71 +1,86 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.hankel: skip failing test
-Date: Tue, 18 Feb 2025 08:59:44 +0000
-Message-ID: <383057.patch.5687ba6bd6fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.gstools: 1.6.0 -> 1.6.1
+Date: Tue, 18 Feb 2025 08:59:45 +0000
+Message-ID: <383057.patch.e1e97eb52f23@nixpkgs.nixlore.dev>
 In-Reply-To: <383057@nixpkgs.nixlore.dev>
 References: <383057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383057/commits/5687ba6bd6fd7031bc45d9a425c6e30a25886fcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383057/commits/e1e97eb52f233b84f8f0a5484c0dee0e97c9ace3
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/hankel/default.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+Diff: https://github.com/GeoStat-Framework/GSTools/compare/refs/tags/v1.6.0...v1.6.1
 
-diff --git a/pkgs/development/python-modules/hankel/default.nix b/pkgs/development/python-modules/hankel/default.nix
-index fce947a64141..b46264f190bd 100644
---- a/pkgs/development/python-modules/hankel/default.nix
-+++ b/pkgs/development/python-modules/hankel/default.nix
-@@ -2,11 +2,17 @@
+Changelog: https://github.com/GeoStat-Framework/GSTools/blob/refs/tags/v1.6.1/CHANGELOG.md
+---
+ .../python-modules/gstools/default.nix        | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gstools/default.nix b/pkgs/development/python-modules/gstools/default.nix
+index 6c0f24eb2385..73e748056632 100644
+--- a/pkgs/development/python-modules/gstools/default.nix
++++ b/pkgs/development/python-modules/gstools/default.nix
+@@ -2,37 +2,43 @@
    lib,
    buildPythonPackage,
    fetchFromGitHub,
+-  setuptools,
+-  setuptools-scm,
+-  numpy,
 +
 +  # build-system
-   setuptools,
-   setuptools-scm,
+   cython,
+   extension-helpers,
++  numpy,
++  setuptools,
++  setuptools-scm,
 +
 +  # dependencies
-   mpmath,
-   numpy,
+   hankel,
+   emcee,
+   meshio,
+   pyevtk,
    scipy,
 +
 +  # tests
    pytestCheckHook,
-   pytest-xdist,
  }:
-@@ -27,6 +33,7 @@ buildPythonPackage rec {
-     setuptools
-     setuptools-scm
+ 
+ buildPythonPackage rec {
+   pname = "gstools";
+-  version = "1.6.0";
++  version = "1.6.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "GeoStat-Framework";
+     repo = "GSTools";
+     tag = "v${version}";
+-    hash = "sha256-QpdOARzcSRVFl/DbnE2JLBFZmTSh/fBOmzweuf+zfEs=";
++    hash = "sha256-Aieuk0Xjlut8rTZoFHcBpPtyIj/fstMrHiiKyDOpQlg=";
+   };
+ 
+   build-system = [
+-    setuptools
+-    setuptools-scm
+-    numpy
+     cython
+     extension-helpers
++    numpy
++    setuptools
++    setuptools-scm
    ];
-+
+ 
    dependencies = [
-     mpmath
-     numpy
-@@ -34,15 +41,21 @@ buildPythonPackage rec {
-   ];
- 
-   pythonImportsCheck = [ "hankel" ];
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-     pytest-xdist
-   ];
- 
-+  disabledTests = [
-+    # ValueError: Calling nonzero on 0d arrays is not allowed.
-+    "test_nu0"
-+  ];
-+
+@@ -50,7 +56,7 @@ buildPythonPackage rec {
    meta = {
-     description = "Implementation of Ogata's (2005) method for Hankel transforms";
-     homepage = "https://github.com/steven-murray/hankel";
--    changelog = "https://github.com/steven-murray/hankel/${src.rev}/CHANGELOG.rst";
-+    changelog = "https://github.com/steven-murray/hankel/v${version}/CHANGELOG.rst";
-     license = lib.licenses.mit;
+     description = "Geostatistical toolbox";
+     homepage = "https://github.com/GeoStat-Framework/GSTools";
+-    changelog = "https://github.com/GeoStat-Framework/GSTools/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/GeoStat-Framework/GSTools/blob/v${version}/CHANGELOG.md";
+     license = lib.licenses.lgpl3Only;
      maintainers = with lib.maintainers; [ sigmanificient ];
    };

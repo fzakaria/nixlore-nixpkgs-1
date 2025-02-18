@@ -1,15 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-node-exporter: 1.8.2 -> 1.9.0
+Subject: Re: [PATCH 0/1] itch-dl: init at 0.5.2
 Date: Tue, 18 Feb 2025 02:22:10 +0000
-Message-ID: <382821.merged.1739845330@nixpkgs.nixlore.dev>
-In-Reply-To: <382821@nixpkgs.nixlore.dev>
-References: <382821@nixpkgs.nixlore.dev>
+Message-ID: <382898.c2664459843@nixpkgs.nixlore.dev>
+In-Reply-To: <382898@nixpkgs.nixlore.dev>
+References: <382898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382821
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382898#issuecomment-2664459843
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4520f586b662a942fe4b7c512aabf8c327799e3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382898`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- itch-dl
+- itch-dl.dist

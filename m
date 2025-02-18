@@ -1,15 +1,27 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "GovanifY" <GovanifY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ebuild-mode: 1.77 -> 1.78
-Date: Tue, 18 Feb 2025 06:31:43 +0000
-Message-ID: <382988.merged.1739860303@nixpkgs.nixlore.dev>
-In-Reply-To: <382988@nixpkgs.nixlore.dev>
-References: <382988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imhex: 1.36.2 -> 1.37.0
+Date: Tue, 18 Feb 2025 06:34:02 +0000
+Message-ID: <383001.rc1959146287@nixpkgs.nixlore.dev>
+In-Reply-To: <383001.rc1959072304@nixpkgs.nixlore.dev>
+References: <383001@nixpkgs.nixlore.dev> <383001.rc1959072304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382988
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383001#discussion_r1959146287
+X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bc6e49cf5aff475063928d8362f11f1114e7250.
+> diff --git a/pkgs/by-name/im/imhex/package.nix b/pkgs/by-name/im/imhex/package.nix
+> @@ -27,15 +27,15 @@
+> [...]
+> +  version = "1.37.0";
+> +  patterns_version = "1.37.0";
+>  
+>    patterns_src = fetchFromGitHub {
+>      name = "ImHex-Patterns-source-${patterns_version}";
+>      owner = "WerWolv";
+>      repo = "ImHex-Patterns";
+>      rev = "ImHex-v${patterns_version}";
+
+thanks, applied the diff

@@ -1,13 +1,13 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wsjtx: 2.6.1 -> 2.7.0
-Date: Wed, 19 Feb 2025 23:27:12 +0000
-Message-ID: <383496.c2669994995@nixpkgs.nixlore.dev>
-In-Reply-To: <383496@nixpkgs.nixlore.dev>
-References: <383496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghidra, ghidra-bin: 11.3 -> 11.3.1
+Date: Wed, 19 Feb 2025 23:30:06 +0000
+Message-ID: <383479.c2670005650@nixpkgs.nixlore.dev>
+In-Reply-To: <383479@nixpkgs.nixlore.dev>
+References: <383479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383496#issuecomment-2669994995
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383479#issuecomment-2670005650
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,23 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 383496`
+Command: `nixpkgs-review pr 383479`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 13 packages built:
 
-- openwebrx
-- openwebrx.dist
-- wsjtx
+- ghidra
+- ghidra-bin
+- ghidra-extensions.findcrypt
+- ghidra-extensions.ghidra-delinker-extension
+- ghidra-extensions.ghidra-golanganalyzerextension
+- ghidra-extensions.ghidraninja-ghidra-scripts
+- ghidra-extensions.gnudisassembler
+- ghidra-extensions.kaiju
+- ghidra-extensions.lightkeeper
+- ghidra-extensions.machinelearning
+- ghidra-extensions.ret-sync
+- ghidra-extensions.sleighdevtools
+- ghidra-extensions.wasm

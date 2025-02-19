@@ -1,12 +1,12 @@
 From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/50] miniflux: unpin go
-Date: Wed, 19 Feb 2025 09:48:17 +0000
-Message-ID: <383299.patch.ed0d9796b60b@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/50] cnspec: unpin go
+Date: Wed, 19 Feb 2025 09:48:18 +0000
+Message-ID: <383299.patch.47508ef0ee54@nixpkgs.nixlore.dev>
 In-Reply-To: <383299@nixpkgs.nixlore.dev>
 References: <383299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383299/commits/ed0d9796b60b8ee114c470f5852d46b3dc5d175a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383299/commits/47508ef0ee54ac24bb54f31e456324495b1e8b42
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 962897c0d209..f66051aaeda5 100644
+index f66051aaeda5..ef8243b122de 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11545,9 +11545,7 @@ with pkgs;
-   mssql_jdbc = callPackage ../servers/sql/mssql/jdbc { };
-   jtds_jdbc = callPackage ../servers/sql/mssql/jdbc/jtds.nix { };
+@@ -12487,9 +12487,7 @@ with pkgs;
  
--  miniflux = callPackage ../by-name/mi/miniflux/package.nix {
+   cacert = callPackage ../data/misc/cacert { };
+ 
+-  cnspec = callPackage ../tools/security/cnspec {
 -    buildGoModule = buildGo123Module;
 -  };
-+  miniflux = callPackage ../by-name/mi/miniflux/package.nix { };
++  cnspec = callPackage ../tools/security/cnspec { };
  
-   inherit (callPackage ../servers/mir { })
-     mir
+   colloid-kde = libsForQt5.callPackage ../data/themes/colloid-kde { };
+ 

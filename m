@@ -1,39 +1,51 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-containers: fix shellcheck failure when using systemd.enableStrictShellChecks
-Date: Wed, 19 Feb 2025 09:23:07 +0000
-Message-ID: <383284.patch.2ae430fe8073@nixpkgs.nixlore.dev>
-In-Reply-To: <383284@nixpkgs.nixlore.dev>
-References: <383284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.h5py: 3.12.1 -> 3.13.0
+Date: Wed, 19 Feb 2025 09:25:11 +0000
+Message-ID: <383285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383284/commits/2ae430fe80738da284cc7e488b9e4bee921952a5
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383285
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/nixos-containers.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-index d2abb17f447d..9c80cad2c9f5 100644
---- a/nixos/modules/virtualisation/nixos-containers.nix
-+++ b/nixos/modules/virtualisation/nixos-containers.nix
-@@ -84,6 +84,7 @@ let
-   nspawnExtraVethArgs = (name: cfg: "--network-veth-extra=${name}");
- 
-   startScript = cfg:
-+    # bash
-     ''
-       # Declare root explicitly to avoid shellcheck warnings, it comes from the env
-       declare root
-@@ -118,7 +119,7 @@ let
-       NIX_BIND_OPT=""
-       if [ -n "$PRIVATE_USERS" ]; then
-         extraFlags+=("--private-users=$PRIVATE_USERS")
--        if [ "$PRIVATE_USERS" = "pick" ] || ( [ "$PRIVATE_USERS" != "identity" ] && [ "$PRIVATE_USERS" -gt 0 ] ); then
-+        if [ "$PRIVATE_USERS" = "pick" ] || { [ "$PRIVATE_USERS" != "identity" ] && [ "$PRIVATE_USERS" -gt 0 ]; }; then
-           # when user namespacing is enabled, we use `idmap` mount option
-           # so that bind mounts under /nix get proper owner (and not nobody/nogroup).
-           NIX_BIND_OPT=":idmap"
+
+## Things done
+
+Also opened upstream issue:
+- https://github.com/h5py/h5py/issues/2560
+
+Other then that:
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383285
+base-commit: 7bbacbb11b1caa2c1872a9c8195904d0773b21ce

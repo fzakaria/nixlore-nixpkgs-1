@@ -1,49 +1,15 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-editor: 0.173.11 -> 0.174.4
-Date: Wed, 19 Feb 2025 16:42:09 +0000
-Message-ID: <383424.patch.1fb04b5d4727@nixpkgs.nixlore.dev>
-In-Reply-To: <383424@nixpkgs.nixlore.dev>
-References: <383424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.imap-tools: 1.9.1 -> 1.10.0
+Date: Wed, 19 Feb 2025 16:43:13 +0000
+Message-ID: <383348.merged.1739983393@nixpkgs.nixlore.dev>
+In-Reply-To: <383348@nixpkgs.nixlore.dev>
+References: <383348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383424/commits/1fb04b5d472712431392e5f8317600c90de41958
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383348
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index 818afbe97867..f4dba881b345 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -96,7 +96,7 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "zed-editor";
--  version = "0.173.11";
-+  version = "0.174.4";
- 
-   outputs = [ "out" ] ++ lib.optional buildRemoteServer "remote_server";
- 
-@@ -104,7 +104,7 @@ rustPlatform.buildRustPackage rec {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${version}";
--    hash = "sha256-iHojGnVW8cNRVwHghDAymPrznFYWaC4n/WfjRYGsHtw=";
-+    hash = "sha256-Nvd4SvjnuyepYY/B8s7gafp3ZlOheOFqnIwncoq2Dhg=";
-   };
- 
-   patches = [
-@@ -124,7 +124,7 @@ rustPlatform.buildRustPackage rec {
-   '';
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-Gen/WJUoYgGYDYS1hW563dQc8zDMMQnvF0Mk49TNWJo=";
-+  cargoHash = "sha256-9rnnYf0bJr0BzBXL3sI5yRnCMKgWMfbvvRdbyaqZVi0=";
- 
-   nativeBuildInputs =
-     [
+Merged into master as d37121bf2c376e229cf243a2f6754f4a49ce8fd7.

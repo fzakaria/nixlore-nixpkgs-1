@@ -1,27 +1,20 @@
-From: "szkiba" <szkiba@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xk6: init at 0.14.3
-Date: Wed, 19 Feb 2025 18:29:43 +0000
-Message-ID: <383434.rc1962181303@nixpkgs.nixlore.dev>
-In-Reply-To: <383434.patch.e84afc195e8c@nixpkgs.nixlore.dev>
-References: <383434@nixpkgs.nixlore.dev> <383434.patch.e84afc195e8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] arma3-unix-launcher: 413 -> 413-unstable-2025-02-10
+Date: Wed, 19 Feb 2025 18:29:55 +0000
+Message-ID: <383453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383434#discussion_r1962181303
-X-GitHub-Login: szkiba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383453
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xk/xk6/package.nix b/pkgs/by-name/xk/xk6/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +  sourceRoot = "${src.name}/cmd/xk6";
-> +
-> +  vendorHash = null;
-> +
-> +  nativeBuildInputs = [ installShellFiles ];
-> +
-> +  doInstallCheck = false;
+Bot-based backport to `release-24.11`, triggered by a label in #381084.
 
-Honestly, I don't know if this line is needed, so I deleted it.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383453
+base-commit: b9368051337c5530f988312b47192182a78139f3

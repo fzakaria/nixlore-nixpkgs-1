@@ -1,26 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komodo: init at 1.16.12
-Date: Wed, 19 Feb 2025 20:59:14 +0000
-Message-ID: <383475.c2669746158@nixpkgs.nixlore.dev>
-In-Reply-To: <383475@nixpkgs.nixlore.dev>
-References: <383475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stig: fix evaluation dropping check dependency `python3Packages.asynctest`
+Date: Wed, 19 Feb 2025 21:00:32 +0000
+Message-ID: <383465.rc1962366838@nixpkgs.nixlore.dev>
+In-Reply-To: <383465.patch.14fc7a902080@nixpkgs.nixlore.dev>
+References: <383465@nixpkgs.nixlore.dev> <383465.patch.14fc7a902080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383475#issuecomment-2669746158
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383465#discussion_r1962366838
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/st/stig/package.nix b/pkgs/by-name/st/stig/package.nix
+> @@ -30,27 +30,7 @@ python310Packages.buildPythonApplication rec {
+> [...]
+> -    # reproduce the issue unfortunately.
+> -    "tests/client_test/aiotransmission_test/api_settings_test.py"
+> -  ];
+> -  disabledTests = [
+> -    # Another failure with similar circumstances to the above
+> -    "test_candidates_are_sorted_case_insensitively"
+> -  ];
+> +  doCheck = false;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 383475`
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- komodo
+Please add a comment with the reason.

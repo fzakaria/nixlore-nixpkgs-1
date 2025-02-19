@@ -1,27 +1,17 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiothekar: init at 1.0.1
-Date: Wed, 19 Feb 2025 14:58:45 +0000
-Message-ID: <383327.rc1961842094@nixpkgs.nixlore.dev>
-In-Reply-To: <383327.rc1961778548@nixpkgs.nixlore.dev>
-References: <383327@nixpkgs.nixlore.dev> <383327.rc1961778548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio: fix NVENC
+Date: Wed, 19 Feb 2025 14:59:40 +0000
+Message-ID: <383402.c2668906146@nixpkgs.nixlore.dev>
+In-Reply-To: <383402@nixpkgs.nixlore.dev>
+References: <383402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383327#discussion_r1961842094
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383402#issuecomment-2668906146
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/audiothekar/package.nix b/pkgs/by-name/au/audiothekar/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +buildDotnetModule rec {
-> +  pname = "audiothekar";
-> +  version = "1.0.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "fxsth";
-> +    repo = "audiothekar";
-> +    rev = "v${version}";
+Awesome! Thank you! I currently don't have access to my machine with a nvidia GPU so I couldn't address this yet. Unfortunately that also means I can't review this this right now. If anybody could test this I will gladly merge.
 
-Done.
+One thing: The commit title should be same as you have correctly selected for this PR. We can also fix this by squashing though.

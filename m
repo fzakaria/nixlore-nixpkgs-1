@@ -1,27 +1,16 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] pulumi: 3.122.0 -> 3.152.0
-Date: Wed, 19 Feb 2025 17:36:31 +0000
-Message-ID: <382594.rc1962107547@nixpkgs.nixlore.dev>
-In-Reply-To: <382594.rc1957738913@nixpkgs.nixlore.dev>
-References: <382594@nixpkgs.nixlore.dev> <382594.rc1957738913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-whatsapp: 0.11.2 -> 0.11.3
+Date: Wed, 19 Feb 2025 18:00:07 +0000
+Message-ID: <382693.c2669380626@nixpkgs.nixlore.dev>
+In-Reply-To: <382693@nixpkgs.nixlore.dev>
+References: <382693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382594#discussion_r1962107547
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382693#issuecomment-2669380626
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pu/pulumi-language-python/package.nix b/pkgs/by-name/pu/pulumi-language-python/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  buildGoModule,
-> +  pulumi,
-> +  bash,
-> +  python3,
-> +}:
-> +# buildGoModule does not support finalAttrs :(
-> +lib.fix (
-> +  self:
-
-Removed lib.fix usage.
+Successfully created backport PR for `release-24.11`:
+- #383448

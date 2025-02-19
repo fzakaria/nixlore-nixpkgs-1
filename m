@@ -1,40 +1,15 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github/workflows: build the nixos manual also when doc/ changed
-Date: Wed, 19 Feb 2025 15:44:59 +0000
-Message-ID: <383415.patch.917b22205265@nixpkgs.nixlore.dev>
-In-Reply-To: <383415@nixpkgs.nixlore.dev>
-References: <383415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surrealdb: fix build
+Date: Wed, 19 Feb 2025 15:46:30 +0000
+Message-ID: <383406.c2669040681@nixpkgs.nixlore.dev>
+In-Reply-To: <383406@nixpkgs.nixlore.dev>
+References: <383406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383415/commits/917b222052655660666ef1e88895dce6c88a33f0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383406#issuecomment-2669040681
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We import things like the nixpkgs release notes, and the css and js
-files from doc/ into nixos/doc/, so building the nixos manual whenever
-doc/ was modified, avoids failures reaching master.
-
-(cherry picked from commit 707565040ac4d01663a538c3074881e7c65803c6)
----
- .github/workflows/manual-nixos-v2.yml | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/.github/workflows/manual-nixos-v2.yml b/.github/workflows/manual-nixos-v2.yml
-index c83d53e8a51a..687dc6eaf64e 100644
---- a/.github/workflows/manual-nixos-v2.yml
-+++ b/.github/workflows/manual-nixos-v2.yml
-@@ -5,7 +5,11 @@ on:
-     branches:
-       - master
-     paths:
--      - 'nixos/**'
-+      - "nixos/**"
-+      # Also build when the nixpkgs doc changed, since we take things like
-+      # the release notes and some css and js files from there.
-+      # See nixos/doc/manual/default.nix
-+      - "doc/**"
- 
- permissions: {}
- 
+~~I cannot reproduce this locally on x86_64-linux~~ after a rebase I can

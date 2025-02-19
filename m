@@ -1,15 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli-extensions.vm-repair: 2.0.2 -> 2.0.3
-Date: Wed, 19 Feb 2025 13:15:43 +0000
-Message-ID: <383084.merged.1739970943@nixpkgs.nixlore.dev>
-In-Reply-To: <383084@nixpkgs.nixlore.dev>
-References: <383084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yutto: 2.0.0 -> 2.0.1
+Date: Wed, 19 Feb 2025 13:19:50 +0000
+Message-ID: <383260.c2668636032@nixpkgs.nixlore.dev>
+In-Reply-To: <383260@nixpkgs.nixlore.dev>
+References: <383260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383084
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383260#issuecomment-2668636032
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e825e5bc2a7c4737d88a49f86b149fedd06b68bd.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383260`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- yutto
+- yutto.dist

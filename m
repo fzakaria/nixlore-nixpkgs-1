@@ -1,33 +1,20 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] otb: fix build for unstable branch
-Date: Wed, 19 Feb 2025 23:19:21 +0000
-Message-ID: <383071.c2669981909@nixpkgs.nixlore.dev>
+Date: Wed, 19 Feb 2025 23:20:17 +0000
+Message-ID: <383071.r2628186521@nixpkgs.nixlore.dev>
 In-Reply-To: <383071@nixpkgs.nixlore.dev>
 References: <383071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383071#issuecomment-2669981909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383071#pullrequestreview-2628186521
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM overall.
+I'll let @SomeoneSerge have the final say on this though.
 
-Command: `nixpkgs-review pr 383071`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- otb
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- otb
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

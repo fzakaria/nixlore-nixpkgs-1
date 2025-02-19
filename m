@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauon: 7.8.3 -> 7.9.0
-Date: Wed, 19 Feb 2025 16:00:58 +0000
-Message-ID: <378686.merged.1739980858@nixpkgs.nixlore.dev>
-In-Reply-To: <378686@nixpkgs.nixlore.dev>
-References: <378686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: make version, rev, url and hash overrideable
+Date: Wed, 19 Feb 2025 21:02:46 +0000
+Message-ID: <378810.c2669752775@nixpkgs.nixlore.dev>
+In-Reply-To: <378810@nixpkgs.nixlore.dev>
+References: <378810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378686
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378810#issuecomment-2669752775
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0dc6925899482b9d68decc940290aee37680e002.
+can this be merged?

@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.planetary-computer: init at 1.0.0
-Date: Wed, 19 Feb 2025 15:11:41 +0000
-Message-ID: <383347.r2627133330@nixpkgs.nixlore.dev>
-In-Reply-To: <383347@nixpkgs.nixlore.dev>
-References: <383347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] switch-to-configuration-ng: don't block when the lockfile is already locked
+Date: Wed, 19 Feb 2025 15:11:51 +0000
+Message-ID: <383336.r2627134644@nixpkgs.nixlore.dev>
+In-Reply-To: <383336@nixpkgs.nixlore.dev>
+References: <383336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383347#pullrequestreview-2627133330
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383336#pullrequestreview-2627134644
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM otherwise.
+Approved.
+
+Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>

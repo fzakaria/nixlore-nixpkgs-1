@@ -1,27 +1,19 @@
 From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yutto: 2.0.0 -> 2.0.1
-Date: Wed, 19 Feb 2025 13:19:50 +0000
-Message-ID: <383260.c2668636032@nixpkgs.nixlore.dev>
+Date: Wed, 19 Feb 2025 13:20:05 +0000
+Message-ID: <383260.r2626771462@nixpkgs.nixlore.dev>
 In-Reply-To: <383260@nixpkgs.nixlore.dev>
 References: <383260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383260#issuecomment-2668636032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383260#pullrequestreview-2626771462
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 383260`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- yutto
-- yutto.dist
+Reviewed-by: momeemt <momeemt@users.noreply.github.com>

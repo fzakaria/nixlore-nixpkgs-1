@@ -1,24 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eas-cli: fix most functionalities missing and dangling symlink
-Date: Wed, 19 Feb 2025 17:25:35 +0000
-Message-ID: <382261.rc1962092575@nixpkgs.nixlore.dev>
-In-Reply-To: <382261.rc1960980321@nixpkgs.nixlore.dev>
-References: <382261@nixpkgs.nixlore.dev> <382261.rc1960980321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.langchain-core: 0.3.31 -> 0.3.35
+Date: Wed, 19 Feb 2025 20:06:46 +0000
+Message-ID: <382206.c2669648913@nixpkgs.nixlore.dev>
+In-Reply-To: <382206@nixpkgs.nixlore.dev>
+References: <382206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382261#discussion_r1962092575
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382206#issuecomment-2669648913
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ea/eas-cli/package.nix b/pkgs/by-name/ea/eas-cli/package.nix
-> @@ -30,23 +28,21 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->    nativeBuildInputs = [
->      yarnConfigHook
->      yarnBuildHook
-> -    yarnInstallHook
->      nodejs
-> +    patchelf
+> Am I heading in the wrong direction?
 
-According to <https://nixos.org/manual/nixpkgs/unstable/#audit-tmpdir.sh> this should only be run on linux. Either way adding `patchelf` on darwin doesn't work, patchelf only works on linux; please remove it.
+dbx is unfree and requires conflicting constraints. Not sure how to fix it but I would ignore it for now.

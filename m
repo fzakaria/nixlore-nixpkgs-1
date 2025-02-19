@@ -1,27 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flashprog: Install udev rules and introduce module
-Date: Wed, 19 Feb 2025 17:31:33 +0000
-Message-ID: <382965.rc1962100950@nixpkgs.nixlore.dev>
-In-Reply-To: <382965.rc1958853253@nixpkgs.nixlore.dev>
-References: <382965@nixpkgs.nixlore.dev> <382965.rc1958853253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lego: 4.19.2 -> 4.22.2
+Date: Wed, 19 Feb 2025 18:33:52 +0000
+Message-ID: <382863.rc1962186839@nixpkgs.nixlore.dev>
+In-Reply-To: <382863.rc1960136016@nixpkgs.nixlore.dev>
+References: <382863@nixpkgs.nixlore.dev> <382863.rc1960136016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382965#discussion_r1962100950
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382863#discussion_r1962186839
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/flashprog.nix b/nixos/modules/programs/flashprog.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/by-name/le/lego/package.nix b/pkgs/by-name/le/lego/package.nix
+> @@ -2,16 +2,16 @@
 > [...]
-> +        used by flashprog.
-> +      '';
-> +    };
-> +    package = lib.mkPackageOption pkgs "flashprog" { };
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +    services.udev.packages = [ cfg.package ];
+>    pname = "lego";
+> -  version = "4.19.2";
+> +  version = "4.22.2";
+>  
+>    src = fetchFromGitHub {
+>      owner = "go-acme";
+>      repo = pname;
+>      rev = "v${version}";
 
-To clarify, do you want me to merge this PR as-is now?
+Added the change :)

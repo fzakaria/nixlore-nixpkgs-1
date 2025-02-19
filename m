@@ -1,30 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "0xTheFr34k" <0xTheFr34k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.dyld: reinit at 1241.17
-Date: Wed, 19 Feb 2025 13:47:43 +0000
-Message-ID: <383137.rc1961714211@nixpkgs.nixlore.dev>
-In-Reply-To: <383137.rc1960089325@nixpkgs.nixlore.dev>
-References: <383137@nixpkgs.nixlore.dev> <383137.rc1960089325@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: netexec
+Date: Wed, 19 Feb 2025 13:50:11 +0000
+Message-ID: <383232.c2668715167@nixpkgs.nixlore.dev>
+In-Reply-To: <383232@nixpkgs.nixlore.dev>
+References: <383232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383137#discussion_r1961714211
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383232#issuecomment-2668715167
+X-GitHub-Login: 0xTheFr34k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/dyld/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/dyld/meson.build.in
-> @@ -0,0 +1,205 @@
-> [...]
-> +    'c', 'cpp',
-> +    default_options : { 'cpp_std': 'c++20' },
-> +    version : '@version@'
-> +)
-> +add_project_arguments(
-> +    # Prevent build failures due to these targets not being defined
-> +    '-DTARGET_OS_BRIDGE=0',
-> +    '-DTARGET_OS_EXCLAVEKIT=0',
+> This is not actually a build failure of `netexec`, but of `python312Packages.asn1tools`. It has already been fixed in [ec6a3fd](https://github.com/NixOS/nixpkgs/commit/ec6a3fdebbea68f250ee716d363f87c0f3dde575), but your home-manager is probably still using a revision of nixpkgs where it wasn't fixed yet.
 
-From what I can tell, the PRs to define `TARGET_OS` macros did not include BridgeOS or ExclaveKit.
-
-See https://github.com/llvm/llvm-project/pull/74676 and https://github.com/llvm/llvm-project/pull/82833; and also:
-* https://github.com/llvm/llvm-project/blob/release/19.x/clang/include/clang/Basic/TargetOSMacros.def
+how can i force my hm to use the fixed revision

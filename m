@@ -1,36 +1,38 @@
 From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/50] nak: unpin go
-Date: Wed, 19 Feb 2025 09:48:33 +0000
-Message-ID: <383299.patch.baf0bb7a82fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/50] filebrowser: unpin go
+Date: Wed, 19 Feb 2025 09:48:34 +0000
+Message-ID: <383299.patch.4254fe2f36fe@nixpkgs.nixlore.dev>
 In-Reply-To: <383299@nixpkgs.nixlore.dev>
 References: <383299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383299/commits/baf0bb7a82fe1a9fe88b5dce8bd8bfa6d714f95d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383299/commits/4254fe2f36fe1554bcbc54e2bd395b8fdece8c5f
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/na/nak/package.nix | 4 ++--
+ pkgs/by-name/fi/filebrowser/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/na/nak/package.nix b/pkgs/by-name/na/nak/package.nix
-index fc4dcb4146b8..e1c59a07a95c 100644
---- a/pkgs/by-name/na/nak/package.nix
-+++ b/pkgs/by-name/na/nak/package.nix
-@@ -1,11 +1,11 @@
+diff --git a/pkgs/by-name/fi/filebrowser/package.nix b/pkgs/by-name/fi/filebrowser/package.nix
+index af275fdd7531..448b82894132 100644
+--- a/pkgs/by-name/fi/filebrowser/package.nix
++++ b/pkgs/by-name/fi/filebrowser/package.nix
+@@ -1,5 +1,5 @@
  {
-   lib,
 -  buildGo123Module,
 +  buildGoModule,
+   buildNpmPackage,
    fetchFromGitHub,
-   versionCheckHook,
-   nix-update-script,
- }:
--buildGo123Module rec {
-+buildGoModule rec {
-   pname = "nak";
-   version = "0.11.2";
+   lib,
+@@ -35,7 +35,7 @@ let
+     '';
+   };
+ in
+-buildGo123Module {
++buildGoModule {
+   pname = "filebrowser";
+   inherit version src;
  

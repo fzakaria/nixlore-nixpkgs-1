@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbox: init at 1.3.7
-Date: Wed, 19 Feb 2025 19:17:32 +0000
-Message-ID: <383450.r2627751906@nixpkgs.nixlore.dev>
-In-Reply-To: <383450@nixpkgs.nixlore.dev>
-References: <383450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Backport 381484 to release 24.11
+Date: Wed, 19 Feb 2025 19:20:52 +0000
+Message-ID: <383388.merged.1739992852@nixpkgs.nixlore.dev>
+In-Reply-To: <383388@nixpkgs.nixlore.dev>
+References: <383388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383450#pullrequestreview-2627751906
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383388
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into release-24.11 as d5e26a04cc8d8894fdb0dd2947396a6d88c72fca.

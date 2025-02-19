@@ -1,15 +1,19 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: percona-server
-Date: Wed, 19 Feb 2025 19:43:57 +0000
-Message-ID: <382556.closed.1739994237@nixpkgs.nixlore.dev>
-In-Reply-To: <382556@nixpkgs.nixlore.dev>
-References: <382556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mautrix-signal: 0.7.5 -> 0.8.0
+Date: Wed, 19 Feb 2025 19:58:30 +0000
+Message-ID: <382616.r2627853217@nixpkgs.nixlore.dev>
+In-Reply-To: <382616@nixpkgs.nixlore.dev>
+References: <382616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382616#pullrequestreview-2627853217
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Changes requested.
+
+@sumnerevans so you'd say that goolm isn't ready to use in production, yet?
+
+If the recommendation from upstream is to stick go olm for the time being, I'd strongly prefer to follow that.

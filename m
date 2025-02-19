@@ -1,44 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syn2mas: 0.13.0 -> 0.14.0
-Date: Wed, 19 Feb 2025 14:23:30 +0000
-Message-ID: <383396.patch.69ff4131e14d@nixpkgs.nixlore.dev>
-In-Reply-To: <383396@nixpkgs.nixlore.dev>
-References: <383396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiothekar: init at 1.0.1
+Date: Wed, 19 Feb 2025 14:24:22 +0000
+Message-ID: <383327.rc1961778548@nixpkgs.nixlore.dev>
+In-Reply-To: <383327.patch.f709c8ec639c@nixpkgs.nixlore.dev>
+References: <383327@nixpkgs.nixlore.dev> <383327.patch.f709c8ec639c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383396/commits/69ff4131e14d21bb6b894a969e9bc8da4d5902a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383327#discussion_r1961778548
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syn2mas/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/au/audiothekar/package.nix b/pkgs/by-name/au/audiothekar/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +buildDotnetModule rec {
+> +  pname = "audiothekar";
+> +  version = "1.0.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "fxsth";
+> +    repo = "audiothekar";
+> +    rev = "v${version}";
 
-diff --git a/pkgs/by-name/sy/syn2mas/package.nix b/pkgs/by-name/sy/syn2mas/package.nix
-index 5a34dacab26e..e38573bc1dd1 100644
---- a/pkgs/by-name/sy/syn2mas/package.nix
-+++ b/pkgs/by-name/sy/syn2mas/package.nix
-@@ -6,18 +6,18 @@
- 
- buildNpmPackage rec {
-   pname = "syn2mas";
--  version = "0.13.0";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "matrix-authentication-service";
-     rev = "v${version}";
--    hash = "sha256-rFex6stw++xNrcCYnYn3N0HrUQd91DAw9QU0R2MUzyQ=";
-+    hash = "sha256-k+om7LfHcVr5ugJAXicFIcz2CNGGEzVb+O8uXdVukpE=";
-   };
- 
-   sourceRoot = "${src.name}/tools/syn2mas";
- 
--  npmDepsHash = "sha256-liwFM3HkZtZTJmaqF/7WvYxf2EKgjNF5xCHP/OxFK/k=";
-+  npmDepsHash = "sha256-n/YkWm4JoXAY6smULQNQDTHGtYkPBXsxfo3BU05zIbA=";
- 
-   dontBuild = true;
- 
+```suggestion
+    tag = "v${version}";
+```

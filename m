@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mautrix-slack: init at 0.1.4
-Date: Wed, 19 Feb 2025 17:18:02 +0000
-Message-ID: <358856.rc1962081120@nixpkgs.nixlore.dev>
-In-Reply-To: <358856.patch.5837cd48c2d5@nixpkgs.nixlore.dev>
-References: <358856@nixpkgs.nixlore.dev> <358856.patch.5837cd48c2d5@nixpkgs.nixlore.dev>
+Date: Wed, 19 Feb 2025 18:15:20 +0000
+Message-ID: <358856.rc1962162672@nixpkgs.nixlore.dev>
+In-Reply-To: <358856.rc1962081120@nixpkgs.nixlore.dev>
+References: <358856@nixpkgs.nixlore.dev> <358856.rc1962081120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358856#discussion_r1962081120
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358856#discussion_r1962162672
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  doInstallCheck = true;
 > +
 
-```suggestion
-
-  passthru = {
-    updateScript = nix-update-script { };
-  };
-
-```
+it literally has this 3 lines above...

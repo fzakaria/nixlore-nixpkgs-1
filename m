@@ -1,29 +1,70 @@
-From: "Krutonium" <Krutonium@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add a built in script for running zink
-Date: Wed, 19 Feb 2025 17:49:43 +0000
-Message-ID: <383444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst: 0.12.0 -> 0.13.0
+Date: Wed, 19 Feb 2025 17:50:54 +0000
+Message-ID: <383433.c2669359330@nixpkgs.nixlore.dev>
+In-Reply-To: <383433@nixpkgs.nixlore.dev>
+References: <383433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383444
-X-GitHub-Login: Krutonium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383433#issuecomment-2669359330
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So when it comes to Laptops with Intel CPU's and nVidia GPU's in a prime relationship, we have this: 
+## `nixpkgs-review` result
 
-https://search.nixos.org/options?channel=24.11&show=hardware.nvidia.prime.offload.enableOffloadCmd&from=0&size=50&sort=relevance&type=packages&query=hardware.nvidia
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Which essentially is a shell script that directs an application to use the nVidia GPU. Seems reasonable.
-
-Zink can in theory be handled in the same way. I would like to propose, and honestly I am not sure where, the inclusion of this script as a boolean toggle:
-
-```
-  zink-run = pkgs.writeShellScriptBin "zink-run" ''
-    env __GLX_VENDOR_LIBRARY_NAME=mesa __EGL_VENDOR_LIBRARY_FILENAMES=/run/opengl-driver/share/glvnd/egl_vendor.d/50_mesa.json MESA_LOADER_DRIVER_OVERRIDE=zink GALLIUM_DRIVER=zink "$@"
-  '';
-```
-Which would add `zink-run` as a command line script that will run any given OpenGL application under zink.
+Command: `nixpkgs-review pr 383433`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/383444
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- typst
+- typst-live
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+
+  :white_check_mark: 4 packages built:
+
+- quarto
+- quartoMinimal
+- typst
+- typst-live
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- quarto
+- quartoMinimal
+- typst
+- typst-live
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- quarto
+- quartoMinimal
+- typst
+- typst-live

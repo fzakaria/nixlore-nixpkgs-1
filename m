@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turso-cli: 0.97.2 -> 0.98.0
-Date: Wed, 19 Feb 2025 19:44:56 +0000
-Message-ID: <383261.merged.1739994296@nixpkgs.nixlore.dev>
-In-Reply-To: <383261@nixpkgs.nixlore.dev>
-References: <383261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] percona-server_8_{0,4}: fix broken symlink
+Date: Wed, 19 Feb 2025 19:45:34 +0000
+Message-ID: <383083.c2669601677@nixpkgs.nixlore.dev>
+In-Reply-To: <383083@nixpkgs.nixlore.dev>
+References: <383083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383261
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383083#issuecomment-2669601677
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd65fc611141f2e3e558c959cd692b9f9507f81f.
+Validation Failed: {"resource":"PullRequest","field":"head","code":"invalid"}

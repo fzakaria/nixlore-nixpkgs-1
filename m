@@ -1,45 +1,51 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libjaylink: Rework package and init module
-Date: Wed, 19 Feb 2025 23:47:43 +0000
-Message-ID: <383510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libjaylink: Grant read-write access to members of jlink group
+Date: Wed, 19 Feb 2025 23:47:44 +0000
+Message-ID: <383510.patch.11097a35cd7a@nixpkgs.nixlore.dev>
+In-Reply-To: <383510@nixpkgs.nixlore.dev>
+References: <383510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383510/commits/11097a35cd7a5d0acaa19ad9aa503cf48d6c7ca5
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+It's unusual to use the plugdev group in NixOS. So instead, give access
+to users in the jlink group. It does not conflict with the uaccess tag,
+which grants access to seat sessions.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
+ nixos/doc/manual/release-notes/rl-2505.section.md | 2 ++
+ pkgs/by-name/li/libjaylink/package.nix            | 3 +++
+ 2 files changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383510
-base-commit: fa0f98b0c82d61d99639f3944aed2bbbfdea1968
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 87bf2c1b1cca..e6862525feba 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -195,6 +195,8 @@
+ 
+ - rename package `wtf` to `wtfutil`.
+ 
++- The udev rules of the libjaylink package require users to be in the `jlink` instead of `plugdev` group now, since the `plugdev` group is very uncommon for NixOS. Alternatively, access is granted to seat sessions.
++
+ - `python3Packages.beancount` was updated to 3.1.0. Previous major version remains available as `python3Packages.beancount_2`.
+ 
+ - `binwalk` was updated to 3.1.0, which has been rewritten in rust. The python module is no longer available.
+diff --git a/pkgs/by-name/li/libjaylink/package.nix b/pkgs/by-name/li/libjaylink/package.nix
+index 0ca4aa2c01ea..83094426194d 100644
+--- a/pkgs/by-name/li/libjaylink/package.nix
++++ b/pkgs/by-name/li/libjaylink/package.nix
+@@ -28,6 +28,9 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     patchShebangs autogen.sh
++
++    substituteInPlace contrib/60-libjaylink.rules \
++      --replace-fail 'GROUP="plugdev"' 'GROUP="jlink"'
+   '';
+ 
+   postInstall = ''

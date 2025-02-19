@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.model-checker: 0.7.17 -> 0.8.2
-Date: Wed, 19 Feb 2025 10:12:06 +0000
-Message-ID: <383304.c2668167908@nixpkgs.nixlore.dev>
-In-Reply-To: <383304@nixpkgs.nixlore.dev>
-References: <383304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.playwrightcapture: 1.27.8 -> 1.28.0, python313Packages.lacuscore: 1.12.10 -> 1.13.0
+Date: Wed, 19 Feb 2025 10:13:15 +0000
+Message-ID: <383301.c2668170663@nixpkgs.nixlore.dev>
+In-Reply-To: <383301@nixpkgs.nixlore.dev>
+References: <383301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383304#issuecomment-2668167908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383301#issuecomment-2668170663
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,20 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 383304`
+Command: `nixpkgs-review pr 383301`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 10 packages built:
 
-- python312Packages.model-checker
-- python312Packages.model-checker.dist
-- python313Packages.model-checker
-- python313Packages.model-checker.dist
+- lacus
+- lacus.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.playwrightcapture
+- python312Packages.playwrightcapture.dist
+- python313Packages.lacuscore
+- python313Packages.lacuscore.dist
+- python313Packages.playwrightcapture
+- python313Packages.playwrightcapture.dist

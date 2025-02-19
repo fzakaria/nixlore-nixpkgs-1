@@ -1,47 +1,41 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3: init at 1.0.8
+Subject: [PATCH 1/1] mdbook-katex: 0.9.2 -> 0.9.3
 Date: Wed, 19 Feb 2025 01:56:22 +0000
-Message-ID: <383201.c2667325973@nixpkgs.nixlore.dev>
-In-Reply-To: <383201@nixpkgs.nixlore.dev>
-References: <383201@nixpkgs.nixlore.dev>
+Message-ID: <383231.patch.0551e55853a4@nixpkgs.nixlore.dev>
+In-Reply-To: <383231@nixpkgs.nixlore.dev>
+References: <383231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383201#issuecomment-2667325973
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383231/commits/0551e55853a4b6f3b54c3d8008d549564af795d7
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 383201`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/md/mdbook-katex/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- t3
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- t3
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- t3
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- t3
+diff --git a/pkgs/by-name/md/mdbook-katex/package.nix b/pkgs/by-name/md/mdbook-katex/package.nix
+index 1771778f5f76..42378e78607a 100644
+--- a/pkgs/by-name/md/mdbook-katex/package.nix
++++ b/pkgs/by-name/md/mdbook-katex/package.nix
+@@ -6,15 +6,15 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "mdbook-katex";
+-  version = "0.9.2";
++  version = "0.9.3";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-O2hFv/9pqrs8cSDvHLAUnXx4mX6TN8hvPLroWgoCgwE=";
++    hash = "sha256-5EYskcYEDZENK7ehws36+5MrTY2rNTXoFnWYOC+LuiQ=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-EoWsjuvvWeAI3OnVRJQT2hwoYq4BNqqvitH9LT0XGnA=";
++  cargoHash = "sha256-j0BdEnPP7/0i1hg7GNgc+F4EeElVm6AZIWZNelYZLIU=";
+ 
+   meta = {
+     description = "Preprocessor for mdbook, rendering LaTeX equations to HTML at build time";

@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.langchain-core: 0.3.31 -> 0.3.35
-Date: Wed, 19 Feb 2025 20:06:46 +0000
-Message-ID: <382206.c2669648913@nixpkgs.nixlore.dev>
-In-Reply-To: <382206@nixpkgs.nixlore.dev>
-References: <382206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/nginx: not "before" ACME certs using DNS validation"
+Date: Wed, 19 Feb 2025 20:16:01 +0000
+Message-ID: <382401.c2669665708@nixpkgs.nixlore.dev>
+In-Reply-To: <382401@nixpkgs.nixlore.dev>
+References: <382401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382206#issuecomment-2669648913
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382401#issuecomment-2669665708
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Am I heading in the wrong direction?
-
-dbx is unfree and requires conflicting constraints. Not sure how to fix it but I would ignore it for now.
+That's a way better fix, let's go with that, thanks.

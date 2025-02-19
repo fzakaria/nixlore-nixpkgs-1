@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] jsonschema-cli: init at 0.29.0
-Date: Wed, 19 Feb 2025 14:28:15 +0000
-Message-ID: <382774.rc1961785868@nixpkgs.nixlore.dev>
+Date: Wed, 19 Feb 2025 14:50:50 +0000
+Message-ID: <382774.rc1961827277@nixpkgs.nixlore.dev>
 In-Reply-To: <382774.rc1958260955@nixpkgs.nixlore.dev>
 References: <382774@nixpkgs.nixlore.dev> <382774.rc1958260955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382774#discussion_r1961785868
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382774#discussion_r1961827277
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +  passthru = {
 > +    tests = {
 
-But then we are already testing if it works, right? So we don't need our own tests, or what is the added benefit?
+It is completely up to their judgment which specs and behaviors should be tested. 
+
+If package maintainers should always monitor and track the testing changes, it seems costly to me.
+
+Thus, I hope adding some essential tests will reduce the reviewing tasks for the package maintainer.
+However, I have much less experience in the role of a package maintainer. I will remove these package-side tests if they are unfit for our workflow. :bow:

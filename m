@@ -1,25 +1,35 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiohttp: 3.11.11 -> 3.11.12
-Date: Wed, 19 Feb 2025 20:22:48 +0000
-Message-ID: <383463.rc1962323775@nixpkgs.nixlore.dev>
-In-Reply-To: <383463.rc1962302656@nixpkgs.nixlore.dev>
-References: <383463@nixpkgs.nixlore.dev> <383463.rc1962302656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] profiles/hardened: deprecate profile
+Date: Wed, 19 Feb 2025 20:23:07 +0000
+Message-ID: <383438.c2669679390@nixpkgs.nixlore.dev>
+In-Reply-To: <383438@nixpkgs.nixlore.dev>
+References: <383438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383463#discussion_r1962323775
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383438#issuecomment-2669679390
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
-> @@ -128,6 +127,12 @@ buildPythonPackage rec {
->        "test_close"
->      ];
->  
-> +  disabledTestPaths = [
-> +    # Imports python-on-whales, which requires dbx (and thus pydantic_1)
+## `nixpkgs-review` result
 
-Fixed. Thank you.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-~~Now I have to sort this out onto staging.~~ Now back onto staging.
+Command: `nixpkgs-review pr 383438`
+
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/13421572889
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- nixos-install-tools
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- nixos-install-tools

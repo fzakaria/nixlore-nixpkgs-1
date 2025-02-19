@@ -1,44 +1,32 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] switch-to-configuration-ng: don't block when the lockfile is already locked
-Date: Wed, 19 Feb 2025 10:35:40 +0000
-Message-ID: <383336.patch.f464592d2779@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] switch-to-configuration: don't block on flock, see 7a56ddaf9d42e9aee8ddbf2d95f9ea82502d094c
+Date: Wed, 19 Feb 2025 10:35:41 +0000
+Message-ID: <383336.patch.1f3351dc1ebb@nixpkgs.nixlore.dev>
 In-Reply-To: <383336@nixpkgs.nixlore.dev>
 References: <383336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383336/commits/f464592d2779933bd2e2f918e239bae217082aaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383336/commits/1f3351dc1ebb907bb1db57090f68a9e9c3b00791
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the lockfile is already locked, stc-ng currently blocks without any
-message indicating what is going on.
-This is very confusing to users, especially because most will not know
-about the lockfile.
-Since the current call blocks, we actually never end up in the else
-branch.
-
-Switching to a non-blocking call, makes sure that we print out an error
-and exit in case the lockfile is already locked by another process,
-which makes it a lot clearer what's going on and gives the user a clue
-as to what to do to unblock the situation.
-
-(cherry picked from commit 7a56ddaf9d42e9aee8ddbf2d95f9ea82502d094c)
+(cherry picked from commit 125edf84247b22c830776cc0cf21c182c2179712)
 ---
- pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs | 2 +-
+ nixos/modules/system/activation/switch-to-configuration.pl | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-index 489259700d21..d24b580e0984 100644
---- a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-+++ b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-@@ -1027,7 +1027,7 @@ fn do_system_switch(action: Action) -> anyhow::Result<()> {
-         die();
-     };
+diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+index 5220f8ef8c09..6edf0b3315e1 100755
+--- a/nixos/modules/system/activation/switch-to-configuration.pl
++++ b/nixos/modules/system/activation/switch-to-configuration.pl
+@@ -95,7 +95,7 @@ if (!-f "/etc/NIXOS" && (read_file("/etc/os-release", err_mode => "quiet") // ""
  
--    let Ok(_lock) = Flock::lock(lock, FlockArg::LockExclusive) else {
-+    let Ok(_lock) = Flock::lock(lock, FlockArg::LockExclusiveNonblock) else {
-         eprintln!("Could not acquire lock");
-         die();
-     };
+ make_path("/run/nixos", { mode => oct(755) });
+ open(my $stc_lock, '>>', '/run/nixos/switch-to-configuration.lock') or die "Could not open lock - $!";
+-flock($stc_lock, LOCK_EX) or die "Could not acquire lock - $!";
++flock($stc_lock, LOCK_EX|LOCK_NB) or die "Could not acquire lock - $!";
+ openlog("nixos", "", LOG_USER);
+ 
+ # run pre-switch checks

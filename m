@@ -1,17 +1,15 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filen-desktop: init at 3.0.41
-Date: Tue, 18 Feb 2025 21:02:27 +0000
-Message-ID: <368948.r2625024053@nixpkgs.nixlore.dev>
-In-Reply-To: <368948@nixpkgs.nixlore.dev>
-References: <368948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alcom: 1.8.2 -> 1.0.1
+Date: Wed, 19 Feb 2025 02:05:06 +0000
+Message-ID: <368786.c2667337309@nixpkgs.nixlore.dev>
+In-Reply-To: <368786@nixpkgs.nixlore.dev>
+References: <368786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368948#pullrequestreview-2625024053
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368786#issuecomment-2667337309
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nadir-ishiguro <nadir-ishiguro@users.noreply.github.com>
+@Scrumplex Did you forget about this, or are you busy atm? Happy to take over if you got something going on rn and have little time for open source.

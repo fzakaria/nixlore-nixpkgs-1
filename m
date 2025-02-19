@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/grub: Undefined subroutine rmtree called at install-grub.pl
-Date: Wed, 19 Feb 2025 07:35:08 +0000
-Message-ID: <383265.c2667746617@nixpkgs.nixlore.dev>
-In-Reply-To: <383265@nixpkgs.nixlore.dev>
-References: <383265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 10.18.0 -> 10.19.0
+Date: Wed, 19 Feb 2025 07:41:31 +0000
+Message-ID: <383237.r2625893967@nixpkgs.nixlore.dev>
+In-Reply-To: <383237@nixpkgs.nixlore.dev>
+References: <383237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383265#issuecomment-2667746617
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383237#pullrequestreview-2625893967
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/383269
+Approved.
+
+Reviewed-by: shyim <shyim@users.noreply.github.com>

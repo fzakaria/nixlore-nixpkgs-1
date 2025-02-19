@@ -1,15 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwarden-desktop: 2025.1.1 -> 2025.2.0
-Date: Wed, 19 Feb 2025 10:47:45 +0000
-Message-ID: <381008.c2668266640@nixpkgs.nixlore.dev>
-In-Reply-To: <381008@nixpkgs.nixlore.dev>
-References: <381008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shards: 0.17.4 -> 0.19.1; migrate to pkgs/by-name
+Date: Wed, 19 Feb 2025 12:46:39 +0000
+Message-ID: <380841.merged.1739969199@nixpkgs.nixlore.dev>
+In-Reply-To: <380841@nixpkgs.nixlore.dev>
+References: <380841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381008#issuecomment-2668266640
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380841
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as it's not merged yet, maybe even update to 2025.2.0? Or is there a reason to separate into another PR?
+Merged into master as 091da28ee068254137e02cc96ccf47e5e5481268.

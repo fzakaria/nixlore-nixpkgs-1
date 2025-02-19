@@ -1,17 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows: build the nixos manual also when doc/ changed
-Date: Wed, 19 Feb 2025 10:54:08 +0000
-Message-ID: <383333.r2626424507@nixpkgs.nixlore.dev>
-In-Reply-To: <383333@nixpkgs.nixlore.dev>
-References: <383333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] breeze-icons: add qtsvg as a propagatedBuildInput
+Date: Wed, 19 Feb 2025 10:56:20 +0000
+Message-ID: <383340.rc1961461729@nixpkgs.nixlore.dev>
+In-Reply-To: <383340.rc1961454022@nixpkgs.nixlore.dev>
+References: <383340@nixpkgs.nixlore.dev> <383340.rc1961454022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383333#pullrequestreview-2626424507
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383340#discussion_r1961461729
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/kde/frameworks/breeze-icons/default.nix b/pkgs/kde/frameworks/breeze-icons/default.nix
+> @@ -11,6 +12,11 @@ mkKdeDerivation {
+>      libxml2
+>    ];
+>  
+> +  # Fixes missing icons in non-qt desktop envirunments
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+amended it

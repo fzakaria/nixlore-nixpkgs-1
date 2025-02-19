@@ -1,47 +1,161 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] reaper-reapack-extension: init at 1.2.5
-Date: Wed, 19 Feb 2025 01:15:53 +0000
-Message-ID: <383221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reaper-reapack-extension: init at 1.2.5
+Date: Wed, 19 Feb 2025 01:15:54 +0000
+Message-ID: <383221.patch.53dd5df0778b@nixpkgs.nixlore.dev>
+In-Reply-To: <383221@nixpkgs.nixlore.dev>
+References: <383221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383221/commits/53dd5df0778bfba9fa040219824ead42006ceec5
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reapack is a package manager for REAPER. Discover, install, and keep up to date your REAPER resources including ReaScripts, JS effects, extensions, themes, language packs, templates, web interfaces and more.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../re/reaper-reapack-extension/darwin.nix    | 36 ++++++++++++
+ .../re/reaper-reapack-extension/linux.nix     | 57 +++++++++++++++++++
+ .../re/reaper-reapack-extension/package.nix   | 27 +++++++++
+ 3 files changed, 120 insertions(+)
+ create mode 100644 pkgs/by-name/re/reaper-reapack-extension/darwin.nix
+ create mode 100644 pkgs/by-name/re/reaper-reapack-extension/linux.nix
+ create mode 100644 pkgs/by-name/re/reaper-reapack-extension/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383221
-base-commit: 9221c9ced1b3164e8a47beb9f3d479ad8d81f6b1
+diff --git a/pkgs/by-name/re/reaper-reapack-extension/darwin.nix b/pkgs/by-name/re/reaper-reapack-extension/darwin.nix
+new file mode 100644
+index 000000000000..d44bf2c324bb
+--- /dev/null
++++ b/pkgs/by-name/re/reaper-reapack-extension/darwin.nix
+@@ -0,0 +1,36 @@
++{
++  stdenvNoCC,
++  fetchurl,
++  pname,
++  version,
++  meta,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  inherit
++    pname
++    version
++    meta
++    ;
++  src = fetchurl {
++    url =
++      let
++        arch = if stdenvNoCC.hostPlatform.system == "x86_64-darwin" then "x86_64" else "arm64";
++      in
++      "https://github.com/cfillion/reapack/releases/download/v${finalAttrs.version}/reaper_reapack-${arch}.dylib";
++    hash =
++      {
++        x86_64-darwin = "sha256-slLzjIWpEzOn4GAcRwb6WdJSVExuQK0cVgHgd7qM4oE=";
++        aarch64-darwin = "sha256-eFKEUuTUWE4Wp/vWVrvTbK78U6TicvRXSWggVAH2Og4=";
++      }
++      .${stdenvNoCC.hostPlatform.system};
++  };
++
++  dontUnpack = true;
++
++  installPhase = ''
++    runHook preInstall
++    install -D * -t $out/UserPlugins
++    runHook postInstall
++  '';
++})
+diff --git a/pkgs/by-name/re/reaper-reapack-extension/linux.nix b/pkgs/by-name/re/reaper-reapack-extension/linux.nix
+new file mode 100644
+index 000000000000..04fd22b25267
+--- /dev/null
++++ b/pkgs/by-name/re/reaper-reapack-extension/linux.nix
+@@ -0,0 +1,57 @@
++{
++  boost,
++  catch2_3,
++  cmake,
++  curl,
++  fetchFromGitHub,
++  git,
++  libxml2,
++  openssl,
++  php,
++  ruby,
++  sqlite,
++  stdenv,
++  zlib,
++
++  pname,
++  version,
++  meta,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  inherit
++    pname
++    version
++    meta
++    ;
++
++  src = fetchFromGitHub {
++    owner = "cfillion";
++    repo = "reapack";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-RhXAjTNAJegeCJaYkvwJedZrXRA92dQ0EeHJr9ngeCg=";
++    fetchSubmodules = true;
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    git
++    php
++    ruby
++  ];
++
++  buildInputs = [
++    boost
++    catch2_3
++    curl
++    libxml2
++    openssl
++    sqlite
++    zlib
++  ];
++
++  cmakeFlags = [ "-Wno-dev" ];
++
++})
+diff --git a/pkgs/by-name/re/reaper-reapack-extension/package.nix b/pkgs/by-name/re/reaper-reapack-extension/package.nix
+new file mode 100644
+index 000000000000..1f5bafa0574c
+--- /dev/null
++++ b/pkgs/by-name/re/reaper-reapack-extension/package.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  stdenvNoCC,
++  callPackage,
++}:
++let
++  p = if stdenvNoCC.hostPlatform.isDarwin then ./darwin.nix else ./linux.nix;
++in
++callPackage p {
++  pname = "reaper-reapack-extension";
++  version = "1.2.5";
++  meta = {
++    description = "Package manager for REAPER";
++    homepage = "https://reapack.com/";
++    license = with lib.licenses; [
++      lgpl3Plus
++      gpl3Plus
++    ];
++    maintainers = with lib.maintainers; [ pancaek ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++      "x86_64-darwin"
++      "aarch64-darwin"
++    ];
++  };
++}

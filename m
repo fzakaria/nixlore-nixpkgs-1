@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unity-test:init at 2.61
-Date: Wed, 19 Feb 2025 07:02:54 +0000
-Message-ID: <381665.r2625804281@nixpkgs.nixlore.dev>
-In-Reply-To: <381665@nixpkgs.nixlore.dev>
-References: <381665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpq: 17.2 -> 17.3
+Date: Wed, 19 Feb 2025 08:40:14 +0000
+Message-ID: <382032.c2667924692@nixpkgs.nixlore.dev>
+In-Reply-To: <382032@nixpkgs.nixlore.dev>
+References: <382032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381665#pullrequestreview-2625804281
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382032#issuecomment-2667924692
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Done in #382282

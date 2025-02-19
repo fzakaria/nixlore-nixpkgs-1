@@ -1,43 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pygithub: 2.5.0 -> 2.6.0
-Date: Wed, 19 Feb 2025 10:35:17 +0000
-Message-ID: <383335.patch.65c78b24274f@nixpkgs.nixlore.dev>
-In-Reply-To: <383335@nixpkgs.nixlore.dev>
-References: <383335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.11] switch-to-configuration-ng: don't block when the lockfile is already locked
+Date: Wed, 19 Feb 2025 10:35:39 +0000
+Message-ID: <383336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383335/commits/65c78b24274f6084d626b5da75cdde0c45b62b0c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383336
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PyGithub/PyGithub/compare/refs/tags/v2.5.0...v2.6.0
+Bot-based backport to `release-24.11`, triggered by a label in #382797.
 
-Changelog: https://github.com/PyGithub/PyGithub/raw/v2.6.0/doc/changes.rst
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/development/python-modules/pygithub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pygithub/default.nix b/pkgs/development/python-modules/pygithub/default.nix
-index 79da899a96c5..1ac544477849 100644
---- a/pkgs/development/python-modules/pygithub/default.nix
-+++ b/pkgs/development/python-modules/pygithub/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "pygithub";
--  version = "2.5.0";
-+  version = "2.6.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "PyGithub";
-     repo = "PyGithub";
-     tag = "v${version}";
--    hash = "sha256-rKa441hiO4M/sC6wxU9yeCu6IQJMZroyi7bad/j6brw=";
-+    hash = "sha256-/j90wLVZyOpukRAWO368+LxoKgnKTOs+gBc2SseNXRg=";
-   };
- 
-   build-system = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/383336
+base-commit: 85be2495bfabc39bc56a7a798d4b5297f750d101

@@ -1,51 +1,31 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/27] treewide: cleanup Python packages' setuptoolsCheckHook-relade attributes
-Date: Wed, 19 Feb 2025 21:58:41 +0000
-Message-ID: <383487@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/27] sl1-to-photon: remove dontUseSetuptoolsCheck specification
+Date: Wed, 19 Feb 2025 21:58:42 +0000
+Message-ID: <383487.patch.683a958ba529@nixpkgs.nixlore.dev>
+In-Reply-To: <383487@nixpkgs.nixlore.dev>
+References: <383487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383487/commits/683a958ba529e709cd1c6da526f708492e8fb04e
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`setuptoolsCheckHook` has been removed following the deprecation of the `setup.py check` command. (See commit 0b0dd33e0ad51b5059008fdfdfdef1510bc049dd ("python312Packages.setuptoolsCheckHook: remove"))
-
-This PR cleans up the remaining, no longer effective, `setuptoolsCheckHook`-related attributes passing to `buildPythonPackage` and `buildPythonApplication`. Most of them are `dontUseSetuptoolsCheck = true;`, while one of them are `nativeCheckInputs` for `setuptoolsCheckPhase`.
-
-Surpasses #124002
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux (Built persepolis, whose `nativeCheckInputs` is removed by this PR.)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+setuptooolsCheckHooks has been removed.
 ---
+ pkgs/applications/misc/sl1-to-photon/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383487
-base-commit: 8b4d2d583511352141028705ae9ecf86b99f79ae
+diff --git a/pkgs/applications/misc/sl1-to-photon/default.nix b/pkgs/applications/misc/sl1-to-photon/default.nix
+index f9bd5c9d0c1f..5c78d28b090e 100644
+--- a/pkgs/applications/misc/sl1-to-photon/default.nix
++++ b/pkgs/applications/misc/sl1-to-photon/default.nix
+@@ -31,7 +31,6 @@ buildPythonApplication rec {
+   ];
+ 
+   format = "setuptools";
+-  dontUseSetuptoolsCheck = true;
+ 
+   installPhase = ''
+     install -D -m 0755 SL1_to_Photon.py $out/bin/${pname}

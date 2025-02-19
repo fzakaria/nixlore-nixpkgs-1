@@ -1,33 +1,31 @@
-From: =?utf-8?q?Jo=C3=A3o_Moreira?= <joaomoreira@gmx.se>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] josm: fix for working on tiling Window managers such as Xmonad
-Date: Wed, 19 Feb 2025 02:10:03 +0000
-Message-ID: <383235.patch.2907d2f837db@nixpkgs.nixlore.dev>
-In-Reply-To: <383235@nixpkgs.nixlore.dev>
-References: <383235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] ffmpeg: fix segfault using libx265
+Date: Wed, 19 Feb 2025 02:11:23 +0000
+Message-ID: <383233.rc1960847142@nixpkgs.nixlore.dev>
+In-Reply-To: <383233.patch.5602e0eefd8e@nixpkgs.nixlore.dev>
+References: <383233@nixpkgs.nixlore.dev> <383233.patch.5602e0eefd8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383235/commits/2907d2f837dbe155dad687853ddbb2ea2f5f135b
-X-GitHub-Login: joaoymoreira
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383233#discussion_r1960847142
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jo/josm/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -472,6 +472,11 @@ stdenv.mkDerivation (finalAttrs: {
+>          url = "https://gitlab.archlinux.org/archlinux/packaging/packages/ffmpeg/-/raw/a02c1a15706ea832c0d52a4d66be8fb29499801a/add-av_stream_get_first_dts-for-chromium.patch";
+>          hash = "sha256-DbH6ieJwDwTjKOdQ04xvRcSLeeLP2Z2qEmqeo8HsPr4=";
+>        })
+> +      # Fix https://github.com/NixOS/nixpkgs/issues/383210
+> +      (fetchpatch2 {
+> +        url = "https://github.com/FFmpeg/FFmpeg/commit/099f88b8641dfc299f3896d17d9addc5b9ae7799.patch";
+> +        hash = "sha256-T9wmV1r0IOnV35pii6JkMkHMs3d4v1Ap1/Hd8FPi/pE=";
 
-diff --git a/pkgs/by-name/jo/josm/package.nix b/pkgs/by-name/jo/josm/package.nix
-index b44109aa1df8..b0432820a45c 100644
---- a/pkgs/by-name/jo/josm/package.nix
-+++ b/pkgs/by-name/jo/josm/package.nix
-@@ -47,7 +47,9 @@ stdenv.mkDerivation rec {
-       # Add libXxf86vm to path because it is needed by at least Kendzi3D plugin
-       makeWrapper ${jre}/bin/java $out/bin/josm \
-         --add-flags "${baseJavaOpts} ${extraJavaOpts} -jar $out/share/josm/josm.jar" \
--        --prefix LD_LIBRARY_PATH ":" '${libXxf86vm}/lib'
-+        --prefix LD_LIBRARY_PATH ":" '${libXxf86vm}/lib' \
-+        --prefix _JAVA_AWT_WM_NONREPARENTING : 1 \
-+        --prefix _JAVA_OPTIONS : "-Dawt.useSystemAAFontSettings=on"
-     '';
- 
-   meta = {
+```suggestion
+      (fetchpatch {
+        url = "https://github.com/FFmpeg/FFmpeg/commit/099f88b8641dfc299f3896d17d9addc5b9ae7799.patch";
+        hash = "sha256-xxx=";
+```
+
+don't use fetchpatch2 unless it is required which it isn't in this case. it is unstable without appending `?full_index=1` to the url given that the line beginning  with `index` in the diffs can change over time.

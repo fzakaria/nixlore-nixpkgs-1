@@ -1,16 +1,17 @@
-From: "VeilSilence" <VeilSilence@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio: fix NVENC
-Date: Wed, 19 Feb 2025 16:11:35 +0000
-Message-ID: <383402.c2669108918@nixpkgs.nixlore.dev>
-In-Reply-To: <383402@nixpkgs.nixlore.dev>
-References: <383402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awesome-wm-widgets: init at 0-unstable-2024-02-15
+Date: Wed, 19 Feb 2025 16:13:35 +0000
+Message-ID: <383413.r2627319934@nixpkgs.nixlore.dev>
+In-Reply-To: <383413@nixpkgs.nixlore.dev>
+References: <383413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383402#issuecomment-2669108918
-X-GitHub-Login: VeilSilence
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383413#pullrequestreview-2627319934
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated pull request. 
-Added `lib.optionals cudaSupport`, because thats how most other apps do like sunshine, ollama etc.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

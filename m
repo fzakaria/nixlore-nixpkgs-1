@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310/python311: fix failing tests with openssl >= 3.4
-Date: Wed, 19 Feb 2025 00:16:49 +0000
-Message-ID: <382794.merged.1739924209@nixpkgs.nixlore.dev>
-In-Reply-To: <382794@nixpkgs.nixlore.dev>
-References: <382794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-latest-unwrapped: 133.0 -> 135.0.1
+Date: Wed, 19 Feb 2025 00:18:37 +0000
+Message-ID: <382826.c2667213260@nixpkgs.nixlore.dev>
+In-Reply-To: <382826@nixpkgs.nixlore.dev>
+References: <382826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382794
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382826#issuecomment-2667213260
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 5cf26c91482ee6a30ab2c859aee3cab52edd68bc.
+As discussed in #382444, version 135.0 (as well as 134.0) appear to be broken, so this should not be merged.

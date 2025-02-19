@@ -1,16 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.whisperx: init at 3.3.2
-Date: Wed, 19 Feb 2025 11:52:11 +0000
-Message-ID: <383191.c2668417576@nixpkgs.nixlore.dev>
-In-Reply-To: <383191@nixpkgs.nixlore.dev>
-References: <383191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] gradle: Drop init-deps.gradle script
+Date: Wed, 19 Feb 2025 12:06:58 +0000
+Message-ID: <383115.c2668464406@nixpkgs.nixlore.dev>
+In-Reply-To: <383115@nixpkgs.nixlore.dev>
+References: <383115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383191#issuecomment-2668417576
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383115#issuecomment-2668464406
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/73cf49b8ad837ade2de76f87eb53fc85ed5d4680/pkgs/development/libraries/ctranslate2/default.nix#L10-L11
-We may need to override ctranslate2 to enable cuda  support.
+Okay, I added some code to remove the keyserver requests from the dependency lock file again and made sure signatures are only added when required. So this is ready for review now, from my  POV.

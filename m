@@ -1,42 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubevela: 1.9.13 -> 1.10.1
-Date: Wed, 19 Feb 2025 05:11:42 +0000
-Message-ID: <383249.patch.483f42905e1e@nixpkgs.nixlore.dev>
-In-Reply-To: <383249@nixpkgs.nixlore.dev>
-References: <383249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/pathWith: keep old typename, to avoid downstream breakage in
+Date: Wed, 19 Feb 2025 05:24:17 +0000
+Message-ID: <383234.c2667539800@nixpkgs.nixlore.dev>
+In-Reply-To: <383234@nixpkgs.nixlore.dev>
+References: <383234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383249/commits/483f42905e1e22a41733707add09aa4bdf068a39
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383234#issuecomment-2667539800
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubevela/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Just so I can learn, what exactly broke: stuff in nixpkgs? Or third party repos that use nixpkgs?
 
-diff --git a/pkgs/by-name/ku/kubevela/package.nix b/pkgs/by-name/ku/kubevela/package.nix
-index d8444e2b6676..019c5c3e2a0d 100644
---- a/pkgs/by-name/ku/kubevela/package.nix
-+++ b/pkgs/by-name/ku/kubevela/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "kubevela";
--  version = "1.9.13";
-+  version = "1.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "kubevela";
-     repo = "kubevela";
-     rev = "v${version}";
--    hash = "sha256-b9N7vEY6AjJmOWySyssW7nrlZ+iFhOzVFmVQGfk/ilw=";
-+    hash = "sha256-McQz9K0l5RVvBF9X9r/p2yzpC463Eyi7jYk1fiWO+TU=";
-   };
- 
--  vendorHash = "sha256-WE5jE58pCXUvIKo+NAQUNrNzxLkUDIuJp2yBqE+8Ors=";
-+  vendorHash = "sha256-hlNGkE3/PzRSdJyyoJdcoDPa6UUUU55z2Ql8tD5dE3I=";
- 
-   ldflags = [
-     "-s" "-w"
+Yeah third party stuff. The problem is essentially that it is not strictly defined what attributes are meant as public api.
+I think `type.name` should belong to the public api if we manage to define the borders at some time.

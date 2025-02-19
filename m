@@ -1,15 +1,27 @@
-From: "jwludzik" <jwludzik@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] intel-npu-driver: init at 1.26.0
-Date: Wed, 19 Feb 2025 08:52:16 +0000
-Message-ID: <382756.c2667950103@nixpkgs.nixlore.dev>
-In-Reply-To: <382756@nixpkgs.nixlore.dev>
-References: <382756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jsonschema-cli: init at 0.29.0
+Date: Wed, 19 Feb 2025 14:28:15 +0000
+Message-ID: <382774.rc1961785868@nixpkgs.nixlore.dev>
+In-Reply-To: <382774.rc1958260955@nixpkgs.nixlore.dev>
+References: <382774@nixpkgs.nixlore.dev> <382774.rc1958260955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382756#issuecomment-2667950103
-X-GitHub-Login: jwludzik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382774#discussion_r1961785868
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NPU firmware is strictly connected with NPU compiler and driver. This is a problem, because whenever you want to use newer driver, ex. upcoming v1.14.0 release, then you should use the same firmware from the release as well. If the firmware is not matched with compiler, then we do not guarantee that all works correctly. Best would be to have a common package - firmware, driver and compiler. That is why the NPU firmware never reached the linux-firmware repository
+> diff --git a/pkgs/by-name/js/jsonschema-cli/package.nix b/pkgs/by-name/js/jsonschema-cli/package.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    versionCheckHook
+> +  ];
+> +  doInstallCheck = true;
+> +  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
+> +  versionCheckProgramArg = [ "--version" ];
+> +
+> +  passthru = {
+> +    tests = {
+
+But then we are already testing if it works, right? So we don't need our own tests, or what is the added benefit?

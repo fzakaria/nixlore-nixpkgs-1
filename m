@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "hakujin" <hakujin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shards: 0.17.4 -> 0.19.1; migrate to pkgs/by-name
-Date: Wed, 19 Feb 2025 12:46:39 +0000
-Message-ID: <380841.merged.1739969199@nixpkgs.nixlore.dev>
-In-Reply-To: <380841@nixpkgs.nixlore.dev>
-References: <380841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shen-sbcl: 3.0.3 -> 39.1
+Date: Wed, 19 Feb 2025 14:18:20 +0000
+Message-ID: <380807.c2668791461@nixpkgs.nixlore.dev>
+In-Reply-To: <380807@nixpkgs.nixlore.dev>
+References: <380807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380841
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380807#issuecomment-2668791461
+X-GitHub-Login: hakujin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 091da28ee068254137e02cc96ccf47e5e5481268.
+@donovanglover is there anything else that needs to happen here? It looks like there is one stuck ofBorg check that has been queued for about 24 hours. Is this typical?

@@ -1,106 +1,51 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] nixVersions.nix_2_26: Add maintainers to scope, use nix_2_24 maintainers
-Date: Wed, 19 Feb 2025 23:44:31 +0000
-Message-ID: <383508.patch.2be4c2c054af@nixpkgs.nixlore.dev>
-In-Reply-To: <383508@nixpkgs.nixlore.dev>
-References: <383508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP: nixVersions.git 2.25pre -> 2.27.0pre
+Date: Wed, 19 Feb 2025 23:47:40 +0000
+Message-ID: <383509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383508/commits/2be4c2c054af250afdcf1edc415ff5a593473695
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383509
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix/default.nix                | 2 +-
- .../package-management/nix/vendor/2_26/componentized.nix     | 2 ++
- .../nix/vendor/2_26/packaging/components.nix                 | 5 +++--
- .../nix/vendor/2_26/packaging/everything.nix                 | 4 +++-
- 4 files changed, 9 insertions(+), 4 deletions(-)
+Update nixVersions.git to 2.27pre, re-using the 2_26 build stuff
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 810ba49fd27d..f6cb97c7d157 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -187,7 +187,7 @@ in lib.makeExtensible (self: ({
-     self_attribute_name = "nix_2_25";
-   };
- 
--  nix_2_26 = addTests "nix_2_26" (callPackage ./vendor/2_26/componentized.nix { });
-+  nix_2_26 = addTests "nix_2_26" (callPackage ./vendor/2_26/componentized.nix { inherit (self.nix_2_24.meta) maintainers; });
- 
-   git = common rec {
-     version = "2.25.0";
-diff --git a/pkgs/tools/package-management/nix/vendor/2_26/componentized.nix b/pkgs/tools/package-management/nix/vendor/2_26/componentized.nix
-index 5ac269dda488..fc1dcf394e3b 100644
---- a/pkgs/tools/package-management/nix/vendor/2_26/componentized.nix
-+++ b/pkgs/tools/package-management/nix/vendor/2_26/componentized.nix
-@@ -6,6 +6,7 @@
-   newScope,
-   pkgs,
-   stdenv,
-+  maintainers,
-   ...
- }:
- let
-@@ -27,6 +28,7 @@ let
-         f = import ./packaging/components.nix {
-           inherit
-             lib
-+            maintainers
-             officialRelease
-             pkgs
-             src
-diff --git a/pkgs/tools/package-management/nix/vendor/2_26/packaging/components.nix b/pkgs/tools/package-management/nix/vendor/2_26/packaging/components.nix
-index 98a2f1026bea..f65370e12490 100644
---- a/pkgs/tools/package-management/nix/vendor/2_26/packaging/components.nix
-+++ b/pkgs/tools/package-management/nix/vendor/2_26/packaging/components.nix
-@@ -3,6 +3,7 @@
-   pkgs,
-   src,
-   officialRelease,
-+  maintainers,
- }:
- 
- scope:
-@@ -195,7 +196,7 @@ let
-           environments.
-         '';
-       license = prevAttrs.meta.license or lib.licenses.lgpl21Plus;
--      maintainers = prevAttrs.meta.maintainers or [ ] ++ lib.teams.nix.members;
-+      maintainers = prevAttrs.meta.maintainers or [ ] ++ scope.maintainers;
-       platforms = prevAttrs.meta.platforms or (lib.platforms.unix ++ lib.platforms.windows);
-     };
-   };
-@@ -217,7 +218,7 @@ in
- {
-   version = baseVersion + versionSuffix;
-   inherit versionSuffix;
--  maintainers = lib.teams.nix.members;
-+  inherit maintainers;
- 
-   inherit filesetToSource;
- 
-diff --git a/pkgs/tools/package-management/nix/vendor/2_26/packaging/everything.nix b/pkgs/tools/package-management/nix/vendor/2_26/packaging/everything.nix
-index 0ff50ab5862c..aab58cc82509 100644
---- a/pkgs/tools/package-management/nix/vendor/2_26/packaging/everything.nix
-+++ b/pkgs/tools/package-management/nix/vendor/2_26/packaging/everything.nix
-@@ -4,6 +4,8 @@
-   lndir,
-   buildEnv,
- 
-+  maintainers,
-+
-   nix-util,
-   nix-util-c,
-   nix-util-tests,
-@@ -217,7 +219,7 @@ stdenv.mkDerivation (finalAttrs: {
-     longDescription = nix-cli.meta.longDescription;
-     homepage = nix-cli.meta.homepage;
-     license = nix-cli.meta.license;
--    maintainers = lib.teams.nix.members;
-+    maintainers = maintainers;
-     platforms = nix-cli.meta.platforms;
-     outputsToInstall = [
-       "out"
+WIP (doesn't set the version suffix properly)
+
+supersedes #359030 ?
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383509
+base-commit: 77cd65abfb9f2076e238780ac1c0f3e5d111033d

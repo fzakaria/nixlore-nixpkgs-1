@@ -1,17 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio: fix NVENC
-Date: Wed, 19 Feb 2025 14:59:40 +0000
-Message-ID: <383402.c2668906146@nixpkgs.nixlore.dev>
-In-Reply-To: <383402@nixpkgs.nixlore.dev>
-References: <383402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] imv: pin icu to 7.5
+Date: Wed, 19 Feb 2025 15:00:23 +0000
+Message-ID: <383369.c2668908720@nixpkgs.nixlore.dev>
+In-Reply-To: <383369@nixpkgs.nixlore.dev>
+References: <383369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383402#issuecomment-2668906146
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383369#issuecomment-2668908720
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome! Thank you! I currently don't have access to my machine with a nvidia GPU so I couldn't address this yet. Unfortunately that also means I can't review this this right now. If anybody could test this I will gladly merge.
+## `nixpkgs-review` result
 
-One thing: The commit title should be same as you have correctly selected for this PR. We can also fix this by squashing though.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383369`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- imv
+- imv.man

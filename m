@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bashFHS: bypass by-name check
-Date: Wed, 19 Feb 2025 09:10:25 +0000
-Message-ID: <383280.c2667996133@nixpkgs.nixlore.dev>
-In-Reply-To: <383280@nixpkgs.nixlore.dev>
-References: <383280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrapQtAppsHook: actually use makeQtWrapper for symlinks
+Date: Wed, 19 Feb 2025 09:13:30 +0000
+Message-ID: <383082.c2668003516@nixpkgs.nixlore.dev>
+In-Reply-To: <383082@nixpkgs.nixlore.dev>
+References: <383082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383280#issuecomment-2667996133
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383082#issuecomment-2668003516
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This problem was ignored in the original PR to master, so I think it would also be fine to ignore for staging. Check the logs of the failing CI check to see whether it  would break when merged (if it's just this, it shouldn't)
+I'll try to get the number of affected package INSIDE nixpkgs.
+
+There are affected packages OUTSIDE nixpkgs though.  For example, one of my personal packages is affected, which causes me to discover this bug.

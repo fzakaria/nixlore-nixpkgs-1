@@ -1,36 +1,37 @@
 From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/50] traefik: unpin go
-Date: Wed, 19 Feb 2025 09:48:39 +0000
-Message-ID: <383299.patch.a864db793b4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/50] gitea-actions-runner: unpin go
+Date: Wed, 19 Feb 2025 09:48:40 +0000
+Message-ID: <383299.patch.679462fbeced@nixpkgs.nixlore.dev>
 In-Reply-To: <383299@nixpkgs.nixlore.dev>
 References: <383299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383299/commits/a864db793b4b8958641141e71cbeda58c06f5363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383299/commits/679462fbeceda184a2cbc1c59c036b99a7af3b22
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tr/traefik/package.nix | 4 ++--
+ pkgs/by-name/gi/gitea-actions-runner/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/tr/traefik/package.nix b/pkgs/by-name/tr/traefik/package.nix
-index 43309734f1ac..b33501a26d9e 100644
---- a/pkgs/by-name/tr/traefik/package.nix
-+++ b/pkgs/by-name/tr/traefik/package.nix
-@@ -1,11 +1,11 @@
+diff --git a/pkgs/by-name/gi/gitea-actions-runner/package.nix b/pkgs/by-name/gi/gitea-actions-runner/package.nix
+index d84c0de480b2..8633945c85d8 100644
+--- a/pkgs/by-name/gi/gitea-actions-runner/package.nix
++++ b/pkgs/by-name/gi/gitea-actions-runner/package.nix
+@@ -1,12 +1,12 @@
  {
    lib,
-   fetchzip,
+   fetchFromGitea,
 -  buildGo123Module,
 +  buildGoModule,
-   nixosTests,
+   testers,
+   gitea-actions-runner,
  }:
  
 -buildGo123Module rec {
 +buildGoModule rec {
-   pname = "traefik";
-   version = "3.3.3";
+   pname = "gitea-actions-runner";
+   version = "0.2.11";
  

@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_6_12: 6.12.14 -> 6.12.15
-Date: Wed, 19 Feb 2025 10:06:11 +0000
-Message-ID: <383064.c2668152730@nixpkgs.nixlore.dev>
-In-Reply-To: <383064@nixpkgs.nixlore.dev>
-References: <383064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.solis-sensor: 3.8.1 -> 3.9.0
+Date: Wed, 19 Feb 2025 10:09:53 +0000
+Message-ID: <383250.r2626281761@nixpkgs.nixlore.dev>
+In-Reply-To: <383250@nixpkgs.nixlore.dev>
+References: <383250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383064#issuecomment-2668152730
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383250#pullrequestreview-2626281761
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #383317
+Approved.
+
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>

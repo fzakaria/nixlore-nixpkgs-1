@@ -1,61 +1,54 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "John Chadwick" <john@jchw.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ghidra, ghidra-bin: 11.3 -> 11.3.1
-Date: Wed, 19 Feb 2025 21:05:41 +0000
-Message-ID: <383479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ghidra: 11.3 -> 11.3.1
+Date: Wed, 19 Feb 2025 21:05:42 +0000
+Message-ID: <383479.patch.8d94befdfd62@nixpkgs.nixlore.dev>
+In-Reply-To: <383479@nixpkgs.nixlore.dev>
+References: <383479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383479/commits/8d94befdfd62a53f99adb09b1b62b5af9c143c6e
 X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like a very minor update, none of the patches need rebasing, just bump versions/hashes/deps.
-
-- [Release Page](https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_11.3.1_build)
-- [What's New](https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_11.3.1_build/Ghidra/Configurations/Public_Release/src/global/docs/WhatsNew.md)
-- [Change History](https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_11.3.1_build/Ghidra/Configurations/Public_Release/src/global/docs/ChangeHistory.md)
-- [Installation Guide](https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_11.3.1_build/GhidraDocs/InstallationGuide.md)
-- https://github.com/NationalSecurityAgency/ghidra/compare/Ghidra_11.3_build...Ghidra_11.3.1_build
-
-Tested with all extensions on Linux x86-64 using:
-```
-$ nix repl
-nix-repl> :l .
-...
-nix-repl> :u ghidra.withExtensions (a: (map (key: builtins.getAttr key a) (builtins.attrNames a)))
-$ ghidra
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/ghidra/build.nix | 4 ++--
+ pkgs/tools/security/ghidra/deps.json | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383479
-base-commit: 373faab696f235dfe6ba9b6cc98e14a52804f0c5
+diff --git a/pkgs/tools/security/ghidra/build.nix b/pkgs/tools/security/ghidra/build.nix
+index 37c55ae43bdf..29d39f5dab97 100644
+--- a/pkgs/tools/security/ghidra/build.nix
++++ b/pkgs/tools/security/ghidra/build.nix
+@@ -20,7 +20,7 @@
+ let
+   pkg_path = "$out/lib/ghidra";
+   pname = "ghidra";
+-  version = "11.3";
++  version = "11.3.1";
+ 
+   releaseName = "NIX";
+   distroPrefix = "ghidra_${version}_${releaseName}";
+@@ -28,7 +28,7 @@ let
+     owner = "NationalSecurityAgency";
+     repo = "Ghidra";
+     rev = "Ghidra_${version}_build";
+-    hash = "sha256-N4uwAGs/dnnskuBX960BxrMv0Z8vlKt6EPor4qRqgJk=";
++    hash = "sha256-2VOuEOLFDHMuN/xqhSofeCMVvCvLI7CGFq21qdwQetA=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+diff --git a/pkgs/tools/security/ghidra/deps.json b/pkgs/tools/security/ghidra/deps.json
+index dcb362d06b72..328cdeebf315 100644
+--- a/pkgs/tools/security/ghidra/deps.json
++++ b/pkgs/tools/security/ghidra/deps.json
+@@ -103,7 +103,7 @@
+    "tar.gz": "sha256-FzNmYFJZqD3BicQyf/TDclSv7WW0+GbL2KXvLqRJ6PM="
+   }
+  },
+- "https://github.com/NationalSecurityAgency/ghidra-data/raw/Ghidra_11.3": {
++ "https://github.com/NationalSecurityAgency/ghidra-data/raw/Ghidra_11.3.1": {
+   "FunctionID/vs2012_x64": {
+    "fidb": "sha256-1OmKs/eQuDF5MhhDC7oNiySl+/TaZbDB/6jLDPvrDNw="
+   },

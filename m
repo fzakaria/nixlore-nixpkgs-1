@@ -1,27 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlTestHook: add sandbox profile for Darwin
-Date: Wed, 19 Feb 2025 13:59:34 +0000
-Message-ID: <383377.rc1961734491@nixpkgs.nixlore.dev>
-In-Reply-To: <383377.rc1961718290@nixpkgs.nixlore.dev>
-References: <383377@nixpkgs.nixlore.dev> <383377.rc1961718290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] another-redis-desktop-manager: init at 1.7.1
+Date: Wed, 19 Feb 2025 14:01:13 +0000
+Message-ID: <383343.c2668744862@nixpkgs.nixlore.dev>
+In-Reply-To: <383343@nixpkgs.nixlore.dev>
+References: <383343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383377#discussion_r1961734491
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383343#issuecomment-2668744862
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/postgresqlTestHook/package.nix b/pkgs/by-name/po/postgresqlTestHook/package.nix
-> @@ -1,8 +1,18 @@
-> [...]
->      simple = callPackage ./test.nix { };
->    };
-> -} ./postgresql-test-hook.sh
-> +} ./postgresql-test-hook.sh).overrideAttrs
-> +  # For shared memory on Darwin.
-> +  # TODO: perhaps always use mmap? I assume it should be available in sandbox.
-> +  # https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-SHARED-MEMORY-TYPE
-> +  # https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-DYNAMIC-SHARED-MEMORY-TYPE
-
-If it's not about that, what is it about then? What kind of error are you getting that is solved by doing this?
+@joyanhui please do not close and open a new PR at every suggested change. You should instead just squash your commits and force push.

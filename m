@@ -1,15 +1,15 @@
-From: "cjshearer" <cjshearer@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_ideamaker_4.3.3.6560_=E2=86=92_5.1.4.8480?=
-Date: Wed, 19 Feb 2025 12:35:36 +0000
-Message-ID: <382796.c2668529197@nixpkgs.nixlore.dev>
-In-Reply-To: <382796@nixpkgs.nixlore.dev>
-References: <382796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] stalwart-mail-webadmin: top-level alias for hydra build
+Date: Wed, 19 Feb 2025 16:06:43 +0000
+Message-ID: <382890.merged.1739981203@nixpkgs.nixlore.dev>
+In-Reply-To: <382890@nixpkgs.nixlore.dev>
+References: <382890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382796#issuecomment-2668529197
-X-GitHub-Login: cjshearer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382890
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well now I'm _very_ interested to try that out. I have spent countless hours trying to use nix's qt libs instead of the bundled ones, but the best I've gotten historically are runtime errors for missing symbols due to version mismatches (e.g. libQt5Core has `_ZdlPvm@CXXABI_1.3.9`, but ideamaker wants `_ZdlPvm@@Qt_5`).
+Merged into release-24.11 as 4025034ab2907414e07704241735d1106c19a87b.

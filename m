@@ -1,27 +1,27 @@
-From: "jaroslavpesek" <jaroslavpesek@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libfds: init at 0.5.0
-Date: Wed, 19 Feb 2025 09:53:18 +0000
-Message-ID: <383140.rc1961336455@nixpkgs.nixlore.dev>
-In-Reply-To: <383140.patch.3daceab3ef04@nixpkgs.nixlore.dev>
-References: <383140@nixpkgs.nixlore.dev> <383140.patch.3daceab3ef04@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chow-multitool: init at 1.1.0
+Date: Wed, 19 Feb 2025 10:05:06 +0000
+Message-ID: <383187.rc1961356948@nixpkgs.nixlore.dev>
+In-Reply-To: <383187.patch.cddf315fe3ee@nixpkgs.nixlore.dev>
+References: <383187@nixpkgs.nixlore.dev> <383187.patch.cddf315fe3ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383140#discussion_r1961336455
-X-GitHub-Login: jaroslavpesek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383187#discussion_r1961356948
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libfds/package.nix b/pkgs/by-name/li/libfds/package.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/by-name/ch/chow-multitool/package.nix b/pkgs/by-name/ch/chow-multitool/package.nix
+> @@ -0,0 +1,120 @@
 > [...]
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  passthru.updateScript = nix-update-script { };
+> +    ]
+> +  );
 > +
 > +  meta = {
-> +    description = "Components for parsing and processing IPFIX Messages";
-> +    homepage = "https://github.com/CESNET/libfds";
-> +    changelog = "https://github.com/CESNET/libfds/releases/tag/v${version}";
+> +    homepage = "https://github.com/Chowdhury-DSP/ChowMultiTool";
+> +    description = "Multi-Tool Audio Plugin";
+> +    license = with lib.licenses; [ gpl3Only ];
+> +    maintainers = with lib.maintainers; [ ];
 
-i added changelog link
+Please add yourself as a maintainer or add someone who is willing to adopt this package

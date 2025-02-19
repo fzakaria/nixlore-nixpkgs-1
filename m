@@ -1,29 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tech-supporter" <tech-supporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310/python311: fix failing tests with openssl >= 3.4
-Date: Tue, 18 Feb 2025 23:29:28 +0000
-Message-ID: <382794.rc1960732725@nixpkgs.nixlore.dev>
-In-Reply-To: <382794.patch.964b5727cb21@nixpkgs.nixlore.dev>
-References: <382794@nixpkgs.nixlore.dev> <382794.patch.964b5727cb21@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_ideamaker_4.3.3.6560_=E2=86=92_5.1.4.8480?=
+Date: Wed, 19 Feb 2025 00:12:57 +0000
+Message-ID: <382796.c2667206543@nixpkgs.nixlore.dev>
+In-Reply-To: <382796@nixpkgs.nixlore.dev>
+References: <382796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382794#discussion_r1960732725
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382796#issuecomment-2667206543
+X-GitHub-Login: tech-supporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-> @@ -299,6 +299,15 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    # fix failing tests with openssl >= 3.4
-> +    # https://github.com/python/cpython/pull/127361
-> +  ] ++ optionals (pythonAtLeast "3.10" && pythonOlder "3.11") [
-> +    ./3.10/raise-OSError-for-ERR_LIB_SYS.patch
-> +  ] ++ optionals (pythonAtLeast "3.11" && pythonOlder "3.12") [
-> +    (fetchpatch {
-> +      url = "https://github.com/python/cpython/commit/f4b31edf2d9d72878dab1f66a36913b5bcc848ec.patch";
-> +      sha256 = "sha256-w7zZMp0yqyi4h5oG8sK4z9BwNEkqg4Ar+en3nlWcxh0=";
+> > [@cjshearer](https://github.com/cjshearer)
+> > I've had a "working" derivation for a while, cobbled together by copy pasting bits and pieces from other packages. There are some minor issues with theming and loading the example files but it slices.
+> 
+> I'm curious, did you go the appimage route? What does your derivation look like?
 
-```suggestion
-      hash = "sha256-w7zZMp0yqyi4h5oG8sK4z9BwNEkqg4Ar+en3nlWcxh0=";
-```
+I have the derivation on a public repo of mine: https://github.com/tech-supporter/nixos-ideamaker/blob/main/derivation.nix
+
+It unpacks a .deb and does some patching and what not

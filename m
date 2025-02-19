@@ -1,93 +1,46 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/tests/servo: init
-Date: Wed, 19 Feb 2025 22:50:00 +0000
-Message-ID: <383495.patch.f962ad853bf6@nixpkgs.nixlore.dev>
-In-Reply-To: <383495@nixpkgs.nixlore.dev>
-References: <383495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wsjtx: 2.6.1 -> 2.7.0
+Date: Wed, 19 Feb 2025 22:51:12 +0000
+Message-ID: <383496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383495/commits/f962ad853bf67977e9eb4527287a7373c18c5147
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383496
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix         |  1 +
- nixos/tests/servo.nix             | 28 ++++++++++++++++++++++++++++
- pkgs/by-name/se/servo/package.nix |  8 +++++++-
- 3 files changed, 36 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/servo.nix
+## Things done
+Changelog: https://wsjt.sourceforge.io/wsjtx-doc/Release_Notes_2.7.0.txt
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 65fdf19f6fdc..bfb9940bd254 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -953,6 +953,7 @@ in {
-   seatd = handleTest ./seatd.nix {};
-   send = runTest ./send.nix;
-   service-runner = handleTest ./service-runner.nix {};
-+  servo = runTest ./servo.nix;
-   shadps4 = runTest ./shadps4.nix;
-   sftpgo = runTest ./sftpgo.nix;
-   sfxr-qt = handleTest ./sfxr-qt.nix {};
-diff --git a/nixos/tests/servo.nix b/nixos/tests/servo.nix
-new file mode 100644
-index 000000000000..090b1e5b28c4
---- /dev/null
-+++ b/nixos/tests/servo.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+{
-+  name = "servo";
-+
-+  meta.maintainers = with lib.maintainers; [ hexa ];
-+
-+  nodes.machine = {
-+    imports = [ ./common/x11.nix ];
-+
-+    environment.systemPackages = with pkgs; [ servo ];
-+  };
-+
-+  enableOCR = true;
-+
-+  testScript = ''
-+    machine.wait_for_x()
-+
-+    with subtest("Wait until Servo has finished loading the Valgrind docs page"):
-+      machine.execute("xterm -e 'servo file://${pkgs.valgrind.doc}/share/doc/valgrind/html/index.html' >&2 &");
-+      machine.wait_for_window("Valgrind")
-+      machine.wait_for_text("Quick Start Guide")
-+  '';
-+
-+}
-diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
-index 4aa2f6733747..230437090a66 100644
---- a/pkgs/by-name/se/servo/package.nix
-+++ b/pkgs/by-name/se/servo/package.nix
-@@ -36,6 +36,9 @@
-   vulkan-loader,
-   wayland,
-   xorg,
-+
-+  # tests
-+  nixosTests,
- }:
- 
- let
-@@ -143,7 +146,10 @@ rustPlatform.buildRustPackage {
-       --prefix LD_LIBRARY_PATH : ${runtimePaths}
-   '';
- 
--  passthru.updateScript = ./update.sh;
-+  passthru = {
-+    updateScript = ./update.sh;
-+    tests = { inherit (nixosTests) servo; };
-+  };
- 
-   meta = {
-     description = "The embeddable, independent, memory-safe, modular, parallel web rendering engine";
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383496
+base-commit: a7abebc31a8f60011277437e000eebcc01702b9f

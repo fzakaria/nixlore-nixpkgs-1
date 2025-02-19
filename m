@@ -1,91 +1,53 @@
-From: "Dom Rodriguez" <shymega@shymega.org.uk>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildbox: init at 1.3.7
-Date: Wed, 19 Feb 2025 18:17:30 +0000
-Message-ID: <383450.patch.e8eec7ac439b@nixpkgs.nixlore.dev>
-In-Reply-To: <383450@nixpkgs.nixlore.dev>
-References: <383450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildstream: init at 2.4.1
+Date: Wed, 19 Feb 2025 18:19:17 +0000
+Message-ID: <383451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383450/commits/e8eec7ac439b37776f98f4ebc368067cb383a9eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383451
 X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buildbox/package.nix | 66 ++++++++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
- create mode 100644 pkgs/by-name/bu/buildbox/package.nix
+Requires #383450 to be merged first for this to build and pass CI.
 
-diff --git a/pkgs/by-name/bu/buildbox/package.nix b/pkgs/by-name/bu/buildbox/package.nix
-new file mode 100644
-index 000000000000..eae793cf4599
---- /dev/null
-+++ b/pkgs/by-name/bu/buildbox/package.nix
-@@ -0,0 +1,66 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  bubblewrap,
-+  makeBinaryWrapper,
-+  cmake,
-+  pkg-config,
-+  ninja,
-+  grpc,
-+  gbenchmark,
-+  gtest,
-+  protobuf,
-+  glog,
-+  nlohmann_json,
-+  zlib,
-+  openssl,
-+  libuuid,
-+  tomlplusplus,
-+  fuse3,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "buildbox";
-+  version = "1.3.7";
-+
-+  src = fetchFromGitLab {
-+    owner = "BuildGrid";
-+    repo = "buildbox/buildbox";
-+    tag = finalAttrs.version;
-+    hash = "sha256-US0qJrKoAYR4rMmolC8jx7IpQ2PiHZy7L2bog+I3G48=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    makeBinaryWrapper
-+    ninja
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    bubblewrap
-+    fuse3
-+    gbenchmark
-+    glog
-+    grpc
-+    gtest
-+    libuuid
-+    nlohmann_json
-+    openssl
-+    protobuf
-+    tomlplusplus
-+    zlib
-+  ];
-+
-+  postFixup = ''
-+    makeWrapper $out/bin/buildbox-run-bubblewrap $out/bin/buildbox-run --prefix PATH : ${lib.makeBinPath [ bubblewrap ]}
-+  '';
-+
-+  meta = {
-+    description = "Set of tools for remote worker build execution";
-+    homepage = "https://gitlab.com/BuildGrid/buildbox/";
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ shymega ];
-+  };
-+})
+Buildstream is used for freedesktop-sdk, GNOME OS, and other projects. I have only packaged v2 of Buildstream, as v1 is now EOL and will not build on Python >= 3.11.x.
+
+The homepage of Buildstream is here: https://buildstream.build/
+
+I have tested it at work, and it works as expected on x86_64-linux.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383451
+base-commit: 45a7d8f467db1ed3ec1c6498d413be9d5636a9e3

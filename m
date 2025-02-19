@@ -1,17 +1,38 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oci-containers: support rootless containers & healthchecks
-Date: Wed, 19 Feb 2025 17:57:46 +0000
-Message-ID: <368565.c2669375364@nixpkgs.nixlore.dev>
-In-Reply-To: <368565@nixpkgs.nixlore.dev>
-References: <368565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyoxigraph: init at 0.4.5
+Date: Wed, 19 Feb 2025 20:34:34 +0000
+Message-ID: <368568.c2669700654@nixpkgs.nixlore.dev>
+In-Reply-To: <368568@nixpkgs.nixlore.dev>
+References: <368568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368565#issuecomment-2669375364
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368568#issuecomment-2669700654
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5225
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 368568`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pyoxigraph
+- python312Packages.pyoxigraph.dist
+- python313Packages.pyoxigraph
+- python313Packages.pyoxigraph.dist
+
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pyoxigraph
+- python312Packages.pyoxigraph.dist
+- python313Packages.pyoxigraph
+- python313Packages.pyoxigraph.dist

@@ -1,17 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stig: fix evaluation dropping check dependency `python3Packages.asynctest`
-Date: Wed, 19 Feb 2025 20:49:47 +0000
-Message-ID: <383465.c2669729192@nixpkgs.nixlore.dev>
-In-Reply-To: <383465@nixpkgs.nixlore.dev>
-References: <383465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml: 2.13.5 -> 2.13.6
+Date: Wed, 19 Feb 2025 20:50:32 +0000
+Message-ID: <383307.r2627951911@nixpkgs.nixlore.dev>
+In-Reply-To: <383307@nixpkgs.nixlore.dev>
+References: <383307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383465#issuecomment-2669729192
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383307#pullrequestreview-2627951911
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the upstream author, [stig no longer has no tests since asynctest died](https://github.com/rndusr/stig/issues/206#issuecomment-2669636320).
+Approved.
 
-Let's also drop `preCheck` and other check-related attributes.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

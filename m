@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdp-tools: 1.5.1 -> 1.5.2
-Date: Wed, 19 Feb 2025 13:41:13 +0000
-Message-ID: <383384.patch.5ac4d80efa2e@nixpkgs.nixlore.dev>
-In-Reply-To: <383384@nixpkgs.nixlore.dev>
-References: <383384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postgresqlTestHook: add sandbox profile for Darwin
+Date: Wed, 19 Feb 2025 13:42:50 +0000
+Message-ID: <383377.rc1961706072@nixpkgs.nixlore.dev>
+In-Reply-To: <383377.rc1961691063@nixpkgs.nixlore.dev>
+References: <383377@nixpkgs.nixlore.dev> <383377.rc1961691063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383384/commits/5ac4d80efa2e5517fdc8ad7d0c23f78ebe5e86d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383377#discussion_r1961706072
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/xdp-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/hooks/postgresql-test-hook.section.md b/doc/hooks/postgresql-test-hook.section.md
+> @@ -44,7 +44,9 @@ Bash-only variables:
+>   - `postgresqlTestSetupSQL`: SQL commands to run as database administrator after startup, default: statements that create `$PGUSER` and `$PGDATABASE`.
+>   - `postgresqlTestSetupCommands`: bash commands to run after database start, defaults to running `$postgresqlTestSetupSQL` as database administrator.
+>   - `postgresqlEnableTCP`: set to `1` to enable TCP listening. Flaky; not recommended.
+> + - `postgresqlInitCommands`: defaults to `initdb --username=postgres --auth=trust --no-sync --no-instructions`.
+>   - `postgresqlStartCommands`: defaults to `pg_ctl start`.
+> + - `postgresqlStopCommands`: defaults to `pg_ctl stop --mode=immediate`.
 
-diff --git a/pkgs/tools/networking/xdp-tools/default.nix b/pkgs/tools/networking/xdp-tools/default.nix
-index 9e1c0fbae7ec..78b0b01603de 100644
---- a/pkgs/tools/networking/xdp-tools/default.nix
-+++ b/pkgs/tools/networking/xdp-tools/default.nix
-@@ -16,13 +16,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "xdp-tools";
--  version = "1.5.1";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "xdp-project";
-     repo = "xdp-tools";
-     rev = "v${version}";
--    hash = "sha256-1MLF5nurs4Yz5jZKIA2wLLbLuYjS+gY1ZZEL4h1C3Xw=";
-+    hash = "sha256-NJawacCrmTuRXsOiAOMD8RaljPnuPFISoWEgiDcInw8=";
-   };
- 
-   outputs = [
+Hm, I can imagine a few scenarios where it might be useful. Perhaps to change shutdown mode to test that graceful shutdown does not fail? Anyway, it isn’t really different from existing configurable commands (like `postgresqlStartCommands`), so not much more to maintain.

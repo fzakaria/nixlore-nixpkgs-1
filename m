@@ -1,47 +1,259 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chore: move meta option to top level in many modules
-Date: Wed, 19 Feb 2025 20:05:44 +0000
-Message-ID: <383471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chore: move meta option to top level in many modules
+Date: Wed, 19 Feb 2025 20:05:45 +0000
+Message-ID: <383471.patch.e0d1b49a4678@nixpkgs.nixlore.dev>
+In-Reply-To: <383471@nixpkgs.nixlore.dev>
+References: <383471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383471/commits/e0d1b49a4678d9a4f2ff9c362122756b56c41f13
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the docs (see https://nixos.org/manual/nixos/unstable/#sec-meta-attributes), meta is a top level attribute like options and config. This commit moves the meta option to the top level.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/image/repart.nix                     | 11 +++++------
+ nixos/modules/security/isolate.nix                 |  4 ++--
+ nixos/modules/security/please.nix                  |  2 --
+ nixos/modules/services/misc/devpi-server.nix       |  4 ++--
+ nixos/modules/services/networking/ntp/chrony.nix   | 10 +++++-----
+ nixos/modules/services/networking/ntp/ntpd.nix     |  4 ++--
+ nixos/modules/services/networking/ntp/openntpd.nix |  3 ++-
+ nixos/modules/services/networking/stunnel.nix      | 14 +++++++-------
+ .../modules/services/networking/whoogle-search.nix |  4 ++--
+ nixos/modules/services/networking/xandikos.nix     |  3 ++-
+ .../services/web-apps/immich-public-proxy.nix      |  3 +--
+ nixos/modules/services/web-apps/immich.nix         |  3 +--
+ nixos/modules/services/web-apps/trilium.nix        |  4 ++--
+ nixos/modules/system/boot/uki.nix                  |  5 ++---
+ 14 files changed, 35 insertions(+), 39 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383471
-base-commit: 651302ced0db8c7df5c7ba007780f1473a28f469
+diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
+index 3f8188ff44e8..db026870d4fc 100644
+--- a/nixos/modules/image/repart.nix
++++ b/nixos/modules/image/repart.nix
+@@ -369,11 +369,10 @@ in
+           ;
+         inherit fileSystems definitionsDirectory mkfsEnv;
+       };
+-
+-    meta.maintainers = with lib.maintainers; [
+-      nikstur
+-      willibutz
+-    ];
+-
+   };
++
++  meta.maintainers = with lib.maintainers; [
++    nikstur
++    willibutz
++  ];
+ }
+diff --git a/nixos/modules/security/isolate.nix b/nixos/modules/security/isolate.nix
+index c2df90e426a6..9f0060e305ac 100644
+--- a/nixos/modules/security/isolate.nix
++++ b/nixos/modules/security/isolate.nix
+@@ -140,7 +140,7 @@ in
+     systemd.slices.isolate = {
+       description = "Isolate Sandbox Slice";
+     };
+-
+-    meta.maintainers = with maintainers; [ virchau13 ];
+   };
++
++  meta.maintainers = with maintainers; [ virchau13 ];
+ }
+diff --git a/nixos/modules/security/please.nix b/nixos/modules/security/please.nix
+index dcc3a63384b8..b67f0945521a 100644
+--- a/nixos/modules/security/please.nix
++++ b/nixos/modules/security/please.nix
+@@ -121,7 +121,5 @@ in
+       sshAgentAuth = true;
+       usshAuth = true;
+     };
+-
+-    meta.maintainers = [ ];
+   };
+ }
+diff --git a/nixos/modules/services/misc/devpi-server.nix b/nixos/modules/services/misc/devpi-server.nix
+index 309ef8325f9f..16c5fd34ff17 100644
+--- a/nixos/modules/services/misc/devpi-server.nix
++++ b/nixos/modules/services/misc/devpi-server.nix
+@@ -125,7 +125,7 @@ in
+     networking.firewall = lib.mkIf cfg.openFirewall {
+       allowedTCPPorts = [ cfg.port ];
+     };
+-
+-    meta.maintainers = [ lib.maintainers.cafkafk ];
+   };
++
++  meta.maintainers = [ lib.maintainers.cafkafk ];
+ }
+diff --git a/nixos/modules/services/networking/ntp/chrony.nix b/nixos/modules/services/networking/ntp/chrony.nix
+index a8c4c3885a71..3a9d911b8048 100644
+--- a/nixos/modules/services/networking/ntp/chrony.nix
++++ b/nixos/modules/services/networking/ntp/chrony.nix
+@@ -180,12 +180,12 @@ in
+     };
+   };
+ 
+-  config = mkIf cfg.enable {
+-    meta.maintainers = with lib.maintainers; [
+-      thoughtpolice
+-      vifino
+-    ];
++  meta.maintainers = with lib.maintainers; [
++    thoughtpolice
++    vifino
++  ];
+ 
++  config = mkIf cfg.enable {
+     environment.systemPackages = [ chronyPkg ];
+ 
+     users.groups.chrony.gid = config.ids.gids.chrony;
+diff --git a/nixos/modules/services/networking/ntp/ntpd.nix b/nixos/modules/services/networking/ntp/ntpd.nix
+index 84f79df52b0e..6debe11753f9 100644
+--- a/nixos/modules/services/networking/ntp/ntpd.nix
++++ b/nixos/modules/services/networking/ntp/ntpd.nix
+@@ -126,9 +126,9 @@ in
+ 
+   ###### implementation
+ 
+-  config = mkIf config.services.ntp.enable {
+-    meta.maintainers = with lib.maintainers; [ thoughtpolice ];
++  meta.maintainers = with lib.maintainers; [ thoughtpolice ];
+ 
++  config = mkIf config.services.ntp.enable {
+     # Make tools such as ntpq available in the system path.
+     environment.systemPackages = [ pkgs.ntp ];
+     services.timesyncd.enable = mkForce false;
+diff --git a/nixos/modules/services/networking/ntp/openntpd.nix b/nixos/modules/services/networking/ntp/openntpd.nix
+index c4ad630826b5..8d7eebde8cdc 100644
+--- a/nixos/modules/services/networking/ntp/openntpd.nix
++++ b/nixos/modules/services/networking/ntp/openntpd.nix
+@@ -58,8 +58,9 @@ in
+ 
+   ###### implementation
+ 
++  meta.maintainers = with lib.maintainers; [ thoughtpolice ];
++
+   config = mkIf cfg.enable {
+-    meta.maintainers = with lib.maintainers; [ thoughtpolice ];
+     services.timesyncd.enable = mkForce false;
+ 
+     # Add ntpctl to the environment for status checking
+diff --git a/nixos/modules/services/networking/stunnel.nix b/nixos/modules/services/networking/stunnel.nix
+index 0e02cc74184c..c986fc604a64 100644
+--- a/nixos/modules/services/networking/stunnel.nix
++++ b/nixos/modules/services/networking/stunnel.nix
+@@ -222,13 +222,13 @@ in
+         Type = "forking";
+       };
+     };
+-
+-    meta.maintainers = with lib.maintainers; [
+-      # Server side
+-      lschuermann
+-      # Client side
+-      das_j
+-    ];
+   };
+ 
++  meta.maintainers = with lib.maintainers; [
++    # Server side
++    lschuermann
++    # Client side
++    das_j
++  ];
++
+ }
+diff --git a/nixos/modules/services/networking/whoogle-search.nix b/nixos/modules/services/networking/whoogle-search.nix
+index 4665cfc5793d..c0067edce7f0 100644
+--- a/nixos/modules/services/networking/whoogle-search.nix
++++ b/nixos/modules/services/networking/whoogle-search.nix
+@@ -64,7 +64,7 @@ in
+         RestartSec = "5s";
+       };
+     };
+-
+-    meta.maintainers = with lib.maintainers; [ malte-v ];
+   };
++
++  meta.maintainers = with lib.maintainers; [ malte-v ];
+ }
+diff --git a/nixos/modules/services/networking/xandikos.nix b/nixos/modules/services/networking/xandikos.nix
+index 1b72cd03ba9c..908107a259a9 100644
+--- a/nixos/modules/services/networking/xandikos.nix
++++ b/nixos/modules/services/networking/xandikos.nix
+@@ -87,9 +87,10 @@ in
+ 
+   };
+ 
++  meta.maintainers = with lib.maintainers; [ _0x4A6F ];
++
+   config = mkIf cfg.enable (mkMerge [
+     {
+-      meta.maintainers = with lib.maintainers; [ _0x4A6F ];
+ 
+       systemd.services.xandikos = {
+         description = "A Simple Calendar and Contact Server";
+diff --git a/nixos/modules/services/web-apps/immich-public-proxy.nix b/nixos/modules/services/web-apps/immich-public-proxy.nix
+index 85238e1cbacf..817c79bd534c 100644
+--- a/nixos/modules/services/web-apps/immich-public-proxy.nix
++++ b/nixos/modules/services/web-apps/immich-public-proxy.nix
+@@ -92,7 +92,6 @@ in
+     };
+ 
+     networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.port ];
+-
+-    meta.maintainers = with lib.maintainers; [ jaculabilis ];
+   };
++  meta.maintainers = with lib.maintainers; [ jaculabilis ];
+ }
+diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
+index cc7d5ff6f39e..a647b552678f 100644
+--- a/nixos/modules/services/web-apps/immich.nix
++++ b/nixos/modules/services/web-apps/immich.nix
+@@ -389,7 +389,6 @@ in
+       };
+     };
+     users.groups = mkIf (cfg.group == "immich") { immich = { }; };
+-
+-    meta.maintainers = with lib.maintainers; [ jvanbruegge ];
+   };
++  meta.maintainers = with lib.maintainers; [ jvanbruegge ];
+ }
+diff --git a/nixos/modules/services/web-apps/trilium.nix b/nixos/modules/services/web-apps/trilium.nix
+index 2b0af61aa043..83f79589a947 100644
+--- a/nixos/modules/services/web-apps/trilium.nix
++++ b/nixos/modules/services/web-apps/trilium.nix
+@@ -108,11 +108,11 @@ in
+     };
+   };
+ 
++  meta.maintainers = with lib.maintainers; [ fliegendewurst ];
++
+   config = lib.mkIf cfg.enable (
+     lib.mkMerge [
+       {
+-        meta.maintainers = with lib.maintainers; [ fliegendewurst ];
+-
+         users.groups.trilium = { };
+         users.users.trilium = {
+           description = "Trilium User";
+diff --git a/nixos/modules/system/boot/uki.nix b/nixos/modules/system/boot/uki.nix
+index fd9f1cadd340..d9f4713b307c 100644
+--- a/nixos/modules/system/boot/uki.nix
++++ b/nixos/modules/system/boot/uki.nix
+@@ -111,8 +111,7 @@ in
+         --config=${cfg.configFile} \
+         --output="$out/${config.system.boot.loader.ukiFile}"
+     '';
+-
+-    meta.maintainers = with lib.maintainers; [ nikstur ];
+-
+   };
++
++  meta.maintainers = with lib.maintainers; [ nikstur ];
+ }

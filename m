@@ -1,20 +1,28 @@
-From: "VeilSilence" <VeilSilence@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio: fix NVENC
-Date: Wed, 19 Feb 2025 23:23:19 +0000
-Message-ID: <383402.c2669988498@nixpkgs.nixlore.dev>
-In-Reply-To: <383402@nixpkgs.nixlore.dev>
-References: <383402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wsjtx: 2.6.1 -> 2.7.0
+Date: Wed, 19 Feb 2025 23:24:00 +0000
+Message-ID: <383496.c2669989321@nixpkgs.nixlore.dev>
+In-Reply-To: <383496@nixpkgs.nixlore.dev>
+References: <383496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383402#issuecomment-2669988498
-X-GitHub-Login: VeilSilence
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383496#issuecomment-2669989321
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > There is also `nixpkgs.config.cudaSupport = true;` just in case.
-> 
-> seems like this doesn't make the package build with cuda for me. needed the override for it to build correctly
+## `nixpkgs-review` result
 
-Hmm, I'm using my fork as `nixpkgs.url` and it's working for me.
-I'll test later on.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383496`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- openwebrx
+- openwebrx.dist
+- wsjtx

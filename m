@@ -1,17 +1,15 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdepackages.kate: missing icons on non-kde / gnome
-Date: Wed, 19 Feb 2025 07:54:16 +0000
-Message-ID: <383116.c2667827453@nixpkgs.nixlore.dev>
-In-Reply-To: <383116@nixpkgs.nixlore.dev>
-References: <383116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] Add Tail-tray
+Date: Wed, 19 Feb 2025 08:07:38 +0000
+Message-ID: <383072.merged.1739952458@nixpkgs.nixlore.dev>
+In-Reply-To: <383072@nixpkgs.nixlore.dev>
+References: <383072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383116#issuecomment-2667827453
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383072
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-breeze-icons is who sets the icon theme. kiconthemes just uses its API. But some apps use breeze-icons' API directly.
-
-https://invent.kde.org/frameworks/breeze-icons/-/blob/master/src/lib/breezeicons.cpp?ref_type=heads#L16
+Merged into release-24.11 as 9a62925036f036e0428fc20ff05f1d68a2259fd6.

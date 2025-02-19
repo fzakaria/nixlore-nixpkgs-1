@@ -1,49 +1,66 @@
-From: "ALEX11BR" <ALEX11BR@users.noreply.github.com>
+From: "Popa Ioan Alexandru" <alexioanpopa11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] themechanger: 0.12.0 -> 0.12.1
-Date: Wed, 19 Feb 2025 06:07:22 +0000
-Message-ID: <383257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] themechanger: 0.12.0 -> 0.12.1 https://github.com/ALEX11BR/ThemeChanger/releases/tag/v0.12.1
+Date: Wed, 19 Feb 2025 06:07:23 +0000
+Message-ID: <383257.patch.03aaa52a3050@nixpkgs.nixlore.dev>
+In-Reply-To: <383257@nixpkgs.nixlore.dev>
+References: <383257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383257/commits/03aaa52a3050eb26583614a3c50899193eb1ce5b
 X-GitHub-Login: ALEX11BR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ALEX11BR/ThemeChanger/releases/tag/v0.12.1
-Fix crashes in MATE DE by adding mate-settings-daemon in buildInputs (as indicated in https://github.com/NixOS/nixpkgs/issues/383262#issuecomment-2667855077).
-Add as buildInputs the packages that provide the GSettings schemas used by ThemeChanger.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add as buildInputs the packages that provide the GSettings schemas used by ThemeChanger
 ---
+ pkgs/by-name/th/themechanger/package.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383257
-base-commit: 5567326f950b743e1c6e0bc0b15fbd359264d26b
+diff --git a/pkgs/by-name/th/themechanger/package.nix b/pkgs/by-name/th/themechanger/package.nix
+index c62d5a5875ff..8d1f483c3f82 100644
+--- a/pkgs/by-name/th/themechanger/package.nix
++++ b/pkgs/by-name/th/themechanger/package.nix
+@@ -5,9 +5,12 @@
+   ninja,
+   pkg-config,
+   wrapGAppsHook3,
++  cinnamon-gsettings-overrides,
+   desktop-file-utils,
+   glib,
++  gnome,
+   gtk3,
++  mate,
+   python3,
+   gsettings-desktop-schemas,
+   python3Packages,
+@@ -16,14 +19,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "themechanger";
+-  version = "0.12.0";
++  version = "0.12.1";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "ALEX11BR";
+     repo = "ThemeChanger";
+     rev = "v${version}";
+-    hash = "sha256-/quCi2srn9XlhJQKYNkOaZDHTwdciB9SAlF/RML0q+M=";
++    hash = "sha256-+uTofigS1F/nBNs/OyJ+RSz10DNnqgvNjWpkTXAvARM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -37,8 +40,12 @@ python3Packages.buildPythonApplication rec {
+   ];
+ 
+   buildInputs = [
++    cinnamon-gsettings-overrides
+     glib
++    gnome.nixos-gsettings-overrides
+     gtk3
++    mate.mate-desktop
++    mate.mate-settings-daemon
+     python3
+     gsettings-desktop-schemas
+   ];

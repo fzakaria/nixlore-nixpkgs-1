@@ -1,55 +1,103 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_timescaledb-parallel-copy_0.4.0_=E2=86=92_0.9.0?=
-Date: Wed, 19 Feb 2025 12:25:48 +0000
-Message-ID: <383368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] imv: pin icu to 7.5
+Date: Wed, 19 Feb 2025 12:26:01 +0000
+Message-ID: <383369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383368
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383369
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Linker errors with >=7.6
+```
 
-- Unstable (25.05)
+[96/107] Linking target imv-msg
+FAILED: imv-msg 
+gcc  -o imv-msg imv-msg.p/src_binds.c.o imv-msg.p/src_bitmap.c.o imv-msg.p/src_canvas.c.o imv-msg.p/src_commands.c.o imv-msg.p/src_console.c.o imv-msg.p/src_image.c.o imv-msg.p/src_imv.c.o imv-msg.p/src_ipc.c.o imv-msg.p/src_ipc_common.c.o imv-msg.p/src_keyboard.c.o imv-msg.p/src_list.c.o imv-msg.p/src_log.c.o imv-msg.p/src_navigator.c.o imv-msg.p/src_source.c.o imv-msg.p/src_vi>
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: imv-msg.p/src_console.c.o: in function `prev_char':
+console.c:(.text+0x40): undefined reference to `utext_openUTF8_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x5c): undefined reference to `ubrk_open_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x6c): undefined reference to `ubrk_setUText_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x78): undefined reference to `ubrk_preceding_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x8c): undefined reference to `ubrk_close_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x94): undefined reference to `utext_close_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: imv-msg.p/src_console.c.o: in function `imv_console_key':
+console.c:(.text+0x644): undefined reference to `utext_openUTF8_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x660): undefined reference to `ubrk_open_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x670): undefined reference to `ubrk_setUText_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x67c): undefined reference to `ubrk_following_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x690): undefined reference to `ubrk_close_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x698): undefined reference to `utext_close_76'
+collect2: error: ld returned 1 exit status
+[97/107] Linking target imv-wayland
+FAILED: imv-wayland 
+gcc  -o imv-wayland imv-wayland.p/src_wl_window.c.o imv-wayland.p/src_xdg-shell-protocol.c.o imv-wayland.p/src_binds.c.o imv-wayland.p/src_bitmap.c.o imv-wayland.p/src_canvas.c.o imv-wayland.p/src_commands.c.o imv-wayland.p/src_console.c.o imv-wayland.p/src_image.c.o imv-wayland.p/src_imv.c.o imv-wayland.p/src_ipc.c.o imv-wayland.p/src_ipc_common.c.o imv-wayland.p/src_keyboard.c>
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: imv-wayland.p/src_console.c.o: in function `prev_char':
+console.c:(.text+0x40): undefined reference to `utext_openUTF8_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x5c): undefined reference to `ubrk_open_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x6c): undefined reference to `ubrk_setUText_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x78): undefined reference to `ubrk_preceding_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x8c): undefined reference to `ubrk_close_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x94): undefined reference to `utext_close_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: imv-wayland.p/src_console.c.o: in function `imv_console_key':
+console.c:(.text+0x644): undefined reference to `utext_openUTF8_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x660): undefined reference to `ubrk_open_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x670): undefined reference to `ubrk_setUText_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x67c): undefined reference to `ubrk_following_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x690): undefined reference to `ubrk_close_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x698): undefined reference to `utext_close_76'
+collect2: error: ld returned 1 exit status
+[98/107] Linking target imv-x11
+FAILED: imv-x11 
+gcc  -o imv-x11 imv-x11.p/src_x11_window.c.o imv-x11.p/src_binds.c.o imv-x11.p/src_bitmap.c.o imv-x11.p/src_canvas.c.o imv-x11.p/src_commands.c.o imv-x11.p/src_console.c.o imv-x11.p/src_image.c.o imv-x11.p/src_imv.c.o imv-x11.p/src_ipc.c.o imv-x11.p/src_ipc_common.c.o imv-x11.p/src_keyboard.c.o imv-x11.p/src_list.c.o imv-x11.p/src_log.c.o imv-x11.p/src_navigator.c.o imv-x11.p/sr>
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: imv-x11.p/src_console.c.o: in function `prev_char':
+console.c:(.text+0x40): undefined reference to `utext_openUTF8_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x5c): undefined reference to `ubrk_open_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x6c): undefined reference to `ubrk_setUText_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x78): undefined reference to `ubrk_preceding_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x8c): undefined reference to `ubrk_close_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x94): undefined reference to `utext_close_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: imv-x11.p/src_console.c.o: in function `imv_console_key':
+console.c:(.text+0x644): undefined reference to `utext_openUTF8_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x660): undefined reference to `ubrk_open_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x670): undefined reference to `ubrk_setUText_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x67c): undefined reference to `ubrk_following_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x690): undefined reference to `ubrk_close_76'
+/nix/store/z1wjd7cjf8a1fz87x4rf37a3cxxs7j56-binutils-2.43.1/bin/ld: console.c:(.text+0x698): undefined reference to `utext_close_76'
+collect2: error: ld returned 1 exit status
+```
+## Things done
 
-### Package name
-
-timescaledb-parallel-copy
-
-### Upstream version
-
-0.9.0
-
-### Nixpkgs version
-
-0.4.0
-
-### Changelog
-
-https://github.com/timescale/timescaledb-parallel-copy/compare/v0.4.0...v0.9.0
-
-### Notify maintainers
-
-[Austin Seipp](https://github.com/thoughtpolice) <[aseipp@pobox.com](mailto:aseipp@pobox.com)>
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/383368
+GitHub: https://github.com/NixOS/nixpkgs/pull/383369
+base-commit: d0c1c4435d1aef1c90a2152ccf5d72f4e5dea5c9

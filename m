@@ -1,148 +1,47 @@
-From: "Mitchell Pleune" <mitchpleune@gmail.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama: 0.5.7 -> 0.5.11
-Date: Wed, 19 Feb 2025 14:05:46 +0000
-Message-ID: <383387.patch.21862634ccc7@nixpkgs.nixlore.dev>
-In-Reply-To: <383387@nixpkgs.nixlore.dev>
-References: <383387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Backport 381484 to release 24.11
+Date: Wed, 19 Feb 2025 14:06:10 +0000
+Message-ID: <383388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383387/commits/21862634ccc7f2453cad20ea2c354f4539d90e13
-X-GitHub-Login: Pleune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383388
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream overhauled their build system. For nixpkgs, this means cmake
-instead of make to compile the ggml libs.
+Cc: @NixOS/dotnet
 
-Added two new package inputs, `cudaArches` and `rocmGpuTargets` for more
-configurability when overriding.
+## Things done
 
-Co-Authored-By: Pavol Rusnak <pavol@rusnak.io>
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/ol/ollama/package.nix | 58 ++++++++++++++++++++----------
- 1 file changed, 40 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index 556e0c486c62..b66f0898cfd5 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -2,21 +2,22 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  fetchpatch,
-   buildEnv,
-   linkFarm,
--  overrideCC,
-   makeWrapper,
-   stdenv,
-   addDriverRunpath,
-   nix-update-script,
- 
-   cmake,
--  gcc12,
-   gitMinimal,
-   clblast,
-   libdrm,
-   rocmPackages,
-+  rocmGpuTargets ? rocmPackages.clr.gpuTargets or [ ],
-   cudaPackages,
-+  cudaArches ? cudaPackages.cudaFlags.realArches or [ ],
-   darwin,
-   autoAddDriverRunpath,
-   versionCheckHook,
-@@ -43,17 +44,17 @@ assert builtins.elem acceleration [
- let
-   pname = "ollama";
-   # don't forget to invalidate all hashes each update
--  version = "0.5.7";
-+  version = "0.5.11";
- 
-   src = fetchFromGitHub {
-     owner = "ollama";
-     repo = "ollama";
-     tag = "v${version}";
--    hash = "sha256-DW7gHNyW1ML8kqgMFsqTxS/30bjNlWmYmeov2/uZn00=";
-+    hash = "sha256-Yc/FwIoPvzYSxlrhjkc6xFL5iCunDYmZkG16MiWVZck=";
-     fetchSubmodules = true;
-   };
- 
--  vendorHash = "sha256-1uk3Oi0n4Q39DVZe3PnZqqqmlwwoHmEolcRrib0uu4I=";
-+  vendorHash = "sha256-wtmtuwuu+rcfXsyte1C4YLQA4pnjqqxFmH1H18Fw75g=";
- 
-   validateFallback = lib.warnIf (config.rocmSupport && config.cudaSupport) (lib.concatStrings [
-     "both `nixpkgs.config.rocmSupport` and `nixpkgs.config.cudaSupport` are enabled, "
-@@ -172,6 +173,15 @@ goBuild {
-     ++ lib.optionals enableCuda cudaLibs
-     ++ lib.optionals stdenv.hostPlatform.isDarwin metalFrameworks;
- 
-+  patches = [
-+    # don't try to build x86_64 architectures on linux-aarch64
-+    # NOTE: should be removed after 0.5.11
-+    (fetchpatch {
-+      url = "https://github.com/ollama/ollama/commit/08a299e1d0636056b09d669f9aa347139cde6ec0.patch";
-+      hash = "sha256-PC9jQklPAN/ZdHlQEQ6/RweGGBiUPDehHyaboX0tRZk=";
-+    })
-+  ];
-+
-   # replace inaccurate version number with actual release version
-   postPatch = ''
-     substituteInPlace version/version.go \
-@@ -187,24 +197,35 @@ goBuild {
- 
-   preBuild =
-     let
--      dist_cmd =
--        if cudaRequested then
--          "dist_cuda_v${cudaMajorVersion}"
--        else if rocmRequested then
--          "dist_rocm"
--        else
--          "dist";
-+      removeSMPrefix =
-+        str:
-+        let
-+          matched = builtins.match "sm_(.*)" str;
-+        in
-+        if matched == null then str else builtins.head matched;
-+
-+      cudaArchitectures = builtins.concatStringsSep ";" (builtins.map removeSMPrefix cudaArches);
-+      rocmTargets = builtins.concatStringsSep ";" rocmGpuTargets;
-+
-+      cmakeFlagsCudaArchitectures = lib.optionalString enableCuda "-DCMAKE_CUDA_ARCHITECTURES='${cudaArchitectures}'";
-+      cmakeFlagsRocmTargets = lib.optionalString enableRocm "-DAMDGPU_TARGETS='${rocmTargets}'";
-+
-     in
--    # build llama.cpp libraries for ollama
-     ''
--      make ${dist_cmd} -j $NIX_BUILD_CORES
-+      cmake -B build \
-+        -DCMAKE_SKIP_BUILD_RPATH=ON \
-+        -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON \
-+        ${cmakeFlagsCudaArchitectures} \
-+        ${cmakeFlagsRocmTargets} \
-+
-+      cmake --build build -j $NIX_BUILD_CORES
-     '';
- 
--  postInstall = lib.optionalString (stdenv.hostPlatform.isx86 || enableRocm || enableCuda) ''
--    # copy libggml_*.so and runners into lib
--    # https://github.com/ollama/ollama/blob/v0.4.4/llama/make/gpu.make#L90
-+  # ollama looks for acceleration libs in ../lib/ollama/ (now also for CPU-only with arch specific optimizations)
-+  # https://github.com/ollama/ollama/blob/v0.5.11/docs/development.md#library-detection
-+  postInstall = ''
-     mkdir -p $out/lib
--    cp -r dist/*/lib/* $out/lib/
-+    cp -r build/lib/ollama $out/lib/
-   '';
- 
-   postFixup =
-@@ -261,6 +282,7 @@ goBuild {
-       abysssol
-       dit7ya
-       elohmeier
-+      prusnak
-       roydubnium
-     ];
-   };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383388
+base-commit: 5cef88f47c590df87e830f4618399482e09d5a35

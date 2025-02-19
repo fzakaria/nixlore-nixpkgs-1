@@ -1,43 +1,29 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxml: 2.13.5 -> 2.13.6
-Date: Wed, 19 Feb 2025 09:55:11 +0000
-Message-ID: <383307.patch.29e1bcac1f99@nixpkgs.nixlore.dev>
-In-Reply-To: <383307@nixpkgs.nixlore.dev>
-References: <383307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.jsonargparse: 4.36.0 -> 4.37.0
+Date: Wed, 19 Feb 2025 09:57:02 +0000
+Message-ID: <383302.c2668114187@nixpkgs.nixlore.dev>
+In-Reply-To: <383302@nixpkgs.nixlore.dev>
+References: <383302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383307/commits/29e1bcac1f990e674d82047823f7a617f344100e
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383302#issuecomment-2668114187
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-24928 and CVE-2024-56171.
+## `nixpkgs-review` result
 
-https://discourse.gnome.org/t/libxml2-2-13-6-released/27138
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383302`
+
 ---
- pkgs/development/libraries/libxml2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-index d95edee18c96..021d30a84346 100644
---- a/pkgs/development/libraries/libxml2/default.nix
-+++ b/pkgs/development/libraries/libxml2/default.nix
-@@ -31,7 +31,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libxml2";
--  version = "2.13.5";
-+  version = "2.13.6";
- 
-   outputs =
-     [
-@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/libxml2/${lib.versions.majorMinor finalAttrs.version}/libxml2-${finalAttrs.version}.tar.xz";
--    hash = "sha256-dPwWMhejlkJX0745r5Q+CIYSY8QjH571tJa29tTHsrY=";
-+    hash = "sha256-9FNIAwdSSWj3oE7GXmTyqDqCWXO80mCi52kb6CrnDJY=";
-   };
- 
-   strictDeps = true;
+  :white_check_mark: 4 packages built:
+
+- python312Packages.jsonargparse
+- python312Packages.jsonargparse.dist
+- python313Packages.jsonargparse
+- python313Packages.jsonargparse.dist

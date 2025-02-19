@@ -1,53 +1,51 @@
 From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/50] ktailctl: unpin go
-Date: Wed, 19 Feb 2025 09:48:31 +0000
-Message-ID: <383299.patch.5912b6effdcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/50] kitty: unpin go
+Date: Wed, 19 Feb 2025 09:48:32 +0000
+Message-ID: <383299.patch.aea4ffd29181@nixpkgs.nixlore.dev>
 In-Reply-To: <383299@nixpkgs.nixlore.dev>
 References: <383299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383299/commits/5912b6effdcc8b5eef141bf9c431c85bfaf18b71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383299/commits/aea4ffd291818028c35e29588056460c7ffc3736
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/ktailctl/default.nix | 8 ++++----
+ pkgs/applications/terminal-emulators/kitty/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/ktailctl/default.nix b/pkgs/applications/networking/ktailctl/default.nix
-index e04a8122d7cc..c3c33ad279e5 100644
---- a/pkgs/applications/networking/ktailctl/default.nix
-+++ b/pkgs/applications/networking/ktailctl/default.nix
-@@ -1,10 +1,10 @@
- {
--  buildGo123Module,
-+  buildGoModule,
-   cmake,
-   extra-cmake-modules,
-   fetchFromGitHub,
-   git,
+diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
+index d57582482670..590dbc10954d 100644
+--- a/pkgs/applications/terminal-emulators/kitty/default.nix
++++ b/pkgs/applications/terminal-emulators/kitty/default.nix
+@@ -44,8 +44,8 @@
+   zsh,
+   fish,
+   nixosTests,
 -  go_1_23,
+-  buildGo123Module,
 +  go,
-   kconfig,
-   kcoreaddons,
-   kdbusaddons,
-@@ -36,7 +36,7 @@ let
++  buildGoModule,
+   nix-update-script,
+   makeBinaryWrapper,
+   autoSignDarwinBinariesHook,
+@@ -65,7 +65,7 @@ buildPythonApplication rec {
    };
  
-   goDeps =
+   goModules =
 -    (buildGo123Module {
 +    (buildGoModule {
-       pname = "ktailctl-go-wrapper";
+       pname = "kitty-go-modules";
        inherit src version;
-       modRoot = "src/wrapper";
-@@ -65,7 +65,7 @@ stdenv.mkDerivation {
-     cmake
-     extra-cmake-modules
-     git
--    go_1_23
-+    go
-     wrapQtAppsHook
-   ];
- 
+       vendorHash = "sha256-Yahn+nlarPy4Yf1QmDminnHDqbe0+iJ6IsUKF0tioK4=";
+@@ -121,7 +121,7 @@ buildPythonApplication rec {
+       sphinx-copybutton
+       sphinxext-opengraph
+       sphinx-inline-tabs
+-      go_1_23
++      go
+       fontconfig
+       makeBinaryWrapper
+     ]

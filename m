@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unity-test:init at 2.61
-Date: Wed, 19 Feb 2025 14:04:20 +0000
-Message-ID: <381665.r2626912245@nixpkgs.nixlore.dev>
-In-Reply-To: <381665@nixpkgs.nixlore.dev>
-References: <381665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] john: fix broken symlinks
+Date: Wed, 19 Feb 2025 15:23:23 +0000
+Message-ID: <381628.c2668974711@nixpkgs.nixlore.dev>
+In-Reply-To: <381628@nixpkgs.nixlore.dev>
+References: <381628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381665#pullrequestreview-2626912245
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381628#issuecomment-2668974711
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Your package file and maintainer file must be separate commits
+@nmouha: It seems you changed the PR title, but the git commit message needs updating: `Update package.nix` -> `john: fix broken symlinks`

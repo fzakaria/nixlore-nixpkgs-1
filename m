@@ -1,8 +1,8 @@
 From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tetris: init at 0.1.6
-Date: Wed, 19 Feb 2025 14:46:00 +0000
-Message-ID: <383351.closed.1739976360@nixpkgs.nixlore.dev>
+Date: Wed, 19 Feb 2025 14:48:18 +0000
+Message-ID: <383351.reopened.1739976498@nixpkgs.nixlore.dev>
 In-Reply-To: <383351@nixpkgs.nixlore.dev>
 References: <383351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,93 +1,107 @@
 From: =?utf-8?q?Aurimas_Bla=C5=BEulionis?= <0x60@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] syncthing: expose encryptionPassword
-Date: Wed, 19 Feb 2025 17:43:08 +0000
-Message-ID: <383442.patch.d8b850d88f41@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixosTests.syncthing: define test for declarative folders
+Date: Wed, 19 Feb 2025 17:43:09 +0000
+Message-ID: <383442.patch.a8cd913df279@nixpkgs.nixlore.dev>
 In-Reply-To: <383442@nixpkgs.nixlore.dev>
 References: <383442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383442/commits/d8b850d88f416c1d8da0ba6c194939fcf182695a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383442/commits/a8cd913df279463f29b43526487d08800d473ca6
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Change `folder.devices` type into `oneOf [(listOf str) (attrsOf
-  (submodule { ... }))]`.
-- Expose `encryptionPassord` within the attrSet of the devices option.
-
-This allows the user to set the encrpyption password use to share the
-folder's data with. We do this by file path, as opposed to string
-literal, because we do not want to embed the encrpyption password into
-the nix store.
 ---
- .../modules/services/networking/syncthing.nix | 45 ++++++++++++++++---
- 1 file changed, 40 insertions(+), 5 deletions(-)
+ nixos/tests/all-tests.nix         |  1 +
+ nixos/tests/syncthing-folders.nix | 69 +++++++++++++++++++++++++++++++
+ 2 files changed, 70 insertions(+)
+ create mode 100644 nixos/tests/syncthing-folders.nix
 
-diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-index 6e3150891250..478882cd9b89 100644
---- a/nixos/modules/services/networking/syncthing.nix
-+++ b/nixos/modules/services/networking/syncthing.nix
-@@ -55,10 +55,21 @@ let
-           were removed. Please use, respectively, {rescanIntervalS,fsWatcherEnabled,fsWatcherDelayS} instead.
-         ''
-         {
--          devices = map (
--            device:
--            if builtins.isString device then { deviceId = cfg.settings.devices.${device}.id; } else device
--          ) folder.devices;
-+          devices =
-+            let
-+              folderDevices = folder.devices;
-+            in
-+            if builtins.isList folderDevices then
-+              map (
-+                device:
-+                if builtins.isString device then { deviceId = cfg.settings.devices.${device}.id; } else device
-+              ) folderDevices
-+            else if builtins.isAttrs folderDevices then
-+              mapAttrsToList (
-+                deviceName: deviceValue: deviceValue // { deviceId = cfg.settings.devices.${deviceName}.id; }
-+              ) folderDevices
-+            else
-+              throw "Invalid type for devices in folder '${folderName}'; expected list or attrset.";
-         }
-   ) (filterAttrs (_: folder: folder.enable) cfg.settings.folders);
- 
-@@ -502,11 +513,35 @@ in
-                       };
- 
-                       devices = mkOption {
--                        type = types.listOf types.str;
-+                        type = types.oneOf [
-+                          (types.listOf types.str)
-+                          (types.attrsOf (
-+                            types.submodule (
-+                              { name, ... }:
-+                              {
-+                                freeformType = settingsFormat.type;
-+                                options = {
-+                                  encryptionPassword = mkOption {
-+                                    type = types.nullOr types.str;
-+                                    default = null;
-+                                    description = ''
-+                                      Path to encryption password. If set, the file will be read during
-+                                      service activation, without being embedded in derivation.
-+                                    '';
-+                                  };
-+                                };
-+                              }
-+                            )
-+                          ))
-+                        ];
-                         default = [ ];
-                         description = ''
-                           The devices this folder should be shared with. Each device must
-                           be defined in the [devices](#opt-services.syncthing.settings.devices) option.
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index d1fe552bbc1f..5c81a9cb3ece 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1219,6 +1219,7 @@ in
+   syncthing-no-settings = handleTest ./syncthing-no-settings.nix { };
+   syncthing-init = handleTest ./syncthing-init.nix { };
+   syncthing-many-devices = handleTest ./syncthing-many-devices.nix { };
++  syncthing-folders = handleTest ./syncthing-folders.nix { };
+   syncthing-relay = handleTest ./syncthing-relay.nix { };
+   sysinit-reactivation = runTest ./sysinit-reactivation.nix;
+   systemd = handleTest ./systemd.nix { };
+diff --git a/nixos/tests/syncthing-folders.nix b/nixos/tests/syncthing-folders.nix
+new file mode 100644
+index 000000000000..5914aacf0b2a
+--- /dev/null
++++ b/nixos/tests/syncthing-folders.nix
+@@ -0,0 +1,69 @@
++import ../make-test-python.nix (
++  { lib, pkgs, ... }:
++  let
++    genNodeId =
++      name:
++      pkgs.runCommand "syncthing-test-certs-${name}" { } ''
++        mkdir -p $out
++        ${pkgs.syncthing}/bin/syncthing generate --config=$out
++        ${pkgs.libxml2}/bin/xmllint --xpath 'string(configuration/device/@id)' $out/config.xml > $out/id
++      '';
++    idA = genNodeId "a";
++    idB = genNodeId "b";
++  in
++  {
++    name = "syncthing";
++    meta.maintainers = with pkgs.lib.maintainers; [ zarelit ];
 +
-+                          Either a list of strings, or an attribute set, where keys are defined in the
-+                          [devices](#opt-services.syncthing.settings.devices) option, and values are
-+                          device configurations.
-                         '';
-                       };
- 
++    nodes = {
++      a = {
++        services.syncthing = {
++          enable = true;
++          openDefaultPorts = true;
++          cert = "${idA}/cert.pem";
++          key = "${idA}/key.pem";
++          settings = {
++            devices.b = {
++              id = lib.fileContents "${idB}/id";
++            };
++            folders.foo = {
++              path = "/var/lib/syncthing/foo";
++              devices = [ "b" ];
++            };
++          };
++        };
++      };
++      b = {
++        services.syncthing = {
++          enable = true;
++          openDefaultPorts = true;
++          cert = "${idB}/cert.pem";
++          key = "${idB}/key.pem";
++          settings = {
++            devices.a = {
++              id = lib.fileContents "${idA}/id";
++            };
++            folders.foo = {
++              path = "/var/lib/syncthing/foo";
++              devices = [ "a" ];
++            };
++          };
++        };
++      };
++    };
++
++    testScript = ''
++      start_all()
++      a.wait_for_unit("syncthing.service")
++      b.wait_for_unit("syncthing.service")
++      a.wait_for_open_port(22000)
++      b.wait_for_open_port(22000)
++      a.wait_for_file("/var/lib/syncthing/foo")
++      b.wait_for_file("/var/lib/syncthing/foo")
++      a.succeed("echo a2b > /var/lib/syncthing/foo/a2b")
++      b.succeed("echo b2a > /var/lib/syncthing/foo/b2a")
++      a.wait_for_file("/var/lib/syncthing/foo/b2a")
++      b.wait_for_file("/var/lib/syncthing/foo/a2b")
++    '';
++  }
++)

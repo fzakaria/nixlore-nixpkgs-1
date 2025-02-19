@@ -1,38 +1,31 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] postgresqlTestHook: speed up with --no-sync and --mode=immediate flags
-Date: Wed, 19 Feb 2025 13:19:06 +0000
-Message-ID: <383377.patch.5cc7dd6f60fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] postgresqlTestHook: default to PGSSLMODE=disable
+Date: Wed, 19 Feb 2025 13:19:07 +0000
+Message-ID: <383377.patch.a42d76501085@nixpkgs.nixlore.dev>
 In-Reply-To: <383377@nixpkgs.nixlore.dev>
 References: <383377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383377/commits/5cc7dd6f60fbf0c1dd9d5f0121d725cbe15ef860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383377/commits/a42d7650108506fd4e5ad428bbce3fb7657e8da2
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/postgresqlTestHook/postgresql-test-hook.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/po/postgresqlTestHook/postgresql-test-hook.sh | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/po/postgresqlTestHook/postgresql-test-hook.sh b/pkgs/by-name/po/postgresqlTestHook/postgresql-test-hook.sh
-index d09153b2d644..370286c8fb30 100644
+index 370286c8fb30..ef9c9fe00736 100644
 --- a/pkgs/by-name/po/postgresqlTestHook/postgresql-test-hook.sh
 +++ b/pkgs/by-name/po/postgresqlTestHook/postgresql-test-hook.sh
-@@ -54,7 +54,7 @@ EOF
-     false
+@@ -12,6 +12,8 @@ postgresqlStart() {
+   # Server variables:
+   #  - only PGDATA: https://www.postgresql.org/docs/current/creating-cluster.html
+ 
++  export PGSSLMODE=${PGSSLMODE:-disable}
++
+   if [[ "${PGDATA:-}" == "" ]]; then
+     PGDATA="$NIX_BUILD_TOP/postgresql"
    fi
-   echo 'initializing postgresql'
--  initdb -U postgres
-+  initdb --username=postgres --auth=trust --no-sync --no-instructions
- 
-   echo "$postgresqlExtraSettings" >>"$PGDATA/postgresql.conf"
- 
-@@ -79,5 +79,5 @@ EOF
- 
- postgresqlStop() {
-   echo 'stopping postgresql'
--  pg_ctl stop
-+  pg_ctl stop --mode=immediate
- }

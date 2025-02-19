@@ -1,46 +1,45 @@
-From: "p-h" <p-h@users.noreply.github.com>
+From: =?utf-8?q?Philippe_H=C3=BCrlimann?= <p@hurlimann.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.sensei: re-enable it as it it now builds fine
-Date: Wed, 19 Feb 2025 22:19:42 +0000
-Message-ID: <383492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.sensei: re-enable it as it it now builds fine
+Date: Wed, 19 Feb 2025 22:19:43 +0000
+Message-ID: <383492.patch.fe957160e5a9@nixpkgs.nixlore.dev>
+In-Reply-To: <383492@nixpkgs.nixlore.dev>
+References: <383492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383492/commits/fe957160e5a948cd93d55ba4f54de5f483ee356e
 X-GitHub-Login: p-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
+ 2 files changed, 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383492
-base-commit: a2e485e7c40448382a4f87ecb2c5aab5593cc782
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index e0491d849558..5a1722d1b074 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -5340,7 +5340,6 @@ broken-packages:
+   - semilattices # failure in job https://hydra.nixos.org/build/233223765 at 2023-09-02
+   - sendgrid-haskell # failure in job https://hydra.nixos.org/build/233228693 at 2023-09-02
+   - sendgrid-v3 # failure in job https://hydra.nixos.org/build/233224134 at 2023-09-02
+-  - sensei # failure in job https://hydra.nixos.org/build/241518007 at 2023-12-03
+   - sensu-run # failure in job https://hydra.nixos.org/build/233251719 at 2023-09-02
+   - sentry # failure in job https://hydra.nixos.org/build/233246813 at 2023-09-02
+   - seonbi # failure in job https://hydra.nixos.org/build/233196115 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 2be1a3cd0e20..0276b44a4bc9 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -277355,9 +277355,7 @@ self: {
+        description = "Automatically run Hspec tests on file modifications";
+        license = lib.licenses.mit;
+        badPlatforms = lib.platforms.darwin;
+-       hydraPlatforms = lib.platforms.none;
+        maintainers = [ lib.maintainers.libjared ];
+-       broken = true;
+      }) {};
+ 
+   "sensenet" = callPackage

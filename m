@@ -1,47 +1,104 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: =?utf-8?q?Aurimas_Bla=C5=BEulionis?= <0x60@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixos/syncthing: define and handle encryptionPassword option
-Date: Wed, 19 Feb 2025 17:43:06 +0000
-Message-ID: <383442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] syncthing: handle encryptionPassword secret
+Date: Wed, 19 Feb 2025 17:43:07 +0000
+Message-ID: <383442.patch.848e754b8156@nixpkgs.nixlore.dev>
+In-Reply-To: <383442@nixpkgs.nixlore.dev>
+References: <383442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383442/commits/848e754b8156a878050dd12b54e0c12b454fdf59
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many thanks to @h33p for the PR this was based on: https://github.com/NixOS/nixpkgs/pull/342138.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Rewrite the syncthing config update script to embed secrets into the
+json request. Specifically, we handle the `encryptionPassword` secret.
+With this code, the user can embed path to the encrpyption password for
+a given device the folder is shared with, and have it loaded in, without
+touching the nix store.
 ---
+ .../modules/services/networking/syncthing.nix | 70 ++++++++++++++++++-
+ 1 file changed, 67 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383442
-base-commit: f21e4546e3ede7ae34d12a84602a22246b31f7e0
+diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+index f76509d78b69..6e3150891250 100644
+--- a/nixos/modules/services/networking/syncthing.nix
++++ b/nixos/modules/services/networking/syncthing.nix
+@@ -128,9 +128,73 @@ let
+               # don't exist in the array given. That's why we use here `POST`, and
+               # only if s.override == true then we DELETE the relevant folders
+               # afterwards.
+-              (map (new_cfg: ''
+-                curl -d ${lib.escapeShellArg (builtins.toJSON new_cfg)} -X POST ${s.baseAddress}
+-              ''))
++              (map (
++                new_cfg:
++                let
++                  isSecret = attr: value: builtins.isString value && attr == "encryptionPassword";
++
++                  resolveSecrets =
++                    attr: value:
++                    if builtins.isAttrs value then
++                      # Attribute set: process each attribute
++                      builtins.mapAttrs (name: val: resolveSecrets name val) value
++                    else if builtins.isList value then
++                      # List: process each element
++                      map (item: resolveSecrets "" item) value
++                    else if isSecret attr value then
++                      # String that looks like a path: replace with placeholder
++                      let
++                        varName = "secret_${builtins.hashString "sha256" value}";
++                      in
++                      "\${${varName}}"
++                    else
++                      # Other types: return as is
++                      value;
++
++                  # Function to collect all file paths from the configuration
++                  collectPaths =
++                    attr: value:
++                    if builtins.isAttrs value then
++                      concatMap (name: collectPaths name value.${name}) (builtins.attrNames value)
++                    else if builtins.isList value then
++                      concatMap (name: collectPaths "" name) value
++                    else if isSecret attr value then
++                      [ value ]
++                    else
++                      [ ];
++
++                  # Function to generate variable assignments for the secrets
++                  generateSecretVars =
++                    paths:
++                    concatStringsSep "\n" (
++                      map (
++                        path:
++                        let
++                          varName = "secret_${builtins.hashString "sha256" path}";
++                        in
++                        ''
++                          if [ ! -r ${path} ]; then
++                            echo "${path} does not exist"
++                            exit 1
++                          fi
++                          ${varName}=$(<${path})
++                        ''
++                      ) paths
++                    );
++
++                  resolved_cfg = resolveSecrets "" new_cfg;
++                  secretPaths = collectPaths "" new_cfg;
++                  secretVarsScript = generateSecretVars secretPaths;
++
++                  jsonString = builtins.toJSON resolved_cfg;
++                  escapedJson = builtins.replaceStrings [ "\"" ] [ "\\\"" ] jsonString;
++                in
++                ''
++                  ${secretVarsScript}
++
++                  curl -d "${escapedJson}" -X POST ${s.baseAddress}
++                ''
++              ))
+               (lib.concatStringsSep "\n")
+             ]
+             /*

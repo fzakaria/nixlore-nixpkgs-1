@@ -1,43 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.holidays: 0.66 -> 0.67
-Date: Wed, 19 Feb 2025 19:55:08 +0000
-Message-ID: <383300.c2669625617@nixpkgs.nixlore.dev>
-In-Reply-To: <383300@nixpkgs.nixlore.dev>
-References: <383300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiortm: 0.9.45 -> 0.10.0
+Date: Wed, 19 Feb 2025 19:55:11 +0000
+Message-ID: <383293.merged.1739994911@nixpkgs.nixlore.dev>
+In-Reply-To: <383293@nixpkgs.nixlore.dev>
+References: <383293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383300#issuecomment-2669625617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383293
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 383300`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 18 packages built:
-
-- arelle (python312Packages.arelle)
-- arelle.dist (python312Packages.arelle.dist)
-- arelle.doc (python312Packages.arelle.doc)
-- calcure
-- calcure.dist
-- home-assistant-component-tests.holiday
-- home-assistant-component-tests.workday
-- python312Packages.arelle-headless
-- python312Packages.arelle-headless.dist
-- python312Packages.arelle-headless.doc
-- python312Packages.holidays
-- python312Packages.holidays.dist
-- python312Packages.prophet
-- python312Packages.prophet.dist
-- python313Packages.holidays
-- python313Packages.holidays.dist
-- python313Packages.prophet
-- python313Packages.prophet.dist
+Merged into master as 17ef3a2e1938847ebdd72dd8aa1b6d6aaeea28ed.

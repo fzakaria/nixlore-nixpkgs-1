@@ -1,23 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "ngn999" <ngn999@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go, buildGoModule: default to 1.24
-Date: Wed, 19 Feb 2025 09:20:21 +0000
-Message-ID: <381448.c2668019787@nixpkgs.nixlore.dev>
-In-Reply-To: <381448@nixpkgs.nixlore.dev>
-References: <381448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copilot-language-server: init at 1.273.0
+Date: Wed, 19 Feb 2025 09:35:13 +0000
+Message-ID: <381276.c2668056740@nixpkgs.nixlore.dev>
+In-Reply-To: <381276@nixpkgs.nixlore.dev>
+References: <381276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381448#issuecomment-2668019787
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381276#issuecomment-2668056740
+X-GitHub-Login: ngn999
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A change with go 1.24: the [ldflags](https://pkg.go.dev/cmd/link) have changed a bit. It now says `-s` implies `-w`. 
+@arunoruto I tested the package on arm64-darwin, and it works as expected. Could you please add support for the macOS platform as well? This enhancement would help broaden the package’s compatibility for macOS users.
 
-That was already stated in the Go 1.22 changelog: https://tip.golang.org/doc/go1.22#linker
-
-> That might be needed to be accounted for in the `buildGoModule` which defaults to having both `-s` and `-w`
-
-And this is wrong. `buildGoModule` doesn't set `-w` nor `-s`, but many packages do. Setting `-s -w` where `-s` would be enough does no harm.
-
-Also see https://github.com/NixOS/nixpkgs/issues/346380.
+Thanks for your work on this!

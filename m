@@ -1,79 +1,56 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openfortivpn: 1.22.1 -> 1.23.1
-Date: Wed, 19 Feb 2025 10:09:27 +0000
-Message-ID: <383319.patch.36c3b90eb843@nixpkgs.nixlore.dev>
-In-Reply-To: <383319@nixpkgs.nixlore.dev>
-References: <383319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pysmi: 1.5.9 -> 1.5.10
+Date: Wed, 19 Feb 2025 10:10:51 +0000
+Message-ID: <383309.c2668164320@nixpkgs.nixlore.dev>
+In-Reply-To: <383309@nixpkgs.nixlore.dev>
+References: <383309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383319/commits/36c3b90eb84377355e04cdc1a7058ab0c611b0d0
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383309#issuecomment-2668164320
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openfortivpn/package.nix | 30 +++++++++++++++++-------
- 1 file changed, 22 insertions(+), 8 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openfortivpn/package.nix b/pkgs/by-name/op/openfortivpn/package.nix
-index 9165d80c8792..6651f17ed167 100644
---- a/pkgs/by-name/op/openfortivpn/package.nix
-+++ b/pkgs/by-name/op/openfortivpn/package.nix
-@@ -9,17 +9,19 @@
-   systemd,
-   withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
-   withPpp ? stdenv.hostPlatform.isLinux,
-+  versionCheckHook,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "openfortivpn";
--  version = "1.22.1";
-+  version = "1.23.1";
- 
-   src = fetchFromGitHub {
-     owner = "adrienverge";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-FhS4q8p1Q2Lu7xj2ZkUbJcMWvRSn+lqFdYqBNYB3V1E=";
-+    tag = "v${version}";
-+    hash = "sha256-Pv9v7e5xPTIrgqldBDtTFxW+aIjbxSeu0sQ9n6HjO9w=";
-   };
- 
-   # we cannot write the config file to /etc and as we don't need the file, so drop it
-@@ -45,16 +47,28 @@ stdenv.mkDerivation rec {
-       "--sysconfdir=/etc"
-     ]
-     ++ lib.optional withSystemd "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
--    ++ lib.optional withPpp "--with-pppd=${ppp}/bin/pppd";
-+    ++ lib.optional withPpp "--with-pppd=${ppp}/bin/pppd"
-+    # configure: error: cannot check for file existence when cross compiling
-+    ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "--disable-proc";
- 
-   enableParallelBuilding = true;
- 
--  meta = with lib; {
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = [ "--version" ];
-+  doInstallCheck = true;
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-     description = "Client for PPP+SSL VPN tunnel services";
-     homepage = "https://github.com/adrienverge/openfortivpn";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ madjar ];
--    platforms = with platforms; linux ++ darwin;
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [ madjar ];
-+    platforms = with lib.platforms; linux ++ darwin;
-     mainProgram = "openfortivpn";
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383309`
+
+---
+### `x86_64-linux`
+
+  :x: 16 packages failed to build:
+
+- blocksat-cli (python312Packages.blocksat-cli)
+- blocksat-cli.dist (python312Packages.blocksat-cli.dist)
+- python312Packages.atenpdu
+- python312Packages.atenpdu.dist
+- python312Packages.brother
+- python312Packages.brother.dist
+- python312Packages.patator
+- python312Packages.patator.dist
+- python313Packages.atenpdu
+- python313Packages.atenpdu.dist
+- python313Packages.blocksat-cli
+- python313Packages.blocksat-cli.dist
+- python313Packages.brother
+- python313Packages.brother.dist
+- routersploit
+- routersploit.dist
+
+  :white_check_mark: 12 packages built:
+
+- glances
+- glances.dist
+- home-assistant-component-tests.brother
+- home-assistant-component-tests.snmp
+- python312Packages.pysmi
+- python312Packages.pysmi.dist
+- python312Packages.pysnmp
+- python312Packages.pysnmp.dist
+- python313Packages.pysmi
+- python313Packages.pysmi.dist
+- python313Packages.pysnmp
+- python313Packages.pysnmp.dist

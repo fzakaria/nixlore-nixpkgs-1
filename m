@@ -1,49 +1,114 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghostfolio: init at 2.139.1
-Date: Wed, 19 Feb 2025 14:14:07 +0000
-Message-ID: <383390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghostfolio: init at 2.139.1
+Date: Wed, 19 Feb 2025 14:14:08 +0000
+Message-ID: <383390.patch.d5051fcc52ba@nixpkgs.nixlore.dev>
+In-Reply-To: <383390@nixpkgs.nixlore.dev>
+References: <383390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383390/commits/d5051fcc52bab18ddfdee668651cf040adc45bed
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Partially resolves #153490 by adding the package.
-
-The module requires more time to be completed.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gh/ghostfolio/package.nix | 89 ++++++++++++++++++++++++++
+ 1 file changed, 89 insertions(+)
+ create mode 100644 pkgs/by-name/gh/ghostfolio/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383390
-base-commit: 5e0042fc5f0d1d77bb2ebc49ef10b621d4110404
+diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
+new file mode 100644
+index 000000000000..d473c5e4e38e
+--- /dev/null
++++ b/pkgs/by-name/gh/ghostfolio/package.nix
+@@ -0,0 +1,89 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  nodejs,
++  faketty,
++  openssl,
++  prisma,
++  prisma-engines,
++}:
++
++buildNpmPackage rec {
++  pname = "ghostfolio";
++  version = "2.139.1";
++
++  src = fetchFromGitHub {
++    owner = "ghostfolio";
++    repo = "ghostfolio";
++    tag = version;
++    hash = "sha256-0NOcmqgHHTUKOZ+l4FBzWO9qxK3vlxrr5dVpbMUNVDo=";
++    # populate values that require us to use git. By doing this in postFetch we
++    # can delete .git afterwards and maintain better reproducibility of the src.
++    leaveDotGit = true;
++    postFetch = ''
++      date -u -d "@$(git -C $out log -1 --pretty=%ct)" +%s%3N > $out/SOURCE_DATE_EPOCH
++      find "$out" -name .git -print0 | xargs -0 rm -rf
++    '';
++  };
++
++  npmDepsHash = "sha256-/2bGyWf/FBQzgwU5PFLDHtzaDVKqyfkS9naOsL6RQSU=";
++
++  nativeBuildInputs = [
++    prisma
++    faketty
++  ];
++
++  # Disallow cypress from downloading binaries in sandbox
++  env.CYPRESS_INSTALL_BINARY = "0";
++
++  buildPhase = ''
++    runHook preBuild
++
++    prisma generate
++
++    substituteInPlace replace.build.mjs \
++      --replace-fail 'new Date()' "new Date(''$(<SOURCE_DATE_EPOCH))"
++
++    # Workaround for https://github.com/nrwl/nx/issues/22445
++    faketty npm run build:production
++
++    cp -r node_modules dist/apps/api/
++    cp -r prisma dist/apps/api/
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/lib/node_modules/ghostfolio"
++    cp -r dist/apps/{api,client} "$out/lib/node_modules/ghostfolio/"
++
++    mkdir "$out/bin"
++    makeWrapper ${lib.getExe nodejs} "$out/bin/ghostfolio" \
++      --add-flags "$out/lib/node_modules/ghostfolio/api/main" "''${user_args[@]}" \
++      --prefix PATH : ${lib.makeBinPath [ openssl ]} \
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ openssl ]} \
++      ${lib.concatStringsSep " " (
++        lib.mapAttrsToList (name: value: "--set ${name} ${lib.escapeShellArg value}") {
++          PRISMA_SCHEMA_ENGINE_BINARY = lib.getExe' prisma-engines "schema-engine";
++          PRISMA_QUERY_ENGINE_BINARY = lib.getExe' prisma-engines "query-engine";
++          PRISMA_QUERY_ENGINE_LIBRARY = "${prisma-engines}/lib/libquery_engine.node";
++          PRISMA_INTROSPECTION_ENGINE_BINARY = lib.getExe' prisma-engines "introspection-engine";
++          PRISMA_FMT_BINARY = lib.getExe' prisma-engines "prisma-fmt";
++        }
++      )}
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Open Source Wealth Management Software";
++    homepage = "https://github.com/ghostfolio/ghostfolio";
++    changelog = "https://github.com/ghostfolio/ghostfolio/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ moraxyc ];
++    mainProgram = "ghostfolio";
++  };
++}

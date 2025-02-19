@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.beancount: 2.3.6 -> 3.1.0
-Date: Wed, 19 Feb 2025 16:34:01 +0000
-Message-ID: <371541.rc1962013141@nixpkgs.nixlore.dev>
-In-Reply-To: <371541.patch.b236f1fbb60c@nixpkgs.nixlore.dev>
-References: <371541@nixpkgs.nixlore.dev> <371541.patch.b236f1fbb60c@nixpkgs.nixlore.dev>
+Date: Wed, 19 Feb 2025 17:41:58 +0000
+Message-ID: <371541.rc1962114869@nixpkgs.nixlore.dev>
+In-Reply-To: <371541.rc1960662739@nixpkgs.nixlore.dev>
+References: <371541@nixpkgs.nixlore.dev> <371541.rc1960662739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371541#discussion_r1962013141
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371541#discussion_r1962114869
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fava/package.nix b/pkgs/by-name/fa/fava/package.nix
-> @@ -39,17 +41,23 @@ python3Packages.buildPythonApplication rec {
+> diff --git a/pkgs/development/python-modules/beanquery/default.nix b/pkgs/development/python-modules/beanquery/default.nix
+> @@ -7,18 +7,18 @@
 > [...]
-> +    # Disable some tests when building with beancount2
-> +    SNAPSHOT_IGNORE = lib.versions.major python3Packages.beancount.version == "2";
-> +  };
-> +
->    preCheck = ''
-> -    export HOME=$TEMPDIR
-> +    # Needed for tests
-> +    HOME = "$(mktemp -d)";
+> -  tatsu,
+> +  tatsu-lts,
+>  }:
+> -buildPythonPackage rec {
+> +buildPythonPackage {
+>    pname = "beanquery";
+> -  version = "0.1.0";
+> +  version = "0.2.0-unstable-2025-01-10";
 
-That's not gonna work.
+Changed to 0.1.0-unstable-2025-01-10

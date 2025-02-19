@@ -1,19 +1,19 @@
-From: "wattmto" <wattmto@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-language-server: init at 1.273.0
-Date: Wed, 19 Feb 2025 10:51:39 +0000
-Message-ID: <381276.c2668276048@nixpkgs.nixlore.dev>
-In-Reply-To: <381276@nixpkgs.nixlore.dev>
-References: <381276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-24.11 backport] nodejs_22: 22.13.1 -> 22.14.0
+Date: Wed, 19 Feb 2025 10:52:59 +0000
+Message-ID: <381155.c2668279205@nixpkgs.nixlore.dev>
+In-Reply-To: <381155@nixpkgs.nixlore.dev>
+References: <381155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381276#issuecomment-2668276048
-X-GitHub-Login: wattmto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381155#issuecomment-2668279205
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I just added darwin as supported platforms (both arm and x86). While linux arm isn't officially supported, I added it and maybe someone can test it?
+> We would need to update SQLite to 1.39.0, or downgrade to 1.37.1, or patch 1.38.0 somehow. EDIT: that was done with #381741
 
-`aarch64-linux` seems not supported because there are no linux arm binary in `native` directory.
+(assuming you meant 1.49.0/1.47.1/1.48.0 in your comment)
 
-https://www.npmjs.com/package/@github/copilot-language-server?activeTab=code
+@aduh95 But that doesn't explain the build failure on stable, right? stable seems to be on sqlite 1.46.1.

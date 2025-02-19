@@ -1,211 +1,49 @@
-From: "Friedrich Altheide" <friedrich.altheide@w34you.de>
+From: "ALEX11BR" <ALEX11BR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetch-yarn-deps: Use proxy for http downloads if available
-Date: Wed, 19 Feb 2025 06:03:37 +0000
-Message-ID: <383256.patch.de10845dd37b@nixpkgs.nixlore.dev>
-In-Reply-To: <383256@nixpkgs.nixlore.dev>
-References: <383256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] themechanger: 0.12.0 -> 0.12.1
+Date: Wed, 19 Feb 2025 06:07:22 +0000
+Message-ID: <383257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383256/commits/de10845dd37bb9f1bed98b2ead6655c1e041eafd
-X-GitHub-Login: FriedrichAltheide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383257
+X-GitHub-Login: ALEX11BR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../node/fetch-yarn-deps/default.nix          |   2 +
- .../node/fetch-yarn-deps/index.js             | 148 ++++++++++++++++--
- 2 files changed, 139 insertions(+), 11 deletions(-)
+https://github.com/ALEX11BR/ThemeChanger/releases/tag/v0.12.1
+Fix crashes in MATE DE by adding mate-settings-daemon in buildInputs (as indicated in https://github.com/NixOS/nixpkgs/issues/383262#issuecomment-2667855077).
+Add as buildInputs the packages that provide the GSettings schemas used by ThemeChanger.
 
-diff --git a/pkgs/build-support/node/fetch-yarn-deps/default.nix b/pkgs/build-support/node/fetch-yarn-deps/default.nix
-index 16cdee665d0d..f633fc2021b9 100644
---- a/pkgs/build-support/node/fetch-yarn-deps/default.nix
-+++ b/pkgs/build-support/node/fetch-yarn-deps/default.nix
-@@ -137,6 +137,8 @@ in
-             GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-             NODE_EXTRA_CA_CERTS = "${cacert}/etc/ssl/certs/ca-bundle.crt";
- 
-+            impureEnvVars = lib.fetchers.proxyImpureEnvVars;
-+
-             buildPhase = ''
-               runHook preBuild
- 
-diff --git a/pkgs/build-support/node/fetch-yarn-deps/index.js b/pkgs/build-support/node/fetch-yarn-deps/index.js
-index 1799fbc71d68..2024a32feb60 100755
---- a/pkgs/build-support/node/fetch-yarn-deps/index.js
-+++ b/pkgs/build-support/node/fetch-yarn-deps/index.js
-@@ -4,6 +4,7 @@
- const fs = require('fs')
- const crypto = require('crypto')
- const process = require('process')
-+const http = require('http')
- const https = require('https')
- const child_process = require('child_process')
- const path = require('path')
-@@ -21,17 +22,68 @@ const exec = async (...args) => {
-   return res
- }
- 
--const downloadFileHttps = (fileName, url, expectedHash, verbose, hashType = 'sha1') => {
-+const createURLProxyMap = () => {
-+  let proxyMap = new Map();
-+
-+  const proxiesForHttp = [];
-+  const proxiesForHttps = [];
-+
-+  if (process.env.HTTP_PROXY) {
-+    console.log('Detected HTTP_PROXY');
-+    proxiesForHttp.push(process.env.HTTP_PROXY);
-+  }
-+  if (process.env.http_proxy) {
-+    console.log('Detected http_proxy');
-+    proxiesForHttp.push(process.env.http_proxy);
-+  }
-+  if (process.env.HTTPS_PROXY) {
-+    console.log('Detected HTTPS_PROXY');
-+    proxiesForHttps.push(process.env.HTTPS_PROXY);
-+  }
-+  if (process.env.https_proxy) {
-+    console.log('Detected https_proxy');
-+    proxiesForHttps.push(process.env.https_proxy);
-+  }
-+  if (process.env.all_proxy) {
-+    console.log('Detected all_proxy');
-+    proxiesForHttp.push(process.env.all_proxy);
-+    proxiesForHttps.push(process.env.all_proxy);
-+  }
-+  if (process.env.ALL_PROXY) {
-+    console.log('Detected ALL_PROXY');
-+    proxiesForHttp.push(process.env.ALL_PROXY);
-+    proxiesForHttps.push(process.env.ALL_PROXY);
-+  }
-+  proxyMap.set('http:', proxiesForHttp);
-+  proxyMap.set('https:', proxiesForHttps);
-+  return proxyMap;
-+}
-+
-+const URL_PROXY_MAP = createURLProxyMap();
-+
-+const getProxyForUrl = (url) => {
-+  const urlParsed = new URL(url);
-+  if (URL_PROXY_MAP.has(urlParsed.protocol)) {
-+    let proxiesForProtocol = URL_PROXY_MAP.get(urlParsed.protocol);
-+    if (proxiesForProtocol.length > 0) {
-+      let proxyForUrl = proxiesForProtocol[0];
-+      console.log(`Selecting proxy ${proxyForUrl} for ${url}`);
-+      return proxyForUrl;
-+    }
-+  }
-+  console.log(`No proxy selected for ${url}`);
-+  return '';
-+}
-+
-+const getInner = function (url, agent, fileName, expectedHash, verbose, hashType) {
-   return new Promise((resolve, reject) => {
--    const get = (url, redirects = 0) => https.get(url, (res) => {
--      if(redirects > 10) {
--        reject('Too many redirects!');
--        return;
--      }
-+    https.get(url, {
-+      agent: agent,
-+    }, (res) => {
-       if(res.statusCode === 301 || res.statusCode === 302) {
-         const location = new URL(res.headers.location, url);
-         if (verbose) console.log('following redirect to ' + location);
--        return get(location, redirects + 1);
-+        return resolve(location);
-       }
-       const file = fs.createWriteStream(fileName)
-       const hash = crypto.createHash(hashType)
-@@ -43,12 +95,86 @@ const downloadFileHttps = (fileName, url, expectedHash, verbose, hashType = 'sha
-         if (expectedHash === undefined){
-           console.log(`Warning: lockfile url ${url} doesn't end in "#<hash>" to validate against. Downloaded file had hash ${h}.`);
-         } else if (h != expectedHash) return reject(new Error(`hash mismatch, expected ${expectedHash}, got ${h} for ${url}`))
--        resolve()
-+        return resolve("");
-       })
--      res.on('error', e => reject(e))
--    })
--    get(url)
-+      res.on('error', e => {
-+        return reject(e)
-+      })
-+    }).end()
-+  })
-+};
-+
-+const proxyConnection = async function (proxyUrlParsed, url, fileName, expectedHash, verbose, hashType) {
-+  return new Promise((resolve, reject) => {
-+    const urlParsed = new URL(url);
-+    var urlPath = urlParsed.hostname;
-+    if (urlParsed.href.startsWith('https') && urlParsed.port == '') {
-+      urlPath += ":443";
-+    }
-+    const proxyRequestParams = {
-+      host: proxyUrlParsed.hostname,
-+      port: proxyUrlParsed.port,
-+      method: 'CONNECT',
-+      path: urlPath,
-+    };
-+    let proxyRequest;
-+    if (proxyUrlParsed.protocol == "https:") {
-+      proxyRequest = https.get(proxyRequestParams);
-+    } else {
-+      proxyRequest = http.get(proxyRequestParams);
-+    }
-+    proxyRequest.on('connect', async (res, socket) => {
-+      if (res.statusCode === 200) {
-+        // connected to proxy server
-+        const agent = new https.Agent({ socket });
-+        try {
-+          let https_request_result = await getInner(url, agent, fileName, expectedHash, verbose, hashType);
-+          return resolve(https_request_result);
-+        } catch (error) {
-+          return reject(error);
-+        }
-+      }
-+      return reject("Could not connect to proxy");
-+    }).on('error', e => {
-+      return reject(e);
-+    }).end()
-   })
-+};
-+
-+const connectionSelector = async (url, fileName, expectedHash, verbose, hashType) => {
-+  const proxySettings = getProxyForUrl(url);
-+  if (proxySettings == "") {
-+    return await getInner(url, false, fileName, expectedHash, verbose, hashType);
-+  }
-+  const proxyUrlParsed = new URL(proxySettings);
-+  return await proxyConnection(proxyUrlParsed, url, fileName, expectedHash, verbose, hashType);
-+};
-+
-+const downloadFileHttps = async (fileName, url, expectedHash, verbose, hashType = 'sha1') => {
-+  return new Promise(async (resolve, reject) => {
-+    const get = async (requestUrl, fileName, expectedHash) => {
-+      var url = requestUrl;
-+      var redirects = 0;
-+      while (redirects < 10) {
-+        let redirectUrl;
-+        try {
-+          redirectUrl = await connectionSelector(url, fileName, expectedHash, verbose, hashType);
-+        } catch (err) {
-+          reject(err);
-+          break;
-+        }
-+        redirects += 1;
-+        if (redirectUrl == "") {
-+          resolve()
-+          return;
-+        }
-+        console.log(`Redirecting to ${redirectUrl}`)
-+        url = redirectUrl;
-+      }
-+      reject("Too many redirects");
-+    };
-+    await get(url, fileName, expectedHash, hashType);
-+  });
- }
- 
- const downloadGit = async (fileName, url, rev) => {
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383257
+base-commit: 5567326f950b743e1c6e0bc0b15fbd359264d26b

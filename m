@@ -1,68 +1,47 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] stig: disable checks and get rid of checkInputs to resolve dependency conflicts.
-Date: Wed, 19 Feb 2025 19:42:22 +0000
-Message-ID: <383465.patch.a0a2932ac2fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] stig: modernise
+Date: Wed, 19 Feb 2025 19:42:23 +0000
+Message-ID: <383465.patch.14fc7a902080@nixpkgs.nixlore.dev>
 In-Reply-To: <383465@nixpkgs.nixlore.dev>
 References: <383465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383465/commits/a0a2932ac2fc0bfd338da1ccc5b077139a0ade99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383465/commits/14fc7a9020804ba79bbdba888d6af252414cb194
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The chekck dependency asynctest is unmaintained by the upstream
-and only supports Python<=3.9.
-With such dependency,
-it is impossible to find a Python interpreter version
-for stig to evaluate.
+- Use "pyproject = true" and "build-system = [ setuptools ]"
+- Specify run-time Python dependencies via "dependencies"
+
+Co-authored-by: Robert Schütz <github@dotlambda.de>
 ---
- pkgs/by-name/st/stig/package.nix | 27 +++++----------------------
- 1 file changed, 5 insertions(+), 22 deletions(-)
+ pkgs/by-name/st/stig/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/st/stig/package.nix b/pkgs/by-name/st/stig/package.nix
-index 307995c9bfc9..a9bf6a747d48 100644
+index a9bf6a747d48..1f82c837e928 100644
 --- a/pkgs/by-name/st/stig/package.nix
 +++ b/pkgs/by-name/st/stig/package.nix
-@@ -30,25 +30,11 @@ python3Packages.buildPythonApplication rec {
-     setproctitle
-   ];
+@@ -11,6 +11,7 @@ python3Packages.buildPythonApplication rec {
+   # This project has a different concept for pre release / alpha,
+   # Read the project's README for details: https://github.com/rndusr/stig#stig
+   version = "0.12.10a0";
++  pyproject = true;
  
--  nativeCheckInputs = with python3Packages; [
--    asynctest
--    pytestCheckHook
--  ];
--
--  preCheck = ''
--    export LC_ALL=C
--  '';
--
--  disabledTestPaths = [
--    # Almost all tests fail in this file, it is reported upstream in:
--    # https://github.com/rndusr/stig/issues/214 , and upstream fails to
--    # reproduce the issue unfortunately.
--    "tests/client_test/aiotransmission_test/api_settings_test.py"
--  ];
--  disabledTests = [
--    # Another failure with similar circumstances to the above
--    "test_candidates_are_sorted_case_insensitively"
--  ];
-+  # According to the upstream author,
-+  # stig no longer has working tests
-+  # since asynctest (former test dependency) got abandoned.
-+  # See https://github.com/rndusr/stig/issues/206#issuecomment-2669636320
-+  doCheck = false;
- 
-   passthru.tests = testers.testVersion {
-     package = stig;
-@@ -56,9 +42,6 @@ python3Packages.buildPythonApplication rec {
-     version = "stig version ${version}";
+   src = fetchFromGitHub {
+     owner = "rndusr";
+@@ -19,7 +20,11 @@ python3Packages.buildPythonApplication rec {
+     sha256 = "sha256-lSFI4/DxWl17KFgLXZ7c5nW/e5IUGN7s8Gm6wTM5ZWg=";
    };
  
--  # https://github.com/rndusr/stig/issues/214#issuecomment-1995651219
--  dontUsePytestCheck = true;
--
-   meta = with lib; {
-     description = "TUI and CLI for the BitTorrent client Transmission";
-     homepage = "https://github.com/rndusr/stig";
+-  propagatedBuildInputs = with python3Packages; [
++  build-system = with python3Packages; [
++    setuptools
++  ];
++
++  dependencies = with python3Packages; [
+     urwid
+     urwidtrees
+     aiohttp

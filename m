@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.beancount: 2.3.6 -> 3.1.0
-Date: Wed, 19 Feb 2025 00:05:59 +0000
-Message-ID: <371541.rc1960759899@nixpkgs.nixlore.dev>
+Date: Wed, 19 Feb 2025 00:06:55 +0000
+Message-ID: <371541.rc1960760448@nixpkgs.nixlore.dev>
 In-Reply-To: <371541.patch.936dce88cbd8@nixpkgs.nixlore.dev>
 References: <371541@nixpkgs.nixlore.dev> <371541.patch.936dce88cbd8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371541#discussion_r1960759899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371541#discussion_r1960760448
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/petl/default.nix b/pkgs/development/python-modules/petl/default.nix
 > @@ -0,0 +1,48 @@
 > [...]
-> +  lib,
-> +  buildPythonPackage,
-> +  fetchFromGitHub,
-> +  pytestCheckHook,
-> +  setuptools,
-> +  setuptools-scm,
-> +}:
-> +buildPythonPackage rec {
+> +    changelog = "https://github.com/petl-developers/petl/releases/tag/${src.tag}";
+> +    description = "Python Extract Transform and Load Tables of Data";
+> +    longDescription = ''
+> +      A general purpose Python package for extracting, transforming and loading
+> +      tables of data.
+> +    '';
+> +    license = lib.licenses.mit;
+> +    mainProgram = "petl";
 
-```suggestion
-}:
-
-buildPythonPackage rec {
-```
+Does this really have a CLI entry point?

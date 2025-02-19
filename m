@@ -1,17 +1,20 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profiles/hardened: deprecate profile
-Date: Wed, 19 Feb 2025 20:19:22 +0000
-Message-ID: <383438.r2627892467@nixpkgs.nixlore.dev>
-In-Reply-To: <383438@nixpkgs.nixlore.dev>
-References: <383438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] chromium,chromedriver: 133.0.6943.98 -> 133.0.6943.126
+Date: Wed, 19 Feb 2025 20:19:50 +0000
+Message-ID: <383472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383438#pullrequestreview-2627892467
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383472
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #383391.
 
-Reviewed-by: joachifm <joachifm@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383472
+base-commit: d5e26a04cc8d8894fdb0dd2947396a6d88c72fca

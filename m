@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jsbeautifier: 1.15.1 -> 1.15.4
-Date: Wed, 19 Feb 2025 03:49:29 +0000
-Message-ID: <383241.patch.33daa356ec55@nixpkgs.nixlore.dev>
-In-Reply-To: <383241@nixpkgs.nixlore.dev>
-References: <383241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] ffmpeg: fix segfault using libx265
+Date: Wed, 19 Feb 2025 03:50:39 +0000
+Message-ID: <383233.rc1960908784@nixpkgs.nixlore.dev>
+In-Reply-To: <383233.rc1960847142@nixpkgs.nixlore.dev>
+References: <383233@nixpkgs.nixlore.dev> <383233.rc1960847142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383241/commits/33daa356ec55f8be31c5095ef9162e1be6336341
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383233#discussion_r1960908784
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jsbeautifier/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -472,6 +472,11 @@ stdenv.mkDerivation (finalAttrs: {
+>          url = "https://gitlab.archlinux.org/archlinux/packaging/packages/ffmpeg/-/raw/a02c1a15706ea832c0d52a4d66be8fb29499801a/add-av_stream_get_first_dts-for-chromium.patch";
+>          hash = "sha256-DbH6ieJwDwTjKOdQ04xvRcSLeeLP2Z2qEmqeo8HsPr4=";
+>        })
+> +      # Fix https://github.com/NixOS/nixpkgs/issues/383210
+> +      (fetchpatch2 {
+> +        url = "https://github.com/FFmpeg/FFmpeg/commit/099f88b8641dfc299f3896d17d9addc5b9ae7799.patch";
+> +        hash = "sha256-T9wmV1r0IOnV35pii6JkMkHMs3d4v1Ap1/Hd8FPi/pE=";
 
-diff --git a/pkgs/development/python-modules/jsbeautifier/default.nix b/pkgs/development/python-modules/jsbeautifier/default.nix
-index ab898c22d6db..f1fe30b28d1c 100644
---- a/pkgs/development/python-modules/jsbeautifier/default.nix
-+++ b/pkgs/development/python-modules/jsbeautifier/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "jsbeautifier";
--  version = "1.15.1";
-+  version = "1.15.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-69cztWBwTGAtdE6vyDnbYKHukybjCiqAxK24cYrcGyQ=";
-+    hash = "sha256-W7GNnvuTMdglc1+8U2DujxqsXlJ4AEKAOUOqf4VPdZI=";
-   };
- 
-   propagatedBuildInputs = [
+gitweb it is also truncating the hashes so assume it has the same issue as GitHub.

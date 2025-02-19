@@ -1,13 +1,13 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] notmuch-bower: add update script
-Date: Wed, 19 Feb 2025 19:47:30 +0000
-Message-ID: <383226.rc1962279967@nixpkgs.nixlore.dev>
+Date: Wed, 19 Feb 2025 19:49:10 +0000
+Message-ID: <383226.rc1962282359@nixpkgs.nixlore.dev>
 In-Reply-To: <383226.rc1962267300@nixpkgs.nixlore.dev>
 References: <383226@nixpkgs.nixlore.dev> <383226.rc1962267300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383226#discussion_r1962279967
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383226#discussion_r1962282359
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  passthru.updateScript = nix-update-script { };
 
-Where can I find information what packages need update script and what not?
+I think the general idea is: if you are using nix-update-script as is without additional parameters, then you don't

@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiortm: 0.9.45 -> 0.10.0
-Date: Wed, 19 Feb 2025 09:46:23 +0000
-Message-ID: <383293.c2668085604@nixpkgs.nixlore.dev>
-In-Reply-To: <383293@nixpkgs.nixlore.dev>
-References: <383293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-container: avoid subshell when testing $PRIVATE_USERS
+Date: Wed, 19 Feb 2025 09:46:48 +0000
+Message-ID: <383056.merged.1739958408@nixpkgs.nixlore.dev>
+In-Reply-To: <383056@nixpkgs.nixlore.dev>
+References: <383056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383293#issuecomment-2668085604
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383056
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 383293`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.aiortm
-- python312Packages.aiortm.dist
-- python313Packages.aiortm
-- python313Packages.aiortm.dist
+Merged into master as 51e84098b5df33fac87b408d9738d607aabc4f4a.

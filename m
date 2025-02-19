@@ -1,47 +1,109 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] svix-cli: 0.21.1 -> 1.58.1
-Date: Wed, 19 Feb 2025 17:38:01 +0000
-Message-ID: <383440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] svix-cli: 0.21.1 -> 1.58.1
+Date: Wed, 19 Feb 2025 17:38:02 +0000
+Message-ID: <383440.patch.7288c107748a@nixpkgs.nixlore.dev>
+In-Reply-To: <383440@nixpkgs.nixlore.dev>
+References: <383440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383440/commits/7288c107748a92ffbe9bbc88615fe77cf0dc6f39
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CLI switched to using rust
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sv/svix-cli/package.nix | 66 ++++++++++++++++------------
+ 1 file changed, 39 insertions(+), 27 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383440
-base-commit: b02310ae8af11052c4c931bd010d52fa471a4b98
+diff --git a/pkgs/by-name/sv/svix-cli/package.nix b/pkgs/by-name/sv/svix-cli/package.nix
+index 33f39c11f926..f4eee30912f1 100644
+--- a/pkgs/by-name/sv/svix-cli/package.nix
++++ b/pkgs/by-name/sv/svix-cli/package.nix
+@@ -1,47 +1,59 @@
+ {
+   lib,
++  rustPlatform,
+   fetchFromGitHub,
+-  fetchpatch,
+-  buildGoModule,
++  pkg-config,
++  openssl,
++  protobuf,
++  stdenv,
++  darwin,
+ }:
+ 
+-buildGoModule rec {
+-  version = "0.21.1";
++rustPlatform.buildRustPackage rec {
+   pname = "svix-cli";
+-  revision = "v${version}";
++  version = "1.58.1";
+ 
+   src = fetchFromGitHub {
+     owner = "svix";
+-    repo = pname;
+-    rev = revision;
+-    hash = "sha256-bHcxhJs4Nu/hdiftQFZMx4M5iqFtpOzrsvXOgo9NlDc=";
++    repo = "svix-webhooks";
++    rev = "v${version}";
++    hash = "sha256-XDatrXFaDav0ucW19A7ALCRRCERCSey1wVXeVHGUV3M=";
+   };
+ 
+-  vendorHash = "sha256-qSzEpxktdAV+mHa+586mKvpclCpXR6sE7HNcPZywd4s=";
++  sourceRoot = "${src.name}/svix-cli";
+ 
+-  # Increase minimum go version to 1.17 as the build fails with 1.16
+-  # due to modules requiring code that was introduced in 1.17
+-  # PR submitted upstream: https://github.com/svix/svix-cli/pull/103
+-  patches = [
+-    (fetchpatch {
+-      name = "increase-minimum-go.patch";
+-      url = "https://github.com/svix/svix-cli/commit/3c6fc06f72bd7e43165c31019b206ebad175d758.patch";
+-      hash = "sha256-OwiyBZ3IZGkvo6zEZY1+XYFrqT+RseqTJ5xwCl3LtVg=";
+-    })
+-  ];
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit src sourceRoot;
++    name = "svix-cli-${version}";
++    hash = "sha256-AuIjP+UdmE26qJqGE/kVx5okM4j9dXw6k85PQx2RObU=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs =
++    [
++      openssl
++      protobuf
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      darwin.apple_sdk.frameworks.CoreServices
++      darwin.apple_sdk.frameworks.Security
++      darwin.apple_sdk.frameworks.SystemConfiguration
++    ];
+ 
+-  subPackages = [ "." ];
++  # needed for internal protobuf c wrapper library
++  PROTOC = "${protobuf}/bin/protoc";
++  PROTOC_INCLUDE = "${protobuf}/include";
+ 
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X github.com/svix/svix-cli/version.Version=v${version}"
+-  ];
++  OPENSSL_NO_VENDOR = 1;
+ 
+   meta = with lib; {
++    mainProgram = "svix";
+     description = "A CLI for interacting with the Svix API";
+-    homepage = "https://github.com/svix/svix-cli/";
+-    license = licenses.gpl3;
++    homepage = "https://github.com/svix/svix-webhooks";
++    changelog = "https://github.com/svix/svix-webhooks/releases/tag/v${version}";
++    license = licenses.mit;
+     maintainers = with maintainers; [ techknowlogick ];
++    broken = stdenv.hostPlatform.isx86_64 && stdenv.hostPlatform.isDarwin; # aws-lc-sys currently broken on darwin x86_64
+   };
+ }

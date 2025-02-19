@@ -1,12 +1,12 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/27] python3Packages.three-merge: remove dontUseSetuptoolsCheck specification
-Date: Wed, 19 Feb 2025 21:59:05 +0000
-Message-ID: <383487.patch.86cc66b5564c@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/27] maubot: remove dontUseSetuptoolsCheck specification
+Date: Wed, 19 Feb 2025 21:59:06 +0000
+Message-ID: <383487.patch.ae07f630cf6e@nixpkgs.nixlore.dev>
 In-Reply-To: <383487@nixpkgs.nixlore.dev>
 References: <383487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383487/commits/86cc66b5564cd44e3015489ccb891766e5cbbe51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383487/commits/ae07f630cf6e80f56d088bfb9d207eb368ba2f35
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 setuptooolsCheckHooks has been removed.
 ---
- pkgs/development/python-modules/three-merge/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/tools/networking/maubot/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/three-merge/default.nix b/pkgs/development/python-modules/three-merge/default.nix
-index e20e1aea09ac..62d2892a48a4 100644
---- a/pkgs/development/python-modules/three-merge/default.nix
-+++ b/pkgs/development/python-modules/three-merge/default.nix
-@@ -17,8 +17,6 @@ buildPythonPackage rec {
+diff --git a/pkgs/tools/networking/maubot/default.nix b/pkgs/tools/networking/maubot/default.nix
+index add134333a46..f42051761540 100644
+--- a/pkgs/tools/networking/maubot/default.nix
++++ b/pkgs/tools/networking/maubot/default.nix
+@@ -93,9 +93,6 @@ let
+       rm $out/example-config.yaml
+     '';
  
-   propagatedBuildInputs = [ diff-match-patch ];
- 
--  dontUseSetuptoolsCheck = true;
+-    # Setuptools is trying to do python -m maubot test
+-    dontUseSetuptoolsCheck = true;
 -
-   pythonImportsCheck = [ "three_merge" ];
- 
-   meta = with lib; {
+     pythonImportsCheck = [
+       "maubot"
+     ];

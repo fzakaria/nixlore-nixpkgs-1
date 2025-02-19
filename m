@@ -1,15 +1,15 @@
 From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "lib.types.attrsWith: remove failing test"
-Date: Wed, 19 Feb 2025 09:07:49 +0000
-Message-ID: <382856.merged.1739956069@nixpkgs.nixlore.dev>
-In-Reply-To: <382856@nixpkgs.nixlore.dev>
-References: <382856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.types: Make functor.wrapped deprecation work in unprocessed types
+Date: Wed, 19 Feb 2025 09:55:40 +0000
+Message-ID: <382848.c2668110715@nixpkgs.nixlore.dev>
+In-Reply-To: <382848@nixpkgs.nixlore.dev>
+References: <382848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382848#issuecomment-2668110715
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bbacbb11b1caa2c1872a9c8195904d0773b21ce.
+@infinisil I just added some more tests for the types that where already migrated. Once the tests succeed I think this is ready for merging.

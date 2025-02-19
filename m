@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pymodbus: 3.8.3 -> 3.8.6
-Date: Wed, 19 Feb 2025 10:07:40 +0000
-Message-ID: <383310.c2668156555@nixpkgs.nixlore.dev>
-In-Reply-To: <383310@nixpkgs.nixlore.dev>
-References: <383310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.meilisearch: 0.33.1 -> 0.34.0
+Date: Wed, 19 Feb 2025 10:08:10 +0000
+Message-ID: <383312.c2668157823@nixpkgs.nixlore.dev>
+In-Reply-To: <383312@nixpkgs.nixlore.dev>
+References: <383312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383310#issuecomment-2668156555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383312#issuecomment-2668157823
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,26 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 383310`
+Command: `nixpkgs-review pr 383312`
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 4 packages built:
 
-- home-assistant-custom-components.solax_modbus
-
-  :white_check_mark: 12 packages built:
-
-- expliot
-- expliot.dist
-- home-assistant-component-tests.iskra
-- home-assistant-component-tests.modbus
-- python312Packages.pyiskra
-- python312Packages.pyiskra.dist
-- python312Packages.pymodbus
-- python312Packages.pymodbus.dist
-- python313Packages.pyiskra
-- python313Packages.pyiskra.dist
-- python313Packages.pymodbus
-- python313Packages.pymodbus.dist
+- python312Packages.meilisearch
+- python312Packages.meilisearch.dist
+- python313Packages.meilisearch
+- python313Packages.meilisearch.dist

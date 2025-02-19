@@ -1,43 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reindeer: 2025.02.03.00 -> 2025.02.17.00
+Subject: [PATCH 1/1] slackdump: 3.0.5 -> 3.0.7
 Date: Wed, 19 Feb 2025 00:10:44 +0000
-Message-ID: <383207.patch.baf6817d2d57@nixpkgs.nixlore.dev>
-In-Reply-To: <383207@nixpkgs.nixlore.dev>
-References: <383207@nixpkgs.nixlore.dev>
+Message-ID: <383208.patch.74222f6e4661@nixpkgs.nixlore.dev>
+In-Reply-To: <383208@nixpkgs.nixlore.dev>
+References: <383208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383207/commits/baf6817d2d5728a0daded0f679ebde305945ac3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383208/commits/74222f6e4661652e72597e0edd14b4bace8f3584
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/reindeer/package.nix | 6 +++---
+ pkgs/by-name/sl/slackdump/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/re/reindeer/package.nix b/pkgs/by-name/re/reindeer/package.nix
-index b82c3a5bd5bf..6a4027a02325 100644
---- a/pkgs/by-name/re/reindeer/package.nix
-+++ b/pkgs/by-name/re/reindeer/package.nix
-@@ -9,17 +9,17 @@
+diff --git a/pkgs/by-name/sl/slackdump/package.nix b/pkgs/by-name/sl/slackdump/package.nix
+index 7e41a183b7d7..667d9ff7a7b1 100644
+--- a/pkgs/by-name/sl/slackdump/package.nix
++++ b/pkgs/by-name/sl/slackdump/package.nix
+@@ -9,13 +9,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "reindeer";
--  version = "2025.02.03.00";
-+  version = "2025.02.17.00";
+ buildGoModule rec {
+   pname = "slackdump";
+-  version = "3.0.5";
++  version = "3.0.7";
  
    src = fetchFromGitHub {
-     owner = "facebookincubator";
-     repo = "reindeer";
+     owner = "rusq";
+     repo = "slackdump";
      tag = "v${version}";
--    hash = "sha256-dEtwCGtS8JE24aBGIHvTgUimNccDmjCCEjX5zA1I4bU=";
-+    hash = "sha256-ANoqccJaVVybRZ9al2PAoWSDgYscSKJNZEp/2kxDNwg=";
+-    hash = "sha256-iNXCqiDTD5z1dNIsQiTNAmVqx2HpTNDCdhY5X2FoC8k=";
++    hash = "sha256-IlWnlWCtcp/vT9hUaWyQXyaieOnhI1eW8PluJu4buHk=";
    };
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-mhqT0vZRrmYN6UR9omEjQa/1JJ2pI3yu5HveMlbvvR0=";
-+  cargoHash = "sha256-3dYg2FqTj73L/EpUNEt9PhkRXyAUxeKT2n9/IDi9QPM=";
+   nativeCheckInputs = lib.optional stdenv.hostPlatform.isDarwin darwin.IOKitTools;
+@@ -32,7 +32,7 @@ buildGoModule rec {
+       "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$"
+     ];
  
-   nativeBuildInputs = [ pkg-config ];
+-  vendorHash = "sha256-c3Z4p/u7+fMV9kydh7fqRxSEERJI3cw1XoIPcMp0mL4=";
++  vendorHash = "sha256-g38rP8h3+eo92S/0gqP8F/BY5HoxK1uCdHTKGCFv2dE=";
+ 
+   __darwinAllowLocalNetworking = true;
  

@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostfolio: init at 2.139.1
-Date: Wed, 19 Feb 2025 20:46:20 +0000
-Message-ID: <383390.r2627944453@nixpkgs.nixlore.dev>
-In-Reply-To: <383390@nixpkgs.nixlore.dev>
-References: <383390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stig: fix evaluation dropping check dependency `python3Packages.asynctest`
+Date: Wed, 19 Feb 2025 20:49:47 +0000
+Message-ID: <383465.c2669729192@nixpkgs.nixlore.dev>
+In-Reply-To: <383465@nixpkgs.nixlore.dev>
+References: <383465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383390#pullrequestreview-2627944453
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383465#issuecomment-2669729192
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+According to the upstream author, [stig no longer has no tests since asynctest died](https://github.com/rndusr/stig/issues/206#issuecomment-2669636320).
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Let's also drop `preCheck` and other check-related attributes.

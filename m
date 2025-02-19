@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiothekar: init at 1.0.1
-Date: Wed, 19 Feb 2025 14:24:22 +0000
-Message-ID: <383327.rc1961778548@nixpkgs.nixlore.dev>
-In-Reply-To: <383327.patch.f709c8ec639c@nixpkgs.nixlore.dev>
-References: <383327@nixpkgs.nixlore.dev> <383327.patch.f709c8ec639c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tetris: init at 0.1.6
+Date: Wed, 19 Feb 2025 14:25:12 +0000
+Message-ID: <383351.rc1961780270@nixpkgs.nixlore.dev>
+In-Reply-To: <383351.patch.12b7c042bce2@nixpkgs.nixlore.dev>
+References: <383351@nixpkgs.nixlore.dev> <383351.patch.12b7c042bce2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383327#discussion_r1961778548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383351#discussion_r1961780270
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/audiothekar/package.nix b/pkgs/by-name/au/audiothekar/package.nix
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/by-name/te/tetris/package.nix b/pkgs/by-name/te/tetris/package.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +buildDotnetModule rec {
-> +  pname = "audiothekar";
-> +  version = "1.0.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "fxsth";
-> +    repo = "audiothekar";
-> +    rev = "v${version}";
+> +    vty-crossplatform,
+> +    mtl,
+> +    extra,
+> +  }:
+> +  mkDerivation {
+> +    pname = "tetris";
+> +    version = "0.1.6";
+> +    src = fetchgit {
 
-```suggestion
-    tag = "v${version}";
-```
+This must use fetchFromGitHub

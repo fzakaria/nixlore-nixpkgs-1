@@ -1,85 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.aioguardian: 2023.12.0 -> 2025.02.0
-Date: Wed, 19 Feb 2025 09:42:32 +0000
-Message-ID: <383294.patch.d4cb7bdf47ec@nixpkgs.nixlore.dev>
-In-Reply-To: <383294@nixpkgs.nixlore.dev>
-References: <383294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cdncheck: 1.1.1 -> 1.1.6
+Date: Wed, 19 Feb 2025 09:42:38 +0000
+Message-ID: <383295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383294/commits/d4cb7bdf47ecb3d96a35c2dcfb0a84fefbbd1288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383295
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: bachya/aioguardian@refs/tags/2023.12.0...2025.02.0
+Diff: https://github.com/projectdiscovery/cdncheck/compare/refs/tags/v1.1.1...v1.1.6
 
-Changelog: https://github.com/bachya/aioguardian/releases/tag/2025.02.0
+Changelog: https://github.com/projectdiscovery/cdncheck/releases/tag/v1.1.6
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/aioguardian/default.nix    | 25 ++++++++++++-------
- 1 file changed, 16 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioguardian/default.nix b/pkgs/development/python-modules/aioguardian/default.nix
-index db71a552bdc2..6b20a14f4043 100644
---- a/pkgs/development/python-modules/aioguardian/default.nix
-+++ b/pkgs/development/python-modules/aioguardian/default.nix
-@@ -1,43 +1,50 @@
- {
-   lib,
-   aiohttp,
--  async-timeout,
-   asyncio-dgram,
-   buildPythonPackage,
-   certifi,
--  docutils,
-   fetchFromGitHub,
-+  frozenlist,
-   poetry-core,
-   pytest-aiohttp,
-   pytest-asyncio,
-   pytestCheckHook,
-   pythonOlder,
-   voluptuous,
-+  typing-extensions,
-+  yarl,
- }:
- 
- buildPythonPackage rec {
-   pname = "aioguardian";
--  version = "2023.12.0";
-+  version = "2025.02.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.10";
-+  disabled = pythonOlder "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "bachya";
-     repo = "aioguardian";
-     tag = version;
--    hash = "sha256-7fY8+aAxlDtOBLu8SadY5qiH6+RvxnFpOw1RXTonP2o=";
-+    hash = "sha256-RoVD2O/OAk4l96kYEq7ZM/2QuckcPxDluf1MT4HdKc4=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
-+  pythonRelaxDeps = [
-+    "asyncio_dgram"
-+    "typing-extensions"
-+  ];
-+
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     aiohttp
--    async-timeout
-     asyncio-dgram
-     certifi
--    docutils
-+    frozenlist
-     voluptuous
-+    typing-extensions
-+    yarl
-   ];
- 
-   nativeCheckInputs = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383295
+base-commit: d1e7ea7cd304a08efb1e602a9317cca004c25caf

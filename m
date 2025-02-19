@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retrospy: 6.8.2 -> 6.8.3
-Date: Wed, 19 Feb 2025 08:50:31 +0000
-Message-ID: <383242.c2667945918@nixpkgs.nixlore.dev>
-In-Reply-To: <383242@nixpkgs.nixlore.dev>
-References: <383242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiocomelit: 0.10.1 -> 0.11.0
+Date: Wed, 19 Feb 2025 08:50:45 +0000
+Message-ID: <383270.r2626056120@nixpkgs.nixlore.dev>
+In-Reply-To: <383270@nixpkgs.nixlore.dev>
+References: <383270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383242#issuecomment-2667945918
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383270#pullrequestreview-2626056120
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

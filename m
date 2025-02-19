@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/profiles/hardened: add to module list
-Date: Wed, 19 Feb 2025 16:12:42 +0000
-Message-ID: <380985.merged.1739981562@nixpkgs.nixlore.dev>
-In-Reply-To: <380985@nixpkgs.nixlore.dev>
-References: <380985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Matomo: various fixes
+Date: Wed, 19 Feb 2025 17:38:30 +0000
+Message-ID: <380924.r2627536321@nixpkgs.nixlore.dev>
+In-Reply-To: <380924@nixpkgs.nixlore.dev>
+References: <380924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380985
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380924#pullrequestreview-2627536321
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85fda9a3b2d43b4a0d2f58c698b4472eb8a350ff.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

@@ -1,90 +1,98 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.asserts: init at 0.13.1
-Date: Wed, 19 Feb 2025 14:50:12 +0000
-Message-ID: <383403.patch.9ffaad9af2ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.htmlgen: init at 2.0.0
+Date: Wed, 19 Feb 2025 14:50:13 +0000
+Message-ID: <383403.patch.940a26d96a01@nixpkgs.nixlore.dev>
 In-Reply-To: <383403@nixpkgs.nixlore.dev>
 References: <383403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383403/commits/9ffaad9af2ca460fdc441623d1017fb2d051df6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383403/commits/940a26d96a0171a2b6638cae23aa595d86aed102
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/asserts/default.nix        | 51 +++++++++++++++++++
+ .../python-modules/htmlgen/default.nix        | 59 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/asserts/default.nix
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/htmlgen/default.nix
 
-diff --git a/pkgs/development/python-modules/asserts/default.nix b/pkgs/development/python-modules/asserts/default.nix
+diff --git a/pkgs/development/python-modules/htmlgen/default.nix b/pkgs/development/python-modules/htmlgen/default.nix
 new file mode 100644
-index 000000000000..76be0c518057
+index 000000000000..6dbb101b552e
 --- /dev/null
-+++ b/pkgs/development/python-modules/asserts/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/htmlgen/default.nix
+@@ -0,0 +1,59 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +
 +  # build-system
-+  poetry-core,
++  setuptools,
 +
 +  # dependencies
-+  typing-extensions,
-+
-+  # tests
-+  unittestCheckHook,
++  asserts,
++  mypy,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "asserts";
-+  version = "0.13.1";
++  pname = "htmlgen";
++  version = "2.0.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "srittau";
-+    repo = "python-asserts";
++    repo = "python-htmlgen";
 +    tag = "v${version}";
-+    hash = "sha256-hjTzGCcURI0NH9pgZ6KB0J3tSbgIaneDnWr8zrLVG6M=";
++    hash = "sha256-RmJKaaTB+xvsJ+9jM21ZUNVTlr7ebPW785A8OXrpDoY=";
 +  };
 +
 +  build-system = [
-+    poetry-core
++    setuptools
 +  ];
 +
 +  dependencies = [
-+    typing-extensions
++    mypy
 +  ];
 +
 +  nativeCheckInputs = [
-+    unittestCheckHook
++    asserts
 +  ];
++  # From some reason, using unittestCheckHook doesn't work, and the list of
++  # test files have to be used explicitly, and also without the `discover`
++  # argument.
++  checkPhase = ''
++    runHook preCheck
++
++    python -m unittest test_htmlgen/*.py
++
++    runHook postCheck
++  '';
 +
 +  pythonImportsCheck = [
-+    "asserts"
++    "htmlgen"
 +  ];
 +
 +  meta = {
-+    description = "Stand-alone Assertions for Python";
-+    homepage = "https://github.com/srittau/python-asserts";
-+    changelog = "https://github.com/srittau/python-asserts/blob/${src.rev}/CHANGELOG.md";
++    description = "Python HTML 5 Generator";
++    homepage = "https://github.com/srittau/python-htmlgen";
++    changelog = "https://github.com/srittau/python-htmlgen/blob/v${version}/NEWS.md";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ doronbehar ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2c30a1d273f9..4e1975ab7324 100644
+index 4e1975ab7324..eb0631c30041 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -894,6 +894,8 @@ self: super: with self; {
+@@ -6062,6 +6062,8 @@ self: super: with self; {
  
-   assay = callPackage ../development/python-modules/assay { };
+   htmldate = callPackage ../development/python-modules/htmldate { };
  
-+  asserts = callPackage ../development/python-modules/asserts { };
++  htmlgen = callPackage ../development/python-modules/htmlgen { };
 +
-   assertpy = callPackage ../development/python-modules/assertpy { };
+   htmllistparse = callPackage ../development/python-modules/htmllistparse { };
  
-   asterisk-mbox = callPackage ../development/python-modules/asterisk-mbox { };
+   htmlmin = callPackage ../development/python-modules/htmlmin { };

@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-cli: 0.2.2 -> 0.2.3
-Date: Wed, 19 Feb 2025 19:03:42 +0000
-Message-ID: <383291.c2669519470@nixpkgs.nixlore.dev>
-In-Reply-To: <383291@nixpkgs.nixlore.dev>
-References: <383291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twilio-cli: 5.22.10 -> 5.22.11
+Date: Wed, 19 Feb 2025 19:31:13 +0000
+Message-ID: <383239.r2627783499@nixpkgs.nixlore.dev>
+In-Reply-To: <383239@nixpkgs.nixlore.dev>
+References: <383239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383291#issuecomment-2669519470
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383239#pullrequestreview-2627783499
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

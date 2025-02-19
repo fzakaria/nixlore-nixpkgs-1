@@ -1,81 +1,141 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Dom Rodriguez" <shymega@shymega.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.pyroaring: init at 1.0.0
-Date: Wed, 19 Feb 2025 18:19:18 +0000
-Message-ID: <383451.patch.a410887802f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] buildstream: init at 2.4.1
+Date: Wed, 19 Feb 2025 18:19:19 +0000
+Message-ID: <383451.patch.795f16021c13@nixpkgs.nixlore.dev>
 In-Reply-To: <383451@nixpkgs.nixlore.dev>
 References: <383451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383451/commits/a410887802f83871da13153b4d8c707e775b41e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383451/commits/795f16021c135de737825dceebd65cd44a37a7c6
 X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyroaring/default.nix      | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyroaring/default.nix
+ pkgs/by-name/bu/buildstream/package.nix | 116 ++++++++++++++++++++++++
+ 1 file changed, 116 insertions(+)
+ create mode 100644 pkgs/by-name/bu/buildstream/package.nix
 
-diff --git a/pkgs/development/python-modules/pyroaring/default.nix b/pkgs/development/python-modules/pyroaring/default.nix
+diff --git a/pkgs/by-name/bu/buildstream/package.nix b/pkgs/by-name/bu/buildstream/package.nix
 new file mode 100644
-index 000000000000..fd39cf6b688e
+index 000000000000..21373e5e8914
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyroaring/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/bu/buildstream/package.nix
+@@ -0,0 +1,116 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3Packages,
 +  fetchFromGitHub,
-+  cython,
-+  setuptools,
-+  hypothesis,
-+  pytestCheckHook,
++
++  # buildInputs
++  buildbox,
++  fuse3,
++  lzip,
++  patch,
++
++  # tests
++  addBinToPathHook,
++  gitMinimal,
++  versionCheckHook,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "pyroaring";
-+  version = "1.0.0";
++python3Packages.buildPythonApplication rec {
++  pname = "buildstream";
++  version = "2.4.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "Ezibenroc";
-+    repo = "PyRoaringBitMap";
++    owner = "apache";
++    repo = "buildstream";
 +    tag = version;
-+    hash = "sha256-pnANvqyQ5DpG4NWSgWkAkXvSNLO67nfa97nEz3fYf1Y=";
++    hash = "sha256-6a0VzYO5yj7EHvAb0xa4xZ0dgBKjFcwKv2F4o93oahY=";
 +  };
 +
-+  build-system = [
++  build-system = with python3Packages; [
 +    cython
++    pdm-pep517
 +    setuptools
++    setuptools-scm
 +  ];
 +
-+  pythonImportsCheck = [ "pyroaring" ];
++  dependencies = with python3Packages; [
++    click
++    dulwich
++    grpcio
++    jinja2
++    markupsafe
++    packaging
++    pluginbase
++    protobuf
++    psutil
++    pyroaring
++    requests
++    ruamel-yaml
++    ruamel-yaml-clib
++    tomlkit
++    ujson
++  ];
++
++  buildInputs = [
++    buildbox
++    fuse3
++    lzip
++    patch
++  ];
++
++  pythonImportsCheck = [ "buildstream" ];
 +
 +  nativeCheckInputs = [
-+    hypothesis
-+    pytestCheckHook
++    addBinToPathHook
++    buildbox
++    gitMinimal
++    python3Packages.pexpect
++    python3Packages.pyftpdlib
++    python3Packages.pytest-datafiles
++    python3Packages.pytest-env
++    python3Packages.pytest-timeout
++    python3Packages.pytest-xdist
++    python3Packages.pytestCheckHook
++    versionCheckHook
 +  ];
 +
++  disabledTests = [
++    # ValueError: Unexpected comparison between all and ''
++    "test_help"
++
++    # Error loading project: project.conf [line 37 column 2]: Failed to load source-mirror plugin 'mirror': No package metadata was found for sample-plugins
++    "test_source_mirror_plugin"
++
++    # AssertionError: assert '1a5528cad211...0bbe5ee314c14' == '2ccfee62a657...52dbc47203a88'
++    "test_fixed_cas_import"
++    "test_random_cas_import"
++
++    # Runtime error: The FUSE stager child process unexpectedly died with exit code 2
++    "test_patch_sources_cached_1"
++    "test_patch_sources_cached_2"
++    "test_source_cache_key"
++    "test_custom_transform_source"
++
++    # Blob not found in the local CAS
++    "test_source_pull_partial_fallback_fetch"
++  ];
++
++  disabledTestPaths = [
++    # FileNotFoundError: [Errno 2] No such file or directory: '/build/source/tmp/popen-gw1/test_report_when_cascache_exit0/buildbox-casd'
++    "tests/internals/cascache.py"
++  ];
++
++  versionCheckProgram = "${placeholder "out"}/bin/bst";
++  versionCheckProgramArg = "--version";
++
 +  meta = {
-+    description = "Python library for handling efficiently sorted integer sets";
-+    homepage = "https://github.com/Ezibenroc/PyRoaringBitMap";
-+    changelog = "https://github.com/Ezibenroc/PyRoaringBitMap/releases/tag/${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ drupol ];
++    description = "Powerful software integration tool";
++    downloadPage = "https://buildstream.build/install.html";
++    homepage = "https://buildstream.build";
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.linux;
++    mainProgram = "bst";
++    maintainers = with lib.maintainers; [ shymega ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ed1d4d7bc5dd..adb6667984aa 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13098,6 +13098,8 @@ self: super: with self; {
- 
-   pyro5 = callPackage ../development/python-modules/pyro5 { };
- 
-+  pyroaring = callPackage ../development/python-modules/pyroaring { };
-+
-   pyrogram = callPackage ../development/python-modules/pyrogram { };
- 
-   pyroma = callPackage ../development/python-modules/pyroma { };

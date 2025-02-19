@@ -1,49 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aiolifx-themes: 0.6.5 -> 0.6.7
-Date: Wed, 19 Feb 2025 12:10:45 +0000
-Message-ID: <383366.patch.a71d0cbd8d1a@nixpkgs.nixlore.dev>
-In-Reply-To: <383366@nixpkgs.nixlore.dev>
-References: <383366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.llama-index-readers-file: 0.4.4 -> 0.4.5
+Date: Wed, 19 Feb 2025 12:15:25 +0000
+Message-ID: <383329.c2668483605@nixpkgs.nixlore.dev>
+In-Reply-To: <383329@nixpkgs.nixlore.dev>
+References: <383329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383366/commits/a71d0cbd8d1af7bf727c21d2f7fbbdc3769e448e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383329#issuecomment-2668483605
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiolifx-themes/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/aiolifx-themes/default.nix b/pkgs/development/python-modules/aiolifx-themes/default.nix
-index 093e9c9d295d..39ff6f2d5686 100644
---- a/pkgs/development/python-modules/aiolifx-themes/default.nix
-+++ b/pkgs/development/python-modules/aiolifx-themes/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiolifx-themes";
--  version = "0.6.5";
-+  version = "0.6.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "Djelibeybi";
-     repo = "aiolifx-themes";
-     tag = "v${version}";
--    hash = "sha256-mqxqlfpxfR5IH3MbYsLhBE36qkM7MgnyXdR0dlMr+t8=";
-+    hash = "sha256-Y0UJYxeYcKhDLcQOm/7vju9OD8f58oDPJ5l5Ep7Flcc=";
-   };
- 
-   build-system = [ poetry-core ];
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Color themes for LIFX lights running on aiolifx";
-     homepage = "https://github.com/Djelibeybi/aiolifx-themes";
--    changelog = "https://github.com/Djelibeybi/aiolifx-themes/releases/tag/v${version}";
-+    changelog = "https://github.com/Djelibeybi/aiolifx-themes/releases/tag/${src.tag}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ lukegb ];
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383329`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- private-gpt
+- private-gpt.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist

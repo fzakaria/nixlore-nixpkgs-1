@@ -1,131 +1,47 @@
-From: =?utf-8?q?Aurimas_Bla=C5=BEulionis?= <0x60@pm.me>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixosTests.syncthing: create encrypted device test
+Subject: [PATCH 0/1] linode-cli: 5.54.0 -> 5.56.2
 Date: Wed, 19 Feb 2025 17:43:10 +0000
-Message-ID: <383442.patch.b7f1fd5caa1e@nixpkgs.nixlore.dev>
-In-Reply-To: <383442@nixpkgs.nixlore.dev>
-References: <383442@nixpkgs.nixlore.dev>
+Message-ID: <383443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383442/commits/b7f1fd5caa1ea4aee3335be3240ec23610e1285e
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383443
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/syncthing-folders.nix | 63 ++++++++++++++++++++++++++++---
- 1 file changed, 57 insertions(+), 6 deletions(-)
+https://github.com/linode/linode-cli/releases/tag/v5.56.2
 
-diff --git a/nixos/tests/syncthing-folders.nix b/nixos/tests/syncthing-folders.nix
-index 5914aacf0b2a..46985b4709a6 100644
---- a/nixos/tests/syncthing-folders.nix
-+++ b/nixos/tests/syncthing-folders.nix
-@@ -10,6 +10,8 @@ import ../make-test-python.nix (
-       '';
-     idA = genNodeId "a";
-     idB = genNodeId "b";
-+    idC = genNodeId "c";
-+    testPasswordFile = pkgs.writeText "syncthing-test-password" "it's a secret";
-   in
-   {
-     name = "syncthing";
-@@ -23,13 +25,16 @@ import ../make-test-python.nix (
-           cert = "${idA}/cert.pem";
-           key = "${idA}/key.pem";
-           settings = {
--            devices.b = {
--              id = lib.fileContents "${idB}/id";
--            };
-+            devices.b.id = lib.fileContents "${idB}/id";
-+            devices.c.id = lib.fileContents "${idC}/id";
-             folders.foo = {
-               path = "/var/lib/syncthing/foo";
-               devices = [ "b" ];
-             };
-+            folders.bar = {
-+              path = "/var/lib/syncthing/bar";
-+              devices.c.encryptionPassword = "${testPasswordFile}";
-+            };
-           };
-         };
-       };
-@@ -40,13 +45,36 @@ import ../make-test-python.nix (
-           cert = "${idB}/cert.pem";
-           key = "${idB}/key.pem";
-           settings = {
--            devices.a = {
--              id = lib.fileContents "${idA}/id";
--            };
-+            devices.a.id = lib.fileContents "${idA}/id";
-+            devices.c.id = lib.fileContents "${idC}/id";
-             folders.foo = {
-               path = "/var/lib/syncthing/foo";
-               devices = [ "a" ];
-             };
-+            folders.bar = {
-+              path = "/var/lib/syncthing/bar";
-+              devices.c.encryptionPassword = "${testPasswordFile}";
-+            };
-+          };
-+        };
-+      };
-+      c = {
-+        services.syncthing = {
-+          enable = true;
-+          openDefaultPorts = true;
-+          cert = "${idC}/cert.pem";
-+          key = "${idC}/key.pem";
-+          settings = {
-+            devices.a.id = lib.fileContents "${idA}/id";
-+            devices.b.id = lib.fileContents "${idB}/id";
-+            folders.bar = {
-+              path = "/var/lib/syncthing/bar";
-+              devices = [
-+                "a"
-+                "b"
-+              ];
-+              type = "receiveencrypted";
-+            };
-           };
-         };
-       };
-@@ -54,16 +82,39 @@ import ../make-test-python.nix (
- 
-     testScript = ''
-       start_all()
-+
-       a.wait_for_unit("syncthing.service")
-       b.wait_for_unit("syncthing.service")
-+      c.wait_for_unit("syncthing.service")
-       a.wait_for_open_port(22000)
-       b.wait_for_open_port(22000)
-+      c.wait_for_open_port(22000)
-+
-+      # Test foo
-+
-       a.wait_for_file("/var/lib/syncthing/foo")
-       b.wait_for_file("/var/lib/syncthing/foo")
-+
-       a.succeed("echo a2b > /var/lib/syncthing/foo/a2b")
-       b.succeed("echo b2a > /var/lib/syncthing/foo/b2a")
-+
-       a.wait_for_file("/var/lib/syncthing/foo/b2a")
-       b.wait_for_file("/var/lib/syncthing/foo/a2b")
-+
-+      # Test bar
-+
-+      a.wait_for_file("/var/lib/syncthing/bar")
-+      b.wait_for_file("/var/lib/syncthing/bar")
-+      c.wait_for_file("/var/lib/syncthing/bar")
-+
-+      a.succeed("echo plaincontent > /var/lib/syncthing/bar/plainname")
-+
-+      # B should be able to decrypt, check that content of file matches
-+      b.wait_for_file("/var/lib/syncthing/bar/plainname")
-+      b.succeed("grep plaincontent /var/lib/syncthing/bar/plainname")
-+
-+      # Bar on C is untrusted, check that content is not in cleartext
-+      c.fail("grep -R plaincontent /var/lib/syncthing/bar")
-     '';
-   }
- )
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383443
+base-commit: 770ac9fab3654764b6d706d480ef7546b2f398fe

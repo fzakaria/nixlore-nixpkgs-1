@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] rundeck: add mainProgram
-Date: Wed, 19 Feb 2025 10:56:40 +0000
-Message-ID: <383337.merged.1739962600@nixpkgs.nixlore.dev>
-In-Reply-To: <383337@nixpkgs.nixlore.dev>
-References: <383337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] breeze-icons: add qtsvg as a propagatedBuildInput
+Date: Wed, 19 Feb 2025 11:03:39 +0000
+Message-ID: <383340.merged.1739963019@nixpkgs.nixlore.dev>
+In-Reply-To: <383340@nixpkgs.nixlore.dev>
+References: <383340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383337
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383340
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 5cef88f47c590df87e830f4618399482e09d5a35.
+Merged into master as c69aad48cedadec36e5e3be08f10421019fd7915.

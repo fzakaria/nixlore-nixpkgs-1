@@ -1,15 +1,33 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Docs: migrate format of comments to doc-comments
-Date: Wed, 19 Feb 2025 06:51:23 +0000
-Message-ID: <381381.merged.1739947883@nixpkgs.nixlore.dev>
-In-Reply-To: <381381@nixpkgs.nixlore.dev>
-References: <381381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copilot-language-server: init at 1.273.0
+Date: Wed, 19 Feb 2025 07:39:34 +0000
+Message-ID: <381276.c2667754774@nixpkgs.nixlore.dev>
+In-Reply-To: <381276@nixpkgs.nixlore.dev>
+References: <381276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381381
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381276#issuecomment-2667754774
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 642babe809950da93ff36b625158df4f19813db3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381276`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- copilot-language-server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- copilot-language-server

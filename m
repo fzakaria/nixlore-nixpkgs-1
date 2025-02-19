@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/grub: Undefined subroutine rmtree called at install-grub.pl
-Date: Wed, 19 Feb 2025 14:53:53 +0000
-Message-ID: <383265.closed.1739976833@nixpkgs.nixlore.dev>
-In-Reply-To: <383265@nixpkgs.nixlore.dev>
-References: <383265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefly-iii: 6.2.6 -> 6.2.9, firefly-iii-data-importer: 1.6.0 -> 1.6.1
+Date: Wed, 19 Feb 2025 14:58:32 +0000
+Message-ID: <383245.c2668903020@nixpkgs.nixlore.dev>
+In-Reply-To: <383245@nixpkgs.nixlore.dev>
+References: <383245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383265
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383245#issuecomment-2668903020
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383245`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- firefly-iii
+- firefly-iii-data-importer

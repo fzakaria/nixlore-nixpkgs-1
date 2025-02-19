@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.holidays: 0.66 -> 0.67
-Date: Wed, 19 Feb 2025 19:55:35 +0000
-Message-ID: <383300.merged.1739994935@nixpkgs.nixlore.dev>
-In-Reply-To: <383300@nixpkgs.nixlore.dev>
-References: <383300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] percona-server_8_{0,4}: fix broken symlink
+Date: Wed, 19 Feb 2025 20:30:22 +0000
+Message-ID: <383083.c2669692666@nixpkgs.nixlore.dev>
+In-Reply-To: <383083@nixpkgs.nixlore.dev>
+References: <383083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383300
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383083#issuecomment-2669692666
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22b192ff83cf1846d1302d9447fefd679f1b3032.
+Git push to origin failed for release-24.11 with exitcode 1

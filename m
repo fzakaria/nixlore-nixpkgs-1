@@ -1,34 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kacperwyczawski" <kacperwyczawski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-128-unwrapped: 128.6.1esr -> 128.7.1esr
-Date: Wed, 19 Feb 2025 12:43:45 +0000
-Message-ID: <383370.patch.9966e781a92b@nixpkgs.nixlore.dev>
-In-Reply-To: <383370@nixpkgs.nixlore.dev>
-References: <383370@nixpkgs.nixlore.dev>
+Subject: Package request: dotnet-aspnet-codegenerator
+Date: Wed, 19 Feb 2025 12:53:56 +0000
+Message-ID: <383371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383370/commits/9966e781a92ba22f8a36ce7f0ad9a7abac6acc69
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383371
+X-GitHub-Login: kacperwyczawski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8f7981b825fda28c6714c356057e372edbe1a679)
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 56b95db62eea..d1b2cc57a7ad 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -93,8 +93,8 @@ rec {
-   thunderbird-esr = thunderbird-128;
- 
-   thunderbird-128 = common {
--    version = "128.6.1esr";
--    sha512 = "f41936b90aaefde5c6a31a03d1f7ed4b6560729584061d82d032efde3df0836eede807a318d4a403de4a3cd5d6a6f7eace483e08fcc284699176f1b3ad01437a";
-+    version = "128.7.1esr";
-+    sha512 = "3f84e1f1a83379da1f154b66dbb5f941d04548ad017aab32aa9520f4315edb524e3754ac1fe9a7ae27f7aa33e2881c6783f11ccc53cda713f107760b7d880667";
- 
-     updateScript = callPackage ./update.nix {
-       attrPath = "thunderbirdPackages.thunderbird-128";
+ASP.NET scaffolding tool that generates boilerplate code for web apps to speed up development.
+
+### Upstream homepage
+
+https://github.com/dotnet/Scaffolding
+
+### Source URL
+
+https://github.com/dotnet/Scaffolding
+
+### License
+
+MIT
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+NuGet link: https://www.nuget.org/packages/dotnet-aspnet-codegenerator/
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/383371

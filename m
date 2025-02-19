@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.stookwijzer: 1.5.2 -> 1.5.4
-Date: Wed, 19 Feb 2025 16:44:01 +0000
-Message-ID: <383341.merged.1739983441@nixpkgs.nixlore.dev>
-In-Reply-To: <383341@nixpkgs.nixlore.dev>
-References: <383341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tetris: init at 0.1.6
+Date: Wed, 19 Feb 2025 16:45:40 +0000
+Message-ID: <383351.c2669196671@nixpkgs.nixlore.dev>
+In-Reply-To: <383351@nixpkgs.nixlore.dev>
+References: <383351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383341
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383351#issuecomment-2669196671
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78e54f9f784f36a47bfe3e668532a9108b4ed4b4.
+Related: https://github.com/NixOS/nixpkgs/issues/380688

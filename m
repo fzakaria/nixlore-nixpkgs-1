@@ -1,30 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _2ship2harkinian: 1.0.2 -> 3.0.1
-Date: Sun, 16 Feb 2025 02:36:07 +0000
-Message-ID: <342171.r2619527303@nixpkgs.nixlore.dev>
-In-Reply-To: <342171@nixpkgs.nixlore.dev>
-References: <342171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/syncthing: define and handle encryptionPassword option
+Date: Wed, 19 Feb 2025 17:49:25 +0000
+Message-ID: <342138.c2669355982@nixpkgs.nixlore.dev>
+In-Reply-To: <342138@nixpkgs.nixlore.dev>
+References: <342138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342171#pullrequestreview-2619527303
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342138#issuecomment-2669355982
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 342171`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- _2ship2harkinian
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+I've rebased the changes in the PR and implemented changes according to my feedback above in https://github.com/NixOS/nixpkgs/pull/383442

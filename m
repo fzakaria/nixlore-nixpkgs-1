@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-compute-runtime: 24.52.32224.5 -> 24.52.32224.13
-Date: Wed, 19 Feb 2025 16:09:43 +0000
-Message-ID: <381134.closed.1739981383@nixpkgs.nixlore.dev>
-In-Reply-To: <381134@nixpkgs.nixlore.dev>
-References: <381134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dotnet: february 2025 releases
+Date: Wed, 19 Feb 2025 16:46:34 +0000
+Message-ID: <381484.c2669198820@nixpkgs.nixlore.dev>
+In-Reply-To: <381484@nixpkgs.nixlore.dev>
+References: <381484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381134
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381484#issuecomment-2669198820
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+manual backport in #383388

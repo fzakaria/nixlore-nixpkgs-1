@@ -1,15 +1,15 @@
-From: "Pleune" <Pleune@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: immich-machine-learning-1.118.2
-Date: Mon, 17 Feb 2025 19:26:01 +0000
-Message-ID: <352113.c2663933303@nixpkgs.nixlore.dev>
-In-Reply-To: <352113@nixpkgs.nixlore.dev>
-References: <352113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs: revamp and test compatible Kernel versions
+Date: Wed, 19 Feb 2025 05:17:39 +0000
+Message-ID: <352399.c2667531672@nixpkgs.nixlore.dev>
+In-Reply-To: <352399@nixpkgs.nixlore.dev>
+References: <352399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352113#issuecomment-2663933303
-X-GitHub-Login: Pleune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352399#issuecomment-2667531672
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All of the PRs are submitted to allow immich with cuda acceleration with `config.cudaSupport = true`
+I think the only thing that changes is that now this needs to set `--enable-linux-experimental` for zfs_unstable? Or I guess whenever `kernelMaxBuildableMajorMinor != kernelMaxSupportedMajorMinor`, or something else? I don’t think it changes wanting these changes in general, since it does make testing the Nix-side compat specification of `meta.broken` any easier (as far as I can tell anyway). Does that match your thinking?

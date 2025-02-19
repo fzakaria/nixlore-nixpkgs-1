@@ -1,31 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "limeytexan" <limeytexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3: init at 1.0.8
-Date: Wed, 19 Feb 2025 01:33:22 +0000
-Message-ID: <383201.rc1960822406@nixpkgs.nixlore.dev>
-In-Reply-To: <383201.patch.213da5a54729@nixpkgs.nixlore.dev>
-References: <383201@nixpkgs.nixlore.dev> <383201.patch.213da5a54729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracelinks: init at 1.0.1
+Date: Wed, 19 Feb 2025 01:34:41 +0000
+Message-ID: <383199.c2667303147@nixpkgs.nixlore.dev>
+In-Reply-To: <383199@nixpkgs.nixlore.dev>
+References: <383199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383201#discussion_r1960822406
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383199#issuecomment-2667303147
+X-GitHub-Login: limeytexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/t3/t3/package.nix b/pkgs/by-name/t3/t3/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Next generation tee with colorized output streams and precise time stamping";
-> +    homepage = "https://github.com/flox/t3";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ limeytexan ];
-> +    platforms = lib.platforms.unix;
-> +  };
-
-```suggestion
-    mainProgram = "t3";
-  };
-```
-Since `bin/t3` exists.
+Thanks @nayeko for the quick review! Squashed your suggestions and updated the summary of the PR and commit to "tracelinks: init at 1.0.1".

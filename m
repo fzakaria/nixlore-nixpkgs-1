@@ -1,20 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] otb: fix build for unstable branch
-Date: Wed, 19 Feb 2025 23:20:17 +0000
-Message-ID: <383071.r2628186521@nixpkgs.nixlore.dev>
-In-Reply-To: <383071@nixpkgs.nixlore.dev>
-References: <383071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] gradle: Drop init-deps.gradle script
+Date: Wed, 19 Feb 2025 23:21:33 +0000
+Message-ID: <383115.r2628188322@nixpkgs.nixlore.dev>
+In-Reply-To: <383115@nixpkgs.nixlore.dev>
+References: <383115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383071#pullrequestreview-2628186521
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383115#pullrequestreview-2628188322
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM overall.
-I'll let @SomeoneSerge have the final say on this though.
+Thanks for working on this @britter! :heart: This also solved a problem I was having building some minecraft mods with Nix!
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+The changes look good to me, but I'll give some time for @chayleaf to respond before merging this.
+
+Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>

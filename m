@@ -1,43 +1,51 @@
-From: "techknowlogick" <techknowlogick@gitea.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: 0.3.75 -> 0.3.82
-Date: Wed, 19 Feb 2025 17:08:07 +0000
-Message-ID: <383429.patch.90826fda4f88@nixpkgs.nixlore.dev>
-In-Reply-To: <383429@nixpkgs.nixlore.dev>
-References: <383429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gtklock: init
+Date: Wed, 19 Feb 2025 17:10:58 +0000
+Message-ID: <383430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383429/commits/90826fda4f88918f98a47beef168abdeddc2cd1d
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383430
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/superfly/flyctl/compare/v0.3.75...v0.3.82
----
- pkgs/by-name/fl/flyctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Add a NixOS module for configuring [gtklock](https://github.com/jovanlanik/gtklock).
 
-diff --git a/pkgs/by-name/fl/flyctl/package.nix b/pkgs/by-name/fl/flyctl/package.nix
-index 1821b5f6286a..b1557dd17d66 100644
---- a/pkgs/by-name/fl/flyctl/package.nix
-+++ b/pkgs/by-name/fl/flyctl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.3.75";
-+  version = "0.3.82";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-uNJzJpeJpDNDgnBIzveK2dKVdRpEWFW912c/vZgeXQo=";
-+    hash = "sha256-t1ujzjw5XljL0yqPn2lMZY9Vvq6yhCaAAfM4w7ydHqI=";
-   };
- 
--  vendorHash = "sha256-ylz8O/HW1rtOCI6/YzIT/byYmSdMkSrF0AX7nIzALTU=";
-+  vendorHash = "sha256-w8jw0pyZHcY/mzzs5r8NiL3IcjCwTwlwuWIqG4VY4oc=";
- 
-   subPackages = [ "." ];
- 
+Closes #240886
+
+Package maintainer ping: @dit7ya @Aleksanaa
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383430
+base-commit: 949fb7f3087b8d086fd8c92acfa8412c43cfc116

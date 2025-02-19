@@ -1,104 +1,93 @@
 From: =?utf-8?q?Aurimas_Bla=C5=BEulionis?= <0x60@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] syncthing: handle encryptionPassword secret
-Date: Wed, 19 Feb 2025 17:43:07 +0000
-Message-ID: <383442.patch.848e754b8156@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] syncthing: expose encryptionPassword
+Date: Wed, 19 Feb 2025 17:43:08 +0000
+Message-ID: <383442.patch.d8b850d88f41@nixpkgs.nixlore.dev>
 In-Reply-To: <383442@nixpkgs.nixlore.dev>
 References: <383442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383442/commits/848e754b8156a878050dd12b54e0c12b454fdf59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383442/commits/d8b850d88f416c1d8da0ba6c194939fcf182695a
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rewrite the syncthing config update script to embed secrets into the
-json request. Specifically, we handle the `encryptionPassword` secret.
-With this code, the user can embed path to the encrpyption password for
-a given device the folder is shared with, and have it loaded in, without
-touching the nix store.
+- Change `folder.devices` type into `oneOf [(listOf str) (attrsOf
+  (submodule { ... }))]`.
+- Expose `encryptionPassord` within the attrSet of the devices option.
+
+This allows the user to set the encrpyption password use to share the
+folder's data with. We do this by file path, as opposed to string
+literal, because we do not want to embed the encrpyption password into
+the nix store.
 ---
- .../modules/services/networking/syncthing.nix | 70 ++++++++++++++++++-
- 1 file changed, 67 insertions(+), 3 deletions(-)
+ .../modules/services/networking/syncthing.nix | 45 ++++++++++++++++---
+ 1 file changed, 40 insertions(+), 5 deletions(-)
 
 diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-index f76509d78b69..6e3150891250 100644
+index 6e3150891250..478882cd9b89 100644
 --- a/nixos/modules/services/networking/syncthing.nix
 +++ b/nixos/modules/services/networking/syncthing.nix
-@@ -128,9 +128,73 @@ let
-               # don't exist in the array given. That's why we use here `POST`, and
-               # only if s.override == true then we DELETE the relevant folders
-               # afterwards.
--              (map (new_cfg: ''
--                curl -d ${lib.escapeShellArg (builtins.toJSON new_cfg)} -X POST ${s.baseAddress}
--              ''))
-+              (map (
-+                new_cfg:
-+                let
-+                  isSecret = attr: value: builtins.isString value && attr == "encryptionPassword";
+@@ -55,10 +55,21 @@ let
+           were removed. Please use, respectively, {rescanIntervalS,fsWatcherEnabled,fsWatcherDelayS} instead.
+         ''
+         {
+-          devices = map (
+-            device:
+-            if builtins.isString device then { deviceId = cfg.settings.devices.${device}.id; } else device
+-          ) folder.devices;
++          devices =
++            let
++              folderDevices = folder.devices;
++            in
++            if builtins.isList folderDevices then
++              map (
++                device:
++                if builtins.isString device then { deviceId = cfg.settings.devices.${device}.id; } else device
++              ) folderDevices
++            else if builtins.isAttrs folderDevices then
++              mapAttrsToList (
++                deviceName: deviceValue: deviceValue // { deviceId = cfg.settings.devices.${deviceName}.id; }
++              ) folderDevices
++            else
++              throw "Invalid type for devices in folder '${folderName}'; expected list or attrset.";
+         }
+   ) (filterAttrs (_: folder: folder.enable) cfg.settings.folders);
+ 
+@@ -502,11 +513,35 @@ in
+                       };
+ 
+                       devices = mkOption {
+-                        type = types.listOf types.str;
++                        type = types.oneOf [
++                          (types.listOf types.str)
++                          (types.attrsOf (
++                            types.submodule (
++                              { name, ... }:
++                              {
++                                freeformType = settingsFormat.type;
++                                options = {
++                                  encryptionPassword = mkOption {
++                                    type = types.nullOr types.str;
++                                    default = null;
++                                    description = ''
++                                      Path to encryption password. If set, the file will be read during
++                                      service activation, without being embedded in derivation.
++                                    '';
++                                  };
++                                };
++                              }
++                            )
++                          ))
++                        ];
+                         default = [ ];
+                         description = ''
+                           The devices this folder should be shared with. Each device must
+                           be defined in the [devices](#opt-services.syncthing.settings.devices) option.
 +
-+                  resolveSecrets =
-+                    attr: value:
-+                    if builtins.isAttrs value then
-+                      # Attribute set: process each attribute
-+                      builtins.mapAttrs (name: val: resolveSecrets name val) value
-+                    else if builtins.isList value then
-+                      # List: process each element
-+                      map (item: resolveSecrets "" item) value
-+                    else if isSecret attr value then
-+                      # String that looks like a path: replace with placeholder
-+                      let
-+                        varName = "secret_${builtins.hashString "sha256" value}";
-+                      in
-+                      "\${${varName}}"
-+                    else
-+                      # Other types: return as is
-+                      value;
-+
-+                  # Function to collect all file paths from the configuration
-+                  collectPaths =
-+                    attr: value:
-+                    if builtins.isAttrs value then
-+                      concatMap (name: collectPaths name value.${name}) (builtins.attrNames value)
-+                    else if builtins.isList value then
-+                      concatMap (name: collectPaths "" name) value
-+                    else if isSecret attr value then
-+                      [ value ]
-+                    else
-+                      [ ];
-+
-+                  # Function to generate variable assignments for the secrets
-+                  generateSecretVars =
-+                    paths:
-+                    concatStringsSep "\n" (
-+                      map (
-+                        path:
-+                        let
-+                          varName = "secret_${builtins.hashString "sha256" path}";
-+                        in
-+                        ''
-+                          if [ ! -r ${path} ]; then
-+                            echo "${path} does not exist"
-+                            exit 1
-+                          fi
-+                          ${varName}=$(<${path})
-+                        ''
-+                      ) paths
-+                    );
-+
-+                  resolved_cfg = resolveSecrets "" new_cfg;
-+                  secretPaths = collectPaths "" new_cfg;
-+                  secretVarsScript = generateSecretVars secretPaths;
-+
-+                  jsonString = builtins.toJSON resolved_cfg;
-+                  escapedJson = builtins.replaceStrings [ "\"" ] [ "\\\"" ] jsonString;
-+                in
-+                ''
-+                  ${secretVarsScript}
-+
-+                  curl -d "${escapedJson}" -X POST ${s.baseAddress}
-+                ''
-+              ))
-               (lib.concatStringsSep "\n")
-             ]
-             /*
++                          Either a list of strings, or an attribute set, where keys are defined in the
++                          [devices](#opt-services.syncthing.settings.devices) option, and values are
++                          device configurations.
+                         '';
+                       };
+ 

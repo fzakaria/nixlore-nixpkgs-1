@@ -1,49 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.geoalchemy2: 0.17.0 -> 0.17.1
-Date: Wed, 19 Feb 2025 18:09:19 +0000
-Message-ID: <383449.patch.6fd7d0fcc9d8@nixpkgs.nixlore.dev>
-In-Reply-To: <383449@nixpkgs.nixlore.dev>
-References: <383449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [24.11] Matomo: various fixes
+Date: Wed, 19 Feb 2025 18:14:23 +0000
+Message-ID: <383445.rc1962161348@nixpkgs.nixlore.dev>
+In-Reply-To: <383445.patch.f681e44d3c25@nixpkgs.nixlore.dev>
+References: <383445@nixpkgs.nixlore.dev> <383445.patch.f681e44d3c25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383449/commits/6fd7d0fcc9d810a09b15f1233fec8d587e45ee29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383445#discussion_r1962161348
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/geoalchemy2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/servers/web-apps/matomo/default.nix b/pkgs/servers/web-apps/matomo/default.nix
+> @@ -105,19 +105,23 @@ let
+> [...]
+> +              hash="$(${hashCmd} "$f" | cut -d' ' -f1)"
+> +              sed -i "s:\\(\"$f\"[^(]*(\\).*:\\1\"$length\", \"$hash\"),:g" config/manifest.inc.php
+> +            else
+> +              echo "INFO(files-to-fix): $f does not exist in this version"
+> +            fi
+> +          done
+> +          popd > /dev/null
+> +        '';
 
-diff --git a/pkgs/development/python-modules/geoalchemy2/default.nix b/pkgs/development/python-modules/geoalchemy2/default.nix
-index fe6dc53da4c8..df1ed39d0dff 100644
---- a/pkgs/development/python-modules/geoalchemy2/default.nix
-+++ b/pkgs/development/python-modules/geoalchemy2/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "geoalchemy2";
--  version = "0.17.0";
-+  version = "0.17.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "geoalchemy";
-     repo = "geoalchemy2";
-     tag = version;
--    hash = "sha256-MxoX5WGJATIvzfeuHFqYGlnaxPNzvqD/v82Zm4Iav1g=";
-+    hash = "sha256-ze0AWwlmBsMUhbmaCNUeEwhFcLxRDeal0IDO421++ck=";
-   };
- 
-   build-system = [
-@@ -66,7 +66,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Toolkit for working with spatial databases";
-     homepage = "https://geoalchemy-2.readthedocs.io/";
--    changelog = "https://github.com/geoalchemy/geoalchemy2/releases/tag/${version}";
-+    changelog = "https://github.com/geoalchemy/geoalchemy2/releases/tag/${src.tag}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ nickcao ];
-   };
+Sorry for the big diff, the formatter made me do it :roll_eyes:

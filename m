@@ -1,101 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pygithub: 2.5.0 -> 2.6.0
-Date: Wed, 19 Feb 2025 12:25:40 +0000
-Message-ID: <383335.c2668506648@nixpkgs.nixlore.dev>
-In-Reply-To: <383335@nixpkgs.nixlore.dev>
-References: <383335@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_timescaledb-parallel-copy_0.4.0_=E2=86=92_0.9.0?=
+Date: Wed, 19 Feb 2025 12:25:48 +0000
+Message-ID: <383368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383335#issuecomment-2668506648
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383368
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.05)
 
-Command: `nixpkgs-review pr 383335`
+### Package name
+
+timescaledb-parallel-copy
+
+### Upstream version
+
+0.9.0
+
+### Nixpkgs version
+
+0.4.0
+
+### Changelog
+
+https://github.com/timescale/timescaledb-parallel-copy/compare/v0.4.0...v0.9.0
+
+### Notify maintainers
+
+[Austin Seipp](https://github.com/thoughtpolice) <[aseipp@pobox.com](mailto:aseipp@pobox.com)>
 
 ---
-### `x86_64-linux`
 
-  :x: 8 packages failed to build:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- python312Packages.notobuilder
-- python312Packages.notobuilder.dist
-- python313Packages.breezy
-- python313Packages.breezy.dist
-- python313Packages.check-manifest
-- python313Packages.check-manifest.dist
-- python313Packages.notobuilder
-- python313Packages.notobuilder.dist
+### I assert that this issue is relevant for Nixpkgs
 
-  :white_check_mark: 65 packages built:
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-- azure-cli
-- azure-cli.dist
-- breezy (python312Packages.breezy)
-- breezy.dist (python312Packages.breezy.dist)
-- cabal2nix
-- cligh
-- cligh.dist
-- dep-scan
-- dep-scan.dist
-- devpi-client
-- devpi-client.dist
-- flatpak-builder
-- flatpak-builder.doc
-- flatpak-builder.installedTests
-- flatpak-builder.man
-- ghrepo-stats (python312Packages.ghrepo-stats)
-- ghrepo-stats.dist (python312Packages.ghrepo-stats.dist)
-- haskellPackages.cabal2nix-unstable
-- hydra
-- hydra.doc
-- luarocks-packages-updater
-- luarocks-packages-updater.dist
-- mathlibtools (python312Packages.mathlibtools)
-- mathlibtools.dist (python312Packages.mathlibtools.dist)
-- multiqc
-- multiqc.dist
-- nix-prefetch-bzr
-- nix-prefetch-scripts
-- nix-update-source
-- nix-update-source.dist
-- nixpkgs-openjdk-updater
-- nixpkgs-openjdk-updater.dist
-- python312Packages.check-manifest
-- python312Packages.check-manifest.dist
-- python312Packages.gftools
-- python312Packages.gftools.dist
-- python312Packages.howdoi
-- python312Packages.howdoi.dist
-- python312Packages.keep
-- python312Packages.keep.dist
-- python312Packages.pygithub
-- python312Packages.pygithub.dist
-- spyder (python312Packages.spyder)
-- spyder.dist (python312Packages.spyder.dist)
-- python313Packages.gftools
-- python313Packages.gftools.dist
-- python313Packages.ghrepo-stats
-- python313Packages.ghrepo-stats.dist
-- python313Packages.howdoi
-- python313Packages.howdoi.dist
-- python313Packages.keep
-- python313Packages.keep.dist
-- python313Packages.mathlibtools
-- python313Packages.mathlibtools.dist
-- python313Packages.pygithub
-- python313Packages.pygithub.dist
-- python313Packages.spyder
-- python313Packages.spyder.dist
-- rocmPackages.rocm-docs-core (rocmPackages_5.rocm-docs-core ,rocmPackages_6.rocm-docs-core)
-- rocmPackages.rocm-docs-core.dist (rocmPackages_5.rocm-docs-core.dist ,rocmPackages_6.rocm-docs-core.dist)
-- scap-security-guide
-- silver-platter
-- silver-platter.dist
-- vcstool
-- vcstool.dist
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/383368

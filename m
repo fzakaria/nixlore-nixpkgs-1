@@ -1,93 +1,51 @@
-From: "347Online" <347Online@users.noreply.github.com>
+From: "joyanhui" <joyanhui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mdformat: withPlugins util includes only first plugin
-Date: Wed, 19 Feb 2025 05:45:39 +0000
-Message-ID: <383252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] another-redis-desktop-manager: init at 1.7.1
+Date: Wed, 19 Feb 2025 05:52:10 +0000
+Message-ID: <383253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383252
-X-GitHub-Login: 347Online
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383253
+X-GitHub-Login: joyanhui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Adds the Another RedisDesktop Manager package at 1.7.1. Also adds @joyanhui as a maintainer of the package.
 
-- Unstable (25.05)
+Another Redis Desktop Manager offers functionalities similar to RedisInsight, yet it provides more user-friendly and convenient management for JSON and other formatted string keys.
 
-### Describe the bug
+Another RedisDesktop Manager : https://github.com/qishibo/AnotherRedisDesktopManager
 
-Adding mdformat to home.packages using mdformat.withPlugins only includes the first plugin supplied, all subsequent plugins are ignored.
+## Things done
 
-This can be observed by calling `mdformat --help` which will list all installed plugins.
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Steps to reproduce
-
-Add mdformat.with plugins to a package set e.g. environment.systemPackages on NixOS or nix-darwin, or home.packages in home-manager
-ex.
-```nix
-home.packages = [
-  (pkgs.mdformat.withPlugins (
-    ps: with ps; [
-      mdformat-frontmatter
-      mdformat-toc
-      mdformat-tables
-      mdformat-footnote
-    ]
-  ))
-];
-```
-
-In a shell, run `mdformat --help`
-
-Observe that mdformat-toc, mdformat-tables, and mdformat-footnote are not installed
-
-### Expected behaviour
-
-All supplied plugins are installed
-
-### Screenshots
-
-![Image](https://github.com/user-attachments/assets/9fd40091-35c5-422e-bc74-0ca694afaceb)
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.11, NixOS, 25.05 (Warbler), 25.05.20250127.88a55df`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - nixpkgs: `/nix/store/vg3rs6imxilxn66gf6vb8m98d7ib35f8-source`
-
-### Notify maintainers
-
-@aldoborrero @fabaff 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/383252
+GitHub: https://github.com/NixOS/nixpkgs/pull/383253
+base-commit: 2ce8716c081c29a63720c13e3b32159aed43a15a

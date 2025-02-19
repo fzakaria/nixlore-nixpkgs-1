@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-whatsapp: 0.11.2 -> 0.11.3
-Date: Wed, 19 Feb 2025 18:00:07 +0000
-Message-ID: <382693.c2669380626@nixpkgs.nixlore.dev>
-In-Reply-To: <382693@nixpkgs.nixlore.dev>
-References: <382693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] matrix-synapse: split into multiple packages in by-name
+Date: Wed, 19 Feb 2025 18:11:24 +0000
+Message-ID: <382659.r2627617181@nixpkgs.nixlore.dev>
+In-Reply-To: <382659@nixpkgs.nixlore.dev>
+References: <382659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382693#issuecomment-2669380626
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382659#pullrequestreview-2627617181
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #383448
+Changes requested.
+
+This breaks every expression using `matrix-synapse-tools` without providing an upgrade path.
+
+Please add `matrix-synapse-tools` (with contents) to `aliases.nix`.

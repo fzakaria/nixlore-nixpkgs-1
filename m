@@ -1,32 +1,45 @@
-From: "Gavin Phratsachack" <37220586+gncnpk@users.noreply.github.com>
+From: "SpiderUnderUrBed" <SpiderUnderUrBed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] iis-honeypot: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 19:35:58 +0000
-Message-ID: <600976.patch.01856284eaea@nixpkgs.nixlore.dev>
-In-Reply-To: <600976@nixpkgs.nixlore.dev>
-References: <600976@nixpkgs.nixlore.dev>
+Subject: Be able to retroactively tag generations to keep around
+Date: Wed, 19 Feb 2025 04:43:13 +0000
+Message-ID: <383693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600976/commits/01856284eaeac890c499a9d05c487d43c4379642
-X-GitHub-Login: gncnpk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383693
+X-GitHub-Login: SpiderUnderUrBed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ii/iis-honeypot/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## Is your feature request related to a problem?
 
-diff --git a/pkgs/by-name/ii/iis-honeypot/package.nix b/pkgs/by-name/ii/iis-honeypot/package.nix
-index c37cb1fb60b0..7a9ded3d5b5a 100644
---- a/pkgs/by-name/ii/iis-honeypot/package.nix
-+++ b/pkgs/by-name/ii/iis-honeypot/package.nix
-@@ -15,6 +15,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     hash = "sha256-XTkrNk2lwDwHFMjhWfron80nRxIn5XSEIjz570o81Fg=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [ makeWrapper ];
- 
-   dontBuild = true;
+I am frustrated when, I have too many generations on my bootloader **SO** I apply a configuration limit, with options with systemd-boot or grub. But I am frustrated when I cannot keep a generation I want to keep.
+
+## Proposed solution
+
+I like what configurationLimit does, with systemd-boot for example, except there are certain stable generations I would like to keep on my system, whether or not a certain package or service worked, or for a whole host of other reasons. A lot of times I realize this after I made a new generation, which is why the retroactive part of tagging was suggested and the current things for tagging are purely cosmetic, and does not have much functional purposes, I propose to change this, with the ability to keep tagged generations from being deleted due to the configurationLimit being exceeded (maybe unless said otherwise).
+
+TLDR:
+I propose two things:
+
+- Tag generations retroactively
+- Tagged generations are not deleted or hidden from the boot menu if they exceed configurationLimit (or any equivalent)
+
+## Alternative solutions
+
+There are no alternative solutions I could think of at the moment.
+
+## Checklist
+
+- [ .] checked [latest Nix manual] \([source])
+- [ .] checked [open feature issues and pull requests] for possible duplicates
+
+[latest Nix manual]: https://nixos.org/manual/nix/unstable/
+[source]: https://github.com/NixOS/nix/tree/master/doc/manual/source
+[open feature issues and pull requests]: https://github.com/NixOS/nix/labels/feature
+
+---
+
+Add :+1: to [issues you find important](https://github.com/NixOS/nix/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/383693

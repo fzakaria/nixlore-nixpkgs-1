@@ -1,62 +1,35 @@
-From: "vfosnar" <vfosnar@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: openmaptiles-tools
-Date: Wed, 19 Feb 2025 15:09:52 +0000
-Message-ID: <383405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] h5glance: init at 0.9
+Date: Wed, 19 Feb 2025 15:10:34 +0000
+Message-ID: <383403.c2668938993@nixpkgs.nixlore.dev>
+In-Reply-To: <383403@nixpkgs.nixlore.dev>
+References: <383403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383405
-X-GitHub-Login: vfosnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383403#issuecomment-2668938993
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
+## `nixpkgs-review` result
 
-Python tools used by the OpenMapTiles project, but can be used outside of it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Upstream homepage
-
-https://github.com/openmaptiles/openmaptiles-tools
-
-### Source URL
-
-https://github.com/openmaptiles/openmaptiles-tools
-
-### License
-
-MIT
-
-### Platforms
-
-_No response_
-
-### Additional context
-
-It's a pretty niche project. I need it to build my own fork of OpenMapTiles.
-
-I tried to package it myself using nixos packaged dependencies and multiple python-to-nix project but failed to do so.
-
-With nixpkgs deps it fails because nixpkgs ships different versions + betterproto fails to build on unstable. With poetry it fails on stuff I don't understand.
-
-I know this doesn't sound helpful, but I'd appreciate any help with getting this to work, even without packaging to nixpkgs, but that would be the best outcome.
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Command: `nixpkgs-review pr 383403`
 
 ---
+### `aarch64-linux`
 
-Add a :+1: [reaction] to [issues you find important].
+  :white_check_mark: 10 packages built:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/383405
+- h5glance
+- h5glance.dist
+- python312Packages.asserts
+- python312Packages.asserts.dist
+- python312Packages.htmlgen
+- python312Packages.htmlgen.dist
+- python313Packages.asserts
+- python313Packages.asserts.dist
+- python313Packages.htmlgen
+- python313Packages.htmlgen.dist

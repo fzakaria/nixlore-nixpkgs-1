@@ -1,47 +1,70 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencomposite: 0-unstable-2025-02-08 -> 1.0.1473
-Date: Wed, 19 Feb 2025 11:39:58 +0000
-Message-ID: <383356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencomposite: 0-unstable-2025-02-08 -> 1.0.1473
+Date: Wed, 19 Feb 2025 11:39:59 +0000
+Message-ID: <383356.patch.d81a97406316@nixpkgs.nixlore.dev>
+In-Reply-To: <383356@nixpkgs.nixlore.dev>
+References: <383356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383356/commits/d81a974063163bc0c2b5d9b023747be9c55159fc
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As OpenComposite now has tags, let's point to those and leave unstable builds to https://github.com/nix-community/nixpkgs-xr
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ pkgs/by-name/op/opencomposite/package.nix | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383356
-base-commit: 3850e3d3d0d2936935745317fae552c0af0081e7
+diff --git a/pkgs/by-name/op/opencomposite/package.nix b/pkgs/by-name/op/opencomposite/package.nix
+index 72263a013b89..96461d4fb867 100644
+--- a/pkgs/by-name/op/opencomposite/package.nix
++++ b/pkgs/by-name/op/opencomposite/package.nix
+@@ -5,23 +5,23 @@
+   jsoncpp,
+   lib,
+   libGL,
++  nix-update-script,
++  openxr-loader,
+   python3,
+   stdenv,
+-  unstableGitUpdater,
+   vulkan-headers,
+   vulkan-loader,
+   xorg,
+-  openxr-loader,
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "opencomposite";
+-  version = "0-unstable-2025-02-08";
++  version = "1.0.1473";
+ 
+   src = fetchFromGitLab {
+     owner = "znixian";
+     repo = "OpenOVR";
+-    rev = "175e3b3a5408ff120bd21036faa703deb57159fc";
++    tag = finalAttrs.version;
+     fetchSubmodules = true;
+     hash = "sha256-kwu8eM/rQBcZfs91loh7QAB46a01F9n5Xm1DmMd53MQ=";
+   };
+@@ -54,10 +54,7 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
+ 
+-  passthru.updateScript = unstableGitUpdater {
+-    hardcodeZeroVersion = true;
+-    branch = "openxr";
+-  };
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "Reimplementation of OpenVR, translating calls to OpenXR";
+@@ -67,4 +64,4 @@ stdenv.mkDerivation {
+     # This can realistically only work on systems that support OpenXR Loader
+     inherit (openxr-loader.meta) platforms;
+   };
+-}
++})

@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/profiles/hardened: add to module list"
-Date: Wed, 19 Feb 2025 16:53:58 +0000
-Message-ID: <383426.merged.1739984038@nixpkgs.nixlore.dev>
-In-Reply-To: <383426@nixpkgs.nixlore.dev>
-References: <383426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst: 0.12.0 -> 0.13.0
+Date: Wed, 19 Feb 2025 16:57:42 +0000
+Message-ID: <383427.r2627439349@nixpkgs.nixlore.dev>
+In-Reply-To: <383427@nixpkgs.nixlore.dev>
+References: <383427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383426
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383427#pullrequestreview-2627439349
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 975ebd1479e82554ffeaad6868c5379ce86e7f8e.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

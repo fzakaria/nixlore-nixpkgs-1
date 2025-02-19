@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typst: 0.12.0 -> 0.13.0
-Date: Wed, 19 Feb 2025 17:20:34 +0000
-Message-ID: <383433.c2669285195@nixpkgs.nixlore.dev>
-In-Reply-To: <383433@nixpkgs.nixlore.dev>
-References: <383433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] .github/workflows: build the nixos manual also when doc/ changed
+Date: Wed, 19 Feb 2025 17:21:18 +0000
+Message-ID: <383415.merged.1739985678@nixpkgs.nixlore.dev>
+In-Reply-To: <383415@nixpkgs.nixlore.dev>
+References: <383415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383433#issuecomment-2669285195
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383415
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, duplicate of https://github.com/NixOS/nixpkgs/pull/383427
+Merged into release-24.11 as a6439f2a1794a9262904ab85fd6dafe5490930e2.

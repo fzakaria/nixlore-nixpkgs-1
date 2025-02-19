@@ -1,19 +1,15 @@
-From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
+From: "happenslol" <happenslol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnquery: 11.39.0 -> 11.41.0
-Date: Wed, 19 Feb 2025 10:15:41 +0000
-Message-ID: <382389.r2626297004@nixpkgs.nixlore.dev>
-In-Reply-To: <382389@nixpkgs.nixlore.dev>
-References: <382389@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vesktop
+Date: Wed, 19 Feb 2025 10:24:20 +0000
+Message-ID: <382379.c2668197640@nixpkgs.nixlore.dev>
+In-Reply-To: <382379@nixpkgs.nixlore.dev>
+References: <382379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382389#pullrequestreview-2626297004
-X-GitHub-Login: mariuskimmina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382379#issuecomment-2668197640
+X-GitHub-Login: happenslol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>
+I've started hitting this issue outside of nix with just pnpm as well, and it seems this is an issue with [pnpm on ZFS](https://github.com/pnpm/pnpm/issues/5803#issuecomment-1782951790). Thanks for looking into this in any case!

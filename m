@@ -1,26 +1,36 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-cli: 0.2.2 -> 0.2.3
-Date: Wed, 19 Feb 2025 15:18:50 +0000
-Message-ID: <383291.c2668962152@nixpkgs.nixlore.dev>
-In-Reply-To: <383291@nixpkgs.nixlore.dev>
-References: <383291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: include no-broken-symlinks and nixLog in release notes
+Date: Wed, 19 Feb 2025 15:25:56 +0000
+Message-ID: <383217.c2668981728@nixpkgs.nixlore.dev>
+In-Reply-To: <383217@nixpkgs.nixlore.dev>
+References: <383217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383291#issuecomment-2668962152
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383217#issuecomment-2668981728
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+is this causing the manual build to break?
+https://github.com/NixOS/nixpkgs/actions/runs/13415617328/job/37475639181?pr=380680
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+RuntimeError: failed to render manual manual.md
+error:
+        failed to render manual manual.md
 
-Command: `nixpkgs-review pr 383291`
+caused by:
+        rendering release-notes/release-notes.md
 
----
-### `aarch64-linux`
+caused by:
+        rendering release-notes/rl-2505.section.md
 
-  :white_check_mark: 1 package built:
+caused by:
+        rendering release-notes/../release-notes-nixpkgs/rl-2505.section.md
 
-- ente-cli
+caused by:
+bad local reference, id #no-broken-symlinks.sh not known
+```
+
+[edit] looks like https://github.com/NixOS/nixpkgs/pull/383298 fixes manual build

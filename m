@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "elikoga" <elikoga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xeol: 0.10.4 -> 0.10.7
-Date: Wed, 19 Feb 2025 14:29:23 +0000
-Message-ID: <383397.patch.502d6431d065@nixpkgs.nixlore.dev>
-In-Reply-To: <383397@nixpkgs.nixlore.dev>
-References: <383397@nixpkgs.nixlore.dev>
+Subject: Package request: ramalama
+Date: Wed, 19 Feb 2025 14:29:31 +0000
+Message-ID: <383398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383397/commits/502d6431d065d0920d26cc642a45f68c7c6f2148
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383398
+X-GitHub-Login: elikoga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xe/xeol/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/by-name/xe/xeol/package.nix b/pkgs/by-name/xe/xeol/package.nix
-index 086b30c9c6d9..eb66888eb3a6 100644
---- a/pkgs/by-name/xe/xeol/package.nix
-+++ b/pkgs/by-name/xe/xeol/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "xeol";
--  version = "0.10.4";
-+  version = "0.10.7";
- 
-   src = fetchFromGitHub {
-     owner = "xeol-io";
-     repo = "xeol";
-     tag = "v${version}";
--    hash = "sha256-zm8PIYWFLEiWuZGt5Fev35d8EYOfzduIXX6SmJZ27o0=";
-+    hash = "sha256-I7+gR4y0wVpQeDoRH2OYr38PGuyZ/lk5M3bX0VeAqfQ=";
-   };
- 
-   vendorHash = "sha256-hPWjXTxk/jRkzvLYNgVlgj0hjzfikwel1bxSqWquVhk=";
+github:containers/ramalama is a llama.cpp and other LLM runner wrapper that contributes back
+
+### Upstream homepage
+
+https://github.com/containers/ramalama
+
+### Source URL
+
+https://github.com/containers/ramalama
+
+### License
+
+MIT
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+I'm probably gonna play around with it a little bit then maybe package it myself
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/383398

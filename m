@@ -1,40 +1,50 @@
-From: "DrymarchonShaun" <DrymarchonShaun@protonmail.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] arma3-unix-launcher: 413 -> 413-unstable-2025-02-10
-Date: Wed, 19 Feb 2025 18:29:57 +0000
-Message-ID: <383453.patch.2a9a587af52c@nixpkgs.nixlore.dev>
-In-Reply-To: <383453@nixpkgs.nixlore.dev>
-References: <383453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gf: update to leatest HEAD
+Date: Wed, 19 Feb 2025 18:31:36 +0000
+Message-ID: <383454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383453/commits/2a9a587af52c950d42e93ad117d9c7c05bf52c63
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383454
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cc1f73bc952f0d2048db2be61af38ca39e377fdb)
----
- pkgs/by-name/ar/arma3-unix-launcher/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update gf(2) to latest git revision.
 
-diff --git a/pkgs/by-name/ar/arma3-unix-launcher/package.nix b/pkgs/by-name/ar/arma3-unix-launcher/package.nix
-index 6c15df4cd33a..6ba9de2b0a16 100644
---- a/pkgs/by-name/ar/arma3-unix-launcher/package.nix
-+++ b/pkgs/by-name/ar/arma3-unix-launcher/package.nix
-@@ -16,13 +16,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "arma3-unix-launcher";
--  version = "413";
-+  version = "413-unstable-2025-02-10";
- 
-   src = fetchFromGitHub {
-     owner = "muttleyxd";
-     repo = "arma3-unix-launcher";
--    rev = "2ea62d961522f1542d4c8e669ef5fe856916f9ec";
--    hash = "sha256-uym93mYmVj9UxT8RbwdRUyIPrQX7nZTNWUUVjxCQmVU=";
-+    rev = "7d4bcb166da3bb64ef10af421619d0b00136ebd5";
-+    hash = "sha256-so7fjxESUAkQfO4hO5aQTzU5lHpeJlOOfEGp0Pb89sQ=";
-   };
- 
-   patches = [
+This fixes compatibility issue with new versions of GDB.
+
+see: https://github.com/nakst/gf/issues/193
+and relevant fix: https://github.com/nakst/gf/pull/192
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383454
+base-commit: e8f3f37aa6e1b911f453ca6d1d81f956a971b6a9

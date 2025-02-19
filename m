@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apt-offline: 1.8.5 -> 1.8.6
-Date: Wed, 19 Feb 2025 19:16:16 +0000
-Message-ID: <383460.patch.763115c819a1@nixpkgs.nixlore.dev>
-In-Reply-To: <383460@nixpkgs.nixlore.dev>
-References: <383460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbox: init at 1.3.7
+Date: Wed, 19 Feb 2025 19:16:24 +0000
+Message-ID: <383450.rc1962239672@nixpkgs.nixlore.dev>
+In-Reply-To: <383450.patch.e8eec7ac439b@nixpkgs.nixlore.dev>
+References: <383450@nixpkgs.nixlore.dev> <383450.patch.e8eec7ac439b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383460/commits/763115c819a1a8c40766fe7f96ceda72ac0a7a1f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383450#discussion_r1962239672
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apt-offline/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/bu/buildbox/package.nix b/pkgs/by-name/bu/buildbox/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  nativeBuildInputs = lib.singleton makeWrapper;
+> +
+> +  src = fetchFromGitLab {
+> +    domain = "gitlab.com";
+> +    owner = "BuildGrid";
+> +    repo = "${pname}/${pname}";
+> +    rev = "${version}";
+> +    sha256 = "sha256-xsMsChMjwkS2y6zmkqt6QU7qUTRtP8/NDK5kLVr+Elo=";
 
-diff --git a/pkgs/by-name/ap/apt-offline/package.nix b/pkgs/by-name/ap/apt-offline/package.nix
-index e6826e1740d8..f132c29b4c88 100644
---- a/pkgs/by-name/ap/apt-offline/package.nix
-+++ b/pkgs/by-name/ap/apt-offline/package.nix
-@@ -8,13 +8,13 @@
- 
- let
-   pname = "apt-offline";
--  version = "1.8.5";
-+  version = "1.8.6";
- 
-   src = fetchFromGitHub {
-     owner = "rickysarraf";
-     repo = "apt-offline";
--    rev = "v${version}";
--    hash = "sha256-KkJwQ9EpOSJK9PaM747l6Gqp8Z8SWvuo3TJ+Ry6d0l4=";
-+    tag = "v${version}";
-+    hash = "sha256-PnU8vbEY+EpEv8D6Ap/iJqfwOWxpNytT+XDFCFD8XqU=";
-   };
- in
- python3Packages.buildPythonApplication {
+Use `hash` instead of `sha256`

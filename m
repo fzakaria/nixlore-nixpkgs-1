@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turbo: 2.3.4 -> 2.4.2
-Date: Wed, 19 Feb 2025 23:23:36 +0000
-Message-ID: <381105.c2669988805@nixpkgs.nixlore.dev>
-In-Reply-To: <381105@nixpkgs.nixlore.dev>
-References: <381105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gopass-jsonapi: add native messaging manifest
+Date: Wed, 19 Feb 2025 23:32:24 +0000
+Message-ID: <381123.rc1962529151@nixpkgs.nixlore.dev>
+In-Reply-To: <381123.rc1959568058@nixpkgs.nixlore.dev>
+References: <381123@nixpkgs.nixlore.dev> <381123.rc1959568058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381105#issuecomment-2669988805
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381123#discussion_r1962529151
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/go/gopass-jsonapi/package.nix b/pkgs/by-name/go/gopass-jsonapi/package.nix
+> @@ -42,50 +87,28 @@ buildGoModule rec {
+> [...]
+> +  postInstall = ''
+>      # Generate native messaging manifests for Chrome and Firefox.
+> -    # It would be nicer to not do that in the fixupPhase but `gopass-jsonapi configure`
+> -    # is run which relies on on the wrapped `gopass-jsonapi`.
+>      export HOME=$(mktemp -d)
+>      ${gnupg}/bin/gpg --batch --passphrase "" --quick-generate-key "user <user@localhost>"
+>      ${gopass}/bin/gopass setup --name "user" --email "user@localhost"
+> +    ${lib.concatMapStrings (browser: createNativeMessagingManifest { inherit browser; }) [
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-381105-to-release-24.11 origin/release-24.11
-cd .worktree/backport-381105-to-release-24.11
-git switch --create backport-381105-to-release-24.11
-git cherry-pick -x 3af42b67639f7ccd02cff924b5028a04d22b757f
-```
+`sponge` does not seem to be part of `stdenv` so I would avoid it.

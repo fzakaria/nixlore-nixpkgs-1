@@ -1,17 +1,17 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] nixos/profiles/hardened: add disable option
-Date: Wed, 19 Feb 2025 17:14:06 +0000
-Message-ID: <379181.c2669269277@nixpkgs.nixlore.dev>
-In-Reply-To: <379181@nixpkgs.nixlore.dev>
-References: <379181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] glibc: 2.40-66 -> 2.42-47
+Date: Wed, 19 Feb 2025 17:45:19 +0000
+Message-ID: <379542.r2627554069@nixpkgs.nixlore.dev>
+In-Reply-To: <379542@nixpkgs.nixlore.dev>
+References: <379542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379181#issuecomment-2669269277
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379542#pullrequestreview-2627554069
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @felbinger that was not the smartest idea to add the module to the module list if we still have the enable option that defaults to true....
+https://www.gamingonlinux.com/2025/02/the-glibc-2-41-update-has-been-causing-problems-for-linux-gaming/
 
-Yea, now I see the problem. Sorry...
+Should probably skip this release, there is likely to be a more backwards compatible release in the near future.

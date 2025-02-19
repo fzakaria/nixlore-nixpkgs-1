@@ -1,35 +1,27 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profiles/hardened: deprecate profile
-Date: Wed, 19 Feb 2025 20:23:07 +0000
-Message-ID: <383438.c2669679390@nixpkgs.nixlore.dev>
-In-Reply-To: <383438@nixpkgs.nixlore.dev>
-References: <383438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbox: init at 1.3.7
+Date: Wed, 19 Feb 2025 20:23:41 +0000
+Message-ID: <383450.rc1962324801@nixpkgs.nixlore.dev>
+In-Reply-To: <383450.rc1962316998@nixpkgs.nixlore.dev>
+References: <383450@nixpkgs.nixlore.dev> <383450.rc1962316998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383438#issuecomment-2669679390
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383450#discussion_r1962324801
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/bu/buildbox/package.nix b/pkgs/by-name/bu/buildbox/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    libuuid
+> +    tomlplusplus
+> +    fuse3
+> +  ];
+> +  nativeBuildInputs = lib.singleton makeWrapper;
+> +
+> +  src = fetchFromGitLab {
+> +    domain = "gitlab.com";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 383438`
-
-Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/13421572889
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
+Oh, I see. I thought you meant `nativeBuildInputs`.

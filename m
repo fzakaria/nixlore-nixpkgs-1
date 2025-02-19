@@ -1,26 +1,24 @@
-From: "viperML" <viperML@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aichat: 0.27.0 -> 0.28.0
-Date: Wed, 19 Feb 2025 14:34:52 +0000
-Message-ID: <383392.c2668836693@nixpkgs.nixlore.dev>
-In-Reply-To: <383392@nixpkgs.nixlore.dev>
-References: <383392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postgresqlTestHook: add sandbox profile for Darwin
+Date: Wed, 19 Feb 2025 14:35:09 +0000
+Message-ID: <383377.rc1961798164@nixpkgs.nixlore.dev>
+In-Reply-To: <383377.rc1961691063@nixpkgs.nixlore.dev>
+References: <383377@nixpkgs.nixlore.dev> <383377.rc1961691063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383392#issuecomment-2668836693
-X-GitHub-Login: viperML
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383377#discussion_r1961798164
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/doc/hooks/postgresql-test-hook.section.md b/doc/hooks/postgresql-test-hook.section.md
+> @@ -44,7 +44,9 @@ Bash-only variables:
+>   - `postgresqlTestSetupSQL`: SQL commands to run as database administrator after startup, default: statements that create `$PGUSER` and `$PGDATABASE`.
+>   - `postgresqlTestSetupCommands`: bash commands to run after database start, defaults to running `$postgresqlTestSetupSQL` as database administrator.
+>   - `postgresqlEnableTCP`: set to `1` to enable TCP listening. Flaky; not recommended.
+> + - `postgresqlInitCommands`: defaults to `initdb --username=postgres --auth=trust --no-sync --no-instructions`.
+>   - `postgresqlStartCommands`: defaults to `pg_ctl start`.
+> + - `postgresqlStopCommands`: defaults to `pg_ctl stop --mode=immediate`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 383392`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- aichat
+OK, hardcoded these commands.

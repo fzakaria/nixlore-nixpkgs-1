@@ -1,15 +1,29 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.solis-sensor: 3.8.1 -> 3.9.0
-Date: Wed, 19 Feb 2025 10:10:02 +0000
-Message-ID: <383250.merged.1739959802@nixpkgs.nixlore.dev>
-In-Reply-To: <383250@nixpkgs.nixlore.dev>
-References: <383250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.cyclopts: 3.7.0 -> 3.9.0
+Date: Wed, 19 Feb 2025 10:13:40 +0000
+Message-ID: <383296.c2668171650@nixpkgs.nixlore.dev>
+In-Reply-To: <383296@nixpkgs.nixlore.dev>
+References: <383296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383250
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383296#issuecomment-2668171650
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d254fd973c0ce7c7c8ae2a4251d9d801368508e3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383296`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.cyclopts
+- python312Packages.cyclopts.dist
+- python313Packages.cyclopts
+- python313Packages.cyclopts.dist

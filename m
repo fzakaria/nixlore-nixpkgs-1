@@ -1,52 +1,69 @@
-From: "Picnoir" <picnoir@alternativebit.fr>
+From: "danjujan" <danjujan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] power-profiles-daemon: 0.23 -> 0.30
-Date: Wed, 19 Feb 2025 08:13:46 +0000
-Message-ID: <383271.patch.17ae0e0d9c32@nixpkgs.nixlore.dev>
-In-Reply-To: <383271@nixpkgs.nixlore.dev>
-References: <383271@nixpkgs.nixlore.dev>
+Subject: breakpointHook: nsenter fails on non-NixOS
+Date: Wed, 19 Feb 2025 08:17:36 +0000
+Message-ID: <383272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383271/commits/17ae0e0d9c32bd6e320dfa031c8b530021e66928
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383272
+X-GitHub-Login: danjujan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release exports all the ppd actions over dbus.
+### Nixpkgs version
 
-Upstream made some minor tweaks that do not appear in the changelog:
+- Unstable (25.05)
 
-- The clock changes are now disabled by default for the amd GPUs. (https://gitlab.freedesktop.org/upower/power-profiles-daemon/-/commit/faad209f7b6b86fe1bae35b3e2294bc68581d1df)
-- The upower integration can now be turned off via a dbus interface
-- and the cli (https://gitlab.freedesktop.org/upower/power-profiles-daemon/-/commit/d08683ecf1072b4b6ee47fdaa4455d7cba0e873b)
-- The trickle charge action default behaviour changed, see table in
-  the relevant commit message (https://gitlab.freedesktop.org/upower/power-profiles-daemon/-/commit/c30bcb634a02282c1b7d49961bc065eafaa6db76)
-- It can now parse the "custom" ACPI platform profile: https://gitlab.freedesktop.org/upower/power-profiles-daemon/-/commit/6b565b0b05a2bc92e3c546a567b394f415937265
+### Describe the bug
 
-Upstream changelog: https://gitlab.freedesktop.org/upower/power-profiles-daemon/-/releases/0.30
+When I use breakpointHook and try to attach to the the build environment on my Arch Linux machine `nsenter` fails.
+
+### Steps to reproduce
+
+```nix
+sudo /nix/store/lbyvyn6qklr21mrnkpv8j2k4b0d0xj98-attach/bin/attach 1778197
+nsenter: reassociate to namespace 'ns/mnt' failed: Invalid argument
+```
+However, directly executing `attach.sh`  to use the nsenter binary provided by Arch works. Maybe it is possible to add a fallback for non-NixOS systems to use the distro provided nsenter?
+```nix
+sudo  /nix/store/h77lblnc100nkq3c84arxcmq5z81lsn8-attach.sh 1778197
+```
+
+### Expected behaviour
+
+The breakpointHook should also work on non-NixOS machines
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.13.2-native_amd-xanmod1-1-edge, Arch Linux, noversion, rolling`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.26.2`
+ - nixpkgs: `/nix/store/v9qmqrpnvnl2h2hb9l53224cw4dcavh5-nixpkgs/nixpkgs`
+
+
+### Notify maintainers
+
+@DavHau since you have introduced nsenter in https://github.com/NixOS/nixpkgs/pull/370184
+https://github.com/Thaigersprint/thaigersprint-2025/issues/1
 ---
- pkgs/by-name/po/power-profiles-daemon/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/po/power-profiles-daemon/package.nix b/pkgs/by-name/po/power-profiles-daemon/package.nix
-index d66292e80a52..8759b2d76b14 100644
---- a/pkgs/by-name/po/power-profiles-daemon/package.nix
-+++ b/pkgs/by-name/po/power-profiles-daemon/package.nix
-@@ -29,7 +29,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "power-profiles-daemon";
--  version = "0.23";
-+  version = "0.30";
- 
-   outputs = [
-     "out"
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "upower";
-     repo = "power-profiles-daemon";
-     rev = finalAttrs.version;
--    hash = "sha256-kX8adu+GXxkaHtARUKp51K3Jf9xO+l12vctsJzIavyM=";
-+    hash = "sha256-iQUhA46BEln8pyIBxM/MY7An8BzfiFjxZdR/tUIj4S4=";
-   };
- 
-   nativeBuildInputs =
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/383272

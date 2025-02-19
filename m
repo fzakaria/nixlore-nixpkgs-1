@@ -1,31 +1,40 @@
-From: =?utf-8?q?Aurimas_Bla=C5=BEulionis?= <0x60@pm.me>
+From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] doc: 24.11: release note for syncthing changes
+Subject: [PATCH 1/1] linode-cli: 5.54.0 -> 5.56.2
 Date: Wed, 19 Feb 2025 17:43:11 +0000
-Message-ID: <383442.patch.715ba701fa4a@nixpkgs.nixlore.dev>
-In-Reply-To: <383442@nixpkgs.nixlore.dev>
-References: <383442@nixpkgs.nixlore.dev>
+Message-ID: <383443.patch.d8dc29ec9141@nixpkgs.nixlore.dev>
+In-Reply-To: <383443@nixpkgs.nixlore.dev>
+References: <383443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383442/commits/715ba701fa4a4e48f2e2bdae81d25c7274d9cc73
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383443/commits/d8dc29ec91415052648ff0f7536d632f93042818
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/virtualization/linode-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index fc335a19f4ef..cd6c7fcdb5bc 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -933,6 +933,8 @@
+diff --git a/pkgs/tools/virtualization/linode-cli/default.nix b/pkgs/tools/virtualization/linode-cli/default.nix
+index 8a8353ec1dc5..a174e47c63ed 100644
+--- a/pkgs/tools/virtualization/linode-cli/default.nix
++++ b/pkgs/tools/virtualization/linode-cli/default.nix
+@@ -16,7 +16,7 @@
+ }:
  
- - `buildNimSbom` was added as an alternative to `buildNimPackage`. `buildNimSbom` uses [SBOMs](https://cyclonedx.org/) to generate packages whereas `buildNimPackage` uses a custom JSON lockfile format.
+ let
+-  hash = "sha256-ITsZUjk0O7SvXOsj/sUD99pJPOZvOcLV1I6avV6Jeds=";
++  hash = "sha256-QQxadKVEIh1PvD8FdYgJ/U1iyWdy6FvO+LUELQ70KKw=";
+   # specVersion taken from: https://www.linode.com/docs/api/openapi.yaml at `info.version`.
+   specVersion = "4.176.0";
+   specHash = "sha256-P1E8Ga5ckrsw/CX0kxFef5fe8/p/pDCLuleX9wR5l48=";
+@@ -29,7 +29,7 @@ in
  
-+- `services.syncthing.folders.<name>.devices` now accepts an `attrset`, allowing to set `encryptionPassword` file for a device.
-+
- ## Detailed Migration Information {#sec-release-24.11-migration}
+ buildPythonApplication rec {
+   pname = "linode-cli";
+-  version = "5.54.0";
++  version = "5.56.2";
+   pyproject = true;
  
- ### `sound` options removal {#sec-release-24.11-migration-sound}
+   src = fetchPypi {

@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] cppreference-doc: 20241110 -> 20250209
-Date: Wed, 19 Feb 2025 16:03:07 +0000
-Message-ID: <383318.merged.1739980987@nixpkgs.nixlore.dev>
-In-Reply-To: <383318@nixpkgs.nixlore.dev>
-References: <383318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hired: init at 0.14.3
+Date: Wed, 19 Feb 2025 16:03:26 +0000
+Message-ID: <383410.c2669086301@nixpkgs.nixlore.dev>
+In-Reply-To: <383410@nixpkgs.nixlore.dev>
+References: <383410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383318
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383410#issuecomment-2669086301
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as a02907d3565bc7b08cfa6fd3e1878f779f8e674c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383410`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- hired

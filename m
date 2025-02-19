@@ -1,24 +1,27 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlTestHook: add sandbox profile for Darwin
-Date: Wed, 19 Feb 2025 13:42:50 +0000
-Message-ID: <383377.rc1961706072@nixpkgs.nixlore.dev>
-In-Reply-To: <383377.rc1961691063@nixpkgs.nixlore.dev>
-References: <383377@nixpkgs.nixlore.dev> <383377.rc1961691063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.36.1 -> 2.37.0
+Date: Wed, 19 Feb 2025 13:49:13 +0000
+Message-ID: <383383.c2668712673@nixpkgs.nixlore.dev>
+In-Reply-To: <383383@nixpkgs.nixlore.dev>
+References: <383383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383377#discussion_r1961706072
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383383#issuecomment-2668712673
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/hooks/postgresql-test-hook.section.md b/doc/hooks/postgresql-test-hook.section.md
-> @@ -44,7 +44,9 @@ Bash-only variables:
->   - `postgresqlTestSetupSQL`: SQL commands to run as database administrator after startup, default: statements that create `$PGUSER` and `$PGDATABASE`.
->   - `postgresqlTestSetupCommands`: bash commands to run after database start, defaults to running `$postgresqlTestSetupSQL` as database administrator.
->   - `postgresqlEnableTCP`: set to `1` to enable TCP listening. Flaky; not recommended.
-> + - `postgresqlInitCommands`: defaults to `initdb --username=postgres --auth=trust --no-sync --no-instructions`.
->   - `postgresqlStartCommands`: defaults to `pg_ctl start`.
-> + - `postgresqlStopCommands`: defaults to `pg_ctl stop --mode=immediate`.
+## `nixpkgs-review` result
 
-Hm, I can imagine a few scenarios where it might be useful. Perhaps to change shutdown mode to test that graceful shutdown does not fail? Anyway, it isn’t really different from existing configurable commands (like `postgresqlStartCommands`), so not much more to maintain.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383383`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fastfetch
+- fastfetch.man

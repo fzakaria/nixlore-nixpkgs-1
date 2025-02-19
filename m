@@ -1,51 +1,70 @@
 From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libjaylink: Grant read-write access to members of jlink group
-Date: Wed, 19 Feb 2025 23:47:44 +0000
-Message-ID: <383510.patch.11097a35cd7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/libjaylink: init module
+Date: Wed, 19 Feb 2025 23:47:45 +0000
+Message-ID: <383510.patch.ccf62ebbb6c8@nixpkgs.nixlore.dev>
 In-Reply-To: <383510@nixpkgs.nixlore.dev>
 References: <383510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383510/commits/11097a35cd7a5d0acaa19ad9aa503cf48d6c7ca5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383510/commits/ccf62ebbb6c8739f6eabd7a01cca9d81a403134e
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's unusual to use the plugdev group in NixOS. So instead, give access
-to users in the jlink group. It does not conflict with the uaccess tag,
-which grants access to seat sessions.
+By enabling this module, the jlink system group is created and udev
+rules from the libjaylink package are enabled. Read-/Write access is
+granted to the members of the jlink group and to seat sessions.
 
 Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
- nixos/doc/manual/release-notes/rl-2505.section.md | 2 ++
- pkgs/by-name/li/libjaylink/package.nix            | 3 +++
- 2 files changed, 5 insertions(+)
+ nixos/modules/hardware/libjaylink.nix | 27 +++++++++++++++++++++++++++
+ nixos/modules/module-list.nix         |  1 +
+ 2 files changed, 28 insertions(+)
+ create mode 100644 nixos/modules/hardware/libjaylink.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 87bf2c1b1cca..e6862525feba 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -195,6 +195,8 @@
- 
- - rename package `wtf` to `wtfutil`.
- 
-+- The udev rules of the libjaylink package require users to be in the `jlink` instead of `plugdev` group now, since the `plugdev` group is very uncommon for NixOS. Alternatively, access is granted to seat sessions.
+diff --git a/nixos/modules/hardware/libjaylink.nix b/nixos/modules/hardware/libjaylink.nix
+new file mode 100644
+index 000000000000..0eb531e97926
+--- /dev/null
++++ b/nixos/modules/hardware/libjaylink.nix
+@@ -0,0 +1,27 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
 +
- - `python3Packages.beancount` was updated to 3.1.0. Previous major version remains available as `python3Packages.beancount_2`.
- 
- - `binwalk` was updated to 3.1.0, which has been rewritten in rust. The python module is no longer available.
-diff --git a/pkgs/by-name/li/libjaylink/package.nix b/pkgs/by-name/li/libjaylink/package.nix
-index 0ca4aa2c01ea..83094426194d 100644
---- a/pkgs/by-name/li/libjaylink/package.nix
-+++ b/pkgs/by-name/li/libjaylink/package.nix
-@@ -28,6 +28,9 @@ stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     patchShebangs autogen.sh
++let
++  cfg = config.hardware.libjaylink;
++in
++{
++  options.hardware.libjaylink = {
++    enable = lib.mkEnableOption ''
++      udev rules for devices supported by libjaylink.
++      Add users to the `jlink` group in order to grant
++      them access
++    '';
++    package = lib.mkPackageOption pkgs "libjaylink" { };
++  };
 +
-+    substituteInPlace contrib/60-libjaylink.rules \
-+      --replace-fail 'GROUP="plugdev"' 'GROUP="jlink"'
-   '';
- 
-   postInstall = ''
++  config = lib.mkIf cfg.enable {
++    users.groups.jlink = { };
++    services.udev.packages = [ cfg.package ];
++  };
++
++  meta.maintainers = with lib.maintainers; [ felixsinger ];
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 8b0f482e197c..719fce2f4e6c 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -80,6 +80,7 @@
+   ./hardware/ksm.nix
+   ./hardware/ledger.nix
+   ./hardware/libftdi.nix
++  ./hardware/libjaylink.nix
+   ./hardware/logitech.nix
+   ./hardware/mcelog.nix
+   ./hardware/network/ath-user-regd.nix

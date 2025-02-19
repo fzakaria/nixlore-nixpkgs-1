@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libpq: init at 17.2
-Date: Sat, 15 Feb 2025 18:22:28 +0000
-Message-ID: <359659.c2661034207@nixpkgs.nixlore.dev>
-In-Reply-To: <359659@nixpkgs.nixlore.dev>
-References: <359659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] apacheKafka: init 3.9.0, 3.8.1; drop 3.6
+Date: Wed, 19 Feb 2025 15:50:57 +0000
+Message-ID: <359557.r2627257407@nixpkgs.nixlore.dev>
+In-Reply-To: <359557@nixpkgs.nixlore.dev>
+References: <359557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359659#issuecomment-2661034207
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359557#pullrequestreview-2627257407
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another option would be to set one of the environment variables via defaultCrateOverrides.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

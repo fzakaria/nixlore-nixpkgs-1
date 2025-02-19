@@ -1,36 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nmouha" <nmouha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocksndiamonds: 4.4.0.3 -> 4.4.0.4
-Date: Wed, 19 Feb 2025 02:16:17 +0000
-Message-ID: <383238.patch.eba9750c5f34@nixpkgs.nixlore.dev>
-In-Reply-To: <383238@nixpkgs.nixlore.dev>
-References: <383238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] ffmpeg: fix segfault using libx265
+Date: Wed, 19 Feb 2025 02:17:52 +0000
+Message-ID: <383233.rc1960851330@nixpkgs.nixlore.dev>
+In-Reply-To: <383233.rc1960847142@nixpkgs.nixlore.dev>
+References: <383233@nixpkgs.nixlore.dev> <383233.rc1960847142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383238/commits/eba9750c5f347f37cf36d16918964c2c8674e8bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383233#discussion_r1960851330
+X-GitHub-Login: nmouha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/rocksndiamonds/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -472,6 +472,11 @@ stdenv.mkDerivation (finalAttrs: {
+>          url = "https://gitlab.archlinux.org/archlinux/packaging/packages/ffmpeg/-/raw/a02c1a15706ea832c0d52a4d66be8fb29499801a/add-av_stream_get_first_dts-for-chromium.patch";
+>          hash = "sha256-DbH6ieJwDwTjKOdQ04xvRcSLeeLP2Z2qEmqeo8HsPr4=";
+>        })
+> +      # Fix https://github.com/NixOS/nixpkgs/issues/383210
+> +      (fetchpatch2 {
+> +        url = "https://github.com/FFmpeg/FFmpeg/commit/099f88b8641dfc299f3896d17d9addc5b9ae7799.patch";
+> +        hash = "sha256-T9wmV1r0IOnV35pii6JkMkHMs3d4v1Ap1/Hd8FPi/pE=";
 
-diff --git a/pkgs/by-name/ro/rocksndiamonds/package.nix b/pkgs/by-name/ro/rocksndiamonds/package.nix
-index bef3dc4fd39a..b321bafa1db5 100644
---- a/pkgs/by-name/ro/rocksndiamonds/package.nix
-+++ b/pkgs/by-name/ro/rocksndiamonds/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rocksndiamonds";
--  version = "4.4.0.3";
-+  version = "4.4.0.4";
- 
-   src = fetchurl {
-     url = "https://www.artsoft.org/RELEASES/linux/${pname}/${pname}-${version}-linux.tar.gz";
--    hash = "sha256-fFzN4UEI4b2yGyda5FJ+l/9D88wikYjugtx8/9IKptk=";
-+    hash = "sha256-/vm449Hg05AfPHRJx42mB6jQ48+MqOp9G+mFnJcD9k4=";
-   };
- 
-   desktopItem = makeDesktopItem {
+Thanks for the quick reply! I've fixed it as you suggested.

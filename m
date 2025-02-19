@@ -1,15 +1,16 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chow-multitool: init at 1.1.0
-Date: Wed, 19 Feb 2025 10:05:46 +0000
-Message-ID: <383187.r2626269851@nixpkgs.nixlore.dev>
-In-Reply-To: <383187@nixpkgs.nixlore.dev>
-References: <383187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_6_12: 6.12.14 -> 6.12.15
+Date: Wed, 19 Feb 2025 10:06:11 +0000
+Message-ID: <383064.c2668152730@nixpkgs.nixlore.dev>
+In-Reply-To: <383064@nixpkgs.nixlore.dev>
+References: <383064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383187#pullrequestreview-2626269851
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383064#issuecomment-2668152730
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Successfully created backport PR for `release-24.11`:
+- #383317

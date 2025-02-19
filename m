@@ -1,36 +1,27 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] matrix-synapse: split into multiple packages in by-name
-Date: Wed, 19 Feb 2025 16:41:28 +0000
-Message-ID: <382659.r2627397513@nixpkgs.nixlore.dev>
-In-Reply-To: <382659@nixpkgs.nixlore.dev>
-References: <382659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] pulumi: 3.122.0 -> 3.152.0
+Date: Wed, 19 Feb 2025 17:36:31 +0000
+Message-ID: <382594.rc1962107547@nixpkgs.nixlore.dev>
+In-Reply-To: <382594.rc1957738913@nixpkgs.nixlore.dev>
+References: <382594@nixpkgs.nixlore.dev> <382594.rc1957738913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382659#pullrequestreview-2627397513
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382594#discussion_r1962107547
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pu/pulumi-language-python/package.nix b/pkgs/by-name/pu/pulumi-language-python/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  buildGoModule,
+> +  pulumi,
+> +  bash,
+> +  python3,
+> +}:
+> +# buildGoModule does not support finalAttrs :(
+> +lib.fix (
+> +  self:
 
-I'm slightly concerned why `nixpkgs-review` didn't build matrix-synapse?
-
-But, I ran `nix build '.#matrix-synapse'` when checked out to this PR and it built fine, so I think this is fine on the Synapse side of things.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382659`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- rust-synapse-state-compress
-- synadm
-- synadm.dist
-
-Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>
+Removed lib.fix usage.

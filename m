@@ -1,39 +1,27 @@
-From: "Mayeu" <Mayeu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: google-cloud-sdk: pyopenssl >= 24.3.0 not supported
-Date: Wed, 19 Feb 2025 10:50:52 +0000
-Message-ID: <379291.c2668274169@nixpkgs.nixlore.dev>
-In-Reply-To: <379291@nixpkgs.nixlore.dev>
-References: <379291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openterface-qt: add udev rules for user access
+Date: Wed, 19 Feb 2025 14:29:52 +0000
+Message-ID: <379379.rc1961788727@nixpkgs.nixlore.dev>
+In-Reply-To: <379379.rc1960130560@nixpkgs.nixlore.dev>
+References: <379379@nixpkgs.nixlore.dev> <379379.rc1960130560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379291#issuecomment-2668274169
-X-GitHub-Login: Mayeu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379379#discussion_r1961788727
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This error also happens outside of docker. I have a flake following `nixpkgs-unstable`, currently at commit 73cf49b8ad837ade2de76f87eb53fc85ed5d4680, and I'm not able to use `gsutil` anymore with it.
+> diff --git a/pkgs/by-name/op/openterface-qt/package.nix b/pkgs/by-name/op/openterface-qt/package.nix
+> @@ -4,9 +4,21 @@
+> [...]
+>    copyDesktopItems,
+>    fetchFromGitHub,
+> +  writeText,
+>    qt6,
+>    libusb1,
+>  }:
+> +let
+> +  udevRules = writeText "60-openterface.rules" ''
 
-Currently I have created an overlay that overrides `pyopenssl` to be the one at commit 565478f8ae3fc99a3b6b645bce9b45e52fa60445 in my flake:
-
-```nix
-# Assuming the following input:
-# pyOpensslPin.url = "github:nixos/nixpkgs/565478f8ae3fc99a3b6b645bce9b45e52fa60445";
-
-pkgs = import nixpkgs {
-  inherit system;
- 
-  overlays = [
-    (final: prev: {
-    # Pin pyopenssl to an older version to fix gsutil
-      python3 = prev.python3.override {
-        packageOverrides = self: super: {
-          pyopenssl = inputs.pyOpensslPin.legacyPackages.${system}.python312Packages.pyopenssl;
-        };
-      };
-    })
-  ];
-};
-```
-
-I'm unsure how to solve this at the Nixpkgs level, should we just revert the commit that upgraded `pyopenssl`?
+Yep. So that the next person could replicate the text without having to research everything on their own :)

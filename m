@@ -1,15 +1,15 @@
-From: "Rixxc" <Rixxc@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] age-plugin-xwing: init at 0.2.0
-Date: Wed, 19 Feb 2025 16:10:53 +0000
-Message-ID: <380587.c2669107153@nixpkgs.nixlore.dev>
-In-Reply-To: <380587@nixpkgs.nixlore.dev>
-References: <380587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/profiles/hardened: add to module list
+Date: Wed, 19 Feb 2025 16:12:42 +0000
+Message-ID: <380985.merged.1739981562@nixpkgs.nixlore.dev>
+In-Reply-To: <380985@nixpkgs.nixlore.dev>
+References: <380985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380587#issuecomment-2669107153
-X-GitHub-Login: Rixxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380985
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the recommendations. I've implemented the suggested changes.
+Merged into master as 85fda9a3b2d43b4a0d2f58c698b4472eb8a350ff.

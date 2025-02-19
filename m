@@ -1,22 +1,17 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] breeze-icons: add qtsvg as a propagatedBuildInput
-Date: Wed, 19 Feb 2025 10:51:33 +0000
-Message-ID: <383340.rc1961454022@nixpkgs.nixlore.dev>
-In-Reply-To: <383340.patch.ffed5a949673@nixpkgs.nixlore.dev>
-References: <383340@nixpkgs.nixlore.dev> <383340.patch.ffed5a949673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] rundeck: add mainProgram
+Date: Wed, 19 Feb 2025 10:53:00 +0000
+Message-ID: <383337.r2626421736@nixpkgs.nixlore.dev>
+In-Reply-To: <383337@nixpkgs.nixlore.dev>
+References: <383337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383340#discussion_r1961454022
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383337#pullrequestreview-2626421736
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/frameworks/breeze-icons/default.nix b/pkgs/kde/frameworks/breeze-icons/default.nix
-> @@ -11,6 +12,11 @@ mkKdeDerivation {
->      libxml2
->    ];
->  
-> +  # Fixes missing icons in non-qt desktop envirunments
+Approved.
 
-Maybe `This package contains an SVG icon theme and an API forcing its use` would be more accurate?
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

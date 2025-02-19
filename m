@@ -1,15 +1,15 @@
-From: "yunz-dev" <yunz-dev@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bunster: init at 0.8.0
-Date: Wed, 19 Feb 2025 11:51:29 +0000
-Message-ID: <382239.c2668415955@nixpkgs.nixlore.dev>
-In-Reply-To: <382239@nixpkgs.nixlore.dev>
-References: <382239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.cffi: remove unnecessary Darwin patch (attempt 2)
+Date: Wed, 19 Feb 2025 13:17:45 +0000
+Message-ID: <382404.c2668630698@nixpkgs.nixlore.dev>
+In-Reply-To: <382404@nixpkgs.nixlore.dev>
+References: <382404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382239#issuecomment-2668415955
-X-GitHub-Login: yunz-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382404#issuecomment-2668630698
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, I'm new to this so sorry if its a dumb question—just wondering what else needs to be done before this can be merged?
+Fixed in https://github.com/NixOS/nixpkgs/pull/383376.

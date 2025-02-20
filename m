@@ -1,15 +1,29 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teleport_15: 15.4.26 -> 15.4.29; teleport_16: 16.4.14 -> 16.4.16; teleport_17: 17.2.1 -> 17.2.8
-Date: Thu, 20 Feb 2025 13:58:02 +0000
-Message-ID: <383650.c2671579746@nixpkgs.nixlore.dev>
-In-Reply-To: <383650@nixpkgs.nixlore.dev>
-References: <383650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghostty: add wrapper with configuration
+Date: Thu, 20 Feb 2025 13:59:39 +0000
+Message-ID: <383645.rc1963619270@nixpkgs.nixlore.dev>
+In-Reply-To: <383645.patch.3f4e05d88252@nixpkgs.nixlore.dev>
+References: <383645@nixpkgs.nixlore.dev> <383645.patch.3f4e05d88252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383650#issuecomment-2671579746
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383645#discussion_r1963619270
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @Juliusfreudenberg, I never seem to get pings for PRs to teleport, but haven't spent the time to investigate why
+> diff --git a/nixos/modules/programs/ghostty.nix b/nixos/modules/programs/ghostty.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +    package = lib.mkPackageOption pkgs "ghostty" { };
+> +
+> +    settings = lib.mkOption {
+> +      type = with lib.types; attrsOf (either singleLineStr (listOf singleLineStr));
+> +      default = { };
+> +      description = ''
+> +        Configuration for ghostty terminal emulator. See https://ghostty.org/docs/config/reference for details.
+
+```suggestion
+        Configuration for ghostty terminal emulator. See <https://ghostty.org/docs/config/reference> for details.
+```

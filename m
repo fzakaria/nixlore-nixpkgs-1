@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zipline: 3.7.13 -> 4.0.0
-Date: Thu, 20 Feb 2025 17:42:22 +0000
-Message-ID: <382884.rc1964077608@nixpkgs.nixlore.dev>
-In-Reply-To: <382884.patch.d2d7bef1d294@nixpkgs.nixlore.dev>
-References: <382884@nixpkgs.nixlore.dev> <382884.patch.d2d7bef1d294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lego: 4.19.2 -> 4.22.2
+Date: Thu, 20 Feb 2025 18:00:10 +0000
+Message-ID: <382863.r2630746139@nixpkgs.nixlore.dev>
+In-Reply-To: <382863@nixpkgs.nixlore.dev>
+References: <382863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382884#discussion_r1964077608
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382863#pullrequestreview-2630746139
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zi/zipline/package.nix b/pkgs/by-name/zi/zipline/package.nix
-> @@ -29,111 +28,81 @@ in
-> [...]
-> +    mkBin zipline server
-> +    mkBin ziplinectl ctl
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  preFixup = ''
-> +    find $out -name libvips-cpp.so.42 -print0 | while read -d $'\0' libvips; do
+Approved.
 
-Is this one hardcoded location? Then we could just write that and notice immeadetely when it breaks with the next update
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

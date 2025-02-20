@@ -1,82 +1,52 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Libadoxon" <Libadoxon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinymist: 0.12.18 -> 0.12.20
-Date: Thu, 20 Feb 2025 21:56:36 +0000
-Message-ID: <383763.patch.7d1f8af18bb9@nixpkgs.nixlore.dev>
-In-Reply-To: <383763@nixpkgs.nixlore.dev>
-References: <383763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] regreet: set right data dir (NixOS#377585)
+Date: Thu, 20 Feb 2025 21:58:07 +0000
+Message-ID: <383764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383763/commits/7d1f8af18bb90cee12ab0fe3582ba38d00528a51
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383764
+X-GitHub-Login: Libadoxon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/Myriad-Dreamin/tinymist/compare/refs/tags/v0.12.18...v0.12.20
+Set the right data dir using tmpfiles based on version of regreet package.
+This fixes #377585
 
-Changelog:
-https://github.com/Myriad-Dreamin/tinymist/blob/v0.12.20/CHANGELOG.md
+No maintainers listed so pinging:
+- @jgresty (issue creator)
+- @Enzime (last touched)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../myriad-dreamin.tinymist/default.nix       |  2 +-
- pkgs/by-name/ti/tinymist/package.nix          | 19 ++++++++++++++++---
- 2 files changed, 17 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix b/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
-index 89d96d7fba02..ae19a3990273 100644
---- a/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
-@@ -11,7 +11,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
-     name = "tinymist";
-     publisher = "myriad-dreamin";
-     inherit (tinymist) version;
--    hash = "sha256-86P0PsOyLtHfGE4HaTvH0nSVs3IialAmw+gyajfJrRE=";
-+    hash = "sha256-esoX4BibxMZv5KHwVJoJ94uDzwL9/OqKrmyvtprbUsc=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/ti/tinymist/package.nix b/pkgs/by-name/ti/tinymist/package.nix
-index f9d4b21e9201..dd71920ca7ae 100644
---- a/pkgs/by-name/ti/tinymist/package.nix
-+++ b/pkgs/by-name/ti/tinymist/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   rustPlatform,
-   fetchFromGitHub,
-+  fetchpatch,
-   installShellFiles,
-   pkg-config,
-   libgit2,
-@@ -18,17 +19,29 @@ rustPlatform.buildRustPackage rec {
-   pname = "tinymist";
-   # Please update the corresponding vscode extension when updating
-   # this derivation.
--  version = "0.12.18";
-+  version = "0.12.20";
- 
-   src = fetchFromGitHub {
-     owner = "Myriad-Dreamin";
-     repo = "tinymist";
-     tag = "v${version}";
--    hash = "sha256-/QalLr4kerOe+KooKY+Vq6FaGJyzGvaUHhUSu+LTphA=";
-+    hash = "sha256-MFAbG0K71LbMAZKZ0Bo9ms6UTPNetORmHlBwYAusUtE=";
-   };
- 
-+  patches = [
-+    # Fixes:
-+    # cargo metadata failure: error: Package `tinymist-std v0.12.20 (/build/source/crates/tinymist-std)` does not have feature `wasm-bindgen`.
-+    # It has an optional dependency with that name, but that dependency uses the "dep:" syntax in the features table, so it does not have an implicit feature with that name.
-+    # https://github.com/Myriad-Dreamin/tinymist/pull/1363
-+    (fetchpatch {
-+      name = "fix-cargo-features";
-+      url = "https://github.com/Myriad-Dreamin/tinymist/pull/1363/commits/96e0a15fa20f09734f2b8152977a1137f5469761.patch";
-+      hash = "sha256-W3HzV0GGhGuX/V4rox32LSw6YJ2BLTAG16bF2pZ+xYs=";
-+    })
-+  ];
-+
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-D4UWFg22lnkqozsWAQydNSnOpDlw5AUhGCHHfuyihfU=";
-+  cargoHash = "sha256-mk6JQEDgY8ERKq7dy+HlU7go4ImeJpGONOBSjjHdD4g=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383764
+base-commit: f9b81f4f84a7819b5d26518ee8878e0720b0b3a5

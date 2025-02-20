@@ -1,47 +1,93 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "l1npengtul" <l1npengtul@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_bitwig:_5.2.7_=E2=86=92_5.3.1?=
-Date: Thu, 20 Feb 2025 23:08:56 +0000
-Message-ID: <383776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] update bitwig 5.2.7 -> 5.3.1
+Date: Thu, 20 Feb 2025 23:08:57 +0000
+Message-ID: <383776.patch.9bcca95d8dbf@nixpkgs.nixlore.dev>
+In-Reply-To: <383776@nixpkgs.nixlore.dev>
+References: <383776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383776/commits/9bcca95d8dbfa47c8e98184783248011ca53f7bb
 X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates Bitwig to 5.3.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../audio/bitwig-studio/bitwig-studio5.nix    | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383776
-base-commit: f60a759ae7003b321e7ff0c835fc03fa685b91e1
+diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
+index 9b34f0079148..65682dcf7f87 100644
+--- a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
++++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
+@@ -31,12 +31,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bitwig-studio-unwrapped";
+-  version = "5.2.7";
++  version = "5.3.1";
+ 
+   src = fetchurl {
+     name = "bitwig-studio-${version}.deb";
+     url = "https://www.bitwig.com/dl/Bitwig%20Studio/${version}/installer_linux/";
+-    hash = "sha256-Tyi7qYhTQ5i6fRHhrmz4yHXSdicd4P4iuF9FRKRhkMI=";
++    hash = "sha256-mxodFCu4SDzofnoZZZ7TPDUIrRc3UJt8TuEBwDOo2wQ=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
+   dontBuild = true;
+   dontWrapGApps = true; # we only want $gappsWrapperArgs here
+ 
+-  buildInputs = with xorg; [
++  buildInputs = [
+     alsa-lib
+     atk
+     cairo
+@@ -62,10 +62,10 @@ stdenv.mkDerivation rec {
+     # libjpeg8 is required for converting jpeg's to colour palettes
+     libjpeg
+     libnghttp2
+-    libxcb
+-    libXcursor
+-    libX11
+-    libXtst
++    xorg.libxcb
++    xorg.libXcursor
++    xorg.libX11
++    xorg.libXtst
+     libxkbcommon
+     pango
+     pipewire
+@@ -73,8 +73,8 @@ stdenv.mkDerivation rec {
+     (lib.getLib stdenv.cc.cc)
+     vulkan-loader
+     xcb-imdkit
+-    xcbutil
+-    xcbutilwm
++    xorg.xcbutil
++    xorg.xcbutilwm
+     zlib
+   ];
+ 
+@@ -123,7 +123,7 @@ stdenv.mkDerivation rec {
+     done
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Digital audio workstation";
+     longDescription = ''
+       Bitwig Studio is a multi-platform music-creation system for
+@@ -131,9 +131,9 @@ stdenv.mkDerivation rec {
+       editing tools and a super-fast workflow.
+     '';
+     homepage = "https://www.bitwig.com/";
+-    license = licenses.unfree;
++    license = lib.licenses.unfree;
+     platforms = [ "x86_64-linux" ];
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       bfortz
+       michalrus
+       mrVanDalo

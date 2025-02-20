@@ -1,16 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inv-sig-helper: 0-unstable-2025-02-07 -> 0-unstable-2025-02-15
+Subject: [PATCH 1/1] inv-sig-helper: 0-unstable-2025-02-07 -> 0-unstable-2025-02-15
 Date: Thu, 20 Feb 2025 16:36:12 +0000
-Message-ID: <383637.c2672039604@nixpkgs.nixlore.dev>
-In-Reply-To: <383637@nixpkgs.nixlore.dev>
-References: <383637@nixpkgs.nixlore.dev>
+Message-ID: <383695.patch.d313e2c7efe3@nixpkgs.nixlore.dev>
+In-Reply-To: <383695@nixpkgs.nixlore.dev>
+References: <383695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383637#issuecomment-2672039604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383695/commits/d313e2c7efe37c27fc4d18de85e381d12cad0af3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #383695
+(cherry picked from commit dfe2c94d9c392b486e6696ef9555dd5487978268)
+---
+ pkgs/by-name/in/inv-sig-helper/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/in/inv-sig-helper/package.nix b/pkgs/by-name/in/inv-sig-helper/package.nix
+index 716af6e814b7..01814ccbea85 100644
+--- a/pkgs/by-name/in/inv-sig-helper/package.nix
++++ b/pkgs/by-name/in/inv-sig-helper/package.nix
+@@ -16,13 +16,13 @@
+ 
+ rustPlatform.buildRustPackage {
+   pname = "inv-sig-helper";
+-  version = "0-unstable-2025-02-07";
++  version = "0-unstable-2025-02-15";
+ 
+   src = fetchFromGitHub {
+     owner = "iv-org";
+     repo = "inv_sig_helper";
+-    rev = "ac006283c0b6821c856d6293c2ce49b61fa8c46a";
+-    hash = "sha256-cQXWo+idyfFeJ2nnT8HKgjCd0Htc4pOE6aODsl3sf/8=";
++    rev = "35bc77247b8718ff2705a5f4cbbb3845d02eb65f";
++    hash = "sha256-WMIKJb85yauEmyfgSl0zNFBfeXya8Ms2MWGNKo6+T1s=";
+   };
+ 
+   useFetchCargoVendor = true;

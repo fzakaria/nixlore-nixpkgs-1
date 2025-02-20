@@ -1,17 +1,17 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/home-assistant: xiaomi_home ping core dumps cause of capset
-Date: Thu, 20 Feb 2025 07:24:08 +0000
-Message-ID: <383276.c2670665131@nixpkgs.nixlore.dev>
-In-Reply-To: <383276@nixpkgs.nixlore.dev>
-References: <383276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] otb: fix build for unstable branch
+Date: Thu, 20 Feb 2025 08:00:55 +0000
+Message-ID: <383071.c2670731546@nixpkgs.nixlore.dev>
+In-Reply-To: <383071@nixpkgs.nixlore.dev>
+References: <383071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383276#issuecomment-2670665131
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383071#issuecomment-2670731546
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't see any mention of ping
+Thanks @GaetanLepage !
 
-Maybe [here](https://github.com/home-assistant/core/blob/dev/homeassistant/components/ping/coordinator.py)  ?
+Will wait for @SomeoneSerge's comments 👍

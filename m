@@ -1,22 +1,18 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkhtml: Fix compile error
-Date: Thu, 20 Feb 2025 00:54:12 +0000
-Message-ID: <383120.c2670118156@nixpkgs.nixlore.dev>
-In-Reply-To: <383120@nixpkgs.nixlore.dev>
-References: <383120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] install-grub: add missing rmtree
+Date: Thu, 20 Feb 2025 02:28:03 +0000
+Message-ID: <383269.c2670310523@nixpkgs.nixlore.dev>
+In-Reply-To: <383269@nixpkgs.nixlore.dev>
+References: <383269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383120#issuecomment-2670118156
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383269#issuecomment-2670310523
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since the project is very dead, out of curiosity do you rely on packages that requires gtkhtml (xiphos?)
-
-Yes. I'm also part of the upstream Xiphos development team.
-
-> 
-> Can you also add a short comment above the `./typecast.diff` line mentioning the patch is for fixing GCC 14 build?
-
-Ah. I figured it was a GCC change since it has compiled fine for the past dozen years, but didn't know exactly which version. I'll add a comment to that effect.
+@maotseantonio  It is merged but it's only in the master branch so far, (you can check the progress [here](https://nixpk.gs/pr-tracker.html?pr=383269)) so if you wanted have the fix you'll need to override your nixpkgs input to point to the master branch, which if you use flakes you can temporarily override the lockfile like so:
+```console
+nix flake lock --override-input nixpkgs github:nixos/nixpkgs
+```

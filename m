@@ -1,27 +1,29 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghostty: add wrapper with configuration
-Date: Thu, 20 Feb 2025 13:21:55 +0000
-Message-ID: <383645.rc1963556185@nixpkgs.nixlore.dev>
-In-Reply-To: <383645.patch.3f4e05d88252@nixpkgs.nixlore.dev>
-References: <383645@nixpkgs.nixlore.dev> <383645.patch.3f4e05d88252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {kmscon,libtsm}: bump revision to latest
+Date: Thu, 20 Feb 2025 13:22:05 +0000
+Message-ID: <383631.rc1963556411@nixpkgs.nixlore.dev>
+In-Reply-To: <383631.patch.71aecd746796@nixpkgs.nixlore.dev>
+References: <383631@nixpkgs.nixlore.dev> <383631.patch.71aecd746796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383645#discussion_r1963556185
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383631#discussion_r1963556411
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/ghostty.nix b/nixos/modules/programs/ghostty.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/by-name/km/kmscon/package.nix b/pkgs/by-name/km/kmscon/package.nix
+> @@ -17,18 +17,21 @@
 > [...]
-> +
-> +    settings = lib.mkOption {
-> +      type =
-> +        with lib.types;
-> +        oneOf [
-> +          singleLineStr
-> +          (listOf singleLineStr)
-> +        ];
+> +  version = "118558df168c92c2edd53325a5cbed4a4acb411a";
+>  
+>    src = fetchFromGitHub {
+>      owner = "Aetf";
+>      repo = "kmscon";
+> -    rev = "v${version}";
+> -    sha256 = "sha256-8owyyzCrZVbWXcCR+RA+m0MOrdzW+efI+rIMWEVEZ1o=";
+> +    rev = "${version}";
 
-There should be a types.attrsOf here, no? (Also types.oneOf with two branches = types.either)
+```suggestion
+    rev = "118558df168c92c2edd53325a5cbed4a4acb411a";
+```

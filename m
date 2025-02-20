@@ -1,33 +1,30 @@
 From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/18] openvscode-server: remove node override
-Date: Thu, 20 Feb 2025 13:08:44 +0000
-Message-ID: <383648.patch.fd8e6aa6478a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/18] openvscode-server: add bendlas as maintainer
+Date: Thu, 20 Feb 2025 13:08:45 +0000
+Message-ID: <383648.patch.27169793bbfb@nixpkgs.nixlore.dev>
 In-Reply-To: <383648@nixpkgs.nixlore.dev>
 References: <383648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383648/commits/fd8e6aa6478a1ff760a0510be5c10d931226965c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383648/commits/27169793bbfbfe920719e6dc49ab138c0b193704
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/servers/openvscode-server/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0e7c62cd25aa..7a3446752e2b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14424,9 +14424,7 @@ with pkgs;
-     vscode-generic = ../applications/editors/vscode/generic.nix;
-   };
- 
--  openvscode-server = callPackage ../servers/openvscode-server {
--    nodejs = nodejs_22;
--  };
-+  openvscode-server = callPackage ../servers/openvscode-server { };
- 
-   code-server = callPackage ../servers/code-server {
-     nodejs = nodejs_20;
+diff --git a/pkgs/servers/openvscode-server/default.nix b/pkgs/servers/openvscode-server/default.nix
+index 4d5b04f3b28e..4c364aed1701 100644
+--- a/pkgs/servers/openvscode-server/default.nix
++++ b/pkgs/servers/openvscode-server/default.nix
+@@ -213,6 +213,7 @@ stdenv.mkDerivation (finalAttrs: {
+       dguenther
+       ghuntley
+       emilytrau
++      bendlas
+     ];
+     platforms = [
+       "x86_64-linux"

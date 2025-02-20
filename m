@@ -1,26 +1,20 @@
-From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xremap: init at 0.10.10
-Date: Thu, 20 Feb 2025 00:19:32 +0000
-Message-ID: <383512.c2670074183@nixpkgs.nixlore.dev>
-In-Reply-To: <383512@nixpkgs.nixlore.dev>
-References: <383512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] musl: apply patch for CVE-2025-26519
+Date: Thu, 20 Feb 2025 00:29:31 +0000
+Message-ID: <383518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383512#issuecomment-2670074183
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383518
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #382587.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 383512`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xremap
+GitHub: https://github.com/NixOS/nixpkgs/pull/383518
+base-commit: f14adda4493a417497e0e039f71e3cc116bf2b9d

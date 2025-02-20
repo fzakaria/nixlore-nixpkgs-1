@@ -1,19 +1,56 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "fredjo3" <fredjo3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remnote: 1.18.39 -> 1.18.46
-Date: Thu, 20 Feb 2025 18:44:27 +0000
-Message-ID: <383625.r2630843210@nixpkgs.nixlore.dev>
-In-Reply-To: <383625@nixpkgs.nixlore.dev>
-References: <383625@nixpkgs.nixlore.dev>
+Subject: Package request: anythingllm
+Date: Thu, 20 Feb 2025 18:44:43 +0000
+Message-ID: <383725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383625#pullrequestreview-2630843210
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383725
+X-GitHub-Login: fredjo3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the package
 
-LGTM
+AnythingLLM is the easiest to use, all-in-one AI application that can do RAG, AI Agents, and much more with no code or infrastructure headaches.
 
-Reviewed-by: chewblacka <chewblacka@users.noreply.github.com>
+### Upstream homepage
+
+https://docs.anythingllm.com/
+
+### Source URL
+
+https://github.com/Mintplex-Labs/anything-llm/
+
+### License
+
+MIT License
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/383725

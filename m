@@ -1,36 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gileri" <gileri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kind-lang: init at 0.1.0.0-unstable-2024-12-09
-Date: Wed, 19 Feb 2025 07:06:53 +0000
-Message-ID: <371934.rc1961071027@nixpkgs.nixlore.dev>
-In-Reply-To: <371934.patch.0d9c02cd8892@nixpkgs.nixlore.dev>
-References: <371934@nixpkgs.nixlore.dev> <371934.patch.0d9c02cd8892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tt-rss: update feed-icons handling
+Date: Thu, 20 Feb 2025 21:28:05 +0000
+Message-ID: <371761.rc1964363348@nixpkgs.nixlore.dev>
+In-Reply-To: <371761.patch.1d27d0ae3819@nixpkgs.nixlore.dev>
+References: <371761@nixpkgs.nixlore.dev> <371761.patch.1d27d0ae3819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371934#discussion_r1961071027
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371761#discussion_r1964363348
+X-GitHub-Login: gileri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kind-lang/derivation.nix b/pkgs/by-name/ki/kind-lang/derivation.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  pname = "kind-lang";
-> +  version = "0.1.0.0";
-> +  src = fetchgit {
-> +    url = "https://github.com/higherorderco/kind.git";
-> +    sha256 = "1g4pikxh42p3hikzyfzf11cs7zd1miaxapyf8pijdcxhpdx7wwl0";
-> +    rev = "5cfff210b3aeed01ebd73b2364cf9e5d2df658af";
-> +    fetchSubmodules = true;
-> +  };
+> diff --git a/nixos/modules/services/web-apps/tt-rss.nix b/nixos/modules/services/web-apps/tt-rss.nix
+> @@ -592,8 +592,10 @@ let
+>              index = "index.php";
+>            };
+>  
+> -          locations."^~ /feed-icons" = {
+> -            root = "${cfg.root}";
+> +          # some clients might still access this old path directly, forward them to the API instead
+> +          # e.g. https://apps.apple.com/de/app/tiny-reader-rss/id689519762 at version 2.2.0
+> +          locations."^~ /feed-icons/(\\d+)\\.ico" = {
 
-```suggestion
-  src = fetchFromGitHub {
-    owner = "HighOrderCO";
-    repo = "Kind";
-    rev = "5cfff210b3aeed01ebd73b2364cf9e5d2df658af";
-    # <Insert comment on why we need to fetch submodules>
-    fetchSubmodules = true;
-    hash = "";
-  };
-```
+Should be `~* /feed-icons/(\\d+)\\.ico`, as `^~` is prefix-matching, not regex.
+
+https://nginx.org/en/docs/http/ngx_http_core_module.html#location

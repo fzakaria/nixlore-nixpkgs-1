@@ -1,48 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.json-repair: 0.35.0 -> 0.39.0
-Date: Thu, 20 Feb 2025 10:56:25 +0000
-Message-ID: <383621.patch.2a43d8c40418@nixpkgs.nixlore.dev>
-In-Reply-To: <383621@nixpkgs.nixlore.dev>
-References: <383621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] adminerneo: 4.13 -> 4.14; rename from adminer-pematon
+Date: Thu, 20 Feb 2025 10:56:29 +0000
+Message-ID: <383598.c2671150789@nixpkgs.nixlore.dev>
+In-Reply-To: <383598@nixpkgs.nixlore.dev>
+References: <383598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383621/commits/2a43d8c4041800c7b902ce8de6527c1ca338d4a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383598#issuecomment-2671150789
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/json-repair/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/python-modules/json-repair/default.nix b/pkgs/development/python-modules/json-repair/default.nix
-index 481abb883c86..244f64825d62 100644
---- a/pkgs/development/python-modules/json-repair/default.nix
-+++ b/pkgs/development/python-modules/json-repair/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "json-repair";
--  version = "0.35.0";
-+  version = "0.39.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mangiucugna";
-     repo = "json_repair";
-     tag = "v${version}";
--    hash = "sha256-39MxXX3bBYLmpaUpNYLWq+8Huoy0zQSyURQiZvXFaZc=";
-+    hash = "sha256-hvJbIyxck+a6zUMT/lSYF6GZufuSm6cSthX9ebgI8ms=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Module to repair invalid JSON, commonly used to parse the output of LLMs";
-     homepage = "https://github.com/mangiucugna/json_repair/";
--    changelog = "https://github.com/mangiucugna/json_repair/releases/tag/${version}";
-+    changelog = "https://github.com/mangiucugna/json_repair/releases/tag/${src.tag}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ greg ];
-   };
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-383598-to-release-24.11 origin/release-24.11
+cd .worktree/backport-383598-to-release-24.11
+git switch --create backport-383598-to-release-24.11
+git cherry-pick -x e7479fa7e5b214c0510fd6260442b7c2bad28d54 c0dd3a9f5892deab3892a3c9be93630bdfa63317 36b71eb508cd430222b68b00386e3ba999f2fc4b
+```

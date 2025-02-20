@@ -1,15 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mirkolenz" <mirkolenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astromenace: 1.4.2 -> 1.4.3
-Date: Thu, 20 Feb 2025 14:41:20 +0000
-Message-ID: <383577.c2671699974@nixpkgs.nixlore.dev>
-In-Reply-To: <383577@nixpkgs.nixlore.dev>
-References: <383577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typed-settings: fix build failure
+Date: Thu, 20 Feb 2025 14:47:54 +0000
+Message-ID: <383666.c2671720119@nixpkgs.nixlore.dev>
+In-Reply-To: <383666@nixpkgs.nixlore.dev>
+References: <383666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383577#issuecomment-2671699974
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383666#issuecomment-2671720119
+X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383666`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- makejinja
+- makejinja.dist
+- python312Packages.typed-settings
+- python312Packages.typed-settings.dist
+- python313Packages.typed-settings
+- python313Packages.typed-settings.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- makejinja
+- makejinja.dist
+- python312Packages.typed-settings
+- python312Packages.typed-settings.dist
+- python313Packages.typed-settings
+- python313Packages.typed-settings.dist

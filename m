@@ -1,10 +1,12 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teams-for-linux: electron_32 -> electron_33
-Date: Thu, 20 Feb 2025 14:34:00 +0000
-Message-ID: <383663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams-for-linux: electron_32 -> electron_33
+Date: Thu, 20 Feb 2025 14:34:01 +0000
+Message-ID: <383663.patch.9edc2648e749@nixpkgs.nixlore.dev>
+In-Reply-To: <383663@nixpkgs.nixlore.dev>
+References: <383663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383663/commits/9edc2648e74947bd1f1e7c3994c2a0c044412481
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,47 @@ Content-Transfer-Encoding: 8bit
 
 Bumped in
 https://github.com/IsmaelMartinez/teams-for-linux/releases/tag/v1.12.4
-
-Related to https://github.com/NixOS/nixpkgs/pull/383660
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/te/teams-for-linux/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383663
-base-commit: 19981dc97a51d1748673fedec4875d460a31f3da
+diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
+index d07d9e0c4e58..25f4ff98f0e4 100644
+--- a/pkgs/by-name/te/teams-for-linux/package.nix
++++ b/pkgs/by-name/te/teams-for-linux/package.nix
+@@ -5,7 +5,7 @@
+   fetchFromGitHub,
+   alsa-utils,
+   copyDesktopItems,
+-  electron_32,
++  electron_33,
+   makeDesktopItem,
+   makeWrapper,
+   nix-update-script,
+@@ -42,7 +42,7 @@ buildNpmPackage rec {
+   buildPhase = ''
+     runHook preBuild
+ 
+-    cp -r ${electron_32.dist} electron-dist
++    cp -r ${electron_33.dist} electron-dist
+     chmod -R u+w electron-dist
+ 
+     npm exec electron-builder -- \
+@@ -50,7 +50,7 @@ buildNpmPackage rec {
+         -c.npmRebuild=true \
+         -c.asarUnpack="**/*.node" \
+         -c.electronDist=electron-dist \
+-        -c.electronVersion=${electron_32.version}
++        -c.electronVersion=${electron_33.version}
+ 
+     runHook postBuild
+   '';
+@@ -72,7 +72,7 @@ buildNpmPackage rec {
+       popd
+ 
+       # Linux needs 'aplay' for notification sounds
+-      makeWrapper '${lib.getExe electron_32}' "$out/bin/teams-for-linux" \
++      makeWrapper '${lib.getExe electron_33}' "$out/bin/teams-for-linux" \
+         --prefix PATH : ${
+           lib.makeBinPath [
+             alsa-utils

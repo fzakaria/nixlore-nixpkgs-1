@@ -1,51 +1,51 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] treewide (Python packages): Use the buildPythonPackage-provided locale specification whenever appropriate
-Date: Thu, 20 Feb 2025 22:07:15 +0000
-Message-ID: <383766@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] pre-commit: remove locale specification in preCheck
+Date: Thu, 20 Feb 2025 22:07:16 +0000
+Message-ID: <383766.patch.261633b66084@nixpkgs.nixlore.dev>
+In-Reply-To: <383766@nixpkgs.nixlore.dev>
+References: <383766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383766/commits/261633b66084ed69380b6511f311932a26caf4f5
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the locale specification provided by `buildPythonPackage` in commit 1fccd255953b6025a4d0342c2cf5641e5b6b6ced whenever appropriate.
+buildPython* already provides global LANG specification.
 
-For packages that requires custom locale settings during installCheckPhase, this PR ensures that they set it back at the end of the phase.
-
-Continuation of #55826
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also remove glibcLocale from nativeCheckInputs,
+without which the package still builds.
 ---
+ pkgs/by-name/pr/pre-commit/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383766
-base-commit: 7b58779cfa1ca2f7d803bb581a080209967b49ca
+diff --git a/pkgs/by-name/pr/pre-commit/package.nix b/pkgs/by-name/pr/pre-commit/package.nix
+index 9a8d5bd3a662..8c3b9aca06e6 100644
+--- a/pkgs/by-name/pr/pre-commit/package.nix
++++ b/pkgs/by-name/pr/pre-commit/package.nix
+@@ -7,7 +7,6 @@
+   coursier,
+   dotnet-sdk,
+   gitMinimal,
+-  glibcLocales,
+   go,
+   nodejs,
+   perl,
+@@ -52,7 +51,6 @@ buildPythonApplication rec {
+     [
+       cargo
+       gitMinimal
+-      glibcLocales
+       go
+       libiconv # For rust tests on Darwin
+       perl
+@@ -101,7 +99,7 @@ buildPythonApplication rec {
+     + ''
+       export GIT_AUTHOR_NAME=test GIT_COMMITTER_NAME=test \
+              GIT_AUTHOR_EMAIL=test@example.com GIT_COMMITTER_EMAIL=test@example.com \
+-             VIRTUALENV_NO_DOWNLOAD=1 PRE_COMMIT_NO_CONCURRENCY=1 LANG=en_US.UTF-8
++             VIRTUALENV_NO_DOWNLOAD=1 PRE_COMMIT_NO_CONCURRENCY=1
+     ''
+     + lib.optionalString (!i686Linux) ''
+       # Resolve `.NET location: Not found` errors for dotnet tests

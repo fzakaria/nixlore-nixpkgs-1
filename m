@@ -1,15 +1,15 @@
-From: "gileri" <gileri@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tt-rss: update feed-icons handling
-Date: Thu, 20 Feb 2025 21:29:05 +0000
-Message-ID: <371761.r2631197152@nixpkgs.nixlore.dev>
-In-Reply-To: <371761@nixpkgs.nixlore.dev>
-References: <371761@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pyzstd
+Date: Thu, 20 Feb 2025 21:38:45 +0000
+Message-ID: <371859.closed.1740087525@nixpkgs.nixlore.dev>
+In-Reply-To: <371859@nixpkgs.nixlore.dev>
+References: <371859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371761#pullrequestreview-2631197152
-X-GitHub-Login: gileri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371859
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closed.

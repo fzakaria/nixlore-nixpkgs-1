@@ -1,63 +1,77 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "JalilArfaoui" <JalilArfaoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnuradioMinimal: 3.10.11.0 -> 3.10.12.0
-Date: Thu, 20 Feb 2025 10:19:27 +0000
-Message-ID: <383611.patch.a73004e4469a@nixpkgs.nixlore.dev>
-In-Reply-To: <383611@nixpkgs.nixlore.dev>
-References: <383611@nixpkgs.nixlore.dev>
+Subject: archi: No launcher icon in gnome
+Date: Thu, 20 Feb 2025 10:20:26 +0000
+Message-ID: <383612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383611/commits/a73004e4469a1f7cccf2c0ccaa7430fd750c82e0
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383612
+X-GitHub-Login: JalilArfaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gnuradio/gnuradio/compare/v3.10.11.0...v3.10.12.0
----
- pkgs/applications/radio/gnuradio/default.nix | 10 ++--------
- pkgs/top-level/all-packages.nix              |  1 -
- 2 files changed, 2 insertions(+), 9 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
-index 1dbf1a3d691f..03cac515b846 100644
---- a/pkgs/applications/radio/gnuradio/default.nix
-+++ b/pkgs/applications/radio/gnuradio/default.nix
-@@ -44,11 +44,11 @@
- # If one wishes to use a different src or name for a very custom build
- , overrideSrc ? {}
- , pname ? "gnuradio"
--, version ? "3.10.11.0"
-+, version ? "3.10.12.0"
- }:
- 
- let
--  sourceSha256 = "sha256-QOZXUj+ZmfpazsrHEs8Gx3WSmoHG/zO43NEpyhIjpN8=";
-+  sourceSha256 = "sha256-489Pc6z6Ha7jkTzZSEArDQJGkWdWRDIn1uhfFyLLiCo=";
-   featuresInfo = {
-     # Needed always
-     basic = {
-@@ -290,12 +290,6 @@ stdenv.mkDerivation (finalAttrs: (shared // {
-   patches = [
-     # Not accepted upstream, see https://github.com/gnuradio/gnuradio/pull/5227
-     ./modtool-newmod-permissions.patch
--    # https://github.com/gnuradio/gnuradio/issues/7458
--    (fetchpatch {
--      name = "gnuradio-numpy_2-compatibility.patch";
--      url = "https://github.com/gnuradio/gnuradio/commit/8fbc5eb4b7214a4cb029ccae97205a85d49bdd48.patch";
--      hash = "sha256-xYvjlyZ/Bcn23gT3EOee/GhkXzdpA+q33LgURVWOUQI=";
--    })
-   ];
-   passthru = shared.passthru // {
-     # Deps that are potentially overridden and are used inside GR plugins - the same version must
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5b5096b10b20..b999fd318335 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13319,7 +13319,6 @@ with pkgs;
-   gnuradio = callPackage ../applications/radio/gnuradio/wrapper.nix {
-     unwrapped = callPackage ../applications/radio/gnuradio {
-       python = python311;
--      boost = boost186;  # fails with 187
-     };
-   };
-   gnuradioPackages = lib.recurseIntoAttrs gnuradio.pkgs;
+- Stable (24.11)
+
+### Describe the bug
+
+The application works great when launched from terminal, but it does not appear in Gnome launcher
+
+### Steps to reproduce
+
+Add `archi` to system packages in Nixos with Gnome
+
+### Expected behaviour
+
+Application should appear in Gnome launcher, like other applications
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.13, NixOS, 24.11 (Vicuna), 24.11.714614.c618e28f7025`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - channels(root): `"home-manager-24.11.tar.gz, nixos-24.11, nixos-hardware, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+### Notify maintainers
+
+@earldouglas @paumr 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/383612

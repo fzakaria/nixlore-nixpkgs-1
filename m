@@ -1,12 +1,12 @@
 From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.lze: 0.7.11 -> 0.8.0
-Date: Thu, 20 Feb 2025 03:46:57 +0000
-Message-ID: <383531.c2670393257@nixpkgs.nixlore.dev>
-In-Reply-To: <383531@nixpkgs.nixlore.dev>
-References: <383531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.lzextras: 0.1.19 -> 0.2.1
+Date: Thu, 20 Feb 2025 03:48:28 +0000
+Message-ID: <383532.c2670394660@nixpkgs.nixlore.dev>
+In-Reply-To: <383532@nixpkgs.nixlore.dev>
+References: <383532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383531#issuecomment-2670393257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383532#issuecomment-2670394660
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 383531`
+Command: `nixpkgs-review pr 383532`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 9 packages built:
+  :x: 3 packages failed to build:
 
-- lua51Packages.lze
 - lua51Packages.lzextras
-- luaPackages.lze (lua52Packages.lze)
-- lua53Packages.lze
-- lua54Packages.lze
-- luajitPackages.lze
 - luajitPackages.lzextras
-- vimPlugins.lze
 - vimPlugins.lzextras
+
+  :white_check_mark: 3 packages built:
+
+- luaPackages.lzextras (lua52Packages.lzextras)
+- lua53Packages.lzextras
+- lua54Packages.lzextras

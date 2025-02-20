@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hamlib_4: 4.5.5 -> 4.6
-Date: Wed, 19 Feb 2025 15:27:06 +0000
-Message-ID: <372230.merged.1739978826@nixpkgs.nixlore.dev>
-In-Reply-To: <372230@nixpkgs.nixlore.dev>
-References: <372230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] xdg-desktop-portal-termfilechooser: init at 0.4.0
+Date: Thu, 20 Feb 2025 15:35:55 +0000
+Message-ID: <372528.c2671865479@nixpkgs.nixlore.dev>
+In-Reply-To: <372528@nixpkgs.nixlore.dev>
+References: <372528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372230
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372528#issuecomment-2671865479
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afb53404875c03137f109ea85d7d3f4dc8158e45.
+> not sure tbh how to test a systemd service but the binary compiles and seems to working
+
+Just ensure that it works as expected when added to xdg.portal.extraPortals. That will handle using the systemd service.

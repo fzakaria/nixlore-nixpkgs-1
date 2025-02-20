@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] butterfly: 2.2.3 -> 2.2.4
+Subject: Re: [PATCH 0/1] flut-renamer: init at 1.5.4
 Date: Thu, 20 Feb 2025 00:44:13 +0000
-Message-ID: <382377.c2670106389@nixpkgs.nixlore.dev>
-In-Reply-To: <382377@nixpkgs.nixlore.dev>
-References: <382377@nixpkgs.nixlore.dev>
+Message-ID: <382448.c2670106405@nixpkgs.nixlore.dev>
+In-Reply-To: <382448@nixpkgs.nixlore.dev>
+References: <382448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382377#issuecomment-2670106389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382448#issuecomment-2670106405
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

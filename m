@@ -1,31 +1,21 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.5.7 -> 0.5.11
-Date: Thu, 20 Feb 2025 19:03:52 +0000
-Message-ID: <383387.rc1964188338@nixpkgs.nixlore.dev>
-In-Reply-To: <383387.rc1964047426@nixpkgs.nixlore.dev>
-References: <383387@nixpkgs.nixlore.dev> <383387.rc1964047426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiohttp: 3.11.11 -> 3.11.12
+Date: Thu, 20 Feb 2025 19:06:21 +0000
+Message-ID: <383463.c2672426173@nixpkgs.nixlore.dev>
+In-Reply-To: <383463@nixpkgs.nixlore.dev>
+References: <383463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383387#discussion_r1964188338
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383463#issuecomment-2672426173
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-> @@ -187,24 +189,30 @@ goBuild {
-> [...]
->      in
-> -    # build llama.cpp libraries for ollama
->      ''
-> -      make ${dist_cmd} -j $NIX_BUILD_CORES
-> +      cmake -B build \
-> +        -DCMAKE_SKIP_BUILD_RPATH=ON \
-> +        -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON \
-> +        -DGGML_CPU_ALL_VARIANTS=ON  \
+> I don't go with the python-on-whales justification. The rebuild count triggered by that is way to big to be useful.
 
-They are still built on linux-x86_64 only not built on linux-aarch64
+When I tested in nixpkgs-review, the build count was around 700, but the fanout seems to be much larger.
 
-The commit message of the fix is wrong :)
+This particular change is linked to the problem where building aiohttp for a project builds python-on-whales (which builds dbx, based on Pydantic_1), then the python-on-whales build fails and thus the aiohttp build fails.Unfortunately, fixing dbx seems to be intractable.
 
-I think that applying the fix and removing the option should work just fine.
+But attempting that same rebuild now works (aiohttp, python-on-whales) so it may have been a transient issue. I'll drop that one commit and edit the description.

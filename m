@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kopia: 0.18.2 -> 0.19.0
-Date: Thu, 20 Feb 2025 16:36:51 +0000
-Message-ID: <377435.merged.1740069411@nixpkgs.nixlore.dev>
-In-Reply-To: <377435@nixpkgs.nixlore.dev>
-References: <377435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: fix placeholder values in sunshine.desktop
+Date: Thu, 20 Feb 2025 19:14:17 +0000
+Message-ID: <377071.c2672442571@nixpkgs.nixlore.dev>
+In-Reply-To: <377071@nixpkgs.nixlore.dev>
+References: <377071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377435
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377071#issuecomment-2672442571
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc15bf2bf712cd0d8f6fb6d5b3bcccff9de3fde8.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5229

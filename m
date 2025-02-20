@@ -1,27 +1,27 @@
 From: "genga" <genga898@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] notonoto-35: init at 0.0.3
-Date: Thu, 20 Feb 2025 10:31:06 +0000
-Message-ID: <383615.patch.dfb307257694@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] notonoto-console: init at 0.0.3
+Date: Thu, 20 Feb 2025 10:31:07 +0000
+Message-ID: <383615.patch.cbe4fad8c2b8@nixpkgs.nixlore.dev>
 In-Reply-To: <383615@nixpkgs.nixlore.dev>
 References: <383615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383615/commits/dfb307257694dc274b6b24bf39085fd2c1a3303d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383615/commits/cbe4fad8c2b80aef68512e4c58cc040d456a705a
 X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/no/notonoto-35/package.nix | 58 +++++++++++++++++++++++++
+ pkgs/by-name/no/notonoto-console/package.nix | 58 ++++++++++++++++++++
  1 file changed, 58 insertions(+)
- create mode 100644 pkgs/by-name/no/notonoto-35/package.nix
+ create mode 100644 pkgs/by-name/no/notonoto-console/package.nix
 
-diff --git a/pkgs/by-name/no/notonoto-35/package.nix b/pkgs/by-name/no/notonoto-35/package.nix
+diff --git a/pkgs/by-name/no/notonoto-console/package.nix b/pkgs/by-name/no/notonoto-console/package.nix
 new file mode 100644
-index 000000000000..b228769dad89
+index 000000000000..5eff724b672a
 --- /dev/null
-+++ b/pkgs/by-name/no/notonoto-35/package.nix
++++ b/pkgs/by-name/no/notonoto-console/package.nix
 @@ -0,0 +1,58 @@
 +{
 +  lib,
@@ -41,7 +41,7 @@ index 000000000000..b228769dad89
 +in
 +
 +stdenvNoCC.mkDerivation rec {
-+  pname = "notonoto-35";
++  pname = "notonoto-console";
 +  version = "0.0.3";
 +
 +  src = fetchFromGitHub {
@@ -59,7 +59,7 @@ index 000000000000..b228769dad89
 +  buildPhase = ''
 +    runHook preBuild
 +
-+    fontforge --script fontforge_script.py --35
++    fontforge --script fontforge_script.py --console
 +    python3 ./fonttools_script.py
 +
 +    runHook postBuild
@@ -68,7 +68,7 @@ index 000000000000..b228769dad89
 +  installPhase = ''
 +    runHook preInstall
 +
-+    install -Dm444 build/*.ttf -t $out/share/fonts/truetype/notonoto-35
++    install -Dm444 build/*.ttf -t $out/share/fonts/truetype/notonoto-console
 +
 +    runHook postInstall
 +  '';

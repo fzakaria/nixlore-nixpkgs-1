@@ -1,24 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] adminerneo: 4.13 -> 4.14; rename from adminer-pematon
-Date: Thu, 20 Feb 2025 10:56:29 +0000
-Message-ID: <383598.c2671150789@nixpkgs.nixlore.dev>
-In-Reply-To: <383598@nixpkgs.nixlore.dev>
-References: <383598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-pdf: 0.1.10 -> 0.1.11
+Date: Thu, 20 Feb 2025 11:05:30 +0000
+Message-ID: <383619.c2671173805@nixpkgs.nixlore.dev>
+In-Reply-To: <383619@nixpkgs.nixlore.dev>
+References: <383619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383598#issuecomment-2671150789
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383619#issuecomment-2671173805
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-383598-to-release-24.11 origin/release-24.11
-cd .worktree/backport-383598-to-release-24.11
-git switch --create backport-383598-to-release-24.11
-git cherry-pick -x e7479fa7e5b214c0510fd6260442b7c2bad28d54 c0dd3a9f5892deab3892a3c9be93630bdfa63317 36b71eb508cd430222b68b00386e3ba999f2fc4b
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383619`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mdbook-pdf

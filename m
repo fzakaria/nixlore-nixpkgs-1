@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gui-for-singbox: 1.9.0 -> 1.9.3
+Subject: Re: [PATCH 0/2] masterpdfeditor: 5.9.82 -> 5.9.86
 Date: Thu, 20 Feb 2025 00:44:09 +0000
-Message-ID: <382195.c2670106302@nixpkgs.nixlore.dev>
-In-Reply-To: <382195@nixpkgs.nixlore.dev>
-References: <382195@nixpkgs.nixlore.dev>
+Message-ID: <382197.c2670106325@nixpkgs.nixlore.dev>
+In-Reply-To: <382197@nixpkgs.nixlore.dev>
+References: <382197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382195#issuecomment-2670106302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382197#issuecomment-2670106325
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

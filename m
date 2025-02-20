@@ -1,47 +1,111 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plasma-panel-colorizer: Fix listing presets and stock panel settings
-Date: Thu, 20 Feb 2025 11:05:56 +0000
-Message-ID: <383622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plasma-panel-colorizer: Fix listing presets and stock panel settings
+Date: Thu, 20 Feb 2025 11:05:57 +0000
+Message-ID: <383622.patch.5296c6deaa0d@nixpkgs.nixlore.dev>
+In-Reply-To: <383622@nixpkgs.nixlore.dev>
+References: <383622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383622/commits/5296c6deaa0d85a1701540478fff7e72089dbc94
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fix listing presets and gdbus paths (used for stock panel settings)
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pl/plasma-panel-colorizer/fix-cmds.patch  | 50 +++++++++++++++++++
+ .../pl/plasma-panel-colorizer/package.nix     | 17 +++++++
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/by-name/pl/plasma-panel-colorizer/fix-cmds.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383622
-base-commit: a5c1503feff03f2efe6737f4a3872abca85e20fb
+diff --git a/pkgs/by-name/pl/plasma-panel-colorizer/fix-cmds.patch b/pkgs/by-name/pl/plasma-panel-colorizer/fix-cmds.patch
+new file mode 100644
+index 000000000000..996add7df541
+--- /dev/null
++++ b/pkgs/by-name/pl/plasma-panel-colorizer/fix-cmds.patch
+@@ -0,0 +1,50 @@
++--- a/package/contents/ui/DBusFallback.qml
+++++ b/package/contents/ui/DBusFallback.qml
++@@ -16,7 +16,7 @@
++     signal callFinished(reply: var)
++ 
++     function builCmd() {
++-        let cmd = "gdbus call --session --dest " + service + " --object-path " + objectPath + " --method " + iface + "." + method
+++        let cmd = "@glib@/bin/gdbus call --session --dest " + service + " --object-path " + objectPath + " --method " + iface + "." + method
++         if (root.arguments.length !== 0) {
++             cmd += ` '${root.arguments.join(" ")}'`
++         }
++--- a/package/contents/ui/configPresetAutoload.qml
+++++ b/package/contents/ui/configPresetAutoload.qml
++@@ -18,8 +18,8 @@
++     property string cratePresetsDirCmd: "mkdir -p " + presetsDir
++     property string presetsBuiltinDir: Qt.resolvedUrl("./presets").toString().substring(7) + "/"
++     property string toolsDir: Qt.resolvedUrl("./tools").toString().substring(7) + "/"
++-    property string listUserPresetsCmd: "'" + toolsDir + "list_presets.sh' '" + presetsDir + "'"
++-    property string listBuiltinPresetsCmd: "'" + toolsDir + "list_presets.sh' '" + presetsBuiltinDir + "' b"
+++    property string listUserPresetsCmd: "@runtimeShell@ '" + toolsDir + "list_presets.sh' '" + presetsDir + "'"
+++    property string listBuiltinPresetsCmd: "@runtimeShell@ '" + toolsDir + "list_presets.sh' '" + presetsBuiltinDir + "' b"
++     property string listPresetsCmd: listBuiltinPresetsCmd+";"+listUserPresetsCmd
++ 
++     property string cfg_presetAutoloading
++--- a/package/contents/ui/configPresets.qml
+++++ b/package/contents/ui/configPresets.qml
++@@ -18,8 +18,8 @@
++     property string cratePresetsDirCmd: "mkdir -p '" + presetsDir + "'"
++     property string presetsBuiltinDir: Qt.resolvedUrl("./presets").toString().substring(7) + "/"
++     property string toolsDir: Qt.resolvedUrl("./tools").toString().substring(7) + "/"
++-    property string listUserPresetsCmd: "'" + toolsDir + "list_presets.sh' '" + presetsDir + "'"
++-    property string listBuiltinPresetsCmd: "'" + toolsDir + "list_presets.sh' '" + presetsBuiltinDir + "' b"
+++    property string listUserPresetsCmd: "@runtimeShell@ '" + toolsDir + "list_presets.sh' '" + presetsDir + "'"
+++    property string listBuiltinPresetsCmd: "@runtimeShell@ '" + toolsDir + "list_presets.sh' '" + presetsBuiltinDir + "' b"
++     property string listPresetsCmd: listBuiltinPresetsCmd+";"+listUserPresetsCmd
++     property string spectaclePreviewCmd: "spectacle -bn -r -o "
++     property var presets: ({})
++--- a/package/contents/ui/main.qml
+++++ b/package/contents/ui/main.qml
++@@ -1751,8 +1751,8 @@
++             property string cratePresetsDirCmd: "mkdir -p " + presetsDir
++             property string presetsBuiltinDir: Qt.resolvedUrl("./presets").toString().substring(7) + "/"
++             property string toolsDir: Qt.resolvedUrl("./tools").toString().substring(7) + "/"
++-            property string listUserPresetsCmd: "'" + toolsDir + "list_presets.sh' '" + presetsDir + "'"
++-            property string listBuiltinPresetsCmd: "'" + toolsDir + "list_presets.sh' '" + presetsBuiltinDir + "' b"
+++            property string listUserPresetsCmd: "@runtimeShell@ '" + toolsDir + "list_presets.sh' '" + presetsDir + "'"
+++            property string listBuiltinPresetsCmd: "@runtimeShell@ '" + toolsDir + "list_presets.sh' '" + presetsBuiltinDir + "' b"
++             property string listPresetsCmd: listBuiltinPresetsCmd+";"+listUserPresetsCmd
++ 
++             ListModel {
+diff --git a/pkgs/by-name/pl/plasma-panel-colorizer/package.nix b/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
+index 98278cbe8e60..3e66b306b616 100644
+--- a/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
++++ b/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
+@@ -5,6 +5,8 @@
+   cmake,
+   kdePackages,
+   nix-update-script,
++  glib,
++  runtimeShell,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -27,6 +29,21 @@ stdenv.mkDerivation (finalAttrs: {
+     kdePackages.plasma-desktop
+   ];
+ 
++  patches = [
++    ./fix-cmds.patch
++  ];
++
++  postPatch = ''
++    substituteInPlace package/contents/ui/DBusFallback.qml \
++      --replace-fail "@glib@" "${glib}"
++    substituteInPlace package/contents/ui/configPresetAutoload.qml \
++      --replace-fail "@runtimeShell@" "${runtimeShell}"
++    substituteInPlace package/contents/ui/configPresets.qml \
++      --replace-fail "@runtimeShell@" "${runtimeShell}"
++    substituteInPlace package/contents/ui/main.qml \
++      --replace-fail "@runtimeShell@" "${runtimeShell}"
++  '';
++
+   strictDeps = true;
+ 
+   cmakeFlags = [

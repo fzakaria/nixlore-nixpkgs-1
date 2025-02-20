@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.coiled: init at 1.79.2
-Date: Thu, 20 Feb 2025 11:49:23 +0000
-Message-ID: <383626.rc1963425925@nixpkgs.nixlore.dev>
+Date: Thu, 20 Feb 2025 11:49:43 +0000
+Message-ID: <383626.rc1963426366@nixpkgs.nixlore.dev>
 In-Reply-To: <383626.patch.213b94958dc1@nixpkgs.nixlore.dev>
 References: <383626@nixpkgs.nixlore.dev> <383626.patch.213b94958dc1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383626#discussion_r1963425925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383626#discussion_r1963426366
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/coiled/default.nix b/pkgs/development/python-modules/coiled/default.nix
 > @@ -0,0 +1,93 @@
 > [...]
-> +    jsondiff
-> +    paramiko
-> +    pip-requirements-parser
-> +    prometheus-client
-> +    rich
-> +    toml
-> +    typing-extensions
-> +    wheel
+> +  pname = "coiled";
+> +  version = "1.79.2";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-PRBmM0YN2MPHRMzDmV9nYhP+Jr0tOxkXgHDnW8pN9ug=";
+> +  };
 
-Is this actually needed?
+Any reason for not using the GitHub source?

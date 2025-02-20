@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] harmony-music: 1.10.31 -> 1.11.2 and add update script
-Date: Thu, 20 Feb 2025 00:44:12 +0000
-Message-ID: <382371.c2670106377@nixpkgs.nixlore.dev>
-In-Reply-To: <382371@nixpkgs.nixlore.dev>
-References: <382371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] butterfly: 2.2.3 -> 2.2.4
+Date: Thu, 20 Feb 2025 00:44:13 +0000
+Message-ID: <382377.c2670106389@nixpkgs.nixlore.dev>
+In-Reply-To: <382377@nixpkgs.nixlore.dev>
+References: <382377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382371#issuecomment-2670106377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382377#issuecomment-2670106389
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

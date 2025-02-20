@@ -1,17 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio: make version, rev, url and hash overrideable
-Date: Thu, 20 Feb 2025 03:31:52 +0000
-Message-ID: <378810.c2670379277@nixpkgs.nixlore.dev>
-In-Reply-To: <378810@nixpkgs.nixlore.dev>
-References: <378810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tpm2-pkcs11: 1.9.0 -> 1.9.1 + adopt
+Date: Thu, 20 Feb 2025 04:18:07 +0000
+Message-ID: <378737.rc1962834521@nixpkgs.nixlore.dev>
+In-Reply-To: <378737.rc1958219227@nixpkgs.nixlore.dev>
+References: <378737@nixpkgs.nixlore.dev> <378737.rc1958219227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378810#issuecomment-2670379277
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378737#discussion_r1962834521
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@crertel merge not permitted (#305350): 
-R-Ryantm Maintainer merge: pr author is not r-ryantm
-CommitterPR: pr author is not committer
+> diff --git a/pkgs/by-name/tp/tpm2-pkcs11/package.nix b/pkgs/by-name/tp/tpm2-pkcs11/package.nix
+> @@ -1,109 +1,195 @@
+> [...]
+> -        $out/lib/libtpm2_pkcs11.so.0.0.0
+> +      # Enable tests to load TCTI modules
+> +      export LD_LIBRARY_PATH+=":${
+> +        lib.makeLibraryPath [
+> +          swtpm
+> +          tpm2-abrmd
+> +          tpm2-tools
+> +        ]
+
+The passthru tests actually fail if I do that. I guess it's not getting linked properly?

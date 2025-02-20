@@ -1,15 +1,15 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_benchexec:_3.21_=E2=86=92_3.27?=
-Date: Thu, 20 Feb 2025 15:06:46 +0000
-Message-ID: <374278.c2671777359@nixpkgs.nixlore.dev>
-In-Reply-To: <374278@nixpkgs.nixlore.dev>
-References: <374278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceedling: 0.31.0 -> 1.0.0
+Date: Thu, 20 Feb 2025 16:40:03 +0000
+Message-ID: <374328.merged.1740069603@nixpkgs.nixlore.dev>
+In-Reply-To: <374328@nixpkgs.nixlore.dev>
+References: <374328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374278#issuecomment-2671777359
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374328
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addressed https://github.com/NixOS/nixpkgs/pull/374278#discussion_r1921571151 and rebased onto `master`.
+Merged into master as 85931b40bb46cadb3a7495b2ab108aaadef2e492.

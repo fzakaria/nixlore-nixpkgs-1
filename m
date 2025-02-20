@@ -1,41 +1,27 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] musl: apply patch for CVE-2025-26519
-Date: Thu, 20 Feb 2025 00:29:32 +0000
-Message-ID: <383518.patch.c03bebb86487@nixpkgs.nixlore.dev>
-In-Reply-To: <383518@nixpkgs.nixlore.dev>
-References: <383518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stig: fix evaluation dropping check dependency `python3Packages.asynctest`
+Date: Thu, 20 Feb 2025 00:33:22 +0000
+Message-ID: <383465.c2670092675@nixpkgs.nixlore.dev>
+In-Reply-To: <383465@nixpkgs.nixlore.dev>
+References: <383465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383518/commits/c03bebb86487731270ea42fc6d21491ce043a8ad
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383465#issuecomment-2670092675
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openwall.com/lists/musl/2025/02/13/1
-(cherry picked from commit 4330382f3b1ed6f110d3259a4cace3eca4672c2a)
----
- pkgs/by-name/mu/musl/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mu/musl/package.nix b/pkgs/by-name/mu/musl/package.nix
-index 7ec53a8baf6c..95855fc3f15d 100644
---- a/pkgs/by-name/mu/musl/package.nix
-+++ b/pkgs/by-name/mu/musl/package.nix
-@@ -76,6 +76,16 @@ stdenv.mkDerivation rec {
-       url = "https://raw.githubusercontent.com/openwrt/openwrt/87606e25afac6776d1bbc67ed284434ec5a832b4/toolchain/musl/patches/300-relative.patch";
-       sha256 = "0hfadrycb60sm6hb6by4ycgaqc9sgrhh42k39v8xpmcvdzxrsq2n";
-     })
-+    (fetchurl {
-+      name = "CVE-2025-26519_0.patch";
-+      url = "https://www.openwall.com/lists/musl/2025/02/13/1/1";
-+      hash = "sha256-CJb821El2dByP04WXxPCCYMOcEWnXLpOhYBgg3y3KS4=";
-+    })
-+    (fetchurl {
-+      name = "CVE-2025-26519_1.patch";
-+      url = "https://www.openwall.com/lists/musl/2025/02/13/1/2";
-+      hash = "sha256-BiD87k6KTlLr4ep14rUdIZfr2iQkicBYaSTq+p6WBqE=";
-+    })
-   ];
-   CFLAGS = [
-     "-fstack-protector-strong"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383465`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- stig
+- stig.dist

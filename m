@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiohttp: 3.11.11 -> 3.11.12
-Date: Thu, 20 Feb 2025 10:11:38 +0000
-Message-ID: <383463.c2671041766@nixpkgs.nixlore.dev>
-In-Reply-To: <383463@nixpkgs.nixlore.dev>
-References: <383463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picard: 2.13.1 -> 2.13.3
+Date: Thu, 20 Feb 2025 10:14:26 +0000
+Message-ID: <383467.merged.1740046466@nixpkgs.nixlore.dev>
+In-Reply-To: <383467@nixpkgs.nixlore.dev>
+References: <383467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383463#issuecomment-2671041766
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383467
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't go with the python-on-whales justification. The rebuild count triggered by that is way to big to be useful.
+Merged into master as 29ad897dd9673af25455e4e5c056d9ccdb637f75.

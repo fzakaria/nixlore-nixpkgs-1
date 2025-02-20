@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.idbutils: init at 1.0.1
-Date: Thu, 20 Feb 2025 04:22:55 +0000
-Message-ID: <383553.patch.4b8fe4554153@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.fitfile: init at 1.0.1
+Date: Thu, 20 Feb 2025 04:22:56 +0000
+Message-ID: <383553.patch.8dad9dd979db@nixpkgs.nixlore.dev>
 In-Reply-To: <383553@nixpkgs.nixlore.dev>
 References: <383553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383553/commits/4b8fe45541537d7bba331af2978f643fc02f6d90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383553/commits/8dad9dd979dbd50d256bc40d1307ed1c4d42072f
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,73 +14,62 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- .../python-modules/idbutils/default.nix       | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/idbutils/default.nix
+ .../python-modules/fitfile/default.nix        | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fitfile/default.nix
 
-diff --git a/pkgs/development/python-modules/idbutils/default.nix b/pkgs/development/python-modules/idbutils/default.nix
+diff --git a/pkgs/development/python-modules/fitfile/default.nix b/pkgs/development/python-modules/fitfile/default.nix
 new file mode 100644
-index 000000000000..6668aa76f7cc
+index 000000000000..08d28800fd5b
 --- /dev/null
-+++ b/pkgs/development/python-modules/idbutils/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/fitfile/default.nix
+@@ -0,0 +1,35 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  sqlalchemy,
-+  requests,
-+  python-dateutil,
-+  tqdm,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "idbutils";
++  pname = "fitfile";
 +  version = "1.0.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "tcgoetz";
-+    repo = "utilities";
++    repo = "fit";
 +    tag = version;
-+    hash = "sha256-niscY7sURrJ7YcPKbI6ByU03po6Hfxm0gHbvmDa6TgM=";
++    hash = "sha256-NIshX/IkPmqviYRPT4wRF7evZwn9e7BdCI5x+2Pz7II=";
 +  };
 +
 +  build-system = [
 +    setuptools
 +  ];
 +
-+  dependencies = [
-+    sqlalchemy
-+    requests
-+    python-dateutil
-+    tqdm
-+  ];
-+
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "idbutils" ];
++  pythonImportsCheck = [ "fitfile" ];
 +
 +  meta = {
-+    description = "Python utilities useful for database and internal apps";
++    description = "Python Fit file parser";
 +    license = lib.licenses.gpl2Only;
-+    homepage = "https://github.com/tcgoetz/utilities";
++    homepage = "https://github.com/tcgoetz/fit";
 +    maintainers = with lib.maintainers; [ ethancedwards8 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 125ba193228c..a6286077c186 100644
+index a6286077c186..0bf1c29005c1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6262,6 +6262,8 @@ self: super: with self; {
+@@ -4682,6 +4682,8 @@ self: super: with self; {
  
-   id = callPackage ../development/python-modules/id { };
+   fitbit = callPackage ../development/python-modules/fitbit { };
  
-+  idbutils = callPackage ../development/python-modules/idbutils { };
++  fitfile = callPackage ../development/python-modules/fitfile { };
 +
-   identify = callPackage ../development/python-modules/identify { };
+   fivem-api = callPackage ../development/python-modules/fivem-api { };
  
-   idna = callPackage ../development/python-modules/idna { };
+   fixerio = callPackage ../development/python-modules/fixerio { };

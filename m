@@ -1,140 +1,153 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.llguidance: init at 0.6.27
-Date: Thu, 20 Feb 2025 10:48:47 +0000
-Message-ID: <383617.patch.190193c61939@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.guidance: fix
+Date: Thu, 20 Feb 2025 10:48:48 +0000
+Message-ID: <383617.patch.ef250b63077c@nixpkgs.nixlore.dev>
 In-Reply-To: <383617@nixpkgs.nixlore.dev>
 References: <383617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383617/commits/190193c61939daf0fab2f11e7ab4e79261f5193a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383617/commits/ef250b63077cb1684a322281bbe5c26853088d26
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llguidance/default.nix     | 101 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 103 insertions(+)
- create mode 100644 pkgs/development/python-modules/llguidance/default.nix
+ .../python-modules/guidance/default.nix       | 66 ++++++++++++++-----
+ 1 file changed, 49 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llguidance/default.nix b/pkgs/development/python-modules/llguidance/default.nix
-new file mode 100644
-index 000000000000..4639c08ed983
---- /dev/null
-+++ b/pkgs/development/python-modules/llguidance/default.nix
-@@ -0,0 +1,101 @@
-+{
-+  lib,
-+  stdenv,
-+  buildPythonPackage,
-+  fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/guidance/default.nix b/pkgs/development/python-modules/guidance/default.nix
+index 83d4a0eb80fa..9244661e87da 100644
+--- a/pkgs/development/python-modules/guidance/default.nix
++++ b/pkgs/development/python-modules/guidance/default.nix
+@@ -2,23 +2,36 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pytestCheckHook,
 +
 +  # build-system
-+  cargo,
-+  pkg-config,
-+  rustPlatform,
-+  rustc,
+   pybind11,
+   setuptools,
 +
-+  # buildInputs
-+  oniguruma,
-+  openssl,
++  # dependencies
+   diskcache,
+-  fastapi,
+-  huggingface-hub,
+-  jsonschema,
++  guidance-stitch,
++  llguidance,
+   numpy,
+-  openai,
+   ordered-set,
+   platformdirs,
+-  protobuf,
++  psutil,
+   pydantic,
++  referencing,
+   requests,
+   tiktoken,
+-  torch,
++
++  # optional-dependencies
++  openai,
++  jsonschema,
++  fastapi,
+   uvicorn,
 +
 +  # tests
++  huggingface-hub,
 +  pytestCheckHook,
++  tokenizers,
 +  torch,
-+  transformers,
-+  pythonOlder,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "llguidance";
-+  version = "0.6.27";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "guidance-ai";
-+    repo = "llguidance";
-+    tag = "v${version}";
-+    hash = "sha256-7XtGKqkAk6ZvWPSswLe07FaB/RYKZEi+3Lp+GBIP0OI=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit src;
-+    hash = "sha256-WbPTnB1Mv9HYOrMnDhayO2V4zkuwVH/C17MdkFy57Rc=";
-+  };
-+
-+  build-system = [
-+    cargo
-+    pkg-config
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+    rustc
-+  ];
-+
-+  buildInputs = [
-+    oniguruma
-+    openssl
-+  ];
-+
-+  env = {
-+    RUSTONIG_SYSTEM_LIBONIG = true;
-+  };
-+
-+  pythonImportsCheck = [
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -38,13 +51,20 @@ buildPythonPackage rec {
+     setuptools
+   ];
+ 
++  pythonRelaxDeps = [
 +    "llguidance"
-+    "llguidance._lib"
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    torch
-+    transformers
-+  ];
-+
-+  # Prevent python from loading the package from $src instead of the $out
-+  preCheck = ''
-+    rm -r python/llguidance
-+  '';
-+
-+  disabledTests =
-+    [
-+      # Require internet access (https://huggingface.co)
-+      "test_grammar"
-+      "test_par_grammar"
-+      "test_par_errors"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      # torch._inductor.exc.CppCompileError: C++ compile error
-+      # OpenMP support not found.
-+      "test_mask_data_torch"
-+    ];
-+
-+  disabledTestPaths = [
-+    # Require internet access (https://huggingface.co)
-+    "scripts/tokenizer_test.py"
-+  ];
-+
-+  # As dynamo is not supported on Python 3.13+, no successfull tests remain.
-+  doCheck = pythonOlder "3.13";
-+
-+  meta = {
-+    description = "Super-fast Structured Outputs";
-+    homepage = "https://github.com/guidance-ai/llguidance";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 044b6e500932..125ba193228c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7711,6 +7711,8 @@ self: super: with self; {
-     inherit (pkgs) fuse;
+   dependencies = [
+     diskcache
++    guidance-stitch
++    llguidance
+     numpy
+     ordered-set
+     platformdirs
+-    protobuf
++    psutil
+     pydantic
++    referencing
+     requests
+     tiktoken
+   ];
+@@ -62,27 +82,40 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     huggingface-hub
+     pytestCheckHook
++    tokenizers
+     torch
++    writableTmpDirAsHomeHook
+   ] ++ optional-dependencies.schemas;
+ 
+   pytestFlagsArray = [ "tests/unit" ];
+ 
+   disabledTests = [
+     # require network access
+-    "test_select_simple"
+     "test_commit_point"
+-    "test_token_healing"
+     "test_fstring"
+     "test_fstring_custom"
+-    "test_token_count"
+     "test_gpt2"
+-    "test_recursion_error"
+-    "test_openai_class_detection"
+-    "test_openai_chat_without_roles"
++    "test_image_from_bytes"
++    "test_ll_backtrack_stop"
++    "test_ll_dolphin"
++    "test_ll_fighter"
++    "test_ll_max_tokens"
++    "test_ll_nice_man"
++    "test_ll_nullable_bug"
++    "test_ll_nullable_lexeme"
++    "test_ll_pop_tokens"
++    "test_ll_stop_quote_comma"
++    "test_llparser"
+     "test_local_image"
++    "test_openai_chat_without_roles"
++    "test_openai_class_detection"
++    "test_recursion_error"
+     "test_remote_image"
+-    "test_image_from_bytes"
+     "test_remote_image_not_found"
++    "test_select_simple"
++    "test_str_method_smoke"
++    "test_token_count"
++    "test_token_healing"
+ 
+     # flaky tests
+     "test_remote_mock_gen" # frequently fails when building packages in parallel
+@@ -94,7 +127,6 @@ buildPythonPackage rec {
+   ];
+ 
+   preCheck = ''
+-    export HOME=$TMPDIR
+     rm tests/conftest.py
+   '';
+ 
+@@ -105,7 +137,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Guidance language for controlling large language models";
+     homepage = "https://github.com/guidance-ai/guidance";
+-    changelog = "https://github.com/guidance-ai/guidance/releases/tag/${src.tag}";
++    changelog = "https://github.com/guidance-ai/guidance/releases/tag/v${version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ natsukium ];
    };
- 
-+  llguidance = callPackage ../development/python-modules/llguidance { };
-+
-   llm = callPackage ../development/python-modules/llm { };
- 
-   llm-anthropic = callPackage ../development/python-modules/llm-anthropic { };

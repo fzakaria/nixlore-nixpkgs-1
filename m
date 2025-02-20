@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] xdg-desktop-portal-termfilechooser: init at 0.4.0
-Date: Thu, 20 Feb 2025 16:37:35 +0000
-Message-ID: <372528.r2630511071@nixpkgs.nixlore.dev>
-In-Reply-To: <372528@nixpkgs.nixlore.dev>
-References: <372528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-skyline: init at 0.1.3
+Date: Thu, 20 Feb 2025 16:45:09 +0000
+Message-ID: <372227.c2672063857@nixpkgs.nixlore.dev>
+In-Reply-To: <372227@nixpkgs.nixlore.dev>
+References: <372227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372528#pullrequestreview-2630511071
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372227#issuecomment-2672063857
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2258

@@ -1,24 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nickel: 1.9.1 -> 1.10.0
-Date: Thu, 20 Feb 2025 16:36:20 +0000
-Message-ID: <382096.rc1963956127@nixpkgs.nixlore.dev>
-In-Reply-To: <382096.patch.b016a90a5d52@nixpkgs.nixlore.dev>
-References: <382096@nixpkgs.nixlore.dev> <382096.patch.b016a90a5d52@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apykuma: init at 1.2.0
+Date: Thu, 20 Feb 2025 16:45:08 +0000
+Message-ID: <382316.c2672063820@nixpkgs.nixlore.dev>
+In-Reply-To: <382316@nixpkgs.nixlore.dev>
+References: <382316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382096#discussion_r1963956127
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382316#issuecomment-2672063820
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nickel/package.nix b/pkgs/by-name/ni/nickel/package.nix
-> @@ -51,6 +51,12 @@ rustPlatform.buildRustPackage rec {
->  
->    passthru.updateScript = nix-update-script { };
->  
-> +  checkFlags = [
-> +    # https://github.com/tweag/nickel/blob/1.10.0/git/tests/main.rs#L60
-> +    # `cmd.current_dir(repo.path()).output()` errors with `NotFound`
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I think that fails because we have no repo, right?
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2258

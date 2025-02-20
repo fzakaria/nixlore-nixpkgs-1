@@ -1,27 +1,27 @@
 From: "genga" <genga898@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] notonoto-hs-35: init at 0.0.3
-Date: Thu, 20 Feb 2025 10:31:08 +0000
-Message-ID: <383615.patch.6eec2b42d685@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] notonoto-hs-console: init at 0.0.3
+Date: Thu, 20 Feb 2025 10:31:09 +0000
+Message-ID: <383615.patch.78b6d0edff7b@nixpkgs.nixlore.dev>
 In-Reply-To: <383615@nixpkgs.nixlore.dev>
 References: <383615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383615/commits/6eec2b42d6850d6850dfcbdca7919df127f93f13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383615/commits/78b6d0edff7bfcbff04514ee6e7fa3df2bc87382
 X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/no/notonoto-hs-35/package.nix | 58 ++++++++++++++++++++++
+ .../no/notonoto-hs-console/package.nix        | 58 +++++++++++++++++++
  1 file changed, 58 insertions(+)
- create mode 100644 pkgs/by-name/no/notonoto-hs-35/package.nix
+ create mode 100644 pkgs/by-name/no/notonoto-hs-console/package.nix
 
-diff --git a/pkgs/by-name/no/notonoto-hs-35/package.nix b/pkgs/by-name/no/notonoto-hs-35/package.nix
+diff --git a/pkgs/by-name/no/notonoto-hs-console/package.nix b/pkgs/by-name/no/notonoto-hs-console/package.nix
 new file mode 100644
-index 000000000000..6a487c143a60
+index 000000000000..6394fdc6b842
 --- /dev/null
-+++ b/pkgs/by-name/no/notonoto-hs-35/package.nix
++++ b/pkgs/by-name/no/notonoto-hs-console/package.nix
 @@ -0,0 +1,58 @@
 +{
 +  lib,
@@ -41,7 +41,7 @@ index 000000000000..6a487c143a60
 +in
 +
 +stdenvNoCC.mkDerivation rec {
-+  pname = "notonoto-hs-35";
++  pname = "notonoto-hs-console";
 +  version = "0.0.3";
 +
 +  src = fetchFromGitHub {
@@ -59,7 +59,7 @@ index 000000000000..6a487c143a60
 +  buildPhase = ''
 +    runHook preBuild
 +
-+    fontforge --script fontforge_script.py --hidden-zenkaku-space --35
++    fontforge --script fontforge_script.py --hidden-zenkaku-space --console
 +    python3 ./fonttools_script.py
 +
 +    runHook postBuild
@@ -68,7 +68,7 @@ index 000000000000..6a487c143a60
 +  installPhase = ''
 +    runHook preInstall
 +
-+    install -Dm444 build/*.ttf -t $out/share/fonts/truetype/notonoto-hs-35
++    install -Dm444 build/*.ttf -t $out/share/fonts/truetype/notonoto-hs-console
 +
 +    runHook postInstall
 +  '';

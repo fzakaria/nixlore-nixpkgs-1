@@ -1,108 +1,138 @@
 From: "daspk04" <dpratyush.k@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.gilknocker: init at 0.4.1.post6
-Date: Thu, 20 Feb 2025 11:21:16 +0000
-Message-ID: <383626.patch.a6ea58f22e9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.coiled: init at 1.79.2
+Date: Thu, 20 Feb 2025 11:21:17 +0000
+Message-ID: <383626.patch.213b94958dc1@nixpkgs.nixlore.dev>
 In-Reply-To: <383626@nixpkgs.nixlore.dev>
 References: <383626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383626/commits/a6ea58f22e9e356a4ceea79aade5ab78a644e21d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383626/commits/213b94958dc1f790f58d7f884b3249ffb155115d
 X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gilknocker/default.nix     | 69 +++++++++++++++++++
+ .../python-modules/coiled/default.nix         | 99 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 71 insertions(+)
- create mode 100644 pkgs/development/python-modules/gilknocker/default.nix
+ 2 files changed, 101 insertions(+)
+ create mode 100644 pkgs/development/python-modules/coiled/default.nix
 
-diff --git a/pkgs/development/python-modules/gilknocker/default.nix b/pkgs/development/python-modules/gilknocker/default.nix
+diff --git a/pkgs/development/python-modules/coiled/default.nix b/pkgs/development/python-modules/coiled/default.nix
 new file mode 100644
-index 000000000000..4d8e826e16b9
+index 000000000000..2787a9a755e5
 --- /dev/null
-+++ b/pkgs/development/python-modules/gilknocker/default.nix
-@@ -0,0 +1,69 @@
++++ b/pkgs/development/python-modules/coiled/default.nix
+@@ -0,0 +1,99 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  fetchPypi,
 +
 +  # build-system
-+  pkg-config,
-+  rustc,
-+  rustPlatform,
++  hatchling,
++  hatch-vcs,
++
++  # dependencies
++  aiohttp,
++  backoff,
++  bokeh,
++  boto3,
++  click,
++  dask,
++  distributed,
++  fabric,
++  filelock,
++  gilknocker,
++  httpx,
++  importlib-metadata,
++  invoke,
++  ipywidgets,
++  jmespath,
++  jsondiff,
++  paramiko,
++  pip,
++  pip-requirements-parser,
++  prometheus-client,
++  rich,
++  toml,
++  typing-extensions,
++  wheel,
 +
 +  # tests
-+  numpy,
-+  pytestCheckHook,
-+  pytest-benchmark,
-+  pytest-rerunfailures,
++  versionCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "gilknocker";
-+  version = "0.4.1.post6";
++  pname = "coiled";
++  version = "1.79.2";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "milesgranger";
-+    repo = "gilknocker";
-+    tag = "v${version}";
-+    hash = "sha256-jJOI7hlm6kcqfBbM56y5mKD+lJe0g+qAQpDF7ePM+GM=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-PRBmM0YN2MPHRMzDmV9nYhP+Jr0tOxkXgHDnW8pN9ug=";
 +  };
 +
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit src;
++  build-system = [
++    hatchling
++    hatch-vcs
++  ];
 +
-+    name = "${pname}-${version}";
-+    hash = "sha256-cUv0CT8d6Nxjzh/S/hY9jcpeFX/5KvBxSkqOkt4htyU=";
-+  };
-+
-+  nativeBuildInputs =
-+    with rustPlatform;
-+    [
-+      cargoSetupHook
-+      maturinBuildHook
-+    ]
-+    ++ [
-+      pkg-config
-+      rustc
-+    ];
++  dependencies = [
++    aiohttp
++    backoff
++    bokeh
++    boto3
++    click
++    dask
++    distributed
++    fabric
++    filelock
++    gilknocker
++    httpx
++    importlib-metadata
++    invoke
++    ipywidgets
++    jmespath
++    jsondiff
++    paramiko
++    pip
++    pip-requirements-parser
++    prometheus-client
++    rich
++    toml
++    typing-extensions
++    wheel
++  ];
 +
 +  pythonImportsCheck = [
-+    "gilknocker"
++    "coiled"
 +  ];
 +
 +  nativeCheckInputs = [
-+    numpy
-+    pytestCheckHook
-+    pytest-benchmark
-+    pytest-rerunfailures
++    versionCheckHook
 +  ];
 +
++  versionCheckProgramArg = [ "--version" ];
++
 +  meta = {
-+    description = "Knock on the Python GIL, determine how busy it is";
-+    homepage = "https://github.com/milesgranger/gilknocker";
-+    changelog = "https://github.com/milesgranger/gilknocker/releases/tag/v${version}";
-+    license = with lib.licenses; [
-+      mit
-+      unlicense
-+    ];
++    description = "Python client for coiled.io dask clusters";
++    homepage = "https://www.coiled.io/";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ daspk04 ];
++    mainProgram = "coiled";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2c30a1d273f9..6a3df526cbba 100644
+index 6a3df526cbba..d7a0b5f5fa7d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5301,6 +5301,8 @@ self: super: with self; {
+@@ -2524,6 +2524,8 @@ self: super: with self; {
  
-   gidgethub = callPackage ../development/python-modules/gidgethub { };
+   cogapp = callPackage ../development/python-modules/cogapp { };
  
-+  gilknocker = callPackage ../development/python-modules/gilknocker { };
++  coiled = callPackage ../development/python-modules/coiled { };
 +
-   gin-config = callPackage ../development/python-modules/gin-config { };
+   coinmetrics-api-client = callPackage ../development/python-modules/coinmetrics-api-client { };
  
-   gios = callPackage ../development/python-modules/gios { };
+   colanderalchemy = callPackage ../development/python-modules/colanderalchemy { };

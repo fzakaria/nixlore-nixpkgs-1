@@ -1,98 +1,38 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] libxmlb: fix static
-Date: Thu, 20 Feb 2025 03:45:25 +0000
-Message-ID: <383547.patch.74cc66d52afc@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] zlib-ng: 2.2.3 -> 2.2.4
+Date: Thu, 20 Feb 2025 03:45:26 +0000
+Message-ID: <383547.patch.2b1fe000cdad@nixpkgs.nixlore.dev>
 In-Reply-To: <383547@nixpkgs.nixlore.dev>
 References: <383547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383547/commits/74cc66d52afc8a11d47614bfa4575b85ffda4c6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383547/commits/2b1fe000cdadedff0af13492a361369b5d878bc4
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libxmlb/package.nix | 49 ++++++++++++++++++-----------
- 1 file changed, 30 insertions(+), 19 deletions(-)
+ pkgs/by-name/zl/zlib-ng/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libxmlb/package.nix b/pkgs/by-name/li/libxmlb/package.nix
-index 79937718941c..d814ee010450 100644
---- a/pkgs/by-name/li/libxmlb/package.nix
-+++ b/pkgs/by-name/li/libxmlb/package.nix
-@@ -15,19 +15,26 @@
-   nixosTests,
-   xz,
-   zstd,
-+  buildPackages,
-+  withIntrospection ?
-+    lib.meta.availableOn stdenv.hostPlatform gobject-introspection
-+    && stdenv.hostPlatform.emulatorAvailable buildPackages,
- }:
+diff --git a/pkgs/by-name/zl/zlib-ng/package.nix b/pkgs/by-name/zl/zlib-ng/package.nix
+index 6b80713075de..70935d20f519 100644
+--- a/pkgs/by-name/zl/zlib-ng/package.nix
++++ b/pkgs/by-name/zl/zlib-ng/package.nix
+@@ -10,13 +10,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "libxmlb";
-   version = "0.3.21";
- 
--  outputs = [
--    "out"
--    "lib"
--    "dev"
--    "devdoc"
--    "installedTests"
--  ];
-+  outputs =
-+    [
-+      "out"
-+      "lib"
-+      "dev"
-+      "installedTests"
-+    ]
-+    ++ lib.optionals withIntrospection [
-+      "devdoc"
-+    ];
+   pname = "zlib-ng";
+-  version = "2.2.3";
++  version = "2.2.4";
  
    src = fetchFromGitHub {
-     owner = "hughsie";
-@@ -40,17 +47,20 @@ stdenv.mkDerivation rec {
-     ./installed-tests-path.patch
-   ];
+     owner = "zlib-ng";
+     repo = "zlib-ng";
+     rev = version;
+-    hash = "sha256-22JX7diwhPaAhqErUdFymeSMzEGQkOp7LdBFwCnx5oc=";
++    hash = "sha256-Khmrhp5qy4vvoQe4WgoogpjWrgcUB/q8zZeqIydthYg=";
+   };
  
--  nativeBuildInputs = [
--    docbook_xml_dtd_43
--    docbook-xsl-nons
--    gobject-introspection
--    gtk-doc
--    meson
--    ninja
--    pkg-config
--    python3
--    shared-mime-info
--  ];
-+  nativeBuildInputs =
-+    [
-+      docbook_xml_dtd_43
-+      docbook-xsl-nons
-+      meson
-+      ninja
-+      pkg-config
-+      python3
-+      shared-mime-info
-+    ]
-+    ++ lib.optionals withIntrospection [
-+      gobject-introspection
-+      gtk-doc
-+    ];
- 
-   buildInputs = [
-     glib
-@@ -60,7 +70,8 @@ stdenv.mkDerivation rec {
- 
-   mesonFlags = [
-     "--libexecdir=${placeholder "out"}/libexec"
--    "-Dgtkdoc=true"
-+    (lib.mesonBool "gtkdoc" withIntrospection)
-+    (lib.mesonBool "introspection" withIntrospection)
-     "-Dinstalled_test_prefix=${placeholder "installedTests"}"
-   ];
- 
+   outputs = [

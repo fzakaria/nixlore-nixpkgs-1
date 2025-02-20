@@ -1,39 +1,90 @@
-From: "K900" <me@0upti.me>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] buildPerlPackage: export some things harder
-Date: Thu, 20 Feb 2025 03:44:09 +0000
-Message-ID: <383547.patch.9f2a89f948f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] spdlog: format
+Date: Thu, 20 Feb 2025 03:44:10 +0000
+Message-ID: <383547.patch.a0bec4edc751@nixpkgs.nixlore.dev>
 In-Reply-To: <383547@nixpkgs.nixlore.dev>
 References: <383547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383547/commits/9f2a89f948f19c473c23d8ec358087a9e51f67d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383547/commits/a0bec4edc7512d89127f41114d5e6bbe5689e720
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those may be used by the later stages of the build.
-
-Co-authored-by: Tristan Ross <tristan.ross@midstall.com>
 ---
- pkgs/development/perl-modules/generic/builder.sh | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/sp/spdlog/package.nix | 43 +++++++++++++++++-------------
+ 1 file changed, 24 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/perl-modules/generic/builder.sh b/pkgs/development/perl-modules/generic/builder.sh
-index c95b5cbb7d54..97d0bbcce7ac 100644
---- a/pkgs/development/perl-modules/generic/builder.sh
-+++ b/pkgs/development/perl-modules/generic/builder.sh
-@@ -23,7 +23,12 @@ preConfigure() {
-     local flagsArray=()
-     concatTo flagsArray makeMakerFlags
+diff --git a/pkgs/by-name/sp/spdlog/package.nix b/pkgs/by-name/sp/spdlog/package.nix
+index da33fbf60333..08e906ca66ef 100644
+--- a/pkgs/by-name/sp/spdlog/package.nix
++++ b/pkgs/by-name/sp/spdlog/package.nix
+@@ -1,14 +1,15 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
+-, fmt
+-, catch2_3
+-, staticBuild ? stdenv.hostPlatform.isStatic
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  fmt,
++  catch2_3,
++  staticBuild ? stdenv.hostPlatform.isStatic,
  
--    perl Makefile.PL AR=$AR FULL_AR=$AR CC=$CC LD=$CC CPPRUN="$CC -E" \
-+    # Perl expect these to be exported
-+    export CPPRUN="$CC -E"
-+    export FULL_AR=$AR
-+    # Requires to be $CC since it tries adding "-Wl"
-+    export LD=$CC
-+    perl Makefile.PL AR="$AR" FULL_AR="$AR" CC="$CC" LD="$CC" CPPRUN="$CPPRUN" \
-         PREFIX=$out INSTALLDIRS=site "${flagsArray[@]}" \
-         PERL=$(type -P perl) FULLPERL=\"$fullperl/bin/perl\"
+-# tests
+-, bear
+-, tiledb
++  # tests
++  bear,
++  tiledb,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -17,9 +18,9 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchFromGitHub {
+     owner = "gabime";
+-    repo  = "spdlog";
+-    rev   = "v${version}";
+-    hash  = "sha256-4QZVCounDbtkP+58fejHGWjquWT3b03b9TNGs45dN7c=";
++    repo = "spdlog";
++    rev = "v${version}";
++    hash = "sha256-HCpnN28qWreg0NvL6Q9pfSSxOTHgV6glHt6P0FbH/Cw=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -36,7 +37,11 @@ stdenv.mkDerivation rec {
+     "-DSPDLOG_FMT_EXTERNAL=ON"
+   ];
+ 
+-  outputs = [ "out" "doc" "dev" ] ;
++  outputs = [
++    "out"
++    "doc"
++    "dev"
++  ];
+ 
+   postInstall = ''
+     mkdir -p $out/share/doc/spdlog
+@@ -55,10 +60,10 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta = with lib; {
+-    description    = "Very fast, header only, C++ logging library";
+-    homepage       = "https://github.com/gabime/spdlog";
+-    license        = licenses.mit;
+-    maintainers    = with maintainers; [ obadz ];
+-    platforms      = platforms.all;
++    description = "Very fast, header only, C++ logging library";
++    homepage = "https://github.com/gabime/spdlog";
++    license = licenses.mit;
++    maintainers = with maintainers; [ obadz ];
++    platforms = platforms.all;
+   };
  }

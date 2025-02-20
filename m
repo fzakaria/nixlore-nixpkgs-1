@@ -1,61 +1,79 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zed-editor: 0.174.5 -> 0.174.6
-Date: Thu, 20 Feb 2025 18:16:51 +0000
-Message-ID: <383717.patch.c2befde1aa0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zed-editor: disable linker override on linux
+Date: Thu, 20 Feb 2025 18:16:52 +0000
+Message-ID: <383717.patch.9cb3ccd803bf@nixpkgs.nixlore.dev>
 In-Reply-To: <383717@nixpkgs.nixlore.dev>
 References: <383717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383717/commits/c2befde1aa0c7c2d8c6669f45d56ff658fb2646c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383717/commits/9cb3ccd803bf39ecef2e996bb645e13c5f8c0167
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit c8f52a6def729a54e13125dfaf0f51ebb48eca54)
 ---
- pkgs/by-name/ze/zed-editor/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../ze/zed-editor/0002-linux-linker.patch     | 19 +++++++++++++++++++
+ pkgs/by-name/ze/zed-editor/package.nix        |  8 ++++++--
+ 2 files changed, 25 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/ze/zed-editor/0002-linux-linker.patch
 
+diff --git a/pkgs/by-name/ze/zed-editor/0002-linux-linker.patch b/pkgs/by-name/ze/zed-editor/0002-linux-linker.patch
+new file mode 100644
+index 000000000000..4529e038dc2f
+--- /dev/null
++++ b/pkgs/by-name/ze/zed-editor/0002-linux-linker.patch
+@@ -0,0 +1,19 @@
++diff --git a/.cargo/config.toml b/.cargo/config.toml
++index 07cbc23195..b3c4d43e0f 100644
++--- a/.cargo/config.toml
+++++ b/.cargo/config.toml
++@@ -5,14 +5,6 @@ rustflags = ["-C", "symbol-mangling-version=v0", "--cfg", "tokio_unstable"]
++ [alias]
++ xtask = "run --package xtask --"
++ 
++-[target.x86_64-unknown-linux-gnu]
++-linker = "clang"
++-rustflags = ["-C", "link-arg=-fuse-ld=mold"]
++-
++-[target.aarch64-unknown-linux-gnu]
++-linker = "clang"
++-rustflags = ["-C", "link-arg=-fuse-ld=mold"]
++-
++ [target.aarch64-apple-darwin]
++ rustflags = ["-C", "link-args=-Objc -all_load"]
++ 
 diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index 7c0071a31173..2ea23820247b 100644
+index 2ea23820247b..e20319e1cc42 100644
 --- a/pkgs/by-name/ze/zed-editor/package.nix
 +++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -41,6 +41,7 @@
+@@ -41,7 +41,6 @@
    livekit-libwebrtc,
    testers,
    writableTmpDirAsHomeHook,
-+  clang,
+-  clang,
  
    withGLES ? false,
    buildRemoteServer ? true,
-@@ -96,7 +97,7 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "zed-editor";
--  version = "0.174.5";
-+  version = "0.174.6";
- 
-   outputs = [ "out" ] ++ lib.optional buildRemoteServer "remote_server";
- 
-@@ -104,7 +105,7 @@ rustPlatform.buildRustPackage rec {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${version}";
--    hash = "sha256-zy0YiCPvLK8jRYldxuPaUfN2/VSPKgqCBu3ZQxZ/mT4=";
-+    hash = "sha256-X/xGOJBKXRiCfcAyZ0Tiedk9WCnjwA8Ra4TMPf/sYbU=";
-   };
- 
-   patches = [
-@@ -124,10 +125,11 @@ rustPlatform.buildRustPackage rec {
-   '';
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-qxLowOIQ0j4ilzCdfiMQQIMfeQHvl5J8GyNJLeJ1GE4=";
-+  cargoHash = "sha256-EXlV+QFaIErre7Bi06e7V8VKo5SuLdqJQDvQujmBP8o=";
+@@ -114,6 +113,12 @@ rustPlatform.buildRustPackage rec {
+     # Until https://github.com/zed-industries/zed/issues/19971 is fixed,
+     # we also skip any crate for which the license cannot be determined.
+     ./0001-generate-licenses.patch
++
++    # Upstream delegates linking on Linux to clang to make use of mold,
++    # but builds fine with our standard linker.
++    # This patch removes their linker override from the cargo config.
++    ./0002-linux-linker.patch
++
+     # See https://github.com/zed-industries/zed/pull/21661#issuecomment-2524161840
+     "script/patches/use-cross-platform-livekit.patch"
+   ];
+@@ -129,7 +134,6 @@ rustPlatform.buildRustPackage rec {
  
    nativeBuildInputs =
      [
-+      clang
+-      clang
        cmake
        copyDesktopItems
        curl

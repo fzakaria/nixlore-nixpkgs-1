@@ -1,17 +1,23 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "DrakeTDL" <DrakeTDL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: Crystal programming language
-Date: Thu, 20 Feb 2025 21:20:49 +0000
-Message-ID: <380143.c2672710092@nixpkgs.nixlore.dev>
-In-Reply-To: <380143@nixpkgs.nixlore.dev>
-References: <380143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stash: fix applying passwordFile, plugins, and scrapers options and settings.stash example
+Date: Thu, 20 Feb 2025 21:25:02 +0000
+Message-ID: <380462.rc1964359769@nixpkgs.nixlore.dev>
+In-Reply-To: <380462.rc1963869828@nixpkgs.nixlore.dev>
+References: <380462@nixpkgs.nixlore.dev> <380462.rc1963869828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380143#issuecomment-2672710092
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380462#discussion_r1964359769
+X-GitHub-Login: DrakeTDL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't package a lot of Crystal programs in nixpkgs (less than 20) and I think it'd be okay to only ship the latest version of Crystal now that 1.x has been out for 4 years.
+> diff --git a/nixos/modules/services/web-apps/stash.nix b/nixos/modules/services/web-apps/stash.nix
+> @@ -514,7 +514,7 @@ in
+>                install -d ${cfg.settings.generated}
+>                if [[ ! -z "${toString cfg.mutableSettings}" || ! -f ${cfg.dataDir}/config.yml ]]; then
+>                  env \
+> -                  password=$(< ${cfg.passwordFile}) \
+> +                  password=${optionalString (cfg.passwordFile != null) "$(< ${cfg.passwordFile})"} \
 
-This would reduce the burden for contributors and simplify the package options for end users on [`search.nixos.org`](https://search.nixos.org/packages?channel=24.11&query=crystal).
+In this case, it would be functionally the same because if the password env was omitted, than strenv would set $password as an empty string anyways.

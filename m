@@ -1,56 +1,179 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "griffi-gh" <prasol258@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stremio: fix license, move to by-name, refactor, add maintainer
-Date: Thu, 20 Feb 2025 15:26:33 +0000
-Message-ID: <383674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stremio: move to by-name
+Date: Thu, 20 Feb 2025 15:26:34 +0000
+Message-ID: <383674.patch.2b64868badb7@nixpkgs.nixlore.dev>
+In-Reply-To: <383674@nixpkgs.nixlore.dev>
+References: <383674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383674/commits/2b64868badb7a4ccae73022d8554b7e2d71d6dca
 X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`stremio`:
-- moved to `by-name`
-- changed the server.js source URL to match official builds (from server-url.txt)
-- changed the license of server.js to `unfree` (closes #383107)
-- updated deprecated `gpl3` license to `gpl3Only`
-  - _(not sure if i should use plus/only here though, the two licenses have the exact same text)_
-- switch to `finalAttrs`
-- remove usage of `with lib;` in `meta`
-- switch to using `libsForQt5` packages
-- added myself as maintainer
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/stremio/default.nix | 66 ---------------------
+ pkgs/by-name/st/stremio/package.nix         | 66 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 -
+ 3 files changed, 66 insertions(+), 68 deletions(-)
+ delete mode 100644 pkgs/applications/video/stremio/default.nix
+ create mode 100644 pkgs/by-name/st/stremio/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383674
-base-commit: 38075bed8e6a6e92a360faafe7afb97a30ca812b
+diff --git a/pkgs/applications/video/stremio/default.nix b/pkgs/applications/video/stremio/default.nix
+deleted file mode 100644
+index 0bfc18fb2e1e..000000000000
+--- a/pkgs/applications/video/stremio/default.nix
++++ /dev/null
+@@ -1,66 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  fetchurl,
+-  ffmpeg,
+-  mpv,
+-  nodejs,
+-  qmake,
+-  qtwebengine,
+-  wrapQtAppsHook,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "stremio-shell";
+-  version = "4.4.168";
+-
+-  src = fetchFromGitHub {
+-    owner = "Stremio";
+-    repo = pname;
+-    rev = "v${version}";
+-    fetchSubmodules = true;
+-    hash = "sha256-pz1mie0kJov06GcyitvZu5Gg0Vz3YnigjDqFujGKqZM=";
+-  };
+-
+-  server = fetchurl {
+-    url = "https://s3-eu-west-1.amazonaws.com/stremio-artifacts/four/v${version}/server.js";
+-    hash = "sha256-aD3niQpgq1EiZLacnEFgmqUV+bc4rvGN9IA+9T4XF10=";
+-  };
+-
+-  buildInputs = [
+-    qtwebengine
+-    mpv
+-  ];
+-
+-  nativeBuildInputs = [
+-    qmake
+-    wrapQtAppsHook
+-  ];
+-
+-  postInstall = ''
+-    mkdir -p $out/{bin,share/applications}
+-    ln -s $out/opt/stremio/stremio $out/bin/stremio
+-    mv $out/opt/stremio/smartcode-stremio.desktop $out/share/applications
+-    install -Dm 644 images/stremio_window.png $out/share/pixmaps/smartcode-stremio.png
+-    ln -s ${nodejs}/bin/node $out/opt/stremio/node
+-    ln -s $server $out/opt/stremio/server.js
+-    wrapProgram $out/bin/stremio \
+-      --suffix PATH ":" ${lib.makeBinPath [ ffmpeg ]}
+-  '';
+-
+-  meta = with lib; {
+-    mainProgram = "stremio";
+-    description = "Modern media center that gives you the freedom to watch everything you want";
+-    homepage = "https://www.stremio.com/";
+-    # (Server-side) web UI is closed source now, apparently they work on open-sourcing it.
+-    # server.js appears to be MIT-licensed, but I can't find how they actually build it.
+-    # https://www.reddit.com/r/StremioAddons/comments/n2ob04/a_summary_of_how_stremio_works_internally_and/
+-    license = with licenses; [
+-      gpl3
+-      mit
+-    ];
+-    maintainers = with maintainers; [ abbradar ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/by-name/st/stremio/package.nix b/pkgs/by-name/st/stremio/package.nix
+new file mode 100644
+index 000000000000..0bfc18fb2e1e
+--- /dev/null
++++ b/pkgs/by-name/st/stremio/package.nix
+@@ -0,0 +1,66 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchurl,
++  ffmpeg,
++  mpv,
++  nodejs,
++  qmake,
++  qtwebengine,
++  wrapQtAppsHook,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "stremio-shell";
++  version = "4.4.168";
++
++  src = fetchFromGitHub {
++    owner = "Stremio";
++    repo = pname;
++    rev = "v${version}";
++    fetchSubmodules = true;
++    hash = "sha256-pz1mie0kJov06GcyitvZu5Gg0Vz3YnigjDqFujGKqZM=";
++  };
++
++  server = fetchurl {
++    url = "https://s3-eu-west-1.amazonaws.com/stremio-artifacts/four/v${version}/server.js";
++    hash = "sha256-aD3niQpgq1EiZLacnEFgmqUV+bc4rvGN9IA+9T4XF10=";
++  };
++
++  buildInputs = [
++    qtwebengine
++    mpv
++  ];
++
++  nativeBuildInputs = [
++    qmake
++    wrapQtAppsHook
++  ];
++
++  postInstall = ''
++    mkdir -p $out/{bin,share/applications}
++    ln -s $out/opt/stremio/stremio $out/bin/stremio
++    mv $out/opt/stremio/smartcode-stremio.desktop $out/share/applications
++    install -Dm 644 images/stremio_window.png $out/share/pixmaps/smartcode-stremio.png
++    ln -s ${nodejs}/bin/node $out/opt/stremio/node
++    ln -s $server $out/opt/stremio/server.js
++    wrapProgram $out/bin/stremio \
++      --suffix PATH ":" ${lib.makeBinPath [ ffmpeg ]}
++  '';
++
++  meta = with lib; {
++    mainProgram = "stremio";
++    description = "Modern media center that gives you the freedom to watch everything you want";
++    homepage = "https://www.stremio.com/";
++    # (Server-side) web UI is closed source now, apparently they work on open-sourcing it.
++    # server.js appears to be MIT-licensed, but I can't find how they actually build it.
++    # https://www.reddit.com/r/StremioAddons/comments/n2ob04/a_summary_of_how_stremio_works_internally_and/
++    license = with licenses; [
++      gpl3
++      mit
++    ];
++    maintainers = with maintainers; [ abbradar ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 94c4bb31d57c..e54859dbcd0d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4996,8 +4996,6 @@ with pkgs;
+ 
+   stm32loader = with python3Packages; toPythonApplication stm32loader;
+ 
+-  stremio = qt5.callPackage ../applications/video/stremio { };
+-
+   solanum = callPackage ../servers/irc/solanum {
+     autoreconfHook = buildPackages.autoreconfHook269;
+   };

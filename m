@@ -1,65 +1,46 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mautrix-signal: fix darwin build
-Date: Thu, 20 Feb 2025 10:26:30 +0000
-Message-ID: <383614.patch.839976e628a5@nixpkgs.nixlore.dev>
-In-Reply-To: <383614@nixpkgs.nixlore.dev>
-References: <383614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] notonoto-35: init at 0.0.3, notonoto-console: init at 0.0.3, notonoto-hs-35: init at 0.0.3, notonoto-hs-console: init at 0.0.3
+Date: Thu, 20 Feb 2025 10:31:05 +0000
+Message-ID: <383615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383614/commits/839976e628a527cacc4101d762aa646104075fe9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383615
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 31924d36b6b62e059a83b84b8c88110e836a8d81)
----
- pkgs/by-name/li/libsignal-ffi/package.nix | 2 +-
- pkgs/servers/mautrix-signal/default.nix   | 7 +++++--
- 2 files changed, 6 insertions(+), 3 deletions(-)
+Closes #382976
+## Things done
 
-diff --git a/pkgs/by-name/li/libsignal-ffi/package.nix b/pkgs/by-name/li/libsignal-ffi/package.nix
-index 7b9cc44a430e..441622494ecd 100644
---- a/pkgs/by-name/li/libsignal-ffi/package.nix
-+++ b/pkgs/by-name/li/libsignal-ffi/package.nix
-@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage rec {
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ xcodebuild ];
- 
-   env.BORING_BSSL_PATH = "${boringssl-wrapper}";
--  env.NIX_LDFLAGS = "-lstdc++";
-+  env.NIX_LDFLAGS = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
- 
-   useFetchCargoVendor = true;
-   cargoHash = "sha256-a3Xb37gFs7GWk8/9cFdaC9tsYCv/MQGJ78r5YCQ0DOo=";
-diff --git a/pkgs/servers/mautrix-signal/default.nix b/pkgs/servers/mautrix-signal/default.nix
-index 5c0f89638dc4..2559b4f1f47d 100644
---- a/pkgs/servers/mautrix-signal/default.nix
-+++ b/pkgs/servers/mautrix-signal/default.nix
-@@ -14,6 +14,9 @@
-   withGoolm ? false,
- }:
- 
-+let
-+  cppStdLib = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
-+in
- buildGoModule rec {
-   pname = "mautrix-signal";
-   version = "0.8.0";
-@@ -36,7 +39,7 @@ buildGoModule rec {
- 
-   tags = lib.optional withGoolm "goolm";
- 
--  CGO_LDFLAGS = lib.optional withGoolm [ "-lstdc++" ];
-+  CGO_LDFLAGS = lib.optional withGoolm [ cppStdLib ];
- 
-   vendorHash = "sha256-nulCcnnQD3cgk4ntWeUwY/+izTxhJCLV0XJRx1h8emY=";
- 
-@@ -48,7 +51,7 @@ buildGoModule rec {
-     ''
-     + (lib.optionalString (!withGoolm) ''
-       # When using libolm, the tests need explicit linking to libstdc++
--      export CGO_LDFLAGS="-lstdc++"
-+      export CGO_LDFLAGS="${cppStdLib}"
-     '');
- 
-   postCheck = ''
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383615
+base-commit: 0a510bcc582a11f2ba1d4f77cbbfc47408018981

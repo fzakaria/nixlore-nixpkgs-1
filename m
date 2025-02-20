@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ctestCheckHook: init, {pdal,gifticlib,zynaddsubfx}: migrate to ctestCheckHook
-Date: Thu, 20 Feb 2025 16:09:52 +0000
-Message-ID: <379426.r2630402660@nixpkgs.nixlore.dev>
-In-Reply-To: <379426@nixpkgs.nixlore.dev>
-References: <379426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matomo: ignore prereleases in updateScript and make src overridable
+Date: Thu, 20 Feb 2025 17:00:21 +0000
+Message-ID: <379069.closed.1740070821@nixpkgs.nixlore.dev>
+In-Reply-To: <379069@nixpkgs.nixlore.dev>
+References: <379069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379426#pullrequestreview-2630402660
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379069
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Closed without merging.

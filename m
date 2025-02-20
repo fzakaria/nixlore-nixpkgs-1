@@ -1,110 +1,83 @@
-From: "aleksana" <me@aleksana.moe>
+From: "pavelpuchok" <pavelpuchok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thiefmd: drop
-Date: Thu, 20 Feb 2025 09:50:57 +0000
-Message-ID: <383609.patch.6ce735ffb806@nixpkgs.nixlore.dev>
-In-Reply-To: <383609@nixpkgs.nixlore.dev>
-References: <383609@nixpkgs.nixlore.dev>
+Subject: robo3t: fails to launch
+Date: Thu, 20 Feb 2025 09:53:27 +0000
+Message-ID: <383610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383609/commits/6ce735ffb806ee0df8ab9221a0b919a6fc28a3d0
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383610
+X-GitHub-Login: pavelpuchok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/thiefmd/package.nix | 72 -----------------------------
- pkgs/top-level/aliases.nix          |  1 +
- 2 files changed, 1 insertion(+), 72 deletions(-)
- delete mode 100644 pkgs/by-name/th/thiefmd/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/th/thiefmd/package.nix b/pkgs/by-name/th/thiefmd/package.nix
-deleted file mode 100644
-index 45ecb8651d6d..000000000000
---- a/pkgs/by-name/th/thiefmd/package.nix
-+++ /dev/null
-@@ -1,72 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  meson,
--  ninja,
--  vala,
--  pkg-config,
--  wrapGAppsHook3,
--  desktop-file-utils,
--  discount,
--  glib,
--  gtk3,
--  gtksourceview4,
--  gtkspell3,
--  json-glib,
--  libarchive,
--  libgee,
--  libhandy,
--  libsecret,
--  libxml2,
--  link-grammar,
--  webkitgtk_4_1,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "thiefmd";
--  version = "0.2.7";
--
--  src = fetchFromGitHub {
--    owner = "kmwallio";
--    repo = "ThiefMD";
--    rev = "v${version}";
--    hash = "sha256-noNfGFMeIyKhAgiovJDn91TLELAOQ4nD/5QlQfsKTII=";
--    fetchSubmodules = true;
--  };
--
--  nativeBuildInputs = [
--    meson
--    ninja
--    vala
--    pkg-config
--    wrapGAppsHook3
--    desktop-file-utils
--  ];
--
--  buildInputs = [
--    discount # libmarkdown
--    glib
--    gtk3
--    gtksourceview4
--    gtkspell3
--    json-glib
--    libarchive
--    libgee
--    libhandy
--    libsecret
--    libxml2
--    link-grammar
--    webkitgtk_4_1
--  ];
--
--  meta = with lib; {
--    description = "Markdown & Fountain editor that helps with organization and management";
--    homepage = "https://thiefmd.com";
--    downloadPage = "https://github.com/kmwallio/ThiefMD";
--    mainProgram = "com.github.kmwallio.thiefmd";
--    license = licenses.gpl3Only;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ aleksana ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 1f24eadb8713..83f0431fc774 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1398,6 +1398,7 @@ mapAliases {
-   termplay = throw "'termplay' has been removed due to lack of maintenance upstream"; # Added 2025-01-25
-   testVersion = testers.testVersion; # Added 2022-04-20
-   tfplugindocs = terraform-plugin-docs; # Added 2023-11-01
-+  thiefmd = throw "'thiefmd' has been removed due to lack of maintenance upstream and incompatible with newer Pandoc. Please use 'apostrophe' or 'folio' instead"; # Added 2025-02-20
-   invalidateFetcherByDrvHash = testers.invalidateFetcherByDrvHash; # Added 2022-05-05
-   tijolo = throw "'tijolo' has been removed due to being unmaintained"; # Added 2024-12-27
-   timescale-prometheus = throw "'timescale-prometheus' has been renamed to/replaced by 'promscale'"; # Converted to throw 2024-10-17
+- Stable (24.11)
+
+### Describe the bug
+
+robo3t fails to launch with the following error
+```
+libcurl-gnutls.so.4: version `CURL_GNUTLS_3' not found 
+```
+
+### Steps to reproduce
+
+1. On a stable 24.11 version run `nix-shell -p robo3t --run robo3t`
+
+### Expected behaviour
+
+Application launched
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+$ nix-shell -p robo3t --run robo3t
+/nix/store/iwka8crbksk6b0qprkr6ign5xrbvafzd-robo3t-1.4.3/lib/robo3t/bin/robo3t: /nix/store/jz2d4gg9dw26cp3mx8a41mlg10y80zsm-curl-8.11.1/lib/libcurl-gnutls.so.4: version `CURL_GNUTLS_3' not found (required by /nix/store/iwka8crbksk6b0qprkr6ign5xrbvafzd-robo3t-1.4.3/lib/robo3t/bin/robo3t)
+```
+
+### Additional context
+
+Possible affected by this PR https://github.com/NixOS/nixpkgs/pull/342030.
+Current workaround is to run it with 23.05 release:
+```
+NIXPKGS_ALLOW_INSECURE=1 nix-shell -p robo3t  -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/nixos-23.05.tar.gz --run robo3t
+```
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.10-zen1, NixOS, 24.11 (Vicuna), 24.11.20250213.0b73e36`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/nix/store/h3g3hcnwm00lhr41fj9d9ahy002d6h7k-source`
+
+### Notify maintainers
+
+@emanueleperuffo 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/383610

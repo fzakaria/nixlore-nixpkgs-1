@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bililiverecorder:2.13.0 -> 2.15.1
-Date: Thu, 20 Feb 2025 19:14:20 +0000
-Message-ID: <382381.c2672442668@nixpkgs.nixlore.dev>
-In-Reply-To: <382381@nixpkgs.nixlore.dev>
-References: <382381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flips: unstable-2023-03-15 -> 196
+Date: Thu, 20 Feb 2025 19:14:21 +0000
+Message-ID: <382373.c2672442685@nixpkgs.nixlore.dev>
+In-Reply-To: <382373@nixpkgs.nixlore.dev>
+References: <382373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382381#issuecomment-2672442668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382373#issuecomment-2672442685
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

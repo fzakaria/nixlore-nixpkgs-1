@@ -1,19 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eas-cli: fix most functionalities missing and dangling symlink
-Date: Wed, 19 Feb 2025 22:52:04 +0000
-Message-ID: <382261.r2628150451@nixpkgs.nixlore.dev>
-In-Reply-To: <382261@nixpkgs.nixlore.dev>
-References: <382261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] easyroam-connect-desktop: 1.3.5 -> 1.4.3
+Date: Thu, 20 Feb 2025 00:44:07 +0000
+Message-ID: <382189.c2670106284@nixpkgs.nixlore.dev>
+In-Reply-To: <382189@nixpkgs.nixlore.dev>
+References: <382189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382261#pullrequestreview-2628150451
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382189#issuecomment-2670106284
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I'm not familiar with the app itself but packaging seems relatively fine
-
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5226

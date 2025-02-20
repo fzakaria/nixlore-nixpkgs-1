@@ -1,16 +1,15 @@
-From: "matusf" <matusf@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kikit: 1.6.0 -> 1.7.0
-Date: Thu, 20 Feb 2025 01:20:37 +0000
-Message-ID: <383480.c2670159343@nixpkgs.nixlore.dev>
-In-Reply-To: <383480@nixpkgs.nixlore.dev>
-References: <383480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiohttp: 3.11.11 -> 3.11.12
+Date: Thu, 20 Feb 2025 01:24:52 +0000
+Message-ID: <383463.c2670168610@nixpkgs.nixlore.dev>
+In-Reply-To: <383463@nixpkgs.nixlore.dev>
+References: <383463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383480#issuecomment-2670159343
-X-GitHub-Login: matusf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383463#issuecomment-2670168610
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~This needs updating `pcbnewtransition` to [v0.5.0](https://github.com/yaqwsx/pcbnewTransition/releases/tag/v0.5.0) first.~
-`pcbnewtransition` has been bumped to v0.5.0: https://github.com/NixOS/nixpkgs/pull/377580. So I think we can merge this
+@ofborg build home-assistant

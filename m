@@ -1,187 +1,149 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] lomiri.lomiri-indicator-transfer-buteo: init at 0.4
-Date: Thu, 20 Feb 2025 22:36:28 +0000
-Message-ID: <383771.patch.373ed6946c4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] lomiri.lomiri-indicator-transfer: init at 1.2.0
+Date: Thu, 20 Feb 2025 22:36:29 +0000
+Message-ID: <383771.patch.35626d13c540@nixpkgs.nixlore.dev>
 In-Reply-To: <383771@nixpkgs.nixlore.dev>
 References: <383771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383771/commits/373ed6946c4a499a34b2a6014d3eb77bbb190ade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383771/commits/35626d13c5407f57a5741bf6f9c71fcac5d9ee2b
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lomiri/default.nix              |   3 +
- ...fer-buteo-Drop-qt5_use_modules-usage.patch |  38 +++++++
- .../lomiri-indicator-transfer-buteo.nix       | 101 ++++++++++++++++++
- 3 files changed, 142 insertions(+)
- create mode 100644 pkgs/desktops/lomiri/services/lomiri-indicator-transfer/plugins/1001-lomiri-indicator-transfer-buteo-Drop-qt5_use_modules-usage.patch
- create mode 100644 pkgs/desktops/lomiri/services/lomiri-indicator-transfer/plugins/lomiri-indicator-transfer-buteo.nix
+ nixos/tests/ayatana-indicators.nix            |  1 +
+ pkgs/desktops/lomiri/default.nix              |  1 +
+ .../lomiri-indicator-transfer/wrapper.nix     | 98 +++++++++++++++++++
+ 3 files changed, 100 insertions(+)
+ create mode 100644 pkgs/desktops/lomiri/services/lomiri-indicator-transfer/wrapper.nix
 
+diff --git a/nixos/tests/ayatana-indicators.nix b/nixos/tests/ayatana-indicators.nix
+index 3c11740ae036..7875197a56f5 100644
+--- a/nixos/tests/ayatana-indicators.nix
++++ b/nixos/tests/ayatana-indicators.nix
+@@ -43,6 +43,7 @@ in
+           ]
+           ++ (with pkgs.lomiri; [
+             lomiri-indicator-network
++            lomiri-indicator-transfer
+             lomiri-telephony-service
+           ]);
+       };
 diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
-index f5cb3ae36019..53a75277e21a 100644
+index 53a75277e21a..1dc21dd7c57a 100644
 --- a/pkgs/desktops/lomiri/default.nix
 +++ b/pkgs/desktops/lomiri/default.nix
-@@ -65,6 +65,9 @@ let
-       lomiri-history-service = callPackage ./services/lomiri-history-service { };
-       lomiri-indicator-network = callPackage ./services/lomiri-indicator-network { };
-       lomiri-indicator-transfer-unwrapped = callPackage ./services/lomiri-indicator-transfer { };
-+      lomiri-indicator-transfer-buteo =
-+        callPackage ./services/lomiri-indicator-transfer/plugins/lomiri-indicator-transfer-buteo.nix
-+          { };
+@@ -68,6 +68,7 @@ let
+       lomiri-indicator-transfer-buteo =
+         callPackage ./services/lomiri-indicator-transfer/plugins/lomiri-indicator-transfer-buteo.nix
+           { };
++      lomiri-indicator-transfer = callPackage ./services/lomiri-indicator-transfer/wrapper.nix { };
        lomiri-polkit-agent = callPackage ./services/lomiri-polkit-agent { };
        lomiri-telephony-service = callPackage ./services/lomiri-telephony-service { };
        lomiri-thumbnailer = callPackage ./services/lomiri-thumbnailer { };
-diff --git a/pkgs/desktops/lomiri/services/lomiri-indicator-transfer/plugins/1001-lomiri-indicator-transfer-buteo-Drop-qt5_use_modules-usage.patch b/pkgs/desktops/lomiri/services/lomiri-indicator-transfer/plugins/1001-lomiri-indicator-transfer-buteo-Drop-qt5_use_modules-usage.patch
+diff --git a/pkgs/desktops/lomiri/services/lomiri-indicator-transfer/wrapper.nix b/pkgs/desktops/lomiri/services/lomiri-indicator-transfer/wrapper.nix
 new file mode 100644
-index 000000000000..734d92f2f5e2
+index 000000000000..3dd2f93a5279
 --- /dev/null
-+++ b/pkgs/desktops/lomiri/services/lomiri-indicator-transfer/plugins/1001-lomiri-indicator-transfer-buteo-Drop-qt5_use_modules-usage.patch
-@@ -0,0 +1,38 @@
-+From 59734a33cebb317f06af2342cadea792cba69bd0 Mon Sep 17 00:00:00 2001
-+From: OPNA2608 <opna2608@protonmail.com>
-+Date: Thu, 20 Feb 2025 19:42:49 +0100
-+Subject: [PATCH] tests/CMakeLists.txt: Drop qt5_use_modules usage
-+
-+---
-+ tests/CMakeLists.txt | 4 +++-
-+ 1 file changed, 3 insertions(+), 1 deletion(-)
-+
-+diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
-+index 75a9712..00a3df9 100644
-+--- a/tests/CMakeLists.txt
-++++ b/tests/CMakeLists.txt
-+@@ -1,3 +1,5 @@
-++find_package(Qt5Test REQUIRED)
-++
-+ add_executable(tst-transfer-plugin
-+     tst-transfer-plugin.cpp
-+     ${CMAKE_SOURCE_DIR}/src/buteo-source.cpp
-+@@ -7,6 +9,7 @@ add_executable(tst-transfer-plugin
-+ target_link_libraries(tst-transfer-plugin
-+     Qt5::Core
-+     Qt5::DBus
-++    Qt5::Test
-+     Qt5::Xml
-+     ${GMODULE_LIBRARIES}
-+     ${TRANSFER_INDICATOR_LIBRARIES}
-+@@ -22,7 +25,6 @@ include_directories(
-+     ${ACCOUNTS_QT5_INCLUDE_DIRS}
-+ )
-+ 
-+-qt5_use_modules(tst-transfer-plugin Core Test)
-+ add_definitions(-std=c++11)
-+ 
-+ find_program(DBUS_RUNNER_BIN dbus-test-runner)
-+-- 
-+2.47.2
-+
-diff --git a/pkgs/desktops/lomiri/services/lomiri-indicator-transfer/plugins/lomiri-indicator-transfer-buteo.nix b/pkgs/desktops/lomiri/services/lomiri-indicator-transfer/plugins/lomiri-indicator-transfer-buteo.nix
-new file mode 100644
-index 000000000000..3ed8e37a6e90
---- /dev/null
-+++ b/pkgs/desktops/lomiri/services/lomiri-indicator-transfer/plugins/lomiri-indicator-transfer-buteo.nix
-@@ -0,0 +1,101 @@
++++ b/pkgs/desktops/lomiri/services/lomiri-indicator-transfer/wrapper.nix
+@@ -0,0 +1,98 @@
 +{
-+  stdenv,
++  stdenvNoCC,
 +  lib,
-+  fetchFromGitLab,
-+  gitUpdater,
-+  accounts-qt,
-+  cmake,
-+  dbus,
-+  dbus-test-runner,
-+  gettext,
-+  gobject-introspection,
++  nixosTests,
++  glib,
++  lndir,
 +  lomiri-indicator-transfer-unwrapped,
-+  lomiri-url-dispatcher,
-+  pkg-config,
-+  properties-cpp,
-+  python3,
-+  qtbase,
++  lomiri-indicator-transfer-buteo,
++  wrapGAppsHook3,
++  wrapQtAppsHook,
++  plugins ? [
++    lomiri-indicator-transfer-buteo
++  ],
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "lomiri-indicator-transfer-buteo";
-+  version = "0.4";
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "lomiri-indicator-transfer";
++  inherit (lomiri-indicator-transfer-unwrapped) version;
 +
-+  src = fetchFromGitLab {
-+    owner = "ubports";
-+    repo = "development/core/lomiri-indicator-transfer-buteo";
-+    tag = finalAttrs.version;
-+    hash = "sha256-2T7fUakO0KYGEO3Ggjw1MAugnFGYzqlS+xZejbkVDVA=";
-+  };
-+
-+  patches = [
-+    ./1001-lomiri-indicator-transfer-buteo-Drop-qt5_use_modules-usage.patch
-+  ];
-+
-+  postPatch =
-+    ''
-+      substituteInPlace src/CMakeLists.txt \
-+        --replace-fail 'pkg-config --variable=plugindir lomiri-indicator-transfer' 'pkg-config --define-variable=prefix=''${CMAKE_INSTALL_PREFIX} --variable=plugindir lomiri-indicator-transfer'
-+    ''
-+    + (
-+      if finalAttrs.finalPackage.doCheck then
-+        ''
-+          patchShebangs tests/buteo-syncfw.py
-+        ''
-+      else
-+        ''
-+          substituteInPlace CMakeLists.txt \
-+            --replace-fail 'add_subdirectory(tests)' '# add_subdirectory(tests)'
-+        ''
-+    );
++  dontUnpack = true;
++  dontConfigure = true;
++  dontBuild = true;
 +
 +  strictDeps = true;
 +
 +  nativeBuildInputs = [
-+    cmake
-+    gettext
-+    pkg-config
++    lndir
++    wrapGAppsHook3
++    wrapQtAppsHook
 +  ];
 +
 +  buildInputs = [
-+    accounts-qt
++    glib # schema hook
 +    lomiri-indicator-transfer-unwrapped
-+    lomiri-url-dispatcher
-+    properties-cpp
-+    qtbase
-+  ];
++  ] ++ plugins;
 +
-+  nativeCheckInputs = [
-+    dbus
-+    dbus-test-runner
-+    gobject-introspection
-+    (python3.withPackages (
-+      ps: with ps; [
-+        dbus-python
-+        pygobject3
-+      ]
-+    ))
-+  ];
++  installPhase = ''
++    runHook preInstall
 +
++    for inheritedPath in share/ayatana; do
++      mkdir -p $out/$inheritedPath
++      lndir ${lomiri-indicator-transfer-unwrapped}/$inheritedPath $out/$inheritedPath
++    done
++
++    for updatedFile in \
++      etc/xdg/autostart/lomiri-indicator-transfer.desktop \
++      share/systemd/user/lomiri-indicator-transfer.service
++    do
++      mkdir -p "$(dirname $out/$updatedFile)"
++      cp ${lomiri-indicator-transfer-unwrapped}/$updatedFile $out/$updatedFile
++      substituteInPlace $out/$updatedFile \
++        --replace-fail '${lomiri-indicator-transfer-unwrapped}' "$out"
++    done
++
++    for mergedPath in libexec/lomiri-indicator-transfer share/locale; do
++      mkdir -p $out/$mergedPath
++      for lssPart in ${lomiri-indicator-transfer-unwrapped} ${lib.strings.concatStringsSep " " plugins}; do
++        lndir $lssPart/$mergedPath $out/$mergedPath
++      done
++    done
++
++    runHook postInstall
++  '';
++
++  # Both apply wrapping to solibs in libexec
++  dontWrapGApps = true;
 +  dontWrapQtApps = true;
 +
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++  preFixup = ''
++    qtWrapperArgs+=(
++      "''${gappsWrapperArgs[@]}"
++      --set LOMIRI_INDICATOR_TRANSFER_PLUGINDIR "$out"
++    )
++  '';
 +
-+  # To make accounts-qt abit happier
-+  preCheck = ''
-+    export HOME=$TMPDIR
++  postFixup = ''
++    wrapQtApp $out/libexec/lomiri-indicator-transfer/lomiri-indicator-transfer-service
 +  '';
 +
 +  passthru = {
-+    updateScript = gitUpdater { };
++    ayatana-indicators = {
++      lomiri-indicator-transfer = [ "lomiri" ];
++    };
++    tests.vm = nixosTests.ayatana-indicators;
 +  };
 +
 +  meta = {
-+    description = "Buteo plugin for the Lomiri Transfer Indicator";
-+    homepage = "https://gitlab.com/ubports/development/core/lomiri-indicator-transfer-buteo";
-+    changelog = "https://gitlab.com/ubports/development/core/lomiri-indicator-transfer-buteo/-/blob/${finalAttrs.version}/ChangeLog";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = lib.teams.lomiri.members;
-+    platforms = lib.platforms.linux;
++    inherit (lomiri-indicator-transfer-unwrapped.meta)
++      homepage
++      changelog
++      license
++      maintainers
++      platforms
++      ;
++    description = lomiri-indicator-transfer-unwrapped.meta.description + " (wrapped)";
++    priority = (lomiri-indicator-transfer-unwrapped.meta.priority or lib.meta.defaultPriority) - 1;
 +  };
 +})

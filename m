@@ -1,17 +1,19 @@
-From: "lomenzel" <lomenzel@users.noreply.github.com>
+From: "jcollie" <jcollie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: luanti: null context when constructing CivetServer
-Date: Thu, 20 Feb 2025 16:04:43 +0000
-Message-ID: <383670.c2671948114@nixpkgs.nixlore.dev>
-In-Reply-To: <383670@nixpkgs.nixlore.dev>
-References: <383670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghostty: add wrapper with configuration
+Date: Thu, 20 Feb 2025 16:05:45 +0000
+Message-ID: <383645.c2671950857@nixpkgs.nixlore.dev>
+In-Reply-To: <383645@nixpkgs.nixlore.dev>
+References: <383645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383670#issuecomment-2671948114
-X-GitHub-Login: lomenzel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383645#issuecomment-2671950857
+X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-guess i found out something. the --port option only sets the udp port but it allso tries to bind to tcp port 30000 regardles what port is specified. and if another instance of minetest is running, 30000 is already used. making it impossible to start a second instance even if using for example --port 30010
+Sorry, but the whole premise of this PR is flawed.
 
-EDIT: udp -> tcp
+1. Ghostty _absolutely_ supports loading configuration from a config file specified on the command line, see [`--config-file`](https://ghostty.org/docs/config/reference#config-file).
+2. Configuring Ghostty from the command line overrides anything that _is_ in a config file, which means that you can't override it later from a config file.
+3. Configuring Ghostty to this level should be left to things like Home Manager (which already has a module for configuring Ghostty) or any other solution that manages user-specific settings.

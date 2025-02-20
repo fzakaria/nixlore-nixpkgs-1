@@ -1,17 +1,39 @@
-From: "will" <will@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: Crystal programming language
-Date: Thu, 20 Feb 2025 17:05:59 +0000
-Message-ID: <380143.c2672125248@nixpkgs.nixlore.dev>
-In-Reply-To: <380143@nixpkgs.nixlore.dev>
-References: <380143@nixpkgs.nixlore.dev>
+Subject: Re: vesktop: screenshare degradation
+Date: Thu, 20 Feb 2025 17:36:33 +0000
+Message-ID: <380429.c2672212315@nixpkgs.nixlore.dev>
+In-Reply-To: <380429@nixpkgs.nixlore.dev>
+References: <380429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380143#issuecomment-2672125248
-X-GitHub-Login: will
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380429#issuecomment-2672212315
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@donovanglover missed the first notification where I was tagged but saw this last one for some reason.
+Cross-posting #383706.
+This should fix screen share and notifications.
 
-I'm happy to help out as time allows, though I don't know what all is involved. I can test out things on arch64-darwin at least for sure!
+Would appreciate if some of you could test the PR and report back.
+
+Those that have a local nixpkgs checkout could do something like
+
+```bash
+git fetch origin refs/pull/383706/head
+git checkout FETCH_HEAD
+nix-build -A vesktop
+./result/bin/vesktop
+```
+
+Those that don't:
+```bash
+# without flakes
+NIX_PATH="nixpkgs=https://github.com/NixOS/nixpkgs/archive/refs/pull/383706/head.tar.gz" nix-build -A vesktop
+./result/bin/vesktop
+
+# with flakes
+nix run --impure github:NixOS/nixpkgs/pull/383706/head#vesktop
+```
+
+Thanks :)

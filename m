@@ -1,40 +1,115 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] wrapGAppsNoGuiHook: only use dconf if available
-Date: Thu, 20 Feb 2025 03:45:00 +0000
-Message-ID: <383547.patch.160c79845e7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] ostree: fix static
+Date: Thu, 20 Feb 2025 03:45:01 +0000
+Message-ID: <383547.patch.87adf3ef9f29@nixpkgs.nixlore.dev>
 In-Reply-To: <383547@nixpkgs.nixlore.dev>
 References: <383547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383547/commits/160c79845e7ace59f2c6f3efc7f29f8684be341f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383547/commits/87adf3ef9f29f096f9571ed806203c2806fdd638
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Better have as much as possible working than an eval failure.
 ---
- pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/os/ostree/package.nix | 32 ++++++++++++++++++++----------
+ 1 file changed, 21 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-index df134ddd63cc..0ff6305fe5de 100644
---- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-+++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-@@ -8,6 +8,7 @@
-   gtk3,
-   librsvg,
-   dconf,
-+  withDconf ? !stdenv.targetPlatform.isDarwin && lib.meta.availableOn stdenv.targetPlatform dconf,
-   callPackage,
-   wrapGAppsHook3,
-   targetPackages,
-@@ -41,7 +42,7 @@ makeSetupHook {
-       # TODO: remove this, packages should depend on GTK explicitly.
-       gtk3
-     ]
--    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-+    ++ lib.optionals withDconf [
-       # It is highly probable that a program will use GSettings,
-       # at minimum through GTK file chooser dialogue.
-       # Let’s add a GIO module for “dconf” GSettings backend
+diff --git a/pkgs/by-name/os/ostree/package.nix b/pkgs/by-name/os/ostree/package.nix
+index bab231271d53..b6d1f6edaa37 100644
+--- a/pkgs/by-name/os/ostree/package.nix
++++ b/pkgs/by-name/os/ostree/package.nix
+@@ -3,17 +3,13 @@
+ , fetchurl
+ , pkg-config
+ , gtk-doc
+-, gobject-introspection
+-, gjs
+ , nixosTests
+ , pkgsCross
+ , curl
+ , glib
+-, systemd
+ , xz
+ , e2fsprogs
+ , libsoup_2_4
+-, glib-networking
+ , wrapGAppsNoGuiHook
+ , gpgme
+ , which
+@@ -33,10 +29,19 @@
+ , docbook-xsl-nons
+ , docbook_xml_dtd_42
+ , python3
+-
+-  # Optional ComposeFS support
++, buildPackages
+ , withComposefs ? false
+ , composefs
++, withGjs ? lib.meta.availableOn stdenv.hostPlatform gjs
++, gjs
++, withGlibNetworking ? lib.meta.availableOn stdenv.hostPlatform glib-networking
++, glib-networking
++, withIntrospection ?
++    lib.meta.availableOn stdenv.hostPlatform gobject-introspection
++    && stdenv.hostPlatform.emulatorAvailable buildPackages
++, gobject-introspection
++, withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
++, systemd
+ }:
+ 
+ let
+@@ -60,8 +65,8 @@ in stdenv.mkDerivation rec {
+     automake
+     libtool
+     pkg-config
++    glib
+     gtk-doc
+-    gobject-introspection
+     which
+     makeWrapper
+     bison
+@@ -69,15 +74,15 @@ in stdenv.mkDerivation rec {
+     docbook-xsl-nons
+     docbook_xml_dtd_42
+     wrapGAppsNoGuiHook
++  ] ++ lib.optionals withIntrospection [
++    gobject-introspection
+   ];
+ 
+   buildInputs = [
+     curl
+     glib
+-    systemd
+     e2fsprogs
+     libsoup_2_4
+-    glib-networking
+     gpgme
+     fuse3
+     libselinux
+@@ -90,9 +95,14 @@ in stdenv.mkDerivation rec {
+ 
+     # for installed tests
+     testPython
+-    gjs
+   ] ++ lib.optionals withComposefs [
+     (lib.getDev composefs)
++  ] ++ lib.optionals withGjs [
++    gjs
++  ] ++ lib.optionals withGlibNetworking [
++    glib-networking
++  ] ++ lib.optionals withSystemd [
++    systemd
+   ];
+ 
+   enableParallelBuilding = true;
+@@ -125,7 +135,7 @@ in stdenv.mkDerivation rec {
+       (placeholder "out")
+       gobject-introspection
+     ];
+-  in ''
++  in lib.optionalString withIntrospection ''
+     for test in $installedTests/libexec/installed-tests/libostree/*.js; do
+       wrapProgram "$test" --prefix GI_TYPELIB_PATH : "${typelibPath}"
+     done

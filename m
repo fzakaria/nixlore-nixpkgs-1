@@ -1,29 +1,15 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.coiled: init at 1.79.2
-Date: Thu, 20 Feb 2025 13:53:53 +0000
-Message-ID: <383626.rc1963609296@nixpkgs.nixlore.dev>
-In-Reply-To: <383626.rc1963427583@nixpkgs.nixlore.dev>
-References: <383626@nixpkgs.nixlore.dev> <383626.rc1963427583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] teleport_15: 15.4.26 -> 15.4.29; teleport_16: 16.4.14 -> 16.4.16; teleport_17: 17.2.1 -> 17.2.8
+Date: Thu, 20 Feb 2025 13:58:02 +0000
+Message-ID: <383650.c2671579746@nixpkgs.nixlore.dev>
+In-Reply-To: <383650@nixpkgs.nixlore.dev>
+References: <383650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383626#discussion_r1963609296
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383650#issuecomment-2671579746
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/coiled/default.nix b/pkgs/development/python-modules/coiled/default.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +    typing-extensions
-> +    wheel
-> +  ];
-> +
-> +  pythonImportsCheck = [
-> +    "coiled"
-> +  ];
-> +
-
-Thanks @GaetanLepage !
-
-I'm not sure if `pytest` is really needed as we are not sure regarding the test and which framework being used, but I have added your suggested change.
+Thanks @Juliusfreudenberg, I never seem to get pings for PRs to teleport, but haven't spent the time to investigate why

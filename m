@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "carlthome" <carlthome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] notonoto-35: init at 0.0.3, notonoto-console: init at 0.0.3, notonoto-hs-35: init at 0.0.3, notonoto-hs-console: init at 0.0.3
-Date: Thu, 20 Feb 2025 23:17:58 +0000
-Message-ID: <383615.merged.1740093478@nixpkgs.nixlore.dev>
-In-Reply-To: <383615@nixpkgs.nixlore.dev>
-References: <383615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.debugpy: 2024.6.0 -> 2025.0.1
+Date: Thu, 20 Feb 2025 23:31:44 +0000
+Message-ID: <383744.r2631414592@nixpkgs.nixlore.dev>
+In-Reply-To: <383744@nixpkgs.nixlore.dev>
+References: <383744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383615
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383744#pullrequestreview-2631414592
+X-GitHub-Login: carlthome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6d624edf13015188082bf85c58dfaa809d9df46.
+Approved.
+
+Reviewed-by: carlthome <carlthome@users.noreply.github.com>

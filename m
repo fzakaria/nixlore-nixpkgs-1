@@ -1,47 +1,108 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "daspk04" <dpratyush.k@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.coiled: init at 1.79.2
-Date: Thu, 20 Feb 2025 11:21:15 +0000
-Message-ID: <383626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.gilknocker: init at 0.4.1.post6
+Date: Thu, 20 Feb 2025 11:21:16 +0000
+Message-ID: <383626.patch.a6ea58f22e9e@nixpkgs.nixlore.dev>
+In-Reply-To: <383626@nixpkgs.nixlore.dev>
+References: <383626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383626/commits/a6ea58f22e9e356a4ceea79aade5ab78a644e21d
 X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-`Coiled` also requires a package `gilknocker`, so a new package `gilknocker` for version `0.4.1.post6` has been added.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/gilknocker/default.nix     | 69 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gilknocker/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383626
-base-commit: e6f2661cd0ec46a160a41844bc29a8a0ec8fd697
+diff --git a/pkgs/development/python-modules/gilknocker/default.nix b/pkgs/development/python-modules/gilknocker/default.nix
+new file mode 100644
+index 000000000000..4d8e826e16b9
+--- /dev/null
++++ b/pkgs/development/python-modules/gilknocker/default.nix
+@@ -0,0 +1,69 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  pkg-config,
++  rustc,
++  rustPlatform,
++
++  # tests
++  numpy,
++  pytestCheckHook,
++  pytest-benchmark,
++  pytest-rerunfailures,
++}:
++
++buildPythonPackage rec {
++  pname = "gilknocker";
++  version = "0.4.1.post6";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "milesgranger";
++    repo = "gilknocker";
++    tag = "v${version}";
++    hash = "sha256-jJOI7hlm6kcqfBbM56y5mKD+lJe0g+qAQpDF7ePM+GM=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit src;
++
++    name = "${pname}-${version}";
++    hash = "sha256-cUv0CT8d6Nxjzh/S/hY9jcpeFX/5KvBxSkqOkt4htyU=";
++  };
++
++  nativeBuildInputs =
++    with rustPlatform;
++    [
++      cargoSetupHook
++      maturinBuildHook
++    ]
++    ++ [
++      pkg-config
++      rustc
++    ];
++
++  pythonImportsCheck = [
++    "gilknocker"
++  ];
++
++  nativeCheckInputs = [
++    numpy
++    pytestCheckHook
++    pytest-benchmark
++    pytest-rerunfailures
++  ];
++
++  meta = {
++    description = "Knock on the Python GIL, determine how busy it is";
++    homepage = "https://github.com/milesgranger/gilknocker";
++    changelog = "https://github.com/milesgranger/gilknocker/releases/tag/v${version}";
++    license = with lib.licenses; [
++      mit
++      unlicense
++    ];
++    maintainers = with lib.maintainers; [ daspk04 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2c30a1d273f9..6a3df526cbba 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5301,6 +5301,8 @@ self: super: with self; {
+ 
+   gidgethub = callPackage ../development/python-modules/gidgethub { };
+ 
++  gilknocker = callPackage ../development/python-modules/gilknocker { };
++
+   gin-config = callPackage ../development/python-modules/gin-config { };
+ 
+   gios = callPackage ../development/python-modules/gios { };

@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zipline: 3.7.13 -> 4.0.0
-Date: Thu, 20 Feb 2025 11:03:02 +0000
-Message-ID: <382884.c2671168173@nixpkgs.nixlore.dev>
-In-Reply-To: <382884@nixpkgs.nixlore.dev>
-References: <382884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.scipy: 1.15.1 -> 1.15.2
+Date: Thu, 20 Feb 2025 11:40:22 +0000
+Message-ID: <382832.c2671249180@nixpkgs.nixlore.dev>
+In-Reply-To: <382832@nixpkgs.nixlore.dev>
+References: <382832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382884#issuecomment-2671168173
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382832#issuecomment-2671249180
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you try it in a nixos-unstable container instead? Zipline v4 needs prisma 6.x, but 24.11 still has 5.22.0
+Tested the update committed against branch `master`. Merging...

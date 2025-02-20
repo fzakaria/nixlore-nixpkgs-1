@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] android-tools: 35.0.1 -> 35.0.2
+Subject: Re: [PATCH 0/3] jhentai: 8.0.5 -> 8.0.6+277
 Date: Thu, 20 Feb 2025 19:14:19 +0000
-Message-ID: <382382.c2672442643@nixpkgs.nixlore.dev>
-In-Reply-To: <382382@nixpkgs.nixlore.dev>
-References: <382382@nixpkgs.nixlore.dev>
+Message-ID: <382396.c2672442613@nixpkgs.nixlore.dev>
+In-Reply-To: <382396@nixpkgs.nixlore.dev>
+References: <382396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382382#issuecomment-2672442643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382396#issuecomment-2672442613
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

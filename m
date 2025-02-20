@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mandown: 0.1.5 -> 1.0.0
-Date: Thu, 20 Feb 2025 15:25:27 +0000
-Message-ID: <382181.merged.1740065127@nixpkgs.nixlore.dev>
-In-Reply-To: <382181@nixpkgs.nixlore.dev>
-References: <382181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] easyroam-connect-desktop: 1.3.5 -> 1.4.3
+Date: Thu, 20 Feb 2025 16:06:47 +0000
+Message-ID: <382189.merged.1740067607@nixpkgs.nixlore.dev>
+In-Reply-To: <382189@nixpkgs.nixlore.dev>
+References: <382189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382181
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382189
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06754fda8cb17c0037832c33666480db495ca756.
+Merged into master as e39f3cf02a2f304e5305a4043ffedf094a22f2f7.

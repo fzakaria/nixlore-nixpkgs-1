@@ -1,24 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-memory-allocator: 3.2.0 -> 3.2.1
-Date: Thu, 20 Feb 2025 15:03:14 +0000
-Message-ID: <382984.c2671766755@nixpkgs.nixlore.dev>
-In-Reply-To: <382984@nixpkgs.nixlore.dev>
-References: <382984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zipline: 3.7.13 -> 4.0.0
+Date: Thu, 20 Feb 2025 15:26:00 +0000
+Message-ID: <382884.c2671835791@nixpkgs.nixlore.dev>
+In-Reply-To: <382884@nixpkgs.nixlore.dev>
+References: <382884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382984#issuecomment-2671766755
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382884#issuecomment-2671835791
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+I tested the same container on another machine and it works. The issue was that the CPU of the machine of my first test was too old for the version of libvips vendored with the newer sharp dependency of zipline v4 (https://github.com/lovell/sharp/issues/2723).
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-382984-to-release-24.11 origin/release-24.11
-cd .worktree/backport-382984-to-release-24.11
-git switch --create backport-382984-to-release-24.11
-git cherry-pick -x 35db52e2af1aca1a5e0b642c92056657d8d21abd
-```
+Fixed by using libvips from nixpkgs instead, eg. https://github.com/jbgi/nixpkgs/commit/b1162cad81bbb399fd5d12f825ce65f6e849bea4
+(same way it was done in https://github.com/NixOS/nixpkgs/pull/328976)
+
+Could you include this change in this PR?

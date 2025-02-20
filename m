@@ -1,15 +1,51 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.moonraker: 1.5.1 -> 1.6.0
-Date: Thu, 20 Feb 2025 15:08:31 +0000
-Message-ID: <383633.merged.1740064111@nixpkgs.nixlore.dev>
-In-Reply-To: <383633@nixpkgs.nixlore.dev>
-References: <383633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgpu-native: 22.1.0.5 -> 24.0.0.1
+Date: Thu, 20 Feb 2025 15:13:59 +0000
+Message-ID: <383661.c2671798431@nixpkgs.nixlore.dev>
+In-Reply-To: <383661@nixpkgs.nixlore.dev>
+References: <383661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383633
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383661#issuecomment-2671798431
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a69462d94c9bb8f34623743b31643cacfeab4968.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383661`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- wgpu-native
+- wgpu-native.dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- wgpu-native
+- wgpu-native.dev
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- wgpu-native
+- wgpu-native.dev
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- wgpu-native
+- wgpu-native.dev

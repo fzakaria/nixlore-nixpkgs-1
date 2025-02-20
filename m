@@ -1,76 +1,68 @@
 From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] teleport_15: 15.4.26 -> 15.4.29
-Date: Thu, 20 Feb 2025 13:25:31 +0000
-Message-ID: <383650.patch.8d62b09309be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] teleport_16: 16.4.14 -> 16.4.16
+Date: Thu, 20 Feb 2025 13:25:32 +0000
+Message-ID: <383650.patch.2c8f17bd418c@nixpkgs.nixlore.dev>
 In-Reply-To: <383650@nixpkgs.nixlore.dev>
 References: <383650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383650/commits/8d62b09309bee7d119508190e4f712041265a5d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383650/commits/2c8f17bd418c0f14016a8b44753ba6ab9fe6c663
 X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/teleport/15/default.nix | 10 +++++-----
- pkgs/servers/teleport/default.nix    |  8 ++++----
- 2 files changed, 9 insertions(+), 9 deletions(-)
+ pkgs/servers/teleport/16/default.nix | 10 +++++-----
+ pkgs/servers/teleport/default.nix    |  4 +---
+ 2 files changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/servers/teleport/15/default.nix b/pkgs/servers/teleport/15/default.nix
-index ee8ca7e8494b..63808b336425 100644
---- a/pkgs/servers/teleport/15/default.nix
-+++ b/pkgs/servers/teleport/15/default.nix
+diff --git a/pkgs/servers/teleport/16/default.nix b/pkgs/servers/teleport/16/default.nix
+index 962f08efe150..36582f4ba02b 100644
+--- a/pkgs/servers/teleport/16/default.nix
++++ b/pkgs/servers/teleport/16/default.nix
 @@ -2,10 +2,10 @@ args:
  import ../generic.nix (
    args
    // {
--    version = "15.4.26";
--    hash = "sha256-LxMwCI/8otH32bRJvz9p1zWw4QzF/wrqeboZ6B3aw9o=";
--    vendorHash = "sha256-VG9b1M3zdtRXY3eCFC7izejSSs4nTjtR9/wOc36PFnA=";
--    yarnHash = "sha256-kmjY7KQfSzmlNS7ZK25YItZct/Tg7CWKfoRfubFBGlY=";
--    cargoHash = "sha256-IQi11Hpavj4pImwjxU6uoHQ+vjwc/++NuWXREcIKH3s=";
-+    version = "15.4.29";
-+    hash = "sha256-FL7u7icwTS8V7ZodKjN/9vRTzXgJ0MCRgAz23eA+kfA=";
-+    vendorHash = "sha256-LL18GI5w9kJdBJf2al9rK3dBwib2mLG/deZgSsmZv0U=";
-+    yarnHash = "sha256-63JX0rAMyZA58CdaqHlTXlL7npvKcYnhVIh1NaJEmBk=";
-+    cargoHash = "sha256-2lIhtIWl26xoH7XxhPEmG/2FpfwgTC7kmahCim1W4To=";
+-    version = "16.4.14";
+-    hash = "sha256-9X4PLN5y1pJMNGL7o+NR/b3yUYch/VVEMmGmWbEO1CA=";
+-    vendorHash = "sha256-nJdtllxjem+EA77Sb1XKmrAaWh/8WrL3AuvVxgBRkxI=";
+-    pnpmHash = "sha256-+eOfGS9m3c9i7ccOS8q6KM0IrBIJZKlxx7h3qqxTJHE=";
+-    cargoHash = "sha256-6JYSW65ou8iC4/7AJVZ9+vpItxpJtaGFA4Nm3fgyHIs=";
++    version = "16.4.16";
++    hash = "sha256-0nag5T+qv00uA//N9ZDuCqarCfXYn76Ycxd97FfILpE=";
++    vendorHash = "sha256-5fSMbmvnbJ4zQuTBsmN/Ym3syn819hRmxv0aRzDnRFU=";
++    pnpmHash = "sha256-OpCUYn69UNs6cplM74oNO4hQ5wiYBbjqGN3bJfbrsqk=";
++    cargoHash = "sha256-oavJSszi6uWfUIzD+wRZL3wAFgmPvFwGeNHZexOlup4=";
    }
  )
 diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
-index 980beffcb52f..c51063380e90 100644
+index c51063380e90..afa1a4b757b3 100644
 --- a/pkgs/servers/teleport/default.nix
 +++ b/pkgs/servers/teleport/default.nix
-@@ -1,9 +1,9 @@
- {
+@@ -2,7 +2,6 @@
    callPackages,
    lib,
--  wasm-bindgen-cli_0_2_92,
    wasm-bindgen-cli_0_2_95,
-   buildGo122Module,
-+  wasm-bindgen-cli_0_2_100,
+-  buildGo122Module,
+   wasm-bindgen-cli_0_2_100,
    buildGo123Module,
    ...
- }@args:
-@@ -13,8 +13,8 @@ let
-     teleport_15 = import ./15 (
+@@ -21,7 +20,7 @@ let
        args
        // {
--        wasm-bindgen-cli = wasm-bindgen-cli_0_2_92;
+         wasm-bindgen-cli = wasm-bindgen-cli_0_2_95;
 -        buildGoModule = buildGo122Module;
-+        wasm-bindgen-cli = wasm-bindgen-cli_0_2_100;
 +        buildGoModule = buildGo123Module;
        }
      );
-     teleport_16 = import ./16 (
-@@ -39,9 +39,9 @@ in
- callPackages f' (
+     teleport = teleport_16;
+@@ -40,7 +39,6 @@ callPackages f' (
    builtins.removeAttrs args [
      "callPackages"
--    "wasm-bindgen-cli_0_2_92"
      "wasm-bindgen-cli_0_2_95"
-     "buildGo122Module"
-+    "wasm-bindgen-cli_0_2_100"
+-    "buildGo122Module"
+     "wasm-bindgen-cli_0_2_100"
      "buildGo123Module"
    ]
- )

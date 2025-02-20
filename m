@@ -1,13 +1,13 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mautrix-slack: init at 0.1.4
-Date: Thu, 20 Feb 2025 23:45:06 +0000
-Message-ID: <358856.rc1964507075@nixpkgs.nixlore.dev>
+Date: Thu, 20 Feb 2025 23:58:56 +0000
+Message-ID: <358856.rc1964526947@nixpkgs.nixlore.dev>
 In-Reply-To: <358856.rc1962081120@nixpkgs.nixlore.dev>
 References: <358856@nixpkgs.nixlore.dev> <358856.rc1962081120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358856#discussion_r1964507075
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358856#discussion_r1964526947
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  doInstallCheck = true;
 > +
 
-I'm in agreement with Gaetan here. The subconscious part of our brains get used to seeing patterns and can quickly identify when something is wrong. Messing with the flow of this pattern will screw with our pattern recognition.
+ok, applied suggestion

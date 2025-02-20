@@ -1,47 +1,79 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] lib.systems: add page size
-Date: Thu, 20 Feb 2025 21:05:09 +0000
-Message-ID: <383756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] lib.systems: add page size
+Date: Thu, 20 Feb 2025 21:05:10 +0000
+Message-ID: <383756.patch.d06e1c010fd7@nixpkgs.nixlore.dev>
+In-Reply-To: <383756@nixpkgs.nixlore.dev>
+References: <383756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383756/commits/d06e1c010fd72a56caba15d831a0b1de1bbae447
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Adds a new page size platform value. This changes packages like the Linux kernel and jemalloc to switch page sizes easily. When a package does not support a specific page size, it can be marked as broken. The page size system feature comes from https://github.com/NixOS/nix/pull/12446.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/systems/default.nix | 13 ++++++++++++-
+ lib/systems/parse.nix   | 18 ++++++++++++++++++
+ 2 files changed, 30 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383756
-base-commit: ec3343a6fc1fd80a9284ded41f3c2a4f51dbf53f
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index ec0106a13dac..0d3f84eec70a 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -251,6 +251,17 @@ let
+         else if final.isAarch64 then "aa64"
+         else final.parsed.cpu.name;
+ 
++      pageSize = let
++        pageSizeArg = args.pageSize or {};
++        checkValue = value: assert parse.types.pageSize.check value; value;
++      in {
++        min = checkValue (pageSizeArg.min or parse.pageSizes."4k");
++        max = checkValue (pageSizeArg.max or parse.pageSizes."64k");
++        range = builtins.attrValues (lib.filterAttrs
++          (_: v: v >= final.pageSize.min && v <= final.pageSize.max)
++            (builtins.removeAttrs parse.pageSizes [ "_type" ]));
++      };
++
+       darwinArch = {
+         armv7a  = "armv7";
+         aarch64 = "arm64";
+@@ -318,7 +329,7 @@ let
+ 
+     }) // mapAttrs (n: v: v final.parsed) inspect.predicates
+       // mapAttrs (n: v: v final.gcc.arch or "default") architectures.predicates
+-      // args // {
++      // builtins.removeAttrs args [ "pageSize" ] // {
+         rust = rust // {
+           # Once args.rustc.platform.target-family is deprecated and
+           # removed, there will no longer be any need to modify any
+diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+index e3e6ef16c6b0..29184fd93d6c 100644
+--- a/lib/systems/parse.nix
++++ b/lib/systems/parse.nix
+@@ -424,6 +424,24 @@ rec {
+ 
+   ################################################################################
+ 
++  types.openPageSize = mkOptionType {
++    name = "pageSize";
++    description = "4k aligned page size value";
++    merge = mergeOneOption;
++    check = x: (x / 4096) > 0;
++  };
++
++  types.pageSize = enum (attrValues pageSizes);
++
++  pageSizes = setType types.openPageSize {
++    "4k" = 4096;
++    "16k" = 16384;
++    "32k" = 32768;
++    "64k" = 65536;
++  };
++
++  ################################################################################
++
+   types.parsedPlatform = mkOptionType {
+     name = "system";
+     description = "fully parsed representation of llvm- or nix-style platform tuple";

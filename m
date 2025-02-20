@@ -1,15 +1,16 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ida-free: 8.4.240320 -> 9.0sp1
-Date: Thu, 20 Feb 2025 06:42:11 +0000
-Message-ID: <382513.merged.1740033731@nixpkgs.nixlore.dev>
-In-Reply-To: <382513@nixpkgs.nixlore.dev>
-References: <382513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] postgresql: 13.18 -> 13.20, 14.15 -> 14.17, 15.10 -> 15.12, 16.6 -> 16.8, 17.2 -> 17.4
+Date: Thu, 20 Feb 2025 06:58:50 +0000
+Message-ID: <382282.c2670621879@nixpkgs.nixlore.dev>
+In-Reply-To: <382282@nixpkgs.nixlore.dev>
+References: <382282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382513
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382282#issuecomment-2670621879
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 400f0fe03361156c906b6f4b181dc2b69f2f29f5.
+aarch64-darwin is in trouble:
+https://hydra.nixos.org/eval/1812132?filter=postgresql\_&compare=1812115

@@ -1,13 +1,13 @@
-From: "wattmto" <wattmto@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] copilot-language-server: init at 1.273.0
-Date: Thu, 20 Feb 2025 00:13:14 +0000
-Message-ID: <381276.rc1962561641@nixpkgs.nixlore.dev>
+Date: Thu, 20 Feb 2025 00:38:31 +0000
+Message-ID: <381276.rc1962583645@nixpkgs.nixlore.dev>
 In-Reply-To: <381276.rc1962536114@nixpkgs.nixlore.dev>
 References: <381276@nixpkgs.nixlore.dev> <381276.rc1962536114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381276#discussion_r1962561641
-X-GitHub-Login: wattmto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381276#discussion_r1962583645
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/features/copilot";
 > +    license = lib.licenses.cc-by-40;
 
-custom one or unfree is fine. I think `GitHub Copilot Product Specific Terms` is applied.
+I have adjusted the license to a custom, non-free one.
+I am open for suggestions on what else to modify on the license end :)
 
-https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#github-copilot
+P.S. I also updated it from `1.272.0` to `1.273.0`.

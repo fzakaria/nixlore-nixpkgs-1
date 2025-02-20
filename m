@@ -1,17 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grub modernize
-Date: Wed, 19 Feb 2025 14:55:41 +0000
-Message-ID: <374844.c2668894749@nixpkgs.nixlore.dev>
-In-Reply-To: <374844@nixpkgs.nixlore.dev>
-References: <374844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-audit: 0.21.0 -> 0.21.1
+Date: Thu, 20 Feb 2025 14:00:20 +0000
+Message-ID: <375041.merged.1740060020@nixpkgs.nixlore.dev>
+In-Reply-To: <375041@nixpkgs.nixlore.dev>
+References: <375041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374844#issuecomment-2668894749
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375041
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please, make proper tests next time
-
-I did run the tests as you can see from the log above and I was using the code for a year. But there was other code added after the fact.
+Merged into master as 5b24bc7726d2f7d0dd8484a122e700fd446f7c8b.

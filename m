@@ -1,17 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.5.7 -> 0.5.11
-Date: Thu, 20 Feb 2025 21:12:12 +0000
-Message-ID: <383387.c2672693739@nixpkgs.nixlore.dev>
-In-Reply-To: <383387@nixpkgs.nixlore.dev>
-References: <383387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/flashprog: Clean up a bit
+Date: Thu, 20 Feb 2025 21:18:11 +0000
+Message-ID: <383481.r2631178623@nixpkgs.nixlore.dev>
+In-Reply-To: <383481@nixpkgs.nixlore.dev>
+References: <383481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383387#issuecomment-2672693739
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383481#pullrequestreview-2631178623
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks like the crossPkgs build has broken with the removed `CMAKE_SYSTEM_{NAME,PROCESSOR}` not being here anymore. You may want to add those back in
+Approved.
 
-I don't think it is worth complicating this package with cross compilation. Natively the package builds fine.
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

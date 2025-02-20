@@ -1,51 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgpu-native: 22.1.0.5 -> 24.0.0.1
-Date: Thu, 20 Feb 2025 15:13:59 +0000
-Message-ID: <383661.c2671798431@nixpkgs.nixlore.dev>
-In-Reply-To: <383661@nixpkgs.nixlore.dev>
-References: <383661@nixpkgs.nixlore.dev>
+Subject: Re: Bun: upgrade to 1.2
+Date: Thu, 20 Feb 2025 15:14:06 +0000
+Message-ID: <383668.c2671798721@nixpkgs.nixlore.dev>
+In-Reply-To: <383668@nixpkgs.nixlore.dev>
+References: <383668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383661#issuecomment-2671798431
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383668#issuecomment-2671798721
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 383661`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- wgpu-native
-- wgpu-native.dev
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- wgpu-native
-- wgpu-native.dev
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- wgpu-native
-- wgpu-native.dev
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- wgpu-native
-- wgpu-native.dev
+Seems like a nixpacks issue based on https://github.com/railwayapp/nixpacks/issues/1212. Closing since not a nixpkgs problem.

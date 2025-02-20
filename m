@@ -1,20 +1,17 @@
 From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking issue: Crystal programming language
-Date: Thu, 20 Feb 2025 21:00:50 +0000
-Message-ID: <380143.c2672669515@nixpkgs.nixlore.dev>
+Date: Thu, 20 Feb 2025 21:20:49 +0000
+Message-ID: <380143.c2672710092@nixpkgs.nixlore.dev>
 In-Reply-To: <380143@nixpkgs.nixlore.dev>
 References: <380143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380143#issuecomment-2672669515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380143#issuecomment-2672710092
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Main responsibilities would include:
+We don't package a lot of Crystal programs in nixpkgs (less than 20) and I think it'd be okay to only ship the latest version of Crystal now that 1.x has been out for 4 years.
 
-- Updating Crystal to newer versions
-- Reviewing issues/PRs related to Crystal, Shards, `buildCrystalPackage`, etc.
-
-Darwin testing is much appreciated, and knowledge of Crystal helps with fixing build failures. Crystal does not receive much activity in nixpkgs, so most of the work would likely be the minor releases every 3 months.
+This would reduce the burden for contributors and simplify the package options for end users on [`search.nixos.org`](https://search.nixos.org/packages?channel=24.11&query=crystal).

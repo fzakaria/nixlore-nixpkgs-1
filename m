@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_conda_4.11.0_=E2=86=92_py312=5F24.11.1-0?=
-Date: Thu, 20 Feb 2025 17:29:06 +0000
-Message-ID: <374495.closed.1740072546@nixpkgs.nixlore.dev>
-In-Reply-To: <374495@nixpkgs.nixlore.dev>
-References: <374495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: fix extras;google;auto
+Date: Thu, 20 Feb 2025 23:25:59 +0000
+Message-ID: <374102.c2672936111@nixpkgs.nixlore.dev>
+In-Reply-To: <374102@nixpkgs.nixlore.dev>
+References: <374102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374495
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374102#issuecomment-2672936111
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/androidenv-soon-to-be-automatically-tracking-latest-in-a-nixpkgs-near-you/60639/1

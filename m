@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcitx5-bamboo: 1.0.6 -> 1.0.7
-Date: Thu, 20 Feb 2025 15:27:59 +0000
-Message-ID: <383675.patch.c780b282fa2e@nixpkgs.nixlore.dev>
-In-Reply-To: <383675@nixpkgs.nixlore.dev>
-References: <383675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghostty: add wrapper with configuration
+Date: Thu, 20 Feb 2025 15:30:10 +0000
+Message-ID: <383645.rc1963804718@nixpkgs.nixlore.dev>
+In-Reply-To: <383645.patch.24f9932d295a@nixpkgs.nixlore.dev>
+References: <383645@nixpkgs.nixlore.dev> <383645.patch.24f9932d295a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383675/commits/c780b282fa2eb678553ca442a91caaa6a2ecd885
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383645#discussion_r1963804718
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/fcitx5/fcitx5-bamboo.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
+> @@ -1,199 +1,37 @@
+> [...]
+> +    text = ''
+> +      options=( ${lib.concatStringsSep " " (lib.mapAttrsToList mkFlag settings)} )
+> +      if [[ $# -gt 0 && "$1" == "+"* ]]; then
+> +        ${lib.getExe ghostty-unwrapped} "$@"
+> +      else
+> +        ${lib.getExe ghostty-unwrapped} "''${options[@]}" "$@"
+> +      fi
+>      '';
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-bamboo.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-bamboo.nix
-index 31cda50d502c..ce6815843a39 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-bamboo.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-bamboo.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fcitx5-bamboo";
--  version = "1.0.6";
-+  version = "1.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "fcitx";
-     repo = "fcitx5-bamboo";
-     rev = finalAttrs.version;
--    hash = "sha256-lWWSk5HxWFJKoE3Rf2s4sYhTSLKDnmPCzYGR/NscqFY=";
-+    hash = "sha256-yvyJHIXUYpOIeiSQasSRKTbN4Z0BAjohz8VlZKqMg0Q=";
-     fetchSubmodules = true;
-   };
- 
+```suggestion
+  postBuild =
+    ''
+      wrapProgram $out/bin/ghostty \
+        "''${gappsWrapperArgs[@]}" \
+        ${lib.optionalString (settings != {}) "--add-flags '${lib.escapeShellArgs configFlags}'"}
+      versionCheckHook
+    ''
+    # Link back to the unwrapped package's split outputs
+    + lib.concatLines (
+      map (output: "ln -s ${ghostty-unwrapped.${output}} \$${output}") (
+        lib.remove "out" ghostty-unwrapped.outputs
+      )
+    );
+    
+  passthru = {
+    inherit ghostty-unwrapped;
+
+    tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
+      inherit (nixosTests) allTerminfo;
+      nixos = nixosTests.terminal-emulators.ghostty;
+    };
+  } // lib.optionalAttrs (settings != { }) { inherit configFlags; };
+```
+Let's also move the testing over here to make sure the wrapper works

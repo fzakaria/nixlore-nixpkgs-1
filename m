@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.scipy: 1.15.1 -> 1.15.2
-Date: Thu, 20 Feb 2025 11:40:26 +0000
-Message-ID: <382832.merged.1740051626@nixpkgs.nixlore.dev>
-In-Reply-To: <382832@nixpkgs.nixlore.dev>
-References: <382832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytdl-sub: 2025.02.05 -> 2025.02.17
+Date: Thu, 20 Feb 2025 12:22:18 +0000
+Message-ID: <382836.merged.1740054138@nixpkgs.nixlore.dev>
+In-Reply-To: <382836@nixpkgs.nixlore.dev>
+References: <382836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382832
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382836
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 19dca276e58a48b64dd3eedd03a48af817b4f55c.
+Merged into master as e9e6b4c40dced19645dce171d847f6030c14df7b.

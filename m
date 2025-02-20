@@ -1,15 +1,17 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel 6.x: Hardware Acceleration fails on Wayland on Electron apps and Chromium browsers
-Date: Thu, 20 Feb 2025 06:09:38 +0000
-Message-ID: <382612.c2670553800@nixpkgs.nixlore.dev>
-In-Reply-To: <382612@nixpkgs.nixlore.dev>
-References: <382612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mautrix-signal: 0.7.5 -> 0.8.0
+Date: Thu, 20 Feb 2025 10:25:12 +0000
+Message-ID: <382616.r2629395262@nixpkgs.nixlore.dev>
+In-Reply-To: <382616@nixpkgs.nixlore.dev>
+References: <382616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382612#issuecomment-2670553800
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382616#pullrequestreview-2629395262
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Confirmed that the issue still occurs when using NIXOS_OZONE_WL=0~~ It was still happening because Wayland was being used. It does not happen with X11.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

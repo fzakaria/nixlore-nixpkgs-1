@@ -1,27 +1,18 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.beancount: 2.3.6 -> 3.1.0
-Date: Wed, 19 Feb 2025 20:35:34 +0000
-Message-ID: <371541.rc1962338033@nixpkgs.nixlore.dev>
-In-Reply-To: <371541.patch.853f134e66bd@nixpkgs.nixlore.dev>
-References: <371541@nixpkgs.nixlore.dev> <371541.patch.853f134e66bd@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: postgresql on darwin with tests enabled
+Date: Thu, 20 Feb 2025 07:15:26 +0000
+Message-ID: <371242.c2670648006@nixpkgs.nixlore.dev>
+In-Reply-To: <371242@nixpkgs.nixlore.dev>
+References: <371242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371541#discussion_r1962338033
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371242#issuecomment-2670648006
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/beanquery/default.nix b/pkgs/development/python-modules/beanquery/default.nix
-> @@ -7,18 +7,18 @@
-> [...]
-> -  tatsu,
-> +  tatsu-lts,
->  }:
-> -buildPythonPackage rec {
-> +buildPythonPackage {
->    pname = "beanquery";
-> -  version = "0.1.0";
-> +  version = "0.1.0-unstable-2025-01-10";
+This is now happening for aarch64-darwin on hydra as well:
+https://hydra.nixos.org/eval/1812132?filter=postgresql%5C_&compare=1812115#tabs-now-fail
 
-Can we ask upstream to cut a release?
+Edit: Rebuilding seems to have fixed it. The failing builds where `postgresql_15`, `postgresql_17` and `postgresql_17_jit`, IIRC. So there is some flakiness in play as well.

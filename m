@@ -1,47 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inv-sig-helper: 0-unstable-2025-02-07 -> 0-unstable-2025-02-15
-Date: Thu, 20 Feb 2025 12:43:34 +0000
-Message-ID: <383637.c2671389553@nixpkgs.nixlore.dev>
-In-Reply-To: <383637@nixpkgs.nixlore.dev>
-References: <383637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ocelot-desktop: init at 1.13.1
+Date: Thu, 20 Feb 2025 12:45:35 +0000
+Message-ID: <383641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383637#issuecomment-2671389553
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383641
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #374463.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 383637`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- inv-sig-helper
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- inv-sig-helper
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- inv-sig-helper
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- inv-sig-helper
+GitHub: https://github.com/NixOS/nixpkgs/pull/383641
+base-commit: daa09272bb4fa17e72f8699032386e41357195e7

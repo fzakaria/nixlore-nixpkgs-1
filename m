@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "eeedean" <eeedean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-critic: 0.11.5 -> 0.12.0
-Date: Thu, 20 Feb 2025 08:14:24 +0000
-Message-ID: <383514.merged.1740039264@nixpkgs.nixlore.dev>
-In-Reply-To: <383514@nixpkgs.nixlore.dev>
-References: <383514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.3.6 -> 0.3.11
+Date: Thu, 20 Feb 2025 08:20:36 +0000
+Message-ID: <383546.r2629037204@nixpkgs.nixlore.dev>
+In-Reply-To: <383546@nixpkgs.nixlore.dev>
+References: <383546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383514
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383546#pullrequestreview-2629037204
+X-GitHub-Login: eeedean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44bac510eedd592c73f1a023a15abe2bc5f7b467.
+Approved.
+
+Reviewed-by: eeedean <eeedean@users.noreply.github.com>

@@ -1,29 +1,47 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlTestHook: add sandbox profile for Darwin
-Date: Thu, 20 Feb 2025 19:31:29 +0000
-Message-ID: <383377.rc1964221091@nixpkgs.nixlore.dev>
-In-Reply-To: <383377.rc1961718290@nixpkgs.nixlore.dev>
-References: <383377@nixpkgs.nixlore.dev> <383377.rc1961718290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] insomnia: add aarch64-darwin build, sandbox builds
+Date: Thu, 20 Feb 2025 19:33:22 +0000
+Message-ID: <383533.c2672488906@nixpkgs.nixlore.dev>
+In-Reply-To: <383533@nixpkgs.nixlore.dev>
+References: <383533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383377#discussion_r1964221091
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383533#issuecomment-2672488906
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/postgresqlTestHook/package.nix b/pkgs/by-name/po/postgresqlTestHook/package.nix
-> @@ -1,8 +1,18 @@
-> [...]
->      simple = callPackage ./test.nix { };
->    };
-> -} ./postgresql-test-hook.sh
-> +} ./postgresql-test-hook.sh).overrideAttrs
-> +  # For shared memory on Darwin.
-> +  # TODO: perhaps always use mmap? I assume it should be available in sandbox.
-> +  # https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-SHARED-MEMORY-TYPE
-> +  # https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-DYNAMIC-SHARED-MEMORY-TYPE
+> Result of `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 383533"`
+> ```json
+> {
+>     "blacklisted": [],
+>     "broken": [],
+>     "built": [],
+>     "extra-nixpkgs-config": null,
+>     "failed": [],
+>     "non-existent": [],
+>     "pr": 383533,
+>     "system": "aarch64-darwin",
+>     "tests": []
+> }
+> ```
+> 
+> @DataHearth I'm not too familiar with nixpkgs-review, should there be no builds listed when running against the PR? Running `nixpkgs-review rev HEAD` against my branch notes insomnia as built: 
+> 
+> ```json
+> {
+>     "blacklisted": [],
+>     "broken": [],
+>     "built": [
+>         "insomnia"
+>     ],
+>     "extra-nixpkgs-config": null,
+>     "failed": [],
+>     "non-existent": [],
+>     "pr": null,
+>     "system": "aarch64-darwin",
+>     "tests": []
+> }
 
-Unfortunately, I can't reproduce `FATAL:  could not create shared memory segment: Operation not permitted` at all.
-
-Can you give me exact instructions, i.e. which branch, which attribute to build?
+Not really. I also get this behaviour sometimes. Mostly with old versions of `nixpkgs-review`. You can check which channel is being used and/or update it. But hey, I trust you, if you built it locally with `nixpkgs-review rev HEAD`, great! LGTM!

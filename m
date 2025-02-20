@@ -1,17 +1,31 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghostty: add wrapper with configuration
-Date: Thu, 20 Feb 2025 13:31:19 +0000
-Message-ID: <383645.c2671511227@nixpkgs.nixlore.dev>
-In-Reply-To: <383645@nixpkgs.nixlore.dev>
-References: <383645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] teleport_15: 15.4.26 -> 15.4.29; teleport_16: 16.4.14 -> 16.4.16; teleport_17: 17.2.1 -> 17.2.8
+Date: Thu, 20 Feb 2025 13:35:16 +0000
+Message-ID: <383650.c2671520772@nixpkgs.nixlore.dev>
+In-Reply-To: <383650@nixpkgs.nixlore.dev>
+References: <383650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383645#issuecomment-2671511227
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383650#issuecomment-2671520772
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why not just generate a config file
+## `nixpkgs-review` result
 
-Ghostty doesn't read config from /etc nor a file passed to command line. It doesn't read config file from a environment variable, either. :shrug: NixOS doesn't support managing files in home.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383650`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- teleport (teleport_16)
+- teleport.client (teleport_16.client)
+- teleport_15
+- teleport_15.client
+- teleport_17
+- teleport_17.client

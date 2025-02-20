@@ -1,17 +1,17 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {kmscon,libtsm}: bump revision to latest
-Date: Thu, 20 Feb 2025 14:53:08 +0000
-Message-ID: <383631.c2671735509@nixpkgs.nixlore.dev>
-In-Reply-To: <383631@nixpkgs.nixlore.dev>
-References: <383631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: 1.300052.0 -> 1.300053.0
+Date: Thu, 20 Feb 2025 14:54:09 +0000
+Message-ID: <383620.r2630124065@nixpkgs.nixlore.dev>
+In-Reply-To: <383620@nixpkgs.nixlore.dev>
+References: <383620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383631#issuecomment-2671735509
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383620#pullrequestreview-2630124065
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Figured it out. There's a commit that adds login session tracking.
+Approved.
 
-I do not know what it's for, but it causes tons of lag when I use it on my config
+Reviewed-by: philipmw <philipmw@users.noreply.github.com>

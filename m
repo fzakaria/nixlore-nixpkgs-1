@@ -1,41 +1,17 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: 11.3.3 -> 11.3.4
-Date: Thu, 20 Feb 2025 08:09:10 +0000
-Message-ID: <383591.patch.238b37e3983c@nixpkgs.nixlore.dev>
-In-Reply-To: <383591@nixpkgs.nixlore.dev>
-References: <383591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgsl-analyzer: 0.9.4 -> 0.9.5
+Date: Thu, 20 Feb 2025 08:09:38 +0000
+Message-ID: <383580.r2629013970@nixpkgs.nixlore.dev>
+In-Reply-To: <383580@nixpkgs.nixlore.dev>
+References: <383580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383591/commits/238b37e3983c732ea00d1264811eb74973e7cc60
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383580#pullrequestreview-2629013970
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/grafana/grafana/releases/tag/v11.3.4
----
- pkgs/servers/monitoring/grafana/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 8da5cbd75cc4..5287e1e631ec 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -21,7 +21,7 @@
- 
- buildGoModule rec {
-   pname = "grafana";
--  version = "11.3.3";
-+  version = "11.3.4";
- 
-   subPackages = [
-     "pkg/cmd/grafana"
-@@ -33,7 +33,7 @@ buildGoModule rec {
-     owner = "grafana";
-     repo = "grafana";
-     rev = "v${version}";
--    hash = "sha256-E/yuPzoB5g0obIsRJ+5AcsNuZbMKHfl23+i1YMN7Tig=";
-+    hash = "sha256-+f2aI98NsuIoy5wT9UuFlgdzjamocswbmRtoQXTqulI=";
-   };
- 
-   # borrowed from: https://github.com/NixOS/nixpkgs/blob/d70d9425f49f9aba3c49e2c389fe6d42bac8c5b0/pkgs/development/tools/analysis/snyk/default.nix#L20-L22
+Reviewed-by: genga898 <genga898@users.noreply.github.com>

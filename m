@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hiddify-app: fix incorrect license and refactor
+Subject: Re: [PATCH 0/1] conda: 24.9.2 -> 25.1.1
 Date: Thu, 20 Feb 2025 00:44:11 +0000
-Message-ID: <382335.c2670106347@nixpkgs.nixlore.dev>
-In-Reply-To: <382335@nixpkgs.nixlore.dev>
-References: <382335@nixpkgs.nixlore.dev>
+Message-ID: <382370.c2670106363@nixpkgs.nixlore.dev>
+In-Reply-To: <382370@nixpkgs.nixlore.dev>
+References: <382370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382335#issuecomment-2670106347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382370#issuecomment-2670106363
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

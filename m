@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vi-mongo: init at 0.1.22
-Date: Thu, 20 Feb 2025 08:41:30 +0000
-Message-ID: <382525.r2629082925@nixpkgs.nixlore.dev>
-In-Reply-To: <382525@nixpkgs.nixlore.dev>
-References: <382525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: allow to use bundler from nixpkgs, rather than bundler from
+Date: Thu, 20 Feb 2025 08:41:41 +0000
+Message-ID: <382196.c2670814109@nixpkgs.nixlore.dev>
+In-Reply-To: <382196@nixpkgs.nixlore.dev>
+References: <382196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382525#pullrequestreview-2629082925
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382196#issuecomment-2670814109
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Successfully created backport PR for `release-24.11`:
+- #383599

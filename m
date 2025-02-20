@@ -1,138 +1,45 @@
-From: "daspk04" <dpratyush.k@gmail.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.coiled: init at 1.79.2
-Date: Thu, 20 Feb 2025 11:21:17 +0000
-Message-ID: <383626.patch.213b94958dc1@nixpkgs.nixlore.dev>
-In-Reply-To: <383626@nixpkgs.nixlore.dev>
-References: <383626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gomi: 1.3.2 -> 1.5.0
+Date: Thu, 20 Feb 2025 11:23:08 +0000
+Message-ID: <383627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383626/commits/213b94958dc1f790f58d7f884b3249ffb155115d
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383627
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/coiled/default.nix         | 99 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 101 insertions(+)
- create mode 100644 pkgs/development/python-modules/coiled/default.nix
+## Things done
 
-diff --git a/pkgs/development/python-modules/coiled/default.nix b/pkgs/development/python-modules/coiled/default.nix
-new file mode 100644
-index 000000000000..2787a9a755e5
---- /dev/null
-+++ b/pkgs/development/python-modules/coiled/default.nix
-@@ -0,0 +1,99 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+
-+  # build-system
-+  hatchling,
-+  hatch-vcs,
-+
-+  # dependencies
-+  aiohttp,
-+  backoff,
-+  bokeh,
-+  boto3,
-+  click,
-+  dask,
-+  distributed,
-+  fabric,
-+  filelock,
-+  gilknocker,
-+  httpx,
-+  importlib-metadata,
-+  invoke,
-+  ipywidgets,
-+  jmespath,
-+  jsondiff,
-+  paramiko,
-+  pip,
-+  pip-requirements-parser,
-+  prometheus-client,
-+  rich,
-+  toml,
-+  typing-extensions,
-+  wheel,
-+
-+  # tests
-+  versionCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "coiled";
-+  version = "1.79.2";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-PRBmM0YN2MPHRMzDmV9nYhP+Jr0tOxkXgHDnW8pN9ug=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-+  ];
-+
-+  dependencies = [
-+    aiohttp
-+    backoff
-+    bokeh
-+    boto3
-+    click
-+    dask
-+    distributed
-+    fabric
-+    filelock
-+    gilknocker
-+    httpx
-+    importlib-metadata
-+    invoke
-+    ipywidgets
-+    jmespath
-+    jsondiff
-+    paramiko
-+    pip
-+    pip-requirements-parser
-+    prometheus-client
-+    rich
-+    toml
-+    typing-extensions
-+    wheel
-+  ];
-+
-+  pythonImportsCheck = [
-+    "coiled"
-+  ];
-+
-+  nativeCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  versionCheckProgramArg = [ "--version" ];
-+
-+  meta = {
-+    description = "Python client for coiled.io dask clusters";
-+    homepage = "https://www.coiled.io/";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ daspk04 ];
-+    mainProgram = "coiled";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6a3df526cbba..d7a0b5f5fa7d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2524,6 +2524,8 @@ self: super: with self; {
- 
-   cogapp = callPackage ../development/python-modules/cogapp { };
- 
-+  coiled = callPackage ../development/python-modules/coiled { };
-+
-   coinmetrics-api-client = callPackage ../development/python-modules/coinmetrics-api-client { };
- 
-   colanderalchemy = callPackage ../development/python-modules/colanderalchemy { };
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383627
+base-commit: 6ba8f8709d836b2188491a8a71990369199ee090

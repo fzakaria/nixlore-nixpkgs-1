@@ -1,15 +1,16 @@
-From: "david-r-cox" <david-r-cox@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] scipoptsuite: init at 9.2.1
-Date: Thu, 20 Feb 2025 04:07:05 +0000
-Message-ID: <374527.c2670413373@nixpkgs.nixlore.dev>
-In-Reply-To: <374527@nixpkgs.nixlore.dev>
-References: <374527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocelot-desktop: init at 1.13.1
+Date: Thu, 20 Feb 2025 12:45:35 +0000
+Message-ID: <374463.c2671394191@nixpkgs.nixlore.dev>
+In-Reply-To: <374463@nixpkgs.nixlore.dev>
+References: <374463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374527#issuecomment-2670413373
-X-GitHub-Login: david-r-cox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374463#issuecomment-2671394191
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the idea of adding these as a suite -- looks good to me!
+Successfully created backport PR for `release-24.11`:
+- #383641

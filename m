@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] masterpdfeditor: 5.9.82 -> 5.9.86
-Date: Thu, 20 Feb 2025 00:44:09 +0000
-Message-ID: <382197.c2670106325@nixpkgs.nixlore.dev>
-In-Reply-To: <382197@nixpkgs.nixlore.dev>
-References: <382197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] simple-live-app: 1.7.5 -> 1.7.6
+Date: Thu, 20 Feb 2025 00:44:10 +0000
+Message-ID: <382207.c2670106337@nixpkgs.nixlore.dev>
+In-Reply-To: <382207@nixpkgs.nixlore.dev>
+References: <382207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382197#issuecomment-2670106325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382207#issuecomment-2670106337
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

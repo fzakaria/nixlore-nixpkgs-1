@@ -1,17 +1,46 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.dracula: modernize and add extra metadata
-Date: Thu, 20 Feb 2025 16:42:04 +0000
-Message-ID: <382703.c2672055401@nixpkgs.nixlore.dev>
-In-Reply-To: <382703@nixpkgs.nixlore.dev>
-References: <382703@nixpkgs.nixlore.dev>
+Subject: Re: Kernel 6.x: Hardware Acceleration fails on Wayland on Electron apps and Chromium browsers
+Date: Thu, 20 Feb 2025 17:53:14 +0000
+Message-ID: <382612.c2672251786@nixpkgs.nixlore.dev>
+In-Reply-To: <382612@nixpkgs.nixlore.dev>
+References: <382612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382703#issuecomment-2672055401
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382612#issuecomment-2672251786
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Can those that are affected by this check whether this is an `electron-bin` vs `electron-source` thing?
+Unlike `electron_33`, `electron_34` is only available as `electron-bin`.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5228
+An increasing amount of electron consumers in nixpkgs don't respect the usual nixpkgs `.override` pattern, so consider using the following overlays:
+
+```nix
+{
+  nixpkgs.overlays = [
+    (final: prev: {
+      electron = final.electron-source.electron_33;
+      electron_34 = final.electron-source.electron_33;
+    })
+  ];
+}
+```
+
+and then to compare:
+
+```nix
+{
+  nixpkgs.overlays = [
+    (final: prev: {
+      electron = final.electron_33-bin;
+      electron_34 = final.electron_33-bin;
+    })
+  ];
+}
+```
+
+Thanks.
+
+Ref: #380429 #383706

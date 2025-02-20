@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lomenzel" <lomenzel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpuinfo: 0-unstable-2025-02-03 -> 0-unstable-2025-02-19
-Date: Thu, 20 Feb 2025 20:30:22 +0000
-Message-ID: <383752.patch.c17cabc4cd8c@nixpkgs.nixlore.dev>
-In-Reply-To: <383752@nixpkgs.nixlore.dev>
-References: <383752@nixpkgs.nixlore.dev>
+Subject: Re: luanti: null context when constructing CivetServer
+Date: Thu, 20 Feb 2025 20:33:52 +0000
+Message-ID: <383670.c2672619706@nixpkgs.nixlore.dev>
+In-Reply-To: <383670@nixpkgs.nixlore.dev>
+References: <383670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383752/commits/c17cabc4cd8cdc8cc164052dc83f27d6d2ebb0c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383670#issuecomment-2672619706
+X-GitHub-Login: lomenzel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cp/cpuinfo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ok guess i am dumb. there is    ` (lib.cmakeBool "ENABLE_PROMETHEUS" buildServer)` in the package definition 
 
-diff --git a/pkgs/by-name/cp/cpuinfo/package.nix b/pkgs/by-name/cp/cpuinfo/package.nix
-index 847fe651917b..8a917697a4eb 100644
---- a/pkgs/by-name/cp/cpuinfo/package.nix
-+++ b/pkgs/by-name/cp/cpuinfo/package.nix
-@@ -10,13 +10,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cpuinfo";
--  version = "0-unstable-2025-02-03";
-+  version = "0-unstable-2025-02-19";
- 
-   src = fetchFromGitHub {
-     owner = "pytorch";
-     repo = "cpuinfo";
--    rev = "aaac07ee499895770c89163ce0920ef8bb41ed23";
--    hash = "sha256-A86nAbKs7trVwwa1HFUNbV//6O1minvlHTpZR3vabrU=";
-+    rev = "b73ae6ce38d5dd0b7fe46dbe0a4b5f4bab91c7ea";
-+    hash = "sha256-JNLaK105qDk9DxTqCFyXFfYn46dF+nZIaF5urSVRa0U=";
-   };
- 
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+according to the readme of luanti compiling doc there is 
+
+```
+    ENABLE_PROMETHEUS=OFF      - Build with Prometheus metrics exporter (listens on tcp/30000 by default)
+```
+that is explaining the binding to port 30000

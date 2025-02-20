@@ -1,15 +1,15 @@
-From: "Rua" <Rua@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/autoUpgrade: Network unreachable when using remote flake
-Date: Thu, 20 Feb 2025 14:03:10 +0000
-Message-ID: <383618.c2671596104@nixpkgs.nixlore.dev>
-In-Reply-To: <383618@nixpkgs.nixlore.dev>
-References: <383618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Heroic Games Launcher: various fixes
+Date: Thu, 20 Feb 2025 14:06:08 +0000
+Message-ID: <383560.merged.1740060368@nixpkgs.nixlore.dev>
+In-Reply-To: <383560@nixpkgs.nixlore.dev>
+References: <383560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383618#issuecomment-2671596104
-X-GitHub-Login: Rua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383560
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After some investigating, I suspect that the cause may be that it's using an IPv6 address. When `network-online.target` happens, it's only waiting for *some* network connectivity. So probably IPv4 comes online first, triggers the target, and then the upgrade service fails when it tries IPv6.
+Merged into master as 09b10145e8cc0e6fe89b4acf390e35252ae3a8d3.

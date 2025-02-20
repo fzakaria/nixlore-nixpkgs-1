@@ -1,67 +1,47 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lomiri.lomiri-system-settings-unwrapped: Fix ICU >74 compat, back out of 76
-Date: Thu, 20 Feb 2025 22:25:22 +0000
-Message-ID: <383769.patch.0b7054428441@nixpkgs.nixlore.dev>
-In-Reply-To: <383769@nixpkgs.nixlore.dev>
-References: <383769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] signal-desktop: 7.42.0 -> 7.44.0; signal-desktop(darwin): 7.42.0 -> 7.44.0
+Date: Thu, 20 Feb 2025 22:33:07 +0000
+Message-ID: <383770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383769/commits/0b70544284418aa0d3907e8357216fc0198d5c25
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383770
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../lomiri-system-settings/default.nix          | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+https://github.com/signalapp/Signal-Desktop/compare/v7.42.0...v7.44.0
 
-diff --git a/pkgs/desktops/lomiri/applications/lomiri-system-settings/default.nix b/pkgs/desktops/lomiri/applications/lomiri-system-settings/default.nix
-index 515561bb8bb1..2e9e3078c6cd 100644
---- a/pkgs/desktops/lomiri/applications/lomiri-system-settings/default.nix
-+++ b/pkgs/desktops/lomiri/applications/lomiri-system-settings/default.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchFromGitLab,
-+  fetchpatch,
-   gitUpdater,
-   testers,
-   accountsservice,
-@@ -17,7 +18,7 @@
-   gnome-desktop,
-   gsettings-qt,
-   gtk3,
--  icu,
-+  icu75,
-   intltool,
-   json-glib,
-   libqofono,
-@@ -62,7 +63,17 @@ stdenv.mkDerivation (finalAttrs: {
-     "dev"
-   ];
- 
--  patches = [ ./2000-Support-wrapping-for-Nixpkgs.patch ];
-+  patches = [
-+    # Fixes compat with newer ICU
-+    # Remove when version > 1.3.0
-+    (fetchpatch {
-+      name = "0001-lomiri-system-settings-unwrapped-Unpin-Cxx-standard.patch";
-+      url = "https://gitlab.com/ubports/development/core/lomiri-system-settings/-/commit/c0b1c773237b28ea50850810b8844033b13fb666.patch";
-+      hash = "sha256-M73gQxstKyuzzx1VxdOiNYyfQbSZPIy2gxiCtKcdS1M=";
-+    })
-+
-+    ./2000-Support-wrapping-for-Nixpkgs.patch
-+  ];
- 
-   postPatch = ''
-     substituteInPlace CMakeLists.txt \
-@@ -110,7 +121,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gnome-desktop
-     gsettings-qt
-     gtk3
--    icu
-+    icu75
-     json-glib
-     polkit
-     qtbase
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383770
+base-commit: 191f4fdc802f0683f9524a1649a46f2782372db2

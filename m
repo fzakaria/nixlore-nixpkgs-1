@@ -1,53 +1,53 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "hustlerone" <nine-ball@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {kmscon,libtsm}: bump revision to latest
-Date: Thu, 20 Feb 2025 11:37:44 +0000
-Message-ID: <383631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pkgs/libtsm: bump version to latest
+Date: Thu, 20 Feb 2025 11:37:45 +0000
+Message-ID: <383631.patch.5cf107a7219a@nixpkgs.nixlore.dev>
+In-Reply-To: <383631@nixpkgs.nixlore.dev>
+References: <383631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383631/commits/5cf107a7219ab9374645a4bb479198b5e75bb1fa
 X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This bumps the versions of kmscon and its dependency, libtsm (required for compilation).
-
-Previously, I had to apply a commit as a one-off patch for the largest problem.
-
-Having this package bumped brings many more fixes.
-
-For example, interrupting the login process will no longer cause it to hang.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libtsm/package.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383631
-base-commit: 19379c0f6a3280cc1a9c05d58f7df1d40b0d8d8c
+diff --git a/pkgs/by-name/li/libtsm/package.nix b/pkgs/by-name/li/libtsm/package.nix
+index 9de5e44acad6..c67ff95e8034 100644
+--- a/pkgs/by-name/li/libtsm/package.nix
++++ b/pkgs/by-name/li/libtsm/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libtsm";
+-  version = "4.0.2";
++  version = "4.0.2-unstable-2023-12-24";
+ 
+   src = fetchFromGitHub {
+     owner = "Aetf";
+     repo = "libtsm";
+-    rev = "v${version}";
+-    sha256 = "sha256-BYMRPjGRVSnYzkdbxypkuE0YkeVLPJ32iGZ1b0R6wto=";
++    rev = "69922bde02c7af83b4d48a414cc6036af7388626";
++    sha256 = "sha256-Rug3OWSbbiIivItULPNNptClIZ/PrXdQeUypAAxrUY8=";
+   };
+ 
+   buildInputs = [ libxkbcommon ];
+@@ -25,13 +25,6 @@ stdenv.mkDerivation rec {
+     pkg-config
+   ];
+ 
+-  # https://github.com/Aetf/libtsm/issues/20
+-  postPatch = ''
+-    substituteInPlace etc/libtsm.pc.in \
+-      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
+-      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
+-  '';
+-
+   meta = with lib; {
+     description = "Terminal-emulator State Machine";
+     homepage = "https://www.freedesktop.org/wiki/Software/kmscon/libtsm/";

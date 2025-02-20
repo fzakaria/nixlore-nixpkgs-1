@@ -1,34 +1,56 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "athyfr" <athyfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixosTests.lomiri.ayatana-indicators: Adjust to added transfer indicator
-Date: Thu, 20 Feb 2025 22:36:31 +0000
-Message-ID: <383771.patch.25f786d8f9f5@nixpkgs.nixlore.dev>
-In-Reply-To: <383771@nixpkgs.nixlore.dev>
-References: <383771@nixpkgs.nixlore.dev>
+Subject: Package request: gpupad
+Date: Thu, 20 Feb 2025 22:42:44 +0000
+Message-ID: <383772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383771/commits/25f786d8f9f540a0ac0d12e50f57a5511a843e01
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383772
+X-GitHub-Login: athyfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/lomiri.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+### Describe the package
 
-diff --git a/nixos/tests/lomiri.nix b/nixos/tests/lomiri.nix
-index 42d882fd1454..4f0fd8523987 100644
---- a/nixos/tests/lomiri.nix
-+++ b/nixos/tests/lomiri.nix
-@@ -807,9 +807,10 @@ in
-     # messages normally has no contents
-     ({
-       name = "display";
--      left = 6;
-+      left = 7;
-       ocr = [ "Lock" ];
-     })
-+    # transfer normally has no contents
-     ({
-       name = "bluetooth";
-       left = 5;
+A lightweight editor for GLSL and HLSL shaders and a fully-featured IDE for developing GPU based algorithms.
+
+### Upstream homepage
+
+https://github.com/houmain/gpupad
+
+### Source URL
+
+https://github.com/houmain/gpupad
+
+### License
+
+GPL3
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [X] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [X] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [X] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/383772

@@ -1,15 +1,15 @@
-From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: tunefish
-Date: Tue, 18 Feb 2025 15:47:12 +0000
-Message-ID: <358671.c2666107946@nixpkgs.nixlore.dev>
-In-Reply-To: <358671@nixpkgs.nixlore.dev>
-References: <358671@nixpkgs.nixlore.dev>
+Subject: Re: Envision is missing packages
+Date: Thu, 20 Feb 2025 21:08:34 +0000
+Message-ID: <358664.c2672685935@nixpkgs.nixlore.dev>
+In-Reply-To: <358664@nixpkgs.nixlore.dev>
+References: <358664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358671#issuecomment-2666107946
-X-GitHub-Login: Nebucatnetzer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358664#issuecomment-2672685935
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just noticed that I pinged the wrong person, @orivej is actually the maintainer of this package.
+Whoops, so much for 'this evening'. I had an onslaught of psets that seem to be consuming pretty much all the free time I had, and likely will have for the next couple days. If anyone wants to debug this, the relevant files are at https://gitlab.com/gabmus/envision/-/tree/main/src/depcheck. grep for the missing dependencies, and add the necessary packages/outputs to https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/en/envision/package.nix.

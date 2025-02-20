@@ -1,40 +1,18 @@
-From: "Ben Mayer" <info@leocodes.net>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regreet: set right data dir (NixOS#377585)
-Date: Thu, 20 Feb 2025 21:58:08 +0000
-Message-ID: <383764.patch.b3fed22ea8c2@nixpkgs.nixlore.dev>
-In-Reply-To: <383764@nixpkgs.nixlore.dev>
-References: <383764@nixpkgs.nixlore.dev>
+Subject: rustc: add wasm32v1-none target
+Date: Thu, 20 Feb 2025 22:04:24 +0000
+Message-ID: <383765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383764/commits/b3fed22ea8c206dc126e6950555675a05f0e3f4f
-X-GitHub-Login: Libadoxon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383765
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/regreet.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Rust 1.84 includes a new target wasm32v1-none (https://doc.rust-lang.org/beta/rustc/platform-support/wasm32v1-none.html). This target could be used by some of the packages that are currently targeting `wasm32-unknown-unknown`, namely polkadot which I maintain (https://github.com/paritytech/polkadot-sdk/pull/7008). I added the target to rustc by adding `wasm32v1-none` [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/rust/rustc.nix#L164). Unfortunately this did not work since the rustc build system will by default try to build docs for all targets, including docs for std which will fail for `wasm32v1-none` since it's a no-std target. To workaround this I tried building rustc with `--disable-docs` which worked and the `wasm32v1-none` worked correctly to build polkadot. Not sure how to tune the rustc build to only build docs for std targets.
 
-diff --git a/nixos/modules/programs/regreet.nix b/nixos/modules/programs/regreet.nix
-index 3c8e588359b5..d865b1008b45 100644
---- a/nixos/modules/programs/regreet.nix
-+++ b/nixos/modules/programs/regreet.nix
-@@ -167,10 +167,15 @@ in
-           group = config.users.users.${config.services.greetd.settings.default_session.user}.group;
-           mode = "0755";
-         };
-+        dataDir =
-+          if lib.versionAtLeast (cfg.package.version) "0.2.0" then
-+            { "/var/lib/regreet".d = defaultConfig; }
-+          else
-+            { "/var/cache/regreet".d = defaultConfig; };
-       in
-       {
-         "/var/log/regreet".d = defaultConfig;
--        "/var/cache/regreet".d = defaultConfig;
--      };
-+      }
-+      // dataDir;
-   };
- }
+cc @alyssais
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/383765

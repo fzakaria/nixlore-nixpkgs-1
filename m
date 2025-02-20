@@ -1,45 +1,69 @@
-From: "ankhers" <ankhers@users.noreply.github.com>
+From: "Justin Wood" <me@ankhers.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slipshow: init at 0.2.0
-Date: Thu, 20 Feb 2025 16:51:00 +0000
-Message-ID: <383700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slipshow: init at 0.2.0
+Date: Thu, 20 Feb 2025 16:51:01 +0000
+Message-ID: <383700.patch.0770b90e78c2@nixpkgs.nixlore.dev>
+In-Reply-To: <383700@nixpkgs.nixlore.dev>
+References: <383700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383700/commits/0770b90e78c209916186f27ff79c7f3ecfd10286
 X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sl/slipshow/package.nix | 44 ++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/sl/slipshow/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383700
-base-commit: bd388a0859c9f27030731aaa6a4120c847bc5077
+diff --git a/pkgs/by-name/sl/slipshow/package.nix b/pkgs/by-name/sl/slipshow/package.nix
+new file mode 100644
+index 000000000000..d3a85d38dafb
+--- /dev/null
++++ b/pkgs/by-name/sl/slipshow/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  ocamlPackages,
++  fetchFromGitHub,
++}:
++
++ocamlPackages.buildDunePackage rec {
++  pname = "slipshow";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "panglesd";
++    repo = "slipshow";
++    tag = "v${version}";
++    hash = "sha256-1gjQDkjDxanshvn1fNxwpJFt12uRWnkmRbs0tWdTgtM=";
++  };
++
++  buildInputs = [
++    ocamlPackages.cmdliner
++    ocamlPackages.base64
++    ocamlPackages.bos
++    ocamlPackages.lwt
++    ocamlPackages.irmin-watcher
++    ocamlPackages.js_of_ocaml-compiler
++    ocamlPackages.js_of_ocaml-lwt
++    ocamlPackages.magic-mime
++    ocamlPackages.dream
++    ocamlPackages.fpath
++    ocamlPackages.brr
++    ocamlPackages.ppx_blob
++    ocamlPackages.sexplib
++    ocamlPackages.ppx_sexp_conv
++  ];
++
++  nativeBuildInputs = [ ocamlPackages.js_of_ocaml ];
++
++  meta = {
++    homepage = "https://github.com/panglesd/slipshow/";
++    description = "Engine for displaying slips, the next-gen version of slides";
++    license = lib.licenses.gpl3;
++    maintainers = [ lib.maintainers.ankhers ];
++    platforms = lib.platforms.linux;
++  };
++}

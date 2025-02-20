@@ -1,61 +1,41 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] watchman: add update script to bulk update all the Facebook stuff
-Date: Thu, 20 Feb 2025 03:44:28 +0000
-Message-ID: <383547.patch.a56f556e08b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] folly: 2025.01.06.00 -> 2025.02.03.00
+Date: Thu, 20 Feb 2025 03:44:29 +0000
+Message-ID: <383547.patch.9f438130dd2a@nixpkgs.nixlore.dev>
 In-Reply-To: <383547@nixpkgs.nixlore.dev>
 References: <383547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383547/commits/a56f556e08b104bb6bf0a4f37ce43d2afa346847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383547/commits/9f438130dd2ad5c550155d14937ba92f123ceb69
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/facebook/folly/compare/refs/tags/v2025.01.06.00...v2025.02.03.00
 ---
- pkgs/by-name/wa/watchman/package.nix |  2 +-
- pkgs/by-name/wa/watchman/update.sh   | 22 ++++++++++++++++++++++
- 2 files changed, 23 insertions(+), 1 deletion(-)
- create mode 100755 pkgs/by-name/wa/watchman/update.sh
+ pkgs/by-name/fo/folly/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wa/watchman/package.nix b/pkgs/by-name/wa/watchman/package.nix
-index 7e662f24b40e..66d86f6b8e31 100644
---- a/pkgs/by-name/wa/watchman/package.nix
-+++ b/pkgs/by-name/wa/watchman/package.nix
-@@ -103,7 +103,7 @@ stdenv.mkDerivation (finalAttrs: {
-     remove-references-to -t ${folly.fmt.dev} $out/bin/*
-   '';
+diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
+index 0ee9b228d6ea..4e7022ba3fbb 100644
+--- a/pkgs/by-name/fo/folly/package.nix
++++ b/pkgs/by-name/fo/folly/package.nix
+@@ -40,7 +40,7 @@
  
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = ./update.sh;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "folly";
+-  version = "2025.01.06.00";
++  version = "2025.02.03.00";
  
-   meta = {
-     description = "Watches files and takes action when they change";
-diff --git a/pkgs/by-name/wa/watchman/update.sh b/pkgs/by-name/wa/watchman/update.sh
-new file mode 100755
-index 000000000000..33be4da4b092
---- /dev/null
-+++ b/pkgs/by-name/wa/watchman/update.sh
-@@ -0,0 +1,22 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p nix-update cargo
-+# shellcheck shell=bash
-+
-+set -euf -o pipefail
-+
-+# toposorted manually, please keep in order
-+PACKAGES=(
-+    "folly"
-+    "fizz"
-+    "mvfst"
-+    "wangle"
-+    "fbthrift"
-+    "fb303"
-+    "edencommon"
-+)
-+
-+for P in "${PACKAGES[@]}"; do
-+    nix-update "$P" --commit
-+done
-+
-+nix-update watchman --commit --generate-lockfile --lockfile-metadata-path "watchman/cli"
+   # split outputs to reduce downstream closure sizes
+   outputs = [
+@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "facebook";
+     repo = "folly";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GxHOs6jfjiKQWWFs03O/sI92OvpPsf+Xilnawb8Nygs=";
++    hash = "sha256-OuMbxZ9sl9KPDHFae503R0AqzDYFdyuaGK1BospRtfs=";
+   };
+ 
+   nativeBuildInputs = [

@@ -1,15 +1,15 @@
-From: "Lagoja" <Lagoja@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devbox: 0.13.7 -> 0.14.0
-Date: Thu, 20 Feb 2025 18:08:53 +0000
-Message-ID: <382040.c2672291075@nixpkgs.nixlore.dev>
-In-Reply-To: <382040@nixpkgs.nixlore.dev>
-References: <382040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] x264: 0-unstable-2023-10-01 -> 0-unstable-2025-01-03
+Date: Thu, 20 Feb 2025 19:04:58 +0000
+Message-ID: <381790.merged.1740078298@nixpkgs.nixlore.dev>
+In-Reply-To: <381790@nixpkgs.nixlore.dev>
+References: <381790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382040#issuecomment-2672291075
-X-GitHub-Login: Lagoja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381790
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao can we move this out of draft and merge? I don't have the permissions to do so
+Merged into staging as dbcf570e7147c7f2e3a30a43ce4e6206ffc7586c.

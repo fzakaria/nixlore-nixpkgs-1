@@ -1,56 +1,15 @@
-From: "Svenum" <s.ziegler@holypenguin.net>
+From: "jcollie" <jcollie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tail-tray: 0.2.13 -> 0.2.15
-Date: Thu, 20 Feb 2025 16:17:18 +0000
-Message-ID: <383692.patch.ed32030d9084@nixpkgs.nixlore.dev>
-In-Reply-To: <383692@nixpkgs.nixlore.dev>
-References: <383692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghostty: add wrapper with configuration
+Date: Thu, 20 Feb 2025 16:17:44 +0000
+Message-ID: <383645.c2671984279@nixpkgs.nixlore.dev>
+In-Reply-To: <383645@nixpkgs.nixlore.dev>
+References: <383645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383692/commits/ed32030d908463cb5a0e83d3c4d2e55daa074b59
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383645#issuecomment-2671984279
+X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tail-tray/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/ta/tail-tray/package.nix b/pkgs/by-name/ta/tail-tray/package.nix
-index 42d010639c23..640e75fe7945 100644
---- a/pkgs/by-name/ta/tail-tray/package.nix
-+++ b/pkgs/by-name/ta/tail-tray/package.nix
-@@ -4,20 +4,19 @@
-   davfs2,
-   cmake,
-   stdenv,
--  fetchpatch,
-   pkg-config,
-   kdePackages,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "tail-tray";
--  version = "0.2.13";
-+  version = "0.2.15";
- 
-   src = fetchFromGitHub {
-     owner = "SneWs";
-     repo = "tail-tray";
-     tag = "v${version}";
--    sha256 = "sha256-BzE32XvDEdlS5D8XjZ4m2OEn+6nS0F7oJYX/a/UKhJ4=";
-+    sha256 = "sha256-wZj7YTrYChEWL9rnKdkZt6ZKAxJhIcnQIWS8C8uJ2+I=";
-   };
- 
-   nativeBuildInputs = with kdePackages; [
-@@ -32,7 +31,9 @@ stdenv.mkDerivation rec {
-     davfs2
-   ];
- 
--  patches = [ ./desktop.patch ];
-+  patches = [
-+    ./desktop.patch
-+  ];
- 
-   meta = {
-     description = "Tray icon to manage Tailscale";
+Do not reopen this PR again.

@@ -1,17 +1,15 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] otb: fix build for unstable branch
-Date: Thu, 20 Feb 2025 08:00:55 +0000
-Message-ID: <383071.c2670731546@nixpkgs.nixlore.dev>
-In-Reply-To: <383071@nixpkgs.nixlore.dev>
-References: <383071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.h5py: 3.12.1 -> 3.13.0
+Date: Thu, 20 Feb 2025 10:40:13 +0000
+Message-ID: <383285.c2671110893@nixpkgs.nixlore.dev>
+In-Reply-To: <383285@nixpkgs.nixlore.dev>
+References: <383285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383071#issuecomment-2670731546
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383285#issuecomment-2671110893
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @GaetanLepage !
-
-Will wait for @SomeoneSerge's comments 👍
+@markuskowa the build of `python31{1..3}Packages.meep` succeeded for me locally, and the ofborg build hangs for ~13 hours now, so I'm merging.

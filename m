@@ -1,24 +1,16 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "nonetrix" <nonetrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.5.7 -> 0.5.11
-Date: Thu, 20 Feb 2025 21:01:31 +0000
-Message-ID: <383387.c2672670867@nixpkgs.nixlore.dev>
-In-Reply-To: <383387@nixpkgs.nixlore.dev>
-References: <383387@nixpkgs.nixlore.dev>
+Subject: Re: libsForQt5.xdg-desktop-portal-kde: File picker doesn't have video thumbnails despite video thumbnailer dependencies being installed
+Date: Thu, 20 Feb 2025 21:06:42 +0000
+Message-ID: <383485.c2672682377@nixpkgs.nixlore.dev>
+In-Reply-To: <383485@nixpkgs.nixlore.dev>
+References: <383485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383387#issuecomment-2672670867
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383485#issuecomment-2672682377
+X-GitHub-Login: nonetrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have simplified the changes somehow in 21862634ccc7f2453cad20ea2c354f4539d90e13:
-- removed the cross-compilation fixes
-- used fetchpatch to apply the patch
-- refactor cmakeFlagsCudaArchitectures and cmakeFlagsRocmTargets
-
-I also tested that everything compiles just nice on all 4 platforms: linux-x86_64 linux-aarch64 darwin-x86_64 darwin-aarch64
-
-I will now compile cuda and rocm on linux-x86_64 and merge if everything is OK
-
-Thank you!
+For some reason my icons are broken on the qt6 version, but that's a unrelated bug(?). But more importantly, the issue still persists
+![Image](https://github.com/user-attachments/assets/f71a794e-ca16-4625-bbd2-7d466cf44506)

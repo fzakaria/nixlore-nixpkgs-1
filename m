@@ -1,15 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matomo: ignore prereleases in updateScript and make src overridable
-Date: Thu, 20 Feb 2025 17:00:21 +0000
-Message-ID: <379069.closed.1740070821@nixpkgs.nixlore.dev>
-In-Reply-To: <379069@nixpkgs.nixlore.dev>
-References: <379069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] androidenv: simplify updating, track latest, and recurseIntoAttrs all packages
+Date: Thu, 20 Feb 2025 23:26:00 +0000
+Message-ID: <379534.c2672936131@nixpkgs.nixlore.dev>
+In-Reply-To: <379534@nixpkgs.nixlore.dev>
+References: <379534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379069
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379534#issuecomment-2672936131
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/androidenv-soon-to-be-automatically-tracking-latest-in-a-nixpkgs-near-you/60639/1

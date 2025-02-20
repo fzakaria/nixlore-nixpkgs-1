@@ -1,19 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml: 2.13.5 -> 2.13.6
-Date: Thu, 20 Feb 2025 11:40:00 +0000
-Message-ID: <383307.r2629593509@nixpkgs.nixlore.dev>
-In-Reply-To: <383307@nixpkgs.nixlore.dev>
-References: <383307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rundeck: 5.8.0 -> 5.9.0
+Date: Thu, 20 Feb 2025 11:44:31 +0000
+Message-ID: <383345.c2671257964@nixpkgs.nixlore.dev>
+In-Reply-To: <383345@nixpkgs.nixlore.dev>
+References: <383345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383307#pullrequestreview-2629593509
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383345#issuecomment-2671257964
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Successfully created backport PR for `release-24.11`:
+- #383634

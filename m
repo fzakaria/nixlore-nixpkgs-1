@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "CodeRadu" <CodeRadu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regal: 0.30.2 -> 0.31.0
-Date: Thu, 20 Feb 2025 16:07:25 +0000
-Message-ID: <381359.merged.1740067645@nixpkgs.nixlore.dev>
-In-Reply-To: <381359@nixpkgs.nixlore.dev>
-References: <381359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ufbt: init at 0.2.5, flipperzero-toolchain: init at 39
+Date: Thu, 20 Feb 2025 19:47:55 +0000
+Message-ID: <381255.c2672522832@nixpkgs.nixlore.dev>
+In-Reply-To: <381255@nixpkgs.nixlore.dev>
+References: <381255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381359
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381255#issuecomment-2672522832
+X-GitHub-Login: CodeRadu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f400bc0e4aed6ac61ea79f1cf0131c0f89aebe43.
+Hi @pbek, `ufbt` is meant to build applications, not the firmware itself. If you want to test it, you should run `ufbt` in the `usb_hid_autofire` directory to build that app.

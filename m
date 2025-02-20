@@ -1,33 +1,28 @@
-From: "Daphne Preston-Kendal" <github@dpk.io>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/by-name/sc/scheme48/package.nix
-Date: Thu, 20 Feb 2025 12:02:32 +0000
-Message-ID: <383638.patch.d9a4f533e8b7@nixpkgs.nixlore.dev>
-In-Reply-To: <383638@nixpkgs.nixlore.dev>
-References: <383638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tail-tray: 0.2.13 -> 0.2.14
+Date: Thu, 20 Feb 2025 12:05:39 +0000
+Message-ID: <383576.r2629649963@nixpkgs.nixlore.dev>
+In-Reply-To: <383576@nixpkgs.nixlore.dev>
+References: <383576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383638/commits/d9a4f533e8b7e7e1189e8472f2051d12c92339aa
-X-GitHub-Login: dpk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383576#pullrequestreview-2629649963
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Peder Bergebakken Sundt <pbsds@hotmail.com>
----
- pkgs/by-name/sc/scheme48/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/by-name/sc/scheme48/package.nix b/pkgs/by-name/sc/scheme48/package.nix
-index a1bcb9b04b52..e7a993354470 100644
---- a/pkgs/by-name/sc/scheme48/package.nix
-+++ b/pkgs/by-name/sc/scheme48/package.nix
-@@ -31,7 +31,9 @@ stdenv.mkDerivation rec {
-   # tex2page, and probably other things for which there is no nixpkgs
-   # derivation available
-   buildPhase = ''
-+    runHook preBuild
-     make vm image libscheme48 script-interpreter go
-+    runHook postBuild
-   '';
-   installTargets = "install-no-doc";
- 
+Needs a patch.
+
+```diff
+-  patches = [ ./desktop.patch ];
++  patches = [
++    ./desktop.patch
++    (fetchpatch {
++      url = "https://github.com/SneWs/tail-tray/commit/3b8f4f237c8dbecdbcc53f2e77b1ccf93d3e7a3a.patch";
++      hash = "sha256-vpp+AEd1wzZLgBTdfN80z3diz5WbHYO4IzWaL2BTyuo=";
++    })
++  ];
+```

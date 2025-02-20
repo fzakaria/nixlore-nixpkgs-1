@@ -1,32 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Sh0g0-1758" <Sh0g0-1758@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosign: 2.4.2 -> 2.4.3
-Date: Thu, 20 Feb 2025 10:07:35 +0000
-Message-ID: <383550.r2629349631@nixpkgs.nixlore.dev>
-In-Reply-To: <383550@nixpkgs.nixlore.dev>
-References: <383550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agorakit: 1.9.2 -> 1.9.3
+Date: Thu, 20 Feb 2025 10:07:36 +0000
+Message-ID: <383554.r2629349668@nixpkgs.nixlore.dev>
+In-Reply-To: <383554@nixpkgs.nixlore.dev>
+References: <383554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383550#pullrequestreview-2629349631
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383554#pullrequestreview-2629349668
+X-GitHub-Login: Sh0g0-1758
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Upstream changelog looks fine, a quick test shows no issue.
+LGTM.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 383550`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cosign
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Reviewed-by: Sh0g0-1758 <Sh0g0-1758@users.noreply.github.com>

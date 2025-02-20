@@ -1,47 +1,31 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] linux: use page size
-Date: Thu, 20 Feb 2025 21:05:12 +0000
-Message-ID: <383756.patch.a05881e6ed58@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/nix: add page size feature
+Date: Thu, 20 Feb 2025 21:05:13 +0000
+Message-ID: <383756.patch.245a1d8e5ac2@nixpkgs.nixlore.dev>
 In-Reply-To: <383756@nixpkgs.nixlore.dev>
 References: <383756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383756/commits/a05881e6ed58222673778609f0992b3d2fa89fee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383756/commits/245a1d8e5ac224a525a38d9efa4192f87fbf0a9f
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../os-specific/linux/kernel/common-config.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+ nixos/modules/config/nix.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 0f7606c79b53..5d9340c4486f 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -1436,7 +1436,23 @@ let
+diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
+index b59b0f3cd0f6..c9dfe0df5736 100644
+--- a/nixos/modules/config/nix.nix
++++ b/nixos/modules/config/nix.nix
+@@ -56,7 +56,7 @@ let
+       ++ map (x: "gccarch-${x}") (
+         systems.architectures.inferiors.${pkgs.stdenv.hostPlatform.gcc.arch} or [ ]
+       )
+-    );
++    ) ++ map (v: "pages-${builtins.toString (v / 1024)}") pkgs.stdenv.hostPlatform.pageSize.range;
  
-         # Enable Intel Turbo Boost Max 3.0
-         INTEL_TURBO_MAX_3 = yes;
--      };
-+      }
-+      //
-+        lib.optionalAttrs (stdenv.hostPlatform.system == "aarch64-linux" || stdenv.hostPlatform.isPower)
-+          (
-+            let
-+              key =
-+                if stdenv.hostPlatform.isPower then
-+                  "PPC"
-+                else if stdenv.hostPlatform.isAarch64 then
-+                  "ARM64"
-+                else
-+                  throw "Not supported";
-+            in
-+            {
-+              "${key}_${builtins.toString (stdenv.hostPlatform.pageSize.min / 1024)}K_PAGES" = yes;
-+            }
-+          );
- 
-     accel = {
-       # Build DRM accelerator devices
+   legacyConfMappings = {
+     useSandbox = "sandbox";

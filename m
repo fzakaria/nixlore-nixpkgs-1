@@ -1,153 +1,103 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Rua" <Rua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.guidance: fix
-Date: Thu, 20 Feb 2025 10:48:48 +0000
-Message-ID: <383617.patch.ef250b63077c@nixpkgs.nixlore.dev>
-In-Reply-To: <383617@nixpkgs.nixlore.dev>
-References: <383617@nixpkgs.nixlore.dev>
+Subject: nixos/autoUpgrade: Network unreachable when using remote flake
+Date: Thu, 20 Feb 2025 10:54:18 +0000
+Message-ID: <383618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383617/commits/ef250b63077cb1684a322281bbe5c26853088d26
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383618
+X-GitHub-Login: Rua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/guidance/default.nix       | 66 ++++++++++++++-----
- 1 file changed, 49 insertions(+), 17 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/guidance/default.nix b/pkgs/development/python-modules/guidance/default.nix
-index 83d4a0eb80fa..9244661e87da 100644
---- a/pkgs/development/python-modules/guidance/default.nix
-+++ b/pkgs/development/python-modules/guidance/default.nix
-@@ -2,23 +2,36 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pytestCheckHook,
-+
-+  # build-system
-   pybind11,
-   setuptools,
-+
-+  # dependencies
-   diskcache,
--  fastapi,
--  huggingface-hub,
--  jsonschema,
-+  guidance-stitch,
-+  llguidance,
-   numpy,
--  openai,
-   ordered-set,
-   platformdirs,
--  protobuf,
-+  psutil,
-   pydantic,
-+  referencing,
-   requests,
-   tiktoken,
--  torch,
-+
-+  # optional-dependencies
-+  openai,
-+  jsonschema,
-+  fastapi,
-   uvicorn,
-+
-+  # tests
-+  huggingface-hub,
-+  pytestCheckHook,
-+  tokenizers,
-+  torch,
-+  writableTmpDirAsHomeHook,
- }:
- 
- buildPythonPackage rec {
-@@ -38,13 +51,20 @@ buildPythonPackage rec {
-     setuptools
-   ];
- 
-+  pythonRelaxDeps = [
-+    "llguidance"
-+  ];
-+
-   dependencies = [
-     diskcache
-+    guidance-stitch
-+    llguidance
-     numpy
-     ordered-set
-     platformdirs
--    protobuf
-+    psutil
-     pydantic
-+    referencing
-     requests
-     tiktoken
-   ];
-@@ -62,27 +82,40 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     huggingface-hub
-     pytestCheckHook
-+    tokenizers
-     torch
-+    writableTmpDirAsHomeHook
-   ] ++ optional-dependencies.schemas;
- 
-   pytestFlagsArray = [ "tests/unit" ];
- 
-   disabledTests = [
-     # require network access
--    "test_select_simple"
-     "test_commit_point"
--    "test_token_healing"
-     "test_fstring"
-     "test_fstring_custom"
--    "test_token_count"
-     "test_gpt2"
--    "test_recursion_error"
--    "test_openai_class_detection"
--    "test_openai_chat_without_roles"
-+    "test_image_from_bytes"
-+    "test_ll_backtrack_stop"
-+    "test_ll_dolphin"
-+    "test_ll_fighter"
-+    "test_ll_max_tokens"
-+    "test_ll_nice_man"
-+    "test_ll_nullable_bug"
-+    "test_ll_nullable_lexeme"
-+    "test_ll_pop_tokens"
-+    "test_ll_stop_quote_comma"
-+    "test_llparser"
-     "test_local_image"
-+    "test_openai_chat_without_roles"
-+    "test_openai_class_detection"
-+    "test_recursion_error"
-     "test_remote_image"
--    "test_image_from_bytes"
-     "test_remote_image_not_found"
-+    "test_select_simple"
-+    "test_str_method_smoke"
-+    "test_token_count"
-+    "test_token_healing"
- 
-     # flaky tests
-     "test_remote_mock_gen" # frequently fails when building packages in parallel
-@@ -94,7 +127,6 @@ buildPythonPackage rec {
-   ];
- 
-   preCheck = ''
--    export HOME=$TMPDIR
-     rm tests/conftest.py
-   '';
- 
-@@ -105,7 +137,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Guidance language for controlling large language models";
-     homepage = "https://github.com/guidance-ai/guidance";
--    changelog = "https://github.com/guidance-ai/guidance/releases/tag/${src.tag}";
-+    changelog = "https://github.com/guidance-ai/guidance/releases/tag/v${version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ natsukium ];
-   };
+- Stable (24.11)
+
+### Describe the bug
+
+When the autoUpgrade service runs on boot, and it specifies a flake that is located on a Git repo on a remote machine, it fails saying the network is unreachable.
+
+### Steps to reproduce
+
+I'm using the following configuration for the autoUpgrade service (where `$ip` is an IPv6 address of another machine on my LAN):
+```
+system.autoUpgrade = {
+    enable = true;
+    flake = "git+ssh://git@$ip/nixos-flake";
+    dates = "04:40";
+  };
+```
+
+### Expected behaviour
+
+The upgrade should successfully retrieve the flake repo from the remote machine, and install the upgrade.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+Feb 20 11:28:34 nixos systemd[1]: Starting NixOS Upgrade...
+Feb 20 11:28:34 nixos nixos-upgrade-start[895]: ssh: connect to host $ip port 22: Network is unreachable
+Feb 20 11:28:34 nixos nixos-upgrade-start[894]: fatal: Could not read from remote repository.
+Feb 20 11:28:34 nixos nixos-upgrade-start[894]: Please make sure you have the correct access rights
+Feb 20 11:28:34 nixos nixos-upgrade-start[894]: and the repository exists.
+Feb 20 11:28:34 nixos nixos-upgrade-start[884]: warning: could not get HEAD ref for repository 'ssh://git@$ip/nixos-flake'; using expired cached ref 'refs/heads/main'
+Feb 20 11:28:34 nixos nixos-upgrade-start[897]: ssh: connect to host $ip port 22: Network is unreachable
+Feb 20 11:28:34 nixos nixos-upgrade-start[896]: fatal: Could not read from remote repository.
+Feb 20 11:28:34 nixos nixos-upgrade-start[896]: Please make sure you have the correct access rights
+Feb 20 11:28:34 nixos nixos-upgrade-start[896]: and the repository exists.
+Feb 20 11:28:34 nixos nixos-upgrade-start[880]: building the system configuration...
+Feb 20 11:28:34 nixos nixos-upgrade-start[937]: ssh: connect to host $ip port 22: Network is unreachable
+Feb 20 11:28:34 nixos nixos-upgrade-start[935]: fatal: Could not read from remote repository.
+Feb 20 11:28:34 nixos nixos-upgrade-start[935]: Please make sure you have the correct access rights
+Feb 20 11:28:34 nixos nixos-upgrade-start[935]: and the repository exists.
+Feb 20 11:28:34 nixos nixos-upgrade-start[927]: warning: could not get HEAD ref for repository 'ssh://git@$ip/nixos-flake'; using expired cached ref 'refs/heads/main'
+Feb 20 11:28:35 nixos nixos-upgrade-start[943]: ssh: connect to host $ip port 22: Network is unreachable
+Feb 20 11:28:35 nixos nixos-upgrade-start[942]: fatal: Could not read from remote repository.
+Feb 20 11:28:35 nixos nixos-upgrade-start[942]: Please make sure you have the correct access rights
+Feb 20 11:28:35 nixos nixos-upgrade-start[942]: and the repository exists.
+Feb 20 11:28:38 nixos systemd[1]: nixos-upgrade.service: Deactivated successfully.
+Feb 20 11:28:38 nixos systemd[1]: Finished NixOS Upgrade.
+Feb 20 11:28:38 nixos systemd[1]: nixos-upgrade.service: Consumed 931ms CPU time, 99.4M memory peak, 28.5M read from disk.
+```
+
+### Additional context
+
+If I run `systemctl start nixos-upgrade.service` later once the system has finished booting, then the upgrade succeeds. So it seems that the service does work as such, and is just running too early, before the network connectivity is available.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.72, NixOS, 24.11 (Vicuna), 24.11.20250126.4e96537`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `/nix/store/50yickar04m51aqnc43gxf45g2i0n3k9-source`
+
+### Notify maintainers
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/383618

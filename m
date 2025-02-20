@@ -1,49 +1,63 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.matplotlib-venn: fix build
-Date: Thu, 20 Feb 2025 17:51:31 +0000
-Message-ID: <383710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.matplotlib-venn: fix build
+Date: Thu, 20 Feb 2025 17:51:32 +0000
+Message-ID: <383710.patch.1db6095be124@nixpkgs.nixlore.dev>
+In-Reply-To: <383710@nixpkgs.nixlore.dev>
+References: <383710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383710/commits/1db6095be124c1622252892cb88ec892076b3587
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related issues:
- - https://github.com/konstantint/matplotlib-venn/issues/85
- - https://github.com/konstantint/matplotlib-venn/issues/87
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/matplotlib-venn/default.nix        | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383710
-base-commit: 086a4138fc91ff94792467aee20bcd839b11c02c
+diff --git a/pkgs/development/python-modules/matplotlib-venn/default.nix b/pkgs/development/python-modules/matplotlib-venn/default.nix
+index 51a164faba6d..f4fbb44863f5 100644
+--- a/pkgs/development/python-modules/matplotlib-venn/default.nix
++++ b/pkgs/development/python-modules/matplotlib-venn/default.nix
+@@ -1,17 +1,19 @@
+ {
+   lib,
++  stdenv,
+   fetchPypi,
+   buildPythonPackage,
+   setuptools,
+   matplotlib,
+   numpy,
+   scipy,
++  shapely,
+   pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "1.1.1";
+   pname = "matplotlib-venn";
++  version = "1.1.1";
+ 
+   pyproject = true;
+ 
+@@ -26,6 +28,12 @@ buildPythonPackage rec {
+     matplotlib
+     numpy
+     scipy
++    shapely
++  ];
++
++  disabledTests = [
++    # See https://github.com/konstantint/matplotlib-venn/issues/85
++    "matplotlib_venn.layout.venn3.cost_based.LayoutAlgorithm"
+   ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+@@ -36,5 +44,6 @@ buildPythonPackage rec {
+     changelog = "https://github.com/konstantint/matplotlib-venn/releases/tag/${version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ moraxyc ];
++    broken = stdenv.hostPlatform.isDarwin; # https://github.com/konstantint/matplotlib-venn/issues/87
+   };
+ }

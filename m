@@ -1,15 +1,17 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "hypevhs" <hypevhs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_jellyfin(-web)_10.10.5_=E2=86=92_10.10.6?=
-Date: Thu, 20 Feb 2025 08:23:24 +0000
-Message-ID: <383520.closed.1740039804@nixpkgs.nixlore.dev>
-In-Reply-To: <383520@nixpkgs.nixlore.dev>
-References: <383520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.sensei: re-enable it as it it now builds fine
+Date: Thu, 20 Feb 2025 08:24:50 +0000
+Message-ID: <383492.r2629046479@nixpkgs.nixlore.dev>
+In-Reply-To: <383492@nixpkgs.nixlore.dev>
+References: <383492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383520
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383492#pullrequestreview-2629046479
+X-GitHub-Login: hypevhs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: hypevhs <hypevhs@users.noreply.github.com>

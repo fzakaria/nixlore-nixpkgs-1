@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] h5glance: init at 0.9
-Date: Thu, 20 Feb 2025 10:09:04 +0000
-Message-ID: <383403.c2671035297@nixpkgs.nixlore.dev>
-In-Reply-To: <383403@nixpkgs.nixlore.dev>
-References: <383403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiohttp: 3.11.11 -> 3.11.12
+Date: Thu, 20 Feb 2025 10:11:38 +0000
+Message-ID: <383463.c2671041766@nixpkgs.nixlore.dev>
+In-Reply-To: <383463@nixpkgs.nixlore.dev>
+References: <383463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383403#issuecomment-2671035297
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383463#issuecomment-2671041766
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review! Will merge when CI is green.
+I don't go with the python-on-whales justification. The rebuild count triggered by that is way to big to be useful.

@@ -1,72 +1,71 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] xorg.libX11: 1.8.10 -> 1.8.11
-Date: Thu, 20 Feb 2025 03:44:14 +0000
-Message-ID: <383547.patch.c16ff506a27e@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python3Packages.django_{4,5}: backport patch fixing builds on bcachefs
+Date: Thu, 20 Feb 2025 03:44:15 +0000
+Message-ID: <383547.patch.b8c6b4d87bae@nixpkgs.nixlore.dev>
 In-Reply-To: <383547@nixpkgs.nixlore.dev>
 References: <383547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383547/commits/c16ff506a27e2340e5946dcef4c3bb30a16e4572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383547/commits/b8c6b4d87bae81688e37fa85fca2a57cbadd93e5
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lists.x.org/archives/xorg-announce/2025-February/003582.html
 ---
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/overrides.nix | 8 --------
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 3 files changed, 4 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/django/4.nix | 8 ++++++++
+ pkgs/development/python-modules/django/5.nix | 8 ++++++++
+ 2 files changed, 16 insertions(+)
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 83a61ee2529d..d5abf4a41382 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -1123,11 +1123,11 @@ self: with self; {
-   # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   libX11 = callPackage ({ stdenv, pkg-config, fetchurl, xorgproto, libpthreadstubs, libxcb, xtrans, testers }: stdenv.mkDerivation (finalAttrs: {
-     pname = "libX11";
--    version = "1.8.10";
-+    version = "1.8.11";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = "mirror://xorg/individual/lib/libX11-1.8.10.tar.xz";
--      sha256 = "0lywvwsz92j7isglvw2227g3na4ghyspvsvblpf43ns7jfnksfrb";
-+      url = "mirror://xorg/individual/lib/libX11-1.8.11.tar.xz";
-+      sha256 = "120f716wl7ay33yshicl1l0w62b9jx16ik3qnyh4ajwj8clyhx1v";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     strictDeps = true;
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 54d8bfedf011..2dc81662f425 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -149,14 +149,6 @@ self: super:
+diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
+index 1c9ad471581b..e7deafc63271 100644
+--- a/pkgs/development/python-modules/django/4.nix
++++ b/pkgs/development/python-modules/django/4.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   pythonAtLeast,
+   pythonOlder,
+   substituteAll,
+@@ -65,6 +66,13 @@ buildPythonPackage rec {
+       # make sure the tests don't remove packages from our pythonpath
+       # and disable failing tests
+       ./django_4_tests.patch
++
++      # fix filename length limit tests on bcachefs
++      # FIXME: remove if ever backported
++      (fetchpatch {
++        url = "https://github.com/django/django/commit/12f4f95405c7857cbf2f4bf4d0261154aac31676.patch";
++        hash = "sha256-+K20/V8sh036Ox9U7CSPgfxue7f28Sdhr3MsB7erVOk=";
++      })
+     ]
+     ++ lib.optionals withGdal [
+       (substituteAll {
+diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
+index ba1f376de165..0a46ca3e1e7e 100644
+--- a/pkgs/development/python-modules/django/5.nix
++++ b/pkgs/development/python-modules/django/5.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   pythonOlder,
+   substituteAll,
  
-   libX11 = super.libX11.overrideAttrs (attrs: {
-     outputs = [ "out" "dev" "man" ];
--    patches = [
--      # Fix spurious Xerror when running synchronized
--      # https://gitlab.freedesktop.org/xorg/lib/libx11/-/merge_requests/264
--      (fetchpatch {
--        url = "https://gitlab.freedesktop.org/xorg/lib/libx11/-/commit/f3d6ebac35301d4ad068e307f0fbe6aa12ccbccb.patch";
--        hash = "sha256-wQNMsbQ+h9VlNiWr+r34AxvViC8fq02ZhcARRnw7O9k=";
--      })
--    ];
-     configureFlags = attrs.configureFlags or []
-       ++ malloc0ReturnsNullCrossFlag
-       ++ lib.optional (stdenv.targetPlatform.useLLVM or false) "ac_cv_path_RAWCPP=cpp";
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 0c7378869811..cdc5d789dff3 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -172,7 +172,7 @@ mirror://xorg/individual/lib/libICE-1.1.2.tar.xz
- mirror://xorg/individual/lib/libpciaccess-0.18.1.tar.xz
- mirror://xorg/individual/lib/libSM-1.2.5.tar.xz
- mirror://xorg/individual/lib/libWindowsWM-1.0.1.tar.bz2
--mirror://xorg/individual/lib/libX11-1.8.10.tar.xz
-+mirror://xorg/individual/lib/libX11-1.8.11.tar.xz
- mirror://xorg/individual/lib/libXau-1.0.12.tar.xz
- mirror://xorg/individual/lib/libXaw-1.0.16.tar.xz
- mirror://xorg/individual/lib/libxcb-1.17.0.tar.xz
+@@ -65,6 +66,13 @@ buildPythonPackage rec {
+       ./django_5_tests_pythonpath.patch
+       # disable test that excpects timezone issues
+       ./django_5_disable_failing_tests.patch
++
++      # fix filename length limit tests on bcachefs
++      # FIXME: remove in 5.2
++      (fetchpatch {
++        url = "https://github.com/django/django/commit/12f4f95405c7857cbf2f4bf4d0261154aac31676.patch";
++        hash = "sha256-+K20/V8sh036Ox9U7CSPgfxue7f28Sdhr3MsB7erVOk=";
++      })
+     ]
+     ++ lib.optionals withGdal [
+       (substituteAll {

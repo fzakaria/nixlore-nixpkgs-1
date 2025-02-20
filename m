@@ -1,20 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] gitlab: allow to use bundler from nixpkgs, rather than bundler from
-Date: Thu, 20 Feb 2025 08:41:39 +0000
-Message-ID: <383599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab: allow to use bundler from nixpkgs, rather than bundler from Gemfile.lock
+Date: Thu, 20 Feb 2025 08:41:40 +0000
+Message-ID: <383599.patch.7a5d49cd2cda@nixpkgs.nixlore.dev>
+In-Reply-To: <383599@nixpkgs.nixlore.dev>
+References: <383599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383599/commits/7a5d49cd2cda0924b5cfded74a53466bac74e42e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #382196.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 469728b04258faaeda02178a9322b8c899b87817)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/383599
-base-commit: f946bc2be7a5be16afabd0a387197d2883921115
+ nixos/modules/services/misc/gitlab.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 2b10a4d9247d..17de22550f71 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -184,6 +184,9 @@ let
+     prometheus_multiproc_dir = "/run/gitlab";
+     RAILS_ENV = "production";
+     MALLOC_ARENA_MAX = "2";
++    # allow to use bundler version from nixpkgs
++    # rather than version listed in Gemfile.lock
++    BUNDLER_VERSION = pkgs.bundler.version;
+   } // cfg.extraEnv;
+ 
+   runtimeDeps = [ git ] ++ (with pkgs; [

@@ -1,52 +1,40 @@
-From: "Libadoxon" <Libadoxon@users.noreply.github.com>
+From: "Ben Mayer" <info@leocodes.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] regreet: set right data dir (NixOS#377585)
-Date: Thu, 20 Feb 2025 21:58:07 +0000
-Message-ID: <383764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] regreet: set right data dir (NixOS#377585)
+Date: Thu, 20 Feb 2025 21:58:08 +0000
+Message-ID: <383764.patch.b3fed22ea8c2@nixpkgs.nixlore.dev>
+In-Reply-To: <383764@nixpkgs.nixlore.dev>
+References: <383764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383764/commits/b3fed22ea8c206dc126e6950555675a05f0e3f4f
 X-GitHub-Login: Libadoxon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set the right data dir using tmpfiles based on version of regreet package.
-This fixes #377585
-
-No maintainers listed so pinging:
-- @jgresty (issue creator)
-- @Enzime (last touched)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/regreet.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383764
-base-commit: f9b81f4f84a7819b5d26518ee8878e0720b0b3a5
+diff --git a/nixos/modules/programs/regreet.nix b/nixos/modules/programs/regreet.nix
+index 3c8e588359b5..d865b1008b45 100644
+--- a/nixos/modules/programs/regreet.nix
++++ b/nixos/modules/programs/regreet.nix
+@@ -167,10 +167,15 @@ in
+           group = config.users.users.${config.services.greetd.settings.default_session.user}.group;
+           mode = "0755";
+         };
++        dataDir =
++          if lib.versionAtLeast (cfg.package.version) "0.2.0" then
++            { "/var/lib/regreet".d = defaultConfig; }
++          else
++            { "/var/cache/regreet".d = defaultConfig; };
+       in
+       {
+         "/var/log/regreet".d = defaultConfig;
+-        "/var/cache/regreet".d = defaultConfig;
+-      };
++      }
++      // dataDir;
+   };
+ }

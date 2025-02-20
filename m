@@ -1,15 +1,18 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "gerrydoro" <gerrydoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] perlPackages.SysVirt: 10.9.0 -> 11.0.0
-Date: Thu, 20 Feb 2025 10:01:22 +0000
-Message-ID: <381827.c2671015713@nixpkgs.nixlore.dev>
-In-Reply-To: <381827@nixpkgs.nixlore.dev>
-References: <381827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gonic: moving podcast-path from RO to RW
+Date: Thu, 20 Feb 2025 10:11:27 +0000
+Message-ID: <382049.c2671041329@nixpkgs.nixlore.dev>
+In-Reply-To: <382049@nixpkgs.nixlore.dev>
+References: <382049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381827#issuecomment-2671015713
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382049#issuecomment-2671041329
+X-GitHub-Login: gerrydoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh yeah I updated the master branch so this is closed now... I'll make another one when #375888 merges...
+Hi @FliegendeWurst, sorry for tagging you but I noticed you already reviewed #267711 and in there, the only problem was about the commit name.
+Could you please have a look at this one and let me know if it is ok?
+
+Many thanks

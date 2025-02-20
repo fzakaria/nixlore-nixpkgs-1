@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jhentai: 8.0.5 -> 8.0.6+277
-Date: Thu, 20 Feb 2025 19:14:19 +0000
-Message-ID: <382396.c2672442613@nixpkgs.nixlore.dev>
-In-Reply-To: <382396@nixpkgs.nixlore.dev>
-References: <382396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bililiverecorder:2.13.0 -> 2.15.1
+Date: Thu, 20 Feb 2025 19:14:20 +0000
+Message-ID: <382381.c2672442668@nixpkgs.nixlore.dev>
+In-Reply-To: <382381@nixpkgs.nixlore.dev>
+References: <382381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382396#issuecomment-2672442613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382381#issuecomment-2672442668
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

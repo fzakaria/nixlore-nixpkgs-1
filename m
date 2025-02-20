@@ -1,49 +1,57 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "crertel" <chris@kedagital.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lmstudio: 0.3.6 -> 0.3.11
-Date: Thu, 20 Feb 2025 03:27:30 +0000
-Message-ID: <383546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lmstudio: 0.3.6 -> 0.3.11
+Date: Thu, 20 Feb 2025 03:27:31 +0000
+Message-ID: <383546.patch.de57e0e79382@nixpkgs.nixlore.dev>
+In-Reply-To: <383546@nixpkgs.nixlore.dev>
+References: <383546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383546/commits/de57e0e79382f34796a5e96b91f05275d1bd49a9
 X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 0.3.11.
-
-This also marks lmstudio as broken on mac.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lm/lmstudio/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383546
-base-commit: 02032da4af073d0f6110540c8677f16d4be0117f
+diff --git a/pkgs/by-name/lm/lmstudio/package.nix b/pkgs/by-name/lm/lmstudio/package.nix
+index c04fe3d01425..31ff8a8ab549 100644
+--- a/pkgs/by-name/lm/lmstudio/package.nix
++++ b/pkgs/by-name/lm/lmstudio/package.nix
+@@ -2,8 +2,8 @@
+   lib,
+   stdenv,
+   callPackage,
+-  version ? "0.3.6",
+-  rev ? "8",
++  version ? "0.3.11",
++  rev ? "1",
+   ...
+ }@args:
+ let
+@@ -23,6 +23,7 @@ let
+       "aarch64-darwin"
+     ];
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    broken = stdenv.hostPlatform.isDarwin; # Upstream issue: https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/347
+   };
+ in
+ if stdenv.hostPlatform.isDarwin then
+@@ -35,7 +36,7 @@ if stdenv.hostPlatform.isDarwin then
+     url =
+       args.url
+         or "https://installers.lmstudio.ai/darwin/arm64/${version}-${rev}/LM-Studio-${version}-${rev}-arm64.dmg";
+-    hash = args.hash or "sha256-x4IRT1PjBz9eafmwNRyLVq+4/Rkptz6RVWDFdRrGnGY=";
++    hash = args.hash or "sha256-kXH3tAazEtl019IBxuavEI9QUamEH3b6UFYRYAO3Fxs=";
+   }
+ else
+   callPackage ./linux.nix {
+@@ -47,5 +48,5 @@ else
+     url =
+       args.url
+         or "https://installers.lmstudio.ai/linux/x64/${version}-${rev}/LM-Studio-${version}-${rev}-x64.AppImage";
+-    hash = args.hash or "sha256-laROBUr1HLoaQT6rYhhhulR1KZuKczNomKbrXXkDANY=";
++    hash = args.hash or "sha256-T8j0l2ZP53Zc0hgb2EyFeR0mH5YrNlz4UfzN0rO7bKU=";
+   }

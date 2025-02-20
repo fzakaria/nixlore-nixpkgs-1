@@ -1,66 +1,49 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/libftdi: Init module
-Date: Thu, 20 Feb 2025 02:11:55 +0000
-Message-ID: <383534.patch.77a9e5d15549@nixpkgs.nixlore.dev>
-In-Reply-To: <383534@nixpkgs.nixlore.dev>
-References: <383534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpgme: 1.24.1 -> 1.24.2
+Date: Thu, 20 Feb 2025 02:11:56 +0000
+Message-ID: <383535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383534/commits/77a9e5d15549aa546018826c78cb9b7ecd93e646
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383535
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By enabling this module, the ftdi system group is created and udev
-rules from the libftdi package are enabled. Read-/Write access is
-granted to the members of the ftdi group and to seat sessions.
+Changelog: https://dev.gnupg.org/T7524
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+closes https://github.com/NixOS/nixpkgs/pull/381055
+
 ---
- nixos/modules/hardware/libftdi.nix | 23 +++++++++++++++++++++++
- nixos/modules/module-list.nix      |  1 +
- 2 files changed, 24 insertions(+)
- create mode 100644 nixos/modules/hardware/libftdi.nix
 
-diff --git a/nixos/modules/hardware/libftdi.nix b/nixos/modules/hardware/libftdi.nix
-new file mode 100644
-index 000000000000..b79e2ff8c257
---- /dev/null
-+++ b/nixos/modules/hardware/libftdi.nix
-@@ -0,0 +1,23 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.hardware.libftdi;
-+in
-+{
-+  options.hardware.libftdi = {
-+    enable = lib.mkEnableOption "udev rules for devices supported by libftdi";
-+    package = lib.mkPackageOption pkgs "libftdi1" { };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    users.groups.ftdi = { };
-+    services.udev.packages = [ cfg.package ];
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [ felixsinger ];
-+}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 0c7cd28ccf69..9109f068bc0a 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -78,6 +78,7 @@
-   ./hardware/keyboard/zsa.nix
-   ./hardware/ksm.nix
-   ./hardware/ledger.nix
-+  ./hardware/libftdi.nix
-   ./hardware/logitech.nix
-   ./hardware/mcelog.nix
-   ./hardware/network/ath-user-regd.nix
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383535
+base-commit: 4398251f96ade6af56c05fafd98a111664c4ecca

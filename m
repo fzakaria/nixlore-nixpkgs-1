@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openfoam-com: init at 2412 (plus 2406)
-Date: Mon, 17 Feb 2025 09:10:38 +0000
-Message-ID: <329213.c2662485485@nixpkgs.nixlore.dev>
-In-Reply-To: <329213@nixpkgs.nixlore.dev>
-References: <329213@nixpkgs.nixlore.dev>
+Date: Thu, 20 Feb 2025 00:53:49 +0000
+Message-ID: <329213.rc1962594339@nixpkgs.nixlore.dev>
+In-Reply-To: <329213.patch.e1cdf0d0c54b@nixpkgs.nixlore.dev>
+References: <329213@nixpkgs.nixlore.dev> <329213.patch.e1cdf0d0c54b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329213#issuecomment-2662485485
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329213#discussion_r1962594339
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/doc/packages/openfoam-com.section.md b/doc/packages/openfoam-com.section.md
+> @@ -0,0 +1,26 @@
+> +# OpenFOAM (com) {#sec-openfoam-com}
+> +
+> +Unfortunately, OpenFOAM binaries assume you execute them via `bash`, after sourcing `$OPENFOAM_DIR/etc/bashrc`.
+> +To avoid this, binaries from the derivation are wrapped so that they are executed with these requirements.
+> +
+> +Additionaly, most of its binaries are also able to run in parallel via `mpi`.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5217
+Minor typo
+
+```suggestion
+Additionally, most of its binaries are also able to run in parallel via `mpi`.
+```

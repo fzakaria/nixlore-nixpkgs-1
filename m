@@ -1,15 +1,15 @@
 From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] Merge master into staging-next
-Date: Thu, 20 Feb 2025 03:44:46 +0000
-Message-ID: <383547.patch.e20903fa3def@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] Merge staging-next into staging
+Date: Thu, 20 Feb 2025 03:44:47 +0000
+Message-ID: <383547.patch.dfd366680e5d@nixpkgs.nixlore.dev>
 In-Reply-To: <383547@nixpkgs.nixlore.dev>
 References: <383547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383547/commits/e20903fa3def3053d69bab4c8196839ca08a41ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383547/commits/dfd366680e5dbfb97c454ae6b07fca3737a5bc7e
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e20903fa3def3053d69bab4c8196839ca08a41ee is a merge and has no patch of its own.]
+[nixlore: commit dfd366680e5dbfb97c454ae6b07fca3737a5bc7e is a merge and has no patch of its own.]

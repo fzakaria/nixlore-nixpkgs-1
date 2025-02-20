@@ -1,15 +1,47 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 29.0.1 -> 30.0.0
-Date: Thu, 20 Feb 2025 15:15:15 +0000
-Message-ID: <383581.merged.1740064515@nixpkgs.nixlore.dev>
-In-Reply-To: <383581@nixpkgs.nixlore.dev>
-References: <383581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgpu-native: 22.1.0.5 -> 24.0.0.1
+Date: Thu, 20 Feb 2025 15:15:35 +0000
+Message-ID: <383661.c2671803182@nixpkgs.nixlore.dev>
+In-Reply-To: <383661@nixpkgs.nixlore.dev>
+References: <383661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383581
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383661#issuecomment-2671803182
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2d652125759aa57230e36185a058ca8a291e3d8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383661 --package wgpu-native.examples`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wgpu-native.examples
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wgpu-native.examples
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- wgpu-native.examples
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- wgpu-native.examples

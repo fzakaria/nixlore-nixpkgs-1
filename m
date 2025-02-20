@@ -1,15 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "mrfelton" <mrfelton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ufbt: init at 0.2.5, flipperzero-toolchain: init at 39
-Date: Thu, 20 Feb 2025 19:58:54 +0000
-Message-ID: <381255.c2672544172@nixpkgs.nixlore.dev>
-In-Reply-To: <381255@nixpkgs.nixlore.dev>
-References: <381255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dotnet: february 2025 releases
+Date: Thu, 20 Feb 2025 20:04:23 +0000
+Message-ID: <381484.c2672556280@nixpkgs.nixlore.dev>
+In-Reply-To: <381484@nixpkgs.nixlore.dev>
+References: <381484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381255#issuecomment-2672544172
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381484#issuecomment-2672556280
+X-GitHub-Login: mrfelton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll be damned, it worked! I learned something new today. Thank you very much! Can't wait until I can put `ufbt` into my `shell.nix` for the project. 😉 (as soon as you have split your commit and it's merged 😉)
+Hi. Thanks for the work on this. When is this ecxpected to make it into the nixpkgs package feed?

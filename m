@@ -1,42 +1,21 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildRustCrate: make default value for codegenUnits configurable
-Date: Thu, 20 Feb 2025 18:12:02 +0000
-Message-ID: <383716.patch.091a9595f34c@nixpkgs.nixlore.dev>
-In-Reply-To: <383716@nixpkgs.nixlore.dev>
-References: <383716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron-bin: copy over fixes from electron-source, remove no longer needed version conditionals
+Date: Thu, 20 Feb 2025 18:12:07 +0000
+Message-ID: <383706.c2672298118@nixpkgs.nixlore.dev>
+In-Reply-To: <383706@nixpkgs.nixlore.dev>
+References: <383706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383716/commits/091a9595f34cee856026e4451920d14e23ed0852
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383706#issuecomment-2672298118
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/rust/build-rust-crate/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+coming from this comment: https://github.com/NixOS/nixpkgs/issues/380429#issuecomment-2672212315
 
-diff --git a/pkgs/build-support/rust/build-rust-crate/default.nix b/pkgs/build-support/rust/build-rust-crate/default.nix
-index db9c2d784f6b..6b17568a81a6 100644
---- a/pkgs/build-support/rust/build-rust-crate/default.nix
-+++ b/pkgs/build-support/rust/build-rust-crate/default.nix
-@@ -13,6 +13,10 @@
- , cargo
- , jq
- , libiconv
-+# Controls codegen parallelization for all crates.
-+# May be overriden on a per-crate level.
-+# See <https://doc.rust-lang.org/rustc/codegen-options/index.html#codegen-units>
-+, defaultCodegenUnits ? 1
- }:
- 
- let
-@@ -339,7 +343,7 @@ crate_: lib.makeOverridable
-       colors = lib.attrByPath [ "colors" ] "always" crate;
-       extraLinkFlags = lib.concatStringsSep " " (crate.extraLinkFlags or [ ]);
-       edition = crate.edition or null;
--      codegenUnits = if crate ? codegenUnits then crate.codegenUnits else 1;
-+      codegenUnits = if crate ? codegenUnits then crate.codegenUnits else defaultCodegenUnits;
-       extraRustcOpts =
-         lib.optionals (crate ? extraRustcOpts) crate.extraRustcOpts
-           ++ extraRustcOpts_
+This doesnt seem to fix my issue. For me when i try to screenshare i get the vesktop popup at the same time as the KDE Portal, and the vesktop thing just defaults to something without me even using the portal yet.
+
+Meaning as an example, i click the button to start a screenshare, it comes up with the quality options and "Steam" as a window selected, at the same time i get the desktop portal that asks me for the source i want to share, and when i select a source, no matter if the one preselected or not, the portal crashes and thats it.
+
+Current NixOS unstable vesktop and the vesktop from this PR behave the exact same way.

@@ -1,46 +1,86 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] garmindb: init at 3.6.3
-Date: Thu, 20 Feb 2025 04:22:54 +0000
-Message-ID: <383553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.idbutils: init at 1.0.1
+Date: Thu, 20 Feb 2025 04:22:55 +0000
+Message-ID: <383553.patch.4b8fe4554153@nixpkgs.nixlore.dev>
+In-Reply-To: <383553@nixpkgs.nixlore.dev>
+References: <383553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383553/commits/4b8fe45541537d7bba331af2978f643fc02f6d90
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Closes: https://github.com/NixOS/nixpkgs/issues/373652
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
+ .../python-modules/idbutils/default.nix       | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/idbutils/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383553
-base-commit: 704e57610668292f69719e30c7fcf93d63f7238a
+diff --git a/pkgs/development/python-modules/idbutils/default.nix b/pkgs/development/python-modules/idbutils/default.nix
+new file mode 100644
+index 000000000000..6668aa76f7cc
+--- /dev/null
++++ b/pkgs/development/python-modules/idbutils/default.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  sqlalchemy,
++  requests,
++  python-dateutil,
++  tqdm,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "idbutils";
++  version = "1.0.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "tcgoetz";
++    repo = "utilities";
++    tag = version;
++    hash = "sha256-niscY7sURrJ7YcPKbI6ByU03po6Hfxm0gHbvmDa6TgM=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    sqlalchemy
++    requests
++    python-dateutil
++    tqdm
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "idbutils" ];
++
++  meta = {
++    description = "Python utilities useful for database and internal apps";
++    license = lib.licenses.gpl2Only;
++    homepage = "https://github.com/tcgoetz/utilities";
++    maintainers = with lib.maintainers; [ ethancedwards8 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 125ba193228c..a6286077c186 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6262,6 +6262,8 @@ self: super: with self; {
+ 
+   id = callPackage ../development/python-modules/id { };
+ 
++  idbutils = callPackage ../development/python-modules/idbutils { };
++
+   identify = callPackage ../development/python-modules/identify { };
+ 
+   idna = callPackage ../development/python-modules/idna { };

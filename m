@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Lagoja" <Lagoja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] previewqt: add darwin support
-Date: Thu, 20 Feb 2025 13:51:34 +0000
-Message-ID: <382000.merged.1740059494@nixpkgs.nixlore.dev>
-In-Reply-To: <382000@nixpkgs.nixlore.dev>
-References: <382000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devbox: 0.13.7 -> 0.14.0
+Date: Thu, 20 Feb 2025 18:08:53 +0000
+Message-ID: <382040.c2672291075@nixpkgs.nixlore.dev>
+In-Reply-To: <382040@nixpkgs.nixlore.dev>
+References: <382040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382000
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382040#issuecomment-2672291075
+X-GitHub-Login: Lagoja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7effa522f80b26972a3d8d61b84112b0c720154.
+@NickCao can we move this out of draft and merge? I don't have the permissions to do so

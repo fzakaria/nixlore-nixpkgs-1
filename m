@@ -1,27 +1,17 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "matusf" <matusf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/direnv: add xonsh integration
-Date: Thu, 20 Feb 2025 14:16:27 +0000
-Message-ID: <383435.rc1963647729@nixpkgs.nixlore.dev>
-In-Reply-To: <383435.patch.9c22fc4730e4@nixpkgs.nixlore.dev>
-References: <383435@nixpkgs.nixlore.dev> <383435.patch.9c22fc4730e4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kikit: 1.6.0 -> 1.7.0
+Date: Thu, 20 Feb 2025 14:21:43 +0000
+Message-ID: <383480.r2630015812@nixpkgs.nixlore.dev>
+In-Reply-To: <383480@nixpkgs.nixlore.dev>
+References: <383480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383435#discussion_r1963647729
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383480#pullrequestreview-2630015812
+X-GitHub-Login: matusf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/direnv.nix b/nixos/modules/programs/direnv.nix
-> @@ -94,6 +97,19 @@ in
-> [...]
-> +      xonsh = lib.mkIf cfg.enableXonshIntegration {
-> +        extraPackages = ps: [ ps.xonsh.xontribs.xonsh-direnv ];
-> +        config = ''
-> +          if ${
-> +            if cfg.loadInNixShell then
-> +              "True"
-> +            else
-> +              "any(map(lambda s: s.startswith('/nix/store'), __xonsh__.env.get('PATH')))"
+Approved.
 
-Oops, I think I've reversed the condition. Let me change it.
+Reviewed-by: matusf <matusf@users.noreply.github.com>

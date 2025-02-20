@@ -1,17 +1,28 @@
-From: "matusf" <matusf@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kikit: 1.6.0 -> 1.7.0
-Date: Thu, 20 Feb 2025 14:21:43 +0000
-Message-ID: <383480.r2630015812@nixpkgs.nixlore.dev>
-In-Reply-To: <383480@nixpkgs.nixlore.dev>
-References: <383480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veilid: 0.4.1 -> 0.4.3
+Date: Thu, 20 Feb 2025 14:25:57 +0000
+Message-ID: <383529.c2671658791@nixpkgs.nixlore.dev>
+In-Reply-To: <383529@nixpkgs.nixlore.dev>
+References: <383529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383480#pullrequestreview-2630015812
-X-GitHub-Login: matusf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383529#issuecomment-2671658791
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: matusf <matusf@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383529`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- veilid
+- veilid.dev
+- veilid.lib

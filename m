@@ -1,51 +1,51 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/19] pre-commit: remove locale specification in preCheck
-Date: Thu, 20 Feb 2025 22:07:16 +0000
-Message-ID: <383766.patch.261633b66084@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/19] gpodder: Use the buildPythonPackage-provide local specification
+Date: Thu, 20 Feb 2025 22:07:17 +0000
+Message-ID: <383766.patch.e3d6fab83612@nixpkgs.nixlore.dev>
 In-Reply-To: <383766@nixpkgs.nixlore.dev>
 References: <383766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383766/commits/261633b66084ed69380b6511f311932a26caf4f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383766/commits/e3d6fab836121dfb30390e5521e00fad0ddf46eb
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-buildPython* already provides global LANG specification.
-
-Also remove glibcLocale from nativeCheckInputs,
+Also remove glibcLocale from nativeBuildInputs,
 without which the package still builds.
 ---
- pkgs/by-name/pr/pre-commit/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/by-name/gp/gpodder/package.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/by-name/pr/pre-commit/package.nix b/pkgs/by-name/pr/pre-commit/package.nix
-index 9a8d5bd3a662..8c3b9aca06e6 100644
---- a/pkgs/by-name/pr/pre-commit/package.nix
-+++ b/pkgs/by-name/pr/pre-commit/package.nix
-@@ -7,7 +7,6 @@
-   coursier,
-   dotnet-sdk,
-   gitMinimal,
+diff --git a/pkgs/by-name/gp/gpodder/package.nix b/pkgs/by-name/gp/gpodder/package.nix
+index adad02f16cb7..738983a6322f 100644
+--- a/pkgs/by-name/gp/gpodder/package.nix
++++ b/pkgs/by-name/gp/gpodder/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   fetchFromGitHub,
+   gitUpdater,
 -  glibcLocales,
-   go,
-   nodejs,
-   perl,
-@@ -52,7 +51,6 @@ buildPythonApplication rec {
-     [
-       cargo
-       gitMinimal
--      glibcLocales
-       go
-       libiconv # For rust tests on Darwin
-       perl
-@@ -101,7 +99,7 @@ buildPythonApplication rec {
-     + ''
-       export GIT_AUTHOR_NAME=test GIT_COMMITTER_NAME=test \
-              GIT_AUTHOR_EMAIL=test@example.com GIT_COMMITTER_EMAIL=test@example.com \
--             VIRTUALENV_NO_DOWNLOAD=1 PRE_COMMIT_NO_CONCURRENCY=1 LANG=en_US.UTF-8
-+             VIRTUALENV_NO_DOWNLOAD=1 PRE_COMMIT_NO_CONCURRENCY=1
-     ''
-     + lib.optionalString (!i686Linux) ''
-       # Resolve `.NET location: Not found` errors for dotnet tests
+   adwaita-icon-theme,
+   gobject-introspection,
+   gtk3,
+@@ -35,7 +34,6 @@ python311Packages.buildPythonApplication rec {
+   nativeBuildInputs = [
+     intltool
+     wrapGAppsHook3
+-    glibcLocales
+     gobject-introspection
+   ];
+ 
+@@ -73,10 +71,6 @@ python311Packages.buildPythonApplication rec {
+     "share/dbus-1/services/org.gpodder.service"
+   ];
+ 
+-  preBuild = ''
+-    export LC_ALL="en_US.UTF-8"
+-  '';
+-
+   installCheckPhase = ''
+     LC_ALL=C PYTHONPATH=src/:$PYTHONPATH pytest --ignore=tests --ignore=src/gpodder/utilwin32ctypes.py --doctest-modules src/gpodder/util.py src/gpodder/jsonconfig.py
+     LC_ALL=C PYTHONPATH=src/:$PYTHONPATH pytest tests --ignore=src/gpodder/utilwin32ctypes.py --ignore=src/mygpoclient --cov=gpodder

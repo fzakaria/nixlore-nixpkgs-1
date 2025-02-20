@@ -1,51 +1,15 @@
-From: "Winston R. Milling" <Winston@Milli.ng>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] legcord: electron_32 -> electron_34
-Date: Thu, 20 Feb 2025 16:38:13 +0000
-Message-ID: <383696.patch.6596c4d52167@nixpkgs.nixlore.dev>
-In-Reply-To: <383696@nixpkgs.nixlore.dev>
-References: <383696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghostty: add wrapper with configuration
+Date: Thu, 20 Feb 2025 16:40:14 +0000
+Message-ID: <383645.c2672050402@nixpkgs.nixlore.dev>
+In-Reply-To: <383645@nixpkgs.nixlore.dev>
+References: <383645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383696/commits/6596c4d521678b66b88e8f7f9320ce872e85f287
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383645#issuecomment-2672050402
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/legcord/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/le/legcord/package.nix b/pkgs/by-name/le/legcord/package.nix
-index 52bbd5c1e668..dc5f54495fdd 100644
---- a/pkgs/by-name/le/legcord/package.nix
-+++ b/pkgs/by-name/le/legcord/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   pnpm_9,
-   nodejs,
--  electron_32,
-+  electron_34,
-   makeWrapper,
-   copyDesktopItems,
-   makeDesktopItem,
-@@ -42,8 +42,8 @@ stdenv.mkDerivation rec {
- 
-     npm exec electron-builder -- \
-       --dir \
--      -c.electronDist="${electron_32.dist}" \
--      -c.electronVersion="${electron_32.version}"
-+      -c.electronDist="${electron_34.dist}" \
-+      -c.electronVersion="${electron_34.version}"
- 
-     runHook postBuild
-   '';
-@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
- 
-     install -Dm644 "build/icon.png" "$out/share/icons/hicolor/256x256/apps/legcord.png"
- 
--    makeShellWrapper "${lib.getExe electron_32}" "$out/bin/legcord" \
-+    makeShellWrapper "${lib.getExe electron_34}" "$out/bin/legcord" \
-       --add-flags "$out/share/lib/legcord/resources/app.asar" \
-       "''${gappsWrapperArgs[@]}" \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+The maintainers have given justifiable reason for why they do not want to support this kind of configuration mechanism. Please respect that, thank you!

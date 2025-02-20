@@ -1,34 +1,15 @@
-From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xremap: init at 0.10.10
-Date: Thu, 20 Feb 2025 10:21:50 +0000
-Message-ID: <383512.rc1963285975@nixpkgs.nixlore.dev>
-In-Reply-To: <383512.rc1962850830@nixpkgs.nixlore.dev>
-References: <383512@nixpkgs.nixlore.dev> <383512.rc1962850830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.lzextras: 0.1.19 -> 0.2.1
+Date: Thu, 20 Feb 2025 10:28:11 +0000
+Message-ID: <383532.c2671082224@nixpkgs.nixlore.dev>
+In-Reply-To: <383532@nixpkgs.nixlore.dev>
+References: <383532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383512#discussion_r1963285975
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383532#issuecomment-2671082224
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xr/xremap/package.nix b/pkgs/by-name/xr/xremap/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "xremap";
-> +  version = "0.10.5";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "k0kubun";
-> +    repo = "xremap";
-> +    tag = "refs/tags/v${version}";
-
-It does compile without errors though. 
-
-I have chosen `refs/tags` based on this review:
-https://github.com/NixOS/nixpkgs/pull/283278#discussion_r1842554523
-And this PR:
-https://github.com/NixOS/nixpkgs/pull/352641
-
-Still want me to remove?
+@GaetanLepage If you wouldnt mind with this one and the lze update (that one first), this fixes a big bug in the lsp handler, and the other adds some capabilities to lze. Im waiting for these 2 PR to merge the [lzextras branch of nixCats](https://github.com/BirdeeHub/nixCats-nvim/tree/lzextras) so I can make template changes for maintainability reasons and so that I can finally stop thinking about this for a while XD Not having any lifecycle management capabilities was bothering me.

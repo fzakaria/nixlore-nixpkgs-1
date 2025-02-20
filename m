@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.11] ell: 0.69 -> 0.70
-Date: Thu, 20 Feb 2025 11:33:09 +0000
-Message-ID: <383316.merged.1740051189@nixpkgs.nixlore.dev>
-In-Reply-To: <383316@nixpkgs.nixlore.dev>
-References: <383316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml: 2.13.5 -> 2.13.6
+Date: Thu, 20 Feb 2025 11:40:00 +0000
+Message-ID: <383307.r2629593509@nixpkgs.nixlore.dev>
+In-Reply-To: <383307@nixpkgs.nixlore.dev>
+References: <383307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383316
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383307#pullrequestreview-2629593509
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.11 as a892a36c80fcf704d2b2f1b891ea6b985f4f051b.
+Approved.
+
+Thanks.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyvicare: 2.41.0 -> 2.43.1
-Date: Thu, 20 Feb 2025 19:23:08 +0000
-Message-ID: <383367.merged.1740079388@nixpkgs.nixlore.dev>
-In-Reply-To: <383367@nixpkgs.nixlore.dev>
-References: <383367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] garmindb: init at 3.6.3
+Date: Thu, 20 Feb 2025 19:24:32 +0000
+Message-ID: <383553.rc1964212570@nixpkgs.nixlore.dev>
+In-Reply-To: <383553.patch.d9628b894fe6@nixpkgs.nixlore.dev>
+References: <383553@nixpkgs.nixlore.dev> <383553.patch.d9628b894fe6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383367
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383553#discussion_r1964212570
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0152b35f5de203fccf74d5bd4758bfdf4191f15.
+> diff --git a/pkgs/by-name/ga/garmindb/package.nix b/pkgs/by-name/ga/garmindb/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    "tcxfile"
+> +    "idbutils"
+> +  ];
+> +
+> +  meta = {
+> +    description = "Download and parse data from Garmin Connect or a Garmin watch";
+> +    homepage = "https://github.com/tcgoetz/GarminDB";
+> +    license = lib.licenses.gpl2;
+
+Only `gpl2Only` or `gpl2Plus` should be used

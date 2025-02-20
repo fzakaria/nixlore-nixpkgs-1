@@ -1,31 +1,59 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.mathutils: fix on python 3.13
-Date: Thu, 20 Feb 2025 23:14:04 +0000
-Message-ID: <383701.rc1964485679@nixpkgs.nixlore.dev>
-In-Reply-To: <383701.rc1964074983@nixpkgs.nixlore.dev>
-References: <383701@nixpkgs.nixlore.dev> <383701.rc1964074983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] notonoto-35: init at 0.0.3, notonoto-console: init at 0.0.3, notonoto-hs-35: init at 0.0.3, notonoto-hs-console: init at 0.0.3
+Date: Thu, 20 Feb 2025 23:17:23 +0000
+Message-ID: <383615.c2672923224@nixpkgs.nixlore.dev>
+In-Reply-To: <383615@nixpkgs.nixlore.dev>
+References: <383615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383701#discussion_r1964485679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383615#issuecomment-2672923224
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mathutils/default.nix b/pkgs/development/python-modules/mathutils/default.nix
-> @@ -2,16 +2,20 @@
-> [...]
->  
-> -buildPythonPackage rec {
-> +buildPythonPackage {
->    pname = "mathutils";
->    version = "3.3.0";
->    pyproject = true;
->  
-> +  # error: implicit declaration of function ‘_PyLong_AsInt’; did you mean ‘PyLong_AsInt’? [-Wimplicit-function-declaration]
+## `nixpkgs-review` result
 
-No, it is an actual incompatibility with python3.13.
-Compiling with `-Wno-error=implicit-function-declaration` does work, but it fails at import:
-```
-ImportError: /nix/store/s55gnd28an96l7avxyyn7byz5gmqfa6z-python3.13-mathutils-3.3.0/lib/python3.13/site-packages/mathutils.cpython-313-x86_64-linux-gnu.so: undefined symbol: _PyLong_AsInt
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383615`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- notonoto-35
+- notonoto-console
+- notonoto-hs-35
+- notonoto-hs-console
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- notonoto-35
+- notonoto-console
+- notonoto-hs-35
+- notonoto-hs-console
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- notonoto-35
+- notonoto-console
+- notonoto-hs-35
+- notonoto-hs-console
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- notonoto-35
+- notonoto-console
+- notonoto-hs-35
+- notonoto-hs-console

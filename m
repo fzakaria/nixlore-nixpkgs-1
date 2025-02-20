@@ -1,44 +1,66 @@
 From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] libftdi1: Grant seat sessions access to FTDI devices
-Date: Thu, 20 Feb 2025 02:11:54 +0000
-Message-ID: <383534.patch.cc4296617020@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/libftdi: Init module
+Date: Thu, 20 Feb 2025 02:11:55 +0000
+Message-ID: <383534.patch.77a9e5d15549@nixpkgs.nixlore.dev>
 In-Reply-To: <383534@nixpkgs.nixlore.dev>
 References: <383534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383534/commits/cc4296617020886e3541d9a9c21e9f3d0389f4e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383534/commits/77a9e5d15549aa546018826c78cb9b7ecd93e646
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply uaccess to the udev rules granting seat sessions access to the
-devices. Change the rule priority to 60 since they need to be processed
-before 73-seat-late.rules. uaccess does not conflict with group/mode
-configurations.
+By enabling this module, the ftdi system group is created and udev
+rules from the libftdi package are enabled. Read-/Write access is
+granted to the members of the ftdi group and to seat sessions.
 
 Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
- pkgs/by-name/li/libftdi1/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ nixos/modules/hardware/libftdi.nix | 23 +++++++++++++++++++++++
+ nixos/modules/module-list.nix      |  1 +
+ 2 files changed, 24 insertions(+)
+ create mode 100644 nixos/modules/hardware/libftdi.nix
 
-diff --git a/pkgs/by-name/li/libftdi1/package.nix b/pkgs/by-name/li/libftdi1/package.nix
-index be4cb1888e45..c625eed3b4fd 100644
---- a/pkgs/by-name/li/libftdi1/package.nix
-+++ b/pkgs/by-name/li/libftdi1/package.nix
-@@ -74,11 +74,14 @@ stdenv.mkDerivation rec {
-   postPatch = ''
-     substituteInPlace packages/99-libftdi.rules \
-       --replace-fail 'GROUP="plugdev"' 'GROUP="ftdi"'
+diff --git a/nixos/modules/hardware/libftdi.nix b/nixos/modules/hardware/libftdi.nix
+new file mode 100644
+index 000000000000..b79e2ff8c257
+--- /dev/null
++++ b/nixos/modules/hardware/libftdi.nix
+@@ -0,0 +1,23 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
 +
-+    substituteInPlace packages/99-libftdi.rules \
-+      --replace-fail 'GROUP="ftdi"' 'GROUP="ftdi", TAG+="uaccess"'
-   '';
- 
-   postInstall =
-     ''
--      install -Dm644 ../packages/99-libftdi.rules "$out/etc/udev/rules.d/99-libftdi.rules"
-+      install -Dm644 ../packages/99-libftdi.rules "$out/etc/udev/rules.d/60-libftdi.rules"
-     ''
-     + optionalString docSupport ''
-       cp -r doc/man "$out/share/"
++let
++  cfg = config.hardware.libftdi;
++in
++{
++  options.hardware.libftdi = {
++    enable = lib.mkEnableOption "udev rules for devices supported by libftdi";
++    package = lib.mkPackageOption pkgs "libftdi1" { };
++  };
++
++  config = lib.mkIf cfg.enable {
++    users.groups.ftdi = { };
++    services.udev.packages = [ cfg.package ];
++  };
++
++  meta.maintainers = with lib.maintainers; [ felixsinger ];
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 0c7cd28ccf69..9109f068bc0a 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -78,6 +78,7 @@
+   ./hardware/keyboard/zsa.nix
+   ./hardware/ksm.nix
+   ./hardware/ledger.nix
++  ./hardware/libftdi.nix
+   ./hardware/logitech.nix
+   ./hardware/mcelog.nix
+   ./hardware/network/ath-user-regd.nix

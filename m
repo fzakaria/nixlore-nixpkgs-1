@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler: 24.02.0 -> 25.01.0
-Date: Thu, 20 Feb 2025 08:59:34 +0000
-Message-ID: <377536.c2670854050@nixpkgs.nixlore.dev>
-In-Reply-To: <377536@nixpkgs.nixlore.dev>
-References: <377536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpacks: 1.31.0 -> 1.33.0
+Date: Thu, 20 Feb 2025 14:13:39 +0000
+Message-ID: <377273.merged.1740060819@nixpkgs.nixlore.dev>
+In-Reply-To: <377273@nixpkgs.nixlore.dev>
+References: <377273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377536#issuecomment-2670854050
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377273
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`inkscape` fails too: https://paste.glepage.com/raw/snake-crow-tiger
+Merged into master as bbcb77d5cd15a1618b72069c190e40b3fa44accc.

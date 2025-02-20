@@ -1,28 +1,17 @@
 From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] veilid: 0.4.1 -> 0.4.3
-Date: Thu, 20 Feb 2025 14:25:57 +0000
-Message-ID: <383529.c2671658791@nixpkgs.nixlore.dev>
+Date: Thu, 20 Feb 2025 14:26:55 +0000
+Message-ID: <383529.r2630033454@nixpkgs.nixlore.dev>
 In-Reply-To: <383529@nixpkgs.nixlore.dev>
 References: <383529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383529#issuecomment-2671658791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383529#pullrequestreview-2630033454
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 383529`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- veilid
-- veilid.dev
-- veilid.lib
+Reviewed-by: qbit <qbit@users.noreply.github.com>

@@ -1,63 +1,52 @@
-From: "K900" <me@0upti.me>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] separateDebugInfo: fix cleanup, refactor a little
-Date: Thu, 20 Feb 2025 03:45:18 +0000
-Message-ID: <383547.patch.61001472b462@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] xorg.xkeyboardconfig: 2.43 -> 2.44
+Date: Thu, 20 Feb 2025 03:45:19 +0000
+Message-ID: <383547.patch.c3b1bffd9124@nixpkgs.nixlore.dev>
 In-Reply-To: <383547@nixpkgs.nixlore.dev>
 References: <383547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383547/commits/61001472b462eba319151fbbc5e4fb7fc8ca4327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383547/commits/c3b1bffd9124d1ef3bc262b5f390c056cdfdebd8
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- cleanup with --ignore-fail-on-non-empty
-- extract destDir and destFile variables
-- unnest all the subshells
+Changes: https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/blob/xkeyboard-config-2.44/ChangeLog.md
 ---
- .../setup-hooks/separate-debug-info.sh        | 28 +++++++++++--------
- 1 file changed, 16 insertions(+), 12 deletions(-)
+ pkgs/servers/x11/xorg/default.nix   | 6 +++---
+ pkgs/servers/x11/xorg/tarballs.list | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/separate-debug-info.sh b/pkgs/build-support/setup-hooks/separate-debug-info.sh
-index 9cec77b9b0cd..4208aa481d0d 100644
---- a/pkgs/build-support/setup-hooks/separate-debug-info.sh
-+++ b/pkgs/build-support/setup-hooks/separate-debug-info.sh
-@@ -33,21 +33,25 @@ _separateDebugInfo() {
- 
-         # Extract the debug info.
-         echo "separating debug info from $i (build ID $id)"
--        mkdir -p "$dst/${id:0:2}"
-+
-+        destDir=$dst/${id:0:2}
-+        destFile=$dst/${id:0:2}/${id:2}.debug
-+
-+        mkdir -p "$destDir"
-+
-+        if [ -f "$destFile" ]; then
-+            echo "separate-debug-info: warning: multiple files with build id $id found, overwriting"
-+        fi
- 
-         # This may fail, e.g. if the binary is for a different
-         # architecture than we're building for.  (This happens with
-         # firmware blobs in QEMU.)
--        (
--            if [ -f "$dst/${id:0:2}/${id:2}.debug" ]
--            then
--                echo "separate-debug-info: warning: multiple files with build id $id found, overwriting"
--            fi
--            (
--                $OBJCOPY --only-keep-debug "$i" "$dst/${id:0:2}/${id:2}.debug" &&
--                # Also a create a symlink <original-name>.debug.
--                ln -sfn ".build-id/${id:0:2}/${id:2}.debug" "$dst/../$(basename "$i")"
--            )
--        ) || rmdir -p "$dst/${id:0:2}"
-+        if $OBJCOPY --only-keep-debug "$i" "$destFile"; then
-+            # If we succeeded, also a create a symlink <original-name>.debug.
-+            ln -sfn ".build-id/${id:0:2}/${id:2}.debug" "$dst/../$(basename "$i")"
-+        else
-+            # If we failed, try to clean up unnecessary directories
-+            rmdir -p "$dst/${id:0:2}" --ignore-fail-on-non-empty
-+        fi
-     done < <(find "$prefix" -type f -print0 | sort -z)
- }
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 83a61ee2529d..3fc2c5b4ae42 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -3883,11 +3883,11 @@ self: with self; {
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+   xkeyboardconfig = callPackage ({ stdenv, pkg-config, fetchurl, testers }: stdenv.mkDerivation (finalAttrs: {
+     pname = "xkeyboard-config";
+-    version = "2.43";
++    version = "2.44";
+     builder = ./builder.sh;
+     src = fetchurl {
+-      url = "mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.43.tar.xz";
+-      sha256 = "00bcs1yj57jbgw1zcilz6f4rgjaj2k6k87m8kpl4x0rar1ig6468";
++      url = "mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.44.tar.xz";
++      sha256 = "0aillh6pmx5ji5jbqviq007vvg69ahz5832rz941s0xvxqzc7ljl";
+     };
+     hardeningDisable = [ "bindnow" "relro" ];
+     strictDeps = true;
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index 0c7378869811..fc4c1026b084 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -72,7 +72,7 @@ mirror://xorg/individual/app/xwininfo-1.1.6.tar.xz
+ mirror://xorg/individual/app/xwud-1.0.7.tar.xz
+ mirror://xorg/individual/data/xbitmaps-1.1.3.tar.xz
+ mirror://xorg/individual/data/xcursor-themes-1.0.7.tar.xz
+-mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.43.tar.xz
++mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.44.tar.xz
+ mirror://xorg/individual/doc/xorg-docs-1.7.3.tar.xz
+ mirror://xorg/individual/doc/xorg-sgml-doctools-1.12.1.tar.xz
+ mirror://xorg/individual/driver/xf86-input-evdev-2.11.0.tar.xz

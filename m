@@ -1,15 +1,27 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "f0x52" <f0x52@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jj-fzf: init at 0.25.0
-Date: Thu, 20 Feb 2025 16:43:11 +0000
-Message-ID: <353879.c2672058321@nixpkgs.nixlore.dev>
-In-Reply-To: <353879@nixpkgs.nixlore.dev>
-References: <353879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netbird: rework server and include new component
+Date: Thu, 20 Feb 2025 18:10:55 +0000
+Message-ID: <354032.rc1964116518@nixpkgs.nixlore.dev>
+In-Reply-To: <354032.patch.e9b138453b96@nixpkgs.nixlore.dev>
+References: <354032@nixpkgs.nixlore.dev> <354032.patch.e9b138453b96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353879#issuecomment-2672058321
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354032#discussion_r1964116518
+X-GitHub-Login: f0x52
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much!
+> diff --git a/nixos/modules/services/networking/netbird/server.nix b/nixos/modules/services/networking/netbird/server.nix
+> @@ -53,31 +52,35 @@ in
+> [...]
+>        signal = {
+> -        domain = mkDefault cfg.domain;
+>          enable = mkDefault cfg.enable;
+> -        enableNginx = mkDefault cfg.enableNginx;
+> +      };
+> +
+> +      relay = {
+> +        settings.NB_EXPOSED_ADDRESS = mkDefault "rel://${cfg.domain}/${builtins.toString cfg.relay.port}";
+
+there's a typo in this default, the separator should be `:` (`${cfg.domain}:${...}`) instead of a `/`

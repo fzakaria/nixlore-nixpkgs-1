@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] treewide: deprecate Plasma 5
-Date: Thu, 20 Feb 2025 14:49:54 +0000
-Message-ID: <383664.rc1963712928@nixpkgs.nixlore.dev>
-In-Reply-To: <383664.patch.d443c67c274d@nixpkgs.nixlore.dev>
-References: <383664@nixpkgs.nixlore.dev> <383664.patch.d443c67c274d@nixpkgs.nixlore.dev>
+Date: Thu, 20 Feb 2025 14:50:58 +0000
+Message-ID: <383664.rc1963715143@nixpkgs.nixlore.dev>
+In-Reply-To: <383664.rc1963712928@nixpkgs.nixlore.dev>
+References: <383664@nixpkgs.nixlore.dev> <383664.rc1963712928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383664#discussion_r1963712928
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383664#discussion_r1963715143
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +- Plasma 5 and Qt 5 based versions of associated software are deprecated in NixOS 25.05, and will be removed in NixOS 25.11. Users are encouraged to upgrade to Plasma 6.
 
-You mean qt5 versions of the plasma software not qt5 software in general, right?
+Yes, thus "associated".

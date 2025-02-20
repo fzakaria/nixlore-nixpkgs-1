@@ -1,65 +1,47 @@
-From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
+From: "9R" <9R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pydal: 20241204.1 -> 20250215.2
-Date: Thu, 20 Feb 2025 11:41:51 +0000
-Message-ID: <383632.patch.5e7b18da59aa@nixpkgs.nixlore.dev>
-In-Reply-To: <383632@nixpkgs.nixlore.dev>
-References: <383632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-custom-components.moonraker: 1.5.1 -> 1.6.0
+Date: Thu, 20 Feb 2025 11:43:23 +0000
+Message-ID: <383633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383632/commits/5e7b18da59aab2f11e7eb09cd43e336ded09af22
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383633
+X-GitHub-Login: 9R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydal/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+Apply upstream version update.
+Tested basic functionality. Works as expected
+## Things done
 
-diff --git a/pkgs/development/python-modules/pydal/default.nix b/pkgs/development/python-modules/pydal/default.nix
-index cb5cc6120748..58d448b13a17 100644
---- a/pkgs/development/python-modules/pydal/default.nix
-+++ b/pkgs/development/python-modules/pydal/default.nix
-@@ -3,26 +3,30 @@
-   buildPythonPackage,
-   fetchPypi,
-   pytestCheckHook,
-+  pythonAtLeast,
-   pythonOlder,
-   setuptools,
-+  legacy-cgi,
- }:
- 
- buildPythonPackage rec {
-   pname = "pydal";
--  version = "20241204.1";
--  format = "pyproject";
-+  version = "20250215.2";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-G6H55Si5heI09bOs/Z1UmZi0T37XrnR7no1K0wR79RE=";
-+    hash = "sha256-FbykqwXXCse8CPD6Dm/w5I8lco5XWLH3BlJJtHuU8Vk=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  checkInputs = lib.optionals (pythonAtLeast "3.13") [ legacy-cgi ];
-+
-   pytestFlagsArray = [
-     "tests/*.py"
-     # these tests already seem to be broken on the upstream
-@@ -32,6 +36,7 @@ buildPythonPackage rec {
-     "--deselect=tests/nosql.py::TestExpressions::testRun"
-     "--deselect=tests/nosql.py::TestImportExportUuidFields::testRun"
-     "--deselect=tests/nosql.py::TestConnection::testRun"
-+    "--deselect=tests/restapi.py::TestRestAPI::test_search"
-     "--deselect=tests/validation.py::TestValidateAndInsert::testRun"
-     "--deselect=tests/validation.py::TestValidateUpdateInsert::testRun"
-     "--deselect=tests/validators.py::TestValidators::test_IS_IN_DB"
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383633
+base-commit: 2d1f829b2924c788640e50573a86a25a78bdb36f

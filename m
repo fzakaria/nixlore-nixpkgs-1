@@ -1,17 +1,22 @@
-From: "cything" <cything@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghost-cli: 1.26.1 -> 1.27.0
-Date: Thu, 20 Feb 2025 00:48:07 +0000
-Message-ID: <383182.r2628321763@nixpkgs.nixlore.dev>
-In-Reply-To: <383182@nixpkgs.nixlore.dev>
-References: <383182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkhtml: Fix compile error
+Date: Thu, 20 Feb 2025 00:54:12 +0000
+Message-ID: <383120.c2670118156@nixpkgs.nixlore.dev>
+In-Reply-To: <383120@nixpkgs.nixlore.dev>
+References: <383120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383182#pullrequestreview-2628321763
-X-GitHub-Login: cything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383120#issuecomment-2670118156
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Since the project is very dead, out of curiosity do you rely on packages that requires gtkhtml (xiphos?)
 
-Reviewed-by: cything <cything@users.noreply.github.com>
+Yes. I'm also part of the upstream Xiphos development team.
+
+> 
+> Can you also add a short comment above the `./typecast.diff` line mentioning the patch is for fixing GCC 14 build?
+
+Ah. I figured it was a GCC change since it has compiled fine for the past dozen years, but didn't know exactly which version. I'll add a comment to that effect.

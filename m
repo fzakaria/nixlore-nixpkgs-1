@@ -1,86 +1,54 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python312Packages.{proton-vpn-api-core,proton-vpn-network-manager}: Fix import tests
-Date: Fri, 21 Feb 2025 22:09:46 +0000
-Message-ID: <384058.patch.9537bd50fb93@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] protonvpn-gui: Add missing dep
+Date: Fri, 21 Feb 2025 22:09:47 +0000
+Message-ID: <384058.patch.15ffdcd46fb0@nixpkgs.nixlore.dev>
 In-Reply-To: <384058@nixpkgs.nixlore.dev>
 References: <384058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384058/commits/9537bd50fb933cdc6118859a9d2e2e85e8efa4db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384058/commits/15ffdcd46fb0755dc00888d2033e6df513359b66
 X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When pyxdg is available the dirs will use xdg vars
-
-https://www.github.com/ProtonVPN/python-proton-core/blob/e87d1e3b5fc70883adc02ef2e2d9b0eb360b83ba/proton/utils/environment.py#L56-L102
+https://www.github.com/ProtonVPN/proton-vpn-gtk-app/blob/1d44f9aa7e4239685c1759bf9c106b3a14708e76/proton/vpn/app/gtk/__init__.py#L31
 ---
- .../python-modules/proton-vpn-api-core/default.nix            | 4 ++++
- .../python-modules/proton-vpn-network-manager/default.nix     | 4 ++++
- 2 files changed, 8 insertions(+)
+ .../networking/protonvpn-gui/default.nix        | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/proton-vpn-api-core/default.nix b/pkgs/development/python-modules/proton-vpn-api-core/default.nix
-index 0142603b9e50..0361703a9df8 100644
---- a/pkgs/development/python-modules/proton-vpn-api-core/default.nix
-+++ b/pkgs/development/python-modules/proton-vpn-api-core/default.nix
-@@ -12,6 +12,7 @@
-   pytest-asyncio,
-   requests,
-   sentry-sdk,
-+  pyxdg,
-   distro,
-   pytestCheckHook,
-   pytest-cov-stub,
-@@ -40,6 +41,7 @@ buildPythonPackage rec {
-     pynacl
-     proton-core
-     sentry-sdk
-+    pyxdg
+diff --git a/pkgs/applications/networking/protonvpn-gui/default.nix b/pkgs/applications/networking/protonvpn-gui/default.nix
+index 8edfbade14ee..3bc4d3be4d81 100644
+--- a/pkgs/applications/networking/protonvpn-gui/default.nix
++++ b/pkgs/applications/networking/protonvpn-gui/default.nix
+@@ -5,6 +5,7 @@
+   gobject-introspection,
+   setuptools,
+   wrapGAppsHook3,
++  libnotify,
+   dbus-python,
+   packaging,
+   proton-core,
+@@ -37,12 +38,16 @@ buildPythonApplication rec {
+     wrapGAppsHook3
    ];
  
-   pythonImportsCheck = [
-@@ -59,9 +61,11 @@ buildPythonPackage rec {
-     pytest-cov-stub
-   ];
+-  buildInputs = lib.optionals withIndicator [
+-    # Adds AppIndicator3 namespace
+-    libappindicator-gtk3
+-    # Adds AyatanaAppIndicator3 namespace
+-    libayatana-appindicator
+-  ];
++  buildInputs =
++    [
++      libnotify # gir typelib is used
++    ]
++    ++ lib.optionals withIndicator [
++      # Adds AppIndicator3 namespace
++      libappindicator-gtk3
++      # Adds AyatanaAppIndicator3 namespace
++      libayatana-appindicator
++    ];
  
-+  # Needed for `pythonImportsCheck`, `preCheck` happens between `pythonImportsCheckPhase` and `pytestCheckPhase`.
-   postInstall = ''
-     # Needed for Permission denied: '/homeless-shelter'
-     export HOME=$(mktemp -d)
-+    export XDG_RUNTIME_DIR=$(mktemp -d)
-   '';
- 
-   disabledTests = [
-diff --git a/pkgs/development/python-modules/proton-vpn-network-manager/default.nix b/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
-index 61abc0ab426f..937c54b5c103 100644
---- a/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
-+++ b/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
-@@ -12,6 +12,7 @@
-   proton-vpn-local-agent,
-   pycairo,
-   pygobject3,
-+  pyxdg,
-   pytest-asyncio,
-   pytestCheckHook,
-   pytest-cov-stub,
-@@ -46,6 +47,7 @@ buildPythonPackage rec {
-     proton-vpn-local-agent
-     pycairo
-     pygobject3
-+    pyxdg
-   ];
- 
-   postPatch = ''
-@@ -67,9 +69,11 @@ buildPythonPackage rec {
-     pytest-asyncio
-   ];
- 
-+  # Needed for `pythonImportsCheck`, `preCheck` happens between `pythonImportsCheckPhase` and `pytestCheckPhase`.
-   preCheck = ''
-     # Needed for Permission denied: '/homeless-shelter'
-     export HOME=$(mktemp -d)
-+    export XDG_RUNTIME_DIR=$(mktemp -d)
-   '';
- 
-   meta = {
+   build-system = [
+     setuptools

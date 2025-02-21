@@ -1,36 +1,52 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] python313Packages.monero: migrate to pythonRelaxDepsHook
-Date: Fri, 21 Feb 2025 17:05:07 +0000
-Message-ID: <383991.patch.4a59a4053a89@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] python313Packages.openshift: migrate to pythonRelaxDepsHook
+Date: Fri, 21 Feb 2025 17:05:08 +0000
+Message-ID: <383991.patch.bc462c101b04@nixpkgs.nixlore.dev>
 In-Reply-To: <383991@nixpkgs.nixlore.dev>
 References: <383991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383991/commits/4a59a4053a899d2b3f2ce5f73be0368a285e3807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383991/commits/bc462c101b0481e99e942acb6364e169ec8a207d
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/monero/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/openshift/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/monero/default.nix b/pkgs/development/python-modules/monero/default.nix
-index 4fdab49a521e..af2afd3d7502 100644
---- a/pkgs/development/python-modules/monero/default.nix
-+++ b/pkgs/development/python-modules/monero/default.nix
-@@ -25,11 +25,8 @@ buildPythonPackage rec {
-     hash = "sha256-WIF3pFBOLgozYTrQHLzIRgSlT3dTZTe+7sF/dVjVdTo=";
+diff --git a/pkgs/development/python-modules/openshift/default.nix b/pkgs/development/python-modules/openshift/default.nix
+index f1ea8488995b..4afdab81fee8 100644
+--- a/pkgs/development/python-modules/openshift/default.nix
++++ b/pkgs/development/python-modules/openshift/default.nix
+@@ -8,6 +8,7 @@
+   six,
+   python-string-utils,
+   pytest-bdd,
++  pytest-cov-stub,
+   pytestCheckHook,
+ }:
+ 
+@@ -23,12 +24,7 @@ buildPythonPackage rec {
+     hash = "sha256-uLfewj7M8KNs3oL1AM18sR/WhAR2mvBfqadyhR73FP0=";
    };
  
 -  postPatch = ''
 -    substituteInPlace requirements.txt \
--      --replace 'pynacl~=1.4' 'pynacl>=1.4' \
--      --replace 'ipaddress' ""
+-      --replace "kubernetes ~= 12.0" "kubernetes"
+-
+-    sed -i '/--cov/d' setup.cfg
 -  '';
-+  pythonRelaxDeps = [ "pynacl" ];
-+  pythonRemoveDeps = [ "ipaddress" ];
++  pythonRelaxDeps = [ "kubernetes" ];
  
-   pythonImportsCheck = [ "monero" ];
+   propagatedBuildInputs = [
+     jinja2
+@@ -42,6 +38,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytest-bdd
++    pytest-cov-stub
+     pytestCheckHook
+   ];
  

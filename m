@@ -1,27 +1,29 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.dyld: reinit at 1241.17
-Date: Fri, 21 Feb 2025 00:38:21 +0000
-Message-ID: <383137.rc1964560717@nixpkgs.nixlore.dev>
-In-Reply-To: <383137.patch.9420d0686124@nixpkgs.nixlore.dev>
-References: <383137@nixpkgs.nixlore.dev> <383137.patch.9420d0686124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kmidimon: init at 1.4.1
+Date: Fri, 21 Feb 2025 00:38:28 +0000
+Message-ID: <383204.rc1964560977@nixpkgs.nixlore.dev>
+In-Reply-To: <383204.patch.507dc2767776@nixpkgs.nixlore.dev>
+References: <383204@nixpkgs.nixlore.dev> <383204.patch.507dc2767776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383137#discussion_r1964560717
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383204#discussion_r1964560977
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0001-Disable-kdebug-trace.patch b/pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0001-Disable-kdebug-trace.patch
-> @@ -0,0 +1,108 @@
+> diff --git a/pkgs/by-name/km/kmidimon/package.nix b/pkgs/by-name/km/kmidimon/package.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +index 1e6e3027d9..bac62cf72d 100644
-> +--- a/dyld/Tracing.h
-> ++++ b/dyld/Tracing.h
-> +@@ -31,29 +31,25 @@
-> + #include <mach-o/loader.h>
-> + #include <TargetConditionals.h>
-> + #include "Defines.h"
-> +-#if TARGET_OS_EXCLAVEKIT
+> +  buildInputs = [
+> +    qt6.qtbase
+> +    qt6.qttools
+> +    qt6.qt5compat
+> +    alsa-lib
+> +    kdePackages.drumstick
+> +  ];
+> +
 
-nit: this could just be changed to `#if 1`
+```suggestion
+passthru.updateScript = nix-update-script { };
+```

@@ -1,24 +1,23 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Enable update scripts for several packages
-Date: Fri, 21 Feb 2025 04:06:06 +0000
-Message-ID: <383830.rc1964801917@nixpkgs.nixlore.dev>
-In-Reply-To: <383830.patch.6d3444f8140f@nixpkgs.nixlore.dev>
-References: <383830@nixpkgs.nixlore.dev> <383830.patch.6d3444f8140f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.genAttrs: make argument's order curry-friendly
+Date: Fri, 21 Feb 2025 04:08:46 +0000
+Message-ID: <383812.c2673357957@nixpkgs.nixlore.dev>
+In-Reply-To: <383812@nixpkgs.nixlore.dev>
+References: <383812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383830#discussion_r1964801917
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383812#issuecomment-2673357957
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flashprog/package.nix b/pkgs/by-name/fl/flashprog/package.nix
-> @@ -60,6 +61,11 @@ stdenv.mkDerivation (finalAttrs: {
->      install -Dm644 util/50-flashprog.rules "$out/lib/udev/rules.d/50-flashprog.rules"
->    '';
->  
-> +  passthru.updateScript = gitUpdater {
+It's worth noting that in many cases, the current form is quite a bit nicer, since it allows the function body to follow in a way that is syntactically pleasing.
 
-https://github.com/NixOS/nixpkgs/pull/383218
+```
+lib.genAttrs foo (bar: {
+  foobar = "foo-${bar}";
+})
+```
 
-This first pass is removing gitUpdater without arguments. But it seems that the proposal is to also replace ones that take parameters. It might be something worth considering?
+But that's not the most important thing. IMO this change only creates *more* confusion. If this PR were merged and I hadn't seen it, I would be very confused seeing code using the newly allowed form. Not to mention, this sort of loose typing is generally considered undesirable. I do not think the convention of having the function as the first argument is as important as these other considerations.

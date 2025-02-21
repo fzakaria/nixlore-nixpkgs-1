@@ -1,46 +1,43 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/25] python313Packages.aioconsole: migrate to pytest-cov-stub
-Date: Fri, 21 Feb 2025 18:22:13 +0000
-Message-ID: <384002.patch.f23eb9024986@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/25] python313Packages.aiocron: migrate to pytest-cov-stub
+Date: Fri, 21 Feb 2025 18:22:14 +0000
+Message-ID: <384002.patch.edd64ce6233e@nixpkgs.nixlore.dev>
 In-Reply-To: <384002@nixpkgs.nixlore.dev>
 References: <384002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384002/commits/f23eb90249860e1d28e605b9ace531864b364f5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384002/commits/edd64ce6233ee808e7b8b96e0f0cce8ca0ed40d3
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aioconsole/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/aiocron/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/aioconsole/default.nix b/pkgs/development/python-modules/aioconsole/default.nix
-index fd057e035489..d4a473ebeefe 100644
---- a/pkgs/development/python-modules/aioconsole/default.nix
-+++ b/pkgs/development/python-modules/aioconsole/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   pytest-asyncio,
-+  pytest-cov-stub,
+diff --git a/pkgs/development/python-modules/aiocron/default.nix b/pkgs/development/python-modules/aiocron/default.nix
+index 0701fdab407a..a6a14212c761 100644
+--- a/pkgs/development/python-modules/aiocron/default.nix
++++ b/pkgs/development/python-modules/aiocron/default.nix
+@@ -7,6 +7,7 @@
+   croniter,
+   tzlocal,
    pytestCheckHook,
-   pythonOlder,
-   setuptools,
-@@ -32,13 +33,14 @@ buildPythonPackage rec {
++  pytest-cov-stub,
+ }:
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail " --cov aioconsole --strict-markers --count 2 -vv" ""
-+      --replace-fail " --strict-markers --count 2 -vv" ""
-   '';
- 
-   build-system = [ setuptools ];
+ buildPythonPackage rec {
+@@ -28,11 +29,11 @@ buildPythonPackage rec {
  
    nativeCheckInputs = [
-     pytest-asyncio
-+    pytest-cov-stub
      pytestCheckHook
++    pytest-cov-stub
+     tzlocal
    ];
+ 
+   postPatch = ''
+-    sed -i "/--cov/d" setup.cfg
+     sed -i "/--ignore/d" setup.cfg
+   '';
  

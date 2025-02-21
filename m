@@ -1,27 +1,21 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "Jegp" <Jegp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imager: init at 4.4-01
-Date: Fri, 21 Feb 2025 11:20:32 +0000
-Message-ID: <367248.rc1965317391@nixpkgs.nixlore.dev>
-In-Reply-To: <367248.rc1963911181@nixpkgs.nixlore.dev>
-References: <367248@nixpkgs.nixlore.dev> <367248.rc1963911181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morgen: 3.5.9 -> 3.6.6
+Date: Fri, 21 Feb 2025 13:21:16 +0000
+Message-ID: <367347.c2674540666@nixpkgs.nixlore.dev>
+In-Reply-To: <367347@nixpkgs.nixlore.dev>
+References: <367347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367248#discussion_r1965317391
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367347#issuecomment-2674540666
+X-GitHub-Login: Jegp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/imager/package.nix b/pkgs/by-name/im/imager/package.nix
-> @@ -0,0 +1,111 @@
-> [...]
-> +  env.GAG_CPP = lib.optionalString stdenv.hostPlatform.isDarwin "${gfortran.outPath}/bin/cpp";
-> +
-> +  NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin (
-> +    with darwin.apple_sdk.frameworks; "-F${CoreFoundation}/Library/Frameworks"
-> +  );
-> +
-> +  configurePhase = ''
-> +    substituteInPlace utilities/main/gag-makedepend.pl --replace-fail '/usr/bin/perl' ${lib.getExe perl}
+> > Branch has been updated with latest version of Morgen, 3.6.6
+> 
+> Please rebase, merge commits aren't allowed! 
 
-Thanks for the suggestion. Fixed with  d97e9f75fd007de1db8744fcbd47bc4c40cc78f6
+Turns out that rebasing was a pretty poor strategy. It added a ton of partial or unresolved commits. Which surprises me, because I would assume nixpkgs commit history shouldn't contain that kind of discrepancies. Do you know why that's the case?
+
+Anyway, I reset to `nixpkgs` master and cherry-picked the commit for Morgen. So it should be up-to-date now.

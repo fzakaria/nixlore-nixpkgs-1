@@ -1,40 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python312Packages.google-cloud-bigquery-logging: 1.6.0 -> 1.6.1
-Date: Fri, 21 Feb 2025 02:54:54 +0000
-Message-ID: <383826.patch.1f884ce0c92f@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python312Packages.google-cloud-resource-manager: 1.14.0 -> 1.14.1
+Date: Fri, 21 Feb 2025 02:54:55 +0000
+Message-ID: <383826.patch.030902c4b87d@nixpkgs.nixlore.dev>
 In-Reply-To: <383826@nixpkgs.nixlore.dev>
 References: <383826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383826/commits/1f884ce0c92fc4add54f14c7a0a8b75027d8323b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383826/commits/030902c4b87db3bab0486138b2d855122e46a686
 X-GitHub-Login: siphc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-bigquery-logging/default.nix  | 4 ++--
+ .../python-modules/google-cloud-resource-manager/default.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-bigquery-logging/default.nix b/pkgs/development/python-modules/google-cloud-bigquery-logging/default.nix
-index 623a6c202b19..80b248980c46 100644
---- a/pkgs/development/python-modules/google-cloud-bigquery-logging/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-bigquery-logging/default.nix
+diff --git a/pkgs/development/python-modules/google-cloud-resource-manager/default.nix b/pkgs/development/python-modules/google-cloud-resource-manager/default.nix
+index 302b313e370a..b4dd40f0c6a3 100644
+--- a/pkgs/development/python-modules/google-cloud-resource-manager/default.nix
++++ b/pkgs/development/python-modules/google-cloud-resource-manager/default.nix
 @@ -15,7 +15,7 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-bigquery-logging";
--  version = "1.6.0";
-+  version = "1.6.1";
+   pname = "google-cloud-resource-manager";
+-  version = "1.14.0";
++  version = "1.14.1";
    pyproject = true;
  
    disabled = pythonOlder "3.7";
 @@ -23,7 +23,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "google_cloud_bigquery_logging";
+     pname = "google_cloud_resource_manager";
      inherit version;
--    hash = "sha256-xcYpIj1xSrNOfBirrlJwc4ccLU9iI2XSz1Bl//EQt1Q=";
-+    hash = "sha256-gkozSu9UENr/4LRmHdS+efRH8t63ZO64zAx7i2cT51E=";
+-    hash = "sha256-2qcKOkcEdZ0x+BLtIh47b3tmCvMMeGLkoAYOqRKR2zA=";
++    hash = "sha256-QenlRqqgPVFgzfojQdvoHvdZZwbDAKiblMQp8fNBH4c=";
    };
  
    build-system = [ setuptools ];

@@ -1,53 +1,49 @@
-From: "adamjhf" <git@freeth.dev>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] htmx-lsp2: init at 0.1.4
-Date: Fri, 21 Feb 2025 08:42:18 +0000
-Message-ID: <383864.patch.cf906a75317b@nixpkgs.nixlore.dev>
-In-Reply-To: <383864@nixpkgs.nixlore.dev>
-References: <383864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.orbax-checkpoint: 0.11.4 -> 0.11.6
+Date: Fri, 21 Feb 2025 08:45:39 +0000
+Message-ID: <383865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383864/commits/cf906a75317b5ac92750119fe361170a193af321
-X-GitHub-Login: adamjhf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383865
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-review points
----
- pkgs/by-name/ht/htmx-lsp2/package.nix | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 pkgs/by-name/ht/htmx-lsp2/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/ht/htmx-lsp2/package.nix b/pkgs/by-name/ht/htmx-lsp2/package.nix
-new file mode 100644
-index 000000000000..dd5ef8c5675d
---- /dev/null
-+++ b/pkgs/by-name/ht/htmx-lsp2/package.nix
-@@ -0,0 +1,27 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "htmx-lsp2";
-+  version = "0.1.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "uros-5";
-+    repo = "htmx-lsp2";
-+    tag = "v${version}";
-+    hash = "sha256-Okd4jPCZvVDWIXj7aRLRnrUOT0mD3rBr6VDEgoWXRZE=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-NDse9cgwnPDziVgPz7KBwoZcttypSB98EGoK4zN4tG4=";
-+
-+  meta = {
-+    description = "Language server implementation for HTMX, a successor to htmx-lsp";
-+    homepage = "https://github.com/uros-5/htmx-lsp2";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ adamjhf ];
-+    mainProgram = "htmx-lsp2";
-+  };
-+}
+Changelog: https://github.com/google/orbax/blob/v0.11.6/checkpoint/CHANGELOG.md
+
+cc @fab
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383865
+base-commit: d12aeacded338717f4b068a48c2f9151f87a43c1

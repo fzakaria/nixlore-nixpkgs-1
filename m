@@ -1,43 +1,48 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/25] python313Packages.aiocron: migrate to pytest-cov-stub
-Date: Fri, 21 Feb 2025 18:22:14 +0000
-Message-ID: <384002.patch.edd64ce6233e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/25] python313Packages.aiohttp-jinja2: migrate to pytest-cov-stub
+Date: Fri, 21 Feb 2025 18:22:15 +0000
+Message-ID: <384002.patch.ebb633f3cda9@nixpkgs.nixlore.dev>
 In-Reply-To: <384002@nixpkgs.nixlore.dev>
 References: <384002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384002/commits/edd64ce6233ee808e7b8b96e0f0cce8ca0ed40d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384002/commits/ebb633f3cda9b6f221db98e52abcf0948fe6f243
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiocron/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/aiohttp-jinja2/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiocron/default.nix b/pkgs/development/python-modules/aiocron/default.nix
-index 0701fdab407a..a6a14212c761 100644
---- a/pkgs/development/python-modules/aiocron/default.nix
-+++ b/pkgs/development/python-modules/aiocron/default.nix
-@@ -7,6 +7,7 @@
-   croniter,
-   tzlocal,
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/aiohttp-jinja2/default.nix b/pkgs/development/python-modules/aiohttp-jinja2/default.nix
+index 080e154ef496..57af49298227 100644
+--- a/pkgs/development/python-modules/aiohttp-jinja2/default.nix
++++ b/pkgs/development/python-modules/aiohttp-jinja2/default.nix
+@@ -5,6 +5,7 @@
+   fetchPypi,
+   jinja2,
+   pytest-aiohttp,
 +  pytest-cov-stub,
- }:
- 
- buildPythonPackage rec {
-@@ -28,11 +29,11 @@ buildPythonPackage rec {
+   pytestCheckHook,
+   pythonOlder,
+   setuptools,
+@@ -31,16 +32,12 @@ buildPythonPackage rec {
  
    nativeCheckInputs = [
-     pytestCheckHook
+     pytest-aiohttp
 +    pytest-cov-stub
-     tzlocal
+     pytestCheckHook
    ];
  
-   postPatch = ''
--    sed -i "/--cov/d" setup.cfg
-     sed -i "/--ignore/d" setup.cfg
-   '';
+   __darwinAllowLocalNetworking = true;
  
+-  postPatch = ''
+-    substituteInPlace pytest.ini \
+-      --replace-fail "--cov=aiohttp_jinja2/ --cov=tests/ --cov-report term" ""
+-  '';
+-
+   pytestFlagsArray = [
+     "-W"
+     "ignore::DeprecationWarning"

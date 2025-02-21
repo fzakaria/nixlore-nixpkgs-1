@@ -1,19 +1,59 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] changie: 1.19.1 -> 1.21.1
-Date: Fri, 21 Feb 2025 10:43:46 +0000
-Message-ID: <383879.r2632675541@nixpkgs.nixlore.dev>
-In-Reply-To: <383879@nixpkgs.nixlore.dev>
-References: <383879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytest-examples: skip failing tests
+Date: Fri, 21 Feb 2025 10:44:37 +0000
+Message-ID: <383886.c2674207785@nixpkgs.nixlore.dev>
+In-Reply-To: <383886@nixpkgs.nixlore.dev>
+References: <383886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383879#pullrequestreview-2632675541
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383886#issuecomment-2674207785
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-@NixOS/nixpkgs-merge-bot merge
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Command: `nixpkgs-review pr 383886`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python313Packages.pytest-examples
+- python313Packages.pytest-examples.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python313Packages.pytest-examples
+- python313Packages.pytest-examples.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python313Packages.pytest-examples
+- python313Packages.pytest-examples.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python313Packages.pytest-examples
+- python313Packages.pytest-examples.dist

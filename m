@@ -1,59 +1,29 @@
-From: "Sean Gilligan" <sean@msgilligan.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jextract 2024-03-13 -> 2025-01-22 (JDK 23)
-Date: Fri, 21 Feb 2025 19:53:33 +0000
-Message-ID: <384028.patch.4e0a1d36bbda@nixpkgs.nixlore.dev>
-In-Reply-To: <384028@nixpkgs.nixlore.dev>
-References: <384028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.atproto: init at 0.0.59
+Date: Fri, 21 Feb 2025 19:55:20 +0000
+Message-ID: <383978.rc1966097410@nixpkgs.nixlore.dev>
+In-Reply-To: <383978.patch.5b70ebc53679@nixpkgs.nixlore.dev>
+References: <383978@nixpkgs.nixlore.dev> <383978.patch.5b70ebc53679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384028/commits/4e0a1d36bbda831c24a3558e062c7d73ffb3deb0
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383978#discussion_r1966097410
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to the working JDK 23-based build from upstream.
-Fix the `jdk_home` Gradle flag to match upstream.
-Remove `broken = true`
----
- pkgs/by-name/je/jextract/package.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/development/python-modules/atproto/default.nix b/pkgs/development/python-modules/atproto/default.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +  format = "pyproject";
+> +  disabled = pythonOlder "3.8";
+> +
+> +  # use GitHub, pypi does not include tests
+> +  src = fetchFromGitHub {
+> +    owner = "MarshalX";
+> +    repo = "atproto";
+> +    rev = "v${version}";
 
-diff --git a/pkgs/by-name/je/jextract/package.nix b/pkgs/by-name/je/jextract/package.nix
-index 65c28acc2e4c..4cd2aca40317 100644
---- a/pkgs/by-name/je/jextract/package.nix
-+++ b/pkgs/by-name/je/jextract/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation {
-   pname = "jextract";
--  version = "unstable-2024-03-13";
-+  version = "unstable-2025-01-22";
- 
-   src = fetchFromGitHub {
-     owner = "openjdk";
-     repo = "jextract";
--    rev = "b9ec8879cff052b463237fdd76382b3a5cd8ff2b";
--    hash = "sha256-+4AM8pzXPIO/CS3+Rd/jJf2xDvAo7K7FRyNE8rXvk5U=";
-+    rev = "7ed79ecdf678db804f40b3494b6f1dafa760c808";
-+    hash = "sha256-GfMnCjP9t0B1xufAWAeVtcO26WPdmLDPB2b4dvRxEyk=";
-   };
- 
-   nativeBuildInputs = [
-@@ -26,7 +26,7 @@ stdenv.mkDerivation {
- 
-   gradleFlags = [
-     "-Pllvm_home=${lib.getLib llvmPackages.libclang}"
--    "-Pjdk22_home=${jdk23}"
-+    "-Pjdk_home=${jdk23}"
-   ];
- 
-   doCheck = true;
-@@ -53,7 +53,5 @@ stdenv.mkDerivation {
-       jlesquembre
-       sharzy
-     ];
--    # Not yet updated for JDK 23
--    broken = true;
-   };
- }
+```suggestion
+    tag = "v${version}";
+```

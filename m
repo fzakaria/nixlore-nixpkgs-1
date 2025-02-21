@@ -1,33 +1,17 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.atproto: init at 0.0.59
-Date: Fri, 21 Feb 2025 20:11:26 +0000
-Message-ID: <383978.c2675451725@nixpkgs.nixlore.dev>
-In-Reply-To: <383978@nixpkgs.nixlore.dev>
-References: <383978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsend-rs: init at 1.4.9
+Date: Fri, 21 Feb 2025 20:12:35 +0000
+Message-ID: <383919.r2634126355@nixpkgs.nixlore.dev>
+In-Reply-To: <383919@nixpkgs.nixlore.dev>
+References: <383919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383978#issuecomment-2675451725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383919#pullrequestreview-2634126355
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 383978`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.atproto
-- python312Packages.atproto.dist
-- python312Packages.libipld
-- python312Packages.libipld.dist
-- python313Packages.atproto
-- python313Packages.atproto.dist
-- python313Packages.libipld
-- python313Packages.libipld.dist
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

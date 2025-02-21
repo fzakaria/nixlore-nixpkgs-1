@@ -1,50 +1,47 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/25] python313Packages.aiosteamist: migrate to pytest-cov-stub
-Date: Fri, 21 Feb 2025 18:22:23 +0000
-Message-ID: <384002.patch.4c4dc5702f3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/25] python313Packages.aioweenect: migrate to pytest-cov-stub
+Date: Fri, 21 Feb 2025 18:22:24 +0000
+Message-ID: <384002.patch.8b332d6fd418@nixpkgs.nixlore.dev>
 In-Reply-To: <384002@nixpkgs.nixlore.dev>
 References: <384002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384002/commits/4c4dc5702f3fc8ec06fd1ae4a9866d98b69c14ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384002/commits/8b332d6fd418ef14b36b21f2996d53782a76bf1b
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiosteamist/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/aioweenect/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/aiosteamist/default.nix b/pkgs/development/python-modules/aiosteamist/default.nix
-index 3ab9437204ca..dc4e98180c40 100644
---- a/pkgs/development/python-modules/aiosteamist/default.nix
-+++ b/pkgs/development/python-modules/aiosteamist/default.nix
-@@ -5,6 +5,7 @@
+diff --git a/pkgs/development/python-modules/aioweenect/default.nix b/pkgs/development/python-modules/aioweenect/default.nix
+index f1074a83ed59..dda6c9234ce4 100644
+--- a/pkgs/development/python-modules/aioweenect/default.nix
++++ b/pkgs/development/python-modules/aioweenect/default.nix
+@@ -6,6 +6,7 @@
    fetchFromGitHub,
-   poetry-core,
-   pytestCheckHook,
+   hatchling,
+   pytest-asyncio,
 +  pytest-cov-stub,
+   pytestCheckHook,
    pythonOlder,
-   xmltodict,
  }:
-@@ -23,11 +24,6 @@ buildPythonPackage rec {
-     hash = "sha256-e7Nt/o2A1qn2nSpWv6ZsZHn/WpcXKzol+f+JNJaSb4w=";
-   };
+@@ -26,7 +27,7 @@ buildPythonPackage rec {
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "--cov=aiosteamist" ""
--  '';
--
-   build-system = [ poetry-core ];
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail "--cov --cov-report term-missing --cov=src/aioweenect --asyncio-mode=auto" ""
++      --replace-fail "--asyncio-mode=auto" ""
+   '';
  
-   dependencies = [
-@@ -37,6 +33,7 @@ buildPythonPackage rec {
- 
+   pythonRelaxDeps = [ "aiohttp" ];
+@@ -38,6 +39,7 @@ buildPythonPackage rec {
    nativeCheckInputs = [
-     pytestCheckHook
+     aresponses
+     pytest-asyncio
 +    pytest-cov-stub
+     pytestCheckHook
    ];
  
-   pythonImportsCheck = [ "aiosteamist" ];

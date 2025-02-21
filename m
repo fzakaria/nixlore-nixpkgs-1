@@ -1,12 +1,12 @@
 From: "dg0yt" <dg0yt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openorienteering-mapper: fix build on darwin
-Date: Fri, 21 Feb 2025 06:40:29 +0000
-Message-ID: <383469.rc1964933381@nixpkgs.nixlore.dev>
-In-Reply-To: <383469.patch.d3f0388edc75@nixpkgs.nixlore.dev>
-References: <383469@nixpkgs.nixlore.dev> <383469.patch.d3f0388edc75@nixpkgs.nixlore.dev>
+Date: Fri, 21 Feb 2025 06:43:03 +0000
+Message-ID: <383469.rc1964935427@nixpkgs.nixlore.dev>
+In-Reply-To: <383469.rc1964933381@nixpkgs.nixlore.dev>
+References: <383469@nixpkgs.nixlore.dev> <383469.rc1964933381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383469#discussion_r1964933381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383469#discussion_r1964935427
 X-GitHub-Login: dg0yt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,5 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://github.com/dg0yt/mapper/commit/5e8bebcc7860ce0b2c9802591a806b294761c0aa.patch";
 
-Premature!
-Please don't discourage me from pushing to my own repo.
+(FTR that branch this commit belongs to was already deleted days ago. What else can I do to stop premature adoption?)

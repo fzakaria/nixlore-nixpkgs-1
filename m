@@ -1,12 +1,12 @@
 From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] flashprog: Enable nix update script
-Date: Fri, 21 Feb 2025 03:15:17 +0000
-Message-ID: <383830.patch.6d3444f8140f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] microcode-intel: Enable nix update script
+Date: Fri, 21 Feb 2025 03:15:18 +0000
+Message-ID: <383830.patch.007128106e0c@nixpkgs.nixlore.dev>
 In-Reply-To: <383830@nixpkgs.nixlore.dev>
 References: <383830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383830/commits/6d3444f8140fdb2f3e328e4eb41d379015b0ddfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383830/commits/007128106e0c888a972bb9b767697ff183ecb5d8
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
- pkgs/by-name/fl/flashprog/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/mi/microcode-intel/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/fl/flashprog/package.nix b/pkgs/by-name/fl/flashprog/package.nix
-index 67c5805073a2..64b6c5d57825 100644
---- a/pkgs/by-name/fl/flashprog/package.nix
-+++ b/pkgs/by-name/fl/flashprog/package.nix
-@@ -1,6 +1,7 @@
- {
-   fetchgit,
-   fetchpatch,
-+  gitUpdater,
-   lib,
-   libftdi1,
-   libgpiod,
-@@ -60,6 +61,11 @@ stdenv.mkDerivation (finalAttrs: {
-     install -Dm644 util/50-flashprog.rules "$out/lib/udev/rules.d/50-flashprog.rules"
+diff --git a/pkgs/by-name/mi/microcode-intel/package.nix b/pkgs/by-name/mi/microcode-intel/package.nix
+index 0093c9235321..bed455bab15a 100644
+--- a/pkgs/by-name/mi/microcode-intel/package.nix
++++ b/pkgs/by-name/mi/microcode-intel/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   libarchive,
+   iucode-tool,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -33,6 +34,8 @@ stdenv.mkDerivation rec {
+     runHook postInstall
    '';
  
-+  passthru.updateScript = gitUpdater {
-+    rev-prefix = "v";
-+    allowedVersions = "^[0-9\\.]+$";
-+  };
++  passthru.updateScript = nix-update-script { };
 +
    meta = with lib; {
-     homepage = "https://flashprog.org";
-     description = "Utility for reading, writing, erasing and verifying flash ROM chips";
+     homepage = "https://www.intel.com/";
+     changelog = "https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/releases/tag/${src.rev}";

@@ -1,15 +1,27 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS test framework: pluggable OS
-Date: Fri, 21 Feb 2025 12:57:18 +0000
-Message-ID: <383911.c2674488141@nixpkgs.nixlore.dev>
-In-Reply-To: <383911@nixpkgs.nixlore.dev>
-References: <383911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jupyterlab-vim: init at 4.1.4
+Date: Fri, 21 Feb 2025 12:57:46 +0000
+Message-ID: <383891.rc1965436056@nixpkgs.nixlore.dev>
+In-Reply-To: <383891.patch.f8f7f45376b9@nixpkgs.nixlore.dev>
+References: <383891@nixpkgs.nixlore.dev> <383891.patch.f8f7f45376b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383911#issuecomment-2674488141
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383891#discussion_r1965436056
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would love to implement this. Is there a way to get paid for it?
+> diff --git a/pkgs/development/python-modules/jupyterlab-vim/default.nix b/pkgs/development/python-modules/jupyterlab-vim/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "Vim notebook cell bindings for JupyterLab";
+> +    homepage = "https://github.com/jupyterlab-contrib/jupyterlab-vim";
+> +    license = licenses.mit;
+> +    platforms = platforms.all;
+> +    maintainers = [ ];
+
+You should add yourself as maintainer

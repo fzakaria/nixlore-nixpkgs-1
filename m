@@ -1,85 +1,117 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] signal-desktop: modernize update script
-Date: Fri, 21 Feb 2025 20:10:12 +0000
-Message-ID: <384032.patch.ab0d5eef9b93@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] signal-desktop: remove needless string interpolation
+Date: Fri, 21 Feb 2025 20:10:13 +0000
+Message-ID: <384032.patch.bc560856f159@nixpkgs.nixlore.dev>
 In-Reply-To: <384032@nixpkgs.nixlore.dev>
 References: <384032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384032/commits/ab0d5eef9b93db0e88d9801eac75588358b48f49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384032/commits/bc560856f1593cdf2afd1bb25906f003aca8c9a3
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/signal-desktop/update.sh | 52 +++++++++++-------------
- 1 file changed, 23 insertions(+), 29 deletions(-)
+ pkgs/by-name/si/signal-desktop/generic.nix    | 19 +++++++++----------
+ .../signal-desktop/signal-desktop-aarch64.nix |  5 ++---
+ .../si/signal-desktop/signal-desktop.nix      |  3 +--
+ 3 files changed, 12 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/by-name/si/signal-desktop/update.sh b/pkgs/by-name/si/signal-desktop/update.sh
-index a2d0e2aae340..dc2c6864cec6 100755
---- a/pkgs/by-name/si/signal-desktop/update.sh
-+++ b/pkgs/by-name/si/signal-desktop/update.sh
-@@ -1,39 +1,33 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p bash nix-update curl coreutils jq
-+#!nix-shell -i bash -p bash common-updater-scripts curl coreutils jq
+diff --git a/pkgs/by-name/si/signal-desktop/generic.nix b/pkgs/by-name/si/signal-desktop/generic.nix
+index 252582a64f57..9478ac430f02 100644
+--- a/pkgs/by-name/si/signal-desktop/generic.nix
++++ b/pkgs/by-name/si/signal-desktop/generic.nix
+@@ -54,7 +54,6 @@
  
- set -ex
+ {
+   pname,
+-  dir,
+   libdir,
+   bindir,
+   extractPkg,
+@@ -200,14 +199,14 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/lib
  
- SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
+     mv usr/share $out/share
+-    mv "${libdir}" "$out/lib/${dir}"
++    mv "${libdir}" "$out/lib/signal-desktop"
  
--curl_github() {
--  curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} "$@"
--}
-+latestTag=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} \
-+  "https://api.github.com/repos/signalapp/Signal-Desktop/releases/latest" \
-+  | jq -r ".tag_name")
-+latestVersion="$(expr "$latestTag" : 'v\(.*\)')"
+     # Symlink to bin
+     mkdir -p $out/bin
+-    ln -s "$out/lib/${dir}/${pname}" $out/bin/${pname}
++    ln -s "$out/lib/signal-desktop/signal-desktop" $out/bin/${meta.mainProgram}
  
--case "$UPDATE_NIX_ATTR_PATH" in
--signal-desktop)
--  latestTag=$(curl_github https://api.github.com/repos/signalapp/Signal-Desktop/releases/latest | jq -r ".tag_name")
--  latestVersion="$(expr "$latestTag" : 'v\(.*\)')"
--  latestVersionAarch64=$(curl_github "https://api.github.com/repos/0mniteck/Signal-Desktop-Mobian/releases/latest" | jq -r ".tag_name")
-+latestBuildInfoAarch64=$(curl \
-+  "https://copr.fedorainfracloud.org/api_3/package/?ownername=useidel&projectname=signal-desktop&packagename=signal-desktop&with_latest_succeeded_build=true" \
-+  | jq '.builds.latest_succeeded')
-+latestBuildAarch64=$(jq '.id' <<< $latestBuildInfoAarch64)
-+latestVersionAarch64=$(jq -r '.source_package.version' <<< $latestBuildInfoAarch64)
+     # Create required symlinks:
+-    ln -s libGLESv2.so "$out/lib/${dir}/libGLESv2.so.2"
++    ln -s libGLESv2.so "$out/lib/signal-desktop/libGLESv2.so.2"
  
--  echo "Updating signal-desktop for x86_64-linux"
--  nix-update --version "$latestVersion" \
--    --system x86_64-linux \
--    --override-filename "$SCRIPT_DIR/signal-desktop.nix" \
--  signal-desktop
-+echo "Updating signal-desktop for x86_64-linux"
-+update-source-version signal-desktop "$latestVersion" \
-+  --system=x86_64-linux \
-+  --file="$SCRIPT_DIR/signal-desktop.nix"
+     # Copy the Noto Color Emoji PNGs into the ASAR contents. See `src`
+     # for the motivation, and the script for the technical details.
+@@ -222,7 +221,7 @@ stdenv.mkDerivation rec {
+     substituteInPlace asar-contents/preload.bundle.js \
+       --replace-fail \
+         'emoji://jumbo?emoji=' \
+-        "file://$out/lib/${lib.escapeURL dir}/resources/app.asar/$emojiPrefix/"
++        "file://$out/lib/signal-desktop/resources/app.asar/$emojiPrefix/"
  
--  echo "Updating signal-desktop for aarch64-linux"
--  nix-update --version "$latestVersionAarch64" \
--    --system aarch64-linux \
--    --override-filename "$SCRIPT_DIR/signal-desktop-aarch64.nix" \
--    signal-desktop
-+echo "Updating signal-desktop for aarch64-linux"
-+update-source-version signal-desktop "$latestVersionAarch64" "" \
-+  "https://download.copr.fedorainfracloud.org/results/useidel/signal-desktop/fedora-42-aarch64/$(printf "%08d" $latestBuildAarch64)-signal-desktop/signal-desktop-$latestVersionAarch64.fc42.aarch64.rpm" \
-+  --system=aarch64-linux \
-+  --file="$SCRIPT_DIR/signal-desktop-aarch64.nix"
+     # `asar(1)` copies files from the corresponding `.unpacked`
+     # directory when extracting, and will put them back in the modified
+@@ -231,7 +230,7 @@ stdenv.mkDerivation rec {
+     asar pack \
+       --unpack '*.node' \
+       asar-contents \
+-      "$out/lib/${dir}/resources/app.asar"
++      "$out/lib/signal-desktop/resources/app.asar"
  
--  echo "Updating signal-desktop for darwin"
--  nix-update --version "$latestVersion" \
--    --system aarch64-darwin \
--    --override-filename "$SCRIPT_DIR/signal-desktop-darwin.nix" \
--    signal-desktop
--  ;;
--*)
--  echo "Unknown attr path $UPDATE_NIX_ATTR_PATH"
--  ;;
--esac
-+echo "Updating signal-desktop for darwin"
-+update-source-version signal-desktop "$latestVersion" \
-+  --system=aarch64-darwin \
-+  --file="$SCRIPT_DIR/signal-desktop-darwin.nix"
+     runHook postInstall
+   '';
+@@ -243,13 +242,13 @@ stdenv.mkDerivation rec {
+     )
+ 
+     # Fix the desktop link
+-    substituteInPlace $out/share/applications/${pname}.desktop \
+-      --replace-fail "/${bindir}/${pname}" ${meta.mainProgram} \
++    substituteInPlace $out/share/applications/signal-desktop.desktop \
++      --replace-fail "/${bindir}/signal-desktop" ${meta.mainProgram} \
+       --replace-fail "StartupWMClass=Signal" "StartupWMClass=signal"
+ 
+     # Note: The following path contains bundled libraries:
+-    # $out/lib/${dir}/resources/app.asar.unpacked/node_modules/
+-    patchelf --add-needed ${libpulseaudio}/lib/libpulse.so "$out/lib/${dir}/resources/app.asar.unpacked/node_modules/@signalapp/ringrtc/build/linux/libringrtc-${ARCH}.node"
++    # $out/lib/signal-desktop/resources/app.asar.unpacked/node_modules/
++    patchelf --add-needed ${libpulseaudio}/lib/libpulse.so "$out/lib/signal-desktop/resources/app.asar.unpacked/node_modules/@signalapp/ringrtc/build/linux/libringrtc-${ARCH}.node"
+   '';
+ 
+   passthru = {
+diff --git a/pkgs/by-name/si/signal-desktop/signal-desktop-aarch64.nix b/pkgs/by-name/si/signal-desktop/signal-desktop-aarch64.nix
+index 5617350d2feb..f0065972a000 100644
+--- a/pkgs/by-name/si/signal-desktop/signal-desktop-aarch64.nix
++++ b/pkgs/by-name/si/signal-desktop/signal-desktop-aarch64.nix
+@@ -1,10 +1,9 @@
+ { callPackage }:
+-callPackage ./generic.nix { } rec {
++callPackage ./generic.nix { } {
+   pname = "signal-desktop";
+   version = "7.46.0-1";
+ 
+-  dir = "Signal";
+-  libdir = "usr/lib64/${pname}";
++  libdir = "usr/lib64/signal-desktop";
+   bindir = "usr/bin";
+   extractPkg = ''
+     mkdir -p $out
+diff --git a/pkgs/by-name/si/signal-desktop/signal-desktop.nix b/pkgs/by-name/si/signal-desktop/signal-desktop.nix
+index 7ff7c0bc8e8d..fd069778673c 100644
+--- a/pkgs/by-name/si/signal-desktop/signal-desktop.nix
++++ b/pkgs/by-name/si/signal-desktop/signal-desktop.nix
+@@ -3,8 +3,7 @@ callPackage ./generic.nix { } rec {
+   pname = "signal-desktop";
+   version = "7.46.0";
+ 
+-  dir = "Signal";
+-  libdir = "opt/${dir}";
++  libdir = "opt/Signal";
+   bindir = libdir;
+   extractPkg = "dpkg-deb -x $downloadedFile $out";
+ 

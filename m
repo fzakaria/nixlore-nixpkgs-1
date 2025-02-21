@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "lucassong3000" <lucassong3000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lzip: 1.24.1 -> 1.25
-Date: Thu, 20 Feb 2025 20:48:07 +0000
-Message-ID: <374971.c2672645968@nixpkgs.nixlore.dev>
-In-Reply-To: <374971@nixpkgs.nixlore.dev>
-References: <374971@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_cudatoolkit_12.4_=E2=86=92_12.6?=
+Date: Fri, 21 Feb 2025 05:29:53 +0000
+Message-ID: <374573.c2673503619@nixpkgs.nixlore.dev>
+In-Reply-To: <374573@nixpkgs.nixlore.dev>
+References: <374573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374971#issuecomment-2672645968
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374573#issuecomment-2673503619
+X-GitHub-Login: lucassong3000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good point! Redirected to `staging`.
+nixos at this point is far left behind in cuda support, the latest version you can currently use is 12.4. it could be months before 12.8 or even just 12.6 to be added to nixpkgs finally. this is annoying.

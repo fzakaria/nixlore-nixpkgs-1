@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goose-cli: 1.0.7 -> 1.0.10, add cloudripper as maintainer
-Date: Fri, 21 Feb 2025 12:34:00 +0000
-Message-ID: <383788.r2632922869@nixpkgs.nixlore.dev>
-In-Reply-To: <383788@nixpkgs.nixlore.dev>
-References: <383788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] tail-tray: 0.2.13 -> 0.2.15
+Date: Fri, 21 Feb 2025 12:34:01 +0000
+Message-ID: <383915.r2632922914@nixpkgs.nixlore.dev>
+In-Reply-To: <383915@nixpkgs.nixlore.dev>
+References: <383915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383788#pullrequestreview-2632922869
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383915#pullrequestreview-2632922914
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Reviewed-by: Svenum <Svenum@users.noreply.github.com>

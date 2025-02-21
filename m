@@ -1,40 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bentenjamin" <git@benten.8shield.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python313Packages.botocore-stubs: 1.36.26 -> 1.37.1
-Date: Fri, 21 Feb 2025 02:54:32 +0000
-Message-ID: <383826.patch.7f5c8aed519b@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] firefox: fix wrapper autoconfig semicolon
+Date: Fri, 21 Feb 2025 02:54:33 +0000
+Message-ID: <383826.patch.0b6fadd6153b@nixpkgs.nixlore.dev>
 In-Reply-To: <383826@nixpkgs.nixlore.dev>
 References: <383826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383826/commits/7f5c8aed519b7c6dc12cc7ef36067c66a5ddae22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383826/commits/0b6fadd6153b0b5da8963e2c1450ca639b6a80af
 X-GitHub-Login: siphc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The wrapper has a conditional checking for optional nix extensions. If
+it exists it adds a preference line to the autoConfig file.
 
-diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
-index b6996022a5ea..68aa72569002 100644
---- a/pkgs/development/python-modules/botocore-stubs/default.nix
-+++ b/pkgs/development/python-modules/botocore-stubs/default.nix
-@@ -10,7 +10,7 @@
+In the previous commit d3a6a124cf1fefb015e3a4a0642bcee8c623451f the
+conditional was added to the line in the config, but it missed the
+semicolon at the end of the string. Leading to the autoConfig file
+always having a seemingly random ; regardless of the condition.
+---
+ pkgs/applications/networking/browsers/firefox/wrapper.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+index 9f45eacd94c4..4731b36b76c2 100644
+--- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
++++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+@@ -147,7 +147,7 @@ let
+         // to be able to install addons that do not have an extid
+         // Security is maintained because only user whitelisted addons
+         // with a checksum can be installed
+-        ${ lib.optionalString usesNixExtensions ''lockPref("xpinstall.signatures.required", false)'' };
++        ${ lib.optionalString usesNixExtensions ''lockPref("xpinstall.signatures.required", false);'' }
+       '';
  
- buildPythonPackage rec {
-   pname = "botocore-stubs";
--  version = "1.36.26";
-+  version = "1.37.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "botocore_stubs";
-     inherit version;
--    hash = "sha256-pqmJCWxE8XKk4KlxSmp9PxL6ZTu7A5W3pxpc4n6VQJE=";
-+    hash = "sha256-+tKsUvgV1xhBxmsNl/iEN2RW2wzVkX1E9HSsKe7zShk=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+       #############################

@@ -1,50 +1,77 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyssim: 0.6 -> 0.7
-Date: Fri, 21 Feb 2025 19:11:19 +0000
-Message-ID: <383992.c2675341417@nixpkgs.nixlore.dev>
-In-Reply-To: <383992@nixpkgs.nixlore.dev>
-References: <383992@nixpkgs.nixlore.dev>
+Subject: Build failure: cryptsetup
+Date: Fri, 21 Feb 2025 19:12:48 +0000
+Message-ID: <384015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383992#issuecomment-2675341417
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384015
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.05)
 
-Command: `nixpkgs-review pr 383992`
+### Steps to reproduce
+
+1. Build cryptsetup
+
+### Can Hydra reproduce this build failure?
+
+No, Hydra cannot reproduce this build failure.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+cryptsetup> [1] format
+cryptsetup> Device wipe error, offset 4096.
+cryptsetup> Cannot wipe header on device luks-test.
+cryptsetup> FAILED backtrace:
+cryptsetup> 239 ./compat-test
+cryptsetup> FAIL: compat-test
+```
+
+### Additional context
+
+This is coming from gcr in `pkgsLLVM`
+
+### System metadata
+
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.12.12-asahi, NixOS, 25.05 (Warbler), 25.05.20250219.f0d609c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/s8jplygwghd8lazaa5rm8c6z32r5siyz-source`
+
+### Notify maintainers
+
+@RaitoBezarius 
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 5 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- python312Packages.pyssim
-- python312Packages.pyssim.dist
-- python313Packages.pyssim
-- python313Packages.pyssim.dist
-- sitespeed-io
 
----
-### `x86_64-darwin`
+### I assert that this issue is relevant for Nixpkgs
 
-  :white_check_mark: 4 packages built:
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-- python312Packages.pyssim
-- python312Packages.pyssim.dist
-- python313Packages.pyssim
-- python313Packages.pyssim.dist
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pyssim
-- python312Packages.pyssim.dist
-- python313Packages.pyssim
-- python313Packages.pyssim.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/384015

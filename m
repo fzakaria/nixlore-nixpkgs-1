@@ -1,21 +1,45 @@
-From: "ALEX11BR" <ALEX11BR@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] themechanger: 0.12.0 -> 0.12.1
-Date: Fri, 21 Feb 2025 21:41:54 +0000
-Message-ID: <383257.c2675606085@nixpkgs.nixlore.dev>
-In-Reply-To: <383257@nixpkgs.nixlore.dev>
-References: <383257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] poco: 1.13.3 -> 1.14.1; fix build with new poco in dependent packages
+Date: Fri, 21 Feb 2025 22:25:30 +0000
+Message-ID: <383163.c2675743384@nixpkgs.nixlore.dev>
+In-Reply-To: <383163@nixpkgs.nixlore.dev>
+References: <383163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383257#issuecomment-2675606085
-X-GitHub-Login: ALEX11BR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383163#issuecomment-2675743384
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I explicitly added all the packages that provide schemas used by ThemeChanger as buildInputs:
-- `cinnamon-gsettings-overrides`
-- `gnome.nixos-gsettings-overrides`
-- `mate-desktop` and `mate-settings-daemon` (the mate gsettings overrides package provides gnome schemas, not mate ones)
+## `nixpkgs-review` result
 
-I tried as much as possible to pick the gsettings-overrides to minimize the unnecessary dependencies pulled by ThemeChanger.
-If picking the regular DE packages is more appropiate, then they can be used as dependencies instead of the gsettings-overrides.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383163`
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- litebrowser
+- sanjuuni
+
+  :white_check_mark: 2 packages built:
+
+- poco
+- poco.dev
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- litebrowser
+- sanjuuni
+
+  :white_check_mark: 2 packages built:
+
+- poco
+- poco.dev

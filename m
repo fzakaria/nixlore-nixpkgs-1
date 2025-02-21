@@ -1,17 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "TheColorman" <TheColorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blasfeo: 0.1.4.1 -> 0.1.4.2
-Date: Fri, 21 Feb 2025 08:50:47 +0000
-Message-ID: <383652.r2632404680@nixpkgs.nixlore.dev>
-In-Reply-To: <383652@nixpkgs.nixlore.dev>
-References: <383652@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rocmPackages_5.clr
+Date: Fri, 21 Feb 2025 08:54:32 +0000
+Message-ID: <383730.c2673959665@nixpkgs.nixlore.dev>
+In-Reply-To: <383730@nixpkgs.nixlore.dev>
+References: <383730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383652#pullrequestreview-2632404680
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383730#issuecomment-2673959665
+X-GitHub-Login: TheColorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-For proper testing, this should wait for eigenrand to be fixed, eg. #383685
+I don't have the compute to bisect when this regression ocurred, would love for someone to figure it out

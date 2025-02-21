@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: azure-cli-extensions.azure-devops: Could not start dynamically linked executable: .../artifacttool
-Date: Fri, 21 Feb 2025 14:46:46 +0000
-Message-ID: <383961.c2674744634@nixpkgs.nixlore.dev>
-In-Reply-To: <383961@nixpkgs.nixlore.dev>
-References: <383961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upx: 4.2.4 -> 5.0.0
+Date: Fri, 21 Feb 2025 14:47:23 +0000
+Message-ID: <383913.c2674746052@nixpkgs.nixlore.dev>
+In-Reply-To: <383913@nixpkgs.nixlore.dev>
+References: <383913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383961#issuecomment-2674744634
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383913#issuecomment-2674746052
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jbiel I thinks this can be a separate issue as it is an issue in the extension, not azure-cli itself, as far as I can tell.
+If you are successful in a CI environment, ignore this. Sorry for the noise.

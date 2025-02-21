@@ -1,13 +1,13 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] localsend: 1.16.1 -> 1.17.0
-Date: Fri, 21 Feb 2025 11:13:40 +0000
-Message-ID: <383751.c2674273821@nixpkgs.nixlore.dev>
-In-Reply-To: <383751@nixpkgs.nixlore.dev>
-References: <383751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.mathutils: fix on python 3.13
+Date: Fri, 21 Feb 2025 11:16:54 +0000
+Message-ID: <383701.c2674280008@nixpkgs.nixlore.dev>
+In-Reply-To: <383701@nixpkgs.nixlore.dev>
+References: <383701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383751#issuecomment-2674273821
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383701#issuecomment-2674280008
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,58 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 383751`
+Command: `nixpkgs-review pr 383701`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 6 packages built:
 
-- localsend
-- localsend.debug
-- localsend.pubcache
+- python312Packages.ifcopenshell
+- python312Packages.mathutils
+- python312Packages.mathutils.dist
+- python313Packages.ifcopenshell
+- python313Packages.mathutils
+- python313Packages.mathutils.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.ifcopenshell
+- python312Packages.mathutils
+- python312Packages.mathutils.dist
+- python313Packages.ifcopenshell
+- python313Packages.mathutils
+- python313Packages.mathutils.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.ifcopenshell
+- python313Packages.ifcopenshell
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.mathutils
+- python312Packages.mathutils.dist
+- python313Packages.mathutils
+- python313Packages.mathutils.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.ifcopenshell
+- python313Packages.ifcopenshell
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.mathutils
+- python312Packages.mathutils.dist
+- python313Packages.mathutils
+- python313Packages.mathutils.dist

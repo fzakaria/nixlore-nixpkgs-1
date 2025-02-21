@@ -1,15 +1,31 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] nixos/h2o: ACME support + fixups; h2o: add passthru.tests
-Date: Fri, 21 Feb 2025 14:06:00 +0000
-Message-ID: <383282.c2674643835@nixpkgs.nixlore.dev>
-In-Reply-To: <383282@nixpkgs.nixlore.dev>
-References: <383282@nixpkgs.nixlore.dev>
+Date: Fri, 21 Feb 2025 14:16:25 +0000
+Message-ID: <383282.rc1965545058@nixpkgs.nixlore.dev>
+In-Reply-To: <383282.patch.093d5cfaea4b@nixpkgs.nixlore.dev>
+References: <383282@nixpkgs.nixlore.dev> <383282.patch.093d5cfaea4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383282#issuecomment-2674643835
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383282#discussion_r1965545058
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe h2o caches the certs on startup and we need to reload/reatart to get the new ones?
+> diff --git a/nixos/modules/services/web-servers/h2o/default.nix b/nixos/modules/services/web-servers/h2o/default.nix
+> @@ -20,60 +20,138 @@ let
+> [...]
+>  
+> +  getNames = name: vhostSettings: rec {
+> +    server = if vhostSettings.serverName != null then vhostSettings.serverName else name;
+> +    cert =
+> +      if lib.attrByPath [ "acme" "useHost" ] null vhostSettings != null then
+> +        vhostSettings.acme.useHost
+> +      else
+> +        server;
+
+Is this the same?
+
+```suggestion
+      lib.attrByPath [ "acme" "useHost" ] server vhostSettings != null;
+```

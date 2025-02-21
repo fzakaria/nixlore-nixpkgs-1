@@ -1,27 +1,16 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.dyld: reinit at 1241.17
-Date: Fri, 21 Feb 2025 00:47:02 +0000
-Message-ID: <383137.rc1964572408@nixpkgs.nixlore.dev>
-In-Reply-To: <383137.rc1964560717@nixpkgs.nixlore.dev>
-References: <383137@nixpkgs.nixlore.dev> <383137.rc1964560717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper-reapack-extension: init at 1.2.5
+Date: Fri, 21 Feb 2025 01:05:57 +0000
+Message-ID: <383221.c2673097073@nixpkgs.nixlore.dev>
+In-Reply-To: <383221@nixpkgs.nixlore.dev>
+References: <383221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383137#discussion_r1964572408
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383221#issuecomment-2673097073
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0001-Disable-kdebug-trace.patch b/pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0001-Disable-kdebug-trace.patch
-> @@ -0,0 +1,108 @@
-> [...]
-> +index 1e6e3027d9..bac62cf72d 100644
-> +--- a/dyld/Tracing.h
-> ++++ b/dyld/Tracing.h
-> +@@ -31,29 +31,25 @@
-> + #include <mach-o/loader.h>
-> + #include <TargetConditionals.h>
-> + #include "Defines.h"
-> +-#if TARGET_OS_EXCLAVEKIT
-
-Could I instead use `unifdef` to define `TARGET_OS_EXCLAVEKIT` on `dyld/Tracing.h`? It would let me drop the patch completely.
+I'm gonna poke at this some more, actually, back to drafts for a bit.
+EDIT: nope

@@ -1,106 +1,58 @@
-From: "CMGeldenhuys" <CMGeldenhuys@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: inkscape: TexText fail to detect GUI library
-Date: Fri, 21 Feb 2025 21:05:10 +0000
-Message-ID: <384042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocserv: 1.2.4 -> 1.3.0
+Date: Fri, 21 Feb 2025 21:08:40 +0000
+Message-ID: <384043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384042
-X-GitHub-Login: CMGeldenhuys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384043
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+The package now requires `ipcalc` as dependency. Added that.
+The `libgssglue` dependency doesn't seem required or change the output of the build if removed. Removed it therefore.
+The `guile` dependency doesn't seem required. Well, at least it builds without. But the binary changes. As i'm not sure how everything interlinks i've left it there.
 
-- Unstable (25.05)
+Version Changelog:
 
-### Describe the bug
+- Switch to https://github.com/nodejs/llhttp from http-parser. http-parser was a liability as an unmaintained project
+- Bump the number of groups per account from 128 to 512
+- Allow connecting users to select an authgroup by appending the group name to the URL, as in https://vpn.example.com/groupname; this introduces the select-group-by-url config option.
+- Informational messages due to configuration loading are not printed during worker initialization.
 
-When trying to run Inkscape TexText extension (`Extensions > Text > TexText`) it fails to open presenting the error log listed below.
+Source: https://gitlab.com/openconnect/ocserv/-/blob/1.3.0/NEWS
 
-I've tried installing using both on NixOs Unstable (25.05) and Stable (24.11). On stable there is no error or dialog box that shows up, on unstable an error dialog with the log below is presented.
+## Things done
 
-Thank you in advance for any help!
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Steps to reproduce
-
-Install using the following `configuration.nix` file
-```nix
-environment.systemPackages = with pkgs; [
-...
-    (inkscape-with-extensions.override { inkscapeExtensions = [ inkscape-extensions.textext ]; })
-]
-```
-- Run inkscape
-- Create new document
-- Open TextText extension
-- Presented with error dialog
-
-### Expected behaviour
-
-When running the TexText extension the TexText dialog should open.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-[TexText][CRITICAL]: + [Fail] TexText requirements
-[TexText][SUCCESS ]: /-and-* [Succ] Detect inkscape >= 1.3
-[TexText][SUCCESS ]: |      inkscape=1.4 is found
-[TexText][SUCCESS ]: /-and-+ [Succ] Detect *latex
-[TexText][SUCCESS ]: |     /--or-* [Succ] pdflatex is found at `/nix/store/ls5naln17rrizsnh3pqhqf2h67klzl22-texlive-combined-basic-2024.20241027/bin/pdflatex`
-[TexText][SUCCESS ]: |     /--or-* [Succ] lualatex is found at `/nix/store/ls5naln17rrizsnh3pqhqf2h67klzl22-texlive-combined-basic-2024.20241027/bin/lualatex`
-[TexText][SUCCESS ]: |     /--or-* [Succ] `xelatex` is found at `/etc/profiles/per-user/chrisg/bin`
-[TexText][SUCCESS ]: |     /--or-* [Succ] `typst` is found at `/etc/profiles/per-user/chrisg/bin`
-[TexText][CRITICAL]: /-and-+ [Fail] Detect GUI library
-[TexText][CRITICAL]:        Please follow installation instructions at 
-[TexText][CRITICAL]:               [94m[4mhttps://textext.github.io/textext/install/linux.html#linux-install-gui-library[0m
-[TexText][CRITICAL]:       /--or-* [Fail] GTK3 is not found
-[TexText][CRITICAL]:       |      Please follow installation instructions at 
-[TexText][CRITICAL]:       |             [94m[4mhttps://textext.github.io/textext/install/linux.html#linux-install-gtk3[0m
-[TexText][CRITICAL]:       /--or-* [Fail] TkInter is not found
-[TexText][CRITICAL]:              Please follow installation instructions at 
-[TexText][CRITICAL]:                     [94m[4mhttps://textext.github.io/textext/install/linux.html#linux-install-tkinter[0m
-[TexText][ERROR   ]: TexText requirements are not met. Please follow instructions https://textext.github.io/textext/
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.14, NixOS, 25.05 (Warbler), 25.05beta755230.73cf49b8ad83`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.12`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-### Notify maintainers
-
-@jtojnar @x123 @Luflosi 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/384042
+GitHub: https://github.com/NixOS/nixpkgs/pull/384043
+base-commit: 06b9053aa5ca64109d0dfa0e3d52472204f9f968

@@ -1,17 +1,17 @@
-From: "Anomalocaridid" <Anomalocaridid@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.color-manager: init at 0-unstable-2024-11-15
-Date: Thu, 20 Feb 2025 17:15:53 +0000
-Message-ID: <368041.c2672156025@nixpkgs.nixlore.dev>
-In-Reply-To: <368041@nixpkgs.nixlore.dev>
-References: <368041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfixadmin: 3.3.13 -> 3.3.15
+Date: Fri, 21 Feb 2025 00:11:42 +0000
+Message-ID: <367821.c2672999843@nixpkgs.nixlore.dev>
+In-Reply-To: <367821@nixpkgs.nixlore.dev>
+References: <367821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368041#issuecomment-2672156025
-X-GitHub-Login: Anomalocaridid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367821#issuecomment-2672999843
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> pythonPackages should be python3Packages otherwise you refer to python2.
+> Update bundled smarty (4.5.4); PostfixAdmin should not be vulnerable to [CVE-2024-35226](https://github.com/advisories/GHSA-4rmg-292m-wg3w) mentioned in the release etc.
 
-I have changed the commit messages and the name of this PR to refer to `python3Packages`. Is there anywhere else I need to make a change like this?
+Should this be backported nevertheless?

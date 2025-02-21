@@ -1,46 +1,53 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/25] python313Packages.cfn-flip: migrate to pytest-cov-stub
-Date: Fri, 21 Feb 2025 18:22:31 +0000
-Message-ID: <384002.patch.ce001535ebe3@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/25] python313Packages.cftime: migrate to pytest-cov-stub
+Date: Fri, 21 Feb 2025 18:22:32 +0000
+Message-ID: <384002.patch.24cec2c80958@nixpkgs.nixlore.dev>
 In-Reply-To: <384002@nixpkgs.nixlore.dev>
 References: <384002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384002/commits/ce001535ebe3483d5886c8e00a62f1ef721e708b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384002/commits/24cec2c80958ba5193d35b152dd6b9731d1ad695
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cfn-flip/default.nix | 10 +++++-----
+ pkgs/development/python-modules/cftime/default.nix | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cfn-flip/default.nix b/pkgs/development/python-modules/cfn-flip/default.nix
-index e10440bd3d3e..e5ae3494d88b 100644
---- a/pkgs/development/python-modules/cfn-flip/default.nix
-+++ b/pkgs/development/python-modules/cfn-flip/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   click,
-   fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/cftime/default.nix b/pkgs/development/python-modules/cftime/default.nix
+index ef33cb69e1ce..06ef5881e993 100644
+--- a/pkgs/development/python-modules/cftime/default.nix
++++ b/pkgs/development/python-modules/cftime/default.nix
+@@ -4,6 +4,7 @@
+   cython,
+   fetchPypi,
+   numpy,
 +  pytest-cov-stub,
    pytestCheckHook,
    pythonOlder,
-   pyyaml,
-@@ -29,11 +30,10 @@ buildPythonPackage rec {
-     six
-   ];
+ }:
+@@ -20,10 +21,6 @@ buildPythonPackage rec {
+     hash = "sha256-UKx2zJ8Qq3vUbkSnHFGmknBRtJm0QH308pqxPXQblC8=";
+   };
+ 
+-  postPatch = ''
+-    sed -i "/--cov/d" setup.cfg
+-  '';
+-
+   nativeBuildInputs = [
+     cython
+     numpy
+@@ -31,7 +28,10 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ numpy ];
  
 -  nativeCheckInputs = [ pytestCheckHook ];
--
--  postPatch = ''
--    sed -i "/--cov/d" tox.ini
--  '';
 +  nativeCheckInputs = [
 +    pytest-cov-stub
 +    pytestCheckHook
 +  ];
  
-   disabledTests = [
-     # TypeError: load() missing 1 required positional argument: 'Loader'
+   pythonImportsCheck = [ "cftime" ];
+ 

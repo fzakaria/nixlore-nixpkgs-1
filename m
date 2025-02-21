@@ -1,17 +1,15 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fsautocomplete: 0.75.0 -> 0.77.2
-Date: Fri, 21 Feb 2025 08:06:42 +0000
-Message-ID: <383587.r2632301349@nixpkgs.nixlore.dev>
-In-Reply-To: <383587@nixpkgs.nixlore.dev>
-References: <383587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.1.10 -> 2.2.1
+Date: Fri, 21 Feb 2025 08:22:53 +0000
+Message-ID: <383596.c2673884245@nixpkgs.nixlore.dev>
+In-Reply-To: <383596@nixpkgs.nixlore.dev>
+References: <383596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383587#pullrequestreview-2632301349
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383596#issuecomment-2673884245
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
+maybe we can update script using https://github.com/nix-community/nurl instead of nix-prefetch

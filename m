@@ -1,15 +1,27 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dump1090: Web UI not functional
-Date: Thu, 13 Feb 2025 09:44:10 +0000
-Message-ID: <288695.c2656044612@nixpkgs.nixlore.dev>
-In-Reply-To: <288695@nixpkgs.nixlore.dev>
-References: <288695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] socket_vmnet: init at 1.1.4
+Date: Fri, 21 Feb 2025 19:25:37 +0000
+Message-ID: <288822.rc1966057301@nixpkgs.nixlore.dev>
+In-Reply-To: <288822.patch.9203cdff5182@nixpkgs.nixlore.dev>
+References: <288822@nixpkgs.nixlore.dev> <288822.patch.9203cdff5182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288695#issuecomment-2656044612
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288822#discussion_r1966057301
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm working on this by writing a module: https://github.com/NixOS/nixpkgs/pull/381375
+> diff --git a/pkgs/by-name/so/socket_vmnet/package.nix b/pkgs/by-name/so/socket_vmnet/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  preConfigure = ''
+> +    export DESTDIR=$out
+> +    export PREFIX=/
+> +    export VERSION=${src.rev}
+> +  '';
+> +
+> +  installPhase = ''
+
+runHook {pre,post}Install

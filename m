@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lockbook: 0.9.18 -> 0.9.20
-Date: Fri, 21 Feb 2025 04:34:34 +0000
-Message-ID: <383839.patch.3bd95f4f0cf8@nixpkgs.nixlore.dev>
-In-Reply-To: <383839@nixpkgs.nixlore.dev>
-References: <383839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libserdes: 7.8.0 -> 7.9.0
+Date: Fri, 21 Feb 2025 04:54:25 +0000
+Message-ID: <383774.r2631971397@nixpkgs.nixlore.dev>
+In-Reply-To: <383774@nixpkgs.nixlore.dev>
+References: <383774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383839/commits/3bd95f4f0cf8969de0cf51a96821b46fd12a89b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383774#pullrequestreview-2631971397
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lockbook/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/lo/lockbook/package.nix b/pkgs/by-name/lo/lockbook/package.nix
-index 185df2165ed3..b7fb28ff49e3 100644
---- a/pkgs/by-name/lo/lockbook/package.nix
-+++ b/pkgs/by-name/lo/lockbook/package.nix
-@@ -7,17 +7,17 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "lockbook";
--  version = "0.9.18";
-+  version = "0.9.20";
- 
-   src = fetchFromGitHub {
-     owner = "lockbook";
-     repo = "lockbook";
-     tag = version;
--    hash = "sha256-NHupo4YhkTI1RBts8p/0vaUeTxgvSJGF/igvlGbccw4=";
-+    hash = "sha256-nIh5xgdtaUvc5RbS24GGUHxY41lnL2xdkDs0TD/N2Gw=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-AY4ZeCf31BOjjCMxwcHeyv8OwAAGbjKgAfYwIckYNXU=";
-+  cargoHash = "sha256-CuUg5QT1s5TJd409O9YD3A3bMNUnfY6MrCIUrzS50j8=";
- 
-   doCheck = false; # there are no cli tests
-   cargoBuildFlags = [
+Reviewed-by: liff <liff@users.noreply.github.com>

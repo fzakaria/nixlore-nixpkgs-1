@@ -1,18 +1,15 @@
 From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rstudio: build as electron app, add darwin support
-Date: Fri, 21 Feb 2025 12:43:28 +0000
-Message-ID: <362637.c2674459095@nixpkgs.nixlore.dev>
+Date: Fri, 21 Feb 2025 12:50:15 +0000
+Message-ID: <362637.c2674473949@nixpkgs.nixlore.dev>
 In-Reply-To: <362637@nixpkgs.nixlore.dev>
 References: <362637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362637#issuecomment-2674459095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362637#issuecomment-2674473949
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Visual markdown mode (made possible by panmirror?) doesn’t work however:
-
-
-I think it's quarto which makes it work.
+Can you check if the blas thing is also an issue on x86_64-darwin? I can only check once I get home (~6 hours).

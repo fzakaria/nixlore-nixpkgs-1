@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.color-manager: init at 0-unstable-2024-11-15
-Date: Fri, 21 Feb 2025 12:11:53 +0000
-Message-ID: <368041.c2674393986@nixpkgs.nixlore.dev>
-In-Reply-To: <368041@nixpkgs.nixlore.dev>
-References: <368041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.cowboy: init at 0-unstable-2021-05-11
+Date: Fri, 21 Feb 2025 19:22:21 +0000
+Message-ID: <367741.rc1966053837@nixpkgs.nixlore.dev>
+In-Reply-To: <367741.patch.fa58f0c5fc23@nixpkgs.nixlore.dev>
+References: <367741@nixpkgs.nixlore.dev> <367741.patch.fa58f0c5fc23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368041#issuecomment-2674393986
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367741#discussion_r1966053837
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there anywhere else I need to make a change like this?
+> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+> @@ -173,6 +173,27 @@ in rec {
+>      };
+>    };
+>  
+> +  cowboy = mkTmuxPlugin {
+> +    pluginName = "cowboy";
+> +    version = "0-unstable-2021-05-11";
+> +    src = pkgs.fetchFromGitHub {
 
-nope
+```suggestion
+    src = fetchFromGitHub {
+```

@@ -1,17 +1,17 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-language-server: init at 1.273.0
-Date: Thu, 20 Feb 2025 23:09:10 +0000
-Message-ID: <381276.c2672910230@nixpkgs.nixlore.dev>
-In-Reply-To: <381276@nixpkgs.nixlore.dev>
-References: <381276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-buildpackage: init at 0.9.37
+Date: Fri, 21 Feb 2025 00:37:10 +0000
+Message-ID: <381474.r2631524849@nixpkgs.nixlore.dev>
+In-Reply-To: <381474@nixpkgs.nixlore.dev>
+References: <381474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381276#issuecomment-2672910230
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381474#pullrequestreview-2631524849
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please change the PR title and commit message from `init` to `init at <version>`
+Approved.
 
-Done! Thanks for the hint :)
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

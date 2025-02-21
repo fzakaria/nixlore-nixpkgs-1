@@ -1,18 +1,75 @@
-From: "paumr" <paumr@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archi: install icon and desktop file
-Date: Fri, 21 Feb 2025 09:46:42 +0000
-Message-ID: <383703.c2674072881@nixpkgs.nixlore.dev>
-In-Reply-To: <383703@nixpkgs.nixlore.dev>
-References: <383703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.coiled: init at 1.79.2
+Date: Fri, 21 Feb 2025 09:51:24 +0000
+Message-ID: <383626.c2674083460@nixpkgs.nixlore.dev>
+In-Reply-To: <383626@nixpkgs.nixlore.dev>
+References: <383626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383703#issuecomment-2674072881
-X-GitHub-Login: paumr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383626#issuecomment-2674083460
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@elfenermarcell Thanks for your contribution!
-Yes I agree, "Development" sounds like a more appropriate category.
+## `nixpkgs-review` result
 
-Would you mind removing the formatting commit? There are some other PRs in progress - keeping it in would make diffing more painful than it needs to be.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383626`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python312Packages.gilknocker
+- python312Packages.gilknocker.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
+- python313Packages.gilknocker
+- python313Packages.gilknocker.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python312Packages.gilknocker
+- python312Packages.gilknocker.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
+- python313Packages.gilknocker
+- python313Packages.gilknocker.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python312Packages.gilknocker
+- python312Packages.gilknocker.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
+- python313Packages.gilknocker
+- python313Packages.gilknocker.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python312Packages.gilknocker
+- python312Packages.gilknocker.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
+- python313Packages.gilknocker
+- python313Packages.gilknocker.dist

@@ -1,15 +1,27 @@
-From: "ArkieSoft" <ArkieSoft@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: teamspeak3_server: Refusing to build due to the service restarting too much
-Date: Fri, 21 Feb 2025 01:36:07 +0000
-Message-ID: <383194.c2673139147@nixpkgs.nixlore.dev>
-In-Reply-To: <383194@nixpkgs.nixlore.dev>
-References: <383194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.dyld: reinit at 1241.17
+Date: Fri, 21 Feb 2025 02:38:36 +0000
+Message-ID: <383137.rc1964662350@nixpkgs.nixlore.dev>
+In-Reply-To: <383137.rc1964560717@nixpkgs.nixlore.dev>
+References: <383137@nixpkgs.nixlore.dev> <383137.rc1964560717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383194#issuecomment-2673139147
-X-GitHub-Login: ArkieSoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383137#discussion_r1964662350
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That would be a good idea, another thing that could be done which would be easier would be to put it in the notes for the ```dataDir``` option. Something like "Ensure the data directory you want to specify has recursive permissions for the "teamspeak" user, otherwise, it will not build"
+> diff --git a/pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0001-Disable-kdebug-trace.patch b/pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0001-Disable-kdebug-trace.patch
+> @@ -0,0 +1,108 @@
+> [...]
+> +index 1e6e3027d9..bac62cf72d 100644
+> +--- a/dyld/Tracing.h
+> ++++ b/dyld/Tracing.h
+> +@@ -31,29 +31,25 @@
+> + #include <mach-o/loader.h>
+> + #include <TargetConditionals.h>
+> + #include "Defines.h"
+> +-#if TARGET_OS_EXCLAVEKIT
+
+that seems fine too -- or just leave it as is.

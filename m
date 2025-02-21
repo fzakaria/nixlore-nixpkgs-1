@@ -1,40 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.weheat: 2025.1.15 -> 2025.2.13
-Date: Fri, 21 Feb 2025 21:26:13 +0000
-Message-ID: <384048.patch.33ec7bd6e300@nixpkgs.nixlore.dev>
-In-Reply-To: <384048@nixpkgs.nixlore.dev>
-References: <384048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis: 3.40.3 -> 3.42.0
+Date: Fri, 21 Feb 2025 21:36:59 +0000
+Message-ID: <384036.c2675595949@nixpkgs.nixlore.dev>
+In-Reply-To: <384036@nixpkgs.nixlore.dev>
+References: <384036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384048/commits/33ec7bd6e3000d6a4896e4f1a8f452ab7cf00ad5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384036#issuecomment-2675595949
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/weheat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/weheat/default.nix b/pkgs/development/python-modules/weheat/default.nix
-index de58ef636366..c99ebbb8a758 100644
---- a/pkgs/development/python-modules/weheat/default.nix
-+++ b/pkgs/development/python-modules/weheat/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "weheat";
--  version = "2025.1.15";
-+  version = "2025.2.13";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "wefabricate";
-     repo = "wh-python";
-     tag = version;
--    hash = "sha256-zt/4d7s4yoLQUQxtsc8Y6htS0PByuYmaecGsjKYo2tc=";
-+    hash = "sha256-YXo+pwgCjw2CWUCS9DY9jaLjhj+q+ZqfW3uh1aSXnM0=";
-   };
- 
-   pythonRelaxDeps = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384036`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qgis

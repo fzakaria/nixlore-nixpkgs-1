@@ -1,19 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2025-02-05 -> 0.4.0-unstable-2025-02-20
-Date: Fri, 21 Feb 2025 14:38:10 +0000
-Message-ID: <383955.r2633236391@nixpkgs.nixlore.dev>
-In-Reply-To: <383955@nixpkgs.nixlore.dev>
-References: <383955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upx: 4.2.4 -> 5.0.0
+Date: Fri, 21 Feb 2025 14:38:58 +0000
+Message-ID: <383913.c2674724118@nixpkgs.nixlore.dev>
+In-Reply-To: <383913@nixpkgs.nixlore.dev>
+References: <383913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383955#pullrequestreview-2633236391
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383913#issuecomment-2674724118
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works for me.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+@momeemt what error are you seeing? The CI run on aarch64-darwin was successful.

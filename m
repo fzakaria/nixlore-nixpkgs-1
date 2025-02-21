@@ -1,15 +1,28 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adaptivecpp: fix cuda build
-Date: Fri, 21 Feb 2025 22:08:32 +0000
-Message-ID: <384055.merged.1740175712@nixpkgs.nixlore.dev>
-In-Reply-To: <384055@nixpkgs.nixlore.dev>
-References: <384055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woodpecker-server: 3.0.1 -> 3.1.0
+Date: Fri, 21 Feb 2025 22:11:13 +0000
+Message-ID: <384054.c2675690167@nixpkgs.nixlore.dev>
+In-Reply-To: <384054@nixpkgs.nixlore.dev>
+References: <384054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384055
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384054#issuecomment-2675690167
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2f268e80247081acbcd79eff7d78999a587cbad.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384054`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- woodpecker-agent
+- woodpecker-cli
+- woodpecker-server

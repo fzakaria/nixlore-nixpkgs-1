@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texstudio: move to by-name and update
-Date: Fri, 21 Feb 2025 19:34:18 +0000
-Message-ID: <383984.c2675384444@nixpkgs.nixlore.dev>
-In-Reply-To: <383984@nixpkgs.nixlore.dev>
-References: <383984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [24.11] percona-server_8_{0,4}: fix broken symlink
+Date: Fri, 21 Feb 2025 19:34:39 +0000
+Message-ID: <384020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383984#issuecomment-2675384444
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384020
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix fmt check failed, use formatter from shell.nix from root of nixpkgs repo
+Backport of #383083
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384020
+base-commit: 11415c7ae8539d6292f2928317ee7a8410b28bb9

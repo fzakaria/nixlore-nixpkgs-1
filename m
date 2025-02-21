@@ -1,31 +1,31 @@
 From: "chiroptical" <chiroptical@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] erlang_25: 25.3.2.16 -> 25.3.2.18
-Date: Fri, 21 Feb 2025 01:03:23 +0000
-Message-ID: <383798.patch.3cdc753f4e53@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] erlang_26: 26.2.5.6 -> 26.2.5.9
+Date: Fri, 21 Feb 2025 01:03:24 +0000
+Message-ID: <383798.patch.ec7fcd905068@nixpkgs.nixlore.dev>
 In-Reply-To: <383798@nixpkgs.nixlore.dev>
 References: <383798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383798/commits/3cdc753f4e53e0a8d5c65e483d56d0444b3484f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383798/commits/ec7fcd90506806d22898cfae46b8fc55381defd5
 X-GitHub-Login: chiroptical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/erlang/25.nix | 4 ++--
+ pkgs/development/interpreters/erlang/26.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/erlang/25.nix b/pkgs/development/interpreters/erlang/25.nix
-index dd2e5e945bb4..bd158cf04892 100644
---- a/pkgs/development/interpreters/erlang/25.nix
-+++ b/pkgs/development/interpreters/erlang/25.nix
+diff --git a/pkgs/development/interpreters/erlang/26.nix b/pkgs/development/interpreters/erlang/26.nix
+index 438f158a0f7a..b6322d8ac8f3 100644
+--- a/pkgs/development/interpreters/erlang/26.nix
++++ b/pkgs/development/interpreters/erlang/26.nix
 @@ -1,6 +1,6 @@
  { mkDerivation }:
  
  mkDerivation {
--  version = "25.3.2.16";
--  sha256 = "sha256-fo2wRC+Yb5Tfw6dgDhHv77SFtFMYYKnAZqQSapkWkEw=";
-+  version = "25.3.2.18";
-+  sha256 = "sha256-PmDEJ0o6s27K0+g9zUXkmwbqibXNWQkF412DFYizrd8=";
+-  version = "26.2.5.7";
+-  sha256 = "sha256-SpiovwRjmV+hIIY+qXPs2QOgjhzo3sRtW+cXhOdiwCs=";
++  version = "26.2.5.9";
++  sha256 = "sha256-FRNVmaeBUCFLmfhE9JVb1DgC/MIoryDV7lvh+YayRNA=";
  }

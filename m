@@ -1,45 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] migrate-to-uv: 0.6.0 -> 0.7.0
-Date: Fri, 21 Feb 2025 10:48:07 +0000
-Message-ID: <383893.patch.c915c7208d08@nixpkgs.nixlore.dev>
-In-Reply-To: <383893@nixpkgs.nixlore.dev>
-References: <383893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mypy-boto3-builder: 8.8.0 -> 8.9.2
+Date: Fri, 21 Feb 2025 10:48:36 +0000
+Message-ID: <383883.c2674216209@nixpkgs.nixlore.dev>
+In-Reply-To: <383883@nixpkgs.nixlore.dev>
+References: <383883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383893/commits/c915c7208d0805dc59b25773d9e1cbc72a81481e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383883#issuecomment-2674216209
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/migrate-to-uv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/migrate-to-uv/package.nix b/pkgs/by-name/mi/migrate-to-uv/package.nix
-index 7da29ec35546..160ae5be9441 100644
---- a/pkgs/by-name/mi/migrate-to-uv/package.nix
-+++ b/pkgs/by-name/mi/migrate-to-uv/package.nix
-@@ -11,19 +11,19 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "migrate-to-uv";
--  version = "0.6.0";
-+  version = "0.7.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mkniewallner";
-     repo = "migrate-to-uv";
-     tag = version;
--    hash = "sha256-d3whOoDzCZWs9tO5t13jNKgsZe3fV3Eas3M+CJKbHno=";
-+    hash = "sha256-e5fwBrCzU4FUKm0UxrzNGQUwQKF2RqW9Tfd0rz3iBFs=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src pname version;
--    hash = "sha256-RQlShKbv3XqG2uVqRF2FIrGg3j49LPFI1YpZ6uhCWp4=";
-+    hash = "sha256-HajsE8PxfmFCkXKj0uSvR2zYUHu5tJIxUM+ipWBLrX4=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383883`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.mypy-boto3-builder
+- python312Packages.mypy-boto3-builder.dist
+- python313Packages.mypy-boto3-builder
+- python313Packages.mypy-boto3-builder.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.mypy-boto3-builder
+- python312Packages.mypy-boto3-builder.dist
+- python313Packages.mypy-boto3-builder
+- python313Packages.mypy-boto3-builder.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.mypy-boto3-builder
+- python312Packages.mypy-boto3-builder.dist
+- python313Packages.mypy-boto3-builder
+- python313Packages.mypy-boto3-builder.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.mypy-boto3-builder
+- python312Packages.mypy-boto3-builder.dist
+- python313Packages.mypy-boto3-builder
+- python313Packages.mypy-boto3-builder.dist

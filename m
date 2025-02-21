@@ -1,41 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "belamu" <26257151+belamu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.nicegui-highcharts: 2.0.2 -> 2.1.0
-Date: Fri, 21 Feb 2025 12:46:44 +0000
-Message-ID: <383925.patch.eb0fe4fb7314@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nicegui: patch version in pyproject.toml
+Date: Fri, 21 Feb 2025 12:46:45 +0000
+Message-ID: <383925.patch.44b993f8534f@nixpkgs.nixlore.dev>
 In-Reply-To: <383925@nixpkgs.nixlore.dev>
 References: <383925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383925/commits/eb0fe4fb7314817884feaa12b96674aaea2b3b38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383925/commits/44b993f8534f0ea6c4113b1efd715c4890ca066e
 X-GitHub-Login: belamu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zauberzeug/nicegui-highcharts/compare/refs/tags/v2.0.2...v2.1.0
+this patching is also done in the github workflow for publishing
+nicegui on pypy. Failing to patch it results in wrong directory names
+for static files
 ---
- .../development/python-modules/nicegui-highcharts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/nicegui/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/nicegui-highcharts/default.nix b/pkgs/development/python-modules/nicegui-highcharts/default.nix
-index fb575e9d65cc..9f9b345d27af 100644
---- a/pkgs/development/python-modules/nicegui-highcharts/default.nix
-+++ b/pkgs/development/python-modules/nicegui-highcharts/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "nicegui-highcharts";
--  version = "2.0.2";
-+  version = "2.1.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "zauberzeug";
-     repo = "nicegui-highcharts";
-     tag = "v${version}";
--    hash = "sha256-r4X4faU7Nlq/FDbIYbTpvnC1w14XskpsNGtkEXtGrFo=";
-+    hash = "sha256-9COui3gqLZqJSeZyzazxQcOc2oM9Li+dLBoy5VcEKBw=";
+diff --git a/pkgs/development/python-modules/nicegui/default.nix b/pkgs/development/python-modules/nicegui/default.nix
+index 064cf5445b08..587f6ce284cd 100644
+--- a/pkgs/development/python-modules/nicegui/default.nix
++++ b/pkgs/development/python-modules/nicegui/default.nix
+@@ -52,6 +52,15 @@ buildPythonPackage rec {
+     hash = "sha256-U7S4JQ92H0SYEpMsMw5inioO6ayQ1/NDA7vnvR4i7Mk=";
    };
  
-   postPatch = ''
++  # the version in the pyproject.toml file is always the version (+ "-dev")
++  # before the version in the git tag
++  # this is also fixed in the github publish workflow in the project itself
++  postPatch = ''
++    sed --in-place \
++    's#^version = "[0-9]*\.[0-9]*\.[0-9]*-dev"$#version = "${version}"#' \
++    pyproject.toml
++  '';
++
+   build-system = [
+     poetry-core
+     setuptools

@@ -1,50 +1,47 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/25] python313Packages.aiopvpc: migrate to pytest-cov-stub
-Date: Fri, 21 Feb 2025 18:22:19 +0000
-Message-ID: <384002.patch.599e5f4b3fec@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/25] python313Packages.aioshutil: migrate to pytest-cov-stub
+Date: Fri, 21 Feb 2025 18:22:20 +0000
+Message-ID: <384002.patch.1d418c5c1e10@nixpkgs.nixlore.dev>
 In-Reply-To: <384002@nixpkgs.nixlore.dev>
 References: <384002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384002/commits/599e5f4b3fec203b445cf95b793213444ead3aff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384002/commits/1d418c5c1e104361dfe49e68e77f76b11ed3ce36
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiopvpc/default.nix | 7 ++-----
+ pkgs/development/python-modules/aioshutil/default.nix | 7 ++-----
  1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiopvpc/default.nix b/pkgs/development/python-modules/aiopvpc/default.nix
-index ae8d7c7c72d8..0db3a0ba5c85 100644
---- a/pkgs/development/python-modules/aiopvpc/default.nix
-+++ b/pkgs/development/python-modules/aiopvpc/default.nix
-@@ -7,6 +7,7 @@
-   poetry-core,
+diff --git a/pkgs/development/python-modules/aioshutil/default.nix b/pkgs/development/python-modules/aioshutil/default.nix
+index 44058048114f..9dda013dff72 100644
+--- a/pkgs/development/python-modules/aioshutil/default.nix
++++ b/pkgs/development/python-modules/aioshutil/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
    pytest-asyncio,
-   pytest-timeout,
 +  pytest-cov-stub,
    pytestCheckHook,
    pythonOlder,
-   python-dotenv,
-@@ -26,11 +27,6 @@ buildPythonPackage rec {
-     hash = "sha256-1xeXfhoXRfJ7vrpRPeYmwcAGjL09iNCOm/f4pPvuZLU=";
+   setuptools-scm,
+@@ -22,15 +23,11 @@ buildPythonPackage rec {
+     hash = "sha256-hSUNx43sIUPs4YfQ+H39FXTpj3oCMUqRzDdHX2OdRdE=";
    };
  
 -  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail " --cov --cov-report term --cov-report html" ""
+-    substituteInPlace setup.cfg \
+-      --replace-fail " --cov aioshutil --cov-report xml" ""
 -  '';
 -
-   build-system = [ poetry-core ];
+   nativeBuildInputs = [ setuptools-scm ];
  
-   dependencies = [
-@@ -41,6 +37,7 @@ buildPythonPackage rec {
    nativeCheckInputs = [
      pytest-asyncio
-     pytest-timeout
 +    pytest-cov-stub
      pytestCheckHook
-     python-dotenv
    ];
+ 

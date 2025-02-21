@@ -1,27 +1,22 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Myriad-Dreamin" <Myriad-Dreamin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netron: init at 8.1.8
-Date: Fri, 21 Feb 2025 06:51:55 +0000
-Message-ID: <383847.rc1964955917@nixpkgs.nixlore.dev>
-In-Reply-To: <383847.patch.13189faffe55@nixpkgs.nixlore.dev>
-References: <383847@nixpkgs.nixlore.dev> <383847.patch.13189faffe55@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.12.18 -> 0.12.20
+Date: Fri, 21 Feb 2025 06:56:29 +0000
+Message-ID: <383763.c2673690576@nixpkgs.nixlore.dev>
+In-Reply-To: <383763@nixpkgs.nixlore.dev>
+References: <383763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383847#discussion_r1964955917
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383763#issuecomment-2673690576
+X-GitHub-Login: Myriad-Dreamin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netron/package.nix b/pkgs/by-name/ne/netron/package.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +  meta = {
-> +    changelog = "https://github.com/lutzroeder/netron/releases/tag/v${version}";
-> +    inherit description;
-> +    homepage = "https://netron.app";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ flokli ];
-> +    mainProgram = "netron";
-> +    platforms = electron.meta.platforms;
+> syntax in the features table, so it does not have an implicit feature with that name.
 
-Fails on Darwin, so perhaps add them as badPlatforms
+It looks like not a compile error. Does this patch fix the bad cargo metadata?
+
+```patch
+- __web = ["dep:wasm-bindgen", "dep:js-sys"]
++ __web = ["wasm-bindgen", "js-sys"]
+```

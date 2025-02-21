@@ -1,16 +1,16 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] umami: init at 2.19.0; nixos/umami: init
-Date: Fri, 21 Feb 2025 12:35:59 +0000
-Message-ID: <380249.c2674444483@nixpkgs.nixlore.dev>
-In-Reply-To: <380249@nixpkgs.nixlore.dev>
-References: <380249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yek: 0.16.0 -> 0.21.0
+Date: Fri, 21 Feb 2025 14:24:57 +0000
+Message-ID: <380294.c2674688474@nixpkgs.nixlore.dev>
+In-Reply-To: <380294@nixpkgs.nixlore.dev>
+References: <380294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380249#issuecomment-2674444483
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380294#issuecomment-2674688474
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated this to Umami 2.16 (will squash into the first commit upon approving review)
-https://github.com/umami-software/umami/releases/tag/v2.16
+v0.19 is released.
+https://github.com/bodo-run/yek/releases/tag/v0.19.0

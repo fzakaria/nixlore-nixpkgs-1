@@ -1,50 +1,24 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlTestHook: add sandbox profile for Darwin
-Date: Fri, 21 Feb 2025 07:28:33 +0000
-Message-ID: <383377.rc1965000515@nixpkgs.nixlore.dev>
-In-Reply-To: <383377.rc1961718290@nixpkgs.nixlore.dev>
-References: <383377@nixpkgs.nixlore.dev> <383377.rc1961718290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openorienteering-mapper: fix build on darwin
+Date: Fri, 21 Feb 2025 07:35:47 +0000
+Message-ID: <383469.rc1965007814@nixpkgs.nixlore.dev>
+In-Reply-To: <383469.rc1964933381@nixpkgs.nixlore.dev>
+References: <383469@nixpkgs.nixlore.dev> <383469.rc1964933381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383377#discussion_r1965000515
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383469#discussion_r1965007814
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/postgresqlTestHook/package.nix b/pkgs/by-name/po/postgresqlTestHook/package.nix
-> @@ -1,8 +1,18 @@
-> [...]
->      simple = callPackage ./test.nix { };
->    };
-> -} ./postgresql-test-hook.sh
-> +} ./postgresql-test-hook.sh).overrideAttrs
-> +  # For shared memory on Darwin.
-> +  # TODO: perhaps always use mmap? I assume it should be available in sandbox.
-> +  # https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-SHARED-MEMORY-TYPE
-> +  # https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-DYNAMIC-SHARED-MEMORY-TYPE
+> diff --git a/pkgs/by-name/op/openorienteering-mapper/package.nix b/pkgs/by-name/op/openorienteering-mapper/package.nix
+> @@ -31,6 +31,11 @@ stdenv.mkDerivation rec {
+>        url = "https://github.com/OpenOrienteering/mapper/commit/bc52aa567e90a58d6963b44d5ae1909f3f841508.patch";
+>        hash = "sha256-pQzw2EfVay+0GOtIbh1KJOkILcj5LRMzmMYy9q+abK4=";
+>      })
+> +    # https://github.com/OpenOrienteering/mapper/issues/2334
+> +    (fetchpatch {
+> +      url = "https://github.com/dg0yt/mapper/commit/5e8bebcc7860ce0b2c9802591a806b294761c0aa.patch";
 
-- `aarch64-darwin` host
-- `sandbox = true` set in `/etc/nix/nix.conf`
-- `sudo launchctl kickstart -k system/org.nixos.nix-daemon`
-  to restart Nix daemon if `sandbox = true` was not there before
-- **Nix 2.18.1**
-- I’ve doubled-checked with Nix version 2.24.12 and this seems to be fixed https://github.com/NixOS/nix/pull/10878, but older Nix version still require an explicit sandbox profile.
-
-```
-nix build --print-build-logs --no-link --impure --expr 'with import ./. { };
-stdenv.mkDerivation {
-  name = "postgresql-test-hook-repro";
-  dontUnpack = true;
-  doCheck = true;
-  nativeCheckInputs = [
-    postgresqlTestHook
-    postgresql
-  ];
-  installPhase = ''
-    runHook preInstall
-    mkdir -p "$out"
-    runHook postInstall
-  '';
-}'
-```
+Sorry for that, I've changed link to your PR.

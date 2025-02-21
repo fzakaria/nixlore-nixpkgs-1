@@ -1,12 +1,12 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.mkPythonEditablePackage: init
-Date: Fri, 21 Feb 2025 04:34:25 +0000
-Message-ID: <339228.rc1964829453@nixpkgs.nixlore.dev>
+Date: Fri, 21 Feb 2025 04:49:01 +0000
+Message-ID: <339228.rc1964839783@nixpkgs.nixlore.dev>
 In-Reply-To: <339228.rc1964549484@nixpkgs.nixlore.dev>
 References: <339228@nixpkgs.nixlore.dev> <339228.rc1964549484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339228#discussion_r1964829453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339228#discussion_r1964839783
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +      python -c "import json, tomli_w; print(tomli_w.dumps(json.load(open('$pyprojectContentsPath'))))" > pyproject.toml
 > +      echo 'import os.path, sys; sys.path.insert(0, os.path.expandvars("${root}"))' > _${pname}.pth
 
-This makes overrides via PYTHONPATH impossible.  
+```
+python  -m venv venv
+pip install -e .
+python -c "import sys; print(sys.path)"
+```
+you can see that editable install is last in path ( appended ), and overrides via PYTHONPATH still possible
 
-As for editable semantics,  https://setuptools.pypa.io/en/latest/userguide/development_mode.html
-
-mentions no guarantee about loading order
+we have same behavior

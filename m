@@ -1,148 +1,48 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "siphc" <siphc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.sentry-sdk_2: 2.15.0 -> 2.22.0
-Date: Fri, 21 Feb 2025 02:51:07 +0000
-Message-ID: <383825.patch.778798b8fd38@nixpkgs.nixlore.dev>
-In-Reply-To: <383825@nixpkgs.nixlore.dev>
-References: <383825@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] [24.11] pyfa: 2.60.2 -> 2.61.3
+Date: Fri, 21 Feb 2025 02:53:36 +0000
+Message-ID: <383826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383825/commits/778798b8fd387bc001898a34a8ecee22ae3acb1e
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383826
+X-GitHub-Login: siphc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/getsentry/sentry-python/blob/refs/tags/2.22.0/CHANGELOG.md
----
- .../python-modules/sentry-sdk/default.nix     | 36 ++++++++++++-------
- 1 file changed, 24 insertions(+), 12 deletions(-)
+Original PRs in main: #356622 #364987
+cc: @ToasterUwU
 
-diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
-index 820a809ac8d4..58b1f6da751a 100644
---- a/pkgs/development/python-modules/sentry-sdk/default.nix
-+++ b/pkgs/development/python-modules/sentry-sdk/default.nix
-@@ -13,31 +13,32 @@
-   # optional-dependencies
-   aiohttp,
-   anthropic,
--  asyncpg,
-   apache-beam,
-+  asttokens,
-+  asyncpg,
-+  blinker,
-   bottle,
-   celery,
-   celery-redbeat,
-   chalice,
-   clickhouse-driver,
-   django,
-+  executing,
-   falcon,
-   fastapi,
-   flask,
--  blinker,
--  markupsafe,
-   grpcio,
--  protobuf,
-+  httpcore,
-   httpx,
-   huey,
-   huggingface-hub,
-   langchain,
-+  litestar,
-   loguru,
-+  markupsafe,
-   openai,
--  tiktoken,
-+  protobuf,
-   pure-eval,
--  executing,
--  asttokens,
-   pymongo,
-   pyspark,
-   quart,
-@@ -45,10 +46,11 @@
-   sanic,
-   sqlalchemy,
-   starlette,
-+  tiktoken,
-   tornado,
- 
-   # checks
--  ipdb,
-+  brotli,
-   jsonschema,
-   pip,
-   pyrsistent,
-@@ -64,14 +66,14 @@
- 
- buildPythonPackage rec {
-   pname = "sentry-sdk";
--  version = "2.15.0";
-+  version = "2.22.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "sentry-python";
-     tag = version;
--    hash = "sha256-jrApaDZ+R/bMOqOuQZguP9ySt6nKJeJYNpJTNTxq3no=";
-+    hash = "sha256-DwjqEhrG16yDUdADBUwF9TMNsoFp4JpOeiIYp9fug9s=";
-   };
- 
-   postPatch = ''
-@@ -110,15 +112,19 @@ buildPythonPackage rec {
-       grpcio
-       protobuf
-     ];
-+    http2 = [ httpcore ] ++ httpcore.optional-dependencies.http2;
-     httpx = [ httpx ];
-     huey = [ huey ];
-     huggingface-hub = [ huggingface-hub ];
-     langchain = [ langchain ];
-+    # TODO: launchdarkly
-+    litestar = [ litestar ];
-     loguru = [ loguru ];
-     openai = [
-       openai
-       tiktoken
-     ];
-+    # TODO: openfeature
-     # TODO: opentelemetry
-     # TODO: opentelemetry-experimental
-     pure_eval = [
-@@ -137,11 +143,13 @@ buildPythonPackage rec {
-     sqlalchemy = [ sqlalchemy ];
-     starlette = [ starlette ];
-     # TODO: starlite
-+    # TODO: statsig
-     tornado = [ tornado ];
-+    # TODO: unleash
-   };
- 
-   nativeCheckInputs = [
--    ipdb
-+    brotli
-     pyrsistent
-     responses
-     pysocks
-@@ -155,7 +163,7 @@ buildPythonPackage rec {
-     pytest-xdist
-     pytest-watch
-     pytestCheckHook
--  ];
-+  ] ++ optional-dependencies.http2;
- 
-   __darwinAllowLocalNetworking = true;
- 
-@@ -191,6 +199,10 @@ buildPythonPackage rec {
-     # timing sensitive
-     "test_profile_captured"
-     "test_continuous_profiler_manual_start_and_stop"
-+    # assert ('socks' in "<class 'httpcore.connectionpool'>") == True
-+    "test_socks_proxy"
-+    # requires socksio to mock, but that crashes pytest-forked
-+    "test_http_timeout"
-   ];
- 
-   pythonImportsCheck = [ "sentry_sdk" ];
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383826
+base-commit: f44bd8ca21e026135061a0a57dcf3d0775b67a49

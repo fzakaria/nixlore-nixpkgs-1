@@ -1,48 +1,63 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@mguentner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openapi-changes: 0.0.68 -> 0.0.75
-Date: Fri, 21 Feb 2025 14:56:02 +0000
-Message-ID: <383963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openapi-changes: 0.0.68 -> 0.0.75
+Date: Fri, 21 Feb 2025 14:56:03 +0000
+Message-ID: <383963.patch.44b572943f4f@nixpkgs.nixlore.dev>
+In-Reply-To: <383963@nixpkgs.nixlore.dev>
+References: <383963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383963/commits/44b572943f4fd53940136fe668cd212e8adb66ef
 X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* added gitUpdater for automatic updates
-* switch back to buildGoModule
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+added gitUpdater for automatic updates
+switch back to buildGoModule
 ---
+ pkgs/by-name/op/openapi-changes/package.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383963
-base-commit: 54285430420ce7c6ea25635bfbfa5fa308e357f2
+diff --git a/pkgs/by-name/op/openapi-changes/package.nix b/pkgs/by-name/op/openapi-changes/package.nix
+index 05bec35664f1..de4ff817b7f9 100644
+--- a/pkgs/by-name/op/openapi-changes/package.nix
++++ b/pkgs/by-name/op/openapi-changes/package.nix
+@@ -1,20 +1,21 @@
+ {
+   lib,
+-  buildGo123Module,
++  buildGoModule,
+   fetchFromGitHub,
+   git,
++  gitUpdater,
+   makeWrapper,
+ }:
+ 
+-buildGo123Module rec {
++buildGoModule rec {
+   pname = "openapi-changes";
+-  version = "0.0.68";
++  version = "0.0.75";
+ 
+   src = fetchFromGitHub {
+     owner = "pb33f";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-v+THD4ZWnpeuxLfxaA4LUGdYV3X5rUKeCWq9HIub59Y=";
++    hash = "sha256-/bUnCN+/Gs5RW3N5fl0/ucwMG4mrYPG0syYMMqIQzIQ=";
+   };
+ 
+   # this test requires the `.git` of the project to be present
+@@ -28,7 +29,11 @@ buildGo123Module rec {
+     wrapProgram $out/bin/openapi-changes --prefix PATH : ${lib.makeBinPath [ git ]}
+   '';
+ 
+-  vendorHash = "sha256-IiI+mSbJNEpM6rryGtAnGSOcY2RXnvqXTZmZ82L1HPc=";
++  vendorHash = "sha256-bcQAXPw4x+oXx3L0vypbqp96nYdcjQo6M3yOwFbIdpg=";
++
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "v";
++  };
+ 
+   meta = with lib; {
+     description = "World's sexiest OpenAPI breaking changes detector";

@@ -1,27 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] openvscode-server: 1.88.1 -> 1.99.3
-Date: Fri, 21 Feb 2025 14:08:18 +0000
-Message-ID: <383648.rc1965532595@nixpkgs.nixlore.dev>
-In-Reply-To: <383648.patch.043453c44422@nixpkgs.nixlore.dev>
-References: <383648@nixpkgs.nixlore.dev> <383648.patch.043453c44422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 7.1.3570.47 -> 7.1.3570.54
+Date: Fri, 21 Feb 2025 14:10:05 +0000
+Message-ID: <383753.merged.1740147005@nixpkgs.nixlore.dev>
+In-Reply-To: <383753@nixpkgs.nixlore.dev>
+References: <383753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383648#discussion_r1965532595
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383753
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/openvscode-server/default.nix b/pkgs/servers/openvscode-server/default.nix
-> @@ -133,113 +123,86 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      ' \;
->      '';
-> 
-> -  installPhase = ''
-> -    runHook preInstall
-> +  buildPhase = ''
-> +    npm run gulp vscode-reh-web-${vsBuildTarget}-min
-> +  '';
-
-Same here.
+Merged into master as 0e3ec5cce2ae609b4fa68cae0021be85b3f83d95.

@@ -1,49 +1,100 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waybar: 0.11.0 -> 0.12.0
-Date: Fri, 21 Feb 2025 08:36:23 +0000
-Message-ID: <383863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waybar: 0.11.0 -> 0.12.0
+Date: Fri, 21 Feb 2025 08:36:24 +0000
+Message-ID: <383863.patch.ebf799b962c4@nixpkgs.nixlore.dev>
+In-Reply-To: <383863@nixpkgs.nixlore.dev>
+References: <383863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383863/commits/ebf799b962c4647eaa5922862382a97ba3f29612
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/Alexays/Waybar/compare/refs/tags/0.11.0...0.12.0
 
 Changelog: https://github.com/alexays/waybar/releases/tag/0.12.0
-
-cc @FlorianFranzen @lovesegfault @minijackson @rodrgz @Synthetica9 @khaneliman
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wa/waybar/package.nix | 32 ++++++++++--------------------
+ 1 file changed, 10 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383863
-base-commit: d12aeacded338717f4b068a48c2f9151f87a43c1
+diff --git a/pkgs/by-name/wa/waybar/package.nix b/pkgs/by-name/wa/waybar/package.nix
+index 51ec93c1bc08..9b61bae8837d 100644
+--- a/pkgs/by-name/wa/waybar/package.nix
++++ b/pkgs/by-name/wa/waybar/package.nix
+@@ -6,7 +6,6 @@
+   SDL2,
+   alsa-lib,
+   catch2_3,
+-  fetchpatch,
+   fftw,
+   glib,
+   gobject-introspection,
+@@ -42,6 +41,7 @@
+   sway,
+   udev,
+   upower,
++  versionCheckHook,
+   wayland,
+   wayland-scanner,
+   wireplumber,
+@@ -71,36 +71,22 @@
+   wireplumberSupport ? true,
+   withMediaPlayer ? mprisSupport && false,
+   nix-update-script,
+-  testers,
+-  waybar,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "waybar";
+-  version = "0.11.0";
++  version = "0.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Alexays";
+     repo = "Waybar";
+     tag = finalAttrs.version;
+-    hash = "sha256-3lc0voMU5RS+mEtxKuRayq/uJO09X7byq6Rm5NZohq8=";
++    hash = "sha256-VpT3ePqmo75Ni6/02KFGV6ltnpiV70/ovG/p1f2wKkU=";
+   };
+ 
+-  patches = [
+-    # Fix a regression introduced in release 0.11.0
+-    # TODO: remove this patch when updating to the next release
+-    # Issue: https://github.com/Alexays/Waybar/issues/3597
+-    # PR: https://github.com/Alexays/Waybar/pull/3604
+-    (fetchpatch {
+-      name = "fix-tray";
+-      url = "https://github.com/Alexays/Waybar/commit/0d02f6877d88551ea2be0cd151c1e6354e208b1c.patch";
+-      hash = "sha256-wpdK6AY+14jt85dOQy6xkh8tNGDN2F9GA9zOfAuOaIc=";
+-    })
+-  ];
+-
+   postUnpack = lib.optional cavaSupport ''
+     pushd "$sourceRoot"
+-    cp -R --no-preserve=mode,ownership ${libcava.src} subprojects/cava-0.10.2
++    cp -R --no-preserve=mode,ownership ${libcava.src} subprojects/cava-0.10.3
+     patchShebangs .
+     popd
+   '';
+@@ -204,12 +190,14 @@ stdenv.mkDerivation (finalAttrs: {
+       --prefix PYTHONPATH : "$PYTHONPATH:$out/${python3.sitePackages}"
+   '';
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = [ "--version" ];
++  doInstallCheck = true;
++
+   passthru = {
+     updateScript = nix-update-script { };
+-    tests.version = testers.testVersion {
+-      package = waybar;
+-      version = "v${finalAttrs.version}";
+-    };
+   };
+ 
+   meta = {

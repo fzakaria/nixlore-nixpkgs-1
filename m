@@ -1,16 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tv" <tv@krebsco.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exim: 4.98 -> 4.98.1
+Subject: [PATCH 1/1] exim: 4.98 -> 4.98.1
 Date: Fri, 21 Feb 2025 13:20:40 +0000
-Message-ID: <383926.c2674539394@nixpkgs.nixlore.dev>
-In-Reply-To: <383926@nixpkgs.nixlore.dev>
-References: <383926@nixpkgs.nixlore.dev>
+Message-ID: <383931.patch.cb4243f3a739@nixpkgs.nixlore.dev>
+In-Reply-To: <383931@nixpkgs.nixlore.dev>
+References: <383931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383926#issuecomment-2674539394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383931/commits/cb4243f3a739d30d6440d76d1b1adc263d2944fa
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #383931
+(cherry picked from commit 0fff5a9cfcafdd2e690b77d9595a2df3d3cd66ea)
+---
+ pkgs/by-name/ex/exim/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ex/exim/package.nix b/pkgs/by-name/ex/exim/package.nix
+index 4c6c8a715478..af70a6432c32 100644
+--- a/pkgs/by-name/ex/exim/package.nix
++++ b/pkgs/by-name/ex/exim/package.nix
+@@ -39,11 +39,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "exim";
+-  version = "4.98";
++  version = "4.98.1";
+ 
+   src = fetchurl {
+     url = "https://ftp.exim.org/pub/exim/exim4/${pname}-${version}.tar.xz";
+-    hash = "sha256-DrwQinefkpO6S0I8IIGPmj23m2AobZarxrprhaFYUvc=";
++    hash = "sha256-2Fi3WtLMa/cckHG6JqVbPqmt0mYHvYMt88tU+CIhws4=";
+   };
+ 
+   enableParallelBuilding = true;

@@ -1,15 +1,17 @@
-From: "nullcubee" <nullcubee@users.noreply.github.com>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lemurs: 0.3.2 -> 0.3.2-unstable-2024-07-24; add maintainer; cleanup `with lib;`
-Date: Fri, 21 Feb 2025 21:50:07 +0000
-Message-ID: <384051.c2675618684@nixpkgs.nixlore.dev>
-In-Reply-To: <384051@nixpkgs.nixlore.dev>
-References: <384051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: 6.12.14-lqx1 -> 6.12.16-lqx1
+Date: Fri, 21 Feb 2025 21:51:57 +0000
+Message-ID: <384049.r2634350734@nixpkgs.nixlore.dev>
+In-Reply-To: <384049@nixpkgs.nixlore.dev>
+References: <384049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384051#issuecomment-2675618684
-X-GitHub-Login: nullcubee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384049#pullrequestreview-2634350734
+X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Stunkymonkey if you would like me to add you as a maintainer for the lemurs package as well, let me know
+Changes requested.
+
+The `-lqx1` is missing on the commit, and the title for 6.12.16. You should add it, because if it's not there, problems may arise.

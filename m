@@ -1,47 +1,61 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.click-datetime: 0.2.0 -> 0.4.0
-Date: Fri, 21 Feb 2025 01:35:05 +0000
-Message-ID: <383808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.click-datetime: 0.2.0 -> 0.4.0
+Date: Fri, 21 Feb 2025 01:35:06 +0000
+Message-ID: <383808.patch.1d50dcd57199@nixpkgs.nixlore.dev>
+In-Reply-To: <383808@nixpkgs.nixlore.dev>
+References: <383808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383808/commits/1d50dcd57199c8658ef6c6c178e04d8edf3165e0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/click-contrib/click-datetime/compare/0.2.0...942964cf71b5c43a542e63e634c934ab29d3daf3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/click-datetime/default.nix | 24 +++++++++++--------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383808
-base-commit: e40f9eb49166992cee63c990da7a52f1b392cf56
+diff --git a/pkgs/development/python-modules/click-datetime/default.nix b/pkgs/development/python-modules/click-datetime/default.nix
+index 2203bfb82963..b5c2e3774f38 100644
+--- a/pkgs/development/python-modules/click-datetime/default.nix
++++ b/pkgs/development/python-modules/click-datetime/default.nix
+@@ -1,23 +1,27 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
++  fetchPypi,
++  poetry-core,
+   click,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "click-datetime";
+-  version = "0.2.0";
+-  format = "setuptools";
+-
+-  src = fetchFromGitHub {
+-    owner = "click-contrib";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "1yxagk4wd2h77nxml19bn2y26fv2xw2n9g981ls8mjy0g51ms3gh";
++  version = "0.4.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "click_datetime";
++    inherit version;
++    hash = "sha256-nzXtP6sT9VMiHOjFqJXlGF1zYJk8Ud1/hii5tPY2kws=";
+   };
+ 
+-  propagatedBuildInputs = [ click ];
++  build-system = [ poetry-core ];
++
++  pythonRemoveDeps = [ "wheel" ];
++
++  dependencies = [ click ];
+ 
+   # no tests
+   doCheck = false;

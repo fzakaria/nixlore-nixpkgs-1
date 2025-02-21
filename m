@@ -1,30 +1,51 @@
-From: "Theo Paris" <theo@tinted.dev>
+From: "bemyak" <bemyak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages.bintools.bintools: add llvm-lipo symlink
-Date: Fri, 21 Feb 2025 19:38:58 +0000
-Message-ID: <384022.patch.f1835889ae3a@nixpkgs.nixlore.dev>
-In-Reply-To: <384022@nixpkgs.nixlore.dev>
-References: <384022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi-bin: 3.150.0 -> 3.151.0
+Date: Fri, 21 Feb 2025 19:39:15 +0000
+Message-ID: <384023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384022/commits/f1835889ae3a909e75019e9ae16a94b7362058e0
-X-GitHub-Login: theoparis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384023
+X-GitHub-Login: bemyak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/common/bintools.nix | 1 +
- 1 file changed, 1 insertion(+)
+Update pulumi-bin 3.150.0 -> 3.151.0
 
-diff --git a/pkgs/development/compilers/llvm/common/bintools.nix b/pkgs/development/compilers/llvm/common/bintools.nix
-index 5cd8ecc251d9..ee3918d74dc7 100644
---- a/pkgs/development/compilers/llvm/common/bintools.nix
-+++ b/pkgs/development/compilers/llvm/common/bintools.nix
-@@ -36,6 +36,7 @@ runCommand "llvm-binutils-${version}"
-     ln -s $llvmBin/llvm-size $out/bin/${targetPrefix}size
-     ln -s $llvmBin/llvm-strings $out/bin/${targetPrefix}strings
-     ln -s $llvmBin/llvm-symbolizer $out/bin/${targetPrefix}addr2line
-+    ln -s $llvmBin/llvm-lipo $out/bin/${targetPrefix}lipo
- 
-     if [ -e "$llvmBin/llvm-debuginfod" ]; then
-       ln -s $llvmBin/llvm-debuginfod $out/bin/${targetPrefix}debuginfod
+https://github.com/pulumi/pulumi/blob/master/CHANGELOG.md#31510-2025-02-21
+
+The most relevant change is [this one](https://github.com/pulumi/pulumi/pull/18618), which fixes schema caching when using immutable installation directory.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384023
+base-commit: 1c40714d6b626e21080bfd8eaa1e765bf0d95be6

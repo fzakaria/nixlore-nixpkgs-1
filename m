@@ -2,14 +2,14 @@ From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Kernels 2025 02 21
 Date: Fri, 21 Feb 2025 15:58:53 +0000
-Message-ID: <383956.c2674925162@nixpkgs.nixlore.dev>
+Message-ID: <383956.closed.1740153533@nixpkgs.nixlore.dev>
 In-Reply-To: <383956@nixpkgs.nixlore.dev>
 References: <383956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383956#issuecomment-2674925162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383956
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My bad.
+Closed without merging.

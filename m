@@ -1,42 +1,17 @@
-From: "Faye Duxovni" <duxovni@duxovni.org>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] navidrome: 0.54.3 -> 0.54.5
-Date: Fri, 21 Feb 2025 17:20:05 +0000
-Message-ID: <383996.patch.33ab0a55ad0e@nixpkgs.nixlore.dev>
-In-Reply-To: <383996@nixpkgs.nixlore.dev>
-References: <383996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Document handleTest deprecation
+Date: Fri, 21 Feb 2025 17:21:00 +0000
+Message-ID: <383870.r2633759197@nixpkgs.nixlore.dev>
+In-Reply-To: <383870@nixpkgs.nixlore.dev>
+References: <383870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383996/commits/33ab0a55ad0e3fe2b40339bdc3c46e3387a8a777
-X-GitHub-Login: duxovni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383870#pullrequestreview-2633759197
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/navidrome/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/na/navidrome/package.nix b/pkgs/by-name/na/navidrome/package.nix
-index f09286b36b78..24d7b9898c5e 100644
---- a/pkgs/by-name/na/navidrome/package.nix
-+++ b/pkgs/by-name/na/navidrome/package.nix
-@@ -18,16 +18,16 @@
- 
- buildGo123Module rec {
-   pname = "navidrome";
--  version = "0.54.3";
-+  version = "0.54.5";
- 
-   src = fetchFromGitHub {
-     owner = "navidrome";
-     repo = "navidrome";
-     rev = "v${version}";
--    hash = "sha256-mOJSgX+1id8tZU8KVjWbf2LycrzdudhUV/9pxKa4yHw=";
-+    hash = "sha256-74sN2qZVjsD5i3BkJKYcpL3vZsVIg0H5RI70oRdZpi0=";
-   };
- 
--  vendorHash = "sha256-LpSmSbReQ3yHFvHhN/LERWQjf72/ELTjk4qhO4lyzW0=";
-+  vendorHash = "sha256-bI0iDhATvNylKnI81eeUpgsm8YqySPyinPgBbcO0y4I=";
- 
-   npmRoot = "ui";
- 
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

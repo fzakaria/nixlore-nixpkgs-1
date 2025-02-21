@@ -1,132 +1,49 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Haven: init at 1.0.5
-Date: Fri, 21 Feb 2025 14:10:22 +0000
-Message-ID: <383897.rc1965535943@nixpkgs.nixlore.dev>
-In-Reply-To: <383897.patch.1bf74aee3ce2@nixpkgs.nixlore.dev>
-References: <383897@nixpkgs.nixlore.dev> <383897.patch.1bf74aee3ce2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] spade: 0.12.0 -> 0.13.0
+Date: Fri, 21 Feb 2025 14:10:30 +0000
+Message-ID: <383947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383897#discussion_r1965535943
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383947
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/haven.nix b/nixos/modules/services/web-apps/haven.nix
-> @@ -0,0 +1,243 @@
-> [...]
-> +  config,
-> +  pkgs,
-> +  lib,
-> +  ...
-> +}:
-> +let
-> +  cfg = config.services.haven;
-> +in
+Changelog: https://blog.spade-lang.org/v0-13-0/
+Changelog: https://gitlab.com/spade-lang/spade/-/blob/v0.13.0/CHANGELOG.md
+Changelog: https://gitlab.com/spade-lang/swim/-/blob/v0.13.0/CHANGELOG.md
 
-If it were me. I would want to have access to the default settings easily though `config.services.haven.settings`, so instead lets define `defaultConfig` and use the apply option from `lib.mkOption` to merge the attrs. 
+## Things done
 
-```suggestion
-let
-  defaultConfig = {
-        OWNER_NPUB = cfg.ownerNpub;
-        RELAY_URL = cfg.relayUrl;
-        RELAY_PORT = toString cfg.port;
-        RELAY_BIND_ADDRESS = "0.0.0.0"; # Can be set to a specific IP4 or IP6 address ("" for all interfaces)
-        DB_ENGINE = "badger"; # badger, lmdb (lmdb works best with an nvme, otherwise you might have stability issues)
-        LMDB_MAPSIZE = toString 0; # 0 for default (currently ~273GB), or set to a different size in bytes, e.g. 10737418240 for 10GB
-        BLOSSOM_PATH = "blossom/";
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-        ## Private Relay Settings
-        PRIVATE_RELAY_NAME = " ${cfg.ownerName}'s private relay";
-        PRIVATE_RELAY_NPUB = cfg.ownerNpub;
-        PRIVATE_RELAY_DESCRIPTION = "A safe place to store my drafts and ecash";
-        PRIVATE_RELAY_ICON = "https://i.nostr.build/6G6wW.gif";
+---
 
-        ## Private Relay Rate Limiters
-        PRIVATE_RELAY_EVENT_IP_LIMITER_TOKENS_PER_INTERVAL = toString 50;
-        PRIVATE_RELAY_EVENT_IP_LIMITER_INTERVAL = toString 1;
-        PRIVATE_RELAY_EVENT_IP_LIMITER_MAX_TOKENS = toString 100;
-        PRIVATE_RELAY_ALLOW_EMPTY_FILTERS = "true";
-        PRIVATE_RELAY_ALLOW_COMPLEX_FILTERS = "true";
-        PRIVATE_RELAY_CONNECTION_RATE_LIMITER_TOKENS_PER_INTERVAL = toString 3;
-        PRIVATE_RELAY_CONNECTION_RATE_LIMITER_INTERVAL = toString 5;
-        PRIVATE_RELAY_CONNECTION_RATE_LIMITER_MAX_TOKENS = toString 9;
+Add a :+1: [reaction] to [pull requests you find important].
 
-        ## Chat Relay Settings
-        CHAT_RELAY_NAME = " ${cfg.ownerName}'s chat relay";
-        CHAT_RELAY_NPUB = cfg.ownerNpub;
-        CHAT_RELAY_DESCRIPTION = "a relay for private chats";
-        CHAT_RELAY_ICON = "https://i.nostr.build/6G6wW.gif";
-        CHAT_RELAY_WOT_DEPTH = toString 3;
-        CHAT_RELAY_WOT_REFRESH_INTERVAL_HOURS = toString 24;
-        CHAT_RELAY_MINIMUM_FOLLOWERS = toString 3;
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-        ## Chat Relay Rate Limiters
-        CHAT_RELAY_EVENT_IP_LIMITER_TOKENS_PER_INTERVAL = toString 50;
-        CHAT_RELAY_EVENT_IP_LIMITER_INTERVAL = toString 1;
-        CHAT_RELAY_EVENT_IP_LIMITER_MAX_TOKENS = toString 100;
-        CHAT_RELAY_ALLOW_EMPTY_FILTERS = "false";
-        CHAT_RELAY_ALLOW_COMPLEX_FILTERS = "false";
-        CHAT_RELAY_CONNECTION_RATE_LIMITER_TOKENS_PER_INTERVAL = toString 3;
-        CHAT_RELAY_CONNECTION_RATE_LIMITER_INTERVAL = toString 3;
-        CHAT_RELAY_CONNECTION_RATE_LIMITER_MAX_TOKENS = toString 9;
-
-        ## Outbox Relay Settings
-        OUTBOX_RELAY_NAME = " ${cfg.ownerName}'s outbox relay";
-        OUTBOX_RELAY_NPUB = cfg.ownerNpub;
-        OUTBOX_RELAY_DESCRIPTION = "a relay and Blossom server for public messages and media";
-        OUTBOX_RELAY_ICON = "https://i.nostr.build/6G6wW.gif";
-
-        ## Outbox Relay Rate Limiters
-        OUTBOX_RELAY_EVENT_IP_LIMITER_TOKENS_PER_INTERVAL = toString 10;
-        OUTBOX_RELAY_EVENT_IP_LIMITER_INTERVAL = toString 60;
-        OUTBOX_RELAY_EVENT_IP_LIMITER_MAX_TOKENS = toString 100;
-        OUTBOX_RELAY_ALLOW_EMPTY_FILTERS = "false";
-        OUTBOX_RELAY_ALLOW_COMPLEX_FILTERS = "false";
-        OUTBOX_RELAY_CONNECTION_RATE_LIMITER_TOKENS_PER_INTERVAL = toString 3;
-        OUTBOX_RELAY_CONNECTION_RATE_LIMITER_INTERVAL = toString 1;
-        OUTBOX_RELAY_CONNECTION_RATE_LIMITER_MAX_TOKENS = toString 9;
-
-        ## Inbox Relay Settings
-        INBOX_RELAY_NAME = " ${cfg.ownerName}'s inbox relay";
-        INBOX_RELAY_NPUB = cfg.ownerNpub;
-        INBOX_RELAY_DESCRIPTION = "send your interactions with my notes here";
-        INBOX_RELAY_ICON = "https://i.nostr.build/6G6wW.gif";
-        INBOX_PULL_INTERVAL_SECONDS = toString 600;
-
-        ## Inbox Relay Rate Limiters
-        INBOX_RELAY_EVENT_IP_LIMITER_TOKENS_PER_INTERVAL = toString 10;
-        INBOX_RELAY_EVENT_IP_LIMITER_INTERVAL = toString 1;
-        INBOX_RELAY_EVENT_IP_LIMITER_MAX_TOKENS = toString 20;
-        INBOX_RELAY_ALLOW_EMPTY_FILTERS = "false";
-        INBOX_RELAY_ALLOW_COMPLEX_FILTERS = "false";
-        INBOX_RELAY_CONNECTION_RATE_LIMITER_TOKENS_PER_INTERVAL = toString 3;
-        INBOX_RELAY_CONNECTION_RATE_LIMITER_INTERVAL = toString 1;
-        INBOX_RELAY_CONNECTION_RATE_LIMITER_MAX_TOKENS = toString 9;
-
-        ## Import Settings
-        IMPORT_START_DATE = "2025-01-01";
-        IMPORT_QUERY_INTERVAL_SECONDS = toString 600;
-        IMPORT_SEED_RELAYS_FILE = "${pkgs.writeText "relays_import.json" (
-          builtins.toJSON cfg.importRelays
-        )}";
-
-        ## Backup Settings
-        BACKUP_PROVIDER = "none"; # s3, none (or leave blank to disable)
-        BACKUP_INTERVAL_HOURS = toString 1;
-
-        ## Generic S3 Bucket Backup Settings - REQUIRED IF BACKUP_PROVIDER="s3"
-        S3_ACCESS_KEY_ID = "access";
-        S3_SECRET_KEY = "secret";
-        S3_ENDPOINT = "nyc3.digitaloceanspaces.com";
-        S3_REGION = "nyc3";
-        S3_BUCKET_NAME = "backups";
-
-        ## Blastr Settings
-        BLASTR_RELAYS_FILE = "${pkgs.writeText "relays_blastr.json" (builtins.toJSON cfg.blastrRelays)}";
-      };
-
-  cfg = config.services.haven;
-in
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383947
+base-commit: 0e3ec5cce2ae609b4fa68cae0021be85b3f83d95

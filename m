@@ -1,79 +1,36 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.lzextras: 0.1.19 -> 0.2.1
-Date: Fri, 21 Feb 2025 13:53:17 +0000
-Message-ID: <383532.c2674612114@nixpkgs.nixlore.dev>
+Date: Fri, 21 Feb 2025 13:54:06 +0000
+Message-ID: <383532.c2674613882@nixpkgs.nixlore.dev>
 In-Reply-To: <383532@nixpkgs.nixlore.dev>
 References: <383532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383532#issuecomment-2674612114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383532#issuecomment-2674613882
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Here is the error I have:
+```
+●●●●●●●✱●●●✱
+10 successes / 0 failures / 2 errors / 0 pending : 0.030563 seconds
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Error → spec/lsp_spec.lua @ 12
+lzextras.lsp
+spec/lsp_spec.lua:14: attempt to index field 'h' (a nil value)
 
-Command: `nixpkgs-review pr 383532`
+stack traceback:
+        spec/lsp_spec.lua:14: in function <spec/lsp_spec.lua:12>
 
----
-### `x86_64-linux`
 
-  :x: 3 packages failed to build:
+Error → spec/merge_spec.lua @ 45
+lzextras.merge can be triggered by trigger function
+spec/merge_spec.lua:70: attempt to index field 'h' (a nil value)
 
-- lua51Packages.lzextras
-- luajitPackages.lzextras
-- vimPlugins.lzextras
+stack traceback:
+        spec/merge_spec.lua:70: in function <spec/merge_spec.lua:45>
 
-  :white_check_mark: 3 packages built:
-
-- luaPackages.lzextras (lua52Packages.lzextras)
-- lua53Packages.lzextras
-- lua54Packages.lzextras
-
----
-### `aarch64-linux`
-
-  :x: 3 packages failed to build:
-
-- lua51Packages.lzextras
-- luajitPackages.lzextras
-- vimPlugins.lzextras
-
-  :white_check_mark: 3 packages built:
-
-- luaPackages.lzextras (lua52Packages.lzextras)
-- lua53Packages.lzextras
-- lua54Packages.lzextras
-
----
-### `x86_64-darwin`
-
-  :x: 3 packages failed to build:
-
-- lua51Packages.lzextras
-- luajitPackages.lzextras
-- vimPlugins.lzextras
-
-  :white_check_mark: 3 packages built:
-
-- luaPackages.lzextras (lua52Packages.lzextras)
-- lua53Packages.lzextras
-- lua54Packages.lzextras
-
----
-### `aarch64-darwin`
-
-  :x: 3 packages failed to build:
-
-- lua51Packages.lzextras
-- luajitPackages.lzextras
-- vimPlugins.lzextras
-
-  :white_check_mark: 3 packages built:
-
-- luaPackages.lzextras (lua52Packages.lzextras)
-- lua53Packages.lzextras
-- lua54Packages.lzextras
+E5113: Error while calling lua chunk: [NULL]
+```

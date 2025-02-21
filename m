@@ -1,56 +1,39 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] libnoise: init at 0-unstable-2024-09-01
-Date: Fri, 21 Feb 2025 02:55:04 +0000
-Message-ID: <383826.patch.4ed5ef36b99a@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] inv-sig-helper: 0-unstable-2025-02-15 -> 0-unstable-2025-02-26
+Date: Fri, 21 Feb 2025 02:55:05 +0000
+Message-ID: <383826.patch.b2eb6c7753ce@nixpkgs.nixlore.dev>
 In-Reply-To: <383826@nixpkgs.nixlore.dev>
 References: <383826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383826/commits/4ed5ef36b99a169c1c0a138090217a9973f9be36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383826/commits/b2eb6c7753ce28faf8b9f5760ad0e1a4bb6e7f1e
 X-GitHub-Login: siphc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libnoise/package.nix | 31 ++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/li/libnoise/package.nix
+ pkgs/by-name/in/inv-sig-helper/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libnoise/package.nix b/pkgs/by-name/li/libnoise/package.nix
-new file mode 100644
-index 000000000000..c71de90dabb1
---- /dev/null
-+++ b/pkgs/by-name/li/libnoise/package.nix
-@@ -0,0 +1,31 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "libnoise";
-+  version = "0-unstable-2024-09-01";
-+
-+  src = fetchFromGitHub {
-+    owner = "qknight";
-+    repo = "libnoise";
-+    rev = "9ce0737b55812f7de907e86dc633724524e3a8e8";
-+    hash = "sha256-coazd4yedH69b+TOSTFV1CEzN0ezjoGyOaYR9QBhp2E=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" true)
-+  ];
-+
-+  meta = {
-+    description = "Portable, open-source, coherent noise-generating library for C++";
-+    homepage = "https://github.com/qknight/libnoise";
-+    license = lib.licenses.lgpl21;
-+    maintainers = with lib.maintainers; [ liberodark ];
-+  };
-+})
+diff --git a/pkgs/by-name/in/inv-sig-helper/package.nix b/pkgs/by-name/in/inv-sig-helper/package.nix
+index 01814ccbea85..55d78bafc9c9 100644
+--- a/pkgs/by-name/in/inv-sig-helper/package.nix
++++ b/pkgs/by-name/in/inv-sig-helper/package.nix
+@@ -16,13 +16,13 @@
+ 
+ rustPlatform.buildRustPackage {
+   pname = "inv-sig-helper";
+-  version = "0-unstable-2025-02-15";
++  version = "0-unstable-2025-02-26";
+ 
+   src = fetchFromGitHub {
+     owner = "iv-org";
+     repo = "inv_sig_helper";
+-    rev = "35bc77247b8718ff2705a5f4cbbb3845d02eb65f";
+-    hash = "sha256-WMIKJb85yauEmyfgSl0zNFBfeXya8Ms2MWGNKo6+T1s=";
++    rev = "add99d6a654bae838b030914a7fef8252406fc45";
++    hash = "sha256-p1cbXYmKBoeXF4L9XKc5jc79KW8dxzDbjZiUSMJQDs8=";
+   };
+ 
+   useFetchCargoVendor = true;

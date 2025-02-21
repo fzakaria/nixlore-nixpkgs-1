@@ -1,34 +1,40 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] python313Packages.pyhiveapi: migrate to pythonRelaxDepsHook
-Date: Fri, 21 Feb 2025 17:05:09 +0000
-Message-ID: <383991.patch.f627acca9973@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] python312Packages.dataclasses-serialization: migrate to pythonRelaxDepsHook
+Date: Fri, 21 Feb 2025 17:05:10 +0000
+Message-ID: <383991.patch.c91bdbf4c657@nixpkgs.nixlore.dev>
 In-Reply-To: <383991@nixpkgs.nixlore.dev>
 References: <383991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383991/commits/f627acca99737645b6cc575515faa9140d4f0fa5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383991/commits/c91bdbf4c6579158f948870f63e5e98480d3870f
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyhive-integration/default.nix            | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ .../python-modules/dataclasses-serialization/default.nix   | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyhive-integration/default.nix b/pkgs/development/python-modules/pyhive-integration/default.nix
-index 29319768f1c3..45c0d7196c92 100644
---- a/pkgs/development/python-modules/pyhive-integration/default.nix
-+++ b/pkgs/development/python-modules/pyhive-integration/default.nix
-@@ -27,10 +27,7 @@ buildPythonPackage rec {
-     hash = "sha256-lfBr889s6NHcos/kdzQa9HJEcQ4dfCEMjuLYiLzesfE=";
-   };
+diff --git a/pkgs/development/python-modules/dataclasses-serialization/default.nix b/pkgs/development/python-modules/dataclasses-serialization/default.nix
+index b1e014f0c163..d99f4ada0bdf 100644
+--- a/pkgs/development/python-modules/dataclasses-serialization/default.nix
++++ b/pkgs/development/python-modules/dataclasses-serialization/default.nix
+@@ -32,14 +32,13 @@ buildPythonPackage rec {
+     substituteInPlace setup.py \
+       --replace "project_root = Path(__file__).parents[1]" "project_root = Path(__file__).parents[0]"
  
--  postPatch = ''
+-    # dataclasses is included in Python 3.7
 -    substituteInPlace requirements.txt \
--      --replace "pre-commit" ""
--  '';
-+  pythonRemoveDeps = [ "pre-commit" ];
+-      --replace dataclasses ""
+-
+     # https://github.com/madman-bob/python-dataclasses-serialization/issues/16
+     sed -i '/(\(Dict\|List\)/d' tests/test_json.py tests/test_bson.py
+   '';
  
-   nativeBuildInputs = [
-     setuptools
++  # dataclasses is included in Python 3.7
++  pythonRemoveDeps = [ "dataclasses" ];
++
+   propagatedBuildInputs = [
+     more-properties
+     typing-inspect

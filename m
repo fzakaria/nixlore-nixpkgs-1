@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbsd.stand: add patch to support 3x longer config lines
-Date: Fri, 21 Feb 2025 21:52:27 +0000
-Message-ID: <381651.merged.1740174747@nixpkgs.nixlore.dev>
-In-Reply-To: <381651@nixpkgs.nixlore.dev>
-References: <381651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windowtolayer: init at 0-unstable-2025-01-26
+Date: Fri, 21 Feb 2025 22:51:03 +0000
+Message-ID: <381601.merged.1740178263@nixpkgs.nixlore.dev>
+In-Reply-To: <381601@nixpkgs.nixlore.dev>
+References: <381601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381651
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381601
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 087ecd1be8719e43f82cdaf82822fc0a66f34276.
+Merged into master as 9e48354fd85f8e4f2e12bd548bb74f61652c9516.

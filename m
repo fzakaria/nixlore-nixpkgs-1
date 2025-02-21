@@ -1,27 +1,15 @@
-From: "shelvacu" <shelvacu@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kanidm: add option to automatically generate self-signed cert
-Date: Fri, 21 Feb 2025 02:51:09 +0000
-Message-ID: <381636.rc1964687807@nixpkgs.nixlore.dev>
-In-Reply-To: <381636.rc1958701087@nixpkgs.nixlore.dev>
-References: <381636@nixpkgs.nixlore.dev> <381636.rc1958701087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages: small fixes
+Date: Fri, 21 Feb 2025 06:11:58 +0000
+Message-ID: <382021.merged.1740118318@nixpkgs.nixlore.dev>
+In-Reply-To: <382021@nixpkgs.nixlore.dev>
+References: <382021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381636#discussion_r1964687807
-X-GitHub-Login: shelvacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382021
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
-> @@ -879,6 +891,41 @@ in
-> [...]
-> +          if [[ ! -f ${esc tls_chain} ]]; then
-> +            directories=("$(dirname ${esc tls_chain})" "$(dirname ${esc tls_key})")
-> +            mkdir -p "''${directories[@]}"
-> +            ${certtool} --generate-privkey --outfile=${esc tls_key} --key-type=rsa --sec-param=high
-> +            ${certtool} --generate-self-signed --load-privkey=${esc tls_key} --outfile=${esc tls_chain} --template=${template_file}
-> +            chmod 0500 "''${directories[@]}"
-> +            chmod 0400 ${esc tls_key} ${esc tls_chain}
-> +            chown kanidm:kanidm ${esc tls_key} ${esc tls_chain} "''${directories[@]}"
-
-If you can make it work that'd be rad. I don't need to customize the certificate path, the way I did it just happened to allow it so I saw no need to restrict it.
+Merged into master as 0c3729a9d60c1442fff160b23cd67aa9b46776ab.

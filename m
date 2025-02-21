@@ -1,58 +1,47 @@
-From: "wxt" <3264117476@qq.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ecapture: 0.9.2 -> 0.9.3
-Date: Fri, 21 Feb 2025 06:23:32 +0000
-Message-ID: <383850.patch.f71f81336366@nixpkgs.nixlore.dev>
-In-Reply-To: <383850@nixpkgs.nixlore.dev>
-References: <383850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocksndiamonds: 4.4.03 -> 4.4.0.4
+Date: Fri, 21 Feb 2025 06:24:51 +0000
+Message-ID: <383851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383850/commits/f71f81336366a5f68d29eed7750b7d61393edbe6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383851
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a22a31150802809cadcc6faa55ba369d12aef77d)
----
- pkgs/by-name/ec/ecapture/package.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+https://www.artsoft.org/2025/02/16/rocksndiamonds-4-4-0-4-released/
 
-diff --git a/pkgs/by-name/ec/ecapture/package.nix b/pkgs/by-name/ec/ecapture/package.nix
-index 091c65abdaf4..c28ba718d735 100644
---- a/pkgs/by-name/ec/ecapture/package.nix
-+++ b/pkgs/by-name/ec/ecapture/package.nix
-@@ -16,18 +16,19 @@
-   mariadb,
-   openssl,
-   bash,
-+  zsh,
-   nix-update-script,
- }:
- 
- buildGoModule rec {
-   pname = "ecapture";
--  version = "0.9.2";
-+  version = "0.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "gojue";
-     repo = "ecapture";
-     tag = "v${version}";
--    hash = "sha256-UPWREeyB2YLYU3B4Rxr5oPoOfksL/lnllWyaFxhAe/0=";
-+    hash = "sha256-nqNFbZrmCleWcRM2HsbgmCHqsar3KmiGYxt55ZqhY+U=";
-     fetchSubmodules = true;
-   };
- 
-@@ -73,6 +74,12 @@ buildGoModule rec {
-     substituteInPlace user/config/config_nspr_linux.go \
-       --replace-fail '/usr/lib/firefox/libnspr4.so' '${lib.getLib nspr}/lib/libnspr4.so'
- 
-+    substituteInPlace user/config/config_zsh.go \
-+      --replace-fail '/bin/zsh' '${lib.getExe zsh}'
-+
-+    substituteInPlace user/module/probe_zsh.go \
-+      --replace-fail '/bin/zsh' '${lib.getExe zsh}'
-+
-     substituteInPlace cli/cmd/postgres.go \
-       --replace-fail '/usr/bin/postgres' '${postgresql}/bin/postgres'
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383851
+base-commit: 7c7cd4013789354a73494fe51fb7cd4dbe992e7c

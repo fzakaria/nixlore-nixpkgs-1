@@ -1,61 +1,46 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openbsd.rc: work around rc_bg bug when /bin/sh is bash
-Date: Fri, 21 Feb 2025 19:02:10 +0000
-Message-ID: <384012.patch.10e0c7fa4e41@nixpkgs.nixlore.dev>
-In-Reply-To: <384012@nixpkgs.nixlore.dev>
-References: <384012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freebsd.libthr: don't leave dangling symlink in static configuration
+Date: Fri, 21 Feb 2025 19:04:38 +0000
+Message-ID: <384013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384012/commits/10e0c7fa4e4162d9ef371d416b9deff675a3c1ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384013
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../bsd/openbsd/pkgs/rc/binsh-is-bash.patch   | 19 +++++++++++++++++++
- .../bsd/openbsd/pkgs/rc/package.nix           |  5 ++++-
- 2 files changed, 23 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/rc/binsh-is-bash.patch
+## Things done
 
-diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/rc/binsh-is-bash.patch b/pkgs/os-specific/bsd/openbsd/pkgs/rc/binsh-is-bash.patch
-new file mode 100644
-index 000000000000..bae4bb0e878b
---- /dev/null
-+++ b/pkgs/os-specific/bsd/openbsd/pkgs/rc/binsh-is-bash.patch
-@@ -0,0 +1,19 @@
-+When /bin/sh is bash, this code doesn't work right - bash has a "tail call"
-+optimization where the last command in a finite script will be run as if with
-+exec instead of forking a new shell. rc here expects `pkill -P $$` (kill all
-+processes with parent pid == shell) to effectively background a process, but
-+instead it kills it!
-+
-+diff --git a/etc/rc.d/rc.subr b/etc/rc.d/rc.subr
-+index 1f872f0ebc8..0c32b00e2ef 100644
-+--- a/etc/rc.d/rc.subr
-++++ b/etc/rc.d/rc.subr
-+@@ -178,7 +178,7 @@ rc_exec() {
-+ 		${daemon_execdir:+cd ${daemon_execdir} && } \
-+ 		$@ \
-+ 		${daemon_logger:+ 2>&1 |
-+-			logger -isp ${daemon_logger} -t ${_name}}"
-++			logger -isp ${daemon_logger} -t ${_name}}; exit"
-+ }
-+ 
-+ rc_start() {
-diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/rc/package.nix b/pkgs/os-specific/bsd/openbsd/pkgs/rc/package.nix
-index 2baf4be5923c..8ae9086b92ec 100644
---- a/pkgs/os-specific/bsd/openbsd/pkgs/rc/package.nix
-+++ b/pkgs/os-specific/bsd/openbsd/pkgs/rc/package.nix
-@@ -5,7 +5,10 @@ mkDerivation {
-   pname = "rc";
-   path = "etc";
- 
--  patches = [ ./boot-phases.patch ];
-+  patches = [
-+    ./boot-phases.patch
-+    ./binsh-is-bash.patch
-+  ];
- 
-   buildPhase = ":";
- 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+  - [x] x86_64-freebsd (cross)
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384013
+base-commit: 6555fbaa438c7eeeb87ed7465f5334aabb6c222f

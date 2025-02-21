@@ -1,30 +1,27 @@
-From: "lassulus" <git@lassul.us>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/hedgedoc: add fchown to SystemCallFilter to fix filesystem backend
-Date: Fri, 21 Feb 2025 00:02:01 +0000
-Message-ID: <383787.patch.9f2a05224c5b@nixpkgs.nixlore.dev>
-In-Reply-To: <383787@nixpkgs.nixlore.dev>
-References: <383787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serial-studio: 1.1.7 -> 3.0.6 + fixes
+Date: Fri, 21 Feb 2025 00:07:07 +0000
+Message-ID: <383768.rc1964534908@nixpkgs.nixlore.dev>
+In-Reply-To: <383768.patch.e75791d411f7@nixpkgs.nixlore.dev>
+References: <383768@nixpkgs.nixlore.dev> <383768.patch.e75791d411f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383787/commits/9f2a05224c5b927304aa571ff0d905bb5d565a89
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383768#discussion_r1964534908
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/hedgedoc.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/se/serial-studio/package.nix b/pkgs/by-name/se/serial-studio/package.nix
+> @@ -2,39 +2,48 @@
+> [...]
+> +  patches = [
+> +    ./0001-CMake-Deploy-Fix.patch
+> +    ./0002-Connect-Button-Fix.patch
+>    ];
+>  
+>    meta = with lib; {
+>      description = "Multi-purpose serial data visualization & processing program";
+> -    mainProgram = "serial-studio";
 
-diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
-index 817114cb452c..587cf10f9c53 100644
---- a/nixos/modules/services/web-apps/hedgedoc.nix
-+++ b/nixos/modules/services/web-apps/hedgedoc.nix
-@@ -327,6 +327,7 @@ in
-           "@system-service"
-           "~@privileged @obsolete"
-           "@pkey"
-+          "fchown" # needed for filesystem image backend
-         ];
-         UMask = "0007";
-       };
+What is wrong with mainProgram?

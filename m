@@ -1,43 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] agate: 3.3.11 -> 3.3.12
-Date: Fri, 21 Feb 2025 11:54:02 +0000
-Message-ID: <383905.patch.549e1c5cc3b6@nixpkgs.nixlore.dev>
-In-Reply-To: <383905@nixpkgs.nixlore.dev>
-References: <383905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playwright-driver: use upstream chromium build
+Date: Fri, 21 Feb 2025 11:56:47 +0000
+Message-ID: <383876.c2674360449@nixpkgs.nixlore.dev>
+In-Reply-To: <383876@nixpkgs.nixlore.dev>
+References: <383876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383905/commits/549e1c5cc3b6fd9db5d12b0b7ee631a49e049940
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383876#issuecomment-2674360449
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ag/agate/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ag/agate/package.nix b/pkgs/by-name/ag/agate/package.nix
-index 6d5e2c017a0a..355594623363 100644
---- a/pkgs/by-name/ag/agate/package.nix
-+++ b/pkgs/by-name/ag/agate/package.nix
-@@ -11,17 +11,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "agate";
--  version = "3.3.11";
-+  version = "3.3.12";
- 
-   src = fetchFromGitHub {
-     owner = "mbrubeck";
-     repo = "agate";
-     rev = "v${version}";
--    hash = "sha256-w02vc89U0a1NmEqneHq0M5u+OKaFbTAVqJDFZgRp7l0=";
-+    hash = "sha256-jc/JsGHAm+3t3PeI4HgpMPZrXr9TvzwHj13NOGUIH8c=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-xK2sEtHBYKi2aAt/Sc5qIFGAZns8Wdm24/dBCR73KmQ=";
-+  cargoHash = "sha256-9G/97n7TapOlybjU1eqbWbXHd9+/v8Xm2IV/M7XuJMM=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383876`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- froide
+- froide.dist
+- python312Packages.froide
+- python312Packages.froide.dist
+
+  :x: 8 packages failed to build:
+
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- python313Packages.great-tables
+- python313Packages.great-tables.dist
+- python313Packages.shiny
+- python313Packages.shiny.dist
+
+  :white_check_mark: 11 packages built:
+
+- pinnwand
+- pinnwand.dist
+- playwright-test
+- python312Packages.django-filingcabinet
+- python312Packages.django-filingcabinet.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- python313Packages.pytest-playwright
+- python313Packages.pytest-playwright.dist

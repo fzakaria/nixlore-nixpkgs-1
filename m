@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zipline: 3.7.13 -> 4.0.0
-Date: Fri, 21 Feb 2025 12:15:22 +0000
-Message-ID: <382884.rc1965385054@nixpkgs.nixlore.dev>
-In-Reply-To: <382884.rc1964077608@nixpkgs.nixlore.dev>
-References: <382884@nixpkgs.nixlore.dev> <382884.rc1964077608@nixpkgs.nixlore.dev>
+Date: Fri, 21 Feb 2025 12:15:38 +0000
+Message-ID: <382884.merged.1740140138@nixpkgs.nixlore.dev>
+In-Reply-To: <382884@nixpkgs.nixlore.dev>
+References: <382884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382884#discussion_r1965385054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382884
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zi/zipline/package.nix b/pkgs/by-name/zi/zipline/package.nix
-> @@ -29,111 +28,81 @@ in
-> [...]
-> +    mkBin zipline server
-> +    mkBin ziplinectl ctl
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  preFixup = ''
-> +    find $out -name libvips-cpp.so.42 -print0 | while read -d $'\0' libvips; do
-
-ufff, yeah, we keep it like that for now
+Merged into master as 0dd6684a7f9212eb3a23b780c5ff58c7b0df0e3e.

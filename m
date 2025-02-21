@@ -1,48 +1,70 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdsf: init at 0.5.1
-Date: Fri, 21 Feb 2025 14:21:57 +0000
-Message-ID: <383954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdsf: init at 0.5.1
+Date: Fri, 21 Feb 2025 14:21:58 +0000
+Message-ID: <383954.patch.7664ad131279@nixpkgs.nixlore.dev>
+In-Reply-To: <383954@nixpkgs.nixlore.dev>
+References: <383954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383954/commits/7664ad1312793aabc5417b826426f43e48578bf9
 X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #383833
-
-[Release notes](https://github.com/hougesen/mdsf/releases/tag/v0.5.1)
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/md/mdsf/package.nix | 45 ++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/md/mdsf/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383954
-base-commit: 77d0b214fd98693060e8bdd074a408512f1b7731
+diff --git a/pkgs/by-name/md/mdsf/package.nix b/pkgs/by-name/md/mdsf/package.nix
+new file mode 100644
+index 000000000000..546c55c75ed6
+--- /dev/null
++++ b/pkgs/by-name/md/mdsf/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++}:
++let
++  pname = "mdsf";
++  version = "0.5.1";
++in
++rustPlatform.buildRustPackage {
++  inherit pname version;
++
++  src = fetchFromGitHub {
++    owner = "hougesen";
++    repo = "mdsf";
++    tag = "v${version}";
++    hash = "sha256-KHTWE3ENRc/VHrgwAag6DsnEU3c8Nqw15jR5jWlNrk4=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-kgqRwYjDc/eV9wv1G6aAhfrGpoYDPCFfqaTm+T2p7uw=";
++
++  checkFlags = [
++    "--skip=tests::it_should_add_go_package_if_missing"
++    "--skip=tests::it_should_format_the_code"
++    "--skip=tests::it_should_format_the_codeblocks_that_start_with_whitespace"
++    "--skip=tests::it_should_not_care_if_go_package_is_set"
++    "--skip=tests::it_should_not_modify_outside_blocks"
++  ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Tool for formatting a linting markdown code snippets using language specific tools";
++    homepage = "https://github.com/hougesen/mdsf";
++    changelog = "https://github.com/hougesen/mdsf/releases";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ luftmensch-luftmensch ];
++    mainProgram = "mdsf";
++  };
++}

@@ -1,40 +1,33 @@
-From: "Shobhit0109" <Shobhit0109@users.noreply.github.com>
+From: "Shobhit Aggarawal" <97778494+Shobhit0109@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Added jenkins-server for starting the WAR file.
-Date: Fri, 21 Feb 2025 12:23:56 +0000
-Message-ID: <383917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Update jetkins package.nix
+Date: Fri, 21 Feb 2025 12:23:57 +0000
+Message-ID: <383917.patch.ac8af2528c0b@nixpkgs.nixlore.dev>
+In-Reply-To: <383917@nixpkgs.nixlore.dev>
+References: <383917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383917/commits/ac8af2528c0b2eb1a6ff89e1b6d644996280bbff
 X-GitHub-Login: Shobhit0109
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Added jetkins-server for starting the war file.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/383917
-base-commit: cb85b1d7cd84b1035c20c713c6bb0af3547467cf
+ pkgs/by-name/je/jenkins/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/je/jenkins/package.nix b/pkgs/by-name/je/jenkins/package.nix
+index 13854ecb5bd4..93476df70288 100644
+--- a/pkgs/by-name/je/jenkins/package.nix
++++ b/pkgs/by-name/je/jenkins/package.nix
+@@ -38,6 +38,9 @@ stdenv.mkDerivation rec {
+ 
+     makeWrapper "${openjdk}/bin/java" "$out/bin/jenkins-cli" \
+       --add-flags "-jar $out/share/jenkins-cli.jar"
++
++    makeWrapper "${openjdk}/bin/java" "$out/bin/jenkins-server" \
++      --add-flags "-jar $out/webapps/jenkins.war"
+   '';
+ 
+   passthru = {

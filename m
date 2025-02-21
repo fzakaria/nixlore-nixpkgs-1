@@ -1,54 +1,54 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/25] python313Packages.bitlist: migrate to pytest-cov-stub
-Date: Fri, 21 Feb 2025 18:22:27 +0000
-Message-ID: <384002.patch.9d9b7de1fc0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/25] python313Packages.bluetooth-sensor-state-data: migrate to pytest-cov-stub
+Date: Fri, 21 Feb 2025 18:22:28 +0000
+Message-ID: <384002.patch.7fe54a62eac1@nixpkgs.nixlore.dev>
 In-Reply-To: <384002@nixpkgs.nixlore.dev>
 References: <384002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384002/commits/9d9b7de1fc0a2b46f267453cf2ebac21c3c40ef8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384002/commits/7fe54a62eac171a83eae57516f38d861ac5de267
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bitlist/default.nix | 11 +++++------
+ .../bluetooth-sensor-state-data/default.nix           | 11 +++++------
  1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bitlist/default.nix b/pkgs/development/python-modules/bitlist/default.nix
-index 76d2b45b2605..0744302e4af5 100644
---- a/pkgs/development/python-modules/bitlist/default.nix
-+++ b/pkgs/development/python-modules/bitlist/default.nix
-@@ -6,6 +6,7 @@
-   wheel,
-   parts,
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/bluetooth-sensor-state-data/default.nix b/pkgs/development/python-modules/bluetooth-sensor-state-data/default.nix
+index 0a42ad1da817..cd888a28b16b 100644
+--- a/pkgs/development/python-modules/bluetooth-sensor-state-data/default.nix
++++ b/pkgs/development/python-modules/bluetooth-sensor-state-data/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   home-assistant-bluetooth,
+   poetry-core,
 +  pytest-cov-stub,
+   pytestCheckHook,
    pythonOlder,
- }:
- 
-@@ -21,11 +22,6 @@ buildPythonPackage rec {
-     hash = "sha256-+/rBno+OH7yEiN4K9VC6BCEPuOv8nNp0hU+fWegjqPw=";
+   sensor-state-data,
+@@ -23,11 +24,6 @@ buildPythonPackage rec {
+     hash = "sha256-W+gU9YlxoCh5zRht44Ovq3Doms8UtCvUNLlSUpzsQwA=";
    };
  
 -  postPatch = ''
 -    substituteInPlace pyproject.toml \
--      --replace-fail '--cov=bitlist --cov-report term-missing' ""
+-      --replace-fail " --cov=bluetooth_sensor_state_data --cov-report=term-missing:skip-covered" ""
 -  '';
 -
-   build-system = [
-     setuptools
-     wheel
-@@ -35,7 +31,10 @@ buildPythonPackage rec {
+   build-system = [ poetry-core ];
  
-   dependencies = [ parts ];
+   dependencies = [
+@@ -35,7 +31,10 @@ buildPythonPackage rec {
+     sensor-state-data
+   ];
  
 -  nativeCheckInputs = [ pytestCheckHook ];
 +  nativeCheckInputs = [
-+    pytestCheckHook
 +    pytest-cov-stub
++    pytestCheckHook
 +  ];
  
-   pythonImportsCheck = [ "bitlist" ];
+   pythonImportsCheck = [ "bluetooth_sensor_state_data" ];
  

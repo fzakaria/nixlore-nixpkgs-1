@@ -1,19 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron-bin: copy over fixes from electron-source, remove no longer needed version conditionals
-Date: Fri, 21 Feb 2025 14:01:30 +0000
-Message-ID: <383706.c2674630526@nixpkgs.nixlore.dev>
-In-Reply-To: <383706@nixpkgs.nixlore.dev>
-References: <383706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildNpmPackage: pass nativeBuildInputs to npmDeps (for patch phase)
+Date: Fri, 21 Feb 2025 14:02:10 +0000
+Message-ID: <383683.c2674631947@nixpkgs.nixlore.dev>
+In-Reply-To: <383683@nixpkgs.nixlore.dev>
+References: <383683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383706#issuecomment-2674630526
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383683#issuecomment-2674631947
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ToasterUwU how did you test the PR?
-
-I only just noticed that I forgot a `--impure` in `nix run`. Meaning if you used flakes as suggested in https://github.com/NixOS/nixpkgs/issues/380429#issuecomment-2672212315, you may be running Vesktop under XWayland, which might not work all that great.
-
-Also, uh, do you have `NIXOS_OZONE_WL` set?
+Hello and thanks for the PR! This looks good mostly. Perhaps could you cherry-pick this commit to https://github.com/NixOS/nixpkgs/pull/383648 and then apply another commit that will demonstrate how the change done here makes things easier for you?

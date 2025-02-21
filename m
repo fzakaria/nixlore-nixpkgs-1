@@ -1,53 +1,45 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jextract: 2024-03-13 -> 2025-01-22 (JDK 23)
-Date: Fri, 21 Feb 2025 21:54:26 +0000
-Message-ID: <384028.c2675625660@nixpkgs.nixlore.dev>
-In-Reply-To: <384028@nixpkgs.nixlore.dev>
-References: <384028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adaptivecpp: fix cuda build
+Date: Fri, 21 Feb 2025 21:55:23 +0000
+Message-ID: <384055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384028#issuecomment-2675625660
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384055
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix build .#jextract` is _failing_ on `aarch64-linux`:
+## Things done
 
-```
-> >Task :createJextractJmod FAILED
-> Error: path not found: /build/source/build/jmod_inputs/libs
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-The full error is:
+---
 
-```
-error: builder for '/nix/store/vl7cvyg5hqm844k71apzay45g3fc3ic1-jextract-unstable-2025-01-22.drv' failed with exit code 1;
-       last 25 log lines:
-       > To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.12.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-       > Daemon will be stopped at the end of the build
-       > > Task :copyLibClang
-       > > Task :compileJava
-       > > Task :processResources
-       > > Task :classes
-       > > Task :jar
-       >
-       > > Task :createJextractJmod FAILED
-       > Error: path not found: /build/source/build/jmod_inputs/libs
-       >
-       > FAILURE: Build failed with an exception.
-       >
-       > * What went wrong:
-       > Execution failed for task ':createJextractJmod'.
-       > > Process 'command '/nix/store/4mbz2idbwclcsq644w75h0y6ciwpxaxr-openjdk-23.0.1+11/bin/jmod'' finished with non-zero exit value 2
-       >
-       > * Try:
-       > > Run with --stacktrace option to get the stack trace.
-       > > Run with --info or --debug option to get more log output.
-       > > Run with --scan to get full insights.
-       > > Get more help at https://help.gradle.org.
-       >
-       > BUILD FAILED in 6s
-       > 5 actionable tasks: 5 executed
-       For full logs, run 'nix log /nix/store/vl7cvyg5hqm844k71apzay45g3fc3ic1-jextract-unstable-2025-01-22.drv'.
-```
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384055
+base-commit: 087ecd1be8719e43f82cdaf82822fc0a66f34276

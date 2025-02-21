@@ -1,20 +1,57 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Svenum" <s.ziegler@holypenguin.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] tail-tray: 0.2.13 -> 0.2.15
-Date: Fri, 21 Feb 2025 12:23:09 +0000
-Message-ID: <383915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tail-tray: 0.2.13 -> 0.2.15
+Date: Fri, 21 Feb 2025 12:23:10 +0000
+Message-ID: <383915.patch.e9ad9d2bf69f@nixpkgs.nixlore.dev>
+In-Reply-To: <383915@nixpkgs.nixlore.dev>
+References: <383915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383915/commits/e9ad9d2bf69ff8bbaec12953bfaaa55a3f9a7977
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #383692.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit ed32030d908463cb5a0e83d3c4d2e55daa074b59)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/383915
-base-commit: 16e93a2b6327a7762598610827ff21bc9ef7323e
+ pkgs/by-name/ta/tail-tray/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ta/tail-tray/package.nix b/pkgs/by-name/ta/tail-tray/package.nix
+index 42d010639c23..640e75fe7945 100644
+--- a/pkgs/by-name/ta/tail-tray/package.nix
++++ b/pkgs/by-name/ta/tail-tray/package.nix
+@@ -4,20 +4,19 @@
+   davfs2,
+   cmake,
+   stdenv,
+-  fetchpatch,
+   pkg-config,
+   kdePackages,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "tail-tray";
+-  version = "0.2.13";
++  version = "0.2.15";
+ 
+   src = fetchFromGitHub {
+     owner = "SneWs";
+     repo = "tail-tray";
+     tag = "v${version}";
+-    sha256 = "sha256-BzE32XvDEdlS5D8XjZ4m2OEn+6nS0F7oJYX/a/UKhJ4=";
++    sha256 = "sha256-wZj7YTrYChEWL9rnKdkZt6ZKAxJhIcnQIWS8C8uJ2+I=";
+   };
+ 
+   nativeBuildInputs = with kdePackages; [
+@@ -32,7 +31,9 @@ stdenv.mkDerivation rec {
+     davfs2
+   ];
+ 
+-  patches = [ ./desktop.patch ];
++  patches = [
++    ./desktop.patch
++  ];
+ 
+   meta = {
+     description = "Tray icon to manage Tailscale";

@@ -1,31 +1,30 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: Fix build
-Date: Thu, 20 Feb 2025 18:55:06 +0000
-Message-ID: <377696.rc1964177396@nixpkgs.nixlore.dev>
-In-Reply-To: <377696.patch.66e76afcd011@nixpkgs.nixlore.dev>
-References: <377696@nixpkgs.nixlore.dev> <377696.patch.66e76afcd011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libcini: init at 2.1.1
+Date: Fri, 21 Feb 2025 00:39:34 +0000
+Message-ID: <377989.rc1964562798@nixpkgs.nixlore.dev>
+In-Reply-To: <377989.patch.6fb7a0ee4f7f@nixpkgs.nixlore.dev>
+References: <377989@nixpkgs.nixlore.dev> <377989.patch.6fb7a0ee4f7f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377696#discussion_r1964177396
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377989#discussion_r1964562798
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
-> @@ -47,7 +47,13 @@ let
+> diff --git a/pkgs/by-name/li/libcini/package.nix b/pkgs/by-name/li/libcini/package.nix
+> @@ -0,0 +1,67 @@
 > [...]
->        if targets == [ ] then [ stdenv.hostPlatform.parsed.cpu.name ] else targets
-> -    );
-> +    )
-> +    ++ [
-> +      "TOOLCHAIN_FOR_TARGET=llvm"
-> +      # `clang` on `PATH` has to be unwrapped, but *a* wrapped clang
-> +      # still needs to be available
-> +      "CC=${stdenv.cc}/bin/clang"
+> +  pname = "libcini";
+> +  version = "2.1.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "wegank";
+> +    repo = "libcini";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-9WY77xSeH5kdeTU8MdintHVgFk8hGRW4jQ5knCCLy4o=";
 
-`pkgsCross.*.limine` doesn't build because those clang executables are prefixed by the target triple, e.g. `/bin/riscv64-unknown-linux-gnu-clang`
 ```suggestion
-      "CC=${lib.getExe stdenv.cc}"
+    tag = "v${version}";
+    hash = "sha256-9WY77xSeH5kdeTU8MdintHVgFk8hGRW4jQ5knCCLy4o=";
 ```
-I believe this change would also allow us to build the host tools with gcc too - with questionable usefulness. Sorry for the late review

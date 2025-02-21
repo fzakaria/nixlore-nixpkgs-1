@@ -1,28 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mypy-boto3-builder: 8.8.0 -> 8.9.2
-Date: Fri, 21 Feb 2025 10:40:36 +0000
-Message-ID: <383883.rc1965263818@nixpkgs.nixlore.dev>
-In-Reply-To: <383883.rc1965262326@nixpkgs.nixlore.dev>
-References: <383883@nixpkgs.nixlore.dev> <383883.rc1965262326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] osu-lazer-bin: 2025.118.3 -> 2025.221.0
+Date: Fri, 21 Feb 2025 10:41:12 +0000
+Message-ID: <383889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383883#discussion_r1965263818
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383889
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mypy-boto3-builder/default.nix b/pkgs/development/python-modules/mypy-boto3-builder/default.nix
-> @@ -33,32 +35,35 @@ buildPythonPackage rec {
-> [...]
-> -    hash = "sha256-aDQ+zznHS0EyanmasT1wOtw0jgo6SYGlR6132XXmqTc=";
-> +    hash = "sha256-5BWwCEf1kz3l04b+nkPlX6fMUxTdBVyj7pYlAHqD02o=";
->    };
->  
-> -  build-system = [ poetry-core ];
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +      --replace-fail 'version = "8.9.1"' 'version = "8.9.2"'
+Bot-based backport to `release-24.11`, triggered by a label in #383602.
 
-I hesitated. I'm fine with this too.
-Anyway, any forgetting should be caught by `versionCheckHook`.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383889
+base-commit: 16e93a2b6327a7762598610827ff21bc9ef7323e

@@ -1,42 +1,40 @@
 From: =?utf-8?q?Viorel-C=C4=83t=C4=83lin_R=C4=83pi=C8=9Beanu?= <rapiteanu.catalin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] proton-vpn-local-agent: 1.2.0 -> 1.4.4
-Date: Fri, 21 Feb 2025 22:09:44 +0000
-Message-ID: <384058.patch.a606c6659d0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] protonvpn-gui: 4.8.2 -> 4.9.5
+Date: Fri, 21 Feb 2025 22:09:45 +0000
+Message-ID: <384058.patch.99ceb335d0d6@nixpkgs.nixlore.dev>
 In-Reply-To: <384058@nixpkgs.nixlore.dev>
 References: <384058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384058/commits/a606c6659d0df810ecb8ea625c271ee77248c541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384058/commits/99ceb335d0d661a6b2346d49a224683e1d52c29b
 X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the package to the latest stable version.
+Update the package to the latest version.
 ---
- pkgs/by-name/pr/proton-vpn-local-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/protonvpn-gui/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/proton-vpn-local-agent/package.nix b/pkgs/by-name/pr/proton-vpn-local-agent/package.nix
-index d4d7fb7a68b4..c9a25a988dcd 100644
---- a/pkgs/by-name/pr/proton-vpn-local-agent/package.nix
-+++ b/pkgs/by-name/pr/proton-vpn-local-agent/package.nix
-@@ -8,15 +8,15 @@
+diff --git a/pkgs/applications/networking/protonvpn-gui/default.nix b/pkgs/applications/networking/protonvpn-gui/default.nix
+index 68657d34605e..8edfbade14ee 100644
+--- a/pkgs/applications/networking/protonvpn-gui/default.nix
++++ b/pkgs/applications/networking/protonvpn-gui/default.nix
+@@ -21,14 +21,14 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "proton-vpn-local-agent";
--  version = "1.2.0";
-+  version = "1.4.4";
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-KD+cTEmezTiGL+OmMryS/Q1mRR0n9jx80o3hb5X3ZYM=";
-+  cargoHash = "sha256-i/qJwN8693MRaWTcvGGcWMCqclyOOIb/wlqiUilOhzQ=";
+ buildPythonApplication rec {
+   pname = "protonvpn-gui";
+-  version = "4.8.2";
++  version = "4.9.5";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "ProtonVPN";
-     repo = "python-proton-vpn-local-agent";
-     rev = version;
--    hash = "sha256-1iUeAWojIcXbvO6YoPEh//dbVdl90cUocyO3nfDtUEM";
-+    hash = "sha256-9dyyLZZEOB2080KxN0ffdkRhyvEY8xKE/7b2mA7JL+o=";
+     repo = "proton-vpn-gtk-app";
+     tag = "v${version}";
+-    hash = "sha256-kNWwrNpXCkAPvXXqv8HwOx0msYEVsO0JgrtG3wUVmQ4=";
++    hash = "sha256-mXRTXr7u049pgPRK5gwaGfQUmUl4vlKca4lRH06HZj8=";
    };
  
-   sourceRoot = "${src.name}/python-proton-vpn-local-agent";
+   nativeBuildInputs = [

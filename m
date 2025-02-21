@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] objfw: 1.2.3 -> 1.2.4
-Date: Fri, 21 Feb 2025 12:45:43 +0000
-Message-ID: <383923.patch.d2a4e1e8d8d1@nixpkgs.nixlore.dev>
-In-Reply-To: <383923@nixpkgs.nixlore.dev>
-References: <383923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] gnomeExtensions: auto-update
+Date: Fri, 21 Feb 2025 12:46:16 +0000
+Message-ID: <383924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383923/commits/d2a4e1e8d8d1d8f9798d98cb24f0175440049751
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383924
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ob/objfw/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #377717.
 
-diff --git a/pkgs/by-name/ob/objfw/package.nix b/pkgs/by-name/ob/objfw/package.nix
-index f315d4c0a9f8..aa412d130fa6 100644
---- a/pkgs/by-name/ob/objfw/package.nix
-+++ b/pkgs/by-name/ob/objfw/package.nix
-@@ -11,12 +11,12 @@
- 
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "objfw";
--  version = "1.2.3";
-+  version = "1.2.4";
- 
-   src = fetchfossil {
-     url = "https://objfw.nil.im/home";
-     rev = "${finalAttrs.version}-release";
--    hash = "sha256-qYZkuJ57/bhvKukXECHC38ooDQ8GE2vbuvY/bvH4ZVY=";
-+    hash = "sha256-IsYXg3rZ539c+mOmIAOUHtTMDZtPKuTshzlw/dOi/lg=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/383924
+base-commit: 16e93a2b6327a7762598610827ff21bc9ef7323e

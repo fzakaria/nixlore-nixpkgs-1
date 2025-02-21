@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightning-terminal: init at 0.14.1-alpha
-Date: Fri, 21 Feb 2025 20:13:51 +0000
-Message-ID: <383162.c2675455382@nixpkgs.nixlore.dev>
-In-Reply-To: <383162@nixpkgs.nixlore.dev>
-References: <383162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] poco: 1.13.3 -> 1.14.1; fix build with new poco in dependent packages
+Date: Fri, 21 Feb 2025 21:14:48 +0000
+Message-ID: <383163.c2675555137@nixpkgs.nixlore.dev>
+In-Reply-To: <383163@nixpkgs.nixlore.dev>
+References: <383163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383162#issuecomment-2675455382
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383163#issuecomment-2675555137
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#i-opened-a-pr-how-do-i-get-it-merged has a few details.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5230
+I usually wait a month and post to https://discourse.nixos.org/t/prs-ready-for-review/3032/5230

@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rocmPackages.rocm-smi: 6.0.2 -> 6.3.3
-Date: Fri, 07 Feb 2025 10:16:04 +0000
-Message-ID: <304653.c2642506195@nixpkgs.nixlore.dev>
+Date: Fri, 21 Feb 2025 20:53:56 +0000
+Message-ID: <304653.c2675521432@nixpkgs.nixlore.dev>
 In-Reply-To: <304653@nixpkgs.nixlore.dev>
 References: <304653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304653#issuecomment-2642506195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304653#issuecomment-2675521432
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,7 @@ meta.homepage for rocmPackages.rocm-smi is: https://github.com/ROCm/rocm_smi_lib
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/ROCm/rocm_smi_lib/compare/rocm-6.0.2...rocm-6.3.2)
+- [Compare changes on GitHub](https://github.com/ROCm/rocm_smi_lib/compare/rocm-6.0.2...rocm-6.3.3)
 
 ###### Impact
 
@@ -34,7 +34,7 @@ meta.homepage for rocmPackages.rocm-smi is: https://github.com/ROCm/rocm_smi_lib
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 6.3.2 in filename of file in /nix/store/9ac0r7cdkpcbg9yb7fbk7j73ibkqgywk-rocm-smi-6.3.2
+- found 6.3.3 in filename of file in /nix/store/lsy6yr42dq0br1ac3y1znhhymqn9vvjd-rocm-smi-6.3.3
 
 ---
 
@@ -63,7 +63,7 @@ zluda
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/9ac0r7cdkpcbg9yb7fbk7j73ibkqgywk-rocm-smi-6.3.2 \
+nix-store -r /nix/store/lsy6yr42dq0br1ac3y1znhhymqn9vvjd-rocm-smi-6.3.3 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -75,16 +75,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A rocmPackages.rocm-smi https://github.com/r-ryantm/nixpkgs/archive/8ffa3a5b71f6615aa1d6c40d404756bd46623193.tar.gz
+nix-build -A rocmPackages.rocm-smi https://github.com/r-ryantm/nixpkgs/archive/c539b2ed0db764e9ec85b4cda6d1dc1790b09fec.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/8ffa3a5b71f6615aa1d6c40d404756bd46623193#rocmPackages.rocm-smi
+nix build github:r-ryantm/nixpkgs/c539b2ed0db764e9ec85b4cda6d1dc1790b09fec#rocmPackages.rocm-smi
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/9ac0r7cdkpcbg9yb7fbk7j73ibkqgywk-rocm-smi-6.3.2
-ls -la /nix/store/9ac0r7cdkpcbg9yb7fbk7j73ibkqgywk-rocm-smi-6.3.2/bin
+ls -la /nix/store/lsy6yr42dq0br1ac3y1znhhymqn9vvjd-rocm-smi-6.3.3
+ls -la /nix/store/lsy6yr42dq0br1ac3y1znhhymqn9vvjd-rocm-smi-6.3.3/bin
 ```
 ---
 

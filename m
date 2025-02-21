@@ -1,29 +1,91 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gomi: 1.3.2 -> 1.5.0
-Date: Fri, 21 Feb 2025 15:31:06 +0000
-Message-ID: <383627.rc1965687189@nixpkgs.nixlore.dev>
-In-Reply-To: <383627.patch.f3f5631ab24d@nixpkgs.nixlore.dev>
-References: <383627@nixpkgs.nixlore.dev> <383627.patch.f3f5631ab24d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.guidance: fix
+Date: Fri, 21 Feb 2025 15:33:26 +0000
+Message-ID: <383617.c2674866159@nixpkgs.nixlore.dev>
+In-Reply-To: <383617@nixpkgs.nixlore.dev>
+References: <383617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383627#discussion_r1965687189
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383617#issuecomment-2674866159
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gomi/package.nix b/pkgs/by-name/go/gomi/package.nix
-> @@ -6,24 +6,27 @@
-> [...]
->    subPackages = [ "." ];
->  
->    meta = with lib; {
->      description = "Replacement for UNIX rm command";
->      homepage = "https://github.com/b4b4r07/gomi";
->      license = licenses.mit;
-> -    maintainers = with maintainers; [ ozkutuk ];
-> +    maintainers = with maintainers; [
+## `nixpkgs-review` result
 
-```suggestion
-    maintainers = with lib.maintainers; [
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383617`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.guidance
+- python312Packages.guidance-stitch
+- python312Packages.guidance-stitch.dist
+- python312Packages.guidance.dist
+- python312Packages.llguidance
+- python312Packages.llguidance.dist
+- python313Packages.guidance
+- python313Packages.guidance-stitch
+- python313Packages.guidance-stitch.dist
+- python313Packages.guidance.dist
+- python313Packages.llguidance
+- python313Packages.llguidance.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.guidance
+- python312Packages.guidance-stitch
+- python312Packages.guidance-stitch.dist
+- python312Packages.guidance.dist
+- python312Packages.llguidance
+- python312Packages.llguidance.dist
+- python313Packages.guidance
+- python313Packages.guidance-stitch
+- python313Packages.guidance-stitch.dist
+- python313Packages.guidance.dist
+- python313Packages.llguidance
+- python313Packages.llguidance.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.guidance
+- python312Packages.guidance-stitch
+- python312Packages.guidance-stitch.dist
+- python312Packages.guidance.dist
+- python312Packages.llguidance
+- python312Packages.llguidance.dist
+- python313Packages.guidance
+- python313Packages.guidance-stitch
+- python313Packages.guidance-stitch.dist
+- python313Packages.guidance.dist
+- python313Packages.llguidance
+- python313Packages.llguidance.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.guidance
+- python312Packages.guidance-stitch
+- python312Packages.guidance-stitch.dist
+- python312Packages.guidance.dist
+- python312Packages.llguidance
+- python312Packages.llguidance.dist
+- python313Packages.guidance
+- python313Packages.guidance-stitch
+- python313Packages.guidance-stitch.dist
+- python313Packages.guidance.dist
+- python313Packages.llguidance
+- python313Packages.llguidance.dist

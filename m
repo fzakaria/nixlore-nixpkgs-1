@@ -1,83 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.spectra: 0.0.11 -> 0.1.0
-Date: Thu, 20 Feb 2025 23:28:59 +0000
-Message-ID: <381875.c2672940283@nixpkgs.nixlore.dev>
-In-Reply-To: <381875@nixpkgs.nixlore.dev>
-References: <381875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanidm: add option to automatically generate self-signed cert
+Date: Fri, 21 Feb 2025 02:51:09 +0000
+Message-ID: <381636.rc1964687807@nixpkgs.nixlore.dev>
+In-Reply-To: <381636.rc1958701087@nixpkgs.nixlore.dev>
+References: <381636@nixpkgs.nixlore.dev> <381636.rc1958701087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381875#issuecomment-2672940283
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381636#discussion_r1964687807
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
+> @@ -879,6 +891,41 @@ in
+> [...]
+> +          if [[ ! -f ${esc tls_chain} ]]; then
+> +            directories=("$(dirname ${esc tls_chain})" "$(dirname ${esc tls_key})")
+> +            mkdir -p "''${directories[@]}"
+> +            ${certtool} --generate-privkey --outfile=${esc tls_key} --key-type=rsa --sec-param=high
+> +            ${certtool} --generate-self-signed --load-privkey=${esc tls_key} --outfile=${esc tls_chain} --template=${template_file}
+> +            chmod 0500 "''${directories[@]}"
+> +            chmod 0400 ${esc tls_key} ${esc tls_chain}
+> +            chown kanidm:kanidm ${esc tls_key} ${esc tls_chain} "''${directories[@]}"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 381875`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- multiqc
-- multiqc.dist
-- python312Packages.colormath2
-- python312Packages.colormath2.dist
-- python312Packages.spectra
-- python312Packages.spectra.dist
-- python313Packages.colormath2
-- python313Packages.colormath2.dist
-- python313Packages.spectra
-- python313Packages.spectra.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- multiqc
-- multiqc.dist
-- python312Packages.colormath2
-- python312Packages.colormath2.dist
-- python312Packages.spectra
-- python312Packages.spectra.dist
-- python313Packages.colormath2
-- python313Packages.colormath2.dist
-- python313Packages.spectra
-- python313Packages.spectra.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 10 packages built:
-
-- multiqc
-- multiqc.dist
-- python312Packages.colormath2
-- python312Packages.colormath2.dist
-- python312Packages.spectra
-- python312Packages.spectra.dist
-- python313Packages.colormath2
-- python313Packages.colormath2.dist
-- python313Packages.spectra
-- python313Packages.spectra.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 10 packages built:
-
-- multiqc
-- multiqc.dist
-- python312Packages.colormath2
-- python312Packages.colormath2.dist
-- python312Packages.spectra
-- python312Packages.spectra.dist
-- python313Packages.colormath2
-- python313Packages.colormath2.dist
-- python313Packages.spectra
-- python313Packages.spectra.dist
+If you can make it work that'd be rad. I don't need to customize the certificate path, the way I did it just happened to allow it so I saw no need to restrict it.

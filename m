@@ -1,29 +1,29 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] nixos/lidarr: add settings option
-Date: Fri, 21 Feb 2025 21:45:39 +0000
-Message-ID: <384052.patch.ae25ae9c3d7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] nixos/readarr: add settings option
+Date: Fri, 21 Feb 2025 21:45:40 +0000
+Message-ID: <384052.patch.7045b5061f56@nixpkgs.nixlore.dev>
 In-Reply-To: <384052@nixpkgs.nixlore.dev>
 References: <384052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384052/commits/ae25ae9c3d7e9cdf7867003abe0f92d6af88f65b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384052/commits/7045b5061f56cf5ef657ffe1bc373d5e1e0beb63
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/lidarr.nix | 9 ++++++++-
+ nixos/modules/services/misc/readarr.nix | 9 ++++++++-
  1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/lidarr.nix b/nixos/modules/services/misc/lidarr.nix
-index 1ca0697205b5..dc46f559c5fe 100644
---- a/nixos/modules/services/misc/lidarr.nix
-+++ b/nixos/modules/services/misc/lidarr.nix
+diff --git a/nixos/modules/services/misc/readarr.nix b/nixos/modules/services/misc/readarr.nix
+index 49a3fde81a9d..f10cc8847ab9 100644
+--- a/nixos/modules/services/misc/readarr.nix
++++ b/nixos/modules/services/misc/readarr.nix
 @@ -6,6 +6,7 @@
  }:
  let
-   cfg = config.services.lidarr;
+   cfg = config.services.readarr;
 +  servarr = import ./servarr/settings-options.nix { inherit lib pkgs; };
  in
  {
@@ -32,32 +32,32 @@ index 1ca0697205b5..dc46f559c5fe 100644
          '';
        };
  
-+      settings = servarr.mkServarrSettingsOptions "lidarr" 8686;
++      settings = servarr.mkServarrSettingsOptions "readarr" 8787;
 +
-+      environmentFiles = servarr.mkServarrEnvironmentFiles "lidarr";
++      environmentFiles = servarr.mkServarrEnvironmentFiles "readarr";
 +
        user = lib.mkOption {
          type = lib.types.str;
-         default = "lidarr";
+         default = "readarr";
 @@ -56,18 +61,20 @@ in
-       description = "Lidarr";
+       description = "Readarr";
        after = [ "network.target" ];
        wantedBy = [ "multi-user.target" ];
-+      environment = servarr.mkServarrSettingsEnvVars "LIDARR" cfg.settings;
++      environment = servarr.mkServarrSettingsEnvVars "READARR" cfg.settings;
  
        serviceConfig = {
          Type = "simple";
          User = cfg.user;
          Group = cfg.group;
 +        EnvironmentFile = cfg.environmentFiles;
-         ExecStart = "${cfg.package}/bin/Lidarr -nobrowser -data='${cfg.dataDir}'";
+         ExecStart = "${cfg.package}/bin/Readarr -nobrowser -data='${cfg.dataDir}'";
          Restart = "on-failure";
        };
      };
  
      networking.firewall = lib.mkIf cfg.openFirewall {
--      allowedTCPPorts = [ 8686 ];
+-      allowedTCPPorts = [ 8787 ];
 +      allowedTCPPorts = [ cfg.settings.server.port ];
      };
  
-     users.users = lib.mkIf (cfg.user == "lidarr") {
+     users.users = lib.mkIf (cfg.user == "readarr") {

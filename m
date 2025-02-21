@@ -1,71 +1,46 @@
-From: "TudbuT" <forge-public@mail.tudbut.de>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] recaf-launcher: init at 0.8.1
-Date: Fri, 21 Feb 2025 19:46:07 +0000
-Message-ID: <384026.patch.3786e6ab5ea2@nixpkgs.nixlore.dev>
-In-Reply-To: <384026@nixpkgs.nixlore.dev>
-References: <384026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xterm: format, add musl test
+Date: Fri, 21 Feb 2025 19:49:12 +0000
+Message-ID: <384027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384026/commits/3786e6ab5ea2baf1b463eaee883fe56ac4e9ca44
-X-GitHub-Login: TudbuT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384027
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/recaf-launcher/package.nix | 46 ++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/re/recaf-launcher/package.nix
+## Things done
+Taking over from: https://github.com/NixOS/nixpkgs/pull/327357
 
-diff --git a/pkgs/by-name/re/recaf-launcher/package.nix b/pkgs/by-name/re/recaf-launcher/package.nix
-new file mode 100644
-index 000000000000..1c869bf20cba
---- /dev/null
-+++ b/pkgs/by-name/re/recaf-launcher/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  buildFHSEnv,
-+}:
-+let
-+  version = "0.8.1";
-+  jar = fetchurl {
-+    url = "https://github.com/Col-E/Recaf-Launcher/releases/download/${version}/recaf-gui-${version}.jar";
-+    hash = "sha256-RHsI8z/orwR9b9s+LrrOHpxpr82J6YOpnfik3dnlsvI=";
-+  };
-+in
-+buildFHSEnv {
-+  pname = "recaf-launcher";
-+  inherit version;
-+
-+  targetPkgs =
-+    p: with p; [
-+      jar
-+
-+      openjdk23
-+      xorg.libX11
-+      at-spi2-atk
-+      cairo
-+      gdk-pixbuf
-+      glib
-+      gtk3
-+      pango
-+      xorg.libXtst
-+      xorg.libX11
-+      xorg_sys_opengl
-+    ];
-+
-+  runScript = "java -jar ${jar}";
-+
-+  meta = {
-+    description = "Simple launcher for Recaf 4.X and above - a modern Java bytecode editor";
-+    homepage = "https://recaf.coley.software";
-+    changelog = "https://github.com/Col-E/Recaf-Launcher/releases/tag/${version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ tudbut ];
-+    mainProgram = "recaf-launcher";
-+    sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
-+  };
-+}
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384027
+base-commit: d62d5be48ea05bf404a36289a38ff14a629c6f92

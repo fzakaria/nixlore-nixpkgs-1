@@ -1,19 +1,22 @@
-From: "alapshin" <alapshin@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.beancount: 2.3.6 -> 3.1.0
-Date: Fri, 21 Feb 2025 14:33:56 +0000
-Message-ID: <371541.c2674712079@nixpkgs.nixlore.dev>
-In-Reply-To: <371541@nixpkgs.nixlore.dev>
-References: <371541@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: postgresql on darwin with tests enabled
+Date: Fri, 21 Feb 2025 14:40:10 +0000
+Message-ID: <371242.c2674727984@nixpkgs.nixlore.dev>
+In-Reply-To: <371242@nixpkgs.nixlore.dev>
+References: <371242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371541#issuecomment-2674712079
-X-GitHub-Login: alapshin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371242#issuecomment-2674727984
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Separate commit for changes to this file.
-> 
-> This still hasn't been addressed. The attribute still has the wrong name. ...
+Oof, thanks a lot for the investigation.
 
-I have removed formatting changes to `beancount/default.nix`. Attribute was also renamed from `beancount3` to `beancount_3`.
+> Should Nix clean this up?
+
+I'd argue that ultimately, yes it should. For two reasons:
+
+* if the build hangs for whatever reason and gets killed, it's up to Nix anyways to do this.
+* the maintainers of each package doing something like this (granted, I don' tknow if anyone else is affected) would have to implement the cleanup themselves.

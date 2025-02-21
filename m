@@ -1,17 +1,19 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rstudio: build as electron app, add darwin support
-Date: Fri, 21 Feb 2025 17:32:06 +0000
-Message-ID: <362637.c2675149341@nixpkgs.nixlore.dev>
+Date: Fri, 21 Feb 2025 18:07:47 +0000
+Message-ID: <362637.c2675223583@nixpkgs.nixlore.dev>
 In-Reply-To: <362637@nixpkgs.nixlore.dev>
 References: <362637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362637#issuecomment-2675149341
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362637#issuecomment-2675223583
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-here’s what happens 
+I'm starting to run out of ideas. At least it kinda works.
 
-![Screenshot 2025-02-21 at 6 31 29 PM](https://github.com/user-attachments/assets/a9727d71-9de4-4eb0-8c83-4c074d13d3be)
+Just for the record could you run `otool -L rsession`?
+
+(rsession is found inside app/bin/ as mentioned earlier when rsession-arm64 was giving an error)

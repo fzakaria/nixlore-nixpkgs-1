@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/top-level/release-attrpaths-superset.nix: Add attrpath to error context
-Date: Fri, 21 Feb 2025 09:43:17 +0000
-Message-ID: <373669.c2674065315@nixpkgs.nixlore.dev>
-In-Reply-To: <373669@nixpkgs.nixlore.dev>
-References: <373669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sonarr: add settings option
+Date: Fri, 21 Feb 2025 10:41:06 +0000
+Message-ID: <373576.r2632669866@nixpkgs.nixlore.dev>
+In-Reply-To: <373576@nixpkgs.nixlore.dev>
+References: <373576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373669#issuecomment-2674065315
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373576#pullrequestreview-2632669866
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm struggling to get this to trigger, do you happen to have an example where this was useful?
+Approved.
+
+Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>

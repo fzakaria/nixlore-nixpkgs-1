@@ -1,23 +1,15 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 2.1.10 -> 2.2.1
-Date: Fri, 21 Feb 2025 21:06:06 +0000
-Message-ID: <383596.rc1966168261@nixpkgs.nixlore.dev>
-In-Reply-To: <383596.patch.fb72a061a5b5@nixpkgs.nixlore.dev>
-References: <383596@nixpkgs.nixlore.dev> <383596.patch.fb72a061a5b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.safety: 3.2.14 -> 3.3.0
+Date: Fri, 21 Feb 2025 22:18:02 +0000
+Message-ID: <383561.merged.1740176282@nixpkgs.nixlore.dev>
+In-Reply-To: <383561@nixpkgs.nixlore.dev>
+References: <383561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383596#discussion_r1966168261
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383561
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
-> @@ -46,6 +48,8 @@ rustPlatform.buildRustPackage rec {
->      cmake
->      # required by deno_kv crate
->      protobuf
-> +    # required by libsqlite3-sys
-> +    sqlite.dev
-
-This should go to `buildInputs`. `nativeBuildInputs` is for executables required during the build phase
+Merged into master as 555da02a8650fab8008312a3aacbb6516a16901d.

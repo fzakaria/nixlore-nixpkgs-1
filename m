@@ -1,187 +1,65 @@
-From: "ajs124" <git@ajs124.de>
+From: "B4ckBone" <B4ckBone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] texstudio: move to by-name
-Date: Fri, 21 Feb 2025 16:16:00 +0000
-Message-ID: <383984.patch.a5057d655d2d@nixpkgs.nixlore.dev>
-In-Reply-To: <383984@nixpkgs.nixlore.dev>
-References: <383984@nixpkgs.nixlore.dev>
+Subject: Package request: xapi
+Date: Fri, 21 Feb 2025 16:20:36 +0000
+Message-ID: <383985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383984/commits/a5057d655d2dde17b2a2e0029de57879b3a3c0a6
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383985
+X-GitHub-Login: B4ckBone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/texstudio/default.nix             | 73 -------------------
- pkgs/by-name/te/texstudio/package.nix         | 67 +++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 67 insertions(+), 75 deletions(-)
- delete mode 100644 pkgs/applications/editors/texstudio/default.nix
- create mode 100644 pkgs/by-name/te/texstudio/package.nix
+### Describe the package
 
-diff --git a/pkgs/applications/editors/texstudio/default.nix b/pkgs/applications/editors/texstudio/default.nix
-deleted file mode 100644
-index 6cd7a2dbd78c..000000000000
---- a/pkgs/applications/editors/texstudio/default.nix
-+++ /dev/null
-@@ -1,73 +0,0 @@
--{
--  stdenv,
--  lib,
--  fetchFromGitHub,
--  cmake,
--  qtbase,
--  qttools,
--  qtsvg,
--  qt5compat,
--  quazip,
--  qtwayland,
--  hunspell,
--  wrapQtAppsHook,
--  poppler,
--  zlib,
--  pkg-config,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "texstudio";
--  version = "4.8.6";
--
--  src = fetchFromGitHub {
--    owner = "texstudio-org";
--    repo = "texstudio";
--    rev = finalAttrs.version;
--    hash = "sha256-PvxzG4VPhCmwc/Kh5g85fV/Mc7ih08pt/zUNBgldZiI=";
--  };
--
--  nativeBuildInputs = [
--    cmake
--    wrapQtAppsHook
--    pkg-config
--  ];
--  buildInputs =
--    [
--      hunspell
--      poppler
--      qt5compat
--      qtbase
--      qtsvg
--      qttools
--      quazip
--      zlib
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isLinux [
--      qtwayland
--    ];
--
--  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    mkdir -p "$out/Applications"
--    mv "$out/bin/texstudio.app" "$out/Applications"
--    rm -d "$out/bin"
--  '';
--
--  meta = with lib; {
--    description = "TeX and LaTeX editor";
--    longDescription = ''
--      Fork of TeXMaker, this editor is a full fledged IDE for
--      LaTeX editing with completion, structure viewer, preview,
--      spell checking and support of any compilation chain.
--    '';
--    homepage = "https://texstudio.org";
--    changelog = "https://github.com/texstudio-org/texstudio/blob/${finalAttrs.version}/utilities/manual/source/CHANGELOG.md";
--    license = licenses.gpl2Plus;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [
--      ajs124
--      cfouche
--    ];
--    mainProgram = "texstudio";
--  };
--})
-diff --git a/pkgs/by-name/te/texstudio/package.nix b/pkgs/by-name/te/texstudio/package.nix
-new file mode 100644
-index 000000000000..8c87594998a0
---- /dev/null
-+++ b/pkgs/by-name/te/texstudio/package.nix
-@@ -0,0 +1,67 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  cmake,
-+  qt6,
-+  qt6Packages,
-+  hunspell,
-+  zlib,
-+  pkg-config,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "texstudio";
-+  version = "4.8.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "texstudio-org";
-+    repo = "texstudio";
-+    rev = finalAttrs.version;
-+    hash = "sha256-PvxzG4VPhCmwc/Kh5g85fV/Mc7ih08pt/zUNBgldZiI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    qt6.wrapQtAppsHook
-+    pkg-config
-+  ];
-+  buildInputs =
-+    [
-+      hunspell
-+      qt6.qt5compat
-+      qt6.qtbase
-+      qt6.qtsvg
-+      qt6.qttools
-+      qt6Packages.poppler
-+      qt6Packages.quazip
-+      zlib
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      qt6.qtwayland
-+    ];
-+
-+  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    mkdir -p "$out/Applications"
-+    mv "$out/bin/texstudio.app" "$out/Applications"
-+    rm -d "$out/bin"
-+  '';
-+
-+  meta = with lib; {
-+    description = "TeX and LaTeX editor";
-+    longDescription = ''
-+      Fork of TeXMaker, this editor is a full fledged IDE for
-+      LaTeX editing with completion, structure viewer, preview,
-+      spell checking and support of any compilation chain.
-+    '';
-+    homepage = "https://texstudio.org";
-+    changelog = "https://github.com/texstudio-org/texstudio/blob/${finalAttrs.version}/utilities/manual/source/CHANGELOG.md";
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [
-+      ajs124
-+      cfouche
-+    ];
-+    mainProgram = "texstudio";
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0d62daa57645..78b5fcbfd3a2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5095,8 +5095,6 @@ with pkgs;
- 
-   texmaker = qt6Packages.callPackage ../applications/editors/texmaker { };
- 
--  texstudio = qt6Packages.callPackage ../applications/editors/texstudio { };
--
-   textadept = libsForQt5.callPackage ../applications/editors/textadept { };
- 
-   texworks = qt6Packages.callPackage ../applications/editors/texworks { };
+I'm not actually sure if trying to package this is a good idea.
+And might be covered in the Xen Orchestra Appliance request here:
+https://github.com/NixOS/nixpkgs/issues/301991 
+But here it is anyway.
+
+xapi or xen-api or "xen api" is the required api for use with Xen Orchestra Appliance. 
+To manage Xen HyperVisor Servers. XCP-ng and XenServer implement xapi for remote management and orchestration purposes. The xen api runs on the HyperVisor, while Xen Orchestra (Appliance) typically runs inside a VM or on an external host. 
+
+If this would be implemented it would allow Xen Orchestra (compiled from sources or via purchase) to manage NixOS based Xen Hypervisor hosts.
+
+### Upstream homepage
+
+https://xapi-project.github.io/xen-api/overview.html
+
+### Source URL
+
+https://github.com/xapi-project/xen-api
+
+### License
+
+GNU Lesser General Public License version 2.1
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/383985

@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpgme: 1.24.1 -> 1.24.2
-Date: Fri, 21 Feb 2025 22:19:15 +0000
-Message-ID: <383535.merged.1740176355@nixpkgs.nixlore.dev>
-In-Reply-To: <383535@nixpkgs.nixlore.dev>
-References: <383535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libjaylink: Rework package and init module
+Date: Fri, 21 Feb 2025 23:05:14 +0000
+Message-ID: <383510.rc1966304628@nixpkgs.nixlore.dev>
+In-Reply-To: <383510.rc1964964253@nixpkgs.nixlore.dev>
+References: <383510@nixpkgs.nixlore.dev> <383510.rc1964964253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383535
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383510#discussion_r1966304628
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4e8099731fcb4fac80ec3a53f0d080fe7e082523.
+> diff --git a/pkgs/by-name/li/libjaylink/package.nix b/pkgs/by-name/li/libjaylink/package.nix
+> @@ -31,6 +31,9 @@ stdenv.mkDerivation rec {
+>  
+>      substituteInPlace contrib/60-libjaylink.rules \
+>        --replace-fail 'GROUP="plugdev"' 'GROUP="jlink"'
+> +
+> +    substituteInPlace contrib/60-libjaylink.rules \
+> +      --replace-fail 'MODE="660"' 'MODE="664"'
+
+Honestly, no idea what else I should add to that. I don't see a reason to deny read access for non-members.

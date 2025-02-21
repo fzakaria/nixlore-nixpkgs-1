@@ -1,47 +1,30 @@
-From: "theoparis" <theoparis@users.noreply.github.com>
+From: "Theo Paris" <theo@tinted.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages.bintools.bintools: add llvm-lipo symlink
-Date: Fri, 21 Feb 2025 19:38:57 +0000
-Message-ID: <384022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages.bintools.bintools: add llvm-lipo symlink
+Date: Fri, 21 Feb 2025 19:38:58 +0000
+Message-ID: <384022.patch.f1835889ae3a@nixpkgs.nixlore.dev>
+In-Reply-To: <384022@nixpkgs.nixlore.dev>
+References: <384022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384022/commits/f1835889ae3a909e75019e9ae16a94b7362058e0
 X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes compiler-rt builds on darwin (e.g. with useZig = true since pkgsLLVM is currently broken on darwin). Previously it would error saying aarch64-apple-darwin-lipo couldn't be found.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/llvm/common/bintools.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384022
-base-commit: 1c40714d6b626e21080bfd8eaa1e765bf0d95be6
+diff --git a/pkgs/development/compilers/llvm/common/bintools.nix b/pkgs/development/compilers/llvm/common/bintools.nix
+index 5cd8ecc251d9..ee3918d74dc7 100644
+--- a/pkgs/development/compilers/llvm/common/bintools.nix
++++ b/pkgs/development/compilers/llvm/common/bintools.nix
+@@ -36,6 +36,7 @@ runCommand "llvm-binutils-${version}"
+     ln -s $llvmBin/llvm-size $out/bin/${targetPrefix}size
+     ln -s $llvmBin/llvm-strings $out/bin/${targetPrefix}strings
+     ln -s $llvmBin/llvm-symbolizer $out/bin/${targetPrefix}addr2line
++    ln -s $llvmBin/llvm-lipo $out/bin/${targetPrefix}lipo
+ 
+     if [ -e "$llvmBin/llvm-debuginfod" ]; then
+       ln -s $llvmBin/llvm-debuginfod $out/bin/${targetPrefix}debuginfod

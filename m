@@ -1,23 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.some: build on ghc < 9.8
-Date: Fri, 21 Feb 2025 20:41:26 +0000
-Message-ID: <382159.rc1966144655@nixpkgs.nixlore.dev>
-In-Reply-To: <382159.rc1956823899@nixpkgs.nixlore.dev>
-References: <382159@nixpkgs.nixlore.dev> <382159.rc1956823899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] present-cli: 0.2.2 -> 0.2.3
+Date: Fri, 21 Feb 2025 21:19:00 +0000
+Message-ID: <382112.r2634242413@nixpkgs.nixlore.dev>
+In-Reply-To: <382112@nixpkgs.nixlore.dev>
+References: <382112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382159#discussion_r1966144655
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382112#pullrequestreview-2634242413
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2740,6 +2740,11 @@ self: super: {
->      })
->    ] super.hailgun;
->  
-> +  some =
-> +    if lib.versionAtLeast pkgs.haskell.packages.ghc96.ghc.version self.ghc.version
+Approved.
 
-Historically, we've just copied such overrides into all the relevant versioned overlay files which solves this problem, too.
+Hope they fix the tag on the next release.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

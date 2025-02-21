@@ -1,55 +1,22 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_PyTorch_dependency_rocmPackages=5F5_=E2=86=92_r?= =?utf-8?q?ocmPackages=5F6?=
-Date: Fri, 21 Feb 2025 04:19:33 +0000
-Message-ID: <383836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Enable update scripts for several packages
+Date: Fri, 21 Feb 2025 04:23:14 +0000
+Message-ID: <383830.rc1964819005@nixpkgs.nixlore.dev>
+In-Reply-To: <383830.rc1964801917@nixpkgs.nixlore.dev>
+References: <383830@nixpkgs.nixlore.dev> <383830.rc1964801917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383836
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383830#discussion_r1964819005
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/by-name/fl/flashprog/package.nix b/pkgs/by-name/fl/flashprog/package.nix
+> @@ -60,6 +61,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      install -Dm644 util/50-flashprog.rules "$out/lib/udev/rules.d/50-flashprog.rules"
+>    '';
+>  
+> +  passthru.updateScript = gitUpdater {
 
-- Unstable (25.05)
-
-### Package name
-
-python3.12-torch (its dependency on rocmPackages_5)
-
-### Upstream version
-
-6
-
-### Nixpkgs version
-
-6
-
-### Changelog
-
-_No response_
-
-### Notify maintainers
-
-@teh @thoughtpolice @tscholak 
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/383836
+As far as I can tell, gitUpdate and nix-update-script are two very different things. nix-update-script failed for me in various cases while gitUpdate does the job perfectly fine.

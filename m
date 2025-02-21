@@ -1,165 +1,61 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] freebsd.jail: init
-Date: Fri, 21 Feb 2025 19:21:44 +0000
-Message-ID: <384017.patch.2ba010e7f0fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] freebsd.{jls,jexec}: init
+Date: Fri, 21 Feb 2025 19:21:45 +0000
+Message-ID: <384017.patch.480101e0506e@nixpkgs.nixlore.dev>
 In-Reply-To: <384017@nixpkgs.nixlore.dev>
 References: <384017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384017/commits/2ba010e7f0fee0738bc13d2b5ed0a31e956f0d7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384017/commits/480101e0506e947a171e034fe5ff709db3602f68
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../freebsd/patches/14.1/jail-use-path.patch  | 112 ++++++++++++++++++
- pkgs/os-specific/bsd/freebsd/pkgs/jail.nix    |  20 ++++
- 2 files changed, 132 insertions(+)
- create mode 100644 pkgs/os-specific/bsd/freebsd/patches/14.1/jail-use-path.patch
- create mode 100644 pkgs/os-specific/bsd/freebsd/pkgs/jail.nix
+ pkgs/os-specific/bsd/freebsd/pkgs/jexec.nix | 13 +++++++++++++
+ pkgs/os-specific/bsd/freebsd/pkgs/jls.nix   | 15 +++++++++++++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/os-specific/bsd/freebsd/pkgs/jexec.nix
+ create mode 100644 pkgs/os-specific/bsd/freebsd/pkgs/jls.nix
 
-diff --git a/pkgs/os-specific/bsd/freebsd/patches/14.1/jail-use-path.patch b/pkgs/os-specific/bsd/freebsd/patches/14.1/jail-use-path.patch
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/jexec.nix b/pkgs/os-specific/bsd/freebsd/pkgs/jexec.nix
 new file mode 100644
-index 000000000000..4dc65933e375
+index 000000000000..76317cc71bb9
 --- /dev/null
-+++ b/pkgs/os-specific/bsd/freebsd/patches/14.1/jail-use-path.patch
-@@ -0,0 +1,112 @@
-+In a NixOS-like system, it doesn't make sense to hardcode these absolute paths.
-+They even already use execvp!
-+
-+diff --git a/usr.sbin/jail/command.c b/usr.sbin/jail/command.c
-+index 9eabcc5ff53c..2024f6bfb97a 100644
-+--- a/usr.sbin/jail/command.c
-++++ b/usr.sbin/jail/command.c
-+@@ -363,7 +363,7 @@ run_command(struct cfjail *j)
-+ 		}
-+ 
-+ 		argv = alloca((8 + argc) * sizeof(char *));
-+-		argv[0] = _PATH_IFCONFIG;
-++		argv[0] = "ifconfig";
-+ 		if ((cs = strchr(val, '|'))) {
-+ 			argv[1] = acs = alloca(cs - val + 1);
-+ 			strlcpy(acs, val, cs - val + 1);
-+@@ -420,7 +420,7 @@ run_command(struct cfjail *j)
-+ 		}
-+ 
-+ 		argv = alloca((8 + argc) * sizeof(char *));
-+-		argv[0] = _PATH_IFCONFIG;
-++		argv[0] = "ifconfig";
-+ 		if ((cs = strchr(val, '|'))) {
-+ 			argv[1] = acs = alloca(cs - val + 1);
-+ 			strlcpy(acs, val, cs - val + 1);
-+@@ -454,7 +454,7 @@ run_command(struct cfjail *j)
-+ 
-+ 	case IP_VNET_INTERFACE:
-+ 		argv = alloca(5 * sizeof(char *));
-+-		argv[0] = _PATH_IFCONFIG;
-++		argv[0] = "ifconfig";
-+ 		argv[1] = comstring->s;
-+ 		argv[2] = down ? "-vnet" : "vnet";
-+ 		jidstr = string_param(j->intparams[KP_JID]);
-+@@ -490,7 +490,7 @@ run_command(struct cfjail *j)
-+ 		if (down) {
-+ 			argv[4] = NULL;
-+ 			argv[3] = argv[1];
-+-			argv[0] = "/sbin/umount";
-++			argv[0] = "umount";
-+ 		} else {
-+ 			if (argc == 4) {
-+ 				argv[7] = NULL;
-+@@ -503,7 +503,7 @@ run_command(struct cfjail *j)
-+ 				argv[4] = argv[1];
-+ 				argv[3] = argv[0];
-+ 			}
-+-			argv[0] = _PATH_MOUNT;
-++			argv[0] = "mount";
-+ 		}
-+ 		argv[1] = "-t";
-+ 		break;
-+@@ -521,11 +521,11 @@ run_command(struct cfjail *j)
-+ 		    down ? "devfs" : NULL) < 0)
-+ 			return -1;
-+ 		if (down) {
-+-			argv[0] = "/sbin/umount";
-++			argv[0] = "umount";
-+ 			argv[1] = devpath;
-+ 			argv[2] = NULL;
-+ 		} else {
-+-			argv[0] = _PATH_MOUNT;
-++			argv[0] = "mount";
-+ 			argv[1] = "-t";
-+ 			argv[2] = "devfs";
-+ 			ruleset = string_param(j->intparams[KP_DEVFS_RULESET]);
-+@@ -552,11 +552,11 @@ run_command(struct cfjail *j)
-+ 		    down ? "fdescfs" : NULL) < 0)
-+ 			return -1;
-+ 		if (down) {
-+-			argv[0] = "/sbin/umount";
-++			argv[0] = "umount";
-+ 			argv[1] = devpath;
-+ 			argv[2] = NULL;
-+ 		} else {
-+-			argv[0] = _PATH_MOUNT;
-++			argv[0] = "mount";
-+ 			argv[1] = "-t";
-+ 			argv[2] = "fdescfs";
-+ 			argv[3] = ".";
-+@@ -578,11 +578,11 @@ run_command(struct cfjail *j)
-+ 		    down ? "procfs" : NULL) < 0)
-+ 			return -1;
-+ 		if (down) {
-+-			argv[0] = "/sbin/umount";
-++			argv[0] = "umount";
-+ 			argv[1] = devpath;
-+ 			argv[2] = NULL;
-+ 		} else {
-+-			argv[0] = _PATH_MOUNT;
-++			argv[0] = "mount";
-+ 			argv[1] = "-t";
-+ 			argv[2] = "procfs";
-+ 			argv[3] = ".";
-+@@ -610,7 +610,7 @@ run_command(struct cfjail *j)
-+ 		if ((cs = strpbrk(comstring->s, "!\"$&'()*;<>?[\\]`{|}~")) &&
-+ 		    !(cs[0] == '&' && cs[1] == '\0')) {
-+ 			argv = alloca(4 * sizeof(char *));
-+-			argv[0] = _PATH_BSHELL;
-++			argv[0] = "sh";
-+ 			argv[1] = "-c";
-+ 			argv[2] = comstring->s;
-+ 			argv[3] = NULL;
-+@@ -763,7 +763,7 @@ run_command(struct cfjail *j)
-+ 		setenv("USER", pwd->pw_name, 1);
-+ 		setenv("HOME", pwd->pw_dir, 1);
-+ 		setenv("SHELL",
-+-		    *pwd->pw_shell ? pwd->pw_shell : _PATH_BSHELL, 1);
-++		    *pwd->pw_shell ? pwd->pw_shell : "sh", 1);
-+ 		if (clean && chdir(pwd->pw_dir) < 0) {
-+ 			jail_warnx(j, "chdir %s: %s",
-+ 			    pwd->pw_dir, strerror(errno));
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/jail.nix b/pkgs/os-specific/bsd/freebsd/pkgs/jail.nix
-new file mode 100644
-index 000000000000..8a2c95d811ee
---- /dev/null
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/jail.nix
-@@ -0,0 +1,20 @@
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/jexec.nix
+@@ -0,0 +1,13 @@
 +{
 +  lib,
 +  mkDerivation,
-+  flex,
-+  byacc,
 +  libjail,
 +}:
 +mkDerivation {
-+  path = "usr.sbin/jail";
-+  extraNativeBuildInputs = [
-+    flex
-+    byacc
-+  ];
++  path = "usr.sbin/jexec";
 +  buildInputs = [
 +    libjail
 +  ];
-+  MK_TESTS = "no";
-+  meta.mainProgram = "jail";
++  meta.mainProgram = "jexec";
++  meta.platforms = lib.platforms.freebsd;
++}
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/jls.nix b/pkgs/os-specific/bsd/freebsd/pkgs/jls.nix
+new file mode 100644
+index 000000000000..6f2378142ea2
+--- /dev/null
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/jls.nix
+@@ -0,0 +1,15 @@
++{
++  lib,
++  mkDerivation,
++  libjail,
++  libxo,
++}:
++mkDerivation {
++  path = "usr.sbin/jls";
++  buildInputs = [
++    libjail
++    libxo
++  ];
++  meta.mainProgram = "jls";
 +  meta.platforms = lib.platforms.freebsd;
 +}

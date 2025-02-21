@@ -1,15 +1,26 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recaf-launcher: init at 0.8.1
-Date: Fri, 21 Feb 2025 21:48:17 +0000
-Message-ID: <384026.r2634345138@nixpkgs.nixlore.dev>
-In-Reply-To: <384026@nixpkgs.nixlore.dev>
-References: <384026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lemurs: 0.3.2 -> 0.3.2-unstable-2024-07-24; add maintainer; cleanup `with lib;`
+Date: Fri, 21 Feb 2025 21:49:11 +0000
+Message-ID: <384051.c2675617342@nixpkgs.nixlore.dev>
+In-Reply-To: <384051@nixpkgs.nixlore.dev>
+References: <384051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384026#pullrequestreview-2634345138
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384051#issuecomment-2675617342
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384051`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lemurs

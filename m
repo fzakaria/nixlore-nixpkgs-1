@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.safety: 3.2.14 -> 3.3.0
-Date: Fri, 21 Feb 2025 22:18:02 +0000
-Message-ID: <383561.merged.1740176282@nixpkgs.nixlore.dev>
-In-Reply-To: <383561@nixpkgs.nixlore.dev>
-References: <383561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] legcord: 1.0.8 -> 1.1.0, electron_32 -> electron_34
+Date: Fri, 21 Feb 2025 23:14:02 +0000
+Message-ID: <383696.r2634454833@nixpkgs.nixlore.dev>
+In-Reply-To: <383696@nixpkgs.nixlore.dev>
+References: <383696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383561
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383696#pullrequestreview-2634454833
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 555da02a8650fab8008312a3aacbb6516a16901d.
+Approved.
+
+Reviewed-by: michaelBelsanti <michaelBelsanti@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "belamu" <belamu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] WIP: python312Packages.nicegui: update postPatch to fit to changed pyproject.toml
-Date: Fri, 21 Feb 2025 12:49:39 +0000
-Message-ID: <383925.c2674472691@nixpkgs.nixlore.dev>
-In-Reply-To: <383925@nixpkgs.nixlore.dev>
-References: <383925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setools: refactor
+Date: Fri, 21 Feb 2025 12:52:36 +0000
+Message-ID: <383882.c2674478596@nixpkgs.nixlore.dev>
+In-Reply-To: <383882@nixpkgs.nixlore.dev>
+References: <383882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383925#issuecomment-2674472691
-X-GitHub-Login: belamu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383882#issuecomment-2674478596
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Maybe this is a good time to stop and think about if the postPatch phase is still necessary. I have no clue.)
+Ah okay. Didn't see that

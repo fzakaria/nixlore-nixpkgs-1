@@ -1,15 +1,32 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gomi: 1.3.2 -> 1.5.0
-Date: Fri, 21 Feb 2025 17:41:58 +0000
-Message-ID: <383627.merged.1740159718@nixpkgs.nixlore.dev>
-In-Reply-To: <383627@nixpkgs.nixlore.dev>
-References: <383627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] tailscale: 1.80.0 -> 1.80.2
+Date: Fri, 21 Feb 2025 18:05:04 +0000
+Message-ID: <383594.c2675218527@nixpkgs.nixlore.dev>
+In-Reply-To: <383594@nixpkgs.nixlore.dev>
+References: <383594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383627
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383594#issuecomment-2675218527
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8238601c2747d2138cc85f5efa14e2f66bcbf114.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383594`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- tailscale
+- tailscale-gitops-pusher
+- tailscale-nginx-auth
+- tailscale.derper
+- trayscale
+
+Tested Locally

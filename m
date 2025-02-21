@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opentelemetry-collector-builder: 0.118.0 -> 0.120.0
-Date: Fri, 21 Feb 2025 11:30:54 +0000
-Message-ID: <379265.c2674306186@nixpkgs.nixlore.dev>
+Date: Fri, 21 Feb 2025 11:34:14 +0000
+Message-ID: <379265.c2674312627@nixpkgs.nixlore.dev>
 In-Reply-To: <379265@nixpkgs.nixlore.dev>
 References: <379265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379265#issuecomment-2674306186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379265#issuecomment-2674312627
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,7 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 379265`
 
 ---
-### `aarch64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 5 packages built:
 

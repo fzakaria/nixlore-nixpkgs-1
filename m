@@ -1,27 +1,29 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upx: 4.2.4 -> 5.0.0
-Date: Fri, 21 Feb 2025 14:09:19 +0000
-Message-ID: <383913.c2674651910@nixpkgs.nixlore.dev>
-In-Reply-To: <383913@nixpkgs.nixlore.dev>
-References: <383913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Haven: init at 1.0.5
+Date: Fri, 21 Feb 2025 14:09:47 +0000
+Message-ID: <383897.rc1965535017@nixpkgs.nixlore.dev>
+In-Reply-To: <383897.patch.1bf74aee3ce2@nixpkgs.nixlore.dev>
+References: <383897@nixpkgs.nixlore.dev> <383897.patch.1bf74aee3ce2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383913#issuecomment-2674651910
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383897#discussion_r1965535017
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/web-apps/haven.nix b/nixos/modules/services/web-apps/haven.nix
+> @@ -0,0 +1,243 @@
+> [...]
+> +        S3_SECRET_KEY = "secret";
+> +        S3_ENDPOINT = "nyc3.digitaloceanspaces.com";
+> +        S3_REGION = "nyc3";
+> +        S3_BUCKET_NAME = "backups";
+> +
+> +        ## Blastr Settings
+> +        BLASTR_RELAYS_FILE = "${pkgs.writeText "relays_blastr.json" (builtins.toJSON cfg.blastrRelays)}";
+> +      } // cfg.settings;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 383913`
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- upx
-- vlang
+```suggestion
+      environment = cfg.settings;
+```

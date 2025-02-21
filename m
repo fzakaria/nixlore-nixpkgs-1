@@ -1,47 +1,59 @@
-From: "felixzieger" <felixzieger@users.noreply.github.com>
+From: "Felix Zieger" <67903933+felixzieger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Haven: init at 1.0.5
-Date: Fri, 21 Feb 2025 11:12:05 +0000
-Message-ID: <383897@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haven: init at 1.0.5
+Date: Fri, 21 Feb 2025 11:12:06 +0000
+Message-ID: <383897.patch.415f5645e2d9@nixpkgs.nixlore.dev>
+In-Reply-To: <383897@nixpkgs.nixlore.dev>
+References: <383897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383897/commits/415f5645e2d92091e9a6b37a8871fe48600df482
 X-GitHub-Login: felixzieger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds a package and a NixOS service for [haven](https://github.com/bitvora/haven), a personal relay for the Nostr protocol.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ha/haven/package.nix | 34 +++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/ha/haven/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383897
-base-commit: 88b2709b781be6235e99af08702d357c7ab58be3
+diff --git a/pkgs/by-name/ha/haven/package.nix b/pkgs/by-name/ha/haven/package.nix
+new file mode 100644
+index 000000000000..94576cfe985d
+--- /dev/null
++++ b/pkgs/by-name/ha/haven/package.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule rec {
++  pname = "haven";
++  version = "1.0.5";
++
++  src = fetchFromGitHub {
++    owner = "bitvora";
++    repo = "haven";
++    tag = "v${version}";
++    hash = "sha256-rSycrHW53TgqbsfgaRn3492EWtpu440GtbegozqnzMQ=";
++  };
++
++  vendorHash = "sha256-5d6C2sNG8aCaC+z+hyLgOiEPWP/NmAcRRbRVC4KuCEw=";
++
++  postInstall = ''
++    mkdir -p $out/share/haven
++    cp -r $src/templates $out/share/haven/
++    cp $src/.env.example $out/share/haven/.env.example
++  '';
++
++  meta = {
++    description = "High Availability Vault for Events on Nostr";
++    homepage = "https://github.com/bitvora/haven";
++    changelog = "https://github.com/bitvora/haven/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ felixzieger ];
++    mainProgram = "haven";
++  };
++}

@@ -1,38 +1,15 @@
-From: "bentenjamin" <git@benten.8shield.net>
+From: "siphc" <siphc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] firefox: fix wrapper autoconfig semicolon
-Date: Fri, 21 Feb 2025 02:54:33 +0000
-Message-ID: <383826.patch.0b6fadd6153b@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] lintspec: init at 0.2.0 (#383585)
+Date: Fri, 21 Feb 2025 02:54:34 +0000
+Message-ID: <383826.patch.feba6447a73f@nixpkgs.nixlore.dev>
 In-Reply-To: <383826@nixpkgs.nixlore.dev>
 References: <383826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383826/commits/0b6fadd6153b0b5da8963e2c1450ca639b6a80af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383826/commits/feba6447a73fb57b74859ec24e0f3573045087c4
 X-GitHub-Login: siphc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The wrapper has a conditional checking for optional nix extensions. If
-it exists it adds a preference line to the autoConfig file.
-
-In the previous commit d3a6a124cf1fefb015e3a4a0642bcee8c623451f the
-conditional was added to the line in the config, but it missed the
-semicolon at the end of the string. Leading to the autoConfig file
-always having a seemingly random ; regardless of the condition.
----
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 9f45eacd94c4..4731b36b76c2 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -147,7 +147,7 @@ let
-         // to be able to install addons that do not have an extid
-         // Security is maintained because only user whitelisted addons
-         // with a checksum can be installed
--        ${ lib.optionalString usesNixExtensions ''lockPref("xpinstall.signatures.required", false)'' };
-+        ${ lib.optionalString usesNixExtensions ''lockPref("xpinstall.signatures.required", false);'' }
-       '';
- 
-       #############################
+[nixlore: commit feba6447a73fb57b74859ec24e0f3573045087c4 is a merge and has no patch of its own.]

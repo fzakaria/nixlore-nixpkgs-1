@@ -1,29 +1,19 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "errnoh" <errnoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jupyterlab-vim: init at 4.1.4
-Date: Fri, 21 Feb 2025 12:56:44 +0000
-Message-ID: <383891.rc1965434798@nixpkgs.nixlore.dev>
-In-Reply-To: <383891.patch.f8f7f45376b9@nixpkgs.nixlore.dev>
-References: <383891@nixpkgs.nixlore.dev> <383891.patch.f8f7f45376b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zluda: 3 -> 4-unstable-2025-01-28
+Date: Fri, 21 Feb 2025 12:57:09 +0000
+Message-ID: <383757.c2674487843@nixpkgs.nixlore.dev>
+In-Reply-To: <383757@nixpkgs.nixlore.dev>
+References: <383757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383891#discussion_r1965434798
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383757#issuecomment-2674487843
+X-GitHub-Login: errnoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jupyterlab-vim/default.nix b/pkgs/development/python-modules/jupyterlab-vim/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    hatchling
-> +    hatch-jupyter-builder
-> +    hatch-nodejs-version
-> +  ];
-> +
-> +  propagatedBuildInputs = [ jupyterlab ];
+Sadly I don't have a good setup to test this right now, feel free to move forward with the merge. I'm in process of trying to get the environment set up again in the future.
 
-```suggestion
-  dependencies = [ jupyterlab ];
-```
+(but glad to see that we can remove the cargo duct tape)
+
+Btw it's not like I'm that committed on this package myself, I just happened to be interested in building it originally. If there are people interested in taking over the maintainership I'm ok passing it forward (or sharing it).

@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] postgresql: 13.18 -> 13.20, 14.15 -> 14.17, 15.10 -> 15.12, 16.6 -> 16.8, 17.2 -> 17.4
-Date: Thu, 20 Feb 2025 21:43:16 +0000
-Message-ID: <382282.c2672752898@nixpkgs.nixlore.dev>
-In-Reply-To: <382282@nixpkgs.nixlore.dev>
-References: <382282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.step-ca: wait for caddy to finish ACME dance
+Date: Fri, 21 Feb 2025 08:52:13 +0000
+Message-ID: <382212.merged.1740127933@nixpkgs.nixlore.dev>
+In-Reply-To: <382212@nixpkgs.nixlore.dev>
+References: <382212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382282#issuecomment-2672752898
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382212
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Ma27 are you going to do the backport?
-
-Will do so tomorrow.
+Merged into master as bb8d898f33e7fe4b8827829189656d673a5c303d.

@@ -1,49 +1,50 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-rebuild-ng: use Path.resolve() instead of readlink()
-Date: Fri, 21 Feb 2025 22:24:46 +0000
-Message-ID: <384060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-rebuild-ng: use Path.resolve() instead of readlink()
+Date: Fri, 21 Feb 2025 22:24:47 +0000
+Message-ID: <384060.patch.891215038838@nixpkgs.nixlore.dev>
+In-Reply-To: <384060@nixpkgs.nixlore.dev>
+References: <384060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384060/commits/8912150388383fd562b317c2ce9e7184d6fb05f4
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`readlink()` only resolves the first symbolic link, while `resolve()` should resolve all of them.
+readlink() only resolves the first symbolic link, while resolve() should
+resolve all of them.
 
 Fix #384035.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py | 3 +--
+ pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py    | 2 +-
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384060
-base-commit: 798e8fcf0ea3f571cdc664869bf81d5aa69a38ef
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
+index 7f0183d7c381..a18578a481d6 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
+@@ -140,8 +140,7 @@ class Flake:
+                 default_path = Path("/etc/nixos/flake.nix")
+                 if default_path.exists():
+                     # It can be a symlink to the actual flake.
+-                    if default_path.is_symlink():
+-                        default_path = default_path.readlink()
++                    default_path = default_path.resolve()
+                     return cls.parse(str(default_path.parent), get_hostname)
+                 else:
+                     return None
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py
+index cb318192fc2e..6d2017392fbf 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py
+@@ -140,7 +140,7 @@ def test_flake_from_arg(
+             return_value=True,
+         ),
+         patch(
+-            get_qualified_name(m.Path.readlink, m),
++            get_qualified_name(m.Path.resolve, m),
+             autospec=True,
+             return_value=Path("/path/to/flake.nix"),
+         ),

@@ -1,40 +1,86 @@
-From: =?utf-8?q?Viorel-C=C4=83t=C4=83lin_R=C4=83pi=C8=9Beanu?= <rapiteanu.catalin@gmail.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] protonvpn-gui: 4.8.2 -> 4.9.5
-Date: Fri, 21 Feb 2025 22:09:45 +0000
-Message-ID: <384058.patch.99ceb335d0d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python312Packages.{proton-vpn-api-core,proton-vpn-network-manager}: Fix import tests
+Date: Fri, 21 Feb 2025 22:09:46 +0000
+Message-ID: <384058.patch.9537bd50fb93@nixpkgs.nixlore.dev>
 In-Reply-To: <384058@nixpkgs.nixlore.dev>
 References: <384058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384058/commits/99ceb335d0d661a6b2346d49a224683e1d52c29b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384058/commits/9537bd50fb933cdc6118859a9d2e2e85e8efa4db
 X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the package to the latest version.
----
- pkgs/applications/networking/protonvpn-gui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+When pyxdg is available the dirs will use xdg vars
 
-diff --git a/pkgs/applications/networking/protonvpn-gui/default.nix b/pkgs/applications/networking/protonvpn-gui/default.nix
-index 68657d34605e..8edfbade14ee 100644
---- a/pkgs/applications/networking/protonvpn-gui/default.nix
-+++ b/pkgs/applications/networking/protonvpn-gui/default.nix
-@@ -21,14 +21,14 @@
+https://www.github.com/ProtonVPN/python-proton-core/blob/e87d1e3b5fc70883adc02ef2e2d9b0eb360b83ba/proton/utils/environment.py#L56-L102
+---
+ .../python-modules/proton-vpn-api-core/default.nix            | 4 ++++
+ .../python-modules/proton-vpn-network-manager/default.nix     | 4 ++++
+ 2 files changed, 8 insertions(+)
+
+diff --git a/pkgs/development/python-modules/proton-vpn-api-core/default.nix b/pkgs/development/python-modules/proton-vpn-api-core/default.nix
+index 0142603b9e50..0361703a9df8 100644
+--- a/pkgs/development/python-modules/proton-vpn-api-core/default.nix
++++ b/pkgs/development/python-modules/proton-vpn-api-core/default.nix
+@@ -12,6 +12,7 @@
+   pytest-asyncio,
+   requests,
+   sentry-sdk,
++  pyxdg,
+   distro,
+   pytestCheckHook,
+   pytest-cov-stub,
+@@ -40,6 +41,7 @@ buildPythonPackage rec {
+     pynacl
+     proton-core
+     sentry-sdk
++    pyxdg
+   ];
  
- buildPythonApplication rec {
-   pname = "protonvpn-gui";
--  version = "4.8.2";
-+  version = "4.9.5";
-   pyproject = true;
+   pythonImportsCheck = [
+@@ -59,9 +61,11 @@ buildPythonPackage rec {
+     pytest-cov-stub
+   ];
  
-   src = fetchFromGitHub {
-     owner = "ProtonVPN";
-     repo = "proton-vpn-gtk-app";
-     tag = "v${version}";
--    hash = "sha256-kNWwrNpXCkAPvXXqv8HwOx0msYEVsO0JgrtG3wUVmQ4=";
-+    hash = "sha256-mXRTXr7u049pgPRK5gwaGfQUmUl4vlKca4lRH06HZj8=";
-   };
++  # Needed for `pythonImportsCheck`, `preCheck` happens between `pythonImportsCheckPhase` and `pytestCheckPhase`.
+   postInstall = ''
+     # Needed for Permission denied: '/homeless-shelter'
+     export HOME=$(mktemp -d)
++    export XDG_RUNTIME_DIR=$(mktemp -d)
+   '';
  
-   nativeBuildInputs = [
+   disabledTests = [
+diff --git a/pkgs/development/python-modules/proton-vpn-network-manager/default.nix b/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
+index 61abc0ab426f..937c54b5c103 100644
+--- a/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
++++ b/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
+@@ -12,6 +12,7 @@
+   proton-vpn-local-agent,
+   pycairo,
+   pygobject3,
++  pyxdg,
+   pytest-asyncio,
+   pytestCheckHook,
+   pytest-cov-stub,
+@@ -46,6 +47,7 @@ buildPythonPackage rec {
+     proton-vpn-local-agent
+     pycairo
+     pygobject3
++    pyxdg
+   ];
+ 
+   postPatch = ''
+@@ -67,9 +69,11 @@ buildPythonPackage rec {
+     pytest-asyncio
+   ];
+ 
++  # Needed for `pythonImportsCheck`, `preCheck` happens between `pythonImportsCheckPhase` and `pytestCheckPhase`.
+   preCheck = ''
+     # Needed for Permission denied: '/homeless-shelter'
+     export HOME=$(mktemp -d)
++    export XDG_RUNTIME_DIR=$(mktemp -d)
+   '';
+ 
+   meta = {

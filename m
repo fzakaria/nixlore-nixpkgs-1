@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecapture: 0.9.3 -> 0.9.4
-Date: Fri, 21 Feb 2025 06:18:06 +0000
-Message-ID: <383841.c2673573821@nixpkgs.nixlore.dev>
-In-Reply-To: <383841@nixpkgs.nixlore.dev>
-References: <383841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat-unwrapped: 4.5.1 -> 4.5.2
+Date: Fri, 21 Feb 2025 06:21:32 +0000
+Message-ID: <383849.c2673578342@nixpkgs.nixlore.dev>
+In-Reply-To: <383849@nixpkgs.nixlore.dev>
+References: <383849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383841#issuecomment-2673573821
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383849#issuecomment-2673578342
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-383841-to-release-24.11 origin/release-24.11
-cd .worktree/backport-383841-to-release-24.11
-git switch --create backport-383841-to-release-24.11
-git cherry-pick -x e8dd8f96aaf4a763d3a45c1dffd5d01aecc05708
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383849`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- weechat
+- weechat-unwrapped
+- weechat-unwrapped.guile
+- weechat-unwrapped.lua
+- weechat-unwrapped.man
+- weechat-unwrapped.perl
+- weechat-unwrapped.php
+- weechat-unwrapped.python
+- weechat-unwrapped.ruby
+- weechat-unwrapped.tcl

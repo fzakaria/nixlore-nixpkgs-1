@@ -1,17 +1,15 @@
-From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
+From: "CyberShadow" <CyberShadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: optional FIPS module support for openssl 3.x
-Date: Wed, 19 Feb 2025 10:34:19 +0000
-Message-ID: <324013.c2668225271@nixpkgs.nixlore.dev>
-In-Reply-To: <324013@nixpkgs.nixlore.dev>
-References: <324013@nixpkgs.nixlore.dev>
+Subject: Re: Allow specifying specialArgs from nixos-rebuild?
+Date: Fri, 21 Feb 2025 08:56:36 +0000
+Message-ID: <323717.c2673963974@nixpkgs.nixlore.dev>
+In-Reply-To: <323717@nixpkgs.nixlore.dev>
+References: <323717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324013#issuecomment-2668225271
-X-GitHub-Login: IncredibleLaser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323717#issuecomment-2673963974
+X-GitHub-Login: CyberShadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm already using this as part of an overlay, however I do get infinite recursion errors when trying to use it for openssl itself instead of creating a new package as in my example. So what I wrote above works, but `openssl = (import ./fips-override.nix) { openssl = prev.openssl; };` doesn't. Still thank you, I thought maybe you had a working example.
-
-BTW, the openssl package built this way worked perfectly fine from a quick check, showing both the base and the FIPS provider. For the time being, I'll probably override key packages to use this version of openssl instead of the base one.
+Since my original use case has been resolved, there is no longer a practical case for this proposal, so I am going to close the issue and PR. We can revive the discussion in case a compelling use case appears.

@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zipline: 3.7.13 -> 4.0.0
-Date: Fri, 21 Feb 2025 12:15:38 +0000
-Message-ID: <382884.merged.1740140138@nixpkgs.nixlore.dev>
-In-Reply-To: <382884@nixpkgs.nixlore.dev>
-References: <382884@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.mirage-crypto:_1.1.0_=E2=86=92_1.?= =?utf-8?q?2.0?=
+Date: Fri, 21 Feb 2025 13:05:54 +0000
+Message-ID: <383015.r2632992326@nixpkgs.nixlore.dev>
+In-Reply-To: <383015@nixpkgs.nixlore.dev>
+References: <383015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382884
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383015#pullrequestreview-2632992326
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0dd6684a7f9212eb3a23b780c5ff58c7b0df0e3e.
+Approved.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>

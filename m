@@ -1,15 +1,30 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Update tmuxPlugins, en masse.
-Date: Thu, 06 Feb 2025 11:35:28 +0000
-Message-ID: <272954.c2639576954@nixpkgs.nixlore.dev>
-In-Reply-To: <272954@nixpkgs.nixlore.dev>
-References: <272954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-provider-aws: init at 1.28.11
+Date: Fri, 21 Feb 2025 19:36:24 +0000
+Message-ID: <273001.rc1966068405@nixpkgs.nixlore.dev>
+In-Reply-To: <273001.r2634044454@nixpkgs.nixlore.dev>
+References: <273001@nixpkgs.nixlore.dev> <273001.r2634044454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272954#issuecomment-2639576954
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273001#discussion_r1966068405
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marking as draft due to merge conflicts. Please rebase if still relevant. Also replace `unstable-*` versions with `0-unstable-*`
+> diff --git a/pkgs/applications/networking/cluster/cloud-provider-aws/default.nix b/pkgs/applications/networking/cluster/cloud-provider-aws/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  pname = "cloud-provider-aws";
+> +  version = "1.28.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "kubernetes";
+> +    repo = "cloud-provider-aws";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-v+RTrcjEfo4A9DhPWElwSp8wYQ9HAt4p+8cQqSsy7ak=";
+
+```suggestion
+    tag = "v${version}";
+    hash = "sha256-v+RTrcjEfo4A9DhPWElwSp8wYQ9HAt4p+8cQqSsy7ak=";
+```

@@ -1,39 +1,30 @@
-From: "K900" <me@0upti.me>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] path-of-building.data: 2.51.0 -> 2.52.3
-Date: Fri, 21 Feb 2025 14:08:52 +0000
-Message-ID: <383946.patch.4b7b1699ff3b@nixpkgs.nixlore.dev>
-In-Reply-To: <383946@nixpkgs.nixlore.dev>
-References: <383946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Haven: init at 1.0.5
+Date: Fri, 21 Feb 2025 14:09:10 +0000
+Message-ID: <383897.rc1965534075@nixpkgs.nixlore.dev>
+In-Reply-To: <383897.patch.1bf74aee3ce2@nixpkgs.nixlore.dev>
+References: <383897@nixpkgs.nixlore.dev> <383897.patch.1bf74aee3ce2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383946/commits/4b7b1699ff3b486410be8cfa72b81c9255d3aaf4
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383897#discussion_r1965534075
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PathOfBuildingCommunity/PathOfBuilding/compare/v2.51.0...v2.52.3
----
- pkgs/games/path-of-building/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/haven.nix b/nixos/modules/services/web-apps/haven.nix
+> @@ -0,0 +1,243 @@
+> [...]
+> +          "relay.example.com"
+> +        ]
+> +      '';
+> +    };
+> +
+> +    settings = lib.mkOption {
+> +      type = lib.types.attrsOf lib.types.str;
+> +      default = { };
 
-diff --git a/pkgs/games/path-of-building/default.nix b/pkgs/games/path-of-building/default.nix
-index 7030784312d6..753001d192b9 100644
---- a/pkgs/games/path-of-building/default.nix
-+++ b/pkgs/games/path-of-building/default.nix
-@@ -17,13 +17,13 @@
- let
-   data = stdenv.mkDerivation (finalAttrs: {
-     pname = "path-of-building-data";
--    version = "2.51.0";
-+    version = "2.52.3";
- 
-     src = fetchFromGitHub {
-       owner = "PathOfBuildingCommunity";
-       repo = "PathOfBuilding";
-       rev = "v${finalAttrs.version}";
--      hash = "sha256-Rau3UaWPyaI7QBXCNVtIQSenyNsx5hh2dsd3q8jFjc4=";
-+      hash = "sha256-hwluSZGYRMN32dSLIe8Cs6l6R84V5fNCuHYtoc7+b00=";
-     };
- 
-     nativeBuildInputs = [ unzip ];
+```suggestion
+      default = { };
+      apply = lib.mergeAttrs defaultConfig;
+```

@@ -1,25 +1,15 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Now the only question is: does it build on aarch64-linux. Ofborg seems to get stuck on linux builds currently.
-Date: Fri, 21 Feb 2025 13:16:37 +0000
-Message-ID: <383930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Erlang updates 2025-02-20
+Date: Fri, 21 Feb 2025 13:17:33 +0000
+Message-ID: <383798.merged.1740143853@nixpkgs.nixlore.dev>
+In-Reply-To: <383798@nixpkgs.nixlore.dev>
+References: <383798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383930
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383798
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-              Now the only question is: does it build on aarch64-linux. Ofborg seems to get stuck on linux builds currently.
-If anyone has an `aarch64-linux` machine, I'd appreciate if they tried building the package.
-
-I'm getting this on my rpi5
-
-```
-[nix-shell:~/Documents/nixpkgs]$ rstudio
-[25808:0221/141354.206907:FATAL:setuid_sandbox_host.cc(163)] The SUID sandbox helper binary was found, but is not configured correctly. Rather than run without sandboxing I'm aborting now. You need to make sure that /nix/store/w2xhxkwg02hy5494q2vyj48s9qkspid3-electron-33.4.0/libexec/electron/chrome-sandbox is owned by root and has mode 4755.
-Trace/breakpoint trap (core dumped)
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/383930
+Merged into master as ed9668003661f47c9cb0a0a75f63028a5cfbcc8a.

@@ -1,19 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "cogsandsquigs" <cogsandsquigs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libassuan: 2.5.7 -> 3.0.2
-Date: Fri, 21 Feb 2025 05:03:35 +0000
-Message-ID: <364132.r2631983384@nixpkgs.nixlore.dev>
-In-Reply-To: <364132@nixpkgs.nixlore.dev>
-References: <364132@nixpkgs.nixlore.dev>
+Subject: Re: whatsapp-for-mac on aarch64-darwin does not build
+Date: Fri, 21 Feb 2025 08:07:55 +0000
+Message-ID: <364195.c2673857431@nixpkgs.nixlore.dev>
+In-Reply-To: <364195@nixpkgs.nixlore.dev>
+References: <364195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364132#pullrequestreview-2631983384
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364195#issuecomment-2673857431
+X-GitHub-Login: cogsandsquigs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Every package mentioning `libassuan` in its expression builds on x86_64-linux.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+This error still is appearing on my end (aarch64-darwin, nixpkgs-unstable), still with an HTTP 500 error. Any progress made, or has this been dropped?

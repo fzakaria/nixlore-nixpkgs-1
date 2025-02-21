@@ -1,80 +1,48 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xterm: format with nixfmt-rfc-style
-Date: Fri, 21 Feb 2025 19:49:13 +0000
-Message-ID: <384027.patch.5e7dcb62a49a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xterm.tests.musl: init
+Date: Fri, 21 Feb 2025 19:49:14 +0000
+Message-ID: <384027.patch.c76e00362f86@nixpkgs.nixlore.dev>
 In-Reply-To: <384027@nixpkgs.nixlore.dev>
 References: <384027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384027/commits/5e7dcb62a49a0a2ec924e4b563656a263056b8dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384027/commits/c76e00362f86c37fde047fc9bf59a1820acb6954
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This would have caught the build regression introduced by
+3bf2356 ("xterm: 390 -> 392 (#311472)"), and fixed by
+5b2bbd8 ("Revert "xterm: patch from alpine to fix pty on musl"").
+
+Taking over from Alyssa Ross due to age of PR and merge conflicts.
+
+Link: https://github.com/NixOS/nixpkgs/pull/327357
+
+Co-developed-by: Alyssa Ross <hi@alyssa.is>
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/xt/xterm/package.nix | 39 ++++++++++++++++++++++---------
- 1 file changed, 28 insertions(+), 11 deletions(-)
+ pkgs/by-name/xt/xterm/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/xt/xterm/package.nix b/pkgs/by-name/xt/xterm/package.nix
-index b3ceeac4b34b..3949538776d7 100644
+index 3949538776d7..5eb767f1ff86 100644
 --- a/pkgs/by-name/xt/xterm/package.nix
 +++ b/pkgs/by-name/xt/xterm/package.nix
-@@ -1,6 +1,17 @@
--{ lib, stdenv, fetchurl, xorg, ncurses, freetype, fontconfig
--, pkg-config, makeWrapper, nixosTests, gitUpdater
--, enableDecLocator ? true }:
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  xorg,
-+  ncurses,
-+  freetype,
-+  fontconfig,
-+  pkg-config,
-+  makeWrapper,
-+  nixosTests,
-+  gitUpdater,
-+  enableDecLocator ? true,
-+}:
+@@ -9,6 +9,7 @@
+   pkg-config,
+   makeWrapper,
+   nixosTests,
++  pkgsCross,
+   gitUpdater,
+   enableDecLocator ? true,
+ }:
+@@ -95,6 +96,7 @@ stdenv.mkDerivation rec {
+     tests = {
+       customTest = nixosTests.xterm;
+       standardTest = nixosTests.terminal-emulators.xterm;
++      musl = pkgsCross.musl64.xterm;
+     };
  
- stdenv.mkDerivation rec {
-   pname = "xterm";
-@@ -18,7 +29,11 @@ stdenv.mkDerivation rec {
- 
-   strictDeps = true;
- 
--  nativeBuildInputs = [ makeWrapper pkg-config fontconfig ];
-+  nativeBuildInputs = [
-+    makeWrapper
-+    pkg-config
-+    fontconfig
-+  ];
- 
-   buildInputs = [
-     xorg.libXaw
-@@ -48,13 +63,15 @@ stdenv.mkDerivation rec {
-     "--with-app-defaults=$(out)/lib/X11/app-defaults"
-   ] ++ lib.optional enableDecLocator "--enable-dec-locator";
- 
--  env = {
--    # Work around broken "plink.sh".
--    NIX_LDFLAGS = "-lXmu -lXt -lICE -lX11 -lfontconfig";
--  } // lib.optionalAttrs stdenv.hostPlatform.isMusl {
--    # Various symbols missing without this define: TAB3, NLDLY, CRDLY, BSDLY, FFDLY, CBAUD
--    NIX_CFLAGS_COMPILE = "-D_GNU_SOURCE";
--  };
-+  env =
-+    {
-+      # Work around broken "plink.sh".
-+      NIX_LDFLAGS = "-lXmu -lXt -lICE -lX11 -lfontconfig";
-+    }
-+    // lib.optionalAttrs stdenv.hostPlatform.isMusl {
-+      # Various symbols missing without this define: TAB3, NLDLY, CRDLY, BSDLY, FFDLY, CBAUD
-+      NIX_CFLAGS_COMPILE = "-D_GNU_SOURCE";
-+    };
- 
-   # Hack to get xterm built with the feature of releasing a possible setgid of 'utmp',
-   # decided by the sysadmin to allow the xterm reporting to /var/run/utmp
+     updateScript = gitUpdater {

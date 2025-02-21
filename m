@@ -1,15 +1,18 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] vivaldi: 7.1.3570.39 -> 7.1.3570.47
-Date: Fri, 21 Feb 2025 14:57:40 +0000
-Message-ID: <383958.merged.1740149860@nixpkgs.nixlore.dev>
-In-Reply-To: <383958@nixpkgs.nixlore.dev>
-References: <383958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] WIP: appium: init at 2.16.2
+Date: Fri, 21 Feb 2025 14:57:53 +0000
+Message-ID: <383945.r2633307968@nixpkgs.nixlore.dev>
+In-Reply-To: <383945@nixpkgs.nixlore.dev>
+References: <383945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383958
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383945#pullrequestreview-2633307968
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 9a2eb1cacc893d455cccc3c298ae200c89c39bcb.
+Changes requested.
+
+We probably shouldn't introduce new packages to nodePackages.
+I think a new package set for appium plugins/drivers would be better.

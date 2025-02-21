@@ -1,50 +1,162 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <emery@slow.janky.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/proxychains: fixes for proxy list
-Date: Fri, 21 Feb 2025 10:41:25 +0000
-Message-ID: <383890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/proxychains: fixes for proxy list
+Date: Fri, 21 Feb 2025 10:41:26 +0000
+Message-ID: <383890.patch.0ac6adf2e91e@nixpkgs.nixlore.dev>
+In-Reply-To: <383890@nixpkgs.nixlore.dev>
+References: <383890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383890/commits/0ac6adf2e91ee242599abcd7238143efcc05dce8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 - Enable proxy declarations by default
-- Add "order" key for sorting the proxy attrset to a list
+- Add "after" attr for sorting the proxy attrset to a list
 - Fix assertion for random proxy order
-
-## Things done
-
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/proxychains.nix | 109 +++++++++++++++----------
+ 1 file changed, 67 insertions(+), 42 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383890
-base-commit: 2fafad581dc896a9e4054774b16bb4a10902f2e5
+diff --git a/nixos/modules/programs/proxychains.nix b/nixos/modules/programs/proxychains.nix
+index 6a3e29487be0..cddada513921 100644
+--- a/nixos/modules/programs/proxychains.nix
++++ b/nixos/modules/programs/proxychains.nix
+@@ -20,38 +20,25 @@ let
+     tcp_connect_time_out ${builtins.toString cfg.tcpConnectTimeOut}
+     localnet ${cfg.localnet}
+     [ProxyList]
+-    ${builtins.concatStringsSep "\n" (
+-      lib.mapAttrsToList (k: v: "${v.type} ${v.host} ${builtins.toString v.port}") (
+-        lib.filterAttrs (k: v: v.enable) cfg.proxies
+-      )
++    ${lib.concatStrings (
++      lib.textClosureList (lib.mapAttrs (
++        name:
++        {
++          enable,
++          type,
++          host,
++          port,
++          after,
++        }:
++        {
++          text = lib.optionalString enable ''
++            ${type} ${host} ${builtins.toString port}
++          '';
++          deps = after;
++        }
++      ) cfg.proxies) (builtins.attrNames cfg.proxies)
+     )}
+   '';
+-
+-  proxyOptions = {
+-    options = {
+-      enable = lib.mkEnableOption "this proxy";
+-
+-      type = lib.mkOption {
+-        type = lib.types.enum [
+-          "http"
+-          "socks4"
+-          "socks5"
+-        ];
+-        description = "Proxy type.";
+-      };
+-
+-      host = lib.mkOption {
+-        type = lib.types.str;
+-        description = "Proxy host or IP address.";
+-      };
+-
+-      port = lib.mkOption {
+-        type = lib.types.port;
+-        description = "Proxy port";
+-      };
+-    };
+-  };
+-
+ in
+ {
+ 
+@@ -139,19 +126,57 @@ in
+       };
+ 
+       proxies = lib.mkOption {
+-        type = lib.types.attrsOf (lib.types.submodule proxyOptions);
++        type = lib.types.attrsOf (
++          lib.types.submodule {
++            options = {
++              enable = (lib.mkEnableOption "this proxy") // {
++                default = true;
++              };
++
++              type = lib.mkOption {
++                type = lib.types.enum [
++                  "http"
++                  "socks4"
++                  "socks5"
++                ];
++                description = "Proxy type.";
++              };
++
++              host = lib.mkOption {
++                type = lib.types.str;
++                description = "Proxy host or IP address.";
++              };
++
++              port = lib.mkOption {
++                type = lib.types.port;
++                description = "Proxy port";
++              };
++
++              after = lib.mkOption {
++                type = lib.types.listOf lib.types.str;
++                default = [ ];
++                description = "Names of proxies that must be ordered before this one.";
++              };
++            };
++          }
++        );
+         description = ''
+           Proxies to be used by proxychains.
+         '';
+ 
+-        example = lib.literalExpression ''
+-          { myproxy =
+-            { type = "socks4";
+-              host = "127.0.0.1";
+-              port = 1337;
+-            };
+-          }
+-        '';
++        example = {
++          localproxy = {
++            type = "socks4";
++            host = "127.0.0.1";
++            port = 1337;
++          };
++          remoteproxy = {
++            type = "socks4";
++            host = "proxy.example.org";
++            port = 1080;
++            after = [ "localproxy" ];
++          };
++        };
+       };
+ 
+     };
+@@ -165,10 +190,10 @@ in
+   config = lib.mkIf cfg.enable {
+ 
+     assertions = lib.singleton {
+-      assertion = cfg.chain.type != "random" && cfg.chain.length == null;
++      assertion = cfg.chain.type == "random" -> cfg.chain.length != null;
+       message = ''
+-        Option `programs.proxychains.chain.length`
+-        only makes sense with `programs.proxychains.chain.type` = "random".
++        Option `programs.proxychains.chain.length` must be specified
++        when `programs.proxychains.chain.type` = "random".
+       '';
+     };
+ 

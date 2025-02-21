@@ -1,27 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.mathutils: fix on python 3.13
-Date: Fri, 21 Feb 2025 10:42:03 +0000
-Message-ID: <383701.rc1965265738@nixpkgs.nixlore.dev>
-In-Reply-To: <383701.rc1965263650@nixpkgs.nixlore.dev>
-References: <383701@nixpkgs.nixlore.dev> <383701.rc1965263650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] mautrix-signal: 0.7.5 -> 0.8.0
+Date: Fri, 21 Feb 2025 10:50:50 +0000
+Message-ID: <383614.r2632693617@nixpkgs.nixlore.dev>
+In-Reply-To: <383614@nixpkgs.nixlore.dev>
+References: <383614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383701#discussion_r1965265738
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383614#pullrequestreview-2632693617
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mathutils/default.nix b/pkgs/development/python-modules/mathutils/default.nix
-> @@ -19,16 +20,26 @@ buildPythonPackage rec {
-> [...]
-> +  # error: implicit declaration of function ‘_PyLong_AsInt’; did you mean ‘PyLong_AsInt’? [-Wimplicit-function-declaration]
-> +  # https://github.com/python/cpython/issues/108444
-> +  postPatch = lib.optionalString (pythonAtLeast "3.13") ''
-> +    substituteInPlace src/generic/py_capi_utils.c \
-> +      --replace-fail "_PyLong_AsInt" "PyLong_AsInt"
-> +
-> +    substituteInPlace src/generic/py_capi_utils.h \
-> +      --replace-fail "_PyLong_AsInt" "PyLong_AsInt"
+Approved.
 
-Yes it does!
+Running fine on x86_64-linux NixOS 24.11
+
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>

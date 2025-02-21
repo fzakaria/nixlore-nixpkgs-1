@@ -1,63 +1,64 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] nixos/readarr: add settings option
-Date: Fri, 21 Feb 2025 21:45:40 +0000
-Message-ID: <384052.patch.7045b5061f56@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] nixos/whisparr: add settings option
+Date: Fri, 21 Feb 2025 21:45:41 +0000
+Message-ID: <384052.patch.22b311429ffb@nixpkgs.nixlore.dev>
 In-Reply-To: <384052@nixpkgs.nixlore.dev>
 References: <384052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384052/commits/7045b5061f56cf5ef657ffe1bc373d5e1e0beb63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384052/commits/22b311429ffb62adce41826d084e6bccae007209
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/readarr.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ nixos/modules/services/misc/whisparr.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/readarr.nix b/nixos/modules/services/misc/readarr.nix
-index 49a3fde81a9d..f10cc8847ab9 100644
---- a/nixos/modules/services/misc/readarr.nix
-+++ b/nixos/modules/services/misc/readarr.nix
-@@ -6,6 +6,7 @@
- }:
+diff --git a/nixos/modules/services/misc/whisparr.nix b/nixos/modules/services/misc/whisparr.nix
+index bf15ee70fde4..02db788fc3ae 100644
+--- a/nixos/modules/services/misc/whisparr.nix
++++ b/nixos/modules/services/misc/whisparr.nix
+@@ -7,6 +7,7 @@
+ 
  let
-   cfg = config.services.readarr;
+   cfg = config.services.whisparr;
 +  servarr = import ./servarr/settings-options.nix { inherit lib pkgs; };
  in
  {
    options = {
-@@ -28,6 +29,10 @@ in
-         '';
+@@ -27,6 +28,10 @@ in
+         description = "Open ports in the firewall for the Whisparr web interface.";
        };
  
-+      settings = servarr.mkServarrSettingsOptions "readarr" 8787;
++      settings = servarr.mkServarrSettingsOptions "whisparr" 6969;
 +
-+      environmentFiles = servarr.mkServarrEnvironmentFiles "readarr";
++      environmentFiles = servarr.mkServarrEnvironmentFiles "whisparr";
 +
        user = lib.mkOption {
          type = lib.types.str;
-         default = "readarr";
-@@ -56,18 +61,20 @@ in
-       description = "Readarr";
+         default = "whisparr";
+@@ -48,17 +53,21 @@ in
+       description = "Whisparr";
        after = [ "network.target" ];
        wantedBy = [ "multi-user.target" ];
-+      environment = servarr.mkServarrSettingsEnvVars "READARR" cfg.settings;
++      environment = servarr.mkServarrSettingsEnvVars "WHISPARR" cfg.settings;
  
        serviceConfig = {
          Type = "simple";
          User = cfg.user;
          Group = cfg.group;
 +        EnvironmentFile = cfg.environmentFiles;
-         ExecStart = "${cfg.package}/bin/Readarr -nobrowser -data='${cfg.dataDir}'";
+         ExecStart = "${lib.getExe cfg.package} -nobrowser -data='${cfg.dataDir}'";
          Restart = "on-failure";
        };
      };
  
-     networking.firewall = lib.mkIf cfg.openFirewall {
--      allowedTCPPorts = [ 8787 ];
+-    networking.firewall = lib.mkIf cfg.openFirewall { allowedTCPPorts = [ 6969 ]; };
++    networking.firewall = lib.mkIf cfg.openFirewall {
 +      allowedTCPPorts = [ cfg.settings.server.port ];
-     };
++    };
  
-     users.users = lib.mkIf (cfg.user == "readarr") {
+     users.users = lib.mkIf (cfg.user == "whisparr") {
+       whisparr = {

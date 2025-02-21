@@ -1,35 +1,20 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat-unwrapped: 4.5.1 -> 4.5.2
-Date: Fri, 21 Feb 2025 06:21:32 +0000
-Message-ID: <383849.c2673578342@nixpkgs.nixlore.dev>
-In-Reply-To: <383849@nixpkgs.nixlore.dev>
-References: <383849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ecapture: 0.9.2 -> 0.9.3
+Date: Fri, 21 Feb 2025 06:23:31 +0000
+Message-ID: <383850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383849#issuecomment-2673578342
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383850
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #375315.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 383849`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- weechat
-- weechat-unwrapped
-- weechat-unwrapped.guile
-- weechat-unwrapped.lua
-- weechat-unwrapped.man
-- weechat-unwrapped.perl
-- weechat-unwrapped.php
-- weechat-unwrapped.python
-- weechat-unwrapped.ruby
-- weechat-unwrapped.tcl
+GitHub: https://github.com/NixOS/nixpkgs/pull/383850
+base-commit: 8d81223bea413099ce9fcfe54c4b93842e6d7311

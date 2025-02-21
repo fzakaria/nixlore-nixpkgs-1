@@ -1,19 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] darwin.dyld: reinit at 1241.17
-Date: Thu, 20 Feb 2025 23:33:57 +0000
-Message-ID: <383137.c2672947411@nixpkgs.nixlore.dev>
-In-Reply-To: <383137@nixpkgs.nixlore.dev>
-References: <383137@nixpkgs.nixlore.dev>
+Date: Fri, 21 Feb 2025 00:38:21 +0000
+Message-ID: <383137.rc1964560717@nixpkgs.nixlore.dev>
+In-Reply-To: <383137.patch.9420d0686124@nixpkgs.nixlore.dev>
+References: <383137@nixpkgs.nixlore.dev> <383137.patch.9420d0686124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383137#issuecomment-2672947411
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383137#discussion_r1964560717
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@paparodeo I fixed the build on x86_64-darwin.
+> diff --git a/pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0001-Disable-kdebug-trace.patch b/pkgs/os-specific/darwin/apple-source-releases/dyld/patches/0001-Disable-kdebug-trace.patch
+> @@ -0,0 +1,108 @@
+> [...]
+> +index 1e6e3027d9..bac62cf72d 100644
+> +--- a/dyld/Tracing.h
+> ++++ b/dyld/Tracing.h
+> +@@ -31,29 +31,25 @@
+> + #include <mach-o/loader.h>
+> + #include <TargetConditionals.h>
+> + #include "Defines.h"
+> +-#if TARGET_OS_EXCLAVEKIT
 
-The issue is happening in the following header due to a conflict between `endian.h` from XNU and `endian.h` in the SDK. These aren’t the same headers, so when `sys/wait.h` expects certain macros (like `__DARWIN_BYTE_ORDER`) to be defined, they’re not. That results in the test for endianness being equivalent to `0 == 0`, which is true.
-
-https://github.com/apple-oss-distributions/xnu/blob/8d741a5de7ff4191bf97d57b9f54c2f6d4a15585/bsd/sys/wait.h#L194-L230
+nit: this could just be changed to `#if 1`

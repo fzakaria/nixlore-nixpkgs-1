@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.flit: 3.10.1 -> 3.11.0
-Date: Fri, 21 Feb 2025 04:06:31 +0000
-Message-ID: <383714.merged.1740110791@nixpkgs.nixlore.dev>
-In-Reply-To: <383714@nixpkgs.nixlore.dev>
-References: <383714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotslash: 0.5.0 -> 0.5.2
+Date: Fri, 21 Feb 2025 04:11:07 +0000
+Message-ID: <383721.c2673361053@nixpkgs.nixlore.dev>
+In-Reply-To: <383721@nixpkgs.nixlore.dev>
+References: <383721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383714
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383721#issuecomment-2673361053
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 406cb29fbcf72e8bbe8161e88f047ad9afea1299.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383721`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dotslash

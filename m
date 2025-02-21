@@ -1,47 +1,78 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.enum-compat: remove
-Date: Fri, 21 Feb 2025 09:39:46 +0000
-Message-ID: <383874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.enum-compat: remove
+Date: Fri, 21 Feb 2025 09:39:47 +0000
+Message-ID: <383874.patch.84bc80a4eadb@nixpkgs.nixlore.dev>
+In-Reply-To: <383874@nixpkgs.nixlore.dev>
+References: <383874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383874/commits/84bc80a4eadb298c723e6eab09b8b2f76e95c60f
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of efforts to finish https://github.com/NixOS/nixpkgs/issues/349607.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/enum-compat/default.nix    | 26 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 28 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/enum-compat/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383874
-base-commit: 8a5be833891cc8c8ffe801cd7e370ea0fd9e2466
+diff --git a/pkgs/development/python-modules/enum-compat/default.nix b/pkgs/development/python-modules/enum-compat/default.nix
+deleted file mode 100644
+index fcf14cf94e72..000000000000
+--- a/pkgs/development/python-modules/enum-compat/default.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  enum34,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "enum-compat";
+-  version = "0.0.3";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "3677daabed56a6f724451d585662253d8fb4e5569845aafa8bb0da36b1a8751e";
+-  };
+-
+-  propagatedBuildInputs = [ enum34 ];
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/jstasiak/enum-compat";
+-    description = "enum/enum34 compatibility package";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ abbradar ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 95a0398eed80..31b00fce0d64 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -202,6 +202,7 @@ mapAliases ({
+   EasyProcess = easyprocess; # added 2023-02-19
+   email_validator = email-validator; # added 2022-06-22
+   enhancements = throw "enhancements is unmaintained upstream and has therefore been removed"; # added 2023-10-27
++  enum-compat = throw "enum-compat is a virtual package providing enum34, which does not do anything since Python 3.4"; # added 2025-02-15
+   et_xmlfile = et-xmlfile; # added 2023-10-16
+   etebase-server = throw "pkgs.python3.etebase-server has been removed, use pkgs.etebase-server"; # added 2024-07-16
+   ev3dev2 = python-ev3dev2; # added 2023-06-19
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b7393e345f78..b66688b16904 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4229,8 +4229,6 @@ self: super: with self; {
+ 
+   enum34 = callPackage ../development/python-modules/enum34 { };
+ 
+-  enum-compat = callPackage ../development/python-modules/enum-compat { };
+-
+   env-canada = callPackage ../development/python-modules/env-canada { };
+ 
+   environmental-override = callPackage ../development/python-modules/environmental-override { };

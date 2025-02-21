@@ -1,26 +1,26 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uniex: init at 0.1.6
-Date: Fri, 21 Feb 2025 00:53:27 +0000
-Message-ID: <371096.c2673082204@nixpkgs.nixlore.dev>
-In-Reply-To: <371096@nixpkgs.nixlore.dev>
-References: <371096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suspicious-package: init at 4.6
+Date: Fri, 21 Feb 2025 00:55:40 +0000
+Message-ID: <371292.rc1964584546@nixpkgs.nixlore.dev>
+In-Reply-To: <371292.patch.b7570aed1988@nixpkgs.nixlore.dev>
+References: <371292@nixpkgs.nixlore.dev> <371292.patch.b7570aed1988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371096#issuecomment-2673082204
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371292#discussion_r1964584546
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/su/suspicious-package/package.nix b/pkgs/by-name/su/suspicious-package/package.nix
+> @@ -0,0 +1,45 @@
+> +{
+> +  lib,
+> +  fetchurl,
+> +  stdenv,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 371096`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- uniex
+```suggestion
+  lib,
+  stdenv,
+  fetchurl,
+```

@@ -1,48 +1,47 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] timescaledb-parallel-copy: 0.4.0 -> 0.9.0
-Date: Fri, 21 Feb 2025 14:31:36 +0000
-Message-ID: <383957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] timescaledb-parallel-copy: remove lib
+Date: Fri, 21 Feb 2025 14:31:37 +0000
+Message-ID: <383957.patch.0aec71b4f131@nixpkgs.nixlore.dev>
+In-Reply-To: <383957@nixpkgs.nixlore.dev>
+References: <383957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383957/commits/0aec71b4f131eab7f228137c3a44e07643ad9436
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #383368
-https://github.com/timescale/timescaledb-parallel-copy/releases/tag/v0.9.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../by-name/ti/timescaledb-parallel-copy/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/383957
-base-commit: df4403354a94efed5776bfe2bbaf915f0eba6dd1
+diff --git a/pkgs/by-name/ti/timescaledb-parallel-copy/package.nix b/pkgs/by-name/ti/timescaledb-parallel-copy/package.nix
+index 9d855cbff76e..deadaced8f6e 100644
+--- a/pkgs/by-name/ti/timescaledb-parallel-copy/package.nix
++++ b/pkgs/by-name/ti/timescaledb-parallel-copy/package.nix
+@@ -10,18 +10,18 @@ buildGoModule rec {
+ 
+   src = fetchFromGitHub {
+     owner = "timescale";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-HxaGKJnLZjPPJXoccAx0XUsCrZiG09c40zeSbHYXm04=";
++    repo = "timescaledb-parallel-copy";
++    tag = "v${version}";
++    hash = "sha256-HxaGKJnLZjPPJXoccAx0XUsCrZiG09c40zeSbHYXm04=";
+   };
+ 
+   vendorHash = "sha256-muxtr80EjnRoHG/TCEQwrBwlnARsfqWoYlR0HavMe6U=";
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Bulk, parallel insert of CSV records into PostgreSQL";
+     mainProgram = "timescaledb-parallel-copy";
+     homepage = "https://github.com/timescale/timescaledb-parallel-copy";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ thoughtpolice ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ thoughtpolice ];
+   };
+ }

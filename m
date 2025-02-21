@@ -1,41 +1,19 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] poco: 1.13.3 -> 1.14.1; fix build with new poco in dependent packages
-Date: Fri, 21 Feb 2025 22:32:39 +0000
-Message-ID: <383163.c2675753370@nixpkgs.nixlore.dev>
-In-Reply-To: <383163@nixpkgs.nixlore.dev>
-References: <383163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace gitUpdater with nix-update-script (part 1)
+Date: Fri, 21 Feb 2025 23:07:44 +0000
+Message-ID: <383218.c2675794638@nixpkgs.nixlore.dev>
+In-Reply-To: <383218@nixpkgs.nixlore.dev>
+References: <383218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383163#issuecomment-2675753370
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383218#issuecomment-2675794638
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> `nix-update-script` uses https://github.com/Mic92/nix-update, which I'm not a big fan of because it tries to guess. [`gitUpdater`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/common-updater/git-updater.nix) is Git-specific and doesn't do any guessing. I think both have their purposes, but I'd favor moving towards more specific updaters rather than generic ones.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+What does nix-update-script have to guess in contrast to gitUpdater without any passed argunents?
 
-Command: `nixpkgs-review pr 383163`
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- collabora-online
-
-  :white_check_mark: 12 packages built:
-
-- craftos-pc
-- ioq3-scion
-- ioquake3
-- litebrowser
-- mumble
-- murmur
-- poco
-- poco.dev
-- pothos
-- quake3demo
-- sanjuuni
-- vscode-extensions.jackmacwindows.craftos-pc
+I am in favor for using nix-update-script because it can replace both git and unstableGit updaters while providing more features. Also it feels not right to have separate scripts for git and unstableGit, and also one combined script for bitbuckert, crate, gitea, github, gitlab, npm, pypi, rubygems, savannah, sourcehut at the same time.

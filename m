@@ -1,15 +1,15 @@
-From: "krad246" <krad246@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `enableFakechroot` doesn't work on darwin
-Date: Fri, 03 Jan 2025 10:12:58 +0000
-Message-ID: <327311.c2568988075@nixpkgs.nixlore.dev>
-In-Reply-To: <327311@nixpkgs.nixlore.dev>
-References: <327311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xterm.tests.musl: init
+Date: Fri, 21 Feb 2025 19:48:52 +0000
+Message-ID: <327357.closed.1740167332@nixpkgs.nixlore.dev>
+In-Reply-To: <327357@nixpkgs.nixlore.dev>
+References: <327357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327311#issuecomment-2568988075
-X-GitHub-Login: krad246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327357
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting hit by the linker error too.
+Closed without merging.

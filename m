@@ -1,8 +1,8 @@
 From: "adminy" <adminy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] surrealdb: 2.2.0 -> 2.2.1
-Date: Fri, 21 Feb 2025 13:09:07 +0000
-Message-ID: <383505.closed.1740143347@nixpkgs.nixlore.dev>
+Date: Fri, 21 Feb 2025 13:14:43 +0000
+Message-ID: <383505.reopened.1740143683@nixpkgs.nixlore.dev>
 In-Reply-To: <383505@nixpkgs.nixlore.dev>
 References: <383505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,17 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace gitUpdater with nix-update-script (part 1)
-Date: Fri, 21 Feb 2025 04:36:25 +0000
-Message-ID: <383218.c2673400141@nixpkgs.nixlore.dev>
-In-Reply-To: <383218@nixpkgs.nixlore.dev>
-References: <383218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] poco: 1.13.3 -> 1.14.1; fix build with new poco in dependent packages
+Date: Fri, 21 Feb 2025 06:39:16 +0000
+Message-ID: <383163.c2673606339@nixpkgs.nixlore.dev>
+In-Reply-To: <383163@nixpkgs.nixlore.dev>
+References: <383163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383218#issuecomment-2673400141
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383163#issuecomment-2673606339
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qweered Is there another reason for replacing gitUpdate with nix-update-script except than it has a higher usage number? Is gitUpdate getting deprecated? Did you check that everything stays working?
-
-As far as I can tell, nix-update-script did not work for me in various cases while gitUpdate works perfectly fine there. So I'm wondering if there's more behind this effort.
+@trofi How would I proceed to get this merged?

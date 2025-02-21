@@ -1,43 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "siphc" <siphc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python313Packages.aiowithings: 3.1.5 -> 3.1.6
-Date: Fri, 21 Feb 2025 02:54:40 +0000
-Message-ID: <383826.patch.c331ed60e0bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] go-camo: 2.6.1 -> 2.6.2 (#384597)
+Date: Fri, 21 Feb 2025 02:54:41 +0000
+Message-ID: <383826.patch.631fb54d1194@nixpkgs.nixlore.dev>
 In-Reply-To: <383826@nixpkgs.nixlore.dev>
 References: <383826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383826/commits/c331ed60e0bd5ee5d4814ae7f54cff1576e678c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383826/commits/631fb54d119402d1c94ff2c58f341a8d2e3786f0
 X-GitHub-Login: siphc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/joostlek/python-withings/compare/refs/tags/v3.1.5...v3.1.6
-
-Changelog: https://github.com/joostlek/python-withings/releases/tag/v3.1.6
----
- pkgs/development/python-modules/aiowithings/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aiowithings/default.nix b/pkgs/development/python-modules/aiowithings/default.nix
-index bb181edc80fb..abf160e603dc 100644
---- a/pkgs/development/python-modules/aiowithings/default.nix
-+++ b/pkgs/development/python-modules/aiowithings/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiowithings";
--  version = "3.1.5";
-+  version = "3.1.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "joostlek";
-     repo = "python-withings";
-     tag = "v${version}";
--    hash = "sha256-bIeT+2iOXFf52ds5qLioUfUOpZ/vApdC+EiWjiXYwpg=";
-+    hash = "sha256-YC1rUyPXWbJ/xfUus5a7vw44gw7PIAdwhrUstXB/+nI=";
-   };
- 
-   postPatch = ''
+[nixlore: commit 631fb54d119402d1c94ff2c58f341a8d2e3786f0 is a merge and has no patch of its own.]

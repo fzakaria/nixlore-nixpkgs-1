@@ -1,15 +1,26 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.11] grafana: 11.3.3 -> 11.3.4
-Date: Fri, 21 Feb 2025 01:11:52 +0000
-Message-ID: <383591.merged.1740100312@nixpkgs.nixlore.dev>
-In-Reply-To: <383591@nixpkgs.nixlore.dev>
-References: <383591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tmuxPlugins.pass: bump, add license, adopt
+Date: Fri, 21 Feb 2025 01:56:40 +0000
+Message-ID: <383689.c2673161023@nixpkgs.nixlore.dev>
+In-Reply-To: <383689@nixpkgs.nixlore.dev>
+References: <383689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383591
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383689#issuecomment-2673161023
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 8d81223bea413099ce9fcfe54c4b93842e6d7311.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383689`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tmuxPlugins.pass

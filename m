@@ -1,33 +1,19 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
-Date: Fri, 21 Feb 2025 10:36:47 +0000
-Message-ID: <376299.rc1965258306@nixpkgs.nixlore.dev>
-In-Reply-To: <376299.patch.b9418dc9e318@nixpkgs.nixlore.dev>
-References: <376299@nixpkgs.nixlore.dev> <376299.patch.b9418dc9e318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faircamp: 1.0.0 -> 1.1.1
+Date: Fri, 21 Feb 2025 12:22:02 +0000
+Message-ID: <376369.r2632897260@nixpkgs.nixlore.dev>
+In-Reply-To: <376369@nixpkgs.nixlore.dev>
+References: <376369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r1965258306
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376369#pullrequestreview-2632897260
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/bun/hooks/bun-config-hook.sh b/pkgs/by-name/bu/bun/hooks/bun-config-hook.sh
-> @@ -0,0 +1,56 @@
-> [...]
-> +            bunInstallFlags+=("--filter=$ws")
-> +        done
-> +    fi
-> +
-> +    runHook preBunInstall
-> +
-> +    bun install \
-> +        --offline \
+Approved.
 
-As far as I know, there is no flag named `—offline` that can be used after `bun install`.
+LGTM
 
-https://bun.sh/docs/cli/install
-
-To be honest, Bun isn’t quite ready for offline installation from tarballs like other tools. That means Bun isn’t fully reproducible.
-
-https://github.com/oven-sh/bun/issues/7956
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

@@ -1,26 +1,21 @@
-From: "nullcubee" <nullcubee@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lemurs: 0.3.2 -> 0.3.2-unstable-2024-07-24; add maintainer; cleanup `with lib;`
-Date: Fri, 21 Feb 2025 21:49:11 +0000
-Message-ID: <384051.c2675617342@nixpkgs.nixlore.dev>
-In-Reply-To: <384051@nixpkgs.nixlore.dev>
-References: <384051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: 6.12.14-lqx1 -> 6.12.16-lqx1
+Date: Fri, 21 Feb 2025 21:49:21 +0000
+Message-ID: <384049.c2675617595@nixpkgs.nixlore.dev>
+In-Reply-To: <384049@nixpkgs.nixlore.dev>
+References: <384049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384051#issuecomment-2675617342
-X-GitHub-Login: nullcubee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384049#issuecomment-2675617595
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@JerrySM64 Sorry to bug you but I have a couple of quick questions to confirm:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+1. Do the changes to Zen / Lqx still require manual review from a committer since it’s not located in pkgs/by-name?
 
-Command: `nixpkgs-review pr 384051`
+2. What’s the process for testing the kernel once it’s built? I want to ensure I did it correctly.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lemurs
+Thanks for your help!

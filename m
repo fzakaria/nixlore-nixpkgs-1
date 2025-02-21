@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slipshow: init at 0.2.0
-Date: Fri, 21 Feb 2025 19:07:10 +0000
-Message-ID: <383700.r2633990178@nixpkgs.nixlore.dev>
-In-Reply-To: <383700@nixpkgs.nixlore.dev>
-References: <383700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qir-runner: init at 0.7.5
+Date: Fri, 21 Feb 2025 19:09:08 +0000
+Message-ID: <383607.r2633994090@nixpkgs.nixlore.dev>
+In-Reply-To: <383607@nixpkgs.nixlore.dev>
+References: <383607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383700#pullrequestreview-2633990178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383607#pullrequestreview-2633994090
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

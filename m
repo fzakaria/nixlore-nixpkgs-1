@@ -1,20 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] vivaldi: 7.1.3570.39 -> 7.1.3570.47
-Date: Fri, 21 Feb 2025 14:35:06 +0000
-Message-ID: <383958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vivaldi: 7.1.3570.39 -> 7.1.3570.47
+Date: Fri, 21 Feb 2025 14:35:07 +0000
+Message-ID: <383958.patch.e5d611c4b960@nixpkgs.nixlore.dev>
+In-Reply-To: <383958@nixpkgs.nixlore.dev>
+References: <383958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383958/commits/e5d611c4b960994349e40b0a4a7c4c4e96f1beca
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #379774.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 08f420f6f0f1ccb78524707903e30d5a58a0dc1f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/383958
-base-commit: 814a27a5f83066bcb92db25f5be7b8edd1b178a8
+ pkgs/applications/networking/browsers/vivaldi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
+index 07beed2a9409..7e2a29976ce1 100644
+--- a/pkgs/applications/networking/browsers/vivaldi/default.nix
++++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
+@@ -24,7 +24,7 @@ let
+   vivaldiName = if isSnapshot then "vivaldi-snapshot" else "vivaldi";
+ in stdenv.mkDerivation rec {
+   pname = "vivaldi";
+-  version = "7.1.3570.39";
++  version = "7.1.3570.47";
+ 
+   suffix = {
+     aarch64-linux = "arm64";
+@@ -34,8 +34,8 @@ in stdenv.mkDerivation rec {
+   src = fetchurl {
+     url = "https://downloads.vivaldi.com/${branch}/vivaldi-${branch}_${version}-1_${suffix}.deb";
+     hash = {
+-      aarch64-linux = "sha256-rhIz+vX/W39sN/j37nhaq+iEbIc/rfgMprqmX+DM2D8=";
+-      x86_64-linux = "sha256-d6NQRueNE9P2/IOLwBIm4evrqO0D+RNKUUC156PEgcc=";
++      aarch64-linux = "sha256-wpx4IonQNTY4KmzP2uP8XDTupQNeZm808JOfS2aeXBY=";
++      x86_64-linux = "sha256-alUT0cMl2gKFDNE+DW8SS2ith4J3baCXu5m4vEYGNrw=";
+     }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   };
+ 

@@ -1,56 +1,139 @@
-From: "Rosuavio" <Rosuavio@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: mdsf
-Date: Fri, 21 Feb 2025 03:35:10 +0000
-Message-ID: <383833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.sentry-sdk_2: 2.15.0 -> 2.22.0
+Date: Fri, 21 Feb 2025 03:51:28 +0000
+Message-ID: <383825.c2673336600@nixpkgs.nixlore.dev>
+In-Reply-To: <383825@nixpkgs.nixlore.dev>
+References: <383825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383833
-X-GitHub-Login: Rosuavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383825#issuecomment-2673336600
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
+## `nixpkgs-review` result
 
-A tool for formatting a linting markdown code snippets using language specific tools.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Upstream homepage
-
-https://github.com/hougesen/mdsf
-
-### Source URL
-
-https://github.com/hougesen/mdsf
-
-### License
-
-MIT
-
-### Platforms
-
-x86_64-linux, x86_64-darwin, aarch64-darwin
-
-### Additional context
-
-_No response_
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Command: `nixpkgs-review pr 383825`
 
 ---
+### `x86_64-linux`
 
-Add a :+1: [reaction] to [issues you find important].
+  :x: 102 packages failed to build:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- private-gpt
+- private-gpt.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.fastai
+- python312Packages.fastai.dist
+- python312Packages.k-diffusion
+- python312Packages.k-diffusion.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-agent-openai
+- python312Packages.llama-index-agent-openai.dist
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-core
+- python312Packages.llama-index-core.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-embeddings-openai.dist
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-nebula.dist
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neo4j.dist
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-graph-stores-neptune.dist
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-indices-managed-llama-cloud.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-program-openai
+- python312Packages.llama-index-program-openai.dist
+- python312Packages.llama-index-question-gen-openai
+- python312Packages.llama-index-question-gen-openai.dist
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-database.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-twitter.dist
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-txtai.dist
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-readers-weather.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.llama-index.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.spacy
+- python312Packages.spacy-curated-transformers
+- python312Packages.spacy-curated-transformers.dist
+- python312Packages.spacy-loggers
+- python312Packages.spacy-loggers.dist
+- python312Packages.spacy-lookups-data
+- python312Packages.spacy-lookups-data.dist
+- python312Packages.spacy-transformers
+- python312Packages.spacy-transformers.dist
+- python312Packages.spacy.dist
+- python312Packages.textacy
+- python312Packages.textacy.dist
+- python312Packages.textnets
+- python312Packages.textnets.dist
+- python312Packages.wandb
+- python312Packages.wandb.dist
+- python313Packages.k-diffusion
+- python313Packages.k-diffusion.dist
+- python313Packages.spacy-loggers
+- python313Packages.spacy-loggers.dist
+- python313Packages.wandb
+- python313Packages.wandb.dist
+- tts
+- tts.dist
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/383833
+  :white_check_mark: 9 packages built:
+
+- pretix
+- pretix.dist
+- python312Packages.sentry-sdk_2
+- python312Packages.sentry-sdk_2.dist
+- python313Packages.sentry-sdk_2
+- python313Packages.sentry-sdk_2.dist
+- weblate
+- weblate.dist
+- weblate.static

@@ -1,39 +1,19 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freebsd.libthr: don't leave dangling symlink in static configuration
-Date: Fri, 21 Feb 2025 19:04:39 +0000
-Message-ID: <384013.patch.a3dc5ee345a1@nixpkgs.nixlore.dev>
-In-Reply-To: <384013@nixpkgs.nixlore.dev>
-References: <384013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: handle specially-named tree-sitter grammars
+Date: Fri, 21 Feb 2025 19:09:30 +0000
+Message-ID: <383937.c2675337957@nixpkgs.nixlore.dev>
+In-Reply-To: <383937@nixpkgs.nixlore.dev>
+References: <383937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384013/commits/a3dc5ee345a10248fca1272860b447ce6a9b8ef0
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383937#issuecomment-2675337957
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/bsd/freebsd/pkgs/libthr.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> The underscores seem to be there solely to placate `nvim-treesitter` ([4623212](https://github.com/NixOS/nixpkgs/commit/46232128d2635dcc1852f1bf163412b695d93ff7)).
 
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/libthr.nix b/pkgs/os-specific/bsd/freebsd/pkgs/libthr.nix
-index 15d2358da990..65ce4534fe4a 100644
---- a/pkgs/os-specific/bsd/freebsd/pkgs/libthr.nix
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/libthr.nix
-@@ -1,4 +1,6 @@
- {
-+  lib,
-+  stdenv,
-   mkDerivation,
-   libcMinimal,
-   include,
-@@ -33,5 +35,9 @@ mkDerivation {
-     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -B${csu}/lib"
-   '';
- 
-+  postInstall = lib.optionalString stdenv.hostPlatform.isStatic ''
-+    rm $out/lib/libpthread.so
-+  '';
-+
-   env.MK_TESTS = "no";
- }
+I do not think this commit has anything to do the [issue](https://github.com/NixOS/nixpkgs/issues/348933) this PR tries to solve because `withPlugins` modified by that PR is not used here.
+
+This PR indeed works.  However, it looks more like an upstream (Emacs or markdown_inline tree-sitter) issue.  Can it be reproduced without Nixpkgs?  If so, it is better to report this issue to upstream and have it fixed there.

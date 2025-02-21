@@ -1,39 +1,19 @@
-From: "Louis Opter" <louis@opter.org>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/services.vault-agent: fix ExecStart generation when a vault package is set
-Date: Fri, 21 Feb 2025 20:00:55 +0000
-Message-ID: <384031.patch.1e69c675fdfb@nixpkgs.nixlore.dev>
-In-Reply-To: <384031@nixpkgs.nixlore.dev>
-References: <384031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.26 -> 0.16.28
+Date: Fri, 21 Feb 2025 20:04:43 +0000
+Message-ID: <384016.r2634112262@nixpkgs.nixlore.dev>
+In-Reply-To: <384016@nixpkgs.nixlore.dev>
+References: <384016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384031/commits/1e69c675fdfb273c6e44e84eda788ae0ba7d1b41
-X-GitHub-Login: lopter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384016#pullrequestreview-2634112262
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this fix, if `config.services.vault.package` is set to e.g.
-`vault-bin` (instead of the `vault` default), then `ExecStart` gets
-improperly generated without the `agent` positional argument because
-`vault-bin` did not match `vault`, and the command for the `consul`
-flavor gets generated instead.
+Approved.
 
-To fix this, we can look at the `flavor` argument instead of the package
-name.
----
- nixos/modules/services/security/vault-agent.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+works for me on x86_64-linux
 
-diff --git a/nixos/modules/services/security/vault-agent.nix b/nixos/modules/services/security/vault-agent.nix
-index 37f52f9d5bf6..b16ee53f2cea 100644
---- a/nixos/modules/services/security/vault-agent.nix
-+++ b/nixos/modules/services/security/vault-agent.nix
-@@ -125,7 +125,7 @@ let
-         Group = instance.group;
-         RuntimeDirectory = flavour;
-         ExecStart = "${lib.getExe instance.package} ${
--          lib.optionalString ((lib.getName instance.package) == "vault") "agent"
-+          lib.optionalString (flavour == "vault-agent") "agent"
-         } -config ${configFile}";
-         ExecReload = "${pkgs.coreutils}/bin/kill -SIGHUP $MAINPID";
-         KillSignal = "SIGINT";
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

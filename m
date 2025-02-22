@@ -1,40 +1,68 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "Kiara Grouwstra" <kiara.grouwstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nickel: enable `nix-experimental` feature flag
-Date: Sat, 22 Feb 2025 11:17:08 +0000
-Message-ID: <384215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nickel: enable `nix-experimental` feature flag
+Date: Sat, 22 Feb 2025 11:17:09 +0000
+Message-ID: <384215.patch.9918c46bd2c5@nixpkgs.nixlore.dev>
+In-Reply-To: <384215@nixpkgs.nixlore.dev>
+References: <384215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384215/commits/9918c46bd2c5ba1548b8de4a2acff36d9e127746
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add nickel's [`nix-experimental`](https://github.com/tweag/nickel/commit/91d63ed611f2f86e245b696b34b4cf09f637ee91) feature flag
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/384215
-base-commit: 153ac89fba9f5f9e87690e46b214506da10ae4fd
+ pkgs/by-name/ni/nickel/package.nix | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ni/nickel/package.nix b/pkgs/by-name/ni/nickel/package.nix
+index 4ea0423a3df8..53ea84f976d5 100644
+--- a/pkgs/by-name/ni/nickel/package.nix
++++ b/pkgs/by-name/ni/nickel/package.nix
+@@ -1,10 +1,14 @@
+ {
+   lib,
++  boost,
+   rustPlatform,
+   fetchFromGitHub,
+   python3,
+   versionCheckHook,
++  pkg-config,
++  nix,
+   nix-update-script,
++  enableNixImport ? true,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -26,16 +30,27 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "-p nickel-lang-lsp"
+   ];
+ 
+-  nativeBuildInputs = [
+-    python3
++  nativeBuildInputs =
++    [
++      python3
++    ]
++    ++ lib.optionals enableNixImport [
++      pkg-config
++    ];
++
++  buildInputs = lib.optionals enableNixImport [
++    nix
++    boost
+   ];
+ 
++  buildFeatures = lib.optionals enableNixImport [ "nix-experimental" ];
++
+   outputs = [
+     "out"
+     "nls"
+   ];
+ 
+-  # This fixes the way comrak is defined as a dependency, without the sed the build fails:
++  # This fixes the way comrak is defined as a dependency, without it the build fails:
+   #
+   # cargo metadata failure: error: Package `nickel-lang-core v0.10.0
+   # (/build/source/core)` does not have feature `comrak`. It has an optional

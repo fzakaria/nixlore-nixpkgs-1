@@ -1,27 +1,27 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos/h2o: ACME support + fixups; h2o: add passthru.tests
-Date: Sat, 22 Feb 2025 07:01:11 +0000
-Message-ID: <383282.rc1966459784@nixpkgs.nixlore.dev>
-In-Reply-To: <383282.rc1966413817@nixpkgs.nixlore.dev>
-References: <383282@nixpkgs.nixlore.dev> <383282.rc1966413817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] gradle: Drop init-deps.gradle script
+Date: Sat, 22 Feb 2025 07:05:49 +0000
+Message-ID: <383115.rc1966460435@nixpkgs.nixlore.dev>
+In-Reply-To: <383115.patch.d746fb0d33f0@nixpkgs.nixlore.dev>
+References: <383115@nixpkgs.nixlore.dev> <383115.patch.d746fb0d33f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383282#discussion_r1966459784
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383115#discussion_r1966460435
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/h2o/default.nix b/nixos/modules/services/web-servers/h2o/default.nix
-> @@ -258,6 +384,67 @@ in
+> diff --git a/pkgs/development/tools/build-managers/gradle/setup-hook.sh b/pkgs/development/tools/build-managers/gradle/setup-hook.sh
+> @@ -54,7 +54,11 @@ gradleUpdateScript() {
 > [...]
-> +          # FIXME: like NGINX’s FIXME, there’s probably a better way to do
-> +          # this.
-> +          StartLimitIntervalSec = 0;
-> +        };
-> +        serviceConfig = {
-> +          Type = "oneshot";
-> +          TimeoutSec = 60;
-> +          ExecCondition = "/run/current-system/systemd/bin/systemctl -q is-active h2o.service";
+>      runHook preGradleUpdate
+>  
+> -    gradle ${enableParallelUpdating:+--parallel} ${gradleUpdateTask:-nixDownloadDeps}
+> +    local verificationFlags=sha256
+> +    if [ -f gradle/verification-metadata.xml ]; then
+> +        verificationFlags="pgp,sha256"
+> +    fi
+> +    gradle ${enableParallelUpdating:+--parallel} ${gradleUpdateTask:---write-verification-metadata $verificationFlags}
 
-**Wait for it:** it is copied from Nginx
+`defaultTasks` may not necessarily match what the derivation will run `$gradleBuildTask` and `$gradleCheckTask` should be used here instead of the default task

@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] microsoft-edge: 132.0.2957.140 -> 133.0.3065.69
-Date: Sat, 22 Feb 2025 16:41:59 +0000
-Message-ID: <384007.merged.1740242519@nixpkgs.nixlore.dev>
+Date: Sat, 22 Feb 2025 16:42:27 +0000
+Message-ID: <384007.c2676298283@nixpkgs.nixlore.dev>
 In-Reply-To: <384007@nixpkgs.nixlore.dev>
 References: <384007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384007
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384007#issuecomment-2676298283
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b635cf51ce0a53cd8c650bee028b367a9c690bea.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-384007-to-release-24.11 origin/release-24.11
+cd .worktree/backport-384007-to-release-24.11
+git switch --create backport-384007-to-release-24.11
+git cherry-pick -x 93516500fdfc0ebeac4410c3bdd4e805698da2f0
+```

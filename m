@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ydiff: fix build
-Date: Sat, 22 Feb 2025 13:47:46 +0000
-Message-ID: <384041.r2634808077@nixpkgs.nixlore.dev>
-In-Reply-To: <384041@nixpkgs.nixlore.dev>
-References: <384041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] treewide: migrate to pythonRelaxDepsHook
+Date: Sat, 22 Feb 2025 14:08:32 +0000
+Message-ID: <383991.c2676228407@nixpkgs.nixlore.dev>
+In-Reply-To: <383991@nixpkgs.nixlore.dev>
+References: <383991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384041#pullrequestreview-2634808077
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383991#issuecomment-2676228407
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+Most failures are addressed in https://github.com/NixOS/nixpkgs/pull/384232.

@@ -1,18 +1,15 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llvmPackages.clang unable to find headers of compiler-rt
-Date: Fri, 31 Jan 2025 09:52:03 +0000
-Message-ID: <294281.c2626793377@nixpkgs.nixlore.dev>
-In-Reply-To: <294281@nixpkgs.nixlore.dev>
-References: <294281@nixpkgs.nixlore.dev>
+Subject: Re: applet-window-buttons: update for KDE 6
+Date: Sat, 22 Feb 2025 02:01:12 +0000
+Message-ID: <294478.c2675937805@nixpkgs.nixlore.dev>
+In-Reply-To: <294478@nixpkgs.nixlore.dev>
+References: <294478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294281#issuecomment-2626793377
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294478#issuecomment-2675937805
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related, and I think the problem is described well here (if it is the same problem as I suppose):
-* https://github.com/NixOS/nixpkgs/issues/365325
-
-Essentially it comes down to whether you're running the build hooks, which is the case if you're in a stdenv (as `nix develop` arranges).
+I will close this issue again. The request package was added in #328324 and can still be now found under [`kdePackages.applet-window-buttons6`](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=applet-window-buttons6).

@@ -1,15 +1,18 @@
-From: "kjkent" <kjkent@users.noreply.github.com>
+From: "Amejonah1200" <Amejonah1200@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Android Emulator not working on NixOS unstable
-Date: Fri, 07 Feb 2025 02:00:05 +0000
-Message-ID: <267176.c2641748213@nixpkgs.nixlore.dev>
-In-Reply-To: <267176@nixpkgs.nixlore.dev>
-References: <267176@nixpkgs.nixlore.dev>
+Subject: Re: Package request: recaf
+Date: Sat, 22 Feb 2025 19:06:44 +0000
+Message-ID: <267124.c2676353892@nixpkgs.nixlore.dev>
+In-Reply-To: <267124@nixpkgs.nixlore.dev>
+References: <267124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267176#issuecomment-2641748213
-X-GitHub-Login: kjkent
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267124#issuecomment-2676353892
+X-GitHub-Login: Amejonah1200
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran into this just now, it seems setting `QT_QPA_PLATFORM` is recommended for Wayland compatibility, but it's incompatible with Android Studio... +1 for the idea of a wrapper fix (unless wayland is entirely broken as an option for `QT_QPA_PLATFORM` ofc)
+> There are right now two versions:
+There is also 3.x version which was written and released on https://github.com/Col-E/recaf-3x-issues/releases, however, it was sunsetted as it was more or less a lighter rewrite of 2.x and had no better plugin-support.
+
+Ultimately, you only want version 4.x to be available as 2.x is EoS and won't receive neither bug fixes nor feature requests.

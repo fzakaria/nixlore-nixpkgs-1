@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libcef: 121.3.13 -> 135.0.21
-Date: Sat, 08 Feb 2025 23:26:33 +0000
-Message-ID: <291379.c2645980577@nixpkgs.nixlore.dev>
+Date: Sat, 22 Feb 2025 22:18:57 +0000
+Message-ID: <291379.c2676426913@nixpkgs.nixlore.dev>
 In-Reply-To: <291379@nixpkgs.nixlore.dev>
 References: <291379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291379#issuecomment-2645980577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291379#issuecomment-2676426913
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,70 +30,29 @@ meta.homepage for libcef is: https://cef-builds.spotifycdn.com/index.html
 ---
 
 - built on NixOS
-
-> [!CAUTION]
-> A test defined in `passthru.tests` did not pass.
-- found 132.3.2 with grep in /nix/store/hbl6gn6zr04fy9frpi9y5psmcf79p402-cef-binary-132.3.2
-- found 132.3.2 in filename of file in /nix/store/hbl6gn6zr04fy9frpi9y5psmcf79p402-cef-binary-132.3.2
+- The tests defined in `passthru.tests`, if any, passed
+- found 133.4.2 with grep in /nix/store/12hmcikyjh5m4d2l8jfxr4gfawh4rppq-cef-binary-133.4.2
+- found 133.4.2 in filename of file in /nix/store/12hmcikyjh5m4d2l8jfxr4gfawh4rppq-cef-binary-133.4.2
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-42 total rebuild path(s)
+3 total rebuild path(s)
 
-42 package rebuild(s)
+3 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
 bolt-launcher
 libcef
-obs-studio
-obs-studio-plugins.advanced-scene-switcher
-obs-studio-plugins.droidcam-obs
-obs-studio-plugins.input-overlay
-obs-studio-plugins.looking-glass-obs
-obs-studio-plugins.obs-3d-effect
-obs-studio-plugins.obs-backgroundremoval
-obs-studio-plugins.obs-color-monitor
-obs-studio-plugins.obs-command-source
-obs-studio-plugins.obs-composite-blur
-obs-studio-plugins.obs-freeze-filter
-obs-studio-plugins.obs-gradient-source
-obs-studio-plugins.obs-gstreamer
-obs-studio-plugins.obs-hyperion
-obs-studio-plugins.obs-livesplit-one
-obs-studio-plugins.obs-move-transition
-obs-studio-plugins.obs-multi-rtmp
-obs-studio-plugins.obs-mute-filter
-obs-studio-plugins.obs-nvfbc
-obs-studio-plugins.obs-pipewire-audio-capture
-obs-studio-plugins.obs-replay-source
-obs-studio-plugins.obs-rgb-levels-filter
-obs-studio-plugins.obs-scale-to-sound
-obs-studio-plugins.obs-shaderfilter
-obs-studio-plugins.obs-source-clone
-obs-studio-plugins.obs-source-record
-obs-studio-plugins.obs-source-switcher
-obs-studio-plugins.obs-teleport
-obs-studio-plugins.obs-text-pthread
-obs-studio-plugins.obs-transition-table
-obs-studio-plugins.obs-tuna
-obs-studio-plugins.obs-vaapi
-obs-studio-plugins.obs-vertical-canvas
-obs-studio-plugins.obs-vintage-filter
-obs-studio-plugins.obs-vkcapture
-obs-studio-plugins.obs-webkitgtk
-obs-studio-plugins.obs-websocket
-obs-studio-plugins.waveform
-obs-studio-plugins.wlrobs
 ```
 **Instructions to test this update** (click to expand)
 ---
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/hbl6gn6zr04fy9frpi9y5psmcf79p402-cef-binary-132.3.2 \
+nix-store -r /nix/store/12hmcikyjh5m4d2l8jfxr4gfawh4rppq-cef-binary-133.4.2 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -105,16 +64,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A libcef https://github.com/r-ryantm/nixpkgs/archive/09658ac6ab76e59cffac10149ae0c453eb722e8c.tar.gz
+nix-build -A libcef https://github.com/r-ryantm/nixpkgs/archive/853f973e45c50acd3d1998ae0896b9f439bc3f7e.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/09658ac6ab76e59cffac10149ae0c453eb722e8c#libcef
+nix build github:r-ryantm/nixpkgs/853f973e45c50acd3d1998ae0896b9f439bc3f7e#libcef
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/hbl6gn6zr04fy9frpi9y5psmcf79p402-cef-binary-132.3.2
-ls -la /nix/store/hbl6gn6zr04fy9frpi9y5psmcf79p402-cef-binary-132.3.2/bin
+ls -la /nix/store/12hmcikyjh5m4d2l8jfxr4gfawh4rppq-cef-binary-133.4.2
+ls -la /nix/store/12hmcikyjh5m4d2l8jfxr4gfawh4rppq-cef-binary-133.4.2/bin
 ```
 ---
 
@@ -136,50 +95,9 @@ Command: `nixpkgs-review`
 ---
 ### `x86_64-linux`
 
-  :x: 42 packages failed to build:
+  :x: 1 package failed to build:
 
 - bolt-launcher
-- obs-studio
-- obs-studio-plugins.advanced-scene-switcher
-- obs-studio-plugins.droidcam-obs
-- obs-studio-plugins.input-overlay
-- obs-studio-plugins.looking-glass-obs
-- obs-studio-plugins.obs-3d-effect
-- obs-studio-plugins.obs-backgroundremoval
-- obs-studio-plugins.obs-color-monitor
-- obs-studio-plugins.obs-command-source
-- obs-studio-plugins.obs-composite-blur
-- obs-studio-plugins.obs-freeze-filter
-- obs-studio-plugins.obs-gradient-source
-- obs-studio-plugins.obs-gstreamer
-- obs-studio-plugins.obs-hyperion
-- obs-studio-plugins.obs-livesplit-one
-- obs-studio-plugins.obs-move-transition
-- obs-studio-plugins.obs-multi-rtmp
-- obs-studio-plugins.obs-mute-filter
-- obs-studio-plugins.obs-ndi
-- obs-studio-plugins.obs-nvfbc
-- obs-studio-plugins.obs-pipewire-audio-capture
-- obs-studio-plugins.obs-replay-source
-- obs-studio-plugins.obs-rgb-levels-filter
-- obs-studio-plugins.obs-scale-to-sound
-- obs-studio-plugins.obs-shaderfilter
-- obs-studio-plugins.obs-source-clone
-- obs-studio-plugins.obs-source-record
-- obs-studio-plugins.obs-source-switcher
-- obs-studio-plugins.obs-teleport
-- obs-studio-plugins.obs-text-pthread
-- obs-studio-plugins.obs-transition-table
-- obs-studio-plugins.obs-tuna
-- obs-studio-plugins.obs-vaapi
-- obs-studio-plugins.obs-vertical-canvas
-- obs-studio-plugins.obs-vintage-filter
-- obs-studio-plugins.obs-vkcapture
-- obs-studio-plugins.obs-webkitgtk
-- obs-studio-plugins.obs-websocket
-- obs-studio-plugins.waveform
-- obs-studio-plugins.wlrobs
-- obs-studio.debug
 
   :white_check_mark: 1 package built:
 

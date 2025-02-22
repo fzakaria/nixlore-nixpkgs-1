@@ -1,45 +1,410 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] neomutt: adopt, bump, add metadata, move to by-name
-Date: Sat, 22 Feb 2025 17:18:53 +0000
-Message-ID: <384297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] neomutt: move to by-name and modernize
+Date: Sat, 22 Feb 2025 17:18:54 +0000
+Message-ID: <384297.patch.4cae18076194@nixpkgs.nixlore.dev>
+In-Reply-To: <384297@nixpkgs.nixlore.dev>
+References: <384297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384297/commits/4cae18076194ee4b8ee2daba962b559241989f6f
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
+ .../mailreaders/neomutt/default.nix           | 181 ------------------
+ pkgs/by-name/ne/neomutt/package.nix           | 181 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 181 insertions(+), 183 deletions(-)
+ delete mode 100644 pkgs/applications/networking/mailreaders/neomutt/default.nix
+ create mode 100644 pkgs/by-name/ne/neomutt/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384297
-base-commit: 163c1868fbc2f174ed87074b0db0a7e06be65cb4
+diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
+deleted file mode 100644
+index d4f160ff788a..000000000000
+--- a/pkgs/applications/networking/mailreaders/neomutt/default.nix
++++ /dev/null
+@@ -1,181 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  gettext,
+-  makeWrapper,
+-  tcl,
+-  which,
+-  ncurses,
+-  perl,
+-  cyrus_sasl,
+-  gss,
+-  gpgme,
+-  libkrb5,
+-  libidn2,
+-  libxml2,
+-  notmuch,
+-  openssl,
+-  lua,
+-  lmdb,
+-  libxslt,
+-  docbook_xsl,
+-  docbook_xml_dtd_42,
+-  w3m,
+-  mailcap,
+-  sqlite,
+-  zlib,
+-  lndir,
+-  pkg-config,
+-  zstd,
+-  enableZstd ? true,
+-  enableMixmaster ? false,
+-  enableLua ? false,
+-  enableSmimeKeys ? true,
+-  withContrib ? true,
+-}:
+-
+-assert lib.warnIf (
+-  enableMixmaster
+-) "Support for mixmaster has been removed from neomutt since the 20241002 release" true;
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "neomutt";
+-  version = "20241002";
+-
+-  src = fetchFromGitHub {
+-    owner = "neomutt";
+-    repo = "neomutt";
+-    rev = finalAttrs.version;
+-    hash = "sha256-c8G0CGg4jrwq+HVR4O0AtaJNzr7pDYsie1410tisLEY=";
+-  };
+-
+-  buildInputs =
+-    [
+-      cyrus_sasl
+-      gss
+-      gpgme
+-      libkrb5
+-      libidn2
+-      ncurses
+-      notmuch
+-      openssl
+-      perl
+-      lmdb
+-      mailcap
+-      sqlite
+-    ]
+-    ++ lib.optional enableZstd zstd
+-    ++ lib.optional enableLua lua;
+-
+-  nativeBuildInputs = [
+-    docbook_xsl
+-    docbook_xml_dtd_42
+-    gettext
+-    libxml2
+-    libxslt.bin
+-    makeWrapper
+-    tcl
+-    which
+-    zlib
+-    w3m
+-    pkg-config
+-  ];
+-
+-  enableParallelBuilding = true;
+-
+-  postPatch = ''
+-    substituteInPlace auto.def --replace /usr/sbin/sendmail sendmail
+-    substituteInPlace contrib/smime_keys \
+-      --replace /usr/bin/openssl ${openssl}/bin/openssl
+-
+-    for f in doc/*.{xml,xsl}*  ; do
+-      substituteInPlace $f \
+-        --replace http://docbook.sourceforge.net/release/xsl/current     ${docbook_xsl}/share/xml/docbook-xsl \
+-        --replace http://www.oasis-open.org/docbook/xml/4.2/docbookx.dtd ${docbook_xml_dtd_42}/xml/dtd/docbook/docbookx.dtd
+-    done
+-
+-
+-    # allow neomutt to map attachments to their proper mime.types if specified wrongly
+-    # and use a far more comprehensive list than the one shipped with neomutt
+-    substituteInPlace send/sendlib.c \
+-      --replace /etc/mime.types ${mailcap}/etc/mime.types
+-  '';
+-
+-  configureFlags =
+-    [
+-      "--enable-autocrypt"
+-      "--gpgme"
+-      "--gss"
+-      "--lmdb"
+-      "--notmuch"
+-      "--ssl"
+-      "--sasl"
+-      "--with-homespool=mailbox"
+-      "--with-mailpath="
+-      # To make it not reference .dev outputs. See:
+-      # https://github.com/neomutt/neomutt/pull/2367
+-      "--disable-include-path-in-cflags"
+-      "--zlib"
+-    ]
+-    ++ lib.optional enableZstd "--zstd"
+-    ++ lib.optional enableLua "--lua";
+-
+-  postInstall =
+-    ''
+-      wrapProgram "$out/bin/neomutt" --prefix PATH : "$out/libexec/neomutt"
+-    ''
+-    + lib.optionalString enableSmimeKeys ''
+-      install -m 755 $src/contrib/smime_keys $out/bin;
+-      substituteInPlace $out/bin/smime_keys \
+-        --replace-fail '/usr/bin/openssl' '${openssl}/bin/openssl';
+-    ''
+-    # https://github.com/neomutt/neomutt-contrib
+-    # Contains vim-keys, keybindings presets and more.
+-    + lib.optionalString withContrib "${lib.getExe lndir} ${finalAttrs.passthru.contrib} $out/share/doc/neomutt";
+-
+-  doCheck = true;
+-
+-  preCheck = ''
+-    cp -r ${finalAttrs.passthru.test-files} $(pwd)/test-files
+-
+-    chmod -R +w test-files
+-    (cd test-files && ./setup.sh)
+-
+-    export NEOMUTT_TEST_DIR=$(pwd)/test-files
+-
+-    # The test fails with: node_padding.c:135: Check rc == 15... failed
+-    substituteInPlace test/main.c \
+-      --replace-fail "NEOMUTT_TEST_ITEM(test_expando_node_padding)" ""
+-  '';
+-
+-  passthru = {
+-    test-files = fetchFromGitHub {
+-      owner = "neomutt";
+-      repo = "neomutt-test-files";
+-      rev = "00efc8388110208e77e6ed9d8294dfc333753d54";
+-      hash = "sha256-/ELowuMq67v56MAJBtO73g6OqV0DVwW4+x+0u4P5mB0=";
+-    };
+-    contrib = fetchFromGitHub {
+-      owner = "neomutt";
+-      repo = "neomutt-contrib";
+-      rev = "8e97688693ca47ea1055f3d15055a4f4ecc5c832";
+-      hash = "sha256-tx5Y819rNDxOpjg3B/Y2lPcqJDArAxVwjbYarVmJ79k=";
+-    };
+-  };
+-
+-  checkTarget = "test";
+-  postCheck = "unset NEOMUTT_TEST_DIR";
+-
+-  meta = {
+-    description = "Small but very powerful text-based mail client";
+-    mainProgram = "neomutt";
+-    homepage = "https://www.neomutt.org";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [
+-      erikryb
+-      raitobezarius
+-    ];
+-    platforms = lib.platforms.unix;
+-  };
+-})
+diff --git a/pkgs/by-name/ne/neomutt/package.nix b/pkgs/by-name/ne/neomutt/package.nix
+new file mode 100644
+index 000000000000..e1fc31949cd4
+--- /dev/null
++++ b/pkgs/by-name/ne/neomutt/package.nix
+@@ -0,0 +1,181 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  gettext,
++  makeWrapper,
++  tcl,
++  which,
++  ncurses,
++  perl,
++  cyrus_sasl,
++  gss,
++  gpgme,
++  libkrb5,
++  libidn2,
++  libxml2,
++  notmuch,
++  openssl,
++  lua,
++  lmdb,
++  libxslt,
++  docbook_xsl,
++  docbook_xml_dtd_42,
++  w3m,
++  mailcap,
++  sqlite,
++  zlib,
++  lndir,
++  pkg-config,
++  zstd,
++  enableZstd ? true,
++  enableMixmaster ? false,
++  enableLua ? false,
++  enableSmimeKeys ? true,
++  withContrib ? true,
++}:
++
++assert lib.warnIf (
++  enableMixmaster
++) "Support for mixmaster has been removed from neomutt since the 20241002 release" true;
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "neomutt";
++  version = "20241002";
++
++  src = fetchFromGitHub {
++    owner = "neomutt";
++    repo = "neomutt";
++    tag = finalAttrs.version;
++    hash = "sha256-c8G0CGg4jrwq+HVR4O0AtaJNzr7pDYsie1410tisLEY=";
++  };
++
++  buildInputs =
++    [
++      cyrus_sasl
++      gss
++      gpgme
++      libkrb5
++      libidn2
++      ncurses
++      notmuch
++      openssl
++      perl
++      lmdb
++      mailcap
++      sqlite
++    ]
++    ++ lib.optional enableZstd zstd
++    ++ lib.optional enableLua lua;
++
++  nativeBuildInputs = [
++    docbook_xsl
++    docbook_xml_dtd_42
++    gettext
++    libxml2
++    libxslt.bin
++    makeWrapper
++    tcl
++    which
++    zlib
++    w3m
++    pkg-config
++  ];
++
++  enableParallelBuilding = true;
++
++  postPatch = ''
++    substituteInPlace auto.def --replace /usr/sbin/sendmail sendmail
++    substituteInPlace contrib/smime_keys \
++      --replace /usr/bin/openssl ${openssl}/bin/openssl
++
++    for f in doc/*.{xml,xsl}*  ; do
++      substituteInPlace $f \
++        --replace http://docbook.sourceforge.net/release/xsl/current     ${docbook_xsl}/share/xml/docbook-xsl \
++        --replace http://www.oasis-open.org/docbook/xml/4.2/docbookx.dtd ${docbook_xml_dtd_42}/xml/dtd/docbook/docbookx.dtd
++    done
++
++
++    # allow neomutt to map attachments to their proper mime.types if specified wrongly
++    # and use a far more comprehensive list than the one shipped with neomutt
++    substituteInPlace send/sendlib.c \
++      --replace /etc/mime.types ${mailcap}/etc/mime.types
++  '';
++
++  configureFlags =
++    [
++      "--enable-autocrypt"
++      "--gpgme"
++      "--gss"
++      "--lmdb"
++      "--notmuch"
++      "--ssl"
++      "--sasl"
++      "--with-homespool=mailbox"
++      "--with-mailpath="
++      # To make it not reference .dev outputs. See:
++      # https://github.com/neomutt/neomutt/pull/2367
++      "--disable-include-path-in-cflags"
++      "--zlib"
++    ]
++    ++ lib.optional enableZstd "--zstd"
++    ++ lib.optional enableLua "--lua";
++
++  postInstall =
++    ''
++      wrapProgram "$out/bin/neomutt" --prefix PATH : "$out/libexec/neomutt"
++    ''
++    + lib.optionalString enableSmimeKeys ''
++      install -m 755 $src/contrib/smime_keys $out/bin;
++      substituteInPlace $out/bin/smime_keys \
++        --replace-fail '/usr/bin/openssl' '${openssl}/bin/openssl';
++    ''
++    # https://github.com/neomutt/neomutt-contrib
++    # Contains vim-keys, keybindings presets and more.
++    + lib.optionalString withContrib "${lib.getExe lndir} ${finalAttrs.passthru.contrib} $out/share/doc/neomutt";
++
++  doCheck = true;
++
++  preCheck = ''
++    cp -r ${finalAttrs.passthru.test-files} $(pwd)/test-files
++
++    chmod -R +w test-files
++    (cd test-files && ./setup.sh)
++
++    export NEOMUTT_TEST_DIR=$(pwd)/test-files
++
++    # The test fails with: node_padding.c:135: Check rc == 15... failed
++    substituteInPlace test/main.c \
++      --replace-fail "NEOMUTT_TEST_ITEM(test_expando_node_padding)" ""
++  '';
++
++  passthru = {
++    test-files = fetchFromGitHub {
++      owner = "neomutt";
++      repo = "neomutt-test-files";
++      rev = "00efc8388110208e77e6ed9d8294dfc333753d54";
++      hash = "sha256-/ELowuMq67v56MAJBtO73g6OqV0DVwW4+x+0u4P5mB0=";
++    };
++    contrib = fetchFromGitHub {
++      owner = "neomutt";
++      repo = "neomutt-contrib";
++      rev = "8e97688693ca47ea1055f3d15055a4f4ecc5c832";
++      hash = "sha256-tx5Y819rNDxOpjg3B/Y2lPcqJDArAxVwjbYarVmJ79k=";
++    };
++  };
++
++  checkTarget = "test";
++  postCheck = "unset NEOMUTT_TEST_DIR";
++
++  meta = {
++    description = "Small but very powerful text-based mail client";
++    mainProgram = "neomutt";
++    homepage = "https://www.neomutt.org";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [
++      erikryb
++      raitobezarius
++    ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9963eef93a95..664487f77883 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14403,8 +14403,6 @@ with pkgs;
+     pythonPackages = python3Packages;
+   };
+ 
+-  neomutt = darwin.apple_sdk_11_0.callPackage ../applications/networking/mailreaders/neomutt { };
+-
+   natron = libsForQt5.callPackage ../applications/video/natron { };
+ 
+   netmaker = callPackage ../applications/networking/netmaker {subPackages = ["."];};

@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nmap-formatter: 3.0.2 -> 3.0.4
-Date: Sat, 22 Feb 2025 09:49:11 +0000
-Message-ID: <384190.patch.9e087f613b24@nixpkgs.nixlore.dev>
-In-Reply-To: <384190@nixpkgs.nixlore.dev>
-References: <384190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pylyzer: 0.0.80 -> 0.0.81
+Date: Sat, 22 Feb 2025 09:51:17 +0000
+Message-ID: <384191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384190/commits/9e087f613b2412df419ceda1b41d5c7298705d12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384191
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nm/nmap-formatter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/nm/nmap-formatter/package.nix b/pkgs/by-name/nm/nmap-formatter/package.nix
-index b9ae0d0ae4d7..c341552d8eae 100644
---- a/pkgs/by-name/nm/nmap-formatter/package.nix
-+++ b/pkgs/by-name/nm/nmap-formatter/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "nmap-formatter";
--  version = "3.0.2";
-+  version = "3.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "vdjagilev";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-tB3FPb0k7jJ8RECsT3eLGjVpHqNclOvlh1MgoV6bbwo=";
-+    hash = "sha256-eWrFeADjPUioKuGcC3f/y2ocBwOHa5KN81YjF2dbgoc=";
-   };
- 
--  vendorHash = "sha256-PKoe4rpwPy3omfRRhN70iEJJ/sHliIwxPUHGxRJqrf4=";
-+  vendorHash = "sha256-zYXT5+TLx+Z9WtgDabaUqBdRiaa+tyeQYwENfnv8ARo=";
- 
-   meta = with lib; {
-     description = "Tool that allows you to convert nmap output";
+Changelog: https://github.com/mtshiba/pylyzer/releases/tag/v0.0.81
+
+cc @natsukium
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384191
+base-commit: 8fffefa86bb0169b13fde81d391400a61b89b2f4

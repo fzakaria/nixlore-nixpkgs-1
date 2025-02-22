@@ -1,29 +1,29 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] openvscode-server: 1.88.1 -> 1.99.3
-Date: Sat, 22 Feb 2025 17:03:10 +0000
-Message-ID: <383648.rc1966558190@nixpkgs.nixlore.dev>
-In-Reply-To: <383648.rc1965532268@nixpkgs.nixlore.dev>
-References: <383648@nixpkgs.nixlore.dev> <383648.rc1965532268@nixpkgs.nixlore.dev>
+Date: Sat, 22 Feb 2025 17:06:57 +0000
+Message-ID: <383648.rc1966558711@nixpkgs.nixlore.dev>
+In-Reply-To: <383648.rc1965529165@nixpkgs.nixlore.dev>
+References: <383648@nixpkgs.nixlore.dev> <383648.rc1965529165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383648#discussion_r1966558190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383648#discussion_r1966558711
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/servers/openvscode-server/default.nix b/pkgs/servers/openvscode-server/default.nix
-> @@ -133,113 +123,86 @@ stdenv.mkDerivation (finalAttrs: {
+> @@ -44,74 +39,69 @@ let
 > [...]
-> 
-> +  installPhase = ''
->      mkdir -p $out
->      cp -R -T ../vscode-reh-web-${vsBuildTarget} $out
-> -    ln -s ${nodejs}/bin/node $out
-> -
-> -    runHook postInstall
-> +    ln -sf ${nodejs}/bin/node $out
+>  
+>    src = fetchFromGitHub {
+>      owner = "gitpod-io";
+>      repo = "openvscode-server";
+> -    rev = "openvscode-server-v${finalAttrs.version}";
+> -    hash = "sha256-Yc16L13Z8AmsGoSFbvy+4+KBdHxvqLMwZLeU2/dAQVU=";
+> +    rev = "openvscode-server-v${version}";
+> +    inherit hash;
 
-Yes! See:
+> Is that already enough to make nix-update work? I didn't see any updates before.
 
-https://github.com/jtojnar/nixpkgs-hammering/blob/main/explanations/missing-phase-hooks.md
+`nix-update` is a tool meant for maintainers, whereas the [`nixpkgs-update`](https://github.com/nix-community/nixpkgs-update) bot is also working well for simple enough packages where increasing the version and replacing the hash is all needed for updating a package. I don't know enough about it, but the mechanism used by these tools to replace the old version and hash attributes is what requires their location in the expression to be in a typical location.

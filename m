@@ -1,23 +1,46 @@
-From: "polygon" <polygon@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serial-studio: 1.1.7 -> 3.0.6 + fixes
-Date: Sat, 22 Feb 2025 15:44:32 +0000
-Message-ID: <383768.rc1966539357@nixpkgs.nixlore.dev>
-In-Reply-To: <383768.rc1966522506@nixpkgs.nixlore.dev>
-References: <383768@nixpkgs.nixlore.dev> <383768.rc1966522506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtwebengine: fix build with clang 19
+Date: Sat, 22 Feb 2025 16:09:21 +0000
+Message-ID: <383990.c2676282267@nixpkgs.nixlore.dev>
+In-Reply-To: <383990@nixpkgs.nixlore.dev>
+References: <383990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383768#discussion_r1966539357
-X-GitHub-Login: polygon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383990#issuecomment-2676282267
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/serial-studio/0002-Connect-Button-Fix.patch b/pkgs/by-name/se/serial-studio/0002-Connect-Button-Fix.patch
+## `nixpkgs-review` result
 
-> Should we contribute this patch to upstream?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I did report this to upstream (see my updated initial post in this PR), including my fix, but I am not sure if this is going to be added as is.
+Command: `nixpkgs-review pr 383990 --package qt5.qtwebengine`
 
-They added MQTT support which supposedly requires a commercial version of QT. So I am not sure if they want to include this as is.
+---
+### `x86_64-linux`
 
-The main dev seems to be on a bit of a break currently, so I wouldn't count on this being resolved by upstream very soon.
+  :white_check_mark: 3 packages built:
+
+- qt5.qtwebengine
+- qt5.qtwebengine.bin (qt5.qtwebengine.bin.bin, qt5.qtwebengine.bin.dev)
+- qt5.qtwebengine.dev (qt5.qtwebengine.dev.bin, qt5.qtwebengine.dev.dev)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- qt5.qtwebengine
+- qt5.qtwebengine.bin (qt5.qtwebengine.bin.bin, qt5.qtwebengine.bin.dev)
+- qt5.qtwebengine.dev (qt5.qtwebengine.dev.bin, qt5.qtwebengine.dev.dev)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- qt5.qtwebengine
+- qt5.qtwebengine.bin (qt5.qtwebengine.bin.bin, qt5.qtwebengine.bin.dev)
+- qt5.qtwebengine.dev (qt5.qtwebengine.dev.bin, qt5.qtwebengine.dev.dev)

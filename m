@@ -1,15 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/systemd-resolved: add mDNS support option, open firewall
-Date: Sat, 22 Feb 2025 13:43:05 +0000
-Message-ID: <383973.r2634807333@nixpkgs.nixlore.dev>
-In-Reply-To: <383973@nixpkgs.nixlore.dev>
-References: <383973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ydiff: fix build
+Date: Sat, 22 Feb 2025 13:47:46 +0000
+Message-ID: <384041.r2634808077@nixpkgs.nixlore.dev>
+In-Reply-To: <384041@nixpkgs.nixlore.dev>
+References: <384041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383973#pullrequestreview-2634807333
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384041#pullrequestreview-2634808077
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previous comments addressed, hadn't had the time/energy to debug the eval issue.
+Approved.
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>

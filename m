@@ -1,15 +1,20 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs: make it easier to override Persistent setting of timers
-Date: Sat, 22 Feb 2025 12:46:52 +0000
-Message-ID: <373318.merged.1740228412@nixpkgs.nixlore.dev>
-In-Reply-To: <373318@nixpkgs.nixlore.dev>
-References: <373318@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_meme-bingo-web:_1.1.0_=E2=86=92_1.2.0?=
+Date: Sat, 22 Feb 2025 23:50:09 +0000
+Message-ID: <373278.rc1966627502@nixpkgs.nixlore.dev>
+In-Reply-To: <373278.patch.4d2bb49e75e0@nixpkgs.nixlore.dev>
+References: <373278@nixpkgs.nixlore.dev> <373278.patch.4d2bb49e75e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373318
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373278#discussion_r1966627502
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a6a45512258adb14422b01652e05d1f851a79c6.
+> diff --git a/nixos/modules/services/web-apps/meme-bingo-web.nix b/nixos/modules/services/web-apps/meme-bingo-web.nix
+
+Ideally two commits like this:
+
+- `nixos/meme-bingo-web: harden`
+- `nixos/meme-bingo-web: add address and openFirewall options`

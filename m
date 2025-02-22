@@ -1,45 +1,126 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] jetbrains-toolbox: 2.5.1.34629 -> 2.5.3.37797
-Date: Sat, 22 Feb 2025 04:34:57 +0000
-Message-ID: <384149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] jetbrains-toolbox: format
+Date: Sat, 22 Feb 2025 04:34:58 +0000
+Message-ID: <384149.patch.47211e64a5b3@nixpkgs.nixlore.dev>
+In-Reply-To: <384149@nixpkgs.nixlore.dev>
+References: <384149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384149/commits/47211e64a5b3bcaa76c95b2b9d28a5ff685a34ee
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/je/jetbrains-toolbox/package.nix | 68 +++++++++++--------
+ 1 file changed, 39 insertions(+), 29 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384149
-base-commit: f5d31cc53bfc265886b66e84a5e3a7438032e33b
+diff --git a/pkgs/by-name/je/jetbrains-toolbox/package.nix b/pkgs/by-name/je/jetbrains-toolbox/package.nix
+index 2a66577c476b..e5d50b25d690 100644
+--- a/pkgs/by-name/je/jetbrains-toolbox/package.nix
++++ b/pkgs/by-name/je/jetbrains-toolbox/package.nix
+@@ -1,13 +1,14 @@
+-{ stdenv
+-, lib
+-, fetchzip
+-, copyDesktopItems
+-, makeWrapper
+-, runCommand
+-, appimageTools
+-, icu
+-, genericUpdater
+-, writeShellScript
++{
++  stdenv,
++  lib,
++  fetchzip,
++  copyDesktopItems,
++  makeWrapper,
++  runCommand,
++  appimageTools,
++  icu,
++  genericUpdater,
++  writeShellScript,
+ }:
+ let
+   pname = "jetbrains-toolbox";
+@@ -19,20 +20,21 @@ let
+     stripRoot = false;
+   };
+ 
+-  appimageContents = runCommand "${pname}-extracted"
+-    {
+-      nativeBuildInputs = [ appimageTools.appimage-exec ];
+-    }
+-    ''
+-      appimage-exec.sh -x $out ${src}/jetbrains-toolbox-${version}/jetbrains-toolbox
++  appimageContents =
++    runCommand "${pname}-extracted"
++      {
++        nativeBuildInputs = [ appimageTools.appimage-exec ];
++      }
++      ''
++        appimage-exec.sh -x $out ${src}/jetbrains-toolbox-${version}/jetbrains-toolbox
+ 
+-      # JetBrains ship a broken desktop file. Despite registering a custom
+-      # scheme handler for jetbrains:// URLs, they never mark the command as
+-      # being suitable for passing URLs to. Ergo, the handler never receives
+-      # its payload. This causes various things to break, including login.
+-      # Reported upstream at: https://youtrack.jetbrains.com/issue/TBX-11478/
+-      sed -Ei '/^Exec=/s/( %U)?$/ %U/' $out/jetbrains-toolbox.desktop
+-    '';
++        # JetBrains ship a broken desktop file. Despite registering a custom
++        # scheme handler for jetbrains:// URLs, they never mark the command as
++        # being suitable for passing URLs to. Ergo, the handler never receives
++        # its payload. This causes various things to break, including login.
++        # Reported upstream at: https://youtrack.jetbrains.com/issue/TBX-11478/
++        sed -Ei '/^Exec=/s/( %U)?$/ %U/' $out/jetbrains-toolbox.desktop
++      '';
+ 
+   appimage = appimageTools.wrapAppImage {
+     inherit pname version;
+@@ -40,9 +42,17 @@ let
+   };
+ in
+ stdenv.mkDerivation {
+-  inherit pname version src appimage;
++  inherit
++    pname
++    version
++    src
++    appimage
++    ;
+ 
+-  nativeBuildInputs = [ makeWrapper copyDesktopItems ];
++  nativeBuildInputs = [
++    makeWrapper
++    copyDesktopItems
++  ];
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -50,7 +60,7 @@ stdenv.mkDerivation {
+     install -Dm644 ${appimageContents}/.DirIcon $out/share/icons/hicolor/scalable/apps/jetbrains-toolbox.svg
+     makeWrapper ${appimage}/bin/jetbrains-toolbox $out/bin/jetbrains-toolbox \
+       --append-flags "--update-failed" \
+-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [icu]}
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ icu ]}
+ 
+     runHook postInstall
+   '';
+@@ -67,11 +77,11 @@ stdenv.mkDerivation {
+     '';
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Jetbrains Toolbox";
+     homepage = "https://jetbrains.com/";
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ AnatolyPopov ];
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ AnatolyPopov ];
+     platforms = [ "x86_64-linux" ];
+     mainProgram = "jetbrains-toolbox";
+   };

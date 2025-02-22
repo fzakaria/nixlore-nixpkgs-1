@@ -1,15 +1,16 @@
-From: "darkyzhou" <darkyzhou@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcre2: 10.46 -> 10.47
-Date: Sat, 22 Feb 2025 10:19:17 +0000
-Message-ID: <379618.c2676134658@nixpkgs.nixlore.dev>
-In-Reply-To: <379618@nixpkgs.nixlore.dev>
-References: <379618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 132.0.2957.127 -> 132.0.2957.140
+Date: Sat, 22 Feb 2025 16:43:57 +0000
+Message-ID: <380033.c2676298823@nixpkgs.nixlore.dev>
+In-Reply-To: <380033@nixpkgs.nixlore.dev>
+References: <380033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379618#issuecomment-2676134658
-X-GitHub-Login: darkyzhou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380033#issuecomment-2676298823
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah yes, sorry I forgot to mention it
+Successfully created backport PR for `release-24.11`:
+- #384291

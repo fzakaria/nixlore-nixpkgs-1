@@ -1,47 +1,70 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] go: write down toolchain/builder upgrade policy; introduce go_latest/buildGoLatestModule
-Date: Sat, 22 Feb 2025 12:46:03 +0000
-Message-ID: <384229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] go: write down toolchain/builder upgrade policy
+Date: Sat, 22 Feb 2025 12:46:04 +0000
+Message-ID: <384229.patch.3ab4d2791dc0@nixpkgs.nixlore.dev>
+In-Reply-To: <384229@nixpkgs.nixlore.dev>
+References: <384229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384229/commits/3ab4d2791dc01a9439cb89e264b2775b84537ab5
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a proposal for a upgrade policy for Go toolchain/builder in nixpkgs. The goal here is to align the development of the Go team within nixpkgs, to remove friction and to provide some clarity for package maintainers what to expect.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
+ pkgs/build-support/go/README.md | 44 +++++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/build-support/go/README.md
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384229
-base-commit: 92c64a589de8d54bf45248f87556b92271521ead
+diff --git a/pkgs/build-support/go/README.md b/pkgs/build-support/go/README.md
+new file mode 100644
+index 000000000000..89f0f83f019d
+--- /dev/null
++++ b/pkgs/build-support/go/README.md
+@@ -0,0 +1,44 @@
++## Go toolchain/builder upgrade policy
++
++Go promises that "programs written to the Go 1 specification will continue to compile and run correctly, unchanged, over the lifetime of that specification" [1].
++Newer toolchain versions should build projects developed against older toolchains without problems.
++
++There are however Go packages depending on internal APIs of the toolchain/runtime/stdlib that are not covered by the Go compatibility promise.
++These packages may break on toolchain updates.
++We name packages that (often) break on toolchain updates `toolchain-breaking`.
++
++There is another set of packages that depends on the toolchain, but in another way:
++Packages providing development support for the Go language (like `gopls`, `golangci-lint`,...) must be compiled with the version they should be used for.
++If `gopls` is compiled for Go 1.23, it won't work for projects that require Go 1.24.
++We name packages that must be built with the latest toolchain to work as expected `toolchain-latest`.
++
++Go only ever has two supported toolchains. With a new minor release, the second last Go toolchain is automatically end of life, meaning it won't receive security updates anymore.
++
++Based on this, we align on the following policy for toolchain/builder upgrades:
++
++1. Default toolchain (the `go` package) and builder (`buildGoModule`) are upgraded to the latest minor release of Go as soon as it is released.
++  As it is a mass rebuild, this package will be made against the `staging` branch.
++
++2. The `go_latest` toolchain and the `buildGoLatestModule` are also bumped directly after release, but the update goes to the `master` branch.
++
++    Packages in `toolchain-latest` SHOULD use `go_latest`/`buildGoLatestModule`.
++    Packages in nixpkgs MUST only use this toolchain/builder if they have a good reason to do so
++    A comment MUST be added explaining why this is the case for a certain package.
++    It is important to keep the number of packages using this builder within nixpkgs low, so the bump won't cause a mass rebuild.
++
++    Consumer outside of nixpkgs on the other hand MAY rely on this toolchain/builder if they prefer being upgraded earlier to the newest toolchain.
++
++3. Packages in `toolchain-breaking` SHOULD pin a toolchain version by using a builder with a fixed Go version (`buildGo1xxModule`).
++  The use of `buildGo1xxModule` MUST be accompanied with a comment explaining why this has a dependency on a specific Go version.
++  The comment should target the Go team in nixpkgs and ease their work in case they have to touch the package (see 5.).
++
++4. The builder SHOULD be directly used as package input, not by overriding `buildGoModule` in all-packages.nix, to make this dependency explicit.
++
++5. Go toolchains MUST be removed soon after they reach end of life, latest with the next security update that won't target them anymore.
++
++    When an end-of-life toolchain is removed, builders that pin the EOL version (according to 3.) will automatically be bumped to the then oldest pinned builder (e.g. Go 1.22 is EOL, `buildGo122Module` is bumped to `buildGo123Module`).
++
++    If the package won't build with anymore with that builder, the package is marked broken.
++    It is the package maintainers responsibility to fix the package and get it working with a supported Go toolchain.
++
++[1]: http://go.dev/doc/go1compat

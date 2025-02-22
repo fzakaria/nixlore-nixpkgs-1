@@ -1,17 +1,21 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron-bin: copy over fixes from electron-source, remove no longer needed version conditionals
-Date: Sat, 22 Feb 2025 08:25:26 +0000
-Message-ID: <383706.r2634748611@nixpkgs.nixlore.dev>
-In-Reply-To: <383706@nixpkgs.nixlore.dev>
-References: <383706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tmuxPlugins.pass: bump, add license, adopt
+Date: Sat, 22 Feb 2025 09:49:39 +0000
+Message-ID: <383689.rc1966484388@nixpkgs.nixlore.dev>
+In-Reply-To: <383689.patch.1c1c49dcd172@nixpkgs.nixlore.dev>
+References: <383689@nixpkgs.nixlore.dev> <383689.patch.1c1c49dcd172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383706#pullrequestreview-2634748611
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383689#discussion_r1966484388
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+> @@ -483,7 +483,8 @@ in rec {
+>      meta = with lib; {
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+```suggestion
+    meta = {
+```

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "donottellmetonottellyou" <donottellmetonottellyou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setools: refactor
-Date: Fri, 21 Feb 2025 12:21:26 +0000
-Message-ID: <349733.closed.1740140486@nixpkgs.nixlore.dev>
-In-Reply-To: <349733@nixpkgs.nixlore.dev>
-References: <349733@nixpkgs.nixlore.dev>
+Subject: Re: Changing default terminal in KDE does not work with console app file associations in Dolphin
+Date: Sat, 22 Feb 2025 18:19:06 +0000
+Message-ID: <349721.c2676336577@nixpkgs.nixlore.dev>
+In-Reply-To: <349721@nixpkgs.nixlore.dev>
+References: <349721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349733
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349721#issuecomment-2676336577
+X-GitHub-Login: donottellmetonottellyou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can confirm this is fixed as of KDE 6.2.5, removing Konsole is now possible.

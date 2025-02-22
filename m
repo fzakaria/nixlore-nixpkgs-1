@@ -1,12 +1,12 @@
 From: "Gavin Zhao" <git@gzgz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/28] rocmPackages_6.hipblas: correct hipblas-common library type
-Date: Sat, 22 Feb 2025 05:55:55 +0000
-Message-ID: <384159.patch.2d2401eaaf02@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/28] rocmPackages_6: remove 2-stage composable_kernel unpacking
+Date: Sat, 22 Feb 2025 05:55:56 +0000
+Message-ID: <384159.patch.f68349dab166@nixpkgs.nixlore.dev>
 In-Reply-To: <384159@nixpkgs.nixlore.dev>
 References: <384159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384159/commits/2d2401eaaf02dfd81713d001a7d6175d4990fce7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384159/commits/f68349dab16637b600b1f4b1335663c99b5f7763
 X-GitHub-Login: GZGavinZhao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,85 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Gavin Zhao <git@gzgz.dev>
 ---
- pkgs/development/rocm-modules/6/hipblas/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../6/composable_kernel/ck4inductor.nix       |  4 +--
+ .../6/composable_kernel/unpack.nix            | 29 -------------------
+ pkgs/development/rocm-modules/6/default.nix   |  7 ++---
+ 3 files changed, 4 insertions(+), 36 deletions(-)
+ delete mode 100644 pkgs/development/rocm-modules/6/composable_kernel/unpack.nix
 
-diff --git a/pkgs/development/rocm-modules/6/hipblas/default.nix b/pkgs/development/rocm-modules/6/hipblas/default.nix
-index 128d019f287d..7c1b75be78d1 100644
---- a/pkgs/development/rocm-modules/6/hipblas/default.nix
-+++ b/pkgs/development/rocm-modules/6/hipblas/default.nix
-@@ -55,6 +55,11 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/ROCm/hipBLAS/commit/54220fdaebf0fb4fd0921ee9e418ace5b143ec8f.patch";
-       hash = "sha256-MFEhv8Bkrd2zD0FFIDg9oJzO7ztdyMAF+R9oYA0rmwQ=";
-     })
-+    (fetchpatch {
-+      name = "correct-hipblas-common-library-type.patch";
-+      url = "https://github.com/ROCm/hipBLAS/commit/de9dcda7391766761f50258da5e7bfe9bc5caec8.patch";
-+      hash = "sha256-5OSa2fkvOole0LAq+vT8KpT8433m4judsfr9Yeyvn4Q=";
-+    })
+diff --git a/pkgs/development/rocm-modules/6/composable_kernel/ck4inductor.nix b/pkgs/development/rocm-modules/6/composable_kernel/ck4inductor.nix
+index cdc27a280856..583c5cbfc5dd 100644
+--- a/pkgs/development/rocm-modules/6/composable_kernel/ck4inductor.nix
++++ b/pkgs/development/rocm-modules/6/composable_kernel/ck4inductor.nix
+@@ -1,7 +1,7 @@
+ {
+   buildPythonPackage,
+   python,
+-  composable_kernel_build,
++  composable_kernel,
+   lib,
+   setuptools,
+   setuptools-scm,
+@@ -15,7 +15,7 @@ buildPythonPackage {
+     setuptools-scm
    ];
+   version = "6.4.0";
+-  inherit (composable_kernel_build) src;
++  inherit (composable_kernel) src;
+   pythonImportsCheck = [
+     "ck4inductor"
+     "ck4inductor.universal_gemm.gen_instances"
+diff --git a/pkgs/development/rocm-modules/6/composable_kernel/unpack.nix b/pkgs/development/rocm-modules/6/composable_kernel/unpack.nix
+deleted file mode 100644
+index c0e40e16965f..000000000000
+--- a/pkgs/development/rocm-modules/6/composable_kernel/unpack.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{
+-  runCommandLocal,
+-  composable_kernel_build,
+-  ck4inductor,
+-  zstd,
+-}:
+-let
+-  ck = composable_kernel_build;
+-in
+-runCommandLocal "unpack-${ck.pname}"
+-  {
+-    nativeBuildInputs = [ zstd ];
+-    inherit (ck) meta;
+-  }
+-  ''
+-    mkdir -p $out
+-    cp -r --no-preserve=mode ${ck}/* $out
+-    for zs in $out/lib/libdevice_*_operations.a.zst; do
+-      zstd -dv --rm "$zs" -o "''${zs/.zst}"
+-    done
+-    substituteInPlace $out/lib/cmake/composable_kernel/*.cmake \
+-      --replace "${ck}" "$out"
+-    cp -r --no-preserve=mode ${ck4inductor}/* $out/
+-
+-    if [ ! -e $out/lib/python3.12/site-packages/ck4inductor/library/src/tensor_operation_instance/gpu/gemm_universal ]; then
+-      echo "Missing gemm_universal at expected path for pytorch CK backend"
+-      exit 1
+-    fi
+-  ''
+diff --git a/pkgs/development/rocm-modules/6/default.nix b/pkgs/development/rocm-modules/6/default.nix
+index a0fce5e56397..41ef272eab7d 100644
+--- a/pkgs/development/rocm-modules/6/default.nix
++++ b/pkgs/development/rocm-modules/6/default.nix
+@@ -173,12 +173,9 @@ let
  
-   postPatch = ''
+       # hipTensor - Only supports GFX9
+ 
+-      composable_kernel_build = self.callPackage ./composable_kernel { };
+-
+-      # FIXME: we have compressed code objects now, may be able to skip two stages?
+-      composable_kernel = self.callPackage ./composable_kernel/unpack.nix { };
++      composable_kernel = self.callPackage ./composable_kernel { };
+       ck4inductor = pyPackages.callPackage ./composable_kernel/ck4inductor.nix {
+-        inherit (self) composable_kernel_build;
++        inherit (self) composable_kernel;
+         inherit (llvm) rocm-merged-llvm;
+       };
+ 

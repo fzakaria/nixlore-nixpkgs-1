@@ -1,15 +1,26 @@
-From: "CnTeng" <CnTeng@users.noreply.github.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kulala-fmt: 1.4.0 -> 2.0.0
-Date: Sat, 22 Feb 2025 13:37:56 +0000
-Message-ID: <384246.closed.1740231476@nixpkgs.nixlore.dev>
-In-Reply-To: <384246@nixpkgs.nixlore.dev>
-References: <384246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lemurs: 0.3.2-unstable-2024-07-24 -> 0.4.0; use versionCheckHook
+Date: Sat, 22 Feb 2025 13:38:03 +0000
+Message-ID: <384243.c2676216000@nixpkgs.nixlore.dev>
+In-Reply-To: <384243@nixpkgs.nixlore.dev>
+References: <384243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384246
-X-GitHub-Login: CnTeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384243#issuecomment-2676216000
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384243`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lemurs

@@ -1,23 +1,15 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "Katzenbiber" <Katzenbiber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/routinator: fix service being always enabled
-Date: Sat, 22 Feb 2025 00:34:57 +0000
-Message-ID: <384068.c2675879533@nixpkgs.nixlore.dev>
-In-Reply-To: <384068@nixpkgs.nixlore.dev>
-References: <384068@nixpkgs.nixlore.dev>
+Subject: Re: cubicsdr: fails to launch due to Illegal Instruction
+Date: Sat, 22 Feb 2025 00:35:55 +0000
+Message-ID: <384082.c2675880148@nixpkgs.nixlore.dev>
+In-Reply-To: <384082@nixpkgs.nixlore.dev>
+References: <384082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384068#issuecomment-2675879533
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384082#issuecomment-2675880148
+X-GitHub-Login: Katzenbiber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, @peterablehmann @mweinelt 
-```
-Version 28711 -> 28712:
-  nixos-system-a7: 25.05.20250221.798e8fc → 25.05.20250221.9525c09
-  routinator: 0.14.1 → ∅, -8164.7 KiB
-  routinator.conf: ε → ∅
-  source: +10.7 KiB
-  unit-routinator.service: ε → ∅
-```
+Out of curiousity I tried an older version with `nix shell github:NixOS/nixpkgs/8121f3559a98259a8e767dedf4eaf3939442c54d#cubicsdr` which does work without any problems

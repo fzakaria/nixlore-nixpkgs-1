@@ -1,40 +1,166 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] electron-bin: copy over fixes from electron-source, remove no longer needed version conditionals
-Date: Sat, 22 Feb 2025 19:14:50 +0000
-Message-ID: <384314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] electron-bin: remove no longer needed version conditionals
+Date: Sat, 22 Feb 2025 19:14:51 +0000
+Message-ID: <384314.patch.4cb0959d6abb@nixpkgs.nixlore.dev>
+In-Reply-To: <384314@nixpkgs.nixlore.dev>
+References: <384314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384314/commits/4cb0959d6abbfba89681d27e7f4283ce282d3022
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport #383706 due to mesa (stable) vs libgbm (unstable) conflict. 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 3670ca87be9d68056b23456a621535649d9cc6ab)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/384314
-base-commit: a6c4bfe37c51686c042b4bdb4e650a9414e96680
+ .../tools/electron/binary/generic.nix         | 108 ++++++++----------
+ 1 file changed, 46 insertions(+), 62 deletions(-)
+
+diff --git a/pkgs/development/tools/electron/binary/generic.nix b/pkgs/development/tools/electron/binary/generic.nix
+index 18e714c87c41..5c518bd07048 100644
+--- a/pkgs/development/tools/electron/binary/generic.nix
++++ b/pkgs/development/tools/electron/binary/generic.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   stdenv,
+-  libXScrnSaver,
+   makeWrapper,
+   fetchurl,
+   wrapGAppsHook3,
+@@ -42,15 +41,13 @@ let
+       yayayayaka
+       teutat3s
+     ];
+-    platforms =
+-      [
+-        "x86_64-darwin"
+-        "x86_64-linux"
+-        "armv7l-linux"
+-        "aarch64-linux"
+-      ]
+-      ++ optionals (versionAtLeast version "11.0.0") [ "aarch64-darwin" ]
+-      ++ optionals (versionOlder version "19.0.0") [ "i686-linux" ];
++    platforms = [
++      "x86_64-darwin"
++      "x86_64-linux"
++      "armv7l-linux"
++      "aarch64-linux"
++      "aarch64-darwin"
++    ];
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     # https://www.electronjs.org/docs/latest/tutorial/electron-timelines
+     knownVulnerabilities = optional (versionOlder version "32.0.0") "Electron version ${version} is EOL";
+@@ -70,19 +67,13 @@ let
+       sha256 = hash;
+     };
+ 
+-  tags =
+-    {
+-      x86_64-linux = "linux-x64";
+-      armv7l-linux = "linux-armv7l";
+-      aarch64-linux = "linux-arm64";
+-      x86_64-darwin = "darwin-x64";
+-    }
+-    // lib.optionalAttrs (lib.versionAtLeast version "11.0.0") {
+-      aarch64-darwin = "darwin-arm64";
+-    }
+-    // lib.optionalAttrs (lib.versionOlder version "19.0.0") {
+-      i686-linux = "linux-ia32";
+-    };
++  tags = {
++    x86_64-linux = "linux-x64";
++    armv7l-linux = "linux-armv7l";
++    aarch64-linux = "linux-arm64";
++    x86_64-darwin = "darwin-x64";
++    aarch64-darwin = "darwin-arm64";
++  };
+ 
+   get = as: platform: as.${platform.system} or (throw "Unsupported system: ${platform.system}");
+ 
+@@ -92,44 +83,37 @@ let
+     passthru.headers = headersFetcher version hashes.headers;
+   };
+ 
+-  electronLibPath = lib.makeLibraryPath (
+-    [
+-      alsa-lib
+-      at-spi2-atk
+-      cairo
+-      cups
+-      dbus
+-      expat
+-      gdk-pixbuf
+-      glib
+-      gtk3
+-      nss
+-      nspr
+-      xorg.libX11
+-      xorg.libxcb
+-      xorg.libXcomposite
+-      xorg.libXdamage
+-      xorg.libXext
+-      xorg.libXfixes
+-      xorg.libXrandr
+-      xorg.libxkbfile
+-      pango
+-      pciutils
+-      stdenv.cc.cc
+-      systemd
+-    ]
+-    ++ lib.optionals (lib.versionAtLeast version "9.0.0") [
+-      libdrm
+-      mesa
+-    ]
+-    ++ lib.optionals (lib.versionOlder version "10.0.0") [ libXScrnSaver ]
+-    ++ lib.optionals (lib.versionAtLeast version "11.0.0") [ libxkbcommon ]
+-    ++ lib.optionals (lib.versionAtLeast version "12.0.0") [ libxshmfence ]
+-    ++ lib.optionals (lib.versionAtLeast version "17.0.0") [
+-      libGL
+-      vulkan-loader
+-    ]
+-  );
++  electronLibPath = lib.makeLibraryPath [
++    alsa-lib
++    at-spi2-atk
++    cairo
++    cups
++    dbus
++    expat
++    gdk-pixbuf
++    glib
++    gtk3
++    nss
++    nspr
++    xorg.libX11
++    xorg.libxcb
++    xorg.libXcomposite
++    xorg.libXdamage
++    xorg.libXext
++    xorg.libXfixes
++    xorg.libXrandr
++    xorg.libxkbfile
++    pango
++    pciutils
++    stdenv.cc.cc
++    systemd
++    libdrm
++    mesa
++    libxkbcommon
++    libxshmfence
++    libGL
++    vulkan-loader
++  ];
+ 
+   # Fix read out of range on aarch64 16k pages builds
+   # https://github.com/NixOS/nixpkgs/pull/365364
+@@ -178,7 +162,7 @@ let
+         --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+         --set-rpath "${electronLibPath}:$out/libexec/electron" \
+         $out/libexec/electron/.electron-wrapped \
+-        ${lib.optionalString (lib.versionAtLeast version "15.0.0") "$out/libexec/electron/.chrome_crashpad_handler-wrapped"}
++        $out/libexec/electron/.chrome_crashpad_handler-wrapped
+ 
+       # patch libANGLE
+       patchelf \

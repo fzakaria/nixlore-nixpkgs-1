@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/28] home-assistant-custom-components.miele: 2024.11.1 -> 2025.1.1
-Date: Sat, 22 Feb 2025 04:09:47 +0000
-Message-ID: <384144.patch.43e0d161741c@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/28] home-assistant-custom-components.nest_protect: 0.3.12 -> 0.4.0
+Date: Sat, 22 Feb 2025 04:09:48 +0000
+Message-ID: <384144.patch.cd5cd3623ab8@nixpkgs.nixlore.dev>
 In-Reply-To: <384144@nixpkgs.nixlore.dev>
 References: <384144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384144/commits/43e0d161741cdbf5e5ea94b401bd21646c239f06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384144/commits/cd5cd3623ab8d0bdfbdb2f40c13f2c9f9ab0a5bd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/astrandb/miele/releases/tag/v2025.1.1
+https://github.com/iMicknl/ha-nest-protect/releases/tag/v0.4.0
 ---
- .../home-assistant/custom-components/miele/package.nix        | 4 ++--
+ .../home-assistant/custom-components/nest_protect/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/miele/package.nix b/pkgs/servers/home-assistant/custom-components/miele/package.nix
-index e524818d2e1b..884ff9a34b10 100644
---- a/pkgs/servers/home-assistant/custom-components/miele/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/miele/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/nest_protect/package.nix b/pkgs/servers/home-assistant/custom-components/nest_protect/package.nix
+index 838fd05a1e36..6bfe72a4d91d 100644
+--- a/pkgs/servers/home-assistant/custom-components/nest_protect/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/nest_protect/package.nix
+@@ -6,13 +6,13 @@
  buildHomeAssistantComponent rec {
-   owner = "astrandb";
-   domain = "miele";
--  version = "2024.11.1";
-+  version = "2025.1.1";
+   owner = "iMicknl";
+   domain = "nest_protect";
+-  version = "0.3.12";
++  version = "0.4.0";
  
    src = fetchFromGitHub {
      inherit owner;
-     repo = domain;
+     repo = "ha-nest-protect";
      tag = "v${version}";
--    hash = "sha256-fM/ARQ4wJt2/vIVsdWpAur/YWPvBH5fOPYqiaz4DxzU=";
-+    hash = "sha256-TShy2q3gKqTgRU3u4Wp7zQjzhEogqUVip8EkH8XIYw8=";
+-    hash = "sha256-IiHndx+mQVfpMLisiRwSEhrFJ3mJ4qaWTxZrubowkQs=";
++    hash = "sha256-UAVyfI+cHYx0va2P14moyy6BbhNegsdLWtiex5QeFrs=";
    };
  
-   dependencies = [
+   dontBuild = true;

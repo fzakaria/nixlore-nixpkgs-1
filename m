@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gittuf: 0.8.1 -> 0.9.0
-Date: Sat, 22 Feb 2025 10:04:31 +0000
-Message-ID: <384194.patch.dd3b087067a5@nixpkgs.nixlore.dev>
-In-Reply-To: <384194@nixpkgs.nixlore.dev>
-References: <384194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pylyzer: 0.0.80 -> 0.0.81
+Date: Sat, 22 Feb 2025 10:05:19 +0000
+Message-ID: <384191.r2634766350@nixpkgs.nixlore.dev>
+In-Reply-To: <384191@nixpkgs.nixlore.dev>
+References: <384191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384194/commits/dd3b087067a55b14265bf7ea5d9d7a82bbfa6cb3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384191#pullrequestreview-2634766350
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gittuf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/gi/gittuf/package.nix b/pkgs/by-name/gi/gittuf/package.nix
-index 7db3db7a5ec1..de8ebf6d45df 100644
---- a/pkgs/by-name/gi/gittuf/package.nix
-+++ b/pkgs/by-name/gi/gittuf/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "gittuf";
--  version = "0.8.1";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "gittuf";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-0HxjCHwYhJkDfMt+8kzOAfZVhlprXcKpJSpWIQreTK4=";
-+    hash = "sha256-gvRr+Q5XCfhtIOdxQdDwLXvo/+GHDuxaEcEpctevWew=";
-   };
- 
--  vendorHash = "sha256-fXDbXyMKTiw2PugW3WPzyMupfXCgObm9MkJfix0mKaM=";
-+  vendorHash = "sha256-zGzcEaAQGwLz4JQnaOVO/b47mWFWs2JyrShAJqp2Rc4=";
- 
-   ldflags = [ "-X github.com/gittuf/gittuf/internal/version.gitVersion=${version}" ];
- 
+Reviewed-by: drupol <drupol@users.noreply.github.com>

@@ -1,15 +1,47 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.21.0 -> 0.22.1
-Date: Sat, 22 Feb 2025 19:47:47 +0000
-Message-ID: <379876.merged.1740253667@nixpkgs.nixlore.dev>
-In-Reply-To: <379876@nixpkgs.nixlore.dev>
-References: <379876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] softflowd: init at 1.1.1
+Date: Sat, 22 Feb 2025 20:34:13 +0000
+Message-ID: <379809.c2676383566@nixpkgs.nixlore.dev>
+In-Reply-To: <379809@nixpkgs.nixlore.dev>
+References: <379809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379876
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379809#issuecomment-2676383566
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b212296a2ec31486bf29b64363af15a80bcbf36d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379809`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- softflowd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- softflowd
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- softflowd
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- softflowd

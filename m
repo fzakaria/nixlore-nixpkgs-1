@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/28] home-assistant-custom-components.auth_oidc: 0.5.1-alpha -> 0.6.2-alpha
-Date: Sat, 22 Feb 2025 04:09:43 +0000
-Message-ID: <384144.patch.db6cf14b9a86@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/28] home-assistant-custom-components.emporia_vue: 0.10.0 -> 0.10.1
+Date: Sat, 22 Feb 2025 04:09:44 +0000
+Message-ID: <384144.patch.07787dba0c6f@nixpkgs.nixlore.dev>
 In-Reply-To: <384144@nixpkgs.nixlore.dev>
 References: <384144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384144/commits/db6cf14b9a866cc4a25c4d2b4100843406b19f23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384144/commits/07787dba0c6faacebea7fdd6af71371b72e301e3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/christiaangoossens/hass-oidc-auth/releases/tag/v0.6.2-alpha
+https://github.com/magico13/ha-emporia-vue/releases/tag/v0.10.1
 ---
- .../home-assistant/custom-components/auth_oidc/package.nix    | 4 ++--
+ .../home-assistant/custom-components/emporia_vue/package.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix b/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix
-index b95ac46d9fca..7d7f3f5446da 100644
---- a/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/emporia_vue/package.nix b/pkgs/servers/home-assistant/custom-components/emporia_vue/package.nix
+index a20253be3c6c..c4a1d9893f42 100644
+--- a/pkgs/servers/home-assistant/custom-components/emporia_vue/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/emporia_vue/package.nix
+@@ -8,13 +8,13 @@
  buildHomeAssistantComponent rec {
-   owner = "christaangoossens";
-   domain = "auth_oidc";
--  version = "0.5.1-alpha";
-+  version = "0.6.2-alpha";
+   owner = "magico13";
+   domain = "emporia_vue";
+-  version = "0.10.0";
++  version = "0.10.1";
  
    src = fetchFromGitHub {
-     owner = "christiaangoossens";
-     repo = "hass-oidc-auth";
-     tag = "v${version}";
--    hash = "sha256-GT82LWzfZzmCACS51mJctT/NeCTckJsJGl3x+wCQGjs=";
-+    hash = "sha256-C/Nui0frlcRLaOqsfFH72QNo756karLq/UUcvs2LgE0=";
+     owner = "magico13";
+     repo = "ha-emporia-vue";
+     rev = "v${version}";
+-    hash = "sha256-bUfFRcVu/i6yp9BbfM3d6J8TBT3X35HNk0tr00JIwC8=";
++    hash = "sha256-OfJvln80ek/+4PURk23REhIyUckAEZ+Ybb5rZyKs6h4=";
    };
  
    dependencies = [

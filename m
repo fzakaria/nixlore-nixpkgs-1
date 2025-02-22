@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auth0-cli: 1.9.0 -> 1.9.1
-Date: Sat, 22 Feb 2025 16:29:44 +0000
-Message-ID: <383968.merged.1740241784@nixpkgs.nixlore.dev>
-In-Reply-To: <383968@nixpkgs.nixlore.dev>
-References: <383968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dl-librescore: 0.35.20 -> 0.35.29
+Date: Sat, 22 Feb 2025 16:30:04 +0000
+Message-ID: <383967.r2635001769@nixpkgs.nixlore.dev>
+In-Reply-To: <383967@nixpkgs.nixlore.dev>
+References: <383967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383967#pullrequestreview-2635001769
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65d76c1f2eb78de9ab0ffdbde7e096a34931fc62.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

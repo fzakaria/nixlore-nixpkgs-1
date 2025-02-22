@@ -1,65 +1,45 @@
-From: "Defelo" <mail@defelo.de>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] difftastic: use finalAttrs pattern
-Date: Sat, 22 Feb 2025 10:40:23 +0000
-Message-ID: <384202.patch.e639244a29d3@nixpkgs.nixlore.dev>
-In-Reply-To: <384202@nixpkgs.nixlore.dev>
-References: <384202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] koto-ls: use finalAttrs pattern
+Date: Sat, 22 Feb 2025 10:40:26 +0000
+Message-ID: <384203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384202/commits/e639244a29d37387d6c19b98e4a8263381f81da3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384203
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/difftastic/package.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/di/difftastic/package.nix b/pkgs/by-name/di/difftastic/package.nix
-index 1bdc604a48de..b5753e0713f0 100644
---- a/pkgs/by-name/di/difftastic/package.nix
-+++ b/pkgs/by-name/di/difftastic/package.nix
-@@ -6,14 +6,14 @@
-   nix-update-script,
- }:
- 
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "difftastic";
-   version = "0.63.0";
- 
-   src = fetchFromGitHub {
-     owner = "wilfred";
-     repo = "difftastic";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-BxWCSkSeDyiiGBY2u0ahPrIhYq2lbujoPPtZGq/OkI0=";
-   };
- 
-@@ -21,9 +21,7 @@ rustPlatform.buildRustPackage rec {
-   cargoHash = "sha256-kIqaZ8truDivMV6uo1+j9bmXQReREZjHSr89ZvVDWCw=";
- 
-   # skip flaky tests
--  checkFlags = [
--    "--skip=options::tests::test_detect_display_width"
--  ];
-+  checkFlags = [ "--skip=options::tests::test_detect_display_width" ];
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgram = "${placeholder "out"}/bin/difft";
-@@ -35,7 +33,7 @@ rustPlatform.buildRustPackage rec {
-   meta = {
-     description = "Syntax-aware diff";
-     homepage = "https://github.com/Wilfred/difftastic";
--    changelog = "https://github.com/Wilfred/difftastic/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/Wilfred/difftastic/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       ethancedwards8
-@@ -45,4 +43,4 @@ rustPlatform.buildRustPackage rec {
-     ];
-     mainProgram = "difft";
-   };
--}
-+})
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384203
+base-commit: e5ecf39d97b6ebae8e0efd567701210a6e3d9214

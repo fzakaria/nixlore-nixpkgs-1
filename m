@@ -1,8 +1,8 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] discord-canary: 0.0.585 -> 0.0.594
-Date: Sat, 22 Feb 2025 21:08:58 +0000
-Message-ID: <384206.reopened.1740258538@nixpkgs.nixlore.dev>
+Date: Sat, 22 Feb 2025 21:09:04 +0000
+Message-ID: <384206.closed.1740258544@nixpkgs.nixlore.dev>
 In-Reply-To: <384206@nixpkgs.nixlore.dev>
 References: <384206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.

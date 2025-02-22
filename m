@@ -1,27 +1,49 @@
-From: "fehrenbach" <fehrenbach@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tclPackages.frink: init at 2.2.2p4
-Date: Sat, 22 Feb 2025 20:39:01 +0000
-Message-ID: <384219.rc1966596877@nixpkgs.nixlore.dev>
-In-Reply-To: <384219.rc1966547180@nixpkgs.nixlore.dev>
-References: <384219@nixpkgs.nixlore.dev> <384219.rc1966547180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trufflehog: 3.88.6 -> 3.88.12
+Date: Sat, 22 Feb 2025 20:39:44 +0000
+Message-ID: <384341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384219#discussion_r1966596877
-X-GitHub-Login: fehrenbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384341
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tcl-modules/by-name/fr/frink/package.nix b/pkgs/development/tcl-modules/by-name/fr/frink/package.nix
+Diff: https://github.com/trufflesecurity/trufflehog/compare/refs/tags/v3.88.6...v3.88.12
 
-Thanks for pinging me.
+Changelog: https://github.com/trufflesecurity/trufflehog/releases/tag/v3.88.12
 
-Well, I don't love it. Looks like both OpenPKG and Chocolatey have Frink the language as just frink and most distros have neither, so I'm not that convinced by "bring us in line with other distros and repology". I'm not saying frink the language has a stronger claim on frink the name than frink the formatter does. I suppose the latter _is_ older. The former was here, in nixpkgs, first, though.
+## Things done
 
-Are there any nixpkgs guidelines about name conflicts we should follow? I couldn't find anything with a quick search.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-A counter proposal: rename frink the language to `frink-lang`, rename this to `frink-tcl`, change `frink` to print a disambiguation message when trying to install/use it. Something like this:
-```nix
-abort "The name `frink` is ambiguous. Use `frink-lang` or `frink-tcl`."
-```
-It doesn't look like either tool can claim being massively more popular than the other. This seems both neutral and helpful. Of course there could be technical reasons for this not being a viable option.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384341
+base-commit: 0bbb64588965f5663d3572466b18ba1117c2cdca

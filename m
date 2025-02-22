@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.26 -> 0.16.28
-Date: Sat, 22 Feb 2025 16:58:13 +0000
-Message-ID: <384016.merged.1740243493@nixpkgs.nixlore.dev>
-In-Reply-To: <384016@nixpkgs.nixlore.dev>
-References: <384016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirpstack-concentratord: 4.4.6 -> 4.4.7
+Date: Sat, 22 Feb 2025 17:09:33 +0000
+Message-ID: <383899.c2676311034@nixpkgs.nixlore.dev>
+In-Reply-To: <383899@nixpkgs.nixlore.dev>
+References: <383899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384016
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383899#issuecomment-2676311034
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76360519dc7cb407dfc55250aa3f88096b58b49b.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,39 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/28] home-assistant-custom-components.yoto_ha: 1.22.6 -> 1.23.0
-Date: Sat, 22 Feb 2025 04:09:55 +0000
-Message-ID: <384144.patch.47a62e10c01a@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/28] home-assistant-custom-lovelace-modules.clock-weather-card: 2.8.7 -> 2.8.9
+Date: Sat, 22 Feb 2025 04:09:56 +0000
+Message-ID: <384144.patch.24c309e0bf58@nixpkgs.nixlore.dev>
 In-Reply-To: <384144@nixpkgs.nixlore.dev>
 References: <384144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384144/commits/47a62e10c01a8f75e7bda1507ff52e80ccaa19ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384144/commits/24c309e0bf58a72ab5ba740722e65ac2f618924f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cdnninja/yoto_ha/releases/tag/v1.23.0
+https://github.com/pkissling/clock-weather-card/blob/v2.8.9/CHANGELOG.md
 ---
- .../home-assistant/custom-components/yoto_ha/package.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../custom-lovelace-modules/clock-weather-card/package.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix b/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
-index 7e9c77164c70..c8b3935d34a7 100644
---- a/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
-@@ -8,13 +8,13 @@
- buildHomeAssistantComponent rec {
-   owner = "cdnninja";
-   domain = "yoto";
--  version = "1.22.6";
-+  version = "1.23.0";
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/clock-weather-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/clock-weather-card/package.nix
+index e224e4ce98ee..09743011c733 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/clock-weather-card/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/clock-weather-card/package.nix
+@@ -9,18 +9,18 @@
+ }:
+ stdenvNoCC.mkDerivation rec {
+   pname = "clock-weather-card";
+-  version = "2.8.7";
++  version = "2.8.9";
  
    src = fetchFromGitHub {
-     owner = "cdnninja";
-     repo = "yoto_ha";
+     owner = "pkissling";
+     repo = "clock-weather-card";
      tag = "v${version}";
--    hash = "sha256-6igIcDGPYUOz5dWZr9TKFmoYoUCsZOpfpESTxYRR67w=";
-+    hash = "sha256-FB711ofk5BV/U0ZWfa6Q2aheZkzbwxDUfqNDu9wj2aQ=";
+-    hash = "sha256-ylJNI0DE+3j8EZFpUmuuBnII8nBMrJ5bhlGVh3M25eo=";
++    hash = "sha256-7b0U6HelWLoCvkJrqzRbRyDnl0odi6OYYEp0sUOYnoU=";
    };
  
-   dependencies = [
+   offlineCache = fetchYarnDeps {
+     yarnLock = src + "/yarn.lock";
+-    hash = "sha256-EUuPF2kS6CaJ2MUYoBocLOQyOgkhRHd34ul+efJua7Q=";
++    hash = "sha256-9MFEJQ9JYUjded6sdDcF/kB+ZdGE6z4MZOzFk1Qb3vo=";
+   };
+ 
+   nativeBuildInputs = [

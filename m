@@ -1,23 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlTestHook: add sandbox profile for Darwin
-Date: Sat, 22 Feb 2025 12:02:06 +0000
-Message-ID: <383377.rc1966502699@nixpkgs.nixlore.dev>
-In-Reply-To: <383377.patch.a42d76501085@nixpkgs.nixlore.dev>
-References: <383377@nixpkgs.nixlore.dev> <383377.patch.a42d76501085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass: 1.29.2 -> 1.29.3
+Date: Sat, 22 Feb 2025 12:25:31 +0000
+Message-ID: <383525.merged.1740227131@nixpkgs.nixlore.dev>
+In-Reply-To: <383525@nixpkgs.nixlore.dev>
+References: <383525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383377#discussion_r1966502699
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383525
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/postgresqlTestHook/postgresql-test-hook.sh b/pkgs/by-name/po/postgresqlTestHook/postgresql-test-hook.sh
-> @@ -12,6 +12,8 @@ postgresqlStart() {
->    # Server variables:
->    #  - only PGDATA: https://www.postgresql.org/docs/current/creating-cluster.html
->  
-> +  export PGSSLMODE=${PGSSLMODE:-disable}
-> +
-
-I am curious: Did you hit a case where that was necessary to fix a build? Or is this another kind of performance improvement?
+Merged into master as 082cda21fece7007085eacb85963428f08addf12.

@@ -1,49 +1,364 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "John Chadwick" <john@jchw.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makemkv: migrate to by-name
-Date: Sat, 22 Feb 2025 17:59:00 +0000
-Message-ID: <384305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makemkv: migrate to by-name
+Date: Sat, 22 Feb 2025 17:59:01 +0000
+Message-ID: <384305.patch.cf9c59527b04@nixpkgs.nixlore.dev>
+In-Reply-To: <384305@nixpkgs.nixlore.dev>
+References: <384305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384305/commits/cf9c59527b042f4502a7b4ea5b484bfbc4e5c6ca
 X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrates makemkv to by-name, which should hopefully make maintenance a bit easier in the future.
-
-This seems to evaluate identically to the existing derivation so I don't think it needs much testing. However, I branched it off the latest update PR, so it's a draft until that's merged: #384221
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/makemkv/default.nix | 138 --------------------
+ pkgs/applications/video/makemkv/r13y.patch  |  13 --
+ pkgs/by-name/ma/makemkv/package.nix         | 137 +++++++++++++++++++
+ pkgs/by-name/ma/makemkv/r13y.patch          |  13 ++
+ pkgs/top-level/all-packages.nix             |   2 -
+ 5 files changed, 150 insertions(+), 153 deletions(-)
+ delete mode 100644 pkgs/applications/video/makemkv/default.nix
+ delete mode 100644 pkgs/applications/video/makemkv/r13y.patch
+ create mode 100644 pkgs/by-name/ma/makemkv/package.nix
+ create mode 100644 pkgs/by-name/ma/makemkv/r13y.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384305
-base-commit: b09e8a4b74de02236e53174ec57bbd944b12ea80
+diff --git a/pkgs/applications/video/makemkv/default.nix b/pkgs/applications/video/makemkv/default.nix
+deleted file mode 100644
+index f8fbb83d35c4..000000000000
+--- a/pkgs/applications/video/makemkv/default.nix
++++ /dev/null
+@@ -1,138 +0,0 @@
+-{
+-  autoPatchelfHook,
+-  common-updater-scripts,
+-  curl,
+-  fetchurl,
+-  ffmpeg,
+-  lib,
+-  mkDerivation,
+-  openssl,
+-  pkg-config,
+-  qtbase,
+-  rubyPackages,
+-  writeShellApplication,
+-  zlib,
+-
+-  withJava ? true,
+-  jre_headless,
+-}:
+-
+-let
+-  version = "1.17.9";
+-  # Using two URLs as the first one will break as soon as a new version is released
+-  src_bin = fetchurl {
+-    urls = [
+-      "http://www.makemkv.com/download/makemkv-bin-${version}.tar.gz"
+-      "http://www.makemkv.com/download/old/makemkv-bin-${version}.tar.gz"
+-    ];
+-    hash = "sha256-q87cvHBzUQRF4wO/ZA07kbGrok0Bkj1BGTi/4i0s1Hs=";
+-  };
+-  src_oss = fetchurl {
+-    urls = [
+-      "http://www.makemkv.com/download/makemkv-oss-${version}.tar.gz"
+-      "http://www.makemkv.com/download/old/makemkv-oss-${version}.tar.gz"
+-    ];
+-    hash = "sha256-JrEV5rpJNRgbXqiKLNUZZtWbZyR44EMTd1kSKVGLZ6o=";
+-  };
+-in
+-mkDerivation {
+-  pname = "makemkv";
+-  inherit version;
+-
+-  srcs = [
+-    src_bin
+-    src_oss
+-  ];
+-
+-  sourceRoot = "makemkv-oss-${version}";
+-
+-  patches = [ ./r13y.patch ];
+-
+-  enableParallelBuilding = true;
+-
+-  nativeBuildInputs = [
+-    autoPatchelfHook
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    ffmpeg
+-    openssl
+-    qtbase
+-    zlib
+-  ];
+-
+-  runtimeDependencies = [ (lib.getLib curl) ];
+-
+-  qtWrapperArgs =
+-    let
+-      binPath = lib.makeBinPath [ jre_headless ];
+-    in
+-    lib.optionals withJava [ "--prefix PATH : ${binPath}" ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -Dm555 -t $out/bin                              out/makemkv out/mmccextr out/mmgplsrv ../makemkv-bin-${version}/bin/amd64/makemkvcon
+-    install -D     -t $out/lib                              out/lib{driveio,makemkv,mmbd}.so.*
+-    install -D     -t $out/share/MakeMKV                    ../makemkv-bin-${version}/src/share/*
+-    install -Dm444 -t $out/share/applications               ../makemkv-oss-${version}/makemkvgui/share/makemkv.desktop
+-    install -Dm444 -t $out/share/icons/hicolor/16x16/apps   ../makemkv-oss-${version}/makemkvgui/share/icons/16x16/*
+-    install -Dm444 -t $out/share/icons/hicolor/32x32/apps   ../makemkv-oss-${version}/makemkvgui/share/icons/32x32/*
+-    install -Dm444 -t $out/share/icons/hicolor/64x64/apps   ../makemkv-oss-${version}/makemkvgui/share/icons/64x64/*
+-    install -Dm444 -t $out/share/icons/hicolor/128x128/apps ../makemkv-oss-${version}/makemkvgui/share/icons/128x128/*
+-    install -Dm444 -t $out/share/icons/hicolor/256x256/apps ../makemkv-oss-${version}/makemkvgui/share/icons/256x256/*
+-
+-    runHook postInstall
+-  '';
+-
+-  passthru = {
+-    srcs = {
+-      inherit src_bin src_oss;
+-    };
+-    updateScript = lib.getExe (writeShellApplication {
+-      name = "update-makemkv";
+-      runtimeInputs = [
+-        common-updater-scripts
+-        curl
+-        rubyPackages.nokogiri
+-      ];
+-      text = ''
+-        get_version() {
+-          # shellcheck disable=SC2016
+-          curl --fail --silent 'https://forum.makemkv.com/forum/viewtopic.php?f=3&t=224' \
+-            | nokogiri -e 'puts $_.css("head title").first.text.match(/\bMakeMKV (\d+\.\d+\.\d+) /)[1]'
+-        }
+-        oldVersion=${lib.escapeShellArg version}
+-        newVersion=$(get_version)
+-        if [[ $oldVersion == "$newVersion" ]]; then
+-          echo "$0: New version same as old version, nothing to do." >&2
+-          exit
+-        fi
+-        update-source-version makemkv "$newVersion" --source-key=passthru.srcs.src_bin
+-        update-source-version makemkv "$newVersion" --source-key=passthru.srcs.src_oss --ignore-same-version
+-      '';
+-    });
+-  };
+-
+-  meta = with lib; {
+-    description = "Convert blu-ray and dvd to mkv";
+-    longDescription = ''
+-      makemkv is a one-click QT application that transcodes an encrypted
+-      blu-ray or DVD disc into a more portable set of mkv files, preserving
+-      subtitles, chapter marks, all video and audio tracks.
+-
+-      Program is time-limited -- it will stop functioning after 60 days. You
+-      can always download the latest version from makemkv.com that will reset the
+-      expiration date.
+-    '';
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    license = [
+-      licenses.unfree
+-      licenses.lgpl21
+-    ];
+-    homepage = "http://makemkv.com";
+-    platforms = [ "x86_64-linux" ];
+-    maintainers = with maintainers; [ jchw ];
+-  };
+-}
+diff --git a/pkgs/applications/video/makemkv/r13y.patch b/pkgs/applications/video/makemkv/r13y.patch
+deleted file mode 100644
+index fa980611997b..000000000000
+--- a/pkgs/applications/video/makemkv/r13y.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/Makefile.in b/Makefile.in
+-index 61c47fc..e08ffac 100644
+---- a/Makefile.in
+-+++ b/Makefile.in
+-@@ -27,7 +27,7 @@ INSTALL=@INSTALL@
+- OBJCOPY=@OBJCOPY@
+- LD=@LD@
+- BUILDINFO_ARCH_NAME=$(shell $(GCC) -dumpmachine)
+--BUILDINFO_BUILD_DATE=$(shell date)
+-+BUILDINFO_BUILD_DATE=$(shell date -d @${SOURCE_DATE_EPOCH})
+- 
+- top_srcdir ?= .
+- INCF=-I$(top_srcdir)/
+diff --git a/pkgs/by-name/ma/makemkv/package.nix b/pkgs/by-name/ma/makemkv/package.nix
+new file mode 100644
+index 000000000000..5832860a7303
+--- /dev/null
++++ b/pkgs/by-name/ma/makemkv/package.nix
+@@ -0,0 +1,137 @@
++{
++  autoPatchelfHook,
++  common-updater-scripts,
++  curl,
++  fetchurl,
++  ffmpeg,
++  lib,
++  libsForQt5,
++  openssl,
++  pkg-config,
++  rubyPackages,
++  writeShellApplication,
++  zlib,
++
++  withJava ? true,
++  jre_headless,
++}:
++
++let
++  version = "1.17.9";
++  # Using two URLs as the first one will break as soon as a new version is released
++  src_bin = fetchurl {
++    urls = [
++      "http://www.makemkv.com/download/makemkv-bin-${version}.tar.gz"
++      "http://www.makemkv.com/download/old/makemkv-bin-${version}.tar.gz"
++    ];
++    hash = "sha256-q87cvHBzUQRF4wO/ZA07kbGrok0Bkj1BGTi/4i0s1Hs=";
++  };
++  src_oss = fetchurl {
++    urls = [
++      "http://www.makemkv.com/download/makemkv-oss-${version}.tar.gz"
++      "http://www.makemkv.com/download/old/makemkv-oss-${version}.tar.gz"
++    ];
++    hash = "sha256-JrEV5rpJNRgbXqiKLNUZZtWbZyR44EMTd1kSKVGLZ6o=";
++  };
++in
++libsForQt5.mkDerivation {
++  pname = "makemkv";
++  inherit version;
++
++  srcs = [
++    src_bin
++    src_oss
++  ];
++
++  sourceRoot = "makemkv-oss-${version}";
++
++  patches = [ ./r13y.patch ];
++
++  enableParallelBuilding = true;
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    pkg-config
++  ];
++
++  buildInputs = [
++    ffmpeg
++    openssl
++    libsForQt5.qtbase
++    zlib
++  ];
++
++  runtimeDependencies = [ (lib.getLib curl) ];
++
++  qtWrapperArgs =
++    let
++      binPath = lib.makeBinPath [ jre_headless ];
++    in
++    lib.optionals withJava [ "--prefix PATH : ${binPath}" ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm555 -t $out/bin                              out/makemkv out/mmccextr out/mmgplsrv ../makemkv-bin-${version}/bin/amd64/makemkvcon
++    install -D     -t $out/lib                              out/lib{driveio,makemkv,mmbd}.so.*
++    install -D     -t $out/share/MakeMKV                    ../makemkv-bin-${version}/src/share/*
++    install -Dm444 -t $out/share/applications               ../makemkv-oss-${version}/makemkvgui/share/makemkv.desktop
++    install -Dm444 -t $out/share/icons/hicolor/16x16/apps   ../makemkv-oss-${version}/makemkvgui/share/icons/16x16/*
++    install -Dm444 -t $out/share/icons/hicolor/32x32/apps   ../makemkv-oss-${version}/makemkvgui/share/icons/32x32/*
++    install -Dm444 -t $out/share/icons/hicolor/64x64/apps   ../makemkv-oss-${version}/makemkvgui/share/icons/64x64/*
++    install -Dm444 -t $out/share/icons/hicolor/128x128/apps ../makemkv-oss-${version}/makemkvgui/share/icons/128x128/*
++    install -Dm444 -t $out/share/icons/hicolor/256x256/apps ../makemkv-oss-${version}/makemkvgui/share/icons/256x256/*
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    srcs = {
++      inherit src_bin src_oss;
++    };
++    updateScript = lib.getExe (writeShellApplication {
++      name = "update-makemkv";
++      runtimeInputs = [
++        common-updater-scripts
++        curl
++        rubyPackages.nokogiri
++      ];
++      text = ''
++        get_version() {
++          # shellcheck disable=SC2016
++          curl --fail --silent 'https://forum.makemkv.com/forum/viewtopic.php?f=3&t=224' \
++            | nokogiri -e 'puts $_.css("head title").first.text.match(/\bMakeMKV (\d+\.\d+\.\d+) /)[1]'
++        }
++        oldVersion=${lib.escapeShellArg version}
++        newVersion=$(get_version)
++        if [[ $oldVersion == "$newVersion" ]]; then
++          echo "$0: New version same as old version, nothing to do." >&2
++          exit
++        fi
++        update-source-version makemkv "$newVersion" --source-key=passthru.srcs.src_bin
++        update-source-version makemkv "$newVersion" --source-key=passthru.srcs.src_oss --ignore-same-version
++      '';
++    });
++  };
++
++  meta = with lib; {
++    description = "Convert blu-ray and dvd to mkv";
++    longDescription = ''
++      makemkv is a one-click QT application that transcodes an encrypted
++      blu-ray or DVD disc into a more portable set of mkv files, preserving
++      subtitles, chapter marks, all video and audio tracks.
++
++      Program is time-limited -- it will stop functioning after 60 days. You
++      can always download the latest version from makemkv.com that will reset the
++      expiration date.
++    '';
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    license = [
++      licenses.unfree
++      licenses.lgpl21
++    ];
++    homepage = "http://makemkv.com";
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ jchw ];
++  };
++}
+diff --git a/pkgs/by-name/ma/makemkv/r13y.patch b/pkgs/by-name/ma/makemkv/r13y.patch
+new file mode 100644
+index 000000000000..fa980611997b
+--- /dev/null
++++ b/pkgs/by-name/ma/makemkv/r13y.patch
+@@ -0,0 +1,13 @@
++diff --git a/Makefile.in b/Makefile.in
++index 61c47fc..e08ffac 100644
++--- a/Makefile.in
+++++ b/Makefile.in
++@@ -27,7 +27,7 @@ INSTALL=@INSTALL@
++ OBJCOPY=@OBJCOPY@
++ LD=@LD@
++ BUILDINFO_ARCH_NAME=$(shell $(GCC) -dumpmachine)
++-BUILDINFO_BUILD_DATE=$(shell date)
+++BUILDINFO_BUILD_DATE=$(shell date -d @${SOURCE_DATE_EPOCH})
++ 
++ top_srcdir ?= .
++ INCF=-I$(top_srcdir)/
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 47439af7c11e..1b35f09b4e76 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4162,8 +4162,6 @@ with pkgs;
+ 
+   matrix-sdk-crypto-nodejs = callPackage ../development/libraries/matrix-sdk-crypto-nodejs { };
+ 
+-  makemkv = libsForQt5.callPackage ../applications/video/makemkv { };
+-
+   man = man-db;
+ 
+   mangohud = callPackage ../tools/graphics/mangohud {

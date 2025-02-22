@@ -1,57 +1,154 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python312Packages.cirq-rigetti: fix build
-Date: Sat, 22 Feb 2025 12:50:12 +0000
-Message-ID: <384232.patch.81e35c1316d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python312Packages.cirq[-core]: cleanup
+Date: Sat, 22 Feb 2025 12:50:13 +0000
+Message-ID: <384232.patch.ca7d0da1ef66@nixpkgs.nixlore.dev>
 In-Reply-To: <384232@nixpkgs.nixlore.dev>
 References: <384232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384232/commits/81e35c1316d0d0d9857233c51d2d278834a816c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384232/commits/ca7d0da1ef66133b13e20c9753236b93e2c8f906
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cirq-rigetti/default.nix   | 19 ++-----------------
- 1 file changed, 2 insertions(+), 17 deletions(-)
+ .../python-modules/cirq-core/default.nix      | 44 ++++++++++---------
+ .../python-modules/cirq/default.nix           | 14 ++++--
+ 2 files changed, 34 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cirq-rigetti/default.nix b/pkgs/development/python-modules/cirq-rigetti/default.nix
-index 783569a95153..209089bcf6b3 100644
---- a/pkgs/development/python-modules/cirq-rigetti/default.nix
-+++ b/pkgs/development/python-modules/cirq-rigetti/default.nix
-@@ -1,13 +1,10 @@
+diff --git a/pkgs/development/python-modules/cirq-core/default.nix b/pkgs/development/python-modules/cirq-core/default.nix
+index e6ac6d5b5220..862b698762e7 100644
+--- a/pkgs/development/python-modules/cirq-core/default.nix
++++ b/pkgs/development/python-modules/cirq-core/default.nix
+@@ -1,31 +1,37 @@
  {
--  lib,
+   lib,
+   stdenv,
+-  attrs,
+-  autoray ? null,
    buildPythonPackage,
-   cirq-core,
--  fetchpatch2,
+-  duet,
+   fetchFromGitHub,
+-  freezegun,
++
++  # build-system
 +  setuptools,
-   pyquil,
++
++  # dependencies
++  attrs,
++  duet,
+   matplotlib,
+   networkx,
+   numpy,
+-  opt-einsum,
+   pandas,
+-  ply,
+-  pylatex ? null,
+-  pyquil ? null,
+-  pytest-asyncio,
 -  pytestCheckHook,
 -  pythonOlder,
-   qcs-sdk-python,
+-  quimb ? null,
+   requests,
+   scipy,
 -  setuptools,
+   sortedcontainers,
+   sympy,
+   tqdm,
+   typing-extensions,
++  autoray ? null,
++  opt-einsum,
++  ply,
++  pylatex ? null,
++  pyquil ? null,
++  quimb ? null,
++
++  # tests
++  freezegun,
++  pytest-asyncio,
 +  pytestCheckHook,
++
+   withContribRequires ? false,
  }:
  
- buildPythonPackage rec {
-@@ -15,18 +12,6 @@ buildPythonPackage rec {
+@@ -34,8 +40,6 @@ buildPythonPackage rec {
+   version = "1.4.1-unstable-2024-09-21";
    pyproject = true;
-   inherit (cirq-core) version src;
  
 -  disabled = pythonOlder "3.10";
 -
--  patches = [
--    # https://github.com/quantumlib/Cirq/pull/6734
--    (fetchpatch2 {
--      name = "fix-rigetti-check-for-aspen-family-device-kind.patch";
--      url = "https://github.com/quantumlib/Cirq/commit/dd395fb71fb7f92cfd34f008bf2a98fc70b57fae.patch";
--      stripLen = 1;
--      hash = "sha256-EWB2CfMS2+M3zNFX5PwFNtEBdgJkNVUVNd+I/E6n9kI=";
--    })
--  ];
--
-   sourceRoot = "${src.name}/${pname}";
+   src = fetchFromGitHub {
+     owner = "quantumlib";
+     repo = "cirq";
+@@ -77,9 +81,9 @@ buildPythonPackage rec {
+     ];
  
-   pythonRelaxDeps = [ "pyquil" ];
+   nativeCheckInputs = [
+-    pytestCheckHook
+-    pytest-asyncio
+     freezegun
++    pytest-asyncio
++    pytestCheckHook
+   ];
+ 
+   disabledTestPaths = lib.optionals (!withContribRequires) [
+@@ -99,12 +103,12 @@ buildPythonPackage rec {
+       "test_prepare_two_qubit_state_using_sqrt_iswap"
+     ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Framework for creating, editing, and invoking Noisy Intermediate Scale Quantum (NISQ) circuits";
+     homepage = "https://github.com/quantumlib/cirq";
+     changelog = "https://github.com/quantumlib/Cirq/releases/tag/v${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
+       drewrisinger
+       fab
+     ];
+diff --git a/pkgs/development/python-modules/cirq/default.nix b/pkgs/development/python-modules/cirq/default.nix
+index 0d755c34b767..5f74e6ac6762 100644
+--- a/pkgs/development/python-modules/cirq/default.nix
++++ b/pkgs/development/python-modules/cirq/default.nix
+@@ -1,5 +1,10 @@
+ {
+   buildPythonPackage,
++
++  # build-system
++  setuptools,
++
++  # dependencies
+   cirq-aqt,
+   cirq-core,
+   cirq-google,
+@@ -7,11 +12,12 @@
+   cirq-pasqal,
+   cirq-rigetti,
+   cirq-web,
++
++  # tests
+   pytestCheckHook,
+-  setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage {
+   pname = "cirq";
+   pyproject = true;
+   inherit (cirq-core) version src meta;
+@@ -21,10 +27,10 @@ buildPythonPackage rec {
+   dependencies = [
+     cirq-aqt
+     cirq-core
+-    cirq-ionq
+     cirq-google
+-    cirq-rigetti
++    cirq-ionq
+     cirq-pasqal
++    cirq-rigetti
+     cirq-web
+   ];
+ 

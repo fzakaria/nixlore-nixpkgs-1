@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.helium: init at 5.1.1
-Date: Fri, 21 Feb 2025 21:57:52 +0000
-Message-ID: <382605.r2634359999@nixpkgs.nixlore.dev>
-In-Reply-To: <382605@nixpkgs.nixlore.dev>
-References: <382605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.dracula: modernize and add extra metadata
+Date: Sat, 22 Feb 2025 00:19:12 +0000
+Message-ID: <382703.r2634511439@nixpkgs.nixlore.dev>
+In-Reply-To: <382703@nixpkgs.nixlore.dev>
+References: <382703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382605#pullrequestreview-2634359999
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382703#pullrequestreview-2634511439
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

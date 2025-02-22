@@ -1,17 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serial-studio: 1.1.7 -> 3.0.6 + fixes
-Date: Sat, 22 Feb 2025 16:23:28 +0000
-Message-ID: <383768.rc1966549359@nixpkgs.nixlore.dev>
-In-Reply-To: <383768.rc1966522506@nixpkgs.nixlore.dev>
-References: <383768@nixpkgs.nixlore.dev> <383768.rc1966522506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-judge: 1.8.7 -> 1.8.9
+Date: Sat, 22 Feb 2025 16:23:30 +0000
+Message-ID: <383979.r2634990400@nixpkgs.nixlore.dev>
+In-Reply-To: <383979@nixpkgs.nixlore.dev>
+References: <383979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383768#discussion_r1966549359
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383979#pullrequestreview-2634990400
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/serial-studio/0002-Connect-Button-Fix.patch b/pkgs/by-name/se/serial-studio/0002-Connect-Button-Fix.patch
+Approved.
 
-I see
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lemurs: 0.3.2-unstable-2024-07-24 -> 0.4.0; use versionCheckHook
-Date: Sat, 22 Feb 2025 17:47:00 +0000
-Message-ID: <384243.r2635097397@nixpkgs.nixlore.dev>
-In-Reply-To: <384243@nixpkgs.nixlore.dev>
-References: <384243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makemkv: 1.17.8 -> 1.17.9
+Date: Sat, 22 Feb 2025 17:48:25 +0000
+Message-ID: <384221.r2635098791@nixpkgs.nixlore.dev>
+In-Reply-To: <384221@nixpkgs.nixlore.dev>
+References: <384221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384243#pullrequestreview-2635097397
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384221#pullrequestreview-2635098791
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: jchv <jchv@users.noreply.github.com>

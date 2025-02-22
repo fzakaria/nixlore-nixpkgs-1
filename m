@@ -1,17 +1,15 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 132.0.2957.140 -> 133.0.3065.69
-Date: Sat, 22 Feb 2025 02:37:56 +0000
-Message-ID: <384007.r2634628313@nixpkgs.nixlore.dev>
-In-Reply-To: <384007@nixpkgs.nixlore.dev>
-References: <384007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hedgedoc: add fchown to SystemCallFilter to fix filesystem backend
+Date: Sat, 22 Feb 2025 03:01:59 +0000
+Message-ID: <383787.merged.1740193319@nixpkgs.nixlore.dev>
+In-Reply-To: <383787@nixpkgs.nixlore.dev>
+References: <383787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384007#pullrequestreview-2634628313
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383787
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rhysmdnz <rhysmdnz@users.noreply.github.com>
+Merged into master as 4f2cee1fd669c378a86c645e4c61141f03fc814e.

@@ -1,12 +1,12 @@
 From: "bakito" <github@bakito.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add bakito
-Date: Sat, 22 Feb 2025 09:02:59 +0000
-Message-ID: <384179.patch.a75a0d157699@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kubexporter: init at 0.6.3
+Date: Sat, 22 Feb 2025 09:03:00 +0000
+Message-ID: <384179.patch.1df8cc80419e@nixpkgs.nixlore.dev>
 In-Reply-To: <384179@nixpkgs.nixlore.dev>
 References: <384179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384179/commits/a75a0d157699e17d5fd8355296ea81de57c4a87b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384179/commits/1df8cc80419e904d28c0271d675d96801cf87f20
 X-GitHub-Login: bakito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,55 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: bakito <github@bakito.ch>
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ku/kubexporter/package.nix | 42 +++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/ku/kubexporter/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 566b70056df9..e438d26d0208 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2547,6 +2547,12 @@
-     github = "Baitinq";
-     githubId = 30861839;
-   };
-+  bakito = {
-+    email = "github@bakito.ch";
-+    name = "Marc Brugger";
-+    github = "bakito";
-+    githubId = 2733215;
+diff --git a/pkgs/by-name/ku/kubexporter/package.nix b/pkgs/by-name/ku/kubexporter/package.nix
+new file mode 100644
+index 000000000000..893aebb476a5
+--- /dev/null
++++ b/pkgs/by-name/ku/kubexporter/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++buildGoModule rec {
++  pname = "kubexporter";
++  version = "0.6.3";
++
++  src = fetchFromGitHub {
++    owner = "bakito";
++    repo = "kubexporter";
++    tag = "v${version}";
++    hash = "sha256-9TtoACuX6dEcoWX246a5PofEIksB5KnxzRjdk/HV/Ww=";
 +  };
-   baksa = {
-     email = "baksa@pm.me";
-     name = "Kryštof Baksa";
++
++  vendorHash = "sha256-SWStAW5XkZGM57ZoxrVdxM7vtmZpSPkByrhFREHqfW0=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/bakito/kubexporter/version.Version=${version}"
++  ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Tool for exporting Kubernetes resources as YAML or JSON files";
++    homepage = "https://github.com/bakito/kubexporter";
++    changelog = "https://github.com/bakito/kubexporter/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ bakito ];
++    mainProgram = "kubexporter";
++  };
++}

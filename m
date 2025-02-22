@@ -1,17 +1,17 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "straight-shoota" <straight-shoota@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cross-seed: 6.9.1 -> 6.11.0
-Date: Sat, 22 Feb 2025 13:05:10 +0000
-Message-ID: <380160.rc1966512515@nixpkgs.nixlore.dev>
-In-Reply-To: <380160.rc1966510901@nixpkgs.nixlore.dev>
-References: <380160@nixpkgs.nixlore.dev> <380160.rc1966510901@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: Crystal programming language
+Date: Sat, 22 Feb 2025 14:11:54 +0000
+Message-ID: <380143.c2676230360@nixpkgs.nixlore.dev>
+In-Reply-To: <380143@nixpkgs.nixlore.dev>
+References: <380143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380160#discussion_r1966512515
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380143#issuecomment-2676230360
+X-GitHub-Login: straight-shoota
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/cross-seed/package.nix b/pkgs/by-name/cr/cross-seed/package.nix
+This is a great effort, thanks for driving to improve Crystal support.
 
-Left a comment on the original PR: https://github.com/NixOS/nixpkgs/pull/383409/files#r1966512464
+I'm not super confident contributing to nixpkgs, but happy to provide any necessary assistance from upstream.

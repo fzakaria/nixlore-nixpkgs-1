@@ -1,47 +1,46 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] obs-studio-plugins.obs-source-clone: 0.1.4-unstable-2024-02-19 -> 0.1.5
-Date: Sat, 22 Feb 2025 15:13:58 +0000
-Message-ID: <384267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] obs-studio-plugins.obs-source-clone: remove with lib
+Date: Sat, 22 Feb 2025 15:13:59 +0000
+Message-ID: <384267.patch.8671bd46eb90@nixpkgs.nixlore.dev>
+In-Reply-To: <384267@nixpkgs.nixlore.dev>
+References: <384267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384267/commits/8671bd46eb906bef79add6ff1d1e6d4873da4b93
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/exeldro/obs-source-clone/releases/tag/0.1.5
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../video/obs-studio/plugins/obs-source-clone.nix        | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384267
-base-commit: 5231abcca3dd84369bf0793555e12c1c3c360ba0
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-source-clone.nix b/pkgs/applications/video/obs-studio/plugins/obs-source-clone.nix
+index 605e7e50dd7d..e6a4f7a98918 100644
+--- a/pkgs/applications/video/obs-studio/plugins/obs-source-clone.nix
++++ b/pkgs/applications/video/obs-studio/plugins/obs-source-clone.nix
+@@ -18,6 +18,7 @@ stdenv.mkDerivation {
+   };
+ 
+   nativeBuildInputs = [ cmake ];
++
+   buildInputs = [ obs-studio ];
+ 
+   cmakeFlags = [
+@@ -28,11 +29,11 @@ stdenv.mkDerivation {
+     rm -rf $out/obs-plugins $out/data
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Plugin for OBS Studio to clone sources";
+     homepage = "https://github.com/exeldro/obs-source-clone";
+-    maintainers = with maintainers; [ flexiondotorg ];
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
++    maintainers = with lib.maintainers; [ flexiondotorg ];
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
+   };
+ }

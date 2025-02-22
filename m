@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nickel: enable `nix-experimental` feature flag
-Date: Sat, 22 Feb 2025 11:53:51 +0000
-Message-ID: <384215.r2634782607@nixpkgs.nixlore.dev>
-In-Reply-To: <384215@nixpkgs.nixlore.dev>
-References: <384215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix typos
+Date: Sat, 22 Feb 2025 11:54:12 +0000
+Message-ID: <384093.merged.1740225252@nixpkgs.nixlore.dev>
+In-Reply-To: <384093@nixpkgs.nixlore.dev>
+References: <384093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384215#pullrequestreview-2634782607
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384093
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 4f59aa5ed144cbedfd470266ddc317e1430921a1.

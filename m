@@ -1,35 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] avfs: 1.1.5 -> 1.2.0
-Date: Sat, 22 Feb 2025 00:44:53 +0000
-Message-ID: <384091.patch.2445cedc627e@nixpkgs.nixlore.dev>
-In-Reply-To: <384091@nixpkgs.nixlore.dev>
-References: <384091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jaq: 2.1.0 -> 2.1.1
+Date: Sat, 22 Feb 2025 00:47:12 +0000
+Message-ID: <384087.c2675887886@nixpkgs.nixlore.dev>
+In-Reply-To: <384087@nixpkgs.nixlore.dev>
+References: <384087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384091/commits/2445cedc627e4a0a9cd869b2d6d2d17a9ad3935f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384087#issuecomment-2675887886
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/av/avfs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/av/avfs/package.nix b/pkgs/by-name/av/avfs/package.nix
-index 0613bcc4b6d3..4effeb22b398 100644
---- a/pkgs/by-name/av/avfs/package.nix
-+++ b/pkgs/by-name/av/avfs/package.nix
-@@ -9,10 +9,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "avfs";
--  version = "1.1.5";
-+  version = "1.2.0";
-   src = fetchurl {
-     url = "mirror://sourceforge/avf/${version}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-rZ87ZBBNYAmgWMcPZwiPeZMJv4UZsUsVSvrSJqRScs8=";
-+    sha256 = "sha256-olqOxDwe4XJiThpMec5mobkwhBzbVFtyXx7GS8q+iJw=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384087`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jaq
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jaq
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- jaq
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- jaq

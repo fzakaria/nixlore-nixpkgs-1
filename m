@@ -1,38 +1,93 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nuclei-templates: 10.1.2 -> 10.1.3
-Date: Sat, 22 Feb 2025 02:20:18 +0000
-Message-ID: <384121.patch.471008281036@nixpkgs.nixlore.dev>
-In-Reply-To: <384121@nixpkgs.nixlore.dev>
-References: <384121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.semchunk: 3.0.1 -> 3.1.1
+Date: Sat, 22 Feb 2025 02:20:21 +0000
+Message-ID: <384073.c2675948533@nixpkgs.nixlore.dev>
+In-Reply-To: <384073@nixpkgs.nixlore.dev>
+References: <384073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384121/commits/471008281036d6aeef954210c6880e4bff6cd169
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384073#issuecomment-2675948533
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nuclei-templates/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nu/nuclei-templates/package.nix b/pkgs/by-name/nu/nuclei-templates/package.nix
-index e33bbe94a8be..0973f593128a 100644
---- a/pkgs/by-name/nu/nuclei-templates/package.nix
-+++ b/pkgs/by-name/nu/nuclei-templates/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "nuclei-templates";
--  version = "10.1.2";
-+  version = "10.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "nuclei-templates";
-     tag = "v${version}";
--    hash = "sha256-Avg7IKL85skqV2DHgyYa6lt0eE4gZBZkPcVOyoaAJhg=";
-+    hash = "sha256-dgjQeeu54hoNlq+WA8M0RO8vLUX6v9rougbpalXfydc=";
-   };
- 
-   installPhase = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384073`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.deepsearch-toolkit
+- python312Packages.deepsearch-toolkit.dist
+- python312Packages.docling-core
+- python312Packages.docling-core.dist
+- python312Packages.docling-parse
+- python312Packages.docling-parse.dist
+- python312Packages.semchunk
+- python312Packages.semchunk.dist
+- python313Packages.deepsearch-toolkit
+- python313Packages.deepsearch-toolkit.dist
+- python313Packages.docling-core
+- python313Packages.docling-core.dist
+- python313Packages.docling-parse
+- python313Packages.docling-parse.dist
+- python313Packages.semchunk
+- python313Packages.semchunk.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 20 packages built:
+
+- docling (python312Packages.docling)
+- docling.dist (python312Packages.docling.dist)
+- python312Packages.deepsearch-toolkit
+- python312Packages.deepsearch-toolkit.dist
+- python312Packages.docling-core
+- python312Packages.docling-core.dist
+- python312Packages.docling-parse
+- python312Packages.docling-parse.dist
+- python312Packages.semchunk
+- python312Packages.semchunk.dist
+- python313Packages.deepsearch-toolkit
+- python313Packages.deepsearch-toolkit.dist
+- python313Packages.docling
+- python313Packages.docling-core
+- python313Packages.docling-core.dist
+- python313Packages.docling-parse
+- python313Packages.docling-parse.dist
+- python313Packages.docling.dist
+- python313Packages.semchunk
+- python313Packages.semchunk.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 20 packages built:
+
+- docling (python312Packages.docling)
+- docling.dist (python312Packages.docling.dist)
+- python312Packages.deepsearch-toolkit
+- python312Packages.deepsearch-toolkit.dist
+- python312Packages.docling-core
+- python312Packages.docling-core.dist
+- python312Packages.docling-parse
+- python312Packages.docling-parse.dist
+- python312Packages.semchunk
+- python312Packages.semchunk.dist
+- python313Packages.deepsearch-toolkit
+- python313Packages.deepsearch-toolkit.dist
+- python313Packages.docling
+- python313Packages.docling-core
+- python313Packages.docling-core.dist
+- python313Packages.docling-parse
+- python313Packages.docling-parse.dist
+- python313Packages.docling.dist
+- python313Packages.semchunk
+- python313Packages.semchunk.dist

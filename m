@@ -1,27 +1,27 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/acme: Refactor test suite
-Date: Sat, 22 Feb 2025 16:17:24 +0000
-Message-ID: <378705.rc1966548078@nixpkgs.nixlore.dev>
-In-Reply-To: <378705.rc1957205991@nixpkgs.nixlore.dev>
-References: <378705@nixpkgs.nixlore.dev> <378705.rc1957205991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyeda: init at 6.5.46
+Date: Sat, 22 Feb 2025 16:34:46 +0000
+Message-ID: <378880.rc1966552198@nixpkgs.nixlore.dev>
+In-Reply-To: <378880.r2635010074@nixpkgs.nixlore.dev>
+References: <378880@nixpkgs.nixlore.dev> <378880.r2635010074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378705#discussion_r1966548078
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378880#discussion_r1966552198
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/acme/dns01.nix b/nixos/tests/acme/dns01.nix
-> @@ -0,0 +1,98 @@
+> diff --git a/pkgs/by-name/ea/easyeda/package.nix b/pkgs/by-name/ea/easyeda/package.nix
+> @@ -0,0 +1,110 @@
 > [...]
+> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.buildInputs}:$out/opt/easyeda \
+> +      --prefix PATH : ${lib.makeBinPath finalAttrs.buildInputs}
+> +  '';
 > +
-> +  dnsScript = pkgs.writeShellScript "dns-hook.sh" ''
-> +    set -euo pipefail
-> +    echo '[INFO]' "[$2]" 'dns-hook.sh' $*
-> +    if [ "$1" = "present" ]; then
-> +      ${pkgs.curl}/bin/curl --data '{"host": "'"$2"'", "value": "'"$3"'"}' http://dnsserver.test:8055/set-txt
-> +    else
-> +      ${pkgs.curl}/bin/curl --data '{"host": "'"$2"'"}' http://dnsserver.test:8055/clear-txt
+> +  meta = {
+> +    description = "EasyEDA Std Edition";
+> +    homepage = "https://easyeda.com/";
+> +    changelog = "https://easyeda.com/page/update-record";
 
-agreed, didn't think of using a heredoc.
+Here: https://easyeda.com/page/update-record-v6.5  is a specified versioned changelog

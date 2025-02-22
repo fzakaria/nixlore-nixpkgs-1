@@ -1,61 +1,49 @@
-From: "cloudripper" <70971768+cloudripper@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kraft: 0.9.4 -> 0.11.3
-Date: Sat, 22 Feb 2025 17:54:06 +0000
-Message-ID: <384304.patch.43e64bebd6e3@nixpkgs.nixlore.dev>
-In-Reply-To: <384304@nixpkgs.nixlore.dev>
-References: <384304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] makemkv: migrate to by-name
+Date: Sat, 22 Feb 2025 17:59:00 +0000
+Message-ID: <384305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384304/commits/43e64bebd6e3ecd4233f035090bae4114225557d
-X-GitHub-Login: cloudripper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384305
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kr/kraft/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+Migrates makemkv to by-name, which should hopefully make maintenance a bit easier in the future.
 
-diff --git a/pkgs/by-name/kr/kraft/package.nix b/pkgs/by-name/kr/kraft/package.nix
-index 257cae733dad..577c96af42e7 100644
---- a/pkgs/by-name/kr/kraft/package.nix
-+++ b/pkgs/by-name/kr/kraft/package.nix
-@@ -5,23 +5,26 @@
-   fetchFromGitHub,
-   pkg-config,
-   btrfs-progs,
-+  go_1_24,
-   gpgme,
-   nix-update-script,
- }:
- 
--buildGoModule rec {
-+# Current default is version 1.23.6. Requirement is >= 1.24.
-+buildGoModule.override { go = go_1_24; } rec {
-   pname = "kraftkit";
--  version = "0.9.4";
-+  version = "0.11.3";
- 
-   src = fetchFromGitHub {
-     owner = "unikraft";
-     repo = "kraftkit";
-     rev = "v${version}";
--    hash = "sha256-4+3yMx/Vf4aZKC5GRhnAeH4oaJ0Rbz8oXptMtPV+5tA=";
-+    hash = "sha256-ANqcE//21zbs2hNS/b7et1TfJB6DxBC9jXQXsmD70Zw=";
-   };
- 
-   nativeBuildInputs = [
-     pkg-config
-+    go_1_24
-   ];
- 
-   buildInputs =
-@@ -32,7 +35,7 @@ buildGoModule rec {
-       btrfs-progs
-     ];
- 
--  vendorHash = "sha256-uyoIlNhgL684f+3+I4CFc+iuMRdI5WAUr7dWr0Bt6bA=";
-+  vendorHash = "sha256-1nlMiMDBCIFmF58ttFm3I3M5eSTP0qrYyZNmfewXaZk=";
- 
-   ldflags = [
-     "-s"
+This seems to evaluate identically to the existing derivation so I don't think it needs much testing. However, I branched it off the latest update PR, so it's a draft until that's merged: #384221
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384305
+base-commit: b09e8a4b74de02236e53174ec57bbd944b12ea80

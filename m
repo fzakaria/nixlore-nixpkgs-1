@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.appthreat-vulnerability-db: 6.2.3 -> 6.3.0
-Date: Sat, 22 Feb 2025 20:50:59 +0000
-Message-ID: <384322.c2676390140@nixpkgs.nixlore.dev>
-In-Reply-To: <384322@nixpkgs.nixlore.dev>
-References: <384322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcl: 1.15.0-rc1 -> 1.15.0
+Date: Sat, 22 Feb 2025 20:52:57 +0000
+Message-ID: <384333.c2676390689@nixpkgs.nixlore.dev>
+In-Reply-To: <384333@nixpkgs.nixlore.dev>
+References: <384333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384322#issuecomment-2676390140
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384333#issuecomment-2676390689
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,28 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 384322`
+Command: `nixpkgs-review pr 384333`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :fast_forward: 1 package marked as broken and skipped:
 
-- python312Packages.appthreat-vulnerability-db
-- python312Packages.appthreat-vulnerability-db.dist
-- python313Packages.appthreat-vulnerability-db
-- python313Packages.appthreat-vulnerability-db.dist
+- rtabmap
+
+  :white_check_mark: 2 packages built:
+
+- cloudcompare
+- pcl
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- rtabmap
+
+  :white_check_mark: 2 packages built:
+
+- cloudcompare
+- pcl

@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picotool: 2.1.0 -> 2.1.1
-Date: Sat, 22 Feb 2025 16:23:02 +0000
-Message-ID: <383980.merged.1740241382@nixpkgs.nixlore.dev>
-In-Reply-To: <383980@nixpkgs.nixlore.dev>
-References: <383980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serial-studio: 1.1.7 -> 3.0.6 + fixes
+Date: Sat, 22 Feb 2025 16:23:28 +0000
+Message-ID: <383768.rc1966549359@nixpkgs.nixlore.dev>
+In-Reply-To: <383768.rc1966522506@nixpkgs.nixlore.dev>
+References: <383768@nixpkgs.nixlore.dev> <383768.rc1966522506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383980
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383768#discussion_r1966549359
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65e0abf30083cd43f192abc4eb48e058bc87ddcf.
+> diff --git a/pkgs/by-name/se/serial-studio/0002-Connect-Button-Fix.patch b/pkgs/by-name/se/serial-studio/0002-Connect-Button-Fix.patch
+
+I see

@@ -1,15 +1,20 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "lukts30" <lukts30@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "lib/types: init {types.attrsWith}"
-Date: Thu, 20 Feb 2025 22:05:34 +0000
-Message-ID: <361334.c2672795281@nixpkgs.nixlore.dev>
-In-Reply-To: <361334@nixpkgs.nixlore.dev>
-References: <361334@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_code-server_4.91.1_=E2=86=92_4.96.2?=
+Date: Sat, 22 Feb 2025 18:17:08 +0000
+Message-ID: <361349.c2676335927@nixpkgs.nixlore.dev>
+In-Reply-To: <361349@nixpkgs.nixlore.dev>
+References: <361349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361334#issuecomment-2672795281
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361349#issuecomment-2676335927
+X-GitHub-Login: lukts30
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, turns out the problem was a simple typo (https://github.com/NixOS/nixpkgs/pull/382856) and it wasn't detected because the `lib` tests weren't being run by CI (ofborg still existing but slow, and the new [eval-lib-tests.yml](https://github.com/NixOS/nixpkgs/blob/f9b81f4f84a7819b5d26518ee8878e0720b0b3a5/.github/workflows/eval-lib-tests.yml) not existing at the time)
+As far as I can tell the current version 4.91.1 is also increasingly more incompatible with extensions that are available in nixpkgs `vscode-extensions`.
+
+With stable NixOS 24.11 `vscode-extensions.ms-python.python
+` does work in Vscodium but not in code-server.
+
+`openvscode-server` is similarly outdated #360522 but that one does not even support the `vscode-with-extensions.override` that `code-server` got added in https://github.com/NixOS/nixpkgs/commit/53077eb1be9da77cb117718b93594f2f3541fa2d

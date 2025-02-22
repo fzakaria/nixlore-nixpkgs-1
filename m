@@ -1,12 +1,12 @@
 From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] go: write down toolchain/builder upgrade policy; introduce go_latest/buildGoLatestModule
-Date: Sat, 22 Feb 2025 14:07:53 +0000
-Message-ID: <384229.rc1966521569@nixpkgs.nixlore.dev>
+Date: Sat, 22 Feb 2025 14:08:47 +0000
+Message-ID: <384229.rc1966521743@nixpkgs.nixlore.dev>
 In-Reply-To: <384229.rc1966519519@nixpkgs.nixlore.dev>
 References: <384229@nixpkgs.nixlore.dev> <384229.rc1966519519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384229#discussion_r1966521569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384229#discussion_r1966521743
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +2. Packages in `toolchain-latest` SHOULD NOT pin a toolchain version.
 
-Hm, I see your point, but how do we coordinate that? I think from a Go teams perspective, the package maintainers are responsible to update in time.
-
-Does golangci-lint break if compiled for with a newer Go toolchain before the updated? Or does it just not provide the needed support for that language version?
+The bump will also go through staging, so there should usually be some time for package maintainers to update before the bump reaches unstable.

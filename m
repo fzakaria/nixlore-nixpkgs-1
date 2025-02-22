@@ -1,15 +1,27 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mealie
-Date: Sat, 22 Feb 2025 17:14:56 +0000
-Message-ID: <383680.closed.1740244496@nixpkgs.nixlore.dev>
-In-Reply-To: <383680@nixpkgs.nixlore.dev>
-References: <383680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] openvscode-server: 1.88.1 -> 1.99.3
+Date: Sat, 22 Feb 2025 17:16:53 +0000
+Message-ID: <383648.rc1966561170@nixpkgs.nixlore.dev>
+In-Reply-To: <383648.patch.043453c44422@nixpkgs.nixlore.dev>
+References: <383648@nixpkgs.nixlore.dev> <383648.patch.043453c44422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383680
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383648#discussion_r1966561170
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/servers/openvscode-server/default.nix b/pkgs/servers/openvscode-server/default.nix
+> @@ -44,74 +35,67 @@ let
+> [...]
+> +          mkdir -p $out/$p
+> +          cp -r node_modules $out/$p/
+> +        )
+> +        done
+> +      '';
+> +
+> +  npm_config_nodedir = nodejs;
+> +  npm_config_node_gyp = "${nodejs}/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js";
+
+What is using these environment variables?

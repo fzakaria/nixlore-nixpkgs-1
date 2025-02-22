@@ -1,47 +1,65 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pip: 24.0 -> 25.0.1
-Date: Sat, 22 Feb 2025 16:42:46 +0000
-Message-ID: <384289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pip: 24.0 -> 25.0.1
+Date: Sat, 22 Feb 2025 16:42:47 +0000
+Message-ID: <384289.patch.1d2ff2e0b526@nixpkgs.nixlore.dev>
+In-Reply-To: <384289@nixpkgs.nixlore.dev>
+References: <384289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384289/commits/1d2ff2e0b5266ce0092b62605c51abd8717e4c44
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pypa/pip/releases/tag/25.0.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pip/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384289
-base-commit: c22f12e1af2f5d814150af03595081022b3c7929
+diff --git a/pkgs/development/python-modules/pip/default.nix b/pkgs/development/python-modules/pip/default.nix
+index eb946a955c67..8f4269b523fd 100644
+--- a/pkgs/development/python-modules/pip/default.nix
++++ b/pkgs/development/python-modules/pip/default.nix
+@@ -10,6 +10,7 @@
+ 
+   # docs
+   sphinx,
++  sphinx-issues,
+ 
+   # checks
+   freezegun,
+@@ -30,14 +31,14 @@
+ let
+   self = buildPythonPackage rec {
+     pname = "pip";
+-    version = "24.0";
++    version = "25.0.1";
+     format = "pyproject";
+ 
+     src = fetchFromGitHub {
+       owner = "pypa";
+-      repo = pname;
++      repo = "pip";
+       tag = version;
+-      hash = "sha256-yojk2T5wuPkS1OKusilj253AT+xyKwXCWKBNUEH2Mgo=";
++      hash = "sha256-V069rAL6U5KBnSc09LRCu0M7qQCH5NbMghVttlmIoRY=";
+     };
+ 
+     postPatch = ''
+@@ -53,6 +54,7 @@ let
+ 
+       # docs
+       sphinx
++      sphinx-issues
+     ];
+ 
+     outputs = [
+@@ -69,7 +71,7 @@ let
+       # sphinx.ext.intersphinx requires network connection or packaged object.inv files for python and pypug
+       # sphinxcontrib.towncrier is not currently packaged
+       for ext in sphinx.ext.intersphinx sphinx_copybutton sphinx_inline_tabs sphinxcontrib.towncrier myst_parser; do
+-        substituteInPlace html/conf.py --replace '"'$ext'",' ""
++        substituteInPlace html/conf.py --replace-fail '"'$ext'",' ""
+       done
+ 
+       PYTHONPATH=$src/src:$PYTHONPATH sphinx-build -v \

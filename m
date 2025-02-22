@@ -1,17 +1,26 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karmor: 1.3.0 -> 1.3.1
-Date: Sat, 22 Feb 2025 05:57:45 +0000
-Message-ID: <384114.r2634722915@nixpkgs.nixlore.dev>
-In-Reply-To: <384114@nixpkgs.nixlore.dev>
-References: <384114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2025.2.1 -> 2025.2.7
+Date: Sat, 22 Feb 2025 06:03:15 +0000
+Message-ID: <384154.c2676040210@nixpkgs.nixlore.dev>
+In-Reply-To: <384154@nixpkgs.nixlore.dev>
+References: <384154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384114#pullrequestreview-2634722915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384154#issuecomment-2676040210
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384154`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- mise

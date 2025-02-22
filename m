@@ -1,46 +1,52 @@
-From: "bpeetz" <bpeetz@users.noreply.github.com>
+From: "Benedikt Peetz" <benedikt.peetz@b-peetz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Rename maintainer `soispha` to `bpeetz`
-Date: Sat, 22 Feb 2025 18:21:07 +0000
-Message-ID: <384309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: move soispha to bpeetz
+Date: Sat, 22 Feb 2025 18:21:08 +0000
+Message-ID: <384309.patch.aed859a642a3@nixpkgs.nixlore.dev>
+In-Reply-To: <384309@nixpkgs.nixlore.dev>
+References: <384309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384309/commits/aed859a642a381d2209c944bac2e572c200f9f63
 X-GitHub-Login: bpeetz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have consolidated my accounts into one.
-Should I squash the two commits into one (as they effectively contain only one semantic change)?
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384309
-base-commit: c414ff73140fe4398d3d7752a9f18e65ef89fc93
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3d5ce0f4d991..2cac4860eb5c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3374,6 +3374,14 @@
+     githubId = 115711;
+     name = "bpaulin";
+   };
++  bpeetz = {
++    name = "Benedikt Peetz";
++    email = "benedikt.peetz@b-peetz.de";
++    matrix = "@soispha:vhack.eu";
++    github = "bpeetz";
++    githubId = 140968250;
++    keys = [ { fingerprint = "8321 ED3A 8DB9 99A5 1F3B  F80F F268 2914 EA42 DE26"; } ];
++  };
+   Br1ght0ne = {
+     email = "brightone@protonmail.com";
+     github = "Br1ght0ne";
+@@ -22031,14 +22039,6 @@
+     githubId = 7116239;
+     keys = [ { fingerprint = "E067 520F 5EF2 C175 3F60  50C0 BA46 725F 6A26 7442"; } ];
+   };
+-  soispha = {
+-    name = "Soispha";
+-    email = "soispha@vhack.eu";
+-    matrix = "@soispha:vhack.eu";
+-    github = "soispha";
+-    githubId = 132207423;
+-    keys = [ { fingerprint = "9606 FC74 9FCE 1636 0723  D4AD A5E9 4010 C3A6 42AD"; } ];
+-  };
+   solson = {
+     email = "scott@solson.me";
+     matrix = "@solson:matrix.org";

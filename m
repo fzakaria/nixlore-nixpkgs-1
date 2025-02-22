@@ -1,44 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqldef: 0.17.29 -> 0.17.32
-Date: Sat, 22 Feb 2025 18:24:29 +0000
-Message-ID: <384310.patch.8a1ae74cbeb5@nixpkgs.nixlore.dev>
-In-Reply-To: <384310@nixpkgs.nixlore.dev>
-References: <384310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] heroic-unwrapped: electron 32 -> electron 33
+Date: Sat, 22 Feb 2025 18:30:08 +0000
+Message-ID: <384308.c2676340926@nixpkgs.nixlore.dev>
+In-Reply-To: <384308@nixpkgs.nixlore.dev>
+References: <384308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384310/commits/8a1ae74cbeb5aead78519ba7630874d34e95812c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384308#issuecomment-2676340926
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqldef/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sq/sqldef/package.nix b/pkgs/by-name/sq/sqldef/package.nix
-index 7c9e3c76ae50..616fce99a028 100644
---- a/pkgs/by-name/sq/sqldef/package.nix
-+++ b/pkgs/by-name/sq/sqldef/package.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule rec {
-   pname = "sqldef";
--  version = "0.17.29";
-+  version = "0.17.32";
- 
-   src = fetchFromGitHub {
-     owner = "sqldef";
-     repo = "sqldef";
-     rev = "v${version}";
--    hash = "sha256-+mk666M6VRSIer59IaiEMJ/Im6HdyQoWX2z9KHH/7jU=";
-+    hash = "sha256-xGFepNalT2UIIFYh9BQnFzvC1SxlcLDxMX+zGEutD+I=";
-   };
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-0dE90AjGmM0cUC0YUMLHqGnoxTzWchH96nhDYpdXxMw=";
-+  vendorHash = "sha256-AKYmE/nysDYyYsqfFleOpWw8DEp/587XI/NA1gv20BU=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384308`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- heroic
+- heroic-unwrapped

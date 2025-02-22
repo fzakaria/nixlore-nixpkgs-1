@@ -1,49 +1,36 @@
-From: "zoenglinghou" <zoenglinghou@users.noreply.github.com>
+From: "Linghao Zhang" <linghao.zhang@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] golden-cheetah-bin: correctly (unset) env variable in .desktop file
-Date: Sat, 22 Feb 2025 08:45:38 +0000
-Message-ID: <384178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] golden-cheetah-bin: correctly (unset) env variable in .desktop file
+Date: Sat, 22 Feb 2025 08:45:39 +0000
+Message-ID: <384178.patch.daec02141c55@nixpkgs.nixlore.dev>
+In-Reply-To: <384178@nixpkgs.nixlore.dev>
+References: <384178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384178/commits/daec02141c5524ec516caa3e3a647598e27a373a
 X-GitHub-Login: zoenglinghou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current desktop file does not work with `gio launch` or popular `dmenu` implementations.
+The current desktop file does not work with gio launch or popular dmenu
+implementations.
 
-To correctly set `QT_PLUGIN_PATH` in the desktop file, we need to prefix the `Exec` entry with the `env` command.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+To correctly set QT_PLUGIN_PATH in the desktop file, we need to prefix
+the Exec entry with the env command.
 ---
+ pkgs/by-name/go/golden-cheetah-bin/linux.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384178
-base-commit: 6d89ccd7dfe21578af1b97a2c002eb47b86cd98b
+diff --git a/pkgs/by-name/go/golden-cheetah-bin/linux.nix b/pkgs/by-name/go/golden-cheetah-bin/linux.nix
+index 01c5a7e71af3..11a13e5f461b 100644
+--- a/pkgs/by-name/go/golden-cheetah-bin/linux.nix
++++ b/pkgs/by-name/go/golden-cheetah-bin/linux.nix
+@@ -30,7 +30,7 @@ appimageTools.wrapType2 rec {
+     mkdir -p $out/share/pixmaps
+     cp ${appimageContents}/GoldenCheetah.desktop $out/share/applications/
+     substituteInPlace $out/share/applications/GoldenCheetah.desktop --replace-fail \
+-      "Exec=GoldenCheetah" "Exec=QT_PLUGIN_PATH= GoldenCheetah"
++      "Exec=GoldenCheetah" "Exec=env QT_PLUGIN_PATH= GoldenCheetah"
+     cp ${appimageContents}/gc.png $out/share/pixmaps/
+   '';
+   meta = {

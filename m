@@ -1,31 +1,49 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastfetch: fix propagation of vulkanSupport to CMake flag
-Date: Sat, 22 Feb 2025 12:00:09 +0000
-Message-ID: <384223.patch.fc68c70fa7fe@nixpkgs.nixlore.dev>
-In-Reply-To: <384223@nixpkgs.nixlore.dev>
-References: <384223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazygit: 0.46.0 -> 0.47.1
+Date: Sat, 22 Feb 2025 12:15:06 +0000
+Message-ID: <384220.c2676173097@nixpkgs.nixlore.dev>
+In-Reply-To: <384220@nixpkgs.nixlore.dev>
+References: <384220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384223/commits/fc68c70fa7fec8ce325561d1e5df09caca5de6e1
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384220#issuecomment-2676173097
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fastfetch/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fa/fastfetch/package.nix b/pkgs/by-name/fa/fastfetch/package.nix
-index 8ade4bb67234..c041790cc418 100644
---- a/pkgs/by-name/fa/fastfetch/package.nix
-+++ b/pkgs/by-name/fa/fastfetch/package.nix
-@@ -117,7 +117,7 @@ stdenv.mkDerivation (finalAttrs: {
-       (lib.cmakeBool "ENABLE_SYSTEM_YYJSON" true)
-       (lib.cmakeBool "ENABLE_GLX" x11Support)
-       (lib.cmakeBool "ENABLE_RPM" rpmSupport)
--      (lib.cmakeBool "ENABLE_VULKAN" x11Support)
-+      (lib.cmakeBool "ENABLE_VULKAN" vulkanSupport)
-       (lib.cmakeBool "ENABLE_WAYLAND" waylandSupport)
-       (lib.cmakeBool "ENABLE_X11" x11Support)
-       (lib.cmakeBool "ENABLE_XCB" x11Support)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 384220`
+
+Logs: https://github.com/MisileLab/nixpkgs-review-gha/actions/runs/13472737174
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lazygit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lazygit
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lazygit
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lazygit

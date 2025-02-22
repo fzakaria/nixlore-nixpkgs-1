@@ -1,17 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_cudatoolkit_12.4_=E2=86=92_12.6?=
-Date: Sat, 22 Feb 2025 13:12:00 +0000
-Message-ID: <374573.c2676193146@nixpkgs.nixlore.dev>
-In-Reply-To: <374573@nixpkgs.nixlore.dev>
-References: <374573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: set supportedArchitectures in yarn cache
+Date: Sat, 22 Feb 2025 16:25:34 +0000
+Message-ID: <374960.c2676291366@nixpkgs.nixlore.dev>
+In-Reply-To: <374960@nixpkgs.nixlore.dev>
+References: <374960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374573#issuecomment-2676193146
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374960#issuecomment-2676291366
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How about 12.8
-
-work being done in https://github.com/NixOS/nixpkgs/pull/384238
+I don't know about this stuff, but I see that @SuperSandro2000 has approved. Merging.

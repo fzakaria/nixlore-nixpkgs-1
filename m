@@ -1,17 +1,15 @@
-From: "hehongbo" <hehongbo@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/xen: declarative `libxenlight`, part I
-Date: Wed, 19 Feb 2025 00:54:37 +0000
-Message-ID: <363388.r2625389208@nixpkgs.nixlore.dev>
-In-Reply-To: <363388@nixpkgs.nixlore.dev>
-References: <363388@nixpkgs.nixlore.dev>
+Subject: Re: hardware.nvidia-container-toolkit.enable works not as intended
+Date: Sat, 22 Feb 2025 11:45:37 +0000
+Message-ID: <363505.c2676161868@nixpkgs.nixlore.dev>
+In-Reply-To: <363505@nixpkgs.nixlore.dev>
+References: <363505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363388#pullrequestreview-2625389208
-X-GitHub-Login: hehongbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363505#issuecomment-2676161868
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hehongbo <hehongbo@users.noreply.github.com>
+related to https://github.com/NixOS/nixpkgs/issues/371527

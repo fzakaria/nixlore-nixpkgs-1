@@ -1,15 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "xyven1" <xyven1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] treewide: migrate to pythonRelaxDepsHook
-Date: Sat, 22 Feb 2025 23:07:09 +0000
-Message-ID: <383991.c2676441098@nixpkgs.nixlore.dev>
-In-Reply-To: <383991@nixpkgs.nixlore.dev>
-References: <383991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sioyek: 2.0.0-unstable-2024-09-29 -> 2.0.0-unstable-2025-02-20
+Date: Sat, 22 Feb 2025 23:15:28 +0000
+Message-ID: <383982.c2676443147@nixpkgs.nixlore.dev>
+In-Reply-To: <383982@nixpkgs.nixlore.dev>
+References: <383982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383991#issuecomment-2676441098
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383982#issuecomment-2676443147
+X-GitHub-Login: xyven1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, one last conflict!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383982`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sioyek

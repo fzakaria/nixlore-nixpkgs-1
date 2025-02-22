@@ -1,59 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Skarlett" <Skarlett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grayjay: init at 5
-Date: Fri, 21 Feb 2025 23:41:11 +0000
-Message-ID: <368427.c2675826451@nixpkgs.nixlore.dev>
-In-Reply-To: <368427@nixpkgs.nixlore.dev>
-References: <368427@nixpkgs.nixlore.dev>
+Subject: Re: nixos: /run/opengl-driver/lib/gbm/dri_gbm.so not available
+Date: Sat, 22 Feb 2025 03:08:40 +0000
+Message-ID: <368379.c2675974167@nixpkgs.nixlore.dev>
+In-Reply-To: <368379@nixpkgs.nixlore.dev>
+References: <368379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368427#issuecomment-2675826451
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368379#issuecomment-2675974167
+X-GitHub-Login: Skarlett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, this package should have a desktop file installed as well since it doesn't come with one by default. 
+> > Either, don't use any unstable packages, or just move to unstable completely.
+> 
+> That's the kind of situation that makes me want to abandon NixOS. I am already moving as much as possible to Flatpak.
 
-```diff
-diff --git a/pkgs/by-name/gr/grayjay/package.nix b/pkgs/by-name/gr/grayjay/package.nix
-index 6f590fefcc7d..08b831318edc 100644
---- a/pkgs/by-name/gr/grayjay/package.nix
-+++ b/pkgs/by-name/gr/grayjay/package.nix
-@@ -27,6 +27,8 @@
-   libsecret,
-   gitUpdater,
-   autoPatchelfHook,
-+  makeDesktopItem,
-+  copyDesktopItems,
-   libgcc,
-   krb5,
- }:
-@@ -78,6 +80,18 @@ buildDotnetModule {
- 
-   nativeBuildInputs = [
-     autoPatchelfHook
-+    copyDesktopItems
-+  ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "Grayjay";
-+      exec = "Grayjay";
-+      icon = "grayjay";
-+      comment = "Cross platform media application for streaming and downloading media";
-+      desktopName = "Grayjay Desktop";
-+      categories = [ "Network" ];
-+    })
-   ];
- 
-   projectFile = [
-@@ -109,6 +123,8 @@ buildDotnetModule {
-     rm $out/lib/grayjay/Portable
-     ln -s /tmp/grayjay-launch $out/lib/grayjay/launch
-     ln -s /tmp/grayjay-cef-launch $out/lib/grayjay/cef/launch
-+    mkdir -p $out/share/icons/hicolor/scalable/apps
-+    ln -s $out/lib/grayjay/grayjay.png $out/share/icons/hicolor/scalable/apps/grayjay.png
-   '';
- 
-   makeWrapperArgs = [
-```
+There maybe a misunderstanding. 
+
+In this case JohnRTitor is correct that I am using unstable with stable mixed in, and also packaging my own source code along side of it. I hadn't realized until I thought about how my system was deployed, and the env I was working on.
+
+The opengl/mesa-loader is controlled at the operating system level, where programs dynamically link into it to run graphical applications.
+(flatpak will behave the same way).
+
+Perhaps you find their answer distasteful, but it is objectively correct.
+
+Feel free to reach out with anymore questions, or misunderstandings.
+@lucasew

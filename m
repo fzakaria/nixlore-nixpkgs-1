@@ -1,27 +1,21 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/systemd-resolved: add mDNS support option, open firewall
-Date: Sat, 22 Feb 2025 14:50:12 +0000
-Message-ID: <383973.c2676245103@nixpkgs.nixlore.dev>
+Date: Sat, 22 Feb 2025 14:55:13 +0000
+Message-ID: <383973.r2634852330@nixpkgs.nixlore.dev>
 In-Reply-To: <383973@nixpkgs.nixlore.dev>
 References: <383973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383973#issuecomment-2676245103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383973#pullrequestreview-2634852330
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM, provided that tests pass... which should be a non-issue, are there do not seem to be tests for the resolved module yet.  :sweat: 
 
-Command: `nixpkgs-review pr 383973`
+(I don't even know why OfBorg is attempting to test “nixos/systemd-resolved” ; I guess it tried extracting that from the PR's title for some reason?)
 
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>

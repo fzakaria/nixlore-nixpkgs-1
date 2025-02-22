@@ -1,77 +1,60 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "emaryn" <197520219+emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.hatch-babel: init at 0.1.2
-Date: Sat, 22 Feb 2025 17:19:03 +0000
-Message-ID: <384298.patch.1fcc0d977272@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pytr: 0.3.1 -> 0.4.1
+Date: Sat, 22 Feb 2025 17:19:04 +0000
+Message-ID: <384298.patch.9eb38166a742@nixpkgs.nixlore.dev>
 In-Reply-To: <384298@nixpkgs.nixlore.dev>
 References: <384298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384298/commits/1fcc0d977272aa89b18913c92d56db3b91e9180d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384298/commits/9eb38166a742da9651791845db0c97c20065fb10
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/hatch-babel/default.nix    | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/hatch-babel/default.nix
+ pkgs/by-name/py/pytr/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hatch-babel/default.nix b/pkgs/development/python-modules/hatch-babel/default.nix
-new file mode 100644
-index 000000000000..aa50b406e5ca
---- /dev/null
-+++ b/pkgs/development/python-modules/hatch-babel/default.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  babel,
-+  typing-extensions,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "hatch-babel";
-+  version = "0.1.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "NiklasRosenstein";
-+    repo = "hatch-babel";
-+    tag = version;
-+    hash = "sha256-qAVuT3NuHAh1ELWzBT3/kvrDdSHqdy/YINCfKgpSk8g=";
-+  };
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    babel
-+    typing-extensions
-+  ];
-+
-+  pythonImportsCheck = [ "hatch_babel" ];
-+
-+  meta = {
-+    description = "Hatch build-hook to compile Babel *.po files to *.mo files at build time";
-+    homepage = "https://github.com/NiklasRosenstein/hatch-babel";
-+    changelog = "https://github.com/NiklasRosenstein/hatch-babel/blob/${src.tag}/.changelog/${src.tag}.toml";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ed176858c674..e9324e4a9fb5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5868,6 +5868,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/py/pytr/package.nix b/pkgs/by-name/py/pytr/package.nix
+index b2657ae67607..5538b60ed159 100644
+--- a/pkgs/by-name/py/pytr/package.nix
++++ b/pkgs/by-name/py/pytr/package.nix
+@@ -8,19 +8,19 @@
  
-   hatchling = callPackage ../development/python-modules/hatchling { };
+ python3Packages.buildPythonApplication rec {
+   pname = "pytr";
+-  version = "0.3.1";
++  version = "0.4.1";
+   pyproject = true;
  
-+  hatch-babel = callPackage ../development/python-modules/hatch-babel { };
+   src = fetchFromGitHub {
+     owner = "pytr-org";
+     repo = "pytr";
+     tag = "v${version}";
+-    hash = "sha256-OFONjJXKkfb6+bQx5fhsadjm9WG62FISznnWL9IEY7I=";
++    hash = "sha256-uWG8q6H6q54v3Iq5LOkr7zi5rds+y13O0ai9R9QySdI=";
+   };
+ 
+   build-system = with python3Packages; [
+-    babel
+-    setuptools
++    hatchling
++    hatch-babel
+   ];
+ 
+   dependencies = with python3Packages; [
+@@ -46,10 +46,12 @@ python3Packages.buildPythonApplication rec {
+ 
+   nativeCheckInputs = [ versionCheckHook ];
+ 
++  versionCheckProgramArg = "--version";
 +
-   hatch-fancy-pypi-readme = callPackage ../development/python-modules/hatch-fancy-pypi-readme { };
+   pythonImportsCheck = [ "pytr" ];
  
-   hatch-jupyter-builder = callPackage ../development/python-modules/hatch-jupyter-builder { };
+   meta = {
+-    changelog = "https://github.com/pytr-org/pytr/releases/tag/v${version}";
++    changelog = "https://github.com/pytr-org/pytr/releases/tag/${src.tag}";
+     description = "Use TradeRepublic in terminal and mass download all documents";
+     homepage = "https://github.com/pytr-org/pytr";
+     license = lib.licenses.mit;

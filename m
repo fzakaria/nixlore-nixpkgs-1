@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xsnow: 3.7.9 -> 3.8.3
-Date: Sat, 22 Feb 2025 07:12:54 +0000
-Message-ID: <371403.merged.1740208374@nixpkgs.nixlore.dev>
-In-Reply-To: <371403@nixpkgs.nixlore.dev>
-References: <371403@nixpkgs.nixlore.dev>
+Subject: Re: Docker `--gpus all` hangs due to segfault in ibnvidia-container.so while `--device nvidia.com/gpu=all` is fine?
+Date: Sat, 22 Feb 2025 11:45:43 +0000
+Message-ID: <371527.c2676161902@nixpkgs.nixlore.dev>
+In-Reply-To: <371527@nixpkgs.nixlore.dev>
+References: <371527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371403
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371527#issuecomment-2676161902
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c559d5a5a7d62443787a5e2b5b687e4534f9ce21.
+related to https://github.com/NixOS/nixpkgs/issues/363505

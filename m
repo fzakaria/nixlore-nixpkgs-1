@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proselint: migrate to by-name, modernize, adopt
-Date: Sat, 22 Feb 2025 00:49:13 +0000
-Message-ID: <382117.merged.1740185353@nixpkgs.nixlore.dev>
-In-Reply-To: <382117@nixpkgs.nixlore.dev>
-References: <382117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildRustPackage: support fixed-point arguments via lib.extendMkDerivation
+Date: Sat, 22 Feb 2025 01:26:29 +0000
+Message-ID: <382550.r2634575626@nixpkgs.nixlore.dev>
+In-Reply-To: <382550@nixpkgs.nixlore.dev>
+References: <382550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382117
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382550#pullrequestreview-2634575626
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a35a74906e68e442dad81667090c0edf1b7de5c.
+Approved.
+
+Reviewed-by: lf- <lf-@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sioyek: 2.0.0-unstable-2024-09-29 -> sioyek3-alpha0-unstable-2025-02-20
-Date: Fri, 21 Feb 2025 16:09:37 +0000
-Message-ID: <358123.c2674957520@nixpkgs.nixlore.dev>
-In-Reply-To: <358123@nixpkgs.nixlore.dev>
-References: <358123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readline: add library symlinks on OpenBSD
+Date: Sat, 22 Feb 2025 16:16:49 +0000
+Message-ID: <358074.merged.1740241009@nixpkgs.nixlore.dev>
+In-Reply-To: <358074@nixpkgs.nixlore.dev>
+References: <358074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358123#issuecomment-2674957520
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358074
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hakan-demirli opened https://github.com/NixOS/nixpkgs/pull/383982.
+Merged into staging as 10315b6ecacb18d5aed0843744454f82f10c7416.

@@ -1,48 +1,87 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] giada: 1.0.0 -> 1.1.1
-Date: Sat, 22 Feb 2025 21:10:46 +0000
-Message-ID: <384346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] giada: 1.0.0 -> 1.1.1
+Date: Sat, 22 Feb 2025 21:10:47 +0000
+Message-ID: <384346.patch.96f5dbef8a6d@nixpkgs.nixlore.dev>
+In-Reply-To: <384346@nixpkgs.nixlore.dev>
+References: <384346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384346/commits/96f5dbef8a6d654a6d0fa4bd80f1beac47460c87
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix : https://github.com/NixOS/nixpkgs/issues/380259
-Diff : https://github.com/monocasual/giada/compare/1.0.0...1.1.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gi/giada/package.nix | 38 +++++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384346
-base-commit: 3f007172c94b977583b56f72518536319c3fde34
+diff --git a/pkgs/by-name/gi/giada/package.nix b/pkgs/by-name/gi/giada/package.nix
+index fc875f7685dc..5607f69ba173 100644
+--- a/pkgs/by-name/gi/giada/package.nix
++++ b/pkgs/by-name/gi/giada/package.nix
+@@ -21,17 +21,22 @@
+   libvorbis,
+   libopus,
+   nlohmann_json,
++  expat,
++  libGL,
++  curl,
++  webkitgtk_4_1,
++  gtk3,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "giada";
+-  version = "1.0.0";
++  version = "1.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "monocasual";
+     repo = "giada";
+-    rev = finalAttrs.version;
+-    hash = "sha256-vTOUS9mI4B3yRNnM2dNCH7jgMuD3ztdhe1FMgXUIt58=";
++    tag = finalAttrs.version;
++    hash = "sha256-t24S8tmx9VFcpEwe5EzoMQ7xhX8dj92Mq43gaWc+C50=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -51,22 +56,27 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs =
+     [
+-      rtmidi
++      alsa-lib
++      curl
++      expat
++      flac
+       fltk
+       fmt
+-      libmpg123
+-      libsndfile
+-      libsamplerate
+-      nlohmann_json
+-      alsa-lib
+-      libXpm
+-      libpulseaudio
++      gtk3
+       jack2
+-      flac
++      libGL
++      libXpm
++      libXrandr
+       libogg
+-      libvorbis
+       libopus
+-      libXrandr
++      libpulseaudio
++      libsamplerate
++      libsndfile
++      libvorbis
++      libmpg123
++      nlohmann_json
++      rtmidi
++      webkitgtk_4_1
+     ]
+     ++ lib.optionals (stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isFreeBSD) [
+       fontconfig

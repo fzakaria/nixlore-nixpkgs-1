@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.semchunk: 3.0.1 -> 3.1.1
-Date: Sat, 22 Feb 2025 16:57:47 +0000
-Message-ID: <384073.merged.1740243467@nixpkgs.nixlore.dev>
-In-Reply-To: <384073@nixpkgs.nixlore.dev>
-References: <384073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mutt: 2.2.13 -> 2.2.14
+Date: Sat, 22 Feb 2025 16:59:15 +0000
+Message-ID: <384278.c2676307124@nixpkgs.nixlore.dev>
+In-Reply-To: <384278@nixpkgs.nixlore.dev>
+References: <384278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384073
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384278#issuecomment-2676307124
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c22e595d0ab9a9fce061d62193f0048213ab699.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384278`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- grepm
+- mutt
+- mutt.doc
+- mutt.info

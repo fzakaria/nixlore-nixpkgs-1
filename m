@@ -1,90 +1,84 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python312Packages.quil: 0.13.2 -> 0.15.3
-Date: Sat, 22 Feb 2025 12:50:09 +0000
-Message-ID: <384232.patch.126a79f8185f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python312Packages.pyquil: 4.15.0 -> 4.16.0
+Date: Sat, 22 Feb 2025 12:50:10 +0000
+Message-ID: <384232.patch.d9a219920590@nixpkgs.nixlore.dev>
 In-Reply-To: <384232@nixpkgs.nixlore.dev>
 References: <384232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384232/commits/126a79f8185f5963bca481f91aee7db8a7a74eb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384232/commits/d9a219920590f09503edc0ac1af22607094d4351
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rigetti/quil-rs/compare/quil-py/v0.13.2...quil-py/v0.15.3
+Diff: https://github.com/rigetti/pyquil/compare/refs/tags/v4.15.0...v4.16.0
 
-Changelog: https://github.com/rigetti/quil-rs/blob/quil-py/v0.15.3/quil-py/CHANGELOG.md
+Changelog: https://github.com/rigetti/pyquil/blob/v4.16.0/CHANGELOG.md
 ---
- .../python-modules/quil/default.nix           | 24 +++++++------------
- 1 file changed, 8 insertions(+), 16 deletions(-)
+ .../python-modules/pyquil/default.nix           | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/quil/default.nix b/pkgs/development/python-modules/quil/default.nix
-index 4582a636090f..2c097fc86043 100644
---- a/pkgs/development/python-modules/quil/default.nix
-+++ b/pkgs/development/python-modules/quil/default.nix
-@@ -1,33 +1,32 @@
+diff --git a/pkgs/development/python-modules/pyquil/default.nix b/pkgs/development/python-modules/pyquil/default.nix
+index 0e2d63d80c50..b082e3172ff3 100644
+--- a/pkgs/development/python-modules/pyquil/default.nix
++++ b/pkgs/development/python-modules/pyquil/default.nix
+@@ -1,8 +1,9 @@
  {
    lib,
--  stdenv,
    buildPythonPackage,
--  pythonOlder,
-+  pythonAtLeast,
+-  deprecated,
    fetchFromGitHub,
-   rustPlatform,
-   numpy,
++
++  deprecated,
+   ipython,
+   matplotlib-inline,
+   nest-asyncio,
+@@ -13,7 +14,6 @@
+   pytest-asyncio,
+   pytest-mock,
    pytestCheckHook,
-   syrupy,
--  libiconv,
- }:
+-  pythonOlder,
+   qcs-sdk-python,
+   respx,
+   rpcq,
+@@ -25,21 +25,20 @@
  
  buildPythonPackage rec {
-   pname = "quil";
--  version = "0.13.2";
-+  version = "0.15.3";
+   pname = "pyquil";
+-  version = "4.15.0";
++  version = "4.16.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
-+  # error: the configured Python interpreter version (3.13) is newer than PyO3's maximum supported version (3.12)
-+  disabled = pythonAtLeast "3.13";
- 
+-  disabled = pythonOlder "3.9";
+-
    src = fetchFromGitHub {
      owner = "rigetti";
-     repo = "quil-rs";
--    rev = "quil-py/v${version}";
--    hash = "sha256-Hapj90F5IloyW7MyeTg95rlUfb4JiZdtz1HuJVxlk/c=";
-+    tag = "quil-py/v${version}";
-+    hash = "sha256-55NfQlpeqp0je9MpTeQdVyhZ8C16lZJKM43PTsQY5nc=";
+     repo = "pyquil";
+     tag = "v${version}";
+-    hash = "sha256-zRXIMSgcFlTZQ5Y/1pSC30ZhvKj1Pn1+7SbTetEdzio=";
++    hash = "sha256-6nJ0eozqbzHDF3e/Q/bVJnng1b+LUL2tsv4X7sWE9/0=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-yfO1/ChiFYTB/LWCc9CR3lBzU71FEos+jjkHVoJyoeI=";
-+    hash = "sha256-hMvbbJulJaR5Qy7LS4H9CyiAoQWoPMNxxVzmwD9aYTQ=";
+   pythonRelaxDeps = [
+     "lark"
+     "networkx"
++    "numpy"
+     "packaging"
+     "qcs-sdk-python"
+     "rpcq"
+@@ -75,11 +74,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "pyquil" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Python library for creating Quantum Instruction Language (Quil) programs";
+     homepage = "https://github.com/rigetti/pyquil";
+     changelog = "https://github.com/rigetti/pyquil/blob/v${version}/CHANGELOG.md";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ fab ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
    };
- 
-   buildAndTestSubdir = "quil-py";
-@@ -37,8 +36,6 @@ buildPythonPackage rec {
-     rustPlatform.maturinBuildHook
-   ];
- 
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
--
-   dependencies = [ numpy ];
- 
-   pythonImportsCheck = [
-@@ -53,13 +50,8 @@ buildPythonPackage rec {
-     syrupy
-   ];
- 
--  disabledTests = [
--    # Syrupy snapshot needs to be regenerated
--    "test_filter_instructions"
--  ];
--
-   meta = {
--    changelog = "https://github.com/rigetti/quil-rs/blob/${src.rev}/quil-py/CHANGELOG.md";
-+    changelog = "https://github.com/rigetti/quil-rs/blob/quil-py/v${version}/quil-py/CHANGELOG.md";
-     description = "Python package for building and parsing Quil programs";
-     homepage = "https://github.com/rigetti/quil-rs/tree/main/quil-py";
-     license = lib.licenses.asl20;
+ }

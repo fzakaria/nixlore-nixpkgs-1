@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite-cli: 1.4.11 -> 1.5.3
-Date: Sat, 22 Feb 2025 07:18:08 +0000
-Message-ID: <376573.merged.1740208688@nixpkgs.nixlore.dev>
-In-Reply-To: <376573@nixpkgs.nixlore.dev>
-References: <376573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termplay: remove
+Date: Sat, 22 Feb 2025 12:43:43 +0000
+Message-ID: <376671.c2676183178@nixpkgs.nixlore.dev>
+In-Reply-To: <376671@nixpkgs.nixlore.dev>
+References: <376671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376573
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376671#issuecomment-2676183178
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3888b0db7953d5686f10b2d5b525e268a26a268c.
+The real reason is that it uses `cargo` in an old way no longer suitable for preferred tooling in Nixpkgs?

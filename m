@@ -1,27 +1,39 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "the-sun-will-rise-tomorrow" <the-sun-will-rise-tomorrow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs: revamp and test compatible Kernel versions
-Date: Wed, 19 Feb 2025 05:22:10 +0000
-Message-ID: <352399.rc1960970302@nixpkgs.nixlore.dev>
-In-Reply-To: <352399.rc1929588318@nixpkgs.nixlore.dev>
-References: <352399@nixpkgs.nixlore.dev> <352399.rc1929588318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cifs-utils: add optional dependencies
+Date: Sat, 22 Feb 2025 16:20:37 +0000
+Message-ID: <352406.c2676289121@nixpkgs.nixlore.dev>
+In-Reply-To: <352406@nixpkgs.nixlore.dev>
+References: <352406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352399#discussion_r1960970302
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352406#issuecomment-2676289121
+X-GitHub-Login: the-sun-will-rise-tomorrow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
-> @@ -137,6 +155,14 @@ let
-> [...]
-> +        ''
-> +        + ''
-> +          echo 'Supported Kernel versions:'
-> +          grep '^Linux-' META
-> +          echo 'Checking kernelMinSupportedMajorMinor is correct...'
-> +          grep --quiet '^Linux-Minimum: *${lib.escapeRegex kernelMinSupportedMajorMinor}$' META
-> +          echo 'Checking kernelMaxSupportedMajorMinor is correct...'
-> +          grep --quiet '^Linux-Maximum: *${lib.escapeRegex kernelMaxSupportedMajorMinor}$' META
+Hi @SuperSandro2000 ,
 
-Changing MaxBuildable won’t change MaxSupported, so MaxSupported should still match what is in META. Setting MaxBuildable only means we maybe don’t set `meta.broken = true` even though it is unsupported.
+I think this change caused a regression, though the situation in which it manifests is a little obscure, so I'm not sure if it's worth filing an issue.
+
+It's useful to be able to set up unprivileged CIFS mounts. I.e. this is a mount which is declared in fstab with the `user` option, so users can mount or unmount a CIFS share without requiring root privileges.
+
+This works on Arch Linux but did not work on NixOS. I discovered that this was because on NixOS, `mount.cifs` does not have a setuid wrapper, whereas on Arch Linux, `/usr/bin/mount.cifs` has the setuid bit. So, I added
+
+```nix
+    security.wrappers."mount.cifs" = {
+      program = "mount.cifs";
+      source = "${lib.getBin pkgs.cifs-utils}/bin/mount.cifs";
+      owner = "root";
+      group = "root";
+      setuid = true;
+    };
+```
+
+and it worked on NixOS too.
+
+However, this commit caused it to stop working again. It looks like providing the `setcap` dependency causes `mount.cifs` to drop capabilities right away so it can't even read any file that's specified in the `credentials` parameter.
+
+I'm not sure what's going on there, but it might be an upstream bug with `setcap` integration if it's dropping privileges before reading the `credentials` file. It doesn't work with either a root-readable or current-user-readable file. I'm not sure if unprivileged mounting is even supported by upstream, though if they support it, then it might just be a bug with the `setcap` integration.
+
+Perhaps you're more familiar with this situation and know of a more proper way to do unprivileged CIFS mounts on NixOS?

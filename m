@@ -1,17 +1,27 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.150.0 -> 3.151.0
-Date: Sat, 22 Feb 2025 08:57:28 +0000
-Message-ID: <384023.c2676107496@nixpkgs.nixlore.dev>
-In-Reply-To: <384023@nixpkgs.nixlore.dev>
-References: <384023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] signal-desktop(aarch64-linux): 7.36.0 -> 7.46.0-1 from COPR
+Date: Sat, 22 Feb 2025 09:12:08 +0000
+Message-ID: <384032.rc1966478917@nixpkgs.nixlore.dev>
+In-Reply-To: <384032.rc1966460468@nixpkgs.nixlore.dev>
+References: <384032@nixpkgs.nixlore.dev> <384032.rc1966460468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384023#issuecomment-2676107496
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384032#discussion_r1966478917
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The most relevant change is https://github.com/pulumi/pulumi/pull/18618, which fixes schema caching when using immutable installation directory.
+> diff --git a/pkgs/by-name/si/signal-desktop/signal-desktop-aarch64.nix b/pkgs/by-name/si/signal-desktop/signal-desktop-aarch64.nix
+> @@ -1,8 +1,16 @@
+> [...]
+> -  version = "7.36.0";
+> -  url = "https://github.com/0mniteck/Signal-Desktop-Mobian/raw/${version}/builds/release/signal-desktop_${version}_arm64.deb";
+> -  hash = "sha256-nmAqFDw35pdZg5tiq9MUlqXnbRLRkSOX9SWhccnE2Xw=";
+> +  libdir = "usr/lib64/${pname}";
+> +  bindir = "usr/bin";
+> +  extractPkg = ''
+> +    mkdir -p $out
+> +    rpm2cpio $downloadedFile | cpio -imvdD"$out"
 
-Note that `pulumi-yaml` (that benefits from this change) does not yet use pulumi version with this PR (see also https://github.com/pulumi/pulumi-yaml/pull/726#discussion_r1966465833). I’m not aware of other plugins that are affect by this change.
+Done

@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gitkraken:_10.6.3_=E2=86=92_10.7.0?=
-Date: Fri, 21 Feb 2025 23:01:51 +0000
-Message-ID: <381244.merged.1740178911@nixpkgs.nixlore.dev>
-In-Reply-To: <381244@nixpkgs.nixlore.dev>
-References: <381244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cava: 0.10.3 -> 0.10.4
+Date: Sat, 22 Feb 2025 07:22:19 +0000
+Message-ID: <381326.merged.1740208939@nixpkgs.nixlore.dev>
+In-Reply-To: <381326@nixpkgs.nixlore.dev>
+References: <381326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381244
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381326
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83a49da3293275cacc4eb9a408e07793d369cdc9.
+Merged into master as a3de310d625776b85b32e6c818b16e830985c359.

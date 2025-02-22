@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pytr: 0.3.1 -> 0.4.1; python312Packages.hatch-babel: init at 0.1.2
-Date: Sat, 22 Feb 2025 17:32:46 +0000
-Message-ID: <384298.rc1966565330@nixpkgs.nixlore.dev>
+Date: Sat, 22 Feb 2025 17:35:57 +0000
+Message-ID: <384298.rc1966565779@nixpkgs.nixlore.dev>
 In-Reply-To: <384298.rc1966563411@nixpkgs.nixlore.dev>
 References: <384298@nixpkgs.nixlore.dev> <384298.rc1966563411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384298#discussion_r1966565330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384298#discussion_r1966565779
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    changelog = "https://github.com/NiklasRosenstein/hatch-babel/blob/${src.tag}/.changelog/${src.tag}.toml";
 > +    license = lib.licenses.unfree;
 
-Exactly. That means its unlicensed.
+Oh, hmmm. You are right. My apologies.

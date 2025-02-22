@@ -1,15 +1,23 @@
-From: "Rhys-T" <Rhys-T@users.noreply.github.com>
+From: "DCsunset" <DCsunset@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] noBrokenSymlinks: check for unreadable symlinks
-Date: Fri, 21 Feb 2025 23:57:31 +0000
-Message-ID: <380683.c2675843098@nixpkgs.nixlore.dev>
-In-Reply-To: <380683@nixpkgs.nixlore.dev>
-References: <380683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Stirling 0.33.1 -> 0.43.1 and minor improvments
+Date: Sat, 22 Feb 2025 03:12:27 +0000
+Message-ID: <380655.rc1966411025@nixpkgs.nixlore.dev>
+In-Reply-To: <380655.patch.e2d71006be5b@nixpkgs.nixlore.dev>
+References: <380655@nixpkgs.nixlore.dev> <380655.patch.e2d71006be5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380683#issuecomment-2675843098
-X-GitHub-Login: Rhys-T
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380655#discussion_r1966411025
+X-GitHub-Login: DCsunset
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's showing that it's skipping some checks, and it kind of looks like it's interpreting the `noBrokenSymlinks: ` prefix on the PR title (or possibly the commit message) as a package name and failing to find it. Should I have named it differently? On the original issue, I went with `stdenv: ` since that was the closest thing I could find, but I forgot to do that here.
+> diff --git a/nixos/modules/services/web-apps/stirling-pdf.nix b/nixos/modules/services/web-apps/stirling-pdf.nix
+> @@ -110,7 +130,13 @@ in
+>          RestrictRealtime = true;
+>          SystemCallArchitectures = "native";
+>          SystemCallFilter = [
+
+Can you explain more about the change in the `SystemCallFilter`? Specifying `SystemCallFilter` as a list is different from using space-separated value, and it means that the following occurrences will add or delete the listed system calls from the previous set of the filtered system calls.
+
+(See more at https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#System%20Call%20Filtering)

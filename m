@@ -1,13 +1,13 @@
-From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/acme: Refactor setup process
-Date: Sat, 22 Feb 2025 19:37:09 +0000
-Message-ID: <355087.rc1966587693@nixpkgs.nixlore.dev>
+Date: Sat, 22 Feb 2025 21:10:24 +0000
+Message-ID: <355087.rc1966602318@nixpkgs.nixlore.dev>
 In-Reply-To: <355087.rc1957204505@nixpkgs.nixlore.dev>
 References: <355087@nixpkgs.nixlore.dev> <355087.rc1957204505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355087#discussion_r1966587693
-X-GitHub-Login: ThinkChaos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355087#discussion_r1966602318
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      } // selfsignServices));
 > +        // (lib.optionalAttrs cfg.preliminarySelfsigned selfsignServices);
 
-Not sure what you mean by wrapping here, but they're not needed since the function call is evaluated before `//`:
-```
-nix-repl> { a = 1; } // lib.optionalAttrs true { b = 1; }
-{
-  a = 1;
-  b = 1;
-}
-```
+Not sure what I meant either :sweat_smile:  I think I meant to say evaluating. Regardless - thanks for the explanation. Will change it.

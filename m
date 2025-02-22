@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "soispha" <soispha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: provide openbsd version number in host triple
-Date: Sat, 22 Feb 2025 16:26:58 +0000
-Message-ID: <358066.merged.1740241618@nixpkgs.nixlore.dev>
-In-Reply-To: <358066@nixpkgs.nixlore.dev>
-References: <358066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-termfilechooser: init at 0-unstable-2021-07-14
+Date: Sat, 22 Feb 2025 17:19:27 +0000
+Message-ID: <358205.c2676314837@nixpkgs.nixlore.dev>
+In-Reply-To: <358205@nixpkgs.nixlore.dev>
+References: <358205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358066
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358205#issuecomment-2676314837
+X-GitHub-Login: soispha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c22f12e1af2f5d814150af03595081022b3c7929.
+This is directly superseded by https://github.com/NixOS/nixpkgs/pull/372528.

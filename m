@@ -1,17 +1,17 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_discord-stable:_0.0.85_=E2=86=92_0.0.86?=
-Date: Sat, 22 Feb 2025 10:54:24 +0000
-Message-ID: <383708.r2634774051@nixpkgs.nixlore.dev>
-In-Reply-To: <383708@nixpkgs.nixlore.dev>
-References: <383708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-02-19
+Date: Sat, 22 Feb 2025 10:55:21 +0000
+Message-ID: <383747.c2676146026@nixpkgs.nixlore.dev>
+In-Reply-To: <383747@nixpkgs.nixlore.dev>
+References: <383747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383708#pullrequestreview-2634774051
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383747#issuecomment-2676146026
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This update seems fine from my tests. There is a new release out, but I'm leaning more towards merging this first and testing that later.
 
-Reviewed-by: Tert0 <Tert0@users.noreply.github.com>
+That said, I've also been thinking that there doesn't seem to be any major issues with updating xanmod, so why don't we merge releases first and then test as we go? This will allow us to keep up with upstream better and reduce security risks from having outdated kernels. Other kernels in nixpkgs seem to follow a similar pattern: "If it builds, it's good to merge".

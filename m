@@ -1,20 +1,18 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "gesperon" <gesperon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] signal-desktop(aarch64-linux): 7.36.0 -> 7.46.0-1 from COPR
-Date: Sat, 22 Feb 2025 09:12:22 +0000
-Message-ID: <384032.rc1966478952@nixpkgs.nixlore.dev>
-In-Reply-To: <384032.rc1966461580@nixpkgs.nixlore.dev>
-References: <384032@nixpkgs.nixlore.dev> <384032.rc1966461580@nixpkgs.nixlore.dev>
+Subject: Re: OfBorg stuck in: Subscribing to
+Date: Sat, 22 Feb 2025 09:21:19 +0000
+Message-ID: <383934.c2676116188@nixpkgs.nixlore.dev>
+In-Reply-To: <383934@nixpkgs.nixlore.dev>
+References: <383934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384032#discussion_r1966478952
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383934#issuecomment-2676116188
+X-GitHub-Login: gesperon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/signal-desktop/generic.nix b/pkgs/by-name/si/signal-desktop/generic.nix
-> @@ -101,6 +106,8 @@ stdenv.mkDerivation rec {
->      downloadToTemp = true;
->      nativeBuildInputs = [
+Closed and reopened the PR, new checks are still stuck:
 
-Done
+https://github.com/NixOS/nixpkgs/pull/383657/checks?check_run_id=37626838998
+https://github.com/NixOS/nixpkgs/pull/383657/checks?check_run_id=37626838483

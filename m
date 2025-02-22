@@ -1,13 +1,13 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix typos in comments
-Date: Sat, 22 Feb 2025 20:48:30 +0000
-Message-ID: <384334.c2676389437@nixpkgs.nixlore.dev>
-In-Reply-To: <384334@nixpkgs.nixlore.dev>
-References: <384334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.python-technove: 1.3.1 -> 1.3.2
+Date: Sat, 22 Feb 2025 20:48:36 +0000
+Message-ID: <384331.c2676389462@nixpkgs.nixlore.dev>
+In-Reply-To: <384331@nixpkgs.nixlore.dev>
+References: <384331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384334#issuecomment-2676389437
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384331#issuecomment-2676389462
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 384334`
+Command: `nixpkgs-review pr 384331`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- vimPluginsUpdater
+- home-assistant-component-tests.technove
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.python-technove
+- python312Packages.python-technove.dist
+- python313Packages.python-technove
+- python313Packages.python-technove.dist

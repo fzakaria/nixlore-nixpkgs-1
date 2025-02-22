@@ -1,19 +1,28 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmlive: 5.5.4 -> 5.5.7-unstable-2025-01-25
-Date: Sat, 22 Feb 2025 10:27:32 +0000
-Message-ID: <383748.r2634769401@nixpkgs.nixlore.dev>
-In-Reply-To: <383748@nixpkgs.nixlore.dev>
-References: <383748@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_discord-stable:_0.0.85_=E2=86=92_0.0.86?=
+Date: Sat, 22 Feb 2025 10:54:12 +0000
+Message-ID: <383708.c2676145714@nixpkgs.nixlore.dev>
+In-Reply-To: <383708@nixpkgs.nixlore.dev>
+References: <383708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383748#pullrequestreview-2634769401
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383708#issuecomment-2676145714
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Works for me on `x86_64-linux`
 
-diff LGTM and I have tested the built binary.
+## `nixpkgs-review` result
 
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383708`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- discord

@@ -1,41 +1,50 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/28] python313Packages.pyrympro: 0.0.8 -> 0.0.9
-Date: Sat, 22 Feb 2025 04:09:35 +0000
-Message-ID: <384144.patch.b38024eb55fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/28] python312Packages.pyvesync: 2.1.17 -> 2.18 (#380535)
+Date: Sat, 22 Feb 2025 04:09:36 +0000
+Message-ID: <384144.patch.2febcc207697@nixpkgs.nixlore.dev>
 In-Reply-To: <384144@nixpkgs.nixlore.dev>
 References: <384144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384144/commits/b38024eb55fe2bc8ee41b0890b503254bb675d4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384144/commits/2febcc2076979e81bdf6997f9754194f0c02cac1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OnFreund/pyrympro/compare/refs/tags/v0.0.8...v0.0.9
+https://github.com/webdjoe/pyvesync/releases/tag/2.18
 ---
- pkgs/development/python-modules/pyrympro/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyvesync/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyrympro/default.nix b/pkgs/development/python-modules/pyrympro/default.nix
-index a53c74cee613..ad276f76dd3c 100644
---- a/pkgs/development/python-modules/pyrympro/default.nix
-+++ b/pkgs/development/python-modules/pyrympro/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/pyvesync/default.nix b/pkgs/development/python-modules/pyvesync/default.nix
+index ff65cf8bfdb8..fbc5ae395b98 100644
+--- a/pkgs/development/python-modules/pyvesync/default.nix
++++ b/pkgs/development/python-modules/pyvesync/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "pyrympro";
--  version = "0.0.8";
-+  version = "0.0.9";
+   pname = "pyvesync";
+-  version = "2.1.17";
++  version = "2.1.18";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "OnFreund";
-     repo = "pyrympro";
-     tag = "v${version}";
--    hash = "sha256-mRvKLPgtBgmFDTHqra7GslxsgsJpQ2w/DE0Zgz5jujk=";
-+    hash = "sha256-+KgYdiVuX8Ycw0Odte/EXsoWiMaLmTU6zTeJCw9jwvs=";
+   disabled = pythonOlder "3.6";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "webdjoe";
+     repo = "pyvesync";
+     tag = version;
+-    hash = "sha256-h5pxoPtIZVfhSHyvCkde2uVMzNjqXEYaMM8+gsNMd/k=";
++    hash = "sha256-p46QVjJ8MzvsAu9JAQo4XN+z96arWLoJakdT81ITasU=";
    };
  
    build-system = [ setuptools ];
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python library to manage Etekcity Devices and Levoit Air Purifier";
+     homepage = "https://github.com/webdjoe/pyvesync";
+-    changelog = "https://github.com/webdjoe/pyvesync/releases/tag/${version}";
++    changelog = "https://github.com/webdjoe/pyvesync/releases/tag/${src.tag}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };

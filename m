@@ -1,15 +1,67 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rattler-build: 0.35.9 -> 0.36.0
-Date: Sat, 22 Feb 2025 23:04:52 +0000
-Message-ID: <384306.c2676440467@nixpkgs.nixlore.dev>
-In-Reply-To: <384306@nixpkgs.nixlore.dev>
-References: <384306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.more-properties: cleanup & disable on python >= 3.13
+Date: Sat, 22 Feb 2025 23:05:10 +0000
+Message-ID: <384354.c2676440563@nixpkgs.nixlore.dev>
+In-Reply-To: <384354@nixpkgs.nixlore.dev>
+References: <384354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384306#issuecomment-2676440467
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384354#issuecomment-2676440563
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384354`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- python312Packages.dataclasses-serialization
+- python312Packages.dataclasses-serialization.dist
+- python312Packages.more-properties
+- python312Packages.more-properties.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- python312Packages.dataclasses-serialization
+- python312Packages.dataclasses-serialization.dist
+- python312Packages.more-properties
+- python312Packages.more-properties.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- python312Packages.dataclasses-serialization
+- python312Packages.dataclasses-serialization.dist
+- python312Packages.more-properties
+- python312Packages.more-properties.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- python312Packages.dataclasses-serialization
+- python312Packages.dataclasses-serialization.dist
+- python312Packages.more-properties
+- python312Packages.more-properties.dist

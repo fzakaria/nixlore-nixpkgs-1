@@ -1,41 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/28] python313Packages.pyhive-integration: 1.0.1 -> 1.0.2
-Date: Sat, 22 Feb 2025 04:09:33 +0000
-Message-ID: <384144.patch.25b2932bd50e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/28] python313Packages.pyprosegur: 0.0.12 -> 0.0.14
+Date: Sat, 22 Feb 2025 04:09:34 +0000
+Message-ID: <384144.patch.10b9252a7897@nixpkgs.nixlore.dev>
 In-Reply-To: <384144@nixpkgs.nixlore.dev>
 References: <384144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384144/commits/25b2932bd50eaf9d58418f75524ae4dbc1fda9dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384144/commits/10b9252a78971eca5dfe36a8e9a3987e3185234f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Pyhass/Pyhiveapi/releases/tag/v1.0.2
+https://github.com/dgomes/pyprosegur/releases/tag/0.0.13
+https://github.com/dgomes/pyprosegur/releases/tag/0.0.14
 ---
- .../development/python-modules/pyhive-integration/default.nix | 4 ++--
+ pkgs/development/python-modules/pyprosegur/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyhive-integration/default.nix b/pkgs/development/python-modules/pyhive-integration/default.nix
-index 61e7a1cb14bf..29319768f1c3 100644
---- a/pkgs/development/python-modules/pyhive-integration/default.nix
-+++ b/pkgs/development/python-modules/pyhive-integration/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/pyprosegur/default.nix b/pkgs/development/python-modules/pyprosegur/default.nix
+index f1f9585147f6..2e392f9cfa2d 100644
+--- a/pkgs/development/python-modules/pyprosegur/default.nix
++++ b/pkgs/development/python-modules/pyprosegur/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "pyhive-integration";
--  version = "1.0.1";
-+  version = "1.0.2";
+   pname = "pyprosegur";
+-  version = "0.0.12";
++  version = "0.0.14";
    pyproject = true;
  
-   disabled = pythonOlder "3.6";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "Pyhass";
-     repo = "Pyhiveapi";
-     tag = "v${version}";
--    hash = "sha256-/Q6nQb6JyjjWJv7Yj+EJdqOMy+j3cYPIkRpXa3Q48Oo=";
-+    hash = "sha256-lfBr889s6NHcos/kdzQa9HJEcQ4dfCEMjuLYiLzesfE=";
+   disabled = pythonOlder "3.7";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "dgomes";
+     repo = "pyprosegur";
+     tag = version;
+-    hash = "sha256-A223aafa0eXNBVd2cVVV7p2wXg4Z2rcoggM3czmRsOE=";
++    hash = "sha256-FMkz5zZ5+607gfmw4KRmCgfR+TJF2JGLRVEUzZAjTrc=";
    };
  
-   postPatch = ''
+   build-system = [ setuptools ];

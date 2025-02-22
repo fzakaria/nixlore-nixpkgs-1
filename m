@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pylyzer: 0.0.80 -> 0.0.81
-Date: Sat, 22 Feb 2025 10:05:58 +0000
-Message-ID: <384191.merged.1740218758@nixpkgs.nixlore.dev>
-In-Reply-To: <384191@nixpkgs.nixlore.dev>
-References: <384191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdi: 1.8.1 -> 1.8.2
+Date: Sat, 22 Feb 2025 10:06:17 +0000
+Message-ID: <384169.merged.1740218777@nixpkgs.nixlore.dev>
+In-Reply-To: <384169@nixpkgs.nixlore.dev>
+References: <384169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384169
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 935dc366eca2b693dafe3a0de8d35c82f22a61c0.
+Merged into master as e26948d514afb7e08b882a121ce7514aa230bc97.

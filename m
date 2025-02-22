@@ -1,17 +1,22 @@
 From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/radarr,lidarr,readarr,whisparr,prowlarr: add settings option
-Date: Sat, 22 Feb 2025 00:51:49 +0000
-Message-ID: <384052.r2634540691@nixpkgs.nixlore.dev>
+Date: Sat, 22 Feb 2025 00:54:53 +0000
+Message-ID: <384052.c2675893646@nixpkgs.nixlore.dev>
 In-Reply-To: <384052@nixpkgs.nixlore.dev>
 References: <384052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384052#pullrequestreview-2634540691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384052#issuecomment-2675893646
 X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this servarr directory, I feel it makes more sense to move the module files into it so they're all together.
+> I think I'd care mainly if there was a way to set the various client API keys declaratively in Prowlarr, but that's not really doable from what I understand (except maybe if I hacked it in with some custom SQLite invocations...).
 
-As an added bonus, I'd suggest you could do a fairly simple nixos test which sets the API key and tries to hit the API with curl. I did something very similar in the autobrr PR I did a few days ago.
+
+It is if we script the API! I have a WIP implemention of that in my private config, I can push it tomorrow if you're interested. Something like configarr or recyclarr might work here too.
+
+All in all it's about a 40-line python script though, and most of it is just niceties. It's really not complex.
+
+However I'd say we really shouldn't block this PR on that. I can make a PR later with that if I can get it working well enough.

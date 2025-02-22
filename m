@@ -1,47 +1,71 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.mypy: 1.14.1 -> 1.15.0
-Date: Sat, 22 Feb 2025 13:59:54 +0000
-Message-ID: <384252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.mypy: refactor
+Date: Sat, 22 Feb 2025 13:59:55 +0000
+Message-ID: <384252.patch.f5dbdc9a4e67@nixpkgs.nixlore.dev>
+In-Reply-To: <384252@nixpkgs.nixlore.dev>
+References: <384252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384252/commits/f5dbdc9a4e6771211764c11496ae439e073f4d59
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python/mypy/releases/tag/v1.15.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/mypy/default.nix           | 28 +++++++++----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384252
-base-commit: 32b51772429e5ab860d99b0a4d72f6d9dff721b7
+diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
+index 780a3ce968dd..1cf9a2a237e7 100644
+--- a/pkgs/development/python-modules/mypy/default.nix
++++ b/pkgs/development/python-modules/mypy/default.nix
+@@ -44,10 +44,6 @@ buildPythonPackage rec {
+     hash = "sha256-Ha7icLFc4BL7a3NECcwX4dtWmkXctANCqu/IbrEnmjw=";
+   };
+ 
+-  passthru.updateScript = gitUpdater {
+-    rev-prefix = "v";
+-  };
+-
+   build-system = [
+     mypy-extensions
+     setuptools
+@@ -67,13 +63,14 @@ buildPythonPackage rec {
+     reports = [ lxml ];
+   };
+ 
+-  # Compile mypy with mypyc, which makes mypy about 4 times faster. The compiled
+-  # version is also the default in the wheels on Pypi that include binaries.
+-  # is64bit: unfortunately the build would exhaust all possible memory on i686-linux.
+-  env.MYPY_USE_MYPYC = stdenv.buildPlatform.is64bit;
+-
+-  # when testing reduce optimisation level to reduce build time by 20%
+-  env.MYPYC_OPT_LEVEL = 1;
++  env = {
++    # Compile mypy with mypyc, which makes mypy about 4 times faster. The compiled
++    # version is also the default in the wheels on Pypi that include binaries.
++    # is64bit: unfortunately the build would exhaust all possible memory on i686-linux.
++    MYPY_USE_MYPYC = stdenv.buildPlatform.is64bit;
++    # when testing reduce optimisation level to reduce build time by 20%
++    MYPYC_OPT_LEVEL = 1;
++  };
+ 
+   pythonImportsCheck =
+     [
+@@ -124,9 +121,12 @@ buildPythonPackage rec {
+       "mypyc/test/test_run.py"
+     ];
+ 
+-  passthru.tests = {
+-    # Failing typing checks on the test-driver result in channel blockers.
+-    inherit (nixosTests) nixos-test-driver;
++  passthru = {
++    updateScript = gitUpdater { rev-prefix = "v"; };
++    tests = {
++      # Failing typing checks on the test-driver result in channel blockers.
++      inherit (nixosTests) nixos-test-driver;
++    };
+   };
+ 
+   meta = {

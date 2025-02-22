@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.3.75 -> 0.3.85
-Date: Sat, 22 Feb 2025 16:33:51 +0000
-Message-ID: <383884.c2676294582@nixpkgs.nixlore.dev>
-In-Reply-To: <383884@nixpkgs.nixlore.dev>
-References: <383884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: 4.10.3 -> 4.10.4
+Date: Sat, 22 Feb 2025 16:41:25 +0000
+Message-ID: <384045.c2676297881@nixpkgs.nixlore.dev>
+In-Reply-To: <384045@nixpkgs.nixlore.dev>
+References: <384045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383884#issuecomment-2676294582
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384045#issuecomment-2676297881
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #384287
+When did the bot learn to bump electron versions?

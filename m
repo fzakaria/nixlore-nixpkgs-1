@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vale-ls: path to vale is hardcoded
-Date: Sat, 22 Feb 2025 23:05:03 +0000
-Message-ID: <383832.c2676440528@nixpkgs.nixlore.dev>
-In-Reply-To: <383832@nixpkgs.nixlore.dev>
-References: <383832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] treewide: migrate to pythonRelaxDepsHook
+Date: Sat, 22 Feb 2025 23:07:09 +0000
+Message-ID: <383991.c2676441098@nixpkgs.nixlore.dev>
+In-Reply-To: <383991@nixpkgs.nixlore.dev>
+References: <383991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383832#issuecomment-2676440528
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383991#issuecomment-2676441098
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can be fixed by changing the `--prefix` to `--suffix` https://github.com/NixOS/nixpkgs/blob/2abedfc19400b48fd0d5bd03c7018052b3b97a59/pkgs/by-name/va/vale-ls/package.nix#L59
+Sorry, one last conflict!

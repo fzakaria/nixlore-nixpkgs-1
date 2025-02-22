@@ -1,15 +1,15 @@
-From: "jameschubbuck" <jameschubbuck@users.noreply.github.com>
+From: "JumpIn-Git" <JumpIn-Git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] muvm: init from krun as 0.2.0
-Date: Fri, 21 Feb 2025 21:04:13 +0000
-Message-ID: <347792.c2675538287@nixpkgs.nixlore.dev>
-In-Reply-To: <347792@nixpkgs.nixlore.dev>
-References: <347792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydralauncher: init at 3.2.3
+Date: Sat, 22 Feb 2025 14:06:40 +0000
+Message-ID: <347781.c2676227722@nixpkgs.nixlore.dev>
+In-Reply-To: <347781@nixpkgs.nixlore.dev>
+References: <347781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347792#issuecomment-2675538287
-X-GitHub-Login: jameschubbuck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347781#issuecomment-2676227722
+X-GitHub-Login: JumpIn-Git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tried grabbing some code from your config (thanks - it helped out a bunch with my understanding), but I'm still not quite there. I still get some similar [errors](https://rentry.co/8rddadbc) when trying to execute muvm, despite applying all relevant patches (or at least I think I am). Here are the relevant portions of my [configuration](https://github.com/jameschubbuck/nix-config), if you wouldn't mind taking a look to see what's amiss.
+I dont know how nixpkgs work, when will this be merged?

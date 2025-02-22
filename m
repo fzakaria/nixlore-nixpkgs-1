@@ -1,17 +1,31 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: rustowl
-Date: Sat, 22 Feb 2025 07:47:56 +0000
-Message-ID: <383059.c2676077851@nixpkgs.nixlore.dev>
-In-Reply-To: <383059@nixpkgs.nixlore.dev>
-References: <383059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/h2o: ACME support + fixups; h2o: add passthru.tests
+Date: Sat, 22 Feb 2025 09:49:43 +0000
+Message-ID: <383282.rc1966484393@nixpkgs.nixlore.dev>
+In-Reply-To: <383282.rc1966414560@nixpkgs.nixlore.dev>
+References: <383282@nixpkgs.nixlore.dev> <383282.rc1966414560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383059#issuecomment-2676077851
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383282#discussion_r1966484393
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: I was trying to build the main rust executable itself, not a plugin.
-I'm assuming the plugins just bundle a prebuilt binary with them, which may or may not work without autopatchelf-ing it.
-This is just a guess, haven't looked at any of the plugin code.
+> diff --git a/nixos/modules/services/web-servers/h2o/default.nix b/nixos/modules/services/web-servers/h2o/default.nix
+> @@ -258,6 +384,67 @@ in
+> [...]
+> +        after = tlsServices;
+> +        unitConfig = {
+> +          ConditionPathExists = lib.optionals (tlsServices != [ ]) (
+> +            map (certName: "${certs.${certName}.directory}/fullchain.pem") certNames.all
+> +          );
+> +          # Disable rate limiting for this, since it may be triggered quickly
+> +          # a bunch of times if a lot of certificates are renewed in quick
+> +          # succession. Unlike NGINX, it seems a restart is needed over a
+
+> The $MAINPID was not found
+
+Hmm. You can see in my comment above that I was able to reload successfully.
+
+Get some sleep, hopefully all will be clear afterwards :)

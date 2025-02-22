@@ -1,46 +1,48 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] obs-studio-plugins.obs-source-clone: remove with lib
-Date: Sat, 22 Feb 2025 15:13:59 +0000
-Message-ID: <384267.patch.8671bd46eb90@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] obs-studio-plugins.obs-source-clone: 0.1.4-unstable-2024-02-19 -> 0.1.5
+Date: Sat, 22 Feb 2025 15:14:00 +0000
+Message-ID: <384267.patch.8b2e6a71728a@nixpkgs.nixlore.dev>
 In-Reply-To: <384267@nixpkgs.nixlore.dev>
 References: <384267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384267/commits/8671bd46eb906bef79add6ff1d1e6d4873da4b93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384267/commits/8b2e6a71728ace5504b089ce359d477147c66d33
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/obs-studio/plugins/obs-source-clone.nix        | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../video/obs-studio/plugins/obs-source-clone.nix      | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/video/obs-studio/plugins/obs-source-clone.nix b/pkgs/applications/video/obs-studio/plugins/obs-source-clone.nix
-index 605e7e50dd7d..e6a4f7a98918 100644
+index e6a4f7a98918..4229602144e9 100644
 --- a/pkgs/applications/video/obs-studio/plugins/obs-source-clone.nix
 +++ b/pkgs/applications/video/obs-studio/plugins/obs-source-clone.nix
-@@ -18,6 +18,7 @@ stdenv.mkDerivation {
+@@ -6,15 +6,15 @@
+   obs-studio,
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "obs-source-clone";
+-  version = "0.1.4-unstable-2024-02-19";
++  version = "0.1.5";
+ 
+   src = fetchFromGitHub {
+     owner = "exeldro";
+     repo = "obs-source-clone";
+-    rev = "d1524d5d932d6841a1fbd6061cc4a0033fb615b7";
+-    hash = "sha256-W9IIIGQdreI2FQGii5NUB5tVHcqsiYAKTutOHEPCyms=";
++    tag = finalAttrs.version;
++    hash = "sha256-0rBtFPfqVvB333eeWRpVe4TgrJTiBTIzsV/SSe3EgOc=";
    };
  
    nativeBuildInputs = [ cmake ];
-+
-   buildInputs = [ obs-studio ];
- 
-   cmakeFlags = [
-@@ -28,11 +29,11 @@ stdenv.mkDerivation {
-     rm -rf $out/obs-plugins $out/data
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Plugin for OBS Studio to clone sources";
-     homepage = "https://github.com/exeldro/obs-source-clone";
--    maintainers = with maintainers; [ flexiondotorg ];
--    license = licenses.gpl2Plus;
--    platforms = platforms.linux;
-+    maintainers = with lib.maintainers; [ flexiondotorg ];
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.linux;
+@@ -36,4 +36,4 @@ stdenv.mkDerivation {
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.linux;
    };
- }
+-}
++})

@@ -1,12 +1,12 @@
 From: "Gavin Zhao" <git@gzgz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/28] rocmPackages_6.hipblaslt: respect NIX_BUILD_CORES in tensilelite
-Date: Sat, 22 Feb 2025 05:55:51 +0000
-Message-ID: <384159.patch.6ca8bdb4ec78@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/28] rocmPackages_6.hipblas: propagate hipblas-common
+Date: Sat, 22 Feb 2025 05:55:52 +0000
+Message-ID: <384159.patch.9d955e8fb2e7@nixpkgs.nixlore.dev>
 In-Reply-To: <384159@nixpkgs.nixlore.dev>
 References: <384159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384159/commits/6ca8bdb4ec78a3c4c269e3560b571fa56a6cf654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384159/commits/9d955e8fb2e7183ef80aa9d31eaabcb1f954252d
 X-GitHub-Login: GZGavinZhao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,51 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Gavin Zhao <git@gzgz.dev>
 ---
- pkgs/development/rocm-modules/6/hipblaslt/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/rocm-modules/6/hipblas/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/rocm-modules/6/hipblaslt/default.nix b/pkgs/development/rocm-modules/6/hipblaslt/default.nix
-index 417c1a75d84e..ea22111f23f0 100644
---- a/pkgs/development/rocm-modules/6/hipblaslt/default.nix
-+++ b/pkgs/development/rocm-modules/6/hipblaslt/default.nix
-@@ -110,6 +110,8 @@ stdenv.mkDerivation (
-         --replace-fail "virtualenv_install(\''${Tensile_TEST_LOCAL_PATH})" "" \
-         --replace-fail "virtualenv_install(\''${CMAKE_SOURCE_DIR}/tensilelite)" "" \
-         --replace-fail 'find_package(Tensile 4.33.0 EXACT REQUIRED HIP LLVM OpenMP PATHS "''${INSTALLED_TENSILE_PATH}")' "find_package(Tensile)"
-+      substituteInPlace CMakeLists.txt \
-+        --replace-fail 'Tensile_CPU_THREADS ""' 'Tensile_CPU_THREADS "$ENV{NIX_BUILD_CORES}"'
-       if [ -f library/src/amd_detail/rocblaslt/src/kernels/compile_code_object.sh ]; then
-         substituteInPlace library/src/amd_detail/rocblaslt/src/kernels/compile_code_object.sh \
-           --replace-fail '${"\${rocm_path}"}/bin/' ""
+diff --git a/pkgs/development/rocm-modules/6/hipblas/default.nix b/pkgs/development/rocm-modules/6/hipblas/default.nix
+index 809093b428d6..128d019f287d 100644
+--- a/pkgs/development/rocm-modules/6/hipblas/default.nix
++++ b/pkgs/development/rocm-modules/6/hipblas/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   rocmUpdateScript,
+   cmake,
+   rocm-cmake,
+@@ -47,6 +48,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-Rz1KAhBUbvErHTF2PM1AkVhqo4OHldfSNMSpp5Tx9yk=";
+   };
+ 
++  patches = [
++    # https://github.com/ROCm/hipBLAS/pull/952
++    (fetchpatch {
++      name = "transitively-depend-hipblas-common.patch";
++      url = "https://github.com/ROCm/hipBLAS/commit/54220fdaebf0fb4fd0921ee9e418ace5b143ec8f.patch";
++      hash = "sha256-MFEhv8Bkrd2zD0FFIDg9oJzO7ztdyMAF+R9oYA0rmwQ=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace library/CMakeLists.txt \
+       --replace-fail "find_package(Git REQUIRED)" ""
+@@ -63,6 +73,8 @@ stdenv.mkDerivation (finalAttrs: {
+     '')
+   ];
+ 
++  propagatedBuildInputs = [ hipblas-common ];
++
+   buildInputs =
+     [
+       rocblas
+@@ -70,7 +82,6 @@ stdenv.mkDerivation (finalAttrs: {
+       rocsparse
+       rocsolver
+       # hipblaslt
+-      hipblas-common
+     ]
+     ++ lib.optionals buildTests [
+       gtest

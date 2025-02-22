@@ -1,17 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zed-editor: 0.174.5 -> 0.174.6
-Date: Sat, 22 Feb 2025 13:36:37 +0000
-Message-ID: <383717.r2634806431@nixpkgs.nixlore.dev>
+Date: Sat, 22 Feb 2025 13:36:38 +0000
+Message-ID: <383717.r2634806432@nixpkgs.nixlore.dev>
 In-Reply-To: <383717@nixpkgs.nixlore.dev>
 References: <383717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383717#pullrequestreview-2634806431
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383717#pullrequestreview-2634806432
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
+Reviewed-by: drupol <drupol@users.noreply.github.com>

@@ -1,15 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "patryk4815" <patryk4815@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vesktop: revert to electron_33
-Date: Sat, 22 Feb 2025 18:55:10 +0000
-Message-ID: <380991.closed.1740250510@nixpkgs.nixlore.dev>
-In-Reply-To: <380991@nixpkgs.nixlore.dev>
-References: <380991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsCross.loongarch64-linux.libgcc: update for `gcc-14`
+Date: Sat, 22 Feb 2025 19:05:19 +0000
+Message-ID: <381016.r2635172841@nixpkgs.nixlore.dev>
+In-Reply-To: <381016@nixpkgs.nixlore.dev>
+References: <381016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380991
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381016#pullrequestreview-2635172841
+X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+stdenv builds without issues after this fix. Also tested with the simple hello package - everything works correctly :)
+
+Reviewed-by: patryk4815 <patryk4815@users.noreply.github.com>

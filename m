@@ -1,56 +1,69 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] git-workspace: 1.8.0 -> 1.9.0
-Date: Sat, 22 Feb 2025 02:34:09 +0000
-Message-ID: <384126.patch.50bd78f8b75b@nixpkgs.nixlore.dev>
-In-Reply-To: <384126@nixpkgs.nixlore.dev>
-References: <384126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages: re-enable tests for many packages
+Date: Sat, 22 Feb 2025 02:39:00 +0000
+Message-ID: <384127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384126/commits/50bd78f8b75bab99cf81776fd767ee636eca759f
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384127
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-workspace/package.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+I've been prototyping a snippet that returns all derivations for which `doCheck = false`, but with the flag set to true instead. Then I build the whole bunch against `haskellPackages` and see which ones succeed. Out of ~300 ones, close to 100 built.
 
-diff --git a/pkgs/by-name/gi/git-workspace/package.nix b/pkgs/by-name/gi/git-workspace/package.nix
-index c22b4413ec76..efab397d2f5f 100644
---- a/pkgs/by-name/gi/git-workspace/package.nix
-+++ b/pkgs/by-name/gi/git-workspace/package.nix
-@@ -9,22 +9,30 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "git-workspace";
--  version = "1.8.0";
-+  version = "1.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "orf";
-     repo = "git-workspace";
-     tag = "v${version}";
--    hash = "sha256-sS452PCX2G49Q5tnScG+ySkUAhFctGsGZrMvQXL7WkY=";
-+    hash = "sha256-SeE8O48lzqJSg8rfmIgsUcGPbquo2OvK3OUUBG21ksc=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-iYT45iqKmx+t+xImbQuSv/nAvaiLNrLLqbe8zKAF4Jw=";
-+  cargoHash = "sha256-CaHZivayZNuCi8vID8Qr5j/Ed+GGdNu+7NznvsCb3j0=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [ openssl ];
- 
-+  checkFlags = [
-+    # integration tests, need docker
-+    # https://rust.testcontainers.org/system_requirements/docker/
-+    "--skip=test_archive_command"
-+    "--skip=test_fetch_and_run_commands"
-+    "--skip=test_update_command"
-+  ];
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+I didn't remove a good chunk of them that had scary comments, e.g.
+- 32 bit only behavior (not sure how we want to test that)
+- mutual cycles between test packages
+- non determinism in tests
+
+These ones also built but they have `doCheck = false` right in `hackage-packages.nix`. Not sure why
+- Cabal-3.10
+- Cabal-3.12
+- Cabal-3.14
+- haskell-src-exts
+- mwc-random
+- req
+- websockets
+
+Before and after this PR there's no failures when running
+```
+nix-build -E 'with (import ./. {}).haskell.packages.ghc98; [ HList Random123 configuration-tools css-text data-hash direct-sqlite dlist docopt doctest-parallel domain-auth fft fsnotify ghcide haeredes hath hedn hindent hspec-contrib implicit isocline memcache metrics mfsolve monad-dijkstra mysql-haskell netpbm network network-transport-tcp path-io pipes-websockets raven-haskell safecopy sequence-formats servant-auth-client socket store snap-core strive system-fileio system-filepath systemd th-printf token-bucket tree-diff typed-process unagi-chan unicode-data unordered-containers xml-picklers wai-logger webdriver wuss yi-keymap-vim zip-archive ]'
+```
+and there are exactly these failures when using `ghc910`: `HList`, `hindent` `ghcide`
+
+Given the large volume, I wouldn't be surprised if we eventually end up having to add a few back, but hard to tell the reasons for a `doCheck` when there's no comment.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384127
+base-commit: 6ad54076207938a4ec231b55bf23d2521f0895a7

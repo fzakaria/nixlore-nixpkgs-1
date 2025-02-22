@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/28] home-assistant-custom-components.auth-header: 1.11 -> 1.12
-Date: Sat, 22 Feb 2025 04:09:42 +0000
-Message-ID: <384144.patch.b5e338249c91@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/28] home-assistant-custom-components.auth_oidc: 0.5.1-alpha -> 0.6.2-alpha
+Date: Sat, 22 Feb 2025 04:09:43 +0000
+Message-ID: <384144.patch.db6cf14b9a86@nixpkgs.nixlore.dev>
 In-Reply-To: <384144@nixpkgs.nixlore.dev>
 References: <384144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384144/commits/b5e338249c91ca196083ec6926a8dd45c751ecc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384144/commits/db6cf14b9a866cc4a25c4d2b4100843406b19f23
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/BeryJu/hass-auth-header/releases/tag/v1.12
+https://github.com/christiaangoossens/hass-oidc-auth/releases/tag/v0.6.2-alpha
 ---
- .../home-assistant/custom-components/auth-header/package.nix  | 4 ++--
+ .../home-assistant/custom-components/auth_oidc/package.nix    | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/auth-header/package.nix b/pkgs/servers/home-assistant/custom-components/auth-header/package.nix
-index 0d8283d5ef5d..cf158a2231a5 100644
---- a/pkgs/servers/home-assistant/custom-components/auth-header/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/auth-header/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix b/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix
+index b95ac46d9fca..7d7f3f5446da 100644
+--- a/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix
+@@ -11,13 +11,13 @@
  buildHomeAssistantComponent rec {
-   owner = "BeryJu";
-   domain = "auth_header";
--  version = "1.11";
-+  version = "1.12";
+   owner = "christaangoossens";
+   domain = "auth_oidc";
+-  version = "0.5.1-alpha";
++  version = "0.6.2-alpha";
  
    src = fetchFromGitHub {
-     inherit owner;
-     repo = "hass-auth-header";
+     owner = "christiaangoossens";
+     repo = "hass-oidc-auth";
      tag = "v${version}";
--    hash = "sha256-N2jEFyb/OWsO48rAuQBDHtQ5yKfIrGTcwlEb2P3LyVc=";
-+    hash = "sha256-BPG/G6IM95g9ip2OsPmcAebi2ZvKHUpFzV4oquOFLPM=";
+-    hash = "sha256-GT82LWzfZzmCACS51mJctT/NeCTckJsJGl3x+wCQGjs=";
++    hash = "sha256-C/Nui0frlcRLaOqsfFH72QNo756karLq/UUcvs2LgE0=";
    };
  
-   meta = with lib; {
+   dependencies = [

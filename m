@@ -1,35 +1,66 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: postgresql on darwin with tests enabled
-Date: Sat, 22 Feb 2025 12:33:22 +0000
-Message-ID: <371242.c2676179689@nixpkgs.nixlore.dev>
-In-Reply-To: <371242@nixpkgs.nixlore.dev>
-References: <371242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.beancount: 2.3.6 -> 3.1.0
+Date: Sat, 22 Feb 2025 16:55:34 +0000
+Message-ID: <371541.c2676304006@nixpkgs.nixlore.dev>
+In-Reply-To: <371541@nixpkgs.nixlore.dev>
+References: <371541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371242#issuecomment-2676179689
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371541#issuecomment-2676304006
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can't you trap the signal and send TERM to PostgreSQL before potentially repeating the ABRT/KILL?
+## `nixpkgs-review` result
 
-IIUC, the idea of KILL is, that I can **not** trap it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I'm not exactly sure how nix kills the builder, though. I assume it must be via KILL, because of those observations. Consider this example:
+Command: `nixpkgs-review pr 371541`
 
-```
-nix-build --no-link -E "with import ./. {}; runCommand \"test\" {} \"echo hello; trap 'echo trapped' EXIT; sleep 1000\""
-```
+---
+### `x86_64-linux`
 
-This will print hello, then sleep. When you cancel the build, it does **not** show "trapped" for me.
+  :fast_forward: 1 package blacklisted:
 
-To double check, run it straight in bash:
+- nixos-install-tools
 
-```
-bash -c "echo hello; trap 'echo trapped' EXIT; sleep 1000"
-```
+  :white_check_mark: 37 packages built:
 
-This will print "trapped" when killing.
-
-So.. I don't think we can trap this.
+- beancount (python312Packages.beancount)
+- beancount.dist (python312Packages.beancount.dist)
+- beancount_2 (python312Packages.beancount_2)
+- beancount_2.dist (python312Packages.beancount_2.dist)
+- beanprice
+- beanprice.dist
+- beanquery (python312Packages.beanquery)
+- beanquery.dist (python312Packages.beanquery.dist)
+- fava
+- fava.dist
+- ledger2beancount
+- python312Packages.beancount-docverif
+- python312Packages.beancount-docverif.dist
+- python312Packages.beancount-plugin-utils
+- python312Packages.beancount-plugin-utils.dist
+- python312Packages.beangulp
+- python312Packages.beangulp.dist
+- python312Packages.petl
+- python312Packages.petl.dist
+- python312Packages.tatsu-lts
+- python312Packages.tatsu-lts.dist
+- python313Packages.beancount
+- python313Packages.beancount-docverif
+- python313Packages.beancount-docverif.dist
+- python313Packages.beancount-plugin-utils
+- python313Packages.beancount-plugin-utils.dist
+- python313Packages.beancount.dist
+- python313Packages.beancount_2
+- python313Packages.beancount_2.dist
+- python313Packages.beangulp
+- python313Packages.beangulp.dist
+- python313Packages.beanquery
+- python313Packages.beanquery.dist
+- python313Packages.petl
+- python313Packages.petl.dist
+- python313Packages.tatsu-lts
+- python313Packages.tatsu-lts.dist

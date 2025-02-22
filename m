@@ -1,23 +1,17 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "leNEKO" <leNEKO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_bitwig:_5.2.7_=E2=86=92_5.3.1?=
-Date: Sat, 22 Feb 2025 00:15:46 +0000
-Message-ID: <383776.rc1966341348@nixpkgs.nixlore.dev>
-In-Reply-To: <383776.rc1966340881@nixpkgs.nixlore.dev>
-References: <383776@nixpkgs.nixlore.dev> <383776.rc1966340881@nixpkgs.nixlore.dev>
+Date: Sat, 22 Feb 2025 00:20:39 +0000
+Message-ID: <383776.r2634512165@nixpkgs.nixlore.dev>
+In-Reply-To: <383776@nixpkgs.nixlore.dev>
+References: <383776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383776#discussion_r1966341348
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383776#pullrequestreview-2634512165
+X-GitHub-Login: leNEKO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
-> @@ -123,17 +121,17 @@ stdenv.mkDerivation rec {
->      done
->    '';
->  
-> -  meta = with lib; {
-> +  meta = {
+Approved.
 
-`with` is considered bad practice because it pollutes the namespace.
+Reviewed-by: leNEKO <leNEKO@users.noreply.github.com>

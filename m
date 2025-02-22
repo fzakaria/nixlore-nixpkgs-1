@@ -1,95 +1,233 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] evcc: 0.133.0 -> 0.200.2
-Date: Sat, 22 Feb 2025 01:22:14 +0000
-Message-ID: <384098.patch.7df1bf3fe532@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/test/evcc: migrate to runTest
+Date: Sat, 22 Feb 2025 01:22:15 +0000
+Message-ID: <384098.patch.dbdee4ab67ce@nixpkgs.nixlore.dev>
 In-Reply-To: <384098@nixpkgs.nixlore.dev>
 References: <384098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384098/commits/7df1bf3fe53208089e1fee55523917c9435d2c05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384098/commits/dbdee4ab67ce7ffb393f61bc50a330cc7e3fb5ef
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/evcc-io/evcc/releases/tag/0.200.0
-https://github.com/evcc-io/evcc/releases/tag/0.200.1
-https://github.com/evcc-io/evcc/releases/tag/0.200.2
 ---
- pkgs/by-name/ev/evcc/package.nix | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ nixos/tests/all-tests.nix |   2 +-
+ nixos/tests/evcc.nix      | 182 +++++++++++++++++++-------------------
+ 2 files changed, 90 insertions(+), 94 deletions(-)
 
-diff --git a/pkgs/by-name/ev/evcc/package.nix b/pkgs/by-name/ev/evcc/package.nix
-index 05290fb1b405..c2057a5a2572 100644
---- a/pkgs/by-name/ev/evcc/package.nix
-+++ b/pkgs/by-name/ev/evcc/package.nix
-@@ -1,12 +1,13 @@
- {
-   lib,
-   stdenv,
--  buildGoModule,
-+  buildGo124Module,
-   fetchFromGitHub,
-   fetchNpmDeps,
-   cacert,
-   git,
--  go,
-+  go_1_24,
-+  gokrazy,
-   enumer,
-   mockgen,
-   nodejs,
-@@ -16,23 +17,23 @@
- }:
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index de8d97bd2e5f..5cc5a3e5d56d 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -329,7 +329,7 @@ in {
+   etcd-cluster = handleTestOn [ "aarch64-linux" "x86_64-linux" ] ./etcd/etcd-cluster.nix {};
+   etebase-server = handleTest ./etebase-server.nix {};
+   etesync-dav = handleTest ./etesync-dav.nix {};
+-  evcc = handleTest ./evcc.nix {};
++  evcc = runTest ./evcc.nix;
+   fail2ban = handleTest ./fail2ban.nix { };
+   fakeroute = handleTest ./fakeroute.nix {};
+   fancontrol = handleTest ./fancontrol.nix {};
+diff --git a/nixos/tests/evcc.nix b/nixos/tests/evcc.nix
+index 1988ed3f1a9b..465dca58bc30 100644
+--- a/nixos/tests/evcc.nix
++++ b/nixos/tests/evcc.nix
+@@ -1,107 +1,103 @@
+-import ./make-test-python.nix (
+-  { pkgs, lib, ... }:
++{ pkgs, lib, ... }:
  
- let
--  version = "0.133.0";
-+  version = "0.200.2";
+-  {
+-    name = "evcc";
+-    meta.maintainers = with lib.maintainers; [ hexa ];
++{
++  name = "evcc";
++  meta.maintainers = with lib.maintainers; [ hexa ];
  
-   src = fetchFromGitHub {
-     owner = "evcc-io";
-     repo = "evcc";
-     tag = version;
--    hash = "sha256-10xgw6zL49Hk7OH5c6lqeTsIhdkSOyRZCJjSkQox0XI=";
-+    hash = "sha256-qSWSZ6luD6Wglmvf9zCoSNs3eVBY6Ket4GFEBKIh99c=";
-   };
+-    nodes = {
+-      machine =
+-        { config, ... }:
+-        {
+-          services.evcc = {
+-            enable = true;
+-            settings = {
+-              network = {
+-                schema = "http";
+-                host = "localhost";
+-                port = 7070;
+-              };
++  nodes = {
++    machine = {
++      services.evcc = {
++        enable = true;
++        settings = {
++          network = {
++            schema = "http";
++            host = "localhost";
++            port = 7070;
++          };
  
--  vendorHash = "sha256-aBTs6S7b+1JS9MNKWMpuUZ6AXb9ylfXnuAV7q9WnE9w=";
-+  vendorHash = "sha256-sx04fyRXX9H2182yz8qvdLv/sSLXTrzhlwpf8lMSVew=";
+-              log = "info";
++          log = "info";
  
-   commonMeta = with lib; {
-     license = licenses.mit;
-     maintainers = with maintainers; [ hexa ];
-   };
+-              site = {
+-                title = "NixOS Test";
+-                meters = {
+-                  grid = "grid";
+-                  pv = "pv";
+-                };
+-              };
++          site = {
++            title = "NixOS Test";
++            meters = {
++              grid = "grid";
++              pv = "pv";
++            };
++          };
  
--  decorate = buildGoModule {
-+  decorate = buildGo124Module {
-     pname = "evcc-decorate";
-     inherit version src vendorHash;
+-              meters = [
+-                {
+-                  type = "custom";
+-                  name = "grid";
+-                  power = {
+-                    source = "script";
+-                    cmd = "/bin/sh -c 'echo -4500'";
+-                  };
+-                }
+-                {
+-                  type = "custom";
+-                  name = "pv";
+-                  power = {
+-                    source = "script";
+-                    cmd = "/bin/sh -c 'echo 7500'";
+-                  };
+-                }
+-              ];
++          meters = [
++            {
++              type = "custom";
++              name = "grid";
++              power = {
++                source = "script";
++                cmd = "/bin/sh -c 'echo -4500'";
++              };
++            }
++            {
++              type = "custom";
++              name = "pv";
++              power = {
++                source = "script";
++                cmd = "/bin/sh -c 'echo 7500'";
++              };
++            }
++          ];
  
-@@ -45,13 +46,13 @@ let
-   };
- in
+-              chargers = [
+-                {
+-                  name = "dummy-charger";
+-                  type = "custom";
+-                  status = {
+-                    source = "script";
+-                    cmd = "/bin/sh -c 'echo charger status A'";
+-                  };
+-                  enabled = {
+-                    source = "script";
+-                    cmd = "/bin/sh -c 'echo charger enabled state false'";
+-                  };
+-                  enable = {
+-                    source = "script";
+-                    cmd = "/bin/sh -c 'echo set charger enabled state true'";
+-                  };
+-                  maxcurrent = {
+-                    source = "script";
+-                    cmd = "/bin/sh -c 'echo set charger max current 7200'";
+-                  };
+-                }
+-              ];
++          chargers = [
++            {
++              name = "dummy-charger";
++              type = "custom";
++              status = {
++                source = "script";
++                cmd = "/bin/sh -c 'echo charger status A'";
++              };
++              enabled = {
++                source = "script";
++                cmd = "/bin/sh -c 'echo charger enabled state false'";
++              };
++              enable = {
++                source = "script";
++                cmd = "/bin/sh -c 'echo set charger enabled state true'";
++              };
++              maxcurrent = {
++                source = "script";
++                cmd = "/bin/sh -c 'echo set charger max current 7200'";
++              };
++            }
++          ];
  
--buildGoModule rec {
-+buildGo124Module rec {
-   pname = "evcc";
-   inherit version src vendorHash;
+-              loadpoints = [
+-                {
+-                  title = "Dummy";
+-                  charger = "dummy-charger";
+-                }
+-              ];
+-            };
+-          };
++          loadpoints = [
++            {
++              title = "Dummy";
++              charger = "dummy-charger";
++            }
++          ];
+         };
++      };
+     };
++  };
  
-   npmDeps = fetchNpmDeps {
-     inherit src;
--    hash = "sha256-AlwmMipGBnUSaqXxVBlC1c1IZ5utxLYx01T9byXOTrQ=";
-+    hash = "sha256-VYAJO2HeswhBlCVKi08frkvhKc/AFepmrSGY4JccBZE=";
-   };
+-    testScript = ''
+-      start_all()
++  testScript = ''
++    start_all()
  
-   nativeBuildInputs = [
-@@ -63,7 +64,8 @@ buildGoModule rec {
-     nativeBuildInputs = [
-       decorate
-       enumer
--      go
-+      go_1_24
-+      gokrazy
-       git
-       cacert
-       mockgen
+-      machine.wait_for_unit("evcc.service")
+-      machine.wait_for_open_port(7070)
++    machine.wait_for_unit("evcc.service")
++    machine.wait_for_open_port(7070)
+ 
+-      with subtest("Check package version propagates into frontend"):
+-          machine.fail(
+-              "curl --fail http://localhost:7070 | grep '0.0.1-alpha'"
+-          )
+-          machine.succeed(
+-              "curl --fail http://localhost:7070 | grep '${pkgs.evcc.version}'"
+-          )
++    with subtest("Check package version propagates into frontend"):
++        machine.fail(
++            "curl --fail http://localhost:7070 | grep '0.0.1-alpha'"
++        )
++        machine.succeed(
++            "curl --fail http://localhost:7070 | grep '${pkgs.evcc.version}'"
++        )
+ 
+-      with subtest("Check journal for errors"):
+-          _, output = machine.execute("journalctl -o cat -u evcc.service")
+-          assert "FATAL" not in output
++    with subtest("Check journal for errors"):
++        _, output = machine.execute("journalctl -o cat -u evcc.service")
++        assert "FATAL" not in output
+ 
+-      with subtest("Check systemd hardening"):
+-          _, output = machine.execute("systemd-analyze security evcc.service | grep -v '✓'")
+-          machine.log(output)
+-    '';
+-  }
+-)
++    with subtest("Check systemd hardening"):
++        _, output = machine.execute("systemd-analyze security evcc.service | grep -v '✓'")
++        machine.log(output)
++  '';
++}

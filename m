@@ -1,16 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon-bin: 33.6.0 -> 33.6.0.1
-Date: Sat, 22 Feb 2025 22:40:21 +0000
-Message-ID: <383691.c2676433510@nixpkgs.nixlore.dev>
-In-Reply-To: <383691@nixpkgs.nixlore.dev>
-References: <383691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pen: init at 0.34.1
+Date: Sat, 22 Feb 2025 23:30:56 +0000
+Message-ID: <383640.c2676448680@nixpkgs.nixlore.dev>
+In-Reply-To: <383640@nixpkgs.nixlore.dev>
+References: <383640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383691#issuecomment-2676433510
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383640#issuecomment-2676448680
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #384358
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383640`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- pen

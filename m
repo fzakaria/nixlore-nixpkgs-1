@@ -1,52 +1,58 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvm: also apply GOTOffsetMap to versions 15 and 16
-Date: Sat, 22 Feb 2025 23:41:57 +0000
-Message-ID: <384367.patch.6bb73a887270@nixpkgs.nixlore.dev>
-In-Reply-To: <384367@nixpkgs.nixlore.dev>
-References: <384367@nixpkgs.nixlore.dev>
+Subject: Package request: xpra-html5
+Date: Sat, 22 Feb 2025 23:42:23 +0000
+Message-ID: <384368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384367/commits/6bb73a887270165381dfd2c5cc0a4940e787390b
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384368
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/llvm/common/default.nix         | 23 ++++++++++++-------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-index 42a6c950a39c..3766f0922f09 100644
---- a/pkgs/development/compilers/llvm/common/default.nix
-+++ b/pkgs/development/compilers/llvm/common/default.nix
-@@ -452,14 +452,21 @@ let
-               stripLen = 1;
-             })
-           ]
--          ++ lib.optionals (lib.versions.major metadata.release_version == "14") [
--            # fix RuntimeDyld usage on aarch64-linux (e.g. python312Packages.numba tests)
--            (fetchpatch {
--              url = "https://github.com/llvm/llvm-project/commit/2e1b838a889f9793d4bcd5dbfe10db9796b77143.patch";
--              relative = "llvm";
--              hash = "sha256-Ot45P/iwaR4hkcM3xtLwfryQNgHI6pv6ADjv98tgdZA=";
--            })
--          ]
-+          ++
-+            lib.optionals
-+              (
-+                (lib.versionAtLeast (lib.versions.major metadata.release_version) "14")
-+                && (lib.versionOlder (lib.versions.major metadata.release_version) "17")
-+              )
-+              [
-+                # fix RuntimeDyld usage on aarch64-linux (e.g. python312Packages.numba tests)
-+                # See also: https://github.com/numba/numba/issues/9109
-+                (fetchpatch {
-+                  url = "https://github.com/llvm/llvm-project/commit/2e1b838a889f9793d4bcd5dbfe10db9796b77143.patch";
-+                  relative = "llvm";
-+                  hash = "sha256-Ot45P/iwaR4hkcM3xtLwfryQNgHI6pv6ADjv98tgdZA=";
-+                })
-+              ]
-           ++
-             lib.optional (lib.versions.major metadata.release_version == "17")
-               # resolves https://github.com/llvm/llvm-project/issues/75168
+xpra-html5 is an HTML5 client for Xpra, which allows viewing X windows in a browser.
+
+It used to be part of xpra (and therefore was part of the existing xpra package), but was split out into a separate repo in 2021.
+
+### Upstream homepage
+
+https://github.com/Xpra-org/xpra-html5
+
+### Source URL
+
+https://github.com/Xpra-org/xpra-html5
+
+### License
+
+MPLv2
+
+### Platforms
+
+x86_64-linux, aarch64-linux
+
+### Additional context
+
+It likely should be packaged as simply an addition to the existing xpra package, since xpra is hardcoded to load the HTML5 client out of xpra's own prefix, and they are the same project, just in separate repos.  I get the impression the xpra protocol is somewhat unstable, too, which further suggests they should be bundled together into one package.
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/384368

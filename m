@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "soispha" <soispha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] geo-activity-playground: init and init several deps for it
-Date: Thu, 30 Jan 2025 21:29:20 +0000
-Message-ID: <277386.c2625634881@nixpkgs.nixlore.dev>
-In-Reply-To: <277386@nixpkgs.nixlore.dev>
-References: <277386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add xdg-desktop-portal-termfilechooser and associated module
+Date: Sat, 22 Feb 2025 17:17:07 +0000
+Message-ID: <277531.c2676313823@nixpkgs.nixlore.dev>
+In-Reply-To: <277531@nixpkgs.nixlore.dev>
+References: <277531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277386#issuecomment-2625634881
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531#issuecomment-2676313823
+X-GitHub-Login: soispha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5153
+The package (a fork to be specific) has been merged in #372528. And the module is probably not necessary. As such this PR is finally superseded.

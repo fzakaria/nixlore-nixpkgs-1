@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] neomutt: 20241002 -> 20250113
-Date: Sat, 22 Feb 2025 17:18:55 +0000
-Message-ID: <384297.patch.890f00c15442@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] neomutt: add changelog and downloadPage
+Date: Sat, 22 Feb 2025 17:18:56 +0000
+Message-ID: <384297.patch.199b12981e60@nixpkgs.nixlore.dev>
 In-Reply-To: <384297@nixpkgs.nixlore.dev>
 References: <384297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384297/commits/890f00c1544276bef6061a9510fc1e378c1fa8f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384297/commits/199b12981e6099b65a243e7ef57f7367a3d4044d
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/ne/neomutt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ne/neomutt/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/ne/neomutt/package.nix b/pkgs/by-name/ne/neomutt/package.nix
-index e1fc31949cd4..4aedc5d6783c 100644
+index 4aedc5d6783c..f4eba02c36b2 100644
 --- a/pkgs/by-name/ne/neomutt/package.nix
 +++ b/pkgs/by-name/ne/neomutt/package.nix
-@@ -41,13 +41,13 @@ assert lib.warnIf (
+@@ -169,7 +169,9 @@ stdenv.mkDerivation (finalAttrs: {
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "neomutt";
--  version = "20241002";
-+  version = "20250113";
- 
-   src = fetchFromGitHub {
-     owner = "neomutt";
-     repo = "neomutt";
-     tag = finalAttrs.version;
--    hash = "sha256-c8G0CGg4jrwq+HVR4O0AtaJNzr7pDYsie1410tisLEY=";
-+    hash = "sha256-30uagr4Z748U34yaTpw0lqxifuMlQRqccuZHKpbkXVE=";
-   };
- 
-   buildInputs =
+   meta = {
+     description = "Small but very powerful text-based mail client";
++    changelog = "https://github.com/neomutt/neomutt/releases/tag/${finalAttrs.version}/CHANGELOG.md";
+     mainProgram = "neomutt";
++    downloadPage = "https://github.com/neomutt/neomutt";
+     homepage = "https://www.neomutt.org";
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [

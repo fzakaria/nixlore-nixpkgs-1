@@ -1,13 +1,13 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pen: init at 0.34.1
-Date: Sat, 22 Feb 2025 23:36:29 +0000
-Message-ID: <383640.rc1966625343@nixpkgs.nixlore.dev>
+Date: Sat, 22 Feb 2025 23:38:17 +0000
+Message-ID: <383640.rc1966625566@nixpkgs.nixlore.dev>
 In-Reply-To: <383640.rc1966624841@nixpkgs.nixlore.dev>
 References: <383640@nixpkgs.nixlore.dev> <383640.rc1966624841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383640#discussion_r1966625343
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383640#discussion_r1966625566
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-dBxqjLeRNhPgftZ3IYBh97FwkdX3Bp0Iu37HGTuYhYY=";
 > +  };
 
-i have no idea whats going on here but the file served from the url right now matches the one i got when i initially packaged it 
-![image](https://github.com/user-attachments/assets/170476ac-46a1-405b-9ae7-7de7d1b8f770)
+I bet the url isn't stable and one of just doesn't have the new cached file

@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: remove references to opencl output in drivers output
-Date: Sat, 22 Feb 2025 07:18:48 +0000
-Message-ID: <384106.c2676067720@nixpkgs.nixlore.dev>
-In-Reply-To: <384106@nixpkgs.nixlore.dev>
-References: <384106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] wavebox: 10.132.2-2 -> 10.133.4-2
+Date: Sat, 22 Feb 2025 07:27:29 +0000
+Message-ID: <384166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384106#issuecomment-2676067720
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384166
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, this is extremely fragile. If you want to get this in _right now_, it's better to do what I did in https://github.com/NixOS/nixpkgs/pull/383432 and move lib/gallium-pipe to the $drivers output instead.
+Bot-based backport to `release-24.11`, triggered by a label in #382505.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384166
+base-commit: 11415c7ae8539d6292f2928317ee7a8410b28bb9

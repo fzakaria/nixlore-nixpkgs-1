@@ -1,29 +1,23 @@
-From: "simonzkl" <simonzkl@users.noreply.github.com>
+From: "cherrypiejam" <cherrypiejam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust: fix splicing for rust hooks
-Date: Sat, 22 Feb 2025 18:44:51 +0000
-Message-ID: <369424.rc1966578402@nixpkgs.nixlore.dev>
-In-Reply-To: <369424.patch.db4cf6cb1dd0@nixpkgs.nixlore.dev>
-References: <369424@nixpkgs.nixlore.dev> <369424.patch.db4cf6cb1dd0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
+Date: Sat, 22 Feb 2025 23:29:47 +0000
+Message-ID: <369283.c2676448045@nixpkgs.nixlore.dev>
+In-Reply-To: <369283@nixpkgs.nixlore.dev>
+References: <369283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369424#discussion_r1966578402
-X-GitHub-Login: simonzkl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#issuecomment-2676448045
+X-GitHub-Login: cherrypiejam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/make-rust-platform.nix b/pkgs/development/compilers/rust/make-rust-platform.nix
-> @@ -17,59 +18,64 @@
-> [...]
->  
-> -rec {
-> -  fetchCargoTarball = buildPackages.callPackage ../../../build-support/rust/fetch-cargo-tarball {
-> -    git = buildPackages.gitMinimal;
-> -    inherit cargo;
-> -  };
-> +(makeScopeWithSplicing' {
-> +  otherSplices = generateSplicesForMkScope "rustPlatform";
+> Some questions:
+> 
+>  * Does the script always re-generate `typst-packages-from-universe.toml` from scratch? How much time would it take for each generation? The pre-fetching could be quite expensive, and we could consider reusing part of the previous hashes in future PRs.
 
-This locks down `makeRustPlatform` so it can only be used as `pkgs.rustPlatform`.
+Yes. I am running it on a AMD Ryzen 7 7840U machine with 16 hardware threads + 32 GB DDR5 SDRAM, which takes approx. 3 mins. This includes the downloading time of Typst universe git repo (for traversing dependencies).
 
-If you define your own custom platform with `makeRustPlatform`, then hooks from other splices will point to hooks defined in `pkgs<host><target>.rustPlatform` (not your custom platform) which is incorrect.
+>  * The script seems run in parallel, which is beneficial performance-wise. What is the approximate RAM consumption?
+
+Peak memory is 1.3 GB.

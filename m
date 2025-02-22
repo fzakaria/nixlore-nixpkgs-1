@@ -1,15 +1,30 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkAzExtension: add import check (and test?)
-Date: Sat, 22 Feb 2025 20:09:34 +0000
-Message-ID: <381389.closed.1740254974@nixpkgs.nixlore.dev>
-In-Reply-To: <381389@nixpkgs.nixlore.dev>
-References: <381389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-buildpackage: init at 0.9.37
+Date: Sat, 22 Feb 2025 23:42:19 +0000
+Message-ID: <381474.rc1966626423@nixpkgs.nixlore.dev>
+In-Reply-To: <381474.patch.a41b6d921338@nixpkgs.nixlore.dev>
+References: <381474@nixpkgs.nixlore.dev> <381474.patch.a41b6d921338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381389
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381474#discussion_r1966626423
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/gi/git-buildpackage/package.nix b/pkgs/by-name/gi/git-buildpackage/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +    pytestCheckHook
+> +    man
+> +    pyyaml
+> +    rpm
+> +  ];
+> +
+> +  preCheck = ''
+> +    export HOME=$(mktemp -d)
+
+```suggestion
+
+```
+This should be `writableTmpDirAsHomeHook` in nativeCheckInputs

@@ -1,17 +1,26 @@
-From: "paumr" <paumr@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archi: install icon and desktop file
-Date: Sat, 22 Feb 2025 10:11:56 +0000
-Message-ID: <383703.r2634767315@nixpkgs.nixlore.dev>
-In-Reply-To: <383703@nixpkgs.nixlore.dev>
-References: <383703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-desktop: 1.6.1 -> 1.7.0
+Date: Sat, 22 Feb 2025 10:24:52 +0000
+Message-ID: <383750.c2676136293@nixpkgs.nixlore.dev>
+In-Reply-To: <383750@nixpkgs.nixlore.dev>
+References: <383750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383703#pullrequestreview-2634767315
-X-GitHub-Login: paumr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383750#issuecomment-2676136293
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: paumr <paumr@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383750`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- protonmail-desktop

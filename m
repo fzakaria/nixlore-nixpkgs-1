@@ -1,36 +1,49 @@
-From: "djacu" <djacu@users.noreply.github.com>
+From: "Daniel Baker" <daniel.n.baker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vegur: fix URLs
-Date: Sat, 22 Feb 2025 06:52:23 +0000
-Message-ID: <384162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vegur: fix URLs
+Date: Sat, 22 Feb 2025 06:52:24 +0000
+Message-ID: <384162.patch.1a6396711a26@nixpkgs.nixlore.dev>
+In-Reply-To: <384162@nixpkgs.nixlore.dev>
+References: <384162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384162/commits/1a6396711a260ac0b0b03757daf4b98a7ce6512f
 X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fixed the `src.url` and `meta.homepage` URLs.
-- Implemented using `finalAttrs` so the derivation is more easily overridden.
-- Added myself as a maintainer.
+The source URL for the vegur font has changed since 0.701 was released.
+The derivation is available in the cache but without access to the
+cache, the build will fail.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Additionally, the homepage URL has changed.
 ---
+ pkgs/by-name/ve/vegur/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384162
-base-commit: ae29fc75d2d3ee07f88ce1a252d76964eb1efb24
+diff --git a/pkgs/by-name/ve/vegur/package.nix b/pkgs/by-name/ve/vegur/package.nix
+index 316a7c4ee01c..16d2ce61d537 100644
+--- a/pkgs/by-name/ve/vegur/package.nix
++++ b/pkgs/by-name/ve/vegur/package.nix
+@@ -13,7 +13,7 @@ stdenvNoCC.mkDerivation {
+   version = "${majorVersion}.${minorVersion}";
+ 
+   src = fetchzip {
+-    url = "https://dotcolon.net/download/fonts/vegur_${majorVersion}${minorVersion}.zip";
++    url = "https://dotcolon.net/files/fonts/vegur_${majorVersion}${minorVersion}.zip";
+     hash = "sha256-sGb3mEb3g15ZiVCxEfAanly8zMUopLOOjw8W4qbXLPA=";
+     stripRoot = false;
+   };
+@@ -27,10 +27,10 @@ stdenvNoCC.mkDerivation {
+   '';
+ 
+   meta = with lib; {
+-    homepage = "http://dotcolon.net/font/vegur/";
++    homepage = "http://dotcolon.net/fonts/vegur/";
+     description = "Humanist sans serif font";
+     platforms = platforms.all;
+     maintainers = with maintainers; [ minijackson ];
+     license = licenses.cc0;
+   };
+-}
++})

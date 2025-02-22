@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Envision is missing packages
-Date: Thu, 20 Feb 2025 21:08:34 +0000
-Message-ID: <358664.c2672685935@nixpkgs.nixlore.dev>
-In-Reply-To: <358664@nixpkgs.nixlore.dev>
-References: <358664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/user-groups: add a toggle for user account creation
+Date: Sat, 22 Feb 2025 15:10:44 +0000
+Message-ID: <358646.c2676253600@nixpkgs.nixlore.dev>
+In-Reply-To: <358646@nixpkgs.nixlore.dev>
+References: <358646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358664#issuecomment-2672685935
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358646#issuecomment-2676253600
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops, so much for 'this evening'. I had an onslaught of psets that seem to be consuming pretty much all the free time I had, and likely will have for the next couple days. If anyone wants to debug this, the relevant files are at https://gitlab.com/gabmus/envision/-/tree/main/src/depcheck. grep for the missing dependencies, and add the necessary packages/outputs to https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/en/envision/package.nix.
+Are there any blockers for this? I'm happy to work on speeding things up if there is anything missing.

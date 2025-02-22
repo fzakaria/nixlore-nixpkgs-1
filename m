@@ -1,26 +1,28 @@
-From: "nullcubee" <nullcubee@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lemurs: 0.3.2-unstable-2024-07-24 -> 0.4.0; use versionCheckHook
-Date: Sat, 22 Feb 2025 13:38:03 +0000
-Message-ID: <384243.c2676216000@nixpkgs.nixlore.dev>
-In-Reply-To: <384243@nixpkgs.nixlore.dev>
-References: <384243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/eval: Only request maintainer reviews if github.repository_owner is NixOS
+Date: Sat, 22 Feb 2025 13:38:40 +0000
+Message-ID: <384244.rc1966517612@nixpkgs.nixlore.dev>
+In-Reply-To: <384244.patch.acd6cfb7660d@nixpkgs.nixlore.dev>
+References: <384244@nixpkgs.nixlore.dev> <384244.patch.acd6cfb7660d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384243#issuecomment-2676216000
-X-GitHub-Login: nullcubee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384244#discussion_r1966517612
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -323,6 +324,7 @@ jobs:
+>            NUMBER: ${{ github.event.number }}
+>  
+>        - name: Requesting maintainer reviews
+> +        if: github.repository_owner == 'NixOS'
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This condition should be based on the conclusion of the app-token step. Maybe just:
 
-Command: `nixpkgs-review pr 384243`
+```suggestion
+        if: steps.app-token.outputs.token
+```
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lemurs
+Or something like that.

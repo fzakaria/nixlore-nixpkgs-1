@@ -1,61 +1,48 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolibarr: 20.0.3 -> 20.0.4
-Date: Sat, 22 Feb 2025 20:56:35 +0000
-Message-ID: <384342.patch.81539bc7505f@nixpkgs.nixlore.dev>
-In-Reply-To: <384342@nixpkgs.nixlore.dev>
-References: <384342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocis: 5.0.9 -> 7.0.1
+Date: Sat, 22 Feb 2025 20:57:00 +0000
+Message-ID: <384343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384342/commits/81539bc7505ff918f9839a744fffc5b49dd3a41d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384343
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Dolibarr/dolibarr/compare/refs/tags/20.0.3...20.0.4
+Fix : https://github.com/NixOS/nixpkgs/issues/384319
+Diff : https://github.com/owncloud/ocis/compare/v5.0.9...v7.0.1
 
-Changelog: https://github.com/Dolibarr/dolibarr/releases/tag/20.0.4
-(cherry picked from commit 7fce038187cd6c5e2d438711376dca673b71da0b)
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/do/dolibarr/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/do/dolibarr/package.nix b/pkgs/by-name/do/dolibarr/package.nix
-index 7b9f19afd249..fb40bffd630b 100644
---- a/pkgs/by-name/do/dolibarr/package.nix
-+++ b/pkgs/by-name/do/dolibarr/package.nix
-@@ -1,6 +1,6 @@
- {
--  stdenv,
-   lib,
-+  stdenv,
-   fetchFromGitHub,
-   nixosTests,
-   stateDir ? "/var/lib/dolibarr",
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dolibarr";
--  version = "20.0.3";
-+  version = "20.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "Dolibarr";
-     repo = "dolibarr";
-     tag = finalAttrs.version;
--    hash = "sha256-JqCDFdOkVQb9zH/ZCm7LsQktYDXXaB+0lS3HWqxE3YM=";
-+    hash = "sha256-CAVSW/OU8JW8zfu9pK8u2szvTJWPaQzEQcGriHi4s1E=";
-   };
- 
-   dontBuild = true;
-@@ -36,7 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
-     cp -r * $out
-   '';
- 
--  passthru.tests = { inherit (nixosTests) dolibarr; };
-+  passthru.tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+    inherit (nixosTests) dolibarr;
-+  };
- 
-   meta = {
-     description = "Enterprise resource planning (ERP) and customer relationship manager (CRM) server";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384343
+base-commit: a716c173ff7fac03038e3a564820c251146985b4

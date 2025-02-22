@@ -1,82 +1,54 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clive: init at 0.12.9
-Date: Sat, 22 Feb 2025 12:48:46 +0000
-Message-ID: <384231.patch.e2fc0e0fc203@nixpkgs.nixlore.dev>
-In-Reply-To: <384231@nixpkgs.nixlore.dev>
-References: <384231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python312Packages.{cirq,cirq-core,cirq-google,cirq-rigetti,quil,pyquil}: cleanup & fix
+Date: Sat, 22 Feb 2025 12:50:08 +0000
+Message-ID: <384232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384231/commits/e2fc0e0fc203b50aa3cf3aa490bc34ee0d5c5b2c
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384232
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
----
- pkgs/by-name/cl/clive/package.nix | 56 +++++++++++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 pkgs/by-name/cl/clive/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/cl/clive/package.nix b/pkgs/by-name/cl/clive/package.nix
-new file mode 100644
-index 000000000000..5b437cb0f1e4
---- /dev/null
-+++ b/pkgs/by-name/cl/clive/package.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  ttyd,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  makeWrapper,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+buildGoModule rec {
-+  pname = "clive";
-+  version = "0.12.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "koki-develop";
-+    repo = "clive";
-+    tag = "v${version}";
-+    hash = "sha256-mNx5SCBvhpxk9IkKp1j0oyPNZl91cAKHGIUzyYf+bYU=";
-+  };
-+
-+  vendorHash = "sha256-jHvr2tWp8iscm6vgHdRTYlFmPOWlRG3lz8hl4PM6e/c=";
-+  subPackages = [ "." ];
-+  buildInputs = [ ttyd ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+    makeWrapper
-+  ];
-+
-+  ldflags = [
-+    "-X github.com/koki-develop/clive/cmd.version=${version}"
-+  ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/clive --prefix PATH : ${ttyd}/bin
-+    installShellCompletion --cmd clive \
-+      --bash <($out/bin/clive completion bash) \
-+      --fish <($out/bin/clive completion fish) \
-+      --zsh <($out/bin/clive completion zsh)
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  doinstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Automates terminal operations";
-+    homepage = "https://github.com/koki-develop/clive";
-+    changelog = "https://github.com/koki-develop/clive/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ misilelab ];
-+    mainProgram = "clive";
-+  };
-+}
+- **python312Packages.quil: 0.13.2 -> 0.15.3**
+- **python312Packages.pyquil: 4.15.0 -> 4.16.0**
+- **python312Packages.cirq-google: fix build**
+- **python312Packages.cirq-rigetti: fix build**
+- **python312Packages.cirq[-core]: cleanup**
+- **python312Packages.stim: fix build**
+
+---
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384232
+base-commit: 1c8c4f744c62c744f3118d740fdabd719d1cac00

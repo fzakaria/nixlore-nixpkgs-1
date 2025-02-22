@@ -1,51 +1,42 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.python-on-whales: mark as broken on pydantic_1
-Date: Sat, 22 Feb 2025 23:03:33 +0000
-Message-ID: <384360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.python-on-whales: mark as broken on pydantic_1
+Date: Sat, 22 Feb 2025 23:03:34 +0000
+Message-ID: <384360.patch.c65b86ecc2b5@nixpkgs.nixlore.dev>
+In-Reply-To: <384360@nixpkgs.nixlore.dev>
+References: <384360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384360/commits/c65b86ecc2b5e03a80aafa7cd93c42358156e9ae
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-[`dbx` overrides `pydantic` to `pydantic_1`](https://github.com/NixOS/nixpkgs/blob/2abedfc19400b48fd0d5bd03c7018052b3b97a59/pkgs/by-name/db/dbx/package.nix#L10) because `dbx` [is not (yet?) compatible with `pydantic` 2](https://github.com/databrickslabs/dbx/issues/824).
-
-Unfortunately, our version of `python-on-whales` (one of `dbx`'s transitive dependencies) is not compatible with `pydantic` 1.
-
-cc @bcdarwin @GuillaumeDesforges
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/python-on-whales/default.nix            | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384360
-base-commit: 2abedfc19400b48fd0d5bd03c7018052b3b97a59
+diff --git a/pkgs/development/python-modules/python-on-whales/default.nix b/pkgs/development/python-modules/python-on-whales/default.nix
+index bbe238cde817..b87ee061861e 100644
+--- a/pkgs/development/python-modules/python-on-whales/default.nix
++++ b/pkgs/development/python-modules/python-on-whales/default.nix
+@@ -27,6 +27,10 @@ buildPythonPackage rec {
+ 
+   build-system = [ setuptools ];
+ 
++  pythonRelaxDeps = [
++    "pydantic"
++  ];
++
+   dependencies = [
+     pydantic
+     requests
+@@ -44,5 +48,8 @@ buildPythonPackage rec {
+     changelog = "https://github.com/gabrieldemarmiesse/python-on-whales/releases/tag/v${version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ bcdarwin ];
++    # Overriding pydantic to pydantic_1 in this derivation is invalid:
++    # ImportError: cannot import name 'AliasChoices' from 'pydantic'
++    broken = lib.versionOlder pydantic.version "2";
+   };
+ }

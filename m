@@ -1,233 +1,51 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/test/evcc: migrate to runTest
-Date: Sat, 22 Feb 2025 01:22:15 +0000
-Message-ID: <384098.patch.dbdee4ab67ce@nixpkgs.nixlore.dev>
-In-Reply-To: <384098@nixpkgs.nixlore.dev>
-References: <384098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixForLinking: init
+Date: Sat, 22 Feb 2025 01:23:56 +0000
+Message-ID: <384099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384098/commits/dbdee4ab67ce7ffb393f61bc50a330cc7e3fb5ef
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384099
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix |   2 +-
- nixos/tests/evcc.nix      | 182 +++++++++++++++++++-------------------
- 2 files changed, 90 insertions(+), 94 deletions(-)
+Overlays for CppNix nightly, Lix, or Tvix want to change the default Nix implementation in Nixpkgs by overriding `pkgs.nix`. However, some packages link against the internal/unstable CppNix APIs directly, and these packages will break if built with different versions or implementations of Nix.
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index de8d97bd2e5f..5cc5a3e5d56d 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -329,7 +329,7 @@ in {
-   etcd-cluster = handleTestOn [ "aarch64-linux" "x86_64-linux" ] ./etcd/etcd-cluster.nix {};
-   etebase-server = handleTest ./etebase-server.nix {};
-   etesync-dav = handleTest ./etesync-dav.nix {};
--  evcc = handleTest ./evcc.nix {};
-+  evcc = runTest ./evcc.nix;
-   fail2ban = handleTest ./fail2ban.nix { };
-   fakeroute = handleTest ./fakeroute.nix {};
-   fancontrol = handleTest ./fancontrol.nix {};
-diff --git a/nixos/tests/evcc.nix b/nixos/tests/evcc.nix
-index 1988ed3f1a9b..465dca58bc30 100644
---- a/nixos/tests/evcc.nix
-+++ b/nixos/tests/evcc.nix
-@@ -1,107 +1,103 @@
--import ./make-test-python.nix (
--  { pkgs, lib, ... }:
-+{ pkgs, lib, ... }:
- 
--  {
--    name = "evcc";
--    meta.maintainers = with lib.maintainers; [ hexa ];
-+{
-+  name = "evcc";
-+  meta.maintainers = with lib.maintainers; [ hexa ];
- 
--    nodes = {
--      machine =
--        { config, ... }:
--        {
--          services.evcc = {
--            enable = true;
--            settings = {
--              network = {
--                schema = "http";
--                host = "localhost";
--                port = 7070;
--              };
-+  nodes = {
-+    machine = {
-+      services.evcc = {
-+        enable = true;
-+        settings = {
-+          network = {
-+            schema = "http";
-+            host = "localhost";
-+            port = 7070;
-+          };
- 
--              log = "info";
-+          log = "info";
- 
--              site = {
--                title = "NixOS Test";
--                meters = {
--                  grid = "grid";
--                  pv = "pv";
--                };
--              };
-+          site = {
-+            title = "NixOS Test";
-+            meters = {
-+              grid = "grid";
-+              pv = "pv";
-+            };
-+          };
- 
--              meters = [
--                {
--                  type = "custom";
--                  name = "grid";
--                  power = {
--                    source = "script";
--                    cmd = "/bin/sh -c 'echo -4500'";
--                  };
--                }
--                {
--                  type = "custom";
--                  name = "pv";
--                  power = {
--                    source = "script";
--                    cmd = "/bin/sh -c 'echo 7500'";
--                  };
--                }
--              ];
-+          meters = [
-+            {
-+              type = "custom";
-+              name = "grid";
-+              power = {
-+                source = "script";
-+                cmd = "/bin/sh -c 'echo -4500'";
-+              };
-+            }
-+            {
-+              type = "custom";
-+              name = "pv";
-+              power = {
-+                source = "script";
-+                cmd = "/bin/sh -c 'echo 7500'";
-+              };
-+            }
-+          ];
- 
--              chargers = [
--                {
--                  name = "dummy-charger";
--                  type = "custom";
--                  status = {
--                    source = "script";
--                    cmd = "/bin/sh -c 'echo charger status A'";
--                  };
--                  enabled = {
--                    source = "script";
--                    cmd = "/bin/sh -c 'echo charger enabled state false'";
--                  };
--                  enable = {
--                    source = "script";
--                    cmd = "/bin/sh -c 'echo set charger enabled state true'";
--                  };
--                  maxcurrent = {
--                    source = "script";
--                    cmd = "/bin/sh -c 'echo set charger max current 7200'";
--                  };
--                }
--              ];
-+          chargers = [
-+            {
-+              name = "dummy-charger";
-+              type = "custom";
-+              status = {
-+                source = "script";
-+                cmd = "/bin/sh -c 'echo charger status A'";
-+              };
-+              enabled = {
-+                source = "script";
-+                cmd = "/bin/sh -c 'echo charger enabled state false'";
-+              };
-+              enable = {
-+                source = "script";
-+                cmd = "/bin/sh -c 'echo set charger enabled state true'";
-+              };
-+              maxcurrent = {
-+                source = "script";
-+                cmd = "/bin/sh -c 'echo set charger max current 7200'";
-+              };
-+            }
-+          ];
- 
--              loadpoints = [
--                {
--                  title = "Dummy";
--                  charger = "dummy-charger";
--                }
--              ];
--            };
--          };
-+          loadpoints = [
-+            {
-+              title = "Dummy";
-+              charger = "dummy-charger";
-+            }
-+          ];
-         };
-+      };
-     };
-+  };
- 
--    testScript = ''
--      start_all()
-+  testScript = ''
-+    start_all()
- 
--      machine.wait_for_unit("evcc.service")
--      machine.wait_for_open_port(7070)
-+    machine.wait_for_unit("evcc.service")
-+    machine.wait_for_open_port(7070)
- 
--      with subtest("Check package version propagates into frontend"):
--          machine.fail(
--              "curl --fail http://localhost:7070 | grep '0.0.1-alpha'"
--          )
--          machine.succeed(
--              "curl --fail http://localhost:7070 | grep '${pkgs.evcc.version}'"
--          )
-+    with subtest("Check package version propagates into frontend"):
-+        machine.fail(
-+            "curl --fail http://localhost:7070 | grep '0.0.1-alpha'"
-+        )
-+        machine.succeed(
-+            "curl --fail http://localhost:7070 | grep '${pkgs.evcc.version}'"
-+        )
- 
--      with subtest("Check journal for errors"):
--          _, output = machine.execute("journalctl -o cat -u evcc.service")
--          assert "FATAL" not in output
-+    with subtest("Check journal for errors"):
-+        _, output = machine.execute("journalctl -o cat -u evcc.service")
-+        assert "FATAL" not in output
- 
--      with subtest("Check systemd hardening"):
--          _, output = machine.execute("systemd-analyze security evcc.service | grep -v '✓'")
--          machine.log(output)
--    '';
--  }
--)
-+    with subtest("Check systemd hardening"):
-+        _, output = machine.execute("systemd-analyze security evcc.service | grep -v '✓'")
-+        machine.log(output)
-+  '';
-+}
+If you want to swap out the Nix implementation in your package set, you don't want these packages to break. Therefore, some packages will refer to `nixForLinking` explicitly, at least until these dependencies can be sorted out.
+
+The addition of an explicit `nixForLinking` attribute decoupled from `nix`, which is just "a Nix implementation", will help Nix implementation maintainers test Nix implementations in Nixpkgs with minimal hassle.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384099
+base-commit: 8d8d8cfd28e40f43fdf1ea171acfb2312ce2345f

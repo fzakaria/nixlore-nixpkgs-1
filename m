@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nickel: enable `nix-experimental` feature flag
-Date: Sat, 22 Feb 2025 17:17:43 +0000
-Message-ID: <384215.c2676314103@nixpkgs.nixlore.dev>
-In-Reply-To: <384215@nixpkgs.nixlore.dev>
-References: <384215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clive: init at 0.12.9
+Date: Sat, 22 Feb 2025 17:18:05 +0000
+Message-ID: <384231.rc1966562524@nixpkgs.nixlore.dev>
+In-Reply-To: <384231.patch.e2fc0e0fc203@nixpkgs.nixlore.dev>
+References: <384231@nixpkgs.nixlore.dev> <384231.patch.e2fc0e0fc203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384215#issuecomment-2676314103
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384231#discussion_r1966562524
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/cl/clive/package.nix b/pkgs/by-name/cl/clive/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  buildInputs = [ ttyd ];
+> +  nativeBuildInputs = [
+> +    installShellFiles
+> +    makeWrapper
+> +  ];
+> +
+> +  ldflags = [
+> +    "-X cmd.version=${version}"
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2261
+```suggestion
+    "-X github.com/koki-develop/clive/cmd.version=${version}"
+```

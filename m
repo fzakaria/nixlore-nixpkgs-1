@@ -1,15 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyeda: init at 6.5.46
-Date: Sat, 22 Feb 2025 16:34:52 +0000
-Message-ID: <378880.r2635010074@nixpkgs.nixlore.dev>
-In-Reply-To: <378880@nixpkgs.nixlore.dev>
-References: <378880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tpm2-pkcs11: 1.9.0 -> 1.9.1 + adopt
+Date: Sat, 22 Feb 2025 16:49:52 +0000
+Message-ID: <378737.rc1966554820@nixpkgs.nixlore.dev>
+In-Reply-To: <378737.rc1958219227@nixpkgs.nixlore.dev>
+References: <378737@nixpkgs.nixlore.dev> <378737.rc1958219227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378880#pullrequestreview-2635010074
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378737#discussion_r1966554820
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/tp/tpm2-pkcs11/package.nix b/pkgs/by-name/tp/tpm2-pkcs11/package.nix
+> @@ -1,109 +1,195 @@
+> [...]
+> -        $out/lib/libtpm2_pkcs11.so.0.0.0
+> +      # Enable tests to load TCTI modules
+> +      export LD_LIBRARY_PATH+=":${
+> +        lib.makeLibraryPath [
+> +          swtpm
+> +          tpm2-abrmd
+> +          tpm2-tools
+> +        ]
+
+Maybe my approach to inject the linker flags was incorrect. If in doubt, just revert to the previous variant using `patchelf`.

@@ -1,50 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.sqltrie: 0.11.1 -> 0.11.2
-Date: Sat, 22 Feb 2025 20:45:01 +0000
-Message-ID: <384338.c2676387385@nixpkgs.nixlore.dev>
-In-Reply-To: <384338@nixpkgs.nixlore.dev>
-References: <384338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix typos in comments
+Date: Sat, 22 Feb 2025 20:46:22 +0000
+Message-ID: <384334.rc1966597806@nixpkgs.nixlore.dev>
+In-Reply-To: <384334.patch.5aba99242eb2@nixpkgs.nixlore.dev>
+References: <384334@nixpkgs.nixlore.dev> <384334.patch.5aba99242eb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384338#issuecomment-2676387385
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384334#discussion_r1966597806
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/na/nautilus-open-in-blackbox/package.nix b/pkgs/by-name/na/nautilus-open-in-blackbox/package.nix
+> @@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-5rvh3qNalpjamcBVQrnAW6GxhwPPlRxP5h045YDqvrM=";
+>    };
+>  
+> -  # The Orignal Source code tries to execute `/usr/bin/blackbox` which is not valid in NixOS
+> +  # The Original Source code tries to execute `/usr/bin/blackbox` which is not valid in NixOS
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 384338`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python312Packages.dvc-gdrive
-- python312Packages.dvc-gdrive.dist
-
-  :white_check_mark: 20 packages built:
-
-- dvc (python312Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python312Packages.dvc.dist)
-- python312Packages.dvc-data
-- python312Packages.dvc-data.dist
-- python312Packages.dvc-hdfs
-- python312Packages.dvc-hdfs.dist
-- python312Packages.dvclive
-- python312Packages.dvclive.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
-- python312Packages.sqltrie
-- python312Packages.sqltrie.dist
-- python313Packages.dvc-data
-- python313Packages.dvc-data.dist
-- python313Packages.sqltrie
-- python313Packages.sqltrie.dist
+```suggestion
+  # The original source code tries to execute `/usr/bin/blackbox` which is not valid in NixOS
+```

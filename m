@@ -1,21 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "bfortz" <bfortz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/systemd-resolved: add mDNS support option, open firewall
-Date: Sat, 22 Feb 2025 14:55:13 +0000
-Message-ID: <383973.r2634852330@nixpkgs.nixlore.dev>
-In-Reply-To: <383973@nixpkgs.nixlore.dev>
-References: <383973@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_bitwig:_5.2.7_=E2=86=92_5.3.1?=
+Date: Sat, 22 Feb 2025 15:08:58 +0000
+Message-ID: <383776.r2634869411@nixpkgs.nixlore.dev>
+In-Reply-To: <383776@nixpkgs.nixlore.dev>
+References: <383776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383973#pullrequestreview-2634852330
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383776#pullrequestreview-2634869411
+X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, provided that tests pass... which should be a non-issue, are there do not seem to be tests for the resolved module yet.  :sweat: 
-
-(I don't even know why OfBorg is attempting to test “nixos/systemd-resolved” ; I guess it tried extracting that from the PR's title for some reason?)
-
-Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>
+Reviewed-by: bfortz <bfortz@users.noreply.github.com>

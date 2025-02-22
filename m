@@ -1,50 +1,95 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] enumer: 1.5.9 -> 1.5.11; evcc: 0.133.0 -> 0.200.2
-Date: Sat, 22 Feb 2025 01:22:13 +0000
-Message-ID: <384098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] evcc: 0.133.0 -> 0.200.2
+Date: Sat, 22 Feb 2025 01:22:14 +0000
+Message-ID: <384098.patch.7df1bf3fe532@nixpkgs.nixlore.dev>
+In-Reply-To: <384098@nixpkgs.nixlore.dev>
+References: <384098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384098/commits/7df1bf3fe53208089e1fee55523917c9435d2c05
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dmarkham/enumer/compare/refs/tags/v1.5.9...v1.5.11
 https://github.com/evcc-io/evcc/releases/tag/0.200.0
 https://github.com/evcc-io/evcc/releases/tag/0.200.1
 https://github.com/evcc-io/evcc/releases/tag/0.200.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ev/evcc/package.nix | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384098
-base-commit: d4ea4a4deb106ca9f7570509b726253e5ae67ba0
+diff --git a/pkgs/by-name/ev/evcc/package.nix b/pkgs/by-name/ev/evcc/package.nix
+index 05290fb1b405..c2057a5a2572 100644
+--- a/pkgs/by-name/ev/evcc/package.nix
++++ b/pkgs/by-name/ev/evcc/package.nix
+@@ -1,12 +1,13 @@
+ {
+   lib,
+   stdenv,
+-  buildGoModule,
++  buildGo124Module,
+   fetchFromGitHub,
+   fetchNpmDeps,
+   cacert,
+   git,
+-  go,
++  go_1_24,
++  gokrazy,
+   enumer,
+   mockgen,
+   nodejs,
+@@ -16,23 +17,23 @@
+ }:
+ 
+ let
+-  version = "0.133.0";
++  version = "0.200.2";
+ 
+   src = fetchFromGitHub {
+     owner = "evcc-io";
+     repo = "evcc";
+     tag = version;
+-    hash = "sha256-10xgw6zL49Hk7OH5c6lqeTsIhdkSOyRZCJjSkQox0XI=";
++    hash = "sha256-qSWSZ6luD6Wglmvf9zCoSNs3eVBY6Ket4GFEBKIh99c=";
+   };
+ 
+-  vendorHash = "sha256-aBTs6S7b+1JS9MNKWMpuUZ6AXb9ylfXnuAV7q9WnE9w=";
++  vendorHash = "sha256-sx04fyRXX9H2182yz8qvdLv/sSLXTrzhlwpf8lMSVew=";
+ 
+   commonMeta = with lib; {
+     license = licenses.mit;
+     maintainers = with maintainers; [ hexa ];
+   };
+ 
+-  decorate = buildGoModule {
++  decorate = buildGo124Module {
+     pname = "evcc-decorate";
+     inherit version src vendorHash;
+ 
+@@ -45,13 +46,13 @@ let
+   };
+ in
+ 
+-buildGoModule rec {
++buildGo124Module rec {
+   pname = "evcc";
+   inherit version src vendorHash;
+ 
+   npmDeps = fetchNpmDeps {
+     inherit src;
+-    hash = "sha256-AlwmMipGBnUSaqXxVBlC1c1IZ5utxLYx01T9byXOTrQ=";
++    hash = "sha256-VYAJO2HeswhBlCVKi08frkvhKc/AFepmrSGY4JccBZE=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -63,7 +64,8 @@ buildGoModule rec {
+     nativeBuildInputs = [
+       decorate
+       enumer
+-      go
++      go_1_24
++      gokrazy
+       git
+       cacert
+       mockgen

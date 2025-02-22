@@ -1,41 +1,30 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mutt: 2.2.13 -> 2.2.14
-Date: Sat, 22 Feb 2025 16:05:25 +0000
-Message-ID: <384278.patch.4d16d62831fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mutt: enable build parallelism
+Date: Sat, 22 Feb 2025 16:05:26 +0000
+Message-ID: <384278.patch.d89685e8edd9@nixpkgs.nixlore.dev>
 In-Reply-To: <384278@nixpkgs.nixlore.dev>
 References: <384278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384278/commits/4d16d62831fefe4225e22fa35edaf706a28c9550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384278/commits/d89685e8edd9a7fc5e2eb9cb5aaf15103af4c373
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.com/muttmua/mutt/-/blob/mutt-2-2-14-rel/UPDATING?ref_type=tags
 ---
- pkgs/by-name/mu/mutt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mu/mutt/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/mu/mutt/package.nix b/pkgs/by-name/mu/mutt/package.nix
-index 0c84b94a23bc..c6042f61d55f 100644
+index c6042f61d55f..69a4c2fbca06 100644
 --- a/pkgs/by-name/mu/mutt/package.nix
 +++ b/pkgs/by-name/mu/mutt/package.nix
-@@ -30,7 +30,7 @@ assert gpgmeSupport -> sslSupport;
+@@ -52,6 +52,7 @@ stdenv.mkDerivation rec {
+       sha256 = "0b4i00chvx6zj9pcb06x2jysmrcb2znn831lcy32cgfds6gr3nsi";
+     });
  
- stdenv.mkDerivation rec {
-   pname = "mutt";
--  version = "2.2.13";
-+  version = "2.2.14";
-   outputs = [
-     "out"
-     "doc"
-@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
++  enableParallelBuilding = true;
+   strictDeps = true;
  
-   src = fetchurl {
-     url = "http://ftp.mutt.org/pub/mutt/${pname}-${version}.tar.gz";
--    hash = "sha256-6yP63cHMl9hnaT86Sp8wlJrZN2WtW2/a4nl6QAHFjvs=";
-+    hash = "sha256-0WL7bUkeOvQ9b2L5Sbfmh7sMfCWE2lLJmpk1SiXeFO8=";
-   };
- 
-   patches =
+   nativeBuildInputs = [

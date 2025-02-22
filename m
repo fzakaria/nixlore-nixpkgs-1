@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.databricks-sdk: 0.43.0 -> 0.44.1
-Date: Sat, 22 Feb 2025 17:31:20 +0000
-Message-ID: <384299.patch.73a9b134c3ce@nixpkgs.nixlore.dev>
-In-Reply-To: <384299@nixpkgs.nixlore.dev>
-References: <384299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seclists: 2024.4 -> 2025.1
+Date: Sat, 22 Feb 2025 17:32:40 +0000
+Message-ID: <384268.c2676319568@nixpkgs.nixlore.dev>
+In-Reply-To: <384268@nixpkgs.nixlore.dev>
+References: <384268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384299/commits/73a9b134c3ceb0c886a332f93dca87d5dac61f94
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384268#issuecomment-2676319568
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/databricks-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/databricks-sdk/default.nix b/pkgs/development/python-modules/databricks-sdk/default.nix
-index 63c6b8e74a78..fae9c2b32085 100644
---- a/pkgs/development/python-modules/databricks-sdk/default.nix
-+++ b/pkgs/development/python-modules/databricks-sdk/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "databricks-sdk";
--  version = "0.43.0";
-+  version = "0.44.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "databricks";
-     repo = "databricks-sdk-py";
-     tag = "v${version}";
--    hash = "sha256-UdGkHstRelFxlJ5zIm5PeFM7p0JQCPWD2zVS2XOlVq4=";
-+    hash = "sha256-+zRsw+nQjkee7AGg0xW7HHbROUAz6cVO91XDlgGtJfs=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384268`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- rockyou
+- seclists
+- wordlists

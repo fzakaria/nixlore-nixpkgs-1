@@ -1,63 +1,39 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] obs-studio-plugins.obs-source-switcher: refactor
-Date: Sat, 22 Feb 2025 15:20:33 +0000
-Message-ID: <384270.patch.a5baed85f24c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] obs-studio-plugins.obs-source-switcher: 0.4.1 -> 0.4.3
+Date: Sat, 22 Feb 2025 15:20:34 +0000
+Message-ID: <384270.patch.28eb7c57ab72@nixpkgs.nixlore.dev>
 In-Reply-To: <384270@nixpkgs.nixlore.dev>
 References: <384270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384270/commits/a5baed85f24c4e5701d9a00df634f50e5cb01cd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384270/commits/28eb7c57ab72a3f6e8658f3917d6a94d6c653c2c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../obs-studio/plugins/obs-source-switcher.nix    | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ .../video/obs-studio/plugins/obs-source-switcher.nix        | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/video/obs-studio/plugins/obs-source-switcher.nix b/pkgs/applications/video/obs-studio/plugins/obs-source-switcher.nix
-index 268d3f5395ad..e8bc60593fff 100644
+index e8bc60593fff..9226d488536d 100644
 --- a/pkgs/applications/video/obs-studio/plugins/obs-source-switcher.nix
 +++ b/pkgs/applications/video/obs-studio/plugins/obs-source-switcher.nix
-@@ -6,7 +6,7 @@
-   obs-studio,
- }:
+@@ -8,13 +8,13 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
+ stdenv.mkDerivation {
    pname = "obs-source-switcher";
-   version = "0.4.1";
+-  version = "0.4.1";
++  version = "0.4.3";
  
-@@ -14,25 +14,24 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "exeldro";
      repo = "obs-source-switcher";
-     rev = "8babf207d140e52114b6db63d98749d7a0a2758b";
--    sha256 = "sha256-J/NdIGsSXCtSOGF72pJZqqN5Y73eJfrA72LgZcTlP5o=";
-+    hash = "sha256-J/NdIGsSXCtSOGF72pJZqqN5Y73eJfrA72LgZcTlP5o=";
+-    rev = "8babf207d140e52114b6db63d98749d7a0a2758b";
+-    hash = "sha256-J/NdIGsSXCtSOGF72pJZqqN5Y73eJfrA72LgZcTlP5o=";
++    rev = "b229f40faceb0bb39cea41ce0ce2f2f236c0cbd1";
++    hash = "sha256-5io2uMvPdHQAWFDqLyXLC6nxTEjkrk8v4v8XwGsPF7U=";
    };
  
    nativeBuildInputs = [ cmake ];
-+
-   buildInputs = [ obs-studio ];
- 
--  cmakeFlags = [
--    "-DBUILD_OUT_OF_TREE=On"
--  ];
-+  cmakeFlags = [ "-DBUILD_OUT_OF_TREE=On" ];
- 
-   postInstall = ''
-     rm -rf $out/obs-plugins $out/data
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Plugin for OBS Studio to switch between a list of sources";
-     homepage = "https://github.com/exeldro/obs-source-switcher";
--    maintainers = with maintainers; [ flexiondotorg ];
--    license = licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ flexiondotorg ];
-+    license = lib.licenses.gpl2Plus;
-     platforms = [
-       "x86_64-linux"
-       "i686-linux"

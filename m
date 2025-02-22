@@ -1,17 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: strip-nondeterminism: doesn't work without setting the type
-Date: Sat, 22 Feb 2025 21:13:37 +0000
-Message-ID: <382824.c2676400607@nixpkgs.nixlore.dev>
-In-Reply-To: <382824@nixpkgs.nixlore.dev>
-References: <382824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.rust-lang.rust-analyzer: fix build and bump version
+Date: Sat, 22 Feb 2025 22:40:37 +0000
+Message-ID: <383049.merged.1740264037@nixpkgs.nixlore.dev>
+In-Reply-To: <383049@nixpkgs.nixlore.dev>
+References: <383049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382824#issuecomment-2676400607
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383049
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure what you mean. Is the problem fixed?
-
-Nope, the file type of the created archive is wrong. deadnix-main.zip is from github
+Merged into master as 7a753239ede4b6a41ec578cf69a1cc076db97776.

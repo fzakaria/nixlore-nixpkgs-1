@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python312Packages.deepface: build failure due to postPatch substituteInPlace
-Date: Sat, 22 Feb 2025 10:03:47 +0000
-Message-ID: <384037.closed.1740218627@nixpkgs.nixlore.dev>
-In-Reply-To: <384037@nixpkgs.nixlore.dev>
-References: <384037@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild-ng: only follows 1 layer of symlink to find flake
+Date: Sat, 22 Feb 2025 10:33:26 +0000
+Message-ID: <384035.closed.1740220406@nixpkgs.nixlore.dev>
+In-Reply-To: <384035@nixpkgs.nixlore.dev>
+References: <384035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384037
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384035
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

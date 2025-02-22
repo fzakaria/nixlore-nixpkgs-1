@@ -1,19 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] soapysdr: fix searchPath
-Date: Sat, 22 Feb 2025 11:56:30 +0000
-Message-ID: <383264.r2634782977@nixpkgs.nixlore.dev>
-In-Reply-To: <383264@nixpkgs.nixlore.dev>
-References: <383264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/h2o: ACME support + fixups; h2o: add passthru.tests
+Date: Sat, 22 Feb 2025 12:43:12 +0000
+Message-ID: <383282.rc1966509465@nixpkgs.nixlore.dev>
+In-Reply-To: <383282.rc1966414560@nixpkgs.nixlore.dev>
+References: <383282@nixpkgs.nixlore.dev> <383282.rc1966414560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383264#pullrequestreview-2634782977
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383282#discussion_r1966509465
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-servers/h2o/default.nix b/nixos/modules/services/web-servers/h2o/default.nix
+> @@ -258,6 +384,67 @@ in
+> [...]
+> +        after = tlsServices;
+> +        unitConfig = {
+> +          ConditionPathExists = lib.optionals (tlsServices != [ ]) (
+> +            map (certName: "${certs.${certName}.directory}/fullchain.pem") certNames.all
+> +          );
+> +          # Disable rate limiting for this, since it may be triggered quickly
+> +          # a bunch of times if a lot of certificates are renewed in quick
+> +          # succession. Unlike NGINX, it seems a restart is needed over a
 
-LGTM. Thanks!
-
-Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
+Using H2O directly from `ExecStart` also worked. This reload is working‽ Thank you for the review & ideas to get that part over the hump @jfly!

@@ -1,21 +1,17 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vale-ls: path to vale is hardcoded
-Date: Sat, 22 Feb 2025 20:49:27 +0000
-Message-ID: <383832.c2676389708@nixpkgs.nixlore.dev>
-In-Reply-To: <383832@nixpkgs.nixlore.dev>
-References: <383832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolibarr: 20.0.3 -> 20.0.4
+Date: Sat, 22 Feb 2025 20:55:53 +0000
+Message-ID: <383888.r2635275733@nixpkgs.nixlore.dev>
+In-Reply-To: <383888@nixpkgs.nixlore.dev>
+References: <383888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383832#issuecomment-2676389708
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383888#pullrequestreview-2635275733
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not just the config file, but the styles to.
+Approved.
 
-It might be possible to design a home-manager module that somehow somehow setups `~/.config/vale` to  have the required styles and config.
-
-Except: styling is typically a per project thing, and would best setup in the flake of the project. But unfortunately the vale-ls wrapper will override any vale already in the PATH and use the default version instead.
-
-Maybe it would be better if we omitted the wrapper completely, and the caller was responsible for doing ensuring vale is available in the PATH (whether by the local environment, flake or a wrapper or something)?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

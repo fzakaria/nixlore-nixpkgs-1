@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway-unwrapped: 1.10 -> 1.10.1
-Date: Fri, 21 Feb 2025 17:56:18 +0000
-Message-ID: <377055.merged.1740160578@nixpkgs.nixlore.dev>
-In-Reply-To: <377055@nixpkgs.nixlore.dev>
-References: <377055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphite-cli: 1.4.11 -> 1.5.3
+Date: Sat, 22 Feb 2025 07:18:08 +0000
+Message-ID: <376573.merged.1740208688@nixpkgs.nixlore.dev>
+In-Reply-To: <376573@nixpkgs.nixlore.dev>
+References: <376573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377055
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376573
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64e8b14527c789cf6607767d645dbf420293a5b9.
+Merged into master as 3888b0db7953d5686f10b2d5b525e268a26a268c.

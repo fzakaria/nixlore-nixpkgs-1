@@ -1,35 +1,40 @@
 From: "nat" <nat@nekopon.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] limine: simplify x86 only features logic
-Date: Sat, 22 Feb 2025 16:06:31 +0000
-Message-ID: <384280.patch.9601183c40f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] limine: 8.7.0 -> 9.0.0
+Date: Sat, 22 Feb 2025 16:06:32 +0000
+Message-ID: <384280.patch.bd736dfe1de4@nixpkgs.nixlore.dev>
 In-Reply-To: <384280@nixpkgs.nixlore.dev>
 References: <384280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384280/commits/9601183c40f20977e7bd2e392bc64cacd25d28c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384280/commits/bd736dfe1de40bcc1f2c200b4b844b6d01209f2e
 X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my ass WASN'T listening at school
 ---
  pkgs/by-name/li/limine/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
-index 46752ae0b344..0bfcf3fb67df 100644
+index 0bfcf3fb67df..d46083c1d431 100644
 --- a/pkgs/by-name/li/limine/package.nix
 +++ b/pkgs/by-name/li/limine/package.nix
-@@ -55,9 +55,9 @@ let
-     ];
- in
+@@ -17,7 +17,7 @@
+ let
+   stdenv = llvmPackages.stdenv;
  
--assert lib.assertMsg (!(biosSupport && !hasI686)) "BIOS builds are possible only for x86";
-+assert lib.assertMsg (!biosSupport || hasI686) "BIOS builds are possible only for x86";
+-  version = "8.7.0";
++  version = "9.0.0";
  
--assert lib.assertMsg (!(pxeSupport && !hasI686)) "PXE builds are possible only for x86";
-+assert lib.assertMsg (!pxeSupport || hasI686) "PXE builds are possible only for x86";
+   hasI686 =
+     (if targets == [ ] then stdenv.hostPlatform.isx86_32 else (builtins.elem "i686" targets))
+@@ -69,7 +69,7 @@ stdenv.mkDerivation {
+   # Packaging that in Nix is very cumbersome.
+   src = fetchurl {
+     url = "https://github.com/limine-bootloader/limine/releases/download/v${version}/limine-${version}.tar.gz";
+-    hash = "sha256-pwoR9ptMpdhdEe/Kbyc+smv9oNIqtJ9L0KFdf6/g0Ec=";
++    hash = "sha256-jTApAnysHola1RX7zk2CLoEbNpS8r+O9qP1zJjxZ7Ho=";
+   };
  
- # The output of the derivation is a tool to create bootable images using Limine
- # as bootloader for various platforms and corresponding binary and helper files.
+   enableParallelBuilding = true;

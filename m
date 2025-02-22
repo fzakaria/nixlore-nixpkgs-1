@@ -1,21 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "willifan" <willifan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] technitium-dns-server: undo split / re-merge library and server
-Date: Sat, 22 Feb 2025 10:06:40 +0000
-Message-ID: <365428.c2676130773@nixpkgs.nixlore.dev>
-In-Reply-To: <365428@nixpkgs.nixlore.dev>
-References: <365428@nixpkgs.nixlore.dev>
+Subject: Re: [bug] `protonmail-desktop`: segfault on open
+Date: Sat, 22 Feb 2025 11:04:28 +0000
+Message-ID: <365156.c2676148664@nixpkgs.nixlore.dev>
+In-Reply-To: <365156@nixpkgs.nixlore.dev>
+References: <365156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365428#issuecomment-2676130773
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365156#issuecomment-2676148664
+X-GitHub-Login: willifan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-btw, I just found `_experimental-update-script-combinators` in nixpkgs: https://github.com/NixOS/nixpkgs/blob/master/pkgs/common-updater/combinators.nix
-
-Here are some examples how they can be used to update multiple packages at once:
-- Split packages: https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/mo/moralerspace/package.nix
-- Merged packages: https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/mo/mozillavpn/package.nix
-
-Note that for this to work, both packages need an attribute path they are accessible at - so the current approach to merging here will not work.
+I am pretty sure this was an issue caused by updating, I had no issues with it since running it with logging.

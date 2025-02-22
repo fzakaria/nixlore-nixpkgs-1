@@ -1,27 +1,20 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos/h2o: ACME support + fixups; h2o: add passthru.tests
-Date: Sat, 22 Feb 2025 04:53:18 +0000
-Message-ID: <383282.rc1966437913@nixpkgs.nixlore.dev>
-In-Reply-To: <383282.rc1966414560@nixpkgs.nixlore.dev>
-References: <383282@nixpkgs.nixlore.dev> <383282.rc1966414560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] gradle: Drop init-deps.gradle script
+Date: Sat, 22 Feb 2025 06:46:44 +0000
+Message-ID: <383115.rc1966457887@nixpkgs.nixlore.dev>
+In-Reply-To: <383115.patch.d746fb0d33f0@nixpkgs.nixlore.dev>
+References: <383115@nixpkgs.nixlore.dev> <383115.patch.d746fb0d33f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383282#discussion_r1966437913
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383115#discussion_r1966457887
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/h2o/default.nix b/nixos/modules/services/web-servers/h2o/default.nix
-> @@ -258,6 +384,67 @@ in
-> [...]
-> +        after = tlsServices;
-> +        unitConfig = {
-> +          ConditionPathExists = lib.optionals (tlsServices != [ ]) (
-> +            map (certName: "${certs.${certName}.directory}/fullchain.pem") certNames.all
-> +          );
-> +          # Disable rate limiting for this, since it may be triggered quickly
-> +          # a bunch of times if a lot of certificates are renewed in quick
-> +          # succession. Unlike NGINX, it seems a restart is needed over a
+> diff --git a/doc/languages-frameworks/gradle.section.md b/doc/languages-frameworks/gradle.section.md
+> @@ -163,7 +163,7 @@ The Gradle setup hook accepts the following environment variables:
+>    the package if `doCheck` is set to `true`. Defaults to `test`.
+>  - `gradleUpdateTask` - the Gradle task (or tasks) to be used for
 
-What happens if you try the `exec` I suggested above instead of `systemd.tmpfiles`?
+This being named `gradleUpdateTask` makes no sense.

@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminaltexteffects: 0.11.0 -> 0.12.0
-Date: Sat, 22 Feb 2025 07:28:34 +0000
-Message-ID: <383094.merged.1740209314@nixpkgs.nixlore.dev>
-In-Reply-To: <383094@nixpkgs.nixlore.dev>
-References: <383094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raspberrypi-eeprom: 2025.01.22-2712 -> 2025.02.12-2712
+Date: Sat, 22 Feb 2025 07:40:52 +0000
+Message-ID: <383145.c2676075955@nixpkgs.nixlore.dev>
+In-Reply-To: <383145@nixpkgs.nixlore.dev>
+References: <383145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383094
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383145#issuecomment-2676075955
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7acafe04f2fc946b287b081e38b9a0a624313427.
+@NixOS/nixpkgs-merge-bot merge

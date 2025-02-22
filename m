@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/28] home-assistant-custom-components.xiaomi_miot: 1.0.9 -> 1.0.12
-Date: Sat, 22 Feb 2025 04:09:54 +0000
-Message-ID: <384144.patch.f1a70a5ec71d@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/28] home-assistant-custom-components.yoto_ha: 1.22.6 -> 1.23.0
+Date: Sat, 22 Feb 2025 04:09:55 +0000
+Message-ID: <384144.patch.47a62e10c01a@nixpkgs.nixlore.dev>
 In-Reply-To: <384144@nixpkgs.nixlore.dev>
 References: <384144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384144/commits/f1a70a5ec71d98386b5450dc5bd1da630556250b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384144/commits/47a62e10c01a8f75e7bda1507ff52e80ccaa19ef
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/al-one/hass-xiaomi-miot/releases/tag/v1.0.12
+https://github.com/cdnninja/yoto_ha/releases/tag/v1.23.0
 ---
- .../home-assistant/custom-components/xiaomi_miot/package.nix  | 4 ++--
+ .../home-assistant/custom-components/yoto_ha/package.nix      | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix b/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
-index 9a697ad651b0..011471fda2d0 100644
---- a/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix b/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
+index 7e9c77164c70..c8b3935d34a7 100644
+--- a/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
+@@ -8,13 +8,13 @@
  buildHomeAssistantComponent rec {
-   owner = "al-one";
-   domain = "xiaomi_miot";
--  version = "1.0.9";
-+  version = "1.0.12";
+   owner = "cdnninja";
+   domain = "yoto";
+-  version = "1.22.6";
++  version = "1.23.0";
  
    src = fetchFromGitHub {
-     owner = "al-one";
-     repo = "hass-xiaomi-miot";
-     rev = "v${version}";
--    hash = "sha256-2XCm7XEKQgoe8myAgPnYCOO+XdLTAl8NtAVCBMJGqDc=";
-+    hash = "sha256-WU512UnKRHVoflerXK4vs/wJXxaerC1XVhfLN1YPh84=";
+     owner = "cdnninja";
+     repo = "yoto_ha";
+     tag = "v${version}";
+-    hash = "sha256-6igIcDGPYUOz5dWZr9TKFmoYoUCsZOpfpESTxYRR67w=";
++    hash = "sha256-FB711ofk5BV/U0ZWfa6Q2aheZkzbwxDUfqNDu9wj2aQ=";
    };
  
    dependencies = [

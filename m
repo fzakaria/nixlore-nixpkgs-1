@@ -1,15 +1,26 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tenderly: init at 1.6.5
-Date: Sat, 22 Feb 2025 23:36:18 +0000
-Message-ID: <383394.r2635351862@nixpkgs.nixlore.dev>
+Date: Sat, 22 Feb 2025 23:36:53 +0000
+Message-ID: <383394.c2676450279@nixpkgs.nixlore.dev>
 In-Reply-To: <383394@nixpkgs.nixlore.dev>
 References: <383394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383394#pullrequestreview-2635351862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383394#issuecomment-2676450279
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383394`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tenderly-cli

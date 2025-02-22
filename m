@@ -1,23 +1,20 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cubicsdr: fails to launch due to Illegal Instruction
-Date: Sat, 22 Feb 2025 22:39:52 +0000
-Message-ID: <384082.c2676433377@nixpkgs.nixlore.dev>
-In-Reply-To: <384082@nixpkgs.nixlore.dev>
-References: <384082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] palemoon-bin: 33.6.0 -> 33.6.0.1
+Date: Sat, 22 Feb 2025 22:40:20 +0000
+Message-ID: <384358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384082#issuecomment-2676433377
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384358
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's great to hear. I'm pretty sure that now the build should be pure. I don't see any machine-specific flags or assembly files in the compiler invocations any more. Without that change I see `avx2` on my `znver3` machine:
+Bot-based backport to `release-24.11`, triggered by a label in #383691.
 
-```
-gcc -g -O2  -mavx2  -Wall -fPIC -Wno-deprecated -Wno-deprecated-declarations -I. -Iinclude  -c -o src/dotprod/src/dotprod_cccf.avx.o src/dotprod/src/dotprod_cccf.avx.c
-gcc -g -O2  -mavx2  -Wall -fPIC -Wno-deprecated -Wno-deprecated-declarations -I. -Iinclude  -c -o src/dotprod/src/dotprod_crcf.avx.o src/dotprod/src/dotprod_crcf.avx.c
-gcc -g -O2  -mavx2  -Wall -fPIC -Wno-deprecated -Wno-deprecated-declarations -I. -Iinclude  -c -o src/dotprod/src/dotprod_rrrf.avx.o src/dotprod/src/dotprod_rrrf.avx.c
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-@lasandell, since you're the maintainer of `cubicsdr` I'd greatly appreciate if you could review and/or approve the patch: `liquid-dsp` is unmaintained.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384358
+base-commit: dd647c1bb3e8fc4c9545376bcc5622f7d1957b94

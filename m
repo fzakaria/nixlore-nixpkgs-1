@@ -1,15 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No `pkgsCross.x86_64-multiplatform`
-Date: Sat, 22 Feb 2025 11:41:35 +0000
-Message-ID: <384030.c2676160497@nixpkgs.nixlore.dev>
-In-Reply-To: <384030@nixpkgs.nixlore.dev>
-References: <384030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sioyek: 2.0.0-unstable-2024-09-29 -> 2.0.0-unstable-2025-02-20
+Date: Sat, 22 Feb 2025 12:00:00 +0000
+Message-ID: <383982.c2676167173@nixpkgs.nixlore.dev>
+In-Reply-To: <383982@nixpkgs.nixlore.dev>
+References: <383982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384030#issuecomment-2676160497
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383982#issuecomment-2676167173
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are probably looking for `pkgsCross.gnu64` or `pkgsCross.musl64`.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383982`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sioyek

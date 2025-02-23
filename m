@@ -1,49 +1,26 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ratchet: 0.10.0 -> 0.10.2
-Date: Sun, 23 Feb 2025 22:46:04 +0000
-Message-ID: <384614.c2677159201@nixpkgs.nixlore.dev>
-In-Reply-To: <384614@nixpkgs.nixlore.dev>
-References: <384614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.recipe-scrapers: 15.4.0 -> 15.6.0
+Date: Sun, 23 Feb 2025 22:48:07 +0000
+Message-ID: <384609.rc1966917154@nixpkgs.nixlore.dev>
+In-Reply-To: <384609.rc1966891883@nixpkgs.nixlore.dev>
+References: <384609@nixpkgs.nixlore.dev> <384609.rc1966891883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384614#issuecomment-2677159201
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384609#discussion_r1966917154
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/recipe-scrapers/default.nix b/pkgs/development/python-modules/recipe-scrapers/default.nix
+> @@ -64,7 +64,7 @@ buildPythonPackage rec {
+>    meta = with lib; {
+>      description = "Python package for scraping recipes data";
+>      homepage = "https://github.com/hhursev/recipe-scrapers";
+> -    changelog = "https://github.com/hhursev/recipe-scrapers/releases/tag/${version}";
+> +    changelog = "https://github.com/hhursev/recipe-scrapers/releases/tag/${src.tag}";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+There's been no changes to nixpkgs-update which would cause this https://github.com/nix-community/nixpkgs-update/commits/main
+https://github.com/search?q=repo%3Anix-community%2Fnixpkgs-update%20%2Fsrc.tag%2F&type=code
 
-Command: `nixpkgs-review pr 384614`
-
-Logs: https://github.com/cameronraysmith/nixpkgs-review-gha/actions/runs/13487603762
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ratchet
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ratchet
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ratchet
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ratchet
+`python3Packages.recipe-scrapers.passthru.updateScript` did this https://github.com/NixOS/nixpkgs/blob/794d83cb94e9e9e7ac8d340829d379ce4a472fce/pkgs/by-name/up/update-python-libraries/update-python-libraries.py#L503

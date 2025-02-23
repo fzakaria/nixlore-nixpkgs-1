@@ -1,154 +1,45 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] isponsorblocktv: 2.2.1 -> 2.3.1
-Date: Sun, 23 Feb 2025 02:28:32 +0000
-Message-ID: <384407.patch.eb427bd3bf93@nixpkgs.nixlore.dev>
-In-Reply-To: <384407@nixpkgs.nixlore.dev>
-References: <384407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ioccheck: fix tweepy override
+Date: Sun, 23 Feb 2025 02:35:20 +0000
+Message-ID: <384408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384407/commits/eb427bd3bf9305c5dc4581b2e5bcf4bbdd084b9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384408
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dmunozv04/iSponsorBlockTV/compare/v2.2.1...v2.3.1
+## Things done
 
-Changelog: https://github.com/dmunozv04/iSponsorBlockTV/releases/tag/v2.3.1
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/is/isponsorblocktv/package.nix   | 50 ++++++++++++-
- pkgs/by-name/is/isponsorblocktv/pypackage.nix | 70 -------------------
- 2 files changed, 49 insertions(+), 71 deletions(-)
- delete mode 100644 pkgs/by-name/is/isponsorblocktv/pypackage.nix
 
-diff --git a/pkgs/by-name/is/isponsorblocktv/package.nix b/pkgs/by-name/is/isponsorblocktv/package.nix
-index 2ed625e7ebaa..0806802a5940 100644
---- a/pkgs/by-name/is/isponsorblocktv/package.nix
-+++ b/pkgs/by-name/is/isponsorblocktv/package.nix
-@@ -1 +1,49 @@
--{ python3Packages }: python3Packages.callPackage ./pypackage.nix { }
-+{
-+  fetchFromGitHub,
-+  lib,
-+  python3Packages,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "isponsorblocktv";
-+  version = "2.3.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "dmunozv04";
-+    repo = "iSponsorBlockTV";
-+    tag = "v${version}";
-+    hash = "sha256-4HGhPUnors7T2UVZCLVIcGX63SRU3PZ1JQ+zf2ZV8/M=";
-+  };
-+
-+  build-system = with python3Packages; [
-+    hatchling
-+    hatch-requirements-txt
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    aiohttp
-+    appdirs
-+    async-cache
-+    pyytlounge
-+    rich-click
-+    rich
-+    ssdp
-+    textual-slider
-+    textual
-+    xmltodict
-+  ];
-+
-+  # all dependencies are pinned to exact version numbers
-+  pythonRelaxDeps = true;
-+
-+  meta = {
-+    homepage = "https://github.com/dmunozv04/iSponsorBlockTV";
-+    changelog = "https://github.com/dmunozv04/iSponsorBlockTV/releases/tag/${src.tag}";
-+    description = "SponsorBlock client for all YouTube TV clients";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ lukegb ];
-+    mainProgram = "iSponsorBlockTV";
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/by-name/is/isponsorblocktv/pypackage.nix b/pkgs/by-name/is/isponsorblocktv/pypackage.nix
-deleted file mode 100644
-index 788f52221b63..000000000000
---- a/pkgs/by-name/is/isponsorblocktv/pypackage.nix
-+++ /dev/null
-@@ -1,70 +0,0 @@
--{
--  buildPythonApplication,
--  fetchFromGitHub,
--  lib,
--  hatchling,
--  hatch-requirements-txt,
--  aiohttp,
--  appdirs,
--  async-cache,
--  pyytlounge,
--  rich-click,
--  rich,
--  ssdp,
--  textual-slider,
--  textual,
--  xmltodict,
--  pythonRelaxDepsHook,
--}:
--buildPythonApplication rec {
--  pname = "iSponsorBlockTV";
--  version = "2.2.1";
--
--  src = fetchFromGitHub {
--    owner = "dmunozv04";
--    repo = "iSponsorBlockTV";
--    rev = "v${version}";
--    hash = "sha256-v5NF6o+9IxusYNebs2a9fgHCHZNN9hHLQurujhmdsgU=";
--  };
--
--  pyproject = true;
--
--  build-system = [
--    hatchling
--    hatch-requirements-txt
--  ];
--
--  dependencies = [
--    aiohttp
--    appdirs
--    async-cache
--    pyytlounge
--    rich-click
--    rich
--    ssdp
--    textual-slider
--    textual
--    xmltodict
--  ];
--
--  nativeBuildInputs = [ pythonRelaxDepsHook ];
--
--  pythonRemoveDeps = [ "argparse" ];
--
--  pythonRelaxDeps = [
--    "aiohttp"
--    "pyytlounge"
--    "textual-slider"
--    "textual"
--    "rich"
--  ];
--
--  meta = {
--    homepage = "https://github.com/dmunozv04/iSponsorBlockTV";
--    description = "SponsorBlock client for all YouTube TV clients";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ lukegb ];
--    mainProgram = "iSponsorBlockTV";
--    platforms = lib.platforms.linux;
--  };
--}
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384408
+base-commit: 1e6e36a53a90c113d96a71e733983b8b0bc5e790

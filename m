@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-index-llms-llama-cpp: init at 0.3.0
-Date: Fri, 21 Feb 2025 19:35:39 +0000
-Message-ID: <360514.r2634033482@nixpkgs.nixlore.dev>
-In-Reply-To: <360514@nixpkgs.nixlore.dev>
-References: <360514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ldmud: various build fixes
+Date: Sun, 23 Feb 2025 09:31:46 +0000
+Message-ID: <360262.c2676738646@nixpkgs.nixlore.dev>
+In-Reply-To: <360262@nixpkgs.nixlore.dev>
+References: <360262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360514#pullrequestreview-2634033482
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360262#issuecomment-2676738646
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Oops.  At this point, the package won't build even with this PR.  Probably some change in libxml2 triggered that.

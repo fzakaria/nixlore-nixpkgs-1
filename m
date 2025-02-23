@@ -1,27 +1,44 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.spectra: 0.0.11 -> 0.1.0
-Date: Sat, 22 Feb 2025 23:14:31 +0000
-Message-ID: <381875.rc1966622266@nixpkgs.nixlore.dev>
-In-Reply-To: <381875.rc1964492899@nixpkgs.nixlore.dev>
-References: <381875@nixpkgs.nixlore.dev> <381875.rc1964492899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-validation-layers: Generalize to platforms.all
+Date: Sun, 23 Feb 2025 00:10:33 +0000
+Message-ID: <381892.c2676461217@nixpkgs.nixlore.dev>
+In-Reply-To: <381892@nixpkgs.nixlore.dev>
+References: <381892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381875#discussion_r1966622266
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381892#issuecomment-2676461217
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/spectra/default.nix b/pkgs/development/python-modules/spectra/default.nix
-> @@ -1,40 +1,29 @@
-> [...]
->    buildPythonPackage,
-> -  colormath,
-> +  colormath2,
->    fetchFromGitHub,
-> -  fetchpatch2,
->    lib,
->    pytestCheckHook,
->    setuptools,
+## `nixpkgs-review` result
 
-Corrected and pushed, thanks !
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381892`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- cosmic-store
+- google-amber
+- hyperspeedcube
+- opengothic
+- opengothic.dev
+- vulkan-validation-layers
+- vulkan-validation-layers.debug
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- cosmic-store
+- google-amber
+- opengothic
+- opengothic.dev
+- vulkan-validation-layers
+- vulkan-validation-layers.debug

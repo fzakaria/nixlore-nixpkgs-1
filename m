@@ -1,15 +1,15 @@
-From: "JonathanLorimer" <JonathanLorimer@users.noreply.github.com>
+From: "Rua" <Rua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: fix condition for readwritepaths
-Date: Sat, 22 Feb 2025 12:54:52 +0000
-Message-ID: <372164.c2676186554@nixpkgs.nixlore.dev>
-In-Reply-To: <372164@nixpkgs.nixlore.dev>
-References: <372164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird: Add languagePacks option
+Date: Sun, 23 Feb 2025 11:27:39 +0000
+Message-ID: <372156.c2676800591@nixpkgs.nixlore.dev>
+In-Reply-To: <372156@nixpkgs.nixlore.dev>
+References: <372156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372164#issuecomment-2676186554
-X-GitHub-Login: JonathanLorimer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372156#issuecomment-2676800591
+X-GitHub-Login: Rua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, the commit from this PR succeeds as well, sorry for the disturbance!
+I'm interested in this module. Are you still working on it?

@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacer: 0.3.1 -> 0.3.8
-Date: Sun, 23 Feb 2025 17:30:32 +0000
-Message-ID: <384536.merged.1740331832@nixpkgs.nixlore.dev>
-In-Reply-To: <384536@nixpkgs.nixlore.dev>
-References: <384536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2025-02-08 -> 0-unstable-2025-02-22
+Date: Sun, 23 Feb 2025 17:37:00 +0000
+Message-ID: <384359.r2635684204@nixpkgs.nixlore.dev>
+In-Reply-To: <384359@nixpkgs.nixlore.dev>
+References: <384359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384536
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384359#pullrequestreview-2635684204
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3a411b68f567a7251485e58901e9b7e5269ca9d.
+Approved.
+
+Tested on aarch64-darwin and x86_64-linux, all good
+
+Reviewed-by: bryango <bryango@users.noreply.github.com>

@@ -1,131 +1,49 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gitingest: init at 0.1.3
-Date: Sun, 23 Feb 2025 16:06:59 +0000
-Message-ID: <384545.patch.79e123fe7520@nixpkgs.nixlore.dev>
-In-Reply-To: <384545@nixpkgs.nixlore.dev>
-References: <384545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freshrss: 1.25.0 -> 1.26.0
+Date: Sun, 23 Feb 2025 16:07:45 +0000
+Message-ID: <384546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384545/commits/79e123fe7520caa1af35f47ac7cf3b557e322671
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384546
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitingest/package.nix         |  3 +
- .../python-modules/gitingest/default.nix      | 81 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 86 insertions(+)
- create mode 100644 pkgs/by-name/gi/gitingest/package.nix
- create mode 100644 pkgs/development/python-modules/gitingest/default.nix
+Release notes: https://github.com/FreshRSS/FreshRSS/releases/tag/1.26.0
 
-diff --git a/pkgs/by-name/gi/gitingest/package.nix b/pkgs/by-name/gi/gitingest/package.nix
-new file mode 100644
-index 000000000000..5730bfd6d303
---- /dev/null
-+++ b/pkgs/by-name/gi/gitingest/package.nix
-@@ -0,0 +1,3 @@
-+{ python3Packages }:
-+
-+python3Packages.toPythonApplication python3Packages.gitingest
-diff --git a/pkgs/development/python-modules/gitingest/default.nix b/pkgs/development/python-modules/gitingest/default.nix
-new file mode 100644
-index 000000000000..a7159ad43be9
---- /dev/null
-+++ b/pkgs/development/python-modules/gitingest/default.nix
-@@ -0,0 +1,81 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # Dependencies
-+  setuptools,
-+  click,
-+  fastapi,
-+  python-dotenv,
-+  slowapi,
-+  starlette,
-+  tiktoken,
-+  tomli,
-+  uvicorn,
-+
-+  # Tests
-+  httpx,
-+  jinja2,
-+  pytestCheckHook,
-+  python-multipart,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "gitingest";
-+  version = "0.1.3";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "cyclotruc";
-+    repo = "gitingest";
-+    tag = "v${version}";
-+    hash = "sha256-RGrenW0modLH9h5pQOexPvEDQ9Bczoj1qInYmgUoGdo=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "fastapi"
-+  ];
-+
-+  dependencies = [
-+    click
-+    fastapi
-+    python-dotenv
-+    slowapi
-+    starlette
-+    tiktoken
-+    tomli
-+    uvicorn
-+  ];
-+
-+  pythonImportsCheck = [
-+    "gitingest"
-+  ];
-+
-+  nativeCheckInputs = [
-+    httpx
-+    jinja2
-+    pytestCheckHook
-+    python-multipart
-+  ];
-+
-+  disabledTests = [
-+    # Tests require network
-+    "test_cli_with_default_options"
-+    "test_cli_with_options"
-+    "test_run_ingest_query"
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/cyclotruc/gitingest/releases/tag/v${version}";
-+    description = "Replace 'hub' with 'ingest' in any github url to get a prompt-friendly extract of a codebase";
-+    homepage = "https://github.com/cyclotruc/gitingest";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "gitingest";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 92354144aa2f..bb799022cbba 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5352,6 +5352,8 @@ self: super: with self; {
- 
-   github3-py = callPackage ../development/python-modules/github3-py { };
- 
-+  gitingest = callPackage ../development/python-modules/gitingest { };
-+
-   gitignore-parser = callPackage ../development/python-modules/gitignore-parser { };
- 
-   gitlike-commands = callPackage ../development/python-modules/gitlike-commands { };
+Diff: https://github.com/FreshRSS/FreshRSS/compare/1.25.0...1.26.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384546
+base-commit: 6c345787fc49ba7d7e06db1de898b26f5563fefd

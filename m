@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercure: 0.18.2 -> 0.18.4
-Date: Sun, 23 Feb 2025 17:16:03 +0000
-Message-ID: <384441.merged.1740330963@nixpkgs.nixlore.dev>
-In-Reply-To: <384441@nixpkgs.nixlore.dev>
-References: <384441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gat: 0.20.3 -> 0.21.1
+Date: Sun, 23 Feb 2025 17:20:30 +0000
+Message-ID: <384486.r2635680912@nixpkgs.nixlore.dev>
+In-Reply-To: <384486@nixpkgs.nixlore.dev>
+References: <384486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384486#pullrequestreview-2635680912
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fbd5d1ca90c1cc6d69abc286a8e0cae57cdb07d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

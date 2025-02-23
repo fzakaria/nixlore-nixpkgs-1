@@ -1,55 +1,20 @@
-From: "PassiveLemon" <lemonl3mn@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wivrn: 0.23 -> 0.23.2
-Date: Sun, 23 Feb 2025 11:55:46 +0000
-Message-ID: <384496.patch.9aacb1dfb051@nixpkgs.nixlore.dev>
-In-Reply-To: <384496@nixpkgs.nixlore.dev>
-References: <384496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] wlx-overlay-s: 0.6 -> 25.2.0
+Date: Sun, 23 Feb 2025 11:56:04 +0000
+Message-ID: <384497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384496/commits/9aacb1dfb051c6cb43eea3fc65e1c816d5e0dd3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384497
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2214fa14fc765645c91ef87cb2239b952d9baaad)
----
- pkgs/by-name/wi/wivrn/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #383892.
 
-diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
-index 97115faa9e3d..88aa0d407a4d 100644
---- a/pkgs/by-name/wi/wivrn/package.nix
-+++ b/pkgs/by-name/wi/wivrn/package.nix
-@@ -53,6 +53,7 @@
-   nix-update-script,
-   nlohmann_json,
-   onnxruntime,
-+  opencomposite,
-   opencv4,
-   openhmd,
-   openvr,
-@@ -77,13 +78,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wivrn";
--  version = "0.23";
-+  version = "0.23.2";
- 
-   src = fetchFromGitHub {
-     owner = "wivrn";
-     repo = "wivrn";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Ae25yLlkZ958gXr8nyWPv27leVLF5enljXAkCx+fDSk=";
-+    hash = "sha256-KpsS0XssSnE2Fj5rrXq1h+yNHhF7BzfPxwRUhZUZEaw=";
-   };
- 
-   monado = applyPatches {
-@@ -215,6 +216,7 @@ stdenv.mkDerivation (finalAttrs: {
-       (lib.cmakeBool "WIVRN_CHECK_CAPSYSNICE" false)
-       (lib.cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
-       (lib.cmakeFeature "WIVRN_OPENXR_MANIFEST_TYPE" "absolute")
-+      (lib.cmakeFeature "OPENCOMPOSITE_SEARCH_PATH" "${opencomposite}")
-       (lib.cmakeFeature "GIT_DESC" "v${finalAttrs.version}")
-       (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_MONADO" "${finalAttrs.monado}")
-     ]
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384497
+base-commit: fe3f4eaf5fbeb29321d1165239ddc8ff985349b1

@@ -1,40 +1,53 @@
-From: "Palmer Cox" <p@lmercox.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openscenegraph: Fixing compiling on Darwin
-Date: Sun, 23 Feb 2025 04:04:46 +0000
-Message-ID: <384430.patch.8c37b89ff43a@nixpkgs.nixlore.dev>
-In-Reply-To: <384430@nixpkgs.nixlore.dev>
-References: <384430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages: remove jailbreak for many packages
+Date: Sun, 23 Feb 2025 04:07:30 +0000
+Message-ID: <384431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384430/commits/8c37b89ff43a771cf4d7043b8a199a279f39eb7e
-X-GitHub-Login: DaGenix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384431
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pull request on OpenSceneGraph contains an explanation of why this
-is necessary:
-https://github.com/openscenegraph/OpenSceneGraph/pull/1360. This fixes
-compiling on Darwin, which was broken by the change to have libtiff
-compiled with CMake in 8b724434c37a12ea5ed23ba55339e3dc72d86d7d which
-was merged as part of https://github.com/NixOS/nixpkgs/pull/366566.
----
- pkgs/development/libraries/openscenegraph/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Similar to #384127
 
-diff --git a/pkgs/development/libraries/openscenegraph/default.nix b/pkgs/development/libraries/openscenegraph/default.nix
-index ee13f76d7fee..c28beee8645c 100644
---- a/pkgs/development/libraries/openscenegraph/default.nix
-+++ b/pkgs/development/libraries/openscenegraph/default.nix
-@@ -137,6 +137,11 @@ stdenv.mkDerivation rec {
-       url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/dev-games/openscenegraph/files/openscenegraph-3.6.5-openexr3.patch?id=0f642d8f09b589166f0e0c0fc84df7673990bf3f";
-       hash = "sha256-fdNbkg6Vp7DeDBTe5Zso8qJ5v9uPSXHpQ5XlGkvputk=";
-     })
-+    # Fix compiling with libtiff when libtiff is compiled using CMake
-+    (fetchurl {
-+      url = "https://github.com/openscenegraph/OpenSceneGraph/commit/9da8d428f6666427c167b951b03edd21708e1f43.patch";
-+      hash = "sha256-YGG/DIHU1f6StbeerZoZrNDm348wYB3ydmVIIGTM7fU=";
-+    })
-   ];
- 
-   cmakeFlags =
+Before and after, there are no failures on ghc98, and no change in failures for ghc96, ghc910.
+
+Tested with
+```
+nix-build -E 'with (import ./. {}).haskell.packages.ghc98; [Euterpea Unique aeson-gadt-th amazonka blaze-svg cabal-plan commutative-semigroups dhall-lsp-server diagrams-lib diagrams-postscript diagrams-svg ghc-trace-events ghcide haskell-language-server hls-plugin-api json-sop libsystemd-journal newtype-generics nix-diff raven-haskell snap-core snap-server socket spdx statestack string-random stripe-concepts stripe-signature svg-builder tensorflow-proto text-iso8601 tree-sitter universe-some xz]'
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384431
+base-commit: d8417e7c72b28ea4972fd39d485c098ab81a42ba

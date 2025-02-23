@@ -1,15 +1,45 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdePackages.qtforkawesome: 0.1.0 -> 0.3.1
-Date: Sun, 23 Feb 2025 06:12:38 +0000
-Message-ID: <384383.c2676645933@nixpkgs.nixlore.dev>
-In-Reply-To: <384383@nixpkgs.nixlore.dev>
-References: <384383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] py7zr: init at 0.22.0; pyppmd: init at 1.1.1; pybcj: init at 1.0.3; multivolumefile: init at 0.2.3; inflate64: init at 1.0.1
+Date: Sun, 23 Feb 2025 06:44:48 +0000
+Message-ID: <384329.c2676658706@nixpkgs.nixlore.dev>
+In-Reply-To: <384329@nixpkgs.nixlore.dev>
+References: <384329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384383#issuecomment-2676645933
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384329#issuecomment-2676658706
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384329`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 20 packages built:
+
+- py7zr (python312Packages.py7zr)
+- py7zr.dist (python312Packages.py7zr.dist)
+- python312Packages.inflate64
+- python312Packages.inflate64.dist
+- python312Packages.multivolumefile
+- python312Packages.multivolumefile.dist
+- python312Packages.pybcj
+- python312Packages.pybcj.dist
+- python312Packages.pyppmd
+- python312Packages.pyppmd.dist
+- python313Packages.inflate64
+- python313Packages.inflate64.dist
+- python313Packages.multivolumefile
+- python313Packages.multivolumefile.dist
+- python313Packages.py7zr
+- python313Packages.py7zr.dist
+- python313Packages.pybcj
+- python313Packages.pybcj.dist
+- python313Packages.pyppmd
+- python313Packages.pyppmd.dist

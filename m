@@ -1,44 +1,29 @@
-From: "0xthefr34k" <tayayassine6@live.fr>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fix maintainers
-Date: Sun, 23 Feb 2025 00:03:32 +0000
-Message-ID: <384373.patch.af1a574541e8@nixpkgs.nixlore.dev>
-In-Reply-To: <384373@nixpkgs.nixlore.dev>
-References: <384373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maelstrom-clj: use --suffix to runtime environment vars
+Date: Sun, 23 Feb 2025 00:06:55 +0000
+Message-ID: <384353.rc1966629540@nixpkgs.nixlore.dev>
+In-Reply-To: <384353.rc1966625626@nixpkgs.nixlore.dev>
+References: <384353@nixpkgs.nixlore.dev> <384353.rc1966625626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384373/commits/af1a574541e8c7c75c2dd3169041e60f3445b718
-X-GitHub-Login: 0xTheFr34k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384353#discussion_r1966629540
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/find_dc/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/ma/maelstrom-clj/package.nix b/pkgs/by-name/ma/maelstrom-clj/package.nix
+> @@ -28,7 +28,8 @@ stdenv.mkDerivation rec {
+>      makeWrapper ${jdk}/bin/java $out/bin/maelstrom \
+>        --add-flags -Djava.awt.headless=true \
+>        --add-flags "-jar $out/lib/maelstrom.jar" \
+> -      --set PATH ${lib.makeBinPath runtimeDependencies}
+> +      --set PATH ${lib.makeBinPath runtimeDependencies} \
+> +      --suffix PATH : $PATH
 
-diff --git a/pkgs/by-name/fi/find_dc/package.nix b/pkgs/by-name/fi/find_dc/package.nix
-index 51a34e1930db..a2522101f79e 100644
---- a/pkgs/by-name/fi/find_dc/package.nix
-+++ b/pkgs/by-name/fi/find_dc/package.nix
-@@ -8,17 +8,17 @@ pkgs.buildGoModule rec {
-     owner = "0xthefr34k";
-     repo = "find_dc";
-     rev = "v${version}";
--    hash = "sha256-rPw0H2jlCyeAKGLCR1Gvisv+hHCCmyRWi1k+i5zzxTg=";  # Replace with correct hash
-+    hash = "sha256-rPw0H2jlCyeAKGLCR1Gvisv+hHCCmyRWi1k+i5zzxTg=";
-   };
- 
--  vendorHash = null;  # No vendor dependencies
-+  vendorHash = null;
- 
-   meta = {
-     description = "find_dc is a Go-based tool to process nxc output and find domain controllers.";
-     homepage = "https://github.com/0xthefr34k/find_dc";
-     license = pkgs.lib.licenses.mit;
--    maintainers = [ "0xthefr34k" ];
--    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ 0xthefr34k ];
-+    platforms = lib.platforms.unix;
-   };
- }
- 
+It's important to note that `$PATH` is resolved while still inside the build environment.
+This means that PATH first get overwritten by `--set` to be `runtimeDependencies` and then all the all the build-time tools found in `$PATH`, such as `gcc`, `grep`, `make` and all the `coreutils` binaries get appended to it.
+
+I'm not sure how it's possibly working for you. It should not be able to find anything from the users's own runtime PATH.
+
+Do you have an example where it didn't work before, but works after this change?

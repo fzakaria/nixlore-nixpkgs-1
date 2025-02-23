@@ -1,20 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Shahar \"Dawn\" Or" <mightyiampresence@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] tree-sitter: fix two grammar pnames
-Date: Sun, 23 Feb 2025 18:07:50 +0000
-Message-ID: <384573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tree-sitter: fix two grammar pnames
+Date: Sun, 23 Feb 2025 18:07:51 +0000
+Message-ID: <384573.patch.d37064513163@nixpkgs.nixlore.dev>
+In-Reply-To: <384573@nixpkgs.nixlore.dev>
+References: <384573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384573/commits/d3706451316303a9d89295d73ecc932c204df969
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #360388.
+org -> tree-sitter-org
+markdown_inline -> tree-sitter-markdown_inline
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+Closes #324764
 
+(cherry picked from commit 234cba32460e0cbbd3baaa1cfd3520993224be85)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/384573
-base-commit: 740c06b2bb8411a59e8bae4daa4a44969d259f7d
+ pkgs/development/tools/parsing/tree-sitter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+index 5416fee54bc7..be54ca6c7484 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
+@@ -66,11 +66,11 @@ let
+         { tree-sitter-latex = grammars'.tree-sitter-latex // { generate = true; }; } //
+         { tree-sitter-ocaml = grammars'.tree-sitter-ocaml // { location = "grammars/ocaml"; }; } //
+         { tree-sitter-ocaml-interface = grammars'.tree-sitter-ocaml // { location = "grammars/interface"; }; } //
+-        { tree-sitter-org-nvim = grammars'.tree-sitter-org-nvim // { language = "org"; }; } //
++        { tree-sitter-org-nvim = grammars'.tree-sitter-org-nvim // { language = "tree-sitter-org"; }; } //
+         { tree-sitter-typescript = grammars'.tree-sitter-typescript // { location = "typescript"; }; } //
+         { tree-sitter-tsx = grammars'.tree-sitter-typescript // { location = "tsx"; }; } //
+         { tree-sitter-markdown = grammars'.tree-sitter-markdown // { location = "tree-sitter-markdown"; }; } //
+-        { tree-sitter-markdown-inline = grammars'.tree-sitter-markdown // { language = "markdown_inline"; location = "tree-sitter-markdown-inline"; }; } //
++        { tree-sitter-markdown-inline = grammars'.tree-sitter-markdown // { language = "tree-sitter-markdown_inline"; location = "tree-sitter-markdown-inline"; }; } //
+         { tree-sitter-php = grammars'.tree-sitter-php // { location = "php"; }; } //
+         { tree-sitter-sql = grammars'.tree-sitter-sql // { generate = true; }; };
+     in

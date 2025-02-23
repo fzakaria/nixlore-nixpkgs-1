@@ -1,121 +1,281 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "siflfran" <siflfran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mtools: 4.0.47 -> 4.0.48
-Date: Sun, 23 Feb 2025 12:23:54 +0000
-Message-ID: <384494.c2676832259@nixpkgs.nixlore.dev>
-In-Reply-To: <384494@nixpkgs.nixlore.dev>
-References: <384494@nixpkgs.nixlore.dev>
+Subject: maim: build failure
+Date: Sun, 23 Feb 2025 12:24:13 +0000
+Message-ID: <384505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384494#issuecomment-2676832259
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384505
+X-GitHub-Login: siflfran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.05)
 
-Command: `nixpkgs-review pr 384494`
+### Describe the bug
+
+maim fails to build.
+
+### Steps to reproduce
+
+nix-shell -p maim
+
+### Expected behaviour
+
+maim builds without error.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+[ 75%] Building CXX object CMakeFiles/maim.dir/src/main.cpp.o
+In file included from /nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:37,
+                 from /build/source/src/cxxopts.hpp:51,
+                 from /build/source/src/main.cpp:11:
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/char16ptr.h:317:10: error: 'is_convertible_v' is not a member of 'std'; did you mean 'is_convertible'?
+  317 |     std::is_convertible_v<T, std::u16string_view>
+      |          ^~~~~~~~~~~~~~~~
+      |          is_convertible
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/char16ptr.h:317:28: error: expected primary-expression before ',' token
+  317 |     std::is_convertible_v<T, std::u16string_view>
+      |                            ^
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/char16ptr.h:331:13: error: 'u16string_view' in namespace 'std' does not name a type; did you mean 'u16string'?
+  331 | inline std::u16string_view toU16StringView(std::u16string_view sv) { return sv; }
+      |             ^~~~~~~~~~~~~~
+      |             u16string
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/char16ptr.h:339:13: error: 'u16string_view' in namespace 'std' does not name a type; did you mean 'u16string'?
+  339 | inline std::u16string_view toU16StringView(std::basic_string_view<uint16_t> sv) {
+      |             ^~~~~~~~~~~~~~
+      |             u16string
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/char16ptr.h:360:36: error: 'enable_if_t' in namespace 'std' does not name a template type
+  360 |           typename = typename std::enable_if_t<!std::is_pointer_v<std::remove_reference_t<T>>>>
+      |                                    ^~~~~~~~~~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/char16ptr.h:360:36: note: 'std::enable_if_t' is only available from C++14 onwards
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/char16ptr.h:360:47: error: expected '>' before '<' token
+  360 |           typename = typename std::enable_if_t<!std::is_pointer_v<std::remove_reference_t<T>>>>
+      |                                               ^
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/char16ptr.h:361:13: error: 'u16string_view' in namespace 'std' does not name a type; did you mean 'u16string'?
+  361 | inline std::u16string_view toU16StringViewNullable(const T& text) {
+      |             ^~~~~~~~~~~~~~
+      |             u16string
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/char16ptr.h:370:36: error: 'enable_if_t' in namespace 'std' does not name a template type
+  370 |           typename = typename std::enable_if_t<std::is_pointer_v<std::remove_reference_t<T>>>,
+      |                                    ^~~~~~~~~~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/char16ptr.h:370:36: note: 'std::enable_if_t' is only available from C++14 onwards
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/char16ptr.h:370:47: error: expected '>' before '<' token
+  370 |           typename = typename std::enable_if_t<std::is_pointer_v<std::remove_reference_t<T>>>,
+      |                                               ^
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/char16ptr.h:372:13: error: 'u16string_view' in namespace 'std' does not name a type; did you mean 'u16string'?
+  372 | inline std::u16string_view toU16StringViewNullable(const T& text) {
+      |             ^~~~~~~~~~~~~~
+      |             u16string
+In file included from /nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:40:
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/stringpiece.h:134:29: error: 'enable_if_t' in namespace 'std' does not name a template type
+  134 |             typename = std::enable_if_t<
+      |                             ^~~~~~~~~~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/stringpiece.h:134:24: note: 'std::enable_if_t' is only available from C++14 onwards
+  134 |             typename = std::enable_if_t<
+      |                        ^~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/stringpiece.h:134:40: error: expected '>' before '<' token
+  134 |             typename = std::enable_if_t<
+      |                                        ^
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/stringpiece.h:185:19: error: expected type-specifier
+  185 |   inline operator std::string_view() const {
+      |                   ^~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:346:40: error: 'enable_if_t' in namespace 'std' does not name a template type
+  346 |   template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                        ^~~~~~~~~~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:346:35: note: 'std::enable_if_t' is only available from C++14 onwards
+  346 |   template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                   ^~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:346:51: error: expected '>' before '<' token
+  346 |   template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                                   ^
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:381:40: error: 'enable_if_t' in namespace 'std' does not name a template type
+  381 |   template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                        ^~~~~~~~~~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:381:35: note: 'std::enable_if_t' is only available from C++14 onwards
+  381 |   template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                   ^~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:381:51: error: expected '>' before '<' token
+  381 |   template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                                   ^
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:1959:40: error: 'enable_if_t' in namespace 'std' does not name a template type
+ 1959 |   template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                        ^~~~~~~~~~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:1959:35: note: 'std::enable_if_t' is only available from C++14 onwards
+ 1959 |   template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                   ^~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:1959:51: error: expected '>' before '<' token
+ 1959 |   template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                                   ^
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:2226:40: error: 'enable_if_t' in namespace 'std' does not name a template type
+ 2226 |   template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                        ^~~~~~~~~~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:2226:35: note: 'std::enable_if_t' is only available from C++14 onwards
+ 2226 |   template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                   ^~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:2226:51: error: expected '>' before '<' token
+ 2226 |   template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                                   ^
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:2299:40: error: 'enable_if_t' in namespace 'std' does not name a template type
+ 2299 |   template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                        ^~~~~~~~~~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:2299:35: note: 'std::enable_if_t' is only available from C++14 onwards
+ 2299 |   template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                   ^~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:2299:51: error: expected '>' before '<' token
+ 2299 |   template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                                   ^
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:3035:19: error: expected type-specifier
+ 3035 |   inline operator std::u16string_view() const {
+      |                   ^~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:3273:40: error: 'enable_if_t' in namespace 'std' does not name a template type
+ 3273 |   template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                        ^~~~~~~~~~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:3273:35: note: 'std::enable_if_t' is only available from C++14 onwards
+ 3273 |   template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                   ^~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:3273:51: error: expected '>' before '<' token
+ 3273 |   template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                                   ^
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:3599:40: error: 'enable_if_t' in namespace 'std' does not name a template type
+ 3599 |   template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                        ^~~~~~~~~~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:3599:35: note: 'std::enable_if_t' is only available from C++14 onwards
+ 3599 |   template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                   ^~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:3599:51: error: expected '>' before '<' token
+ 3599 |   template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                                   ^
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:3755:60: error: 'std::u16string_view' has not been declared
+ 3755 |   static UnicodeString readOnlyAliasFromU16StringView(std::u16string_view text);
+      |                                                            ^~~~~~~~~~~~~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:3871:64: error: 'std::u16string_view' has not been declared
+ 3871 |   UnicodeString& doReplace(int32_t start, int32_t length, std::u16string_view src);
+      |                                                                ^~~~~~~~~~~~~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:3875:32: error: 'std::u16string_view' has not been declared
+ 3875 |   UnicodeString& doAppend(std::u16string_view src);
+      |                                ^~~~~~~~~~~~~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h: In member function 'bool icu_76::UnicodeString::operator==(const S&) const':
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:348:10: error: 'u16string_view' is not a member of 'std'; did you mean 'u16string'?
+  348 |     std::u16string_view sv(internal::toU16StringView(text));
+      |          ^~~~~~~~~~~~~~
+      |          u16string
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:350:46: error: 'sv' was not declared in this scope
+  350 |     return !isBogus() && (len = length()) == sv.length() && doEquals(sv.data(), len);
+      |                                              ^~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h: In member function 'icu_76::UnicodeString& icu_76::UnicodeString::operator=(const S&)':
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:1962:45: error: 'toU16StringView' is not a member of 'icu_76::internal'
+ 1962 |     return doReplace(0, length(), internal::toU16StringView(src));
+      |                                             ^~~~~~~~~~~~~~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h: In member function 'icu_76::UnicodeString& icu_76::UnicodeString::operator+=(const S&)':
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:2228:31: error: 'toU16StringView' is not a member of 'icu_76::internal'
+ 2228 |     return doAppend(internal::toU16StringView(src));
+      |                               ^~~~~~~~~~~~~~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h: In member function 'icu_76::UnicodeString& icu_76::UnicodeString::append(const S&)':
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:2301:31: error: 'toU16StringView' is not a member of 'icu_76::internal'
+ 2301 |     return doAppend(internal::toU16StringView(src));
+      |                               ^~~~~~~~~~~~~~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h: In constructor 'icu_76::UnicodeString::UnicodeString(const S&)':
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:3276:24: error: 'toU16StringViewNullable' is not a member of 'icu_76::internal'
+ 3276 |     doAppend(internal::toU16StringViewNullable(text));
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h: In static member function 'static icu_76::UnicodeString icu_76::UnicodeString::readOnlyAlias(const S&)':
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:3601:53: error: 'toU16StringView' is not a member of 'icu_76::internal'
+ 3601 |     return readOnlyAliasFromU16StringView(internal::toU16StringView(text));
+      |                                                     ^~~~~~~~~~~~~~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h: At global scope:
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:4116:38: error: 'enable_if_t' in namespace 'std' does not name a template type
+ 4116 | template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                      ^~~~~~~~~~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:4116:33: note: 'std::enable_if_t' is only available from C++14 onwards
+ 4116 | template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                 ^~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:4116:49: error: expected '>' before '<' token
+ 4116 | template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+      |                                                 ^
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h: In function 'icu_76::UnicodeString icu_76::operator+(const UnicodeString&, const S&)':
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:4118:46: error: 'toU16StringView' is not a member of 'icu_76::internal'
+ 4118 |   return unistr_internalConcat(s1, internal::toU16StringView(s2));
+      |                                              ^~~~~~~~~~~~~~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:4118:10: error: there are no arguments to 'unistr_internalConcat' that depend on a template parameter, so a declaration of 'unistr_internalConcat' must be available []
+ 4118 |   return unistr_internalConcat(s1, internal::toU16StringView(s2));
+      |          ^~~~~~~~~~~~~~~~~~~~~
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:4118:10: note: (if you use '', G++ will accept your code, but allowing the use of an undeclared name is deprecated)
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h: At global scope:
+/nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:4125:53: error: 'std::u16string_view' has not been declared
+ 4125 | unistr_internalConcat(const UnicodeString &s1, std::u16string_view s2);
+      |                                                     ^~~~~~~~~~~~~~
+make[2]: *** [CMakeFiles/maim.dir/build.make:107: CMakeFiles/maim.dir/src/main.cpp.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/maim.dir/all] Error 2
+make: *** [Makefile:136: all] Error 2
+error: builder for '/nix/store/6n8nsl00sl95k8g5qir6ln0s48iq5hgj-maim-5.8.0.drv' failed with exit code 2;
+       last 25 log lines:
+       > /nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h: At global scope:
+       > /nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:4116:38: error: 'enable_if_t' in namespace 'std' does not name a template type
+       >  4116 | template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+       >       |                                      ^~~~~~~~~~~
+       > /nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:4116:33: note: 'std::enable_if_t' is only available from C++14 onwards
+       >  4116 | template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+       >       |                                 ^~~
+       > /nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:4116:49: error: expected '>' before '<' token
+       >  4116 | template<typename S, typename = std::enable_if_t<ConvertibleToU16StringView<S>>>
+       >       |                                                 ^
+       > /nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h: In function 'icu_76::UnicodeString icu_76::operator+(const UnicodeString&, const S&)':
+       > /nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:4118:46: error: 'toU16StringView' is not a member of 'icu_76::internal'
+       >  4118 |   return unistr_internalConcat(s1, internal::toU16StringView(s2));
+       >       |                                              ^~~~~~~~~~~~~~~
+       > /nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:4118:10: error: there are no arguments to 'unistr_internalConcat' that depend on a template parameter, so a declaration of 'unistr_internalConcat' must be available []
+       >  4118 |   return unistr_internalConcat(s1, internal::toU16StringView(s2));
+       >       |          ^~~~~~~~~~~~~~~~~~~~~
+       > /nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:4118:10: note: (if you use '', G++ will accept your code, but allowing the use of an undeclared name is deprecated)
+       > /nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h: At global scope:
+       > /nix/store/x4mxg72g9k7srfvp7pndgn7r92savaf6-icu4c-76.1-dev/include/unicode/unistr.h:4125:53: error: 'std::u16string_view' has not been declared
+       >  4125 | unistr_internalConcat(const UnicodeString &s1, std::u16string_view s2);
+       >       |                                                     ^~~~~~~~~~~~~~
+       > make[2]: *** [CMakeFiles/maim.dir/build.make:107: CMakeFiles/maim.dir/src/main.cpp.o] Error 1
+       > make[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/maim.dir/all] Error 2
+       > make: *** [Makefile:136: all] Error 2
+       For full logs, run 'nix log /nix/store/6n8nsl00sl95k8g5qir6ln0s48iq5hgj-maim-5.8.0.drv'.
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.13.4, NixOS, 25.05 (Warbler), 25.05.20250222.e7e1c30`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.25.5`
+ - channels(…): `"home-manager, nixgl, nixpkgs"`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/home/…/.nix-defexpr/channels/nixpkgs`
+
+### Notify maintainers
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- ocamlPackages.ocaml-freestanding
-- qubes-core-vchan-xen
+### I assert that this issue is relevant for Nixpkgs
 
-  :x: 7 packages failed to build:
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-- htcondor
-- python313Packages.guestfs
-- python313Packages.guestfs.dist
-- qemu_xen
-- qemu_xen.debug
-- qemu_xen.doc
-- qemu_xen.ga
+### Is this issue important to you?
 
-  :white_check_mark: 81 packages built:
+Add a :+1: [reaction] to [issues you find important].
 
-- OVMFFull
-- OVMFFull.fd
-- appvm
-- bootiso
-- collectd
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- distrobuilder
-- docker-machine-kvm2
-- fdroidserver
-- fdroidserver.dist
-- fwanalyzer
-- fwup
-- gnome-boxes
-- gparted
-- guestfs-tools
-- ipxe
-- libguestfs
-- libguestfs-with-appliance
-- libguestfs-with-appliance.guestfsd
-- libguestfs.guestfsd
-- librenms
-- libvirt
-- libvirt-glib
-- libvirt-glib.dev
-- libvirt-glib.devdoc
-- libvmi
-- libvmi.dev
-- libvmi.lib
-- memtest86-efi
-- mgmt
-- minikube
-- mtools
-- multipass
-- ocamlPackages.ocaml_libvirt
-- perl538Packages.SysVirt
-- perl538Packages.SysVirt.devdoc
-- perl540Packages.SysVirt
-- perl540Packages.SysVirt.devdoc
-- prometheus-libvirt-exporter
-- python312Packages.guestfs
-- python312Packages.guestfs.dist
-- python312Packages.libvirt
-- python312Packages.libvirt.dist
-- xen (python312Packages.xen)
-- xen.boot (python312Packages.xen.boot)
-- xen.dev (python312Packages.xen.dev)
-- xen.doc (python312Packages.xen.doc)
-- xen.man (python312Packages.xen.man)
-- python313Packages.libvirt
-- python313Packages.libvirt.dist
-- python313Packages.xen
-- python313Packages.xen.boot
-- python313Packages.xen.dev
-- python313Packages.xen.doc
-- python313Packages.xen.man
-- quickemu
-- quickgui
-- quickgui.debug
-- quickgui.pubcache
-- rubyPackages.ruby-libvirt
-- rubyPackages_3_1.ruby-libvirt
-- rubyPackages_3_2.ruby-libvirt
-- rubyPackages_3_4.ruby-libvirt
-- solo5
-- solo5.debug
-- syslinux
-- ubports-pdk
-- unetbootin
-- vagrant
-- virt-manager
-- virt-manager-qt
-- virt-top
-- virt-v2v
-- virt-viewer
-- virtnbdbackup
-- virtnbdbackup.dist
-- wimlib
-- woeusb
-- xen-guest-agent
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/384505

@@ -1,47 +1,81 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.jinjax: init at 0.48
-Date: Sun, 23 Feb 2025 04:09:45 +0000
-Message-ID: <384432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.jinjax: init at 0.48
+Date: Sun, 23 Feb 2025 04:09:46 +0000
+Message-ID: <384432.patch.10d234fd2349@nixpkgs.nixlore.dev>
+In-Reply-To: <384432@nixpkgs.nixlore.dev>
+References: <384432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384432/commits/10d234fd23496eb010a169e15008be3bc0a64ba3
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Closes: https://github.com/NixOS/nixpkgs/issues/379399
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
+ .../python-modules/jinjax/default.nix         | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jinjax/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384432
-base-commit: dce71cf375b46d9c2e949cbba3538b8f95fbaf6e
+diff --git a/pkgs/development/python-modules/jinjax/default.nix b/pkgs/development/python-modules/jinjax/default.nix
+new file mode 100644
+index 000000000000..e15650c4ef2d
+--- /dev/null
++++ b/pkgs/development/python-modules/jinjax/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  poetry-core,
++  jinja2,
++  markupsafe,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "jinjax";
++  version = "0.48";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "jpsca";
++    repo = "jinjax";
++    tag = version;
++    hash = "sha256-NPq9LLfAGWcT7yejrMUh9x/Ho84sTGz3Www6dyTchoU=";
++  };
++
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    jinja2
++    markupsafe
++  ];
++
++  pythonImportsCheck = [ "jinjax" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  meta = {
++    description = "Server-Side Components with Jinja";
++    homepage = "https://github.com/jpsca/jinjax";
++    changelog = "https://github.com/jpsca/jinjax/releases/tag/${version}/CHANGELOG.md";
++    license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [ ethancedwards8 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 41bf5177dce9..5ef5a49f52ec 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6731,6 +6731,8 @@ self: super: with self; {
+ 
+   jieba = callPackage ../development/python-modules/jieba { };
+ 
++  jinjax = callPackage ../development/python-modules/jinjax { };
++
+   jinja2 = callPackage ../development/python-modules/jinja2 { };
+ 
+   jinja2-ansible-filters = callPackage ../development/python-modules/jinja2-ansible-filters { };

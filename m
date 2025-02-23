@@ -1,51 +1,47 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] darwin.system_cmds: 1012 -> 1012.60.2
-Date: Sun, 23 Feb 2025 15:59:10 +0000
-Message-ID: <384543.patch.0868e9ebecc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] darwin.top: 139 -> 139.40.2
+Date: Sun, 23 Feb 2025 15:59:11 +0000
+Message-ID: <384543.patch.8be86f292264@nixpkgs.nixlore.dev>
 In-Reply-To: <384543@nixpkgs.nixlore.dev>
 References: <384543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384543/commits/0868e9ebecc964ab39fc03707707a6a91e47ab8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384543/commits/8be86f292264767ced0b47dd3ac23191c6d8d43b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 100b5483295cf093358186b43080c4b0dc380591)
+(cherry picked from commit a736ddeaec75f4a3f26d4d7b79bdb64f878d4074)
 ---
- .../darwin/apple-source-releases/system_cmds/package.nix      | 4 ++++
+ pkgs/os-specific/darwin/apple-source-releases/top/package.nix | 2 +-
  pkgs/os-specific/darwin/apple-source-releases/versions.json   | 4 ++--
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/system_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/system_cmds/package.nix
-index b7239730e283..38760848d1e8 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/system_cmds/package.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/system_cmds/package.nix
-@@ -59,7 +59,11 @@ let
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/top/package.nix b/pkgs/os-specific/darwin/apple-source-releases/top/package.nix
+index f08b9efce1a2..39879988234c 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/top/package.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/top/package.nix
+@@ -13,7 +13,7 @@ in
+ mkAppleDerivation {
+   releaseName = "top";
  
-       install -D -t "$out/include/os" \
-         '${Libc}/os/assumes.h' \
-+        '${Libc}/os/variant_private.h' \
-         '${xnu}/libkern/os/base_private.h'
-+      substituteInPlace "$out/include/os/variant_private.h" \
-+        --replace-fail ', bridgeos(4.0)' "" \
-+        --replace-fail ', bridgeos' ""
-       touch "$out/include/os/feature_private.h"
+-  xcodeHash = "sha256-b7Qv9ks9JmilY9GaEU3/iXoHBNyHRYr4IB0jVf0fYdo=";
++  xcodeHash = "sha256-YeBhEstvPh8IX8ArVc7U8IRU6vqPoOE6kBTqcqZonGc=";
  
-       install -D -t "$out/include/sys" \
+   patches = [
+     # Upstream removed aarch64 support from the 137 source release, but the removal can be reverted.
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/versions.json b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-index 4d8b142d29b0..9488fce386ed 100644
+index 9488fce386ed..2ffec99f7fb6 100644
 --- a/pkgs/os-specific/darwin/apple-source-releases/versions.json
 +++ b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-@@ -100,8 +100,8 @@
-     "version": "319.0.1"
+@@ -108,7 +108,7 @@
+     "version": "190.0.1"
    },
-   "system_cmds": {
--    "hash": "sha256-SZfgMX0znyESzRNNzqyq/FAa9NQeI+5yiBS2xIvsP5g=",
--    "version": "1012"
-+    "hash": "sha256-9nNJeVJo4XwGSHh+SJydhVt+I8+Rb5hCsPiFYKQ8/28=",
-+    "version": "1012.60.2"
-   },
-   "text_cmds": {
-     "hash": "sha256-76dagwRcAf5fpoyH5FDR5kdCldv6Mgre6aFBzxaCRkg=",
+   "top": {
+-    "hash": "sha256-jz7udjXO5INtMHTDDdTUYAc4Tpy8v9nW0401LAHiPpA=",
+-    "version": "139"
++    "hash": "sha256-e+k/jE49BMZZ24ge9JCa2ct5f1og6ewWb6U5ZMWdIEc=",
++    "version": "139.40.2"
+   }
+ }

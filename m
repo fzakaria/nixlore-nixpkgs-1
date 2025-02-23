@@ -1,23 +1,29 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: nightly-2025-01-25 -> nightly-2025-03-28
-Date: Sun, 23 Feb 2025 08:38:50 +0000
-Message-ID: <384323.c2676709472@nixpkgs.nixlore.dev>
-In-Reply-To: <384323@nixpkgs.nixlore.dev>
-References: <384323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liquid-dsp: don't leak impure builder cpu extensions into the build
+Date: Sun, 23 Feb 2025 08:42:35 +0000
+Message-ID: <384350.c2676710925@nixpkgs.nixlore.dev>
+In-Reply-To: <384350@nixpkgs.nixlore.dev>
+References: <384350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384323#issuecomment-2676709472
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384350#issuecomment-2676710925
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @normalcea 
+## `nixpkgs-review` result
 
-Ruffle build & run all games.
-I know ruffle well.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-![image](https://github.com/user-attachments/assets/94d66128-47cf-45a8-aea4-24dd63942739)
+Command: `nixpkgs-review pr 384350`
 
+---
+### `x86_64-linux`
 
-Best Regards
+  :white_check_mark: 4 packages built:
+
+- cubicsdr
+- fm-tune
+- inspectrum
+- liquid-dsp

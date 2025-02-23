@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: 30.1-rc1 -> 30.1
-Date: Sun, 23 Feb 2025 19:28:57 +0000
-Message-ID: <384575.c2677073925@nixpkgs.nixlore.dev>
-In-Reply-To: <384575@nixpkgs.nixlore.dev>
-References: <384575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: add script to sweep for unused overrides
+Date: Sun, 23 Feb 2025 19:31:38 +0000
+Message-ID: <384591.rc1966864156@nixpkgs.nixlore.dev>
+In-Reply-To: <384591@nixpkgs.nixlore.dev>
+References: <384591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384575#issuecomment-2677073925
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384591#discussion_r1966864156
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #384592
+> diff --git a/maintainers/scripts/haskell/sweep-overrides.sh b/maintainers/scripts/haskell/sweep-overrides.sh
+> @@ -0,0 +1,70 @@
+> [...]
+> +
+> +dir=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
+> +
+> +expression="with (import $dir/sweep-overrides.nix {$nix_args}); modified lenses.$property"
+> +
+> +#TODO: filter out packages to avoid unbuildable ones making their way into the closure
+> +export NIXPKGS_ALLOW_BROKEN=1
+> +export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
+
+I'm not sure how to simply filter out such packages given these are transitive properties.

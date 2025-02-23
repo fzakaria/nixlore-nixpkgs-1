@@ -1,29 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] py7zr: init at 0.22.0; pyppmd: init at 1.1.1; pybcj: init at 1.0.3; multivolumefile: init at 0.2.3; inflate64: init at 1.0.1
-Date: Sun, 23 Feb 2025 19:41:35 +0000
-Message-ID: <384329.rc1966866008@nixpkgs.nixlore.dev>
-In-Reply-To: <384329.patch.612dfe65a789@nixpkgs.nixlore.dev>
-References: <384329@nixpkgs.nixlore.dev> <384329.patch.612dfe65a789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovide: 0.14.0 -> 0.14.1
+Date: Sun, 23 Feb 2025 19:47:53 +0000
+Message-ID: <384483.r2635730409@nixpkgs.nixlore.dev>
+In-Reply-To: <384483@nixpkgs.nixlore.dev>
+References: <384483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384329#discussion_r1966866008
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384483#pullrequestreview-2635730409
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyppmd/default.nix b/pkgs/development/python-modules/pyppmd/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitea {
-> +    domain = "codeberg.org";
-> +    owner = "miurahr";
-> +    repo = "pyppmd";
-> +    rev = "v${version}";
+Approved.
 
-```suggestion
-    tag = "v${version}";
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384483`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- neovide
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

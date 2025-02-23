@@ -1,17 +1,29 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitingest: init at 0.1.3
-Date: Sun, 23 Feb 2025 23:38:07 +0000
-Message-ID: <384545.r2635821688@nixpkgs.nixlore.dev>
-In-Reply-To: <384545@nixpkgs.nixlore.dev>
-References: <384545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra-html5: init at v17
+Date: Sun, 23 Feb 2025 23:38:21 +0000
+Message-ID: <384529.rc1966931560@nixpkgs.nixlore.dev>
+In-Reply-To: <384529.patch.23feadf51545@nixpkgs.nixlore.dev>
+References: <384529@nixpkgs.nixlore.dev> <384529.patch.23feadf51545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384545#pullrequestreview-2635821688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384529#discussion_r1966931560
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/xp/xpra-html5/package.nix b/pkgs/by-name/xp/xpra-html5/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  name = "xpra-html5";
+> +  version = "17";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Xpra-org";
+> +    repo = "xpra-html5";
+> +    rev = "v${version}";
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+```suggestion
+    tag = "v${version}";
+```

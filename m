@@ -1,82 +1,45 @@
-From: "Petr Zahradnik" <junior@zahradnik.cz>
+From: "kevinrudde" <kevinrudde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sawfish: modernize
-Date: Sun, 23 Feb 2025 17:21:57 +0000
-Message-ID: <384557.patch.5f960ba9cd36@nixpkgs.nixlore.dev>
-In-Reply-To: <384557@nixpkgs.nixlore.dev>
-References: <384557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aerospace: 0.16.2-Beta -> 0.17.1-Beta
+Date: Sun, 23 Feb 2025 17:22:20 +0000
+Message-ID: <384558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384557/commits/5f960ba9cd36550c83a58382588e940de9505d58
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384558
+X-GitHub-Login: kevinrudde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/sawfish/package.nix | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/sa/sawfish/package.nix b/pkgs/by-name/sa/sawfish/package.nix
-index 188221601e9c..9474275edf51 100644
---- a/pkgs/by-name/sa/sawfish/package.nix
-+++ b/pkgs/by-name/sa/sawfish/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitHub,
-   autoreconfHook,
-   gdk-pixbuf-xlib,
-   gettext,
-@@ -19,15 +19,18 @@
-   rep-gtk,
-   texinfo,
-   which,
-+  versionCheckHook,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sawfish";
-   version = "1.13.0";
- 
--  src = fetchurl {
--    url = "https://download.tuxfamily.org/sawfish/sawfish_${finalAttrs.version}.tar.xz";
--    hash = "sha256-gWs8W/pMtQjbH8FEifzNAj3siZzxPd6xm8PmXXhyr10=";
-+  src = fetchFromGitHub {
-+    owner = "SawfishWM";
-+    repo = "sawfish";
-+    tag = "sawfish-${finalAttrs.version}";
-+    hash = "sha256-4hxws3afDN9RjO9JCEjEgG4/g6bSycrmiJzRoyNnl3s=";
-   };
- 
-   nativeBuildInputs = [
-@@ -60,6 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   strictDeps = true;
-+  enableParallelBuilding = true;
- 
-   postInstall = ''
-     for file in $out/lib/sawfish/sawfish-menu \
-@@ -73,6 +77,13 @@ stdenv.mkDerivation (finalAttrs: {
-     done
-   '';
- 
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+  versionCheckProgramArg = [ "--version" ];
-+  versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
-+
-   meta = {
-     homepage = "http://sawfish.tuxfamily.org/";
-     description = "Extensible, Lisp-based window manager";
-@@ -86,5 +97,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [ ];
-     platforms = lib.platforms.unix;
-+    mainProgram = "sawfish";
-   };
- })
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384558
+base-commit: ca50771e6025a8fc13dc910a69d3134069823882

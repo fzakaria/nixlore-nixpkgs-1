@@ -1,33 +1,35 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] curl: add Scrumplex to maintainers
-Date: Sun, 23 Feb 2025 15:58:44 +0000
-Message-ID: <384543.patch.b1c69a858f75@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] curlMinimal: allow local networking on Darwin
+Date: Sun, 23 Feb 2025 15:58:45 +0000
+Message-ID: <384543.patch.d39cb7e6cc30@nixpkgs.nixlore.dev>
 In-Reply-To: <384543@nixpkgs.nixlore.dev>
 References: <384543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384543/commits/b1c69a858f75e1eb3706361d88967fd49ec7f489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384543/commits/d39cb7e6cc305dd9692edd88f32439e1e37f284f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit 4608f17aa64c42756c12d751da6ffacf90d98c19)
+Makes tests pass on 8.12.0
+
+Co-authored-by: Martin Weinelt <hexa@darmstadt.ccc.de>
+(cherry picked from commit bb92d2bed29a6b759af02aab3fc3303cecbe93bd)
 ---
- pkgs/by-name/cu/curlMinimal/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/cu/curlMinimal/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
-index 09a67f31b9cf..88131a86ad16 100644
+index 88131a86ad16..73b756e36288 100644
 --- a/pkgs/by-name/cu/curlMinimal/package.nix
 +++ b/pkgs/by-name/cu/curlMinimal/package.nix
-@@ -217,7 +217,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Command line tool for transferring files with URL syntax";
-     homepage    = "https://curl.se/";
-     license = lib.licenses.curl;
--    maintainers = with lib.maintainers; [ lovek323 ];
-+    maintainers = with lib.maintainers; [ lovek323 Scrumplex ];
-     platforms = lib.platforms.all;
-     # Fails to link against static brotli or gss
-     broken = stdenv.hostPlatform.isStatic && (brotliSupport || gssSupport);
+@@ -177,6 +177,8 @@ stdenv.mkDerivation (finalAttrs: {
+     rm tests/data/test1592
+   '';
+ 
++  __darwinAllowLocalNetworking = true;
++
+   postInstall = ''
+     moveToOutput bin/curl-config "$dev"
+ 

@@ -1,32 +1,27 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "codebam" <codebam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libjaylink: Rework package and init module
-Date: Sun, 23 Feb 2025 01:20:14 +0000
-Message-ID: <383510.rc1966643632@nixpkgs.nixlore.dev>
-In-Reply-To: <383510.rc1964964253@nixpkgs.nixlore.dev>
-References: <383510@nixpkgs.nixlore.dev> <383510.rc1964964253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tenderly: init at 1.6.5
+Date: Sun, 23 Feb 2025 02:54:51 +0000
+Message-ID: <383394.rc1966654871@nixpkgs.nixlore.dev>
+In-Reply-To: <383394.rc1966625319@nixpkgs.nixlore.dev>
+References: <383394@nixpkgs.nixlore.dev> <383394.rc1966625319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383510#discussion_r1966643632
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383394#discussion_r1966654871
+X-GitHub-Login: codebam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libjaylink/package.nix b/pkgs/by-name/li/libjaylink/package.nix
-> @@ -31,6 +31,9 @@ stdenv.mkDerivation rec {
->  
->      substituteInPlace contrib/60-libjaylink.rules \
->        --replace-fail 'GROUP="plugdev"' 'GROUP="jlink"'
+> diff --git a/pkgs/by-name/te/tenderly-cli/package.nix b/pkgs/by-name/te/tenderly-cli/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Tenderly";
+> +    repo = "tenderly-cli";
+> +    tag = "v${version}";
+> +    hash = "sha256-7l6Od/U8vVZ1oKlmvMAUBQIT78aYwf7q3IjTbpmw1Nk=";
+> +  };
 > +
-> +    substituteInPlace contrib/60-libjaylink.rules \
-> +      --replace-fail 'MODE="660"' 'MODE="664"'
+> +  doCheck = false;
 
-> Why isn't upstream allowing read-perms then? They must have thought about what perms to set?
-
-Well, I don't know. Many times there isn't a specific reason for something.
-
-> What are the (kernel) default perms, if not using any of those udev rules? Isn't 660 already adding perms? Or is upstream actively removing read-only perms?
-
-AFAICT, kernel defaults are 664 but maybe the default differs per distro. Not sure about that.
-
-Howver, I don't have a hard opinion on this and I'm not sticking to 664. So I've removed the change.
+idk I think there's something wrong with `lix` right now because it took 5 or 10 tries to build with tests enabled. built first try with them disabled.

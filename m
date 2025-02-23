@@ -1,47 +1,66 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radsecproxy: 1.9.3 -> 1.11.1
-Date: Sun, 23 Feb 2025 08:08:57 +0000
-Message-ID: <384455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radsecproxy: 1.9.3 -> 1.11.1
+Date: Sun, 23 Feb 2025 08:08:58 +0000
+Message-ID: <384455.patch.632752e9d630@nixpkgs.nixlore.dev>
+In-Reply-To: <384455@nixpkgs.nixlore.dev>
+References: <384455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384455/commits/632752e9d630c9267c81f7eb6fb1004b7f3715db
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/radsecproxy/radsecproxy/releases/tag/1.11.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ra/radsecproxy/package.nix | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384455
-base-commit: 13d78630b86bc0fb8b6c871aaed684dc7a14689c
+diff --git a/pkgs/by-name/ra/radsecproxy/package.nix b/pkgs/by-name/ra/radsecproxy/package.nix
+index a6b0b40cc141..6e71cd3ff315 100644
+--- a/pkgs/by-name/ra/radsecproxy/package.nix
++++ b/pkgs/by-name/ra/radsecproxy/package.nix
+@@ -9,32 +9,33 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "radsecproxy";
+-  version = "1.9.3";
++  version = "1.11.1";
+ 
+   src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
+-    rev = version;
+-    sha256 = "sha256-4w5aQIh3loHrxFGhWt6pW2jgj/JuqQSYmNsnAkEuKoI=";
++    owner = "radsecproxy";
++    repo = "radsecproxy";
++    tag = version;
++    hash = "sha256-2+NDcz2RGRa30+XXS/PT5rjjKJYEnibYY3mVWjDv7Jk=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
++
+   buildInputs = [
+     openssl
+     nettle
+   ];
+ 
+   configureFlags = [
+-    "--with-ssl=${openssl.dev}"
++    "--with-openssl=${openssl.dev}"
+     "--sysconfdir=/etc"
+     "--localstatedir=/var"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://radsecproxy.github.io/";
+     description = "Generic RADIUS proxy that supports both UDP and TLS (RadSec) RADIUS transports";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ sargon ];
+-    platforms = with platforms; linux;
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ sargon ];
++    platforms = with lib.platforms; linux;
+   };
+ }

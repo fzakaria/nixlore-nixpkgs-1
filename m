@@ -1,47 +1,103 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] maintainers: drop srid, blaggacao, nrdxp, tgunnoe, rgbcube
-Date: Sun, 23 Feb 2025 00:49:02 +0000
-Message-ID: <384382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] maintainers: drop srid
+Date: Sun, 23 Feb 2025 00:49:03 +0000
+Message-ID: <384382.patch.64f738dc58a3@nixpkgs.nixlore.dev>
+In-Reply-To: <384382@nixpkgs.nixlore.dev>
+References: <384382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384382/commits/64f738dc58a3f8630cdc745391c28cbae5313a3d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All banned from the community.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Banned from the community on 2023-11-14.
 ---
+ maintainers/maintainer-list.nix                            | 7 -------
+ pkgs/by-name/ni/nix-health/package.nix                     | 5 +----
+ pkgs/by-name/ni/nixci/package.nix                          | 1 -
+ .../haskell-modules/configuration-hackage2nix/main.yaml    | 3 ---
+ pkgs/development/haskell-modules/hackage-packages.nix      | 2 --
+ 5 files changed, 1 insertion(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384382
-base-commit: d92098aee4c46871e33742fb15e11619a6660b3e
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3d5ce0f4d991..af09120bba5f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -22219,13 +22219,6 @@
+     githubId = 219362;
+     name = "Sarah Brofeldt";
+   };
+-  srid = {
+-    email = "srid@srid.ca";
+-    matrix = "@srid:matrix.org";
+-    github = "srid";
+-    githubId = 3998;
+-    name = "Sridhar Ratnakumar";
+-  };
+   srounce = {
+     name = "Samuel Rounce";
+     email = "me@samuelrounce.co.uk";
+diff --git a/pkgs/by-name/ni/nix-health/package.nix b/pkgs/by-name/ni/nix-health/package.nix
+index 26f390b09201..ab6cf7acfec3 100644
+--- a/pkgs/by-name/ni/nix-health/package.nix
++++ b/pkgs/by-name/ni/nix-health/package.nix
+@@ -42,10 +42,7 @@ rustPlatform.buildRustPackage rec {
+     description = "Check the health of your Nix setup";
+     homepage = "https://github.com/juspay/nix-health";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [
+-      srid
+-      shivaraj-bh
+-    ];
++    maintainers = with maintainers; [ shivaraj-bh ];
+     mainProgram = "nix-health";
+   };
+ }
+diff --git a/pkgs/by-name/ni/nixci/package.nix b/pkgs/by-name/ni/nixci/package.nix
+index 1957cfcda026..458a03ade240 100644
+--- a/pkgs/by-name/ni/nixci/package.nix
++++ b/pkgs/by-name/ni/nixci/package.nix
+@@ -63,7 +63,6 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/srid/nixci";
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [
+-      srid
+       shivaraj-bh
+       rsrohitsingh682
+     ];
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 447df2a7ce02..50a0aa0110ea 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -445,9 +445,6 @@ package-maintainers:
+     - ttn-client
+     - update-nix-fetchgit
+     - zre
+-  srid:
+-    - ema
+-    - emanote
+   sternenseemann:
+     # also maintain upstream package
+     - cabal2nix
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 0276b44a4bc9..09d46c1033ca 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -100901,7 +100901,6 @@ self: {
+        ];
+        description = "Static site generator library with hot reload";
+        license = lib.licenses.agpl3Only;
+-       maintainers = [ lib.maintainers.srid ];
+      }) {};
+ 
+   "ema-extra" = callPackage
+@@ -101220,7 +101219,6 @@ self: {
+        license = lib.licenses.agpl3Only;
+        badPlatforms = [ "x86_64-darwin" ];
+        mainProgram = "emanote";
+-       maintainers = [ lib.maintainers.srid ];
+      }) {};
+ 
+   "embed-config" = callPackage

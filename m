@@ -1,86 +1,56 @@
 From: "Dennis" <dennish@wuitz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pettingzoo: fix dependencies
-Date: Sun, 23 Feb 2025 14:44:07 +0000
-Message-ID: <384526.patch.869ad3ecc1ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] rlcard: patch distutils
+Date: Sun, 23 Feb 2025 14:44:08 +0000
+Message-ID: <384526.patch.4622ddb9cbb2@nixpkgs.nixlore.dev>
 In-Reply-To: <384526@nixpkgs.nixlore.dev>
 References: <384526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384526/commits/869ad3ecc1aec5c0f7369b2290907f428aaab84a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384526/commits/4622ddb9cbb2015b840bed2b94affd9e37b5757d
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pettingzoo/default.nix     | 29 +++++++------------
- 1 file changed, 10 insertions(+), 19 deletions(-)
+ pkgs/development/python-modules/rlcard/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pettingzoo/default.nix b/pkgs/development/python-modules/pettingzoo/default.nix
-index c302e34a9306..347ec5eddf4e 100644
---- a/pkgs/development/python-modules/pettingzoo/default.nix
-+++ b/pkgs/development/python-modules/pettingzoo/default.nix
-@@ -1,27 +1,28 @@
- {
-   lib,
-   buildPythonPackage,
--  pythonOlder,
-+  chess,
-   fetchFromGitHub,
--  setuptools,
--  wheel,
-   gymnasium,
-   numpy,
--  chess,
-   pillow,
-+  pre-commit,
-   pybox2d,
-   pygame,
-   pymunk,
--  rlcard,
--  scipy,
--  pre-commit,
-   pynput,
-   pytest,
-   pytest-cov-stub,
-   pytest-markdown-docs,
-   pytest-xdist,
+diff --git a/pkgs/development/python-modules/rlcard/default.nix b/pkgs/development/python-modules/rlcard/default.nix
+index f6333964b3de..bd92e40b5983 100644
+--- a/pkgs/development/python-modules/rlcard/default.nix
++++ b/pkgs/development/python-modules/rlcard/default.nix
+@@ -9,7 +9,7 @@
+   termcolor,
    pytestCheckHook,
-+  pythonOlder,
-+  rlcard,
-+  scipy,
-+  setuptools,
-+  shimmy,
-   stdenv,
-+  wheel,
+   torch,
+-  pythonAtLeast,
++  fetchpatch2,
  }:
  
  buildPythonPackage rec {
-@@ -49,17 +50,7 @@ buildPythonPackage rec {
-   ];
+@@ -24,6 +24,16 @@ buildPythonPackage rec {
+     hash = "sha256-SWj6DBItQzSM+nioV54a350Li7tbBaVXsQxNAqVgB0k=";
+   };
  
-   optional-dependencies = {
--    all = [
--      chess
--      # multi-agent-ale-py
--      pillow
--      pybox2d
--      pygame
--      pymunk
--      rlcard
--      scipy
--      # shimmy
--    ];
-+    all = lib.flatten (lib.attrValues (lib.filterAttrs (n: v: n != "all") optional-dependencies));
-     atari = [
-       # multi-agent-ale-py
-       pygame
-@@ -72,7 +63,7 @@ buildPythonPackage rec {
-       chess
-       pygame
-       rlcard
--      # shimmy
-+      shimmy
-     ];
-     mpe = [ pygame ];
-     other = [ pillow ];
++  patches = [
++    # Remove distutils to make it compatible with Python 3.12
++    # https://github.com/datamllab/rlcard/pull/323
++    (fetchpatch2 {
++      name = "remove-distutils.patch";
++      url = "https://github.com/datamllab/rlcard/commit/e44378157aaf229ffe2aaef9fafe500c2844045e.patch";
++      hash = "sha256-aQS4d9ETj6pDv26G77mC+0xHQMA2hjspAxtAyz0rA6Y=";
++    })
++  ];
++
+   build-system = [
+     setuptools
+     wheel
+@@ -70,7 +80,5 @@ buildPythonPackage rec {
+     changelog = "https://github.com/datamllab/rlcard/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ GaetanLepage ];
+-    # Relies on deprecated distutils
+-    broken = pythonAtLeast "3.12";
+   };
+ }

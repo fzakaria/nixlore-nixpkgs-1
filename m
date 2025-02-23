@@ -1,33 +1,38 @@
-From: "blakesmith" <blakesmith@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gotosocial: 0.17.4 -> 0.18.1
+Subject: [PATCH 1/1] python312Packages.jianpu-ly: 1.832 -> 1.839
 Date: Sun, 23 Feb 2025 16:24:09 +0000
-Message-ID: <384538.r2635662468@nixpkgs.nixlore.dev>
-In-Reply-To: <384538@nixpkgs.nixlore.dev>
-References: <384538@nixpkgs.nixlore.dev>
+Message-ID: <384548.patch.9877879f1912@nixpkgs.nixlore.dev>
+In-Reply-To: <384548@nixpkgs.nixlore.dev>
+References: <384548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384538#pullrequestreview-2635662468
-X-GitHub-Login: blakesmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384548/commits/9877879f19122accef064679ae711fc4f0ddcaf1
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+---
+ pkgs/development/python-modules/jianpu-ly/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Tests look good:
-```
-$ nix run '.#nixosTests.gotosocial.driver'
-...
-(finished: waiting for success: curl -sS -f http://localhost:8081/nodeinfo/2.0 | jq '.usage.users.total' | grep -q '^1$', in 0.09 seconds)
-(finished: run the VM test script, in 33.03 seconds)
-test script finished in 33.12s
-cleanup
-kill machine (pid 343173)
-qemu-system-x86_64: terminating on signal 15 from pid 285916 (/nix/store/26yi95240650jxp5dj78xzch70i1kzlz-python3-3.12.9/bin/python3.12)
-kill vlan (pid 343171)
-(finished: cleanup, in 0.01 seconds)
-```
-
-Thank you for the update!
-
-Reviewed-by: blakesmith <blakesmith@users.noreply.github.com>
+diff --git a/pkgs/development/python-modules/jianpu-ly/default.nix b/pkgs/development/python-modules/jianpu-ly/default.nix
+index 8fc533bbb692..859b74daddae 100644
+--- a/pkgs/development/python-modules/jianpu-ly/default.nix
++++ b/pkgs/development/python-modules/jianpu-ly/default.nix
+@@ -8,13 +8,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "jianpu-ly";
+-  version = "1.832";
++  version = "1.839";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "jianpu_ly";
+-    hash = "sha256-7+PM8wHzC5O8o12VjA1aeYIAdv/17TM7RymHyxkq5vs=";
++    hash = "sha256-KFBG/iJeFt2dHHNvhPZlvWxAEO4kLPpNW4R1HRWuUUg=";
+   };
+ 
+   dependencies = [ lilypond ];

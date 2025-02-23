@@ -1,13 +1,13 @@
-From: "xyven1" <xyven1@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] dronecan-gui-tool: init at 1.2.28-unstable-2025-06-17
-Date: Sat, 22 Feb 2025 00:14:52 +0000
-Message-ID: <310975.rc1966341041@nixpkgs.nixlore.dev>
+Date: Sun, 23 Feb 2025 09:49:16 +0000
+Message-ID: <310975.rc1966726333@nixpkgs.nixlore.dev>
 In-Reply-To: <310975.rc1966278476@nixpkgs.nixlore.dev>
 References: <310975@nixpkgs.nixlore.dev> <310975.rc1966278476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310975#discussion_r1966341041
-X-GitHub-Login: xyven1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310975#discussion_r1966726333
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  build-inputs = [ setuptools-scm ];
 
-Whats the reasoning for this?
+`pyproject = true` is the preferred build method for Python packages. In this case, the package states a dependency on markdown that makes no sense (it is not used anywhere).
+So remove the dependency declaration.

@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-du: 1.2.1 -> 1.2.2
-Date: Sun, 23 Feb 2025 20:28:05 +0000
-Message-ID: <384318.c2677097875@nixpkgs.nixlore.dev>
-In-Reply-To: <384318@nixpkgs.nixlore.dev>
-References: <384318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.shiny: fix tests
+Date: Sun, 23 Feb 2025 20:29:07 +0000
+Message-ID: <384436.merged.1740342547@nixpkgs.nixlore.dev>
+In-Reply-To: <384436@nixpkgs.nixlore.dev>
+References: <384436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384318#issuecomment-2677097875
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384436
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applied, thanks
+Merged into master as e3ad76fe143260c9ecef74bbbc47344db6f1336d.

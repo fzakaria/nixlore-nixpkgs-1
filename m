@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] neatvnc: 0.9.2 -> 0.9.3
-Date: Sun, 23 Feb 2025 14:59:57 +0000
-Message-ID: <384530.patch.ac98a8a72c31@nixpkgs.nixlore.dev>
-In-Reply-To: <384530@nixpkgs.nixlore.dev>
-References: <384530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tianshou: init at 1.1.0; sensai-utils: init at 1.4.0; rlcard: patch distutils; pettingzoo: fix dependencies
+Date: Sun, 23 Feb 2025 15:00:11 +0000
+Message-ID: <384526.rc1966805824@nixpkgs.nixlore.dev>
+In-Reply-To: <384526.patch.f01bd0aca299@nixpkgs.nixlore.dev>
+References: <384526@nixpkgs.nixlore.dev> <384526.patch.f01bd0aca299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384530/commits/ac98a8a72c316ed0cf6668e28172928125e3a67e
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384526#discussion_r1966805824
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 872a9300ddf72e55ddc425b99f026ea524f16595)
----
- pkgs/by-name/ne/neatvnc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/sensai-utils/default.nix b/pkgs/development/python-modules/sensai-utils/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  dependencies = [ typing-extensions ];
+> +
+> +  pythonImportsCheck = [ "sensai.util" ];
+> +
+> +  nativeCheckInputs = [ pytestCheckHook ];
+> +
+> +  meta = with lib; {
+> +    description = "Utilities from sensAI, the Python library for sensible AI ";
 
-diff --git a/pkgs/by-name/ne/neatvnc/package.nix b/pkgs/by-name/ne/neatvnc/package.nix
-index 343f3a082af1..fdf53608f02b 100644
---- a/pkgs/by-name/ne/neatvnc/package.nix
-+++ b/pkgs/by-name/ne/neatvnc/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "neatvnc";
--  version = "0.9.2";
-+  version = "0.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "any1";
-     repo = "neatvnc";
-     rev = "v${version}";
--    hash = "sha256-9rqlSssf0rH0SkbUGYvK3dTMxISHPsbOY1c9SdnShso=";
-+    hash = "sha256-1ouvhMCjKsrnjD5/E13BFKXw7i0cDGOhsbcyuHNyWYI=";
-   };
- 
-   strictDeps = true;
+```suggestion
+    description = "Utilities from sensAI, the Python library for sensible AI";
+```

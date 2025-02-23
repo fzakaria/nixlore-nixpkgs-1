@@ -1,13 +1,13 @@
-From: "codebam" <codebam@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tenderly: init at 1.6.5
-Date: Sun, 23 Feb 2025 02:54:51 +0000
-Message-ID: <383394.rc1966654871@nixpkgs.nixlore.dev>
+Date: Sun, 23 Feb 2025 03:27:06 +0000
+Message-ID: <383394.rc1966661036@nixpkgs.nixlore.dev>
 In-Reply-To: <383394.rc1966625319@nixpkgs.nixlore.dev>
 References: <383394@nixpkgs.nixlore.dev> <383394.rc1966625319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383394#discussion_r1966654871
-X-GitHub-Login: codebam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383394#discussion_r1966661036
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
-idk I think there's something wrong with `lix` right now because it took 5 or 10 tries to build with tests enabled. built first try with them disabled.
+Try using it with nix

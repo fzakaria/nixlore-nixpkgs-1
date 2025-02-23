@@ -1,49 +1,17 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "JeremiahSecrist" <JeremiahSecrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] holos: init at 0.104.1
-Date: Sun, 23 Feb 2025 05:09:03 +0000
-Message-ID: <384434.c2676584994@nixpkgs.nixlore.dev>
-In-Reply-To: <384434@nixpkgs.nixlore.dev>
-References: <384434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lemurs: 0.3.2-unstable-2024-07-24 -> 0.4.0; use versionCheckHook
+Date: Sun, 23 Feb 2025 05:19:33 +0000
+Message-ID: <384243.r2635422392@nixpkgs.nixlore.dev>
+In-Reply-To: <384243@nixpkgs.nixlore.dev>
+References: <384243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384434#issuecomment-2676584994
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384243#pullrequestreview-2635422392
+X-GitHub-Login: JeremiahSecrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 384434`
-
-Logs: https://github.com/cameronraysmith/nixpkgs-review-gha/actions/runs/13479862430
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- holos
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- holos
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- holos
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- holos
+Reviewed-by: JeremiahSecrist <JeremiahSecrist@users.noreply.github.com>

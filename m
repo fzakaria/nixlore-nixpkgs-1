@@ -1,19 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.qcs-sdk-python: 0.21.4 -> 0.21.12
-Date: Sun, 23 Feb 2025 10:07:21 +0000
-Message-ID: <384412.r2635497975@nixpkgs.nixlore.dev>
-In-Reply-To: <384412@nixpkgs.nixlore.dev>
-References: <384412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: 8.0.8 -> 9.0.0
+Date: Sun, 23 Feb 2025 10:12:42 +0000
+Message-ID: <384150.rc1966731546@nixpkgs.nixlore.dev>
+In-Reply-To: <384150.rc1966447514@nixpkgs.nixlore.dev>
+References: <384150@nixpkgs.nixlore.dev> <384150.rc1966447514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384412#pullrequestreview-2635497975
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384150#discussion_r1966731546
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/electronics/kicad/base.nix b/pkgs/applications/science/electronics/kicad/base.nix
+> @@ -95,6 +98,7 @@ stdenv.mkDerivation rec {
+>    makeFlags = optionals (debug) [ "CFLAGS+=-Og" "CFLAGS+=-ggdb" ];
 
-LGTM!
+Yup, this makes sense. Sorry for setting you off on a wild goose chase.
+It might also be possible to use `CMAKE_{C,CXX}_FLAGS` for this. I hope there wasn't some very specific reason why this was previously done by passing `CFLAGS` as make parameter.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+debug flags are as expected (snippet from the build log):
+
+```
+/nix/store/ii75mhh7sxl11167m1b86p0qrjsjyjmd-gcc-wrapper-14-20241116/bin/g++ -DDEBUG ..... -DKICAD_STDLIB_DEBUG ..... -I...... -Og -ggdb ...... -o libs/kimath/CMakeFiles/kimath.dir/src/md5_hash.cpp.o -c /build/source/libs/kimath/src/md5_hash.cpp
+```

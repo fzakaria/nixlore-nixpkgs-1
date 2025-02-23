@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [24.11] neatvnc: 0.8.1 -> 0.9.3
-Date: Sun, 23 Feb 2025 15:01:32 +0000
-Message-ID: <384530.closed.1740322892@nixpkgs.nixlore.dev>
-In-Reply-To: <384530@nixpkgs.nixlore.dev>
-References: <384530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireproxy: 1.0.9 -> 1.0.10
+Date: Sun, 23 Feb 2025 15:02:00 +0000
+Message-ID: <384228.r2635622830@nixpkgs.nixlore.dev>
+In-Reply-To: <384228@nixpkgs.nixlore.dev>
+References: <384228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384530
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384228#pullrequestreview-2635622830
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

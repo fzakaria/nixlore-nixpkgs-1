@@ -2,28 +2,16 @@ From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.django-axes: 7.0.1 -> 7.0.2
 Date: Sun, 23 Feb 2025 20:05:18 +0000
-Message-ID: <384576.c2677088803@nixpkgs.nixlore.dev>
+Message-ID: <384576.r2635733963@nixpkgs.nixlore.dev>
 In-Reply-To: <384576@nixpkgs.nixlore.dev>
 References: <384576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384576#issuecomment-2677088803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384576#pullrequestreview-2635733963
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 384576`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.django-axes
-- python312Packages.django-axes.dist
-- python313Packages.django-axes
-- python313Packages.django-axes.dist
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

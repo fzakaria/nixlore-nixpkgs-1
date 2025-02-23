@@ -1,53 +1,19 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watchexec: 2.2.1 -> 2.3.0
-Date: Sun, 23 Feb 2025 15:38:11 +0000
-Message-ID: <380658.c2676930328@nixpkgs.nixlore.dev>
-In-Reply-To: <380658@nixpkgs.nixlore.dev>
-References: <380658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] noBrokenSymlinks: check for unreadable symlinks
+Date: Sun, 23 Feb 2025 16:02:40 +0000
+Message-ID: <380683.c2676960969@nixpkgs.nixlore.dev>
+In-Reply-To: <380683@nixpkgs.nixlore.dev>
+References: <380683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380658#issuecomment-2676930328
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380683#issuecomment-2676960969
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Okay, slight complication. There are several other hooks that do their own `readlink`s before `no-broken-symlinks` gets called, and those fail silently too, meaning the updated `no-broken-symlinks` never gets a chance to say anything (and its tests fail as a result).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I could fix up each individual one to skip such links, but I'm wondering: Would it be better to split the unreadable-symlink check into its own hook that runs first? That would protect any new hooks that get added later from unreadable symlinks too, instead of them causing silent failures in a different hook's test like they are right now.
 
-Command: `nixpkgs-review pr 380658`
-
-Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/13484342050
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- devmode
-- watchexec
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- devmode
-- watchexec
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- devmode
-- watchexec
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- devmode
-- watchexec
+If I do go with that approach, would you like me to do it here, or in a new PR?

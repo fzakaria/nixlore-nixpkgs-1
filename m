@@ -1,62 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiomisc: 17.5.31 -> 17.6.3
-Date: Sun, 23 Feb 2025 13:46:35 +0000
-Message-ID: <381377.c2676871053@nixpkgs.nixlore.dev>
-In-Reply-To: <381377@nixpkgs.nixlore.dev>
-References: <381377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pandas-ta: init at 0.2.86
+Date: Sun, 23 Feb 2025 15:01:53 +0000
+Message-ID: <381120.rc1966806170@nixpkgs.nixlore.dev>
+In-Reply-To: <381120.patch.e23f28805bbf@nixpkgs.nixlore.dev>
+References: <381120@nixpkgs.nixlore.dev> <381120.patch.e23f28805bbf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381377#issuecomment-2676871053
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381120#discussion_r1966806170
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/pandas-ta/default.nix b/pkgs/development/python-modules/pandas-ta/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    pandas
+> +    python-dateutil
+> +    pytz
+> +    setuptools
+> +    six
+> +  ];
+> +
+> +  # PyTestCheckHook failing because of missing test dependency. Packages has been tested manually.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 381377`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 37 packages built:
-
-- home-assistant-component-tests.velbus
-- python312Packages.aio-pika
-- python312Packages.aio-pika.dist
-- python312Packages.aiofile
-- python312Packages.aiofile.dist
-- python312Packages.aiomisc
-- python312Packages.aiomisc-pytest
-- python312Packages.aiomisc-pytest.dist
-- python312Packages.aiomisc.dist
-- python312Packages.aiormq
-- python312Packages.aiormq.dist
-- python312Packages.caio
-- python312Packages.caio.dist
-- python312Packages.nixpkgs-updaters-library
-- python312Packages.nixpkgs-updaters-library.dist
-- python312Packages.nonbloat-db
-- python312Packages.nonbloat-db.dist
-- python312Packages.velbus-aio
-- python312Packages.velbus-aio.dist
-- python313Packages.aio-pika
-- python313Packages.aio-pika.dist
-- python313Packages.aiofile
-- python313Packages.aiofile.dist
-- python313Packages.aiomisc
-- python313Packages.aiomisc-pytest
-- python313Packages.aiomisc-pytest.dist
-- python313Packages.aiomisc.dist
-- python313Packages.aiormq
-- python313Packages.aiormq.dist
-- python313Packages.caio
-- python313Packages.caio.dist
-- python313Packages.nixpkgs-updaters-library
-- python313Packages.nixpkgs-updaters-library.dist
-- python313Packages.nonbloat-db
-- python313Packages.nonbloat-db.dist
-- python313Packages.velbus-aio
-- python313Packages.velbus-aio.dist
+```suggestion
+  # PyTestCheckHook failing because of missing test dependency. Packages has been tested manually.
+  doCheck = false;
+  
+```

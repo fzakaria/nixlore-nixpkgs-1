@@ -1,71 +1,105 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] darwin.libpcap: 135 -> 137
-Date: Sun, 23 Feb 2025 15:59:08 +0000
-Message-ID: <384543.patch.6d749dcab6b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] darwin.network_cmds: 696 -> 698.60.4
+Date: Sun, 23 Feb 2025 15:59:09 +0000
+Message-ID: <384543.patch.f26fef287d6a@nixpkgs.nixlore.dev>
 In-Reply-To: <384543@nixpkgs.nixlore.dev>
 References: <384543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384543/commits/6d749dcab6b02f246721bfc0d3bd73e8bf2ce36f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384543/commits/f26fef287d6a4a25ab709e948a4851fb2eabea92
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was unhappy about missing BPF `struct` stuff. I’m not sure why
-the private header thing was like that previously but it builds fine
-like this.
+Apple removed the `spray.x` source and replaced it with vendored
+`rpcgen(1)` output for some reason. Not sure it’s worth trying to
+undo that.
 
-(cherry picked from commit dab00cce78f9f4d5a8d5b497b301d5169f455a72)
+(cherry picked from commit b9dd1e6d908ec4b2882e06430201ae78aa7ac159)
 ---
- .../apple-source-releases/libpcap/package.nix | 21 +------------------
- .../apple-source-releases/versions.json       |  4 ++--
- 2 files changed, 3 insertions(+), 22 deletions(-)
+ .../network_cmds/meson.build.in                | 18 +-----------------
+ .../network_cmds/package.nix                   |  4 +---
+ .../darwin/apple-source-releases/versions.json |  4 ++--
+ 3 files changed, 4 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/libpcap/package.nix b/pkgs/os-specific/darwin/apple-source-releases/libpcap/package.nix
-index 223dc3858a94..d011fc4be8c5 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/libpcap/package.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/libpcap/package.nix
-@@ -28,26 +28,7 @@ let
-       unifdef -x 1 -DPRIVATE -o "$out/include/net/droptap.h" '${xnu}/bsd/net/droptap.h'
-       unifdef -x 1 -DPRIVATE -o "$out/include/net/iptap.h" '${xnu}/bsd/net/iptap.h'
-       unifdef -x 1 -DPRIVATE -o "$out/include/net/pktap.h" '${xnu}/bsd/net/pktap.h'
--
--      cat <<EOF > "$out/include/net/bpf.h"
--      #pragma once
--      #include_next <net/bpf.h>
--      $(sed -n \
--        -e '/^struct bpf_comp_stats\s*{/,/};/p' \
--        -e '/^struct bpf_hdr_ext\s*{/,/};/p' \
--        -e '/^#define BIOCGBATCHWRITE\s/p' \
--        -e '/^#define BIOCGHDRCOMPSTATS\s/p' \
--        -e '/^#define BIOCGIFATTACHCOUNT\s/p' \
--        -e '/^#define BIOCGWRITEMAX\s/p' \
--        -e '/^#define BIOCSBATCHWRITE\s/p' \
--        -e '/^#define BIOCSEXTHDR\s/p' \
--        -e '/^#define BIOCSHEADDROP\s/p' \
--        -e '/^#define BIOCSPKTHDRV2\s/p' \
--        -e '/^#define BIOCSTRUNCATE\s/p' \
--        -e '/^#define BIOCSWANTPKTAP\s/p' \
--        -e '/^#define BIOCSWRITEMAX\s/p' \
--        '${xnu}/bsd/net/bpf.h')
--      EOF
-+      unifdef -x 1 -DPRIVATE -o "$out/include/net/bpf.h" '${xnu}/bsd/net/bpf.h'
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/meson.build.in
+index 9e15c7c5c154..d0d0d08e559e 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/meson.build.in
++++ b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/meson.build.in
+@@ -19,21 +19,6 @@ add_global_arguments(
+ )
  
-       cat <<EOF > "$out/include/net/if.h"
-       #pragma once
+ 
+-# Generators
+-rpcgen_bin = find_program('rpcgen')
+-rpcgen = generator(
+-    rpcgen_bin,
+-    arguments : [ '-c', '-o', '@OUTPUT@', '@INPUT@' ],
+-    output : '@BASENAME@_xdr.c',
+-)
+-
+-rpcgen_header = generator(
+-    rpcgen_bin,
+-    arguments : [ '-h', '-o', '@OUTPUT@', '@INPUT@' ],
+-    output : '@BASENAME@.h',
+-)
+-
+-
+ # Dependencies
+ cc = meson.get_compiler('c')
+ 
+@@ -340,8 +325,7 @@ executable(
+     install : true,
+     sources : [
+         'spray.tproj/spray.c',
+-        rpcgen_header.process('spray.tproj/spray.x'),
+-        rpcgen.process('spray.tproj/spray.x'),
++        'spray.tproj/spray_xdr.c',
+     ],
+ )
+ install_man('spray.tproj/spray.8')
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/package.nix
+index d9b115db5742..5d5829fd11d8 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/package.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   apple-sdk_11,
+-  developer_cmds,
+   fetchurl,
+   libpcap,
+   libresolv,
+@@ -405,7 +404,7 @@ mkAppleDerivation {
+     "man"
+   ];
+ 
+-  xcodeHash = "sha256-L5upfoE6uHsdFOzylTTH+UPftA96qdpnvgFcK5dmhgY=";
++  xcodeHash = "sha256-HkcIvKB4ektuk+3J/Sque8Pr5dMeNFZRlENuiu3KdsA=";
+ 
+   patches = [
+     # Some private headers depend on corecrypto, which we can’t use.
+@@ -444,7 +443,6 @@ mkAppleDerivation {
+   env.NIX_CFLAGS_COMPILE = "-I${privateHeaders}/include";
+ 
+   nativeBuildInputs = [
+-    developer_cmds
+     pkg-config
+   ];
+ 
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/versions.json b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-index fed5025dc248..907c5797a929 100644
+index 907c5797a929..4d8b142d29b0 100644
 --- a/pkgs/os-specific/darwin/apple-source-releases/versions.json
 +++ b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-@@ -60,8 +60,8 @@
-     "version": "109"
+@@ -80,8 +80,8 @@
+     "version": "44"
    },
-   "libpcap": {
--    "hash": "sha256-x5mKK6LXGS3LBRUVNZwxA750a0NoRScTpoDUsumlg+s=",
--    "version": "135"
-+    "hash": "sha256-RViIXv5zP2Bcive5qrcfb9vNWwhSe6fGCaToSgDYNxU=",
-+    "version": "137"
+   "network_cmds": {
+-    "hash": "sha256-8aW3dAA/dfZTayGLHqzRqnVLmwJzRpvVmXL4eJGz5OQ=",
+-    "version": "696"
++    "hash": "sha256-aGBsxdYW21QjTILxcR8tHufQKvkvmai9MKOCxBNZvmI=",
++    "version": "698.60.4"
    },
-   "libresolv": {
-     "hash": "sha256-ndGcicbHizPazTCB0P3aioDOv7IJPmTOgLnioFHH2+o=",
+   "patch_cmds": {
+     "hash": "sha256-foIoIMe+zgPISFmE10q4cwEUBhiah4nbD7UtjBumZYU=",

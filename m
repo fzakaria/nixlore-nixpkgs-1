@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python313Packages.josepy: 1.15.0 -> 2.0.0
-Date: Sun, 23 Feb 2025 03:37:56 +0000
-Message-ID: <384420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python313Packages.josepy: 1.15.0 -> 2.0.0
+Date: Sun, 23 Feb 2025 03:37:57 +0000
+Message-ID: <384420.patch.11838c38dbd0@nixpkgs.nixlore.dev>
+In-Reply-To: <384420@nixpkgs.nixlore.dev>
+References: <384420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384420/commits/11838c38dbd0743d11325b5c67c5b7c08360743a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,59 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/certbot/josepy/compare/refs/tags/v1.15.0...v2.0.0
 
 Changelog: https://github.com/certbot/josepy/blob/v2.0.0/CHANGELOG.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/josepy/default.nix          | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384420
-base-commit: 25fb2896ea38048a6c4fd6e1e81dcd0fcd85c71f
+diff --git a/pkgs/development/python-modules/josepy/default.nix b/pkgs/development/python-modules/josepy/default.nix
+index ce6ab9354822..7358a9375e00 100644
+--- a/pkgs/development/python-modules/josepy/default.nix
++++ b/pkgs/development/python-modules/josepy/default.nix
+@@ -4,26 +4,24 @@
+   cryptography,
+   fetchFromGitHub,
+   poetry-core,
+-  pyopenssl,
+   pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "josepy";
+-  version = "1.15.0";
++  version = "2.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "certbot";
+     repo = "josepy";
+     tag = "v${version}";
+-    hash = "sha256-fK4JHDP9eKZf2WO+CqRdEjGwJg/WNLvoxiVrb5xQxRc=";
++    hash = "sha256-9hY3A+XSoVrRLds4tNV+5HWkmMwcS9UtehrKoj0OIEw=";
+   };
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
+-  propagatedBuildInputs = [
+-    pyopenssl
++  dependencies = [
+     cryptography
+   ];
+ 
+@@ -31,12 +29,12 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "josepy" ];
+ 
+-  meta = with lib; {
+-    changelog = "https://github.com/certbot/josepy/blob/v${version}/CHANGELOG.rst";
++  meta = {
++    changelog = "https://github.com/certbot/josepy/blob/${src.tag}/CHANGELOG.rst";
+     description = "JOSE protocol implementation in Python";
+     mainProgram = "jws";
+     homepage = "https://github.com/certbot/josepy";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ dotlambda ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ dotlambda ];
+   };
+ }

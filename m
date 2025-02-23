@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.jianpu-ly: 1.832 -> 1.839
-Date: Sun, 23 Feb 2025 16:24:09 +0000
-Message-ID: <384548.patch.9877879f1912@nixpkgs.nixlore.dev>
-In-Reply-To: <384548@nixpkgs.nixlore.dev>
-References: <384548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ace-of-penguins: fix build & modernize
+Date: Sun, 23 Feb 2025 16:27:19 +0000
+Message-ID: <384293.rc1966828750@nixpkgs.nixlore.dev>
+In-Reply-To: <384293.patch.0c5a1032173c@nixpkgs.nixlore.dev>
+References: <384293@nixpkgs.nixlore.dev> <384293.patch.0c5a1032173c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384548/commits/9877879f19122accef064679ae711fc4f0ddcaf1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384293#discussion_r1966828750
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jianpu-ly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ac/ace-of-penguins/package.nix b/pkgs/by-name/ac/ace-of-penguins/package.nix
+> @@ -10,18 +10,22 @@
+> [...]
+>  
+>    patches = [
+>      # Fixes a bunch of miscompilations in modern environments
+>      ./fixup-miscompilations.patch
+> +    # make-imglib.c:205:5: error: 'return' with no value, in function returning non-void [-Wreturn-mismatch]
+> +    ./fix-return-mismatch.patch
+> +    # imagelib.c:109:17: error: implicit declaration of function 'malloc' [-Wimplicit-function-declaration]
+> +    ./fix-implicit-function-declaration.patch
 
-diff --git a/pkgs/development/python-modules/jianpu-ly/default.nix b/pkgs/development/python-modules/jianpu-ly/default.nix
-index 8fc533bbb692..859b74daddae 100644
---- a/pkgs/development/python-modules/jianpu-ly/default.nix
-+++ b/pkgs/development/python-modules/jianpu-ly/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "jianpu-ly";
--  version = "1.832";
-+  version = "1.839";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "jianpu_ly";
--    hash = "sha256-7+PM8wHzC5O8o12VjA1aeYIAdv/17TM7RymHyxkq5vs=";
-+    hash = "sha256-KFBG/iJeFt2dHHNvhPZlvWxAEO4kLPpNW4R1HRWuUUg=";
-   };
- 
-   dependencies = [ lilypond ];
+The `#include <ctype.h>` change should be part of this patch.
+
+Still, I don't think we need two patch files.

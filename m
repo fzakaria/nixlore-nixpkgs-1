@@ -1,105 +1,51 @@
-From: "NikSneMC" <NikSneMC@users.noreply.github.com>
+From: "istudyatuni" <istudyatuni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: equicord: unable to use with current discord packages due to a different location of the patcher.js file
-Date: Sun, 23 Feb 2025 07:31:05 +0000
-Message-ID: <384446@nixpkgs.nixlore.dev>
+Subject: Package request: gamemaker
+Date: Sun, 23 Feb 2025 07:34:41 +0000
+Message-ID: <384447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384446
-X-GitHub-Login: NikSneMC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384447
+X-GitHub-Login: istudyatuni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+### Describe the package
 
-- Unstable (25.05)
+GameMaker is a complete development tool for making 2D games, used by indie developers, professional studios, and educators worldwide. Create games for Windows, Mac, Linux, Android, iOS, HTML5, Xbox Series X|S, PlayStation 5, and Nintendo Switch
 
-### Describe the bug
+### Upstream homepage
 
-Equicord package can't be used as a drop-in replacement for the Vencord package in the pkgs.discord.override.
+https://gamemaker.io
 
-### Steps to reproduce
+### Source URL
 
-1. Try add discord package like this:
-```nix
-{pkgs, ...}: {
-    environment.systemPackages = with pkgs; [
-        (discord.override {
-             withVencord = true;
-             vencord = equicord;
-        })
-    ];
-}
-```
-2. Launch discord in the console
-3. Observe the error (see the logs)
+https://gamemaker.io/download
 
-### Expected behaviour
+### License
 
-Discord successfully launches with Equicord installed
+unfree
 
-### Screenshots
+### Platforms
 
-Equicord package structure:
+x86_64-linux
 
-![Image](https://github.com/user-attachments/assets/3352b406-f1a6-4bf6-be5f-f9a31293b587)
-
-Vencord package structure:
-
-![Image](https://github.com/user-attachments/assets/712e4fbe-cd0d-4942-a98b-c8e7a70acc79)
-
-### Relevant log output
-```console
-discord
-[Nix] Disabling updates already done
-A JavaScript error occurred in the main process
-Uncaught Exception:
-Error: Cannot find module '/nix/store/b1mqmf9vsgyzmq47rw6d3grmxz03x8bc-equicord-1.11.4/patcher.js'
-Require stack:
-- /nix/store/n425h53c0wiijzlqkzr0nnk5kpcnqcsy-discord-0.0.85/opt/Discord/resources/app.asar/index.js
--
-    at Module._resolveFilename (node:internal/modules/cjs/loader:1232:15)
-    at s._resolveFilename (node:electron/js2c/browser_init:2:124479)
-    at Module._load (node:internal/modules/cjs/loader:1058:27)
-    at c._load (node:electron/js2c/node_init:2:16955)
-    at Module.require (node:internal/modules/cjs/loader:1318:19)
-    at require (node:internal/modules/helpers:179:18)
-    at Object.<anonymous> (/nix/store/n425h53c0wiijzlqkzr0nnk5kpcnqcsy-discord-0.0.85/opt/Discord/resources/app.asar/index.js:1:1)
-    at Module._compile (node:internal/modules/cjs/loader:1484:14)
-    at Module._extensions..js (node:internal/modules/cjs/loader:1564:10)
-    at Module.load (node:internal/modules/cjs/loader:1295:32)
-```
 ### Additional context
 
-I think there's 2 ways how it can be fixed:
-1. Change Equicord package (make structure more like Vencord's one)
-2. Change Discord package (add Eqicord support)
-
-I can make a PR with the fix.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.13.3, NixOS, 25.05 (Warbler), 25.05.20250218.73cf49b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.12`
- - nixpkgs: `/nix/store/kdynjy1mbgkdg4p196v9gx6ljpf7q4nk-source`
-
-### Notify maintainers
-
-@NotAShelf
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+It's available for both linux and mac, but for linux currently in beta
 
 ### I assert that this issue is relevant for Nixpkgs
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
 - [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-### Is this issue important to you?
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
 
 Add a :+1: [reaction] to [issues you find important].
 
@@ -107,4 +53,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/384446
+GitHub: https://github.com/NixOS/nixpkgs/issues/384447

@@ -1,17 +1,17 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espanso: 2.2-unstable-2024-05-14 -> 2.2-unstable-2025-01-24
-Date: Sun, 23 Feb 2025 03:20:19 +0000
-Message-ID: <383686.c2676535871@nixpkgs.nixlore.dev>
-In-Reply-To: <383686@nixpkgs.nixlore.dev>
-References: <383686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xonsh: update descriptions and examples
+Date: Sun, 23 Feb 2025 07:43:42 +0000
+Message-ID: <383702.c2676682331@nixpkgs.nixlore.dev>
+In-Reply-To: <383702@nixpkgs.nixlore.dev>
+References: <383702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383686#issuecomment-2676535871
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383702#issuecomment-2676682331
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jpalharini I've not been able to run this branch locally (aarch64-darwin). When I tried from a nix shell I got a segfault. Running `nix run github:jpalharini/nixpkgs/bump-espanso#espanso` hangs.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This may be a problem on my end -- new device. How are you running / how have you tested this?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5234

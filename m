@@ -1,23 +1,57 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snowflake-cli: 3.2.2 -> 3.4.1
-Date: Sun, 23 Feb 2025 07:31:52 +0000
-Message-ID: <375876.rc1966694197@nixpkgs.nixlore.dev>
-In-Reply-To: <375876.patch.1e53f7dd9aa3@nixpkgs.nixlore.dev>
-References: <375876@nixpkgs.nixlore.dev> <375876.patch.1e53f7dd9aa3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] passt: 2024_12_11.09478d5 -> 2025_03_20.32f6212
+Date: Sun, 23 Feb 2025 22:56:50 +0000
+Message-ID: <375866.c2677164470@nixpkgs.nixlore.dev>
+In-Reply-To: <375866@nixpkgs.nixlore.dev>
+References: <375866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375876#discussion_r1966694197
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375866#issuecomment-2677164470
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sn/snowflake-cli/package.nix b/pkgs/by-name/sn/snowflake-cli/package.nix
-> @@ -54,7 +54,7 @@ python3Packages.buildPythonApplication rec {
->    pytestFlagsArray = [
->      "-n"
->      "$NIX_BUILD_CORES"
-> -    "--snapshot-warn-unused" # Turn unused snapshots into a warning and not a failure
-> +    "--snapshot-warn-unused"
+## `nixpkgs-review` result
 
-No need to remove the comment
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 375866`
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/13487655015
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- ansible-navigator
+- ansible-navigator.dist
+- apx
+- apx-gui
+- buildah
+- buildah.man
+- krun
+- krunvm
+- out-of-tree
+- passt
+- podman
+- podman.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- ansible-navigator
+- ansible-navigator.dist
+- apx
+- apx-gui
+- buildah
+- buildah.man
+- krun
+- krunvm
+- out-of-tree
+- passt
+- podman
+- podman.man

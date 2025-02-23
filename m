@@ -1,15 +1,20 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: disable PCRE2 JIT SEAlloc to avoid crashes
-Date: Sun, 23 Feb 2025 20:16:30 +0000
-Message-ID: <384302.c2677093187@nixpkgs.nixlore.dev>
-In-Reply-To: <384302@nixpkgs.nixlore.dev>
-References: <384302@nixpkgs.nixlore.dev>
+Subject: Re: bottles: error when opening program: Unsupported environment: not sandboxed
+Date: Sun, 23 Feb 2025 20:22:57 +0000
+Message-ID: <384555.c2677095787@nixpkgs.nixlore.dev>
+In-Reply-To: <384555@nixpkgs.nixlore.dev>
+References: <384555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384302#issuecomment-2677093187
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384555#issuecomment-2677095787
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had similar crashes with lnav. Maybe we should disable this allocator altogether
+This popup is purely informative, you can get rid of it by overriding `bottles` like so:
+```nix
+(pkgs.bottles.override { removeWarningPopup = true; })
+```
+
+This was added in https://github.com/NixOS/nixpkgs/pull/365397 to be very explicit about this package being unofficial and that any reports should be opened here on `nixpkgs` rather than upstream. You can read the reasoning in the comments of the linked PR.

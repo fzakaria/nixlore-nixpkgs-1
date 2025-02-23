@@ -1,17 +1,17 @@
-From: "Parth" <Parth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] lockbook: 0.9.18 -> 0.9.20
-Date: Sun, 23 Feb 2025 17:09:46 +0000
-Message-ID: <384553.r2635678183@nixpkgs.nixlore.dev>
-In-Reply-To: <384553@nixpkgs.nixlore.dev>
-References: <384553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usql: 0.19.16 -> 0.19.17
+Date: Sun, 23 Feb 2025 17:09:58 +0000
+Message-ID: <384411.r2635678226@nixpkgs.nixlore.dev>
+In-Reply-To: <384411@nixpkgs.nixlore.dev>
+References: <384411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384553#pullrequestreview-2635678183
-X-GitHub-Login: Parth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384411#pullrequestreview-2635678226
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Parth <Parth@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

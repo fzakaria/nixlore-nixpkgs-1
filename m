@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-daemon: allow nix implementations not following nix version
-Date: Sun, 23 Feb 2025 05:13:02 +0000
-Message-ID: <380433.merged.1740287582@nixpkgs.nixlore.dev>
-In-Reply-To: <380433@nixpkgs.nixlore.dev>
-References: <380433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuic: drop
+Date: Sun, 23 Feb 2025 07:50:30 +0000
+Message-ID: <380252.c2676687740@nixpkgs.nixlore.dev>
+In-Reply-To: <380252@nixpkgs.nixlore.dev>
+References: <380252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380433
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380252#issuecomment-2676687740
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5024df2d7cde035b83715d0d908bafca9cfbb75f.
+Wait.. https://github.com/tuic-protocol/tuic

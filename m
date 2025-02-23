@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_bitwig:_5.2.7_=E2=86=92_5.3.1?=
-Date: Sun, 23 Feb 2025 00:15:17 +0000
-Message-ID: <383776.c2676463001@nixpkgs.nixlore.dev>
-In-Reply-To: <383776@nixpkgs.nixlore.dev>
-References: <383776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo,clippy,rustfmt,rustc: 1.84.1 -> 1.85.0
+Date: Sun, 23 Feb 2025 00:40:13 +0000
+Message-ID: <383902.merged.1740271213@nixpkgs.nixlore.dev>
+In-Reply-To: <383902@nixpkgs.nixlore.dev>
+References: <383902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383776#issuecomment-2676463001
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383902
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2263
+Merged into staging as 2c6678e32a7a33f675b940e5625304b953cd3552.

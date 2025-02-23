@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqldef: 0.17.29 -> 0.17.32
-Date: Sun, 23 Feb 2025 16:59:07 +0000
-Message-ID: <384310.merged.1740329947@nixpkgs.nixlore.dev>
-In-Reply-To: <384310@nixpkgs.nixlore.dev>
-References: <384310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.doppler: 1.13.0 -> 1.14.1
+Date: Sun, 23 Feb 2025 16:59:31 +0000
+Message-ID: <384303.r2635674988@nixpkgs.nixlore.dev>
+In-Reply-To: <384303@nixpkgs.nixlore.dev>
+References: <384303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384303#pullrequestreview-2635674988
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7fcb8388915244a5488b6994dbdf7326a42c32d8.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
+From: "DaGenix" <DaGenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clorinde: 0.12.0 -> 0.12.1 and refactor
-Date: Sun, 23 Feb 2025 18:40:57 +0000
-Message-ID: <384372.r2635713775@nixpkgs.nixlore.dev>
-In-Reply-To: <384372@nixpkgs.nixlore.dev>
-References: <384372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vigra: Fix compiling on LLVM 19
+Date: Sun, 23 Feb 2025 18:42:23 +0000
+Message-ID: <384435.c2677056369@nixpkgs.nixlore.dev>
+In-Reply-To: <384435@nixpkgs.nixlore.dev>
+References: <384435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384372#pullrequestreview-2635713775
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384435#issuecomment-2677056369
+X-GitHub-Login: DaGenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hakan-demirli <hakan-demirli@users.noreply.github.com>
+Thanks @ShamrockLee and @paparodeo ! I have updated the PR to vendor the patches.

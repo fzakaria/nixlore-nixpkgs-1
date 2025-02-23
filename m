@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscenegraph: Fixing compiling on Darwin
-Date: Sun, 23 Feb 2025 18:35:16 +0000
-Message-ID: <384430.merged.1740335716@nixpkgs.nixlore.dev>
-In-Reply-To: <384430@nixpkgs.nixlore.dev>
-References: <384430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clorinde: 0.12.0 -> 0.12.1 and refactor
+Date: Sun, 23 Feb 2025 18:40:57 +0000
+Message-ID: <384372.r2635713775@nixpkgs.nixlore.dev>
+In-Reply-To: <384372@nixpkgs.nixlore.dev>
+References: <384372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384430
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384372#pullrequestreview-2635713775
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da96f9dff5c0486e9be0370f563ada0faedef3cd.
+Approved.
+
+Reviewed-by: hakan-demirli <hakan-demirli@users.noreply.github.com>

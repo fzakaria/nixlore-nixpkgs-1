@@ -1,36 +1,15 @@
-From: "Brian Leung" <leungbk@posteo.net>
+From: "water-sucks" <water-sucks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs: handle specially-named tree-sitter grammars
-Date: Sun, 23 Feb 2025 17:54:44 +0000
-Message-ID: <384572.patch.e3745713d325@nixpkgs.nixlore.dev>
-In-Reply-To: <384572@nixpkgs.nixlore.dev>
-References: <384572@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_legcord_1.0.8_=E2=86=92_1.1.0?=
+Date: Sun, 23 Feb 2025 17:58:13 +0000
+Message-ID: <384571.c2677012450@nixpkgs.nixlore.dev>
+In-Reply-To: <384571@nixpkgs.nixlore.dev>
+References: <384571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384572/commits/e3745713d32580797fa504543cc303ba015cd186
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384571#issuecomment-2677012450
+X-GitHub-Login: water-sucks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3f5ceb251e7725fc9e521ef67a901c6de49421e5)
----
- .../manual-packages/treesit-grammars/package.nix            | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/package.nix
-index 30a536e3d4e5..d38046fe571a 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/package.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/package.nix
-@@ -3,7 +3,11 @@
- let
-   libExt = pkgs.stdenv.hostPlatform.extensions.sharedLibrary;
-   grammarToAttrSet = drv: {
--    name = "lib/lib${lib.strings.removeSuffix "-grammar" (lib.strings.getName drv)}${libExt}";
-+    name = "lib/lib${
-+      lib.strings.replaceStrings [ "_" ] [ "-" ] (
-+        lib.strings.removeSuffix "-grammar" (lib.strings.getName drv)
-+      )
-+    }${libExt}";
-     path = "${drv}/parser";
-   };
- 
+Already done in https://github.com/NixOS/nixpkgs/pull/383696

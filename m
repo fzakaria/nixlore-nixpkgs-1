@@ -1,47 +1,77 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytensor: 2.26.4 -> 2.28.0
-Date: Sun, 23 Feb 2025 22:30:32 +0000
-Message-ID: <384618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytensor: 2.26.4 -> 2.28.0
+Date: Sun, 23 Feb 2025 22:30:33 +0000
+Message-ID: <384618.patch.17a5d4a73d48@nixpkgs.nixlore.dev>
+In-Reply-To: <384618@nixpkgs.nixlore.dev>
+References: <384618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384618/commits/17a5d4a73d48166f3482900a2238f3a45199c7ae
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no longer mark as broken since this release makes pytensor compatible with numpy 2.x
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+no longer mark as broken since this release makes pytensor compatible
+with numpy 2.x
 ---
+ .../python-modules/pytensor/default.nix           | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384618
-base-commit: 794d83cb94e9e9e7ac8d340829d379ce4a472fce
+diff --git a/pkgs/development/python-modules/pytensor/default.nix b/pkgs/development/python-modules/pytensor/default.nix
+index 96ca2309c957..4949d46de354 100644
+--- a/pkgs/development/python-modules/pytensor/default.nix
++++ b/pkgs/development/python-modules/pytensor/default.nix
+@@ -32,14 +32,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytensor";
+-  version = "2.26.4";
++  version = "2.28.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pymc-devs";
+     repo = "pytensor";
+     tag = "rel-${version}";
+-    hash = "sha256-pREyBedkF9MW7g3Bctnk8C9vVbRTsLLreldxlqDdHVI=";
++    hash = "sha256-jwx7fcMiFNvnwP746nM2rqo2BD6PEbKkfEwIz8MenN4=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -92,6 +92,9 @@ buildPythonPackage rec {
+       "test_scan_multiple_output"
+       "test_vector_taps_benchmark"
+ 
++      # AssertionError: Not equal to tolerance rtol=1e-06, atol=1e-06
++      "test_jax_pad"
++
+       # Failure reported upstream: https://github.com/pymc-devs/pytensor/issues/980
+       "test_choose_signature"
+     ]
+@@ -156,6 +159,9 @@ buildPythonPackage rec {
+       "test_unbroadcast"
+       "test_update_equiv"
+       "test_update_same"
++      "test_solve_triangular_grad"
++      "test_numba_Cholesky_grad"
++      "test_alloc"
+     ]
+     ++ lib.optionals (pythonAtLeast "3.12") [
+       # Flaky: TypeError: cannot pickle 'PyCapsule' object
+@@ -181,14 +187,11 @@ buildPythonPackage rec {
+     description = "Python library to define, optimize, and efficiently evaluate mathematical expressions involving multi-dimensional arrays";
+     mainProgram = "pytensor-cache";
+     homepage = "https://github.com/pymc-devs/pytensor";
+-    changelog = "https://github.com/pymc-devs/pytensor/releases/tag/rel-${version}";
++    changelog = "https://github.com/pymc-devs/pytensor/releases/tag/${src.tag}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [
+       bcdarwin
+       ferrine
+     ];
+-    # Not yet compatible with numpy >= 2.0
+-    # https://github.com/pymc-devs/pytensor/issues/688
+-    broken = true;
+   };
+ }

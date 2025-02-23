@@ -1,47 +1,79 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "Petr Zahradnik" <junior@zahradnik.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eks-node-modules: 0.6.0 -> 0.7.1 & fix build
-Date: Sun, 23 Feb 2025 22:49:04 +0000
-Message-ID: <384621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eks-node-modules: 0.6.0 -> 0.7.1 & fix build
+Date: Sun, 23 Feb 2025 22:49:05 +0000
+Message-ID: <384621.patch.028d47c20af1@nixpkgs.nixlore.dev>
+In-Reply-To: <384621@nixpkgs.nixlore.dev>
+References: <384621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384621/commits/028d47c20af1a068c5b69a3cf6c03ad4717db38e
 X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to [0.7.1](https://github.com/awslabs/eks-node-viewer/releases) and fix build by excluding the `hack` module containing local scripts.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ek/eks-node-viewer/package.nix | 30 +++++++++++----------
+ 1 file changed, 16 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384621
-base-commit: 794d83cb94e9e9e7ac8d340829d379ce4a472fce
+diff --git a/pkgs/by-name/ek/eks-node-viewer/package.nix b/pkgs/by-name/ek/eks-node-viewer/package.nix
+index 3137fb30c3b3..3b14dc2f441d 100644
+--- a/pkgs/by-name/ek/eks-node-viewer/package.nix
++++ b/pkgs/by-name/ek/eks-node-viewer/package.nix
+@@ -2,22 +2,23 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+-  testers,
+-  eks-node-viewer,
++  versionCheckHook,
+ }:
+ 
+ buildGoModule rec {
+   pname = "eks-node-viewer";
+-  version = "0.6.0";
++  version = "0.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "awslabs";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-BK84hxbwZSJDO5WoyborJnVBS5pB69jTMU1csgiT0sw=";
++    tag = "v${version}";
++    hash = "sha256-KdddfixQewj30rIC1qZzyS3h/jq+RdxId9WgQPqW8nE=";
+   };
+ 
+-  vendorHash = "sha256-EJAL5jNftA/g5H6WUMBJ98EyRp7QJ1C53EKr6GRz71I=";
++  vendorHash = "sha256-yTF1PRRUlJ27ZrKO0FW4IztIE1Wo05qixTCFvETg358=";
++
++  excludedPackages = [ "hack" ];
+ 
+   ldflags = [
+     "-s"
+@@ -27,17 +28,18 @@ buildGoModule rec {
+     "-X=main.version=${version}"
+   ];
+ 
+-  passthru.tests = {
+-    version = testers.testVersion {
+-      package = eks-node-viewer;
+-    };
+-  };
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Tool to visualize dynamic node usage within a cluster";
+     homepage = "https://github.com/awslabs/eks-node-viewer";
+     changelog = "https://github.com/awslabs/eks-node-viewer/releases/tag/${src.rev}";
+-    license = licenses.asl20;
+-    maintainers = [ maintainers.ivankovnatsky ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ ivankovnatsky ];
++    mainProgram = "eks-node-viewer";
+   };
+ }

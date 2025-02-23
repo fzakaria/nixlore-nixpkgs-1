@@ -1,17 +1,26 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wezterm: 0-unstable-2025-02-13 -> 0-unstable-2025-02-23
-Date: Sun, 23 Feb 2025 16:38:48 +0000
-Message-ID: <384550.r2635668284@nixpkgs.nixlore.dev>
-In-Reply-To: <384550@nixpkgs.nixlore.dev>
-References: <384550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: nightly-2025-01-25 -> nightly-2025-03-28
+Date: Sun, 23 Feb 2025 16:40:57 +0000
+Message-ID: <384323.c2676978739@nixpkgs.nixlore.dev>
+In-Reply-To: <384323@nixpkgs.nixlore.dev>
+References: <384323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384550#pullrequestreview-2635668284
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384323#issuecomment-2676978739
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384323`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- ruffle

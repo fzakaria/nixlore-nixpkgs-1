@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] arc-browser: 1.82.1-58845 -> 1.83.0-59042
-Date: Sun, 23 Feb 2025 18:29:34 +0000
-Message-ID: <384564.merged.1740335374@nixpkgs.nixlore.dev>
-In-Reply-To: <384564@nixpkgs.nixlore.dev>
-References: <384564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/cross-seed: create outputDir on start and re-enable test
+Date: Sun, 23 Feb 2025 18:31:30 +0000
+Message-ID: <384570.rc1966852814@nixpkgs.nixlore.dev>
+In-Reply-To: <384570.patch.500a8bb9d58d@nixpkgs.nixlore.dev>
+References: <384570@nixpkgs.nixlore.dev> <384570.patch.500a8bb9d58d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384564
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384570#discussion_r1966852814
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 414816445a79f836c4b882250472c1094ceafc9d.
+> diff --git a/nixos/tests/cross-seed.nix b/nixos/tests/cross-seed.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  testScript = # python
+> +    ''
+> +       start_all()
+> +       machine.wait_for_unit("cross-seed.service")
+> +       machine.wait_for_open_port(2468)
+> +      # Check that the API is running
+> +      machine.succeed("curl --fail http://localhost:2468/api/ping?apiKey=${apiKey}")
+
+This indent is broken causing the test to fail.

@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "futile" <futile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuic: drop
-Date: Sun, 23 Feb 2025 09:24:20 +0000
-Message-ID: <380252.c2676735793@nixpkgs.nixlore.dev>
-In-Reply-To: <380252@nixpkgs.nixlore.dev>
-References: <380252@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nordic
+Date: Sun, 23 Feb 2025 13:09:04 +0000
+Message-ID: <380553.c2676852019@nixpkgs.nixlore.dev>
+In-Reply-To: <380553@nixpkgs.nixlore.dev>
+References: <380553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380252#issuecomment-2676735793
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380553#issuecomment-2676852019
+X-GitHub-Login: futile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The code is gone and the spec is left in that repository.
+I ran into this build failure as well, but it has been solved since https://github.com/NixOS/nixpkgs/pull/380464 was merged. So it fixed it for me at least :)

@@ -1,53 +1,58 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages: remove jailbreak for many packages
-Date: Sun, 23 Feb 2025 04:07:30 +0000
-Message-ID: <384431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages: relax some jailbreaks
+Date: Sun, 23 Feb 2025 04:07:31 +0000
+Message-ID: <384431.patch.c1bfc3da0de9@nixpkgs.nixlore.dev>
+In-Reply-To: <384431@nixpkgs.nixlore.dev>
+References: <384431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384431/commits/c1bfc3da0de99f6bc6fd168e7d98770c2701501d
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar to #384127
-
-Before and after, there are no failures on ghc98, and no change in failures for ghc96, ghc910.
-
-Tested with
-```
-nix-build -E 'with (import ./. {}).haskell.packages.ghc98; [Euterpea Unique aeson-gadt-th amazonka blaze-svg cabal-plan commutative-semigroups dhall-lsp-server diagrams-lib diagrams-postscript diagrams-svg ghc-trace-events ghcide haskell-language-server hls-plugin-api json-sop libsystemd-journal newtype-generics nix-diff raven-haskell snap-core snap-server socket spdx statestack string-random stripe-concepts stripe-signature svg-builder tensorflow-proto text-iso8601 tree-sitter universe-some xz]'
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix   | 6 ------
+ .../haskell-modules/configuration-ghc-9.10.x.nix            | 2 ++
+ 2 files changed, 2 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384431
-base-commit: d8417e7c72b28ea4972fd39d485c098ab81a42ba
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 418e93d753a7..50e67777b0b0 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2017,8 +2017,6 @@ self: super: {
+   # Too strict lower bounds on (test) deps
+   # https://github.com/phadej/puresat/issues/6
+   puresat = doJailbreak super.puresat;
+-  # https://github.com/phadej/spdx/issues/62
+-  spdx = doJailbreak super.spdx;
+ 
+   # test suite requires stack to run, https://github.com/dino-/photoname/issues/24
+   photoname = dontCheck super.photoname;
+@@ -2126,10 +2124,6 @@ self: super: {
+   sdp4unordered = disableLibraryProfiling super.sdp4unordered;
+   sdp4vector = disableLibraryProfiling super.sdp4vector;
+ 
+-  # Unnecessarily strict bound on template-haskell
+-  # https://github.com/tree-sitter/haskell-tree-sitter/issues/298
+-  tree-sitter = doJailbreak super.tree-sitter;
+-
+   # Test suite fails to compile
+   # https://github.com/kuribas/mfsolve/issues/8
+   mfsolve = dontCheck super.mfsolve;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+index e9ad517e651e..b00b57aa11a6 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+@@ -85,8 +85,10 @@ self: super: {
+   #
+   base64 = doJailbreak super.base64; # base <4.20
+   floskell = doJailbreak super.floskell; # base <4.20
++  spdx = doJailbreak super.spdx; # Cabal-syntax < 3.13
+   tasty-coverage = doJailbreak super.tasty-coverage; # base <4.20, filepath <1.5
+   tree-diff = doJailbreak super.tree-diff; # base <4.20
++  tree-sitter = doJailbreak super.tree-sitter; # containers <0.7, filepath <1.5
+   time-compat = doJailbreak super.time-compat; # base <4.20
+ 
+   bitvec = doJailbreak super.bitvec; # primitive <0.9

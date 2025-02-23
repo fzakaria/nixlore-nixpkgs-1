@@ -1,34 +1,25 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "patwid" <patwid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.{gdsfactory,kfactory,klayout,rectangle-packer,rectpack,ruamel-yaml-string}: init
-Date: Sun, 23 Feb 2025 11:21:07 +0000
-Message-ID: <355506.rc1966747149@nixpkgs.nixlore.dev>
-In-Reply-To: <355506.patch.25cfb94d69da@nixpkgs.nixlore.dev>
-References: <355506@nixpkgs.nixlore.dev> <355506.patch.25cfb94d69da@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-grpc-java: init at 1.68.1
+Date: Sun, 23 Feb 2025 15:39:37 +0000
+Message-ID: <355212.c2676930809@nixpkgs.nixlore.dev>
+In-Reply-To: <355212@nixpkgs.nixlore.dev>
+References: <355212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355506#discussion_r1966747149
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355212#issuecomment-2676930809
+X-GitHub-Login: patwid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gdsfactory/default.nix b/pkgs/development/python-modules/gdsfactory/default.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +  nativeCheckInputs = [
-> +    jsondiff
-> +    jsonschema
-> +    pytestCheckHook
-> +    pytest-regressions
-> +  ];
-> +
-> +  pythonRelaxDeps = [ "pydantic" ];
+## `nixpkgs-review` result
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-  pythonRelaxDeps = [
-    "pydantic"
-    "trimesh"
-  ];
-```
-nixpkgs has trimesh 4.6.2, package expects <4.6
-(also check if it still works with the newer version)
+Command: `nixpkgs-review pr 355212`
+
+---
+
+### `aarch64-linux`
+
+✅ 1 package built:
+- protoc-gen-grpc-java

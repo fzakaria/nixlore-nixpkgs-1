@@ -1,57 +1,26 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] git-workspace: 1.8.0 -> 1.9.0
-Date: Sun, 23 Feb 2025 11:04:27 +0000
-Message-ID: <384490.patch.a5b8a9a01740@nixpkgs.nixlore.dev>
-In-Reply-To: <384490@nixpkgs.nixlore.dev>
-References: <384490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vigra: Fix compiling on LLVM 19
+Date: Sun, 23 Feb 2025 11:07:09 +0000
+Message-ID: <384435.rc1966743294@nixpkgs.nixlore.dev>
+In-Reply-To: <384435.rc1966700159@nixpkgs.nixlore.dev>
+References: <384435@nixpkgs.nixlore.dev> <384435.rc1966700159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384490/commits/a5b8a9a01740bee879e5fc4bb7725d9f85a2a340
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384435#discussion_r1966743294
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 50bd78f8b75bab99cf81776fd767ee636eca759f)
----
- pkgs/by-name/gi/git-workspace/package.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/vigra/default.nix b/pkgs/development/libraries/vigra/default.nix
+> @@ -28,6 +29,20 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-ZmHj1BSyoMBCuxI5hrRiBEb5pDUsGzis+T5FSX27UN8=";
+>    };
+>  
+> +  patches = [
+> +    # Fix compilation on LLVM 19 - https://github.com/ukoethe/vigra/pull/592
+> +    (fetchpatch {
 
-diff --git a/pkgs/by-name/gi/git-workspace/package.nix b/pkgs/by-name/gi/git-workspace/package.nix
-index e08be5e77985..efab397d2f5f 100644
---- a/pkgs/by-name/gi/git-workspace/package.nix
-+++ b/pkgs/by-name/gi/git-workspace/package.nix
-@@ -9,21 +9,30 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "git-workspace";
--  version = "1.8.0";
-+  version = "1.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "orf";
-     repo = "git-workspace";
-     tag = "v${version}";
--    hash = "sha256-sS452PCX2G49Q5tnScG+ySkUAhFctGsGZrMvQXL7WkY=";
-+    hash = "sha256-SeE8O48lzqJSg8rfmIgsUcGPbquo2OvK3OUUBG21ksc=";
-   };
- 
--  cargoHash = "sha256-OrAZ4SGhqP+cGYB2gUIh6rON67hBRmgnq1nn9cEUAU0=";
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-CaHZivayZNuCi8vID8Qr5j/Ed+GGdNu+7NznvsCb3j0=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [ openssl ];
- 
-+  checkFlags = [
-+    # integration tests, need docker
-+    # https://rust.testcontainers.org/system_requirements/docker/
-+    "--skip=test_archive_command"
-+    "--skip=test_fetch_and_run_commands"
-+    "--skip=test_update_command"
-+  ];
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+> Could we use `fetchpatch2` and update the hash?
+
+why? fetchpatch2 is kind of broken given it is unstable and the hash can change unless `?full_index=1` is appended to the url for GitHub. tho given the patch is not merged should be vendored anyway.

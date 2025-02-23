@@ -1,15 +1,21 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "emilioziniades" <emilioziniades@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrct2: 0.4.17 -> 0.4.19.1
-Date: Sun, 23 Feb 2025 15:37:24 +0000
-Message-ID: <384307.merged.1740325044@nixpkgs.nixlore.dev>
-In-Reply-To: <384307@nixpkgs.nixlore.dev>
-References: <384307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maelstrom-clj: use --suffix to runtime environment vars
+Date: Sun, 23 Feb 2025 15:43:30 +0000
+Message-ID: <384353.r2635636074@nixpkgs.nixlore.dev>
+In-Reply-To: <384353@nixpkgs.nixlore.dev>
+References: <384353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384307
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384353#pullrequestreview-2635636074
+X-GitHub-Login: emilioziniades
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 509aac3fc393a1eb04a27e9fc42de6d31fa0b265.
+Changes requested.
+
+I think what you want here is `--prefix PATH : ${lib.makeBinPath runtimeDependencies}`
+
+This will ensure that maelstrom picks up its dependencies from nixpkgs (and not another version installed somewhere else on your system), whilst falling back to your system PATH for any other executables. 
+
+Also see comment by @TomaSajt regarding commit message format.

@@ -1,20 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] lockbook: 0.9.18 -> 0.9.20
-Date: Sun, 23 Feb 2025 17:08:28 +0000
-Message-ID: <384553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lockbook: 0.9.18 -> 0.9.20
+Date: Sun, 23 Feb 2025 17:08:29 +0000
+Message-ID: <384553.patch.928022d56609@nixpkgs.nixlore.dev>
+In-Reply-To: <384553@nixpkgs.nixlore.dev>
+References: <384553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384553/commits/928022d566098411eda367846119b238edb805ef
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #383839.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 3bd95f4f0cf8969de0cf51a96821b46fd12a89b2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/384553
-base-commit: b412cc7b49af717b7b7329af2d8de7b685ba35b5
+ pkgs/by-name/lo/lockbook/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/lo/lockbook/package.nix b/pkgs/by-name/lo/lockbook/package.nix
+index 185df2165ed3..b7fb28ff49e3 100644
+--- a/pkgs/by-name/lo/lockbook/package.nix
++++ b/pkgs/by-name/lo/lockbook/package.nix
+@@ -7,17 +7,17 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "lockbook";
+-  version = "0.9.18";
++  version = "0.9.20";
+ 
+   src = fetchFromGitHub {
+     owner = "lockbook";
+     repo = "lockbook";
+     tag = version;
+-    hash = "sha256-NHupo4YhkTI1RBts8p/0vaUeTxgvSJGF/igvlGbccw4=";
++    hash = "sha256-nIh5xgdtaUvc5RbS24GGUHxY41lnL2xdkDs0TD/N2Gw=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-AY4ZeCf31BOjjCMxwcHeyv8OwAAGbjKgAfYwIckYNXU=";
++  cargoHash = "sha256-CuUg5QT1s5TJd409O9YD3A3bMNUnfY6MrCIUrzS50j8=";
+ 
+   doCheck = false; # there are no cli tests
+   cargoBuildFlags = [

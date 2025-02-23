@@ -1,94 +1,71 @@
 From: "Petr Zahradnik" <junior@zahradnik.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] librep: fix build on gcc-14 & modernize
-Date: Sun, 23 Feb 2025 17:21:55 +0000
-Message-ID: <384557.patch.babb4e173c60@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] rep-gtk: fix build on gcc-14 & modernize
+Date: Sun, 23 Feb 2025 17:21:56 +0000
+Message-ID: <384557.patch.ca2ba227c929@nixpkgs.nixlore.dev>
 In-Reply-To: <384557@nixpkgs.nixlore.dev>
 References: <384557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384557/commits/babb4e173c60497b9d77650141a024ea2ffbd88c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384557/commits/ca2ba227c929b08f38b176883812c680a266cf3d
 X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/librep/package.nix | 31 +++++++++++++++++++++++++-----
- 1 file changed, 26 insertions(+), 5 deletions(-)
+ pkgs/by-name/re/rep-gtk/package.nix | 23 ++++++++++++-----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/li/librep/package.nix b/pkgs/by-name/li/librep/package.nix
-index 8cc45aade670..1524c799d44c 100644
---- a/pkgs/by-name/li/librep/package.nix
-+++ b/pkgs/by-name/li/librep/package.nix
-@@ -1,7 +1,8 @@
+diff --git a/pkgs/by-name/re/rep-gtk/package.nix b/pkgs/by-name/re/rep-gtk/package.nix
+index 1d619b62c3fd..1535968e6d7d 100644
+--- a/pkgs/by-name/re/rep-gtk/package.nix
++++ b/pkgs/by-name/re/rep-gtk/package.nix
+@@ -1,7 +1,7 @@
  {
    lib,
    stdenv,
 -  fetchurl,
 +  fetchFromGitHub,
-+  fetchpatch,
    autoreconfHook,
-   gdbm,
-   gmp,
-@@ -9,17 +10,29 @@
-   pkg-config,
-   readline,
-   texinfo,
-+  versionCheckHook,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "librep";
-   version = "0.92.7";
+   gtk2-x11,
+   librep,
+@@ -12,9 +12,11 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "rep-gtk";
+   version = "0.90.8.3";
  
 -  src = fetchurl {
--    url = "https://download.tuxfamily.org/librep/librep_${finalAttrs.version}.tar.xz";
--    hash = "sha256-SKGWeax8BTCollfeGP/knFdZpf9w/IRJKLDl0AOVrK4=";
+-    url = "https://download.tuxfamily.org/librep/rep-gtk/rep-gtk_${finalAttrs.version}.tar.xz";
+-    hash = "sha256-qWV120V5Tu/QVkFylno47y1/7DriZExHjp99VLmf80E=";
 +  src = fetchFromGitHub {
 +    owner = "SawfishWM";
-+    repo = "librep";
-+    tag = "librep-${finalAttrs.version}";
-+    hash = "sha256-0Ltysy+ilNhlXmvzSCMfF1n3x7F1idCRrhBFX/+n9uU=";
++    repo = "rep-gtk";
++    tag = "rep-gtk-${finalAttrs.version}";
++    hash = "sha256-vEhs7QsQUdeEiHZ6AOri6+SLz3Lq/s6j8rALhY0Xqsc=";
    };
  
-+  patches = [
-+    # build: fix -Wimplicit-int, -Wimplicit-function-declaration (Clang 16)
-+    (fetchpatch {
-+      name = "fix-implicit-int";
-+      url = "https://github.com/SawfishWM/librep/commit/48f557ab34d47a7a1fd9e8425542f720be40946e.patch";
-+      hash = "sha256-MbFBNCgjEU1/QnjOe3uCWKVhpxo/E8c9q2TT3+CwPfY=";
-+    })
-+  ];
-+
    nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
-@@ -34,12 +47,20 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -29,13 +31,13 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
    strictDeps = true;
 +  enableParallelBuilding = true;
  
-   # ensure libsystem/ctype functions don't get duplicated when using clang
-   configureFlags = lib.optionals stdenv.hostPlatform.isDarwin [ "CFLAGS=-std=gnu89" ];
- 
-   setupHook = ./setup-hook.sh;
- 
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
+-  env.NIX_CFLAGS_COMPILE = toString (
+-    lib.optionals stdenv.cc.isClang [
+-      "-Wno-error=implicit-function-declaration"
+-      "-Wno-error=int-conversion"
+-    ]
+-  );
++  env.NIX_CFLAGS_COMPILE = toString [
++    "-Wno-error=implicit-function-declaration"
++    "-Wno-error=int-conversion"
++    "-Wno-error=incompatible-pointer-types"
 +  ];
-+  doInstallCheck = true;
-+  versionCheckProgramArg = [ "--version" ];
-+  versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
-+
-   meta = {
-     homepage = "http://sawfish.tuxfamily.org/";
-     description = "Fast, lightweight, and versatile Lisp environment";
-@@ -51,6 +72,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl2Plus;
-     maintainers = [ ];
+ 
+   patchPhase = ''
+     sed -e 's|installdir=$(repexecdir)|installdir=$(libdir)/rep|g' -i Makefile.in
+@@ -49,4 +51,3 @@ stdenv.mkDerivation (finalAttrs: {
      platforms = lib.platforms.unix;
-+    mainProgram = "rep";
    };
  })
 -# TODO: investigate fetchFromGithub

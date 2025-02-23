@@ -1,17 +1,27 @@
-From: "lasandell" <lasandell@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wsjtx: 2.6.1 -> 2.7.0
-Date: Sun, 23 Feb 2025 16:15:44 +0000
-Message-ID: <383496.r2635662053@nixpkgs.nixlore.dev>
-In-Reply-To: <383496@nixpkgs.nixlore.dev>
-References: <383496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tenderly: init at 1.6.5
+Date: Sun, 23 Feb 2025 19:30:26 +0000
+Message-ID: <383394.rc1966863972@nixpkgs.nixlore.dev>
+In-Reply-To: <383394.rc1966625319@nixpkgs.nixlore.dev>
+References: <383394@nixpkgs.nixlore.dev> <383394.rc1966625319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383496#pullrequestreview-2635662053
-X-GitHub-Login: lasandell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383394#discussion_r1966863972
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/te/tenderly-cli/package.nix b/pkgs/by-name/te/tenderly-cli/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Tenderly";
+> +    repo = "tenderly-cli";
+> +    tag = "v${version}";
+> +    hash = "sha256-7l6Od/U8vVZ1oKlmvMAUBQIT78aYwf7q3IjTbpmw1Nk=";
+> +  };
+> +
+> +  doCheck = false;
 
-Reviewed-by: lasandell <lasandell@users.noreply.github.com>
+`--rebuild` flag

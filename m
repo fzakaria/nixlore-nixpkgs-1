@@ -1,29 +1,23 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ace-of-penguins: fix build & modernize
-Date: Sun, 23 Feb 2025 16:43:33 +0000
-Message-ID: <384293.rc1966831907@nixpkgs.nixlore.dev>
-In-Reply-To: <384293.rc1966828750@nixpkgs.nixlore.dev>
-References: <384293@nixpkgs.nixlore.dev> <384293.rc1966828750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gotosocial: 0.17.4 -> 0.18.1
+Date: Sun, 23 Feb 2025 16:48:01 +0000
+Message-ID: <384538.rc1966832987@nixpkgs.nixlore.dev>
+In-Reply-To: <384538.rc1966826672@nixpkgs.nixlore.dev>
+References: <384538@nixpkgs.nixlore.dev> <384538.rc1966826672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384293#discussion_r1966831907
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384538#discussion_r1966832987
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ac/ace-of-penguins/package.nix b/pkgs/by-name/ac/ace-of-penguins/package.nix
-> @@ -10,18 +10,22 @@
-> [...]
->  
->    patches = [
->      # Fixes a bunch of miscompilations in modern environments
->      ./fixup-miscompilations.patch
-> +    # make-imglib.c:205:5: error: 'return' with no value, in function returning non-void [-Wreturn-mismatch]
-> +    ./fix-return-mismatch.patch
-> +    # imagelib.c:109:17: error: implicit declaration of function 'malloc' [-Wimplicit-function-declaration]
-> +    ./fix-implicit-function-declaration.patch
+> diff --git a/nixos/tests/web-apps/gotosocial.nix b/nixos/tests/web-apps/gotosocial.nix
+> @@ -21,9 +22,11 @@
+>      machine.wait_for_unit("gotosocial.service")
+>      machine.wait_for_unit("postgresql.service")
+>      machine.wait_for_open_port(8081)
+> +    # Database migrations are running, wait until gotosocial no longer serves 503
+> +    machine.wait_until_succeeds("curl -sS -f http://localhost:8081/readyz", timeout=300)
 
-I didn't notice ctype there, sorry. 
-
-IMO each patch should fix the matching error. However, it is a good idea to combine them into one patch as `fix-gcc-14.patch`.
+That endpoint was, as far as i saw, new in 0.18.0

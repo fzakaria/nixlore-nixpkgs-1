@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo,clippy,rustfmt,rustc: 1.84.1 -> 1.85.0
-Date: Sun, 23 Feb 2025 00:40:13 +0000
-Message-ID: <383902.merged.1740271213@nixpkgs.nixlore.dev>
-In-Reply-To: <383902@nixpkgs.nixlore.dev>
-References: <383902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pytensor: 2.26.4 -> 2.28.0; python312Packages.pymc: 5.20.0 -> 5.20.1
+Date: Sun, 23 Feb 2025 00:42:10 +0000
+Message-ID: <383783.r2635367098@nixpkgs.nixlore.dev>
+In-Reply-To: <383783@nixpkgs.nixlore.dev>
+References: <383783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383902
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383783#pullrequestreview-2635367098
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2c6678e32a7a33f675b940e5625304b953cd3552.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

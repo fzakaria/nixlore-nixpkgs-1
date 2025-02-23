@@ -1,47 +1,110 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtscrcpy: 3.1.0 -> 3.1.2
-Date: Sun, 23 Feb 2025 01:13:15 +0000
-Message-ID: <384390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtscrcpy: 3.1.0 -> 3.1.2
+Date: Sun, 23 Feb 2025 01:13:16 +0000
+Message-ID: <384390.patch.f6dcff7fc326@nixpkgs.nixlore.dev>
+In-Reply-To: <384390@nixpkgs.nixlore.dev>
+References: <384390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384390/commits/f6dcff7fc326df98c782c6d549bddff7c5a4c6cd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/barry-ran/QtScrcpy/releases/tag/v3.1.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/qt/qtscrcpy/package.nix          |  4 +--
+ pkgs/by-name/qt/qtscrcpy/remove_vendors.patch | 26 +++++++++----------
+ 2 files changed, 15 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384390
-base-commit: 904ac731ef740f52567bf34544e188cd03588620
+diff --git a/pkgs/by-name/qt/qtscrcpy/package.nix b/pkgs/by-name/qt/qtscrcpy/package.nix
+index b3233950779b..6b46522512b3 100644
+--- a/pkgs/by-name/qt/qtscrcpy/package.nix
++++ b/pkgs/by-name/qt/qtscrcpy/package.nix
+@@ -14,14 +14,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "qtscrcpy";
+-  version = "3.1.0";
++  version = "3.1.2";
+ 
+   src =
+     (fetchFromGitHub {
+       owner = "barry-ran";
+       repo = "QtScrcpy";
+       tag = "v${version}";
+-      hash = "sha256-wnzJHSx+HcbtcXDDksog4SAXEf1spcuXQ6+vdysPYQY=";
++      hash = "sha256-Fu6ZYS8B9YyeOLybyLknpbTOrCROshzd1O0Kn3qYYOs=";
+       fetchSubmodules = true;
+     }).overrideAttrs
+       (_: {
+diff --git a/pkgs/by-name/qt/qtscrcpy/remove_vendors.patch b/pkgs/by-name/qt/qtscrcpy/remove_vendors.patch
+index d80e1c8b2ed0..5033bd33496f 100644
+--- a/pkgs/by-name/qt/qtscrcpy/remove_vendors.patch
++++ b/pkgs/by-name/qt/qtscrcpy/remove_vendors.patch
+@@ -1,14 +1,16 @@
+ diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 85c733e..02fea2c 100644
++index ba1c572..0a0ccdd 100644
+ --- a/QtScrcpy/QtScrcpyCore/CMakeLists.txt
+ +++ b/QtScrcpy/QtScrcpyCore/CMakeLists.txt
+-@@ -139,87 +139,10 @@ target_include_directories(${QSC_PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DI
++@@ -162,87 +162,8 @@ target_include_directories(${QSC_PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DI
+  target_include_directories(${QSC_PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/device/recorder)
+  target_include_directories(${QSC_PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/devicemanage)
+  
+ -#
+ -# plantform deps
+ -#
+++find_package(PkgConfig REQUIRED)
+++pkg_check_modules(FFMPEG REQUIRED libavcodec libavformat libavutil libswscale)
+  
+ -# windows
+ -if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
+@@ -39,14 +41,14 @@ index 85c733e..02fea2c 100644
+ -        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${THIRD_PARTY_PATH}/scrcpy-server" "${QSC_DEPLOY_PATH}"
+ -    )
+ -endif()
+- 
++-
+ -# MacOS
+ -if(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+ -    # ffmpeg
+ -    # include
+ -    target_include_directories(${QSC_PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/third_party/ffmpeg/include)
+ -    # link
+--    set(FFMPEG_LIB_PATH "${CMAKE_CURRENT_SOURCE_DIR}/src/third_party/ffmpeg/lib")
++-    set(FFMPEG_LIB_PATH "${CMAKE_CURRENT_SOURCE_DIR}/src/third_party/ffmpeg/lib/${QSC_CPU_ARCH}")
+ -    target_link_directories(${QSC_PROJECT_NAME} PUBLIC ${FFMPEG_LIB_PATH})
+ -    target_link_libraries(${QSC_PROJECT_NAME} PRIVATE
+ -        avformat.58
+@@ -55,22 +57,20 @@ index 85c733e..02fea2c 100644
+ -        swscale.5
+ -    )
+ -
+--    # copy bundle file
++-    # copy bundle file    
+ -    add_custom_command(TARGET ${QSC_PROJECT_NAME} POST_BUILD
+ -        # dylib,scrcpy-server,adb copy to Contents/MacOS
+--        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/src/third_party/ffmpeg/lib/libavcodec.58.dylib" "${QSC_DEPLOY_PATH}/MacOS"
+--        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/src/third_party/ffmpeg/lib/libavformat.58.dylib" "${QSC_DEPLOY_PATH}/MacOS"
+--        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/src/third_party/ffmpeg/lib/libavutil.56.dylib" "${QSC_DEPLOY_PATH}/MacOS"
+--        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/src/third_party/ffmpeg/lib/libswscale.5.dylib" "${QSC_DEPLOY_PATH}/MacOS"
+--        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/src/third_party/ffmpeg/lib/libswresample.3.dylib" "${QSC_DEPLOY_PATH}/MacOS"
++-        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${FFMPEG_LIB_PATH}/libavcodec.58.dylib" "${QSC_DEPLOY_PATH}/MacOS"
++-        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${FFMPEG_LIB_PATH}/libavformat.58.dylib" "${QSC_DEPLOY_PATH}/MacOS"
++-        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${FFMPEG_LIB_PATH}/libavutil.56.dylib" "${QSC_DEPLOY_PATH}/MacOS"
++-        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${FFMPEG_LIB_PATH}/libswscale.5.dylib" "${QSC_DEPLOY_PATH}/MacOS"
++-        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${FFMPEG_LIB_PATH}/libswresample.3.dylib" "${QSC_DEPLOY_PATH}/MacOS"
+ -
+ -        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/src/third_party/scrcpy-server" "${QSC_DEPLOY_PATH}/MacOS"
+ -        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/src/third_party/adb/mac/adb" "${QSC_DEPLOY_PATH}/MacOS"
+ -    )
+ -endif()
+-+find_package(PkgConfig REQUIRED)
+-+pkg_check_modules(FFMPEG REQUIRED libavcodec libavformat libavutil libswscale)
+- 
++-
+ -# Linux
+ -if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+ -    # include

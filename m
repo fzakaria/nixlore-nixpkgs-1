@@ -1,82 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 2.1.10 -> 2.2.1
-Date: Sun, 23 Feb 2025 02:13:07 +0000
-Message-ID: <383596.c2676513534@nixpkgs.nixlore.dev>
-In-Reply-To: <383596@nixpkgs.nixlore.dev>
-References: <383596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] espanso: 2.2-unstable-2024-05-14 -> 2.2-unstable-2025-01-24
+Date: Sun, 23 Feb 2025 02:53:12 +0000
+Message-ID: <383686.rc1966654641@nixpkgs.nixlore.dev>
+In-Reply-To: <383686.patch.37f0f5497463@nixpkgs.nixlore.dev>
+References: <383686@nixpkgs.nixlore.dev> <383686.patch.37f0f5497463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383596#issuecomment-2676513534
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383686#discussion_r1966654641
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/es/espanso/package.nix b/pkgs/by-name/es/espanso/package.nix
+> @@ -31,28 +32,28 @@ assert stdenv.hostPlatform.isDarwin -> !x11Support;
+> [...]
+>    };
+>  
+>    cargoLock = {
+>      lockFile = ./Cargo.lock;
+> -    outputHashes = {
+> -      "yaml-rust-0.4.6" = "sha256-wXFy0/s4y6wB3UO19jsLwBdzMy7CGX4JoUt5V6cU7LU=";
+> -    };
+> +    outputHashes = { };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 383596`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- windmill
-
-  :white_check_mark: 9 packages built:
-
-- deno
-- era
-- quarto
-- quartoMinimal
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-- silverbullet
-
----
-### `aarch64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-
-  :x: 1 package failed to build:
-
-- windmill
-
-  :white_check_mark: 5 packages built:
-
-- deno
-- era
-- quarto
-- quartoMinimal
-- silverbullet
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- deno
-- era
-- quarto
-- quartoMinimal
-- silverbullet
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- deno
-- era
-- quarto
-- quartoMinimal
-- silverbullet
+Can `outputHashes` just be omitted?

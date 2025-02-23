@@ -1,59 +1,42 @@
 From: "Tim Schumacher" <timschumi@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] linux/common-config: Overhaul Rust for Linux enabling logic
-Date: Sun, 23 Feb 2025 19:19:22 +0000
-Message-ID: <384588.patch.cfb4fd54501f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] linux/common-config: Guard transitive dependants on BTF_JIT
+Date: Sun, 23 Feb 2025 19:19:23 +0000
+Message-ID: <384588.patch.d0d4a8cab96e@nixpkgs.nixlore.dev>
 In-Reply-To: <384588@nixpkgs.nixlore.dev>
 References: <384588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384588/commits/cfb4fd54501fd0527eb5097cbf1015f17adff28d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384588/commits/d0d4a8cab96e6ebd8c182068995ea31570fa996f
 X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The table with kernel version and compiler requirements only starts from
-Linux 6.12 now (the previous default), so update the force-enable logic
-to accommodate users that don't want to follow those suggestions.
-
-This includes printing warnings instead of asserting and allowing the
-force-enable to override both the compiler check and the version (or
-architecture) check.
+BPF_JIT is not supported on i686, so we need to make sure that options
+that depend on BPF_JIT don't get enabled either.
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ pkgs/os-specific/linux/kernel/common-config.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 019be333e89b..30ce57a9e351 100644
+index 30ce57a9e351..b66a2f6abaaa 100644
 --- a/pkgs/os-specific/linux/kernel/common-config.nix
 +++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -45,7 +45,7 @@ let
-   forceRust = features.rust or false;
-   # Architecture support collected from HAVE_RUST Kconfig definitions and the following table:
-   # https://web.git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/rust/arch-support.rst
--  kernelSupportsRust = (
-+  rustByDefault = (
-     lib.versionAtLeast version "6.12"
-     && (
-       stdenv.hostPlatform.isx86_64
-@@ -55,14 +55,13 @@ let
-     )
-   );
+@@ -1063,7 +1063,7 @@ let
+         HIDRAW = yes;
  
--  # Currently only enabling Rust by default on kernel 6.12+,
--  # which actually has features that use Rust that we want.
--  defaultRust = lib.versionAtLeast version "6.12" && rustAvailable;
-   withRust =
--    assert lib.assertMsg (!(forceRust && !kernelSupportsRust)) ''
--      Kernel ${version} is not declared as supporting Rust on this host platform and compiler.
--    '';
--    (forceRust || defaultRust) && kernelSupportsRust;
-+    lib.warnIfNot (forceRust -> rustAvailable)
-+      "force-enabling Rust for Linux without an available rustc"
-+      lib.warnIfNot
-+      (forceRust -> rustByDefault)
-+      "force-enabling Rust for Linux on an unsupported kernel version, host platform or compiler"
-+      (forceRust || (rustAvailable && rustByDefault));
+         # Enable loading HID fixups as eBPF from userspace
+-        HID_BPF = whenAtLeast "6.3" yes;
++        HID_BPF = whenAtLeast "6.3" (whenPlatformHasEBPFJit yes);
  
-   options = {
+         HID_ACRUX_FF = yes;
+         DRAGONRISE_FF = yes;
+@@ -1290,7 +1290,7 @@ let
+         LIRC = yes;
  
+         SCHED_CORE = whenAtLeast "5.14" yes;
+-        SCHED_CLASS_EXT = whenAtLeast "6.12" yes;
++        SCHED_CLASS_EXT = whenAtLeast "6.12" (whenPlatformHasEBPFJit yes);
+ 
+         LRU_GEN = whenAtLeast "6.1" yes;
+         LRU_GEN_ENABLED = whenAtLeast "6.1" yes;

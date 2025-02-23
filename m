@@ -1,19 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgmatic: add meta.mainProgram
-Date: Sun, 23 Feb 2025 08:14:01 +0000
-Message-ID: <384454.c2676697430@nixpkgs.nixlore.dev>
-In-Reply-To: <384454@nixpkgs.nixlore.dev>
-References: <384454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel: 20250122 -> 20250222
+Date: Sun, 23 Feb 2025 08:21:13 +0000
+Message-ID: <384399.merged.1740298873@nixpkgs.nixlore.dev>
+In-Reply-To: <384399@nixpkgs.nixlore.dev>
+References: <384399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384454#issuecomment-2676697430
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384399
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 384454`
+Merged into master as fdb7b9822b82be68ef907004714039c906281d9e.

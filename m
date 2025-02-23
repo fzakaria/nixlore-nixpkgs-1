@@ -1,15 +1,23 @@
-From: "anatawa12" <anatawa12@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alcom: 1.8.2 -> 1.0.1
-Date: Sun, 23 Feb 2025 13:00:59 +0000
-Message-ID: <368786.c2676847845@nixpkgs.nixlore.dev>
-In-Reply-To: <368786@nixpkgs.nixlore.dev>
-References: <368786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veloren: 0.16.0 -> 0.17.0
+Date: Sun, 23 Feb 2025 14:26:30 +0000
+Message-ID: <368944.r2635609868@nixpkgs.nixlore.dev>
+In-Reply-To: <368944@nixpkgs.nixlore.dev>
+References: <368944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368786#issuecomment-2676847845
-X-GitHub-Login: anatawa12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368944#pullrequestreview-2635609868
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ToasterUwU it looks we have to consider manything to decide if support nix installation so please create issue and then I consider can we and how we support nix version of unity hub
+Changes requested.
+
+@GaetanLepage , thanks for the update!
+Could you please also fix the `postInstall`, a few `-t` flags are missing, it should read:
+```shell
+install -Dm644 assets/voxygen/net.veloren.veloren.png -t "$out/share/pixmaps"
+install -Dm644 assets/voxygen/net.veloren.veloren.metainfo.xml -t "$out/share/metainfo"
+```
+Without that, `home-manager` fails to install `veloren` because it expects `$out/share/metainfo` to be a directory, not a file.

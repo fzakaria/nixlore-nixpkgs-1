@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usql: 0.19.16 -> 0.19.17
-Date: Sun, 23 Feb 2025 17:10:02 +0000
-Message-ID: <384411.merged.1740330602@nixpkgs.nixlore.dev>
-In-Reply-To: <384411@nixpkgs.nixlore.dev>
-References: <384411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-leptos: 0.2.27 -> 0.2.28
+Date: Sun, 23 Feb 2025 17:10:54 +0000
+Message-ID: <384402.r2635678433@nixpkgs.nixlore.dev>
+In-Reply-To: <384402@nixpkgs.nixlore.dev>
+References: <384402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384402#pullrequestreview-2635678433
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d5ea3eab28762274bb3fe7f18c83bc782e665bb.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

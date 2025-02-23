@@ -1,47 +1,57 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-rabbitmq-exporter: 1.0.0-RC19 -> 1.0.0
-Date: Sun, 23 Feb 2025 07:40:55 +0000
-Message-ID: <384450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-rabbitmq-exporter: 1.0.0-RC19 -> 1.0.0
+Date: Sun, 23 Feb 2025 07:40:56 +0000
+Message-ID: <384450.patch.4acb8d380f1c@nixpkgs.nixlore.dev>
+In-Reply-To: <384450@nixpkgs.nixlore.dev>
+References: <384450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384450/commits/4acb8d380f1c4800b132488c3980444df4622fba
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kbudde/rabbitmq_exporter/releases/tag/v1.0.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../monitoring/prometheus/rabbitmq-exporter.nix      | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384450
-base-commit: 302bf0dc7702281d672911d3e857fd1e0f1cad0e
+diff --git a/pkgs/servers/monitoring/prometheus/rabbitmq-exporter.nix b/pkgs/servers/monitoring/prometheus/rabbitmq-exporter.nix
+index 87144e1c6bdb..e0a02611f5eb 100644
+--- a/pkgs/servers/monitoring/prometheus/rabbitmq-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/rabbitmq-exporter.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule rec {
+   pname = "rabbitmq_exporter";
+-  version = "1.0.0-RC19";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "kbudde";
+     repo = "rabbitmq_exporter";
+-    rev = "v${version}";
+-    hash = "sha256-31A0afmARdHxflR3n59DaqmLpTXws4OqROHfnc6cLKw=";
++    tag = "v${version}";
++    hash = "sha256-A6pBhfH+BK+0QQUl7H1y7TLd5hSaSyGCvR4Br/3DaN4=";
+   };
+ 
+-  vendorHash = "sha256-ER0vK0xYUbQT3bqUosQMFT7HBycb3U8oI4Eak72myzs=";
++  vendorHash = "sha256-O/3y3FwFp4gUFN8OmVeoHU6yJZYng7rU9VeDcCwWayI=";
+ 
+   ldflags = [
+     "-s"
+@@ -27,11 +27,11 @@ buildGoModule rec {
+     "-skip=TestWholeApp|TestExporter"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Prometheus exporter for RabbitMQ";
+     mainProgram = "rabbitmq_exporter";
+     homepage = "https://github.com/kbudde/rabbitmq_exporter";
+-    license = licenses.mit;
++    license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+ }

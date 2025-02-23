@@ -1,15 +1,17 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wine64Packages.{unstable,staging}: 10.0-rc5 -> 10.0-rc6
-Date: Sun, 23 Feb 2025 15:18:01 +0000
-Message-ID: <375128.closed.1740323881@nixpkgs.nixlore.dev>
-In-Reply-To: <375128@nixpkgs.nixlore.dev>
-References: <375128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hl-log-viewer: init at 0.30.3
+Date: Sun, 23 Feb 2025 15:24:13 +0000
+Message-ID: <375147.c2676922173@nixpkgs.nixlore.dev>
+In-Reply-To: <375147@nixpkgs.nixlore.dev>
+References: <375147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375128
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375147#issuecomment-2676922173
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5236

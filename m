@@ -1,30 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freshrss: 1.25.0 -> 1.26.0
-Date: Sun, 23 Feb 2025 17:02:38 +0000
-Message-ID: <384546.r2635676009@nixpkgs.nixlore.dev>
-In-Reply-To: <384546@nixpkgs.nixlore.dev>
-References: <384546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flottbot: 0.14.0 -> 0.15.0
+Date: Sun, 23 Feb 2025 17:03:31 +0000
+Message-ID: <384377.merged.1740330211@nixpkgs.nixlore.dev>
+In-Reply-To: <384377@nixpkgs.nixlore.dev>
+References: <384377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384546#pullrequestreview-2635676009
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384377
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 384546`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- freshrss
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+Merged into master as 2af3ae28711f120c3f4a4566de23c2a3e338234f.

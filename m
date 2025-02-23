@@ -1,47 +1,46 @@
-From: "wspyams" <wspyams@users.noreply.github.com>
+From: "vys" <hey@vyslix.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cxxopts: set C++ std to 17 to fix building with icu4c-76.1
-Date: Sun, 23 Feb 2025 21:04:24 +0000
-Message-ID: <384606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cxxopts: set C++ std to 17 to fix building with icu4c-76.1
+Date: Sun, 23 Feb 2025 21:04:25 +0000
+Message-ID: <384606.patch.1f3e2b40ec55@nixpkgs.nixlore.dev>
+In-Reply-To: <384606@nixpkgs.nixlore.dev>
+References: <384606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384606/commits/1f3e2b40ec55ecb72328439b3f32c9b312cd7607
 X-GitHub-Login: wspyams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a build failure in `cxxopts-3.2.1` caused by incompatibility with `icu4c-76.1`, which requires at least C++14 due to its use of `std::u16string_view`. The default C++ standard was C++11, leading to compilation errors.
+format package.nix with nixfmt
 
-## Things done
+https://github.com/NixOS/nixpkgs/actions/runs/13486882877/job/37679180838?pr=384606
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+cxxopts: fix possible argument overwrite
 
+changed DCMAKE to DCXXOPTS to better align with the package and resolve
+the review
 ---
+ pkgs/by-name/cx/cxxopts/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384606
-base-commit: b8af00342ca96dcd21f6554b689f05e90ed6b894
+diff --git a/pkgs/by-name/cx/cxxopts/package.nix b/pkgs/by-name/cx/cxxopts/package.nix
+index 667a6450d1ed..6bc625839019 100644
+--- a/pkgs/by-name/cx/cxxopts/package.nix
++++ b/pkgs/by-name/cx/cxxopts/package.nix
+@@ -7,7 +7,6 @@
+   pkg-config,
+   enableUnicodeHelp ? true,
+ }:
+-
+ stdenv.mkDerivation rec {
+   pname = "cxxopts";
+   version = "3.2.1";
+@@ -22,6 +21,7 @@ stdenv.mkDerivation rec {
+   buildInputs = lib.optionals enableUnicodeHelp [ icu74.dev ];
+   cmakeFlags = [
+     "-DCXXOPTS_BUILD_EXAMPLES=OFF"
++    "-DCXXOPTS_CXX_STANDARD=17"
+   ] ++ lib.optional enableUnicodeHelp "-DCXXOPTS_USE_UNICODE_HELP=TRUE";
+   nativeBuildInputs = [ cmake ] ++ lib.optionals enableUnicodeHelp [ pkg-config ];
+ 

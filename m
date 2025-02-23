@@ -1,49 +1,67 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_adminer:_4.8.1_=E2=86=92_4.16.0?=
-Date: Sun, 23 Feb 2025 20:43:07 +0000
-Message-ID: <384601@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_adminer:_4.8.1_=E2=86=92_4.16.0?=
+Date: Sun, 23 Feb 2025 20:43:08 +0000
+Message-ID: <384601.patch.f02b61522bc0@nixpkgs.nixlore.dev>
+In-Reply-To: <384601@nixpkgs.nixlore.dev>
+References: <384601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384601/commits/f02b61522bc04ee91f661e8fb53ea1eb9546616d
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Back in development https://php.vrana.cz/adminer-4-16-0.php
-Diff: https://github.com/vrana/adminer/compare/v4.8.1..v4.16.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Skimmed the upstream diff
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://php.vrana.cz/adminer-4-16-0.php
+https://github.com/vrana/adminer/compare/v4.8.1..v4.16.0
 ---
+ pkgs/by-name/ad/adminer/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384601
-base-commit: 3f6da7bf4f3255fcc52b8887b375e710b5a3cc0b
+diff --git a/pkgs/by-name/ad/adminer/package.nix b/pkgs/by-name/ad/adminer/package.nix
+index 78a4f0ef6f85..5c022718ef2a 100644
+--- a/pkgs/by-name/ad/adminer/package.nix
++++ b/pkgs/by-name/ad/adminer/package.nix
+@@ -4,21 +4,23 @@
+   fetchurl,
+   php,
+   nix-update-script,
++  unzip,
+ }:
+ 
+-stdenv.mkDerivation rec {
+-  version = "4.8.1";
++stdenv.mkDerivation (finalAttrs: {
++  version = "4.16.0";
+   pname = "adminer";
+ 
+   # not using fetchFromGitHub as the git repo relies on submodules that are included in the tar file
+   src = fetchurl {
+-    url = "https://github.com/vrana/adminer/releases/download/v${version}/adminer-${version}.tar.gz";
+-    sha256 = "sha256-2rkNq79sc5RBFxWuiaSlpWr0rwrnEFlnW1WcoxjoP2M=";
++    url = "https://github.com/vrana/adminer/releases/download/v${finalAttrs.version}/adminer-${finalAttrs.version}.zip";
++    hash = "sha256-9pWyPVeS3LTwPOi5y1iEaRyChT0XevqEPifcPhi3pRM=";
+   };
+ 
+   nativeBuildInputs = [
+     php
+     php.packages.composer
++    unzip
+   ];
+ 
+   buildPhase = ''
+@@ -33,7 +35,7 @@ stdenv.mkDerivation rec {
+     runHook preInstall
+ 
+     mkdir $out
+-    cp adminer-${version}.php $out/adminer.php
++    cp adminer-${finalAttrs.version}.php $out/adminer.php
+ 
+     runHook postInstall
+   '';
+@@ -55,4 +57,4 @@ stdenv.mkDerivation rec {
+     ];
+     platforms = platforms.all;
+   };
+-}
++})

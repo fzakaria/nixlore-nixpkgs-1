@@ -1,54 +1,72 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [24.11] neatvnc: 0.8.1 -> 0.9.3
-Date: Sun, 23 Feb 2025 14:59:53 +0000
-Message-ID: <384530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] neatvnc: 0.8.1 -> 0.9.0
+Date: Sun, 23 Feb 2025 14:59:54 +0000
+Message-ID: <384530.patch.4efc53758b6d@nixpkgs.nixlore.dev>
+In-Reply-To: <384530@nixpkgs.nixlore.dev>
+References: <384530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384530/commits/4efc53758b6d857b8fafd1bdfb26b36dd2431dd4
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream changelogs show no breaking changes and a series
-of security issues have been fixed.
+Diff: https://github.com/any1/neatvnc/compare/v0.8.1...v0.9.0
 
-Changes:
-https://github.com/any1/neatvnc/releases/tag/v0.9.3
-https://github.com/any1/neatvnc/releases/tag/v0.9.2
-https://github.com/any1/neatvnc/releases/tag/v0.9.1
-https://github.com/any1/neatvnc/releases/tag/v0.9.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/any1/neatvnc/releases/tag/v0.9.0
+(cherry picked from commit b4127a9f952b3f068037da7fb903f82fcf01a5cf)
 ---
+ pkgs/by-name/ne/neatvnc/fix-ffmpeg.patch | 13 -------------
+ pkgs/by-name/ne/neatvnc/package.nix      | 11 ++---------
+ 2 files changed, 2 insertions(+), 22 deletions(-)
+ delete mode 100644 pkgs/by-name/ne/neatvnc/fix-ffmpeg.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384530
-base-commit: b412cc7b49af717b7b7329af2d8de7b685ba35b5
+diff --git a/pkgs/by-name/ne/neatvnc/fix-ffmpeg.patch b/pkgs/by-name/ne/neatvnc/fix-ffmpeg.patch
+deleted file mode 100644
+index f4839945d104..000000000000
+--- a/pkgs/by-name/ne/neatvnc/fix-ffmpeg.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/src/h264-encoder.c b/src/h264-encoder.c
+-index 6ad0262..f4a4421 100644
+---- a/src/h264-encoder.c
+-+++ b/src/h264-encoder.c
+-@@ -547,7 +547,7 @@ struct h264_encoder* h264_encoder_create(uint32_t width, uint32_t height,
+- 		goto codec_context_failure;
+- 
+- 	self->codec_ctx->hw_frames_ctx =
+--		av_buffer_ref(self->filter_out->inputs[0]->hw_frames_ctx);
+-+		av_buffer_ref(av_buffersink_get_hw_frames_ctx(self->filter_out));
+- 
+- 	AVDictionary *opts = NULL;
+- 	av_dict_set_int(&opts, "async_depth", 1, 0);
+diff --git a/pkgs/by-name/ne/neatvnc/package.nix b/pkgs/by-name/ne/neatvnc/package.nix
+index 29f2186ec54c..d6361474fb66 100644
+--- a/pkgs/by-name/ne/neatvnc/package.nix
++++ b/pkgs/by-name/ne/neatvnc/package.nix
+@@ -15,22 +15,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "neatvnc";
+-  version = "0.8.1";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "any1";
+     repo = "neatvnc";
+     rev = "v${version}";
+-    hash = "sha256-2gPDcFcu1kGIDubguL38Z0K+k7WGFf7DX8yZteedcNg=";
++    hash = "sha256-O4o225zufEpd+uu5IVGn7Iq+DyUUqd4obAw2h7tEpkI=";
+   };
+ 
+-  patches = [
+-    # Fix build with latest ffmpeg
+-    # Backport of https://github.com/any1/neatvnc/commit/7e008743bf872598b4fcdb2a821041064ce5dd01
+-    # FIXME: remove in next update
+-    ./fix-ffmpeg.patch
+-  ];
+-
+   strictDeps = true;
+ 
+   nativeBuildInputs = [

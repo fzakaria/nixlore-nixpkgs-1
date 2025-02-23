@@ -1,35 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freetube: 0.23.1 -> 0.23.2
-Date: Sun, 23 Feb 2025 22:08:28 +0000
-Message-ID: <384596.c2677141349@nixpkgs.nixlore.dev>
-In-Reply-To: <384596@nixpkgs.nixlore.dev>
-References: <384596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] screen-pipe: 0.1.48 -> 0.2.58
+Date: Sun, 23 Feb 2025 22:08:49 +0000
+Message-ID: <384611.c2677141469@nixpkgs.nixlore.dev>
+In-Reply-To: <384611@nixpkgs.nixlore.dev>
+References: <384611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384596#issuecomment-2677141349
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384611#issuecomment-2677141469
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 384596`
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- freetube
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- freetube
-
-Does not build on Darwin - the name of output app is "Electron.app" for some reason, and the derivation is looking for "FreeTube.app"
+Now I have actually read the code where the error was thrown and it was missing xcodebuild. Hopefully adding `xcbuild` fixes the issue.

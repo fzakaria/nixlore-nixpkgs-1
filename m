@@ -1,15 +1,15 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] poco: 1.13.3 -> 1.14.1; fix build with new poco in dependent packages
-Date: Sun, 23 Feb 2025 19:14:06 +0000
-Message-ID: <383163.c2677068468@nixpkgs.nixlore.dev>
-In-Reply-To: <383163@nixpkgs.nixlore.dev>
-References: <383163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: 2025.122.141614 -> 2025.213.180858
+Date: Sun, 23 Feb 2025 20:07:06 +0000
+Message-ID: <383068.c2677089598@nixpkgs.nixlore.dev>
+In-Reply-To: <383068@nixpkgs.nixlore.dev>
+References: <383068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383163#issuecomment-2677068468
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383068#issuecomment-2677089598
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@trofi Is there anything else you would require to get this pull request merged? I would love some feedback.
+Not a release per-upstream, only a beta. Closing.

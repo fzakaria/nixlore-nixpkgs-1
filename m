@@ -1,15 +1,15 @@
-From: "nonetrix" <nonetrix@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libsForQt5.xdg-desktop-portal-kde: File picker doesn't have video thumbnails despite video thumbnailer dependencies being installed
-Date: Sun, 23 Feb 2025 20:36:53 +0000
-Message-ID: <383485.c2677101346@nixpkgs.nixlore.dev>
-In-Reply-To: <383485@nixpkgs.nixlore.dev>
-References: <383485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wsjtx: 2.6.1 -> 2.7.0
+Date: Sun, 23 Feb 2025 20:50:14 +0000
+Message-ID: <383496.merged.1740343814@nixpkgs.nixlore.dev>
+In-Reply-To: <383496@nixpkgs.nixlore.dev>
+References: <383496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383485#issuecomment-2677101346
-X-GitHub-Login: nonetrix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383496
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same still
+Merged into master as 151a3ffc2ebd763f4aa3dd271450f97795e8e91e.

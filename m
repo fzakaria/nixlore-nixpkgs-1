@@ -1,24 +1,17 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add PAM support to SLURM
-Date: Sun, 23 Feb 2025 23:27:59 +0000
-Message-ID: <384285.rc1966928893@nixpkgs.nixlore.dev>
-In-Reply-To: <384285.rc1966769921@nixpkgs.nixlore.dev>
-References: <384285@nixpkgs.nixlore.dev> <384285.rc1966769921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-ca: 0.28.1 -> 0.28.2
+Date: Sun, 23 Feb 2025 23:35:37 +0000
+Message-ID: <384134.r2635820923@nixpkgs.nixlore.dev>
+In-Reply-To: <384134@nixpkgs.nixlore.dev>
+References: <384134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384285#discussion_r1966928893
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384134#pullrequestreview-2635820923
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/slurm/package.nix b/pkgs/by-name/sl/slurm/package.nix
-> @@ -144,16 +145,34 @@ stdenv.mkDerivation rec {
->      ]
->      ++ (lib.optional enableGtk2 "--disable-gtktest")
->      ++ (lib.optional (!enableX11) "--disable-x11")
-> -    ++ (lib.optional (enableNVML) "--with-nvml");
-> +    ++ (lib.optional enableNVML "--with-nvml")
-> +    ++ (lib.optional enablePAM "--enable-pam --with-pam_dir=/build/_out/lib/security");
+Approved.
 
-Swtiched to placeholder "out" instead of build
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>

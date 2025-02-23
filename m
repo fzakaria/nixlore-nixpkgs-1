@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "hucancode" <hucancode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jacktrip: 2.4.1 -> 2.5.1
-Date: Sat, 22 Feb 2025 20:31:17 +0000
-Message-ID: <377913.c2676382597@nixpkgs.nixlore.dev>
-In-Reply-To: <377913@nixpkgs.nixlore.dev>
-References: <377913@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: c3c
+Date: Sun, 23 Feb 2025 14:20:53 +0000
+Message-ID: <377921.c2676887376@nixpkgs.nixlore.dev>
+In-Reply-To: <377921@nixpkgs.nixlore.dev>
+References: <377921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377913#issuecomment-2676382597
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377921#issuecomment-2676887376
+X-GitHub-Login: hucancode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2262
+On 24.3.0 this error still present

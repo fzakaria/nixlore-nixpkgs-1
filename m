@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-on-whales: mark as broken on pydantic_1
-Date: Sun, 23 Feb 2025 00:46:23 +0000
-Message-ID: <384360.c2676473784@nixpkgs.nixlore.dev>
-In-Reply-To: <384360@nixpkgs.nixlore.dev>
-References: <384360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maelstrom-clj: use --suffix to runtime environment vars
+Date: Sun, 23 Feb 2025 00:46:28 +0000
+Message-ID: <384353.rc1966636326@nixpkgs.nixlore.dev>
+In-Reply-To: <384353.rc1966625626@nixpkgs.nixlore.dev>
+References: <384353@nixpkgs.nixlore.dev> <384353.rc1966625626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384360#issuecomment-2676473784
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384353#discussion_r1966636326
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python-on-whales` is a test only dependency of `aiohttp` (the only in-tree consumer of it), we might as well drop it.
+> diff --git a/pkgs/by-name/ma/maelstrom-clj/package.nix b/pkgs/by-name/ma/maelstrom-clj/package.nix
+> @@ -28,7 +28,8 @@ stdenv.mkDerivation rec {
+>      makeWrapper ${jdk}/bin/java $out/bin/maelstrom \
+>        --add-flags -Djava.awt.headless=true \
+>        --add-flags "-jar $out/lib/maelstrom.jar" \
+> -      --set PATH ${lib.makeBinPath runtimeDependencies}
+> +      --set PATH ${lib.makeBinPath runtimeDependencies} \
+> +      --suffix PATH : $PATH
+
+It will work.

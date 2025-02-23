@@ -1,59 +1,15 @@
-From: "Moraxyc" <i@qaq.li>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go: add missing VERSION file
-Date: Sun, 23 Feb 2025 14:04:43 +0000
-Message-ID: <384519.patch.8ae9d18333c3@nixpkgs.nixlore.dev>
-In-Reply-To: <384519@nixpkgs.nixlore.dev>
-References: <384519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixForLinking: init
+Date: Sun, 23 Feb 2025 14:06:26 +0000
+Message-ID: <384099.c2676880385@nixpkgs.nixlore.dev>
+In-Reply-To: <384099@nixpkgs.nixlore.dev>
+References: <384099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384519/commits/8ae9d18333c3f7d631b365d784e73b6cb00b962c
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384099#issuecomment-2676880385
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.22.nix | 2 +-
- pkgs/development/compilers/go/1.23.nix | 2 +-
- pkgs/development/compilers/go/1.24.nix | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/compilers/go/1.22.nix b/pkgs/development/compilers/go/1.22.nix
-index 471d398358a8..c7fb6d6719fe 100644
---- a/pkgs/development/compilers/go/1.22.nix
-+++ b/pkgs/development/compilers/go/1.22.nix
-@@ -168,7 +168,7 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $GOROOT_FINAL
--    cp -a bin pkg src lib misc api doc go.env $GOROOT_FINAL
-+    cp -a bin pkg src lib misc api doc go.env VERSION $GOROOT_FINAL
-     mkdir -p $out/bin
-     ln -s $GOROOT_FINAL/bin/* $out/bin
-     runHook postInstall
-diff --git a/pkgs/development/compilers/go/1.23.nix b/pkgs/development/compilers/go/1.23.nix
-index dfeffaac7784..cb290b85f4d9 100644
---- a/pkgs/development/compilers/go/1.23.nix
-+++ b/pkgs/development/compilers/go/1.23.nix
-@@ -166,7 +166,7 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $out/share/go
--    cp -a bin pkg src lib misc api doc go.env $out/share/go
-+    cp -a bin pkg src lib misc api doc go.env VERSION $out/share/go
-     mkdir -p $out/bin
-     ln -s $out/share/go/bin/* $out/bin
-     runHook postInstall
-diff --git a/pkgs/development/compilers/go/1.24.nix b/pkgs/development/compilers/go/1.24.nix
-index 4afafbdbc747..6d9a81a30c5a 100644
---- a/pkgs/development/compilers/go/1.24.nix
-+++ b/pkgs/development/compilers/go/1.24.nix
-@@ -166,7 +166,7 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $out/share/go
--    cp -a bin pkg src lib misc api doc go.env $out/share/go
-+    cp -a bin pkg src lib misc api doc go.env VERSION $out/share/go
-     mkdir -p $out/bin
-     ln -s $out/share/go/bin/* $out/bin
-     runHook postInstall
+Let's wait for a Nix maintenance team person to validate this change before the merge. I pinged their team.

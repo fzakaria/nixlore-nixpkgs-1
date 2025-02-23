@@ -1,17 +1,17 @@
-From: "DeepBlue416" <DeepBlue416@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pamixer
-Date: Sun, 23 Feb 2025 16:37:40 +0000
-Message-ID: <383727.c2676977436@nixpkgs.nixlore.dev>
-In-Reply-To: <383727@nixpkgs.nixlore.dev>
-References: <383727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-02-19
+Date: Sun, 23 Feb 2025 17:43:16 +0000
+Message-ID: <383747.r2635685613@nixpkgs.nixlore.dev>
+In-Reply-To: <383747@nixpkgs.nixlore.dev>
+References: <383747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383727#issuecomment-2676977436
-X-GitHub-Login: DeepBlue416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383747#pullrequestreview-2635685613
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you please tell me what exactly you did to make the build work, I just don't really understand (I'm new to NixOS).
+Approved.
 
-If you use flakes you need to add this as a  flake input: master.url = "github:nixos/nixpkgs/master" and after that you can install the package from master by adding inputs.master.legacyPackages.${pkgs.system}.pamixer to your environment.systemPackages.
+Reviewed-by: moni-dz <moni-dz@users.noreply.github.com>

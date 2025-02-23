@@ -1,31 +1,45 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] certbot-full: remove broken plugin
-Date: Sun, 23 Feb 2025 03:37:59 +0000
-Message-ID: <384420.patch.0d3dcf13a398@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] home-assistant: pin josepy to version 1.15.0
+Date: Sun, 23 Feb 2025 03:38:00 +0000
+Message-ID: <384420.patch.0b96365893ab@nixpkgs.nixlore.dev>
 In-Reply-To: <384420@nixpkgs.nixlore.dev>
 References: <384420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384420/commits/0d3dcf13a39834195ba52d3ac3c0f11cbf45147c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384420/commits/0b96365893ab696cb33eabe4132af1641023c604
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/home-assistant/default.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 282debc874be..bd1df376f72d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8552,7 +8552,7 @@ with pkgs;
-   celt_0_5_1 = callPackage ../development/libraries/celt/0.5.1.nix { };
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index aa1079070124..a67e2beaa087 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -152,6 +152,22 @@ let
+         ];
+       });
  
-   certbot-full = certbot.withPlugins (cp: with cp; [
--    certbot-dns-cloudflare
-+    # FIXME unbreak certbot-dns-cloudflare
-     certbot-dns-google
-     certbot-dns-ovh
-     certbot-dns-rfc2136
++      # acme and thus hass-nabucasa doesn't support josepy v2
++      # https://github.com/certbot/certbot/issues/10185
++      josepy = super.josepy.overridePythonAttrs (old: rec {
++        version = "1.15.0";
++        src = fetchFromGitHub {
++          owner = "certbot";
++          repo = "josepy";
++          tag = "v${version}";
++          hash = "sha256-fK4JHDP9eKZf2WO+CqRdEjGwJg/WNLvoxiVrb5xQxRc=";
++        };
++        dependencies = with self; [
++          pyopenssl
++          cryptography
++        ];
++      });
++
+       letpot = super.letpot.overridePythonAttrs (rec {
+         version = "0.3.0";
+         src = fetchFromGitHub {

@@ -1,49 +1,53 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freshrss: 1.25.0 -> 1.26.0
-Date: Sun, 23 Feb 2025 16:07:45 +0000
-Message-ID: <384546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freshrss: 1.25.0 -> 1.26.0
+Date: Sun, 23 Feb 2025 16:07:46 +0000
+Message-ID: <384546.patch.147262748cbf@nixpkgs.nixlore.dev>
+In-Reply-To: <384546@nixpkgs.nixlore.dev>
+References: <384546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384546/commits/147262748cbf1db4afff35ce2a4f279580d83f09
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/FreshRSS/FreshRSS/releases/tag/1.26.0
-
 Diff: https://github.com/FreshRSS/FreshRSS/compare/1.25.0...1.26.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/freshrss/none-auth.nix         | 2 +-
+ pkgs/servers/web-apps/freshrss/default.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384546
-base-commit: 6c345787fc49ba7d7e06db1de898b26f5563fefd
+diff --git a/nixos/tests/freshrss/none-auth.nix b/nixos/tests/freshrss/none-auth.nix
+index 1e504a869534..97c950b4b514 100644
+--- a/nixos/tests/freshrss/none-auth.nix
++++ b/nixos/tests/freshrss/none-auth.nix
+@@ -18,7 +18,7 @@ import ../make-test-python.nix (
+       machine.wait_for_unit("multi-user.target")
+       machine.wait_for_open_port(80)
+       response = machine.succeed("curl -vvv -s http://localhost:80/i/")
+-      assert '<title>Main stream · FreshRSS</title>' in response, "FreshRSS stream page didn't load successfully"
++      assert '<title> · FreshRSS</title>' in response, "FreshRSS stream page didn't load successfully"
+     '';
+   }
+ )
+diff --git a/pkgs/servers/web-apps/freshrss/default.nix b/pkgs/servers/web-apps/freshrss/default.nix
+index 645e9ea58848..bd43da2e96fa 100644
+--- a/pkgs/servers/web-apps/freshrss/default.nix
++++ b/pkgs/servers/web-apps/freshrss/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "FreshRSS";
+-  version = "1.25.0";
++  version = "1.26.0";
+ 
+   src = fetchFromGitHub {
+     owner = "FreshRSS";
+     repo = "FreshRSS";
+     rev = version;
+-    hash = "sha256-jBIU8xxXsl/67sebo8MS59Q0dWBTe0tO+xpVf1/uo0c=";
++    hash = "sha256-J3YYx2enB8NHxgWUcJHStd5LkGRIB6dx3avbjhyIs3Q=";
+   };
+ 
+   postPatch = ''

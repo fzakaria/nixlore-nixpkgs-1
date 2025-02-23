@@ -1,15 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/vaultwarden: systemd hardening breaks sendmail integration
-Date: Sun, 23 Feb 2025 18:48:41 +0000
-Message-ID: <384535.c2677058675@nixpkgs.nixlore.dev>
-In-Reply-To: <384535@nixpkgs.nixlore.dev>
-References: <384535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-du: 1.2.1 -> 1.2.2
+Date: Sun, 23 Feb 2025 18:57:55 +0000
+Message-ID: <384318.c2677062318@nixpkgs.nixlore.dev>
+In-Reply-To: <384318@nixpkgs.nixlore.dev>
+References: <384318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384535#issuecomment-2677058675
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384318#issuecomment-2677062318
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#384580
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384318`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nix-du
+
+Also the command worked fine to visualize my lix store.

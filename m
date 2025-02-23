@@ -1,31 +1,15 @@
-From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
+From: "anatawa12" <anatawa12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oci-containers: support rootless containers & healthchecks
-Date: Sat, 22 Feb 2025 23:18:52 +0000
-Message-ID: <368565.rc1966622961@nixpkgs.nixlore.dev>
-In-Reply-To: <368565.patch.7d443d378b07@nixpkgs.nixlore.dev>
-References: <368565@nixpkgs.nixlore.dev> <368565.patch.7d443d378b07@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alcom: 1.8.2 -> 1.0.1
+Date: Sun, 23 Feb 2025 13:00:59 +0000
+Message-ID: <368786.c2676847845@nixpkgs.nixlore.dev>
+In-Reply-To: <368786@nixpkgs.nixlore.dev>
+References: <368786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368565#discussion_r1966622961
-X-GitHub-Login: lafrenierejm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368786#issuecomment-2676847845
+X-GitHub-Login: anatawa12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
-> @@ -280,6 +284,43 @@ let
-> [...]
-> +                  default = "conmon";
-> +                  type = types.enum [
-> +                    "conmon"
-> +                    "healthy"
-> +                    "container"
-> +                  ];
-> +                  description = ''
-> +                    The way how `podman` should notify systemd that the unit is ready. There are
-
-Small suggestion to improve clarity:
-
-```suggestion
-                    Determines how `podman` should notify systemd that the unit is ready. There are
-```
+@ToasterUwU it looks we have to consider manything to decide if support nix installation so please create issue and then I consider can we and how we support nix version of unity hub

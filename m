@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sydbox: 3.32.2 -> 3.32.3
-Date: Sun, 23 Feb 2025 01:21:11 +0000
-Message-ID: <384274.c2676488715@nixpkgs.nixlore.dev>
-In-Reply-To: <384274@nixpkgs.nixlore.dev>
-References: <384274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.oryx: 0.2.7 -> 0.2.9
+Date: Sun, 23 Feb 2025 01:24:31 +0000
+Message-ID: <384391.c2676490266@nixpkgs.nixlore.dev>
+In-Reply-To: <384391@nixpkgs.nixlore.dev>
+References: <384391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384274#issuecomment-2676488715
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384391#issuecomment-2676490266
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-384274-to-release-24.11 origin/release-24.11
-cd .worktree/backport-384274-to-release-24.11
-git switch --create backport-384274-to-release-24.11
-git cherry-pick -x 5e7818e81d83dbc6113db0c8904c96e7bed590c8
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384391`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.oryx
+- python312Packages.oryx.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.oryx
+- python312Packages.oryx.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.oryx
+- python312Packages.oryx.dist

@@ -1,26 +1,17 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amazon-ssm-agent: 3.3.1611.0 -> 3.3.1802.0
-Date: Sun, 23 Feb 2025 01:09:20 +0000
-Message-ID: <384349.c2676484082@nixpkgs.nixlore.dev>
+Date: Sun, 23 Feb 2025 01:09:21 +0000
+Message-ID: <384349.r2635375798@nixpkgs.nixlore.dev>
 In-Reply-To: <384349@nixpkgs.nixlore.dev>
 References: <384349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384349#issuecomment-2676484082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384349#pullrequestreview-2635375798
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 384349`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- amazon-ssm-agent
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

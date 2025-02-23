@@ -1,17 +1,21 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] py7zr: init at 0.22.0; pyppmd: init at 1.1.1; pybcj: init at 1.0.3; multivolumefile: init at 0.2.3; inflate64: init at 1.0.1
-Date: Sun, 23 Feb 2025 18:18:28 +0000
-Message-ID: <384329.c2677028368@nixpkgs.nixlore.dev>
-In-Reply-To: <384329@nixpkgs.nixlore.dev>
-References: <384329@nixpkgs.nixlore.dev>
+Subject: Re: nixos/vaultwarden: systemd hardening breaks sendmail integration
+Date: Sun, 23 Feb 2025 18:25:50 +0000
+Message-ID: <384535.c2677038626@nixpkgs.nixlore.dev>
+In-Reply-To: <384535@nixpkgs.nixlore.dev>
+References: <384535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384329#issuecomment-2677028368
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384535#issuecomment-2677038626
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> and added two comments with references to the upstream PRs I created for the two substitutions
+> Well, from the linked issues it seems like a problem common to other mailers too.
 
-Awesome, thanks for submitting those. If either merge before this one, you _could_ use [`fetchpatch2`](https://nixos.org/manual/nixpkgs/unstable/#fetchpatch) to fetch the patch instead of implementing it in nixpkgs. Although this isn't a big deal either way.
+Anything that uses setuid sendmail. Many use them but I have one setup where the mails are forwarded to a relay server which works better.
+
+> Can you recommend any other sendmail-compatible lightweight mail relayer? I just want to keep my SMTP credentials in one place and not put them in each service.
+
+nope

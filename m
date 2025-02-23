@@ -1,50 +1,40 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] codeql: 2.20.4 -> 2.20.5
-Date: Sun, 23 Feb 2025 17:44:09 +0000
-Message-ID: <384568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] codeql: 2.20.4 -> 2.20.5
+Date: Sun, 23 Feb 2025 17:44:10 +0000
+Message-ID: <384568.patch.ddd172889540@nixpkgs.nixlore.dev>
+In-Reply-To: <384568@nixpkgs.nixlore.dev>
+References: <384568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384568/commits/ddd17288954091c17da4b9ceb1a9222a065e0291
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update codeql version from 2.20.4 to 2.20.5 to keep security up to date.
-
-Changelog of breaking changes in 2.20.5:
-https://github.com/github/codeql-cli-binaries/blob/main/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/co/codeql/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384568
-base-commit: 020398ba9596d2d59eb51329f2dad180ce3987a7
+diff --git a/pkgs/by-name/co/codeql/package.nix b/pkgs/by-name/co/codeql/package.nix
+index b6f2e05c4337..45388b80037f 100644
+--- a/pkgs/by-name/co/codeql/package.nix
++++ b/pkgs/by-name/co/codeql/package.nix
+@@ -11,7 +11,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "codeql";
+-  version = "2.20.4";
++  version = "2.20.5";
+ 
+   dontConfigure = true;
+   dontBuild = true;
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchzip {
+     url = "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
+-    hash = "sha256-oxqprZwPW6qwp3ilPhtQ+cxXeyzC4xZm9L9bkiFgxys=";
++    hash = "sha256-B6qO+kO2geYFwba4By1h1IwzlGyktWJlJ9sbR2jTrro=";
+   };
+ 
+   nativeBuildInputs = [

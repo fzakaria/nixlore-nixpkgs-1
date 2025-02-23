@@ -1,27 +1,17 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: add script to sweep for unused overrides
-Date: Sun, 23 Feb 2025 19:31:38 +0000
-Message-ID: <384591.rc1966864156@nixpkgs.nixlore.dev>
-In-Reply-To: <384591@nixpkgs.nixlore.dev>
-References: <384591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.psalm: 6.5.0 -> 6.8.6
+Date: Sun, 23 Feb 2025 19:32:20 +0000
+Message-ID: <384574.r2635724716@nixpkgs.nixlore.dev>
+In-Reply-To: <384574@nixpkgs.nixlore.dev>
+References: <384574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384591#discussion_r1966864156
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384574#pullrequestreview-2635724716
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/haskell/sweep-overrides.sh b/maintainers/scripts/haskell/sweep-overrides.sh
-> @@ -0,0 +1,70 @@
-> [...]
-> +
-> +dir=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
-> +
-> +expression="with (import $dir/sweep-overrides.nix {$nix_args}); modified lenses.$property"
-> +
-> +#TODO: filter out packages to avoid unbuildable ones making their way into the closure
-> +export NIXPKGS_ALLOW_BROKEN=1
-> +export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
+Approved.
 
-I'm not sure how to simply filter out such packages given these are transitive properties.
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>

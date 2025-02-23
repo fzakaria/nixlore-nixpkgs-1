@@ -1,27 +1,20 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "xinyangli" <xinyangli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: fix cross compilation for non-emulatable platforms
-Date: Sun, 23 Feb 2025 09:49:50 +0000
-Message-ID: <384413.rc1966726423@nixpkgs.nixlore.dev>
-In-Reply-To: <384413.rc1966725871@nixpkgs.nixlore.dev>
-References: <384413@nixpkgs.nixlore.dev> <384413.rc1966725871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocis: 5.0.9 -> 7.0.1
+Date: Sun, 23 Feb 2025 10:00:58 +0000
+Message-ID: <384343.c2676749898@nixpkgs.nixlore.dev>
+In-Reply-To: <384343@nixpkgs.nixlore.dev>
+References: <384343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384413#discussion_r1966726423
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384343#issuecomment-2676749898
+X-GitHub-Login: xinyangli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
-> @@ -10,8 +10,24 @@ buildNodejs {
-> [...]
-> +    # This patch is concerning.
-> +    # https://github.com/nodejs/node/issues/54576
-> +    # It is only supposed to affect clang >= 17, but I'm seeing it on clang 19.
-> +    # I'm keeping the predicate for this patch pretty strict out of caution,
-> +    # so if you see the error it's supposed to prevent, feel free to loosen it.
-> +    (fetchpatch2 {
-> +      url = "https://raw.githubusercontent.com/rubyjs/libv8-node/62476a398d4c9c1a670240a3b070d69544be3761/patch/v8-no-assert-trivially-copyable.patch";
-> +      hash = "sha256-hSTLljmVzYmc3WAVeRq9EPYluXGXFeWVXkykufGQPVw=";
+Thanks for your help! But we might have more to consider for this upgrade:
 
-I think it makes more sense for us to use another distro's patches if we're not super clear on the patch's long term situation because we can refer back to the other distro in order to see how they adjust the patch moving forward. If you think this is a silly/counterproductive/antisocial/etc argument I will gladly vendor it though!
+1. The version of `ocis.web` also requires an update. Specifically, for version 7.0.1, it should be updated to 11.0.7.
+2. Running `ocis init` and `ocis server` after build does not work currently, as the page at 127.0.0.1:9200 gives a 404 error. Possibly due to the outdated frontend package.
+3. I noticed that the [6.0.0 release notes](https://doc.owncloud.com/ocis_release_notes.html#migration) mention that a clean slate is required for migration. Given this, we might want to consider creating a separate package, ocis_7, as this seems like a backward-incompatible upgrade. 
+4. Maybe we should consider upgrading `ocis-bin` at the same time. It would be weird if `ocis-bin` and `ocis` have different major version.

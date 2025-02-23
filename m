@@ -1,15 +1,29 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/rss-bridge: refactor, adopt, add package option as well as option to use `caddy` instead of `nginx`
-Date: Thu, 13 Feb 2025 18:40:37 +0000
-Message-ID: <356516.closed.1739472037@nixpkgs.nixlore.dev>
-In-Reply-To: <356516@nixpkgs.nixlore.dev>
-References: <356516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.kubernetes-validate: init at 1.31.0
+Date: Sun, 23 Feb 2025 23:31:26 +0000
+Message-ID: <356174.rc1966929640@nixpkgs.nixlore.dev>
+In-Reply-To: <356174.r2635819099@nixpkgs.nixlore.dev>
+References: <356174@nixpkgs.nixlore.dev> <356174.r2635819099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356516
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356174#discussion_r1966929640
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/kubernetes-validate/default.nix b/pkgs/development/python-modules/kubernetes-validate/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  pname = "kubernetes-validate";
+> +  version = "1.31.0";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "willthames";
+> +    repo = "kubernetes-validate";
+> +    rev = "refs/tags/v${version}";
+
+```suggestion
+    tag = "v${version}";
+```

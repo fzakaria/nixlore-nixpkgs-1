@@ -1,45 +1,103 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.litestar: 2.13.0 -> 2.14.0
-Date: Sun, 23 Feb 2025 13:00:13 +0000
-Message-ID: <384510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.litestar: 2.13.0 -> 2.14.0
+Date: Sun, 23 Feb 2025 13:00:14 +0000
+Message-ID: <384510.patch.1f62ba52bc3e@nixpkgs.nixlore.dev>
+In-Reply-To: <384510@nixpkgs.nixlore.dev>
+References: <384510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384510/commits/1f62ba52bc3e592060fe2ac4f8f241c424aa57eb
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/litestar/default.nix           | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384510
-base-commit: 157258f5a7fb94ef6e599d56d4f3c3484c1e2efe
+diff --git a/pkgs/development/python-modules/litestar/default.nix b/pkgs/development/python-modules/litestar/default.nix
+index f6461d0fc6ca..cef4d4a06cf3 100644
+--- a/pkgs/development/python-modules/litestar/default.nix
++++ b/pkgs/development/python-modules/litestar/default.nix
+@@ -10,6 +10,7 @@
+   anyio,
+   asyncpg,
+   click,
++  multipart,
+   cryptography,
+   fsspec,
+   httpx,
+@@ -23,6 +24,7 @@
+   psutil,
+   psycopg,
+   pyyaml,
++  httpx-sse,
+   redis,
+   rich,
+   rich-click,
+@@ -32,6 +34,7 @@
+ 
+   # tests
+   pytestCheckHook,
++  valkey,
+   pytest-lazy-fixtures,
+   pytest-xdist,
+   pytest-mock,
+@@ -43,14 +46,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "litestar";
+-  version = "2.13.0";
++  version = "2.14.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "litestar-org";
+     repo = "litestar";
+     tag = "v${version}";
+-    hash = "sha256-PR2DVNRtILHs7XwVi9/ZCVRJQFqfGLn1x2gpYtYjHDo=";
++    hash = "sha256-rF/TQT1TgvM24BxjKY9nmCMNTsEijmesx3IHFjiQFg4=";
+   };
+ 
+   build-system = [
+@@ -64,11 +67,13 @@ buildPythonPackage rec {
+     cryptography
+     fsspec
+     httpx
++    httpx-sse
+     jinja2
+     litestar-htmx
+     mako
+     msgspec
+     multidict
++    multipart
+     picologging
+     polyfactory
+     psutil
+@@ -86,6 +91,7 @@ buildPythonPackage rec {
+     pytestCheckHook
+     pytest-lazy-fixtures
+     pytest-xdist
++    valkey
+     pytest-mock
+     pytest-asyncio
+     pytest-timeout
+@@ -98,14 +104,15 @@ buildPythonPackage rec {
+ 
+   pytestFlagsArray = [
+     # Follow github CI
+-    "docs/examples/"
++    "docs/examples/testing"
++    "tests"
+   ];
+ 
+   meta = {
+     homepage = "https://litestar.dev/";
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ bot-wxt1221 ];
+-    changelog = "https://github.com/litestar-org/litestar/releases/tag/v${version}";
++    changelog = "https://github.com/litestar-org/litestar/releases/tag/${src.tag}";
+     description = "Production-ready, Light, Flexible and Extensible ASGI API framework";
+     license = lib.licenses.mit;
+     mainProgram = "litestar";

@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.recipe-scrapers: 15.4.0 -> 15.6.0
-Date: Sun, 23 Feb 2025 21:19:00 +0000
-Message-ID: <384609.patch.dd5cd90462a2@nixpkgs.nixlore.dev>
-In-Reply-To: <384609@nixpkgs.nixlore.dev>
-References: <384609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.recipe-scrapers: 15.4.0 -> 15.6.0
+Date: Sun, 23 Feb 2025 21:22:55 +0000
+Message-ID: <384609.rc1966891883@nixpkgs.nixlore.dev>
+In-Reply-To: <384609.patch.dd5cd90462a2@nixpkgs.nixlore.dev>
+References: <384609@nixpkgs.nixlore.dev> <384609.patch.dd5cd90462a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384609/commits/dd5cd90462a262aef7741df1f778b18cc85feb2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384609#discussion_r1966891883
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/recipe-scrapers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/recipe-scrapers/default.nix b/pkgs/development/python-modules/recipe-scrapers/default.nix
+> @@ -64,7 +64,7 @@ buildPythonPackage rec {
+>    meta = with lib; {
+>      description = "Python package for scraping recipes data";
+>      homepage = "https://github.com/hhursev/recipe-scrapers";
+> -    changelog = "https://github.com/hhursev/recipe-scrapers/releases/tag/${version}";
+> +    changelog = "https://github.com/hhursev/recipe-scrapers/releases/tag/${src.tag}";
 
-diff --git a/pkgs/development/python-modules/recipe-scrapers/default.nix b/pkgs/development/python-modules/recipe-scrapers/default.nix
-index 9da9db72da9b..14861be515de 100644
---- a/pkgs/development/python-modules/recipe-scrapers/default.nix
-+++ b/pkgs/development/python-modules/recipe-scrapers/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "recipe-scrapers";
--  version = "15.4.0";
-+  version = "15.6.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "hhursev";
-     repo = "recipe-scrapers";
-     tag = version;
--    hash = "sha256-IAsa/GjTydKZq9Nh9MSVRb2DujICVQT38hMPTjzQyBw=";
-+    hash = "sha256-s/ocJi7NidebFkd724p/k7njOzELsdh7n9nQXaeVXV8=";
-   };
- 
-   build-system = [ setuptools ];
+That seems weird, given #367739.

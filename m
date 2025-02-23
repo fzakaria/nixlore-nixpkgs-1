@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minicom: 2.9 -> 2.10
-Date: Sun, 23 Feb 2025 12:48:30 +0000
-Message-ID: <384506.patch.d9720a4f4ac7@nixpkgs.nixlore.dev>
-In-Reply-To: <384506@nixpkgs.nixlore.dev>
-References: <384506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: pyopenssl, revert removal of deprecated api
+Date: Sun, 23 Feb 2025 12:48:32 +0000
+Message-ID: <384452.rc1966771458@nixpkgs.nixlore.dev>
+In-Reply-To: <384452.patch.3182bc43ea8d@nixpkgs.nixlore.dev>
+References: <384452@nixpkgs.nixlore.dev> <384452.patch.3182bc43ea8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384506/commits/d9720a4f4ac7e573d7282004bde83110a2d60ef6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384452#discussion_r1966771458
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/minicom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
+> @@ -21,7 +21,20 @@
+>  }:
+>  
+>  let
+> -  pythonEnv = python.withPackages (
+> +  python' = python.override {
 
-diff --git a/pkgs/tools/misc/minicom/default.nix b/pkgs/tools/misc/minicom/default.nix
-index f953f57cef2b..54b4fd6f93d7 100644
---- a/pkgs/tools/misc/minicom/default.nix
-+++ b/pkgs/tools/misc/minicom/default.nix
-@@ -13,14 +13,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "minicom";
--  version = "2.9";
-+  version = "2.10";
- 
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "minicom-team";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-+fKvHrApDXm94LItXv+xSDIE5zD7rTY5IeNSuzQglpg=";
-+    sha256 = "sha256-wC6VlMRwuhV1zQ26wNx7gijuze8E2CvnzpqOSIPzq2s=";
-   };
- 
-   buildInputs =
+```suggestion
+  python = python3.override {
+```
+would be easier
+Is there a reason to use `python` as an argument?

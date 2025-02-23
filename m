@@ -1,31 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] home-assistant: pin josepy to version 1.15.0
-Date: Sun, 23 Feb 2025 03:38:00 +0000
-Message-ID: <384420.patch.0b96365893ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] simp_le: pin josepy to version 1.15.0
+Date: Sun, 23 Feb 2025 03:38:01 +0000
+Message-ID: <384420.patch.e90dcee51548@nixpkgs.nixlore.dev>
 In-Reply-To: <384420@nixpkgs.nixlore.dev>
 References: <384420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384420/commits/0b96365893ab696cb33eabe4132af1641023c604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384420/commits/e90dcee515484449d2f6b85a61c2568cd41cd888
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/default.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/by-name/si/simp_le/package.nix | 28 +++++++++++++++++++++++++---
+ 1 file changed, 25 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index aa1079070124..a67e2beaa087 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -152,6 +152,22 @@ let
-         ];
-       });
+diff --git a/pkgs/by-name/si/simp_le/package.nix b/pkgs/by-name/si/simp_le/package.nix
+index 9b6cd8fe5c9c..e058637aea72 100644
+--- a/pkgs/by-name/si/simp_le/package.nix
++++ b/pkgs/by-name/si/simp_le/package.nix
+@@ -1,11 +1,33 @@
+ {
+   lib,
+-  python3Packages,
++  python3,
++  fetchFromGitHub,
+   fetchPypi,
+   bash,
+ }:
  
-+      # acme and thus hass-nabucasa doesn't support josepy v2
-+      # https://github.com/certbot/certbot/issues/10185
+-python3Packages.buildPythonApplication rec {
++let
++  python = python3.override {
++    self = python;
++    packageOverrides = self: super: {
++      # acme doesn't support josepy v2
 +      josepy = super.josepy.overridePythonAttrs (old: rec {
 +        version = "1.15.0";
 +        src = fetchFromGitHub {
@@ -39,7 +49,19 @@ index aa1079070124..a67e2beaa087 100644
 +          cryptography
 +        ];
 +      });
-+
-       letpot = super.letpot.overridePythonAttrs (rec {
-         version = "0.3.0";
-         src = fetchFromGitHub {
++    };
++  };
++in
++python.pkgs.buildPythonApplication rec {
+   pname = "simp_le-client";
+   version = "0.20.0";
+   pyproject = true;
+@@ -23,7 +45,7 @@ python3Packages.buildPythonApplication rec {
+   '';
+ 
+   # both setuptools-scm and mock are runtime dependencies
+-  dependencies = with python3Packages; [
++  dependencies = with python.pkgs; [
+     acme
+     cryptography
+     setuptools-scm

@@ -1,15 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_meme-bingo-web:_1.1.0_=E2=86=92_1.2.0?=
-Date: Sat, 22 Feb 2025 23:52:24 +0000
-Message-ID: <373278.r2635355669@nixpkgs.nixlore.dev>
-In-Reply-To: <373278@nixpkgs.nixlore.dev>
-References: <373278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mermaid-cli: 10.9.0 -> 11.4.2
+Date: Sun, 23 Feb 2025 10:03:59 +0000
+Message-ID: <373315.r2635497130@nixpkgs.nixlore.dev>
+In-Reply-To: <373315@nixpkgs.nixlore.dev>
+References: <373315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373278#pullrequestreview-2635355669
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373315#pullrequestreview-2635497130
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase (package now uses `useFetchCargoVendor`)
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

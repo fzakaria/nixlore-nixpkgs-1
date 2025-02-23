@@ -1,27 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tenderly: init at 1.6.5
-Date: Sun, 23 Feb 2025 03:27:06 +0000
-Message-ID: <383394.rc1966661036@nixpkgs.nixlore.dev>
-In-Reply-To: <383394.rc1966625319@nixpkgs.nixlore.dev>
-References: <383394@nixpkgs.nixlore.dev> <383394.rc1966625319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/direnv: add xonsh integration
+Date: Sun, 23 Feb 2025 07:43:42 +0000
+Message-ID: <383435.c2676682335@nixpkgs.nixlore.dev>
+In-Reply-To: <383435@nixpkgs.nixlore.dev>
+References: <383435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383394#discussion_r1966661036
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383435#issuecomment-2676682335
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/tenderly-cli/package.nix b/pkgs/by-name/te/tenderly-cli/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "Tenderly";
-> +    repo = "tenderly-cli";
-> +    tag = "v${version}";
-> +    hash = "sha256-7l6Od/U8vVZ1oKlmvMAUBQIT78aYwf7q3IjTbpmw1Nk=";
-> +  };
-> +
-> +  doCheck = false;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Try using it with nix
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5234

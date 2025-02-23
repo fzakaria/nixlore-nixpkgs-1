@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.array-api-compat: 1.9.1 -> 1.10
-Date: Mon, 10 Feb 2025 18:22:39 +0000
-Message-ID: <369587.closed.1739211759@nixpkgs.nixlore.dev>
-In-Reply-To: <369587@nixpkgs.nixlore.dev>
-References: <369587@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_qscintilla_2.13.2_=E2=86=92_2.14.1?=
+Date: Sun, 23 Feb 2025 10:13:22 +0000
+Message-ID: <369591.closed.1740305602@nixpkgs.nixlore.dev>
+In-Reply-To: <369591@nixpkgs.nixlore.dev>
+References: <369591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369587
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369591
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

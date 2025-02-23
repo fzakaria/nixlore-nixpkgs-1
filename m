@@ -1,25 +1,29 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add PAM support to SLURM
-Date: Sun, 23 Feb 2025 21:23:41 +0000
-Message-ID: <384285.rc1966892800@nixpkgs.nixlore.dev>
-In-Reply-To: <384285.rc1966769921@nixpkgs.nixlore.dev>
-References: <384285@nixpkgs.nixlore.dev> <384285.rc1966769921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] add new tool find_dc to nixpkgs
+Date: Sun, 23 Feb 2025 21:35:44 +0000
+Message-ID: <384374.rc1966895589@nixpkgs.nixlore.dev>
+In-Reply-To: <384374.patch.23451281dcf2@nixpkgs.nixlore.dev>
+References: <384374@nixpkgs.nixlore.dev> <384374.patch.23451281dcf2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384285#discussion_r1966892800
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384374#discussion_r1966895589
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/slurm/package.nix b/pkgs/by-name/sl/slurm/package.nix
-> @@ -144,16 +145,34 @@ stdenv.mkDerivation rec {
->      ]
->      ++ (lib.optional enableGtk2 "--disable-gtktest")
->      ++ (lib.optional (!enableX11) "--disable-x11")
-> -    ++ (lib.optional (enableNVML) "--with-nvml");
-> +    ++ (lib.optional enableNVML "--with-nvml")
-> +    ++ (lib.optional enablePAM "--enable-pam --with-pam_dir=/build/_out/lib/security");
+> diff --git a/pkgs/by-name/fi/find_dc/package.nix b/pkgs/by-name/fi/find_dc/package.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +pkgs.buildGoModule rec {
+> +  pname = "find_dc";
+> +  version = "1.0.2";
+> +
+> +  src = pkgs.fetchFromGitHub {
+> +    owner = "0xthefr34k";
+> +    repo = "find_dc";
+> +    rev = "v${version}";
 
-We can not assume that `/build` is a stable directory. (1) This directory is configurable via `sandbox-build-dir`. (2) The build fails when the sandbox is turned off via `sandbox false`. (3) It makes debugging build via nix-shell impossible, since it now tries to create `/build/_out/...` in the `preConfigure` phase.
-Is there a way to add a patch that allows for a more stable solution?
+```suggestion
+    tag = "v${version}";
+```

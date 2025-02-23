@@ -1,40 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wgo: 0.5.9 -> 0.5.11
-Date: Sun, 23 Feb 2025 23:30:53 +0000
-Message-ID: <384629.patch.434adc62380b@nixpkgs.nixlore.dev>
-In-Reply-To: <384629@nixpkgs.nixlore.dev>
-References: <384629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart-sass: dedupe binary
+Date: Sun, 23 Feb 2025 23:32:25 +0000
+Message-ID: <384602.c2677181245@nixpkgs.nixlore.dev>
+In-Reply-To: <384602@nixpkgs.nixlore.dev>
+References: <384602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384629/commits/434adc62380b4fd7cfcf58cbda921307cceff047
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384602#issuecomment-2677181245
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wg/wgo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wg/wgo/package.nix b/pkgs/by-name/wg/wgo/package.nix
-index 594da9ebab83..491a74627125 100644
---- a/pkgs/by-name/wg/wgo/package.nix
-+++ b/pkgs/by-name/wg/wgo/package.nix
-@@ -6,7 +6,7 @@
- 
- let
-   pname = "wgo";
--  version = "0.5.9";
-+  version = "0.5.11";
- in
- buildGoModule {
-   inherit pname version;
-@@ -15,7 +15,7 @@ buildGoModule {
-     owner = "bokwoon95";
-     repo = "wgo";
-     rev = "v${version}";
--    hash = "sha256-IC8v4Hsnhp6RFoYE0eBsl3r9oQyUBoUfdkJKYIjCXlA=";
-+    hash = "sha256-iTUZTeruP21pfd/28fdIhhS5GiSn6DC9Oe2w6VTaxFE=";
-   };
- 
-   vendorHash = "sha256-w6UJxZToHbbQmuXkyqFzyssFcE+7uVNqOuIF/XKdEsU=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384602`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- discourse
+- discourseAllPlugins
+
+  :white_check_mark: 17 packages built:
+
+- ags
+- dart-sass
+- dart-sass.pubcache
+- gitlab
+- gitlab-ee
+- homer
+- jekyll
+- jsonnet
+- jsonnet.doc
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- shopware-cli
+- voicevox

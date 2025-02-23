@@ -1,52 +1,23 @@
-From: "Winston R. Milling" <Winston@Milli.ng>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] legcord: electron_32 -> electron_34
-Date: Sun, 23 Feb 2025 14:23:41 +0000
-Message-ID: <384522.patch.5dcce2aec9f5@nixpkgs.nixlore.dev>
-In-Reply-To: <384522@nixpkgs.nixlore.dev>
-References: <384522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] niri: 25.01 -> 25.02 and refactor
+Date: Sun, 23 Feb 2025 14:27:46 +0000
+Message-ID: <384183.rc1966797679@nixpkgs.nixlore.dev>
+In-Reply-To: <384183.rc1966645291@nixpkgs.nixlore.dev>
+References: <384183@nixpkgs.nixlore.dev> <384183.rc1966645291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384522/commits/5dcce2aec9f511f9aca8cd7ebdf6bf182ec8777e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384183#discussion_r1966797679
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6596c4d521678b66b88e8f7f9320ce872e85f287)
----
- pkgs/by-name/le/legcord/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
+> @@ -116,7 +119,7 @@ rustPlatform.buildRustPackage rec {
+>    meta = {
+>      description = "Scrollable-tiling Wayland compositor";
+>      homepage = "https://github.com/YaLTeR/niri";
+> -    changelog = "https://github.com/YaLTeR/niri/releases/tag/v${version}";
+> +    changelog = "https://github.com/YaLTeR/niri/releases/tag/${finalAttrs.src.tag}";
 
-diff --git a/pkgs/by-name/le/legcord/package.nix b/pkgs/by-name/le/legcord/package.nix
-index b963e234b140..b0452d759f6a 100644
---- a/pkgs/by-name/le/legcord/package.nix
-+++ b/pkgs/by-name/le/legcord/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   pnpm_9,
-   nodejs,
--  electron_32,
-+  electron_34,
-   makeWrapper,
-   copyDesktopItems,
-   makeDesktopItem,
-@@ -42,8 +42,8 @@ stdenv.mkDerivation rec {
- 
-     npm exec electron-builder -- \
-       --dir \
--      -c.electronDist="${electron_32.dist}" \
--      -c.electronVersion="${electron_32.version}"
-+      -c.electronDist="${electron_34.dist}" \
-+      -c.electronVersion="${electron_34.version}"
- 
-     runHook postBuild
-   '';
-@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
- 
-     install -Dm644 "build/icon.png" "$out/share/icons/hicolor/256x256/apps/legcord.png"
- 
--    makeShellWrapper "${lib.getExe electron_32}" "$out/bin/legcord" \
-+    makeShellWrapper "${lib.getExe electron_34}" "$out/bin/legcord" \
-       --add-flags "$out/share/lib/legcord/resources/app.asar" \
-       "''${gappsWrapperArgs[@]}" \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+Yeah, that would be true in the case of other fetchers being used. Didn't think of that!

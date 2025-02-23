@@ -1,21 +1,28 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovftool: 4.6.2 -> 4.6.3
-Date: Sun, 23 Feb 2025 19:31:54 +0000
-Message-ID: <378697.c2677075083@nixpkgs.nixlore.dev>
-In-Reply-To: <378697@nixpkgs.nixlore.dev>
-References: <378697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waydroid-helper: init at 0.1.2
+Date: Sun, 23 Feb 2025 23:59:50 +0000
+Message-ID: <378653.rc1966939371@nixpkgs.nixlore.dev>
+In-Reply-To: <378653.patch.267395e20bc7@nixpkgs.nixlore.dev>
+References: <378653@nixpkgs.nixlore.dev> <378653.patch.267395e20bc7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378697#issuecomment-2677075083
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378653#discussion_r1966939371
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Noticed this in the release notes:
+> diff --git a/pkgs/by-name/wa/waydroid-helper/package.nix b/pkgs/by-name/wa/waydroid-helper/package.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    substituteInPlace dbus/meson.build \
+> +      --replace-fail "dbus_policy_dir," "'${placeholder "out"}/share/dbus-1/system.d'," \
+> +      --replace-fail "dbus_service_dir," "'${placeholder "out"}/share/dbus-1/system-services',"
+> +    substituteInPlace systemd/meson.build \
+> +      --replace-fail ": systemd_system_unit_dir" ": '${placeholder "out"}/lib/systemd/system'" \
+> +      --replace-fail ": systemd_user_unit_dir" ": '${placeholder "out"}/lib/sysusers.d'"
 
-https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere-sdks-tools/8-0/release-notes/vmware-ovf-tool/vmware-ovf-tool-463-release-notes.html
-
-> These constituent open source components were upgraded: openssl to version 3.0.13 (and 1.0.2zj for Apache Xerces), curl to 8.7, nghttp2 to 1.61, and zlib to 1.3.1.
-
-The macOS version still looks for an OpenSSL 1 binary. :-(
+You could also just use "$out" by itself.
+`placeholder` is only required if you're working with nix expressions instead of build scripts.

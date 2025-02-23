@@ -1,47 +1,80 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qdrant: 1.12.1 -> 1.13.4
-Date: Sun, 23 Feb 2025 08:10:42 +0000
-Message-ID: <384456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qdrant: refactor
+Date: Sun, 23 Feb 2025 08:10:43 +0000
+Message-ID: <384456.patch.73bd4afeffe9@nixpkgs.nixlore.dev>
+In-Reply-To: <384456@nixpkgs.nixlore.dev>
+References: <384456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384456/commits/73bd4afeffe9962ad07f2e865e87839c031690e4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/qdrant/qdrant/releases/tag/v1.13.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/search/qdrant/default.nix | 30 +++++++++++---------------
+ 1 file changed, 13 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384456
-base-commit: 13d78630b86bc0fb8b6c871aaed684dc7a14689c
+diff --git a/pkgs/servers/search/qdrant/default.nix b/pkgs/servers/search/qdrant/default.nix
+index e86b1d85ac72..2b1d6deade5f 100644
+--- a/pkgs/servers/search/qdrant/default.nix
++++ b/pkgs/servers/search/qdrant/default.nix
+@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage rec {
+     owner = "qdrant";
+     repo = "qdrant";
+     tag = "v${version}";
+-    sha256 = "sha256-q99roKqeC8lra29gyJertJLnVNFvKRFZ2agREvHZx6k=";
++    hash = "sha256-q99roKqeC8lra29gyJertJLnVNFvKRFZ2agREvHZx6k=";
+   };
+ 
+   cargoLock = {
+@@ -31,6 +31,12 @@ rustPlatform.buildRustPackage rec {
+     };
+   };
+ 
++  nativeBuildInputs = [
++    protobuf
++    rustPlatform.bindgenHook
++    pkg-config
++  ];
++
+   buildInputs =
+     [
+       openssl
+@@ -41,29 +47,19 @@ rustPlatform.buildRustPackage rec {
+       SystemConfiguration
+     ];
+ 
+-  nativeBuildInputs = [
+-    protobuf
+-    rustPlatform.bindgenHook
+-    pkg-config
+-  ];
+-
+-  env = {
+-    # Needed to get openssl-sys to use pkg-config.
+-    OPENSSL_NO_VENDOR = 1;
+-  };
++  # Needed to get openssl-sys to use pkg-config.
++  env.OPENSSL_NO_VENDOR = 1;
+ 
+-  passthru = {
+-    updateScript = nix-update-script { };
+-  };
++  passthru.updateScript = nix-update-script { };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Vector Search Engine for the next generation of AI applications";
+     longDescription = ''
+       Expects a config file at config/config.yaml with content similar to
+       https://github.com/qdrant/qdrant/blob/master/config/config.yaml
+     '';
+     homepage = "https://github.com/qdrant/qdrant";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ dit7ya ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ dit7ya ];
+   };
+ }

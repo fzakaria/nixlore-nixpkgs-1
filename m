@@ -1,47 +1,85 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radamsa: 0.6 -> 0.7
-Date: Sun, 23 Feb 2025 07:59:10 +0000
-Message-ID: <384451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radamsa: 0.6 -> 0.7
+Date: Sun, 23 Feb 2025 07:59:11 +0000
+Message-ID: <384451.patch.74dfd23b0a8f@nixpkgs.nixlore.dev>
+In-Reply-To: <384451@nixpkgs.nixlore.dev>
+References: <384451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384451/commits/74dfd23b0a8ff5c03409fe2641766243167d7134
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/akihe/radamsa/-/tags/v0.7
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ra/radamsa/package.nix | 28 +++++++++++++++++++++-------
+ 1 file changed, 21 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384451
-base-commit: 6c345787fc49ba7d7e06db1de898b26f5563fefd
+diff --git a/pkgs/by-name/ra/radamsa/package.nix b/pkgs/by-name/ra/radamsa/package.nix
+index 36d5870b231a..e12901f55613 100644
+--- a/pkgs/by-name/ra/radamsa/package.nix
++++ b/pkgs/by-name/ra/radamsa/package.nix
+@@ -10,26 +10,36 @@ let
+   # Fetch explicitly, otherwise build will try to do so
+   owl = fetchurl {
+     name = "ol.c.gz";
+-    url = "https://gitlab.com/owl-lisp/owl/uploads/0d0730b500976348d1e66b4a1756cdc3/ol-0.1.19.c.gz";
+-    sha256 = "0kdmzf60nbpvdn8j3l51i9lhcwfi4aw1zj4lhbp4adyg8n8pp4c6";
++    url = "https://haltp.org/files/ol-0.2.2.c.gz";
++    hash = "sha256-/KhdrjaRAQhZjYpKJE33qMJxnngDrEbScHYuzkrvxVw=";
++  };
++  hex = fetchFromGitLab {
++    owner = "owl-lisp";
++    repo = "hex";
++    rev = "e95ebd38e4f7ef8e3d4e653f432e43ce0a804ca6";
++    hash = "sha256-OT04EGun8nKR6D55bMx8xj20dSFwxI7zP/8sdeFZAHQ=";
+   };
+ in
+ stdenv.mkDerivation rec {
+   pname = "radamsa";
+-  version = "0.6";
++  version = "0.7";
+ 
+   src = fetchFromGitLab {
+     owner = "akihe";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0mi1mwvfnlpblrbmp0rcyf5p74m771z6nrbsly6cajyn4mlpmbaq";
++    repo = "radamsa";
++    tag = "v${version}";
++    hash = "sha256-cwTE+8mZujuVbm8vOpqGWCAYMwrWUXzLP7k3y7UoKtU=";
+   };
+ 
+   patchPhase = ''
+     substituteInPlace ./tests/bd.sh  \
+-      --replace "/bin/echo" echo
++      --replace-fail "/bin/echo" echo
++    substituteInPlace Makefile  \
++      --replace-fail "cd lib && git clone https://gitlab.com/owl-lisp/hex.git" ""
+ 
+     ln -s ${owl} ol.c.gz
++    mkdir lib
++    ln -s ${hex} lib/hex
+ 
+     patchShebangs tests
+   '';
+@@ -40,14 +50,18 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeCheckInputs = [ bash ];
++
+   doCheck = true;
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "General purpose fuzzer";
+     mainProgram = "radamsa";
+     longDescription = "Radamsa is a general purpose data fuzzer. It reads data from given sample files, or standard input if none are given, and outputs modified data. It is usually used to generate malformed data for testing programs.";
+     homepage = "https://gitlab.com/akihe/radamsa";
+     maintainers = [ ];
++    license = lib.licenses.mit;
+     platforms = lib.platforms.all;
+   };
+ }

@@ -1,87 +1,199 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.jinja2-humanize-extension: init at 0.4.0
-Date: Sun, 23 Feb 2025 10:54:52 +0000
-Message-ID: <384484.patch.aaa5a6f96bc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] prefect: init at 3.2.7
+Date: Sun, 23 Feb 2025 10:54:53 +0000
+Message-ID: <384484.patch.18233063318d@nixpkgs.nixlore.dev>
 In-Reply-To: <384484@nixpkgs.nixlore.dev>
 References: <384484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384484/commits/aaa5a6f96bc50d2adfd70ae6ee0bf3615c27c6e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384484/commits/18233063318dcc38c910da8ce22cef26ebd9c438
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jinja2-humanize: add tests
+prefect: use python3Packages
 ---
- .../jinja2-humanize-extension/default.nix     | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/jinja2-humanize-extension/default.nix
+ pkgs/by-name/pr/prefect/package.nix | 173 ++++++++++++++++++++++++++++
+ 1 file changed, 173 insertions(+)
+ create mode 100644 pkgs/by-name/pr/prefect/package.nix
 
-diff --git a/pkgs/development/python-modules/jinja2-humanize-extension/default.nix b/pkgs/development/python-modules/jinja2-humanize-extension/default.nix
+diff --git a/pkgs/by-name/pr/prefect/package.nix b/pkgs/by-name/pr/prefect/package.nix
 new file mode 100644
-index 000000000000..03bc08cec638
+index 000000000000..52c734533609
 --- /dev/null
-+++ b/pkgs/development/python-modules/jinja2-humanize-extension/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/by-name/pr/prefect/package.nix
+@@ -0,0 +1,173 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  humanize,
-+  jinja2,
-+  pytestCheckHook,
++  python3Packages,
++  fetchPypi,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "jinja2-humanize-extension";
-+  version = "0.4.0";
++python3Packages.buildPythonApplication rec {
++  pname = "prefect";
++  version = "3.2.7";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "metwork-framework";
-+    repo = "jinja2_humanize_extension";
-+    tag = "v${version}";
-+    hash = "sha256-bSSwPCPLIWIRhIgaSwHnVTj5mpvwn259GXYeGr5NHBQ=";
++  # Trying to install from source is challenging
++  # the packaging is using versioningit and looking for
++  # .git directory
++  # Source will be missing sdist, uv.lock, ui artefacts ...
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-4kwGrKvDihBi6Gcvcf6ophNI6GGd+M4qR0nnu/AUK1Q=";
 +  };
 +
-+  build-system = [
-+    setuptools
++  pythonRelaxDeps = [
++    "websockets"
 +  ];
 +
-+  dependencies = [
++  build-system = with python3Packages; [
++    hatchling
++    versioningit
++  ];
++
++  dependencies = with python3Packages; [
++    aiosqlite
++    alembic
++    anyio
++    apprise
++    asgi-lifespan
++    asyncpg
++    cachetools
++    click
++    cloudpickle
++    coolname
++    cryptography
++    dateparser
++    docker
++    exceptiongroup
++    fastapi
++    fsspec
++    graphviz
++    griffe
++    httpcore
++    httpx
 +    humanize
++    importlib-metadata
 +    jinja2
++    jinja2-humanize-extension
++    jsonpatch
++    jsonschema
++    opentelemetry-api
++    orjson
++    packaging
++    pathspec
++    pendulum
++    prometheus-client
++    pydantic
++    pydantic-core
++    pydantic-extra-types
++    pydantic-settings
++    python-dateutil
++    python-slugify
++    python-socks
++    pytz
++    pyyaml
++    readchar
++    rfc3339-validator
++    rich
++    ruamel-yaml
++    sniffio
++    sqlalchemy
++    toml
++    typer
++    typing-extensions
++    ujson
++    uvicorn
++    websockets
 +  ];
 +
-+  pythonImportsCheck = [
-+    "jinja2_humanize_extension"
-+  ];
++  optional-dependencies = with python3Packages; {
++    aws = [
++      # prefect-aws
++    ];
++    azure = [
++      # prefect-azure
++    ];
++    bitbucket = [
++      # prefect-bitbucket
++    ];
++    dask = [
++      # prefect-dask
++    ];
++    databricks = [
++      # prefect-databricks
++    ];
++    dbt = [
++      # prefect-dbt
++    ];
++    docker = [
++      # prefect-docker
++    ];
++    email = [
++      # prefect-email
++    ];
++    gcp = [
++      # prefect-gcp
++    ];
++    github = [
++      # prefect-github
++    ];
++    gitlab = [
++      # prefect-gitlab
++    ];
++    kubernetes = [
++      # prefect-kubernetes
++    ];
++    otel = [
++      opentelemetry-distro
++      opentelemetry-exporter-otlp
++      opentelemetry-instrumentation
++      opentelemetry-instrumentation-logging
++      opentelemetry-test-utils
++    ];
++    ray = [
++      # prefect-ray
++    ];
++    redis = [
++      # prefect-redis
++    ];
++    shell = [
++      # prefect-shell
++    ];
++    slack = [
++      # prefect-slack
++    ];
++    snowflake = [
++      # prefect-snowflake
++    ];
++    sqlalchemy = [
++      # prefect-sqlalchemy
++    ];
++  };
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
++  # Tests are not included in the pypi source
++  doCheck = false;
++  # nativeCheckInputs = (
++  #   with python3Packages;
++  #   [
++  #     pytestCheckHook
++  #     pytest-asyncio
++  #     pytest-cov
++  #     pytest-env
++  #     # pytest-flakefinder
++  #     pytest-mypy-plugins
++  #     pytest-timeout
++  #     pytest-xdist
++  #   ]
++  # );
 +
 +  meta = {
-+    description = "A jinja2 extension to use humanize library inside jinja2 templates";
-+    homepage = "https://github.com/metwork-framework/jinja2_humanize_extension";
-+    changelog = "https://github.com/metwork-framework/jinja2_humanize_extension/blob/${src.tag}/CHANGELOG.md";
-+    license = lib.licenses.bsd3;
++    description = "Prefect is a workflow orchestration framework for building resilient data pipelines in Python";
++    homepage = "https://github.com/PrefectHQ/prefect";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ happysalada ];
++    mainProgram = "prefect";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c7bea2c22951..493b73f6c234 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6733,6 +6733,8 @@ self: super: with self; {
- 
-   jinja2-git = callPackage ../development/python-modules/jinja2-git { };
- 
-+  jinja2-humanize-extension = callPackage ../development/python-modules/jinja2-humanize-extension { };
-+
-   jinja2-pluralize = callPackage ../development/python-modules/jinja2-pluralize { };
- 
-   jinja2-strcase = callPackage ../development/python-modules/jinja2-strcase { };

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liquid-dsp: don't leak impure builder cpu extensions into the build
-Date: Sun, 23 Feb 2025 19:02:12 +0000
-Message-ID: <384350.c2677064091@nixpkgs.nixlore.dev>
-In-Reply-To: <384350@nixpkgs.nixlore.dev>
-References: <384350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: 0-unstable-2025-02-13 -> 0-unstable-2025-02-23
+Date: Sun, 23 Feb 2025 19:03:39 +0000
+Message-ID: <384550.merged.1740337419@nixpkgs.nixlore.dev>
+In-Reply-To: <384550@nixpkgs.nixlore.dev>
+References: <384550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384350#issuecomment-2677064091
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384550
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2265
+Merged into master as ffa3da3176778c8b37ef63be3b055738a9411024.

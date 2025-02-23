@@ -1,20 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] miniflux: 2.2.5 -> 2.2.6
-Date: Sun, 23 Feb 2025 17:25:23 +0000
-Message-ID: <384562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miniflux: 2.2.5 -> 2.2.6
+Date: Sun, 23 Feb 2025 17:25:24 +0000
+Message-ID: <384562.patch.5f153a2c4509@nixpkgs.nixlore.dev>
+In-Reply-To: <384562@nixpkgs.nixlore.dev>
+References: <384562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384562/commits/5f153a2c45095d746bbb1061606541004d8e53eb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #384428.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 53739ec43a544e7a10c74924634460cb769d80c7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/384562
-base-commit: b412cc7b49af717b7b7329af2d8de7b685ba35b5
+ pkgs/by-name/mi/miniflux/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mi/miniflux/package.nix b/pkgs/by-name/mi/miniflux/package.nix
+index aac494dea0de..68d99d27d286 100644
+--- a/pkgs/by-name/mi/miniflux/package.nix
++++ b/pkgs/by-name/mi/miniflux/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule rec {
+   pname = "miniflux";
+-  version = "2.2.5";
++  version = "2.2.6";
+ 
+   src = fetchFromGitHub {
+     owner = "miniflux";
+     repo = "v2";
+     tag = version;
+-    hash = "sha256-jyGkuLGdf+nZnjSXHdq/tUX1SmnJ/6RNzDMeqA7BoHs=";
++    hash = "sha256-N0WAdfxToVF93ICGpDstQig3aGz2lAzJz1nf4tSvxAY=";
+   };
+ 
+-  vendorHash = "sha256-clqYjf7aObHaUmjX81czF+DJd5Ka0ZXHvw37f0mzA1I=";
++  vendorHash = "sha256-AG3NNqwpaTctvgOEZ2SarsMK4SRgzWxf+j9N4wwKKB4=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

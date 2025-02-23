@@ -1,15 +1,15 @@
-From: "DaGenix" <DaGenix@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vigra: Fix compiling on LLVM 19
-Date: Sun, 23 Feb 2025 18:42:23 +0000
-Message-ID: <384435.c2677056369@nixpkgs.nixlore.dev>
-In-Reply-To: <384435@nixpkgs.nixlore.dev>
-References: <384435@nixpkgs.nixlore.dev>
+Subject: Re: nixos/vaultwarden: systemd hardening breaks sendmail integration
+Date: Sun, 23 Feb 2025 18:48:41 +0000
+Message-ID: <384535.c2677058675@nixpkgs.nixlore.dev>
+In-Reply-To: <384535@nixpkgs.nixlore.dev>
+References: <384535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384435#issuecomment-2677056369
-X-GitHub-Login: DaGenix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384535#issuecomment-2677058675
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @ShamrockLee and @paparodeo ! I have updated the PR to vendor the patches.
+#384580

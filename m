@@ -1,25 +1,27 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pyopenssl: 24.3.0 -> 25.0.0
-Date: Sun, 23 Feb 2025 08:06:25 +0000
-Message-ID: <383868.rc1966701687@nixpkgs.nixlore.dev>
-In-Reply-To: <383868.rc1966658982@nixpkgs.nixlore.dev>
-References: <383868@nixpkgs.nixlore.dev> <383868.rc1966658982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/radarr,lidarr,readarr,whisparr,prowlarr: add settings option
+Date: Sun, 23 Feb 2025 08:50:28 +0000
+Message-ID: <384052.rc1966713489@nixpkgs.nixlore.dev>
+In-Reply-To: <384052.rc1966615440@nixpkgs.nixlore.dev>
+References: <384052@nixpkgs.nixlore.dev> <384052.rc1966615440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383868#discussion_r1966701687
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384052#discussion_r1966713489
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyopenssl/default.nix b/pkgs/development/python-modules/pyopenssl/default.nix
-> @@ -31,6 +32,12 @@ buildPythonPackage rec {
->      "doc"
->    ];
->  
-> +  patches = [
-> +    # fix for oauth2client used by google-cloud-sdk
-> +    # see: https://github.com/googleapis/google-api-python-client/issues/2554
-> +    ./revert-1374-Remove-APIs-that-have-been-deprecated-for-a-year.patch
+> diff --git a/nixos/modules/services/misc/servarr/settings-options.nix b/nixos/modules/services/misc/servarr/settings-options.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +      '';
+> +      default = { };
+> +      description = ''
+> +        Attribute set of arbitrary config options.
+> +        Please consult the documentation at the [wiki](https://wiki.servarr.com/useful-tools#using-environment-variables-for-config).
+> +
+> +        WARNING: this configuration is stored in the world-readable Nix store!
+> +        Use [](#opt-services.${name}.environmentFiles) if it contains a secret.
 
-Oppened the separate PR as suggested in comment below.
+done

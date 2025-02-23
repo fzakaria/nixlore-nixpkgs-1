@@ -1,63 +1,47 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "wspyams" <wspyams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pwlf: 2.4.0 -> 2.5.1
-Date: Sun, 23 Feb 2025 21:03:51 +0000
-Message-ID: <384594.c2677115126@nixpkgs.nixlore.dev>
-In-Reply-To: <384594@nixpkgs.nixlore.dev>
-References: <384594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cxxopts: set C++ std to 17 to fix building with icu4c-76.1
+Date: Sun, 23 Feb 2025 21:04:24 +0000
+Message-ID: <384606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384594#issuecomment-2677115126
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384606
+X-GitHub-Login: wspyams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
->   variance = np.dot(e, e) / (ny - nb)
-       > /private/tmp/nix-build-python3.12-pwlf-2.5.0.drv-0/source/pwlf/pwlf.py:1471: RuntimeWarning: invalid value encountered in multiply
-       >   pre_var = variance * np.dot(
-       > .................
-       > ======================================================================
-       > ERROR: test_float128 (tests.tests.TestEverything.test_float128)
-       > ----------------------------------------------------------------------
-       > Traceback (most recent call last):
-       >   File "/private/tmp/nix-build-python3.12-pwlf-2.5.0.drv-0/source/tests/tests.py", line 583, in test_float128
-       >     np.linspace(0, 10, 3, dtype=np.float128),
-       >                                 ^^^^^^^^^^^
-       >   File "/nix/store/1qdjbsbqq9vlbn9g0amydwi4ldmwkn9m-python3.12-numpy-2.2.2/lib/python3.12/site-packages/numpy/__init__.py", line 414, in __getattr__
-       >     raise AttributeError("module {!r} has no attribute "
-       > AttributeError: module 'numpy' has no attribute 'float128'. Did you mean: 'float16'?
-       >
-       > ----------------------------------------------------------------------
-       > Ran 62 tests in 12.332s
-       >
-       > FAILED (errors=1)
-       For full logs, run 'nix log /nix/store/lpsk8my7sa2crl0zaz16d3f9p200cnh5-python3.12-pwlf-2.5.0.drv'.
-error: builder for '/nix/store/n8r8z43xn27gzzsyyhs71b7i8xsdk7rk-python3.13-pwlf-2.5.0.drv' failed with exit code 1;
-       last 25 log lines:
-       >                        ...
-       >                        [ 2.286e-01  7.723e-01]
-       >                        [ 2.288e-01  7.703e-01]]
-       >  population_energies: [ 8.873e-01  8.894e-01 ...  8.884e-01  8.884e-01]
-       > ....../private/tmp/nix-build-python3.13-pwlf-2.5.0.drv-0/source/pwlf/pwlf.py:1461: RuntimeWarning: divide by zero encountered in scalar divide
-       >   variance = np.dot(e, e) / (ny - nb)
-       > /private/tmp/nix-build-python3.13-pwlf-2.5.0.drv-0/source/pwlf/pwlf.py:1471: RuntimeWarning: invalid value encountered in multiply
-       >   pre_var = variance * np.dot(
-       > .................
-       > ======================================================================
-       > ERROR: test_float128 (tests.tests.TestEverything.test_float128)
-       > ----------------------------------------------------------------------
-       > Traceback (most recent call last):
-       >   File "/private/tmp/nix-build-python3.13-pwlf-2.5.0.drv-0/source/tests/tests.py", line 583, in test_float128
-       >     np.linspace(0, 10, 3, dtype=np.float128),
-       >                                 ^^^^^^^^^^^
-       >   File "/nix/store/km2m3g1ld3ifc3rzmsb2sbimn7qgwq8h-python3.13-numpy-2.2.2/lib/python3.13/site-packages/numpy/__init__.py", line 414, in __getattr__
-       >     raise AttributeError("module {!r} has no attribute "
-       >                          "{!r}".format(__name__, attr))
-       > AttributeError: module 'numpy' has no attribute 'float128'. Did you mean: 'float16'?
-       >
-       > ----------------------------------------------------------------------
-       > Ran 62 tests in 12.737s
-       >
-       > FAILED (errors=1)
-```
+Fixes a build failure in `cxxopts-3.2.1` caused by incompatibility with `icu4c-76.1`, which requires at least C++14 due to its use of `std::u16string_view`. The default C++ standard was C++11, leading to compilation errors.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384606
+base-commit: b8af00342ca96dcd21f6554b689f05e90ed6b894

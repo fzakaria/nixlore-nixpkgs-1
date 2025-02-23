@@ -1,15 +1,15 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tun2proxy: 0.6.0 -> 0.6.6
-Date: Sun, 23 Feb 2025 21:20:19 +0000
-Message-ID: <368023.closed.1740345619@nixpkgs.nixlore.dev>
-In-Reply-To: <368023@nixpkgs.nixlore.dev>
-References: <368023@nixpkgs.nixlore.dev>
+Subject: Re: Using `finalAttrs.src.tag` breaks if `src` is overriden to use `rev`
+Date: Sun, 23 Feb 2025 21:23:29 +0000
+Message-ID: <367739.c2677124150@nixpkgs.nixlore.dev>
+In-Reply-To: <367739@nixpkgs.nixlore.dev>
+References: <367739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368023
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367739#issuecomment-2677124150
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It seems like @r-ryantm PRs started using `src.tag` in `changelog` (I saw it in #384609).

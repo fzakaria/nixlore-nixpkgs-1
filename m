@@ -1,15 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] floorp: 11.23.0 -> 11.23.1
-Date: Sun, 23 Feb 2025 14:19:58 +0000
-Message-ID: <383960.merged.1740320398@nixpkgs.nixlore.dev>
-In-Reply-To: <383960@nixpkgs.nixlore.dev>
-References: <383960@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_bitwig:_5.2.7_=E2=86=92_5.3.1?=
+Date: Sun, 23 Feb 2025 14:20:31 +0000
+Message-ID: <383776.r2635608588@nixpkgs.nixlore.dev>
+In-Reply-To: <383776@nixpkgs.nixlore.dev>
+References: <383776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383960
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383776#pullrequestreview-2635608588
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as b412cc7b49af717b7b7329af2d8de7b685ba35b5.
+Approved.
+
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>

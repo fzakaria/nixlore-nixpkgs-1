@@ -1,40 +1,15 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] git-workspace: nixfmt
-Date: Sun, 23 Feb 2025 10:46:15 +0000
-Message-ID: <384478.patch.6a9acff30025@nixpkgs.nixlore.dev>
-In-Reply-To: <384478@nixpkgs.nixlore.dev>
-References: <384478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.88.6 -> 3.88.12
+Date: Sun, 23 Feb 2025 10:47:47 +0000
+Message-ID: <384341.merged.1740307667@nixpkgs.nixlore.dev>
+In-Reply-To: <384341@nixpkgs.nixlore.dev>
+References: <384341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384478/commits/6a9acff30025da541d39c68cf95b0bf1d5f40204
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384341
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 82bc5bbd5b1cbf55bdb61912baed1f50bc46299f)
----
- pkgs/by-name/gi/git-workspace/package.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/gi/git-workspace/package.nix b/pkgs/by-name/gi/git-workspace/package.nix
-index 402cc4c7671e..1d8ef47ff0d0 100644
---- a/pkgs/by-name/gi/git-workspace/package.nix
-+++ b/pkgs/by-name/gi/git-workspace/package.nix
-@@ -1,9 +1,10 @@
--{ lib
--, fetchFromGitHub
--, rustPlatform
--, pkg-config
--, openssl
--, nix-update-script
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  pkg-config,
-+  openssl,
-+  nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage rec {
+Merged into master as 661c8240b4df662bcae1e124b8d7c2fc45beeccb.

@@ -1,73 +1,63 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python313Packages.qcs-sdk-python: 0.21.4 -> 0.21.12
-Date: Sun, 23 Feb 2025 02:52:53 +0000
-Message-ID: <384412.patch.65981df52bb8@nixpkgs.nixlore.dev>
-In-Reply-To: <384412@nixpkgs.nixlore.dev>
-References: <384412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs: fix cross compilation for non-emulatable platforms
+Date: Sun, 23 Feb 2025 02:54:57 +0000
+Message-ID: <384413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384412/commits/65981df52bb82827db8556e0ece66d7bef0f0398
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384413
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rigetti/qcs-sdk-rust/compare/refs/tags/python/v0.21.4...0.21.12
+This was tested x86_64-linux -> x86_64-freebsd. It works by injecting the tools that would otherwise be run at build time for the same executables extracted from a native build.
 
-Changelog: https://github.com/rigetti/qcs-sdk-rust/blob/python/v0.21.12/crates/python/CHANGELOG.md
+Without this, there are multiple issues:
+a) It will fail to start building since there are naming conflicts
+   between the "host" (build system) and "normal" (host system) object
+   files. This is resolved with a patch from buildroot.
+b) It will then still fail to build since it will still try to build the
+   "host" objects, with a host compiler, but it will use the
+   configuration flags for the "target" OS. This is resolved by
+   importing the executables that would otherwise be run on the build
+   system from the intermediate stage of a native build, saved in a new
+   "dev" output. We also fake the "host" compiler as a tool which simply
+   touches its outputs.
+c) Finally, there is a clang bug which causes a static assert that
+   something is trivially copyable to fire as a false positive. We
+   remove this check with a patch from rubyjs.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+  - [x] x86_64-freebsd (cross)
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/qcs-sdk-python/default.nix     | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qcs-sdk-python/default.nix b/pkgs/development/python-modules/qcs-sdk-python/default.nix
-index 4f3d4ac0e538..1dba755dab02 100644
---- a/pkgs/development/python-modules/qcs-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/qcs-sdk-python/default.nix
-@@ -18,26 +18,24 @@
- 
- buildPythonPackage rec {
-   pname = "qcs-sdk-python";
--  version = "0.21.4";
-+  version = "0.21.12";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "rigetti";
-     repo = "qcs-sdk-rust";
--    rev = "python/v${version}";
--    hash = "sha256-PIU/JPf4GcTl0LeT+BkzZTRzKUQT2BvNzBWP9+/RCKM=";
-+    tag = "python/v${version}";
-+    hash = "sha256-5tabdxMvYW0g2k48MTAm15+o/OI7yFyL19xirUBN7D4=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-j2qEjmmeUy+nqOrklGXW/tsGqNAs2SxuvVPW2ywXlsA=";
-+    hash = "sha256-YOBI0q7OsjFhoQUO2K4Q3CprcxHgJbTmg+klXj41p0o=";
-   };
- 
-   buildAndTestSubdir = "crates/python";
- 
--  build-system = [
-+  nativeBuildInputs = [
-     rustPlatform.cargoSetupHook
-     rustPlatform.maturinBuildHook
-   ];
-@@ -69,13 +67,14 @@ buildPythonPackage rec {
-     "test_conjugate_pauli_by_clifford"
-     "test_execute_qvm"
-     "test_generate_randomized_benchmark_sequence"
-+    "test_get_instruction_set_actitecture_public"
-     "test_get_report"
-     "test_get_version_info"
-     "test_list_quantum_processors_timeout"
-   ];
- 
-   meta = {
--    changelog = "https://github.com/rigetti/qcs-sdk-rust/blob/${src.rev}/crates/python/CHANGELOG.md";
-+    changelog = "https://github.com/rigetti/qcs-sdk-rust/blob/${src.tag}/crates/python/CHANGELOG.md";
-     description = "Python interface for the QCS Rust SDK";
-     homepage = "https://github.com/rigetti/qcs-sdk-rust/tree/main/crates/python";
-     license = lib.licenses.asl20;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384413
+base-commit: 2443e179dac471e66f4b70fc385f400b3c25d2b0

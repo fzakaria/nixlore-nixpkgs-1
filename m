@@ -1,19 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xmlsec: reformat and fix test
-Date: Sun, 23 Feb 2025 16:12:38 +0000
-Message-ID: <384534.rc1966825719@nixpkgs.nixlore.dev>
-In-Reply-To: <384534.patch.ffbe04dd2ddd@nixpkgs.nixlore.dev>
-References: <384534@nixpkgs.nixlore.dev> <384534.patch.ffbe04dd2ddd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyvo: 1.6 -> 1.6.1
+Date: Sun, 23 Feb 2025 16:12:46 +0000
+Message-ID: <384259.r2635661521@nixpkgs.nixlore.dev>
+In-Reply-To: <384259@nixpkgs.nixlore.dev>
+References: <384259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384534#discussion_r1966825719
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384259#pullrequestreview-2635661521
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xm/xmlsec/package.nix b/pkgs/by-name/xm/xmlsec/package.nix
-> @@ -82,5 +118,4 @@ stdenv.mkDerivation rec {
->      maintainers = [ ];
+Approved.
 
-Wanna add yourself?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

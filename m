@@ -1,57 +1,24 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-rabbitmq-exporter: 1.0.0-RC19 -> 1.0.0
-Date: Sun, 23 Feb 2025 07:40:56 +0000
-Message-ID: <384450.patch.4acb8d380f1c@nixpkgs.nixlore.dev>
-In-Reply-To: <384450@nixpkgs.nixlore.dev>
-References: <384450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vigra: Fix compiling on LLVM 19
+Date: Sun, 23 Feb 2025 07:57:53 +0000
+Message-ID: <384435.rc1966700159@nixpkgs.nixlore.dev>
+In-Reply-To: <384435.patch.23baba69f6dc@nixpkgs.nixlore.dev>
+References: <384435@nixpkgs.nixlore.dev> <384435.patch.23baba69f6dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384450/commits/4acb8d380f1c4800b132488c3980444df4622fba
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384435#discussion_r1966700159
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../monitoring/prometheus/rabbitmq-exporter.nix      | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/development/libraries/vigra/default.nix b/pkgs/development/libraries/vigra/default.nix
+> @@ -28,6 +29,20 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-ZmHj1BSyoMBCuxI5hrRiBEb5pDUsGzis+T5FSX27UN8=";
+>    };
+>  
+> +  patches = [
+> +    # Fix compilation on LLVM 19 - https://github.com/ukoethe/vigra/pull/592
+> +    (fetchpatch {
 
-diff --git a/pkgs/servers/monitoring/prometheus/rabbitmq-exporter.nix b/pkgs/servers/monitoring/prometheus/rabbitmq-exporter.nix
-index 87144e1c6bdb..e0a02611f5eb 100644
---- a/pkgs/servers/monitoring/prometheus/rabbitmq-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/rabbitmq-exporter.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "rabbitmq_exporter";
--  version = "1.0.0-RC19";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "kbudde";
-     repo = "rabbitmq_exporter";
--    rev = "v${version}";
--    hash = "sha256-31A0afmARdHxflR3n59DaqmLpTXws4OqROHfnc6cLKw=";
-+    tag = "v${version}";
-+    hash = "sha256-A6pBhfH+BK+0QQUl7H1y7TLd5hSaSyGCvR4Br/3DaN4=";
-   };
- 
--  vendorHash = "sha256-ER0vK0xYUbQT3bqUosQMFT7HBycb3U8oI4Eak72myzs=";
-+  vendorHash = "sha256-O/3y3FwFp4gUFN8OmVeoHU6yJZYng7rU9VeDcCwWayI=";
- 
-   ldflags = [
-     "-s"
-@@ -27,11 +27,11 @@ buildGoModule rec {
-     "-skip=TestWholeApp|TestExporter"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Prometheus exporter for RabbitMQ";
-     mainProgram = "rabbitmq_exporter";
-     homepage = "https://github.com/kbudde/rabbitmq_exporter";
--    license = licenses.mit;
-+    license = lib.licenses.mit;
-     maintainers = [ ];
-   };
- }
+Could we use `fetchpatch2` and update the hash?

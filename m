@@ -1,38 +1,52 @@
-From: "Paul Meyer" <katexochen0@gmail.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] go_1_23: 1.23.5 -> 1.23.6
-Date: Sun, 23 Feb 2025 15:58:19 +0000
-Message-ID: <384543.patch.ee662996019e@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] qt6: backport patches recommended by KDE folks
+Date: Sun, 23 Feb 2025 15:58:20 +0000
+Message-ID: <384543.patch.d2274755d785@nixpkgs.nixlore.dev>
 In-Reply-To: <384543@nixpkgs.nixlore.dev>
 References: <384543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384543/commits/ee662996019e6c63d66ea1d87cb955663736305b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384543/commits/d2274755d785233550c34ec20b0f03a553d3387a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <katexochen0@gmail.com>
-(cherry picked from commit 899caf80aade72824f83e0398987df2ad71aff16)
+(cherry picked from commit 6c2df6415e61504e335afcc758a2cc6a71afafc7)
 ---
- pkgs/development/compilers/go/1.23.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/qt-6/modules/qtbase/default.nix     | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/pkgs/development/compilers/go/1.23.nix b/pkgs/development/compilers/go/1.23.nix
-index 4abc23954624..29059f256bbb 100644
---- a/pkgs/development/compilers/go/1.23.nix
-+++ b/pkgs/development/compilers/go/1.23.nix
-@@ -50,11 +50,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "go";
--  version = "1.23.5";
-+  version = "1.23.6";
+diff --git a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
+index 3463ff0555ef..041882629ced 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
+@@ -81,6 +81,7 @@
+   libGLSupported ? stdenv.hostPlatform.isLinux,
+   libGL,
+   qttranslations ? null,
++  fetchpatch,
+ }:
  
-   src = fetchurl {
-     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-pvP0u9PmvdYm95tmjyEvu1ZJ2vdQhPt5tnigrk2XQjs=";
-+    hash = "sha256-A5xbBOZSedrO7opvcecL0Fz1uAF4K293xuGeLtBREiI=";
-   };
+ let
+@@ -229,6 +230,20 @@ stdenv.mkDerivation rec {
+     ./qmlimportscanner-import-path.patch
+     # don't pass qtbase's QML directory to qmlimportscanner if it's empty
+     ./skip-missing-qml-directory.patch
++
++    # FIXME: 6.8.3 backports recommended by KDE
++    (fetchpatch {
++      url = "https://invent.kde.org/qt/qt/qtbase/-/commit/12d4bf1ab52748cb84894f50d437064b439e0b7d.patch";
++      hash = "sha256-HBwmQyAyaJh+in50Kd+mMa/6t+GZC3UmQWSe7Ugvn2Y=";
++    })
++    (fetchpatch {
++      url = "https://invent.kde.org/qt/qt/qtbase/-/commit/2ef615228bba9a8eb282437bfb7472f925610e89.patch";
++      hash = "sha256-pkKA7o7er9n5mu8EfJsjs8NeEq/SlKpEoRZwsDor1+c=";
++    })
++    (fetchpatch {
++      url = "https://invent.kde.org/qt/qt/qtbase/-/commit/a43c7e58046604796aa69974ea1c5d3e2648c755.patch";
++      hash = "sha256-4KJn7RTpSi8IFUElt3LEoMsuJmkYSf+bp2/Jmf42Ygs=";
++    })
+   ];
  
-   strictDeps = true;
+   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''

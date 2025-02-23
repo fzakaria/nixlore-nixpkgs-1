@@ -1,13 +1,13 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixos/iso-image: Consolidate ISOs Using Specialisations.
-Date: Sat, 22 Feb 2025 23:45:45 +0000
-Message-ID: <355893.rc1966626953@nixpkgs.nixlore.dev>
-In-Reply-To: <355893.patch.674a41e91344@nixpkgs.nixlore.dev>
-References: <355893@nixpkgs.nixlore.dev> <355893.patch.674a41e91344@nixpkgs.nixlore.dev>
+Date: Sun, 23 Feb 2025 01:09:40 +0000
+Message-ID: <355893.rc1966641970@nixpkgs.nixlore.dev>
+In-Reply-To: <355893.rc1966626953@nixpkgs.nixlore.dev>
+References: <355893@nixpkgs.nixlore.dev> <355893.rc1966626953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355893#discussion_r1966626953
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355893#discussion_r1966641970
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,7 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +        $kernel = $ARGV[$n];
 > +        die "$0: ‘--kernel’ requires an argument\n" unless defined $kernel;
 
-Maybe you should also handle the case where $kernel starts with -- ?
-```suggestion
-        die "$0: ‘--kernel’ requires an argument\n" unless defined $kernel && $kernel !~ /^--/;
-```
+@marcusramberg That's (effectively) already handled below, where the value of the `--kernel` argument is checked for validity. I would think the error `invalid kernel: '--root'` would be clear enough

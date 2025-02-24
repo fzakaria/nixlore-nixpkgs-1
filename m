@@ -1,17 +1,23 @@
 From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.nixpkgs-updaters-library: 1.1.0 -> 1.2.0
-Date: Mon, 24 Feb 2025 06:18:07 +0000
-Message-ID: <384625.r2636081273@nixpkgs.nixlore.dev>
-In-Reply-To: <384625@nixpkgs.nixlore.dev>
-References: <384625@nixpkgs.nixlore.dev>
+Date: Mon, 24 Feb 2025 06:18:28 +0000
+Message-ID: <384625.rc1967084259@nixpkgs.nixlore.dev>
+In-Reply-To: <384625.patch.ea99e68326ca@nixpkgs.nixlore.dev>
+References: <384625@nixpkgs.nixlore.dev> <384625.patch.ea99e68326ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384625#pullrequestreview-2636081273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384625#discussion_r1967084259
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/nixpkgs-updaters-library/default.nix b/pkgs/development/python-modules/nixpkgs-updaters-library/default.nix
+> @@ -74,7 +74,7 @@ buildPythonPackage rec {
+>    meta = {
+>      description = "Boilerplate-less updater library for Nixpkgs ecosystems";
+>      homepage = "https://github.com/PerchunPak/nixpkgs-updaters-library";
+> -    changelog = "https://github.com/PerchunPak/nixpkgs-updaters-library/blob/v${version}/CHANGELOG.md";
+> +    changelog = "https://github.com/PerchunPak/nixpkgs-updaters-library/blob/${src.tag}/CHANGELOG.md";
 
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Weird

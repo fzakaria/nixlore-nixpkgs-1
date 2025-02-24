@@ -1,37 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jalil-salame" <jalil-salame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.sgp4: 2.23 -> 2.24
-Date: Mon, 24 Feb 2025 08:00:37 +0000
-Message-ID: <384701.patch.6c7477e7687e@nixpkgs.nixlore.dev>
-In-Reply-To: <384701@nixpkgs.nixlore.dev>
-References: <384701@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_vimPlugins.crates-nvim_2025-02-07_=E2=86=92_v0.?= =?utf-8?q?6.0?=
+Date: Mon, 24 Feb 2025 08:10:27 +0000
+Message-ID: <384702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384701/commits/6c7477e7687e6099b19fb5034da7734f68f5f438
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384702
+X-GitHub-Login: jalil-salame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sgp4/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/sgp4/default.nix b/pkgs/development/python-modules/sgp4/default.nix
-index ce2826708c46..c6cc3dd08897 100644
---- a/pkgs/development/python-modules/sgp4/default.nix
-+++ b/pkgs/development/python-modules/sgp4/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "sgp4";
--  version = "2.23";
-+  version = "2.24";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-2K3cU6L7n4je5r/UAdKGWwFMwLV78s7mm97o2WhdVCk=";
-+    hash = "sha256-VlUknyduoj+9rp6IGrAdgkIChbRdx20NpPQk42R/g1I=";
-   };
- 
-   nativeCheckInputs = [ numpy ];
+- Unstable (25.05)
+
+### Package name
+
+vimPlugins.crates-nvim
+
+### Upstream version
+
+v0.6.0
+
+### Nixpkgs version
+
+2025-02-07
+
+### Changelog
+
+https://github.com/saecki/crates.nvim/releases/tag/v0.6.0
+
+### Notify maintainers
+
+@NixOS/neovim
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/384702

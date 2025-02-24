@@ -1,29 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.wasm_of_ocaml-compiler: init at 6.0.1
-Date: Mon, 24 Feb 2025 15:24:52 +0000
-Message-ID: <384029.rc1967869089@nixpkgs.nixlore.dev>
-In-Reply-To: <384029.patch.e06b770bf8f7@nixpkgs.nixlore.dev>
-References: <384029@nixpkgs.nixlore.dev> <384029.patch.e06b770bf8f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] signal-desktop(aarch64-linux): 7.36.0 -> 7.46.0-1 from COPR
+Date: Mon, 24 Feb 2025 15:30:28 +0000
+Message-ID: <384032.c2678817502@nixpkgs.nixlore.dev>
+In-Reply-To: <384032@nixpkgs.nixlore.dev>
+References: <384032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384029#discussion_r1967869089
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384032#issuecomment-2678817502
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/compiler-wasm.nix b/pkgs/development/tools/ocaml/js_of_ocaml/compiler-wasm.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    cmdliner
-> +    ppxlib
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-> +    js_of_ocaml
-
-```suggestion
-    js_of_ocaml-compiler
-```
+@ofborg test signal-desktop

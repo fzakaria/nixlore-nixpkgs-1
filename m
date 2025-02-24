@@ -1,47 +1,22 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.whenever: 0.6.17 -> 0.7.1
-Date: Mon, 24 Feb 2025 10:00:35 +0000
-Message-ID: <384726.patch.27169ac1b2f4@nixpkgs.nixlore.dev>
-In-Reply-To: <384726@nixpkgs.nixlore.dev>
-References: <384726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-24.11] openh264: 2.4.1 -> 2.6.0
+Date: Mon, 24 Feb 2025 10:02:59 +0000
+Message-ID: <384717.c2677930325@nixpkgs.nixlore.dev>
+In-Reply-To: <384717@nixpkgs.nixlore.dev>
+References: <384717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384726/commits/27169ac1b2f4103d340d9d4ed4255a41f6dc92c3
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384717#issuecomment-2677930325
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ariebovenberg/whenever/blob/refs/tags/0.7.1/CHANGELOG.rst
----
- pkgs/development/python-modules/whenever/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/whenever/default.nix b/pkgs/development/python-modules/whenever/default.nix
-index 9eecd2411182..3a0ed7705df0 100644
---- a/pkgs/development/python-modules/whenever/default.nix
-+++ b/pkgs/development/python-modules/whenever/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "whenever";
--  version = "0.6.17";
-+  version = "0.7.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -29,12 +29,12 @@ buildPythonPackage rec {
-     owner = "ariebovenberg";
-     repo = "whenever";
-     tag = version;
--    hash = "sha256-xXRP45YOnyT9pgJI0T7EBVi1RqORNEBgSIv9XOUvoV0=";
-+    hash = "sha256-hjPOK9h+JpU9xuGeLYYt6OMrBkK27YkDeN5Vfj6g0Ls=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src;
--    hash = "sha256-4+3yIXP2Og1BaxE91htC3drWFFVOEZZ9V9L/i3OQOVc=";
-+    hash = "sha256-LUzb2cTnJIlL9USAJv8eZ56TpWuoUjYepRps6SV+mBo=";
-   };
- 
-   build-system = [
+The PR's base branch is set to staging-next-24.11, but 1 commits from the staging-24.11 branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the staging-24.11 branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to staging-24.11
+- If the changes should go to the staging-next-24.11 branch, rebase your PR onto the merge base with the staging-next-24.11 branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging-next-24.11 HEAD) $(git merge-base upstream/staging-24.11 HEAD)
+  git rebase --onto a29d15ed8a864fc5ddc464f6f827251c168bb401 f01f0b04d5d825929ca667db018491eef66e16f2
+  git push --force-with-lease
+  ```

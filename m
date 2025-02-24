@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/avahi: only enable ipv6 when networking.enableIPv6 is true
-Date: Mon, 24 Feb 2025 16:19:55 +0000
-Message-ID: <384766.merged.1740413995@nixpkgs.nixlore.dev>
-In-Reply-To: <384766@nixpkgs.nixlore.dev>
-References: <384766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.mathcomp*: update stdlib dependencies
+Date: Mon, 24 Feb 2025 16:20:40 +0000
+Message-ID: <384770.c2678983287@nixpkgs.nixlore.dev>
+In-Reply-To: <384770@nixpkgs.nixlore.dev>
+References: <384770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384766
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384770#issuecomment-2678983287
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 245441e2a2dfd1bb8837894d0ec157f37052343b.
+@vbgl CI green both here and on https://github.com/coq-community/coq-nix-toolbox/pull/329

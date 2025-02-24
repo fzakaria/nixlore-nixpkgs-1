@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgsStatic.haskellPackages: fix TemplateHaskell
-Date: Mon, 24 Feb 2025 07:26:35 +0000
-Message-ID: <383165.c2677613947@nixpkgs.nixlore.dev>
-In-Reply-To: <383165@nixpkgs.nixlore.dev>
-References: <383165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixi: 0.40.3 -> 0.42.1
+Date: Mon, 24 Feb 2025 07:39:26 +0000
+Message-ID: <383075.c2677633499@nixpkgs.nixlore.dev>
+In-Reply-To: <383075@nixpkgs.nixlore.dev>
+References: <383075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383165#issuecomment-2677613947
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383075#issuecomment-2677633499
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably need to adjust the `isCross` condition for some cases like `ghcEnv` further down as well:
-
-https://github.com/NixOS/nixpkgs/pull/383165/files#diff-ecbb52cabde8d2b534840aec8171e96ab1df53c6c676570de3a881621daa25ceL786-L798
+I found it and I'll fix it from upstream

@@ -1,18 +1,28 @@
-From: "AmazinAxel" <AmazinAxel@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wrangler: 3.80.1 -> 4.16.0
-Date: Mon, 24 Feb 2025 03:29:38 +0000
-Message-ID: <377334.c2677363561@nixpkgs.nixlore.dev>
-In-Reply-To: <377334@nixpkgs.nixlore.dev>
-References: <377334@nixpkgs.nixlore.dev>
+Date: Mon, 24 Feb 2025 07:25:42 +0000
+Message-ID: <377334.rc1967133447@nixpkgs.nixlore.dev>
+In-Reply-To: <377334.patch.2edbc076f072@nixpkgs.nixlore.dev>
+References: <377334@nixpkgs.nixlore.dev> <377334.patch.2edbc076f072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377334#issuecomment-2677363561
-X-GitHub-Login: AmazinAxel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377334#discussion_r1967133447
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Im not sure is ok to use : dontCheckForBrokenSymlinks i need to ask for that.
+> diff --git a/pkgs/by-name/wr/wrangler/package.nix b/pkgs/by-name/wr/wrangler/package.nix
+> @@ -87,6 +88,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      runHook postInstall
+>    '';
+>  
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  versionCheckProgramArg = [ "--version" ];
 
-I think it should be fine to use but it should be considered temporary - if you can figure out how to fix the missing symlinks that would be the preferred solution
-Other prs have been merged with `dontCheckForBrokenSymlinks` and since this is temporary I think it will be fine - https://github.com/NixOS/nixpkgs/pull/370750#issuecomment-2646337510
+```suggestion
+  versionCheckProgramArg = [ "--version" ];
+  doInstallCheck = true;
+```

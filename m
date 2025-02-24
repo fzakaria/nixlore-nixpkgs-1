@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] hylafaxplus: 7.0.9 -> 7.0.10, misc improvements (also module)
-Date: Mon, 24 Feb 2025 12:17:31 +0000
-Message-ID: <376418.c2678250712@nixpkgs.nixlore.dev>
-In-Reply-To: <376418@nixpkgs.nixlore.dev>
-References: <376418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
+Date: Mon, 24 Feb 2025 20:21:30 +0000
+Message-ID: <376299.rc1968365144@nixpkgs.nixlore.dev>
+In-Reply-To: <376299.rc1966900543@nixpkgs.nixlore.dev>
+References: <376299@nixpkgs.nixlore.dev> <376299.rc1966900543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376418#issuecomment-2678250712
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r1968365144
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/bu/bun/hooks/bun-config-hook.sh b/pkgs/by-name/bu/bun/hooks/bun-config-hook.sh
+> @@ -0,0 +1,56 @@
+> [...]
+> +        --offline \
+> +        --ignore-scripts \
+> +        "${bunInstallFlags[@]}" \
+> +        --frozen-lockfile
+> +
+> +    echo "Patching scripts"
+> +
+> +    patchShebangs node_modules/{*,.*}
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5239
+Yeah that how it works it's ment to add the path to every folder inside of the node_modules, so this is correct.

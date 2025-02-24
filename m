@@ -1,19 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] public-inbox: use Xapian over SearchXapian
-Date: Mon, 24 Feb 2025 19:40:40 +0000
-Message-ID: <384817.r2638273995@nixpkgs.nixlore.dev>
-In-Reply-To: <384817@nixpkgs.nixlore.dev>
-References: <384817@nixpkgs.nixlore.dev>
+Subject: Re: Package request: air-formatter
+Date: Mon, 24 Feb 2025 19:40:46 +0000
+Message-ID: <384760.c2679475715@nixpkgs.nixlore.dev>
+In-Reply-To: <384760@nixpkgs.nixlore.dev>
+References: <384760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384817#pullrequestreview-2638273995
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384760#issuecomment-2679475715
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change lgtm, initial failure was probably some weirdness related to mac-arm stuff?
-
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+OK, it was quite straight forward. tower-lsp had a lingering entry in Cargo.lock, and the two entries conflicted (buildRustPackage can't handle two sources with the same name). I patched out the old one, and it compiles, but  tests fail.

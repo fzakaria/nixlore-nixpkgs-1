@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flannel: 0.26.3 -> 0.26.4
-Date: Mon, 24 Feb 2025 14:57:07 +0000
-Message-ID: <382688.merged.1740409027@nixpkgs.nixlore.dev>
-In-Reply-To: <382688@nixpkgs.nixlore.dev>
-References: <382688@nixpkgs.nixlore.dev>
+Subject: Re: pkgsStatic.haskell.compiler.*: unable to install any compiler that is newer than ghc948
+Date: Mon, 24 Feb 2025 17:41:40 +0000
+Message-ID: <382735.c2679204534@nixpkgs.nixlore.dev>
+In-Reply-To: <382735@nixpkgs.nixlore.dev>
+References: <382735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382688
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382735#issuecomment-2679204534
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6fd0fc703258b59028875d35a28eeafac4e6492.
+You can just exchange wherever you use `pkgsStatic.haskellPackages` for `pkgsStatic.haskell.packages.native-bignum.ghc96` which is the equivalent for 9.6.*.

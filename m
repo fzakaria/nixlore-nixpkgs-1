@@ -1,15 +1,20 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freetube: 0.23.1 -> 0.23.2
-Date: Mon, 24 Feb 2025 21:14:07 +0000
-Message-ID: <384596.merged.1740431647@nixpkgs.nixlore.dev>
-In-Reply-To: <384596@nixpkgs.nixlore.dev>
-References: <384596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] freetube: 0.23.1 -> 0.23.2
+Date: Mon, 24 Feb 2025 21:14:42 +0000
+Message-ID: <384868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384596
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384868
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 337a22dab3ccdc98e83954ddcb8e7e78421e6a84.
+Bot-based backport to `release-24.11`, triggered by a label in #384596.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384868
+base-commit: 3133e42e3ef45fd6ae93da6e8ac337f6f3317b5a

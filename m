@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] py7zr: init at 0.22.0; pyppmd: init at 1.1.1; pybcj: init at 1.0.3; multivolumefile: init at 0.2.3; inflate64: init at 1.0.1
-Date: Mon, 24 Feb 2025 10:15:11 +0000
-Message-ID: <384329.merged.1740392111@nixpkgs.nixlore.dev>
-In-Reply-To: <384329@nixpkgs.nixlore.dev>
-References: <384329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 6.13.3-zen1 -> 6.13.4-zen1
+Date: Mon, 24 Feb 2025 10:32:59 +0000
+Message-ID: <384540.r2636623835@nixpkgs.nixlore.dev>
+In-Reply-To: <384540@nixpkgs.nixlore.dev>
+References: <384540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384329
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384540#pullrequestreview-2636623835
+X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c08de19df9855a4b2b385d1bc73886f3a0e9637.
+Approved.
+
+LGTM
+
+Reviewed-by: JerrySM64 <JerrySM64@users.noreply.github.com>

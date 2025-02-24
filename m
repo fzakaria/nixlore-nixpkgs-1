@@ -1,15 +1,27 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "WillemToorenburgh" <WillemToorenburgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] jetbrains.plugins: fix darwin builds
-Date: Mon, 24 Feb 2025 18:07:50 +0000
-Message-ID: <384811.c2679269924@nixpkgs.nixlore.dev>
-In-Reply-To: <384811@nixpkgs.nixlore.dev>
-References: <384811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] melonloader-installer: init at 4.3.0
+Date: Mon, 24 Feb 2025 18:09:53 +0000
+Message-ID: <384656.rc1968178514@nixpkgs.nixlore.dev>
+In-Reply-To: <384656.patch.0bf80ef43463@nixpkgs.nixlore.dev>
+References: <384656@nixpkgs.nixlore.dev> <384656.patch.0bf80ef43463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384811#issuecomment-2679269924
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384656#discussion_r1968178514
+X-GitHub-Login: WillemToorenburgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks reasonable, but I don’t have a Mac to test with.
+> diff --git a/pkgs/by-name/me/melonloader-installer/package.nix b/pkgs/by-name/me/melonloader-installer/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +buildDotnetModule rec {
+> +  pname = "melonloader-installer";
+> +  version = "4.1.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "LavaGang";
+> +    repo = "MelonLoader.Installer";
+> +    rev = version;
+
+Thank you, I missed that this was an option! Will commit that soon

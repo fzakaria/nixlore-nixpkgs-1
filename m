@@ -1,51 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geant4: silence failure to initialize GEANT4_DATA_DIR
-Date: Mon, 24 Feb 2025 22:53:22 +0000
-Message-ID: <384883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geant4: silence failure to initialize GEANT4_DATA_DIR
+Date: Mon, 24 Feb 2025 22:53:23 +0000
+Message-ID: <384883.patch.bddcbf67c3e7@nixpkgs.nixlore.dev>
+In-Reply-To: <384883@nixpkgs.nixlore.dev>
+References: <384883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384883/commits/bddcbf67c3e7a82b76792c4b808a235d500fa343
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-The GEANT4_DATA_DIR would point to non-existent directory. We don't want to bundle all datasets into the main `geant4` package, so there is no practical use for that variable in nixpkgs.
-
-Also some lines that we used to comment ourselves are now disabled by upstream, so we can get rid of that code.
-
-Resolves: #383503
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ge/geant4/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384883
-base-commit: 92e61db1549300e77293c1a71e67131d33dfcbcf
+diff --git a/pkgs/by-name/ge/geant4/package.nix b/pkgs/by-name/ge/geant4/package.nix
+index 4c7218cc6788..c2ce7289690b 100644
+--- a/pkgs/by-name/ge/geant4/package.nix
++++ b/pkgs/by-name/ge/geant4/package.nix
+@@ -118,8 +118,8 @@ stdenv.mkDerivation rec {
+ 
+   postFixup =
+     ''
+-      # Don't try to export invalid environment variables.
+-      sed -i 's/export G4\([A-Z]*\)DATA/#export G4\1DATA/' "$out"/bin/geant4.sh
++      substituteInPlace "$out"/bin/geant4.sh \
++        --replace-fail "export GEANT4_DATA_DIR" "# export GEANT4_DATA_DIR"
+     ''
+     + lib.optionalString enableQt ''
+       wrapQtAppsHook

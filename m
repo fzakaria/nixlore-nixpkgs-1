@@ -1,20 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] bs-manager: init at 1.5.2
-Date: Mon, 24 Feb 2025 10:07:46 +0000
-Message-ID: <384727@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add mistyttm
+Date: Mon, 24 Feb 2025 10:07:47 +0000
+Message-ID: <384727.patch.2c877d9d6324@nixpkgs.nixlore.dev>
+In-Reply-To: <384727@nixpkgs.nixlore.dev>
+References: <384727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384727/commits/2c877d9d63244707705566af347864ec9ba7322a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #372403.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit e1d3c39e210df3bcd76f730992faf7cf987abf51)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/384727
-base-commit: 060b03c5d950ee0592d16e97c63860640bd31f50
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7bc532e41978..a4e431e058a3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14641,6 +14641,12 @@
+     githubId = 780485;
+     name = "Misty De Méo";
+   };
++  mistyttm = {
++    name = "Emmey Rose";
++    email = "contact@mistyttm.dev";
++    github = "Mistyttm";
++    githubId = 51770769;
++  };
+   misuzu = {
+     email = "bakalolka@gmail.com";
+     github = "misuzu";

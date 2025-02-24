@@ -1,42 +1,76 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "SamuelH98" <SamuelH98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesos-dns: 0.9.2 -> 0.9.3
-Date: Mon, 24 Feb 2025 03:43:06 +0000
-Message-ID: <384670.patch.6741cd74ac9d@nixpkgs.nixlore.dev>
-In-Reply-To: <384670@nixpkgs.nixlore.dev>
-References: <384670@nixpkgs.nixlore.dev>
+Subject: BLENDER: NO CUDA
+Date: Mon, 24 Feb 2025 03:47:03 +0000
+Message-ID: <384671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384670/commits/6741cd74ac9d029f48ace7dc380b6c617e1097be
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384671
+X-GitHub-Login: SamuelH98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/mesos-dns/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/me/mesos-dns/package.nix b/pkgs/by-name/me/mesos-dns/package.nix
-index 6286ca4f11bc..1ae38d4ac4cb 100644
---- a/pkgs/by-name/me/mesos-dns/package.nix
-+++ b/pkgs/by-name/me/mesos-dns/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "mesos-dns";
--  version = "0.9.2";
-+  version = "0.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "m3scluster";
-     repo = "mesos-dns";
-     rev = "v${version}";
--    hash = "sha256-6uuaSCPBY+mKfU2Xku9M1oF5jwxogR2Rki4AIdsjLr0=";
-+    hash = "sha256-/zcjQ2AxZ17rAxrRmfztj5gH1pu2QswJgaCE022FieU=";
-   };
- 
--  vendorHash = "sha256-k47kxdkwhf9b8DdvWzwhj12ebvPYezxyIJ8w1Zn+Xew=";
-+  vendorHash = "sha256-TSw6ui5nGHRJiT/W+iszKA0rtgUIf73yDJaHkUgqowk=";
- 
-   subPackages = [ "." ];
- 
+- Unstable (25.05)
+
+### Describe the bug
+
+no cuda
+
+### Steps to reproduce
+
+use blender with stable nvidia 550
+
+### Expected behaviour
+
+cuda working 
+
+### Screenshots
+
+![Image](https://github.com/user-attachments/assets/5053a020-488b-477c-936c-4003bbfcca9a)
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.13.3-cachyos, NixOS, 25.05 (Warbler), 25.05.20250218.73cf49b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/store/kdynjy1mbgkdg4p196v9gx6ljpf7q4nk-source`
+
+### Notify maintainers
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/384671

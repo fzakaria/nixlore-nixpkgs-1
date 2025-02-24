@@ -1,23 +1,15 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "wspyams" <wspyams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vaultwarden: relax hardening when using sendmail
-Date: Mon, 24 Feb 2025 12:26:34 +0000
-Message-ID: <384580.rc1967550844@nixpkgs.nixlore.dev>
-In-Reply-To: <384580.rc1966975699@nixpkgs.nixlore.dev>
-References: <384580@nixpkgs.nixlore.dev> <384580.rc1966975699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cxxopts: set C++ std to 17 to fix building with icu4c-76.1
+Date: Mon, 24 Feb 2025 12:26:45 +0000
+Message-ID: <384606.c2678271879@nixpkgs.nixlore.dev>
+In-Reply-To: <384606@nixpkgs.nixlore.dev>
+References: <384606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384580#discussion_r1967550844
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384606#issuecomment-2678271879
+X-GitHub-Login: wspyams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
-> @@ -65,6 +65,8 @@ let
->  
->    vaultwarden = cfg.package.override { inherit (cfg) dbBackend; };
->  
-> +  useSendmail =
-> +    (configEnv ? SENDMAIL_COMMAND) && (configEnv ? USE_SENDMAIL) && (configEnv.USE_SENDMAIL == "true");
-
-Oh right, I missed that this is a conjunction.
+sorry for the messy commits, not 100% there with git just yet

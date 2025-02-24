@@ -1,46 +1,37 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] portfolio: 0.74.0 -> 0.74.1
-Date: Mon, 24 Feb 2025 09:49:01 +0000
-Message-ID: <384718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] portfolio: 0.74.0 -> 0.74.1
+Date: Mon, 24 Feb 2025 09:49:02 +0000
+Message-ID: <384718.patch.bd10ae878d83@nixpkgs.nixlore.dev>
+In-Reply-To: <384718@nixpkgs.nixlore.dev>
+References: <384718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384718/commits/bd10ae878d837d14afac45d6670bcc4b8f713e74
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/portfolio-performance/portfolio/releases/tag/0.74.1
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/po/portfolio/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384718
-base-commit: 8fef72c519a075d563183c907f37433bb9c53f65
+diff --git a/pkgs/by-name/po/portfolio/package.nix b/pkgs/by-name/po/portfolio/package.nix
+index 71d54e7fd88f..b31e0c676ff2 100644
+--- a/pkgs/by-name/po/portfolio/package.nix
++++ b/pkgs/by-name/po/portfolio/package.nix
+@@ -33,11 +33,11 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "PortfolioPerformance";
+-  version = "0.74.0";
++  version = "0.74.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/buchen/portfolio/releases/download/${finalAttrs.version}/PortfolioPerformance-${finalAttrs.version}-linux.gtk.x86_64.tar.gz";
+-    hash = "sha256-RP+5mUoE7L+koS5AvI2J+H/7093+yAy9KXfgWedKAGQ=";
++    hash = "sha256-KV+I2e1I1ZvyvNpTKpKt/l+rQ/HIcZuQ8gwVbnoahmA=";
+   };
+ 
+   nativeBuildInputs = [

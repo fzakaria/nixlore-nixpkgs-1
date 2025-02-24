@@ -1,17 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] loco: 0.2.9 -> 0.14.0
-Date: Mon, 24 Feb 2025 20:45:51 +0000
-Message-ID: <384851.r2638401900@nixpkgs.nixlore.dev>
-In-Reply-To: <384851@nixpkgs.nixlore.dev>
-References: <384851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maim: use C++17 for icu >= 76 compat
+Date: Mon, 24 Feb 2025 20:46:19 +0000
+Message-ID: <384853.c2679607795@nixpkgs.nixlore.dev>
+In-Reply-To: <384853@nixpkgs.nixlore.dev>
+References: <384853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384851#pullrequestreview-2638401900
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384853#issuecomment-2679607795
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Since this package was renamed, you should also add an alias for backwards compatibility
+Yeah, this seems like a better solution. I assume the patch'll just get removed on the next update where it's not needed.

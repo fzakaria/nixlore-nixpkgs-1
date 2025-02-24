@@ -1,29 +1,41 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefly-iii: 6.2.6 -> 6.2.9, firefly-iii-data-importer: 1.6.0 -> 1.6.1
-Date: Mon, 24 Feb 2025 15:24:54 +0000
-Message-ID: <383245.rc1967869170@nixpkgs.nixlore.dev>
-In-Reply-To: <383245.patch.9b7d73a0a23f@nixpkgs.nixlore.dev>
-References: <383245@nixpkgs.nixlore.dev> <383245.patch.9b7d73a0a23f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3: 3.2.2 -> 3.2.6, fix version regex
+Date: Mon, 24 Feb 2025 15:56:26 +0000
+Message-ID: <383127.c2678911750@nixpkgs.nixlore.dev>
+In-Reply-To: <383127@nixpkgs.nixlore.dev>
+References: <383127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383245#discussion_r1967869170
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383127#issuecomment-2678911750
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
-> @@ -13,13 +13,13 @@
-> [...]
-> +  version = "6.2.9";
->  
->    src = fetchFromGitHub {
->      owner = "firefly-iii";
->      repo = "firefly-iii";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-JMBnlWQ1dtib3vjF9US9RAegINF+NLqgPhJIkYjZm9A=";
-> +    hash = "sha256-AMJ5Adyrks7Yk8X4ypwz0OdOlCWx+I2jfJQsX7SPvzk=";
+## `nixpkgs-review` result
 
-```suggestion
-    hash = "sha256-CF/Q7kLpNJuFxCvFuHdrobApjgnr4Fh991kgZLK0I5w=";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383127`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- sdl2-compat
+- sdl2-compat.dev
+- sdl3
+- sdl3.dev
+- sdl3.lib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- sdl2-compat
+- sdl2-compat.dev
+- sdl3
+- sdl3.dev
+- sdl3.lib

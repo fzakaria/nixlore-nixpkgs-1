@@ -1,25 +1,27 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winbox4: add MacOS aarch64 support
-Date: Mon, 24 Feb 2025 09:56:45 +0000
-Message-ID: <384296.rc1967318655@nixpkgs.nixlore.dev>
-In-Reply-To: <384296.patch.39a54582d3bf@nixpkgs.nixlore.dev>
-References: <384296@nixpkgs.nixlore.dev> <384296.patch.39a54582d3bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6ct: 0.9 -> 0.10
+Date: Mon, 24 Feb 2025 09:59:04 +0000
+Message-ID: <384376.rc1967322437@nixpkgs.nixlore.dev>
+In-Reply-To: <384376.patch.4c99525716bc@nixpkgs.nixlore.dev>
+References: <384376@nixpkgs.nixlore.dev> <384376.patch.4c99525716bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384296#discussion_r1967318655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384376#discussion_r1967322437
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/winbox4/package.nix b/pkgs/by-name/wi/winbox4/package.nix
-> @@ -49,16 +64,28 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->      zlib
+> diff --git a/pkgs/tools/misc/qt6ct/default.nix b/pkgs/tools/misc/qt6ct/default.nix
+> @@ -36,17 +34,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      "PLUGINDIR=${placeholder "out"}/${qtbase.qtPluginPrefix}"
+>      "LIBDIR=${placeholder "out"}/lib"
 >    ];
 >  
-> -  installPhase = ''
-> -    runHook preInstall
-> +  installPhase =
-> +    if stdenvNoCC.isDarwin then
+> -  meta = with lib; {
+> +  meta = {
+>      description = "Qt6 Configuration Tool";
+>      homepage = "https://github.com/trialuser02/qt6ct";
 
-Similar to @drupol's comment above, I think this should use `lib.optionalString`
+Could you update this to the new GitHub repo?

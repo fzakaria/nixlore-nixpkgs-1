@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/avahi: Enable IPv6 by default
-Date: Mon, 24 Feb 2025 13:38:33 +0000
-Message-ID: <361016.rc1967659970@nixpkgs.nixlore.dev>
-In-Reply-To: <361016.rc1967404012@nixpkgs.nixlore.dev>
-References: <361016@nixpkgs.nixlore.dev> <361016.rc1967404012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dbt-adapters: 1.7.0 -> 1.11.0
+Date: Mon, 24 Feb 2025 19:50:02 +0000
+Message-ID: <360631.closed.1740426602@nixpkgs.nixlore.dev>
+In-Reply-To: <360631@nixpkgs.nixlore.dev>
+References: <360631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361016#discussion_r1967659970
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360631
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-> @@ -77,6 +77,8 @@
->  
->  - Cinnamon has been updated to 6.4.
->  
-> +- `services.avahi.ipv6` now defaults to true.
-
-#384766
+Closed without merging.

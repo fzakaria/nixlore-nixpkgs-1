@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_meme-bingo-web:_1.1.0_=E2=86=92_1.2.0?=
-Date: Sun, 23 Feb 2025 18:02:43 +0000
-Message-ID: <373278.merged.1740333763@nixpkgs.nixlore.dev>
-In-Reply-To: <373278@nixpkgs.nixlore.dev>
-References: <373278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tdb, talloc, tevent, ldb: fix `pkgsLLVM` build
+Date: Mon, 24 Feb 2025 00:24:43 +0000
+Message-ID: <373264.c2677213359@nixpkgs.nixlore.dev>
+In-Reply-To: <373264@nixpkgs.nixlore.dev>
+References: <373264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373278
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373264#issuecomment-2677213359
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a400206df0f49a4d879f6b242f7aff3e8bf30cb8.
+Since this has been sitting for a month, I applied the suggestions in a new PR https://github.com/NixOS/nixpkgs/pull/384637 while maintaining @risicle's authorship.

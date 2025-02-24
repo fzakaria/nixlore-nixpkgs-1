@@ -1,15 +1,28 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicedb-zed: 0.26.0 -> 0.27.0
-Date: Mon, 24 Feb 2025 02:25:57 +0000
-Message-ID: <383858.merged.1740363957@nixpkgs.nixlore.dev>
-In-Reply-To: <383858@nixpkgs.nixlore.dev>
-References: <383858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.wasm_of_ocaml-compiler: init at 6.0.1
+Date: Mon, 24 Feb 2025 05:58:09 +0000
+Message-ID: <384029.rc1967071734@nixpkgs.nixlore.dev>
+In-Reply-To: <384029.patch.e06b770bf8f7@nixpkgs.nixlore.dev>
+References: <384029@nixpkgs.nixlore.dev> <384029.patch.e06b770bf8f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383858
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384029#discussion_r1967071734
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3fefcd462e52fa950855cd366b5656a179eb62a.
+> diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/compiler-wasm.nix b/pkgs/development/tools/ocaml/js_of_ocaml/compiler-wasm.nix
+> @@ -0,0 +1,42 @@
+> +{
+> +  lib,
+> +  buildDunePackage,
+> +  binaryen,
+> +  cmdliner,
+> +  js_of_ocaml,
+
+```suggestion
+  js_of_ocaml-compiler,
+```
+
+and update the references below

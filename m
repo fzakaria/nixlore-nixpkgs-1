@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: tectonic
-Date: Mon, 24 Feb 2025 15:33:42 +0000
-Message-ID: <384793.c2678828163@nixpkgs.nixlore.dev>
-In-Reply-To: <384793@nixpkgs.nixlore.dev>
-References: <384793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerospace: 0.16.2-Beta -> 0.17.1-Beta
+Date: Mon, 24 Feb 2025 15:37:11 +0000
+Message-ID: <384558.r2637563477@nixpkgs.nixlore.dev>
+In-Reply-To: <384558@nixpkgs.nixlore.dev>
+References: <384558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384793#issuecomment-2678828163
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384558#pullrequestreview-2637563477
+X-GitHub-Login: alexandru0-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will be fixed in a few hours with:
+Approved.
 
-- https://github.com/NixOS/nixpkgs/pull/384706
+Reviewed-by: alexandru0-dev <alexandru0-dev@users.noreply.github.com>

@@ -1,23 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "python3Packages.pytensor: 2.26.4 -> 2.28.0"
-Date: Mon, 24 Feb 2025 09:04:46 +0000
-Message-ID: <384640.rc1967240732@nixpkgs.nixlore.dev>
-In-Reply-To: <384640.patch.f0c4bd9108a4@nixpkgs.nixlore.dev>
-References: <384640@nixpkgs.nixlore.dev> <384640.patch.f0c4bd9108a4@nixpkgs.nixlore.dev>
+Subject: Nondeterministic ordering in Python 'dist-info/RECORD' files
+Date: Mon, 24 Feb 2025 09:05:18 +0000
+Message-ID: <384708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384640#discussion_r1967240732
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384708
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytensor/default.nix b/pkgs/development/python-modules/pytensor/default.nix
-> @@ -32,14 +32,14 @@
->  
->  buildPythonPackage rec {
->    pname = "pytensor";
-> -  version = "2.28.0";
-> +  version = "2.26.4";
+There are a few packages that are unreproducible because the file ordering in 'dist-info/RECORD' files does not appear to be deterministic. This issue is intended to be a 'parent issue' for those.
 
-Doesn't this effectively reverts the update itself?
+This issue has been mentioned in the cpython bugtracker (https://github.com/python/cpython/issues/73603) and mentions the root of the issue is likely in build tools such as wheel and setuptools. I haven't checked yet which tool is generating those files in our cases, nor found a corresponding entry in their bugtrackers.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/384708

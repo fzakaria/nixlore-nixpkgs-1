@@ -1,27 +1,17 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rclip: 1.11.0 -> 2.0.3
-Date: Mon, 24 Feb 2025 14:10:01 +0000
-Message-ID: <384677.c2678527151@nixpkgs.nixlore.dev>
+Date: Mon, 24 Feb 2025 14:10:05 +0000
+Message-ID: <384677.r2637220649@nixpkgs.nixlore.dev>
 In-Reply-To: <384677@nixpkgs.nixlore.dev>
 References: <384677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384677#issuecomment-2678527151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384677#pullrequestreview-2637220649
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 384677`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- rclip
-- rclip.dist
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

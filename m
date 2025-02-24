@@ -1,15 +1,15 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "wspyams" <wspyams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] roomarranger: init at 10.0.1
-Date: Mon, 24 Feb 2025 12:36:05 +0000
-Message-ID: <384740.r2636949265@nixpkgs.nixlore.dev>
-In-Reply-To: <384740@nixpkgs.nixlore.dev>
-References: <384740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cxxopts: set C++ std to 17 to fix building with icu4c-76.1
+Date: Mon, 24 Feb 2025 12:37:46 +0000
+Message-ID: <384606.c2678297276@nixpkgs.nixlore.dev>
+In-Reply-To: <384606@nixpkgs.nixlore.dev>
+References: <384606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384740#pullrequestreview-2636949265
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384606#issuecomment-2678297276
+X-GitHub-Login: wspyams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+this should have squashed all of my commits

@@ -1,15 +1,23 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] trezor-suite: wayland; autoupdate; 24.12.3 -> 25.2.2
-Date: Mon, 24 Feb 2025 18:43:36 +0000
-Message-ID: <384827.merged.1740422616@nixpkgs.nixlore.dev>
-In-Reply-To: <384827@nixpkgs.nixlore.dev>
-References: <384827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.nixpkgs-updaters-library: 1.1.0 -> 1.2.0
+Date: Mon, 24 Feb 2025 18:44:26 +0000
+Message-ID: <384625.rc1968223212@nixpkgs.nixlore.dev>
+In-Reply-To: <384625.rc1967084259@nixpkgs.nixlore.dev>
+References: <384625@nixpkgs.nixlore.dev> <384625.rc1967084259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384827
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384625#discussion_r1968223212
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d958154e15d89bb06a528b9568563b10572e2fc.
+> diff --git a/pkgs/development/python-modules/nixpkgs-updaters-library/default.nix b/pkgs/development/python-modules/nixpkgs-updaters-library/default.nix
+> @@ -74,7 +74,7 @@ buildPythonPackage rec {
+>    meta = {
+>      description = "Boilerplate-less updater library for Nixpkgs ecosystems";
+>      homepage = "https://github.com/PerchunPak/nixpkgs-updaters-library";
+> -    changelog = "https://github.com/PerchunPak/nixpkgs-updaters-library/blob/v${version}/CHANGELOG.md";
+> +    changelog = "https://github.com/PerchunPak/nixpkgs-updaters-library/blob/${src.tag}/CHANGELOG.md";
+
+I don't have push access here, so whatever

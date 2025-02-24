@@ -1,50 +1,39 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wezterm: crash when displaying Unicode characters
-Date: Mon, 24 Feb 2025 11:16:39 +0000
-Message-ID: <384729.c2678113283@nixpkgs.nixlore.dev>
-In-Reply-To: <384729@nixpkgs.nixlore.dev>
-References: <384729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.craft-parts: 2.6.1 -> 2.6.2
+Date: Mon, 24 Feb 2025 11:18:42 +0000
+Message-ID: <384738.c2678118012@nixpkgs.nixlore.dev>
+In-Reply-To: <384738@nixpkgs.nixlore.dev>
+References: <384738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384729#issuecomment-2678113283
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384738#issuecomment-2678118012
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Workaround
+## `nixpkgs-review` result
 
-It seems the issue is fallback-ing to system fonts. If you set the fallback fonts correctly in your Wezterm configuration it seems that this avoid the issue, e.g.:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```lua
--- ~/.config/wezterm/wezterm.lua
-config.font = wezterm.font_with_fallback {
-  -- Main font
-  "Hack Nerd Font",
-  -- Fallback fonts for Asian characters
-  "Noto Sans CJK HK",
-  "Noto Sans CJK JP",
-  "Noto Sans CJK KR",
-  "Noto Sans CJK SC",
-  "Noto Sans CJK TC",
-  -- This is probably not needed, but it doesn't hurt either
-  "Noto Sans",
-}
-```
+Command: `nixpkgs-review pr 384738`
 
-Of course you have to have the fonts installed someway, e.g.: via Home-Manager:
+---
+### `x86_64-linux`
 
-```nix
-{ pkgs, ... }:
-{
-  home.packages = with pkgs; [ noto-fonts noto-fonts-cjk-sans ];
-}
-```
+  :white_check_mark: 14 packages built:
 
-To get the name of fonts, the following command is a good first step:
-
-```console
-$ wezterm ls-fonts --list-system
-```
-
-But keep in mind that if any fonts has e.g.: Asian characters in name, you may trigger the bug, so you may need to run this command in a non-Wezterm terminal.
+- charmcraft
+- charmcraft.dist
+- python312Packages.craft-application
+- python312Packages.craft-application.dist
+- python312Packages.craft-parts
+- python312Packages.craft-parts.dist
+- python313Packages.craft-application
+- python313Packages.craft-application.dist
+- python313Packages.craft-parts
+- python313Packages.craft-parts.dist
+- rockcraft
+- rockcraft.dist
+- snapcraft
+- snapcraft.dist

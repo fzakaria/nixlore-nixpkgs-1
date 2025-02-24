@@ -1,17 +1,15 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-edit: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
-Date: Mon, 24 Feb 2025 22:59:12 +0000
-Message-ID: <384715.r2638642141@nixpkgs.nixlore.dev>
-In-Reply-To: <384715@nixpkgs.nixlore.dev>
-References: <384715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/clatd: fix and migrate to runTest
+Date: Mon, 24 Feb 2025 22:59:33 +0000
+Message-ID: <384866.c2679872937@nixpkgs.nixlore.dev>
+In-Reply-To: <384866@nixpkgs.nixlore.dev>
+References: <384866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384715#pullrequestreview-2638642141
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384866#issuecomment-2679872937
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This builds and works in NixOS but be sure to update the commit date.
+cc @hax404 @jmbaur (because CI did not request reviews from the maintainers)

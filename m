@@ -1,27 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] tectonic, tectonic-unwrapped, texpresso: fix build & clean up
-Date: Mon, 24 Feb 2025 11:07:06 +0000
-Message-ID: <384706.rc1967425733@nixpkgs.nixlore.dev>
-In-Reply-To: <384706.patch.4a3755155c5d@nixpkgs.nixlore.dev>
-References: <384706@nixpkgs.nixlore.dev> <384706.patch.4a3755155c5d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icloudpd: 1.26.1 -> 1.27.0
+Date: Mon, 24 Feb 2025 11:07:28 +0000
+Message-ID: <384719.rc1967426152@nixpkgs.nixlore.dev>
+In-Reply-To: <384719.rc1967417889@nixpkgs.nixlore.dev>
+References: <384719@nixpkgs.nixlore.dev> <384719.rc1967417889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384706#discussion_r1967425733
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384719#discussion_r1967426152
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texpresso/tectonic.nix b/pkgs/tools/typesetting/tex/texpresso/tectonic.nix
-> @@ -16,18 +10,23 @@ tectonic-unwrapped.override (old: {
+> diff --git a/pkgs/by-name/ic/icloudpd/package.nix b/pkgs/by-name/ic/icloudpd/package.nix
+> @@ -9,14 +9,14 @@
 > [...]
-> +          # rebuild cargoDeps by hand because `.overrideAttrs cargoHash`
-> +          # does not reconstruct cargoDeps (a known limitation):
-> +          cargoDeps = rustPlatform.fetchCargoVendor {
-> +            inherit (finalAttrs) src;
-> +            name = "${finalAttrs.pname}-${finalAttrs.version}";
-> +            hash = finalAttrs.cargoHash;
-> +            patches = finalAttrs.cargoPatches;
-> +          };
+> -  version = "1.26.1";
+> +  version = "1.27.0";
+>    pyproject = true;
+>  
+>    src = fetchFromGitHub {
+>      owner = "icloud-photos-downloader";
+>      repo = "icloud_photos_downloader";
+>      rev = "v${version}";
 
-Well done! I was very close but my internet connection was too slow to try out things in a reasonable manner :).
+Good idea, fixed

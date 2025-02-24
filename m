@@ -1,19 +1,17 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtwebengine: fix build with clang 19
-Date: Mon, 24 Feb 2025 12:11:36 +0000
-Message-ID: <383990.r2636895835@nixpkgs.nixlore.dev>
-In-Reply-To: <383990@nixpkgs.nixlore.dev>
-References: <383990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.atproto: init at 0.0.59
+Date: Mon, 24 Feb 2025 12:13:48 +0000
+Message-ID: <383978.r2636901252@nixpkgs.nixlore.dev>
+In-Reply-To: <383978@nixpkgs.nixlore.dev>
+References: <383978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383990#pullrequestreview-2636895835
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383978#pullrequestreview-2636901252
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks, this fixed some builds on aarch64-darwin for me :)
-
-Reviewed-by: nim65s <nim65s@users.noreply.github.com>
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

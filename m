@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-network-connectivity: 2.7.0 -> 2.7.1
-Date: Mon, 24 Feb 2025 19:01:09 +0000
-Message-ID: <384711.merged.1740423669@nixpkgs.nixlore.dev>
-In-Reply-To: <384711@nixpkgs.nixlore.dev>
-References: <384711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sgp4: 2.23 -> 2.24
+Date: Mon, 24 Feb 2025 19:02:10 +0000
+Message-ID: <384701.r2638164706@nixpkgs.nixlore.dev>
+In-Reply-To: <384701@nixpkgs.nixlore.dev>
+References: <384701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384701#pullrequestreview-2638164706
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad4a4e89886a7dbf440274ccf5ec8c23dbb865a7.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,50 +1,77 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vunnel: 0.29.0 -> 0.30.0
-Date: Mon, 24 Feb 2025 23:11:22 +0000
-Message-ID: <384894.patch.3dc1a2e4f9c0@nixpkgs.nixlore.dev>
-In-Reply-To: <384894@nixpkgs.nixlore.dev>
-References: <384894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.verlib2: 0.2.1 -> 0.3.1
+Date: Mon, 24 Feb 2025 23:11:35 +0000
+Message-ID: <384845.c2679895277@nixpkgs.nixlore.dev>
+In-Reply-To: <384845@nixpkgs.nixlore.dev>
+References: <384845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384894/commits/3dc1a2e4f9c0618427fc959d56b93a68102fcd9c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384845#issuecomment-2679895277
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/anchore/vunnel/compare/refs/tags/v0.29.0...v0.30.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/anchore/vunnel/releases/tag/v0.30.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 384845`
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/13509645579
+
 ---
- pkgs/by-name/vu/vunnel/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/vu/vunnel/package.nix b/pkgs/by-name/vu/vunnel/package.nix
-index 4c692036f60d..43fcb0c90554 100644
---- a/pkgs/by-name/vu/vunnel/package.nix
-+++ b/pkgs/by-name/vu/vunnel/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "vunnel";
--  version = "0.29.0";
-+  version = "0.30.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "anchore";
-     repo = "vunnel";
-     tag = "v${version}";
--    hash = "sha256-oHK855EQglFZrjW30n/z0vgf/NtaXVOcntEWQMcAbDw=";
-+    hash = "sha256-sWZ0y4ueUcDlbHh55iplIy0mTJOObVqeUi4hMtefjqc=";
-   };
- 
-   pythonRelaxDeps = [
-@@ -43,6 +43,7 @@ python3.pkgs.buildPythonApplication rec {
-     mashumaro
-     mergedeep
-     orjson
-+    packageurl-python
-     pytest-snapshot
-     python-dateutil
-     pyyaml
+  :white_check_mark: 8 packages built:
+
+- python312Packages.crate
+- python312Packages.crate.dist
+- python312Packages.verlib2
+- python312Packages.verlib2.dist
+- python313Packages.crate
+- python313Packages.crate.dist
+- python313Packages.verlib2
+- python313Packages.verlib2.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.crate
+- python312Packages.crate.dist
+- python312Packages.verlib2
+- python312Packages.verlib2.dist
+- python313Packages.crate
+- python313Packages.crate.dist
+- python313Packages.verlib2
+- python313Packages.verlib2.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.crate
+- python312Packages.crate.dist
+- python312Packages.verlib2
+- python312Packages.verlib2.dist
+- python313Packages.crate
+- python313Packages.crate.dist
+- python313Packages.verlib2
+- python313Packages.verlib2.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.crate
+- python312Packages.crate.dist
+- python312Packages.verlib2
+- python312Packages.verlib2.dist
+- python313Packages.crate
+- python313Packages.crate.dist
+- python313Packages.verlib2
+- python313Packages.verlib2.dist

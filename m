@@ -1,15 +1,15 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "lz37" <lz37@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] pulumi: 3.122.0 -> 3.152.0
-Date: Sun, 23 Feb 2025 18:13:00 +0000
-Message-ID: <382594.c2677018068@nixpkgs.nixlore.dev>
-In-Reply-To: <382594@nixpkgs.nixlore.dev>
-References: <382594@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.applet-window-buttons6 can't be built
+Date: Mon, 24 Feb 2025 03:22:03 +0000
+Message-ID: <382742.c2677357250@nixpkgs.nixlore.dev>
+In-Reply-To: <382742@nixpkgs.nixlore.dev>
+References: <382742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382594#issuecomment-2677018068
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382742#issuecomment-2677357250
+X-GitHub-Login: lz37
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wolfgangwalther, updated the PR to only include version bump for pulumi package. I’ll submit all other changes in follow up PRs.
+@FlorianFranzen it was a misoperation, i  pressed ctrl shift enter habitually(it is add a new line before on vscode) and it was closed automatically

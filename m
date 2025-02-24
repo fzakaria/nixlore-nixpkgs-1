@@ -1,41 +1,29 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liblc3: 1.1.2 -> 1.1.3
-Date: Mon, 24 Feb 2025 07:15:19 +0000
-Message-ID: <384694.patch.0a8e3a0b656a@nixpkgs.nixlore.dev>
-In-Reply-To: <384694@nixpkgs.nixlore.dev>
-References: <384694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n-m3u8dl-re: init at 0.3.0-beta
+Date: Mon, 24 Feb 2025 07:17:55 +0000
+Message-ID: <384692.rc1967125976@nixpkgs.nixlore.dev>
+In-Reply-To: <384692.patch.16957e130a20@nixpkgs.nixlore.dev>
+References: <384692@nixpkgs.nixlore.dev> <384692.patch.16957e130a20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384694/commits/0a8e3a0b656a92fd485f5345840ffac45f845412
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384692#discussion_r1967125976
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/google/liblc3/releases/tag/v1.1.3
----
- pkgs/by-name/li/liblc3/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/n-/n-m3u8dl-re/reverse-arr.patch b/pkgs/by-name/n-/n-m3u8dl-re/reverse-arr.patch
+> @@ -0,0 +1,42 @@
+> [...]
+> ++++ b/src/N_m3u8DL-RE.Common/Entity/WebVttSub.cs
+> +@@ -201,7 +201,8 @@ public partial class WebVttSub
+> +             time += Convert.ToInt32(parts.Last().PadRight(3, '0'));
+> +             str = parts.First();
+> +         }
+> +-        var t = str.Split(':').Reverse().ToList();
+> ++        var t = str.Split(':').ToList();
+> ++        t.Reverse();
 
-diff --git a/pkgs/by-name/li/liblc3/package.nix b/pkgs/by-name/li/liblc3/package.nix
-index 8ab037e596bb..4428d1e5220b 100644
---- a/pkgs/by-name/li/liblc3/package.nix
-+++ b/pkgs/by-name/li/liblc3/package.nix
-@@ -8,7 +8,7 @@
- 
- let
-   name = "liblc3";
--  version = "1.1.2";
-+  version = "1.1.3";
- in
- stdenv.mkDerivation {
-   pname = name;
-@@ -18,7 +18,7 @@ stdenv.mkDerivation {
-     owner = "google";
-     repo = "liblc3";
-     rev = "v${version}";
--    sha256 = "sha256-OWuj68+YztIh/dPvwqjW7ch7Ph3aiEIDvO9rMkVIrQ8=";
-+    sha256 = "sha256-4KsvCQ1JZaj0yCT7En7ZcNk0rA8LyDwwcSga2IoVd6A=";
-   };
- 
-   outputs = [
+I'm not familiar with c# but as per msft dotnet 9.0 docs, [array.Reverse](https://learn.microsoft.com/en-us/dotnet/api/system.array.reverse?view=net-9.0#system-array-reverse(system-array)) is void, so this is the correct way to call it. (same with 8.0)
+
+Edit: this is [list.Reverse](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1.reverse?view=net-9.0#system-collections-generic-list-1-reverse) but that too is a `public void` function.

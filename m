@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openttd
-Date: Mon, 24 Feb 2025 12:04:22 +0000
-Message-ID: <384732.closed.1740398662@nixpkgs.nixlore.dev>
-In-Reply-To: <384732@nixpkgs.nixlore.dev>
-References: <384732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maim: use std=c++17 to build
+Date: Mon, 24 Feb 2025 12:16:26 +0000
+Message-ID: <384652.c2678248310@nixpkgs.nixlore.dev>
+In-Reply-To: <384652@nixpkgs.nixlore.dev>
+References: <384652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384732
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384652#issuecomment-2678248310
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/naelstrof/maim/pull/298

@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "augustomelo" <augustomelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-collector-builder: 0.118.0 -> 0.120.0
-Date: Mon, 24 Feb 2025 09:09:34 +0000
-Message-ID: <379265.merged.1740388174@nixpkgs.nixlore.dev>
-In-Reply-To: <379265@nixpkgs.nixlore.dev>
-References: <379265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdk: 21.0.5+11 -> 21.0.6+7
+Date: Mon, 24 Feb 2025 10:55:23 +0000
+Message-ID: <379073.c2678063785@nixpkgs.nixlore.dev>
+In-Reply-To: <379073@nixpkgs.nixlore.dev>
+References: <379073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379265
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379073#issuecomment-2678063785
+X-GitHub-Login: augustomelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a9e69ed69eb1f007da2f711c7e9e88bb57e56b0.
+@edwtjo @Infinidoge 
+
+sorry for tagging you on this, but could you help me? I saw that you guys were listed as maintainers

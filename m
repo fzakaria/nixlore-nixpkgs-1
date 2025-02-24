@@ -1,15 +1,23 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factoriolab: 3.11.4 -> 3.12.0
-Date: Mon, 24 Feb 2025 07:20:20 +0000
-Message-ID: <384146.c2677602786@nixpkgs.nixlore.dev>
-In-Reply-To: <384146@nixpkgs.nixlore.dev>
-References: <384146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaml-language-server: fix strictDeps
+Date: Mon, 24 Feb 2025 07:20:43 +0000
+Message-ID: <384443.rc1967128296@nixpkgs.nixlore.dev>
+In-Reply-To: <384443.patch.cf5c72e745a7@nixpkgs.nixlore.dev>
+References: <384443@nixpkgs.nixlore.dev> <384443.patch.cf5c72e745a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384146#issuecomment-2677602786
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384443#discussion_r1967128296
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll ask a friend that owns an apple device if he can build the package, then I might be able to debug, or I'll just have to remove darwin from the supported architectures for now.
+> diff --git a/pkgs/by-name/ya/yaml-language-server/package.nix b/pkgs/by-name/ya/yaml-language-server/package.nix
+> @@ -31,6 +31,9 @@ stdenv.mkDerivation rec {
+>      yarn
+>      nodejs
+>    ];
+> +
+> +  buildInputs = [ nodejs ];
+
+Maybe add a comment explaining why it shouldn't be removed?

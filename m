@@ -1,15 +1,19 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages_12_5: init at 12.5.1
-Date: Mon, 24 Feb 2025 18:12:54 +0000
-Message-ID: <384826.merged.1740420774@nixpkgs.nixlore.dev>
-In-Reply-To: <384826@nixpkgs.nixlore.dev>
-References: <384826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: add script to sweep for unused overrides
+Date: Mon, 24 Feb 2025 18:20:21 +0000
+Message-ID: <384591.c2679297222@nixpkgs.nixlore.dev>
+In-Reply-To: <384591@nixpkgs.nixlore.dev>
+References: <384591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384826
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384591#issuecomment-2679297222
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4a805b7f95f49c473f31798339bf47275a07bb2.
+> Fancy, I assume you use something like this regularly?
+
+Well it's a much better approach than my old "let's look at old enough overrides and see if they can be cleaned up".
+
+I also just recently realised this could probably be re-purposed for `doCheck` on non-haskell packages

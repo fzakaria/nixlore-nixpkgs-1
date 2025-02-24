@@ -1,18 +1,15 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/conduwuit: drop useless `user` and `group` option
-Date: Mon, 24 Feb 2025 20:28:29 +0000
-Message-ID: <384844.c2679571606@nixpkgs.nixlore.dev>
-In-Reply-To: <384844@nixpkgs.nixlore.dev>
-References: <384844@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_freetube_23.1_=E2=86=92_23.2?=
+Date: Mon, 24 Feb 2025 20:30:38 +0000
+Message-ID: <384825.c2679576199@nixpkgs.nixlore.dev>
+In-Reply-To: <384825@nixpkgs.nixlore.dev>
+References: <384825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384844#issuecomment-2679571606
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384825#issuecomment-2679576199
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Instead of removing them, what if we add another option, like "dynamicUser" (or even a wider "sandboxed") and not allow (asserting) both options to be used together?
-
-Is there any actual usecase for _not_ using `DynamicUser=true` with conduwuit?
-Because I cannot think of any (prominent) precedent in nixpkgs for this pattern.
+There is a PR to update `freetube` https://github.com/NixOS/nixpkgs/pull/384596.

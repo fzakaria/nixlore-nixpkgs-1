@@ -1,58 +1,55 @@
-From: =?utf-8?q?S=C3=A9bastien_Guimmara?= <sebastien.guimmara@oslandia.com>
+From: "Athoir" <Athoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] docker-color-output: init at 2.5.1
-Date: Mon, 24 Feb 2025 17:56:40 +0000
-Message-ID: <384824.patch.3093de2c6ad2@nixpkgs.nixlore.dev>
-In-Reply-To: <384824@nixpkgs.nixlore.dev>
-References: <384824@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_freetube_23.1_=E2=86=92_23.2?=
+Date: Mon, 24 Feb 2025 17:57:35 +0000
+Message-ID: <384825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384824/commits/3093de2c6ad2344d8d823db2b3e29b6fc665a432
-X-GitHub-Login: sguimmara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384825
+X-GitHub-Login: Athoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../do/docker-color-output/package.nix        | 33 +++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/do/docker-color-output/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/do/docker-color-output/package.nix b/pkgs/by-name/do/docker-color-output/package.nix
-new file mode 100644
-index 000000000000..5b6f643eb9dc
---- /dev/null
-+++ b/pkgs/by-name/do/docker-color-output/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildGoModule,
-+  nix-update-script,
-+}:
-+
-+buildGoModule rec {
-+  pname = "docker-color-output";
-+  version = "2.5.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "devemio";
-+    repo = "docker-color-output";
-+    tag = version;
-+    hash = "sha256-rnCZ+6t6iOiLBynp1EPshO+/otAdtu8yy1FqFkYB07w=";
-+  };
-+
-+  vendorHash = null;
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Add color to the Docker CLI";
-+    mainProgram = "docker-color-output";
-+    license = lib.licenses.mit;
-+    homepage = "https://github.com/devemio/docker-color-output";
-+    changelog = "https://github.com/devemio/docker-color-output/releases/tag/${version}";
-+    maintainers = with lib.maintainers; [ sguimmara ];
-+  };
-+}
+Please select a version.
+
+### Package name
+
+Freetube
+
+### Upstream version
+
+23.2
+
+### Nixpkgs version
+
+23.1
+
+### Changelog
+
+https://github.com/FreeTubeApp/FreeTube/compare/v0.23.1-beta...v0.23.2-beta
+
+### Notify maintainers
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/384825

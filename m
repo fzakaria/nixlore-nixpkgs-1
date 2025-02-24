@@ -1,19 +1,56 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] govulncheck: Use latest go
-Date: Mon, 24 Feb 2025 13:12:08 +0000
-Message-ID: <384736.c2678379431@nixpkgs.nixlore.dev>
-In-Reply-To: <384736@nixpkgs.nixlore.dev>
-References: <384736@nixpkgs.nixlore.dev>
+Subject: Package request: air-formatter
+Date: Mon, 24 Feb 2025 13:14:23 +0000
+Message-ID: <384760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384736#issuecomment-2678379431
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384760
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the past we've done it in all-packages but now that we're using pkgs/by-name I guess the preference is to do so inside the `package.nix` definition.
+### Describe the package
 
-I think for this specific case it'd be best to add it to `all-packages` right next to the other go stuff (search for `DEVELOPMENT / GO`) that'd be easier to keep updated alongside go overall in nixpkgs.
+An extremely fast R code formatter
 
-maybe with a comment above it like `# update to latest buildGoModule` or `# update in tandem with go (where possible) to maintain scanning compatibility` ?
+### Upstream homepage
+
+https://www.tidyverse.org/blog/2025/02/air
+
+### Source URL
+
+https://github.com/posit-dev/air
+
+### License
+
+MIT
+
+### Platforms
+
+x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/384760

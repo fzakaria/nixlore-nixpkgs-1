@@ -1,19 +1,29 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-store: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
-Date: Mon, 24 Feb 2025 14:48:02 +0000
-Message-ID: <384755.r2637382440@nixpkgs.nixlore.dev>
-In-Reply-To: <384755@nixpkgs.nixlore.dev>
-References: <384755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cproxy: init at 4.2.2
+Date: Mon, 24 Feb 2025 14:48:07 +0000
+Message-ID: <384784.rc1967795618@nixpkgs.nixlore.dev>
+In-Reply-To: <384784.patch.5dff09858ab1@nixpkgs.nixlore.dev>
+References: <384784@nixpkgs.nixlore.dev> <384784.patch.5dff09858ab1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384755#pullrequestreview-2637382440
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384784#discussion_r1967795618
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cp/cproxy/package.nix b/pkgs/by-name/cp/cproxy/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "cproxy";
+> +  version = "4.2.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "NOBLES5E";
+> +    repo = "cproxy";
+> +    rev = "v${version}";
 
-Builds on aarch64-linux but does not run, something different than cosmic-term and cosmic-edit though.
-
-Reviewed-by: ahoneybun <ahoneybun@users.noreply.github.com>
+```suggestion
+    tag = "v${version}";
+```

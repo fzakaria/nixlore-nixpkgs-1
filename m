@@ -1,18 +1,19 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nondeterministic ordering in Python 'dist-info/RECORD' files
-Date: Mon, 24 Feb 2025 09:05:18 +0000
-Message-ID: <384708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] tectonic, tectonic-unwrapped, texpresso: fix build & clean up
+Date: Mon, 24 Feb 2025 09:06:34 +0000
+Message-ID: <384706.c2677797269@nixpkgs.nixlore.dev>
+In-Reply-To: <384706@nixpkgs.nixlore.dev>
+References: <384706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384708
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384706#issuecomment-2677797269
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are a few packages that are unreproducible because the file ordering in 'dist-info/RECORD' files does not appear to be deterministic. This issue is intended to be a 'parent issue' for those.
+Weird, I don't have this eval error locally... Probably something from master that hasn't gone into my local branch. Let me see...
 
-This issue has been mentioned in the cpython bugtracker (https://github.com/python/cpython/issues/73603) and mentions the root of the issue is likely in build tools such as wheel and setuptools. I haven't checked yet which tool is generating those files in our cases, nor found a corresponding entry in their bugtrackers.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/384708
+**Update:**
+- ~~ok I see it's c2fa08b75554ecb2c4bf7ad88e7eb4e1f591d90f. Let me see how to deal with it...~~
+- ah it's not c2fa08b75554ecb2c4bf7ad88e7eb4e1f591d90f, the reason is that our overrides here breaks `texpresso`

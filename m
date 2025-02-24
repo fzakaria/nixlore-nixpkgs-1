@@ -1,15 +1,15 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-store: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
-Date: Mon, 24 Feb 2025 15:58:19 +0000
-Message-ID: <384755.c2678917415@nixpkgs.nixlore.dev>
-In-Reply-To: <384755@nixpkgs.nixlore.dev>
-References: <384755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: remove outdated patch for darwin
+Date: Mon, 24 Feb 2025 15:58:35 +0000
+Message-ID: <384794.c2678918173@nixpkgs.nixlore.dev>
+In-Reply-To: <384794@nixpkgs.nixlore.dev>
+References: <384794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384755#issuecomment-2678917415
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384794#issuecomment-2678918173
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does not but it does build. I'm not sure what the issue is but I suspect it is because I'm on Ubuntu 24.04.2 so I'm missing some GL packages in this nixpkg file.
+For posterity: The linked PR ended up being merged in https://github.com/git/git/commit/2afd8996aec692a26c3cdb039a47c18809148c56.

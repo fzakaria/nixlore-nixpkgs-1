@@ -1,31 +1,33 @@
-From: "Sam Willcocks" <sam@wlcx.cc>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc/release-notes: add victorialogs
-Date: Mon, 24 Feb 2025 23:30:25 +0000
-Message-ID: <384903.patch.f463c20dea34@nixpkgs.nixlore.dev>
-In-Reply-To: <384903@nixpkgs.nixlore.dev>
-References: <384903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.django-tastypie: 0.15.0 -> 0.15.1
+Date: Mon, 24 Feb 2025 23:30:27 +0000
+Message-ID: <384897.c2679931924@nixpkgs.nixlore.dev>
+In-Reply-To: <384897@nixpkgs.nixlore.dev>
+References: <384897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384903/commits/f463c20dea3400e88b38c355d0f4b4a7c276be23
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384897#issuecomment-2679931924
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index ee6dae616292..cc051e52e05c 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -129,6 +129,8 @@
- 
- - [Dashy](https://dashy.to), an open source, highly customizable, easy to use, privacy-respecting dashboard app. Available as [services.dashy](options.html#opt-services.dashy).
- 
-+- [victorialogs][https://docs.victoriametrics.com/victorialogs/], log database from VictoriaMetrics. Available as [services.victorialogs](options.html#opt-services.victorialogs.enable)
-+
- - [QGroundControl], a ground station support and configuration manager for the PX4 and APM Flight Stacks. Available as [programs.qgroundcontrol](options.html#opt-programs.qgroundcontrol.enable).
- 
- - [Eintopf](https://eintopf.info), a community event and calendar web application. Available as [services.eintopf](options.html#opt-services.eintopf.enable).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384897`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.django-tastypie
+- python312Packages.django-tastypie.dist
+- python312Packages.pylint-django
+- python312Packages.pylint-django.dist
+- python313Packages.django-tastypie
+- python313Packages.django-tastypie.dist
+- python313Packages.pylint-django
+- python313Packages.pylint-django.dist

@@ -1,45 +1,15 @@
-From: "DSeeLP" <46624152+DSeeLP@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hickory-dns: use finalAttrs pattern
-Date: Mon, 24 Feb 2025 11:28:13 +0000
-Message-ID: <384741.patch.04b4e14e28f9@nixpkgs.nixlore.dev>
-In-Reply-To: <384741@nixpkgs.nixlore.dev>
-References: <384741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.elm-review: 2.13.1 -> 2.13.2
+Date: Mon, 24 Feb 2025 11:29:17 +0000
+Message-ID: <384650.c2678142064@nixpkgs.nixlore.dev>
+In-Reply-To: <384650@nixpkgs.nixlore.dev>
+References: <384650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384741/commits/04b4e14e28f9cbdcaac496dce743f30eb0a23246
-X-GitHub-Login: DSeeLP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384650#issuecomment-2678142064
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hi/hickory-dns/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/hi/hickory-dns/package.nix b/pkgs/by-name/hi/hickory-dns/package.nix
-index 11e71752bae8..18f5e033c648 100644
---- a/pkgs/by-name/hi/hickory-dns/package.nix
-+++ b/pkgs/by-name/hi/hickory-dns/package.nix
-@@ -7,14 +7,14 @@
-   nix-update-script,
- }:
- 
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hickory-dns";
-   version = "0.25.0-alpha.5";
- 
-   src = fetchFromGitHub {
-     owner = "hickory-dns";
-     repo = "hickory-dns";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-dbtdTvwm1DiV/nQzTAZJ7CD5raId9+bGNLrS88OocxI=";
-   };
- 
-@@ -46,4 +46,4 @@ rustPlatform.buildRustPackage rec {
-     ];
-     mainProgram = "hickory-dns";
-   };
--}
-+})
+I've tested this locally comparing with master and it seems this doesn't introduce any regression. The failures reported exist independent of this and will need to be addressed separately. I think this regressed at similar point as elm-land.

@@ -1,45 +1,116 @@
-From: "bellackn" <bellackn@users.noreply.github.com>
+From: "Nico Bellack" <nico@bellack.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] roomarranger: init at 10.0.1
-Date: Mon, 24 Feb 2025 11:26:29 +0000
-Message-ID: <384740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] roomarranger: init at 10.0.1
+Date: Mon, 24 Feb 2025 11:26:30 +0000
+Message-ID: <384740.patch.d6521f550362@nixpkgs.nixlore.dev>
+In-Reply-To: <384740@nixpkgs.nixlore.dev>
+References: <384740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384740/commits/d6521f550362f4fa46bc389548acef0e66584c31
 X-GitHub-Login: bellackn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ro/roomarranger/package.nix | 91 ++++++++++++++++++++++++
+ 1 file changed, 91 insertions(+)
+ create mode 100644 pkgs/by-name/ro/roomarranger/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384740
-base-commit: d124a64295c3b1fefcd292a30150b50b7861c673
+diff --git a/pkgs/by-name/ro/roomarranger/package.nix b/pkgs/by-name/ro/roomarranger/package.nix
+new file mode 100644
+index 000000000000..4b0e2630dadd
+--- /dev/null
++++ b/pkgs/by-name/ro/roomarranger/package.nix
+@@ -0,0 +1,91 @@
++{
++  autoPatchelfHook,
++  copyDesktopItems,
++  fetchurl,
++  gtk3,
++  lib,
++  makeDesktopItem,
++  qt6,
++  stdenv,
++}:
++
++let
++  desktopItem = makeDesktopItem {
++    type = "Application";
++    exec = "roomarranger";
++    name = "roomarranger";
++    desktopName = "Room Arranger";
++    genericName = "Design your room, office, apartment, house.";
++    icon = "roomarranger-icon";
++    terminal = false;
++    categories = [ "Graphics" ];
++    mimeTypes = [
++      "application/com.roomarranger.project"
++      "application/com.roomarranger.object"
++    ];
++  };
++in
++
++stdenv.mkDerivation {
++  pname = "roomarranger";
++  version = "10.0.1";
++
++  src = fetchurl {
++    url = "https://f000.backblazeb2.com/file/rooarr/rooarr1001-linux64.tar.gz";
++    hash = "sha256-OwJSOfyTQinVKzrJftpFa5NN1kGweBezedpL2aE4LbE=";
++  };
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    copyDesktopItems
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    gtk3
++    qt6.qt3d
++    qt6.qtwayland
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib $out/bin
++    cp -r rooarr-bin/* $out/lib/
++
++    # Delete bundled dynamic libraries that reference major Qt version 6
++    rm -f $out/lib/*.6
++
++    ln -s $out/lib/RoomArranger $out/bin/roomarranger
++
++    # Install application icons
++    icon_resolutions="16x16 32x32 48x48 64x64 128x128 256x256 512x512"
++    for res in $icon_resolutions; do
++      mkdir -p $out/share/icons/hicolor/$res/apps
++      cp rooarr-bin/icons/icon_$res.png $out/share/icons/hicolor/$res/apps/roomarranger-icon.png
++    done
++    mkdir -p $out/share/icons/hicolor/32x32/mimetypes
++    cp rooarr-bin/icons/raFileIcon32.png $out/share/icons/hicolor/32x32/mimetypes/application-com.roomarranger.project.png
++    cp rooarr-bin/icons/raFileObjectIcon32.png $out/share/icons/hicolor/32x32/mimetypes/application-com.roomarranger.object.png
++
++    runHook postInstall
++  '';
++
++  desktopItems = [ desktopItem ];
++
++  meta = {
++    description = "3D room planning software";
++    longDescription = ''
++      Room Arranger is a 3D room / apartment / floor planner with a simple user interface.
++      Free for 30 days. Updates are free.
++    '';
++    homepage = "https://www.roomarranger.com/";
++    license = lib.licenses.unfree;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with lib.maintainers; [ bellackn ];
++    mainProgram = "roomarranger";
++    sourceProvenance = [
++      lib.sourceTypes.binaryNativeCode
++    ];
++  };
++}

@@ -1,15 +1,15 @@
-From: "fccapria" <fccapria@users.noreply.github.com>
+From: "ww4" <ww4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] appflowy: 0.7.1 -> 0.8.6
-Date: Tue, 18 Feb 2025 16:04:13 +0000
-Message-ID: <351509.c2666159867@nixpkgs.nixlore.dev>
-In-Reply-To: <351509@nixpkgs.nixlore.dev>
-References: <351509@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pinchflat
+Date: Mon, 24 Feb 2025 19:22:46 +0000
+Message-ID: <351127.c2679437383@nixpkgs.nixlore.dev>
+In-Reply-To: <351127@nixpkgs.nixlore.dev>
+References: <351127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351509#issuecomment-2666159867
-X-GitHub-Login: fccapria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351127#issuecomment-2679437383
+X-GitHub-Login: ww4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[v0.8.4](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.8.4) out! :)
++1 for this being added. Looks like the upstream path issues are resolved, and the pull request is ready. What's left to be done before it can be merged?

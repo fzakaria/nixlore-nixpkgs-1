@@ -1,22 +1,17 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ayugram-desktop: add kaeeraa, s0me1newithhand7s to maintainers
-Date: Mon, 24 Feb 2025 21:30:10 +0000
-Message-ID: <384864.c2679693786@nixpkgs.nixlore.dev>
-In-Reply-To: <384864@nixpkgs.nixlore.dev>
-References: <384864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victoriametrics: 1.111.0 -> 1.112.0
+Date: Mon, 24 Feb 2025 21:30:12 +0000
+Message-ID: <384796.r2638484231@nixpkgs.nixlore.dev>
+In-Reply-To: <384796@nixpkgs.nixlore.dev>
+References: <384796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384864#issuecomment-2679693786
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384796#pullrequestreview-2638484231
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 384864`
-
-EDIT: uhh
-![image](https://github.com/user-attachments/assets/de8265aa-5ee9-4eab-ae5c-3060aca32592)
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>

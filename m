@@ -1,15 +1,17 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: No `pkgsCross.x86_64-multiplatform`
-Date: Mon, 24 Feb 2025 19:18:36 +0000
-Message-ID: <384030.c2679428030@nixpkgs.nixlore.dev>
+Date: Mon, 24 Feb 2025 19:43:33 +0000
+Message-ID: <384030.c2679481317@nixpkgs.nixlore.dev>
 In-Reply-To: <384030@nixpkgs.nixlore.dev>
 References: <384030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384030#issuecomment-2679428030
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384030#issuecomment-2679481317
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, thanks! Should we add an alias? I expected the architecture to come first like the rest of the `pkgsCross` attributes.
+Well, the file is called "examples": https://github.com/NixOS/nixpkgs/blob/master/lib/systems/examples.nix
+
+There is not really much structure in it, so it's very likely not only those two that are "off" somehow.

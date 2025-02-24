@@ -1,17 +1,15 @@
-From: "aksiksi" <aksiksi@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-network-connectivity: 2.7.0 -> 2.7.1
-Date: Mon, 24 Feb 2025 16:29:06 +0000
-Message-ID: <384711.r2637737696@nixpkgs.nixlore.dev>
-In-Reply-To: <384711@nixpkgs.nixlore.dev>
-References: <384711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: drop cargoSha256
+Date: Mon, 24 Feb 2025 16:30:25 +0000
+Message-ID: <384584.merged.1740414625@nixpkgs.nixlore.dev>
+In-Reply-To: <384584@nixpkgs.nixlore.dev>
+References: <384584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384711#pullrequestreview-2637737696
-X-GitHub-Login: aksiksi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384584
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: aksiksi <aksiksi@users.noreply.github.com>
+Merged into master as c06bf5d38dac7db169f644ef4bab3ea3ffa5efde.

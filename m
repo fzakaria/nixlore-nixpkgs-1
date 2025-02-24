@@ -1,64 +1,66 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python313Packages.snowplow-tracker: 1.0.4 -> 1.1.0
-Date: Mon, 24 Feb 2025 03:26:51 +0000
-Message-ID: <384667.patch.ce19147884ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.dbt-snowflake: 1.9.0 -> 1.9.1
+Date: Mon, 24 Feb 2025 03:26:52 +0000
+Message-ID: <384667.patch.e601eba827aa@nixpkgs.nixlore.dev>
 In-Reply-To: <384667@nixpkgs.nixlore.dev>
 References: <384667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384667/commits/ce19147884ea147cc8e11910f4db9fc4751526be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384667/commits/e601eba827aaa1dc65f407d350781fa8568b16b4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/snowplow/snowplow-python-tracker/compare/refs/tags/1.0.4...1.1.0
+Diff: https://github.com/dbt-labs/dbt-snowflake/compare/refs/tags/v1.9.0...v1.9.1
 
-Changelog: https://github.com/snowplow/snowplow-python-tracker/blob/1.1.0/CHANGES.txt
+Changelog: https://github.com/dbt-labs/dbt-snowflake/blob/v1.9.1/CHANGELOG.md
 ---
- .../python-modules/snowplow-tracker/default.nix           | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ .../python-modules/dbt-snowflake/default.nix        | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/snowplow-tracker/default.nix b/pkgs/development/python-modules/snowplow-tracker/default.nix
-index 4986676b96e6..bf4b0d82b0ce 100644
---- a/pkgs/development/python-modules/snowplow-tracker/default.nix
-+++ b/pkgs/development/python-modules/snowplow-tracker/default.nix
-@@ -7,27 +7,25 @@
+diff --git a/pkgs/development/python-modules/dbt-snowflake/default.nix b/pkgs/development/python-modules/dbt-snowflake/default.nix
+index e7e397648ca2..dca1e20eb930 100644
+--- a/pkgs/development/python-modules/dbt-snowflake/default.nix
++++ b/pkgs/development/python-modules/dbt-snowflake/default.nix
+@@ -4,23 +4,20 @@
+   dbt-core,
+   fetchFromGitHub,
    pytestCheckHook,
-   requests,
+-  pythonOlder,
    setuptools,
--  types-requests,
-   typing-extensions,
+   snowflake-connector-python,
  }:
  
  buildPythonPackage rec {
-   pname = "snowplow-tracker";
--  version = "1.0.4";
-+  version = "1.1.0";
+   pname = "dbt-snowflake";
+-  version = "1.9.0";
++  version = "1.9.1";
    pyproject = true;
  
+-  disabled = pythonOlder "3.7";
+-
    src = fetchFromGitHub {
-     owner = "snowplow";
-     repo = "snowplow-python-tracker";
-     tag = version;
--    hash = "sha256-JYAmVW/+MK0XadF/Mjm3YX+ruSF/SBg0B7IMFz/G+X0=";
-+    hash = "sha256-GfKMoMUUOxiUcUVdDc6YGgO+CVRvFjDtqQU/FrTO41U=";
+     owner = "dbt-labs";
+     repo = "dbt-snowflake";
+     tag = "v${version}";
+-    hash = "sha256-Oyh+f8IQrxWbMOwcZzoqkytVH2E5FVbCjEqXUtMxfsw=";
++    hash = "sha256-oPzSdAQgb2fKES3YcSGYjILFqixxxjdLCNVytVPecTg=";
    };
  
    build-system = [ setuptools ];
+@@ -36,11 +33,11 @@ buildPythonPackage rec {
  
-   dependencies = [
-     requests
--    types-requests
-     typing-extensions
-   ];
+   pythonImportsCheck = [ "dbt.adapters.snowflake" ];
  
-@@ -40,7 +38,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = {
--    changelog = "https://github.com/snowplow/snowplow-python-tracker/releases/tag/${src.tag}";
-+    changelog = "https://github.com/snowplow/snowplow-python-tracker/blob/${src.tag}/CHANGES.txt";
-     description = "Add analytics to your Python and Django apps, webapps and games";
-     homepage = "https://github.com/snowplow/snowplow-python-tracker";
-     license = lib.licenses.asl20;
+-  meta = with lib; {
++  meta = {
+     description = "Plugin enabling dbt to work with Snowflake";
+     homepage = "https://github.com/dbt-labs/dbt-snowflake";
+     changelog = "https://github.com/dbt-labs/dbt-snowflake/blob/${src.tag}/CHANGELOG.md";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ tjni ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ tjni ];
+   };
+ }

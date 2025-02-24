@@ -1,17 +1,26 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass2csv: 1.1.1 -> 1.2.0
-Date: Mon, 24 Feb 2025 15:34:45 +0000
-Message-ID: <384462.r2637550923@nixpkgs.nixlore.dev>
-In-Reply-To: <384462@nixpkgs.nixlore.dev>
-References: <384462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-hammering: 0-unstable-2024-12-22 -> 0-unstable-2025-02-09
+Date: Mon, 24 Feb 2025 15:37:18 +0000
+Message-ID: <384086.c2678841960@nixpkgs.nixlore.dev>
+In-Reply-To: <384086@nixpkgs.nixlore.dev>
+References: <384086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384462#pullrequestreview-2637550923
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384086#issuecomment-2678841960
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384086`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-hammering

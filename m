@@ -1,15 +1,15 @@
-From: "arminius-smh" <arminius-smh@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cxxopts: set C++ std to 17 to fix building with icu4c-76.1
-Date: Mon, 24 Feb 2025 10:59:17 +0000
-Message-ID: <384606.c2678072864@nixpkgs.nixlore.dev>
-In-Reply-To: <384606@nixpkgs.nixlore.dev>
-References: <384606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbguard-notifier: set meta.mainProgram
+Date: Mon, 24 Feb 2025 11:01:18 +0000
+Message-ID: <384735.c2678077593@nixpkgs.nixlore.dev>
+In-Reply-To: <384735@nixpkgs.nixlore.dev>
+References: <384735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384606#issuecomment-2678072864
-X-GitHub-Login: arminius-smh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384735#issuecomment-2678077593
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't this build failure already fixed on master with https://github.com/NixOS/nixpkgs/pull/383900 ?
+I see that the package has another executable named `usbguard-notifier-cli` (with surprisingly few options). Is `usbguard-notifier` inherently the main program of the package?

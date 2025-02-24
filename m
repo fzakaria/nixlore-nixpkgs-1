@@ -1,23 +1,19 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "mahlquistj" <mahlquistj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: add webserver option with caddy
-Date: Mon, 24 Feb 2025 16:58:10 +0000
-Message-ID: <384565.rc1968053941@nixpkgs.nixlore.dev>
-In-Reply-To: <384565.rc1966897024@nixpkgs.nixlore.dev>
-References: <384565@nixpkgs.nixlore.dev> <384565.rc1966897024@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_Hyprlock_0.6.2_=E2=86=92_0.7.0?=
+Date: Mon, 24 Feb 2025 17:02:51 +0000
+Message-ID: <384805.c2679104796@nixpkgs.nixlore.dev>
+In-Reply-To: <384805@nixpkgs.nixlore.dev>
+References: <384805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384565#discussion_r1968053941
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384805#issuecomment-2679104796
+X-GitHub-Login: mahlquistj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -1104,7 +1117,7 @@ in {
->          group = "nextcloud";
->          isSystemUser = true;
->        };
-> -      users.groups.nextcloud.members = [ "nextcloud" config.services.nginx.user ];
-> +      users.groups.nextcloud.members = [ "nextcloud" config.services."${cfg.webserver}".user ];
+@fufexan agreed. The link should maybe also point to a search for **all** PR's and not just the open ones, just to avoid people not looking at the open ones.
 
-removed the `null` possibility
+Also, the query that is applied states the PR must contain the `label:"8.has: package (update)" ` which the PR didn't.
+
+As a nix noob - How come the version is still 0.6.2 in the [unstable search](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=hyprlock)?

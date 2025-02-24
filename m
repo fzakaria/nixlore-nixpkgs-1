@@ -1,16 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bs-manager: init at 1.5.2
-Date: Mon, 24 Feb 2025 10:07:47 +0000
-Message-ID: <372403.c2677942733@nixpkgs.nixlore.dev>
-In-Reply-To: <372403@nixpkgs.nixlore.dev>
-References: <372403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel-buildtools: 7.3.1 -> 8.0.3
+Date: Mon, 24 Feb 2025 15:15:45 +0000
+Message-ID: <372363.c2678768781@nixpkgs.nixlore.dev>
+In-Reply-To: <372363@nixpkgs.nixlore.dev>
+References: <372363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372403#issuecomment-2677942733
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372363#issuecomment-2678768781
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #384727
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372363`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- buildozer (buildifier, unused_deps)

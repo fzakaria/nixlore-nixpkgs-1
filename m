@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrangler: 3.80.1 -> 4.16.0
-Date: Mon, 24 Feb 2025 07:47:08 +0000
-Message-ID: <377334.c2677646140@nixpkgs.nixlore.dev>
-In-Reply-To: <377334@nixpkgs.nixlore.dev>
-References: <377334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: fix placeholder values in sunshine.desktop
+Date: Mon, 24 Feb 2025 08:25:26 +0000
+Message-ID: <377071.c2677713270@nixpkgs.nixlore.dev>
+In-Reply-To: <377071@nixpkgs.nixlore.dev>
+References: <377071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377334#issuecomment-2677646140
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377071#issuecomment-2677713270
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Running phase: installPhase
-/build/tmp.m8Ok2iJti3/.local/share/pnpm/.tools/pnpm/9.12.0/bin/pnpm: exec: line 16: node: not found
+> I would suggest `Exec=gio launch /run/current-system/sw/share/applications/sunshine_terminal.desktop` instead, for reasons outlined in #308324
+
+That's worse. The path may not even exist, for example if you are using `nix profile` or home-manager. This is not perfect here but at least makes sense.

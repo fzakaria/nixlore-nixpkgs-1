@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk4: add patch fixing glitches on asahi vulkan driver
-Date: Mon, 24 Feb 2025 15:37:41 +0000
-Message-ID: <383350.c2678843881@nixpkgs.nixlore.dev>
-In-Reply-To: <383350@nixpkgs.nixlore.dev>
-References: <383350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] musl: apply patch for CVE-2025-26519
+Date: Mon, 24 Feb 2025 17:13:25 +0000
+Message-ID: <383518.merged.1740417205@nixpkgs.nixlore.dev>
+In-Reply-To: <383518@nixpkgs.nixlore.dev>
+References: <383518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383350#issuecomment-2678843881
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383518
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this fixes various glitches, Not just the mentioned viewing high resolution images with loupe, but also general rendering glitches using Fractal. Thanks!
+Merged into release-24.11 as 3e866679c4cb67f6bf164d09c96fa8e21e25716e.

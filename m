@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: geant4: Non-failing error on build, won't run
-Date: Mon, 24 Feb 2025 21:15:53 +0000
-Message-ID: <383503.c2679666818@nixpkgs.nixlore.dev>
-In-Reply-To: <383503@nixpkgs.nixlore.dev>
-References: <383503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk4: add patch fixing glitches on asahi vulkan driver
+Date: Mon, 24 Feb 2025 22:34:54 +0000
+Message-ID: <383350.merged.1740436494@nixpkgs.nixlore.dev>
+In-Reply-To: <383350@nixpkgs.nixlore.dev>
+References: <383350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383503#issuecomment-2679666818
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383350
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These messages are inconsequential. We don't install data files by default, you need to include  them via `geant4.data.*` packages. See https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ge/geant4/datasets.nix
+Merged into staging as a6c31358a096fabb230d5111a9131d2f55f4feb6.

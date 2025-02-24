@@ -1,26 +1,30 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-osd: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
-Date: Mon, 24 Feb 2025 20:58:37 +0000
-Message-ID: <384862.c2679631642@nixpkgs.nixlore.dev>
-In-Reply-To: <384862@nixpkgs.nixlore.dev>
-References: <384862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ayugram-desktop: add kaeeraa, s0me1newithhand7s to maintainers
+Date: Mon, 24 Feb 2025 20:58:38 +0000
+Message-ID: <384864.rc1968409705@nixpkgs.nixlore.dev>
+In-Reply-To: <384864.patch.d5a896024c90@nixpkgs.nixlore.dev>
+References: <384864@nixpkgs.nixlore.dev> <384864.patch.d5a896024c90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384862#issuecomment-2679631642
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384864#discussion_r1968409705
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ay/ayugram-desktop/package.nix b/pkgs/by-name/ay/ayugram-desktop/package.nix
+> @@ -31,7 +31,7 @@ telegram-desktop.override {
+>          '';
+>          homepage = "https://github.com/AyuGram/AyuGramDesktop";
+>          changelog = "https://github.com/AyuGram/AyuGramDesktop/releases/tag/v${finalAttrs.version}";
+> -        maintainers = with lib.maintainers; [ ];
+> +        maintainers = with lib.maintainers; [ kaeeraa s0me1newithhand7s ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 384862`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cosmic-osd
+should be:
+```Nix
+  maintainers = with lib.maintainers; [ 
+    kaeeraa 
+    s0me1newithhand7s 
+  ];
+```
+as far as i remember

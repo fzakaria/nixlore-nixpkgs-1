@@ -1,19 +1,17 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] loco: 0.2.9 -> 0.14.0
-Date: Mon, 24 Feb 2025 21:43:07 +0000
-Message-ID: <384851.r2638509575@nixpkgs.nixlore.dev>
-In-Reply-To: <384851@nixpkgs.nixlore.dev>
-References: <384851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] jetbrains.plugins: fix darwin builds
+Date: Mon, 24 Feb 2025 21:48:40 +0000
+Message-ID: <384811.r2638520649@nixpkgs.nixlore.dev>
+In-Reply-To: <384811@nixpkgs.nixlore.dev>
+References: <384811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384851#pullrequestreview-2638509575
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384811#pullrequestreview-2638520649
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Did some more cleanups and add myself as a maintainer. I think the plugins derivation looks much better now.
 
-Welcome to nixpkgs!
-
-Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
+For reviewers: review by commit there is a commit that is just formatting with `nixfmt-rfc-style`.

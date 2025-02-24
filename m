@@ -1,27 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
-Date: Sun, 23 Feb 2025 21:58:16 +0000
-Message-ID: <376299.rc1966900543@nixpkgs.nixlore.dev>
-In-Reply-To: <376299.patch.b9418dc9e318@nixpkgs.nixlore.dev>
-References: <376299@nixpkgs.nixlore.dev> <376299.patch.b9418dc9e318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] hylafaxplus: 7.0.9 -> 7.0.10, misc improvements (also module)
+Date: Mon, 24 Feb 2025 12:17:31 +0000
+Message-ID: <376418.c2678250712@nixpkgs.nixlore.dev>
+In-Reply-To: <376418@nixpkgs.nixlore.dev>
+References: <376418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r1966900543
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376418#issuecomment-2678250712
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/bun/hooks/bun-config-hook.sh b/pkgs/by-name/bu/bun/hooks/bun-config-hook.sh
-> @@ -0,0 +1,56 @@
-> [...]
-> +        --offline \
-> +        --ignore-scripts \
-> +        "${bunInstallFlags[@]}" \
-> +        --frozen-lockfile
-> +
-> +    echo "Patching scripts"
-> +
-> +    patchShebangs node_modules/{*,.*}
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Not 100% sure how patchShebangs works, but couldn't you just do `patchShebangs node_modules`?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5239

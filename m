@@ -1,71 +1,20 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-alertmanager-receiver: init at 2025.2.19
-Date: Mon, 24 Feb 2025 09:52:51 +0000
-Message-ID: <384720.patch.166152526e86@nixpkgs.nixlore.dev>
-In-Reply-To: <384720@nixpkgs.nixlore.dev>
-References: <384720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] mdevctl: fix script dir location
+Date: Mon, 24 Feb 2025 09:53:20 +0000
+Message-ID: <384721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384720/commits/166152526e86816d1fc898a8ecfbdecc54871243
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384721
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../matrix-alertmanager-receiver/package.nix  | 46 +++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
+Bot-based backport to `release-24.11`, triggered by a label in #383111.
 
-diff --git a/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix b/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-new file mode 100644
-index 000000000000..64ab8f0e2c99
---- /dev/null
-+++ b/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  go_1_24,
-+  pkg-config,
-+  nix-update-script,
-+}:
-+
-+buildGoModule.override { go = go_1_24; } rec {
-+  pname = "matrix-alertmanager-receiver";
-+  version = "2025.2.19";
-+
-+  src = fetchFromGitHub {
-+    owner = "metio";
-+    repo = "matrix-alertmanager-receiver";
-+    tag = version;
-+    hash = "sha256-mzWxAR82tD5zbviAjRFyBLZSpaETti85kzolWRmhx1o=";
-+  };
-+
-+  vendorHash = "sha256-lRZGnkcdQtU9ecM6ezm97YtMzC/65yEgzJ99iKWY4QY=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  env.CGO_ENABLED = "0";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Alertmanager client that forwards alerts to a Matrix room";
-+    homepage = "https://github.com/metio/matrix-alertmanager-receiver";
-+    changelog = "https://github.com/metio/matrix-alertmanager-receiver/releases/tag/${version}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ liberodark ];
-+    mainProgram = "matrix-alertmanager-receiver";
-+  };
-+}
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384721
+base-commit: 060b03c5d950ee0592d16e97c63860640bd31f50

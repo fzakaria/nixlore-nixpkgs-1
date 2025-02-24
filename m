@@ -1,15 +1,16 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isponsorblocktv: fix build
-Date: Mon, 24 Feb 2025 19:23:13 +0000
-Message-ID: <381148.closed.1740424993@nixpkgs.nixlore.dev>
-In-Reply-To: <381148@nixpkgs.nixlore.dev>
-References: <381148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rose-pine-hyprcursor: init at 0.3.2
+Date: Mon, 24 Feb 2025 19:51:50 +0000
+Message-ID: <381133.c2679498028@nixpkgs.nixlore.dev>
+In-Reply-To: <381133@nixpkgs.nixlore.dev>
+References: <381133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381148
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381133#issuecomment-2679498028
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-24.11`:
+- #384850

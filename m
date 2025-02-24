@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "v-ji" <v-ji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.lomiri-system-settings-unwrapped: Fix ICU >74 compat, back out of ICU 76
-Date: Mon, 24 Feb 2025 10:41:13 +0000
-Message-ID: <383769.merged.1740393673@nixpkgs.nixlore.dev>
-In-Reply-To: <383769@nixpkgs.nixlore.dev>
-References: <383769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.atproto: init at 0.0.59
+Date: Mon, 24 Feb 2025 10:45:05 +0000
+Message-ID: <383978.c2678038165@nixpkgs.nixlore.dev>
+In-Reply-To: <383978@nixpkgs.nixlore.dev>
+References: <383978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383769
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383978#issuecomment-2678038165
+X-GitHub-Login: v-ji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f60f91fc48edf3edbbcdfe3de6d6138ad0f0a626.
+Upstream was updated to 0.0.59 ([release notes](https://github.com/MarshalX/atproto/releases/tag/v0.0.59)). I would have normally not bumped it here in the PR and instead waited for the nix-update bot, but this allows us to remove `cryptography` and `httpx` from `pythonRelaxDeps`, which I think is worthwile.

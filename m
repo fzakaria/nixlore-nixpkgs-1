@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] npm-check-updates: 17.1.14 -> 17.1.15
-Date: Mon, 24 Feb 2025 01:00:35 +0000
-Message-ID: <384647.patch.15a16b1cb888@nixpkgs.nixlore.dev>
-In-Reply-To: <384647@nixpkgs.nixlore.dev>
-References: <384647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.llama-cpp-python: enable parallel building
+Date: Mon, 24 Feb 2025 01:01:25 +0000
+Message-ID: <384598.c2677240645@nixpkgs.nixlore.dev>
+In-Reply-To: <384598@nixpkgs.nixlore.dev>
+References: <384598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384647/commits/15a16b1cb8888f13c14ab63fb6dbb6734e535005
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384598#issuecomment-2677240645
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/np/npm-check-updates/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/np/npm-check-updates/package.nix b/pkgs/by-name/np/npm-check-updates/package.nix
-index d951ad5b4a30..51145d2ebbc7 100644
---- a/pkgs/by-name/np/npm-check-updates/package.nix
-+++ b/pkgs/by-name/np/npm-check-updates/package.nix
-@@ -5,16 +5,16 @@
- 
- buildNpmPackage rec {
-   pname = "npm-check-updates";
--  version = "17.1.14";
-+  version = "17.1.15";
- 
-   src = fetchFromGitHub {
-     owner = "raineorshine";
-     repo = "npm-check-updates";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-PIaT5Wg+jEd4NPlLVQKnJ429489ZSQPagCc/+h2EFrI=";
-+    hash = "sha256-NewFg7eKhBMgMrjLQ1/n+CytcOZEaMMr/PNgA57Irw8=";
-   };
- 
--  npmDepsHash = "sha256-k/TBMdOyTjVBir5wIujMPHa+2FRvzORX7dXpLrMhTqY=";
-+  npmDepsHash = "sha256-qF3p+P+CJvpDhx0ddPnz6A7N9yC9+6uXWQCWFo9k30c=";
- 
-   postPatch = ''
-     sed -i '/"prepare"/d' package.json
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384598`
+
+---
+### `x86_64-linux`
+
+  :x: 8 packages failed to build:
+
+- python312Packages.llama-cpp-python
+- python312Packages.llama-cpp-python.dist
+- python312Packages.llm-gguf
+- python312Packages.llm-gguf.dist
+- python313Packages.llama-cpp-python
+- python313Packages.llama-cpp-python.dist
+- python313Packages.llm-gguf
+- python313Packages.llm-gguf.dist

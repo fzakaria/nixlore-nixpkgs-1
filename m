@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gapless: 4.3 -> 4.3.1
-Date: Mon, 24 Feb 2025 09:16:54 +0000
-Message-ID: <384276.merged.1740388614@nixpkgs.nixlore.dev>
-In-Reply-To: <384276@nixpkgs.nixlore.dev>
-References: <384276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] py7zr: init at 0.22.0; pyppmd: init at 1.1.1; pybcj: init at 1.0.3; multivolumefile: init at 0.2.3; inflate64: init at 1.0.1
+Date: Mon, 24 Feb 2025 09:18:09 +0000
+Message-ID: <384329.rc1967258835@nixpkgs.nixlore.dev>
+In-Reply-To: <384329.rc1967182459@nixpkgs.nixlore.dev>
+References: <384329@nixpkgs.nixlore.dev> <384329.rc1967182459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384276
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384329#discussion_r1967258835
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92d410c2519dbc96f1fb5237810f19c07684aa8b.
+> diff --git a/pkgs/development/python-modules/multivolumefile/default.nix b/pkgs/development/python-modules/multivolumefile/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +
+> +  pythonImportsCheck = [
+> +    "multivolumefile"
+> +  ];
+> +
+> +  meta = {
+> +    homepage = "https://codeberg.org/miurahr/multivolume";
+> +    description = "Library to provide a file-object wrapping multiple files as virtually like as a single file";
+
+Done. For `py7zr` I had to use `builtins.replaceStrings` for the changelog link to jump to the correct place on the page; not sure whether there's a more elegant way to do this.

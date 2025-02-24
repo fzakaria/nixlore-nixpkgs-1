@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytensor: 2.28.0 -> 2.28.1
-Date: Mon, 24 Feb 2025 18:47:46 +0000
-Message-ID: <384823.c2679355891@nixpkgs.nixlore.dev>
-In-Reply-To: <384823@nixpkgs.nixlore.dev>
-References: <384823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter327: fix engineHashes
+Date: Mon, 24 Feb 2025 18:48:58 +0000
+Message-ID: <384646.c2679359500@nixpkgs.nixlore.dev>
+In-Reply-To: <384646@nixpkgs.nixlore.dev>
+References: <384646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384823#issuecomment-2679355891
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384646#issuecomment-2679359500
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,46 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 384823`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.pytensor
-- python312Packages.pytensor.dist
+Command: `nixpkgs-review pr 384646`
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 4 packages built:
 
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.pytensor
-- python312Packages.pytensor.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.pytensor
-- python312Packages.pytensor.dist
+- flutterPackages-source.v3_27 (flutterPackages-source.stable)
+- libretrack
+- libretrack.debug
+- libretrack.pubcache

@@ -1,24 +1,15 @@
-From: "akotro" <akotro@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/it-tools: init module
-Date: Sun, 23 Feb 2025 15:33:31 +0000
-Message-ID: <380162.c2676928517@nixpkgs.nixlore.dev>
-In-Reply-To: <380162@nixpkgs.nixlore.dev>
-References: <380162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcosmicAppHook: init
+Date: Mon, 24 Feb 2025 06:46:58 +0000
+Message-ID: <380312.c2677557791@nixpkgs.nixlore.dev>
+In-Reply-To: <380312@nixpkgs.nixlore.dev>
+References: <380312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380162#issuecomment-2676928517
-X-GitHub-Login: akotro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380312#issuecomment-2677557791
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added a forceSSL option that is false by default so a minimal configuration should now be something like this:
-```nix
-services.it-tools = {
-  enable = true;
-  nginx = {
-    enable = true;
-    domain = "it.domain.tld";
-  };
-};
-```
+I suggest before adding this hook to `cosmic-*` packages to write documentation for it in the `nixpkgs` manual.

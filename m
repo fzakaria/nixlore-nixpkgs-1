@@ -1,37 +1,31 @@
-From: "kilianar" <mail@kilianar.de>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] portfolio: 0.74.0 -> 0.74.1
-Date: Mon, 24 Feb 2025 09:49:02 +0000
-Message-ID: <384718.patch.bd10ae878d83@nixpkgs.nixlore.dev>
-In-Reply-To: <384718@nixpkgs.nixlore.dev>
-References: <384718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.graph-tool: 2.85 -> 2.91
+Date: Mon, 24 Feb 2025 09:49:23 +0000
+Message-ID: <384612.r2636491296@nixpkgs.nixlore.dev>
+In-Reply-To: <384612@nixpkgs.nixlore.dev>
+References: <384612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384718/commits/bd10ae878d837d14afac45d6670bcc4b8f713e74
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384612#pullrequestreview-2636491296
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/portfolio-performance/portfolio/releases/tag/0.74.1
----
- pkgs/by-name/po/portfolio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/po/portfolio/package.nix b/pkgs/by-name/po/portfolio/package.nix
-index 71d54e7fd88f..b31e0c676ff2 100644
---- a/pkgs/by-name/po/portfolio/package.nix
-+++ b/pkgs/by-name/po/portfolio/package.nix
-@@ -33,11 +33,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "PortfolioPerformance";
--  version = "0.74.0";
-+  version = "0.74.1";
- 
-   src = fetchurl {
-     url = "https://github.com/buchen/portfolio/releases/download/${finalAttrs.version}/PortfolioPerformance-${finalAttrs.version}-linux.gtk.x86_64.tar.gz";
--    hash = "sha256-RP+5mUoE7L+koS5AvI2J+H/7093+yAy9KXfgWedKAGQ=";
-+    hash = "sha256-KV+I2e1I1ZvyvNpTKpKt/l+rQ/HIcZuQ8gwVbnoahmA=";
-   };
- 
-   nativeBuildInputs = [
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384612`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.graph-tool
+- python313Packages.graph-tool
+
+Reviewed-by: mjoerg <mjoerg@users.noreply.github.com>

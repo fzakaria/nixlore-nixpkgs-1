@@ -1,32 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naps2: 7.4.3 -> 7.5.3 and use non-EOL dotnet
-Date: Mon, 24 Feb 2025 20:29:43 +0000
-Message-ID: <378332.r2638371831@nixpkgs.nixlore.dev>
-In-Reply-To: <378332@nixpkgs.nixlore.dev>
-References: <378332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmtp: 1.1.21 -> 1.1.22
+Date: Mon, 24 Feb 2025 22:07:35 +0000
+Message-ID: <378207.c2679767119@nixpkgs.nixlore.dev>
+In-Reply-To: <378207@nixpkgs.nixlore.dev>
+References: <378207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378332#pullrequestreview-2638371831
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378207#issuecomment-2679767119
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Tested the app again and looks good
-(the check is only failing due to a GH bug)
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 378332`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- naps2
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5240

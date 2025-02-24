@@ -1,15 +1,17 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.mathcomp-analysis: 1.8.0 -> 1.9.0
-Date: Mon, 24 Feb 2025 08:59:06 +0000
-Message-ID: <383662.closed.1740387546@nixpkgs.nixlore.dev>
-In-Reply-To: <383662@nixpkgs.nixlore.dev>
-References: <383662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: make default value for codegenUnits configurable
+Date: Mon, 24 Feb 2025 09:04:49 +0000
+Message-ID: <383716.c2677793432@nixpkgs.nixlore.dev>
+In-Reply-To: <383716@nixpkgs.nixlore.dev>
+References: <383716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383662
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383716#issuecomment-2677793432
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Also see https://discourse.nixos.org/t/crate2nix-setting-codegenunits-for-all-crates/53014/9 for some recent benchmarking.
+
+I'm not entirely sure this is a great benchmark since it's just one crate which was hastily tested, and included still-experimental compiler flags

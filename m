@@ -1,17 +1,15 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seabios: make reproducible
-Date: Mon, 24 Feb 2025 17:07:53 +0000
-Message-ID: <384792.r2637864874@nixpkgs.nixlore.dev>
-In-Reply-To: <384792@nixpkgs.nixlore.dev>
-References: <384792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] electron-{24,27,28,29,30,31}-bin: remove
+Date: Mon, 24 Feb 2025 17:10:39 +0000
+Message-ID: <384809.c2679130794@nixpkgs.nixlore.dev>
+In-Reply-To: <384809@nixpkgs.nixlore.dev>
+References: <384809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384792#pullrequestreview-2637864874
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384809#issuecomment-2679130794
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Tert0 <Tert0@users.noreply.github.com>
+I had a fix PR for electron-fiddle, but I don't use the package, so I don't really care if we drop it.

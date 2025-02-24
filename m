@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_Update_Request:_Hyprlock_0.6.2_=E2=86=92_0.7.0?=
-Date: Mon, 24 Feb 2025 16:39:01 +0000
-Message-ID: <384805.closed.1740415141@nixpkgs.nixlore.dev>
+Date: Mon, 24 Feb 2025 16:40:02 +0000
+Message-ID: <384805.c2679036202@nixpkgs.nixlore.dev>
 In-Reply-To: <384805@nixpkgs.nixlore.dev>
 References: <384805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384805
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384805#issuecomment-2679036202
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> * I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+
+This wording is confusing. It should include *all* pull requests.

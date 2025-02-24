@@ -1,82 +1,15 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pandoc-xnos: patch for Pandoc 3 support
-Date: Mon, 24 Feb 2025 09:57:47 +0000
-Message-ID: <384725.patch.f66a02cca8f5@nixpkgs.nixlore.dev>
-In-Reply-To: <384725@nixpkgs.nixlore.dev>
-References: <384725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetube: 0.23.1 -> 0.23.2
+Date: Mon, 24 Feb 2025 09:58:10 +0000
+Message-ID: <384724.c2677918675@nixpkgs.nixlore.dev>
+In-Reply-To: <384724@nixpkgs.nixlore.dev>
+References: <384724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384725/commits/f66a02cca8f5c280546f7f1767fa9a1aae4ebfe4
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384724#issuecomment-2677918675
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pandoc-xnos/default.nix    | 28 +++++++++++++------
- 1 file changed, 19 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pandoc-xnos/default.nix b/pkgs/development/python-modules/pandoc-xnos/default.nix
-index af8c05f9a9eb..669dc5a873ea 100644
---- a/pkgs/development/python-modules/pandoc-xnos/default.nix
-+++ b/pkgs/development/python-modules/pandoc-xnos/default.nix
-@@ -1,7 +1,8 @@
- {
-+  lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  lib,
-+  fetchpatch,
-   pandocfilters,
-   psutil,
-   setuptools,
-@@ -10,20 +11,29 @@
- buildPythonPackage rec {
-   pname = "pandoc-xnos";
-   version = "2.5.0";
--  format = "pyproject";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tomduck";
--    repo = pname;
--    rev = version;
-+    repo = "pandox-xnos";
-+    tag = version;
-     hash = "sha256-beiGvN0DS6s8wFjcDKozDuwAM2OApX3lTRaUDRUqLeU=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  patches = [
-+    # This patch fix the Pandoc 3 compatibility.
-+    # See: https://github.com/tomduck/pandoc-xnos/pull/29
-+    (fetchpatch {
-+      url = "https://github.com/tomduck/pandoc-xnos/commit/284474574f51888be75603e7d1df667a0890504d.patch";
-+      hash = "sha256-j6xaFXo3jtXGPL58aIp8RTqeQZhJ8cVKL/iUbUhXBF0=";
-+    })
-+  ];
-+
-+  build-system = [ setuptools ];
- 
-   pythonRelaxDeps = [ "psutil" ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     pandocfilters
-     psutil
-   ];
-@@ -33,11 +43,11 @@ buildPythonPackage rec {
-   # tests need some patching
-   doCheck = false;
- 
--  meta = with lib; {
-+  meta = {
-     description = "Pandoc filter suite providing facilities for cross-referencing in markdown documents";
-     mainProgram = "pandoc-xnos";
-     homepage = "https://github.com/tomduck/pandoc-xnos";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ ppenguin ];
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ ppenguin ];
-   };
- }
+Duplicate of #384596

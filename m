@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No `pkgsCross.x86_64-multiplatform`
-Date: Mon, 24 Feb 2025 19:43:33 +0000
-Message-ID: <384030.c2679481317@nixpkgs.nixlore.dev>
-In-Reply-To: <384030@nixpkgs.nixlore.dev>
-References: <384030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recaf-launcher: init at 0.8.1
+Date: Mon, 24 Feb 2025 20:30:35 +0000
+Message-ID: <384026.r2638373475@nixpkgs.nixlore.dev>
+In-Reply-To: <384026@nixpkgs.nixlore.dev>
+References: <384026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384030#issuecomment-2679481317
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384026#pullrequestreview-2638373475
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, the file is called "examples": https://github.com/NixOS/nixpkgs/blob/master/lib/systems/examples.nix
+Approved.
 
-There is not really much structure in it, so it's very likely not only those two that are "off" somehow.
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

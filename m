@@ -1,10 +1,12 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "Lin Xianyi" <iynaix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyprlock: 0.6.2 -> 0.7.0
-Date: Mon, 24 Feb 2025 04:10:45 +0000
-Message-ID: <384675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprlock: 0.6.2 -> 0.7.0
+Date: Mon, 24 Feb 2025 04:10:46 +0000
+Message-ID: <384675.patch.1737468528aa@nixpkgs.nixlore.dev>
+In-Reply-To: <384675@nixpkgs.nixlore.dev>
+References: <384675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384675/commits/1737468528aae6bc9999e4b529ed1b26297658a1
 X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/hyprwm/hyprlock/releases/tag/v0.7.0
 Diff: https://github.com/hyprwm/hyprlock/compare/v0.6.2...v0.7.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/hy/hyprlock/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384675
-base-commit: 0196c0175e9191c474c26ab5548db27ef5d34b05
+diff --git a/pkgs/by-name/hy/hyprlock/package.nix b/pkgs/by-name/hy/hyprlock/package.nix
+index 5f0c800b27a1..4159f9ab4552 100644
+--- a/pkgs/by-name/hy/hyprlock/package.nix
++++ b/pkgs/by-name/hy/hyprlock/package.nix
+@@ -28,13 +28,13 @@
+ 
+ gcc14Stdenv.mkDerivation (finalAttrs: {
+   pname = "hyprlock";
+-  version = "0.6.2";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hyprwm";
+     repo = "hyprlock";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-PotjNmR69yAEZP/Dn4lB0p7sHBjAPclNDbc5WkBZx4s=";
++    hash = "sha256-U+8HOPgfrNkFEadoyB9GXSPPFW/Uytvb3TxyqW3JOw4=";
+   };
+ 
+   nativeBuildInputs = [

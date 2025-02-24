@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustCrate: make default value for codegenUnits configurable
-Date: Mon, 24 Feb 2025 08:57:47 +0000
-Message-ID: <383716.c2677777909@nixpkgs.nixlore.dev>
-In-Reply-To: <383716@nixpkgs.nixlore.dev>
-References: <383716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.mathcomp-analysis: 1.8.0 -> 1.9.0
+Date: Mon, 24 Feb 2025 08:59:05 +0000
+Message-ID: <383662.c2677780604@nixpkgs.nixlore.dev>
+In-Reply-To: <383662@nixpkgs.nixlore.dev>
+References: <383662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383716#issuecomment-2677777909
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383662#issuecomment-2677780604
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli thank you for the feedback, but as I said, I'm not here to debate the default, but just want to make it easier to change the default for all crates at once
+Subsumed by https://github.com/NixOS/nixpkgs/pull/384697

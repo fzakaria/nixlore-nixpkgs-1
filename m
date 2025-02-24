@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jalil-salame" <jalil-salame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pwlf: 2.4.0 -> 2.5.1
-Date: Mon, 24 Feb 2025 08:26:12 +0000
-Message-ID: <384594.merged.1740385572@nixpkgs.nixlore.dev>
-In-Reply-To: <384594@nixpkgs.nixlore.dev>
-References: <384594@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_vimPlugins.crates-nvim_2025-02-07_=E2=86=92?= =?utf-8?q?_v0.6.0?=
+Date: Mon, 24 Feb 2025 08:30:49 +0000
+Message-ID: <384702.c2677723194@nixpkgs.nixlore.dev>
+In-Reply-To: <384702@nixpkgs.nixlore.dev>
+References: <384702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384594
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384702#issuecomment-2677723194
+X-GitHub-Login: jalil-salame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e0df8b745a1f5cb62bfe37641a56ab86821a01d.
+Current plugin is broken due to saecki/crates.nvim#153, fix is in saecki/crates.nvim#154 
+
+@GaetanLepage I seem to have tagged the wrong maintainers (@NixOS/neovim doesn't seem to work) do you know who to ping?

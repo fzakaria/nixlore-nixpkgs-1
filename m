@@ -1,15 +1,19 @@
-From: "danielgafni" <danielgafni@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite-cli: 1.4.2 -> 1.5.3
-Date: Mon, 24 Feb 2025 21:52:16 +0000
-Message-ID: <384870.closed.1740433936@nixpkgs.nixlore.dev>
-In-Reply-To: <384870@nixpkgs.nixlore.dev>
-References: <384870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] jetbrains.plugins: fix darwin builds
+Date: Mon, 24 Feb 2025 21:54:01 +0000
+Message-ID: <384811.c2679739564@nixpkgs.nixlore.dev>
+In-Reply-To: <384811@nixpkgs.nixlore.dev>
+References: <384811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384870
-X-GitHub-Login: danielgafni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384811#issuecomment-2679739564
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384811`

@@ -1,58 +1,159 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixfmt-tree: init
-Date: Mon, 24 Feb 2025 20:22:19 +0000
-Message-ID: <384857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixfmt-tree: init
+Date: Mon, 24 Feb 2025 20:22:20 +0000
+Message-ID: <384857.patch.82ab779a5413@nixpkgs.nixlore.dev>
+In-Reply-To: <384857@nixpkgs.nixlore.dev>
+References: <384857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384857/commits/82ab779a54138fa8dca3dd8cd68117b6646e5817
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes it much more convenient to get a basic setup for the official Nix formatter. The long description has the story:
-
-> A zero-setup [treefmt](https://treefmt.com/) starter to get started using the [official Nix formatter](https://github.com/NixOS/nixfmt).
-> - For `nix fmt` to format all Nix files, add this to the `flake.nix` outputs:
->   ```nix
->   formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
->   ```
-> - The same can be done more efficiently with the `treefmt` command, which you can get in `nix-shell`/`nix develop` by extending `mkShell` using
->   ```nix
->   mkShell {
->     packages = [ pkgs.nixfmt-tree ];
->   }
->   ```
->   You can then also use `treefmt` in a pre-commit/pre-push [Git hook](https://git-scm.com/docs/githooks) and `nixfmt` with your editors format-on-save feature.
-> - To check formatting in CI, run the following in a checkout of your Git repository:
->   ```
->   treefmt --ci
->   ```
->
-> For more flexibility, you can customise this package using
-> ```nix
-> nixfmt-tree.override {
->   settings = { /* treefmt config */ };
->   runtimePackages = [ /* List any formatters here */ ];
-> }
-> ```
-> Alternatively you can switch to the more fully-featured [treefmt-nix](https://github.com/numtide/treefmt-nix).
-
-This mostly resolves https://github.com/NixOS/nixfmt/issues/273.
-
-## Things done
-- [x] Tested using a `flake.nix`
-- [x] Wrote a test and ran it successfully using `nix-build -A nixfmt-tree.tests
-
+Motivation: https://github.com/NixOS/nixfmt/issues/273
 ---
+ pkgs/by-name/ni/nixfmt-tree/package.nix | 133 ++++++++++++++++++++++++
+ 1 file changed, 133 insertions(+)
+ create mode 100644 pkgs/by-name/ni/nixfmt-tree/package.nix
 
-This work is funded by [Antithesis](https://antithesis.com/) and [Tweag](https://tweag.io) :sparkles:
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384857
-base-commit: 3b5dd2884b6b551270daa05eb329a21f0c025e1b
+diff --git a/pkgs/by-name/ni/nixfmt-tree/package.nix b/pkgs/by-name/ni/nixfmt-tree/package.nix
+new file mode 100644
+index 000000000000..d16d79c67460
+--- /dev/null
++++ b/pkgs/by-name/ni/nixfmt-tree/package.nix
+@@ -0,0 +1,133 @@
++{
++  lib,
++  runCommand,
++  buildEnv,
++  makeWrapper,
++  writers,
++  treefmt2,
++  nixfmt-rfc-style,
++  nixfmt-tree,
++
++  settings ? {
++    # The default is warn, which would be too annoying for people who just care about Nix
++    on-unmatched = "info";
++    # Assumes the user is using Git, fails if it's not
++    tree-root-file = ".git/index";
++
++    formatter.nixfmt = {
++      command = "nixfmt";
++      includes = [ "*.nix" ];
++    };
++  },
++  runtimePackages ? [
++    nixfmt-rfc-style
++  ],
++}:
++buildEnv {
++  name = "nixfmt-tree";
++
++  # Allows this derivation to be used as a shell providing both treefmt and nixfmt
++  paths = [ treefmt2 ] ++ runtimePackages;
++  pathsToLink = [ "/bin" ];
++
++  nativeBuildInputs = [
++    makeWrapper
++  ];
++
++  postBuild = ''
++    wrapProgram $out/bin/treefmt \
++      --prefix PATH : $out/bin \
++      --add-flags "--config-file ${writers.writeTOML "treefmt.toml" settings}"
++  '';
++
++  meta = {
++    mainProgram = "treefmt";
++    description = "Official Nix formatter zero-setup starter using treefmt";
++    longDescription = ''
++      A zero-setup [treefmt](https://treefmt.com/) starter to get started using the [official Nix formatter](https://github.com/NixOS/nixfmt).
++
++      - For `nix fmt` to format all Nix files, add this to the `flake.nix` outputs:
++
++        ```nix
++        formatter.''${system} = nixpkgs.legacyPackages.''${system}.nixfmt-tree;
++        ```
++
++      - The same can be done more efficiently with the `treefmt` command,
++        which you can get in `nix-shell`/`nix develop` by extending `mkShell` using
++
++        ```nix
++        mkShell {
++          packages = [ pkgs.nixfmt-tree ];
++        }
++        ```
++
++        You can then also use `treefmt` in a pre-commit/pre-push [Git hook](https://git-scm.com/docs/githooks)
++        and `nixfmt` with your editors format-on-save feature.
++
++      - To check formatting in CI, run the following in a checkout of your Git repository:
++        ```
++        treefmt --ci
++        ```
++
++      For more flexibility, you can customise this package using
++      ```nix
++      nixfmt-tree.override {
++        settings = { /* treefmt config */ };
++        runtimePackages = [ /* List any formatters here */ ];
++      }
++      ```
++
++      Alternatively you can switch to the more fully-featured [treefmt-nix](https://github.com/numtide/treefmt-nix).
++    '';
++    # All the code is in this file, so same license as Nixpkgs
++    license = lib.licenses.mit;
++    maintainers = lib.teams.formatter.members;
++    platforms = lib.platforms.all;
++  };
++
++  passthru.tests.simple = runCommand "nixfmt-tree-test-simple" { } ''
++    export XDG_CACHE_HOME=$(mktemp -d)
++    cat > unformatted.nix <<EOF
++    let to = "be formatted"; in to
++    EOF
++
++    cat > formatted.nix <<EOF
++    let
++      to = "be formatted";
++    in
++    to
++    EOF
++
++    mkdir -p repo
++    (
++      cd repo
++      mkdir .git dir
++      touch .git/index
++      cp ../unformatted.nix a.nix
++      cp ../unformatted.nix dir/b.nix
++
++      ${lib.getExe nixfmt-tree} dir
++      if [[ "$(<dir/b.nix)" != "$(<../formatted.nix)" ]]; then
++        echo "File dir/b.nix was not formatted properly after dir was requested to be formatted"
++        exit 1
++      elif [[ "$(<a.nix)" != "$(<../unformatted.nix)" ]]; then
++        echo "File a.nix was formatted when only dir was requested to be formatted"
++        exit 1
++      fi
++
++      (
++        cd dir
++        ${lib.getExe nixfmt-tree}
++      )
++
++      if [[ "$(<a.nix)" != "$(<../formatted.nix)" ]]; then
++        echo "File a.nix was not formatted properly after running treefmt without arguments in dir"
++        exit 1
++      fi
++    )
++
++    echo "Success!"
++
++    touch $out
++  '';
++}

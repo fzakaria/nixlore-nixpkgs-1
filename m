@@ -1,22 +1,19 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos/h2o: ACME support + fixups; h2o: add passthru.tests
-Date: Mon, 24 Feb 2025 08:07:30 +0000
-Message-ID: <383282.rc1967171693@nixpkgs.nixlore.dev>
-In-Reply-To: <383282.patch.d06f732760bc@nixpkgs.nixlore.dev>
-References: <383282@nixpkgs.nixlore.dev> <383282.patch.d06f732760bc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] poco: 1.13.3 -> 1.14.1; fix build with new poco in dependent packages
+Date: Mon, 24 Feb 2025 08:32:00 +0000
+Message-ID: <383163.r2636280438@nixpkgs.nixlore.dev>
+In-Reply-To: <383163@nixpkgs.nixlore.dev>
+References: <383163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383282#discussion_r1967171693
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383163#pullrequestreview-2636280438
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/h2/h2o/package.nix b/pkgs/by-name/h2/h2o/package.nix
-> @@ -71,6 +72,10 @@ stdenv.mkDerivation (finalAttrs: {
->      done
->    '';
->  
-> +  passthru = {
+Approved.
 
-This seems to be needed for `step-ca` to test to have `passthru.tests`? …but can’t hurt to have.
+LGTM for Multipass, thank you!
+
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>

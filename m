@@ -1,29 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1322 -> 3.0.1323
-Date: Mon, 24 Feb 2025 23:29:30 +0000
-Message-ID: <384893.c2679930497@nixpkgs.nixlore.dev>
-In-Reply-To: <384893@nixpkgs.nixlore.dev>
-References: <384893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] nixos/victorialogs: init module
+Date: Mon, 24 Feb 2025 23:30:23 +0000
+Message-ID: <384903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384893#issuecomment-2679930497
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384903
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+See https://github.com/NixOS/nixpkgs/pull/376834, conflict was `nixos/doc/manual/release-notes/rl-2505.section.md`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Should I also update the 24.11 release notes?
 
-Command: `nixpkgs-review pr 384893`
+cc @getchoo
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/384903
+base-commit: cb5e26df3f78eca8422fda1378ecdff7f86be726

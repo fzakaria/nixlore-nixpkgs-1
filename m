@@ -1,55 +1,20 @@
-From: "Andrew Voynov" <andrewvoynov.b@gmail.com>
+From: "Andrew15-5" <Andrew15-5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i18n.inputMethod.ibus: add waylandFrontend option
-Date: Mon, 24 Feb 2025 06:24:03 +0000
-Message-ID: <384689.patch.f88dbc2108b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i18n.inputMethod.ibus: add waylandFrontend option
+Date: Mon, 24 Feb 2025 06:29:33 +0000
+Message-ID: <384689.c2677536317@nixpkgs.nixlore.dev>
 In-Reply-To: <384689@nixpkgs.nixlore.dev>
 References: <384689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384689/commits/f88dbc2108b2888b2afb5d45cdfddecd9436331c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384689#issuecomment-2677536317
 X-GitHub-Login: Andrew15-5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this option GTK_IM_MODULE and QT_IM_MODULE env vars are not set.
-This is recommended by some popular Linux distributions. For instance,
-this will move IME candidate pane next to input field instead of on top
-of it in Firefox on GNOME, so you can see what you type.
----
- nixos/modules/i18n/input-method/ibus.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+As a workaround, since you can't unset already set variables, setting them to an empty string also seems to work. This is actually how I found about all this: I needed to unset them, but instead of finding how to unset, I found out about fcitx5 and that there are similar modules in home-manager and that it's probably a good idea to copy this there too.
 
-diff --git a/nixos/modules/i18n/input-method/ibus.nix b/nixos/modules/i18n/input-method/ibus.nix
-index aec11b2362fc..4d5535d63e3e 100644
---- a/nixos/modules/i18n/input-method/ibus.nix
-+++ b/nixos/modules/i18n/input-method/ibus.nix
-@@ -56,6 +56,15 @@ in
-         example = lib.literalExpression ''"''${pkgs.kdePackages.plasma-desktop}/libexec/kimpanel-ibus-panel"'';
-         description = "Replace the IBus panel with another panel.";
-       };
-+      waylandFrontend = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = ''
-+          Use the Wayland input method frontend.
-+          This doesn't set `GTK_IM_MODULE` and `QT_IM_MODULE` environment variables.
-+          See [Using Fcitx 5 on Wayland](https://fcitx-im.org/wiki/Using_Fcitx_5_on_Wayland#GTK_IM_MODULE).
-+        '';
-+      };
-     };
-   };
- 
-@@ -76,9 +85,11 @@ in
-     ];
- 
-     environment.variables = {
-+      XMODIFIERS = "@im=ibus";
-+    }
-+    // lib.optionalAttrs (!cfg.waylandFrontend) {
-       GTK_IM_MODULE = "ibus";
-       QT_IM_MODULE = "ibus";
--      XMODIFIERS = "@im=ibus";
-     };
- 
-     xdg.portal.extraPortals = lib.mkIf config.xdg.portal.enable [
+https://github.com/NixOS/nixpkgs/pull/278765
+https://github.com/nix-community/home-manager/pull/5431
+
+Although, since there is currently no ibus module in home-manager, I don't think I should add it, since I won't use it, yet I didn't know that home-manager has i18n module at all. If I only have one user, do you think it makes more sense to set i18n in home-manager? If so, then I will add ibus module there and use it over NixOS module.

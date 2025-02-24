@@ -1,47 +1,57 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "oluceps" <secinia@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cproxy: init at 4.2.2
-Date: Mon, 24 Feb 2025 14:43:25 +0000
-Message-ID: <384784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cproxy: init at 4.2.2
+Date: Mon, 24 Feb 2025 14:43:26 +0000
+Message-ID: <384784.patch.5dff09858ab1@nixpkgs.nixlore.dev>
+In-Reply-To: <384784@nixpkgs.nixlore.dev>
+References: <384784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384784/commits/5dff09858ab1f61fcc53fd3dc3ab31dd07f0a9e3
 X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add https://github.com/NOBLES5E/cproxy
-related: https://github.com/NixOS/nixpkgs/issues/287770
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
 ---
+ pkgs/by-name/cp/cproxy/package.nix | 31 ++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/cp/cproxy/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384784
-base-commit: c54d175b9234ea6ef8138e60a7a8e05d2cd3806f
+diff --git a/pkgs/by-name/cp/cproxy/package.nix b/pkgs/by-name/cp/cproxy/package.nix
+new file mode 100644
+index 000000000000..094161f8fa55
+--- /dev/null
++++ b/pkgs/by-name/cp/cproxy/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cproxy";
++  version = "4.2.2";
++
++  src = fetchFromGitHub {
++    owner = "NOBLES5E";
++    repo = "cproxy";
++    tag = "v${version}";
++    hash = "sha256-WU2goAiTPE8cTK3dDSX+RHvVBoY5QMBTZc1bu8ZOQn8=";
++  };
++
++  cargoHash = "sha256-MTBaraHZ60QhgaQn95pmFb23nC6D+KLWAmS186qyaFg=";
++  useFetchCargoVendor = true;
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Easy per application transparent proxy built on cgroup";
++    homepage = "https://github.com/NOBLES5E/cproxy";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ oluceps ];
++    mainProgram = "cproxy";
++    platforms = lib.platforms.linux;
++  };
++}

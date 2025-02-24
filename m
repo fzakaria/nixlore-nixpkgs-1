@@ -1,47 +1,180 @@
-From: "WeetHet" <WeetHet@users.noreply.github.com>
+From: "WeetHet" <stas.ale66@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ripes: fix build on darwin, move to by-name
-Date: Mon, 24 Feb 2025 17:48:25 +0000
-Message-ID: <384821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ripes: move to by-name
+Date: Mon, 24 Feb 2025 17:48:26 +0000
+Message-ID: <384821.patch.1ffc0aa0767d@nixpkgs.nixlore.dev>
+In-Reply-To: <384821@nixpkgs.nixlore.dev>
+References: <384821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384821/commits/1ffc0aa0767dd1aae9bd085f66092ff20935ba47
 X-GitHub-Login: WeetHet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #384818
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/emulators/ripes/default.nix | 68 -------------------
+ pkgs/by-name/ri/ripes/package.nix             | 65 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 65 insertions(+), 70 deletions(-)
+ delete mode 100644 pkgs/applications/emulators/ripes/default.nix
+ create mode 100644 pkgs/by-name/ri/ripes/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384821
-base-commit: b8ecde02a89ce3410085b2333dbe985f982ba1b3
+diff --git a/pkgs/applications/emulators/ripes/default.nix b/pkgs/applications/emulators/ripes/default.nix
+deleted file mode 100644
+index 61cc99cbc46c..000000000000
+--- a/pkgs/applications/emulators/ripes/default.nix
++++ /dev/null
+@@ -1,68 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  pkg-config,
+-  qtbase,
+-  qtsvg,
+-  qtcharts,
+-  wrapQtAppsHook,
+-  cmake,
+-  python3,
+-  unstableGitUpdater,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "ripes";
+-  # Pulling unstable version as latest stable does not build against gcc-13.
+-  version = "2.2.6-unstable-2024-04-04";
+-
+-  src = fetchFromGitHub {
+-    owner = "mortbopet";
+-    repo = "Ripes";
+-    rev = "878087332afa3558dc8ca657f80a16ecdcf82818";
+-    fetchSubmodules = true;
+-    hash = "sha256-aNJTM/s4GNhWVXQxK1R/rIN/NmeKglibQZMh8ENjIzo=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    python3
+-    wrapQtAppsHook
+-  ];
+-
+-  buildInputs = [
+-    qtbase
+-    qtsvg
+-    qtcharts
+-  ];
+-
+-  installPhase =
+-    ''
+-      runHook preInstall
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      mkdir -p $out/Applications
+-      cp -r Ripes.app $out/Applications/
+-      makeBinaryWrapper $out/Applications/Ripes.app/Contents/MacOS/Ripes $out/bin/Ripes
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isLinux ''
+-      install -D Ripes $out/bin/Ripes
+-    ''
+-    + ''
+-      cp -r ${src}/appdir/usr/share $out/share
+-      runHook postInstall
+-    '';
+-
+-  passthru.updateScript = unstableGitUpdater { };
+-
+-  meta = with lib; {
+-    description = "Graphical processor simulator and assembly editor for the RISC-V ISA";
+-    homepage = "https://github.com/mortbopet/Ripes";
+-    license = licenses.mit;
+-    platforms = platforms.unix;
+-    mainProgram = "Ripes";
+-    maintainers = with maintainers; [ rewine ];
+-  };
+-}
+diff --git a/pkgs/by-name/ri/ripes/package.nix b/pkgs/by-name/ri/ripes/package.nix
+new file mode 100644
+index 000000000000..0ba305535d10
+--- /dev/null
++++ b/pkgs/by-name/ri/ripes/package.nix
+@@ -0,0 +1,65 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pkg-config,
++  qt6,
++  cmake,
++  python3,
++  unstableGitUpdater,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "ripes";
++  # Pulling unstable version as latest stable does not build against gcc-13.
++  version = "2.2.6-unstable-2024-04-04";
++
++  src = fetchFromGitHub {
++    owner = "mortbopet";
++    repo = "Ripes";
++    rev = "878087332afa3558dc8ca657f80a16ecdcf82818";
++    fetchSubmodules = true;
++    hash = "sha256-aNJTM/s4GNhWVXQxK1R/rIN/NmeKglibQZMh8ENjIzo=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    python3
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    qt6.qtbase
++    qt6.qtsvg
++    qt6.qtcharts
++  ];
++
++  installPhase =
++    ''
++      runHook preInstall
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      mkdir -p $out/Applications
++      cp -r Ripes.app $out/Applications/
++      makeBinaryWrapper $out/Applications/Ripes.app/Contents/MacOS/Ripes $out/bin/Ripes
++    ''
++    + lib.optionalString stdenv.hostPlatform.isLinux ''
++      install -D Ripes $out/bin/Ripes
++    ''
++    + ''
++      cp -r ${src}/appdir/usr/share $out/share
++      runHook postInstall
++    '';
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = with lib; {
++    description = "Graphical processor simulator and assembly editor for the RISC-V ISA";
++    homepage = "https://github.com/mortbopet/Ripes";
++    license = licenses.mit;
++    platforms = platforms.unix;
++    mainProgram = "Ripes";
++    maintainers = with maintainers; [ rewine ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2c02f67bcd8d..e89bcbe73680 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1404,8 +1404,6 @@ with pkgs;
+ 
+   py65 = with python3.pkgs; toPythonApplication py65;
+ 
+-  ripes = qt6Packages.callPackage ../applications/emulators/ripes { };
+-
+   rmg-wayland = callPackage ../by-name/rm/rmg/package.nix {
+     withWayland = true;
+   };

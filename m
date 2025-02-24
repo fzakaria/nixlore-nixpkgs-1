@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.psycopg: 3.2.4 -> 3.2.5
-Date: Mon, 24 Feb 2025 00:28:20 +0000
-Message-ID: <384632.merged.1740356900@nixpkgs.nixlore.dev>
-In-Reply-To: <384632@nixpkgs.nixlore.dev>
-References: <384632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] Discord updates
+Date: Mon, 24 Feb 2025 00:28:37 +0000
+Message-ID: <384639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384632
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384639
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0219b49b8f61c6672026fc2b465432a9da7a126f.
+Bot-based backport to `release-24.11`, triggered by a label in #384344.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384639
+base-commit: 0d3a2856712aa3d3d8ad09b29e5d583d063fd1b8

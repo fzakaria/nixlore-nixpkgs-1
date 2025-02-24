@@ -1,45 +1,70 @@
-From: "frectonz" <frectonz@users.noreply.github.com>
+From: "frectonz" <fraol0912@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sql-studio: 0.1.32 -> 0.1.35
-Date: Mon, 24 Feb 2025 07:56:22 +0000
-Message-ID: <384699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sql-studio: 0.1.32 -> 0.1.35
+Date: Mon, 24 Feb 2025 07:56:23 +0000
+Message-ID: <384699.patch.4c29065d48be@nixpkgs.nixlore.dev>
+In-Reply-To: <384699@nixpkgs.nixlore.dev>
+References: <384699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384699/commits/4c29065d48be4a7eee4bf238c8c004fed465168f
 X-GitHub-Login: frectonz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sq/sql-studio/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384699
-base-commit: 203b62f141af8beab8a4c6a03f5d7a88bbcee652
+diff --git a/pkgs/by-name/sq/sql-studio/package.nix b/pkgs/by-name/sq/sql-studio/package.nix
+index 678d220a165b..1624d07f80aa 100644
+--- a/pkgs/by-name/sq/sql-studio/package.nix
++++ b/pkgs/by-name/sq/sql-studio/package.nix
+@@ -1,19 +1,20 @@
+ {
+   lib,
+   stdenv,
++  darwin,
+   rustPlatform,
+   buildNpmPackage,
+   fetchFromGitHub,
+ }:
+ let
+   pname = "sql-studio";
+-  version = "0.1.32";
++  version = "0.1.35";
+ 
+   src = fetchFromGitHub {
+     owner = "frectonz";
+     repo = "sql-studio";
+     rev = version;
+-    hash = "sha256-PDNTOzzoJ3a/OljnZux9ttts/ntwep2rC01IxIfMU1k=";
++    hash = "sha256-ZWGV4DYf+85LIGVDc8hcWSEJsM6UisuCB2Wd2kiw/sk=";
+   };
+ 
+   ui = buildNpmPackage {
+@@ -30,19 +31,21 @@ rustPlatform.buildRustPackage {
+   inherit pname version src;
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-pvoQ73aW5XbnQJVCuV7lyrN3mg85Ye4913RzrA3S8J4=";
++
++  cargoHash = "sha256-rWG5iPXiG7kCf0yLAqcQi8AM3qv/WTUiY4cVrjpUc/Y=";
+ 
+   preBuild = ''
+     cp -pr --reflink=auto -- ${ui} ui/dist
+   '';
+ 
++  buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Foundation ];
++
+   meta = {
+-    description = "SQL Database Explorer [SQLite, libSQL, PostgreSQL, MySQL/MariaDB, DuckDB, ClickHouse]";
++    description = "SQL Database Explorer [SQLite, libSQL, PostgreSQL, MySQL/MariaDB, ClickHouse, Microsoft SQL Server]";
+     homepage = "https://github.com/frectonz/sql-studio";
+     mainProgram = "sql-studio";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.frectonz ];
+     platforms = lib.platforms.all;
+-    broken = stdenv.hostPlatform.isDarwin;
+   };
+ }

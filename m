@@ -1,17 +1,30 @@
-From: "zupo" <zupo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.elm-review: 2.13.1 -> 2.13.2
-Date: Mon, 24 Feb 2025 10:24:19 +0000
-Message-ID: <384650.c2677987786@nixpkgs.nixlore.dev>
-In-Reply-To: <384650@nixpkgs.nixlore.dev>
-References: <384650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: init at 2025.2.19
+Date: Mon, 24 Feb 2025 10:24:22 +0000
+Message-ID: <384720.rc1967361421@nixpkgs.nixlore.dev>
+In-Reply-To: <384720.patch.166152526e86@nixpkgs.nixlore.dev>
+References: <384720@nixpkgs.nixlore.dev> <384720.patch.166152526e86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384650#issuecomment-2677987786
-X-GitHub-Login: zupo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384720#discussion_r1967361421
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A test defined in passthru.tests did not pass.
+> diff --git a/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix b/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +  };
+> +
+> +  meta = {
+> +    description = "Alertmanager client that forwards alerts to a Matrix room";
+> +    homepage = "https://github.com/metio/matrix-alertmanager-receiver";
 
-What's up with this ^ though?
+```suggestion
+    homepage = "https://github.com/metio/matrix-alertmanager-receiver";
+    changelog = "https://github.com/metio/matrix-alertmanager-receiver/releases/tag/${version}";
+```

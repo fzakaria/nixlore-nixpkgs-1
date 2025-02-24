@@ -1,21 +1,25 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] rke2: switch to minor release versions
-Date: Mon, 24 Feb 2025 11:06:15 +0000
-Message-ID: <379844.r2599057201@nixpkgs.nixlore.dev>
-In-Reply-To: <379844@nixpkgs.nixlore.dev>
-References: <379844@nixpkgs.nixlore.dev>
+Date: Mon, 24 Feb 2025 18:24:59 +0000
+Message-ID: <379844.rc1968198290@nixpkgs.nixlore.dev>
+In-Reply-To: <379844.rc1944950504@nixpkgs.nixlore.dev>
+References: <379844@nixpkgs.nixlore.dev> <379844.rc1944950504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379844#pullrequestreview-2599057201
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379844#discussion_r1968198290
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/cluster/rke2/builder.nix b/pkgs/applications/networking/cluster/rke2/builder.nix
+> @@ -42,107 +41,108 @@ lib:
+>    # Testing dependencies
+>    nixosTests,
+>    testers,
+> -  rke2,
+>  }:
+> +let
+> +  rke2 = buildGoModule rec {
 
-just noticed this review was left open. sorry for the wait.
-
-overall the change makes sense to me.
-
-Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
+Great idea but I think this isn't supported, at least I can't get it to work

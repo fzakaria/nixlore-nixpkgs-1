@@ -1,15 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-hammering: 0-unstable-2024-12-22 -> 0-unstable-2025-02-09
-Date: Mon, 24 Feb 2025 15:37:52 +0000
-Message-ID: <384086.merged.1740411472@nixpkgs.nixlore.dev>
-In-Reply-To: <384086@nixpkgs.nixlore.dev>
-References: <384086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] key: 2.12.2 -> 2.12.3
+Date: Mon, 24 Feb 2025 15:51:18 +0000
+Message-ID: <384356.c2678889003@nixpkgs.nixlore.dev>
+In-Reply-To: <384356@nixpkgs.nixlore.dev>
+References: <384356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384086
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384356#issuecomment-2678889003
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d33068ce399f05565793ba3c5316e3eb2debc4b5.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384356`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- key

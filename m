@@ -1,35 +1,56 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "Masrkai" <Masrkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_git: 2025-02-17 -> 2025-02-23
-Date: Mon, 24 Feb 2025 03:10:43 +0000
-Message-ID: <384663.patch.7ce99893c78f@nixpkgs.nixlore.dev>
-In-Reply-To: <384663@nixpkgs.nixlore.dev>
-References: <384663@nixpkgs.nixlore.dev>
+Subject: Package request: python312Packages.smolagents
+Date: Mon, 24 Feb 2025 03:13:14 +0000
+Message-ID: <384664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384663/commits/7ce99893c78fa705b2817a17fdc1430406dc7b2d
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384664
+X-GitHub-Login: Masrkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index efedb085e94e..33fba80e6303 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -32,9 +32,9 @@ let
-     "19.1.7".officialRelease.sha256 = "sha256-cZAB5vZjeTsXt9QHbP5xluWNQnAHByHtHnAhVDV0E6I=";
-     "20.1.0-rc2".officialRelease.sha256 = "sha256-lBx+MWfYBM6XSJozacALMGlo0DUUWqnsBQyO8lDljSo=";
-     "21.0.0-git".gitRelease = {
--      rev = "ef9f0b3c414a5d55e694829514d7b2ff8736d3c3";
--      rev-version = "21.0.0-unstable-2025-02-17";
--      sha256 = "sha256-EpMIADP2aIY68Ys1/Sl6hg1ew0An9ik0c17anxBEl1w=";
-+      rev = "4d928d5b5858de18f47f68c0d309dafd24cea875";
-+      rev-version = "21.0.0-unstable-2025-02-23";
-+      sha256 = "sha256-wR/PuKdQhCVC0ONnJ/KUIcE6fUSkm0ZEeyhF4B9ZFA4=";
-     };
-   } // llvmVersions;
- 
+A barebones library for agents. Agents write python code to call tools and orchestrate other agents.
+
+### Upstream homepage
+
+https://huggingface.co/docs/smolagents/index
+
+### Source URL
+
+https://github.com/huggingface/smolagents
+
+### License
+
+Apache-2.0 license
+
+### Platforms
+
+_No response_
+
+### Additional context
+
+this package is important for people learning AI and although there are some efforts to package it "ourselves" i think there is much more benefit adding it to the Nixpkgs 
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/384664

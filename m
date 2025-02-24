@@ -1,15 +1,15 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-playground: init at 1.0.1
-Date: Mon, 24 Feb 2025 11:59:27 +0000
-Message-ID: <384171.r2636832608@nixpkgs.nixlore.dev>
-In-Reply-To: <384171@nixpkgs.nixlore.dev>
-References: <384171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiliwili: 1.5.0 -> 1.5.1
+Date: Mon, 24 Feb 2025 12:02:48 +0000
+Message-ID: <384384.merged.1740398568@nixpkgs.nixlore.dev>
+In-Reply-To: <384384@nixpkgs.nixlore.dev>
+References: <384384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384171#pullrequestreview-2636832608
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384384
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as e4dd0c70649e8b365bf00f30cfb3cd37686b7e77.

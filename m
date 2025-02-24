@@ -1,21 +1,27 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pkgsStatic.haskellPackages: fix TemplateHaskell
-Date: Mon, 24 Feb 2025 20:42:36 +0000
-Message-ID: <383165.c2679600627@nixpkgs.nixlore.dev>
-In-Reply-To: <383165@nixpkgs.nixlore.dev>
-References: <383165@nixpkgs.nixlore.dev>
+Date: Mon, 24 Feb 2025 20:44:02 +0000
+Message-ID: <383165.rc1968392820@nixpkgs.nixlore.dev>
+In-Reply-To: <383165.patch.abd801591520@nixpkgs.nixlore.dev>
+References: <383165@nixpkgs.nixlore.dev> <383165.patch.abd801591520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383165#issuecomment-2679600627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383165#discussion_r1968392820
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Probably need to adjust the `isCross` condition for some cases like `ghcEnv` further down as well:
+> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+> @@ -71,8 +71,8 @@
+>    enableTerminfo ? !(stdenv.targetPlatform.isWindows
+>                       || stdenv.targetPlatform.isGhcjs
+>                       # terminfo can't be built for cross
+> -                     || (stdenv.buildPlatform != stdenv.hostPlatform)
+> -                     || (stdenv.hostPlatform != stdenv.targetPlatform))
+> +                     || (!stdenv.buildPlatform.canExecute stdenv.hostPlatform)
+> +                     || (!stdenv.hostPlatform.canExecute stdenv.targetPlatform))
 
-Did that...
+This one is confusing.. it's the only place here, where we check build vs host. Everywhere else in common-hadrian, we only check host vs target.
 
-... and also added commits to fix TemplateHaskell for all hadrian-based GHC versions in `pkgsStatic`.
-
-Edit: Will fix the failing nixfmt CI after the first review.
+Is this an oversight or on purpose? If on purpose, it probably deserves a comment.

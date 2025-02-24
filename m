@@ -1,49 +1,42 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "Nikola Knezevic" <nikola@knezevic.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git: remove outdated patch for darwin
-Date: Mon, 24 Feb 2025 15:26:01 +0000
-Message-ID: <384794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git: remove outdated patch for darwin
+Date: Mon, 24 Feb 2025 15:26:02 +0000
+Message-ID: <384794.patch.7626a9914ba5@nixpkgs.nixlore.dev>
+In-Reply-To: <384794@nixpkgs.nixlore.dev>
+References: <384794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384794/commits/7626a9914ba5c10cab840ec72f6257881c3cbbf0
 X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch does not apply cleanly anymore, as the upstream fixed the issue.
+This patch does not apply cleanly anymore, as the upstream fixed the
+issue.
 
 Closes #384758.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/version-management/git/default.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384794
-base-commit: b7017ae2e380c81cc19da6606942b92113903951
+diff --git a/pkgs/applications/version-management/git/default.nix b/pkgs/applications/version-management/git/default.nix
+index ded7316167c7..1db350850804 100644
+--- a/pkgs/applications/version-management/git/default.nix
++++ b/pkgs/applications/version-management/git/default.nix
+@@ -60,15 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ./installCheck-path.patch
+   ] ++ lib.optionals withSsh [
+     ./ssh-path.patch
+-  ] ++ lib.optionals (guiSupport && stdenv.hostPlatform.isDarwin) [
+-    # Needed to workaround an issue in macOS where gitk shows a empty window
+-    # https://github.com/Homebrew/homebrew-core/issues/68798
+-    # https://github.com/git/git/pull/944
+-    (fetchpatch {
+-      name = "gitk_check_main_window_visibility_before_waiting_for_it_to_show.patch";
+-      url = "https://github.com/git/git/commit/1db62e44b7ec93b6654271ef34065b31496cd02e.patch";
+-      hash = "sha256-ntvnrYFFsJ1Ebzc6vM9/AMFLHMS1THts73PIOG5DkQo=";
+-    })
+   ];
+ 
+   postPatch = ''

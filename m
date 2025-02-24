@@ -1,43 +1,84 @@
-From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosmic-osd: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
-Date: Mon, 24 Feb 2025 20:39:38 +0000
-Message-ID: <384862.patch.6df8a4a85db8@nixpkgs.nixlore.dev>
-In-Reply-To: <384862@nixpkgs.nixlore.dev>
-References: <384862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: re-enable lld on Darwin
+Date: Mon, 24 Feb 2025 20:41:04 +0000
+Message-ID: <384832.c2679597528@nixpkgs.nixlore.dev>
+In-Reply-To: <384832@nixpkgs.nixlore.dev>
+References: <384832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384862/commits/6df8a4a85db8cb854b9eda163caeb6f3dd2fb149
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384832#issuecomment-2679597528
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cosmic-osd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/cosmic-osd/package.nix b/pkgs/by-name/co/cosmic-osd/package.nix
-index 0d6f6ade81c7..d251c6b88758 100644
---- a/pkgs/by-name/co/cosmic-osd/package.nix
-+++ b/pkgs/by-name/co/cosmic-osd/package.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cosmic-osd";
--  version = "1.0.0-alpha.5.1";
-+  version = "1.0.0-alpha.6";
- 
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-osd";
-     tag = "epoch-${version}";
--    hash = "sha256-a5wzCHfp+dhtEkXsJOeEs2ZkmooSWIDGymeAdrXKE+U=";
-+    hash = "sha256-ezOeRgqI/GOWFknUVZI7ZLEy1GYaBI+/An83HWKL6ho=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-hJC0t8R+cdPWzdpxHA+j7en4IrhZXt5LM3S2V6/bps0=";
-+  cargoHash = "sha256-vYehF2RjPrTZiuGcRUe4XX3ftRo7f+SIoKizD/kOtR8=";
- 
-   nativeBuildInputs = [ libcosmicAppHook ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 384832`
+
+Logs: https://github.com/MisileLab/nixpkgs-review-gha/actions/runs/13505647411
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- windmill
+
+  :white_check_mark: 9 packages built:
+
+- deno
+- era
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- silverbullet
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+
+  :x: 1 package failed to build:
+
+- windmill
+
+  :white_check_mark: 5 packages built:
+
+- deno
+- era
+- quarto
+- quartoMinimal
+- silverbullet
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- deno
+- era
+- quarto
+- quartoMinimal
+- silverbullet
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- deno
+- era
+- quarto
+- quartoMinimal
+- silverbullet

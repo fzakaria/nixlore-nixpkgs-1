@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.craft-parts: 2.6.1 -> 2.6.2
-Date: Mon, 24 Feb 2025 11:27:07 +0000
-Message-ID: <384738.r2636776671@nixpkgs.nixlore.dev>
-In-Reply-To: <384738@nixpkgs.nixlore.dev>
-References: <384738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] tectonic, tectonic-unwrapped, texpresso: fix build & clean up
+Date: Mon, 24 Feb 2025 11:27:30 +0000
+Message-ID: <384706.c2678138171@nixpkgs.nixlore.dev>
+In-Reply-To: <384706@nixpkgs.nixlore.dev>
+References: <384706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384738#pullrequestreview-2636776671
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384706#issuecomment-2678138171
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Also tested the `tectonic.passthru.tests` derivation to work.

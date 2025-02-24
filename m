@@ -1,43 +1,56 @@
-From: "TakodaS" <austen.bolitho@protonmail.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/headscale: test dns records config
-Date: Mon, 24 Feb 2025 12:22:06 +0000
-Message-ID: <384749.patch.ce6c940c90a2@nixpkgs.nixlore.dev>
-In-Reply-To: <384749@nixpkgs.nixlore.dev>
-References: <384749@nixpkgs.nixlore.dev>
+Subject: Package request: pintool
+Date: Mon, 24 Feb 2025 12:22:38 +0000
+Message-ID: <384750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384749/commits/ce6c940c90a2886f0dbabaecc4b892762fd91c9a
-X-GitHub-Login: TakodaS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384750
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/headscale.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+### Describe the package
 
-diff --git a/nixos/tests/headscale.nix b/nixos/tests/headscale.nix
-index a4368838e87a..7dc93870e0b3 100644
---- a/nixos/tests/headscale.nix
-+++ b/nixos/tests/headscale.nix
-@@ -45,6 +45,13 @@ in
-               };
-               dns = {
-                 base_domain = "tailnet";
-+                extra_records = [
-+                  {
-+                    name = "foo.bar";
-+                    type = "A";
-+                    value = "100.64.0.2";
-+                  }
-+                ];
-                 override_local_dns = false;
-               };
-             };
-@@ -90,5 +97,6 @@ in
-     # Check that they are reachable from the tailnet
-     peer1.wait_until_succeeds("tailscale ping peer2")
-     peer2.wait_until_succeeds("tailscale ping peer1.tailnet")
-+    assert (res := peer1.wait_until_succeeds("${lib.getExe pkgs.dig} +short foo.bar").strip()) == "100.64.0.2", f"Domain {res} did not match 100.64.0.2"
-   '';
- }
+Pin is a dynamic binary instrumentation framework for the the IA-32 and x86-64 instruction-set architectures that enables the creation of dynamic program analysis tools. Some tools built with Pin are Intel® VTune™ Amplifier, Intel® Inspector, Intel® Advisor and Intel® Software Development Emulator (Intel® SDE). The tools created using Pin, called Pintools, can be used to perform program analysis on user space applications on Linux*, Windows* and macOS*. As a dynamic binary instrumentation tool, instrumentation is performed at run time on the compiled binary files. Thus, it requires no recompiling of source code and can support instrumenting programs that dynamically generate code.
+
+### Upstream homepage
+
+https://www.intel.com/content/www/us/en/developer/articles/tool/pin-a-dynamic-binary-instrumentation-tool.html
+
+### Source URL
+
+https://software.intel.com/sites/landingpage/pintool/downloads/pin-external-3.31-98869-gfa6f126a8-gcc-linux.tar.gz
+
+### License
+
+Intel Simplified Software License
+
+### Platforms
+
+x86_64-linux, x86_64-darwin
+
+### Additional context
+
+Required for simulation tools/libs such as [zsim](https://github.com/s5z/zsim) and [snipersim](https://github.com/snipersim/snipersim).
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/384750

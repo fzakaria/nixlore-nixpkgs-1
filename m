@@ -1,26 +1,19 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic-player: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
-Date: Mon, 24 Feb 2025 16:11:32 +0000
-Message-ID: <384797.c2678957877@nixpkgs.nixlore.dev>
-In-Reply-To: <384797@nixpkgs.nixlore.dev>
-References: <384797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/avahi: only enable ipv6 when networking.enableIPv6 is true
+Date: Mon, 24 Feb 2025 16:16:03 +0000
+Message-ID: <384766.r2637702181@nixpkgs.nixlore.dev>
+In-Reply-To: <384766@nixpkgs.nixlore.dev>
+References: <384766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384797#issuecomment-2678957877
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384766#pullrequestreview-2637702181
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks!
 
-Command: `nixpkgs-review pr 384797`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cosmic-player
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

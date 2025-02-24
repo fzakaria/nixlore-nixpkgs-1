@@ -1,17 +1,26 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zigbee2mqtt_2: init at 2.1.1
-Date: Mon, 24 Feb 2025 10:13:03 +0000
-Message-ID: <371053.c2677959775@nixpkgs.nixlore.dev>
-In-Reply-To: <371053@nixpkgs.nixlore.dev>
-References: <371053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel-remote: 2.4.4 -> 2.5.0
+Date: Mon, 24 Feb 2025 15:11:38 +0000
+Message-ID: <370766.c2678755629@nixpkgs.nixlore.dev>
+In-Reply-To: <370766@nixpkgs.nixlore.dev>
+References: <370766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371053#issuecomment-2677959775
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370766#issuecomment-2678755629
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I dont think I can test z2m 2 anytime soon but itshould not be required as long the default version is not changed. 
-The recommandation to deal with multiple versions of the same packages recommands to do things differently than what is done here: 
-https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#recommendation-for-new-packages-with-multiple-versions
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370766`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bazel-remote

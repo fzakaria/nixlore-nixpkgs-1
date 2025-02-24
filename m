@@ -1,54 +1,27 @@
-From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefly-iii-data-importer: 1.6.0 -> 1.6.1
-Date: Mon, 24 Feb 2025 17:34:59 +0000
-Message-ID: <384819.patch.8f09718db303@nixpkgs.nixlore.dev>
-In-Reply-To: <384819@nixpkgs.nixlore.dev>
-References: <384819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: add script to sweep for unused overrides
+Date: Mon, 24 Feb 2025 17:37:54 +0000
+Message-ID: <384591.rc1968114274@nixpkgs.nixlore.dev>
+In-Reply-To: <384591.rc1966864156@nixpkgs.nixlore.dev>
+References: <384591@nixpkgs.nixlore.dev> <384591.rc1966864156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384819/commits/8f09718db303164e455390656cf5913c0fc283b2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384591#discussion_r1968114274
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4cc5099e94a8070f16e13d2dc0b32b74c2279ee6)
----
- pkgs/by-name/fi/firefly-iii-data-importer/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/maintainers/scripts/haskell/sweep-overrides.sh b/maintainers/scripts/haskell/sweep-overrides.sh
+> @@ -0,0 +1,70 @@
+> [...]
+> +
+> +dir=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
+> +
+> +expression="with (import $dir/sweep-overrides.nix {$nix_args}); modified lenses.$property"
+> +
+> +#TODO: filter out packages to avoid unbuildable ones making their way into the closure
+> +export NIXPKGS_ALLOW_BROKEN=1
+> +export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
 
-diff --git a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
-index 8242ec2008ef..079eafc8e20d 100644
---- a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
-+++ b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "firefly-iii-data-importer";
--  version = "1.6.0";
-+  version = "1.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "firefly-iii";
-     repo = "data-importer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-f/kvSQMA4w+wwD+hM6kGduV3AQmmYe2w5u3dhnJBS9s=";
-+    hash = "sha256-/mQnv/81XpdiXayC4+kw0QihZSPBkz59eJCdEBodudQ=";
-   };
- 
-   buildInputs = [ php84 ];
-@@ -38,12 +38,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   composerStrictValidation = true;
-   strictDeps = true;
- 
--  vendorHash = "sha256-Jn0H63VxIGjgVOT6yyXEhRdMWeIInMdv6mi5JQXp68Q=";
-+  vendorHash = "sha256-9WSq8kUoXyClAHvuMtqzlfcITgCgXdulslDAzlaJ9LU=";
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
-     name = "${finalAttrs.pname}-npm-deps";
--    hash = "sha256-hUq5pp62K2XAnjU9QhQE+PogUSla9R1xG7beW4bgrV8=";
-+    hash = "sha256-6yfXh9KX0ucAB+wo/xG4gRGmDL+CPtLkcq390iVz2qU=";
-   };
- 
-   composerRepository = php84.mkComposerRepository {
+`(builtins.tryEval drv.outPath).success`.

@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xonsh: update descriptions and examples
-Date: Mon, 24 Feb 2025 14:14:43 +0000
-Message-ID: <383702.merged.1740406483@nixpkgs.nixlore.dev>
-In-Reply-To: <383702@nixpkgs.nixlore.dev>
-References: <383702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: 506.0.0 -> 511.0.0
+Date: Mon, 24 Feb 2025 15:06:19 +0000
+Message-ID: <383657.r2637448109@nixpkgs.nixlore.dev>
+In-Reply-To: <383657@nixpkgs.nixlore.dev>
+References: <383657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383702
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383657#pullrequestreview-2637448109
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48966eb4c670c78e02523eb8963dadb1a0e633ea.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

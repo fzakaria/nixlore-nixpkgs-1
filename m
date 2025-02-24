@@ -1,13 +1,13 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: init at 2025.2.19
-Date: Mon, 24 Feb 2025 10:08:31 +0000
-Message-ID: <384720.c2677947977@nixpkgs.nixlore.dev>
-In-Reply-To: <384720@nixpkgs.nixlore.dev>
-References: <384720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pandoc-xnos: patch for Pandoc 3 support
+Date: Mon, 24 Feb 2025 10:10:01 +0000
+Message-ID: <384725.c2677952001@nixpkgs.nixlore.dev>
+In-Reply-To: <384725@nixpkgs.nixlore.dev>
+References: <384725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384720#issuecomment-2677947977
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384725#issuecomment-2677952001
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,76 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 384720`
+Command: `nixpkgs-review pr 384725`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 12 packages built:
 
-- matrix-alertmanager-receiver
+- pandoc-eqnos
+- pandoc-eqnos.dist
+- pandoc-fignos
+- pandoc-fignos.dist
+- pandoc-secnos
+- pandoc-secnos.dist
+- pandoc-tablenos
+- pandoc-tablenos.dist
+- python312Packages.pandoc-xnos
+- python312Packages.pandoc-xnos.dist
+- python313Packages.pandoc-xnos
+- python313Packages.pandoc-xnos.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- pandoc-eqnos
+- pandoc-eqnos.dist
+- pandoc-fignos
+- pandoc-fignos.dist
+- pandoc-secnos
+- pandoc-secnos.dist
+- pandoc-tablenos
+- pandoc-tablenos.dist
+- python312Packages.pandoc-xnos
+- python312Packages.pandoc-xnos.dist
+- python313Packages.pandoc-xnos
+- python313Packages.pandoc-xnos.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- pandoc-eqnos
+- pandoc-eqnos.dist
+- pandoc-fignos
+- pandoc-fignos.dist
+- pandoc-secnos
+- pandoc-secnos.dist
+- pandoc-tablenos
+- pandoc-tablenos.dist
+- python312Packages.pandoc-xnos
+- python312Packages.pandoc-xnos.dist
+- python313Packages.pandoc-xnos
+- python313Packages.pandoc-xnos.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- pandoc-eqnos
+- pandoc-eqnos.dist
+- pandoc-fignos
+- pandoc-fignos.dist
+- pandoc-secnos
+- pandoc-secnos.dist
+- pandoc-tablenos
+- pandoc-tablenos.dist
+- python312Packages.pandoc-xnos
+- python312Packages.pandoc-xnos.dist
+- python313Packages.pandoc-xnos
+- python313Packages.pandoc-xnos.dist

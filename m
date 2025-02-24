@@ -1,15 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo,clippy,rustfmt,rustc: 1.84.1 -> 1.85.0
-Date: Mon, 24 Feb 2025 10:45:12 +0000
-Message-ID: <383902.c2678038469@nixpkgs.nixlore.dev>
-In-Reply-To: <383902@nixpkgs.nixlore.dev>
-References: <383902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sioyek: 2.0.0-unstable-2024-09-29 -> 2.0.0-unstable-2025-02-20
+Date: Mon, 24 Feb 2025 11:30:47 +0000
+Message-ID: <383982.c2678145443@nixpkgs.nixlore.dev>
+In-Reply-To: <383982@nixpkgs.nixlore.dev>
+References: <383982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383902#issuecomment-2678038469
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383982#issuecomment-2678145443
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the impatient, track the progress at https://nixpkgs-tracker.ocfox.me/?pr=383902
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383982`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sioyek

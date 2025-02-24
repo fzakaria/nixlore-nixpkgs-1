@@ -1,15 +1,32 @@
-From: "RadxaYuntian" <RadxaYuntian@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bump armTrustedFirmware and use upstream source for the RK3588 platform
-Date: Mon, 24 Feb 2025 08:50:25 +0000
-Message-ID: <378215.c2677762343@nixpkgs.nixlore.dev>
-In-Reply-To: <378215@nixpkgs.nixlore.dev>
-References: <378215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naps2: 7.4.3 -> 7.5.3 and use non-EOL dotnet
+Date: Mon, 24 Feb 2025 20:29:43 +0000
+Message-ID: <378332.r2638371831@nixpkgs.nixlore.dev>
+In-Reply-To: <378332@nixpkgs.nixlore.dev>
+References: <378332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378215#issuecomment-2677762343
-X-GitHub-Login: RadxaYuntian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378332#pullrequestreview-2638371831
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW [lts-v2.12.1](https://github.com/ARM-software/arm-trusted-firmware/releases/tag/lts-v2.12.1) was released 3 days ago.
+Approved.
+
+Tested the app again and looks good
+(the check is only failing due to a GH bug)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378332`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- naps2
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

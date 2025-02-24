@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sgp4: 2.23 -> 2.24
-Date: Mon, 24 Feb 2025 15:43:09 +0000
-Message-ID: <384701.c2678864828@nixpkgs.nixlore.dev>
-In-Reply-To: <384701@nixpkgs.nixlore.dev>
-References: <384701@nixpkgs.nixlore.dev>
+Subject: Re: Package request: air-formatter
+Date: Mon, 24 Feb 2025 15:45:27 +0000
+Message-ID: <384760.c2678871301@nixpkgs.nixlore.dev>
+In-Reply-To: <384760@nixpkgs.nixlore.dev>
+References: <384760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384701#issuecomment-2678864828
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384760#issuecomment-2678871301
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vs49688 merge not permitted (#305350): 
-pkgs/development/python-modules/sgp4/default.nix is not in pkgs/by-name/
+No PRs yet. If I can find time, I will try open a PR in a week or two. But, someone else or you hopefully will probably open one before that.

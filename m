@@ -1,38 +1,31 @@
-From: "Josh Mast" <josh@mast.zone>
+From: "Martin Weinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ncpamixer: 1.3.7 -> 1.3.9
-Date: Mon, 24 Feb 2025 00:51:55 +0000
-Message-ID: <384644.patch.90601c1ce6d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Update pkgs/by-name/nc/ncpamixer/package.nix
+Date: Mon, 24 Feb 2025 00:51:56 +0000
+Message-ID: <384644.patch.d9f890ecb4aa@nixpkgs.nixlore.dev>
 In-Reply-To: <384644@nixpkgs.nixlore.dev>
 References: <384644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384644/commits/90601c1ce6d8cbef3ae30eb771831a13ee9dc75e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384644/commits/d9f890ecb4aae705f1477b535d9c48de6e3afde4
 X-GitHub-Login: kaiju
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nc/ncpamixer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/nc/ncpamixer/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/nc/ncpamixer/package.nix b/pkgs/by-name/nc/ncpamixer/package.nix
-index b519d5585e95..6933ec33de93 100644
+index 6933ec33de93..6ae640bbd48a 100644
 --- a/pkgs/by-name/nc/ncpamixer/package.nix
 +++ b/pkgs/by-name/nc/ncpamixer/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ncpamixer";
--  version = "1.3.7";
-+  version = "1.3.9";
- 
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
    src = fetchFromGitHub {
      owner = "fulhax";
      repo = "ncpamixer";
-     rev = version;
--    sha256 = "sha256-GJ2zSIxSnL53nFZ2aeGlVI7i4APt+aALVEhNP5RkpMc=";
-+    sha256 = "sha256-uafjAaXtn97NNmRPxeHmbAaMeHIR/nrQKsTqDX5NRGU=";
+-    rev = version;
++    tag = version;
+     sha256 = "sha256-uafjAaXtn97NNmRPxeHmbAaMeHIR/nrQKsTqDX5NRGU=";
    };
  
-   patches = [

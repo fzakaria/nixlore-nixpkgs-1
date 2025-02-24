@@ -1,49 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pybind11-stubgen: 2.5.1 -> 2.5.3
-Date: Mon, 24 Feb 2025 18:45:22 +0000
-Message-ID: <384833.patch.7337ded43816@nixpkgs.nixlore.dev>
-In-Reply-To: <384833@nixpkgs.nixlore.dev>
-References: <384833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytensor: 2.28.0 -> 2.28.1
+Date: Mon, 24 Feb 2025 18:47:46 +0000
+Message-ID: <384823.c2679355891@nixpkgs.nixlore.dev>
+In-Reply-To: <384823@nixpkgs.nixlore.dev>
+References: <384823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384833/commits/7337ded43816ed90aa3e55b323ed5711062d55b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384823#issuecomment-2679355891
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/pybind11-stubgen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pybind11-stubgen/default.nix b/pkgs/development/python-modules/pybind11-stubgen/default.nix
-index dadb50a8bf3f..5e1e0f7db280 100644
---- a/pkgs/development/python-modules/pybind11-stubgen/default.nix
-+++ b/pkgs/development/python-modules/pybind11-stubgen/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "pybind11-stubgen";
--  version = "2.5.1";
-+  version = "2.5.3";
-   pyproject = true;
- 
-   build-system = [ setuptools ];
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "sizmailov";
-     repo = "pybind11-stubgen";
-     tag = "v${version}";
--    hash = "sha256-PJiiRSQ92vP5LKWCgBuowkuDdTmC22xyuax2wsH0wOM=";
-+    hash = "sha256-BJ3nomJHgFkwtXA9RQIA5N4l3UHQOSejodSIR/Pp87s=";
-   };
- 
-   # For testing purposes, the upstream source uses a shell script to build the pybind11
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "pybind11_stubgen" ];
- 
-   meta = {
--    changelog = "https://github.com/sizmailov/pybind11-stubgen/releases/tag/v${version}";
-+    changelog = "https://github.com/sizmailov/pybind11-stubgen/releases/tag/${src.tag}";
-     description = "Generates stubs for python modules";
-     homepage = "https://github.com/sizmailov/pybind11-stubgen";
-     license = lib.licenses.bsd3Lbnl;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384823`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist

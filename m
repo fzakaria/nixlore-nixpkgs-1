@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: element-desktop: fails to launch on x86 linux
-Date: Mon, 24 Feb 2025 22:17:17 +0000
-Message-ID: <384743.c2679787468@nixpkgs.nixlore.dev>
-In-Reply-To: <384743@nixpkgs.nixlore.dev>
-References: <384743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chore: remove unused fetchpatch import in kvazaar
+Date: Mon, 24 Feb 2025 22:20:09 +0000
+Message-ID: <384871.merged.1740435609@nixpkgs.nixlore.dev>
+In-Reply-To: <384871@nixpkgs.nixlore.dev>
+References: <384871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384743#issuecomment-2679787468
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384871
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might be an electron bug, running electron_33 by itself also segfaults.
+Merged into master as bcb6119e0c9afc2360ad7a4765dec8f4de09339b.

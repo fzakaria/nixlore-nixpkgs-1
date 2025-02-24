@@ -1,47 +1,58 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aaaaxy: 1.5.256 -> 1.6.0
-Date: Mon, 24 Feb 2025 19:37:42 +0000
-Message-ID: <384847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aaaaxy: 1.5.256 -> 1.6.0
+Date: Mon, 24 Feb 2025 19:37:43 +0000
+Message-ID: <384847.patch.d29cce9d75f0@nixpkgs.nixlore.dev>
+In-Reply-To: <384847@nixpkgs.nixlore.dev>
+References: <384847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384847/commits/d29cce9d75f0b8a32368a2f840be83dd92806a32
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/divVerent/aaaaxy/releases/tag/v1.6.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/aaaaxy.nix             | 2 +-
+ pkgs/by-name/aa/aaaaxy/package.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384847
-base-commit: 39d921ecb8fc4028eb43d9a87bdeef55ff86fa9b
+diff --git a/nixos/tests/aaaaxy.nix b/nixos/tests/aaaaxy.nix
+index 9fa66f6e4e31..266c666a580d 100644
+--- a/nixos/tests/aaaaxy.nix
++++ b/nixos/tests/aaaaxy.nix
+@@ -22,7 +22,7 @@
+       "ln -s '${pkgs.aaaaxy.testing_infra}/assets/demos/benchmark.dem' '/tmp/aaaaxy/assets/demos/'",
+       """
+         '${pkgs.aaaaxy.testing_infra}/scripts/regression-test-demo.sh' \
+-        'aaaaxy' 'on track for Any%, All Paths, No Teleports and No Coil' \
++        'aaaaxy' 'on track for Any%, All Paths, All Flipped, No Teleports and No Coil' \
+         '${pkgs.aaaaxy}/bin/aaaaxy' '/tmp/aaaaxy/assets/demos/benchmark.dem'
+       """,
+     )
+diff --git a/pkgs/by-name/aa/aaaaxy/package.nix b/pkgs/by-name/aa/aaaaxy/package.nix
+index 2c61f1d711f1..68b8117e61b1 100644
+--- a/pkgs/by-name/aa/aaaaxy/package.nix
++++ b/pkgs/by-name/aa/aaaaxy/package.nix
+@@ -21,17 +21,17 @@
+ 
+ buildGoModule rec {
+   pname = "aaaaxy";
+-  version = "1.5.256";
++  version = "1.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "divVerent";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-wK0ZVJGTRp4m7nALfLzJE51juqBo8GmlK8BIQeb20ls=";
++    hash = "sha256-WQcvvNG4EM3XJbjAu0iBIm7+51/fufj2td+QESZkOuI=";
+     fetchSubmodules = true;
+   };
+ 
+-  vendorHash = "sha256-mDVpxPkRGbpAtZ0jCKd3uOxwUdBqjd0kISg22JdpLpE=";
++  vendorHash = "sha256-ZL6jqsAbxHKX6wVTrDNsSRlYtcSuKubpFFjEgiVWCSY=";
+ 
+   buildInputs = [
+     alsa-lib

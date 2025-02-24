@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nagiosPlugins.check_ssl_cert: 2.86.0 -> 2.86.1
-Date: Mon, 24 Feb 2025 22:58:47 +0000
-Message-ID: <384785.merged.1740437927@nixpkgs.nixlore.dev>
-In-Reply-To: <384785@nixpkgs.nixlore.dev>
-References: <384785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-edit: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
+Date: Mon, 24 Feb 2025 22:59:12 +0000
+Message-ID: <384715.r2638642141@nixpkgs.nixlore.dev>
+In-Reply-To: <384715@nixpkgs.nixlore.dev>
+References: <384715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384785
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384715#pullrequestreview-2638642141
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ecb2390a285ec21e95251e88e7832026337c7de.
+Changes requested.
+
+This builds and works in NixOS but be sure to update the commit date.

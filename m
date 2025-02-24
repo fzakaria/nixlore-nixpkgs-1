@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] musl: apply patch for CVE-2025-26519
-Date: Mon, 24 Feb 2025 17:13:25 +0000
-Message-ID: <383518.merged.1740417205@nixpkgs.nixlore.dev>
-In-Reply-To: <383518@nixpkgs.nixlore.dev>
-References: <383518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awesome-wm-widgets: init at 0-unstable-2024-02-15
+Date: Mon, 24 Feb 2025 17:17:47 +0000
+Message-ID: <383413.c2679148781@nixpkgs.nixlore.dev>
+In-Reply-To: <383413@nixpkgs.nixlore.dev>
+References: <383413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383518
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383413#issuecomment-2679148781
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 3e866679c4cb67f6bf164d09c96fa8e21e25716e.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2268

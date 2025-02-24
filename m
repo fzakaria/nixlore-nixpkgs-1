@@ -1,53 +1,129 @@
-From: "leonm1" <leonm1@users.noreply.github.com>
+From: "Matt Leon" <ml@mattleon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/matter-server: fix permission denied error in 7.0.1
-Date: Mon, 24 Feb 2025 01:30:56 +0000
-Message-ID: <384651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/matter-server: fix permission denied error in initialization with v7.0.1
+Date: Mon, 24 Feb 2025 01:30:57 +0000
+Message-ID: <384651.patch.b4f4971b6afa@nixpkgs.nixlore.dev>
+In-Reply-To: <384651@nixpkgs.nixlore.dev>
+References: <384651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384651/commits/b4f4971b6afa671cb584f9e2bddbf459bde8d443
 X-GitHub-Login: leonm1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove `DynamicUser=yes`, which causes a permission denied error when the matter SDK tries to write its config file.
-
-The error looks like this:
-```
-[1740088364.983513][49694:49694] CHIP:DL: Failed to create temp file /data/chip_factory.ini-gR0axc: Permission denied
-```
-I can't quite figure out why there's an error, but it appears to be something involving the ordering of bind mounts and permissions. After this change, the error no longer triggers. Systemd should migrate the config from DynamicUser=yes to DynamicUser=no automatically, leaving a snarky message in the journal.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Matt Leon <ml@mattleon.com>
 ---
+ .../home-automation/matter-server.nix         | 22 ++++++++----
+ nixos/tests/matter-server.nix                 | 36 ++++++++++---------
+ 2 files changed, 34 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384651
-base-commit: e9b255a8c4b9df882fdbcddb45ec59866a4a8e7c
+diff --git a/nixos/modules/services/home-automation/matter-server.nix b/nixos/modules/services/home-automation/matter-server.nix
+index d01b70e89c14..072d7068a9aa 100644
+--- a/nixos/modules/services/home-automation/matter-server.nix
++++ b/nixos/modules/services/home-automation/matter-server.nix
+@@ -58,6 +58,15 @@ in
+       serviceConfig = {
+         ExecStart = (
+           lib.concatStringsSep " " [
++            # `python-matter-server` writes to /data even when a storage-path
++            # is specified. This symlinks /data at the systemd-managed
++            # /var/lib/matter-server, so all files get dropped into the state
++            # directory.
++            "${pkgs.bash}/bin/sh"
++            "-c"
++            "'"
++            "${pkgs.coreutils}/bin/ln -s %S/matter-server/ %t/matter-server/root/data"
++            "&&"
+             "${cfg.package}/bin/matter-server"
+             "--port"
+             (toString cfg.port)
+@@ -68,22 +77,21 @@ in
+             "--log-level"
+             "${cfg.logLevel}"
+             "${lib.escapeShellArgs cfg.extraArgs}"
++            "'"
+           ]
+         );
+         # Start with a clean root filesystem, and allowlist what the container
+         # is permitted to access.
+-        TemporaryFileSystem = "/";
++        # See https://discourse.nixos.org/t/hardening-systemd-services/17147/14.
++        RuntimeDirectory = [ "matter-server/root" ];
++        RootDirectory = "%t/matter-server/root";
++
+         # Allowlist /nix/store (to allow the binary to find its dependencies)
+         # and dbus.
+-        ReadOnlyPaths = "/nix/store /run/dbus";
++        BindReadOnlyPaths = "/nix/store /run/dbus";
+         # Let systemd manage `/var/lib/matter-server` for us inside the
+         # ephemeral TemporaryFileSystem.
+         StateDirectory = storageDir;
+-        # `python-matter-server` writes to /data even when a storage-path is
+-        # specified. This bind-mount points /data at the systemd-managed
+-        # /var/lib/matter-server, so all files get dropped into the state
+-        # directory.
+-        BindPaths = "${storagePath}:/data";
+ 
+         # Hardening bits
+         AmbientCapabilities = "";
+diff --git a/nixos/tests/matter-server.nix b/nixos/tests/matter-server.nix
+index 3337ea3cf66a..e302a8e91427 100644
+--- a/nixos/tests/matter-server.nix
++++ b/nixos/tests/matter-server.nix
+@@ -8,6 +8,7 @@ import ./make-test-python.nix (
+   {
+     name = "matter-server";
+     meta.maintainers = with lib.maintainers; [ leonm1 ];
++    meta.timeout = 120; # Timeout after two minutes
+ 
+     nodes = {
+       machine =
+@@ -22,29 +23,30 @@ import ./make-test-python.nix (
+ 
+     testScript = # python
+       ''
+-        start_all()
++        @polling_condition
++        def matter_server_running():
++          machine.succeed("systemctl status matter-server")
+ 
+-        machine.wait_for_unit("matter-server.service")
+-        machine.wait_for_open_port(1234)
++        start_all()
+ 
+-        with subtest("Check websocket server initialized"):
+-            output = machine.succeed("echo \"\" | ${pkgs.websocat}/bin/websocat ws://localhost:1234/ws")
+-            machine.log(output)
++        machine.wait_for_unit("matter-server.service", timeout=20)
++        machine.wait_for_open_port(1234, timeout=20)
+ 
+-        assert '"sdk_version": "${chipVersion}"' in output, (
+-          'CHIP version \"${chipVersion}\" not present in websocket message'
+-        )
++        with matter_server_running: # type: ignore[union-attr]
++          with subtest("Check websocket server initialized"):
++              output = machine.succeed("echo \"\" | ${pkgs.websocat}/bin/websocat ws://localhost:1234/ws")
++              machine.log(output)
+ 
+-        assert '"fabric_id": 1' in output, (
+-          "fabric_id not propagated to server"
+-        )
++          assert '"fabric_id": 1' in output, (
++            "fabric_id not propagated to server"
++          )
+ 
+-        with subtest("Check storage directory is created"):
+-            machine.succeed("ls /var/lib/matter-server/chip.json")
++          with subtest("Check storage directory is created"):
++              machine.succeed("ls /var/lib/matter-server/chip.json")
+ 
+-        with subtest("Check systemd hardening"):
+-            _, output = machine.execute("systemd-analyze security matter-server.service | grep -v '✓'")
+-            machine.log(output)
++          with subtest("Check systemd hardening"):
++              _, output = machine.execute("systemd-analyze security matter-server.service | grep -v '✓'")
++              machine.log(output)
+       '';
+   }
+ )

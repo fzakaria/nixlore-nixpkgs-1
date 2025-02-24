@@ -1,43 +1,85 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.dbt-core: 1.9.1 -> 1.9.2
-Date: Mon, 24 Feb 2025 03:26:53 +0000
-Message-ID: <384667.patch.21069ab6122f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.dbt-adapters: 1.11.0 -> 1.14.0
+Date: Mon, 24 Feb 2025 03:26:54 +0000
+Message-ID: <384667.patch.03b90fef7cec@nixpkgs.nixlore.dev>
 In-Reply-To: <384667@nixpkgs.nixlore.dev>
 References: <384667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384667/commits/21069ab6122f2f9c0d4e8fd03c30841680c9c3e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384667/commits/03b90fef7cec3ec76fc4bb422d40c2ead9603562
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dbt-labs/dbt-core/compare/refs/tags/v1.9.1...v1.9.2
-
-Changelog: https://github.com/dbt-labs/dbt-core/blob/v1.9.2/CHANGELOG.md
+Changelog: https://github.com/dbt-labs/dbt-adapters/blob/main/dbt-adapters/CHANGELOG.md
 ---
- pkgs/development/python-modules/dbt-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/dbt-adapters/default.nix   | 31 +++++++++++--------
+ 1 file changed, 18 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dbt-core/default.nix b/pkgs/development/python-modules/dbt-core/default.nix
-index 97a10de72c3a..d9c08d364e43 100644
---- a/pkgs/development/python-modules/dbt-core/default.nix
-+++ b/pkgs/development/python-modules/dbt-core/default.nix
-@@ -29,7 +29,7 @@
+diff --git a/pkgs/development/python-modules/dbt-adapters/default.nix b/pkgs/development/python-modules/dbt-adapters/default.nix
+index 6f6b07586cbb..9dd2125d0d37 100644
+--- a/pkgs/development/python-modules/dbt-adapters/default.nix
++++ b/pkgs/development/python-modules/dbt-adapters/default.nix
+@@ -3,33 +3,38 @@
+   agate,
+   buildPythonPackage,
+   dbt-common,
+-  fetchFromGitHub,
++  fetchPypi,
+   hatchling,
+   mashumaro,
+   protobuf,
+   pytestCheckHook,
+-  pythonOlder,
+   pytz,
+   typing-extensions,
+ }:
  
  buildPythonPackage rec {
-   pname = "dbt-core";
--  version = "1.9.1";
-+  version = "1.9.2";
+   pname = "dbt-adapters";
+-  version = "1.11.0";
++  version = "1.14.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-     owner = "dbt-labs";
-     repo = "dbt-core";
-     tag = "v${version}";
--    hash = "sha256-2WFCFzAS3HWx/cwYi1D6LZ0APFp83lGjpP1l7Yfcups=";
-+    hash = "sha256-kCYQgWR9eMI7d7tM6c73dTFOyvcdmjHflTA1JdRJvvM=";
+-  disabled = pythonOlder "3.8";
+-
+-  src = fetchFromGitHub {
+-    owner = "dbt-labs";
+-    repo = "dbt-adapters";
+-    tag = "v${version}";
+-    hash = "sha256-l2OwGbYFqUF6NOpIxmgyd7B3sCsZTCgu4noaSfwRFps=";
++  # missing tags on GitHub
++  src = fetchPypi {
++    pname = "dbt_adapters";
++    inherit version;
++    hash = "sha256-byBmlP3Gf8/olHl34L2SyMb4ZnKK5Gi1fZ3li2Acd+g=";
    };
  
-   sourceRoot = "${src.name}/core";
++  postPatch = ''
++    mkdir src
++    mv dbt src
++  '';
++
+   build-system = [ hatchling ];
+ 
+-  pythonRelaxDeps = [ "protobuf" ];
++  pythonRelaxDeps = [
++    "mashumaro"
++    "protobuf"
++  ];
+ 
+   dependencies = [
+     agate
+@@ -48,9 +53,9 @@ buildPythonPackage rec {
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   meta = {
+-    description = "The set of adapter protocols and base functionality that supports integration with dbt-core";
++    description = "Set of adapter protocols and base functionality that supports integration with dbt-core";
+     homepage = "https://github.com/dbt-labs/dbt-adapters";
+-    changelog = "https://github.com/dbt-labs/dbt-adapters/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/dbt-labs/dbt-adapters/blob/main/dbt-adapters/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = [ ];
+   };

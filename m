@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.solax_modbus: 2025.01.9 -> 2025.02.1
-Date: Mon, 24 Feb 2025 22:49:26 +0000
-Message-ID: <384877.merged.1740437366@nixpkgs.nixlore.dev>
-In-Reply-To: <384877@nixpkgs.nixlore.dev>
-References: <384877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] jetbrains.plugins: fix darwin builds
+Date: Mon, 24 Feb 2025 22:51:36 +0000
+Message-ID: <384811.c2679859469@nixpkgs.nixlore.dev>
+In-Reply-To: <384811@nixpkgs.nixlore.dev>
+References: <384811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384877
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384811#issuecomment-2679859469
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92e61db1549300e77293c1a71e67131d33dfcbcf.
+@ofborg build jetbrains.plugins.tests.idea-ce-with-plugins

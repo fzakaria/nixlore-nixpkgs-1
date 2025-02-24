@@ -1,56 +1,60 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: =?utf-8?q?Martin_Ha=CC=88cker?= <mhaecker@mac.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] mumble: Enable build on Darwin
-Date: Mon, 24 Feb 2025 06:42:19 +0000
-Message-ID: <384691@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] mumble: rename configureFlags > cmakeFlags
+Date: Mon, 24 Feb 2025 06:42:20 +0000
+Message-ID: <384691.patch.3d6d1c6db828@nixpkgs.nixlore.dev>
+In-Reply-To: <384691@nixpkgs.nixlore.dev>
+References: <384691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384691/commits/3d6d1c6db828990134e05ab3bb007e3df9547f7a
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Modernize mumble build, to use lib.cmake* functions to specify the cmake options
-- Rename configureFlags to cmakeFlags, as the build had both, but it is actually a cmake build
-- Add Install-Phase to copy the built Application and create a wrapper to start mumble from the shell.
-
-There is more work to be done, and I'd appreciate some guidance:
-- The app is missing it's icon, no idea why
-- There should be some libraries built, and I seem to be missing them? Other builds depend on mumble to get their libraries. This might be a mistake, it might be that the overlay build target is actually the one that builds should depend on, but I don't understand this yet.
-- …
-
-This is based on my poco pull request, as poco is a dependency that didn't build on Darwin before, so that update is required. This is also one of the reasons I'm marking this as draft, to get early feedback.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+As a reader I first thought that this package was built using automatke,
+when in fact it is built using cmake. This rename should help lessen that confusion.
 ---
+ pkgs/applications/networking/mumble/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384691
-base-commit: 646b9105048c723a8ef184cea806e98f937682f0
+diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+index cab3e4774bee..64229c71ae43 100644
+--- a/pkgs/applications/networking/mumble/default.nix
++++ b/pkgs/applications/networking/mumble/default.nix
+@@ -63,7 +63,7 @@ let
+           "-D g15=OFF"
+           "-D CMAKE_CXX_STANDARD=17" # protobuf >22 requires C++ 17
+           "-D BUILD_NUMBER=${lib.versions.patch source.version}"
+-        ] ++ (overrides.configureFlags or [ ]);
++        ] ++ (overrides.cmakeFlags or [ ]);
+ 
+         preConfigure = ''
+           patchShebangs scripts
+@@ -107,7 +107,7 @@ let
+         ++ lib.optional pulseSupport libpulseaudio
+         ++ lib.optional pipewireSupport pipewire;
+ 
+-      configureFlags =
++      cmakeFlags =
+         [
+           "-D server=OFF"
+           "-D bundled-celt=ON"
+@@ -141,7 +141,7 @@ let
+     generic {
+       type = "murmur";
+ 
+-      configureFlags =
++      cmakeFlags =
+         [
+           "-D client=OFF"
+         ]
+@@ -161,7 +161,7 @@ let
+       stdenv = stdenv_32bit;
+       type = "mumble-overlay";
+ 
+-      configureFlags = [
++      cmakeFlags = [
+         "-D server=OFF"
+         "-D client=OFF"
+         "-D overlay=ON"

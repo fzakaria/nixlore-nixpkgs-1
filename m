@@ -1,21 +1,19 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] signal-desktop(aarch64-linux): 7.36.0 -> 7.46.0-1 from COPR
-Date: Mon, 24 Feb 2025 09:45:06 +0000
-Message-ID: <384032.r2636472712@nixpkgs.nixlore.dev>
-In-Reply-To: <384032@nixpkgs.nixlore.dev>
-References: <384032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] treewide: migrate to pythonRelaxDepsHook
+Date: Mon, 24 Feb 2025 10:27:14 +0000
+Message-ID: <383991.r2636608127@nixpkgs.nixlore.dev>
+In-Reply-To: <383991@nixpkgs.nixlore.dev>
+References: <383991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384032#pullrequestreview-2636472712
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383991#pullrequestreview-2636608127
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Also tested it locally :+1: 
+Thanks a lot for the cleanup @pbsds!
 
-Thank you!
-
-Reviewed-by: bkchr <bkchr@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

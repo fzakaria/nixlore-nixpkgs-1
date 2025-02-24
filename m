@@ -1,15 +1,28 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-d2: 0.3.2 -> 0.3.3
-Date: Mon, 24 Feb 2025 11:23:12 +0000
-Message-ID: <384631.merged.1740396192@nixpkgs.nixlore.dev>
-In-Reply-To: <384631@nixpkgs.nixlore.dev>
-References: <384631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] tectonic, tectonic-unwrapped, texpresso: fix build & clean up
+Date: Mon, 24 Feb 2025 11:24:14 +0000
+Message-ID: <384706.c2678131001@nixpkgs.nixlore.dev>
+In-Reply-To: <384706@nixpkgs.nixlore.dev>
+References: <384706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384631
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384706#issuecomment-2678131001
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9b69c3ec2a2e2e971c534065bdd53374bd68b97.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384706`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- tectonic
+- tectonic-unwrapped
+- texpresso

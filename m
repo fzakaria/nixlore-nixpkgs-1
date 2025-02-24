@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixForLinking: init
-Date: Mon, 24 Feb 2025 08:52:43 +0000
-Message-ID: <384099.c2677767198@nixpkgs.nixlore.dev>
-In-Reply-To: <384099@nixpkgs.nixlore.dev>
-References: <384099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xmlsec: reformat and fix test
+Date: Mon, 24 Feb 2025 08:56:43 +0000
+Message-ID: <384534.rc1967229408@nixpkgs.nixlore.dev>
+In-Reply-To: <384534.rc1966825580@nixpkgs.nixlore.dev>
+References: <384534@nixpkgs.nixlore.dev> <384534.rc1966825580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384099#issuecomment-2677767198
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384534#discussion_r1967229408
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You probably know that Nix team is not okay with the name "cppnix". I don't make moral evaluations here, but I want to say that if you want to get things done easier, don't put a greater context into this discussion again. Find an alias that they and we are probably satisfied with.
+> diff --git a/pkgs/by-name/xm/xmlsec/package.nix b/pkgs/by-name/xm/xmlsec/package.nix
+> @@ -1,13 +1,26 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+>    pname = "xmlsec";
+>    version = "1.3.7";
+>  
+>    src = fetchurl {
+> -    url = "https://www.aleksey.com/xmlsec/download/xmlsec1-${version}.tar.gz";
+> +    url = "https://www.aleksey.com/xmlsec/download/xmlsec1-${finalAttrs.version}.tar.gz";
+>      sha256 = "sha256-2C6TtpuKogWmFrYpF6JpMiv2Oj6q+zd1AU5hdSsgE+o=";
+
+Applied

@@ -1,49 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.yte: 1.5.7 -> 1.7.0
-Date: Mon, 24 Feb 2025 20:21:46 +0000
-Message-ID: <384856.patch.8aa8765c883f@nixpkgs.nixlore.dev>
-In-Reply-To: <384856@nixpkgs.nixlore.dev>
-References: <384856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixfmt-tree: init
+Date: Mon, 24 Feb 2025 20:22:19 +0000
+Message-ID: <384857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384856/commits/8aa8765c883fa55aada79a6cbd07afc654582f38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384857
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yte/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Makes it much more convenient to get a basic setup for the official Nix formatter. The long description has the story:
 
-diff --git a/pkgs/development/python-modules/yte/default.nix b/pkgs/development/python-modules/yte/default.nix
-index 0bb2324fb010..91f5cd0c3809 100644
---- a/pkgs/development/python-modules/yte/default.nix
-+++ b/pkgs/development/python-modules/yte/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "yte";
--  version = "1.5.7";
-+  version = "1.7.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "koesterlab";
-     repo = "yte";
-     tag = "v${version}";
--    hash = "sha256-mcg002lMUjrU/AAhioSBiB+vBIU9fAUBIKLoLS/9OVI=";
-+    hash = "sha256-W9t2BlBp947Rwnq+IKbL5aJqauZmYQOzuBIstw6hHQY=";
-   };
- 
-   build-system = [ poetry-core ];
-@@ -50,7 +50,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "YAML template engine with Python expressions";
-     homepage = "https://github.com/koesterlab/yte";
--    changelog = "https://github.com/yte-template-engine/yte/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/yte-template-engine/yte/blob/${src.tag}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-     mainProgram = "yte";
+> A zero-setup [treefmt](https://treefmt.com/) starter to get started using the [official Nix formatter](https://github.com/NixOS/nixfmt).
+> - For `nix fmt` to format all Nix files, add this to the `flake.nix` outputs:
+>   ```nix
+>   formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
+>   ```
+> - The same can be done more efficiently with the `treefmt` command, which you can get in `nix-shell`/`nix develop` by extending `mkShell` using
+>   ```nix
+>   mkShell {
+>     packages = [ pkgs.nixfmt-tree ];
+>   }
+>   ```
+>   You can then also use `treefmt` in a pre-commit/pre-push [Git hook](https://git-scm.com/docs/githooks) and `nixfmt` with your editors format-on-save feature.
+> - To check formatting in CI, run the following in a checkout of your Git repository:
+>   ```
+>   treefmt --ci
+>   ```
+>
+> For more flexibility, you can customise this package using
+> ```nix
+> nixfmt-tree.override {
+>   settings = { /* treefmt config */ };
+>   runtimePackages = [ /* List any formatters here */ ];
+> }
+> ```
+> Alternatively you can switch to the more fully-featured [treefmt-nix](https://github.com/numtide/treefmt-nix).
+
+This mostly resolves https://github.com/NixOS/nixfmt/issues/273.
+
+## Things done
+- [x] Tested using a `flake.nix`
+- [x] Wrote a test and ran it successfully using `nix-build -A nixfmt-tree.tests
+
+---
+
+This work is funded by [Antithesis](https://antithesis.com/) and [Tweag](https://tweag.io) :sparkles:
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384857
+base-commit: 3b5dd2884b6b551270daa05eb329a21f0c025e1b

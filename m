@@ -1,26 +1,15 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-edit: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
-Date: Mon, 24 Feb 2025 09:28:19 +0000
-Message-ID: <384715.c2677846851@nixpkgs.nixlore.dev>
-In-Reply-To: <384715@nixpkgs.nixlore.dev>
-References: <384715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luanti: 5.11.0 -> 5.11.0-rc1
+Date: Mon, 24 Feb 2025 09:31:51 +0000
+Message-ID: <384556.closed.1740389511@nixpkgs.nixlore.dev>
+In-Reply-To: <384556@nixpkgs.nixlore.dev>
+References: <384556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384715#issuecomment-2677846851
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384556
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 384715`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cosmic-edit
+Closed without merging.

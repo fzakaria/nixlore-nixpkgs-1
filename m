@@ -1,15 +1,49 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] firefly-iii: 6.2.6 -> 6.2.9, firefly-iii-data-importer: 1.6.0 -> 1.6.1
-Date: Mon, 24 Feb 2025 16:55:51 +0000
-Message-ID: <383245.c2679085456@nixpkgs.nixlore.dev>
+Date: Mon, 24 Feb 2025 17:33:34 +0000
+Message-ID: <383245.c2679185397@nixpkgs.nixlore.dev>
 In-Reply-To: <383245@nixpkgs.nixlore.dev>
 References: <383245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383245#issuecomment-2679085456
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383245#issuecomment-2679185397
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage Sorry, pushed the wrong commit by mistake earlier. Have fixed it now.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383245`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- firefly-iii
+- firefly-iii-data-importer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- firefly-iii
+- firefly-iii-data-importer
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- firefly-iii-data-importer
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- firefly-iii-data-importer

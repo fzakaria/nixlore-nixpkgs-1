@@ -1,31 +1,41 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/inadyn: fix defaultText
-Date: Mon, 24 Feb 2025 13:49:29 +0000
-Message-ID: <384773.patch.9d2e28a82ecc@nixpkgs.nixlore.dev>
-In-Reply-To: <384773@nixpkgs.nixlore.dev>
-References: <384773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.stringzilla: 3.11.3 -> 3.12.0
+Date: Mon, 24 Feb 2025 13:51:05 +0000
+Message-ID: <384658.c2678475125@nixpkgs.nixlore.dev>
+In-Reply-To: <384658@nixpkgs.nixlore.dev>
+References: <384658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384773/commits/9d2e28a82eccf8394fa7dc58be5b0ae79c31b693
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384658#issuecomment-2678475125
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/inadyn.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/networking/inadyn.nix b/nixos/modules/services/networking/inadyn.nix
-index a2684f2aee4d..5507c7b0ebc6 100644
---- a/nixos/modules/services/networking/inadyn.nix
-+++ b/nixos/modules/services/networking/inadyn.nix
-@@ -146,7 +146,7 @@ in
-           options = {
-             allow-ipv6 = lib.mkOption {
-               default = config.networking.enableIPv6;
--              defaultText = "`config.networking.enableIPv6`";
-+              defaultText = lib.literalExpression "config.networking.enableIPv6";
-               description = "Whether to get IPv6 addresses from interfaces.";
-               type = bool;
-             };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384658`
+
+---
+### `aarch64-darwin`
+
+  :x: 16 packages failed to build:
+
+- python312Packages.albucore
+- python312Packages.albucore.dist
+- python312Packages.albumentations
+- python312Packages.albumentations.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.stringzilla
+- python312Packages.stringzilla.dist
+- python313Packages.albucore
+- python313Packages.albucore.dist
+- python313Packages.albumentations
+- python313Packages.albumentations.dist
+- python313Packages.insightface
+- python313Packages.insightface.dist
+- python313Packages.stringzilla
+- python313Packages.stringzilla.dist

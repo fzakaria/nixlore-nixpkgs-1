@@ -1,75 +1,55 @@
-From: "Emery Hemingway" <emery@slow.janky.email>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pandora: init at 0.14.0
-Date: Mon, 24 Feb 2025 16:43:38 +0000
-Message-ID: <384808.patch.7c98ca405ea6@nixpkgs.nixlore.dev>
-In-Reply-To: <384808@nixpkgs.nixlore.dev>
-References: <384808@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] electron-{24,27,28,29,30,31}-bin: remove
+Date: Mon, 24 Feb 2025 16:44:39 +0000
+Message-ID: <384809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384808/commits/7c98ca405ea65c091138df97a30c8104b8495c6e
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384809
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add ehmry to maintainers of sydbox because pandora inherits them.
----
- pkgs/by-name/pa/pandora/package.nix | 36 +++++++++++++++++++++++++++++
- pkgs/by-name/sy/sydbox/package.nix  |  1 +
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/pa/pandora/package.nix
+This change removes electron-fiddle, logseq, whalebird, micropad, passky-desktop which have previously been transitively marked vulnerable when Electron 24/27/28/29/30 went EOL and blocked their removal.
 
-diff --git a/pkgs/by-name/pa/pandora/package.nix b/pkgs/by-name/pa/pandora/package.nix
-new file mode 100644
-index 000000000000..e4b53cc6fb01
---- /dev/null
-+++ b/pkgs/by-name/pa/pandora/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  rustPlatform,
-+  sydbox,
-+  pandora,
-+  testers,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "pandora";
-+  version = "0.14.0";
-+
-+  src = sydbox.src.override {
-+    tag = "pandora-${version}";
-+    hash = "sha256-u5v3UwCK4UleHM7YcGZfCo6aYbfZQJLPRC6qcviKwuQ=";
-+  };
-+  sourceRoot = "${src.name}/pandora";
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-5xRpRWpeD2C3fFbSWWp+ZQ17FJIAs3cNQQ28dnRkhC0=";
-+
-+  passthru = {
-+    tests.version = testers.testVersion {
-+      package = pandora;
-+      command = "pandora -V";
-+    };
-+  };
-+
-+  meta = {
-+    inherit (sydbox.meta) homepage license maintainers;
-+    description = "Syd's log inspector & profile writer";
-+    changelog = "https://gitlab.exherbo.org/sydbox/sydbox/-/raw/pandora-${version}/pandora/ChangeLog.md";
-+    mainProgram = "pandora";
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/by-name/sy/sydbox/package.nix b/pkgs/by-name/sy/sydbox/package.nix
-index 0f247a1c50b8..bc528baab9b3 100644
---- a/pkgs/by-name/sy/sydbox/package.nix
-+++ b/pkgs/by-name/sy/sydbox/package.nix
-@@ -85,6 +85,7 @@ rustPlatform.buildRustPackage rec {
-     maintainers = with lib.maintainers; [
-       mvs
-       getchoo
-+      ehmry
-     ];
-     mainProgram = "syd";
-     platforms = lib.platforms.linux;
+for electron-fiddle @andersk
+for logseq @cheeseecake
+for whalebird @weathercold
+for micropad @rhysmdnz
+for passky-desktop @akkesm
+
+for electron @emilylange @yuyuyureka
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384809
+base-commit: 59e3cd3bfcd5e27bb7f4498a5bd15084cecdb77c

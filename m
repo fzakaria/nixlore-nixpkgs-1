@@ -1,12 +1,12 @@
 From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-playground: init at 1.0.1
-Date: Mon, 24 Feb 2025 11:50:59 +0000
-Message-ID: <384171.rc1967493728@nixpkgs.nixlore.dev>
+Date: Mon, 24 Feb 2025 11:53:07 +0000
+Message-ID: <384171.rc1967500261@nixpkgs.nixlore.dev>
 In-Reply-To: <384171.r2636832608@nixpkgs.nixlore.dev>
 References: <384171@nixpkgs.nixlore.dev> <384171.r2636832608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384171#discussion_r1967493728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384171#discussion_r1967500261
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,23 @@ Content-Transfer-Encoding: 8bit
 > +  cacert,
 > +  pytest,
 
-`pytest` is unused; `pytestCheckHook` already provides this for us.
+```diff
+{
+   buildPythonPackage,
+   fetchFromGitHub,
+   lib,
+-  pytestCheckHook,
+   pythonOlder,
++
++  # build-system
+   hatchling,
+ 
+   # dependencies
+@@ -13,7 +14,7 @@
+ 
+   # tests
+   cacert,
+-  pytest,
++  pytestCheckHook,
+ }:
+ ```

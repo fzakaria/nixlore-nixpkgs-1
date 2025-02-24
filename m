@@ -1,70 +1,119 @@
-From: "frectonz" <fraol0912@gmail.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sql-studio: 0.1.32 -> 0.1.35
-Date: Mon, 24 Feb 2025 07:56:23 +0000
-Message-ID: <384699.patch.4c29065d48be@nixpkgs.nixlore.dev>
-In-Reply-To: <384699@nixpkgs.nixlore.dev>
-References: <384699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tectonic: 0.15.0 -> 0.15.0-unstable-2025-02-21
+Date: Mon, 24 Feb 2025 07:58:34 +0000
+Message-ID: <384610.c2677664778@nixpkgs.nixlore.dev>
+In-Reply-To: <384610@nixpkgs.nixlore.dev>
+References: <384610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384699/commits/4c29065d48be4a7eee4bf238c8c004fed465168f
-X-GitHub-Login: frectonz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384610#issuecomment-2677664778
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sql-studio/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+Clang works! See patch 2 below (patch 1 is the darwin cleanup which applies nonetheless):
+```patch
+From d9731ee1ba8fe948a02862a88b4fdc58bf89e999 Mon Sep 17 00:00:00 2001
+From: Doron Behar <doron.behar@gmail.com>
+Date: Sun, 23 Feb 2025 23:32:34 +0200
+Subject: [PATCH 1/2] tectonic: cleanup Darwin specific apple_sdk usage
 
-diff --git a/pkgs/by-name/sq/sql-studio/package.nix b/pkgs/by-name/sq/sql-studio/package.nix
-index 678d220a165b..1624d07f80aa 100644
---- a/pkgs/by-name/sq/sql-studio/package.nix
-+++ b/pkgs/by-name/sq/sql-studio/package.nix
-@@ -1,19 +1,20 @@
+---
+ .../by-name/te/tectonic-unwrapped/package.nix | 22 +++++--------------
+ 1 file changed, 6 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/by-name/te/tectonic-unwrapped/package.nix b/pkgs/by-name/te/tectonic-unwrapped/package.nix
+index e9b9dcb2c815..197568c236d5 100644
+--- a/pkgs/by-name/te/tectonic-unwrapped/package.nix
++++ b/pkgs/by-name/te/tectonic-unwrapped/package.nix
+@@ -11,7 +11,6 @@
+   stdenv,
+   fetchFromGitHub,
+   rustPlatform,
+-  darwin,
+   fontconfig,
+   harfbuzzFull,
+   openssl,
+@@ -56,21 +55,12 @@ rustPlatform.buildRustPackage rec {
+ 
+   buildFeatures = [ "external-harfbuzz" ];
+ 
+-  buildInputs =
+-    [
+-      icu
+-      fontconfig
+-      harfbuzzFull
+-      openssl
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin (
+-      with darwin.apple_sdk.frameworks;
+-      [
+-        ApplicationServices
+-        Cocoa
+-        Foundation
+-      ]
+-    );
++  buildInputs = [
++    icu
++    fontconfig
++    harfbuzzFull
++    openssl
++  ];
+ 
+   postInstall =
+     ''
+
+From c606661d563a61d51fb875b99b250226ea0e6a5b Mon Sep 17 00:00:00 2001
+From: Bryan Lai <bryanlais@gmail.com>
+Date: Mon, 24 Feb 2025 15:37:48 +0800
+Subject: [PATCH 2/2] tectonic, tectonic-unwrapped: fix linux build
+
+---
+ pkgs/by-name/te/tectonic-unwrapped/package.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/te/tectonic-unwrapped/package.nix b/pkgs/by-name/te/tectonic-unwrapped/package.nix
+index 197568c236d5..50d64c8416e1 100644
+--- a/pkgs/by-name/te/tectonic-unwrapped/package.nix
++++ b/pkgs/by-name/te/tectonic-unwrapped/package.nix
+@@ -8,7 +8,7 @@
+ 
  {
    lib,
-   stdenv,
-+  darwin,
-   rustPlatform,
-   buildNpmPackage,
+-  stdenv,
++  clangStdenv,
    fetchFromGitHub,
+   rustPlatform,
+   fontconfig,
+@@ -19,7 +19,17 @@
+   fetchpatch2,
  }:
- let
-   pname = "sql-studio";
--  version = "0.1.32";
-+  version = "0.1.35";
  
-   src = fetchFromGitHub {
-     owner = "frectonz";
-     repo = "sql-studio";
-     rev = version;
--    hash = "sha256-PDNTOzzoJ3a/OljnZux9ttts/ntwep2rC01IxIfMU1k=";
-+    hash = "sha256-ZWGV4DYf+85LIGVDc8hcWSEJsM6UisuCB2Wd2kiw/sk=";
-   };
- 
-   ui = buildNpmPackage {
-@@ -30,19 +31,21 @@ rustPlatform.buildRustPackage {
-   inherit pname version src;
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-pvoQ73aW5XbnQJVCuV7lyrN3mg85Ye4913RzrA3S8J4=";
+-rustPlatform.buildRustPackage rec {
++let
 +
-+  cargoHash = "sha256-rWG5iPXiG7kCf0yLAqcQi8AM3qv/WTUiY4cVrjpUc/Y=";
- 
-   preBuild = ''
-     cp -pr --reflink=auto -- ${ui} ui/dist
-   '';
- 
-+  buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Foundation ];
++  buildRustPackage = rustPlatform.buildRustPackage.override {
++    # use clang to work around build failure with GCC 14
++    # see: https://github.com/tectonic-typesetting/tectonic/issues/1263
++    stdenv = clangStdenv;
++  };
 +
-   meta = {
--    description = "SQL Database Explorer [SQLite, libSQL, PostgreSQL, MySQL/MariaDB, DuckDB, ClickHouse]";
-+    description = "SQL Database Explorer [SQLite, libSQL, PostgreSQL, MySQL/MariaDB, ClickHouse, Microsoft SQL Server]";
-     homepage = "https://github.com/frectonz/sql-studio";
-     mainProgram = "sql-studio";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.frectonz ];
-     platforms = lib.platforms.all;
--    broken = stdenv.hostPlatform.isDarwin;
-   };
- }
++in
++
++buildRustPackage rec {
+   pname = "tectonic";
+   version = "0.15.0";
+ 
+@@ -67,7 +77,7 @@ rustPlatform.buildRustPackage rec {
+       # Makes it possible to automatically use the V2 CLI API
+       ln -s $out/bin/tectonic $out/bin/nextonic
+     ''
+-    + lib.optionalString stdenv.hostPlatform.isLinux ''
++    + lib.optionalString clangStdenv.hostPlatform.isLinux ''
+       substituteInPlace dist/appimage/tectonic.desktop \
+         --replace Exec=tectonic Exec=$out/bin/tectonic
+       install -D dist/appimage/tectonic.desktop -t $out/share/applications/
+
+```
+@doronbehar shall we roll with clang for now and worry about `0.15.0-unstable-...` later? Because that one is tricky and I need to think about our options...

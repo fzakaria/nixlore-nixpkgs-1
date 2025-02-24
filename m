@@ -1,16 +1,30 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veloren: 0.16.0 -> 0.17.0
-Date: Sun, 23 Feb 2025 14:52:27 +0000
-Message-ID: <368944.c2676904718@nixpkgs.nixlore.dev>
-In-Reply-To: <368944@nixpkgs.nixlore.dev>
-References: <368944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ficsit-cli: init at 0.6.0, maintainers: add weirdrock
+Date: Mon, 24 Feb 2025 08:54:25 +0000
+Message-ID: <368980.rc1967226328@nixpkgs.nixlore.dev>
+In-Reply-To: <368980.patch.dcf45820e972@nixpkgs.nixlore.dev>
+References: <368980@nixpkgs.nixlore.dev> <368980.patch.dcf45820e972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368944#issuecomment-2676904718
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368980#discussion_r1967226328
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Veloren is broken on the latest rust toolchain due to vek: https://github.com/yoanlcq/vek/issues/96.
-It's not possible to update it until they fix that.
+> diff --git a/pkgs/by-name/fi/ficsit-cli/package.nix b/pkgs/by-name/fi/ficsit-cli/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  meta = {
+> +    description = "CLI tool for managing Satisfactory mods";
+> +    homepage = "https://github.com/satisfactorymodding/ficsit-cli";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [
+> +      weirdrock
+> +      vilsol
+> +    ];
+
+```suggestion
+    ];
+    mainProgram = "ficsit-cli";
+```

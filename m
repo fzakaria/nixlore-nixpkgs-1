@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.scrapy: 2.11.2 -> 2.12.0
-Date: Sun, 23 Feb 2025 04:38:16 +0000
-Message-ID: <357022.closed.1740285496@nixpkgs.nixlore.dev>
-In-Reply-To: <357022@nixpkgs.nixlore.dev>
-References: <357022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dwarf-fortress: purge minor versions, add autoupdate, and fix audio
+Date: Mon, 24 Feb 2025 03:49:56 +0000
+Message-ID: <356659.c2677379729@nixpkgs.nixlore.dev>
+In-Reply-To: <356659@nixpkgs.nixlore.dev>
+References: <356659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357022
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356659#issuecomment-2677379729
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Updated to add Adventure Mode support.

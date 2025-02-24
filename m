@@ -1,50 +1,46 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport 383468 to release 24.11] raycast: 1.90.0 -> 1.92.1
-Date: Mon, 24 Feb 2025 22:43:05 +0000
-Message-ID: <384878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] raycast: 1.90.0 -> 1.91.0
+Date: Mon, 24 Feb 2025 22:43:06 +0000
+Message-ID: <384878.patch.99c236eebbf5@nixpkgs.nixlore.dev>
+In-Reply-To: <384878@nixpkgs.nixlore.dev>
+References: <384878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384878/commits/99c236eebbf5d74694e6b950d9833802b4d14c7b
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Backports:
-https://github.com/NixOS/nixpkgs/pull/379880
-https://github.com/NixOS/nixpkgs/pull/382593
-https://github.com/NixOS/nixpkgs/pull/383468
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 7c3f8b64aaf9e6ee48835174a2b7c02f8cf5903f)
 ---
+ pkgs/by-name/ra/raycast/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384878
-base-commit: 7a941b84a41505f23b86d424693e851f11689e98
+diff --git a/pkgs/by-name/ra/raycast/package.nix b/pkgs/by-name/ra/raycast/package.nix
+index cb38a35d6831..f7a7475180ae 100644
+--- a/pkgs/by-name/ra/raycast/package.nix
++++ b/pkgs/by-name/ra/raycast/package.nix
+@@ -12,19 +12,19 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "raycast";
+-  version = "1.90.0";
++  version = "1.91.0";
+ 
+   src =
+     {
+       aarch64-darwin = fetchurl {
+         name = "Raycast.dmg";
+         url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=arm";
+-        hash = "sha256-3++hipn/7dJKQhY1gh8v/OsY+R316n5EJcEcmOheYnM=";
++        hash = "sha256-FvYgJw/iOijnEixt2hbn7abYOCuaK9UN5uXEj6nArKY=";
+       };
+       x86_64-darwin = fetchurl {
+         name = "Raycast.dmg";
+         url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=x86_64";
+-        hash = "sha256-qa4ESWW6voh45Kl0ydL6kyTwH8MNUNnyRSlFJcu3trI=";
++        hash = "sha256-iks3C/S42TdXYZIMgg0vY4VzCRFx4dNsOhaPHA2MlR4=";
+       };
+     }
+     .${stdenvNoCC.system} or (throw "raycast: ${stdenvNoCC.system} is unsupported.");

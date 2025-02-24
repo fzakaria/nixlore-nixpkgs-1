@@ -1,349 +1,49 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages_12_4: 12.4.0 -> 12.4.1
-Date: Mon, 24 Feb 2025 23:11:02 +0000
-Message-ID: <384839.c2679894298@nixpkgs.nixlore.dev>
-In-Reply-To: <384839@nixpkgs.nixlore.dev>
-References: <384839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vunnel: 0.29.0 -> 0.30.0
+Date: Mon, 24 Feb 2025 23:11:21 +0000
+Message-ID: <384894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384839#issuecomment-2679894298
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384894
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/anchore/vunnel/compare/refs/tags/v0.29.0...v0.30.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/anchore/vunnel/releases/tag/v0.30.0
 
-Command: `nixpkgs-review pr 384839`
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 81 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- cudaPackages.cudnn_8_0
-- cudaPackages.cudnn_8_0.dev
-- cudaPackages.cudnn_8_0.lib
-- cudaPackages.cudnn_8_0.static
-- cudaPackages.cudnn_8_1
-- cudaPackages.cudnn_8_1.dev
-- cudaPackages.cudnn_8_1.lib
-- cudaPackages.cudnn_8_1.static
-- cudaPackages.cudnn_8_2
-- cudaPackages.cudnn_8_2.dev
-- cudaPackages.cudnn_8_2.lib
-- cudaPackages.cudnn_8_2.static
-- cudaPackages.cudnn_8_3
-- cudaPackages.cudnn_8_3.dev
-- cudaPackages.cudnn_8_3.lib
-- cudaPackages.cudnn_8_3.static
-- cudaPackages.cudnn_8_4
-- cudaPackages.cudnn_8_4.dev
-- cudaPackages.cudnn_8_4.lib
-- cudaPackages.cudnn_8_4.static
-- cudaPackages.cudnn_8_5
-- cudaPackages.cudnn_8_5.dev
-- cudaPackages.cudnn_8_5.lib
-- cudaPackages.cudnn_8_5.static
-- cudaPackages.cudnn_8_6
-- cudaPackages.cudnn_8_6.dev
-- cudaPackages.cudnn_8_6.lib
-- cudaPackages.cudnn_8_6.static
-- cudaPackages.cudnn_8_7
-- cudaPackages.cudnn_8_7.dev
-- cudaPackages.cudnn_8_7.lib
-- cudaPackages.cudnn_8_7.static
-- cudaPackages.cudnn_8_8
-- cudaPackages.cudnn_8_8.dev
-- cudaPackages.cudnn_8_8.lib
-- cudaPackages.cudnn_8_8.static
-- cudaPackages.nccl-tests
-- cudaPackages.nvidia_driver
-- cudaPackages.nvidia_driver.bin
-- cudaPackages.nvidia_driver.lib
-- cudaPackages.tensorrt_8_0
-- cudaPackages.tensorrt_8_0.bin
-- cudaPackages.tensorrt_8_0.dev
-- cudaPackages.tensorrt_8_0.lib
-- cudaPackages.tensorrt_8_0.python
-- cudaPackages.tensorrt_8_0.sample
-- cudaPackages.tensorrt_8_0.static
-- cudaPackages.tensorrt_8_2
-- cudaPackages.tensorrt_8_2.bin
-- cudaPackages.tensorrt_8_2.dev
-- cudaPackages.tensorrt_8_2.lib
-- cudaPackages.tensorrt_8_2.python
-- cudaPackages.tensorrt_8_2.sample
-- cudaPackages.tensorrt_8_2.static
-- cudaPackages.tensorrt_8_4
-- cudaPackages.tensorrt_8_4.bin
-- cudaPackages.tensorrt_8_4.dev
-- cudaPackages.tensorrt_8_4.lib
-- cudaPackages.tensorrt_8_4.python
-- cudaPackages.tensorrt_8_4.sample
-- cudaPackages.tensorrt_8_4.static
-- cudaPackages.tensorrt_8_5
-- cudaPackages.tensorrt_8_5.bin
-- cudaPackages.tensorrt_8_5.dev
-- cudaPackages.tensorrt_8_5.lib
-- cudaPackages.tensorrt_8_5.python
-- cudaPackages.tensorrt_8_5.sample
-- cudaPackages.tensorrt_8_5.static
-- cudaPackages.tensorrt_8_6
-- cudaPackages.tensorrt_8_6.bin
-- cudaPackages.tensorrt_8_6.dev
-- cudaPackages.tensorrt_8_6.lib
-- cudaPackages.tensorrt_8_6.python
-- cudaPackages.tensorrt_8_6.sample
-- cudaPackages.tensorrt_8_6.static
-- magma-cuda
-- magma-cuda.test
-- python312Packages.vllm
-- python312Packages.vllm.dist
-- vllm
-- vllm.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 42 packages failed to build:
-
-- cudaPackages.cudatoolkit-legacy-runfile
-- cudaPackages.cudatoolkit-legacy-runfile.doc
-- cudaPackages.cudatoolkit-legacy-runfile.lib
-- cudaPackages.cutensor_1_3
-- cudaPackages.cutensor_1_3.dev
-- cudaPackages.cutensor_1_3.lib
-- cudaPackages.cutensor_1_3.static
-- cudaPackages.cutensor_1_4
-- cudaPackages.cutensor_1_4.dev
-- cudaPackages.cutensor_1_4.lib
-- cudaPackages.cutensor_1_4.static
-- cudaPackages.cutensor_1_5
-- cudaPackages.cutensor_1_5.dev
-- cudaPackages.cutensor_1_5.lib
-- cudaPackages.cutensor_1_5.static
-- cudaPackages.fabricmanager
-- cudaPackages.fabricmanager.bin
-- cudaPackages.fabricmanager.dev
-- cudaPackages.fabricmanager.lib
-- cudaPackages.imex
-- cudaPackages.nsight_compute
-- cudaPackages.nsight_compute.bin
-- cudaPackages.nsight_systems
-- cudaPackages.nsight_systems.bin
-- cudaPackages.tensorrt (cudaPackages.tensorrt_10_3)
-- cudaPackages.tensorrt.bin (cudaPackages.tensorrt_10_3.bin)
-- cudaPackages.tensorrt.dev (cudaPackages.tensorrt_10_3.dev)
-- cudaPackages.tensorrt.lib (cudaPackages.tensorrt_10_3.lib)
-- cudaPackages.tensorrt.python (cudaPackages.tensorrt_10_3.python)
-- cudaPackages.tensorrt.sample (cudaPackages.tensorrt_10_3.sample)
-- cudaPackages.tensorrt.static (cudaPackages.tensorrt_10_3.static)
-- dcgm
-- katagoTensorRT
-- katagoWithCuda
-- mathematica-cuda
-- mathematica-webdoc-cuda
-- prometheus-dcgm-exporter
-- python312Packages.tiny-cuda-nn
-- python313Packages.pycuda
-- python313Packages.pycuda.dist
-- python313Packages.tiny-cuda-nn
-- xgboostWithCuda
-
-  :white_check_mark: 195 packages built:
-
-- adaptivecppWithCuda
-- cudaPackages.cuda_cccl
-- cudaPackages.cuda_cccl.dev
-- cudaPackages.cuda_cudart
-- cudaPackages.cuda_cudart.dev
-- cudaPackages.cuda_cudart.lib
-- cudaPackages.cuda_cudart.static
-- cudaPackages.cuda_cudart.stubs
-- cudaPackages.cuda_cuobjdump
-- cudaPackages.cuda_cuobjdump.bin
-- cudaPackages.cuda_cupti
-- cudaPackages.cuda_cupti.dev
-- cudaPackages.cuda_cupti.lib
-- cudaPackages.cuda_cupti.sample
-- cudaPackages.cuda_cupti.static
-- cudaPackages.cuda_cuxxfilt
-- cudaPackages.cuda_cuxxfilt.bin
-- cudaPackages.cuda_cuxxfilt.dev
-- cudaPackages.cuda_cuxxfilt.static
-- cudaPackages.cuda_demo_suite
-- cudaPackages.cuda_documentation
-- cudaPackages.cuda_gdb
-- cudaPackages.cuda_gdb.bin
-- cudaPackages.cuda_nsight
-- cudaPackages.cuda_nsight.bin
-- cudaPackages.cuda_nvcc
-- cudaPackages.cuda_nvcc.static
-- cudaPackages.cuda_nvdisasm
-- cudaPackages.cuda_nvdisasm.bin
-- cudaPackages.cuda_nvml_dev
-- cudaPackages.cuda_nvml_dev.dev
-- cudaPackages.cuda_nvml_dev.lib
-- cudaPackages.cuda_nvml_dev.static
-- cudaPackages.cuda_nvprof
-- cudaPackages.cuda_nvprof.bin
-- cudaPackages.cuda_nvprof.lib
-- cudaPackages.cuda_nvprune
-- cudaPackages.cuda_nvprune.bin
-- cudaPackages.cuda_nvrtc
-- cudaPackages.cuda_nvrtc.dev
-- cudaPackages.cuda_nvrtc.lib
-- cudaPackages.cuda_nvrtc.static
-- cudaPackages.cuda_nvtx
-- cudaPackages.cuda_nvtx.dev
-- cudaPackages.cuda_nvtx.lib
-- cudaPackages.cuda_nvvp
-- cudaPackages.cuda_nvvp.bin
-- cudaPackages.cuda_opencl
-- cudaPackages.cuda_opencl.dev
-- cudaPackages.cuda_opencl.lib
-- cudaPackages.cuda_profiler_api
-- cudaPackages.cuda_profiler_api.dev
-- cudaPackages.cuda_sanitizer_api
-- cudaPackages.cudatoolkit
-- cudaPackages.cudnn (cudaPackages.cudnn_9_3)
-- cudaPackages.cudnn-frontend
-- cudaPackages.cudnn-frontend.legacy_samples
-- cudaPackages.cudnn-frontend.samples
-- cudaPackages.cudnn-frontend.tests
-- cudaPackages.cudnn.dev (cudaPackages.cudnn_9_3.dev)
-- cudaPackages.cudnn.lib (cudaPackages.cudnn_9_3.lib)
-- cudaPackages.cudnn.static (cudaPackages.cudnn_9_3.static)
-- cudaPackages.cudnn_8_9
-- cudaPackages.cudnn_8_9.dev
-- cudaPackages.cudnn_8_9.lib
-- cudaPackages.cudnn_8_9.static
-- cudaPackages.cutensor
-- cudaPackages.cutensor.dev
-- cudaPackages.cutensor.lib
-- cudaPackages.cutensor.static
-- cudaPackages.cutensor_1_6
-- cudaPackages.cutensor_1_6.dev
-- cudaPackages.cutensor_1_6.lib
-- cudaPackages.cutensor_1_6.static
-- cudaPackages.cutensor_1_7
-- cudaPackages.cutensor_1_7.dev
-- cudaPackages.cutensor_1_7.lib
-- cudaPackages.cutensor_1_7.static
-- cudaPackages.libcublas
-- cudaPackages.libcublas.dev
-- cudaPackages.libcublas.lib
-- cudaPackages.libcublas.static
-- cudaPackages.libcufft
-- cudaPackages.libcufft.dev
-- cudaPackages.libcufft.lib
-- cudaPackages.libcufft.static
-- cudaPackages.libcufile
-- cudaPackages.libcufile.dev
-- cudaPackages.libcufile.lib
-- cudaPackages.libcufile.static
-- cudaPackages.libcurand
-- cudaPackages.libcurand.dev
-- cudaPackages.libcurand.lib
-- cudaPackages.libcurand.static
-- cudaPackages.libcusolver
-- cudaPackages.libcusolver.dev
-- cudaPackages.libcusolver.lib
-- cudaPackages.libcusolver.static
-- cudaPackages.libcusparse
-- cudaPackages.libcusparse.dev
-- cudaPackages.libcusparse.lib
-- cudaPackages.libcusparse.static
-- cudaPackages.libnpp
-- cudaPackages.libnpp.dev
-- cudaPackages.libnpp.lib
-- cudaPackages.libnpp.static
-- cudaPackages.libnvfatbin
-- cudaPackages.libnvfatbin.dev
-- cudaPackages.libnvfatbin.lib
-- cudaPackages.libnvfatbin.static
-- cudaPackages.libnvidia_nscq
-- cudaPackages.libnvidia_nscq.lib
-- cudaPackages.libnvjitlink
-- cudaPackages.libnvjitlink.dev
-- cudaPackages.libnvjitlink.lib
-- cudaPackages.libnvjitlink.static
-- cudaPackages.libnvjpeg
-- cudaPackages.libnvjpeg.dev
-- cudaPackages.libnvjpeg.lib
-- cudaPackages.libnvjpeg.static
-- cudaPackages.nccl
-- cudaPackages.nccl.dev
-- cudaPackages.nvidia_fs
-- cudaPackages.saxpy
-- faissWithCuda
-- faissWithCuda.dist
-- freetube
-- gpt4all-cuda
-- gromacsCudaMpi
-- gromacsCudaMpi.dev
-- gromacsCudaMpi.man
-- librealsenseWithCuda
-- librealsenseWithCuda.dev
-- magma-cuda-static
-- magma-cuda-static.test
-- nvtopPackages.full
-- nvtopPackages.nvidia
-- ollama-cuda
-- opensplatWithCuda
-- python312Packages.bitsandbytes
-- python312Packages.bitsandbytes.dist
-- python312Packages.cupy
-- python312Packages.cupy.dist
-- python312Packages.encodec
-- python312Packages.encodec.dist
-- python312Packages.jax-cuda12-pjrt
-- python312Packages.jax-cuda12-plugin
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
-- python312Packages.numbaWithCuda
-- python312Packages.numbaWithCuda.dist
-- python312Packages.pycuda
-- python312Packages.pycuda.dist
-- python312Packages.pyrealsense2WithCuda
-- python312Packages.pyrealsense2WithCuda.dev
-- python312Packages.tensorflowWithCuda
-- python312Packages.tensorflowWithCuda.dist
-- python312Packages.torch-bin
-- python312Packages.torch-bin.dist
-- python312Packages.torchWithCuda
-- python312Packages.torchWithCuda.cxxdev
-- python312Packages.torchWithCuda.dev
-- python312Packages.torchWithCuda.dist
-- python312Packages.torchWithCuda.lib
-- python312Packages.torchaudio-bin
-- python312Packages.torchaudio-bin.dist
-- python312Packages.torchvision-bin
-- python312Packages.torchvision-bin.dist
-- python312Packages.triton-bin
-- python312Packages.triton-bin.dist
-- python312Packages.triton-cuda
-- python312Packages.triton-cuda.dist
-- python313Packages.bitsandbytes
-- python313Packages.bitsandbytes.dist
-- python313Packages.jax-cuda12-pjrt
-- python313Packages.jax-cuda12-plugin
-- python313Packages.numbaWithCuda
-- python313Packages.numbaWithCuda.dist
-- python313Packages.pyrealsense2WithCuda
-- python313Packages.pyrealsense2WithCuda.dev
-- python313Packages.torchWithCuda
-- python313Packages.torchWithCuda.cxxdev
-- python313Packages.torchWithCuda.dev
-- python313Packages.torchWithCuda.dist
-- python313Packages.torchWithCuda.lib
-- python313Packages.triton-cuda
-- python313Packages.triton-cuda.dist
-- tiny-cuda-nn
-- truecrack-cuda
-- tts
-- tts.dist
-- xpraWithNvenc
-- xpraWithNvenc.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384894
+base-commit: 0ecb2390a285ec21e95251e88e7832026337c7de

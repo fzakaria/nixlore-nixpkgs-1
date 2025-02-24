@@ -1,17 +1,21 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niri: remove XDG_RUNTIME_DIR in check phase
-Date: Mon, 24 Feb 2025 15:40:29 +0000
-Message-ID: <384634.r2637584929@nixpkgs.nixlore.dev>
-In-Reply-To: <384634@nixpkgs.nixlore.dev>
-References: <384634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seabios: make reproducible
+Date: Mon, 24 Feb 2025 15:41:16 +0000
+Message-ID: <384792.r2637589337@nixpkgs.nixlore.dev>
+In-Reply-To: <384792@nixpkgs.nixlore.dev>
+References: <384792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384634#pullrequestreview-2637584929
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384792#pullrequestreview-2637589337
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Could also create .version file in postPatch making this still reproducible if there ever is a release without a tarball beinge avaivble.
 
-Reviewed-by: IogaMaster <IogaMaster@users.noreply.github.com>
+```nix
+  postPatch = ''
+    echo ${finalAttrs.version} > .version
+  '';
+```

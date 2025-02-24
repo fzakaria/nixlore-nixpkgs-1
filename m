@@ -1,18 +1,17 @@
-From: "daedric" <daedric@users.noreply.github.com>
+From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Stirling 0.33.1 -> 0.43.1 and minor improvments
-Date: Mon, 24 Feb 2025 09:58:27 +0000
-Message-ID: <380655.c2677919303@nixpkgs.nixlore.dev>
-In-Reply-To: <380655@nixpkgs.nixlore.dev>
-References: <380655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperlib: 3.1.6 -> 3.1.10
+Date: Mon, 24 Feb 2025 10:19:41 +0000
+Message-ID: <381053.r2636587784@nixpkgs.nixlore.dev>
+In-Reply-To: <381053@nixpkgs.nixlore.dev>
+References: <381053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380655#issuecomment-2677919303
-X-GitHub-Login: daedric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381053#pullrequestreview-2636587784
+X-GitHub-Login: ByteSudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Works great, they just released 0.42.0 yesterday if you want to update
+Approved.
 
-Will do this week and address the comments I got.
-Thanks
+Reviewed-by: ByteSudoer <ByteSudoer@users.noreply.github.com>

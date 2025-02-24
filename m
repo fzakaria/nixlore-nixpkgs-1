@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjph: 0.18.2 -> 0.21.0
-Date: Mon, 24 Feb 2025 10:52:02 +0000
-Message-ID: <382351.c2678055223@nixpkgs.nixlore.dev>
-In-Reply-To: <382351@nixpkgs.nixlore.dev>
-References: <382351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flips: unstable-2023-03-15 -> 196
+Date: Mon, 24 Feb 2025 12:21:06 +0000
+Message-ID: <382373.merged.1740399666@nixpkgs.nixlore.dev>
+In-Reply-To: <382373@nixpkgs.nixlore.dev>
+References: <382373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382351#issuecomment-2678055223
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382373
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as e3c232add6ddceb42e0aa426a71d6b353d81ba88.

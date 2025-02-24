@@ -1,36 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] honk: 1.4.1 -> 1.4.2
-Date: Mon, 24 Feb 2025 12:50:43 +0000
-Message-ID: <384757.patch.e61381b125da@nixpkgs.nixlore.dev>
-In-Reply-To: <384757@nixpkgs.nixlore.dev>
-References: <384757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] govulncheck: Use latest go
+Date: Mon, 24 Feb 2025 12:54:28 +0000
+Message-ID: <384736.c2678337100@nixpkgs.nixlore.dev>
+In-Reply-To: <384736@nixpkgs.nixlore.dev>
+References: <384736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384757/commits/e61381b125dac906a9a4b2acffe6d4d5ae7843e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384736#issuecomment-2678337100
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/honk/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@jimmidyson is there a specific reason this is necessary? If I had to guess I'd say maybe it fails to analyze newer copies of go than the copy it's built with?
+If that's the case we might want to add a note to the main go packages to bump this to whatever latest buildGoModule when go itself is updated
 
-diff --git a/pkgs/by-name/ho/honk/package.nix b/pkgs/by-name/ho/honk/package.nix
-index d0bb6450f01f..039ba24333f9 100644
---- a/pkgs/by-name/ho/honk/package.nix
-+++ b/pkgs/by-name/ho/honk/package.nix
-@@ -9,11 +9,11 @@
- 
- buildGoModule rec {
-   pname = "honk";
--  version = "1.4.1";
-+  version = "1.4.2";
- 
-   src = fetchurl {
-     url = "https://humungus.tedunangst.com/r/honk/d/honk-${version}.tgz";
--    hash = "sha256-o9K/ht31nEbx2JmLG3OSIgKZGygpDhZYqCxs6tuSnlc=";
-+    hash = "sha256-uswlReJzPjkVOazKmMHtetVukunroesqYc8XCJHiOxQ=";
-   };
-   vendorHash = null;
- 
+Also @SuperSandro2000 do we still prefer changing go version in all-packages.nix?

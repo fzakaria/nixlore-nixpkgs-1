@@ -1,15 +1,15 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/radarr,lidarr,readarr,whisparr,prowlarr: add settings option
-Date: Mon, 24 Feb 2025 08:25:06 +0000
-Message-ID: <384052.c2677712618@nixpkgs.nixlore.dev>
-In-Reply-To: <384052@nixpkgs.nixlore.dev>
-References: <384052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devtoolbox: 1.2.1 -> 1.2.2
+Date: Mon, 24 Feb 2025 09:04:37 +0000
+Message-ID: <383785.merged.1740387877@nixpkgs.nixlore.dev>
+In-Reply-To: <383785@nixpkgs.nixlore.dev>
+References: <383785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384052#issuecomment-2677712618
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383785
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great work! Any reason not to turn the `environmentFiles` option into a function and reuse it across the different modules?
+Merged into master as cee3487c74e7cd468fb28eaef26fc7420f00881d.

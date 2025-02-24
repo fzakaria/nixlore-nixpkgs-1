@@ -1,27 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "xyven1" <xyven1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.wasm_of_ocaml-compiler: init at 6.0.1
-Date: Mon, 24 Feb 2025 15:34:38 +0000
-Message-ID: <384029.rc1967888397@nixpkgs.nixlore.dev>
-In-Reply-To: <384029.rc1967869089@nixpkgs.nixlore.dev>
-References: <384029@nixpkgs.nixlore.dev> <384029.rc1967869089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sioyek: 2.0.0-unstable-2024-09-29 -> 2.0.0-unstable-2025-02-20
+Date: Mon, 24 Feb 2025 15:38:26 +0000
+Message-ID: <383982.r2637569572@nixpkgs.nixlore.dev>
+In-Reply-To: <383982@nixpkgs.nixlore.dev>
+References: <383982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384029#discussion_r1967888397
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383982#pullrequestreview-2637569572
+X-GitHub-Login: xyven1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/compiler-wasm.nix b/pkgs/development/tools/ocaml/js_of_ocaml/compiler-wasm.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    cmdliner
-> +    ppxlib
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-> +    js_of_ocaml
+Approved.
 
-This is the opposite: only `js_of_ocaml-compiler` is needed, `js_of_ocaml` brings in both.
+Reviewed-by: xyven1 <xyven1@users.noreply.github.com>

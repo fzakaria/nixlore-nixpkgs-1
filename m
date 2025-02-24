@@ -1,33 +1,43 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geant4: silence failure to initialize GEANT4_DATA_DIR
-Date: Mon, 24 Feb 2025 22:53:23 +0000
-Message-ID: <384883.patch.bddcbf67c3e7@nixpkgs.nixlore.dev>
-In-Reply-To: <384883@nixpkgs.nixlore.dev>
-References: <384883@nixpkgs.nixlore.dev>
+Subject: Re: element-desktop: fails to launch on x86 linux
+Date: Mon, 24 Feb 2025 22:54:19 +0000
+Message-ID: <384743.c2679864260@nixpkgs.nixlore.dev>
+In-Reply-To: <384743@nixpkgs.nixlore.dev>
+References: <384743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384883/commits/bddcbf67c3e7a82b76792c4b808a235d500fa343
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384743#issuecomment-2679864260
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/geant4/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Building keytar against the correct nodejs version (the one from electron) seems to fix it:
 
-diff --git a/pkgs/by-name/ge/geant4/package.nix b/pkgs/by-name/ge/geant4/package.nix
-index 4c7218cc6788..c2ce7289690b 100644
---- a/pkgs/by-name/ge/geant4/package.nix
-+++ b/pkgs/by-name/ge/geant4/package.nix
-@@ -118,8 +118,8 @@ stdenv.mkDerivation rec {
+```diff
+diff --git a/pkgs/by-name/el/element-desktop/keytar/default.nix b/pkgs/by-name/el/element-desktop/keytar/default.nix
+index 4b9411b8f75f..98e88fd8af84 100644
+--- a/pkgs/by-name/el/element-desktop/keytar/default.nix
++++ b/pkgs/by-name/el/element-desktop/keytar/default.nix
+@@ -10,10 +10,21 @@
+   xcbuild,
+   fetchNpmDeps,
+   npmHooks,
++  electron_33,
++  buildPackages,
++  runCommand
+ }:
  
-   postFixup =
-     ''
--      # Don't try to export invalid environment variables.
--      sed -i 's/export G4\([A-Z]*\)DATA/#export G4\1DATA/' "$out"/bin/geant4.sh
-+      substituteInPlace "$out"/bin/geant4.sh \
-+        --replace-fail "export GEANT4_DATA_DIR" "# export GEANT4_DATA_DIR"
-     ''
-     + lib.optionalString enableQt ''
-       wrapQtAppsHook
+ let
+   pinData = lib.importJSON ./pin.json;
++  npmHooks = buildPackages.npmHooks.override {
++    nodejs = runCommand "electron-headers" {
++      passthru.version = electron_33.version;
++    } ''
++      mkdir -p $out
++      tar -C $out --strip-components=1 -xvf ${electron_33.headers}
++    '';
++  };
+ 
+ in
+ stdenv.mkDerivation rec {

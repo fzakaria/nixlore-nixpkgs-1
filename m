@@ -1,16 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mtools: 4.0.47 -> 4.0.48
-Date: Mon, 24 Feb 2025 22:28:33 +0000
-Message-ID: <384494.c2679807582@nixpkgs.nixlore.dev>
-In-Reply-To: <384494@nixpkgs.nixlore.dev>
-References: <384494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winbox4: add MacOS aarch64 support
+Date: Mon, 24 Feb 2025 22:44:53 +0000
+Message-ID: <384296.c2679843031@nixpkgs.nixlore.dev>
+In-Reply-To: <384296@nixpkgs.nixlore.dev>
+References: <384296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384494#issuecomment-2679807582
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384296#issuecomment-2679843031
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed the fix for pre-existing `qemu_xen` build failure as:
-- https://github.com/NixOS/nixpkgs/pull/384874
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384296`

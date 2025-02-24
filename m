@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerospace: 0.16.2-Beta -> 0.17.1-Beta
-Date: Mon, 24 Feb 2025 15:23:19 +0000
-Message-ID: <384558.r2637506202@nixpkgs.nixlore.dev>
-In-Reply-To: <384558@nixpkgs.nixlore.dev>
-References: <384558@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: qt6.qtdeclarative
+Date: Mon, 24 Feb 2025 15:23:33 +0000
+Message-ID: <384761.c2678791935@nixpkgs.nixlore.dev>
+In-Reply-To: <384761@nixpkgs.nixlore.dev>
+References: <384761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384558#pullrequestreview-2637506202
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384761#issuecomment-2678791935
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> dunno if this means anything but updating my system wants to recompile qtdeclarative, which will take forever. i suspect this is something to do with package cache and the contents of this issue? not sure but i dont want to have to compile qtdeclarative.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+That does not sound right, but also does not seem to have anything to do with this issue - have you tried asking on https://discourse.nixos.org/ ?

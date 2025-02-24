@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixForLinking: init
-Date: Mon, 24 Feb 2025 13:45:12 +0000
-Message-ID: <384099.c2678461011@nixpkgs.nixlore.dev>
-In-Reply-To: <384099@nixpkgs.nixlore.dev>
-References: <384099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go: write down toolchain/builder upgrade policy; introduce go_latest/buildGoLatestModule
+Date: Mon, 24 Feb 2025 14:12:48 +0000
+Message-ID: <384229.c2678535476@nixpkgs.nixlore.dev>
+In-Reply-To: <384229@nixpkgs.nixlore.dev>
+References: <384229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384099#issuecomment-2678461011
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384229#issuecomment-2678535476
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strongly opposed to this. There is no "cppnix" project. It's called "Nix" and has been since 2003. To be honest, I don't understand the desire of others to hijack that name.
+So, we now have at least golangci-lint, govulncheck and gopls for the list of latest packages. Maybe we should just add a goLatestBuildModule?

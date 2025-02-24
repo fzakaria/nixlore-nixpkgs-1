@@ -1,17 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-24.11] openh264: 2.4.1 -> 2.6.0
-Date: Mon, 24 Feb 2025 10:05:44 +0000
-Message-ID: <384717.c2677937065@nixpkgs.nixlore.dev>
-In-Reply-To: <384717@nixpkgs.nixlore.dev>
-References: <384717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] bs-manager: init at 1.5.2
+Date: Mon, 24 Feb 2025 10:07:46 +0000
+Message-ID: <384727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384717#issuecomment-2677937065
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384727
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This warning doesn't matter.  Just an empty merge commit.  Hiding it now.
+Bot-based backport to `release-24.11`, triggered by a label in #372403.
 
-[2.5.0 doesn't seem](https://github.com/cisco/openh264/releases/tag/v2.5.0) risky at a glance either.  [The only complaint I see](https://github.com/NixOS/nixpkgs/pull/356649#issuecomment-2501967760) has been resolved upstream in the meantime, ~~apparently~~.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384727
+base-commit: 060b03c5d950ee0592d16e97c63860640bd31f50

@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sgp4: 2.23 -> 2.24
-Date: Mon, 24 Feb 2025 14:54:26 +0000
-Message-ID: <384701.r2637405991@nixpkgs.nixlore.dev>
-In-Reply-To: <384701@nixpkgs.nixlore.dev>
-References: <384701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbguard-notifier: set meta.mainProgram
+Date: Mon, 24 Feb 2025 14:55:18 +0000
+Message-ID: <384735.c2678702777@nixpkgs.nixlore.dev>
+In-Reply-To: <384735@nixpkgs.nixlore.dev>
+References: <384735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384701#pullrequestreview-2637405991
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384735#issuecomment-2678702777
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Good question, from what I saw earlier you would run the `usbguard-notifier` in a daemon, so I assumed this should be the main program. I don't really know how to use the cli program. Maybe it just doesn't use the notification daemon of the graphical interface. Maybe the maintainer can answer this question.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Anyway, when using `lib.getExe` right now, it points to usbguard-notifier, so this behavior will not change.

@@ -1,15 +1,15 @@
-From: "v-ji" <v-ji@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.atproto: init at 0.0.59
-Date: Mon, 24 Feb 2025 10:45:05 +0000
-Message-ID: <383978.c2678038165@nixpkgs.nixlore.dev>
-In-Reply-To: <383978@nixpkgs.nixlore.dev>
-References: <383978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo,clippy,rustfmt,rustc: 1.84.1 -> 1.85.0
+Date: Mon, 24 Feb 2025 10:45:12 +0000
+Message-ID: <383902.c2678038469@nixpkgs.nixlore.dev>
+In-Reply-To: <383902@nixpkgs.nixlore.dev>
+References: <383902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383978#issuecomment-2678038165
-X-GitHub-Login: v-ji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383902#issuecomment-2678038469
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream was updated to 0.0.59 ([release notes](https://github.com/MarshalX/atproto/releases/tag/v0.0.59)). I would have normally not bumped it here in the PR and instead waited for the nix-update bot, but this allows us to remove `cryptography` and `httpx` from `pythonRelaxDeps`, which I think is worthwile.
+For the impatient, track the progress at https://nixpkgs-tracker.ocfox.me/?pr=383902

@@ -1,19 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: nightly-2025-01-25 -> nightly-2025-03-28
-Date: Mon, 24 Feb 2025 18:46:21 +0000
-Message-ID: <384323.r2638111922@nixpkgs.nixlore.dev>
-In-Reply-To: <384323@nixpkgs.nixlore.dev>
-References: <384323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] key: 2.12.2 -> 2.12.3
+Date: Mon, 24 Feb 2025 18:55:46 +0000
+Message-ID: <384356.rc1968240937@nixpkgs.nixlore.dev>
+In-Reply-To: <384356.patch.296e41f033a4@nixpkgs.nixlore.dev>
+References: <384356@nixpkgs.nixlore.dev> <384356.patch.296e41f033a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384323#pullrequestreview-2638111922
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384356#discussion_r1968240937
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ke/key/package.nix b/pkgs/by-name/ke/key/package.nix
+> @@ -19,20 +22,35 @@ let
+> [...]
+> +  postPatch = ''
+> +    substituteInPlace build.gradle \
+> +      --replace-fail 'id "org.checkerframework"' '//' \
+> +      --replace-fail 'apply plugin: "org.checkerframework"' "" \
+> +      --replace-fail 'checkerFramework' "//" \
+> +      --replace-fail 'def anchor = "git merge-base HEAD origin/main".execute().getText()' 'return []'
+> +    substituteInPlace key.core/build.gradle \
+> +      --replace-fail '"git rev-parse $args".execute().text.trim()' '"${version}"'
 
-For `lib.platforms.linux` this looks good to me.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Why not a patch?

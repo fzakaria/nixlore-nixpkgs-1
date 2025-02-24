@@ -2,25 +2,16 @@ From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] honk: 1.4.1 -> 1.4.2
 Date: Mon, 24 Feb 2025 14:51:10 +0000
-Message-ID: <384757.c2678687978@nixpkgs.nixlore.dev>
+Message-ID: <384757.r2637393663@nixpkgs.nixlore.dev>
 In-Reply-To: <384757@nixpkgs.nixlore.dev>
 References: <384757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384757#issuecomment-2678687978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384757#pullrequestreview-2637393663
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 384757`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- honk
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

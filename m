@@ -1,20 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] oscavmgr: 0.4.4 -> 25.2
-Date: Mon, 24 Feb 2025 09:55:45 +0000
-Message-ID: <384723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oscavmgr: 0.4.4 -> 25.2
+Date: Mon, 24 Feb 2025 09:55:46 +0000
+Message-ID: <384723.patch.bc0f4f2a11da@nixpkgs.nixlore.dev>
+In-Reply-To: <384723@nixpkgs.nixlore.dev>
+References: <384723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384723/commits/bc0f4f2a11dae32173e0db019fccdffa20c7b9b1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #384440.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 0a07460faa58d64efdfa9d8f09a6d2173453235e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/384723
-base-commit: 060b03c5d950ee0592d16e97c63860640bd31f50
+ pkgs/by-name/os/oscavmgr/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/os/oscavmgr/package.nix b/pkgs/by-name/os/oscavmgr/package.nix
+index 88e9f4205541..b66b95e2ec11 100644
+--- a/pkgs/by-name/os/oscavmgr/package.nix
++++ b/pkgs/by-name/os/oscavmgr/package.nix
+@@ -11,17 +11,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "oscavmgr";
+-  version = "0.4.4";
++  version = "25.2";
+ 
+   src = fetchFromGitHub {
+     owner = "galister";
+     repo = "oscavmgr";
+     tag = "v${version}";
+-    hash = "sha256-Tx4FuKKorQLkuhBUbQXtfsm8sFdLgQCgXiGQsfX+MQg=";
++    hash = "sha256-592qj0dHn0fbIFt4Y+1TESIOUpwXcJ2tnlKNcYuxriQ=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-91gYGDZyk6qyAF+WVxlQV18kCf3ADgRB2tw9OatvGbY=";
++  cargoHash = "sha256-1/jjZ1jkLvE/L1lHFL3RCx3ox2w15WWDp6aQJOtFkcU=";
+ 
+   nativeBuildInputs = [
+     pkg-config

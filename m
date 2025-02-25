@@ -1,33 +1,56 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.redhat.vscode-yaml: 1.14.0 -> 1.16.0
-Date: Tue, 25 Feb 2025 21:31:24 +0000
-Message-ID: <385100.patch.eec05c7cadd2@nixpkgs.nixlore.dev>
-In-Reply-To: <385100@nixpkgs.nixlore.dev>
-References: <385100@nixpkgs.nixlore.dev>
+Subject: Package request: sde
+Date: Tue, 25 Feb 2025 21:31:53 +0000
+Message-ID: <385101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385100/commits/eec05c7cadd2b998ff5618f947ac06d4729d1863
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385101
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index bd6fe55dc3cc..d9c6e672cc0e 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4098,8 +4098,8 @@ let
-         mktplcRef = {
-           name = "vscode-yaml";
-           publisher = "redhat";
--          version = "1.14.0";
--          sha256 = "0pww9qndd2vsizsibjsvscz9fbfx8srrj67x4vhmwr581q674944";
-+          version = "1.16.0";
-+          hash = "sha256-3cuonI98gVFE/GwPA7QCA1LfSC8oXqgtV4i6iOngwhk=";
-         };
-         meta = {
-           license = lib.licenses.mit;
+Intel SDE is a dynamic binary instrumentation-based emulator that allows developers to run and analyze software targeting upcoming Intel instruction set extensions on existing systems. It provides tools for gathering performance statistics, debugging, tracing, and checking software correctness to ensure code readiness for new Intel CPU features.
+
+### Upstream homepage
+
+www.intel.com/software/sde
+
+### Source URL
+
+https://downloadmirror.intel.com/843185/sde-external-9.48.0-2024-11-25-win.tar.xz
+
+### License
+
+Intel Simplified Software License
+
+### Platforms
+
+x86_64-linux, x86_64-darwin
+
+### Additional context
+
+Required for simulation tools/libs such as [snipersim](https://github.com/snipersim/snipersim).
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/385101

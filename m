@@ -1,47 +1,70 @@
-From: "josh" <josh@users.noreply.github.com>
+From: "Joshua Peek" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python312Packages.llm-*: add tests
-Date: Tue, 25 Feb 2025 23:05:13 +0000
-Message-ID: <385116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.llm-anthropic: add tests
+Date: Tue, 25 Feb 2025 23:05:14 +0000
+Message-ID: <385116.patch.b24c5f58e39d@nixpkgs.nixlore.dev>
+In-Reply-To: <385116@nixpkgs.nixlore.dev>
+References: <385116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385116/commits/b24c5f58e39dc19ea6348e31f33d70680f7b78fe
 X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aos I wanted to get some initial feedback on an idea I had to add more integration coverage to [`llm`](https://github.com/simonw/llm) plugins. This additional test would ensure that the plugin is correctly loaded by llm when it's present in the same venv. Good idea? Or not really necessary? Also, what's the best approach for submitting this contribution? Should I make individual PRs for each package or combine them into a single one? Thanks!
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/llm-anthropic/default.nix  |  5 +++++
+ .../llm-anthropic/tests/llm-plugin.nix        | 22 +++++++++++++++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llm-anthropic/tests/llm-plugin.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385116
-base-commit: 6db976712c41a29fa7c09801e54f874d60e5fa10
+diff --git a/pkgs/development/python-modules/llm-anthropic/default.nix b/pkgs/development/python-modules/llm-anthropic/default.nix
+index d3788ffa7642..ce1cc20d3342 100644
+--- a/pkgs/development/python-modules/llm-anthropic/default.nix
++++ b/pkgs/development/python-modules/llm-anthropic/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  callPackage,
+   buildPythonPackage,
+   fetchFromGitHub,
+   setuptools,
+@@ -45,6 +46,10 @@ buildPythonPackage rec {
+ 
+   passthru.updateScript = nix-update-script { };
+ 
++  passthru.tests = {
++    llm-plugin = callPackage ./tests/llm-plugin.nix { };
++  };
++
+   meta = {
+     description = "LLM access to models by Anthropic, including the Claude series";
+     homepage = "https://github.com/simonw/llm-anthropic";
+diff --git a/pkgs/development/python-modules/llm-anthropic/tests/llm-plugin.nix b/pkgs/development/python-modules/llm-anthropic/tests/llm-plugin.nix
+new file mode 100644
+index 000000000000..a57802a8ad08
+--- /dev/null
++++ b/pkgs/development/python-modules/llm-anthropic/tests/llm-plugin.nix
+@@ -0,0 +1,22 @@
++{
++  runCommand,
++  python,
++  yq,
++}:
++let
++  venv = python.withPackages (ps: [
++    ps.llm
++    ps.llm-anthropic
++  ]);
++in
++runCommand "llm-anthropic-test-llm-plugin"
++  {
++    nativeBuildInputs = [
++      venv
++      yq
++    ];
++  }
++  ''
++    llm plugins | yq --exit-status 'any(.name == "llm-anthropic")'
++    touch "$out"
++  ''

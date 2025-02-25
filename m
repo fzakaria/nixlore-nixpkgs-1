@@ -1,27 +1,37 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: add script to sweep for unused overrides
-Date: Tue, 25 Feb 2025 02:29:53 +0000
-Message-ID: <384591.rc1968726738@nixpkgs.nixlore.dev>
-In-Reply-To: <384591.rc1966864156@nixpkgs.nixlore.dev>
-References: <384591@nixpkgs.nixlore.dev> <384591.rc1966864156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maim: use C++17 for icu >= 76 compat
+Date: Tue, 25 Feb 2025 02:30:54 +0000
+Message-ID: <384853.c2680235968@nixpkgs.nixlore.dev>
+In-Reply-To: <384853@nixpkgs.nixlore.dev>
+References: <384853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384591#discussion_r1968726738
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384853#issuecomment-2680235968
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/haskell/sweep-overrides.sh b/maintainers/scripts/haskell/sweep-overrides.sh
-> @@ -0,0 +1,70 @@
-> [...]
-> +
-> +dir=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
-> +
-> +expression="with (import $dir/sweep-overrides.nix {$nix_args}); modified lenses.$property"
-> +
-> +#TODO: filter out packages to avoid unbuildable ones making their way into the closure
-> +export NIXPKGS_ALLOW_BROKEN=1
-> +export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
+## `nixpkgs-review` result
 
-Worked
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384853`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- maim
+- pb_cli
+- yaxg
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- maim
+- pb_cli
+- yaxg

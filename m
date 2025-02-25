@@ -1,27 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud31: init at 31.0.0
-Date: Tue, 25 Feb 2025 21:21:03 +0000
-Message-ID: <385060.rc1970557280@nixpkgs.nixlore.dev>
-In-Reply-To: <385060.patch.be4fd8fdf2c6@nixpkgs.nixlore.dev>
-References: <385060@nixpkgs.nixlore.dev> <385060.patch.be4fd8fdf2c6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pgroonga: 4.0.0 -> 4.0.1
+Date: Tue, 25 Feb 2025 21:21:25 +0000
+Message-ID: <385077.c2683321064@nixpkgs.nixlore.dev>
+In-Reply-To: <385077@nixpkgs.nixlore.dev>
+References: <385077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385060#discussion_r1970557280
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385077#issuecomment-2683321064
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -880,12 +881,14 @@ in {
-> [...]
-> +          else nextcloud31
->          );
->  
->        services.nextcloud.phpPackage =
->          if versionOlder cfg.package.version "29" then pkgs.php82
-> -        else pkgs.php83;
-> +        else if versionOlder cfg.package.version "30" then pkgs83
-> +        else pkgs.php84;
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-Upstream still recommends 8.3 though.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-385077-to-release-24.11 origin/release-24.11
+cd .worktree/backport-385077-to-release-24.11
+git switch --create backport-385077-to-release-24.11
+git cherry-pick -x e6489f690705b9cbe6cec5f36192dfc925266008
+```

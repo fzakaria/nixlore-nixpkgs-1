@@ -1,20 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] ptouch-print: enable build on unix
-Date: Tue, 25 Feb 2025 12:59:54 +0000
-Message-ID: <385010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ptouch-print: enable build on unix
+Date: Tue, 25 Feb 2025 12:59:55 +0000
+Message-ID: <385010.patch.61940957267d@nixpkgs.nixlore.dev>
+In-Reply-To: <385010@nixpkgs.nixlore.dev>
+References: <385010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385010/commits/61940957267d3468aa29dfd3acfecd28ddf44b03
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #382905.
+Just tested this on aarch64-darwin with an PT-P710BT
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 6b11e89c58f3d6e7992b8666c7fd4f6697506fe7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/385010
-base-commit: 71799de9c4c78ae56572bd8e5875cf1f9a7e7af8
+ pkgs/by-name/pt/ptouch-print/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pt/ptouch-print/package.nix b/pkgs/by-name/pt/ptouch-print/package.nix
+index 2a4088e25a1c..562e1ab7ad7e 100644
+--- a/pkgs/by-name/pt/ptouch-print/package.nix
++++ b/pkgs/by-name/pt/ptouch-print/package.nix
+@@ -53,6 +53,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3Plus;
+     mainProgram = "ptouch-print";
+     maintainers = with maintainers; [ shamilton ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }

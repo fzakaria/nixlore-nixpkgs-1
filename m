@@ -1,18 +1,27 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alpaca: 4.0.1 -> 5.0.5
-Date: Tue, 25 Feb 2025 20:33:19 +0000
-Message-ID: <384988.c2683222196@nixpkgs.nixlore.dev>
-In-Reply-To: <384988@nixpkgs.nixlore.dev>
-References: <384988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] public-inbox: use Xapian over SearchXapian
+Date: Tue, 25 Feb 2025 20:45:48 +0000
+Message-ID: <384817.rc1970518132@nixpkgs.nixlore.dev>
+In-Reply-To: <384817.patch.f12dd9fdb076@nixpkgs.nixlore.dev>
+References: <384817@nixpkgs.nixlore.dev> <384817.patch.f12dd9fdb076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384988#issuecomment-2683222196
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384817#discussion_r1970518132
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`5.0.5` just released, it includes the patch you are using.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -28609,6 +28594,35 @@ with self; {
+> [...]
+> +      export PERL_ARCH="$PERL_LIB/$(perl -MConfig -e 'print $Config{archname}')"
+> +    '';
+> +    configureFlags = [
+> +      "--with-perl"
+> +    ];
+> +    outputs = [ "out" ]; # no "devdoc"
+> +    # Use default phases
+> +    buildPhase = null;
 
-https://github.com/Jeffser/Alpaca/releases/tag/5.0.5
-https://github.com/Jeffser/Alpaca/compare/5.0.1...5.0.5
+I can find only one occurrence of `buildPhase *= *null` in Nixpkgs, looks like `dontBuild = true` is more idiomatic.

@@ -1,15 +1,15 @@
-From: "josh" <josh@users.noreply.github.com>
+From: "n0rc" <n0rc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.anthropic: 0.46.2 -> 0.47.2
-Date: Tue, 25 Feb 2025 20:18:47 +0000
-Message-ID: <385086.c2683192255@nixpkgs.nixlore.dev>
-In-Reply-To: <385086@nixpkgs.nixlore.dev>
-References: <385086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rsyncd: fix ini format
+Date: Tue, 25 Feb 2025 20:19:00 +0000
+Message-ID: <385061.c2683192625@nixpkgs.nixlore.dev>
+In-Reply-To: <385061@nixpkgs.nixlore.dev>
+References: <385061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385086#issuecomment-2683192255
-X-GitHub-Login: josh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385061#issuecomment-2683192625
+X-GitHub-Login: n0rc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, some of these remaining build failures are also failing for me on `master`.
+Continued in #385064

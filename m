@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/inputMethod: remove deprecated option
-Date: Tue, 25 Feb 2025 17:17:46 +0000
-Message-ID: <384782.c2682716326@nixpkgs.nixlore.dev>
-In-Reply-To: <384782@nixpkgs.nixlore.dev>
-References: <384782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmk-udev-rules: 0.23.3 -> 0.27.13
+Date: Tue, 25 Feb 2025 17:20:15 +0000
+Message-ID: <385013.r2641895498@nixpkgs.nixlore.dev>
+In-Reply-To: <385013@nixpkgs.nixlore.dev>
+References: <385013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384782#issuecomment-2682716326
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385013#pullrequestreview-2641895498
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/1016/188
+LGTM!
+
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>

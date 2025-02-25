@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nerdy-nvim: init at 2025-02-23
-Date: Tue, 25 Feb 2025 16:10:37 +0000
-Message-ID: <385004.merged.1740499837@nixpkgs.nixlore.dev>
-In-Reply-To: <385004@nixpkgs.nixlore.dev>
-References: <385004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] erofs-utils: enable lzma by default and enable zstd by default
+Date: Tue, 25 Feb 2025 16:11:20 +0000
+Message-ID: <384970.r2641667304@nixpkgs.nixlore.dev>
+In-Reply-To: <384970@nixpkgs.nixlore.dev>
+References: <384970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385004
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384970#pullrequestreview-2641667304
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9f27ea098d19aba0d63e0e8cc87b99d50951d0a.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

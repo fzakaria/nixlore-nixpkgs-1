@@ -1,17 +1,17 @@
-From: "danielbarter" <danielbarter@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.aarch64-multiplatform.helix
-Date: Tue, 25 Feb 2025 23:48:39 +0000
-Message-ID: <384662.c2683544248@nixpkgs.nixlore.dev>
-In-Reply-To: <384662@nixpkgs.nixlore.dev>
-References: <384662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kikit: 1.7.0 -> 1.7.1, use newer `pyproject = true`
+Date: Tue, 25 Feb 2025 23:49:56 +0000
+Message-ID: <385032.c2683545703@nixpkgs.nixlore.dev>
+In-Reply-To: <385032@nixpkgs.nixlore.dev>
+References: <385032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384662#issuecomment-2683544248
-X-GitHub-Login: danielbarter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385032#issuecomment-2683545703
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did a bit more digging. For whatever reason, cargo is not understanding that we are trying to do a cross build, hence the non cross flags appearing.
+> Testing with my kicad9 branch shows that openscad is needed in nativeCheckInputs. I'm not sure if that's going to impact this PR.
 
-Could be an issue with upstream package, or some issue in build environment.
+Hmm... why am I not seeing that in this branch when I try to build kikit?

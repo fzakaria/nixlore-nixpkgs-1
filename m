@@ -1,17 +1,15 @@
-From: "sigboe" <sigboe@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grayjay: init at 5
-Date: Sat, 22 Feb 2025 11:51:07 +0000
-Message-ID: <368427.c2676163701@nixpkgs.nixlore.dev>
-In-Reply-To: <368427@nixpkgs.nixlore.dev>
-References: <368427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ws4py: 0.5.1 -> 0.6.0
+Date: Tue, 25 Feb 2025 09:34:15 +0000
+Message-ID: <368076.c2681314934@nixpkgs.nixlore.dev>
+In-Reply-To: <368076@nixpkgs.nixlore.dev>
+References: <368076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368427#issuecomment-2676163701
-X-GitHub-Login: sigboe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368076#issuecomment-2681314934
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lzszt Are there any more binaries that need to be set to executable in this package?
-
-@samfundev Sorry for being impatient, and ignorant, but are you able to update the Pull request? And are there more things needed for this to be merged? Should we start asking nicely for one of the adults to merge this?
+Done in https://github.com/NixOS/nixpkgs/commit/7d4b5ff458102b2e2842d40265a49e8d43b81dfb.

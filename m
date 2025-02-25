@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cgal: 5.6.2 -> 6.0.1
-Date: Tue, 25 Feb 2025 09:11:13 +0000
-Message-ID: <381225.c2681228500@nixpkgs.nixlore.dev>
-In-Reply-To: <381225@nixpkgs.nixlore.dev>
-References: <381225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ablog: 0.11.11 -> 0.11.12
+Date: Tue, 25 Feb 2025 09:20:32 +0000
+Message-ID: <381329.merged.1740475232@nixpkgs.nixlore.dev>
+In-Reply-To: <381329@nixpkgs.nixlore.dev>
+References: <381329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381225#issuecomment-2681228500
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381329
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build openscad-unstable
+Merged into master as f21e790c7b464de76c53611da26e4830f8743c5e.

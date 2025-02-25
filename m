@@ -1,51 +1,62 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] edk2: 202411 -> 202502
-Date: Tue, 25 Feb 2025 15:27:44 +0000
-Message-ID: <385043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edk2: 202411 -> 202502
+Date: Tue, 25 Feb 2025 15:27:45 +0000
+Message-ID: <385043.patch.59d6c1268a1e@nixpkgs.nixlore.dev>
+In-Reply-To: <385043@nixpkgs.nixlore.dev>
+References: <385043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385043/commits/59d6c1268a1ec26d23841fbe25f905d72f25b05b
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/tianocore/edk2/releases/tag/edk2-stable202502
-```
-➜ nom-build -A edk2.passthru.tests -A nixosTests.incus.virtual-machine --argstr system aarch64-linux
-/nix/store/yh5iwqks587vqr43g07sarcb2wly106l-vm-test-run-boot-uefi-cdrom
-/nix/store/gajyls89g2zjax3xg2izaqnk8w0fal1j-vm-test-run-incus
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ed/edk2/package.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385043
-base-commit: 286cd31b96812c46daa0c2fbb01801b888cd4869
+diff --git a/pkgs/by-name/ed/edk2/package.nix b/pkgs/by-name/ed/edk2/package.nix
+index b552a7675fe1..960869fbd2ef 100644
+--- a/pkgs/by-name/ed/edk2/package.nix
++++ b/pkgs/by-name/ed/edk2/package.nix
+@@ -34,14 +34,14 @@ let
+ 
+   edk2 = stdenv.mkDerivation {
+     pname = "edk2";
+-    version = "202411";
++    version = "202502";
+ 
+     srcWithVendoring = fetchFromGitHub {
+       owner = "tianocore";
+       repo = "edk2";
+       rev = "edk2-stable${edk2.version}";
+       fetchSubmodules = true;
+-      hash = "sha256-KYaTGJ3DHtWbPEbP+n8MTk/WwzLv5Vugty/tvzuEUf0=";
++      hash = "sha256-iobC0CeWSylS9sLuXOqAmL36hl/tY+IedT/I3xQ80Ag=";
+     };
+ 
+     src = applyPatches {
+@@ -62,18 +62,16 @@ let
+         })
+       ];
+ 
+-      # EDK2 is currently working on OpenSSL 3.3.x support. Use buildpackages.openssl again,
+-      # when "https://github.com/tianocore/edk2/pull/6167" is merged.
+       postPatch = ''
+-        # We don't want EDK2 to keep track of OpenSSL, they're frankly bad at it.
++        # de-vendor OpenSSL
+         rm -r CryptoPkg/Library/OpensslLib/openssl
+         mkdir -p CryptoPkg/Library/OpensslLib/openssl
+         (
+         cd CryptoPkg/Library/OpensslLib/openssl
+-        tar --strip-components=1 -xf ${buildPackages.openssl_3.src}
++        tar --strip-components=1 -xf ${buildPackages.openssl.src}
+ 
+         # Apply OpenSSL patches.
+-        ${lib.pipe buildPackages.openssl_3.patches [
++        ${lib.pipe buildPackages.openssl.patches [
+           (builtins.filter (
+             patch:
+             !builtins.elem (baseNameOf patch) [

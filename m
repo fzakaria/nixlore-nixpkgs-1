@@ -1,15 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cloudflare-warp: 2024.12.554 -> 2025.1.861 with adding updateScript
-Date: Tue, 25 Feb 2025 14:06:14 +0000
-Message-ID: <385014.c2682090363@nixpkgs.nixlore.dev>
-In-Reply-To: <385014@nixpkgs.nixlore.dev>
-References: <385014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] nixos/iosched: init module
+Date: Tue, 25 Feb 2025 14:06:17 +0000
+Message-ID: <385021.r2641187644@nixpkgs.nixlore.dev>
+In-Reply-To: <385021@nixpkgs.nixlore.dev>
+References: <385021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385014#issuecomment-2682090363
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385021#pullrequestreview-2641187644
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, this is great!
+Approved.
+
+Reviewed-by: illdefined <illdefined@users.noreply.github.com>

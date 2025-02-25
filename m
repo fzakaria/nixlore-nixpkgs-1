@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cachecontrol: 0.14.1 -> 0.14.2
-Date: Tue, 25 Feb 2025 09:31:33 +0000
-Message-ID: <372736.closed.1740475893@nixpkgs.nixlore.dev>
-In-Reply-To: <372736@nixpkgs.nixlore.dev>
-References: <372736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] upscayl: darwin support, add darwin maintainer
+Date: Tue, 25 Feb 2025 13:37:00 +0000
+Message-ID: <372657.c2682008438@nixpkgs.nixlore.dev>
+In-Reply-To: <372657@nixpkgs.nixlore.dev>
+References: <372657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372736
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372657#issuecomment-2682008438
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2271

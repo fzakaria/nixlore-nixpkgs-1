@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rosegarden: 24.12 -> 24.12.1
-Date: Tue, 25 Feb 2025 19:32:09 +0000
-Message-ID: <379819.merged.1740511929@nixpkgs.nixlore.dev>
-In-Reply-To: <379819@nixpkgs.nixlore.dev>
-References: <379819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.systems: deprecate `==` comparison between elaborated platforms
+Date: Tue, 25 Feb 2025 22:37:39 +0000
+Message-ID: <380005.c2683451363@nixpkgs.nixlore.dev>
+In-Reply-To: <380005@nixpkgs.nixlore.dev>
+References: <380005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379819
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380005#issuecomment-2683451363
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b481e2d0bd10abbde37370a8b317a2abdaf452d5.
+Rebased to resolve conflicts

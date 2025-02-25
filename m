@@ -1,15 +1,15 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse.tools: fix the eval
-Date: Tue, 25 Feb 2025 17:33:20 +0000
-Message-ID: <384282.c2682779936@nixpkgs.nixlore.dev>
-In-Reply-To: <384282@nixpkgs.nixlore.dev>
-References: <384282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makemkv: 1.17.8 -> 1.17.9
+Date: Tue, 25 Feb 2025 18:02:51 +0000
+Message-ID: <384221.merged.1740506571@nixpkgs.nixlore.dev>
+In-Reply-To: <384221@nixpkgs.nixlore.dev>
+References: <384221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384282#issuecomment-2682779936
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384221
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm confused why this didn't properly add the package maintainers as reviewers...
+Merged into master as 03aafcd3d34552443b4505323dd0d97221817842.

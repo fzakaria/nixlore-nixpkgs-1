@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/acme: fix account creation service ordering
-Date: Wed, 19 Feb 2025 20:17:43 +0000
-Message-ID: <355054.merged.1739996263@nixpkgs.nixlore.dev>
-In-Reply-To: <355054@nixpkgs.nixlore.dev>
-References: <355054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] .editorconfig: Format .bash files like .sh
+Date: Tue, 25 Feb 2025 04:15:53 +0000
+Message-ID: <354885.rc1968828182@nixpkgs.nixlore.dev>
+In-Reply-To: <354885.patch.106ba63900ed@nixpkgs.nixlore.dev>
+References: <354885@nixpkgs.nixlore.dev> <354885.patch.106ba63900ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355054
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354885#discussion_r1968828182
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dda82d9eefd629836bdfdcde501aeac1588e77fb.
+> diff --git a/maintainers/scripts/bootstrap-files/refresh-tarballs.bash b/maintainers/scripts/bootstrap-files/refresh-tarballs.bash
+> @@ -232,50 +232,50 @@ for target in "${targets[@]}"; do
+> [...]
+> +                [[ $? -ne 0 ]] && die "Failed to get the hash for '$p'"
+> +                sri=$(nix-hash --to-sri "sha256:$sha256")
+> +                [[ $? -ne 0 ]] && die "Failed to convert '$sha256' hash to an SRI form"
+> +            fi
+> +
+> +            # individual file entries
+> +            cat <<EOF
+> +$attr = import <nix/fetchurl.nix> {
+
+this reformatting of the heredoc seems wrong and breaks the format of the emitted code such that it now fails nixfmt.

@@ -1,16 +1,15 @@
-From: "74k1" <74k1@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/it-tools: init module
-Date: Tue, 25 Feb 2025 16:22:33 +0000
-Message-ID: <380162.c2682562063@nixpkgs.nixlore.dev>
-In-Reply-To: <380162@nixpkgs.nixlore.dev>
-References: <380162@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_networkmanager:_1.48.10_=E2=86=92_1.50.2?=
+Date: Tue, 25 Feb 2025 16:43:18 +0000
+Message-ID: <380483.merged.1740501798@nixpkgs.nixlore.dev>
+In-Reply-To: <380483@nixpkgs.nixlore.dev>
+References: <380483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380162#issuecomment-2682562063
-X-GitHub-Login: 74k1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380483
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now it works! :+1: I can access it through my proxy.
-Module looks good to me, thanks!
+Merged into master as 6d76bf722743890debc8d4e4564b363597c7f229.

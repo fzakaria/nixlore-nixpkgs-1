@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Rename maintainer `soispha` to `bpeetz`
-Date: Tue, 25 Feb 2025 08:20:30 +0000
-Message-ID: <384309.merged.1740471630@nixpkgs.nixlore.dev>
-In-Reply-To: <384309@nixpkgs.nixlore.dev>
-References: <384309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarto: use --set instead of --prefix
+Date: Tue, 25 Feb 2025 09:33:30 +0000
+Message-ID: <384080.r2640309703@nixpkgs.nixlore.dev>
+In-Reply-To: <384080@nixpkgs.nixlore.dev>
+References: <384080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384309
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384080#pullrequestreview-2640309703
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dda347e8ef18aba18bf39fecab6c364e9dad7dc0.
+Approved.
+
+I don’t know if we need to split into several commits, but in any case this works! Tested on x86-linux and aarch64-darwin, rendered a qmd to html and a tpyst to pdf.
+
+Reviewed-by: b-rodrigues <b-rodrigues@users.noreply.github.com>

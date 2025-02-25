@@ -1,12 +1,12 @@
 From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] services/journald: Fix regression with containers, as well as associated tests
-Date: Tue, 25 Feb 2025 16:29:23 +0000
-Message-ID: <384924.rc1970134063@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2025 16:32:23 +0000
+Message-ID: <384924.rc1970139441@nixpkgs.nixlore.dev>
 In-Reply-To: <384924.rc1969405134@nixpkgs.nixlore.dev>
 References: <384924@nixpkgs.nixlore.dev> <384924.rc1969405134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384924#discussion_r1970134063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384924#discussion_r1970139441
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 >        services.journald.audit = true;
 > +      security.audit.enable = true;
 
-Thanks for catching that.  That's hella confusing. It's kind of expected/policy that  `.enable` option in the `modules` subfolder means `lib.mkIf cfg.enable`.     That the `audit` module is disabling auditing is mega confusing.  Explains the race condition here though.
+Seems upstream opts out of this behaviour by default; but when it opts in it uses `ExecStopPost` instead
 
-The audit module unconditionally disabling auditing feels wrong.  I think that for example restarting `systemd-journald` would enable auditing again if `systemd-journald` has `Audit=yes` which not at all what you'd expect
+https://github.com/linux-audit/audit-userspace/blob/master/init.d/audit-rules.service.in#L16-L18

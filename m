@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-appservice-irc: 3.0.3 -> 3.0.5
-Date: Tue, 25 Feb 2025 16:07:18 +0000
-Message-ID: <385051.merged.1740499638@nixpkgs.nixlore.dev>
-In-Reply-To: <385051@nixpkgs.nixlore.dev>
-References: <385051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] jetbrains.plugins: fix darwin builds
+Date: Tue, 25 Feb 2025 16:07:23 +0000
+Message-ID: <384811.c2682513139@nixpkgs.nixlore.dev>
+In-Reply-To: <384811@nixpkgs.nixlore.dev>
+References: <384811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385051
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384811#issuecomment-2682513139
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5bffa0875888fcf43297ae1bf631a0e8de70476.
+@ofborg build jetbrains.plugins.tests.idea-ce-with-plugins build jetbrains.plugins.default

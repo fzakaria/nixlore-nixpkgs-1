@@ -1,23 +1,26 @@
-From: "YvanDaSilva" <YvanDaSilva@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bento: 1.5.0 -> 1.5.1
-Date: Tue, 25 Feb 2025 13:54:00 +0000
-Message-ID: <385007.c2682056458@nixpkgs.nixlore.dev>
-In-Reply-To: <385007@nixpkgs.nixlore.dev>
-References: <385007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsx2-bin: 2.3.82 -> 2.3.180
+Date: Tue, 25 Feb 2025 13:55:30 +0000
+Message-ID: <385019.c2682060428@nixpkgs.nixlore.dev>
+In-Reply-To: <385019@nixpkgs.nixlore.dev>
+References: <385019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385007#issuecomment-2682056458
-X-GitHub-Login: YvanDaSilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385019#issuecomment-2682060428
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @genga898 @NickCao Since you have made/validated previous PR's.
-> > I am quite busy so I will test x86 linux later, please fee free to shime in if this doesn't work for you.
-> 
-> You should update the vendorHash, the build fails cause of the wrong vendor hash.
+## `nixpkgs-review` result
 
-I updated both hashes, look at the commit.
-Maybe I did not understand your request.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-edit: I see, CI failed, that's weird. I will check it out.
+Command: `nixpkgs-review pr 385019`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pcsx2-bin

@@ -1,26 +1,81 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] erofs-utils: enable lzma by default and enable zstd by default
-Date: Tue, 25 Feb 2025 10:07:37 +0000
-Message-ID: <384970.rc1969451264@nixpkgs.nixlore.dev>
-In-Reply-To: <384970.patch.07d7d24745a9@nixpkgs.nixlore.dev>
-References: <384970@nixpkgs.nixlore.dev> <384970.patch.07d7d24745a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: enable tests
+Date: Tue, 25 Feb 2025 10:09:54 +0000
+Message-ID: <384838.c2681438449@nixpkgs.nixlore.dev>
+In-Reply-To: <384838@nixpkgs.nixlore.dev>
+References: <384838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384970#discussion_r1969451264
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384838#issuecomment-2681438449
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/er/erofs-utils/package.nix b/pkgs/by-name/er/erofs-utils/package.nix
-> @@ -9,10 +9,10 @@
->    lz4,
->    xz,
->    zlib,
-> +  zstd,
->    libselinux,
->    fuseSupport ? stdenv.hostPlatform.isLinux,
->    selinuxSupport ? false,
-> -  lzmaSupport ? false,
+## `nixpkgs-review` result
 
-I guess this is technically a breaking change if people were passing in `lzmaSupport = true;` ? do we wanna keep the flag for backwards-compatibility?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 384838`
+
+Logs: https://github.com/MisileLab/nixpkgs-review-gha/actions/runs/13516415642
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- windmill
+
+  :white_check_mark: 9 packages built:
+
+- deno
+- era
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- silverbullet
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+
+  :x: 6 packages failed to build:
+
+- deno
+- era
+- quarto
+- quartoMinimal
+- silverbullet
+- windmill
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- deno
+- era
+- quarto
+- quartoMinimal
+- silverbullet
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- deno
+- era
+- quarto
+- quartoMinimal
+- silverbullet

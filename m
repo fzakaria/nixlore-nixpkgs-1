@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mieru: 3.11.2 -> 3.12.0
-Date: Tue, 25 Feb 2025 06:57:19 +0000
-Message-ID: <384929.c2680849749@nixpkgs.nixlore.dev>
-In-Reply-To: <384929@nixpkgs.nixlore.dev>
-References: <384929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/dnsdist: fix dnscrypt test
+Date: Tue, 25 Feb 2025 07:04:34 +0000
+Message-ID: <384884.r2639754546@nixpkgs.nixlore.dev>
+In-Reply-To: <384884@nixpkgs.nixlore.dev>
+References: <384884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384929#issuecomment-2680849749
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384884#pullrequestreview-2639754546
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Looks good, thank you.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>

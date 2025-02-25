@@ -1,16 +1,15 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] element-{web,desktop}: 1.11.91 -> 1.11.95
-Date: Tue, 25 Feb 2025 18:30:55 +0000
-Message-ID: <381196.c2682937141@nixpkgs.nixlore.dev>
-In-Reply-To: <381196@nixpkgs.nixlore.dev>
-References: <381196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minizincide: 2.8.7 -> 2.9.0
+Date: Tue, 25 Feb 2025 18:38:11 +0000
+Message-ID: <381149.merged.1740508691@nixpkgs.nixlore.dev>
+In-Reply-To: <381149@nixpkgs.nixlore.dev>
+References: <381149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381196#issuecomment-2682937141
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381149
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With `element-desktop` having updated to a `node-gyp` version in it's `yarn.lock` which resolves to a github URL, this seems to be currently blocked until `fixup-yarn-lock` can handle this case.
-See https://raw.githubusercontent.com/element-hq/element-desktop/refs/heads/develop/yarn.lock `@electron/node-gyp` -> `resolved`
+Merged into master as a1f0339b68481573f79e437cb53f5bea030aa98b.

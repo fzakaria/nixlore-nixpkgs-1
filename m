@@ -1,63 +1,35 @@
 From: "bpavuk" <boulderobscura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] touche-driver: init at v0.1.2
-Date: Tue, 25 Feb 2025 23:51:26 +0000
-Message-ID: <385125.patch.e4017178521b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] touche-driver: added bpavuk to maintainers list
+Date: Tue, 25 Feb 2025 23:51:27 +0000
+Message-ID: <385125.patch.5cee16235122@nixpkgs.nixlore.dev>
 In-Reply-To: <385125@nixpkgs.nixlore.dev>
 References: <385125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385125/commits/e4017178521b597c0086f3d717924a9b0e0c30c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385125/commits/5cee1623512247f875d833bf2b2468ed7c6dabd7
 X-GitHub-Login: bpavuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/to/touche-driver/package.nix | 38 +++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/to/touche-driver/package.nix
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/to/touche-driver/package.nix b/pkgs/by-name/to/touche-driver/package.nix
-new file mode 100644
-index 000000000000..90b3a820de58
---- /dev/null
-+++ b/pkgs/by-name/to/touche-driver/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  rustPlatform,
-+  lib,
-+  fetchFromGitHub,
-+  pkg-config,
-+  systemd,
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "touche-driver";
-+  version = "0.1.2";
-+
-+  useFetchCargoVendor = true;
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+  buildInputs = [ systemd ];
-+
-+  src = fetchFromGitHub {
-+    owner = "bpavuk";
-+    repo = "touche-driver";
-+    tag = "v${version}";
-+    hash = "sha256-n/GL/xpgaGRng9q7dY/gL+bgGka8u2qdNaxi4vyhLjU=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 396133bf4161..72de0cf7112a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3368,6 +3368,12 @@
+     githubId = 115711;
+     name = "bpaulin";
+   };
++  bpavuk = {
++    name = "Bohdan Pavuk";
++    email = "boulderobscura@gmail.com";
++    github = "bpavuk";
++    githubId = 75901693;
 +  };
-+
-+  cargoHash = "sha256-0vdPueFl273Y5FkXRn4vFzvY9RO+di5Mbga7z68iepU=";
-+
-+  meta = {
-+    description = "Turn your phone into a touchpad + graphics tablet with reaction of a fencer";
-+    homepage = "https://github.com/bpavuk/touche-driver";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      bpavuk
-+    ];
-+    mainProgram = "touche-driver";
-+    platforms = lib.platforms.linux;
-+  };
-+}
+   bpeetz = {
+     name = "Benedikt Peetz";
+     email = "benedikt.peetz@b-peetz.de";

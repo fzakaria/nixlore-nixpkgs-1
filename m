@@ -1,22 +1,59 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam: Failed to load steamui.so
-Date: Tue, 25 Feb 2025 15:52:13 +0000
-Message-ID: <384622.c2682468206@nixpkgs.nixlore.dev>
-In-Reply-To: <384622@nixpkgs.nixlore.dev>
-References: <384622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ipylab: fix broken 'ipylab._version' import
+Date: Tue, 25 Feb 2025 15:53:43 +0000
+Message-ID: <385045.c2682472932@nixpkgs.nixlore.dev>
+In-Reply-To: <385045@nixpkgs.nixlore.dev>
+References: <385045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384622#issuecomment-2682468206
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385045#issuecomment-2682472932
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please post the minimum NixOS configuration with which you can reproduce the issue (e.g. in a VM). Remove any section of your NixOS config that isn't strictly necessary to reproduce the issue and then reproduce the issue.
+## `nixpkgs-review` result
 
-Note that you need a larger than default `virtualisation.diskSize` for Steam to be able to download and run.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-If by that process you find that you are no longer able to repro, then the issue is in your NixOS configuration, not NixOS.  
-If not, we have a much more bounded set of things we need to check.
+Command: `nixpkgs-review pr 385045`
 
-If this used to work, please post the nixpkgs revision with which it worked. If you are able, please attempt a first-parent git bisect so that we know which PR caused this issue.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ipylab
+- python312Packages.ipylab.dist
+- python313Packages.ipylab
+- python313Packages.ipylab.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ipylab
+- python312Packages.ipylab.dist
+- python313Packages.ipylab
+- python313Packages.ipylab.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ipylab
+- python312Packages.ipylab.dist
+- python313Packages.ipylab
+- python313Packages.ipylab.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ipylab
+- python312Packages.ipylab.dist
+- python313Packages.ipylab
+- python313Packages.ipylab.dist

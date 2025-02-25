@@ -1,27 +1,19 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python312Packages.{gdsfactory,kfactory,klayout,rectangle-packer,rectpack,ruamel-yaml-string}: init
-Date: Tue, 25 Feb 2025 08:45:36 +0000
-Message-ID: <355506.rc1969280472@nixpkgs.nixlore.dev>
-In-Reply-To: <355506.rc1966747149@nixpkgs.nixlore.dev>
-References: <355506@nixpkgs.nixlore.dev> <355506.rc1966747149@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2025 09:37:09 +0000
+Message-ID: <355506.r2640324694@nixpkgs.nixlore.dev>
+In-Reply-To: <355506@nixpkgs.nixlore.dev>
+References: <355506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355506#discussion_r1969280472
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355506#pullrequestreview-2640324694
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gdsfactory/default.nix b/pkgs/development/python-modules/gdsfactory/default.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +  nativeCheckInputs = [
-> +    jsondiff
-> +    jsonschema
-> +    pytestCheckHook
-> +    pytest-regressions
-> +  ];
-> +
-> +  pythonRelaxDeps = [ "pydantic" ];
+Approved.
 
-With the proposed change, it seems to work fine.
+nixpkgs-review passes on x64 Linux. klayout fails to build on Darwin according to ofborg
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

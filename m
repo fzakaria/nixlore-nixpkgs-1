@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trezor-suite: 24.12.3 -> 25.1.2
-Date: Mon, 24 Feb 2025 18:43:58 +0000
-Message-ID: <375991.closed.1740422638@nixpkgs.nixlore.dev>
-In-Reply-To: <375991@nixpkgs.nixlore.dev>
-References: <375991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lilypond-unstable: 2.25.22 -> 2.25.24
+Date: Tue, 25 Feb 2025 09:14:36 +0000
+Message-ID: <376023.merged.1740474876@nixpkgs.nixlore.dev>
+In-Reply-To: <376023@nixpkgs.nixlore.dev>
+References: <376023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375991
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376023
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 91d791a70b7d3592a8fd8e5e35984da4cb148893.

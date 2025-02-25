@@ -1,15 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vigra: Fix compiling on LLVM 19
-Date: Tue, 25 Feb 2025 21:20:40 +0000
-Message-ID: <384435.merged.1740518440@nixpkgs.nixlore.dev>
-In-Reply-To: <384435@nixpkgs.nixlore.dev>
-References: <384435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coroot: 1.8.2 -> 1.8.6
+Date: Tue, 25 Feb 2025 21:22:42 +0000
+Message-ID: <384281.r2642490734@nixpkgs.nixlore.dev>
+In-Reply-To: <384281@nixpkgs.nixlore.dev>
+References: <384281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384435
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384281#pullrequestreview-2642490734
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a69a8be983224fddc545e00c52c8be99afef7c30.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

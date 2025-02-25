@@ -1,34 +1,52 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] ddnet: modernize src
-Date: Tue, 25 Feb 2025 14:13:34 +0000
-Message-ID: <385026.patch.eeb1ab1688cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] ddnet: fix licenses
+Date: Tue, 25 Feb 2025 14:13:35 +0000
+Message-ID: <385026.patch.8a031ae182bd@nixpkgs.nixlore.dev>
 In-Reply-To: <385026@nixpkgs.nixlore.dev>
 References: <385026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385026/commits/eeb1ab1688cc4dc05ffa122d6044745002385e2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385026/commits/8a031ae182bd3a8b321140e5e5252769fd85b8ef
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See https://github.com/ddnet/ddnet/blob/33ae91335044b95bf28d9b753e6c8a20baa04eeb/license.txt
+
+Upstream code is licensed under zlib, some assets are CC-BY-SA-3.0 and
+fonts are OFL-1.1
+
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/by-name/dd/ddnet/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/dd/ddnet/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/dd/ddnet/package.nix b/pkgs/by-name/dd/ddnet/package.nix
-index 444991064d42..d4db65ba9c74 100644
+index d4db65ba9c74..4753f06e7894 100644
 --- a/pkgs/by-name/dd/ddnet/package.nix
 +++ b/pkgs/by-name/dd/ddnet/package.nix
-@@ -36,8 +36,8 @@ stdenv.mkDerivation rec {
+@@ -116,7 +116,7 @@ stdenv.mkDerivation rec {
+     install_name_tool -change "$out/lib/libsteam_api.dylib" "$out/lib/ddnet/libsteam_api.dylib" "$out/bin/DDNet"
+   '';
  
-   src = fetchFromGitHub {
-     owner = "ddnet";
--    repo = pname;
--    rev = version;
-+    repo = "ddnet";
-+    tag = version;
-     hash = "sha256-R9LXcYM96fibHzpXDWIOSASKIbh+GeiGyz7xVvV2v1Q=";
-   };
- 
+-  meta = with lib; {
++  meta = {
+     description = "Teeworlds modification with a unique cooperative gameplay";
+     longDescription = ''
+       DDraceNetwork (DDNet) is an actively maintained version of DDRace,
+@@ -126,8 +126,12 @@ stdenv.mkDerivation rec {
+       design your own maps, or run your own server.
+     '';
+     homepage = "https://ddnet.org";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [
++    license = with lib.licenses; [
++      zlib
++      ofl
++      cc-by-sa-30
++    ];
++    maintainers = with lib.maintainers; [
+       lom
+       ncfavier
+       Scrumplex

@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yor: 0.1.199 -> 0.1.200
-Date: Tue, 25 Feb 2025 19:14:24 +0000
-Message-ID: <385018.merged.1740510864@nixpkgs.nixlore.dev>
-In-Reply-To: <385018@nixpkgs.nixlore.dev>
-References: <385018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orchard: 0.27.1 -> 0.28.2
+Date: Tue, 25 Feb 2025 19:16:38 +0000
+Message-ID: <384963.c2683031068@nixpkgs.nixlore.dev>
+In-Reply-To: <384963@nixpkgs.nixlore.dev>
+References: <384963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385018
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384963#issuecomment-2683031068
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a06e66762721515e2b8af0b8523b8f72bdfcb8c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384963`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- orchard

@@ -1,15 +1,36 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftop: 0.5.2 -> 0.6.0
-Date: Tue, 25 Feb 2025 08:05:35 +0000
-Message-ID: <382706.merged.1740470735@nixpkgs.nixlore.dev>
-In-Reply-To: <382706@nixpkgs.nixlore.dev>
-References: <382706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.gftools: 0.9.77 -> 0.9.79
+Date: Tue, 25 Feb 2025 15:17:05 +0000
+Message-ID: <382620.c2682341819@nixpkgs.nixlore.dev>
+In-Reply-To: <382620@nixpkgs.nixlore.dev>
+References: <382620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382706
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382620#issuecomment-2682341819
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0a31868aa2bfe794e6b76af2f5facf7ee29daab.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382620`
+
+---
+### `aarch64-darwin`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.notobuilder
+- python312Packages.notobuilder.dist
+- python313Packages.notobuilder
+- python313Packages.notobuilder.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.gftools
+- python312Packages.gftools.dist
+- python313Packages.gftools
+- python313Packages.gftools.dist

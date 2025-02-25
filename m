@@ -1,18 +1,15 @@
-From: "heisfer" <heisfer@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdpls: init at unstable-2025-08-06
-Date: Mon, 24 Feb 2025 18:10:30 +0000
-Message-ID: <374108.c2679275824@nixpkgs.nixlore.dev>
-In-Reply-To: <374108@nixpkgs.nixlore.dev>
-References: <374108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.flask-migrate: 4.0.7 -> 4.1.0
+Date: Tue, 25 Feb 2025 09:45:37 +0000
+Message-ID: <374475.c2681361430@nixpkgs.nixlore.dev>
+In-Reply-To: <374475@nixpkgs.nixlore.dev>
+References: <374475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374108#issuecomment-2679275824
-X-GitHub-Login: heisfer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374475#issuecomment-2681361430
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @sikmir! Would you like to review again?
-Additional note:
-Tried to use `useFetchCargoVendor` option but it gave me `KeyError: 'checksum'` error
-should i just add `useFetchCargoVendor = false;`?
+Done in https://github.com/NixOS/nixpkgs/commit/7fe1dc913cab2e110d13a8507f04a5733dbe904d.

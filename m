@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: replace the bundled ruff binary
-Date: Tue, 25 Feb 2025 09:32:44 +0000
-Message-ID: <384869.r2640306576@nixpkgs.nixlore.dev>
-In-Reply-To: <384869@nixpkgs.nixlore.dev>
-References: <384869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] waywall: init at 0-unstable-2025-02-07
+Date: Tue, 25 Feb 2025 09:33:54 +0000
+Message-ID: <384961.merged.1740476034@nixpkgs.nixlore.dev>
+In-Reply-To: <384961@nixpkgs.nixlore.dev>
+References: <384961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384869#pullrequestreview-2640306576
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384961
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into release-24.11 as 71799de9c4c78ae56572bd8e5875cf1f9a7e7af8.

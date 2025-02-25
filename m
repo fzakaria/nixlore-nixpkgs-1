@@ -1,44 +1,18 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "Azd325" <Azd325@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uv: 0.6.2 -> 0.6.3
-Date: Tue, 25 Feb 2025 08:26:41 +0000
-Message-ID: <384960.patch.fee2d06bc32b@nixpkgs.nixlore.dev>
-In-Reply-To: <384960@nixpkgs.nixlore.dev>
-References: <384960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: replace the bundled ruff binary
+Date: Tue, 25 Feb 2025 08:31:07 +0000
+Message-ID: <384869.c2681119203@nixpkgs.nixlore.dev>
+In-Reply-To: <384869@nixpkgs.nixlore.dev>
+References: <384869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384960/commits/fee2d06bc32b47cd0aa425c2220976c6d906c0a9
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384869#issuecomment-2681119203
+X-GitHub-Login: Azd325
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
----
- pkgs/by-name/uv/uv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for finding it.
+I can't test it right now, but what is the issue with the bundled version? Could an update of the package fix it? The bundled version is already some days old. 
 
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index fdbee6e01f4b..e6b8f4f1d854 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -20,17 +20,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "uv";
--  version = "0.6.2";
-+  version = "0.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     tag = version;
--    hash = "sha256-kzmdxOS5ln9/VIyPIs1mHYGZG5R8KxJDZpX+I6ucsPg=";
-+    hash = "sha256-eT+pCw5azFhUS9ChOsJm7zXKAr/PeJeakBcoGolL+lI=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-XoXksl5N8tyJWE/J3N6fFuIrmGaehnmFEKGrMvfzdq0=";
-+  cargoHash = "sha256-tCbNMV2r05bIo/xa1TmzocL8ccJyVCDKV735epPxd24=";
- 
-   buildInputs = [
-     rust-jemalloc-sys
+Do we need to symlink `ruff-lsp` too?

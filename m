@@ -1,15 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_networkmanager:_1.48.10_=E2=86=92_1.50.2?=
-Date: Tue, 25 Feb 2025 16:43:18 +0000
-Message-ID: <380483.merged.1740501798@nixpkgs.nixlore.dev>
-In-Reply-To: <380483@nixpkgs.nixlore.dev>
-References: <380483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steel: init at 0.6.0-unstable-2025-02-27
+Date: Tue, 25 Feb 2025 18:26:47 +0000
+Message-ID: <380503.c2682928962@nixpkgs.nixlore.dev>
+In-Reply-To: <380503@nixpkgs.nixlore.dev>
+References: <380503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380483
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380503#issuecomment-2682928962
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d76bf722743890debc8d4e4564b363597c7f229.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380503`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- steel

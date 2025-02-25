@@ -1,52 +1,167 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/iosched: exclude loop devices by default; mention in release notes
-Date: Tue, 25 Feb 2025 22:16:54 +0000
-Message-ID: <385106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/iosched: exclude loop devices by default
+Date: Tue, 25 Feb 2025 22:16:55 +0000
+Message-ID: <385106.patch.54bd09a515fb@nixpkgs.nixlore.dev>
+In-Reply-To: <385106@nixpkgs.nixlore.dev>
+References: <385106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385106/commits/54bd09a515fba7923c225364f379625f426b5a0f
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Augmenting #318600, this
-
-- adds an option `hardware.block.defaultSchedulerExclude` to exclude devices from default scheduler assignment
-- with a default of `loop[0-9]*` to exclude loop devices,
-- extends the NixOS test to check scheduler assignment for loop devices, and
-- mentions the addition of the module in the release notes.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/hardware/iosched.nix | 101 ++++++++++++++++++++---------
+ nixos/tests/iosched.nix            |   3 +
+ 2 files changed, 73 insertions(+), 31 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385106
-base-commit: 5c2eeaafda070b7c357b839f13bb53c1d4334001
+diff --git a/nixos/modules/hardware/iosched.nix b/nixos/modules/hardware/iosched.nix
+index a7a4a2b41682..bd2511131eb3 100644
+--- a/nixos/modules/hardware/iosched.nix
++++ b/nixos/modules/hardware/iosched.nix
+@@ -6,24 +6,53 @@
+ }:
+ 
+ let
++  inherit (lib)
++    concatLines
++    concatStringsSep
++    mapAttrsToList
++    optional
++    optionals
++
++    mkIf
++    mkOption
++    types
++    ;
++
+   cfg = config.hardware.block;
+   escape = lib.strings.escape [ ''"'' ];
++
+   udevValue = types.addCheck types.nonEmptyStr (x: builtins.match "[^\n\r]*" x != null) // {
+     name = "udevValue";
+     description = "udev rule value";
+     descriptionClass = "noun";
+   };
+ 
+-  inherit (lib)
+-    mkIf
+-    mkOption
+-    types
+-
+-    concatLines
+-    concatStringsSep
+-    mapAttrsToList
+-    optional
+-    ;
++  udevRule =
++    {
++      rotational ? null,
++      include ? null,
++      exclude ? null,
++      scheduler,
++    }:
++    concatStringsSep ", " (
++      [
++        ''SUBSYSTEM=="block"''
++        ''ACTION=="add|change"''
++        ''TEST=="queue/scheduler"''
++      ]
++      ++ optionals (rotational != null) [
++        ''ATTR{queue/rotational}=="${if rotational then "1" else "0"}"''
++      ]
++      ++ optionals (include != null) [
++        ''KERNEL=="${escape include}"''
++      ]
++      ++ optionals (exclude != null) [
++        ''KERNEL!="${escape exclude}"''
++      ]
++      ++ [
++        ''ATTR{queue/scheduler}="${escape scheduler}"''
++      ]
++    );
+ in
+ {
+   options.hardware.block = {
+@@ -54,6 +83,22 @@ in
+       example = "bfq";
+     };
+ 
++    defaultSchedulerExclude = mkOption {
++      type = types.nullOr udevValue;
++      default = "loop[0-9]*";
++      description = ''
++        Device name pattern to exclude from default scheduler assignment
++        through {option}`config.hardware.block.defaultScheduler` and
++        {option}`config.hardware.block.defaultSchedulerRotational`.
++
++        By default this excludes loop devices which generally do not benefit
++        from extra I/O scheduling in addition to the scheduling already
++        performed for their backing devices.
++
++        This setting does not affect {option}`config.hardware.block.scheduler`.
++      '';
++    };
++
+     scheduler = mkOption {
+       type = types.attrsOf udevValue;
+       default = { };
+@@ -120,27 +165,21 @@ in
+         services.udev.packages = [
+           (pkgs.writeTextDir "etc/udev/rules.d/98-block-io-scheduler.rules" (
+             concatLines (
+-              map (concatStringsSep ", ") (
+-                optional (cfg.defaultScheduler != null) [
+-                  ''SUBSYSTEM=="block"''
+-                  ''ACTION=="add|change"''
+-                  ''TEST=="queue/scheduler"''
+-                  ''ATTR{queue/scheduler}="${escape cfg.defaultScheduler}"''
+-                ]
+-                ++ optional (cfg.defaultSchedulerRotational != null) [
+-                  ''SUBSYSTEM=="block"''
+-                  ''ACTION=="add|change"''
+-                  ''ATTR{queue/rotational}=="1"''
+-                  ''TEST=="queue/scheduler"''
+-                  ''ATTR{queue/scheduler}="${escape cfg.defaultSchedulerRotational}"''
+-                ]
+-                ++ mapAttrsToList (name: sched: [
+-                  ''SUBSYSTEM=="block"''
+-                  ''ACTION=="add|change"''
+-                  ''KERNEL=="${escape name}"''
+-                  ''ATTR{queue/scheduler}="${escape sched}"''
+-                ]) cfg.scheduler
+-              )
++              optional (cfg.defaultScheduler != null) (udevRule {
++                exclude = cfg.defaultSchedulerExclude;
++                scheduler = cfg.defaultScheduler;
++              })
++              ++ optional (cfg.defaultSchedulerRotational != null) (udevRule {
++                rotational = true;
++                exclude = cfg.defaultSchedulerExclude;
++                scheduler = cfg.defaultSchedulerRotational;
++              })
++              ++ mapAttrsToList (
++                include: scheduler:
++                udevRule {
++                  inherit include scheduler;
++                }
++              ) cfg.scheduler
+             )
+           ))
+         ];
+diff --git a/nixos/tests/iosched.nix b/nixos/tests/iosched.nix
+index 5b9e8049ce1d..92870e3ae603 100644
+--- a/nixos/tests/iosched.nix
++++ b/nixos/tests/iosched.nix
+@@ -63,6 +63,9 @@ import ./make-test-python.nix (
+       check_scheduler("sdb", "mq-deadline")
+       check_scheduler("nvme0n1", "kyber")
+       check_scheduler("mmcblk0", "bfq")
++
++      machine.succeed("tmp=\"$(mktemp)\"; losetup /dev/loop0 \"$tmp\"")
++      check_scheduler("loop0", "none")
+     '';
+   }
+ )

@@ -1,27 +1,27 @@
 From: "Joshua Peek" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.llm-gguf: add tests
-Date: Tue, 25 Feb 2025 23:05:16 +0000
-Message-ID: <385116.patch.09e555166efb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.llm-ollama: add tests
+Date: Tue, 25 Feb 2025 23:05:17 +0000
+Message-ID: <385116.patch.a74bf4c435f6@nixpkgs.nixlore.dev>
 In-Reply-To: <385116@nixpkgs.nixlore.dev>
 References: <385116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385116/commits/09e555166efb6b7881f74121040f90f03d6149ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385116/commits/a74bf4c435f6d009fe7695c7065f4b7b1fd3086a
 X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llm-gguf/default.nix       |  5 +++++
- .../llm-gguf/tests/llm-plugin.nix             | 22 +++++++++++++++++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/llm-gguf/tests/llm-plugin.nix
+ .../python-modules/llm-ollama/default.nix     |  5 ++++
+ .../llm-ollama/tests/llm-plugin.nix           | 24 +++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llm-ollama/tests/llm-plugin.nix
 
-diff --git a/pkgs/development/python-modules/llm-gguf/default.nix b/pkgs/development/python-modules/llm-gguf/default.nix
-index e8aef9c05506..76a01159b2b8 100644
---- a/pkgs/development/python-modules/llm-gguf/default.nix
-+++ b/pkgs/development/python-modules/llm-gguf/default.nix
+diff --git a/pkgs/development/python-modules/llm-ollama/default.nix b/pkgs/development/python-modules/llm-ollama/default.nix
+index e3012f0f74eb..aebebd7543af 100644
+--- a/pkgs/development/python-modules/llm-ollama/default.nix
++++ b/pkgs/development/python-modules/llm-ollama/default.nix
 @@ -1,5 +1,6 @@
  {
    lib,
@@ -29,42 +29,44 @@ index e8aef9c05506..76a01159b2b8 100644
    buildPythonPackage,
    fetchFromGitHub,
  
-@@ -39,6 +40,10 @@ buildPythonPackage rec {
-   # Tests require internet access (downloading models)
-   doCheck = false;
+@@ -56,6 +57,10 @@ buildPythonPackage rec {
+     "llm_ollama"
+   ];
  
 +  passthru.tests = {
 +    llm-plugin = callPackage ./tests/llm-plugin.nix { };
 +  };
 +
    meta = {
-     description = "Run models distributed as GGUF files using LLM";
-     homepage = "https://github.com/simonw/llm-gguf";
-diff --git a/pkgs/development/python-modules/llm-gguf/tests/llm-plugin.nix b/pkgs/development/python-modules/llm-gguf/tests/llm-plugin.nix
+     description = "LLM plugin providing access to Ollama models using HTTP API";
+     homepage = "https://github.com/taketwo/llm-ollama";
+diff --git a/pkgs/development/python-modules/llm-ollama/tests/llm-plugin.nix b/pkgs/development/python-modules/llm-ollama/tests/llm-plugin.nix
 new file mode 100644
-index 000000000000..97e1f51d6c26
+index 000000000000..c601b393ac62
 --- /dev/null
-+++ b/pkgs/development/python-modules/llm-gguf/tests/llm-plugin.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/development/python-modules/llm-ollama/tests/llm-plugin.nix
+@@ -0,0 +1,24 @@
 +{
 +  runCommand,
 +  python,
 +  yq,
++  cacert,
 +}:
 +let
 +  venv = python.withPackages (ps: [
 +    ps.llm
-+    ps.llm-gguf
++    ps.llm-ollama
 +  ]);
 +in
-+runCommand "llm-gguf-test-llm-plugin"
++runCommand "llm-ollama-test-llm-plugin"
 +  {
 +    nativeBuildInputs = [
 +      venv
 +      yq
 +    ];
++    env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
 +  }
 +  ''
-+    llm plugins | yq --exit-status 'any(.name == "llm-gguf")'
++    llm plugins | yq --exit-status 'any(.name == "llm-ollama")'
 +    touch "$out"
 +  ''

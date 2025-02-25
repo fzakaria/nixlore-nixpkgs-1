@@ -1,40 +1,55 @@
-From: "a-kenji" <aks.kenji@protonmail.com>
+From: "kirasok" <kirasok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] testing/test-instrumentation: Decrease stateVersion priority
-Date: Tue, 25 Feb 2025 10:38:09 +0000
-Message-ID: <384976.patch.84e5852c3bd1@nixpkgs.nixlore.dev>
-In-Reply-To: <384976@nixpkgs.nixlore.dev>
-References: <384976@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_fuse-archive_0.1.14_=E2=86=92_1.10?=
+Date: Tue, 25 Feb 2025 10:38:28 +0000
+Message-ID: <384977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384976/commits/84e5852c3bd1441862dcb25ee57b36dcac26ba2d
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384977
+X-GitHub-Login: kirasok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set the priority of `system.stateVersion` between `mkDefault` and
-`mkOptionDefault`.
-Since this is set unconditionally for test instrumentation purposes, and
-it is specifically set to:
-```
-Squelch warning about unset system.stateVersion
-```
-it should be no problem to not conflict if someone if setting this
-option as `mkDefault`.
----
- nixos/modules/testing/test-instrumentation.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/nixos/modules/testing/test-instrumentation.nix b/nixos/modules/testing/test-instrumentation.nix
-index 208bf4f85488..1436e680c7e0 100644
---- a/nixos/modules/testing/test-instrumentation.nix
-+++ b/nixos/modules/testing/test-instrumentation.nix
-@@ -239,7 +239,7 @@ in
-     services.qemuGuest.package = pkgs.qemu_test.ga;
- 
-     # Squelch warning about unset system.stateVersion
--    system.stateVersion = lib.mkDefault lib.trivial.release;
-+    system.stateVersion = (lib.mkOverride 1200) lib.trivial.release;
-   };
- 
- }
+- Unstable (25.05)
+
+### Package name
+
+fuse-archive
+
+### Upstream version
+
+1.10
+
+### Nixpkgs version
+
+0.1.14
+
+### Changelog
+
+https://github.com/google/fuse-archive/releases/tag/v1.10
+
+### Notify maintainers
+
+@icyrock
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/384977

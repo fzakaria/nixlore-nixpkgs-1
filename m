@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.anthropic: 0.46.2 -> 0.47.2
-Date: Tue, 25 Feb 2025 20:16:11 +0000
-Message-ID: <385086.c2683187298@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2025 20:16:45 +0000
+Message-ID: <385086.c2683188428@nixpkgs.nixlore.dev>
 In-Reply-To: <385086@nixpkgs.nixlore.dev>
 References: <385086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385086#issuecomment-2683187298
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385086#issuecomment-2683188428
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,27 +19,32 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 385086`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :fast_forward: 6 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
 
-  :x: 4 packages failed to build:
+  :x: 8 packages failed to build:
 
 - dbx
 - dbx.dist
-- python313Packages.langgraph-checkpoint-duckdb
-- python313Packages.langgraph-checkpoint-duckdb.dist
-
-  :white_check_mark: 115 packages built:
-
-- home-assistant-component-tests.anthropic
-- mlflow-server
-- mlflow-server.dist
 - open-webui
 - open-webui.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+
+  :white_check_mark: 108 packages built:
+
+- mlflow-server
+- mlflow-server.dist
 - pentestgpt
 - pentestgpt.dist
 - python312Packages.anthropic
@@ -55,8 +60,6 @@ Command: `nixpkgs-review pr 385086`
 - python312Packages.langchain-aws.dist
 - python312Packages.langchain-azure-dynamic-sessions
 - python312Packages.langchain-azure-dynamic-sessions.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
 - python312Packages.langchain-community
 - python312Packages.langchain-community.dist
 - python312Packages.langchain-core
@@ -78,8 +81,6 @@ Command: `nixpkgs-review pr 385086`
 - python312Packages.langchain.dist
 - python312Packages.langgraph
 - python312Packages.langgraph-checkpoint
-- python312Packages.langgraph-checkpoint-duckdb
-- python312Packages.langgraph-checkpoint-duckdb.dist
 - python312Packages.langgraph-checkpoint-postgres
 - python312Packages.langgraph-checkpoint-postgres.dist
 - python312Packages.langgraph-checkpoint-sqlite
@@ -92,10 +93,6 @@ Command: `nixpkgs-review pr 385086`
 - python312Packages.llm-anthropic.dist
 - python312Packages.mlflow
 - python312Packages.mlflow.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
 - python312Packages.sagemaker-mlflow
 - python312Packages.sagemaker-mlflow.dist
 - python312Packages.shiny
@@ -132,12 +129,16 @@ Command: `nixpkgs-review pr 385086`
 - python313Packages.langchain-text-splitters
 - python313Packages.langchain-text-splitters.dist
 - python313Packages.langchain.dist
+- python313Packages.langgraph
 - python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-duckdb
+- python313Packages.langgraph-checkpoint-duckdb.dist
 - python313Packages.langgraph-checkpoint-postgres
 - python313Packages.langgraph-checkpoint-postgres.dist
 - python313Packages.langgraph-checkpoint-sqlite
 - python313Packages.langgraph-checkpoint-sqlite.dist
 - python313Packages.langgraph-checkpoint.dist
+- python313Packages.langgraph.dist
 - python313Packages.langsmith
 - python313Packages.langsmith.dist
 - python313Packages.llm-anthropic

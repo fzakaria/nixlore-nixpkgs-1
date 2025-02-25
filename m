@@ -1,25 +1,42 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "vkryachko" <vkryachko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.some: build on ghc < 9.8
-Date: Tue, 25 Feb 2025 12:51:22 +0000
-Message-ID: <382159.rc1969721275@nixpkgs.nixlore.dev>
-In-Reply-To: <382159.rc1956823899@nixpkgs.nixlore.dev>
-References: <382159@nixpkgs.nixlore.dev> <382159.rc1956823899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firebase tools: 13.30.0 -> 13.31.2
+Date: Tue, 25 Feb 2025 15:12:03 +0000
+Message-ID: <382118.c2682326441@nixpkgs.nixlore.dev>
+In-Reply-To: <382118@nixpkgs.nixlore.dev>
+References: <382118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382159#discussion_r1969721275
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382118#issuecomment-2682326441
+X-GitHub-Login: vkryachko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2740,6 +2740,11 @@ self: super: {
->      })
->    ] super.hailgun;
->  
-> +  some =
-> +    if lib.versionAtLeast pkgs.haskell.packages.ghc96.ghc.version self.ghc.version
+> @joehan could you review [firebase/firebase-tools#8253](https://github.com/firebase/firebase-tools/pull/8253) ? If it looks good, I can fettchpatch or bump this to the release containing it.
 
-Personally I'd prefer messing with `lib.version.majorMinor` and putting that behind a little util we can use for this sort of thing. 
-But I wouldn't want to have two conventions going on, so I'd only do that if we were adopting that going forward.
-Long-term, do you think we want to move away from per-ghc override file to per-override ghc checks?  (similarly to my cabal2nix conditionals work, which would automatically handle this particular conditional dep)
+Hi @sarahec , thanks for taking a look at this issue. I am wondering how have you arrived at this patch? Was it a manual change? if not, would be very interested to know how you did it and not recreating the lock file from scratch :)
+
+Also running `npm i` on your change results in this diff, worth including?
+
+```diff
+--- a/npm-shrinkwrap.json
++++ b/npm-shrinkwrap.json
+@@ -21059,6 +21059,8 @@
+           "integrity": "sha512-hTdwr+7yYNIT5n4AMYp85KA6yw2Va0FLa3Rguvbpa4W3I5x>
+           "dev": true,
+           "requires": {
++            "ajv": "^8.17.1",
++            "ajv-formats": "3.0.1",
+             "tslib": "^1.9.0"
+           }
+         },
+@@ -24875,7 +24877,7 @@
+       "resolved": "https://registry.npmjs.org/ajv-formats/-/ajv-formats-3.0.1.>
+       "integrity": "sha512-8iUql50EUR+uUcdRQ3HDqa6EVyo3docL8g5WJ3FNcWmu62IbkGU>
+       "requires": {
+-        "ajv": "^8.0.0"
++        "ajv": "^8.17.1"
+       }
+     },
+     "ansi-align": {
+```

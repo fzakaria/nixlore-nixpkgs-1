@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsend: init at 1.4.9
-Date: Tue, 25 Feb 2025 00:52:17 +0000
-Message-ID: <383912.c2680063914@nixpkgs.nixlore.dev>
-In-Reply-To: <383912@nixpkgs.nixlore.dev>
-References: <383912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsend-rs: init at 1.4.9
+Date: Tue, 25 Feb 2025 00:52:18 +0000
+Message-ID: <383919.c2680063925@nixpkgs.nixlore.dev>
+In-Reply-To: <383919@nixpkgs.nixlore.dev>
+References: <383919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383912#issuecomment-2680063914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383919#issuecomment-2680063925
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

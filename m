@@ -1,45 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "jcdickinson" <jcdickinson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.5.11 -> 0.5.12
-Date: Tue, 25 Feb 2025 20:06:53 +0000
-Message-ID: <385055.c2683169358@nixpkgs.nixlore.dev>
-In-Reply-To: <385055@nixpkgs.nixlore.dev>
-References: <385055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kikit: 1.7.0 -> 1.7.1, use newer `pyproject = true`
+Date: Tue, 25 Feb 2025 20:18:35 +0000
+Message-ID: <385032.c2683191874@nixpkgs.nixlore.dev>
+In-Reply-To: <385032@nixpkgs.nixlore.dev>
+References: <385032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385055#issuecomment-2683169358
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385032#issuecomment-2683191874
+X-GitHub-Login: jcdickinson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385055`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- alpaca
-- chatd
-- ollama
-- ollama-cuda
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- chatd
-- ollama
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- chatd
-- ollama
+Testing with my kicad9 branch shows that `openscad` is needed in `nativeCheckInputs`. I'm not sure if that's going to impact this PR.

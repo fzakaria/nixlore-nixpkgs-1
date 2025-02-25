@@ -1,76 +1,23 @@
-From: "wanderer" <wanderer@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: anytype: fails to launch on aarch64-linux
-Date: Tue, 25 Feb 2025 10:56:13 +0000
-Message-ID: <384980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux/common-config: Adjust some options unavailable on i686
+Date: Tue, 25 Feb 2025 10:56:49 +0000
+Message-ID: <384588.rc1969535187@nixpkgs.nixlore.dev>
+In-Reply-To: <384588.rc1966861937@nixpkgs.nixlore.dev>
+References: <384588@nixpkgs.nixlore.dev> <384588.rc1966861937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384980
-X-GitHub-Login: wanderer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384588#discussion_r1969535187
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -43,7 +43,7 @@ let
+>    );
+>  
+>    forceRust = features.rust or false;
+> -  kernelSupportsRust = lib.versionAtLeast version "6.7";
+> +  kernelSupportsRust = lib.versionAtLeast version "6.7" && !stdenv.hostPlatform.isi686;
 
-- Unstable (25.05)
-
-### Describe the bug
-
-I get a sig fault. It was working untill recently. It maybe related to https://github.com/NixOS/nixpkgs/issues/384743 since anytype also uses keytar
-
-### Steps to reproduce
-
-nix run nixpkgs#anytype
-
-### Expected behaviour
-
-not to segfault
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.13.4, NixOS, 25.05 (Warbler), 25.05.20250224.0196c01`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.12`
- - nixpkgs: `/nix/store/593xvgv994xlkm5mb7w4p1xxnzrs9wv6-source`
-
-
-
-### Notify maintainers
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/384980
+@alyssais @ma27 thoughts?

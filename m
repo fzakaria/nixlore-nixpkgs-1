@@ -1,15 +1,26 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: biome
-Date: Tue, 25 Feb 2025 16:11:44 +0000
-Message-ID: <384795.closed.1740499904@nixpkgs.nixlore.dev>
-In-Reply-To: <384795@nixpkgs.nixlore.dev>
-References: <384795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: build against electron ABI
+Date: Tue, 25 Feb 2025 16:12:39 +0000
+Message-ID: <385029.rc1970103369@nixpkgs.nixlore.dev>
+In-Reply-To: <385029.rc1970068528@nixpkgs.nixlore.dev>
+References: <385029@nixpkgs.nixlore.dev> <385029.rc1970068528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384795
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385029#discussion_r1970103369
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
+> @@ -31,6 +32,12 @@ let
+>      rev = "822f8ea833a94fb48cd8e304ef8dc557b67a9f7b";
+>      hash = "sha256-fum8zLRXb8xW8TwNyelIZVZR6XXsdPHSt1WDo+TX4CU=";
+>    };
+> +
+> +  electron-headers = runCommand "electron-headers" { } ''
+> +    mkdir -p $out
+> +    tar -C $out --strip-components=1 -xvf ${electron.headers}
+> +  '';
+
+I agree, but let's do that in a different PR.

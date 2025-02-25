@@ -1,10 +1,10 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: bananas
-Date: Tue, 25 Feb 2025 20:34:49 +0000
-Message-ID: <385090@nixpkgs.nixlore.dev>
+Subject: Package request: cap
+Date: Tue, 25 Feb 2025 20:37:10 +0000
+Message-ID: <385091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385091
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,21 +12,19 @@ Content-Transfer-Encoding: 8bit
 
 ### Describe the package
 
-Bananas Screen Sharing is a simple and easy-to-use screen sharing tool for Mac, Windows, and Linux.
-It utilizes a peer-to-peer connection to share your screen with others, without the need for an account or any server infrastructure (except for the stun, turn and signaling servers that are needed for exchanging the initial connection information)
-
+Cap is the open source alternative to Loom. It's a video messaging tool that allows you to record, edit and share videos in seconds.
 
 ### Upstream homepage
 
-https://github.com/mistweaverco/bananas
+https://github.com/CapSoftware/Cap
 
 ### Source URL
 
-https://github.com/mistweaverco/bananas
+https://github.com/CapSoftware/Cap
 
 ### License
 
-mit
+agpl3Plus
 
 ### Platforms
 
@@ -55,4 +53,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/385090
+GitHub: https://github.com/NixOS/nixpkgs/issues/385091

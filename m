@@ -1,15 +1,27 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "ddelabru" <ddelabru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: appstream cross
-Date: Tue, 25 Feb 2025 12:04:54 +0000
-Message-ID: <306335.closed.1740485094@nixpkgs.nixlore.dev>
-In-Reply-To: <306335@nixpkgs.nixlore.dev>
-References: <306335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] world-wall-clock: init at 0.1.4
+Date: Tue, 25 Feb 2025 22:21:43 +0000
+Message-ID: <306171.rc1970625820@nixpkgs.nixlore.dev>
+In-Reply-To: <306171.rc1965899034@nixpkgs.nixlore.dev>
+References: <306171@nixpkgs.nixlore.dev> <306171.rc1965899034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306335
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306171#discussion_r1970625820
+X-GitHub-Login: ddelabru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/wo/world-wall-clock/package.nix b/pkgs/by-name/wo/world-wall-clock/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  ];
+> +
+> +  nativeCheckInputs = with python3.pkgs; [ pytestCheckHook ];
+> +
+> +  pytestFlagsArray = [ "tests/*" ];
+> +
+> +  meta = {
+> +    description = "A TUI application that provides a multi-timezone graphical clock in a terminal environment.";
+
+Removed the leading article.

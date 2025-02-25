@@ -1,12 +1,12 @@
 From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cacti: init at 7.0
-Date: Tue, 25 Feb 2025 01:21:43 +0000
-Message-ID: <384916.c2680119815@nixpkgs.nixlore.dev>
-In-Reply-To: <384916@nixpkgs.nixlore.dev>
-References: <384916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcpat: init at 1.3.0
+Date: Tue, 25 Feb 2025 01:22:29 +0000
+Message-ID: <384907.c2680120687@nixpkgs.nixlore.dev>
+In-Reply-To: <384907@nixpkgs.nixlore.dev>
+References: <384907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384916#issuecomment-2680119815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384907#issuecomment-2680120687
 X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

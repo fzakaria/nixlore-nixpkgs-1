@@ -1,10 +1,12 @@
-From: "shelvacu" <shelvacu@users.noreply.github.com>
+From: "Shelvacu" <git@shelvacu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sm64coopdx: 1.1.1 -> 1.2.1
-Date: Tue, 25 Feb 2025 03:45:58 +0000
-Message-ID: <384940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sm64coopdx: 1.1.1 -> 1.2.1
+Date: Tue, 25 Feb 2025 03:45:59 +0000
+Message-ID: <384940.patch.816683394f96@nixpkgs.nixlore.dev>
+In-Reply-To: <384940@nixpkgs.nixlore.dev>
+References: <384940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384940/commits/816683394f96ca79d56691685d767e9f1e1120d4
 X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,24 +17,27 @@ No breaking changes
 https://github.com/coop-deluxe/sm64coopdx/releases/tag/v1.2.0
 
 https://github.com/coop-deluxe/sm64coopdx/releases/tag/v1.2.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sm/sm64coopdx/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384940
-base-commit: 8de5f8e7156226900cbfca5d8af23ede80e637fd
+diff --git a/pkgs/by-name/sm/sm64coopdx/package.nix b/pkgs/by-name/sm/sm64coopdx/package.nix
+index 52d4911ae070..4727d240eed7 100644
+--- a/pkgs/by-name/sm/sm64coopdx/package.nix
++++ b/pkgs/by-name/sm/sm64coopdx/package.nix
+@@ -36,13 +36,13 @@ in
+ # note: there is a generic builder in pkgs/games/sm64ex/generic.nix that is meant to help build sm64ex and its forks; however sm64coopdx has departed significantly enough in its build that it doesn't make sense to use that other than the baseRom derivation
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sm64coopdx";
+-  version = "1.1.1";
++  version = "1.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "coop-deluxe";
+     repo = "sm64coopdx";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-ktdvzOUYSh6H49BVDovqYt5CGyvJi4UW6nJOOD/HGGU=";
++    hash = "sha256-QWxhu7wGIjOIJyqjqakUzhhF+WxQslZdX3aEWYdDZbw=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];

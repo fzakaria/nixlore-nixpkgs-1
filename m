@@ -1,36 +1,50 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "gmacon" <gmacon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screen: fix the use of strncpy when using -X
-Date: Tue, 25 Feb 2025 00:32:58 +0000
-Message-ID: <384846.rc1968622956@nixpkgs.nixlore.dev>
-In-Reply-To: <384846.patch.9f28f1d93c44@nixpkgs.nixlore.dev>
-References: <384846@nixpkgs.nixlore.dev> <384846.patch.9f28f1d93c44@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cwtch-ui: 1.15.4 -> 1.15.5
+Date: Tue, 25 Feb 2025 00:33:15 +0000
+Message-ID: <384908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384846#discussion_r1968622956
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384908
+X-GitHub-Login: gmacon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/screen/buffer-overflow-SendCmdMessage.patch b/pkgs/tools/misc/screen/buffer-overflow-SendCmdMessage.patch
-> @@ -0,0 +1,22 @@
-> +--- a/attacher.c	2025-02-24 20:15:31.701820351 +0100
+Changelogs:
 
-seems like the patch can just use memcpy given that the sizes are already checked:
+- cwtch-ui: https://git.openprivacy.ca/cwtch.im/cwtch-ui/releases/tag/v1.15.5
+- cwtch: https://git.openprivacy.ca/cwtch.im/autobindings/releases/tag/v0.1.6
 
-```diff
-diff --git a/attacher.c b/attacher.c
-index d8de9d4..5fb3ee2 100644
---- a/attacher.c
-+++ b/attacher.c
-@@ -462,7 +462,7 @@ void SendCmdMessage(char *sty, char *match, char **av, int query)
- 		len = strlen(*av) + 1;
- 		if (p + len >= m.m.command.cmd + ARRAY_SIZE(m.m.command.cmd) - 1)
- 			break;
--		strncpy(p, *av, MAXPATHLEN);
-+		memcpy(p, *av, len);
- 		p += len;
- 	}
- 	*p = 0;
+## Things done
 
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384908
+base-commit: dade3cbe77fe6c63620e04d5577b8ec222d86a52

@@ -1,40 +1,40 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Sumner Evans" <sumner.evans@automattic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] matrix-synapse.tools: fix the eval (delete)
-Date: Tue, 25 Feb 2025 17:42:50 +0000
-Message-ID: <385068.patch.7d1ed12e3745@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] matrix-synapse-unwrapped: add update script
+Date: Tue, 25 Feb 2025 17:42:51 +0000
+Message-ID: <385068.patch.cdfbedc7c4ec@nixpkgs.nixlore.dev>
 In-Reply-To: <385068@nixpkgs.nixlore.dev>
 References: <385068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385068/commits/7d1ed12e3745c5207ee0f85e797682e2d35e5379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385068/commits/cdfbedc7c4ec98556431d17d73eeefbd7376215f
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the eval fails as:
-
-    $ nix build --no-link -f. matrix-synapse.tools
-    error: attribute 'tools' missing
-       at pkgs/by-name/ma/matrix-synapse/package.nix:47:54:
-           46|     # for backward compatibility
-           47|     inherit (matrix-synapse-unwrapped) plugins tests tools;
-             |                                                      ^
-           48|   };
+Signed-off-by: Sumner Evans <sumner.evans@automattic.com>
 ---
- pkgs/by-name/ma/matrix-synapse/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ma/matrix-synapse/package.nix b/pkgs/by-name/ma/matrix-synapse/package.nix
-index 084816b1f383..9a7357a25735 100644
---- a/pkgs/by-name/ma/matrix-synapse/package.nix
-+++ b/pkgs/by-name/ma/matrix-synapse/package.nix
-@@ -44,7 +44,7 @@ stdenv.mkDerivation {
-     unwrapped = matrix-synapse-unwrapped;
+diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+index 080bdd66bbc9..8277ec38a1d2 100644
+--- a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
++++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+@@ -9,7 +9,7 @@
+   rustPlatform,
+   rustc,
+   nixosTests,
+-  callPackage,
++  nix-update-script,
+ }:
  
-     # for backward compatibility
--    inherit (matrix-synapse-unwrapped) plugins tests tools;
-+    inherit (matrix-synapse-unwrapped) plugins tests;
+ let
+@@ -178,6 +178,7 @@ python3.pkgs.buildPythonApplication rec {
+     tests = { inherit (nixosTests) matrix-synapse matrix-synapse-workers; };
+     inherit plugins;
+     python = python3;
++    updateScript = nix-update-script { };
    };
  
-   # Carry the maintainer, licenses, and various useful information.
+   meta = with lib; {

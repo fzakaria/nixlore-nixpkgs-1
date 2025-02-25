@@ -1,15 +1,28 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] satisfactorymodmanager: init at 3.0.3
-Date: Sun, 23 Feb 2025 21:10:39 +0000
-Message-ID: <348137.c2677117629@nixpkgs.nixlore.dev>
-In-Reply-To: <348137@nixpkgs.nixlore.dev>
-References: <348137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fop: 2.8 -> 2.10
+Date: Tue, 25 Feb 2025 13:26:50 +0000
+Message-ID: <348116.rc1969782818@nixpkgs.nixlore.dev>
+In-Reply-To: <348116.patch.031bb6a8eb42@nixpkgs.nixlore.dev>
+References: <348116@nixpkgs.nixlore.dev> <348116.patch.031bb6a8eb42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348137#issuecomment-2677117629
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348116#discussion_r1969782818
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a commit which moves all the generated files into a `.patch` file. This way nixpkgs CI won't complain about the formatting.
+> diff --git a/pkgs/by-name/fo/fop/package.nix b/pkgs/by-name/fo/fop/package.nix
+> @@ -1,60 +1,43 @@
+> [...]
+> +  mvnParameters = "-DskipTests";
+>  
+>    nativeBuildInputs = [
+> -    ant
+> -    jdk
+>      makeWrapper
+> -    stripJavaArchivesHook
+> +    # stripJavaArchivesHook
+
+What's the motivation for commenting this out, @TomaSajt?
+If `stripJavaArchivesHook` is no longer needed let's remove it entirely from this package.

@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] network: make network setup service do not depend on udev, and fix typo with greTunnels
-Date: Tue, 25 Feb 2025 07:06:51 +0000
-Message-ID: <373931.merged.1740467211@nixpkgs.nixlore.dev>
-In-Reply-To: <373931@nixpkgs.nixlore.dev>
-References: <373931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] dm-media-converter: init at 2.5.5
+Date: Tue, 25 Feb 2025 07:40:27 +0000
+Message-ID: <373921.c2680968618@nixpkgs.nixlore.dev>
+In-Reply-To: <373921@nixpkgs.nixlore.dev>
+References: <373921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373931
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373921#issuecomment-2680968618
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64ddb39f9909a0e09fa4398350d522e78f898290.
+I think you want `libsForQt5.libqtpas` instead of libqt5pas

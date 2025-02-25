@@ -1,56 +1,48 @@
-From: "Paul TREHIOU" <paul@nyanlout.re>
+From: "PhoqueEberlue" <PhoqueEberlue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] radarr: 5.25.0.10024 -> 5.26.2.10099
-Date: Tue, 25 Feb 2025 10:31:29 +0000
-Message-ID: <384974.patch.01b810021c75@nixpkgs.nixlore.dev>
-In-Reply-To: <384974@nixpkgs.nixlore.dev>
-References: <384974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] starpu: init at 1.4.7
+Date: Tue, 25 Feb 2025 10:33:30 +0000
+Message-ID: <384975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384974/commits/01b810021c75cb607bdb25eab9b9c8c9dd775144
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384975
+X-GitHub-Login: PhoqueEberlue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/radarr/deps.json   | 4 ++--
- pkgs/by-name/ra/radarr/package.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Adds StarPU: A Unified Runtime System for Heterogeneous Multicore Architectures, see: https://starpu.gitlabpages.inria.fr/
 
-diff --git a/pkgs/by-name/ra/radarr/deps.json b/pkgs/by-name/ra/radarr/deps.json
-index d32082ac134a..1e6e67cd9b4a 100644
---- a/pkgs/by-name/ra/radarr/deps.json
-+++ b/pkgs/by-name/ra/radarr/deps.json
-@@ -970,8 +970,8 @@
-   },
-   {
-     "pname": "SixLabors.ImageSharp",
--    "version": "3.1.8",
--    "hash": "sha256-cE9BQfbCvJ0Mf+fQiTD8elOZEPcfZHjDz2BHdiO+D08="
-+    "version": "3.1.9",
-+    "hash": "sha256-sB1wGc419iqT+Stm+RFMFhBy3LM0YnHhrgmhYiGlf4Q="
-   },
-   {
-     "pname": "Swashbuckle.AspNetCore.Annotations",
-diff --git a/pkgs/by-name/ra/radarr/package.nix b/pkgs/by-name/ra/radarr/package.nix
-index 1cb00e8c4468..3c547a315198 100644
---- a/pkgs/by-name/ra/radarr/package.nix
-+++ b/pkgs/by-name/ra/radarr/package.nix
-@@ -21,7 +21,7 @@
-   applyPatches,
- }:
- let
--  version = "5.25.0.10024";
-+  version = "5.26.2.10099";
-   # The dotnet8 compatibility patches also change `yarn.lock`, so we must pass
-   # the already patched lockfile to `fetchYarnDeps`.
-   src = applyPatches {
-@@ -29,7 +29,7 @@ let
-       owner = "Radarr";
-       repo = "Radarr";
-       tag = "v${version}";
--      hash = "sha256-Pzdkm9oxPJRdzdCjRC22XgLBS5ffBY5u9m2QwkoZzOM=";
-+      hash = "sha256-7tU9oxE1F/dcR5bwb/qHyux3WA6lEwdozLloDgOMVbU=";
-     };
-     postPatch = ''
-       mv src/NuGet.config NuGet.Config
+## Things done
+
+- Added myself as a new maintainer
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384975
+base-commit: 7611b2aec43814158708aec23bd4b20709dacaab

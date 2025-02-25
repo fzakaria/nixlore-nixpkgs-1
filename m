@@ -1,17 +1,17 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-playground: init at 1.0.1
-Date: Tue, 25 Feb 2025 10:12:06 +0000
-Message-ID: <384171.r2640484433@nixpkgs.nixlore.dev>
-In-Reply-To: <384171@nixpkgs.nixlore.dev>
-References: <384171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: 8.0.8 -> 9.0.0
+Date: Tue, 25 Feb 2025 12:13:39 +0000
+Message-ID: <384150.c2681761291@nixpkgs.nixlore.dev>
+In-Reply-To: <384150@nixpkgs.nixlore.dev>
+References: <384150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384171#pullrequestreview-2640484433
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384150#issuecomment-2681761291
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Seems like we will have to wait for the linked PR.
 
-Reviewed-by: bengsparks <bengsparks@users.noreply.github.com>
+@jcdickinson, https://github.com/NixOS/nixpkgs/pull/383480 is now merged.

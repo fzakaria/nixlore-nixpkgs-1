@@ -1,56 +1,56 @@
-From: "Parrot7483" <parrot7483@pm.me>
+From: "appleboblin" <appleboblin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.fstarlang.fstar-vscode-assistant: init at 0.17.1
-Date: Tue, 25 Feb 2025 16:20:08 +0000
-Message-ID: <385058.patch.56911820a7d4@nixpkgs.nixlore.dev>
-In-Reply-To: <385058@nixpkgs.nixlore.dev>
-References: <385058@nixpkgs.nixlore.dev>
+Subject: Package request: backtesting
+Date: Tue, 25 Feb 2025 16:20:15 +0000
+Message-ID: <385059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385058/commits/56911820a7d468957eb43e62a04b3d187d267c27
-X-GitHub-Login: parrot7483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385059
+X-GitHub-Login: appleboblin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix       |  2 ++
- .../default.nix                                 | 17 +++++++++++++++++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/fstarlang.fstar-vscode-assistant/default.nix
+### Describe the package
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 8fbb7a79ad01..25c7c083a85d 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1997,6 +1997,8 @@ let
-         };
-       };
- 
-+      fstarlang.fstar-vscode-assistant = callPackage ./fstarlang.fstar-vscode-assistant { };
-+
-       funkyremi.vscode-google-translate = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           publisher = "funkyremi";
-diff --git a/pkgs/applications/editors/vscode/extensions/fstarlang.fstar-vscode-assistant/default.nix b/pkgs/applications/editors/vscode/extensions/fstarlang.fstar-vscode-assistant/default.nix
-new file mode 100644
-index 000000000000..2390eef07340
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/fstarlang.fstar-vscode-assistant/default.nix
-@@ -0,0 +1,17 @@
-+{ lib, vscode-utils }:
-+
-+vscode-utils.buildVscodeMarketplaceExtension {
-+  mktplcRef = {
-+    name = "fstar-vscode-assistant";
-+    publisher = "FStarLang";
-+    version = "0.17.1";
-+    hash = "sha256-8Lbb1XPtcd6JHZnlLRQggbVJfynJaK2DQ/XhHy+3joE=";
-+  };
-+  meta = {
-+    description = "An interactive editing mode VS Code extension for F*";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=FStarLang.fstar-vscode-assistant";
-+    homepage = "https://github.com/FStarLang/fstar-vscode-assistant";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.parrot7483 ];
-+  };
-+}
+Backtesting.py is a Python library for inferring viability of trading strategies on past data. It allows users to perform event-based backtesting of trading strategies. 
+
+### Upstream homepage
+
+https://kernc.github.io/backtesting.py/
+
+### Source URL
+
+https://github.com/kernc/backtesting.py
+
+### License
+
+AGPL-3.0 license
+
+### Platforms
+
+x86_64-linux, x86_64-darwin
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/385059

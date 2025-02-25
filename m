@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.orange-widget-base: 4.25.0 -> 4.25.1
-Date: Tue, 25 Feb 2025 09:41:13 +0000
-Message-ID: <370311.closed.1740476473@nixpkgs.nixlore.dev>
-In-Reply-To: <370311@nixpkgs.nixlore.dev>
-References: <370311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grocy: 4.2.0 -> 4.3.0
+Date: Tue, 25 Feb 2025 18:30:04 +0000
+Message-ID: <370265.merged.1740508204@nixpkgs.nixlore.dev>
+In-Reply-To: <370265@nixpkgs.nixlore.dev>
+References: <370265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370311
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370265
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as dbf3297d2f380651b74adb6ba7c1f84e4efbadee.

@@ -1,27 +1,21 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/h2o: TLS recommendations
-Date: Tue, 25 Feb 2025 15:13:39 +0000
-Message-ID: <384730.rc1969987707@nixpkgs.nixlore.dev>
-In-Reply-To: <384730.rc1969605371@nixpkgs.nixlore.dev>
-References: <384730@nixpkgs.nixlore.dev> <384730.rc1969605371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: enable tests
+Date: Tue, 25 Feb 2025 15:13:53 +0000
+Message-ID: <384838.c2682332226@nixpkgs.nixlore.dev>
+In-Reply-To: <384838@nixpkgs.nixlore.dev>
+References: <384838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384730#discussion_r1969987707
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384838#issuecomment-2682332226
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/web-servers/h2o/tls-recommendations.nix b/nixos/tests/web-servers/h2o/tls-recommendations.nix
-> @@ -0,0 +1,115 @@
-> [...]
-> +                openssl = pkgs.openssl_legacy;
-> +              }
-> +          );
-> +          defaultTLSRecommendations = recommendations;
-> +          hosts = {
-> +            "${domain}" = {
-> +              tls = {
-> +                inherit port recommendations;
+> Also, by how much do you think this affects build times? Since the deno build is already very long due to the time spent linking.
 
-The tests aren’t about ‘did I fold my attrs correctly’ but rather that TLS version & cipher suites are added/removed & that by changing the recommendation level, will support different platforms. cURL is called with different TLS version & with different cipher suites. We can see in the ‘modern’ (Firefox 27, Android 4.4.2, OpenSSL 1.0.1, etc.) we can’t even use TLSv1.2. There are however legitimate reasons to be targeting & support really old systems depending on user base & security.
+Build times on my MacBook M3 Pro:
+- without tests: 11m
+- with tests: 16m
+
+We could also add `requiredSystemFeatures = [ "big-parallel" ];` to this derivation, I think it's justified.

@@ -1,30 +1,24 @@
-From: "aos" <aos@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cacti: init at 7.0
-Date: Tue, 25 Feb 2025 05:00:27 +0000
-Message-ID: <384916.r2639316187@nixpkgs.nixlore.dev>
-In-Reply-To: <384916@nixpkgs.nixlore.dev>
-References: <384916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: drop rust-analyzer-build-deps and update
+Date: Tue, 25 Feb 2025 05:22:30 +0000
+Message-ID: <384943.c2680572404@nixpkgs.nixlore.dev>
+In-Reply-To: <384943@nixpkgs.nixlore.dev>
+References: <384943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384916#pullrequestreview-2639316187
-X-GitHub-Login: aos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384943#issuecomment-2680572404
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I tested 
 
-## `nixpkgs-review` result
+rust-analyzer-unwrapped
+rust-analyzer
+vscode-extensions.rust-lang.rust-analyzer
+vimPlugins.coc-rust-analyzer
+nodePackages_latest.coc-rust-analyzer
+nodePackages.coc-rust-analyzer
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 384916`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cacti
-
-Reviewed-by: aos <aos@users.noreply.github.com>
+and they all build fine. looks like this is truly unused

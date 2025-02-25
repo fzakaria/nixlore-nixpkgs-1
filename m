@@ -1,37 +1,18 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maim: use C++17 for icu >= 76 compat
-Date: Tue, 25 Feb 2025 02:30:54 +0000
-Message-ID: <384853.c2680235968@nixpkgs.nixlore.dev>
-In-Reply-To: <384853@nixpkgs.nixlore.dev>
-References: <384853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] make{Script; Binary}Wrapper: log if target file does not exist
+Date: Tue, 25 Feb 2025 02:32:25 +0000
+Message-ID: <384765.c2680237972@nixpkgs.nixlore.dev>
+In-Reply-To: <384765@nixpkgs.nixlore.dev>
+References: <384765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384853#issuecomment-2680235968
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384765#issuecomment-2680237972
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+It will already error if it doesn't exist, so this is just another check for a nicer error message?
+> "Cannot wrap '$file' because it is not an executable file"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 384853`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- maim
-- pb_cli
-- yaxg
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- maim
-- pb_cli
-- yaxg
+would still make me check `$file`...

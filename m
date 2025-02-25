@@ -1,15 +1,19 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_firefoxpwa_2.13.2_=E2=86=92_2.13.3?=
-Date: Tue, 25 Feb 2025 12:14:35 +0000
-Message-ID: <382793.closed.1740485675@nixpkgs.nixlore.dev>
-In-Reply-To: <382793@nixpkgs.nixlore.dev>
-References: <382793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ptouch-print: enable build on unix
+Date: Tue, 25 Feb 2025 12:59:13 +0000
+Message-ID: <382905.r2640983219@nixpkgs.nixlore.dev>
+In-Reply-To: <382905@nixpkgs.nixlore.dev>
+References: <382905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382793
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382905#pullrequestreview-2640983219
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Wonderful that this works!
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

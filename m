@@ -1,15 +1,64 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ansible-core: 2.18.1 -> 2.18.2
-Date: Tue, 25 Feb 2025 13:33:22 +0000
-Message-ID: <377680.merged.1740490402@nixpkgs.nixlore.dev>
-In-Reply-To: <377680@nixpkgs.nixlore.dev>
-References: <377680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] firefox, thunderbird: enable wrapped derivations for darwin
+Date: Tue, 25 Feb 2025 13:45:10 +0000
+Message-ID: <377863.c2682031120@nixpkgs.nixlore.dev>
+In-Reply-To: <377863@nixpkgs.nixlore.dev>
+References: <377863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377680
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377863#issuecomment-2682031120
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcd6f228923e7f48bd5dfea79d8757250692c17e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377863`
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- midori
+
+  :x: 1 package failed to build:
+
+- sitespeed-io
+
+  :white_check_mark: 31 packages built:
+
+- adoptopenjdk-icedtea-web
+- eyewitness
+- firefox
+- firefox-beta
+- firefox-beta-unwrapped
+- firefox-beta-unwrapped.debug
+- firefox-beta-unwrapped.symbols
+- firefox-devedition
+- firefox-devedition-unwrapped
+- firefox-devedition-unwrapped.debug
+- firefox-devedition-unwrapped.symbols
+- firefox-esr
+- firefox-esr-128-unwrapped
+- firefox-esr-128-unwrapped.debug
+- firefox-esr-128-unwrapped.symbols
+- firefox-mobile
+- firefox-unwrapped
+- firefox-unwrapped.debug
+- firefox-unwrapped.symbols
+- firefoxpwa
+- floorp
+- librewolf
+- thunderbird (thunderbird-128, thunderbird-esr)
+- thunderbird-128-unwrapped
+- thunderbird-128-unwrapped.debug
+- thunderbird-128-unwrapped.symbols
+- thunderbird-latest
+- thunderbird-latest-unwrapped
+- thunderbird-latest-unwrapped.debug
+- thunderbird-latest-unwrapped.symbols
+- vimb

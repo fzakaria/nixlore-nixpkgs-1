@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensnitch: 1.6.7 -> 1.6.8
-Date: Tue, 25 Feb 2025 02:28:50 +0000
-Message-ID: <384935.patch.bc6a8e8f7278@nixpkgs.nixlore.dev>
-In-Reply-To: <384935@nixpkgs.nixlore.dev>
-References: <384935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: add script to sweep for unused overrides
+Date: Tue, 25 Feb 2025 02:29:53 +0000
+Message-ID: <384591.rc1968726738@nixpkgs.nixlore.dev>
+In-Reply-To: <384591.rc1966864156@nixpkgs.nixlore.dev>
+References: <384591@nixpkgs.nixlore.dev> <384591.rc1966864156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384935/commits/bc6a8e8f72783d756d61dfe945e7e8c32a8316f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384591#discussion_r1968726738
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opensnitch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/scripts/haskell/sweep-overrides.sh b/maintainers/scripts/haskell/sweep-overrides.sh
+> @@ -0,0 +1,70 @@
+> [...]
+> +
+> +dir=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
+> +
+> +expression="with (import $dir/sweep-overrides.nix {$nix_args}); modified lenses.$property"
+> +
+> +#TODO: filter out packages to avoid unbuildable ones making their way into the closure
+> +export NIXPKGS_ALLOW_BROKEN=1
+> +export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
 
-diff --git a/pkgs/by-name/op/opensnitch/package.nix b/pkgs/by-name/op/opensnitch/package.nix
-index 39b4e6dfad79..5f20202b91d7 100644
---- a/pkgs/by-name/op/opensnitch/package.nix
-+++ b/pkgs/by-name/op/opensnitch/package.nix
-@@ -31,13 +31,13 @@ let
- in
- buildGoModule rec {
-   pname = "opensnitch";
--  version = "1.6.7";
-+  version = "1.6.8";
- 
-   src = fetchFromGitHub {
-     owner = "evilsocket";
-     repo = "opensnitch";
-     tag = "v${version}";
--    hash = "sha256-2BwFCRbVvs7pAM5SnhynWws2+QthB/F9V6DYPViDICU=";
-+    hash = "sha256-zn5kBnINLt/qqAbka9wShFLWJoMJ6SXu2OL6V6uQ2IM=";
-   };
- 
-   postPatch = ''
+Worked

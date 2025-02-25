@@ -1,43 +1,28 @@
-From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] cosmic-launcher: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
-Date: Tue, 25 Feb 2025 22:42:52 +0000
-Message-ID: <385113.patch.b762ea39195d@nixpkgs.nixlore.dev>
-In-Reply-To: <385113@nixpkgs.nixlore.dev>
-References: <385113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.jaraco-net: 10.2.0 -> 10.2.3
+Date: Tue, 25 Feb 2025 22:43:58 +0000
+Message-ID: <385111.rc1970646506@nixpkgs.nixlore.dev>
+In-Reply-To: <385111.patch.ee0e5d7a19dc@nixpkgs.nixlore.dev>
+References: <385111@nixpkgs.nixlore.dev> <385111.patch.ee0e5d7a19dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385113/commits/b762ea39195dd0bf037a9133edca3f2bcf30bf17
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385111#discussion_r1970646506
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cosmic-launcher/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/jaraco-net/default.nix b/pkgs/development/python-modules/jaraco-net/default.nix
+> @@ -33,7 +33,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "jaraco-net";
+> -  version = "10.2.0";
+> +  version = "10.2.3";
+>  
+>    disabled = pythonOlder "3.7";
 
-diff --git a/pkgs/by-name/co/cosmic-launcher/package.nix b/pkgs/by-name/co/cosmic-launcher/package.nix
-index 35d2737f35f4..3db03c2d7c51 100644
---- a/pkgs/by-name/co/cosmic-launcher/package.nix
-+++ b/pkgs/by-name/co/cosmic-launcher/package.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cosmic-launcher";
--  version = "1.0.0-alpha.5.1";
-+  version = "1.0.0-alpha.6";
- 
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-launcher";
-     tag = "epoch-${version}";
--    hash = "sha256-0htDjdS8431orzNnetK0ubNvjO/5748YYqeESJKTUUs=";
-+    hash = "sha256-BtYnL+qkM/aw+Air5yOKH098V+TQByM5mh1DX7v+v+s=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-WW1o9MFxNd41ODS5p4piLQtpy277E5a/oN2yYdJc8y4=";
-+  cargoHash = "sha256-g7Qr3C8jQg65KehXAhftdXCpEukag0w12ClvZFkxfqs=";
- 
-   nativeBuildInputs = [
-     just
+```suggestion
+  disabled = pythonOlder "3.9";
+```
+or remove

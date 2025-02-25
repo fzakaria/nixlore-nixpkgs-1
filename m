@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmtp: 1.1.21 -> 1.1.22
-Date: Mon, 24 Feb 2025 22:11:36 +0000
-Message-ID: <378207.merged.1740435096@nixpkgs.nixlore.dev>
-In-Reply-To: <378207@nixpkgs.nixlore.dev>
-References: <378207@nixpkgs.nixlore.dev>
+Subject: Re: firefox*, thunderbird*: file collision due to identical app bundle names used for all flavors
+Date: Tue, 25 Feb 2025 06:39:15 +0000
+Message-ID: <378433.closed.1740465555@nixpkgs.nixlore.dev>
+In-Reply-To: <378433@nixpkgs.nixlore.dev>
+References: <378433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378207
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378433
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a81eb39bc882087ce108f77f1df4d302fda9d557.
+Closed.

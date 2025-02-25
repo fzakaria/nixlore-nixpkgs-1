@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] upscayl: darwin support, add darwin maintainer
-Date: Tue, 25 Feb 2025 13:37:00 +0000
-Message-ID: <372657.c2682008438@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2025 13:46:40 +0000
+Message-ID: <372657.r2641125543@nixpkgs.nixlore.dev>
 In-Reply-To: <372657@nixpkgs.nixlore.dev>
 References: <372657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372657#issuecomment-2682008438
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372657#pullrequestreview-2641125543
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2271
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

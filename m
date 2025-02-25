@@ -1,15 +1,38 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.36.6 -> 0.36.7
-Date: Tue, 25 Feb 2025 18:01:36 +0000
-Message-ID: <383760.merged.1740506496@nixpkgs.nixlore.dev>
-In-Reply-To: <383760@nixpkgs.nixlore.dev>
-References: <383760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngtcp2-gnutls: 1.10.0 -> 1.11.0
+Date: Tue, 25 Feb 2025 18:17:42 +0000
+Message-ID: <383942.c2682909991@nixpkgs.nixlore.dev>
+In-Reply-To: <383942@nixpkgs.nixlore.dev>
+References: <383942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383942#issuecomment-2682909991
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7584582a282f8a7a089866b2dac17ec866ba457a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383942`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 13 packages built:
+
+- knot-dns
+- knot-dns.bin
+- knot-dns.dev
+- knot-resolver
+- knot-resolver.dev
+- ngtcp2-gnutls
+- ngtcp2-gnutls.dev
+- prometheus-knot-exporter
+- prometheus-knot-exporter.dist
+- python312Packages.libknot
+- python312Packages.libknot.dist
+- python313Packages.libknot
+- python313Packages.libknot.dist

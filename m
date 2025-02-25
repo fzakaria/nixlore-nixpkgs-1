@@ -1,15 +1,29 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gemrb: cleaning up
-Date: Mon, 24 Feb 2025 22:44:46 +0000
-Message-ID: <377400.merged.1740437086@nixpkgs.nixlore.dev>
-In-Reply-To: <377400@nixpkgs.nixlore.dev>
-References: <377400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.blake3: 1.0.2 -> 1.0.4
+Date: Tue, 25 Feb 2025 10:03:39 +0000
+Message-ID: <377228.c2681416776@nixpkgs.nixlore.dev>
+In-Reply-To: <377228@nixpkgs.nixlore.dev>
+References: <377228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377400
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377228#issuecomment-2681416776
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f869e8f2f6b4c2e65930196c84d44a754564a660.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377228`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.blake3
+- python312Packages.blake3.dist
+- python313Packages.blake3
+- python313Packages.blake3.dist

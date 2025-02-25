@@ -1,57 +1,32 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wezterm: run ssh tests on linux
-Date: Tue, 25 Feb 2025 14:48:20 +0000
-Message-ID: <385033.patch.94165c2ffae8@nixpkgs.nixlore.dev>
-In-Reply-To: <385033@nixpkgs.nixlore.dev>
-References: <385033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kikit: 1.7.0 -> 1.7.1, use newer `pyproject = true`
+Date: Tue, 25 Feb 2025 14:49:13 +0000
+Message-ID: <385032.rc1969937769@nixpkgs.nixlore.dev>
+In-Reply-To: <385032.patch.f726d3148998@nixpkgs.nixlore.dev>
+References: <385032@nixpkgs.nixlore.dev> <385032.patch.f726d3148998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385033/commits/94165c2ffae8f488ee7bd97decd7da8ed80ecc30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385032#discussion_r1969937769
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/wezterm/package.nix | 28 +++++++++++++++-------------
- 1 file changed, 15 insertions(+), 13 deletions(-)
+> diff --git a/pkgs/by-name/ki/kikit/default.nix b/pkgs/by-name/ki/kikit/default.nix
+> @@ -25,16 +25,16 @@ let
+> [...]
+>      owner = "yaqwsx";
+>      repo = "KiKit";
+>      tag = "v${version}";
+> -    hash = "sha256-b4I+RvxjCAcHam/uhvUQZrnET9QWeBlhobLeXkMcdRA=";
+> +    hash = "sha256-GG0OXPoTy219QefQ7GwMen4u66lPob5DI8lU9sqwaRQ=";
+>    };
+>  
+>    propagatedBuildInputs = [
 
-diff --git a/pkgs/by-name/we/wezterm/package.nix b/pkgs/by-name/we/wezterm/package.nix
-index be0721ffe185..d466ff1ba7ac 100644
---- a/pkgs/by-name/we/wezterm/package.nix
-+++ b/pkgs/by-name/we/wezterm/package.nix
-@@ -39,19 +39,21 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-KKfGB1vM8ytpNieWD6CHD5zVyUe17tFAegZFzLx7QfE=";
-   };
- 
--  postPatch = ''
--    echo ${version} > .tag
--
--    # tests are failing with: Unable to exchange encryption keys
--    rm -r wezterm-ssh/tests
--
--    # hash does not work well with NixOS
--    substituteInPlace assets/shell-integration/wezterm.sh \
--      --replace-fail 'hash wezterm 2>/dev/null' 'command type -P wezterm &>/dev/null' \
--      --replace-fail 'hash base64 2>/dev/null' 'command type -P base64 &>/dev/null' \
--      --replace-fail 'hash hostname 2>/dev/null' 'command type -P hostname &>/dev/null' \
--      --replace-fail 'hash hostnamectl 2>/dev/null' 'command type -P hostnamectl &>/dev/null'
--  '';
-+  postPatch =
-+    ''
-+      echo ${version} > .tag
-+
-+      # hash does not work well with NixOS
-+      substituteInPlace assets/shell-integration/wezterm.sh \
-+        --replace-fail 'hash wezterm 2>/dev/null' 'command type -P wezterm &>/dev/null' \
-+        --replace-fail 'hash base64 2>/dev/null' 'command type -P base64 &>/dev/null' \
-+        --replace-fail 'hash hostname 2>/dev/null' 'command type -P hostname &>/dev/null' \
-+        --replace-fail 'hash hostnamectl 2>/dev/null' 'command type -P hostnamectl &>/dev/null'
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      # many tests fail with: No such file or directory
-+      rm -r wezterm-ssh/tests
-+    '';
- 
-   cargoHash = "sha256-WyQYmRNlabJaCTJm7Cn9nkXfOGAcOHwhoD9vmEggrDw=";
-   useFetchCargoVendor = true;
+```suggestion
+  dependencies = [
+```
+this should also be updated when using pyproject = true
+
+also we probably need to add build-system

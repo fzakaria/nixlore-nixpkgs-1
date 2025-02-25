@@ -1,49 +1,22 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-appservice-irc: 3.0.3 -> 3.0.5
-Date: Tue, 25 Feb 2025 15:51:52 +0000
-Message-ID: <385051.patch.b5fe12267f66@nixpkgs.nixlore.dev>
-In-Reply-To: <385051@nixpkgs.nixlore.dev>
-References: <385051@nixpkgs.nixlore.dev>
+Subject: Re: Steam: Failed to load steamui.so
+Date: Tue, 25 Feb 2025 15:52:13 +0000
+Message-ID: <384622.c2682468206@nixpkgs.nixlore.dev>
+In-Reply-To: <384622@nixpkgs.nixlore.dev>
+References: <384622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385051/commits/b5fe12267f66ff293601d2404553cb231a043604
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384622#issuecomment-2682468206
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/matrix-appservice-irc/releases/tag/3.0.4
-https://github.com/matrix-org/matrix-appservice-irc/releases/tag/3.0.5
+Please post the minimum NixOS configuration with which you can reproduce the issue (e.g. in a VM). Remove any section of your NixOS config that isn't strictly necessary to reproduce the issue and then reproduce the issue.
 
-Fixes: CVE-2025-27146
----
- pkgs/by-name/ma/matrix-appservice-irc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Note that you need a larger than default `virtualisation.diskSize` for Steam to be able to download and run.
 
-diff --git a/pkgs/by-name/ma/matrix-appservice-irc/package.nix b/pkgs/by-name/ma/matrix-appservice-irc/package.nix
-index 289b9a042c0f..fb631cd51863 100644
---- a/pkgs/by-name/ma/matrix-appservice-irc/package.nix
-+++ b/pkgs/by-name/ma/matrix-appservice-irc/package.nix
-@@ -14,19 +14,19 @@
- 
- let
-   pname = "matrix-appservice-irc";
--  version = "3.0.3";
-+  version = "3.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = pname;
-     tag = version;
--    hash = "sha256-Uq1sd1ZXv1JGjvCXHxBsNKvmdjMf4y4MVlOnCas4u/w=";
-+    hash = "sha256-R/Up4SNWl2AAaeyPJe6OOKFrwIOIvDw/guJxgBuZNC4=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     name = "${pname}-${version}-offline-cache";
-     yarnLock = "${src}/yarn.lock";
--    hash = "sha256-PObpXC8VIdsqhOZLLeHdS9mvXnjNQOrs2vlTeK5keRw=";
-+    hash = "sha256-EJJyGVM4WMVQFWcTjgKHvRFWn40sXNi/vg/bypJ1hMU=";
-   };
- 
- in
+If by that process you find that you are no longer able to repro, then the issue is in your NixOS configuration, not NixOS.  
+If not, we have a much more bounded set of things we need to check.
+
+If this used to work, please post the nixpkgs revision with which it worked. If you are able, please attempt a first-parent git bisect so that we know which PR caused this issue.

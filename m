@@ -1,20 +1,17 @@
-From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Showing "No space left on device" even though clearly having enough space
-Date: Tue, 25 Feb 2025 11:24:05 +0000
-Message-ID: <368739.c2681631939@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2025 11:50:07 +0000
+Message-ID: <368739.c2681697687@nixpkgs.nixlore.dev>
 In-Reply-To: <368739@nixpkgs.nixlore.dev>
 References: <368739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739#issuecomment-2681631939
-X-GitHub-Login: Rishik-Y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739#issuecomment-2681697687
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
-I just checked up on _namespace-based application isolation_ and though it is useful for security and avoid breaches or bad codes from other program, i personally don't have many scenarios where i find useful enough to learn all this and setup.
+I have an old and pretty busted battery that I treat as an UPS, so no good advice there. Performance … I don't do that much stuff for performance, and I think even what I do with cpufreq is CPU-generation-specific and done in a way conflicting with what NixOS boot scripts do. 
 
-Dont get me wrong, pretty sure when i am more knowledgeable in linux, i am going to end up using tools like bubblewrap or nsjail as such..
-My Bad for not telling you this when you specifically told me to ask pinpoint questions
-but as of right now, could you tell me where my performance,Battery or Quality of Life gets impacted in some better way instead?
+As for quality of life — people tell you that application isolation is security. Namespaces are OK but not super good at that from that point of view; but really, you should think of isolation as a quality of life feature. Should this program do anything with sound at all? Should this program think it has only one profile per user? Should this program have network access? Suddenly, all those questions become uniform command-line switches!

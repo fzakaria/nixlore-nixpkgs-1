@@ -1,15 +1,15 @@
-From: "bemyak" <bemyak@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.150.0 -> 3.151.0
-Date: Tue, 25 Feb 2025 07:29:11 +0000
-Message-ID: <384023.closed.1740468551@nixpkgs.nixlore.dev>
-In-Reply-To: <384023@nixpkgs.nixlore.dev>
-References: <384023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: 0.54.3 -> 0.54.5
+Date: Tue, 25 Feb 2025 10:44:34 +0000
+Message-ID: <383996.merged.1740480274@nixpkgs.nixlore.dev>
+In-Reply-To: <383996@nixpkgs.nixlore.dev>
+References: <383996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384023
-X-GitHub-Login: bemyak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383996
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 692a3a49d6f5445b91e9176e5441fcbc61c1e544.

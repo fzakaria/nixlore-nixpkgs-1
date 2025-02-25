@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tutanota-desktop: 266.250202.0 -> 270.250219.0
-Date: Tue, 25 Feb 2025 19:56:17 +0000
-Message-ID: <384266.merged.1740513377@nixpkgs.nixlore.dev>
-In-Reply-To: <384266@nixpkgs.nixlore.dev>
-References: <384266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc: 0.8.2 -> 0.8.3
+Date: Tue, 25 Feb 2025 19:56:49 +0000
+Message-ID: <384109.merged.1740513409@nixpkgs.nixlore.dev>
+In-Reply-To: <384109@nixpkgs.nixlore.dev>
+References: <384109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384109
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efe6a42cdcd5585b1c6d11e7a7f16678c434d050.
+Merged into master as 62b32a63f5027b6bbc3db0d15252434eeebff489.

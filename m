@@ -1,47 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-vackup: init at 0-unstable-2024-11-01
-Date: Tue, 25 Feb 2025 15:08:03 +0000
-Message-ID: <385023.c2682308693@nixpkgs.nixlore.dev>
-In-Reply-To: <385023@nixpkgs.nixlore.dev>
-References: <385023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deno: 2.2.1 -> 2.2.2
+Date: Tue, 25 Feb 2025 15:08:04 +0000
+Message-ID: <384982.merged.1740496084@nixpkgs.nixlore.dev>
+In-Reply-To: <384982@nixpkgs.nixlore.dev>
+References: <384982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385023#issuecomment-2682308693
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384982
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385023`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- docker-vackup
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- docker-vackup
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- docker-vackup
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- docker-vackup
+Merged into master as ccf1f5e2c8173699896f48eaaea3ccbada57cb5e.

@@ -1,25 +1,15 @@
-From: "chermnyx" <chermnyx@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: librewolf with nativeMessagingHosts
-Date: Tue, 25 Feb 2025 16:14:17 +0000
-Message-ID: <374882.c2682536589@nixpkgs.nixlore.dev>
-In-Reply-To: <374882@nixpkgs.nixlore.dev>
-References: <374882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyway: 11.0.1 -> 11.3.2
+Date: Tue, 25 Feb 2025 18:02:28 +0000
+Message-ID: <374978.merged.1740506548@nixpkgs.nixlore.dev>
+In-Reply-To: <374978@nixpkgs.nixlore.dev>
+References: <374978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374882#issuecomment-2682536589
-X-GitHub-Login: chermnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374978
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue with `pkgs.firefox-bin` 
-
-Also it no longer works with `pkgs.firefox-bin-unwrapped`:
-```
-       error: function 'anonymous lambda' called with unexpected argument 'cfg'
-       at /nix/store/vakyvghg764j21nfxrcscbhqp878qw0m-source/pkgs/applications/networking/browsers/firefox-bin/default.nix:1:1:
-            1| { lib, stdenv, fetchurl, config, wrapGAppsHook3, autoPatchelfHook
-             | ^
-            2| , alsa-lib
-```
-(https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/programs/firefox.nix#L319)
+Merged into master as cac98934d3e1d821fdbf49f012cbfdc2a7012c94.

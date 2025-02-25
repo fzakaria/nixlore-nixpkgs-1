@@ -1,43 +1,34 @@
-From: "Egor Savkin" <es@m-labs.hk>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] network: make network-setup service do not depend on udevd directly; fix typo with GRE tunnels
-Date: Tue, 25 Feb 2025 09:29:03 +0000
-Message-ID: <384965.patch.13bebbbe0249@nixpkgs.nixlore.dev>
-In-Reply-To: <384965@nixpkgs.nixlore.dev>
-References: <384965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: replace the bundled ruff binary
+Date: Tue, 25 Feb 2025 09:31:03 +0000
+Message-ID: <384869.c2681305873@nixpkgs.nixlore.dev>
+In-Reply-To: <384869@nixpkgs.nixlore.dev>
+References: <384869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384965/commits/13bebbbe0249fd5575022af83d1e56c8586e3f9e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384869#issuecomment-2681305873
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, when doing nixos switch to major changes (typically when stdenv changes), udevd service gets loaded after addresses, which causes addresses service to wait indefinitely for the device and fail.
+The bundled binary is dynamically linked and can't run on NixOS without patching it:
+```shell
+% result/share/vscode/extensions/charliermarsh.ruff/bundled/libs/bin/ruff
+Could not start dynamically linked executable: result/share/vscode/extensions/charliermarsh.ruff/bundled/libs/bin/ruff
+NixOS cannot run dynamically linked executables intended for generic
+linux environments out of the box. For more information, see:
+https://nix.dev/permalink/stub-ld
+```
 
-Signed-off-by: Egor Savkin <es@m-labs.hk>
-(cherry picked from commit 201f27715e71d51df97569fcb3e224451a8ffb2a)
----
- nixos/modules/tasks/network-interfaces-scripted.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+And instead of patching it, I think it's more reliable to use a properly Nix build version.
 
-diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
-index 5043fc0ca670..9a80dceb8ef2 100644
---- a/nixos/modules/tasks/network-interfaces-scripted.nix
-+++ b/nixos/modules/tasks/network-interfaces-scripted.nix
-@@ -77,6 +77,7 @@ let
-              (hasAttr dev cfg.macvlans) ||
-              (hasAttr dev cfg.sits) ||
-              (hasAttr dev cfg.vlans) ||
-+             (hasAttr dev cfg.greTunnels) ||
-              (hasAttr dev cfg.vswitches)
-           then [ "${dev}-netdev.service" ]
-           else optional (!config.boot.isContainer) (subsystemDevice dev);
-@@ -94,7 +95,7 @@ let
-         networkSetup = lib.mkIf needNetworkSetup
-           { description = "Networking Setup";
- 
--            after = [ "network-pre.target" "systemd-udevd.service" "systemd-sysctl.service" ];
-+            after = [ "network-pre.target" ];
-             before = [ "network.target" "shutdown.target" ];
-             wants = [ "network.target" ];
-             # exclude bridges from the partOf relationship to fix container networking bug #47210
+From a quick glance at the extension source, I don't think we need to replace the `ruff-lsp` file. In the code, `ruff-lsp` is referred to as the "legacy server", which should not be in use anymore. The `ruff-lsp` binary is also not directly accessed by the extension code. And finally, the shipped version has a broken shebang, so it would only ever work when invoked by a properly configured `python` environment, in which case we don't need to patch it:
+
+```
+% cat result/share/vscode/extensions/charliermarsh.ruff/bundled/libs/bin/ruff-lsp
+#!/opt/hostedtoolcache/Python/3.12.4/x64/bin/python
+...
+```
+
+It also didn't show up in the extension log output during my tests with the replaced `ruff` binary.

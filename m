@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "peret" <peret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mdevctl: required directories do not exist
-Date: Mon, 24 Feb 2025 09:39:35 +0000
-Message-ID: <378646.closed.1740389975@nixpkgs.nixlore.dev>
-In-Reply-To: <378646@nixpkgs.nixlore.dev>
-References: <378646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hey-mail: init at 1.2.16
+Date: Tue, 25 Feb 2025 06:05:24 +0000
+Message-ID: <378952.c2680708832@nixpkgs.nixlore.dev>
+In-Reply-To: <378952@nixpkgs.nixlore.dev>
+References: <378952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378646
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378952#issuecomment-2680708832
+X-GitHub-Login: peret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Is there anything I can/should do to get this merged?

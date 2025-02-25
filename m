@@ -1,45 +1,94 @@
-From: "wlcx" <wlcx@users.noreply.github.com>
+From: "Sam Willcocks" <sam@wlcx.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lightningstream: init at 0.4.3
-Date: Tue, 25 Feb 2025 17:25:01 +0000
-Message-ID: <385065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lightningstream: init at 0.4.3
+Date: Tue, 25 Feb 2025 17:25:02 +0000
+Message-ID: <385065.patch.6e23095df793@nixpkgs.nixlore.dev>
+In-Reply-To: <385065@nixpkgs.nixlore.dev>
+References: <385065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385065/commits/6e23095df7939ad63d739a1899a324d640e9d000
 X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/lightningstream/package.nix | 69 +++++++++++++++++++++
+ 1 file changed, 69 insertions(+)
+ create mode 100644 pkgs/by-name/li/lightningstream/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385065
-base-commit: 33b98e8ac6d6e1055de6f06bde8ef86863c6d561
+diff --git a/pkgs/by-name/li/lightningstream/package.nix b/pkgs/by-name/li/lightningstream/package.nix
+new file mode 100644
+index 000000000000..94f19ca2d3c6
+--- /dev/null
++++ b/pkgs/by-name/li/lightningstream/package.nix
+@@ -0,0 +1,69 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++  versionCheckHook,
++  nix-update-script,
++}:
++let
++  version = "0.4.3";
++in
++buildGoModule {
++  pname = "lightningstream";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "PowerDNS";
++    repo = "lightningstream";
++    tag = "v${version}";
++    hash = "sha256-gnLmqm35HHpQlglKjw57NBMs8jMAHDieWlnE3OAQR4I=";
++  };
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${version}"
++  ];
++
++  vendorHash = "sha256-wkLoaR46l+jCm3TJDflcuI2hDvluoH2o5lLIqtrVRqo=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  # Install shell completions so long as we can run the binary to do so. This means that
++  # when cross compiling we may not be able to generate shell completions.
++  # See https://github.com/NixOS/nixpkgs/issues/308283
++  #
++  # Dummy config file is currently required to generate completions. This may be fixed
++  # upstream; see https://github.com/PowerDNS/lightningstream/issues/85
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    cat <<END > lightningstream.yaml
++    lmdbs:
++      dummy:
++        path: dummy
++    END
++
++    installShellCompletion \
++      --cmd lightningstream \
++      --bash <($out/bin/lightningstream completion bash) \
++      --fish <($out/bin/lightningstream completion fish) \
++      --zsh <($out/bin/lightningstream completion zsh)
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++  versionCheckProgramArg = "--version";
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "LMDB sync via S3 buckets";
++    mainProgram = "lightningstream";
++    license = lib.licenses.mit;
++    homepage = "https://doc.powerdns.com/lightningstream/latest/index.html";
++    maintainers = with lib.maintainers; [ samw ];
++  };
++}

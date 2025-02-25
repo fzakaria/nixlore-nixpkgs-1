@@ -1,19 +1,100 @@
-From: "kuruczgy" <kuruczgy@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virglrenderer: enable venus and DRM native context support
-Date: Tue, 25 Feb 2025 05:38:21 +0000
-Message-ID: <382283.c2680645916@nixpkgs.nixlore.dev>
-In-Reply-To: <382283@nixpkgs.nixlore.dev>
-References: <382283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.textual: 1.0.0 -> 2.1.2
+Date: Tue, 25 Feb 2025 06:23:41 +0000
+Message-ID: <382551.c2680766713@nixpkgs.nixlore.dev>
+In-Reply-To: <382551@nixpkgs.nixlore.dev>
+References: <382551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382283#issuecomment-2680645916
-X-GitHub-Login: kuruczgy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382551#issuecomment-2680766713
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Native context is untested because I didn't want to hunt down appropriately patched QEMU and Mesa versions.
+`memray` now works with textual 2.0
 
-I do happen to have such a setup lying around (https://codeberg.org/kuruczgy/aarch64-gaming/commit/8e50a5d7fd17dc9ae083f5b59cd5f02a882a969e1d86e6f92dd81891cb23c487), so I tested it, drm native context seems to work well with this PR :+1: (system: aarch64, Snapdragon X Elite)
+## `nixpkgs-review` result
 
-![sc](https://github.com/user-attachments/assets/04fdda2b-79e6-4ecb-8b5c-3b980c8a221f)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382551`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 73 packages built:
+
+- browsr
+- browsr.dist
+- dooit
+- dooit-extras
+- dooit-extras.dist
+- dooit.dist
+- frogmouth
+- frogmouth.dist
+- harlequin
+- harlequin.dist
+- isd
+- isd.dist
+- isponsorblocktv
+- isponsorblocktv.dist
+- memray
+- memray.dist
+- mutmut
+- mutmut.dist
+- oterm
+- oterm.dist
+- posting
+- posting.dist
+- python312Packages.manifestoo
+- python312Packages.manifestoo.dist
+- python312Packages.pytest-textual-snapshot
+- python312Packages.pytest-textual-snapshot.dist
+- python312Packages.textual
+- python312Packages.textual-autocomplete
+- python312Packages.textual-autocomplete.dist
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python312Packages.textual-fastdatatable
+- python312Packages.textual-fastdatatable.dist
+- python312Packages.textual-serve
+- python312Packages.textual-serve.dist
+- python312Packages.textual-slider
+- python312Packages.textual-slider.dist
+- python312Packages.textual-textarea
+- python312Packages.textual-textarea.dist
+- python312Packages.textual-universal-directorytree
+- python312Packages.textual-universal-directorytree.dist
+- python312Packages.textual.dist
+- python313Packages.manifestoo
+- python313Packages.manifestoo.dist
+- python313Packages.pytest-textual-snapshot
+- python313Packages.pytest-textual-snapshot.dist
+- python313Packages.textual
+- python313Packages.textual-dev
+- python313Packages.textual-dev.dist
+- python313Packages.textual-fastdatatable
+- python313Packages.textual-fastdatatable.dist
+- python313Packages.textual-serve
+- python313Packages.textual-serve.dist
+- python313Packages.textual-slider
+- python313Packages.textual-slider.dist
+- python313Packages.textual-textarea
+- python313Packages.textual-textarea.dist
+- python313Packages.textual-universal-directorytree
+- python313Packages.textual-universal-directorytree.dist
+- python313Packages.textual.dist
+- rich-cli
+- rich-cli.dist
+- smassh
+- smassh.dist
+- streamcontroller
+- tftui
+- tftui.dist
+- toolong
+- toolong.dist
+- upiano
+- upiano.dist
+- wsrepl
+- wsrepl.dist

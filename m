@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hey-mail: init at 1.2.16
-Date: Tue, 25 Feb 2025 22:32:38 +0000
-Message-ID: <378952.rc1970636155@nixpkgs.nixlore.dev>
-In-Reply-To: <378952.rc1969909646@nixpkgs.nixlore.dev>
-References: <378952@nixpkgs.nixlore.dev> <378952.rc1969909646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-mockery: 2.51.1 -> 2.52.1
+Date: Tue, 25 Feb 2025 22:33:18 +0000
+Message-ID: <378901.c2683444864@nixpkgs.nixlore.dev>
+In-Reply-To: <378901@nixpkgs.nixlore.dev>
+References: <378901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378952#discussion_r1970636155
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378901#issuecomment-2683444864
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/hey-mail/package.nix b/pkgs/by-name/he/hey-mail/package.nix
-> @@ -0,0 +1,173 @@
-> [...]
-> +    done
-> +  '';
-> +
-> +  passthru.updateScript = writeScript "update-hey-mail" ''
-> +    #!/usr/bin/env nix-shell
-> +    #!nix-shell -i bash -p common-updater-scripts curl jq
-> +
-> +    set -eu -o pipefail
-
-You are right. Maybe switch to `writeShellScript` then?
+I don't know about the schedule of the bot, but it does take a while to pickup new releases. If you are in a rush, please open a PR yourself.

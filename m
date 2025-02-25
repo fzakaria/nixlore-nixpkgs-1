@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: enable tests
-Date: Tue, 25 Feb 2025 15:56:23 +0000
-Message-ID: <384838.rc1970072384@nixpkgs.nixlore.dev>
-In-Reply-To: <384838.rc1968357579@nixpkgs.nixlore.dev>
-References: <384838@nixpkgs.nixlore.dev> <384838.rc1968357579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] jetbrains.plugins: fix darwin builds
+Date: Tue, 25 Feb 2025 15:56:37 +0000
+Message-ID: <384811.c2682482148@nixpkgs.nixlore.dev>
+In-Reply-To: <384811@nixpkgs.nixlore.dev>
+References: <384811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384838#discussion_r1970072384
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384811#issuecomment-2682482148
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deno/patches/unvendor-sqlite.patch b/pkgs/by-name/de/deno/patches/unvendor-sqlite.patch
-> @@ -0,0 +1,13 @@
-> +diff --git a/Cargo.toml b/Cargo.toml
+> Looks reasonable, but I don’t have a Mac to test with.
 
-We could easily replace this patch with substituteInPlace
+@liff can I get another review?
+
+~~Also, tests are now working in OfBorg, so I would say it is safe to merge once we have a review.~~

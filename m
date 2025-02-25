@@ -1,20 +1,20 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Should options mentioned in old release notes have to be up to date?
-Date: Tue, 25 Feb 2025 17:59:46 +0000
-Message-ID: <385073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] please-cli: 0.3.0 -> 0.4.2
+Date: Tue, 25 Feb 2025 18:01:13 +0000
+Message-ID: <385074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385073
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385074
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our CI verifies that option names mentioned in release notes actually exist and fails if they don't. For the current release notes, this makes sense of course but should older release notes really also be considered?
+Bot-based backport to `release-24.11`, triggered by a label in #377191.
 
-Old release notes are historical documents IMHO and there should therefore not exist an expectation of currentness for them.
-
-I feel like needing to update them is an unnecessary maintenance burden for very little benefit.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/385073
+GitHub: https://github.com/NixOS/nixpkgs/pull/385074
+base-commit: bd2cbd7497bd93da10b8545dca7269b88b9822e1

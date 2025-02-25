@@ -1,15 +1,47 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka-bin: 32.4.0 -> 32.5.0
-Date: Tue, 25 Feb 2025 18:36:23 +0000
-Message-ID: <380534.merged.1740508583@nixpkgs.nixlore.dev>
-In-Reply-To: <380534@nixpkgs.nixlore.dev>
-References: <380534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtrack: 2024.3.56671 -> 2025.1.62967
+Date: Tue, 25 Feb 2025 18:56:09 +0000
+Message-ID: <380468.c2682988617@nixpkgs.nixlore.dev>
+In-Reply-To: <380468@nixpkgs.nixlore.dev>
+References: <380468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380468#issuecomment-2682988617
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa84bd025978048febaf47699b4040f13203859f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380468`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- youtrack
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- youtrack
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- youtrack
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- youtrack

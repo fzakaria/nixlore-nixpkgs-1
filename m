@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] httplib: 0.18.5 -> 0.19.0
-Date: Tue, 25 Feb 2025 19:00:57 +0000
-Message-ID: <385083.patch.ce206d6d6e96@nixpkgs.nixlore.dev>
-In-Reply-To: <385083@nixpkgs.nixlore.dev>
-References: <385083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jjui: 0.4 -> 0.5
+Date: Tue, 25 Feb 2025 19:01:17 +0000
+Message-ID: <385082.rc1970366983@nixpkgs.nixlore.dev>
+In-Reply-To: <385082.patch.41bae9cef253@nixpkgs.nixlore.dev>
+References: <385082@nixpkgs.nixlore.dev> <385082.patch.41bae9cef253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385083/commits/ce206d6d6e96582e1ca4e07b80c791dc461c413b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385082#discussion_r1970366983
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/httplib/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/jj/jjui/package.nix b/pkgs/by-name/jj/jjui/package.nix
+> @@ -6,30 +6,28 @@
+> [...]
+>      description = "A TUI for Jujutsu VCS";
+>      homepage = "https://github.com/idursun/jjui";
+> +    changelog = "https://github.com/<repo>/<package>/releases/tag/v${version}";
+>      license = lib.licenses.mit;
+>      maintainers = with lib.maintainers; [
+>        adda
+>      ];
+> +    platforms = lib.platforms.all;
 
-diff --git a/pkgs/by-name/ht/httplib/package.nix b/pkgs/by-name/ht/httplib/package.nix
-index b89159b0d810..b00be06548df 100644
---- a/pkgs/by-name/ht/httplib/package.nix
-+++ b/pkgs/by-name/ht/httplib/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "httplib";
--  version = "0.18.5";
-+  version = "0.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "yhirose";
-     repo = "cpp-httplib";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-d5b6WsqR9oTiWq9wED+7Ts0kjURutxAJVXbm1okNg8k=";
-+    hash = "sha256-OLwD7mpwqG7BUugUca+CJpPMaabJzUMC0zYzJK9PBCg=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+This is automatically set by buildGoModule.
+
+Further, Go is not implemented in all archs anq OSes yet.
+
+```suggestion
+```

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pandoc-mustache: init at 0.1.0
-Date: Mon, 24 Feb 2025 17:17:49 +0000
-Message-ID: <382100.c2679148853@nixpkgs.nixlore.dev>
-In-Reply-To: <382100@nixpkgs.nixlore.dev>
-References: <382100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firebase tools: 13.30.0 -> 13.31.2
+Date: Tue, 25 Feb 2025 03:52:58 +0000
+Message-ID: <382118.c2680371409@nixpkgs.nixlore.dev>
+In-Reply-To: <382118@nixpkgs.nixlore.dev>
+References: <382118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382100#issuecomment-2679148853
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382118#issuecomment-2680371409
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2268
+@joehan could you review firebase/firebase-tools#8253 ? If it looks good, I can fettchpatch or bump this to the release containing it.

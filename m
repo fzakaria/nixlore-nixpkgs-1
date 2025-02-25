@@ -1,40 +1,30 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.discogs-client: 2.7.1 -> 2.8
-Date: Tue, 25 Feb 2025 16:14:26 +0000
-Message-ID: <383458.c2682536972@nixpkgs.nixlore.dev>
-In-Reply-To: <383458@nixpkgs.nixlore.dev>
-References: <383458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veilid: 0.4.1 -> 0.4.3
+Date: Tue, 25 Feb 2025 18:24:28 +0000
+Message-ID: <383529.rc1970320472@nixpkgs.nixlore.dev>
+In-Reply-To: <383529.patch.398b55f900e5@nixpkgs.nixlore.dev>
+References: <383529@nixpkgs.nixlore.dev> <383529.patch.398b55f900e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383458#issuecomment-2682536972
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383529#discussion_r1970320472
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/tools/networking/veilid/default.nix b/pkgs/tools/networking/veilid/default.nix
+> @@ -15,13 +15,13 @@
+> [...]
+>  rustPlatform.buildRustPackage rec {
+>    pname = "veilid";
+> -  version = "0.4.1";
+> +  version = "0.4.3";
+>  
+>    src = fetchFromGitLab {
+>      owner = "veilid";
+>      repo = pname;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 383458`
-
----
-### `aarch64-darwin`
-
-  :x: 8 packages failed to build:
-
-- beets (beetsPackages.beets, beetsPackages.beets-stable)
-- beets-unstable (beetsPackages.beets-unstable)
-- beets-unstable.dist (beetsPackages.beets-unstable.dist)
-- beets-unstable.doc (beetsPackages.beets-unstable.doc)
-- beets-unstable.man (beetsPackages.beets-unstable.man)
-- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
-- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
-- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.discogs-client
-- python312Packages.discogs-client.dist
-- python313Packages.discogs-client
-- python313Packages.discogs-client.dist
+```suggestion
+    repo = "veilid";
+```
+#277994

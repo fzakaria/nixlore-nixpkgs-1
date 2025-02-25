@@ -1,27 +1,17 @@
-From: "snue" <snue@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lavacli: init at 2.2.0
-Date: Tue, 25 Feb 2025 13:42:53 +0000
-Message-ID: <384855.rc1969809749@nixpkgs.nixlore.dev>
-In-Reply-To: <384855.rc1969721167@nixpkgs.nixlore.dev>
-References: <384855@nixpkgs.nixlore.dev> <384855.rc1969721167@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2025 13:46:08 +0000
+Message-ID: <384855.r2641124116@nixpkgs.nixlore.dev>
+In-Reply-To: <384855@nixpkgs.nixlore.dev>
+References: <384855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384855#discussion_r1969809749
-X-GitHub-Login: snue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384855#pullrequestreview-2641124116
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lavacli/package.nix b/pkgs/by-name/la/lavacli/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  dependencies = with python3.pkgs; [
-> +    aiohttp
-> +    jinja2
-> +    requests
-> +    ruamel-yaml
-> +    voluptuous
-> +  ];
-> +
+Approved.
 
-Very good suggestion. Added, thanks!
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

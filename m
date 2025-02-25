@@ -1,15 +1,35 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSEnv: bind /nix as read-write
-Date: Tue, 25 Feb 2025 16:15:39 +0000
-Message-ID: <381032.c2682540371@nixpkgs.nixlore.dev>
-In-Reply-To: <381032@nixpkgs.nixlore.dev>
-References: <381032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oscmix: init at 0-unstable-2025-06-01
+Date: Tue, 25 Feb 2025 17:16:35 +0000
+Message-ID: <380677.c2682713411@nixpkgs.nixlore.dev>
+In-Reply-To: <380677@nixpkgs.nixlore.dev>
+References: <380677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381032#issuecomment-2682540371
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380677#issuecomment-2682713411
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah that should at least be made _very_ optional, and come with _a lot_ of warnings.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380677`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- oscmix
+- oscmix.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- oscmix
+- oscmix.man

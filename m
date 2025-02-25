@@ -1,15 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiobookshelf: 2.19.2 -> 2.19.5
-Date: Tue, 25 Feb 2025 15:51:44 +0000
-Message-ID: <385038.merged.1740498704@nixpkgs.nixlore.dev>
-In-Reply-To: <385038@nixpkgs.nixlore.dev>
-References: <385038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ipylab: fix broken 'ipylab._version' import
+Date: Tue, 25 Feb 2025 15:51:51 +0000
+Message-ID: <385045.r2641595181@nixpkgs.nixlore.dev>
+In-Reply-To: <385045@nixpkgs.nixlore.dev>
+References: <385045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385038
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385045#pullrequestreview-2641595181
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 260d5a8bd8eca6da93354eda16a89496a1622c39.
+Approved.
+
+Nice job!
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

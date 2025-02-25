@@ -1,46 +1,99 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "Anna Aurora" <anna@annaaurora.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] find-billy: 0.37.3 -> 1.0.12
-Date: Tue, 25 Feb 2025 22:21:27 +0000
-Message-ID: <385108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] find-billy: 0.37.3 -> 1.0.12
+Date: Tue, 25 Feb 2025 22:21:28 +0000
+Message-ID: <385108.patch.5638f2f36d9e@nixpkgs.nixlore.dev>
+In-Reply-To: <385108@nixpkgs.nixlore.dev>
+References: <385108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385108/commits/5638f2f36d9eb5d564c5acde80769687bdd92bf8
 X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated find-billy to 1.0.11. It's now on Godot 4 and this means aarch64-linux is now supported because it's supported by the godot_4 package.
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fi/find-billy/package.nix | 28 ++++++++++++++------------
+ 1 file changed, 15 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385108
-base-commit: 8845b00473cea05c4272307d07cef5f4e71458cc
+diff --git a/pkgs/by-name/fi/find-billy/package.nix b/pkgs/by-name/fi/find-billy/package.nix
+index 94ca57036c36..8cb0c2d78637 100644
+--- a/pkgs/by-name/fi/find-billy/package.nix
++++ b/pkgs/by-name/fi/find-billy/package.nix
+@@ -2,9 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitea,
+-  godot3-headless,
+-  godot3-export-templates,
+-  godot3,
++  godot_4,
+   makeWrapper,
+   just,
+   inkscape,
+@@ -13,20 +11,20 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "find-billy";
+-  version = "0.37.3";
++  version = "1.0.12";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "annaaurora";
+     repo = "Find-Billy";
+     rev = "v${version}";
+-    hash = "sha256-z1GR5W67LJb5z+u/qeFZreMK4B6PjB18coecLCYFHy8=";
++    hash = "sha256-A8pfkL000pl9ymQCHphb6HFip+Wah4k9Tc/8ruuHQlw=";
+   };
+ 
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
+-    godot3-headless
++    godot_4
+     makeWrapper
+     just
+     inkscape
+@@ -34,10 +32,10 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postPatch = ''
+-    substituteInPlace export_presets.cfg --replace 'res://build/icons/usr/share/icons/hicolor' $out/share/icons/hicolor
+-    substituteInPlace project.godot --replace 'res://build/icons/usr/share/icons/hicolor' $out/share/icons/hicolor
++    substituteInPlace export_presets.cfg --replace-fail 'res://build/icons/usr/share/icons/hicolor' $out/share/icons/hicolor
++    substituteInPlace project.godot --replace-fail 'res://build/icons/usr/share/icons/hicolor' $out/share/icons/hicolor
+ 
+-    substituteInPlace justfile --replace '{{build_icons_dir}}/usr' $out
++    substituteInPlace justfile --replace-fail '{{build_icons_dir}}/usr' $out
+   '';
+ 
+   buildPhase = ''
+@@ -47,11 +45,12 @@ stdenv.mkDerivation rec {
+     export HOME=$TMPDIR
+     # Link the export-templates to the expected location. The `--export` option expects the templates in the home directory.
+     mkdir -p $HOME/.local/share/godot
+-    ln -s ${godot3-export-templates}/share/godot/templates $HOME/.local/share/godot
++    ln -s ${godot_4}/share/godot/templates $HOME/.local/share/godot
+ 
+     mkdir -p $out/share/find-billy
+-    godot3-headless --export-pack 'Linux/X11' $out/share/find-billy/find-billy.pck
+-    makeWrapper ${godot3}/bin/godot3 $out/bin/find-billy \
++    # the export preset here is for x86_64 but the pack format is architecture independant
++    godot4 --headless --export-pack 'linux_x86-64' $out/share/find-billy/find-billy.pck
++    makeWrapper ${godot_4}/bin/godot4 $out/bin/find-billy \
+       --add-flags "--main-pack" \
+       --add-flags "$out/share/find-billy/find-billy.pck"
+ 
+@@ -71,7 +70,10 @@ stdenv.mkDerivation rec {
+     description = "2 dimensional Pixel Art Jump & Run";
+     homepage = "https://codeberg.org/annaaurora/Find-Billy";
+     license = licenses.gpl3Plus;
+-    platforms = [ "x86_64-linux" ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
+     maintainers = [ maintainers.annaaurora ];
+   };
+ }

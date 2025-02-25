@@ -1,33 +1,17 @@
 From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] owntone: init at 28.11
-Date: Tue, 25 Feb 2025 10:48:40 +0000
-Message-ID: <380701.c2681548089@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2025 10:48:58 +0000
+Message-ID: <380701.r2640598738@nixpkgs.nixlore.dev>
 In-Reply-To: <380701@nixpkgs.nixlore.dev>
 References: <380701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380701#issuecomment-2681548089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380701#pullrequestreview-2640598738
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380701`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- owntone
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- owntone
+Reviewed-by: illdefined <illdefined@users.noreply.github.com>

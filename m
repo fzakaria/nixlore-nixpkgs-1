@@ -1,33 +1,15 @@
-From: "Alexander Sieg" <alex@xanderio.de>
+From: "dsluijk" <dsluijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ptouch-print: enable build on unix
-Date: Tue, 25 Feb 2025 12:59:55 +0000
-Message-ID: <385010.patch.61940957267d@nixpkgs.nixlore.dev>
-In-Reply-To: <385010@nixpkgs.nixlore.dev>
-References: <385010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bambu-studio: 01.10.01.50 -> 01.10.02.76
+Date: Tue, 25 Feb 2025 13:00:31 +0000
+Message-ID: <385008.c2681910718@nixpkgs.nixlore.dev>
+In-Reply-To: <385008@nixpkgs.nixlore.dev>
+References: <385008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385010/commits/61940957267d3468aa29dfd3acfecd28ddf44b03
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385008#issuecomment-2681910718
+X-GitHub-Login: dsluijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tested this on aarch64-darwin with an PT-P710BT
-
-(cherry picked from commit 6b11e89c58f3d6e7992b8666c7fd4f6697506fe7)
----
- pkgs/by-name/pt/ptouch-print/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/pt/ptouch-print/package.nix b/pkgs/by-name/pt/ptouch-print/package.nix
-index 2a4088e25a1c..562e1ab7ad7e 100644
---- a/pkgs/by-name/pt/ptouch-print/package.nix
-+++ b/pkgs/by-name/pt/ptouch-print/package.nix
-@@ -53,6 +53,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3Plus;
-     mainProgram = "ptouch-print";
-     maintainers = with maintainers; [ shamilton ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
+@NixOS/nixpkgs-merge-bot merge

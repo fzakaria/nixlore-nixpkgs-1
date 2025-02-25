@@ -1,24 +1,17 @@
-From: "DaGenix" <DaGenix@users.noreply.github.com>
+From: "sfrique" <sfrique@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.embedding-reader: Fix build
-Date: Tue, 25 Feb 2025 03:58:03 +0000
-Message-ID: <384681.rc1968816730@nixpkgs.nixlore.dev>
-In-Reply-To: <384681.rc1968269959@nixpkgs.nixlore.dev>
-References: <384681@nixpkgs.nixlore.dev> <384681.rc1968269959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] freetube: 0.23.1 -> 0.23.2
+Date: Tue, 25 Feb 2025 04:04:47 +0000
+Message-ID: <384868.r2639167873@nixpkgs.nixlore.dev>
+In-Reply-To: <384868@nixpkgs.nixlore.dev>
+References: <384868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384681#discussion_r1968816730
-X-GitHub-Login: DaGenix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384868#pullrequestreview-2639167873
+X-GitHub-Login: sfrique
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/embedding-reader/default.nix b/pkgs/development/python-modules/embedding-reader/default.nix
-> @@ -23,7 +24,8 @@ buildPythonPackage rec {
->  
->    pythonRelaxDeps = [ "pyarrow" ];
->  
-> -  propagatedBuildInputs = [
-> +  dependencies = [
-> +    tqdm
+Approved.
 
-oops, sorry about that and thanks for the feedback! I've pushed a change to put the list in alphabetical order.
+Reviewed-by: sfrique <sfrique@users.noreply.github.com>

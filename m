@@ -1,31 +1,30 @@
-From: "JumpIn-Git" <JumpIn-Git@users.noreply.github.com>
+From: "nrabulinski" <nrabulinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydralauncher: init at 3.2.3
-Date: Sun, 23 Feb 2025 17:51:06 +0000
-Message-ID: <347781.c2677007536@nixpkgs.nixlore.dev>
-In-Reply-To: <347781@nixpkgs.nixlore.dev>
-References: <347781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] muvm: init from krun as 0.2.0
+Date: Tue, 25 Feb 2025 09:04:26 +0000
+Message-ID: <347792.rc1969314423@nixpkgs.nixlore.dev>
+In-Reply-To: <347792.patch.48f87ec946fe@nixpkgs.nixlore.dev>
+References: <347792@nixpkgs.nixlore.dev> <347792.patch.48f87ec946fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347781#issuecomment-2677007536
-X-GitHub-Login: JumpIn-Git
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347792#discussion_r1969314423
+X-GitHub-Login: nrabulinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > not totally sure, when I try to review this PR it also build kdlfmt
->
-> possibly a false positive, for me it didn't happen
-- I think it is
+> diff --git a/pkgs/by-name/mu/muvm/package.nix b/pkgs/by-name/mu/muvm/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +    udev
+> +  ];
+> +
+> +  # Allow for sommelier to be disabled as it can cause problems.
+> +  wrapArgs = [
+> +    "--prefix PATH : ${
+> +      lib.makeBinPath (
+> +        lib.optional withSommelier [ sommelier ]
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 347781`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hydralauncher
+`lib.optional` already returns a list.
+```suggestion
+        lib.optionals withSommelier [ sommelier ]
+```

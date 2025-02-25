@@ -1,18 +1,20 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/conduwuit: drop useless `user` and `group` option
-Date: Tue, 25 Feb 2025 09:23:37 +0000
-Message-ID: <384844.c2681269625@nixpkgs.nixlore.dev>
-In-Reply-To: <384844@nixpkgs.nixlore.dev>
-References: <384844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] network: make network setup service do not depend on udev, and fix typo with greTunnels
+Date: Tue, 25 Feb 2025 09:29:02 +0000
+Message-ID: <384965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384844#issuecomment-2681269625
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384965
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two reasons why I am against dropping these options:
+Bot-based backport to `release-24.11`, triggered by a label in #373931.
 
-1. Setting User and Group to manually allocated users while DynamicUser=true is explicitly allowed by systemd. In such a case, DynamicUser=true still enables some additional hardening options but doesn't allocate any user or group.
-2. In particular, changing the group can be useful when combined with the unix socket listening mode, so it can be set to the group of the reverse proxy. When changing the Group to an existing group, DynamicUser also requires the User to already exist, which is why we currently just pre-allocate both, but still set DynamicUser for its auto-enabled hardening options.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384965
+base-commit: 5d7db4668d7a0c6cc5fc8cf6ef33b008b2b1ed8b

@@ -1,36 +1,38 @@
 From: "Thomas Singer" <tmssngr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] smartgithg: fix description, add long description
-Date: Tue, 25 Feb 2025 11:24:15 +0000
-Message-ID: <384989.patch.2add8a032e90@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] smartgithg: 24.1.1 -> 24.1.2
+Date: Tue, 25 Feb 2025 11:24:16 +0000
+Message-ID: <384989.patch.9b919690237d@nixpkgs.nixlore.dev>
 In-Reply-To: <384989@nixpkgs.nixlore.dev>
 References: <384989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384989/commits/2add8a032e9082c8e65356ab7ed3db1e3e8d3605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384989/commits/9b919690237da09af8d39f1f5e52bba03cab9281
 X-GitHub-Login: tmssngr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mercurial and SVN are not supported since a couple of versions
 ---
- pkgs/by-name/sm/smartgithg/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/sm/smartgithg/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/sm/smartgithg/package.nix b/pkgs/by-name/sm/smartgithg/package.nix
-index cae009d14bd1..9a2e6d34501b 100644
+index 9a2e6d34501b..bf6372173667 100644
 --- a/pkgs/by-name/sm/smartgithg/package.nix
 +++ b/pkgs/by-name/sm/smartgithg/package.nix
-@@ -101,7 +101,11 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -16,13 +16,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "smartgithg";
+-  version = "24.1.1";
++  version = "24.1.2";
+ 
+   src = fetchurl {
+     url = "https://www.syntevo.com/downloads/smartgit/smartgit-linux-${
+       builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
+     }.tar.gz";
+-    hash = "sha256-Lv5U/D1p5+Xiq/IeQJGDu3t6j6sP0r0vMYpfAEeExfI=";
++    hash = "sha256-bPiPb/k5f9dRpwm4Wj+c2mhFhH9WOz2hzKeDfQLRLHQ=";
    };
  
-   meta = {
--    description = "GUI for Git, Mercurial, Subversion";
-+    description = "Git GUI client";
-+    longDescription = ''
-+      SmartGit is a multi-platform Git GUI client, free to use for active Open Source developers and users from academic institutions.
-+      Command line Git is required.
-+    '';
-     homepage = "https://www.syntevo.com/smartgit/";
-     changelog = "https://www.syntevo.com/smartgit/changelog.txt";
-     license = lib.licenses.unfree;
+   nativeBuildInputs = [ wrapGAppsHook3 ];

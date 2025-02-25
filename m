@@ -1,54 +1,55 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "emenel" <emenel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: drop rust-analyzer-build-deps and update
-Date: Tue, 25 Feb 2025 04:34:01 +0000
-Message-ID: <384943.c2680457417@nixpkgs.nixlore.dev>
-In-Reply-To: <384943@nixpkgs.nixlore.dev>
-References: <384943@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_openrazer-daemon_3.9.0_=E2=86=92_3.10.0?=
+Date: Tue, 25 Feb 2025 04:42:12 +0000
+Message-ID: <384945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384943#issuecomment-2680457417
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384945
+X-GitHub-Login: emenel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.05)
 
-Command: `nixpkgs-review pr 384943`
+### Package name
+
+openrazer-daemon
+
+### Upstream version
+
+3.10.0
+
+### Nixpkgs version
+
+3.9.0
+
+### Changelog
+
+_No response_
+
+### Notify maintainers
+
+@evanjs @roelvandijk @Lucus16 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- postcss-cli
-
-  :white_check_mark: 25 packages built:
-
-- bat-extras.prettybat
-- commitlint
-- create-cycle-app
-- devmode
-- emanote (haskellPackages.emanote)
-- emanote.data (haskellPackages.emanote.data)
-- emanote.doc (haskellPackages.emanote.doc)
-- fast-cli
-- haskellPackages.tailwind
-- haskellPackages.tailwind.doc
-- imapnotify
-- joplin
-- mastodon-bot
-- mpvScripts.mpv-cheatsheet
-- pscid
-- pulp
-- theLoungePlugins.plugins.closepms
-- theLoungePlugins.plugins.giphy
-- theLoungePlugins.themes.flat-blue
-- theLoungePlugins.themes.flat-dark
-- uppy-companion
-- vimPlugins.coc-lists
-- vimPlugins.coc-rust-analyzer
-- vimPlugins.coc-stylelint
-- vimPlugins.coc-vetur
+GitHub: https://github.com/NixOS/nixpkgs/issues/384945

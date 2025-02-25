@@ -1,19 +1,34 @@
-From: "Azd325" <Azd325@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: replace the bundled ruff binary
-Date: Tue, 25 Feb 2025 07:54:04 +0000
-Message-ID: <384869.c2681005906@nixpkgs.nixlore.dev>
-In-Reply-To: <384869@nixpkgs.nixlore.dev>
-References: <384869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libvisual: remove SDL dependency and refactor
+Date: Tue, 25 Feb 2025 07:54:49 +0000
+Message-ID: <384912.rc1969175973@nixpkgs.nixlore.dev>
+In-Reply-To: <384912.patch.b5b947faefc2@nixpkgs.nixlore.dev>
+References: <384912@nixpkgs.nixlore.dev> <384912.patch.b5b947faefc2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384869#issuecomment-2681005906
-X-GitHub-Login: Azd325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384912#discussion_r1969175973
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it using the shipped version or the version found in the path ?
+> diff --git a/pkgs/by-name/li/libvisual/package.nix b/pkgs/by-name/li/libvisual/package.nix
+> @@ -32,27 +35,26 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+>    configureFlags =
+> -    lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+> -      # Remove when 0.5.x is published.
+> -      "--disable-lv-tool"
+> -    ]
+> +    lib.optional (!withLvTool) "--disable-lv-tool"
+> +    ++ lib.optional (!withExamples) "--disable-examples"
 
-https://docs.astral.sh/ruff/editors/settings/#importstrategy
+This would also ensure that the flags are enabled when asked for.
 
-`fromEnvironment` finds Ruff in the environment, falling back to the bundled version
+```suggestion
+    [
+      (lib.enableFeature withLvTool "lv-tool")
+      (lib.enableFeature withExamples "examples")
+    ]
+```

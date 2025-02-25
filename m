@@ -1,24 +1,20 @@
-From: "DaRacci" <DaRacci@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lact: Missing libnvidia-ml.so for Nvidia Support
-Date: Tue, 25 Feb 2025 10:41:56 +0000
-Message-ID: <384739.c2681531860@nixpkgs.nixlore.dev>
-In-Reply-To: <384739@nixpkgs.nixlore.dev>
-References: <384739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] navidrome: 0.54.3 -> 0.54.5
+Date: Tue, 25 Feb 2025 10:45:09 +0000
+Message-ID: <384978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384739#issuecomment-2681531860
-X-GitHub-Login: DaRacci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384978
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to get this working by adding `autoAddDriverRunpath` to `nativeBuildInputs`, tested against https://github.com/NixOS/nixpkgs/pull/374771
+Bot-based backport to `release-24.11`, triggered by a label in #383996.
 
-I also tested this with the service provided by https://github.com/NixOS/nixpkgs/pull/338059
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-I did this with the following in an overlay
-```nix
-lact = prev.lact.overrideAttrs (oldAttrs: {
-  nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ final.autoAddDriverRunpath ];
-});
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384978
+base-commit: 71799de9c4c78ae56572bd8e5875cf1f9a7e7af8

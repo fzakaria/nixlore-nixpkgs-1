@@ -1,37 +1,17 @@
-From: "Artur Manuel" <amad@atl.tools>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nicotine-plus: refactor to remove rec
-Date: Tue, 25 Feb 2025 10:59:43 +0000
-Message-ID: <384984.patch.96e91a296648@nixpkgs.nixlore.dev>
-In-Reply-To: <384984@nixpkgs.nixlore.dev>
-References: <384984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deno: 2.2.1 -> 2.2.2
+Date: Tue, 25 Feb 2025 10:59:50 +0000
+Message-ID: <384982.c2681577047@nixpkgs.nixlore.dev>
+In-Reply-To: <384982@nixpkgs.nixlore.dev>
+References: <384982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384984/commits/96e91a296648e207287be4bdc53f2b53cfd1de39
-X-GitHub-Login: amadaluzia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384982#issuecomment-2681577047
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nicotine-plus/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+@ofalvai  I've pulled in your change since it should help with build times on aarch64-darwin. I did adjust it to only add lld for darwin. I've not added a restriction on aarch64 but that'd be another improvement.
 
-diff --git a/pkgs/by-name/ni/nicotine-plus/package.nix b/pkgs/by-name/ni/nicotine-plus/package.nix
-index 0ba4bf98eeaf..f5ee675bd5d1 100644
---- a/pkgs/by-name/ni/nicotine-plus/package.nix
-+++ b/pkgs/by-name/ni/nicotine-plus/package.nix
-@@ -10,9 +10,13 @@
-   python3Packages,
-   libadwaita,
- }:
--python3Packages.buildPythonApplication rec {
-+let
-+
-   pname = "nicotine-plus";
-   version = "3.3.8";
-+in
-+python3Packages.buildPythonApplication {
-+  inherit pname version;
-   pyproject = true;
-   src = fetchFromGitHub {
-     owner = "nicotine-plus";
+Or as discussed we could try use lld on all platforms?

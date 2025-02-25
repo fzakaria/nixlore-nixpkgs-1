@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gmacon" <gmacon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsend-rs: init at 1.4.9
-Date: Tue, 25 Feb 2025 00:52:18 +0000
-Message-ID: <383919.c2680063925@nixpkgs.nixlore.dev>
-In-Reply-To: <383919@nixpkgs.nixlore.dev>
-References: <383919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocserv: 1.2.4 -> 1.3.0
+Date: Tue, 25 Feb 2025 01:13:33 +0000
+Message-ID: <384043.r2638856644@nixpkgs.nixlore.dev>
+In-Reply-To: <384043@nixpkgs.nixlore.dev>
+References: <384043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383919#issuecomment-2680063925
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384043#pullrequestreview-2638856644
+X-GitHub-Login: gmacon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5241
+Reviewed-by: gmacon <gmacon@users.noreply.github.com>

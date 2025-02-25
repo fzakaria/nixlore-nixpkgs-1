@@ -1,27 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libvisual: remove SDL dependency and refactor
-Date: Tue, 25 Feb 2025 17:24:07 +0000
-Message-ID: <384912.rc1970231736@nixpkgs.nixlore.dev>
-In-Reply-To: <384912.rc1969175973@nixpkgs.nixlore.dev>
-References: <384912@nixpkgs.nixlore.dev> <384912.rc1969175973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-store: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
+Date: Tue, 25 Feb 2025 17:24:58 +0000
+Message-ID: <384755.c2682735689@nixpkgs.nixlore.dev>
+In-Reply-To: <384755@nixpkgs.nixlore.dev>
+References: <384755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384912#discussion_r1970231736
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384755#issuecomment-2682735689
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libvisual/package.nix b/pkgs/by-name/li/libvisual/package.nix
-> @@ -32,27 +35,26 @@ stdenv.mkDerivation rec {
-> [...]
->  
->    configureFlags =
-> -    lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-> -      # Remove when 0.5.x is published.
-> -      "--disable-lv-tool"
-> -    ]
-> +    lib.optional (!withLvTool) "--disable-lv-tool"
-> +    ++ lib.optional (!withExamples) "--disable-examples"
+> It does not but it does build. I'm not sure what the issue is but I suspect it is because I'm on Ubuntu 24.04.2 so I'm missing some GL packages in this nixpkg file.
 
-Done
+Using libcosmicAppHook should fix it, I can do it in a PR after this gets merged

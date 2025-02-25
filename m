@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.google: 6.19.0 -> 6.21.0
-Date: Tue, 25 Feb 2025 21:17:03 +0000
-Message-ID: <384018.merged.1740518223@nixpkgs.nixlore.dev>
-In-Reply-To: <384018@nixpkgs.nixlore.dev>
-References: <384018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.buildkite: 1.16.1 -> 1.16.2
+Date: Tue, 25 Feb 2025 21:17:28 +0000
+Message-ID: <383981.r2642480993@nixpkgs.nixlore.dev>
+In-Reply-To: <383981@nixpkgs.nixlore.dev>
+References: <383981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383981#pullrequestreview-2642480993
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c93e6d54c7d076f26f5a202c641347230b9a978.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makemkv: migrate to by-name
-Date: Tue, 25 Feb 2025 18:24:05 +0000
-Message-ID: <384305.merged.1740507845@nixpkgs.nixlore.dev>
-In-Reply-To: <384305@nixpkgs.nixlore.dev>
-References: <384305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20250217 -> 20250224-1
+Date: Tue, 25 Feb 2025 18:33:25 +0000
+Message-ID: <384059.c2682942329@nixpkgs.nixlore.dev>
+In-Reply-To: <384059@nixpkgs.nixlore.dev>
+References: <384059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384305
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384059#issuecomment-2682942329
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82a236e875a23b57e3da8746b1f0c0dda6a3c1c2.
+@NickCao, can you merge if this looks good to you?

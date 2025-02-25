@@ -1,50 +1,15 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] consul: 1.20.3 -> 1.20.4
-Date: Tue, 25 Feb 2025 14:52:25 +0000
-Message-ID: <385034.patch.fe42fc570fce@nixpkgs.nixlore.dev>
-In-Reply-To: <385034@nixpkgs.nixlore.dev>
-References: <385034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-flutter: 1.3.7 -> 1.3.8
+Date: Tue, 25 Feb 2025 14:52:46 +0000
+Message-ID: <384781.merged.1740495166@nixpkgs.nixlore.dev>
+In-Reply-To: <384781@nixpkgs.nixlore.dev>
+References: <384781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385034/commits/fe42fc570fce32fe973a7996dc8c2771933109b9
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384781
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hashicorp/consul/releases/tag/v1.20.4
----
- pkgs/by-name/co/consul/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/co/consul/package.nix b/pkgs/by-name/co/consul/package.nix
-index 37661766483c..1f44d2542749 100644
---- a/pkgs/by-name/co/consul/package.nix
-+++ b/pkgs/by-name/co/consul/package.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule rec {
-   pname = "consul";
--  version = "1.20.3";
-+  version = "1.20.4";
- 
-   # Note: Currently only release tags are supported, because they have the Consul UI
-   # vendored. See
-@@ -22,7 +22,7 @@ buildGoModule rec {
-     owner = "hashicorp";
-     repo = pname;
-     tag = "v${version}";
--    hash = "sha256-Bgzanv7z2mVtzp6UC5mxzkYaE82ULioVmaXN2DqJ4LI=";
-+    hash = "sha256-pvTHrFrnRSprsbIPenVPVnnmU59OQCZc9DF+8wcWJ3A=";
-   };
- 
-   # This corresponds to paths with package main - normally unneeded but consul
-@@ -32,7 +32,7 @@ buildGoModule rec {
-     "connect/certgen"
-   ];
- 
--  vendorHash = "sha256-Sa6OcRMgx1WUXVNbgSAR+2KWYlc6b/50ZqPS8/ycBkI=";
-+  vendorHash = "sha256-hAnIKuFtS6l4nhq8bTcHkvW43FT6K8+0FglRRNfDtPg=";
- 
-   doCheck = false;
- 
+Merged into master as 783501f4b6d2d795cc510740d9d342cdae7ded6a.

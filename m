@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vals: 0.39.1 -> 0.39.2
-Date: Tue, 25 Feb 2025 21:45:44 +0000
-Message-ID: <385103.patch.4861e0b0edf2@nixpkgs.nixlore.dev>
-In-Reply-To: <385103@nixpkgs.nixlore.dev>
-References: <385103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.anthropic: 0.46.2 -> 0.47.2
+Date: Tue, 25 Feb 2025 21:53:24 +0000
+Message-ID: <385086.c2683379971@nixpkgs.nixlore.dev>
+In-Reply-To: <385086@nixpkgs.nixlore.dev>
+References: <385086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385103/commits/4861e0b0edf2545f302bc4100b3ebf27d3341b26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385086#issuecomment-2683379971
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vals/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> can you include link to changelog and/or diff in PR description and commit message something like [a9825be](https://github.com/NixOS/nixpkgs/commit/a9825be69712767e4424ea481de18b792ed764c7)
 
-diff --git a/pkgs/by-name/va/vals/package.nix b/pkgs/by-name/va/vals/package.nix
-index 39a9aa86bf44..00166bb33597 100644
---- a/pkgs/by-name/va/vals/package.nix
-+++ b/pkgs/by-name/va/vals/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "vals";
--  version = "0.39.1";
-+  version = "0.39.2";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "helmfile";
-     repo = pname;
--    sha256 = "sha256-znMgz0E9XBvDzk8QvEICtgz41JJn37O8HIbeyNrckZk=";
-+    sha256 = "sha256-FRFkr3bic2bXC+k+Zbbi9Oni/m4uiOqY6cIgzuJZiqU=";
-   };
- 
--  vendorHash = "sha256-E1HaVS0C/CcyN6r1nprB8lHfaTFJbLaxMlqqm5bb2Wo=";
-+  vendorHash = "sha256-DOnoO5LaLilqlEfbZQw46l1LtHuxj6OfuwVZZNYuQB8=";
- 
-   proxyVendor = true;
- 
+@kirillrdy Yep, done in bdd4bb99b88b4ecc24ae6795ebc8bd7389e581dc
+
+> I highly recommend you split up these commits into individual PRs. Start with upgrading `anthropic`, then come back to this once `anthropic` is merged.
+
+@aos done! Rolled back that `llm-anthropic` change. Will postpone until this PR is merged.
+
+> You should also use our regular convention for PR titles when updating packages.
+
+Done!
+
+Thanks for the feedback!

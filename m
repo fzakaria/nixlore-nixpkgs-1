@@ -1,15 +1,15 @@
-From: "fangpenlin" <fangpenlin@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-playground: init at 1.0.1
-Date: Tue, 25 Feb 2025 06:09:46 +0000
-Message-ID: <384171.c2680721863@nixpkgs.nixlore.dev>
-In-Reply-To: <384171@nixpkgs.nixlore.dev>
-References: <384171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildRustPackage: simplify the cargoDeps specification and remove dead code
+Date: Tue, 25 Feb 2025 06:42:13 +0000
+Message-ID: <384345.merged.1740465733@nixpkgs.nixlore.dev>
+In-Reply-To: <384345@nixpkgs.nixlore.dev>
+References: <384345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384171#issuecomment-2680721863
-X-GitHub-Login: fangpenlin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384345
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa @bengsparks feedbacks addressed, please review again
+Merged into master as 21b547670c16b105418f480c9a289f1394d06c16.

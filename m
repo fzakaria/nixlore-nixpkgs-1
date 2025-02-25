@@ -1,17 +1,15 @@
-From: "sfrique" <sfrique@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] freetube: 0.23.1 -> 0.23.2
-Date: Tue, 25 Feb 2025 04:04:47 +0000
-Message-ID: <384868.r2639167873@nixpkgs.nixlore.dev>
-In-Reply-To: <384868@nixpkgs.nixlore.dev>
-References: <384868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.numpyro: disable failing test
+Date: Tue, 25 Feb 2025 04:05:48 +0000
+Message-ID: <384939.merged.1740456348@nixpkgs.nixlore.dev>
+In-Reply-To: <384939@nixpkgs.nixlore.dev>
+References: <384939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384868#pullrequestreview-2639167873
-X-GitHub-Login: sfrique
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384939
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sfrique <sfrique@users.noreply.github.com>
+Merged into master as d0755484087a1e959f6eb187a00fb06f0c5d5bf5.

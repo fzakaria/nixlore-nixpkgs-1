@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] json-fortran: 9.0.2 -> 9.0.3
-Date: Tue, 25 Feb 2025 07:49:39 +0000
-Message-ID: <384386.c2680994013@nixpkgs.nixlore.dev>
-In-Reply-To: <384386@nixpkgs.nixlore.dev>
-References: <384386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Rename maintainer `soispha` to `bpeetz`
+Date: Tue, 25 Feb 2025 08:20:22 +0000
+Message-ID: <384309.r2640050552@nixpkgs.nixlore.dev>
+In-Reply-To: <384309@nixpkgs.nixlore.dev>
+References: <384309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384386#issuecomment-2680994013
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384309#pullrequestreview-2640050552
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

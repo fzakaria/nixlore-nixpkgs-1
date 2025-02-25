@@ -1,17 +1,39 @@
-From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] firefox, thunderbird: enable wrapped derivations for darwin
-Date: Mon, 24 Feb 2025 23:43:38 +0000
-Message-ID: <377863.r2638721004@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2025 03:39:03 +0000
+Message-ID: <377863.c2680349449@nixpkgs.nixlore.dev>
 In-Reply-To: <377863@nixpkgs.nixlore.dev>
 References: <377863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377863#pullrequestreview-2638721004
-X-GitHub-Login: lafrenierejm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377863#issuecomment-2680349449
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: lafrenierejm <lafrenierejm@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377863`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 14 packages built:
+
+- firefox-beta-unwrapped
+- firefox-beta-unwrapped.symbols
+- firefox-devedition-unwrapped
+- firefox-devedition-unwrapped.symbols
+- firefox-esr-unwrapped (firefox-esr-128-unwrapped)
+- firefox-esr-unwrapped.symbols (firefox-esr-128-unwrapped.symbols)
+- firefox-unwrapped
+- firefox-unwrapped.symbols
+- floorp-unwrapped
+- librewolf-unwrapped
+- thunderbird-unwrapped (thunderbird-128-unwrapped, thunderbirdPackages.thunderbird, thunderbirdPackages.thunderbird-128, thunderbirdPackages.thunderbird-esr)
+- thunderbird-unwrapped.symbols (thunderbird-128-unwrapped.symbols, thunderbirdPackages.thunderbird-128.symbols, thunderbirdPackages.thunderbird-esr.symbols, thunderbirdPackages.thunderbird.symbols)
+- thunderbird-latest-unwrapped (thunderbirdPackages.thunderbird-latest)
+- thunderbird-latest-unwrapped.symbols (thunderbirdPackages.thunderbird-latest.symbols)

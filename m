@@ -1,31 +1,20 @@
-From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cosmic-wallpapers: fix updateScript
-Date: Tue, 25 Feb 2025 17:58:27 +0000
-Message-ID: <385072.patch.bc21c61fa335@nixpkgs.nixlore.dev>
-In-Reply-To: <385072@nixpkgs.nixlore.dev>
-References: <385072@nixpkgs.nixlore.dev>
+Subject: Should options mentioned in old release notes have to be up to date?
+Date: Tue, 25 Feb 2025 17:59:46 +0000
+Message-ID: <385073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385072/commits/bc21c61fa3356c2d24e0109e9159b991ff69c27a
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385073
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cosmic-wallpapers/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Our CI verifies that option names mentioned in release notes actually exist and fails if they don't. For the current release notes, this makes sense of course but should older release notes really also be considered?
 
-diff --git a/pkgs/by-name/co/cosmic-wallpapers/package.nix b/pkgs/by-name/co/cosmic-wallpapers/package.nix
-index bc861d7c0dde..ff2a28dad520 100644
---- a/pkgs/by-name/co/cosmic-wallpapers/package.nix
-+++ b/pkgs/by-name/co/cosmic-wallpapers/package.nix
-@@ -30,6 +30,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   passthru.updateScript = nix-update-script {
-     extraArgs = [
-+      "--version"
-+      "unstable"
-       "--version-regex"
-       "epoch-(.*)"
-     ];
+Old release notes are historical documents IMHO and there should therefore not exist an expectation of currentness for them.
+
+I feel like needing to update them is an unnecessary maintenance burden for very little benefit.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/385073

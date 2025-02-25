@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE: Multiple issues on latest unstable
-Date: Mon, 24 Feb 2025 20:30:44 +0000
-Message-ID: <380479.closed.1740429044@nixpkgs.nixlore.dev>
-In-Reply-To: <380479@nixpkgs.nixlore.dev>
-References: <380479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waywall: init at 0-unstable-2025-02-07
+Date: Tue, 25 Feb 2025 08:43:59 +0000
+Message-ID: <380318.r2640130932@nixpkgs.nixlore.dev>
+In-Reply-To: <380318@nixpkgs.nixlore.dev>
+References: <380318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380479
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380318#pullrequestreview-2640130932
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Builds and runs.
+
+LGTM
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

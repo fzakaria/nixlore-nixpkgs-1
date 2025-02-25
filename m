@@ -1,15 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yourkit-java: 2024.9-b163 -> 2024.9-b164
-Date: Tue, 25 Feb 2025 19:53:36 +0000
-Message-ID: <383507.merged.1740513216@nixpkgs.nixlore.dev>
-In-Reply-To: <383507@nixpkgs.nixlore.dev>
-References: <383507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] arma3-unix-launcher: 413 -> 413-unstable-2025-02-10
+Date: Tue, 25 Feb 2025 20:20:09 +0000
+Message-ID: <383453.c2683194766@nixpkgs.nixlore.dev>
+In-Reply-To: <383453@nixpkgs.nixlore.dev>
+References: <383453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383507
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383453#issuecomment-2683194766
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97b5c7515a3f4a523e62f312e850bd0fdc26462d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383453`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- arma3-unix-launcher

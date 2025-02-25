@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jcdickinson" <jcdickinson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labwc: 0.8.2 -> 0.8.3
-Date: Tue, 25 Feb 2025 19:56:49 +0000
-Message-ID: <384109.merged.1740513409@nixpkgs.nixlore.dev>
-In-Reply-To: <384109@nixpkgs.nixlore.dev>
-References: <384109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: 8.0.8 -> 9.0.0
+Date: Tue, 25 Feb 2025 20:19:58 +0000
+Message-ID: <384150.c2683194446@nixpkgs.nixlore.dev>
+In-Reply-To: <384150@nixpkgs.nixlore.dev>
+References: <384150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384109
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384150#issuecomment-2683194446
+X-GitHub-Login: jcdickinson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62b32a63f5027b6bbc3db0d15252434eeebff489.
+Waiting for #385032.
+
+`openscad` needs to be added to `nativeCheckInputs` (in `kikit`), I'm not sure if that will need  to be done to get 385032 merged too.

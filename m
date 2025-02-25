@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icewm: 3.6.0 -> 3.7.0
-Date: Tue, 25 Feb 2025 09:42:09 +0000
-Message-ID: <384966.patch.5cedef705c04@nixpkgs.nixlore.dev>
-In-Reply-To: <384966@nixpkgs.nixlore.dev>
-References: <384966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher-unwrapped: add patch to make MangoHud 0.8 work correctly
+Date: Tue, 25 Feb 2025 09:43:18 +0000
+Message-ID: <384791.r2640349097@nixpkgs.nixlore.dev>
+In-Reply-To: <384791@nixpkgs.nixlore.dev>
+References: <384791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384966/commits/5cedef705c04fb7cb856fc332fcc64af03f2b47b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384791#pullrequestreview-2640349097
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a36372648baf5e12b97550f726f51f45ee4a144e)
----
- pkgs/by-name/ic/icewm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ic/icewm/package.nix b/pkgs/by-name/ic/icewm/package.nix
-index 50f8565a4fe6..5f76a5c4fe48 100644
---- a/pkgs/by-name/ic/icewm/package.nix
-+++ b/pkgs/by-name/ic/icewm/package.nix
-@@ -41,13 +41,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "icewm";
--  version = "3.6.0";
-+  version = "3.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "ice-wm";
-     repo = "icewm";
-     rev = finalAttrs.version;
--    hash = "sha256-gxRKLukwdyCvqQ+gRYb4cv/8B52nRAFwdcps6FcKFXk=";
-+    hash = "sha256-RUT/zJcoDiNMit7XlxVb2lctta7NxcGAiFe3Mj7jUyM=";
-   };
- 
-   strictDeps = true;
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

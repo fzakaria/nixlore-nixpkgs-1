@@ -1,27 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb3: init at 0-unstable-2025-02-17
-Date: Tue, 25 Feb 2025 09:54:13 +0000
-Message-ID: <383186.rc1969408835@nixpkgs.nixlore.dev>
-In-Reply-To: <383186.patch.df9b5b808a33@nixpkgs.nixlore.dev>
-References: <383186@nixpkgs.nixlore.dev> <383186.patch.df9b5b808a33@nixpkgs.nixlore.dev>
+Subject: Re: nixos/home-assistant: xiaomi_home ping core dumps cause of capset
+Date: Tue, 25 Feb 2025 12:08:21 +0000
+Message-ID: <383276.c2681748671@nixpkgs.nixlore.dev>
+In-Reply-To: <383276@nixpkgs.nixlore.dev>
+References: <383276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383186#discussion_r1969408835
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383276#issuecomment-2681748671
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/influxdb3/package.nix b/pkgs/by-name/in/influxdb3/package.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +    rust-jemalloc-sys-unprefixed
-> +    python3
-> +  ];
-> +
-> +  env = {
-> +    GIT_HASH = "000000000000000000000000000000000000000000000000000";
-> +    GIT_HASH_SHORT = "0000000";
-> +    PYO3_PYTHON = "${python3}/bin/python3";
-
-nit: `lib.getExe python3` maybe
+https://github.com/NixOS/nixpkgs/pull/384995

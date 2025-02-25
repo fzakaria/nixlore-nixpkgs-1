@@ -1,52 +1,40 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "a-kenji" <aks.kenji@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] testing/test-instrumentation: Decrease stateVersion priority
-Date: Tue, 25 Feb 2025 10:38:08 +0000
-Message-ID: <384976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] testing/test-instrumentation: Decrease stateVersion priority
+Date: Tue, 25 Feb 2025 10:38:09 +0000
+Message-ID: <384976.patch.84e5852c3bd1@nixpkgs.nixlore.dev>
+In-Reply-To: <384976@nixpkgs.nixlore.dev>
+References: <384976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384976/commits/84e5852c3bd1441862dcb25ee57b36dcac26ba2d
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set the priority of `system.stateVersion` between `mkDefault` and `mkOptionDefault`.
-Since this is set unconditionally for test instrumentation purposes, and it is specifically set to:
+Set the priority of `system.stateVersion` between `mkDefault` and
+`mkOptionDefault`.
+Since this is set unconditionally for test instrumentation purposes, and
+it is specifically set to:
 ```
 Squelch warning about unset system.stateVersion
 ```
-it should be no problem to not conflict if someone if setting this option as `mkDefault`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+it should be no problem to not conflict if someone if setting this
+option as `mkDefault`.
 ---
+ nixos/modules/testing/test-instrumentation.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384976
-base-commit: a77cc593ab42893470140391e5f0f0372e551d4b
+diff --git a/nixos/modules/testing/test-instrumentation.nix b/nixos/modules/testing/test-instrumentation.nix
+index 208bf4f85488..1436e680c7e0 100644
+--- a/nixos/modules/testing/test-instrumentation.nix
++++ b/nixos/modules/testing/test-instrumentation.nix
+@@ -239,7 +239,7 @@ in
+     services.qemuGuest.package = pkgs.qemu_test.ga;
+ 
+     # Squelch warning about unset system.stateVersion
+-    system.stateVersion = lib.mkDefault lib.trivial.release;
++    system.stateVersion = (lib.mkOverride 1200) lib.trivial.release;
+   };
+ 
+ }

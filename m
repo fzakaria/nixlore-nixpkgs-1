@@ -1,17 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixForLinking: init
-Date: Tue, 25 Feb 2025 04:54:32 +0000
-Message-ID: <384099.c2680509372@nixpkgs.nixlore.dev>
-In-Reply-To: <384099@nixpkgs.nixlore.dev>
-References: <384099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport 384327 to release 24.11] warp-terminal: 0.2025.02.05.08.02.stable_03 ->0.2025.02.19.08.02.stable_05
+Date: Tue, 25 Feb 2025 06:07:20 +0000
+Message-ID: <384479.merged.1740463640@nixpkgs.nixlore.dev>
+In-Reply-To: <384479@nixpkgs.nixlore.dev>
+References: <384479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384099#issuecomment-2680509372
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384479
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> At a minimum, `nix` should be Nix, and the alias/metapackage should instead get the fresh new name.
-
-I don't believe anyone was suggesting anything but this. The idea is to simply make it clear which packages require access to the internal API of (deep breath) the package manager / build tool created in 2003 by Eelco Dolstra.
+Merged into release-24.11 as 6821c7b513be24477d4858e10f7b7075a7ac908f.

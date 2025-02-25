@@ -1,27 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] services/journald: Fix regression with containers, as well as associated tests
-Date: Tue, 25 Feb 2025 16:36:04 +0000
-Message-ID: <384924.rc1970145649@nixpkgs.nixlore.dev>
-In-Reply-To: <384924.rc1969405134@nixpkgs.nixlore.dev>
-References: <384924@nixpkgs.nixlore.dev> <384924.rc1969405134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.5.11 -> 0.5.12
+Date: Tue, 25 Feb 2025 16:38:34 +0000
+Message-ID: <385055.c2682607489@nixpkgs.nixlore.dev>
+In-Reply-To: <385055@nixpkgs.nixlore.dev>
+References: <385055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384924#discussion_r1970145649
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385055#issuecomment-2682607489
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-journal.nix b/nixos/tests/systemd-journal.nix
-> @@ -12,11 +12,17 @@ import ./make-test-python.nix (
-> [...]
-> +      security.audit.enable = true;
->        environment.systemPackages = [ pkgs.audit ];
-> +      boot.kernel.sysctl."kernel.printk_ratelimit" = 0;
-> +      boot.kernelParams = [ "audit_backlog_limit=8192" ];
->      };
->      nodes.journaldAudit = {
->        services.journald.audit = true;
-> +      security.audit.enable = true;
-
-We might even just wanna package the upstream systemd units 🤔
+Please disregard the latest nixpkgs-review; I think it is because of my builders restarted during the run. I am re-running locally and will post when I'm confident.

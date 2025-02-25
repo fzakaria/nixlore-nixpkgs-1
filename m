@@ -1,43 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esp-generate: 0.2.2 -> 0.3.0
-Date: Tue, 25 Feb 2025 19:01:43 +0000
-Message-ID: <385084.patch.a44bc57f3b39@nixpkgs.nixlore.dev>
-In-Reply-To: <385084@nixpkgs.nixlore.dev>
-References: <385084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium,chromedriver: 133.0.6943.126 -> 133.0.6943.141
+Date: Tue, 25 Feb 2025 19:15:10 +0000
+Message-ID: <385085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385084/commits/a44bc57f3b39521094e35cd6dda6c0ba603b4f93
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385085
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/es/esp-generate/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://chromereleases.googleblog.com/2025/02/stable-channel-update-for-desktop_25.html
 
-diff --git a/pkgs/by-name/es/esp-generate/package.nix b/pkgs/by-name/es/esp-generate/package.nix
-index 4636a241afbb..b19995034101 100644
---- a/pkgs/by-name/es/esp-generate/package.nix
-+++ b/pkgs/by-name/es/esp-generate/package.nix
-@@ -6,17 +6,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "esp-generate";
--  version = "0.2.2";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "esp-rs";
-     repo = "esp-generate";
-     rev = "v${version}";
--    hash = "sha256-qDlEI9cav2RSsYinIlW4VqmCtUW+vAgFJOE2miFAVVo=";
-+    hash = "sha256-Z+PsGx3Y2WZLO5QK5icI89YPOmY4p/RBMiYecEOfmwc=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-fBTJBHlbIvj1JYJBrtZdaIU1ztB3yE3LF6GxTfGXWTM=";
-+  cargoHash = "sha256-uvHZyvIcPLB1GW7EkJshAeGRI3xJZtN9kPrLhHGoojs=";
- 
-   meta = {
-     description = "Template generation tool to create no_std applications targeting Espressif's chips";
+This update includes 3 security fixes.
+
+CVEs:
+CVE-2025-0999 CVE-2025-1426 CVE-2025-1006
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385085
+base-commit: 2a06e66762721515e2b8af0b8523b8f72bdfcb8c

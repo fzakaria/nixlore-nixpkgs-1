@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-bigquery-storage: 2.27.0 -> 2.28.0
-Date: Tue, 25 Feb 2025 15:31:31 +0000
-Message-ID: <382220.merged.1740497491@nixpkgs.nixlore.dev>
-In-Reply-To: <382220@nixpkgs.nixlore.dev>
-References: <382220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cutemaze: 1.3.4 -> 1.3.5
+Date: Tue, 25 Feb 2025 18:41:48 +0000
+Message-ID: <382185.merged.1740508908@nixpkgs.nixlore.dev>
+In-Reply-To: <382185@nixpkgs.nixlore.dev>
+References: <382185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382220
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382185
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 552c092288946f22a8a049dd4850685e031aa939.
+Merged into master as f7d11492a12d60f622e5627f1f04d3f7e95fc81b.

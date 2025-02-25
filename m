@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goa: 3.19.1 -> 3.20.0
-Date: Tue, 25 Feb 2025 21:24:27 +0000
-Message-ID: <384107.merged.1740518667@nixpkgs.nixlore.dev>
-In-Reply-To: <384107@nixpkgs.nixlore.dev>
-References: <384107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] detekt: 1.23.7 -> 1.23.8
+Date: Tue, 25 Feb 2025 21:25:52 +0000
+Message-ID: <384092.r2642501492@nixpkgs.nixlore.dev>
+In-Reply-To: <384092@nixpkgs.nixlore.dev>
+References: <384092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384092#pullrequestreview-2642501492
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d031461e0f331344e80cfcde5c5180161100dd37.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

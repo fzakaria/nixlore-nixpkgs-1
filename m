@@ -1,15 +1,27 @@
-From: "patwid" <patwid@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-grpc-java: init at 1.68.1
-Date: Sun, 23 Feb 2025 15:39:50 +0000
-Message-ID: <355212.closed.1740325190@nixpkgs.nixlore.dev>
-In-Reply-To: <355212@nixpkgs.nixlore.dev>
-References: <355212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.{gdsfactory,kfactory,klayout,rectangle-packer,rectpack,ruamel-yaml-string}: init
+Date: Tue, 25 Feb 2025 08:45:36 +0000
+Message-ID: <355506.rc1969280472@nixpkgs.nixlore.dev>
+In-Reply-To: <355506.rc1966747149@nixpkgs.nixlore.dev>
+References: <355506@nixpkgs.nixlore.dev> <355506.rc1966747149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355212
-X-GitHub-Login: patwid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355506#discussion_r1969280472
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/gdsfactory/default.nix b/pkgs/development/python-modules/gdsfactory/default.nix
+> @@ -0,0 +1,105 @@
+> [...]
+> +  nativeCheckInputs = [
+> +    jsondiff
+> +    jsonschema
+> +    pytestCheckHook
+> +    pytest-regressions
+> +  ];
+> +
+> +  pythonRelaxDeps = [ "pydantic" ];
+
+With the proposed change, it seems to work fine.

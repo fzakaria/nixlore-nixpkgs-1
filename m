@@ -1,19 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmk-udev-rules: 0.23.3 -> 0.27.13
-Date: Tue, 25 Feb 2025 17:20:15 +0000
-Message-ID: <385013.r2641895498@nixpkgs.nixlore.dev>
-In-Reply-To: <385013@nixpkgs.nixlore.dev>
-References: <385013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libvisual: remove SDL dependency and refactor
+Date: Tue, 25 Feb 2025 17:24:07 +0000
+Message-ID: <384912.rc1970231736@nixpkgs.nixlore.dev>
+In-Reply-To: <384912.rc1969175973@nixpkgs.nixlore.dev>
+References: <384912@nixpkgs.nixlore.dev> <384912.rc1969175973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385013#pullrequestreview-2641895498
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384912#discussion_r1970231736
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/li/libvisual/package.nix b/pkgs/by-name/li/libvisual/package.nix
+> @@ -32,27 +35,26 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+>    configureFlags =
+> -    lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+> -      # Remove when 0.5.x is published.
+> -      "--disable-lv-tool"
+> -    ]
+> +    lib.optional (!withLvTool) "--disable-lv-tool"
+> +    ++ lib.optional (!withExamples) "--disable-examples"
 
-LGTM!
-
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+Done

@@ -1,49 +1,54 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.chex: 0.1.88 -> 0.1.89
-Date: Tue, 25 Feb 2025 17:35:03 +0000
-Message-ID: <385067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.chex: 0.1.88 -> 0.1.89
+Date: Tue, 25 Feb 2025 17:35:04 +0000
+Message-ID: <385067.patch.816609a2b737@nixpkgs.nixlore.dev>
+In-Reply-To: <385067@nixpkgs.nixlore.dev>
+References: <385067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385067/commits/816609a2b7372724cb6c11bcc34c6dc0823e7b16
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/deepmind/chex/compare/refs/tags/v0.1.88...v0.1.89
 
 Changelog: https://github.com/google-deepmind/chex/releases/tag/v0.1.89
-
-cc @ndl
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/chex/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385067
-base-commit: 6556932a220ea4dc87203b71024aa81f7e7fa125
+diff --git a/pkgs/development/python-modules/chex/default.nix b/pkgs/development/python-modules/chex/default.nix
+index d312d1114e28..8031710aad91 100644
+--- a/pkgs/development/python-modules/chex/default.nix
++++ b/pkgs/development/python-modules/chex/default.nix
+@@ -23,14 +23,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "chex";
+-  version = "0.1.88";
++  version = "0.1.89";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "deepmind";
+     repo = "chex";
+     tag = "v${version}";
+-    hash = "sha256-umRq+FZwyx1hz839ZibRTEFKjbBugrfUJuE8PagjqI4=";
++    hash = "sha256-eTEfmbpmwtCuphtOq0iHUT8zGfyQ4/aUorL4FQwcKBw=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -52,11 +52,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  # AttributeError: module 'unittest' has no attribute 'makeSuite'
+-  # https://github.com/google-deepmind/chex/issues/371
+-  # TODO: re-enable at next release
+-  doCheck = pythonOlder "3.13";
+-
+   meta = {
+     description = "Library of utilities for helping to write reliable JAX code";
+     homepage = "https://github.com/deepmind/chex";

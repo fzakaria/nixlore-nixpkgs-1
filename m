@@ -1,20 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Faye Duxovni" <duxovni@duxovni.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] navidrome: 0.54.3 -> 0.54.5
-Date: Tue, 25 Feb 2025 10:45:09 +0000
-Message-ID: <384978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] navidrome: 0.54.3 -> 0.54.5
+Date: Tue, 25 Feb 2025 10:45:10 +0000
+Message-ID: <384978.patch.b67c574c7adc@nixpkgs.nixlore.dev>
+In-Reply-To: <384978@nixpkgs.nixlore.dev>
+References: <384978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384978/commits/b67c574c7adcf7705105b0514571eb95387dd266
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #383996.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 33ab0a55ad0e3fe2b40339bdc3c46e3387a8a777)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/384978
-base-commit: 71799de9c4c78ae56572bd8e5875cf1f9a7e7af8
+ pkgs/by-name/na/navidrome/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/na/navidrome/package.nix b/pkgs/by-name/na/navidrome/package.nix
+index f09286b36b78..24d7b9898c5e 100644
+--- a/pkgs/by-name/na/navidrome/package.nix
++++ b/pkgs/by-name/na/navidrome/package.nix
+@@ -18,16 +18,16 @@
+ 
+ buildGo123Module rec {
+   pname = "navidrome";
+-  version = "0.54.3";
++  version = "0.54.5";
+ 
+   src = fetchFromGitHub {
+     owner = "navidrome";
+     repo = "navidrome";
+     rev = "v${version}";
+-    hash = "sha256-mOJSgX+1id8tZU8KVjWbf2LycrzdudhUV/9pxKa4yHw=";
++    hash = "sha256-74sN2qZVjsD5i3BkJKYcpL3vZsVIg0H5RI70oRdZpi0=";
+   };
+ 
+-  vendorHash = "sha256-LpSmSbReQ3yHFvHhN/LERWQjf72/ELTjk4qhO4lyzW0=";
++  vendorHash = "sha256-bI0iDhATvNylKnI81eeUpgsm8YqySPyinPgBbcO0y4I=";
+ 
+   npmRoot = "ui";
+ 

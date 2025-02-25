@@ -1,46 +1,48 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.github.copilot{-,-chat}: 1.{266.1363 -> 275.0}, 0.24.202502{0602 -> 1302}
-Date: Tue, 25 Feb 2025 12:03:42 +0000
-Message-ID: <384899.c2681738179@nixpkgs.nixlore.dev>
-In-Reply-To: <384899@nixpkgs.nixlore.dev>
-References: <384899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fuse-archive: 0.1.14 -> 1.10
+Date: Tue, 25 Feb 2025 12:07:44 +0000
+Message-ID: <384994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384899#issuecomment-2681738179
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384994
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, thanks for the quick merge! Also, thanks for leaving that comment (https://github.com/NixOS/nixpkgs/commit/217d1f4de52b96fdc28e6b48c4559ec7d19c9d75) 
-about `nix run nixpkgs#vsce --show github.copilot --json` because I had no
-idea how to update VSCode extensions and was wondering how people do it, and
-that comment helped me out a lot!
+Resolves #384977
+https://github.com/google/fuse-archive/releases/tag/v1.10
 
-> We should try to find something equivalent with jq
+## Things done
 
-I got you! We can do with `jq` by doing it like this:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```bash
-nix run nixpkgs#vsce -- show github.copilot --json | jq 'first(
-  .versions[] |
-  select(
-    (.properties // []) | any(
-      .key == "Microsoft.VisualStudio.Code.Engine" and 
-      .value == "^1.97.0"
-    )
-  )
-) | .version'
-```
+---
 
-_I don't really know `jq` that well and don't use it often, so let me know if
-there's a better way to parse this!_
+Add a :+1: [reaction] to [pull requests you find important].
 
-> We should do an update script based on it!
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-I like the idea and will look into creating one. I imagine the script would be
-a Bash script, where the first argument is the extension name and the second is
-the VSCode version. I timed both Nushell and Bash, and they took the same time
-to retrieve the version, so it should be in Bash IMO
-
-Any help is welcome!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/384994
+base-commit: b56714751a891d9b56f26550fa515bddacf7feff

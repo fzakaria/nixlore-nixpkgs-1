@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsStatic.haskell.compiler.*: unable to install any compiler that is newer than ghc948
-Date: Mon, 24 Feb 2025 17:41:40 +0000
-Message-ID: <382735.c2679204534@nixpkgs.nixlore.dev>
-In-Reply-To: <382735@nixpkgs.nixlore.dev>
-References: <382735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftop: 0.5.2 -> 0.6.0
+Date: Tue, 25 Feb 2025 07:37:27 +0000
+Message-ID: <382706.r2639859863@nixpkgs.nixlore.dev>
+In-Reply-To: <382706@nixpkgs.nixlore.dev>
+References: <382706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382735#issuecomment-2679204534
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382706#pullrequestreview-2639859863
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can just exchange wherever you use `pkgsStatic.haskellPackages` for `pkgsStatic.haskell.packages.native-bignum.ghc96` which is the equivalent for 9.6.*.
+Approved.
+
+Nice, there is a new `--version ` flag, so we could use this for `passthru.tests.version`.
+
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>

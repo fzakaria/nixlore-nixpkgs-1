@@ -1,15 +1,15 @@
-From: "jcdickinson" <jcdickinson@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kikit: 1.7.0 -> 1.7.1, use newer `pyproject = true`
-Date: Tue, 25 Feb 2025 20:18:35 +0000
-Message-ID: <385032.c2683191874@nixpkgs.nixlore.dev>
-In-Reply-To: <385032@nixpkgs.nixlore.dev>
-References: <385032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] air-formatter: init at 0.4.0
+Date: Tue, 25 Feb 2025 20:22:32 +0000
+Message-ID: <384848.c2683199766@nixpkgs.nixlore.dev>
+In-Reply-To: <384848@nixpkgs.nixlore.dev>
+References: <384848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385032#issuecomment-2683191874
-X-GitHub-Login: jcdickinson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384848#issuecomment-2683199766
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing with my kicad9 branch shows that `openscad` is needed in `nativeCheckInputs`. I'm not sure if that's going to impact this PR.
+@jbedo @b-rodrigues @detroyejr  wanna give it a spin?

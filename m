@@ -1,52 +1,21 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "YvanDaSilva" <YvanDaSilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] ddnet: fix licenses
-Date: Tue, 25 Feb 2025 14:13:35 +0000
-Message-ID: <385026.patch.8a031ae182bd@nixpkgs.nixlore.dev>
-In-Reply-To: <385026@nixpkgs.nixlore.dev>
-References: <385026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bento: 1.5.0 -> 1.5.1
+Date: Tue, 25 Feb 2025 14:14:21 +0000
+Message-ID: <385007.c2682114510@nixpkgs.nixlore.dev>
+In-Reply-To: <385007@nixpkgs.nixlore.dev>
+References: <385007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385026/commits/8a031ae182bd3a8b321140e5e5252769fd85b8ef
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385007#issuecomment-2682114510
+X-GitHub-Login: YvanDaSilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/ddnet/ddnet/blob/33ae91335044b95bf28d9b753e6c8a20baa04eeb/license.txt
+@genga898 ok, done updated the nix file.
+Had to add proxyVendor as it was generating two different hashes for different platforms.
+This is why CI was failing.
 
-Upstream code is licensed under zlib, some assets are CC-BY-SA-3.0 and
-fonts are OFL-1.1
+see: https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/go.section.md#proxyvendor-var-go-proxyvendor
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/dd/ddnet/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/dd/ddnet/package.nix b/pkgs/by-name/dd/ddnet/package.nix
-index d4db65ba9c74..4753f06e7894 100644
---- a/pkgs/by-name/dd/ddnet/package.nix
-+++ b/pkgs/by-name/dd/ddnet/package.nix
-@@ -116,7 +116,7 @@ stdenv.mkDerivation rec {
-     install_name_tool -change "$out/lib/libsteam_api.dylib" "$out/lib/ddnet/libsteam_api.dylib" "$out/bin/DDNet"
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Teeworlds modification with a unique cooperative gameplay";
-     longDescription = ''
-       DDraceNetwork (DDNet) is an actively maintained version of DDRace,
-@@ -126,8 +126,12 @@ stdenv.mkDerivation rec {
-       design your own maps, or run your own server.
-     '';
-     homepage = "https://ddnet.org";
--    license = licenses.asl20;
--    maintainers = with maintainers; [
-+    license = with lib.licenses; [
-+      zlib
-+      ofl
-+      cc-by-sa-30
-+    ];
-+    maintainers = with lib.maintainers; [
-       lom
-       ncfavier
-       Scrumplex
+I tested on darwin, it builds fine still.

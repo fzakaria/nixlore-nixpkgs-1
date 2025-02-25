@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.bsdiff4: 1.2.5 -> 1.2.6
-Date: Tue, 25 Feb 2025 15:12:48 +0000
-Message-ID: <385041.patch.3a637b7352b4@nixpkgs.nixlore.dev>
-In-Reply-To: <385041@nixpkgs.nixlore.dev>
-References: <385041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/h2o: TLS recommendations
+Date: Tue, 25 Feb 2025 15:13:39 +0000
+Message-ID: <384730.rc1969987707@nixpkgs.nixlore.dev>
+In-Reply-To: <384730.rc1969605371@nixpkgs.nixlore.dev>
+References: <384730@nixpkgs.nixlore.dev> <384730.rc1969605371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385041/commits/3a637b7352b4c18bde1e076d4203dfe0c7148fcd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384730#discussion_r1969987707
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bsdiff4/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/tests/web-servers/h2o/tls-recommendations.nix b/nixos/tests/web-servers/h2o/tls-recommendations.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +                openssl = pkgs.openssl_legacy;
+> +              }
+> +          );
+> +          defaultTLSRecommendations = recommendations;
+> +          hosts = {
+> +            "${domain}" = {
+> +              tls = {
+> +                inherit port recommendations;
 
-diff --git a/pkgs/development/python-modules/bsdiff4/default.nix b/pkgs/development/python-modules/bsdiff4/default.nix
-index 5d3bf14d7506..26229e3b9e5d 100644
---- a/pkgs/development/python-modules/bsdiff4/default.nix
-+++ b/pkgs/development/python-modules/bsdiff4/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "bsdiff4";
--  version = "1.2.5";
-+  version = "1.2.6";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-zdg/gg7Ljx72ek5fCxUsYdMnyver81qpp2NBORWyE2g=";
-+    hash = "sha256-KrV9AaeLOeKeWszJz+rUEwmC3tncy8QmG9DpxR1rdR0=";
-   };
- 
-   pythonImportsCheck = [ "bsdiff4" ];
+The tests aren’t about ‘did I fold my attrs correctly’ but rather that TLS version & cipher suites are added/removed & that by changing the recommendation level, will support different platforms. cURL is called with different TLS version & with different cipher suites. We can see in the ‘modern’ (Firefox 27, Android 4.4.2, OpenSSL 1.0.1, etc.) we can’t even use TLSv1.2. There are however legitimate reasons to be targeting & support really old systems depending on user base & security.

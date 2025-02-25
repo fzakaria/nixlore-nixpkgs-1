@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] consul-template: 0.39.1 -> 0.40.0
-Date: Mon, 24 Feb 2025 14:42:48 +0000
-Message-ID: <382036.merged.1740408168@nixpkgs.nixlore.dev>
-In-Reply-To: <382036@nixpkgs.nixlore.dev>
-References: <382036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ipylab: init at 1.0.0
+Date: Tue, 25 Feb 2025 15:36:17 +0000
+Message-ID: <381707.c2682402879@nixpkgs.nixlore.dev>
+In-Reply-To: <381707@nixpkgs.nixlore.dev>
+References: <381707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382036
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381707#issuecomment-2682402879
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49758c22f7d2fd5a4cc5f94eae8183d1223aeebd.
+> > Not sure I understand? The archive is the same for all architectures.
+> 
+> You are right. The file is there indeed. But for some reason the import fails.
+
+The mystery has been partially solved, by ensuring we run the version hook it consistently works on Linux and Darwin: https://github.com/NixOS/nixpkgs/pull/385045

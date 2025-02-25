@@ -1,15 +1,26 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] k3s_1_31: 1.31.4+k3s1 -> 1.31.5+k3s1
-Date: Tue, 25 Feb 2025 18:06:54 +0000
-Message-ID: <384849.merged.1740506814@nixpkgs.nixlore.dev>
-In-Reply-To: <384849@nixpkgs.nixlore.dev>
-References: <384849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-public-proxy: 1.7.2 -> 1.7.3
+Date: Tue, 25 Feb 2025 18:08:58 +0000
+Message-ID: <384624.c2682889667@nixpkgs.nixlore.dev>
+In-Reply-To: <384624@nixpkgs.nixlore.dev>
+References: <384624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384849
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384624#issuecomment-2682889667
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as cfdc13a584f0bdade36a4792c05d2585dd193895.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384624`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- immich-public-proxy

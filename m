@@ -1,19 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "s-and-witch" <s-and-witch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftop: 0.5.2 -> 0.6.0
-Date: Tue, 25 Feb 2025 07:37:27 +0000
-Message-ID: <382706.r2639859863@nixpkgs.nixlore.dev>
-In-Reply-To: <382706@nixpkgs.nixlore.dev>
-References: <382706@nixpkgs.nixlore.dev>
+Subject: Re: pkgsStatic.haskell.compiler.*: unable to install any compiler that is newer than ghc948
+Date: Tue, 25 Feb 2025 07:44:59 +0000
+Message-ID: <382735.c2680982414@nixpkgs.nixlore.dev>
+In-Reply-To: <382735@nixpkgs.nixlore.dev>
+References: <382735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382706#pullrequestreview-2639859863
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382735#issuecomment-2680982414
+X-GitHub-Login: s-and-witch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Nice, there is a new `--version ` flag, so we could use this for `passthru.tests.version`.
-
-Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
+Well, I don't understand, how that's supposed to work with non-haskell (C) dependencies.

@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makemkv: 1.17.8 -> 1.17.9
-Date: Tue, 25 Feb 2025 18:02:51 +0000
-Message-ID: <384221.merged.1740506571@nixpkgs.nixlore.dev>
-In-Reply-To: <384221@nixpkgs.nixlore.dev>
-References: <384221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tclPackages.frink: init at 2.2.2p4
+Date: Tue, 25 Feb 2025 18:07:15 +0000
+Message-ID: <384219.c2682885590@nixpkgs.nixlore.dev>
+In-Reply-To: <384219@nixpkgs.nixlore.dev>
+References: <384219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384221
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384219#issuecomment-2682885590
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03aafcd3d34552443b4505323dd0d97221817842.
+Frick-tcl is fine, I'll push a new version when I get a chance.

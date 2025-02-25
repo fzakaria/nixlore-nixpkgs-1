@@ -1,40 +1,39 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] mirtk: vtk -> vtk_9_2
-Date: Tue, 25 Feb 2025 18:36:05 +0000
-Message-ID: <385080.patch.8a975c6a46f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] elmerfem: unstable-2023-09-18 -> unstable-2025-04-25
+Date: Tue, 25 Feb 2025 18:36:06 +0000
+Message-ID: <385080.patch.e18ef14bec30@nixpkgs.nixlore.dev>
 In-Reply-To: <385080@nixpkgs.nixlore.dev>
 References: <385080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385080/commits/8a975c6a46f1210af75fa9e4c450149306ed7768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385080/commits/e18ef14bec309698751cf3fb3147f9ecf04629c5
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/science/biology/mirtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/el/elmerfem/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/biology/mirtk/default.nix b/pkgs/development/libraries/science/biology/mirtk/default.nix
-index 6726fe3002bf..86bf1a1a93b7 100644
---- a/pkgs/development/libraries/science/biology/mirtk/default.nix
-+++ b/pkgs/development/libraries/science/biology/mirtk/default.nix
-@@ -9,7 +9,7 @@
-   libGLU,
-   fltk,
-   itk,
--  vtk,
-+  vtk_9_2,
-   zlib,
-   tbb,
- }:
-@@ -59,7 +59,7 @@ stdenv.mkDerivation {
-     libGLU
-     python3
-     tbb
--    vtk
-+    vtk_9_2
-     zlib
-   ];
+diff --git a/pkgs/by-name/el/elmerfem/package.nix b/pkgs/by-name/el/elmerfem/package.nix
+index 69f74962be25..87a43771b73d 100644
+--- a/pkgs/by-name/el/elmerfem/package.nix
++++ b/pkgs/by-name/el/elmerfem/package.nix
+@@ -20,13 +20,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "elmerfem";
+-  version = "unstable-2023-09-18";
++  version = "unstable-2025-04-25";
  
+   src = fetchFromGitHub {
+     owner = "elmercsc";
+     repo = "elmerfem";
+-    rev = "0fcced06f91c93f44557efd6a5f10b2da5c7066c";
+-    hash = "sha256-UuARDYW7D3a4dB6I86s2Ed5ecQxc+Y/es3YIeF2VyTc=";
++    rev = "3d195587c8ac0d495151eadb7c540dcd81418af6";
++    hash = "sha256-xlCgAuij1plg6wK8vzzLqucl2YOqUSPyAYk9o3T7Atk=";
+   };
+ 
+   hardeningDisable = [ "format" ];

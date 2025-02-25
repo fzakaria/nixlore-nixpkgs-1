@@ -1,25 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fractal: save memory by building without debug symbols
-Date: Tue, 25 Feb 2025 12:28:26 +0000
-Message-ID: <384790.rc1969674296@nixpkgs.nixlore.dev>
-In-Reply-To: <384790.rc1967933041@nixpkgs.nixlore.dev>
-References: <384790@nixpkgs.nixlore.dev> <384790.rc1967933041@nixpkgs.nixlore.dev>
+Date: Tue, 25 Feb 2025 12:28:45 +0000
+Message-ID: <384790.merged.1740486525@nixpkgs.nixlore.dev>
+In-Reply-To: <384790@nixpkgs.nixlore.dev>
+References: <384790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384790#discussion_r1969674296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384790
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/fractal/package.nix b/pkgs/by-name/fr/fractal/package.nix
-> @@ -45,6 +45,12 @@ stdenv.mkDerivation rec {
->      hash = "sha256-e3IW8D4aLU6d36ErUHDUDiXF1lN4HCn5OCX6GwaT3iQ=";
->    };
->  
-> +  # Disable debug symbols in release builds
-> +  # The debug symbols are stripped afterwards anyways, and building with them requires extra memory
-> +  postPatch = ''
-> +    substituteInPlace Cargo.toml --replace-fail "debug = true" "#debug = true"
-
-Thanks!
+Merged into master as 8b6adca5fc62dfa7a768d03b0534bdae6ac0305a.

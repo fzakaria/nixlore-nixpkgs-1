@@ -1,42 +1,29 @@
-From: "vkryachko" <vkryachko@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firebase tools: 13.30.0 -> 13.31.2
-Date: Tue, 25 Feb 2025 15:12:03 +0000
-Message-ID: <382118.c2682326441@nixpkgs.nixlore.dev>
-In-Reply-To: <382118@nixpkgs.nixlore.dev>
-References: <382118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.picos: 2.5.1 -> 2.6.0
+Date: Tue, 25 Feb 2025 15:15:42 +0000
+Message-ID: <382263.c2682337684@nixpkgs.nixlore.dev>
+In-Reply-To: <382263@nixpkgs.nixlore.dev>
+References: <382263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382118#issuecomment-2682326441
-X-GitHub-Login: vkryachko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382263#issuecomment-2682337684
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @joehan could you review [firebase/firebase-tools#8253](https://github.com/firebase/firebase-tools/pull/8253) ? If it looks good, I can fettchpatch or bump this to the release containing it.
+## `nixpkgs-review` result
 
-Hi @sarahec , thanks for taking a look at this issue. I am wondering how have you arrived at this patch? Was it a manual change? if not, would be very interested to know how you did it and not recreating the lock file from scratch :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Also running `npm i` on your change results in this diff, worth including?
+Command: `nixpkgs-review pr 382263`
 
-```diff
---- a/npm-shrinkwrap.json
-+++ b/npm-shrinkwrap.json
-@@ -21059,6 +21059,8 @@
-           "integrity": "sha512-hTdwr+7yYNIT5n4AMYp85KA6yw2Va0FLa3Rguvbpa4W3I5x>
-           "dev": true,
-           "requires": {
-+            "ajv": "^8.17.1",
-+            "ajv-formats": "3.0.1",
-             "tslib": "^1.9.0"
-           }
-         },
-@@ -24875,7 +24877,7 @@
-       "resolved": "https://registry.npmjs.org/ajv-formats/-/ajv-formats-3.0.1.>
-       "integrity": "sha512-8iUql50EUR+uUcdRQ3HDqa6EVyo3docL8g5WJ3FNcWmu62IbkGU>
-       "requires": {
--        "ajv": "^8.0.0"
-+        "ajv": "^8.17.1"
-       }
-     },
-     "ansi-align": {
-```
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.picos
+- python312Packages.picos.dist
+- python313Packages.picos
+- python313Packages.picos.dist

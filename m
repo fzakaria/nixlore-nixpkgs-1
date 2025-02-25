@@ -1,62 +1,105 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edk2: 202411 -> 202502
-Date: Tue, 25 Feb 2025 15:27:45 +0000
-Message-ID: <385043.patch.59d6c1268a1e@nixpkgs.nixlore.dev>
-In-Reply-To: <385043@nixpkgs.nixlore.dev>
-References: <385043@nixpkgs.nixlore.dev>
+Subject: k3d: failed to find cpuset cgroup (v2)
+Date: Tue, 25 Feb 2025 15:28:17 +0000
+Message-ID: <385044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385043/commits/59d6c1268a1ec26d23841fbe25f905d72f25b05b
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385044
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tianocore/edk2/releases/tag/edk2-stable202502
----
- pkgs/by-name/ed/edk2/package.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ed/edk2/package.nix b/pkgs/by-name/ed/edk2/package.nix
-index b552a7675fe1..960869fbd2ef 100644
---- a/pkgs/by-name/ed/edk2/package.nix
-+++ b/pkgs/by-name/ed/edk2/package.nix
-@@ -34,14 +34,14 @@ let
- 
-   edk2 = stdenv.mkDerivation {
-     pname = "edk2";
--    version = "202411";
-+    version = "202502";
- 
-     srcWithVendoring = fetchFromGitHub {
-       owner = "tianocore";
-       repo = "edk2";
-       rev = "edk2-stable${edk2.version}";
-       fetchSubmodules = true;
--      hash = "sha256-KYaTGJ3DHtWbPEbP+n8MTk/WwzLv5Vugty/tvzuEUf0=";
-+      hash = "sha256-iobC0CeWSylS9sLuXOqAmL36hl/tY+IedT/I3xQ80Ag=";
+- Unstable (25.05)
+
+### Describe the bug
+
+When creating a cluster, k3d will get stuck during node startup:
+
+```bash
+INFO[0029] Starting cluster 'mycluster'
+INFO[0029] Starting servers...
+INFO[0029] Starting node 'k3d-mycluster-server-0'
+```
+
+Looking at `docker logs k3d-mycluster-server-0`, you will find:
+
+```bash
+time="2025-02-25T15:10:30Z" level=info msg="Wrote kubeconfig /output/kubeconfig.yaml"
+time="2025-02-25T15:10:30Z" level=info msg="Run: k3s kubectl"
+time="2025-02-25T15:10:30Z" level=fatal msg="Error: failed to find cpuset cgroup (v2)"
+E0225 15:10:30.123340     126 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:6443/api?timeout=32s\": dial tcp 127.0.0.1:6443: connect: connection refused"
+```
+
+### Steps to reproduce
+
+1. Set up Docker and k3d in your `configuration.nix`:
+
+   ```nix
+   { pkgs, ... }:
+   {
+     virtualisation.docker.rootless = {
+       enable = true;
+       setSocketVariable = true;
      };
- 
-     src = applyPatches {
-@@ -62,18 +62,16 @@ let
-         })
-       ];
- 
--      # EDK2 is currently working on OpenSSL 3.3.x support. Use buildpackages.openssl again,
--      # when "https://github.com/tianocore/edk2/pull/6167" is merged.
-       postPatch = ''
--        # We don't want EDK2 to keep track of OpenSSL, they're frankly bad at it.
-+        # de-vendor OpenSSL
-         rm -r CryptoPkg/Library/OpensslLib/openssl
-         mkdir -p CryptoPkg/Library/OpensslLib/openssl
-         (
-         cd CryptoPkg/Library/OpensslLib/openssl
--        tar --strip-components=1 -xf ${buildPackages.openssl_3.src}
-+        tar --strip-components=1 -xf ${buildPackages.openssl.src}
- 
-         # Apply OpenSSL patches.
--        ${lib.pipe buildPackages.openssl_3.patches [
-+        ${lib.pipe buildPackages.openssl.patches [
-           (builtins.filter (
-             patch:
-             !builtins.elem (baseNameOf patch) [
+
+     environment.systemPackages = with pkgs; [ k3d ];
+   }
+   ```
+3. Run `k3d cluster create mycluster`
+
+### Expected behaviour
+
+k3d should be able to start the node
+
+### Relevant log output
+
+```console
+time="2025-02-25T15:10:30Z" level=info msg="Wrote kubeconfig /output/kubeconfig.yaml"
+time="2025-02-25T15:10:30Z" level=info msg="Run: k3s kubectl"
+time="2025-02-25T15:10:30Z" level=fatal msg="Error: failed to find cpuset cgroup (v2)"
+E0225 15:10:30.123340     126 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:6443/api?timeout=32s\": dial tcp 127.0.0.1:6443: connect: connection refused"
+```
+
+### Additional context
+
+There's a relevant issue opened upstream:
+
+- https://github.com/k3d-io/k3d/discussions/1422
+
+But no solutions. A common solution to this problem is to set certain kernel params such as `cgroup_enable`, but those params are exclusive to Raspberry Pi devices which I am not currently using.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.14, NixOS, 25.05 (Warbler), 25.05.20250218.73cf49b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/nix/store/kdynjy1mbgkdg4p196v9gx6ljpf7q4nk-source`
+
+### Notify maintainers
+
+@kuznero @jlesquembre @ngerstle @06kellyjac @ricochet
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/385044

@@ -1,15 +1,17 @@
-From: "mhanberg" <mhanberg@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] optifine: 1.21.3_HD_U_J2 -> 1.21.4_HD_U_J3
-Date: Tue, 25 Feb 2025 14:18:34 +0000
-Message-ID: <383243.c2682127001@nixpkgs.nixlore.dev>
-In-Reply-To: <383243@nixpkgs.nixlore.dev>
-References: <383243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitsi-excalidraw: 21 -> 22
+Date: Tue, 25 Feb 2025 19:00:25 +0000
+Message-ID: <383065.r2642135468@nixpkgs.nixlore.dev>
+In-Reply-To: <383065@nixpkgs.nixlore.dev>
+References: <383065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383243#issuecomment-2682127001
-X-GitHub-Login: mhanberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383065#pullrequestreview-2642135468
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this be merged?
+Changes requested.
+
+hash not updated

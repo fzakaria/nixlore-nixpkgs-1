@@ -1,16 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "xaiyadev" <xaiyadev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using `finalAttrs.src.tag` breaks if `src` is overriden to use `rev`
-Date: Mon, 24 Feb 2025 10:51:45 +0000
-Message-ID: <367739.c2678054539@nixpkgs.nixlore.dev>
-In-Reply-To: <367739@nixpkgs.nixlore.dev>
-References: <367739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bewcloud: init at 1.4.11
+Date: Tue, 25 Feb 2025 15:44:18 +0000
+Message-ID: <367913.c2682436845@nixpkgs.nixlore.dev>
+In-Reply-To: <367913@nixpkgs.nixlore.dev>
+References: <367913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367739#issuecomment-2678054539
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367913#issuecomment-2682436845
+X-GitHub-Login: xaiyadev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be nice to agree on a consensus on the `${src.tag}` vs `v${finalAttrs.version}`.
-I think that @dotlambda is more favorable to `src.tag` and @Atemu to `version`.
+Is this already pushable or why is it a draft?
+Would love to add this to my own server

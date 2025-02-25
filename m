@@ -1,54 +1,47 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] osu-lazer: 2025.221.0 -> 2025.225.0
-Date: Tue, 25 Feb 2025 14:45:03 +0000
-Message-ID: <385031.patch.e42d16522da2@nixpkgs.nixlore.dev>
-In-Reply-To: <385031@nixpkgs.nixlore.dev>
-References: <385031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kikit: 1.7.0 -> 1.7.1, use newer `pyproject = true`
+Date: Tue, 25 Feb 2025 14:48:10 +0000
+Message-ID: <385032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385031/commits/e42d16522da24285ef741630b468f5ab4d29639f
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385032
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osu-lazer/deps.json   | 4 ++--
- pkgs/by-name/os/osu-lazer/package.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Changelog: https://github.com/yaqwsx/KiKit/releases/tag/v1.7.1
 
-diff --git a/pkgs/by-name/os/osu-lazer/deps.json b/pkgs/by-name/os/osu-lazer/deps.json
-index ce6fb6cc51cd..b0dd10e0c408 100644
---- a/pkgs/by-name/os/osu-lazer/deps.json
-+++ b/pkgs/by-name/os/osu-lazer/deps.json
-@@ -651,8 +651,8 @@
-   },
-   {
-     "pname": "ppy.osu.Framework",
--    "version": "2025.220.1",
--    "hash": "sha256-nzEZ6c0woNWxhbwu4kyMwxQy20TElqFgK0ugZWFqgCo="
-+    "version": "2025.225.0",
-+    "hash": "sha256-XXqNC/nzUb/mEKy7SzVBQnE2VsOwQiCFhH700/LDblc="
-   },
-   {
-     "pname": "ppy.osu.Framework.NativeLibs",
-diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
-index 6bc9a663ad8b..06435097d2e8 100644
---- a/pkgs/by-name/os/osu-lazer/package.nix
-+++ b/pkgs/by-name/os/osu-lazer/package.nix
-@@ -21,13 +21,13 @@
- 
- buildDotnetModule rec {
-   pname = "osu-lazer";
--  version = "2025.221.0";
-+  version = "2025.225.0";
- 
-   src = fetchFromGitHub {
-     owner = "ppy";
-     repo = "osu";
-     tag = version;
--    hash = "sha256-94+l3J0VjQ1mnvmRwVzy/wZPIsyc2aYIx/1Tp79oPbQ=";
-+    hash = "sha256-iqIzspQn1W+Qd5lCkuVknog8I2BEBLdO46Pw+j0H1zc=";
-   };
- 
-   projectFile = "osu.Desktop/osu.Desktop.csproj";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385032
+base-commit: 4631334a92a635e6d3fcdcd9a9134b70f8242967

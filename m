@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bzflag: 2.4.26 -> 2.4.28
-Date: Tue, 25 Feb 2025 19:23:37 +0000
-Message-ID: <385009.merged.1740511417@nixpkgs.nixlore.dev>
-In-Reply-To: <385009@nixpkgs.nixlore.dev>
-References: <385009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanata: fix darwin build
+Date: Tue, 25 Feb 2025 19:29:49 +0000
+Message-ID: <384944.c2683071451@nixpkgs.nixlore.dev>
+In-Reply-To: <384944@nixpkgs.nixlore.dev>
+References: <384944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385009
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384944#issuecomment-2683071451
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b095fa5e1f59dfdcabc59bb88b4cb32d37863850.
+~~`nixpkgs-review` says this builds `kanata-with-cmd`, but I can't find that anywhere in /nix/store. Is it being built correctly?~~ Nevermind, I confirmed it builds the `cmd` variant.
+
+LGTM.

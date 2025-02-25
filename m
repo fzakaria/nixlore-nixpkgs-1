@@ -1,47 +1,161 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "Paul TREHIOU" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] radarr: build from source
-Date: Tue, 25 Feb 2025 10:31:24 +0000
-Message-ID: <384974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] servarr-ffmpeg: init at 5.1.4
+Date: Tue, 25 Feb 2025 10:31:25 +0000
+Message-ID: <384974.patch.cc80c8881bb2@nixpkgs.nixlore.dev>
+In-Reply-To: <384974@nixpkgs.nixlore.dev>
+References: <384974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384974/commits/cc80c8881bb2030d3bd6b6411fe5945df87bd819
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adapted from the Sonarr build scripts.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/se/servarr-ffmpeg/package.nix | 113 +++++++++++++++++++++
+ pkgs/by-name/so/sonarr/package.nix         |   4 +-
+ 2 files changed, 115 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/se/servarr-ffmpeg/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/384974
-base-commit: 4894ec50a8e1d2b0fb25b4a3c5ca3db7e4263ebc
+diff --git a/pkgs/by-name/se/servarr-ffmpeg/package.nix b/pkgs/by-name/se/servarr-ffmpeg/package.nix
+new file mode 100644
+index 000000000000..ecc496b163d9
+--- /dev/null
++++ b/pkgs/by-name/se/servarr-ffmpeg/package.nix
+@@ -0,0 +1,113 @@
++{
++  ffmpeg-headless,
++  fetchFromGitHub,
++  fetchpatch2,
++  lib,
++}:
++
++let
++  version = "5.1.4";
++in
++
++(ffmpeg-headless.override {
++  inherit version; # Important! This sets the ABI.
++
++  # Fetch commit hash from this repository: https://github.com/Servarr/ffmpeg-build
++  # Compare build logs to upstream logs here: https://dev.azure.com/Servarr/Servarr/_build?definitionId=15
++  source = fetchFromGitHub {
++    owner = "Servarr";
++    repo = "FFmpeg";
++    rev = "e9230b4c9027435dd402a68833f144643a3df43a";
++    hash = "sha256-oMIblMOnnYpKvYeleCZpFZURGVc3fDAlYpOJu+u7HkU=";
++  };
++
++  buildFfmpeg = false;
++  buildFfplay = false;
++  buildAvdevice = false;
++  buildAvfilter = false;
++  buildPostproc = false;
++  buildSwresample = false;
++  buildSwscale = false;
++
++  withAlsa = false;
++  withAmf = false;
++  withAom = false;
++  withAss = false;
++  withBluray = false;
++  withBzlib = false;
++  withCudaLLVM = false;
++  withCuvid = false;
++  withDrm = false;
++  withNvcodec = false;
++  withFontconfig = false;
++  withFreetype = false;
++  withFribidi = false;
++  withGnutls = false;
++  withIconv = false;
++  withLzma = false;
++  withMp3lame = false;
++  withOpencl = false;
++  withOpenjpeg = false;
++  withOpenmpt = false;
++  withOpus = false;
++  withRist = false;
++  withSoxr = false;
++  withSpeex = false;
++  withSrt = false;
++  withSsh = false;
++  withSvtav1 = false;
++  withTheora = false;
++  withV4l2 = false;
++  withVaapi = false;
++  withVidStab = false;
++  withVorbis = false;
++  withVpx = false;
++  withVulkan = false;
++  withWebp = false;
++  withX264 = false;
++  withX265 = false;
++  withXml2 = false;
++  withXvid = false;
++  withZimg = false;
++  withZlib = false;
++  withZvbi = false;
++}).overrideAttrs
++  (old: {
++    pname = "servarr-ffmpeg";
++
++    patches = old.patches ++ [
++      (fetchpatch2 {
++        name = "fix_build_failure_due_to_libjxl_version_to_new";
++        url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/75b1a555a70c178a9166629e43ec2f6250219eb2";
++        hash = "sha256-+2kzfPJf5piim+DqEgDuVEEX5HLwRsxq0dWONJ4ACrU=";
++      })
++    ];
++
++    configureFlags = old.configureFlags ++ [
++      "--extra-version=Servarr"
++
++      # https://github.com/Servarr/ffmpeg-build/blob/bc29af6f0bf84bf9253d4d462611b1dc31ee688e/common.sh#L15-L45
++
++      # Disable unused functionnalities
++      "--disable-encoders"
++      "--disable-muxers"
++      "--disable-protocols"
++      "--disable-bsfs"
++
++      # FFMpeg options - enable what we need
++      "--enable-protocol=file"
++      "--enable-bsf=av1_frame_split"
++      "--enable-bsf=av1_frame_merge"
++      "--enable-bsf=av1_metadata"
++    ];
++
++    doCheck = false;
++
++    meta = {
++      inherit (old.meta) license;
++      mainProgram = "ffprobe";
++      description = "${old.meta.description} (Servarr fork)";
++      homepage = "https://github.com/Servarr/FFmpeg";
++      maintainers = with lib.maintainers; [ nyanloutre ];
++    };
++  })
+diff --git a/pkgs/by-name/so/sonarr/package.nix b/pkgs/by-name/so/sonarr/package.nix
+index ae45fb817bff..1c8d1b624813 100644
+--- a/pkgs/by-name/so/sonarr/package.nix
++++ b/pkgs/by-name/so/sonarr/package.nix
+@@ -6,7 +6,7 @@
+   dotnetCorePackages,
+   sqlite,
+   withFFmpeg ? true, # replace bundled ffprobe binary with symlink to ffmpeg package.
+-  ffmpeg,
++  servarr-ffmpeg,
+   fetchYarnDeps,
+   yarn,
+   fixup-yarn-lock,
+@@ -72,7 +72,7 @@ buildDotnetModule {
+     hash = "sha256-YkBFvv+g4p22HdM/GQAHVGGW1yLYGWpNtRq7+QJiLIw=";
+   };
+ 
+-  ffprobe = lib.optionalDrvAttr withFFmpeg (lib.getExe' ffmpeg "ffprobe");
++  ffprobe = lib.optionalDrvAttr withFFmpeg (lib.getExe' servarr-ffmpeg "ffprobe");
+ 
+   postConfigure = ''
+     yarn config --offline set yarn-offline-mirror "$yarnOfflineCache"

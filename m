@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiohttp: 3.11.12 -> 3.11.13
-Date: Tue, 25 Feb 2025 20:45:38 +0000
-Message-ID: <385081.merged.1740516338@nixpkgs.nixlore.dev>
-In-Reply-To: <385081@nixpkgs.nixlore.dev>
-References: <385081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud31: init at 31.0.0
+Date: Tue, 25 Feb 2025 21:02:49 +0000
+Message-ID: <385060.c2683287028@nixpkgs.nixlore.dev>
+In-Reply-To: <385060@nixpkgs.nixlore.dev>
+References: <385060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385081
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385060#issuecomment-2683287028
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a23e13e6f9deea59a3d1780305f9549956885996.
+Thanks, after viewing the commit that initialized `nextcloud30`, i added the nextcloud modules upgrade warnings. I was unsure about the 8.4 PHP update, but it is listed as supported by Nextcloud https://docs.nextcloud.com/server/31/admin_manual/release_notes/upgrade_to_31.html

@@ -1,88 +1,40 @@
-From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] bumpp: init at 10.0.3
-Date: Wed, 26 Feb 2025 15:30:22 +0000
-Message-ID: <385277.patch.e6417c628dcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python312Packages.google-cloud-dlp: 3.27.0 -> 3.28.0
+Date: Wed, 26 Feb 2025 15:30:23 +0000
+Message-ID: <385277.patch.b4ba8ed8f4bd@nixpkgs.nixlore.dev>
 In-Reply-To: <385277@nixpkgs.nixlore.dev>
 References: <385277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/e6417c628dcd8947d67e54dff982cfcf4742e4ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/b4ba8ed8f4bd5af727fff6b269e1d24f787c74e8
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bu/bumpp/package.nix | 63 +++++++++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/bu/bumpp/package.nix
+ pkgs/development/python-modules/google-cloud-dlp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bu/bumpp/package.nix b/pkgs/by-name/bu/bumpp/package.nix
-new file mode 100644
-index 000000000000..1cb0020961e2
---- /dev/null
-+++ b/pkgs/by-name/bu/bumpp/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  nodejs,
-+  pnpm_9,
-+  npmHooks,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+let
-+  pnpm = pnpm_9;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "bumpp";
-+  version = "10.0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "antfu-collective";
-+    repo = "bumpp";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-7e0p/mrGtyUO3za02d6fGS3ynF/txjieQ5w48UZooKQ=";
-+  };
-+
-+  pnpmDeps = pnpm.fetchDeps {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-NztqIE/0FSeFdteCPAPm/KgrD0Ax95HKe0FwWjj9unc=";
-+  };
-+
-+  nativeBuildInputs = [
-+    nodejs
-+    pnpm.configHook
-+    npmHooks.npmInstallHook
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    pnpm run build
-+    find dist -type f \( -name '*.cjs' -or -name '*.cts' -or -name '*.ts' \) -delete
-+
-+    runHook postBuild
-+  '';
-+
-+  dontNpmPrune = true;
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = [ "--version" ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Interactive CLI that bumps your version numbers and more";
-+    homepage = "https://github.com/antfu-collective/bumpp";
-+    changelog = "https://github.com/antfu-collective/bumpp/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ xiaoxiangmoe ];
-+    mainProgram = "bumpp";
-+  };
-+})
+diff --git a/pkgs/development/python-modules/google-cloud-dlp/default.nix b/pkgs/development/python-modules/google-cloud-dlp/default.nix
+index 4791c06add4e..1a1ffb2055a5 100644
+--- a/pkgs/development/python-modules/google-cloud-dlp/default.nix
++++ b/pkgs/development/python-modules/google-cloud-dlp/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "google-cloud-dlp";
+-  version = "3.27.0";
++  version = "3.28.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "google_cloud_dlp";
+     inherit version;
+-    hash = "sha256-T+BJScEpKwR3ArpBf6yQ6EZfhC7h+EusM987mJaebjM=";
++    hash = "sha256-LbZ6IBrCNL5jQsOhiS7MNpF0fsZSasqPSBS0O5Yay6o=";
+   };
+ 
+   build-system = [ setuptools ];

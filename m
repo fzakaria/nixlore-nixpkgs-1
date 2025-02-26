@@ -1,15 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: use regular wrapper
-Date: Wed, 26 Feb 2025 11:54:57 +0000
-Message-ID: <385148.c2684747783@nixpkgs.nixlore.dev>
-In-Reply-To: <385148@nixpkgs.nixlore.dev>
-References: <385148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] grafanaPlugins.victoriametrics-logs-datasource: init at 0.14.3
+Date: Wed, 26 Feb 2025 11:58:14 +0000
+Message-ID: <385233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385148#issuecomment-2684747783
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385233
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `--run` flags in the wrapper seems to slip out of the review process quite easily. Could we add a package test (maybe under `firefox.tests`) to guard it?
+see #376400
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385233
+base-commit: 8c97496b319743c0ac82205fc6ba2197bf7db9a7

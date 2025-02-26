@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "thomaseizinger" <thomaseizinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capstone: 5.0.3 -> 5.0.5
-Date: Tue, 25 Feb 2025 23:09:20 +0000
-Message-ID: <374806.merged.1740524960@nixpkgs.nixlore.dev>
-In-Reply-To: <374806@nixpkgs.nixlore.dev>
-References: <374806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/firezone: init module and packages
+Date: Wed, 26 Feb 2025 11:24:53 +0000
+Message-ID: <374647.rc1971417808@nixpkgs.nixlore.dev>
+In-Reply-To: <374647.rc1958738021@nixpkgs.nixlore.dev>
+References: <374647@nixpkgs.nixlore.dev> <374647.rc1958738021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374806
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374647#discussion_r1971417808
+X-GitHub-Login: thomaseizinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8845b00473cea05c4272307d07cef5f4e71458cc.
+> diff --git a/nixos/modules/services/networking/firezone/gui-client.nix b/nixos/modules/services/networking/firezone/gui-client.nix
+> @@ -0,0 +1,142 @@
+> [...]
+> +          if [[ ! -e client_id ]]; then
+> +            uuidgen -r > client_id
+> +          fi
+> +          export FIREZONE_ID=$(< client_id)
+> +        fi
+> +
+> +        # run-debug logs to stdout instead of file, which is preferrable
+> +        exec ${getExe' cfg.package "firezone-client-ipc"} run-debug
+
+The latest release now logs to stdout in addition to the files.

@@ -1,19 +1,27 @@
-From: "austinwbest" <austinwbest@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] radarr: build from source
-Date: Wed, 26 Feb 2025 00:42:31 +0000
-Message-ID: <384974.c2683608996@nixpkgs.nixlore.dev>
-In-Reply-To: <384974@nixpkgs.nixlore.dev>
-References: <384974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/h2o: TLS recommendations
+Date: Wed, 26 Feb 2025 00:43:55 +0000
+Message-ID: <384730.rc1970736077@nixpkgs.nixlore.dev>
+In-Reply-To: <384730.rc1969596246@nixpkgs.nixlore.dev>
+References: <384730@nixpkgs.nixlore.dev> <384730.rc1969596246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384974#issuecomment-2683608996
-X-GitHub-Login: austinwbest
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384730#discussion_r1970736077
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is going to lead to nixos users (using these builds) losing support on the starr discord servers. Building from source is not supported (never has been) and is a use at your own risk / its your problem path. 
+> diff --git a/nixos/modules/services/web-servers/h2o/default.nix b/nixos/modules/services/web-servers/h2o/default.nix
+> @@ -130,23 +157,74 @@ let
+> [...]
+> +                hasTLSRecommendations = tlsRecommendations != null && mozTLSRecs != null;
+> +
+> +                tlsRecAttrs = lib.optionalAttrs hasTLSRecommendations (
+> +                  let
+> +                    recs = mozTLSRecs.${tlsRecommendations};
+> +                  in
+> +                  # NOTE: OCSP stapling is being ignored since Let’s Encrypt
+> +                  # has sunset it
 
-Once support/helpers figure out the user is on nixos they are likely to stop helping them and tell them to get support from the people who decided to build it from source, hardcode version numbers, remove built in packages which also break the apps because they have custom code to make things function properly (same concept as what plex does with its build of it)
-
-Only reason i am even mentioning this is because it'll be a reference in the future when users ask why they cant get help...
+Yeah, I think elaborating (as you've done in your comment above), or removing are best. Your call!

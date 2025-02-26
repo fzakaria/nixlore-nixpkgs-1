@@ -1,49 +1,44 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.dohq-artifactory: 0.10.3 -> 1.0.0
-Date: Wed, 26 Feb 2025 00:36:12 +0000
-Message-ID: <385133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.dohq-artifactory: 0.10.3 -> 1.0.0
+Date: Wed, 26 Feb 2025 00:36:13 +0000
+Message-ID: <385133.patch.50f907b3000d@nixpkgs.nixlore.dev>
+In-Reply-To: <385133@nixpkgs.nixlore.dev>
+References: <385133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385133/commits/50f907b3000dcea0152ff368d5e8f31e81495473
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Changelog: https://github.com/devopshq/artifactory/releases/tag/1.0.0
-
-Unbreaks python 3.12, python 3.13 still unsupported.
-
 ---
+ .../python-modules/dohq-artifactory/default.nix           | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385133
-base-commit: 7b06daccd4cc564b60d8a4fc2e5f606e09aa0792
+diff --git a/pkgs/development/python-modules/dohq-artifactory/default.nix b/pkgs/development/python-modules/dohq-artifactory/default.nix
+index 458e9f3cbe75..d728ef481caf 100644
+--- a/pkgs/development/python-modules/dohq-artifactory/default.nix
++++ b/pkgs/development/python-modules/dohq-artifactory/default.nix
+@@ -14,17 +14,17 @@
+ 
+ buildPythonPackage rec {
+   pname = "dohq-artifactory";
+-  version = "0.10.3";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "devopshq";
+     repo = "artifactory";
+     tag = version;
+-    hash = "sha256-AlC5WtYnMrrI8yR1io84QtblndlZLsGGiicc10tpnF8=";
++    hash = "sha256-g6FozwSieurnXS76+yu/lBeL4yIWXdoyl9cUyUpMJx0=";
+   };
+ 
+-  # https://github.com/devopshq/artifactory/issues/430
+-  disabled = pythonAtLeast "3.12";
++  # https://github.com/devopshq/artifactory/issues/470
++  disabled = pythonAtLeast "3.13";
+ 
+   pyproject = true;
+ 

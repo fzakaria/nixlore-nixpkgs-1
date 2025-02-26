@@ -1,47 +1,41 @@
-From: "javigomezo" <javigomezo@users.noreply.github.com>
+From: "javigomezo" <mail@javigomezo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] multiviewer: 1.36.2 -> 1.38.1
-Date: Wed, 26 Feb 2025 08:34:56 +0000
-Message-ID: <385201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] multiviewer: 1.36.2 -> 1.38.1
+Date: Wed, 26 Feb 2025 08:34:57 +0000
+Message-ID: <385201.patch.922679848eb0@nixpkgs.nixlore.dev>
+In-Reply-To: <385201@nixpkgs.nixlore.dev>
+References: <385201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385201/commits/922679848eb0e3b7474660f10aa866817e5db8cd
 X-GitHub-Login: javigomezo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi!
-As the f1 season is about to start, this is a small PR to bump the multiviewer version
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mu/multiviewer-for-f1/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385201
-base-commit: e7d5b8112264f9b83c80529fab128e1adeec5d3d
+diff --git a/pkgs/by-name/mu/multiviewer-for-f1/package.nix b/pkgs/by-name/mu/multiviewer-for-f1/package.nix
+index e77069a76c54..45a434c5521d 100644
+--- a/pkgs/by-name/mu/multiviewer-for-f1/package.nix
++++ b/pkgs/by-name/mu/multiviewer-for-f1/package.nix
+@@ -24,15 +24,15 @@
+   xorg,
+ }:
+ let
+-  id = "203624820";
++  id = "232635194";
+ in
+ stdenvNoCC.mkDerivation rec {
+   pname = "multiviewer-for-f1";
+-  version = "1.36.2";
++  version = "1.38.1";
+ 
+   src = fetchurl {
+     url = "https://releases.multiviewer.dev/download/${id}/multiviewer-for-f1_${version}_amd64.deb";
+-    sha256 = "sha256-b9Sx5Zcn+zQ9yFwrosHp1bTENByhBUU3VJfZA2HPoPU=";
++    sha256 = "sha256-3UgpjQdZYr48MPoqgHci6Yvo+jxK7oa3THl/JuL8tRo=";
+   };
+ 
+   nativeBuildInputs = [

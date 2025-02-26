@@ -1,45 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SirBerg" <SirBerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo-cli: 0.1.1 -> 0.2.0
-Date: Wed, 26 Feb 2025 11:50:57 +0000
-Message-ID: <385231.patch.40e841478ea2@nixpkgs.nixlore.dev>
-In-Reply-To: <385231@nixpkgs.nixlore.dev>
-References: <385231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] volanta: init at 1.10.10
+Date: Wed, 26 Feb 2025 11:51:32 +0000
+Message-ID: <385206.rc1971451108@nixpkgs.nixlore.dev>
+In-Reply-To: <385206.rc1971421999@nixpkgs.nixlore.dev>
+References: <385206@nixpkgs.nixlore.dev> <385206.rc1971421999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385231/commits/40e841478ea2abb033ef9612aabeea2794976234
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385206#discussion_r1971451108
+X-GitHub-Login: SirBerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b9d27b89a2eb18396645f3d032fe13a244a3b04a)
----
- pkgs/by-name/fo/forgejo-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/vo/volanta/package.nix b/pkgs/by-name/vo/volanta/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  };
+> +  appImageContents = appimageTools.extractType1 { inherit pname version src; };
+> +in
+> +appimageTools.wrapType2 rec {
+> +  inherit pname version src;
+> +  # Installs the .desktop file to the appropriate location so that it can be found by launchers, etc.
+> +  # Note: Volanta needs the env variable APPIMAGE=true to be set in order to work at all.
+> +  extraInstallCommands = ''
 
-diff --git a/pkgs/by-name/fo/forgejo-cli/package.nix b/pkgs/by-name/fo/forgejo-cli/package.nix
-index ee49edd29110..aa21a9e937dd 100644
---- a/pkgs/by-name/fo/forgejo-cli/package.nix
-+++ b/pkgs/by-name/fo/forgejo-cli/package.nix
-@@ -11,7 +11,7 @@
-   darwin,
- }:
- let
--  version = "0.1.1";
-+  version = "0.2.0";
- in
- rustPlatform.buildRustPackage {
-   pname = "forgejo-cli";
-@@ -22,10 +22,10 @@ rustPlatform.buildRustPackage {
-     owner = "Cyborus";
-     repo = "forgejo-cli";
-     rev = "v${version}";
--    hash = "sha256-367O4SpGA0gWM/IIJjIbCoi4+N/Vl58T5Jw/NVsE+7o=";
-+    hash = "sha256-rHyPncAARIPakkv2/CD1/aF2G5AS9bb3T2x8QCQWl5o=";
-   };
- 
--  cargoHash = "sha256-F7UBLqMXYS8heJs1mdmiFTHUfgoMKEb+KV4tiDsIRDY=";
-+  cargoHash = "sha256-kIOEUDJg7/08L9c/qt7NrT8U+xN3Ya5PBWPWmWj0Yx8=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+That makes sense. I implemented that. Could you take a look and see if it looks better now?

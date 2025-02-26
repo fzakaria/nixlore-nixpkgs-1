@@ -1,15 +1,19 @@
-From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cloudflare-warp: add services.cloudflare-warp.taskbar
-Date: Wed, 26 Feb 2025 18:54:17 +0000
-Message-ID: <385352.c2685921695@nixpkgs.nixlore.dev>
-In-Reply-To: <385352@nixpkgs.nixlore.dev>
-References: <385352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.llama-index-embeddings-huggingface: 0.5.1 -> 0.5.2
+Date: Wed, 26 Feb 2025 18:54:20 +0000
+Message-ID: <385178.r2645539636@nixpkgs.nixlore.dev>
+In-Reply-To: <385178@nixpkgs.nixlore.dev>
+References: <385178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385352#issuecomment-2685921695
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385178#pullrequestreview-2645539636
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this suggestion isn't useful or doesn't align with the project's direction, feel free to close the issue.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

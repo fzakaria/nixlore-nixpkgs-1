@@ -1,172 +1,213 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] nixos/grub: generate BLS entries
-Date: Wed, 26 Feb 2025 15:30:26 +0000
-Message-ID: <385277.patch.435a72e46910@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] nixos/tests/grub: check boot loader entries
+Date: Wed, 26 Feb 2025 15:30:27 +0000
+Message-ID: <385277.patch.7e6d6f778c83@nixpkgs.nixlore.dev>
 In-Reply-To: <385277@nixpkgs.nixlore.dev>
 References: <385277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/435a72e46910ae7536e824fd0fa9fb1becdeefec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/7e6d6f778c83b0d207c80180ffcf745a8a9655da
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/system/boot/loader/grub/grub.nix  | 14 ++++
- .../system/boot/loader/grub/install-grub.pl   | 77 ++++++++++++++++++-
- 2 files changed, 89 insertions(+), 2 deletions(-)
+ nixos/tests/all-tests.nix |   2 +-
+ nixos/tests/grub.nix      | 169 ++++++++++++++++++++++++++------------
+ 2 files changed, 117 insertions(+), 54 deletions(-)
 
-diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
-index 72e8e4c0d081..febd059033dd 100644
---- a/nixos/modules/system/boot/loader/grub/grub.nix
-+++ b/nixos/modules/system/boot/loader/grub/grub.nix
-@@ -50,6 +50,10 @@ let
-     then realGrub.override { efiSupport = cfg.efiSupport; }
-     else null;
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index f919e5f5a141..9e80b7e7f8ad 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -463,7 +463,7 @@ in {
+   greetd-no-shadow = handleTest ./greetd-no-shadow.nix {};
+   grocy = handleTest ./grocy.nix {};
+   grow-partition = runTest ./grow-partition.nix;
+-  grub = handleTest ./grub.nix {};
++  grub = import ./grub.nix { inherit pkgs runTest; };
+   guacamole-server = handleTest ./guacamole-server.nix {};
+   guix = handleTest ./guix {};
+   gvisor = handleTest ./gvisor.nix {};
+diff --git a/nixos/tests/grub.nix b/nixos/tests/grub.nix
+index e0875e70f6a5..3820eff4892a 100644
+--- a/nixos/tests/grub.nix
++++ b/nixos/tests/grub.nix
+@@ -1,60 +1,123 @@
+-import ./make-test-python.nix ({ lib, ... }: {
+-  name = "grub";
++{ pkgs, runTest }:
  
-+  bootPath = if cfg.mirroredBoots != [ ]
-+    then (builtins.head cfg.mirroredBoots).path
-+    else "/boot";
+-  meta = with lib.maintainers; {
+-    maintainers = [ rnhmjoj ];
+-  };
++{
++  # Basic GRUB setup with BIOS and a password
++  basic = runTest {
++    name = "grub-basic";
++    meta.maintainers = with pkgs.lib.maintainers; [ rnhmjoj ];
 +
-   f = x: optionalString (x != null) ("" + x);
- 
-   grubConfig = args:
-@@ -756,6 +760,16 @@ in
- 
-       environment.systemPackages = mkIf (grub != null) [ grub ];
- 
-+      # Link /boot under /run/boot-loder-entries to make
-+      # systemd happy even on non-EFI system
-+      systemd.mounts = lib.optional (!cfg.efiSupport) {
-+        what  = bootPath;
-+        where = "/run/boot-loader-entries";
-+        type  = "none";
-+        options = "bind";
-+        requiredBy = [ "local-fs.target" ];
++    nodes.machine = { ... }: {
++      virtualisation.useBootLoader = true;
++      boot.loader.timeout = null;
++      boot.loader.grub = {
++        enable = true;
++        users.alice.password = "supersecret";
++        # OCR is not accurate enough
++        extraConfig = "serial; terminal_output serial";
 +      };
++    };
 +
-       boot.loader.grub.extraPrepareConfig =
-         concatStrings (mapAttrsToList (n: v: ''
-           ${pkgs.coreutils}/bin/install -Dp "${v}" "${efi.efiSysMountPoint}/"${escapeShellArg n}
-diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-index f5ae844da21f..99b2a766a5d0 100644
---- a/nixos/modules/system/boot/loader/grub/install-grub.pl
-+++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
-@@ -99,7 +99,15 @@ $ENV{'PATH'} = get("path");
++    testScript = ''
++      def grub_login_as(user, password):
++          """
++          Enters user and password to log into GRUB
++          """
++          machine.wait_for_console_text("Enter username:")
++          machine.send_chars(user + "\n")
++          machine.wait_for_console_text("Enter password:")
++          machine.send_chars(password + "\n")
++
++
++      def grub_select_all_configurations():
++          """
++          Selects "All configurations" from the GRUB menu
++          to trigger a login request.
++          """
++          machine.send_monitor_command("sendkey down")
++          machine.send_monitor_command("sendkey ret")
++
++
++      machine.start()
++
++      # wait for grub screen
++      machine.wait_for_console_text("GNU GRUB")
++
++      grub_select_all_configurations()
++      with subtest("Invalid credentials are rejected"):
++          grub_login_as("wronguser", "wrongsecret")
++          machine.wait_for_console_text("error: access denied.")
++
++      grub_select_all_configurations()
++      with subtest("Valid credentials are accepted"):
++          grub_login_as("alice", "supersecret")
++          machine.send_chars("\n")  # press enter to boot
++          machine.wait_for_console_text("Linux version")
++
++      with subtest("Machine boots correctly"):
++          machine.wait_for_unit("multi-user.target")
++    '';
++    };
++
++  # Test boot loader entries on EFI
++  bls-efi = runTest {
++    name = "grub-bls-efi";
++    meta.maintainers = with pkgs.lib.maintainers; [ rnhmjoj ];
++
++    nodes.machine = { pkgs, ... }: {
++      virtualisation.useBootLoader = true;
++      virtualisation.useEFIBoot = true;
++      boot.loader.efi.canTouchEfiVariables = true;
++      boot.loader.grub.enable = true;
++      boot.loader.grub.efiSupport = true;
++    };
++
++    testScript = ''
++      with subtest("Machine boots correctly"):
++          machine.wait_for_unit("multi-user.target")
++
++      with subtest("Boot entries are installed"):
++          entries = machine.succeed("bootctl list")
++          print(entries)
++          error = "NixOS boot entry not found in bootctl list."
++          assert "version: Generation 1" in entries, error
  
- print STDERR "updating GRUB 2 menu...\n";
+-  nodes.machine = { ... }: {
+-    virtualisation.useBootLoader = true;
++      with subtest("systemctl kexec can detect the kernel"):
++          machine.succeed("systemctl kexec --dry-run")
  
--make_path("$bootPath/grub", {  mode => 0700 });
-+# Make GRUB directory
-+make_path("$bootPath/grub", { mode => 0700 });
+-    boot.loader.timeout = null;
+-    boot.loader.grub = {
+-      enable = true;
+-      users.alice.password = "supersecret";
++      with subtest("systemctl kexec really works"):
++          machine.execute("systemctl kexec", check_return=False)
++          machine.connected = False
++          machine.connect()
++          machine.wait_for_unit("multi-user.target")
++    '';
++  };
 +
-+# Make BLS entries directory, see addBLSEntry
-+make_path("$bootPath/loader/entries", { mode => 0700 });
-+writeFile("$bootPath/loader/entries.srel", "type1");
-+
-+# and a temporary one for new entries
-+make_path("$bootPath/loader/entries.tmp", { mode => 0700 });
++  # Test boot loader entries on BIOS
++  bls-bios = runTest {
++    name = "grub-bls-bios";
++    meta.maintainers = with pkgs.lib.maintainers; [ rnhmjoj ];
  
- # Discover whether the bootPath is on the same filesystem as / and
- # /nix/store.  If not, then all kernels and initrds must be copied to
-@@ -460,6 +468,7 @@ sub copyToKernelsDir {
- }
+-      # OCR is not accurate enough
+-      extraConfig = "serial; terminal_output serial";
++    nodes.machine = { pkgs, ... }: {
++      virtualisation.useBootLoader = true;
++      boot.loader.grub.enable = true;
+     };
++
++    testScript = ''
++      with subtest("Machine boots correctly"):
++          machine.wait_for_unit("multi-user.target")
++
++      with subtest("Boot entries are installed"):
++          machine.succeed("test -f /boot/loader/entries/nixos-generation-1.conf")
++
++      with subtest("systemctl kexec can detect the kernel"):
++          machine.succeed("systemctl kexec --dry-run")
++
++      with subtest("systemctl kexec really works"):
++          machine.execute("systemctl kexec", check_return=False)
++          machine.connected = False
++          machine.connect()
++          machine.wait_for_unit("multi-user.target")
++    '';
+   };
  
- sub addEntry {
-+    # Creates a Grub menu entry for a given system
-     my ($name, $path, $options, $current) = @_;
-     return unless -e "$path/kernel" && -e "$path/initrd";
- 
-@@ -521,6 +530,58 @@ sub addEntry {
-     $conf .= "}\n\n";
- }
- 
-+sub addBLSEntry {
-+    # Creates a Boot Loader Specification[1] entry for a given system.
-+    # The information contained in the entry mirrors a boot entry in GRUB menu.
-+    #
-+    # [1]: https://uapi-group.org/specifications/specs/boot_loader_specification
-+    my ($prof, $spec, $gen, $link) = @_;
-+
-+    # collect data from system
-+    my %bootspec = %{decode_json(readFile("$link/boot.json"))->{"org.nixos.bootspec.v1"}};
-+    my $date = strftime("%F", localtime(lstat($link)->mtime));
-+    my $kernel = $bootspec{kernel} =~ s@$storePath/@@r =~ s@/@-@r;
-+    my $initrd = $bootspec{initrd} =~ s@$storePath/@@r =~ s@/@-@r;
-+    my $kernelParams = readFile("$link/kernel-params");
-+    my $machineId = readFile("/etc/machine-id");
-+
-+    if ($grubEfi eq "" && !$copyKernels) {
-+        # workaround for https://github.com/systemd/systemd/issues/35729
-+        make_path("$bootPath/kernels", { mode => 0755 });
-+        symlink($bootspec{kernel}, "$bootPath/kernels/$kernel");
-+        symlink($bootspec{initrd}, "$bootPath/kernels/$initrd");
-+        $copied{"$bootPath/kernels/$kernel"} = 1;
-+        $copied{"$bootPath/kernels/$initrd"} = 1;
-+    }
-+
-+    # fill in the entry
-+    my $extras = join(' ', $prof = $prof ne "system" ? " [$prof] " : "",
-+                           $spec = $spec ne "" ? " ($spec) " : "");
-+    my $entry = <<~END;
-+      title @distroName@$extras
-+      sort-key nixos
-+      version Generation $gen $bootspec{label}, built on $date
-+      linux kernels/$kernel
-+      initrd kernels/$initrd
-+      options init=$bootspec{init} $kernelParams
-+      END
-+    $entry .= "machine-id $machineId" if defined $machineId;
-+
-+    # entry file basename
-+    my $name = join("-", grep { length $_ > 0 }
-+        "nixos", $prof ne "system" ? $prof : "",
-+        "generation", $gen,
-+         $spec ? "specialisation-$spec" : "");
-+
-+    # write entry to the temp directory
-+    writeFile("$bootPath/loader/entries.tmp/$name.conf", $entry);
-+
-+    # mark the default entry
-+    if (readlink($link) eq $defaultConfig) {
-+        writeFile("$bootPath/loader/loader.conf", "default $name.conf");
-+    }
+-  testScript = ''
+-    def grub_login_as(user, password):
+-        """
+-        Enters user and password to log into GRUB
+-        """
+-        machine.wait_for_console_text("Enter username:")
+-        machine.send_chars(user + "\n")
+-        machine.wait_for_console_text("Enter password:")
+-        machine.send_chars(password + "\n")
+-
+-
+-    def grub_select_all_configurations():
+-        """
+-        Selects "All configurations" from the GRUB menu
+-        to trigger a login request.
+-        """
+-        machine.send_monitor_command("sendkey down")
+-        machine.send_monitor_command("sendkey ret")
+-
+-
+-    machine.start()
+-
+-    # wait for grub screen
+-    machine.wait_for_console_text("GNU GRUB")
+-
+-    grub_select_all_configurations()
+-    with subtest("Invalid credentials are rejected"):
+-        grub_login_as("wronguser", "wrongsecret")
+-        machine.wait_for_console_text("error: access denied.")
+-
+-    grub_select_all_configurations()
+-    with subtest("Valid credentials are accepted"):
+-        grub_login_as("alice", "supersecret")
+-        machine.send_chars("\n")  # press enter to boot
+-        machine.wait_for_console_text("Linux version")
+-
+-    with subtest("Machine boots correctly"):
+-        machine.wait_for_unit("multi-user.target")
+-  '';
+-})
 +}
-+
- sub addGeneration {
-     my ($name, $nameSuffix, $path, $options, $current) = @_;
- 
-@@ -592,12 +653,18 @@ sub addProfile {
-             warn "skipping corrupt system profile entry ‘$link’\n";
-             next;
-         }
-+        my $gen = nrFromGen($link);
-         my $date = strftime("%F", localtime(lstat($link)->mtime));
-         my $version =
-             -e "$link/nixos-version"
-             ? readFile("$link/nixos-version")
-             : basename((glob(dirname(Cwd::abs_path("$link/kernel")) . "/lib/modules/*"))[0]);
--        addGeneration("@distroName@ - Configuration " . nrFromGen($link), " ($date - $version)", $link, $subEntryOptions, 0);
-+        addGeneration("@distroName@ - Configuration " . $gen, " ($date - $version)", $link, $subEntryOptions, 0);
-+
-+        addBLSEntry(basename($profile), "", $gen, $link);
-+        foreach my $spec (glob "$link/specialisation/*") {
-+            addBLSEntry(basename($profile), $spec, $gen, $spec);
-+        }
-     }
- 
-     $conf .= "}\n";
-@@ -611,6 +678,12 @@ for my $profile (glob "/nix/var/nix/profiles/system-profiles/*") {
-     addProfile $profile, "@distroName@ - Profile '$name'";
- }
- 
-+# Atomically replace the BLS entries directory
-+my $entriesDir = "$bootPath/loader/entries";
-+rename $entriesDir, "$entriesDir.bak" or die "cannot rename $entriesDir to $entriesDir.bak: $!\n";
-+rename "$entriesDir.tmp", $entriesDir or die "cannot rename $entriesDir.tmp to $entriesDir: $!\n";
-+rmtree "$entriesDir.bak" or die "cannot remove $entriesDir.bak: $!\n";
-+
- # extraPrepareConfig could refer to @bootPath@, which we have to substitute
- $extraPrepareConfig =~ s/\@bootPath\@/$bootPath/g;
- 

@@ -1,26 +1,17 @@
-From: "SirBerg" <SirBerg@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] volanta: init at 1.10.10
-Date: Wed, 26 Feb 2025 10:07:33 +0000
-Message-ID: <385206.c2684503330@nixpkgs.nixlore.dev>
-In-Reply-To: <385206@nixpkgs.nixlore.dev>
-References: <385206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pylance: 0.23.1 -> 0.23.2
+Date: Wed, 26 Feb 2025 10:07:46 +0000
+Message-ID: <385179.r2643896964@nixpkgs.nixlore.dev>
+In-Reply-To: <385179@nixpkgs.nixlore.dev>
+References: <385179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385206#issuecomment-2684503330
-X-GitHub-Login: SirBerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385179#pullrequestreview-2643896964
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385206`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- volanta
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

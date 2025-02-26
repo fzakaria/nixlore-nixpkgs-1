@@ -1,15 +1,47 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerlab: 0.64.0 -> 0.65.1
-Date: Wed, 26 Feb 2025 13:30:14 +0000
-Message-ID: <385191.c2684964054@nixpkgs.nixlore.dev>
-In-Reply-To: <385191@nixpkgs.nixlore.dev>
-References: <385191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.augment-vim: init at 2025-02-12
+Date: Wed, 26 Feb 2025 13:39:24 +0000
+Message-ID: <385249.c2684985519@nixpkgs.nixlore.dev>
+In-Reply-To: <385249@nixpkgs.nixlore.dev>
+References: <385249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385191#issuecomment-2684964054
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385249#issuecomment-2684985519
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385249 --package vimPlugins.augment-vim`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.augment-vim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.augment-vim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.augment-vim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.augment-vim

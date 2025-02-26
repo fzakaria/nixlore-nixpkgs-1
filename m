@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages_6.rocmlir: fix build failure
-Date: Wed, 26 Feb 2025 00:38:58 +0000
-Message-ID: <383994.merged.1740530338@nixpkgs.nixlore.dev>
-In-Reply-To: <383994@nixpkgs.nixlore.dev>
-References: <383994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jextract: 2024-03-13 -> 2025-01-22 (JDK 23)
+Date: Wed, 26 Feb 2025 02:47:52 +0000
+Message-ID: <384028.c2683758769@nixpkgs.nixlore.dev>
+In-Reply-To: <384028@nixpkgs.nixlore.dev>
+References: <384028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383994
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384028#issuecomment-2683758769
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff5974386b792626c2698a915b9c211b81cf4bad.
+@SharzyL any ideas what might be wrong on `aarch64-linux`?

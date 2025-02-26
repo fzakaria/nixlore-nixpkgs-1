@@ -1,17 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tailspin: fix build and refactor
-Date: Wed, 26 Feb 2025 22:52:23 +0000
-Message-ID: <385327.r2646137187@nixpkgs.nixlore.dev>
-In-Reply-To: <385327@nixpkgs.nixlore.dev>
-References: <385327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/dhcpcd: fix hostname via DHCP
+Date: Wed, 26 Feb 2025 22:53:02 +0000
+Message-ID: <385348.c2686390337@nixpkgs.nixlore.dev>
+In-Reply-To: <385348@nixpkgs.nixlore.dev>
+References: <385348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385327#pullrequestreview-2646137187
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385348#issuecomment-2686390337
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+Better now?

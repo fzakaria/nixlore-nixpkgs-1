@@ -1,22 +1,19 @@
-From: "TakodaS" <TakodaS@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/headscale: test dns records config
-Date: Wed, 26 Feb 2025 18:46:21 +0000
-Message-ID: <384749.rc1972165754@nixpkgs.nixlore.dev>
-In-Reply-To: <384749.rc1972135329@nixpkgs.nixlore.dev>
-References: <384749@nixpkgs.nixlore.dev> <384749.rc1972135329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simulide: fix darwin build and clean up
+Date: Wed, 26 Feb 2025 18:51:07 +0000
+Message-ID: <384999.rc1972171753@nixpkgs.nixlore.dev>
+In-Reply-To: <384999.patch.6a1e1423a887@nixpkgs.nixlore.dev>
+References: <384999@nixpkgs.nixlore.dev> <384999.patch.6a1e1423a887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384749#discussion_r1972165754
-X-GitHub-Login: TakodaS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384999#discussion_r1972171753
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/headscale.nix b/nixos/tests/headscale.nix
-> @@ -88,6 +97,7 @@ import ./make-test-python.nix (
->        # Check that they are reachable from the tailnet
->        peer1.wait_until_succeeds("tailscale ping peer2")
->        peer2.wait_until_succeeds("tailscale ping peer1.tailnet")
-> +      assert "100.64.0.2" in peer1.wait_until_succeeds("${lib.getExe pkgs.dig} +short foo.bar")
+> diff --git a/pkgs/by-name/si/simulide/clang-fix-protected-field.patch b/pkgs/by-name/si/simulide/clang-fix-protected-field.patch
+> @@ -0,0 +1,15 @@
+> +diff --git a/src/mcusim/mcuinterface.h b/src/mcusim/mcuinterface.h
 
-got it working now
+Might be worth a comment explaining why this patch exists?

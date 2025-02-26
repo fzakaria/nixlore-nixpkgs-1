@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.google-cloud-secret-manager: 2.23.0 -> 2.23.1
-Date: Wed, 26 Feb 2025 18:06:40 +0000
-Message-ID: <385336.patch.ff44359114d3@nixpkgs.nixlore.dev>
-In-Reply-To: <385336@nixpkgs.nixlore.dev>
-References: <385336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] nixos/auto-upgrade: introduce the concept of desync, for often-failing packages
+Date: Wed, 26 Feb 2025 18:06:45 +0000
+Message-ID: <385143.rc1972103534@nixpkgs.nixlore.dev>
+In-Reply-To: <385143.rc1970864316@nixpkgs.nixlore.dev>
+References: <385143@nixpkgs.nixlore.dev> <385143.rc1970864316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385336/commits/ff44359114d320186189f7b9aa452bcd64caa975
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#discussion_r1972103534
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-secret-manager/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
+> @@ -174,6 +252,233 @@ in
+> [...]
+> +
+> +                    # Write the result in `$out` if this passed
+> +                    cat - > "$out" <<EOF
+> +                    {
+> +                      desyncAge = 0;
+> +                      path = builtins.toPath ${
+> +                        # Convert the now-validated path into an absolute path in the store, then into a string
+> +                        lib.strings.escapeNixString (builtins.path { path = config.defaultPath; })
 
-diff --git a/pkgs/development/python-modules/google-cloud-secret-manager/default.nix b/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
-index 64b203ecb65c..2957a702f56c 100644
---- a/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-secret-manager";
--  version = "2.23.0";
-+  version = "2.23.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "google_cloud_secret_manager";
-     inherit version;
--    hash = "sha256-Akn0M7bwiZteKt/EleWy1KdsSEk3ytfCfis3S+v48kg=";
-+    hash = "sha256-TXee1WZrXEpOJOUvgIsuFZtg/Gjtex8jDKSRkYYyoRQ=";
-   };
- 
-   build-system = [ setuptools ];
+AFAICT here `config.defaultPath`, is actually a string, and not a path. Because that's the way the it's being defined by the module system. Plus it doesn't actually point into the store, but in /nix/var/something/channels directory, IIRC.
+
+So I do need to turn it into a path, so that it gets added (to the store if required and) as a context to the string, I think :)

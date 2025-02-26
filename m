@@ -1,26 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bewcloud: init at 1.4.11
-Date: Tue, 25 Feb 2025 17:58:39 +0000
-Message-ID: <367913.c2682865936@nixpkgs.nixlore.dev>
-In-Reply-To: <367913@nixpkgs.nixlore.dev>
-References: <367913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
+Date: Wed, 26 Feb 2025 02:35:10 +0000
+Message-ID: <367695.c2683745182@nixpkgs.nixlore.dev>
+In-Reply-To: <367695@nixpkgs.nixlore.dev>
+References: <367695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367913#issuecomment-2682865936
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#issuecomment-2683745182
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Figured out a solution for the LLVM issue!
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 367913`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bewcloud
+@GZGavinZhao Do you want added to the ROCm maintainers list?

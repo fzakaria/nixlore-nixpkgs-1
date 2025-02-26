@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "beeb" <beeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250223 -> 1.0.2.20250225
-Date: Wed, 26 Feb 2025 20:41:07 +0000
-Message-ID: <385361.merged.1740602467@nixpkgs.nixlore.dev>
-In-Reply-To: <385361@nixpkgs.nixlore.dev>
-References: <385361@nixpkgs.nixlore.dev>
+Subject: Re: lintspec: fetch-cargo-vendor-util fails during build
+Date: Wed, 26 Feb 2025 20:41:08 +0000
+Message-ID: <385366.c2686144416@nixpkgs.nixlore.dev>
+In-Reply-To: <385366@nixpkgs.nixlore.dev>
+References: <385366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385361
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385366#issuecomment-2686144416
+X-GitHub-Login: beeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d7bda507638ff2c152d5645f314cd13ccda5dce.
+Thanks for the quick reply. Same error with cargo-auditable and the command you provided.

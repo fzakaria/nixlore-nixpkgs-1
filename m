@@ -1,47 +1,79 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.flask-session: cleanup & fix on darwin
-Date: Wed, 26 Feb 2025 12:23:03 +0000
-Message-ID: <385237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.flask-session: cleanup & fix on darwin
+Date: Wed, 26 Feb 2025 12:23:04 +0000
+Message-ID: <385237.patch.da297a598802@nixpkgs.nixlore.dev>
+In-Reply-To: <385237@nixpkgs.nixlore.dev>
+References: <385237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385237/commits/da297a598802a9e1b1ed716127685a6d472fdcf9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-cc @zhaofengli
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/flask-session/default.nix  | 23 +++++++++++++------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385237
-base-commit: 2f9286da9cf57682ff2414570ac529c13955bf98
+diff --git a/pkgs/development/python-modules/flask-session/default.nix b/pkgs/development/python-modules/flask-session/default.nix
+index d4b5857eefeb..3439deca8c65 100644
+--- a/pkgs/development/python-modules/flask-session/default.nix
++++ b/pkgs/development/python-modules/flask-session/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+   buildPythonPackage,
+ 
+@@ -11,7 +12,7 @@
+   cachelib,
+   msgspec,
+ 
+-  # checks
++  # tests
+   boto3,
+   flask-sqlalchemy,
+   pytestCheckHook,
+@@ -53,8 +54,8 @@ buildPythonPackage rec {
+   ];
+ 
+   preCheck = ''
+-    ${pkgs.redis}/bin/redis-server &
+-    ${pkgs.memcached}/bin/memcached &
++    ${lib.getExe' pkgs.redis "redis-server"} &
++    ${lib.getExe pkgs.memcached} &
+   '';
+ 
+   postCheck = ''
+@@ -62,17 +63,25 @@ buildPythonPackage rec {
+     kill %%
+   '';
+ 
+-  disabledTests = [ "test_mongo_default" ]; # unfree
++  disabledTests = [
++    # unfree
++    "test_mongo_default"
++  ];
+ 
+   disabledTestPaths = [ "tests/test_dynamodb.py" ];
+ 
+   pythonImportsCheck = [ "flask_session" ];
+ 
+-  meta = with lib; {
++  __darwinAllowLocalNetworking = true;
++
++  # Hang indefinitely
++  doCheck = !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64);
++
++  meta = {
+     description = "Flask extension that adds support for server-side sessions";
+     homepage = "https://github.com/pallets-eco/flask-session";
+     changelog = "https://github.com/pallets-eco/flask-session/releases/tag/${version}";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ zhaofengli ];
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ zhaofengli ];
+   };
+ }

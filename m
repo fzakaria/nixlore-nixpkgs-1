@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stm32cubemx: fix desktop file
-Date: Wed, 26 Feb 2025 22:03:43 +0000
-Message-ID: <385395.merged.1740607423@nixpkgs.nixlore.dev>
-In-Reply-To: <385395@nixpkgs.nixlore.dev>
-References: <385395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.174.6 -> 0.175.5
+Date: Wed, 26 Feb 2025 22:06:20 +0000
+Message-ID: <385357.c2686313171@nixpkgs.nixlore.dev>
+In-Reply-To: <385357@nixpkgs.nixlore.dev>
+References: <385357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385395
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385357#issuecomment-2686313171
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cba67f654e0ee8cce545e365d4322e78ed314faf.
+Looks like some cleanups needs to be done with the patches.

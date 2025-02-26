@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pybotvac: 0.0.25 -> 0.0.26
-Date: Wed, 26 Feb 2025 21:54:28 +0000
-Message-ID: <385378.merged.1740606868@nixpkgs.nixlore.dev>
-In-Reply-To: <385378@nixpkgs.nixlore.dev>
-References: <385378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.types-aiobotocore-*: 2.19.0 -> 2.20.0
+Date: Wed, 26 Feb 2025 21:54:42 +0000
+Message-ID: <385380.merged.1740606882@nixpkgs.nixlore.dev>
+In-Reply-To: <385380@nixpkgs.nixlore.dev>
+References: <385380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385380
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 380b3aa01078d2e4cfbe8bdb84b34ce175ab5780.
+Merged into master as c4f8208468982cd0d411ff92bd469d55677ae336.

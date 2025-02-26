@@ -1,47 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.hatasmota: 0.9.2 -> 0.10.0
-Date: Wed, 26 Feb 2025 20:02:23 +0000
-Message-ID: <385367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.hatasmota: 0.9.2 -> 0.10.0
+Date: Wed, 26 Feb 2025 20:02:24 +0000
+Message-ID: <385367.patch.b37ba6cc0fc6@nixpkgs.nixlore.dev>
+In-Reply-To: <385367@nixpkgs.nixlore.dev>
+References: <385367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385367/commits/b37ba6cc0fc6449b5759e17746c94a41e8953ce1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/emontnemery/hatasmota/releases/tag/0.10.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/hatasmota/default.nix           | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385367
-base-commit: 24457e33294780c7e3fed219d3a20096f6ed95a3
+diff --git a/pkgs/development/python-modules/hatasmota/default.nix b/pkgs/development/python-modules/hatasmota/default.nix
+index 50adb88f9156..640030b8eac2 100644
+--- a/pkgs/development/python-modules/hatasmota/default.nix
++++ b/pkgs/development/python-modules/hatasmota/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  aiohttp,
+   attrs,
+   buildPythonPackage,
+   fetchFromGitHub,
+@@ -10,21 +11,22 @@
+ 
+ buildPythonPackage rec {
+   pname = "hatasmota";
+-  version = "0.9.2";
++  version = "0.10.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "emontnemery";
+-    repo = pname;
++    repo = "hatasmota";
+     tag = version;
+-    hash = "sha256-m40ZK1+cfWgrwWftFqExUZidCrbDMC1Sfshugqrp5QM=";
++    hash = "sha256-T4C0lgVKmlHHuVPzrqC3Mm089TfzY2JCZK73be1W5+w=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
++    aiohttp
+     attrs
+     voluptuous
+   ];
+@@ -38,7 +40,7 @@ buildPythonPackage rec {
+     description = "Python module to help parse and construct Tasmota MQTT messages";
+     homepage = "https://github.com/emontnemery/hatasmota";
+     changelog = "https://github.com/emontnemery/hatasmota/releases/tag/${version}";
+-    license = with licenses; [ mit ];
++    license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
+ }

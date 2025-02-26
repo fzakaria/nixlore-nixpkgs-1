@@ -1,45 +1,69 @@
-From: "Levizor" <Levizor@users.noreply.github.com>
+From: "Levizor" <levizorri@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tray-tui: init at 0.1.0
-Date: Wed, 26 Feb 2025 18:25:01 +0000
-Message-ID: <385338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tray-tui: init at 0.1.0
+Date: Wed, 26 Feb 2025 18:25:02 +0000
+Message-ID: <385338.patch.979c08d17193@nixpkgs.nixlore.dev>
+In-Reply-To: <385338@nixpkgs.nixlore.dev>
+References: <385338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385338/commits/979c08d171936c61bc2f6331226c04704c0a1e43
 X-GitHub-Login: Levizor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/tr/tray-tui/package.nix | 44 ++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/tr/tray-tui/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385338
-base-commit: 5954d3359cc7178623da6c7fd23dc7f7504d7187
+diff --git a/pkgs/by-name/tr/tray-tui/package.nix b/pkgs/by-name/tr/tray-tui/package.nix
+new file mode 100644
+index 000000000000..b5ec1b212f41
+--- /dev/null
++++ b/pkgs/by-name/tr/tray-tui/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  installShellFiles,
++  nix-update-script,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "tray-tui";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "Levizor";
++    repo = "tray-tui";
++    tag = version;
++    hash = "sha256-N/ECG8J1wVoMevj3sDHiZiXIWmb6gKQFUfK0BiNHICM=";
++  };
++
++  useFetchCargoVendor = true;
++
++  cargoHash = "sha256-COz4tY6VwjpwxLNe7JIs8CBXlQyQIaDhMQkeZRKk5Zs=";
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  postInstall = ''
++    installShellCompletion --cmd tray-tui \
++      --bash <($out/bin/tray-tui --completions bash) \
++      --zsh <($out/bin/tray-tui --completions zsh) \
++      --fish <($out/bin/tray-tui --completions fish)
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "System tray in your terminal";
++    homepage = "https://github.com/Levizor/tray-tui";
++    license = lib.licenses.mit;
++    mainProgram = "tray-tui";
++    maintainers = with lib.maintainers; [ Levizor ];
++    platforms = lib.platforms.linux;
++  };
++}

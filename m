@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regal: 0.31.0 -> 0.31.1
-Date: Wed, 26 Feb 2025 03:19:39 +0000
-Message-ID: <385163.patch.3edc29a5d9b5@nixpkgs.nixlore.dev>
-In-Reply-To: <385163@nixpkgs.nixlore.dev>
-References: <385163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chiaki-ng: 1.9.5 -> 1.9.6
+Date: Wed, 26 Feb 2025 03:20:29 +0000
+Message-ID: <385150.c2683795987@nixpkgs.nixlore.dev>
+In-Reply-To: <385150@nixpkgs.nixlore.dev>
+References: <385150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385163/commits/3edc29a5d9b5e171c37f5cb3ed11a2d250114c36
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385150#issuecomment-2683795987
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/regal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/regal/package.nix b/pkgs/by-name/re/regal/package.nix
-index cd8c47b3ced9..f011f2f17dbc 100644
---- a/pkgs/by-name/re/regal/package.nix
-+++ b/pkgs/by-name/re/regal/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   name = "regal";
--  version = "0.31.0";
-+  version = "0.31.1";
- 
-   src = fetchFromGitHub {
-     owner = "StyraInc";
-     repo = "regal";
-     rev = "v${version}";
--    hash = "sha256-INoP5jROOCgPsw0vwzoMOyjR/A51kpH2t/T0zzdC6CQ=";
-+    hash = "sha256-hacpTx19DVm2MMm2UdfGlgcNhxZCVVskqO1Z4KDPV+M=";
-   };
- 
--  vendorHash = "sha256-ac6iDAA23pz4wJc1pWvIyJZxPMwQ4mLFueZF/G9wleI=";
-+  vendorHash = "sha256-D1ti8wAJewTScWojAPva7gdgBJSZBr0Ruvd7NEXAB+k=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385150`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chiaki-ng

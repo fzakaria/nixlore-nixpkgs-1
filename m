@@ -1,15 +1,26 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytest-playwright: 0.6.2 -> 0.7.0
-Date: Wed, 26 Feb 2025 21:20:24 +0000
-Message-ID: <380016.merged.1740604824@nixpkgs.nixlore.dev>
-In-Reply-To: <380016@nixpkgs.nixlore.dev>
-References: <380016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subtitleedit: 4.0.10 -> 4.0.11
+Date: Wed, 26 Feb 2025 21:53:35 +0000
+Message-ID: <379585.c2686287259@nixpkgs.nixlore.dev>
+In-Reply-To: <379585@nixpkgs.nixlore.dev>
+References: <379585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379585#issuecomment-2686287259
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ab6f287bdbfa48138606c9018d992879c9a3a1a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379585`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- subtitleedit

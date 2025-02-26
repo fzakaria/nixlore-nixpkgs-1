@@ -1,15 +1,16 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jextract: 2024-03-13 -> 2025-01-22 (JDK 23)
-Date: Wed, 26 Feb 2025 02:47:52 +0000
-Message-ID: <384028.c2683758769@nixpkgs.nixlore.dev>
-In-Reply-To: <384028@nixpkgs.nixlore.dev>
-References: <384028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halloy: 2025.1 -> 2025.2
+Date: Wed, 26 Feb 2025 04:29:51 +0000
+Message-ID: <383821.c2683866707@nixpkgs.nixlore.dev>
+In-Reply-To: <383821@nixpkgs.nixlore.dev>
+References: <383821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384028#issuecomment-2683758769
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383821#issuecomment-2683866707
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SharzyL any ideas what might be wrong on `aarch64-linux`?
+Successfully created backport PR for `release-24.11`:
+- #385169

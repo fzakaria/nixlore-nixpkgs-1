@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nginx: remove recommendedZstdSettings, add experimental option
-Date: Wed, 26 Feb 2025 10:39:16 +0000
-Message-ID: <381678.rc1971353666@nixpkgs.nixlore.dev>
-In-Reply-To: <381678.patch.db75f901032d@nixpkgs.nixlore.dev>
-References: <381678@nixpkgs.nixlore.dev> <381678.patch.db75f901032d@nixpkgs.nixlore.dev>
+Date: Wed, 26 Feb 2025 11:33:43 +0000
+Message-ID: <381678.rc1971428794@nixpkgs.nixlore.dev>
+In-Reply-To: <381678.rc1971353666@nixpkgs.nixlore.dev>
+References: <381678@nixpkgs.nixlore.dev> <381678.rc1971353666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381678#discussion_r1971353666
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381678#discussion_r1971428794
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      ${optionalString cfg.recommendedZstdSettings ''
 > +      ${optionalString cfg.experimentalZstdSettings ''
 
-What other issues does this module has beyond the ordering issue that is solved now (link to an issue)? We reviewed the code together and it looks pretty similar to other nginx compression modules. I don't think compression modules need a lot of maintenance anyway once they have been implemented correctly.
+Unfortunately there are still issues remaining that haven't been addressed for a while, like https://github.com/tokers/zstd-nginx-module/pull/23. The last release is from 2023 even though the default branch contains an important bug fix. If we aren't properly maintaining the zstd module ourselves either, we also shouldn't recommend it. I've seen on multiple occasions that people mindlessly turn on all our recommended nginx options. There are still [ordering issues if brotli and zstd are enabled](https://github.com/tokers/zstd-nginx-module/pull/44) which are both recommended by our nginx module.

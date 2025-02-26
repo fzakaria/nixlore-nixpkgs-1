@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-synapse: 1.124.0 -> 1.125
-Date: Wed, 26 Feb 2025 01:52:04 +0000
-Message-ID: <385068.c2683692462@nixpkgs.nixlore.dev>
-In-Reply-To: <385068@nixpkgs.nixlore.dev>
-References: <385068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] nixos/auto-upgrade: introduce the concept of desync, for often-failing packages
+Date: Wed, 26 Feb 2025 01:56:36 +0000
+Message-ID: <385143.c2683697041@nixpkgs.nixlore.dev>
+In-Reply-To: <385143@nixpkgs.nixlore.dev>
+References: <385143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385068#issuecomment-2683692462
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#issuecomment-2683697041
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please separate the drive-by changes into separate commits.
+Note for the reviewer: the first commit contains the actual changes; the second commit is a huge lot of noise caused by the requirement to run `nixfmt` on everything

@@ -1,27 +1,27 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Prefect: init at 3.2.7
-Date: Wed, 26 Feb 2025 03:10:44 +0000
-Message-ID: <384484.rc1970835688@nixpkgs.nixlore.dev>
-In-Reply-To: <384484.patch.aaa5a6f96bc5@nixpkgs.nixlore.dev>
-References: <384484@nixpkgs.nixlore.dev> <384484.patch.aaa5a6f96bc5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winbox4: add MacOS aarch64 support
+Date: Wed, 26 Feb 2025 03:41:50 +0000
+Message-ID: <384296.rc1970855350@nixpkgs.nixlore.dev>
+In-Reply-To: <384296.patch.39a54582d3bf@nixpkgs.nixlore.dev>
+References: <384296@nixpkgs.nixlore.dev> <384296.patch.39a54582d3bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384484#discussion_r1970835688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384296#discussion_r1970855350
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jinja2-humanize-extension/default.nix b/pkgs/development/python-modules/jinja2-humanize-extension/default.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/by-name/wi/winbox4/package.nix b/pkgs/by-name/wi/winbox4/package.nix
+> @@ -1,128 +1,43 @@
 > [...]
-> +  ];
-> +
-> +  dependencies = [
-> +    humanize
-> +    jinja2
-> +  ];
-> +
-> +  pythonImportsCheck = [
+> +  };
+> +in
+> +(if stdenvNoCC.hostPlatform.isDarwin then x86_64-dmg else x86_64-appimage).overrideAttrs
+> +  (oldAttrs: {
+> +    passthru = (oldAttrs.passthru or { }) // {
+> +      inherit x86_64-appimage x86_64-dmg;
+> +    };
+> +    meta = oldAttrs.meta // {
 
-No tests ? Then add doChecks=false;
+No license ?

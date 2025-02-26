@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remind: 05.03.01 -> 05.03.02
-Date: Wed, 26 Feb 2025 12:17:17 +0000
-Message-ID: <385227.merged.1740572237@nixpkgs.nixlore.dev>
-In-Reply-To: <385227@nixpkgs.nixlore.dev>
-References: <385227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nemo: 6.4.4 -> 6.4.5
+Date: Wed, 26 Feb 2025 12:22:33 +0000
+Message-ID: <385158.c2684807946@nixpkgs.nixlore.dev>
+In-Reply-To: <385158@nixpkgs.nixlore.dev>
+References: <385158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385227
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385158#issuecomment-2684807946
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd016c617f5f8980fb2f05f009d749fdb6169cd9.
+For https://github.com/linuxmint/nemo/commit/a27a6ecd151bd0d48b83dc11aa83475cd90edab9#commitcomment-152359385, `nemo-action-layout-editor` runs fine for me so far. Edit: This is [bumped](https://src.fedoraproject.org/rpms/nemo/c/9d9b4908e914a72536b90bb9694bb58b29dbdff2?branch=rawhide) in rawhide now.

@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-playground: init at 1.0.1
-Date: Wed, 26 Feb 2025 17:08:15 +0000
-Message-ID: <384171.merged.1740589695@nixpkgs.nixlore.dev>
-In-Reply-To: <384171@nixpkgs.nixlore.dev>
-References: <384171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapzap: 5.3.9 -> 6.0.1.3
+Date: Wed, 26 Feb 2025 17:09:34 +0000
+Message-ID: <384502.r2645231634@nixpkgs.nixlore.dev>
+In-Reply-To: <384502@nixpkgs.nixlore.dev>
+References: <384502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384171
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384502#pullrequestreview-2645231634
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a270bfb13e4b4071b6452c7994ac36c8d356ad7.
+Approved.
+
+Tested working good
+
+Reviewed-by: hatch01 <hatch01@users.noreply.github.com>

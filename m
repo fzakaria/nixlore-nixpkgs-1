@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-tasks: 2.19.0 -> 2.19.1
-Date: Wed, 26 Feb 2025 18:38:26 +0000
-Message-ID: <385326.r2645492468@nixpkgs.nixlore.dev>
-In-Reply-To: <385326@nixpkgs.nixlore.dev>
-References: <385326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi-unwrapped: 25.2.11 -> 25.2.26
+Date: Wed, 26 Feb 2025 18:38:30 +0000
+Message-ID: <385283.c2685886167@nixpkgs.nixlore.dev>
+In-Reply-To: <385283@nixpkgs.nixlore.dev>
+References: <385283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385326#pullrequestreview-2645492468
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385283#issuecomment-2685886167
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > does the `env.VERGEN_BUILD_DATE` in line 44 require an update as well?
+> 
+> Yeap you're right
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Fwiw the update script should be handling this? Might be better to use that in the future :)

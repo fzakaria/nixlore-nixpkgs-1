@@ -1,37 +1,35 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postfix: 3.9.2 -> 3.9.3
-Date: Wed, 26 Feb 2025 03:50:18 +0000
-Message-ID: <385167.patch.93d1f698b04b@nixpkgs.nixlore.dev>
-In-Reply-To: <385167@nixpkgs.nixlore.dev>
-References: <385167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] nixos/auto-upgrade: introduce the concept of desync, for often-failing packages
+Date: Wed, 26 Feb 2025 03:50:54 +0000
+Message-ID: <385143.rc1970860455@nixpkgs.nixlore.dev>
+In-Reply-To: <385143.patch.8ecffc1fc037@nixpkgs.nixlore.dev>
+References: <385143@nixpkgs.nixlore.dev> <385143.patch.8ecffc1fc037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385167/commits/93d1f698b04b8affa1456f9bec120410e0f6274d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#discussion_r1970860455
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.postfix.org/announcements/postfix-3.10.1.html
----
- pkgs/servers/mail/postfix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
+> @@ -174,6 +252,233 @@ in
+> [...]
+> +              };
+> +
+> +              # Internal options and configuration, to make this work
+> +              options.desyncUpgradeScript = lib.mkOption {
+> +                # Derivation called to upgrade the desync files.
+> +                # `$out` will be symlinked from `/var/lib/nixos/desyncs/${name}.nix by the `upgradeScript`
+> +                readOnly = true;
+> +                visible = false;
 
-diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
-index 80c10bc28e45..6e259a473afb 100644
---- a/pkgs/servers/mail/postfix/default.nix
-+++ b/pkgs/servers/mail/postfix/default.nix
-@@ -67,11 +67,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "postfix";
--  version = "3.9.2";
-+  version = "3.9.3";
- 
-   src = fetchurl {
-     url = "https://de.postfix.org/ftpmirror/official/postfix-${version}.tar.gz";
--    hash = "sha256-ApB+N9OpZz81eaMmMaimkCWCfqQnnm7gIk2E0fRNhl4=";
-+    hash = "sha256-Psn6zZPBi1azAY9sIUicRIdRDZiw1m/vJovaSsevPwg=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+                internal = true;
+```
+
+Better to use `internal` than `visible`, if that's the reason it shouldn't go in the docs.
+
+Same for `upgradeFailedScript`
+
+(For submodule options you may need to use _both_ internal and visible though)

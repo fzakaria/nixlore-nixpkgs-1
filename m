@@ -1,15 +1,15 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-lazer-bin: 2025.221.0 -> 2025.225.0
-Date: Wed, 26 Feb 2025 12:38:15 +0000
-Message-ID: <385031.c2684842268@nixpkgs.nixlore.dev>
-In-Reply-To: <385031@nixpkgs.nixlore.dev>
-References: <385031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-desktop.keytar: build against electron's node headers
+Date: Wed, 26 Feb 2025 12:47:38 +0000
+Message-ID: <384979.merged.1740574058@nixpkgs.nixlore.dev>
+In-Reply-To: <384979@nixpkgs.nixlore.dev>
+References: <384979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385031#issuecomment-2684842268
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384979
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://osu.ppy.sh/u/Guanran928 :D
+Merged into master as 2cbcb0822d456afaa1cbf48f2e53e4c18de786af.

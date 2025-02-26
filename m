@@ -1,15 +1,16 @@
-From: "bpavuk" <bpavuk@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] touche-driver: init at 0.1.2
-Date: Wed, 26 Feb 2025 11:49:46 +0000
-Message-ID: <385125.c2684737108@nixpkgs.nixlore.dev>
-In-Reply-To: <385125@nixpkgs.nixlore.dev>
-References: <385125@nixpkgs.nixlore.dev>
+Subject: Re: Package request: copilot-language-server
+Date: Wed, 26 Feb 2025 11:49:49 +0000
+Message-ID: <385207.c2684737202@nixpkgs.nixlore.dev>
+In-Reply-To: <385207@nixpkgs.nixlore.dev>
+References: <385207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385125#issuecomment-2684737108
-X-GitHub-Login: bpavuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385207#issuecomment-2684737202
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it okay that OfBorg still tries to run this on Linux ARM?
+Thanks for the GitHub Link!
+I am not sure about the Licence. I guess the MIT is referring to the repository and not for the releases included. GitHub Copilot uses a custom unfree licence sadly...

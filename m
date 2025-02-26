@@ -1,47 +1,75 @@
-From: "malikwirin" <malikwirin@users.noreply.github.com>
+From: "Malik" <abdelmalik.najhi@stud.hs-kempten.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.systemdunitparser: init at 0.3
-Date: Wed, 26 Feb 2025 18:13:42 +0000
-Message-ID: <385337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] systemdunitparser: init
+Date: Wed, 26 Feb 2025 18:13:43 +0000
+Message-ID: <385337.patch.b3db1151f4fd@nixpkgs.nixlore.dev>
+In-Reply-To: <385337@nixpkgs.nixlore.dev>
+References: <385337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385337/commits/b3db1151f4fdf3fd2023f312b436d778e4bd5305
 X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Added the python module [SystemdUnitParser](https://github.com/sgallagher/systemdunitparser).
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../systemdunitparser/default.nix             | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/systemdunitparser/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385337
-base-commit: 555702214240ef048370f6c2fe27674ec73da765
+diff --git a/pkgs/development/python-modules/systemdunitparser/default.nix b/pkgs/development/python-modules/systemdunitparser/default.nix
+new file mode 100644
+index 000000000000..11307c5cfe71
+--- /dev/null
++++ b/pkgs/development/python-modules/systemdunitparser/default.nix
+@@ -0,0 +1,36 @@
++{
++  buildPythonPackage,
++  lib,
++  fetchFromGitHub,
++  setuptools,
++  wheel,
++}:
++
++buildPythonPackage rec {
++  pname = "systemdunitparser";
++  version = "0.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "sgallagher";
++    repo = "systemdunitparser";
++    rev = version;
++    hash = "sha256-lcvXEieaifPUDhLdaz2FXaNdbw7wKR+x/kC+MMDT0tE=";
++  };
++
++  build-system = [
++    setuptools
++    wheel
++  ];
++
++  pythonImportsCheck = [
++    "SystemdUnitParser"
++  ];
++
++  meta = {
++    description = "SystemdUnitParser is an extension to Python's configparser.RawConfigParser to properly parse systemd unit files";
++    homepage = "https://github.com/sgallagher/systemdunitparser";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ malik ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3e35b43fbe0c..e1cfbe295703 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16057,6 +16057,8 @@ self: super: with self; {
+     inherit (pkgs) systemd;
+   };
+ 
++  systemdunitparser = callPackage ../development/python-modules/systemdunitparser { };
++
+   sysv-ipc = callPackage ../development/python-modules/sysv-ipc { };
+ 
+   syrupy = callPackage ../development/python-modules/syrupy { };

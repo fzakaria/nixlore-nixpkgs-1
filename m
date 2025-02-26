@@ -1,19 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edgedb: change name to gel, 6.1.2 -> 7.0.3
-Date: Wed, 26 Feb 2025 09:45:56 +0000
-Message-ID: <384703.r2643823226@nixpkgs.nixlore.dev>
-In-Reply-To: <384703@nixpkgs.nixlore.dev>
-References: <384703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biome: skip broken tests
+Date: Wed, 26 Feb 2025 10:06:37 +0000
+Message-ID: <384904.rc1971303488@nixpkgs.nixlore.dev>
+In-Reply-To: <384904.patch.dae25408d680@nixpkgs.nixlore.dev>
+References: <384904@nixpkgs.nixlore.dev> <384904.patch.dae25408d680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384703#pullrequestreview-2643823226
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384904#discussion_r1971303488
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/bi/biome/package.nix b/pkgs/by-name/bi/biome/package.nix
+> @@ -33,12 +33,14 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>    cargoBuildFlags = [ "-p=biome_cli" ];
+> -  cargoTestFlags =
+> -    cargoBuildFlags
+> -    ++
+> -    # skip a broken test from v1.7.3 release
+> -    # this will be removed on the next version
+> -    [ "-- --skip=diagnostics::test::termination_diagnostic_size" ];
+> +  cargoTestFlags = cargoBuildFlags ++ [
 
-giving @ahirner some time to comment about rename
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Would be nice to have some comments here in why the tests got disabled.

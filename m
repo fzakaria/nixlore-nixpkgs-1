@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-language-tools: init at 0.3.2
-Date: Wed, 26 Feb 2025 11:32:44 +0000
-Message-ID: <383536.merged.1740569564@nixpkgs.nixlore.dev>
-In-Reply-To: <383536@nixpkgs.nixlore.dev>
-References: <383536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghidra, ghidra-bin: 11.3 -> 11.3.1
+Date: Wed, 26 Feb 2025 14:32:20 +0000
+Message-ID: <383479.c2685207299@nixpkgs.nixlore.dev>
+In-Reply-To: <383479@nixpkgs.nixlore.dev>
+References: <383479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383536
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383479#issuecomment-2685207299
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 723693d27440e030cd26901621ab15aa6abc851a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2272

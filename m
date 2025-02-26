@@ -1,58 +1,158 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] orthanc: init at 1.12.6, nixos/orthanc: init
-Date: Wed, 26 Feb 2025 17:57:11 +0000
-Message-ID: <385329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] orthanc: init at 1.12.6
+Date: Wed, 26 Feb 2025 17:57:12 +0000
+Message-ID: <385329.patch.aca562168544@nixpkgs.nixlore.dev>
+In-Reply-To: <385329@nixpkgs.nixlore.dev>
+References: <385329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385329/commits/aca562168544175b3e4675a2c061fdf769666b07
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A local 1-line patch has been added to prevent a compilation issue.
-
-Past compilation issues:
-- https://gist.github.com/drupol/6ac3541b9845c5ea4609073be2ab044b (fixed by adding `-DDCMTK_LIBRARIES=oflog`)
-- https://gist.github.com/drupol/c7013b74cc1267d8bc5f1ad0d763448c (fixed by adding `-DDCMTK_LIBRARIES=ofstd;oflog`)
-- https://gist.github.com/drupol/5c2d9e24eac9c7867197757e5423a518 (fixed by adding `-DDCMTK_LIBRARIES=oflog;ofstd`) (mind the order!)
-
-### Useful links
-- FreeBSD port: https://cgit.freebsd.org/ports/tree/science/orthanc/Makefile?id=8098887d0c2d76b93b21ba0827fac96bb33a9667
-- Debian repo: https://salsa.debian.org/med-team/orthanc
-- Arch build: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=orthanc
-- OpenSuse spec: https://build.opensuse.org/projects/openSUSE:Factory/packages/orthanc/files/orthanc.spec?expand=1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../or/orthanc/add-missing-include.patch      |  10 ++
+ pkgs/by-name/or/orthanc/package.nix           | 115 ++++++++++++++++++
+ 2 files changed, 125 insertions(+)
+ create mode 100644 pkgs/by-name/or/orthanc/add-missing-include.patch
+ create mode 100644 pkgs/by-name/or/orthanc/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385329
-base-commit: efd90362cb52fa1f281a0853aac01081048ba175
+diff --git a/pkgs/by-name/or/orthanc/add-missing-include.patch b/pkgs/by-name/or/orthanc/add-missing-include.patch
+new file mode 100644
+index 000000000000..48ada55a9ece
+--- /dev/null
++++ b/pkgs/by-name/or/orthanc/add-missing-include.patch
+@@ -0,0 +1,10 @@
++diff -r cba3e8ca3a87 OrthancServer/Sources/OrthancInitialization.cpp
++--- a/Sources/OrthancInitialization.cpp   Tue Mar 11 10:46:15 2025 +0100
+++++ b/Sources/OrthancInitialization.cpp   Thu Mar 13 18:20:00 2025 +0100
++@@ -59,6 +59,7 @@
++ #    undef __FILE__
++ #    define __FILE__ __ORTHANC_FILE__
++ #  endif
+++#  include <google/protobuf/stubs/common.h>
++ #  include <google/protobuf/any.h>
++ #endif
+diff --git a/pkgs/by-name/or/orthanc/package.nix b/pkgs/by-name/or/orthanc/package.nix
+new file mode 100644
+index 000000000000..3f48c94beff9
+--- /dev/null
++++ b/pkgs/by-name/or/orthanc/package.nix
+@@ -0,0 +1,115 @@
++{
++  lib,
++  stdenv,
++  fetchhg,
++  boost,
++  charls,
++  civetweb,
++  cmake,
++  curl,
++  dcmtk,
++  gtest,
++  jsoncpp,
++  libjpeg,
++  libpng,
++  libuuid,
++  log4cplus,
++  lua,
++  openssl,
++  protobuf,
++  pugixml,
++  python3,
++  sqlite,
++  unzip,
++  versionCheckHook,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "orthanc";
++  version = "1.12.6";
++
++  src = fetchhg {
++    url = "https://orthanc.uclouvain.be/hg/orthanc/";
++    rev = "Orthanc-${finalAttrs.version}";
++    hash = "sha256-1ztA95PiCGL1oD6zVfsEhwrwGNID13/NcyZDD3eHYv0=";
++  };
++
++  patches = [
++    # Without this patch, the build fails to find `GOOGLE_PROTOBUF_VERIFY_VERSION`
++    # The patch has been included upstream, it need to be removed in the next release.
++    ./add-missing-include.patch
++  ];
++
++  sourceRoot = "${finalAttrs.src.name}/OrthancServer";
++
++  nativeBuildInputs = [
++    cmake
++    protobuf
++    python3
++    unzip
++  ];
++
++  buildInputs = [
++    protobuf
++    boost
++    charls
++    civetweb
++    curl
++    dcmtk
++    gtest
++    jsoncpp
++    libjpeg
++    libpng
++    libuuid
++    log4cplus
++    lua
++    openssl
++    pugixml
++    sqlite
++  ];
++
++  strictDeps = true;
++
++  enableParallelBuilding = true;
++
++  cmakeFlags = [
++    (lib.cmakeFeature "DCMTK_DICTIONARY_DIR_AUTO" "${dcmtk}/share/dcmtk-${dcmtk.version}")
++    (lib.cmakeFeature "DCMTK_LIBRARIES" "dcmjpls;oflog;ofstd")
++    (lib.cmakeFeature "CMAKE_BUILD_TYPE" "Release")
++
++    (lib.cmakeBool "BUILD_CONNECTIVITY_CHECKS" false)
++    (lib.cmakeBool "UNIT_TESTS_WITH_HTTP_CONNEXIONS" false)
++    (lib.cmakeBool "STANDALONE_BUILD" true)
++    (lib.cmakeBool "USE_SYSTEM_BOOST" true)
++    (lib.cmakeBool "USE_SYSTEM_CIVETWEB" true)
++    (lib.cmakeBool "USE_SYSTEM_DCMTK" true)
++    (lib.cmakeBool "USE_SYSTEM_GOOGLE_TEST" true)
++    (lib.cmakeBool "USE_SYSTEM_JSONCPP" true)
++    (lib.cmakeBool "USE_SYSTEM_LIBICONV" true)
++    (lib.cmakeBool "USE_SYSTEM_LIBJPEG" true)
++    (lib.cmakeBool "USE_SYSTEM_LIBPNG" true)
++    (lib.cmakeBool "USE_SYSTEM_LUA" true)
++    (lib.cmakeBool "USE_SYSTEM_OPENSSL" true)
++    (lib.cmakeBool "USE_SYSTEM_PROTOBUF" true)
++    (lib.cmakeBool "USE_SYSTEM_PUGIXML" true)
++    (lib.cmakeBool "USE_SYSTEM_SQLITE" true)
++    (lib.cmakeBool "USE_SYSTEM_UUID" true)
++    (lib.cmakeBool "USE_SYSTEM_ZLIB" true)
++  ];
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  meta = {
++    description = "Orthanc is a lightweight, RESTful DICOM server for healthcare and medical research";
++    homepage = "https://www.orthanc-server.com/";
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "Orthanc";
++    maintainers = with lib.maintainers; [ drupol ];
++    platforms = lib.platforms.linux;
++  };
++})

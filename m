@@ -1,37 +1,38 @@
-From: "jegp" <jens@jepedersen.dk>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] morgen: 3.5.9 -> 3.6.6
-Date: Wed, 26 Feb 2025 15:29:45 +0000
-Message-ID: <385277.patch.32186569c9a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] sql-formatter: 15.4.10 -> 15.4.11
+Date: Wed, 26 Feb 2025 15:29:46 +0000
+Message-ID: <385277.patch.3e0b720dcf21@nixpkgs.nixlore.dev>
 In-Reply-To: <385277@nixpkgs.nixlore.dev>
 References: <385277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/32186569c9a2022e2351b6c55c4ed0919db5494b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/3e0b720dcf21ea2bb35e46e449264caf5aa9f35e
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/morgen/default.nix | 4 ++--
+ pkgs/by-name/sq/sql-formatter/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/office/morgen/default.nix b/pkgs/applications/office/morgen/default.nix
-index 738c03321013..df939e531e47 100644
---- a/pkgs/applications/office/morgen/default.nix
-+++ b/pkgs/applications/office/morgen/default.nix
-@@ -3,12 +3,12 @@
- 
+diff --git a/pkgs/by-name/sq/sql-formatter/package.nix b/pkgs/by-name/sq/sql-formatter/package.nix
+index 4ff946655c77..417b98c4da51 100644
+--- a/pkgs/by-name/sq/sql-formatter/package.nix
++++ b/pkgs/by-name/sq/sql-formatter/package.nix
+@@ -11,13 +11,13 @@
+ }:
  stdenv.mkDerivation rec {
-   pname = "morgen";
--  version = "3.5.9";
-+  version = "3.6.6";
+   pname = "sql-formatter";
+-  version = "15.4.10";
++  version = "15.4.11";
  
-   src = fetchurl {
-     name = "morgen-${version}.deb";
-     url = "https://dl.todesktop.com/210203cqcj00tw1/versions/${version}/linux/deb";
--    hash = "sha256-ZKlj/QuQnrqQepsJY6KCROC2fXK/4Py5tmI/FVnRi9w=";
-+    hash = "sha256-QisOXMj6uUMluPruUjtOEK93l+aZe7qsJUAZ589RzvU=";
+   src = fetchFromGitHub {
+     owner = "sql-formatter-org";
+     repo = "sql-formatter";
+     rev = "v${version}";
+-    hash = "sha256-KRF4AFBkXzy9wYBTTsc4LvlLNbSohzbdbue+SZjNTJo=";
++    hash = "sha256-WgMKL4v1XVNsFieWV88qOeuFVuU81KILUwzvc2APnIY=";
    };
  
-   nativeBuildInputs = [
+   yarnOfflineCache = fetchYarnDeps {

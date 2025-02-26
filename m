@@ -1,29 +1,310 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] nixos/auto-upgrade: introduce the concept of desync, for often-failing packages
-Date: Wed, 26 Feb 2025 03:44:03 +0000
-Message-ID: <385143.rc1970856673@nixpkgs.nixlore.dev>
-In-Reply-To: <385143.patch.8ecffc1fc037@nixpkgs.nixlore.dev>
-References: <385143@nixpkgs.nixlore.dev> <385143.patch.8ecffc1fc037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwayland: 24.1.5 -> 24.1.6
+Date: Wed, 26 Feb 2025 03:45:19 +0000
+Message-ID: <385107.c2683820586@nixpkgs.nixlore.dev>
+In-Reply-To: <385107@nixpkgs.nixlore.dev>
+References: <385107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#discussion_r1970856673
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385107#issuecomment-2683820586
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
-> @@ -174,6 +252,233 @@ in
-> [...]
-> +                  If the required builds do not pass with it, then the current build will be
-> +                  done with the last known working path of nixpkgs, still using this function.
-> +                '';
-> +                type = lib.types.functionTo lib.types.pkgs;
-> +              };
-> +
-> +              options.requireBuilds = lib.mkOption {
-> +                example = "pkgs: with pkgs; [ home-assistant matrix-synapse ]";
+## `nixpkgs-review` result
 
-```suggestion
-                example = lib.literalExpression "pkgs: with pkgs; [ home-assistant matrix-synapse ]";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385107`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- hyprlandPlugins.hycov
+- hyprlandPlugins.hyprfocus
+- xmonad_log_applet
+
+  :x: 84 packages failed to build:
+
+- adapta-gtk-theme
+- budgie-analogue-clock-applet
+- budgie-control-center
+- budgie-control-center.debug
+- budgie-desktop
+- budgie-desktop-with-plugins
+- budgie-desktop.dev
+- budgie-desktop.man
+- budgie-gsettings-overrides
+- budgie-user-indicator-redux
+- cinnamon-common
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- gnome-applets
+- gnome-browser-connector
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-flashback
+- gnome-panel-with-modules
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-tweaks
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- houdini
+- kdePackages.sierra-breeze-enhanced
+- lomiri.lomiri
+- lomiri.lomiri-session
+- matrix-gtk-theme
+- mojave-gtk-theme
+- monitor
+- mutter
+- mutter.debug
+- mutter.dev
+- mutter.devdoc
+- mutter.man
+- mutter46
+- mutter46.debug
+- mutter46.dev
+- mutter46.devdoc
+- mutter46.man
+- opengamepadui
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-session-settings
+- pantheon.elementary-shortcut-overlay
+- pantheon.gala
+- pantheon.switchboard-plug-bluetooth
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+- phoc
+- phosh
+- phosh-mobile-settings
+- plasticity
+- python312Packages.qtile-extras
+- python312Packages.qtile-extras.dist
+- themechanger
+- tokyonight-gtk-theme
+- vimix-gtk-themes
+- waybar
+- wingpanel-indicator-ayatana
+- wingpanel-indicator-namarupa
+
+  :white_check_mark: 192 packages built:
+
+- bottles
+- bottles-unwrapped
+- breath-theme
+- cage
+- cagebreak
+- colloid-kde
+- colloid-kde.sddm
+- cosmic-comp
+- cosmic-comp.debug
+- dwl
+- dwl.man
+- gamescope
+- gdm
+- gdm.debug
+- gdm.dev
+- gnome-initial-setup
+- gnome-panel
+- gnome-panel.dev
+- gnome-panel.man
+- graphite-kde-theme
+- grimblast
+- hdrop
+- hyprland
+- hyprland.dev
+- hyprland.man
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hypr-dynamic-cursors
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprexpo
+- hyprlandPlugins.hyprgrass
+- hyprlandPlugins.hyprscroller
+- hyprlandPlugins.hyprspace
+- hyprlandPlugins.hyprsplit
+- hyprlandPlugins.hyprtrails
+- hyprlandPlugins.hyprwinwrap
+- hyprshade
+- hyprshade.dist
+- hyprshot
+- kde-rounded-corners
+- kdePackages.karousel
+- kdePackages.kdeplasma-addons
+- kdePackages.kdeplasma-addons.debug
+- kdePackages.kdeplasma-addons.dev
+- kdePackages.kdeplasma-addons.devtools
+- kdePackages.krohnkite
+- kdePackages.kwin
+- kdePackages.kwin.debug
+- kdePackages.kwin.dev
+- kdePackages.kwin.devtools
+- kdePackages.kzones
+- kdePackages.plasma-browser-integration
+- kdePackages.plasma-browser-integration.debug
+- kdePackages.plasma-browser-integration.dev
+- kdePackages.plasma-browser-integration.devtools
+- kdePackages.plasma-desktop
+- kdePackages.plasma-desktop.debug
+- kdePackages.plasma-desktop.dev
+- kdePackages.plasma-desktop.devtools
+- kdePackages.plasma-mobile
+- kdePackages.plasma-mobile.debug
+- kdePackages.plasma-mobile.dev
+- kdePackages.plasma-mobile.devtools
+- kdePackages.plasma-pa
+- kdePackages.plasma-pa.debug
+- kdePackages.plasma-pa.dev
+- kdePackages.plasma-pa.devtools
+- kdePackages.plasma-workspace
+- kdePackages.plasma-workspace.debug
+- kdePackages.plasma-workspace.dev
+- kdePackages.plasma-workspace.devtools
+- kdePackages.powerdevil
+- kdePackages.powerdevil.debug
+- kdePackages.powerdevil.dev
+- kdePackages.powerdevil.devtools
+- kdePackages.qwlroots
+- kdePackages.waylib
+- kdePackages.waylib.dev
+- labwc
+- labwc.doc
+- labwc.man
+- latte-dock
+- layan-kde
+- libsForQt5.applet-window-appmenu
+- libsForQt5.bismuth
+- libsForQt5.kde-cli-tools
+- libsForQt5.kdeplasma-addons
+- libsForQt5.kdev-php
+- libsForQt5.kdev-python
+- libsForQt5.kdevelop
+- libsForQt5.kdevelop-unwrapped
+- libsForQt5.khotkeys
+- libsForQt5.khotkeys.bin
+- libsForQt5.khotkeys.dev
+- libsForQt5.kinfocenter
+- libsForQt5.kmenuedit
+- libsForQt5.krohnkite
+- libsForQt5.kwin
+- libsForQt5.kwin-dynamic-workspaces
+- libsForQt5.kwin-tiling
+- libsForQt5.kwin.dev
+- libsForQt5.kzones
+- libsForQt5.parachute
+- libsForQt5.plasma-bigscreen
+- libsForQt5.plasma-browser-integration
+- libsForQt5.plasma-desktop
+- libsForQt5.plasma-disks
+- libsForQt5.plasma-disks.bin
+- libsForQt5.plasma-disks.dev
+- libsForQt5.plasma-mobile
+- libsForQt5.plasma-remotecontrollers
+- libsForQt5.plasma-workspace
+- libsForQt5.plasma-workspace.dev
+- libsForQt5.powerdevil
+- sierra-breeze-enhanced (libsForQt5.sierra-breeze-enhanced)
+- libsForQt5.systemsettings
+- libsForQt5.systemsettings.bin
+- libsForQt5.systemsettings.dev
+- libsForQt5.xdg-desktop-portal-kde
+- lightly-boehs
+- lightly-qt
+- lomiri.qtmir
+- lomiri.qtmir.dev
+- mate.mate-gsettings-overrides
+- mate.mate-wayland-session
+- mir
+- mir.dev
+- mir_2_15
+- mir_2_15.dev
+- miracle-wm
+- miriway
+- muffin
+- muffin.dev
+- muffin.man
+- nordic
+- nordic.sddm
+- nwg-panel
+- nwg-panel.dist
+- plasma-panel-colorizer
+- plasma-panel-spacer-extended
+- python312Packages.pywlroots
+- python312Packages.pywlroots.dist
+- python312Packages.qtile
+- python312Packages.qtile-bonsai
+- python312Packages.qtile-bonsai.dist
+- python312Packages.qtile.dist
+- python313Packages.pywlroots
+- python313Packages.pywlroots.dist
+- python313Packages.qtile
+- python313Packages.qtile-bonsai
+- python313Packages.qtile-bonsai.dist
+- python313Packages.qtile-extras
+- python313Packages.qtile-extras.dist
+- python313Packages.qtile.dist
+- river
+- river.man
+- rivercarro
+- scenefx
+- sway
+- sway-contrib.grimshot
+- sway-contrib.grimshot.man
+- sway-unwrapped
+- swayfx
+- swayfx-unwrapped
+- tinywl
+- utterly-nord-plasma
+- wacomtablet
+- waybox
+- wayfire
+- wayfire-with-plugins
+- wayfirePlugins.firedecor
+- wayfirePlugins.focus-request
+- wayfirePlugins.wayfire-plugins-extra
+- wayfirePlugins.wayfire-shadows
+- wayfirePlugins.wcm
+- wayfirePlugins.wf-shell
+- wayfirePlugins.windecor
+- wayfirePlugins.wwp-switcher
+- waywall
+- weston
+- wio
+- wlprop
+- wlroots_0_17
+- wlroots_0_17.examples
+- wlroots_0_18
+- wlroots_0_18.examples
+- xdg-desktop-portal-hyprland
+- xwayland
+- xwayland-run
+- xwayland-run.man
+- xwayland-satellite

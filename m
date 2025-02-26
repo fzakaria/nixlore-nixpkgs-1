@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tablib: 3.7.0 -> 3.8.0
-Date: Wed, 26 Feb 2025 20:41:20 +0000
-Message-ID: <381405.merged.1740602480@nixpkgs.nixlore.dev>
-In-Reply-To: <381405@nixpkgs.nixlore.dev>
-References: <381405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libportal-qt6: 0.9.0 -> 0.9.1
+Date: Wed, 26 Feb 2025 22:55:29 +0000
+Message-ID: <381466.closed.1740610529@nixpkgs.nixlore.dev>
+In-Reply-To: <381466@nixpkgs.nixlore.dev>
+References: <381466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381466
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e86c2bd84ba20e969a4c5a7015af8e35ee22e84d.
+Closed without merging.

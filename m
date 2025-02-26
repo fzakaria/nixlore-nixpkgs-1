@@ -1,48 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "idlip" <idlip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.justext: 3.0.1 -> 3.0.2
-Date: Wed, 26 Feb 2025 04:59:39 +0000
-Message-ID: <385171.patch.d17e7f593c8a@nixpkgs.nixlore.dev>
-In-Reply-To: <385171@nixpkgs.nixlore.dev>
-References: <385171@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_maple-font_6.4_=E2=86=92_V7.0_Beta36?=
+Date: Wed, 26 Feb 2025 05:23:00 +0000
+Message-ID: <385172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385171/commits/d17e7f593c8aee6297591d05a47980cb0a9d9a74
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385172
+X-GitHub-Login: idlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/justext/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/justext/default.nix b/pkgs/development/python-modules/justext/default.nix
-index a505a2b018b2..3b3d9abbe6a1 100644
---- a/pkgs/development/python-modules/justext/default.nix
-+++ b/pkgs/development/python-modules/justext/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "justext";
--  version = "3.0.1";
-+  version = "3.0.2";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "miso-belica";
-     repo = "jusText";
-     tag = "v${version}";
--    hash = "sha256-9i7hzCK/ijh8xw9l2ZbVhVj5IBf0WD/49/R1tSWgqrQ=";
-+    hash = "sha256-/7wp41jz/5nUFqZNg4O7yF2+eE+awAEXp6dhD+Loc0U=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Heuristic based boilerplate removal tool";
-     homepage = "https://github.com/miso-belica/jusText";
--    changelog = "https://github.com/miso-belica/jusText/blob/v${version}/CHANGELOG.rst";
-+    changelog = "https://github.com/miso-belica/jusText/blob/${src.tag}/CHANGELOG.rst";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ jokatzke ];
-   };
+- Unstable (25.05)
+
+### Package name
+
+maple-font
+
+### Upstream version
+
+V7.0 Beta36 
+
+### Nixpkgs version
+
+6.4
+
+### Changelog
+
+https://github.com/subframe7536/maple-font/releases/tag/v7.0-beta36
+
+### Notify maintainers
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/385172

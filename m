@@ -1,39 +1,31 @@
-From: "Icy-Thought" <icy-thought@pm.me>
+From: "patcher-ms" <patcher-ms@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluent-icon-theme: 2024-02-25 -> 2025-02-26
-Date: Wed, 26 Feb 2025 23:09:50 +0000
-Message-ID: <385411.patch.f687def42225@nixpkgs.nixlore.dev>
-In-Reply-To: <385411@nixpkgs.nixlore.dev>
-References: <385411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: move Connection header to have it for http and location blocks
+Date: Wed, 26 Feb 2025 23:09:57 +0000
+Message-ID: <385322.c2686413733@nixpkgs.nixlore.dev>
+In-Reply-To: <385322@nixpkgs.nixlore.dev>
+References: <385322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385411/commits/f687def42225897c4ed8a55df5569b60f7781918
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385322#issuecomment-2686413733
+X-GitHub-Login: patcher-ms
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fluent-icon-theme/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for picking this up @SuperSandro2000. I was looking into this as well and I had not created the PR yet because I was trying to figure out how this interacts with `proxyWebsockets`.
 
-diff --git a/pkgs/by-name/fl/fluent-icon-theme/package.nix b/pkgs/by-name/fl/fluent-icon-theme/package.nix
-index e21d608496b8..132d87e848fb 100644
---- a/pkgs/by-name/fl/fluent-icon-theme/package.nix
-+++ b/pkgs/by-name/fl/fluent-icon-theme/package.nix
-@@ -30,13 +30,13 @@ lib.checkListOfEnum "${pname}: available color variants"
-   stdenvNoCC.mkDerivation
-   rec {
-     inherit pname;
--    version = "2024-02-25";
-+    version = "2025-02-26";
- 
-     src = fetchFromGitHub {
-       owner = "vinceliuice";
-       repo = pname;
--      rev = version;
--      hash = "sha256-Cadp2+4kBZ74kdD5x0O85FszxvN6/sg6yccxughyX1Q";
-+      tag = version;
-+      hash = "sha256-nL9hk+H2ees2grBvVULvJs54FlFTXrA7o1STbDDJGhQ=";
-     };
- 
-     nativeBuildInputs = [
+[When that's enabled](https://github.com/NixOS/nixpkgs/blob/821d827e286ead8eb57b81a0a3157d60ffbd8610/nixos/modules/services/web-servers/nginx/default.nix#L457) it adds (among the other) these two directives:
+```
+proxy_set_header Upgrade $http_upgrade;
+proxy_set_header Connection $connection_upgrade;
+```
+the latter is clashing with the change in this PR. `recommendedProxyConfig` is added [after the websocket configuration](https://github.com/NixOS/nixpkgs/blob/821d827e286ead8eb57b81a0a3157d60ffbd8610/nixos/modules/services/web-servers/nginx/default.nix#L457) so effectively we're going to have something along the lines of:
+```
+[ CUT ]
+proxy_set_header Upgrade $http_upgrade;
+proxy_set_header Connection $connection_upgrade;
+[ ... ]
+proxy_set_header Connection "";
+```
+
+I haven't had a chance to try this out but I am worried it might cause issues.

@@ -1,44 +1,47 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] cosmic-randr: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
-Date: Wed, 26 Feb 2025 21:15:47 +0000
-Message-ID: <385386.patch.09b2e6fc1b56@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] cosmic-randr: refactor
+Date: Wed, 26 Feb 2025 21:15:48 +0000
+Message-ID: <385386.patch.be8ed9b3e841@nixpkgs.nixlore.dev>
 In-Reply-To: <385386@nixpkgs.nixlore.dev>
 References: <385386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385386/commits/09b2e6fc1b56926cd102a29d2bf91b4e925c7307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385386/commits/be8ed9b3e841d69216ef2ff014c173d54fe100a1
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-randr/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/co/cosmic-randr/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/co/cosmic-randr/package.nix b/pkgs/by-name/co/cosmic-randr/package.nix
-index 3799dab1eb67..b3168d0aaeb5 100644
+index b3168d0aaeb5..cdd473c50472 100644
 --- a/pkgs/by-name/co/cosmic-randr/package.nix
 +++ b/pkgs/by-name/co/cosmic-randr/package.nix
-@@ -11,17 +11,17 @@
+@@ -31,6 +31,7 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = [ wayland ];
  
- rustPlatform.buildRustPackage rec {
-   pname = "cosmic-randr";
--  version = "1.0.0-alpha.5.1";
-+  version = "1.0.0-alpha.6";
+   dontUseJustBuild = true;
++  dontUseJustCheck = true;
  
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-randr";
--    rev = "epoch-${version}";
--    hash = "sha256-mPi6TVUWKlHqLzGL84vSBZYuCjdThVVYc7hv9vq7zho=";
-+    tag = "epoch-${version}";
-+    hash = "sha256-Sqxe+vKonsK9MmJGtbrZHE7frfrjkHXysm0WQt7WSU4=";
+   justFlags = [
+     "--set"
+@@ -50,12 +51,12 @@ rustPlatform.buildRustPackage rec {
+     ];
    };
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-3I4ZyZvV9ELBNCvYVYBUHbh9bGw7B/RrwUlam5fdLxU=";
-+  cargoHash = "sha256-UQ/fhjUiniVeHRQYulYko4OxcWB6UhFuxH1dVAfAzIY=";
- 
-   nativeBuildInputs = [
-     just
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/pop-os/cosmic-randr";
+     description = "Library and utility for displaying and configuring Wayland outputs";
+-    license = licenses.mpl20;
+-    maintainers = with maintainers; [ nyabinary ];
+-    platforms = platforms.linux;
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [ nyabinary ];
++    platforms = lib.platforms.linux;
+     mainProgram = "cosmic-randr";
+   };
+ }

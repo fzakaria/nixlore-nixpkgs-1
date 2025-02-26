@@ -1,64 +1,56 @@
-From: "SirBerg" <benno@boerg.co>
+From: "tris203" <tris203@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] volanta: init at 1.10.10
-Date: Wed, 26 Feb 2025 09:09:52 +0000
-Message-ID: <385206.patch.b571e6d98a0d@nixpkgs.nixlore.dev>
-In-Reply-To: <385206@nixpkgs.nixlore.dev>
-References: <385206@nixpkgs.nixlore.dev>
+Subject: Package request: copilot-language-server
+Date: Wed, 26 Feb 2025 09:10:55 +0000
+Message-ID: <385207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385206/commits/b571e6d98a0d4b6241b2f42a629f87198d677c35
-X-GitHub-Login: SirBerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385207
+X-GitHub-Login: tris203
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vo/volanta/package.nix | 39 +++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/vo/volanta/package.nix
+### Describe the package
 
-diff --git a/pkgs/by-name/vo/volanta/package.nix b/pkgs/by-name/vo/volanta/package.nix
-new file mode 100644
-index 000000000000..2a180cec1553
---- /dev/null
-+++ b/pkgs/by-name/vo/volanta/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  appimageTools,
-+  fetchurl,
-+  lib,
-+  makeWrapper,
-+}:
-+let
-+  pname = "volanta";
-+  version = "1.10.10";
-+  src = fetchurl {
-+    url = "https://cdn.volanta.app/software/volanta-app/${version}-a7ebf1c7/volanta-${version}.AppImage";
-+    hash = "sha256-pdMPC3flJzguRYmS+xKiAXWQ4BKsD3N48S27djXDtuo=";
-+  };
-+  appImageContents = appimageTools.extract { inherit pname version src; };
-+in
-+appimageTools.wrapType2 rec {
-+  inherit pname version src;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  # Note: Volanta needs the env variable APPIMAGE=true to be set in order to work at all.
-+  extraInstallCommands = ''
-+    install -m 444 -D ${appImageContents}/volanta.desktop $out/share/applications/volanta.desktop
-+    install -m 444 -D ${appImageContents}/volanta.png \
-+      $out/share/icons/hicolor/1024x1024/apps/volanta.png
-+    substituteInPlace $out/share/applications/volanta.desktop \
-+      --replace-fail 'Exec=AppRun' 'Exec=env APPIMAGE=true volanta'
-+    wrapProgram $out/bin/volanta \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
-+  '';
-+  meta = {
-+    description = "Easy-to-use smart flight tracker that integrates all your flight data across all major flightsims";
-+    homepage = "https://volanta.app/";
-+    maintainers = with lib.maintainers; [ SirBerg ];
-+    mainProgram = "volanta";
-+    platforms = [ "x86_64-linux" ];
-+    license = lib.licenses.unfree;
-+  };
-+}
+The Copilot Language Server enables any editor or IDE to integrate with GitHub Copilot via [the language server protocol](https://microsoft.github.io/language-server-protocol/).
+
+### Upstream homepage
+
+https://www.npmjs.com/package/@github/copilot-language-server
+
+### Source URL
+
+https://github.com/github/copilot-language-server-release
+
+### License
+
+MIT
+
+### Platforms
+
+aarch64-darwin, x86_64-darwin, x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/385207

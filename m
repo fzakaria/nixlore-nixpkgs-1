@@ -1,42 +1,20 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nginx: move Connection header to have it for http and location blocks
-Date: Wed, 26 Feb 2025 17:32:17 +0000
-Message-ID: <385322.patch.d5dd1537a156@nixpkgs.nixlore.dev>
-In-Reply-To: <385322@nixpkgs.nixlore.dev>
-References: <385322@nixpkgs.nixlore.dev>
+Subject: vpn-sclice: Doesn't work on darwin without distutils
+Date: Wed, 26 Feb 2025 17:32:24 +0000
+Message-ID: <385323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385322/commits/d5dd1537a15645cd322e92d0b90a52c101c9f982
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385323
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-servers/nginx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I think [the propagatedBildInputs here](https://github.com/NixOS/nixpkgs/blob/0a270bfb13e4b4071b6452c7994ac36c8d356ad7/pkgs/tools/networking/vpn-slice/default.nix#L36) are wrong and need to add distutils explicitly from python 3.12 on as it was removed from the standard library. Alternatively, adding setuptools would also work as the package prefers that (but that was never in the standard library)
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 7bf52b43f3f7..7a0538a350b4 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -97,6 +97,9 @@ let
-   };
- 
-   recommendedProxyConfig = pkgs.writeText "nginx-recommended-proxy-headers.conf" ''
-+    # don't let clients close the keep-alive connection to upstream. See the nginx blog for details:
-+    # https://www.nginx.com/blog/avoiding-top-10-nginx-configuration-mistakes/#no-keepalives
-+    proxy_set_header        Connection "";
-     proxy_set_header        Host $host;
-     proxy_set_header        X-Real-IP $remote_addr;
-     proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
-@@ -234,9 +237,6 @@ let
-         proxy_send_timeout      ${cfg.proxyTimeout};
-         proxy_read_timeout      ${cfg.proxyTimeout};
-         proxy_http_version      1.1;
--        # don't let clients close the keep-alive connection to upstream. See the nginx blog for details:
--        # https://www.nginx.com/blog/avoiding-top-10-nginx-configuration-mistakes/#no-keepalives
--        proxy_set_header        "Connection" "";
-         include ${recommendedProxyConfig};
-       ''}
- 
+I would like to provide a patch if that helps, though I would need some guidance. For example, I haven't found out how to do such version checks in nix, or ensure that this gets build for different versions of python.
+
+I see there is no maintainer on that package... so I guess I just go ahead with a pull request?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/385323

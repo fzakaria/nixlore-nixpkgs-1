@@ -1,27 +1,29 @@
-From: "josh" <josh@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.llm-*: add tests
-Date: Wed, 26 Feb 2025 03:25:26 +0000
-Message-ID: <385116.rc1970844300@nixpkgs.nixlore.dev>
-In-Reply-To: <385116.patch.a74bf4c435f6@nixpkgs.nixlore.dev>
-References: <385116@nixpkgs.nixlore.dev> <385116.patch.a74bf4c435f6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] nixos/auto-upgrade: introduce the concept of desync, for often-failing packages
+Date: Wed, 26 Feb 2025 03:39:54 +0000
+Message-ID: <385143.rc1970853654@nixpkgs.nixlore.dev>
+In-Reply-To: <385143.patch.8ecffc1fc037@nixpkgs.nixlore.dev>
+References: <385143@nixpkgs.nixlore.dev> <385143.patch.8ecffc1fc037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385116#discussion_r1970844300
-X-GitHub-Login: josh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#discussion_r1970853654
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/llm-ollama/tests/llm-plugin.nix b/pkgs/development/python-modules/llm-ollama/tests/llm-plugin.nix
-> @@ -0,0 +1,24 @@
+> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
+> @@ -174,6 +252,233 @@ in
 > [...]
-> +in
-> +runCommand "llm-ollama-test-llm-plugin"
-> +  {
-> +    nativeBuildInputs = [
-> +      venv
-> +      yq
-> +    ];
-> +    env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+> +        type = lib.types.attrsOf (
+> +          lib.types.submodule (
+> +            { config, name, ... }:
+> +            {
+> +              # Options for the end-user for configuring
+> +              options.defaultPath = lib.mkOption {
+> +                default = modulesPath + "/../..";
+> +                defaultText = "<Path of the nixpkgs evaluation the auto-upgrade module is part of>";
 
-I think this may have uncovered an implicit dependency.
+```suggestion
+                defaultText = lib.literalMD "Path of the nixpkgs evaluation the auto-upgrade module is part of";
+```

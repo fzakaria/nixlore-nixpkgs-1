@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] powerstat: 0.04.03 -> 0.04.04
-Date: Wed, 26 Feb 2025 19:12:25 +0000
-Message-ID: <385269.r2645618559@nixpkgs.nixlore.dev>
+Date: Wed, 26 Feb 2025 19:12:30 +0000
+Message-ID: <385269.merged.1740597150@nixpkgs.nixlore.dev>
 In-Reply-To: <385269@nixpkgs.nixlore.dev>
 References: <385269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385269#pullrequestreview-2645618559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385269
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 18ef7bdf96ed86a1fa81c3ad510bd3b3aeb35225.

@@ -1,31 +1,27 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.xslt: fixed build on darwin
-Date: Wed, 26 Feb 2025 16:46:38 +0000
-Message-ID: <385300.patch.47e950083022@nixpkgs.nixlore.dev>
-In-Reply-To: <385300@nixpkgs.nixlore.dev>
-References: <385300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi-unwrapped: 25.2.11 -> 25.2.26
+Date: Wed, 26 Feb 2025 16:47:07 +0000
+Message-ID: <385283.c2685620965@nixpkgs.nixlore.dev>
+In-Reply-To: <385283@nixpkgs.nixlore.dev>
+References: <385283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385300/commits/47e950083022f820ceb36a37c64210bf39506ec9
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385283#issuecomment-2685620965
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 33d62cd4de67..c2cbab9bd685 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -700,7 +700,7 @@ let
-     bbl = with pkgs; [ gsl ];
-     diffHic = with pkgs; [ xz.dev bzip2.dev ];
-     writexl = with pkgs; [ zlib.dev ];
--    xslt = with pkgs; [ libxslt libxml2 ];
-+    xslt = with pkgs; [ libxslt libxml2 ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ xz ];
-     qpdf = with pkgs; [ libjpeg.dev zlib.dev ];
-     vcfR = with pkgs; [ zlib.dev ];
-     bio3d = with pkgs; [ zlib.dev ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385283`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- yazi
+- yazi-unwrapped

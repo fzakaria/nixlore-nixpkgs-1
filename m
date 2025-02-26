@@ -1,100 +1,48 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "pabloaul" <pabloaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yazi-unwrapped: use finalAttrs
-Date: Wed, 26 Feb 2025 23:01:08 +0000
-Message-ID: <385409.patch.a77350764593@nixpkgs.nixlore.dev>
-In-Reply-To: <385409@nixpkgs.nixlore.dev>
-References: <385409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] parsec-bin: 150_95 -> 150_97c
+Date: Wed, 26 Feb 2025 23:01:28 +0000
+Message-ID: <385410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385409/commits/a77350764593cdf8cdfe8676de0761864928b204
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385410
+X-GitHub-Login: pabloaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be better for overriding sources
----
- pkgs/by-name/ya/yazi-unwrapped/package.nix | 50 ++++++++++------------
- 1 file changed, 22 insertions(+), 28 deletions(-)
+parsec-bin: 150_95 -> 150_97c
+ffmpeg: 6 -> 7
 
-diff --git a/pkgs/by-name/ya/yazi-unwrapped/package.nix b/pkgs/by-name/ya/yazi-unwrapped/package.nix
-index 14d97d43dc30..a9cc88e17e60 100644
---- a/pkgs/by-name/ya/yazi-unwrapped/package.nix
-+++ b/pkgs/by-name/ya/yazi-unwrapped/package.nix
-@@ -8,34 +8,13 @@
-   Foundation,
-   rust-jemalloc-sys,
- }:
--let
--  version = "25.2.26";
--
--  code_src = fetchFromGitHub {
--    owner = "sxyazi";
--    repo = "yazi";
--    tag = "v${version}";
--    hash = "sha256-DqhqpQRCSBTGonL9+bP7pA3mO2CemlbhwzShVdrL1/0=";
--  };
--
--  man_src = fetchFromGitHub {
--    name = "manpages"; # needed to ensure name is unique
--    owner = "yazi-rs";
--    repo = "manpages";
--    rev = "8950e968f4a1ad0b83d5836ec54a070855068dbf";
--    hash = "sha256-kEVXejDg4ChFoMNBvKlwdFEyUuTcY2VuK9j0PdafKus=";
--  };
--in
--rustPlatform.buildRustPackage {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "yazi";
--  inherit version;
-+  version = "25.2.26";
- 
--  srcs = [
--    code_src
--    man_src
--  ];
-+  srcs = builtins.attrValues finalAttrs.passthru.srcs;
- 
--  sourceRoot = code_src.name;
-+  sourceRoot = finalAttrs.passthru.srcs.code_src.name;
- 
-   useFetchCargoVendor = true;
-   cargoHash = "sha256-xg37aypFKY0ZG9GOkygTHlOAjqkTuhLNKo8Fz6MF2ZY=";
-@@ -53,14 +32,29 @@ rustPlatform.buildRustPackage {
-       --fish ./yazi-boot/completions/yazi.fish \
-       --zsh  ./yazi-boot/completions/_yazi
- 
--    installManPage ../${man_src.name}/yazi{.1,-config.5}
-+    installManPage ../${finalAttrs.passthru.srcs.man_src.name}/yazi{.1,-config.5}
- 
-     install -Dm444 assets/yazi.desktop -t $out/share/applications
-     install -Dm444 assets/logo.png $out/share/pixmaps/yazi.png
-   '';
- 
-   passthru.updateScript.command = [ ./update.sh ];
--  passthru.srcs = { inherit code_src man_src; }; # for updating sources
-+  passthru.srcs = {
-+    code_src = fetchFromGitHub {
-+      owner = "sxyazi";
-+      repo = "yazi";
-+      tag = "v${finalAttrs.version}";
-+      hash = "sha256-DqhqpQRCSBTGonL9+bP7pA3mO2CemlbhwzShVdrL1/0=";
-+    };
-+
-+    man_src = fetchFromGitHub {
-+      name = "manpages"; # needed to ensure name is unique
-+      owner = "yazi-rs";
-+      repo = "manpages";
-+      rev = "8950e968f4a1ad0b83d5836ec54a070855068dbf";
-+      hash = "sha256-kEVXejDg4ChFoMNBvKlwdFEyUuTcY2VuK9j0PdafKus=";
-+    };
-+  };
- 
-   meta = {
-     description = "Blazing fast terminal file manager written in Rust, based on async I/O";
-@@ -76,4 +70,4 @@ rustPlatform.buildRustPackage {
-     ];
-     mainProgram = "yazi";
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385410
+base-commit: 908e22516ddb1caa6c656cf801feba1fb514b85c

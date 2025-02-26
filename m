@@ -1,38 +1,29 @@
-From: "bentenjamin" <git@benten.8shield.net>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox: fix wrapper autoconfig semicolon
-Date: Wed, 26 Feb 2025 16:57:09 +0000
-Message-ID: <385309.patch.0b6fadd6153b@nixpkgs.nixlore.dev>
-In-Reply-To: <385309@nixpkgs.nixlore.dev>
-References: <385309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnoise: init at 0-unstable-2024-09-01
+Date: Wed, 26 Feb 2025 16:57:27 +0000
+Message-ID: <385306.rc1971982201@nixpkgs.nixlore.dev>
+In-Reply-To: <385306.patch.4ed5ef36b99a@nixpkgs.nixlore.dev>
+References: <385306@nixpkgs.nixlore.dev> <385306.patch.4ed5ef36b99a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385309/commits/0b6fadd6153b0b5da8963e2c1450ca639b6a80af
-X-GitHub-Login: bentenjamin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385306#discussion_r1971982201
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The wrapper has a conditional checking for optional nix extensions. If
-it exists it adds a preference line to the autoConfig file.
+> diff --git a/pkgs/by-name/li/libnoise/package.nix b/pkgs/by-name/li/libnoise/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    rev = "9ce0737b55812f7de907e86dc633724524e3a8e8";
+> +    hash = "sha256-coazd4yedH69b+TOSTFV1CEzN0ezjoGyOaYR9QBhp2E=";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  cmakeFlags = [
+> +    "-DBUILD_SHARED_LIBS=ON"
 
-In the previous commit d3a6a124cf1fefb015e3a4a0642bcee8c623451f the
-conditional was added to the line in the config, but it missed the
-semicolon at the end of the string. Leading to the autoConfig file
-always having a seemingly random ; regardless of the condition.
----
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 9f45eacd94c4..4731b36b76c2 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -147,7 +147,7 @@ let
-         // to be able to install addons that do not have an extid
-         // Security is maintained because only user whitelisted addons
-         // with a checksum can be installed
--        ${ lib.optionalString usesNixExtensions ''lockPref("xpinstall.signatures.required", false)'' };
-+        ${ lib.optionalString usesNixExtensions ''lockPref("xpinstall.signatures.required", false);'' }
-       '';
- 
-       #############################
+```suggestion
+    (lib.cmakeBool "BUILD_SHARED_LIBS" true)
+```

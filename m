@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] docker-credential-helpers: 0.8.2 -> 0.9.0
-Date: Wed, 26 Feb 2025 15:30:15 +0000
-Message-ID: <385277.patch.9e14d6dd11ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] gitlab-ci-ls: 1.0.1 -> 1.0.2
+Date: Wed, 26 Feb 2025 15:30:16 +0000
+Message-ID: <385277.patch.04edce9c1621@nixpkgs.nixlore.dev>
 In-Reply-To: <385277@nixpkgs.nixlore.dev>
 References: <385277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/9e14d6dd11ed46fb06aa5a7fcc731311627dcfed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/04edce9c1621b2dd71450aa5addf06f998536783
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/docker-credential-helpers/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gi/gitlab-ci-ls/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/do/docker-credential-helpers/package.nix b/pkgs/by-name/do/docker-credential-helpers/package.nix
-index 69ea21c8c9dd..696ad4a6c086 100644
---- a/pkgs/by-name/do/docker-credential-helpers/package.nix
-+++ b/pkgs/by-name/do/docker-credential-helpers/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/by-name/gi/gitlab-ci-ls/package.nix b/pkgs/by-name/gi/gitlab-ci-ls/package.nix
+index 86be929b8d59..8fb0a826e3c7 100644
+--- a/pkgs/by-name/gi/gitlab-ci-ls/package.nix
++++ b/pkgs/by-name/gi/gitlab-ci-ls/package.nix
+@@ -10,16 +10,16 @@
  
- buildGoModule rec {
-   pname = "docker-credential-helpers";
--  version = "0.8.2";
-+  version = "0.9.0";
- 
+ rustPlatform.buildRustPackage rec {
+   pname = "gitlab-ci-ls";
+-  version = "1.0.1";
++  version = "1.0.2";
    src = fetchFromGitHub {
-     owner = "docker";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-LFXSfb4JnlacSZVnIf+5/A+KefARYadEGDzGtcSDJBw=";
-+    sha256 = "sha256-yVtvLbZZJ+mn1qI0Xx0tkGCAoTaAhGQyU/4cJLk9ZWw=";
+     owner = "alesbrelih";
+     repo = "gitlab-ci-ls";
+     rev = "${version}";
+-    hash = "sha256-G0MKq2qGxcMpNOQDHo9LtewDEExYIA8/kTUkiZdnygg=";
++    hash = "sha256-T6ITTxaBSYAu1h27uSE7AUpURpr38Z1wjBZY3A7U5Rg=";
    };
  
-   vendorHash = null;
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-0Ll1C4N3Zx/SDnlXdIzUa88q/SCSsptFYnHM+uVwPZM=";
++  cargoHash = "sha256-Sr8lAF8I9FFB1cNeN1jhixIOUyhj4c8sSZdHVj9+KfE=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs =

@@ -1,102 +1,47 @@
-From: "Alexandru Scvortov" <code@scvalex.net>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tytools: 0.9.8 -> 0.9.9
-Date: Wed, 26 Feb 2025 21:30:54 +0000
-Message-ID: <385393.patch.c14ca4ae7f94@nixpkgs.nixlore.dev>
-In-Reply-To: <385393@nixpkgs.nixlore.dev>
-References: <385393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ayatana-indicator-sound: 24.5.1 -> 24.5.2
+Date: Wed, 26 Feb 2025 21:31:45 +0000
+Message-ID: <385394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385393/commits/c14ca4ae7f9468ae64bbe57546708830ab7a0ab9
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385394
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch-level version bump in upstream includes:
-  - change to a new [mono]repo,
-  - change dep from qt5 to qt6,
-  - change from cmake to a custom build system.
+Untested past building it, but only real change is that some old polkit files got dropped: https://github.com/AyatanaIndicators/ayatana-indicator-sound/commit/49c2060fdd592f866e898119ee32eb2b5587ceed
 
-It's quite a patch-level version bump.
+## Things done
 
-Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
-Co-authored-by: Pol Dellaiera <pol.dellaiera@protonmail.com>
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/embedded/tytools/default.nix | 48 ++++++++++++++-----
- 1 file changed, 36 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/embedded/tytools/default.nix b/pkgs/development/embedded/tytools/default.nix
-index 76ff17c0b6fe..0d18346cf53a 100644
---- a/pkgs/development/embedded/tytools/default.nix
-+++ b/pkgs/development/embedded/tytools/default.nix
-@@ -5,34 +5,58 @@
-   cmake,
-   pkg-config,
-   wrapQtAppsHook,
--  qtbase,
-+  qt6,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "tytools";
--  version = "0.9.8";
-+  version = "0.9.9";
- 
-   src = fetchFromGitHub {
-     owner = "Koromix";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-MKhh0ooDZI1Ks8vVuPRiHhpOqStetGaAhE2ulvBstxA=";
-+    repo = "rygel";
-+    tag = "tytools/${version}";
-+    hash = "sha256-nQZaNYOTkx79UC0RHencKIQFSYUnQ9resdmmWTmgQxA=";
-   };
- 
-   nativeBuildInputs = [
--    cmake
-     pkg-config
--    wrapQtAppsHook
-+    qt6.wrapQtAppsHook
-   ];
-+
-   buildInputs = [
--    qtbase
-+    qt6.qtbase
-   ];
- 
--  meta = with lib; {
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    ./bootstrap.sh
-+    ./felix -p Fast tyuploader
-+    ./felix -p Fast tycmd
-+    ./felix -p Fast tycommander
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/share/applications
-+    cp bin/Fast/tyuploader $out/bin/
-+    cp bin/Fast/tycmd $out/bin/
-+    cp bin/Fast/tycommander $out/bin/
-+    cp src/tytools/tycommander/tycommander_linux.desktop $out/share/applications/tycommander.desktop
-+    cp src/tytools/tyuploader/tyuploader_linux.desktop $out/share/applications/tyuploader.desktop
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-     description = "Collection of tools to manage Teensy boards";
-     homepage = "https://koromix.dev/tytools";
--    license = licenses.unlicense;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ ahuzik ];
-+    license = lib.licenses.unlicense;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ ahuzik ];
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385394
+base-commit: 2ab6f287bdbfa48138606c9018d992879c9a3a1a

@@ -1,19 +1,26 @@
-From: "derekcollison" <derekcollison@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-server: 2.10.25 -> 2.10.26
-Date: Wed, 26 Feb 2025 14:54:19 +0000
-Message-ID: <385157.r2644805709@nixpkgs.nixlore.dev>
-In-Reply-To: <385157@nixpkgs.nixlore.dev>
-References: <385157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.catppuccin: use correct hash for v2.1.2
+Date: Wed, 26 Feb 2025 15:01:37 +0000
+Message-ID: <385272.c2685331776@nixpkgs.nixlore.dev>
+In-Reply-To: <385272@nixpkgs.nixlore.dev>
+References: <385272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385157#pullrequestreview-2644805709
-X-GitHub-Login: derekcollison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385272#issuecomment-2685331776
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: derekcollison <derekcollison@users.noreply.github.com>
+Command: `nixpkgs-review pr 385272`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tmuxPlugins.catppuccin

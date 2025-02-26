@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.jaraco-net: 10.2.0 -> 10.2.3
-Date: Wed, 26 Feb 2025 18:02:07 +0000
-Message-ID: <385111.merged.1740592927@nixpkgs.nixlore.dev>
-In-Reply-To: <385111@nixpkgs.nixlore.dev>
-References: <385111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.stevedore: 5.4.0 -> 5.4.1
+Date: Wed, 26 Feb 2025 18:03:20 +0000
+Message-ID: <385117.r2645387866@nixpkgs.nixlore.dev>
+In-Reply-To: <385117@nixpkgs.nixlore.dev>
+References: <385117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385111
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385117#pullrequestreview-2645387866
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6caa7442e925dd59faa005c87bbc10684b4b5418.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

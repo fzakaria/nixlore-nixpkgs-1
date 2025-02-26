@@ -1,15 +1,56 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "janTatesa" <janTatesa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] balena-cli: 20.2.3 -> 20.2.7
-Date: Wed, 26 Feb 2025 12:03:13 +0000
-Message-ID: <385152.merged.1740571393@nixpkgs.nixlore.dev>
-In-Reply-To: <385152@nixpkgs.nixlore.dev>
-References: <385152@nixpkgs.nixlore.dev>
+Subject: Package request: basilk
+Date: Wed, 26 Feb 2025 12:05:37 +0000
+Message-ID: <385234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385152
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385234
+X-GitHub-Login: janTatesa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7cadc8fb00f5051fa6754cc5e097f1f72e12e2b1.
+### Describe the package
+
+Basilk is a simple tui app to manage tasks using a kanban logic
+
+### Upstream homepage
+
+https://github.com/gabalpha/basilk
+
+### Source URL
+
+https://github.com/gabalpha/basilk
+
+### License
+
+Apache 2.0 license + mit license
+
+### Platforms
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/385234

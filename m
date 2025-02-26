@@ -1,26 +1,20 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-idle: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
-Date: Wed, 26 Feb 2025 18:59:52 +0000
-Message-ID: <385350.c2685934579@nixpkgs.nixlore.dev>
-In-Reply-To: <385350@nixpkgs.nixlore.dev>
-References: <385350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] usbredir: 0.13.0 -> 0.14.0
+Date: Wed, 26 Feb 2025 19:00:12 +0000
+Message-ID: <385353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385350#issuecomment-2685934579
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385353
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #365786.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385350`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cosmic-idle
+GitHub: https://github.com/NixOS/nixpkgs/pull/385353
+base-commit: 180441dc9ac9809148ba62590203397c490d2853

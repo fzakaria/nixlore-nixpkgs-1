@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python312Packages.google-cloud-dataproc: 5.17.0 -> 5.18.0
-Date: Wed, 26 Feb 2025 15:30:10 +0000
-Message-ID: <385277.patch.b30a73b799b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python313Packages.ipwhois: use libredirect.hook
+Date: Wed, 26 Feb 2025 15:30:11 +0000
+Message-ID: <385277.patch.84ceb76b6bd9@nixpkgs.nixlore.dev>
 In-Reply-To: <385277@nixpkgs.nixlore.dev>
 References: <385277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/b30a73b799b22118d1f8ff93714549eb27f1bb0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/84ceb76b6bd93f342e74f7302e580c9fd95309b1
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-dataproc/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ipwhois/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-dataproc/default.nix b/pkgs/development/python-modules/google-cloud-dataproc/default.nix
-index e5e343f3e4fb..07965112ba96 100644
---- a/pkgs/development/python-modules/google-cloud-dataproc/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-dataproc/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/ipwhois/default.nix b/pkgs/development/python-modules/ipwhois/default.nix
+index 6d7173bf10d8..633ac2cd7272 100644
+--- a/pkgs/development/python-modules/ipwhois/default.nix
++++ b/pkgs/development/python-modules/ipwhois/default.nix
+@@ -38,14 +38,16 @@ buildPythonPackage rec {
+     dnspython
+   ];
  
- buildPythonPackage rec {
-   pname = "google-cloud-dataproc";
--  version = "5.17.0";
-+  version = "5.18.0";
-   pyproject = true;
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    libredirect.hook
++    pytestCheckHook
++  ];
  
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "google_cloud_dataproc";
-     inherit version;
--    hash = "sha256-2CLpaitrhHOSL+5DLiHc81312qEs4v2JXwWWospGBEA=";
-+    hash = "sha256-CtFiV6TJTxUjGqirkuf+TXenBu6o7/LHrglMyw9X9xo=";
-   };
+   pythonImportsCheck = [ "ipwhois" ];
  
-   build-system = [ setuptools ];
+   preCheck = lib.optionalString stdenv.hostPlatform.isLinux ''
+     echo "nameserver 127.0.0.1" > resolv.conf
+-    export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/resolv.conf=$(realpath resolv.conf) \
+-      LD_PRELOAD=${libredirect}/lib/libredirect.so
++    export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/resolv.conf=$(realpath resolv.conf)
+   '';
+ 
+   disabledTestPaths = [

@@ -1,47 +1,71 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] rPackages.prqlr: fixed build
-Date: Wed, 26 Feb 2025 15:29:33 +0000
-Message-ID: <385277@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] perlPackages.Tirex: fix build with recent mapnik
+Date: Wed, 26 Feb 2025 15:29:34 +0000
+Message-ID: <385277.patch.4cb2498f3f18@nixpkgs.nixlore.dev>
+In-Reply-To: <385277@nixpkgs.nixlore.dev>
+References: <385277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/4cb2498f3f180797b47165ad32198b644e3554e8
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed build, fix works for current version, and also for the next version in the upcoming bump.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/perl-modules/Tirex/default.nix     | 13 +++++++------
+ .../perl-modules/Tirex/use-pkg-config.patch         | 13 +++++++++++++
+ 2 files changed, 20 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/development/perl-modules/Tirex/use-pkg-config.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385277
-base-commit: 8a96dbd335c080575c8921809aba6e2adfe367bc
+diff --git a/pkgs/development/perl-modules/Tirex/default.nix b/pkgs/development/perl-modules/Tirex/default.nix
+index 91138974222e..b043470a7942 100644
+--- a/pkgs/development/perl-modules/Tirex/default.nix
++++ b/pkgs/development/perl-modules/Tirex/default.nix
+@@ -10,6 +10,7 @@
+   mapnik,
+   boost,
+   nix-update-script,
++  pkg-config,
+ }:
+ 
+ buildPerlPackage rec {
+@@ -30,12 +31,12 @@ buildPerlPackage rec {
+       url = "https://github.com/openstreetmap/tirex/commit/5f131231c9c12e88793afba471b150ca8af8d587.patch";
+       hash = "sha256-bnL1ZGy8ZNSZuCRbZn59qRVLg3TL0GjFYnhRKroeVO0=";
+     })
+-    # Support Mapnik >= v4.0.0 (boost:filesystem no longer indirectly linked)
+-    # https://github.com/openstreetmap/tirex/pull/59
+-    (fetchpatch {
+-      url = "https://github.com/openstreetmap/tirex/commit/137903be9b7b35dde4c7010e65faa16bcf6ad476.patch";
+-      hash = "sha256-JDqwWVnzExPwLpzv4LbSmGYah956uko+Zdicahua9oQ=";
+-    })
++    # Support Mapnik >= v4.0.0 (no more mapnik-config)
++    ./use-pkg-config.patch
++  ];
++
++  nativeBuildInputs = [
++    pkg-config
+   ];
+ 
+   buildInputs = [
+diff --git a/pkgs/development/perl-modules/Tirex/use-pkg-config.patch b/pkgs/development/perl-modules/Tirex/use-pkg-config.patch
+new file mode 100644
+index 000000000000..c9a98307f9cf
+--- /dev/null
++++ b/pkgs/development/perl-modules/Tirex/use-pkg-config.patch
+@@ -0,0 +1,13 @@
++--- a/backend-mapnik/Makefile
+++++ b/backend-mapnik/Makefile
++@@ -1,8 +1,7 @@
++ INSTALLOPTS=-g root -o root
++-CFLAGS += -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64
++-CXXFLAGS = `mapnik-config --cflags` $(CFLAGS)
+++CXXFLAGS += `pkg-config --cflags libmapnik` -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64
++ CXXFLAGS += -Wall -Wextra -pedantic -Wredundant-decls -Wdisabled-optimization -Wctor-dtor-privacy -Wnon-virtual-dtor -Woverloaded-virtual -Wsign-promo -Wold-style-cast
++-LDFLAGS= `mapnik-config --libs --ldflags --dep-libs`
+++LDFLAGS += `pkg-config --libs libmapnik` -lboost_filesystem
++
++ backend-mapnik: renderd.o metatilehandler.o networklistener.o networkmessage.o networkrequest.o networkresponse.o debuggable.o requesthandler.o
++        $(CXX) -o $@ $^ $(LDFLAGS)
+\ No newline at end of file

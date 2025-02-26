@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeRustPlatform: hygenic splicing
-Date: Wed, 26 Feb 2025 10:36:03 +0000
-Message-ID: <384493.c2684573615@nixpkgs.nixlore.dev>
-In-Reply-To: <384493@nixpkgs.nixlore.dev>
-References: <384493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: add missing VERSION file
+Date: Wed, 26 Feb 2025 10:37:20 +0000
+Message-ID: <384519.merged.1740566240@nixpkgs.nixlore.dev>
+In-Reply-To: <384519@nixpkgs.nixlore.dev>
+References: <384519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384493#issuecomment-2684573615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384519
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw. you can use `nix-build -A tests.rust-hooks` for testing. Maybe also add an additional regression test for cross compilation if you can spot something.
+Merged into staging as bb67a5265089965f990fb9550af67406fac36aa3.

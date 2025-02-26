@@ -1,26 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.catppuccin: use correct hash for v2.1.2
-Date: Wed, 26 Feb 2025 15:01:37 +0000
-Message-ID: <385272.c2685331776@nixpkgs.nixlore.dev>
-In-Reply-To: <385272@nixpkgs.nixlore.dev>
-References: <385272@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_maple-font_6.4_=E2=86=92_V7.0_Beta36?=
+Date: Wed, 26 Feb 2025 15:02:47 +0000
+Message-ID: <385172.c2685335220@nixpkgs.nixlore.dev>
+In-Reply-To: <385172@nixpkgs.nixlore.dev>
+References: <385172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385272#issuecomment-2685331776
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385172#issuecomment-2685335220
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385272`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tmuxPlugins.catppuccin
+It's the final beta version, we can wait for a release version.

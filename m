@@ -1,27 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.flask-session: cleanup & fix on darwin
-Date: Wed, 26 Feb 2025 20:46:27 +0000
-Message-ID: <385237.rc1972385194@nixpkgs.nixlore.dev>
-In-Reply-To: <385237.patch.da297a598802@nixpkgs.nixlore.dev>
-References: <385237@nixpkgs.nixlore.dev> <385237.patch.da297a598802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] inv-sig-helper: 0-unstable-2025-02-15 -> 0-unstable-2025-02-26
+Date: Wed, 26 Feb 2025 20:47:18 +0000
+Message-ID: <385365.merged.1740602838@nixpkgs.nixlore.dev>
+In-Reply-To: <385365@nixpkgs.nixlore.dev>
+References: <385365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385237#discussion_r1972385194
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385365
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flask-session/default.nix b/pkgs/development/python-modules/flask-session/default.nix
-> @@ -53,26 +54,36 @@ buildPythonPackage rec {
-> [...]
-> -  disabledTests = [ "test_mongo_default" ]; # unfree
-> +  disabledTests =
-> +    [
-> +      # unfree
-> +      "test_mongo_default"
-> +    ]
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +      # ConnectionRefusedError: [Errno 61] Connection refused
-
-Why's this still happening now that `__darwinAllowLocalNetworking` is set?
+Merged into release-24.11 as 0f62c8325f3e736378295d93d0cb548da901bb03.

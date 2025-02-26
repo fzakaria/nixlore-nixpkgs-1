@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codec2: fix cross compilation
-Date: Wed, 26 Feb 2025 14:00:00 +0000
-Message-ID: <384418.merged.1740578400@nixpkgs.nixlore.dev>
-In-Reply-To: <384418@nixpkgs.nixlore.dev>
-References: <384418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.jianpu-ly: 1.832 -> 1.839
+Date: Wed, 26 Feb 2025 14:34:14 +0000
+Message-ID: <384548.merged.1740580454@nixpkgs.nixlore.dev>
+In-Reply-To: <384548@nixpkgs.nixlore.dev>
+References: <384548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384418
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384548
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39f464d728628b7ca1ef45a3c70376ae2da8cd8f.
+Merged into master as 224b44af9a8cbcc1f9479b4c49be805e34aa7dca.

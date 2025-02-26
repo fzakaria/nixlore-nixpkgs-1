@@ -1,17 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-term: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
-Date: Wed, 26 Feb 2025 19:39:11 +0000
-Message-ID: <384693.r2645674371@nixpkgs.nixlore.dev>
-In-Reply-To: <384693@nixpkgs.nixlore.dev>
-References: <384693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] roomarranger: init at 10.0.1
+Date: Wed, 26 Feb 2025 19:40:07 +0000
+Message-ID: <384740.c2686021454@nixpkgs.nixlore.dev>
+In-Reply-To: <384740@nixpkgs.nixlore.dev>
+References: <384740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384693#pullrequestreview-2645674371
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384740#issuecomment-2686021454
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 9999years <9999years@users.noreply.github.com>
+btw, excellent review @9999years!!

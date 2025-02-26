@@ -1,17 +1,20 @@
-From: "farcaller" <farcaller@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ov: 0.38.0 -> 0.39.0
-Date: Wed, 26 Feb 2025 12:48:09 +0000
-Message-ID: <385244.r2644361011@nixpkgs.nixlore.dev>
-In-Reply-To: <385244@nixpkgs.nixlore.dev>
-References: <385244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] element-desktop.keytar: build against electron's node headers
+Date: Wed, 26 Feb 2025 12:48:20 +0000
+Message-ID: <385247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385244#pullrequestreview-2644361011
-X-GitHub-Login: farcaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385247
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #384979.
 
-Reviewed-by: farcaller <farcaller@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385247
+base-commit: 8c97496b319743c0ac82205fc6ba2197bf7db9a7

@@ -1,15 +1,29 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wat: 0.5.0 -> 0.5.1
-Date: Wed, 26 Feb 2025 12:06:26 +0000
-Message-ID: <384607.merged.1740571586@nixpkgs.nixlore.dev>
-In-Reply-To: <384607@nixpkgs.nixlore.dev>
-References: <384607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-vackup: init at 0-unstable-2024-11-01
+Date: Wed, 26 Feb 2025 12:08:35 +0000
+Message-ID: <385023.rc1971473054@nixpkgs.nixlore.dev>
+In-Reply-To: <385023.rc1971312851@nixpkgs.nixlore.dev>
+References: <385023@nixpkgs.nixlore.dev> <385023.rc1971312851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384607
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385023#discussion_r1971473054
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb85b1d7cd84b1035c20c713c6bb0af3547467cf.
+> diff --git a/pkgs/by-name/do/docker-vackup/package.nix b/pkgs/by-name/do/docker-vackup/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +    wrapProgram $out/bin/vackup \
+> +      --prefix PATH : ${lib.makeBinPath [ docker ]}
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+
+We cannot set unlicense ? : 
+
+https://github.com/BretFisher/docker-vackup/blob/main/LICENSE.txt

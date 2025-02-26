@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: wasm-language-tools
-Date: Wed, 26 Feb 2025 11:32:46 +0000
-Message-ID: <381540.closed.1740569566@nixpkgs.nixlore.dev>
-In-Reply-To: <381540@nixpkgs.nixlore.dev>
-References: <381540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.yosys: 0.49 -> 0.50
+Date: Wed, 26 Feb 2025 13:27:30 +0000
+Message-ID: <381167.r2644489930@nixpkgs.nixlore.dev>
+In-Reply-To: <381167@nixpkgs.nixlore.dev>
+References: <381167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381540
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381167#pullrequestreview-2644489930
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>

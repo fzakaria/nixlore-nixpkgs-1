@@ -1,29 +1,18 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/home-assistant: xiaomi_home ping core dumps cause of capset
-Date: Wed, 26 Feb 2025 06:35:00 +0000
-Message-ID: <383276.c2684038765@nixpkgs.nixlore.dev>
-In-Reply-To: <383276@nixpkgs.nixlore.dev>
-References: <383276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] poco: 1.13.3 -> 1.14.1; fix build with new poco in dependent packages
+Date: Wed, 26 Feb 2025 06:40:15 +0000
+Message-ID: <383163.c2684047134@nixpkgs.nixlore.dev>
+In-Reply-To: <383163@nixpkgs.nixlore.dev>
+References: <383163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383276#issuecomment-2684038765
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383163#issuecomment-2684047134
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@luochen1990](https://github.com/luochen1990) Which other components are you using?
+> Changes to Poco and CraftOS-PC lgtm, with the added note that the patch should probably be submitted upstream (the upstream maintainer generally appreciates patches like this, that fix compatibility with bleeding-edge versions of libraries and the like).
 
-@dotlambda 
-
-```nix
-    services.home-assistant.extraComponents = [
-      "ffmpeg"
-      "homekit"
-    ];
-
-    services.home-assistant.customComponents = [
-      pkgs.home-assistant-custom-components.xiaomi_miot
-      packages.ha-xiaomi-home
-    ];
-```
+- Poco: Already upstream, that's why I was able to use `fetchpatch` in the derivation
+- craftos-pc: [linked in the derivation](https://github.com/MCJack123/craftos2/issues/391)

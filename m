@@ -1,134 +1,47 @@
 From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/26] add links to docs
-Date: Wed, 26 Feb 2025 01:38:06 +0000
-Message-ID: <385143.patch.ddf7ee306c18@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/26] fix release notes
+Date: Wed, 26 Feb 2025 01:38:07 +0000
+Message-ID: <385143.patch.c6fcd89a431d@nixpkgs.nixlore.dev>
 In-Reply-To: <385143@nixpkgs.nixlore.dev>
 References: <385143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143/commits/ddf7ee306c183dde512cf19bae01b9fdeec8ea64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143/commits/c6fcd89a431d2c397e10361661e7a330f3c2757c
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/tasks/auto-upgrade.nix | 38 ++++++++++++++++------------
- 1 file changed, 22 insertions(+), 16 deletions(-)
+ nixos/doc/manual/release-notes/rl-2505.section.md | 4 ----
+ nixos/doc/manual/release-notes/rl-2511.section.md | 2 ++
+ 2 files changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
-index 059d17acadad..c9bd59a2b24e 100644
---- a/nixos/modules/tasks/auto-upgrade.nix
-+++ b/nixos/modules/tasks/auto-upgrade.nix
-@@ -117,7 +117,7 @@ in
-         example = "github:kloenk/nix";
-         description = ''
-           The Flake URI of the NixOS configuration to build.
--          Disables the option {option}`system.autoUpgrade.channel`.
-+          Disables the option [{option}`system.autoUpgrade.channel`](#opt-system.autoUpgrade.channel).
-         '';
-       };
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index d069c6b673e5..50cd00ea43c3 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -6,10 +6,6 @@
  
-@@ -148,7 +148,7 @@ in
-         default = false;
-         description = ''
-           Whether to pass `--upgrade-all` or `--upgrade` to `nixos-rebuild` when
--          upgrading the channels. Has no impact unless `upgrade` is set to `true`.
-+          upgrading the channels. Has no impact unless [`upgrade`](#opt-system.autoUpgrade.upgrade) is set to `true`.
-         '';
-       };
+ Alongside many enhancements to NixOS modules and general system improvements, this release features the following highlights:
  
-@@ -191,7 +191,8 @@ in
-           Reboot the system into the new generation instead of a switch
-           if the new generation uses a different kernel, kernel modules
-           or initrd than the booted system.
--          See {option}`rebootWindow` for configuring the times at which a reboot is allowed.
-+          See [{option}`rebootWindow`](#opt-system.autoUpgrade.rebootWindow)
-+          for configuring the times at which a reboot is allowed.
-         '';
-       };
+-- A `desync` option has been added to the `system.autoUpgrade` module, which allows upgrading the system's channels even when not all installed packages can be built. This works by continuing to track the problematic channel's previous revision, which is used for packages that are broken on the newer revision. Having multiple revisions of a channel can potentially lead to other issues, however many of these can be avoided by using declarative containers. See [`system.autoUpgrade.desync`](options.html#opt-system.autoUpgrade.desync) for more details.
+-
+-- Initial support for the [COSMIC DE](https://system76.com/cosmic), a Rust-based desktop environment by System76, makers of Pop!_OS. Toggle the greeter (login manager) using `services.displayManager.cosmic-greeter.enable` and the DE itself with `services.desktopManager.cosmic.enable`. Mostly stable but still experimental. Please report any issues to the [COSMIC DE tracker in Nixpkgs](https://github.com/NixOS/nixpkgs/issues/259641) instead of upstream.
+-
+ - NixOS now has initial support for the [**COSMIC DE**](https://system76.com/cosmic) which is currently at **Alpha 7**. COSMIC is a Rust-based Desktop Environment by System76, makers of Pop!_OS. You can use COSMIC by enabling the greeter (login manager) with [](#opt-services.displayManager.cosmic-greeter.enable), and the DE itself by enabling [](#opt-services.desktopManager.cosmic.enable). The support in NixOS/Nixpkgs is stable but still considered experimental because of the recent the addition. The COSMIC maintainers will be waiting for one more release of NixOS to determine if the experimental tag should be removed or not. Until then, please report any issues to the [COSMIC DE tracker in Nixpkgs](https://github.com/NixOS/nixpkgs/issues/259641) instead of upstream.
  
-@@ -214,7 +215,8 @@ in
-         description = ''
-           Make the randomized delay consistent between runs.
-           This reduces the jitter between automatic upgrades.
--          See {option}`randomizedDelaySec` for configuring the randomized delay.
-+          See [{option}`randomizedDelaySec`](#opt-system.autoUpgrade.randomizedDelaySec)
-+          for configuring the randomized delay.
-         '';
-       };
+ - `nixos-rebuild-ng`, a full rewrite of `nixos-rebuild` in Python, is available for testing. You can enable it by setting [](#opt-system.rebuild.enableNg) in your configuration (this will replace the old `nixos-rebuild`), or by adding `nixos-rebuild-ng` to your `environment.systemPackages` (in this case, it will live side-by-side with `nixos-rebuild` as `nixos-rebuild-ng`). It is expected that the next major version of NixOS (25.11) will enable `system.rebuild.enableNg` by default.
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index d86c9b80de3a..e1d85116b403 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -4,6 +4,8 @@
  
-@@ -222,7 +224,7 @@ in
-         description = ''
-           Define a lower and upper time value (in HH:MM format) which
-           constitute a time window during which reboots are allowed after an upgrade.
--          This option only has an effect when {option}`allowReboot` is enabled.
-+          This option only has an effect when [{option}`allowReboot`](#opt-system.autoUpgrade.allowReboot) is enabled.
-           The default value of `null` means that reboots are allowed at any time.
-         '';
-         default = null;
-@@ -259,7 +261,7 @@ in
-           activated, the service unit is triggered immediately if it
-           would have been triggered at least once during the time when
-           the timer was inactive. Such triggering is nonetheless
--          subject to the delay imposed by RandomizedDelaySec=. This is
-+          subject to the delay imposed by `RandomizedDelaySec=`. This is
-           useful to catch up on missed runs of the service when the
-           system was powered down.
-         '';
-@@ -279,17 +281,19 @@ in
-           If they build fine then they will be upgraded, if not they will be left at their
-           current setting.
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
  
--          Using `maxDesyncAge`, you can limit the number of rebuilds that one nixpkgs
--          version is allowed to span.
--          For example, if you have `system.autoUpgrade` set to upgrade once a day, and
--          `maxDesyncAge` set to `14` (the default), then your packages will always be on
--          a version of `nixpkgs` that is at most two weeks old.
--          If no such version has a passing build for one week, then the `mixos-rebuild`
-+          Using [`maxDesyncAge`](#opt-system.autoUpgrade.desync._.maxDesyncAge), you can
-+          limit the number of rebuilds that one nixpkgs version is allowed to span.
-+          For example, if you have [`system.autoUpgrade`](#opt-system.autoUpgrade) set to
-+          upgrade once a day, and [`maxDesyncAge`](#opt-system.autoUpgrade.desync._.maxDesyncAge)
-+          set to `14` (the default), then your packages will always be on a version of `nixpkgs`
-+          that is at most two weeks old.
-+          If no such version has a passing build for two weeks, then the `mixos-rebuild`
-           service will still fail.
++- A `desync` option has been added to the `system.autoUpgrade` module, which allows upgrading the system's channels even when not all installed packages can be built. This works by continuing to track the problematic channel's previous revision, which is used for packages that are broken on the newer revision. Having multiple revisions of a channel can potentially lead to other issues, however many of these can be avoided by using declarative containers. See [`system.autoUpgrade.desync`](options.html#opt-system.autoUpgrade.desync) for more details.
++
+ - Secure boot support can now be enabled for the Limine bootloader through {option}`boot.loader.limine.secureBoot.enable`. Bootloader install script signs the bootloader, then kernels are hashed during system rebuild and written to a config. This allows Limine to boot only the kernels installed through NixOS system.
  
-           Finally, note that overlays are not taken into account inside desyncs. This is
-           because, otherwise, evaluation would enter infinite loops.
--          If you need to overlay your desyncs, you can use the `desync.*.overlays` option.
-+          If you need to overlay your desyncs, you can use the
-+          [`desync.*.overlays`](#opt-system.autoUpgrade.desync._.overlays) option.
- 
-           For example, you can use this module this way, in order to get your system to
-           auto-upgrade even if `matrix-synapse` does not build on the latest channel:
-@@ -404,7 +408,7 @@ in
-                 readOnly = true;
-                 description = ''
-                   The path to the last known-working version of nixpkgs that passes all
--                  `requireBuilds`.
-+                  [`requireBuilds`](#opt-system.autoUpgrade.desync._.requireBuilds).
- 
-                   This option is read-only, and is the result of this package.
-                 '';
-@@ -414,7 +418,8 @@ in
-               options.pkgs = lib.mkOption {
-                 readOnly = true;
-                 description = ''
--                  The last known-working version of nixpkgs that passes all `requireBuilds`.
-+                  The last known-working version of nixpkgs that passes all
-+                  [`requireBuilds`](#opt-system.autoUpgrade.desync._.requireBuilds).
- 
-                   This option is read-only, and is the result of this package.
-                 '';
-@@ -524,7 +529,8 @@ in
-       {
-         assertion = !((cfg.channel != null) && (cfg.flake != null));
-         message = ''
--          The options 'system.autoUpgrade.channel' and 'system.autoUpgrade.flake' cannot both be set.
-+          The options ['system.autoUpgrade.channel'](#opt-system.autoUpgrade.channel)
-+          and ['system.autoUpgrade.flake'](#opt-system.autoUpgrade.flake) cannot both be set.
-         '';
-       }
-     ];
+ ## New Modules {#sec-release-25.11-new-modules}

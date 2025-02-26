@@ -1,42 +1,15 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] n98-magerun2: 7.5.0 -> 8.0.0
-Date: Wed, 26 Feb 2025 15:31:07 +0000
-Message-ID: <385277.patch.f633c4e69d4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] awscli2: 2.23.11 -> 2.24.7 (#383267)
+Date: Wed, 26 Feb 2025 15:31:08 +0000
+Message-ID: <385277.patch.d57b2746e4dc@nixpkgs.nixlore.dev>
 In-Reply-To: <385277@nixpkgs.nixlore.dev>
 References: <385277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/f633c4e69d4f6c7821a3aed13b63835970cc7feb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/d57b2746e4dcc7a24c058431a19a49ae4ab1162c
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/n9/n98-magerun2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/n9/n98-magerun2/package.nix b/pkgs/by-name/n9/n98-magerun2/package.nix
-index 62a7b565b408..46b2a63d0283 100644
---- a/pkgs/by-name/n9/n98-magerun2/package.nix
-+++ b/pkgs/by-name/n9/n98-magerun2/package.nix
-@@ -7,16 +7,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "n98-magerun2";
--  version = "7.5.0";
-+  version = "8.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "netz98";
-     repo = "n98-magerun2";
-     tag = finalAttrs.version;
--    hash = "sha256-1wHRzh/Fdxdgx70fIPNOIpqBX9IvYPJnV7CZ5hLQ0qE=";
-+    hash = "sha256-MzJJkbT3AgSX+lLEfKlfg0zTY/79CcFelOK83NnSWI0=";
-   };
- 
--  vendorHash = "sha256-KULTijHG5717dDOfvB4yR+ztrB+mbYaosgmg8aV/GAs=";
-+  vendorHash = "sha256-4w4HqYSSeVZnsgMGt+m8XN98RuAv7XmVo1vHtEXA0Uk=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "--version";
+[nixlore: commit d57b2746e4dcc7a24c058431a19a49ae4ab1162c is a merge and has no patch of its own.]

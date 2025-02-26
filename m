@@ -1,15 +1,17 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsonschema: 5.3.1 -> 0.7.0 with fixed update script
-Date: Wed, 26 Feb 2025 17:19:02 +0000
-Message-ID: <384225.c2685709923@nixpkgs.nixlore.dev>
-In-Reply-To: <384225@nixpkgs.nixlore.dev>
-References: <384225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixForLinking: init
+Date: Wed, 26 Feb 2025 21:45:01 +0000
+Message-ID: <384099.c2686271924@nixpkgs.nixlore.dev>
+In-Reply-To: <384099@nixpkgs.nixlore.dev>
+References: <384099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384225#issuecomment-2685709923
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384099#issuecomment-2686271924
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for reviewing and merging 🙏
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2025-02-24-nix-team-meeting-minutes-215-216/60920/1

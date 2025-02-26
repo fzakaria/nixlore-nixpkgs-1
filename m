@@ -1,15 +1,27 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: 2412-1 -> 2412-2
-Date: Wed, 26 Feb 2025 11:48:25 +0000
-Message-ID: <384872.merged.1740570505@nixpkgs.nixlore.dev>
-In-Reply-To: <384872@nixpkgs.nixlore.dev>
-References: <384872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-vackup: init at 0-unstable-2024-11-01
+Date: Wed, 26 Feb 2025 12:01:15 +0000
+Message-ID: <385023.rc1971463620@nixpkgs.nixlore.dev>
+In-Reply-To: <385023.rc1971312851@nixpkgs.nixlore.dev>
+References: <385023@nixpkgs.nixlore.dev> <385023.rc1971312851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384872
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385023#discussion_r1971463620
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7a293e8c3577dcaa7e91037f0ca8d8f7e5f46d6.
+> diff --git a/pkgs/by-name/do/docker-vackup/package.nix b/pkgs/by-name/do/docker-vackup/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +    wrapProgram $out/bin/vackup \
+> +      --prefix PATH : ${lib.makeBinPath [ docker ]}
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+
+It would be worth asking upstream to clarify their situation then.

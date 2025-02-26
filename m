@@ -1,40 +1,47 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox: use regular wrapper
-Date: Wed, 26 Feb 2025 02:05:24 +0000
-Message-ID: <385148.patch.31f0a8b6fae8@nixpkgs.nixlore.dev>
-In-Reply-To: <385148@nixpkgs.nixlore.dev>
-References: <385148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.readabilipy: fix Readability.js support
+Date: Wed, 26 Feb 2025 02:06:05 +0000
+Message-ID: <385146.c2683708609@nixpkgs.nixlore.dev>
+In-Reply-To: <385146@nixpkgs.nixlore.dev>
+References: <385146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385148/commits/31f0a8b6fae8c82e14126b31c91ecc31ec28fa89
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385146#issuecomment-2683708609
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR #377863 introduced `makeBinaryWrapper` which is incompatible to how
-native messaging hosts are being configured since they use the `--run`
-argument.
----
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index cb07aa462ca0..9f45eacd94c4 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, makeDesktopItem, makeBinaryWrapper, lndir, config
-+{ stdenv, lib, makeDesktopItem, makeWrapper, lndir, config
- , buildPackages
- , jq, xdg-utils, writeText
- 
-@@ -219,7 +219,7 @@ let
-               };
-             }));
- 
--      nativeBuildInputs = [ makeBinaryWrapper lndir jq ];
-+      nativeBuildInputs = [ makeWrapper lndir jq ];
-       buildInputs = [ browser.gtk3 ];
- 
-       makeWrapperArgs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385146`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- iocsearcher (python312Packages.iocsearcher)
+- iocsearcher.dist (python312Packages.iocsearcher.dist)
+- python312Packages.readabilipy
+- python312Packages.readabilipy.dist
+- python313Packages.iocsearcher
+- python313Packages.iocsearcher.dist
+- python313Packages.readabilipy
+- python313Packages.readabilipy.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- iocsearcher (python312Packages.iocsearcher)
+- iocsearcher.dist (python312Packages.iocsearcher.dist)
+- python312Packages.readabilipy
+- python312Packages.readabilipy.dist
+- python313Packages.iocsearcher
+- python313Packages.iocsearcher.dist
+- python313Packages.readabilipy
+- python313Packages.readabilipy.dist

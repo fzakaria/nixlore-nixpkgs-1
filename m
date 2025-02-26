@@ -1,33 +1,19 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gradle: Drop init-deps.gradle script
-Date: Wed, 26 Feb 2025 01:54:11 +0000
-Message-ID: <383115.rc1970782381@nixpkgs.nixlore.dev>
-In-Reply-To: <383115.rc1966460435@nixpkgs.nixlore.dev>
-References: <383115@nixpkgs.nixlore.dev> <383115.rc1966460435@nixpkgs.nixlore.dev>
+Subject: Re: Package request: rustowl
+Date: Wed, 26 Feb 2025 05:13:45 +0000
+Message-ID: <383059.c2683917112@nixpkgs.nixlore.dev>
+In-Reply-To: <383059@nixpkgs.nixlore.dev>
+References: <383059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383115#discussion_r1970782381
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383059#issuecomment-2683917112
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/gradle/setup-hook.sh b/pkgs/development/tools/build-managers/gradle/setup-hook.sh
-> @@ -54,7 +54,11 @@ gradleUpdateScript() {
-> [...]
->      runHook preGradleUpdate
->  
-> -    gradle ${enableParallelUpdating:+--parallel} ${gradleUpdateTask:-nixDownloadDeps}
-> +    local verificationFlags=sha256
-> +    if [ -f gradle/verification-metadata.xml ]; then
-> +        verificationFlags="pgp,sha256"
-> +    fi
-> +    gradle ${enableParallelUpdating:+--parallel} ${gradleUpdateTask:---write-verification-metadata $verificationFlags}
-
-No, [Gradle docs](https://docs.gradle.org/6.4/userguide/dependency_verification.html) explicitly mention that the default task is used by default:
-
+> [Here's my fenix/rustowl flake](https://github.com/mrcjkb/rustowl-flake). It builds and the `cargo-owlsp` binary runs (without outputting anything).
 > 
+> I have yet to test it with the rustowl Neovim plugin. And I haven't packaged any of the editor plugins yet.
 
-> There are dependencies that Gradle *cannot* discover this way. In particular, you will notice that the CLI above uses the `help` task. If you don’t specify any task, **Gradle will automatically run the default task** and generate a configuration file at the end of the build too.
-
-So it makes sense to use the user-provided tasks instead of the default one.
+I just added the neovim plugin, this looks package-able. It just moves fast, and nixpkgs has auto updating bots now a days. You can also automate merges to. The future is now

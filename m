@@ -1,27 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.jax: add missing cuda libraries
-Date: Tue, 25 Feb 2025 05:23:11 +0000
-Message-ID: <375186.rc1968949965@nixpkgs.nixlore.dev>
-In-Reply-To: <375186.rc1968740927@nixpkgs.nixlore.dev>
-References: <375186@nixpkgs.nixlore.dev> <375186.rc1968740927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: Fix locale archive path
+Date: Wed, 26 Feb 2025 21:13:39 +0000
+Message-ID: <375062.c2686211004@nixpkgs.nixlore.dev>
+In-Reply-To: <375062@nixpkgs.nixlore.dev>
+References: <375062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375186#discussion_r1968949965
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375062#issuecomment-2686211004
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jax-cuda12-plugin/default.nix b/pkgs/development/python-modules/jax-cuda12-plugin/default.nix
-> @@ -94,12 +95,34 @@ buildPythonPackage {
-> [...]
-> +  '';
-> +
-> +  # jax-cuda12-plugin contains shared libraries that open other shared libraries via dlopen
-> +  # and these implicit dependencies are not recognized by ldd or
-> +  # autoPatchelfHook. That means we need to sneak them into rpath. This step
-> +  # must be done after autoPatchelfHook and the automatic stripping of
-> +  # artifacts. autoPatchelfHook runs in postFixup and auto-stripping runs in the
-> +  # patchPhase.
-
-roger that, sounds good
+I definitely think a tmpfiles rule to symlink anything into `/usr` is the wrong choice. @eliasp's approach seems pretty reasonable to me. And it wouldn't be the first time we hard coded `/run/current-system` into something like systemd. We do that for `SYSTEMD_BINARY_PATH`, and we patch `/run/booted-system` and `/run/current-system` into the `modprobe` we use too.

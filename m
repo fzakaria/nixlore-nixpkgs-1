@@ -1,15 +1,15 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renovate: 39.153.1 -> 39.191.0
-Date: Wed, 26 Feb 2025 15:12:42 +0000
-Message-ID: <385130.r2644876684@nixpkgs.nixlore.dev>
-In-Reply-To: <385130@nixpkgs.nixlore.dev>
-References: <385130@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_oculante:_0.9.1_=E2=86=92_0.9.2?=
+Date: Wed, 26 Feb 2025 15:15:28 +0000
+Message-ID: <385273.c2685373265@nixpkgs.nixlore.dev>
+In-Reply-To: <385273@nixpkgs.nixlore.dev>
+References: <385273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385130#pullrequestreview-2644876684
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385273#issuecomment-2685373265
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+PS: Sorry for letting this languish since Monday, I somehow thought I had sent the PR off.  :sweat_smile:

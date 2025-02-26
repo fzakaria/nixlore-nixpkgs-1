@@ -1,17 +1,15 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: kDrive
-Date: Wed, 26 Feb 2025 15:50:49 +0000
-Message-ID: <380995.c2685474084@nixpkgs.nixlore.dev>
-In-Reply-To: <380995@nixpkgs.nixlore.dev>
-References: <380995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.bokeh: 3.6.2 -> 3.6.3
+Date: Wed, 26 Feb 2025 17:46:11 +0000
+Message-ID: <380740.merged.1740591971@nixpkgs.nixlore.dev>
+In-Reply-To: <380740@nixpkgs.nixlore.dev>
+References: <380740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380995#issuecomment-2685474084
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380740
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to have that package as well, but best I could do is try to create a derivation using the provided appimages and I suspect that would be rejected, as the source is available.
-
- I have no experience packaging c++/cmake applications, though, so we'll have to wait and hope for somebody who actually knows what they're doing.
+Merged into master as 79225ba8b61c04c167923c76e6321f2e8402bab2.

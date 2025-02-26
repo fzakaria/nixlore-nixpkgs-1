@@ -1,372 +1,47 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "fee1-dead" <fee1-dead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiv2: 0.28.4 -> 0.28.5
-Date: Wed, 26 Feb 2025 11:06:54 +0000
-Message-ID: <385186.c2684646384@nixpkgs.nixlore.dev>
-In-Reply-To: <385186@nixpkgs.nixlore.dev>
-References: <385186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stegsolve: 1.3 -> 1.3.1
+Date: Wed, 26 Feb 2025 11:08:54 +0000
+Message-ID: <385223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385186#issuecomment-2684646384
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385223
+X-GitHub-Login: fee1-dead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The package now builds from source with license changed to the MIT license. I have obtained permission from the original author of stegsolve, see the [new repository](https://github.com/fee1-dead/Stegsolve?tab=readme-ov-file#stegsolve) for more info. Also add myself to the maintainers list.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 385186`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- gimpPlugins.exposureBlend
-- gimpPlugins.resynthesizer
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 7 packages failed to build:
-
-- kgeotag
-- libsForQt5.k3b
-- luminanceHDR
-- mediagoblin
-- mediagoblin.dist
-- plasticity
-- toppler
-
-  :white_check_mark: 332 packages built:
-
-- ansel
-- art
-- breath-theme
-- budgie-control-center
-- budgie-control-center.debug
-- bulk_extractor
-- cinnamon-gsettings-overrides
-- collision
-- colloid-kde
-- colloid-kde.sddm
-- darktable
-- deltatouch
-- digikam
-- doodle
-- dropbox-cli
-- dropbox-cli.nautilusExtension
-- eiciel
-- eiciel.nautilusExtension
-- entangle
-- exiv2
-- exiv2.dev
-- exiv2.doc
-- exiv2.lib
-- exiv2.man
-- file-roller
-- geeqie
-- gegl
-- gegl.dev
-- gegl.devdoc
-- gexiv2
-- gexiv2.dev
-- gexiv2.devdoc
-- gimp
-- gimp-with-plugins
-- gimp.dev
-- gimpPlugins.bimp
-- gimpPlugins.farbfeld
-- gimpPlugins.fourier
-- gimpPlugins.gimplensfun
-- gimpPlugins.gmic
-- gimpPlugins.lightning
-- gimpPlugins.lqrPlugin
-- gimpPlugins.texturize
-- gimpPlugins.waveletSharpen
-- gnome-color-manager
-- gnome-commander
-- gnome-control-center
-- gnome-control-center.debug
-- gnome-photos
-- gnome-photos.installedTests
-- gnome-terminal
-- gnomeExtensions.gtk4-desktop-icons-ng-ding
-- gnunet
-- gnunet-gtk
-- gpscorrelate
-- gramps
-- gramps.dist
-- graphite-kde-theme
-- gthumb
-- haruna
-- hdrmerge
-- hugin
-- insync-nautilus
-- kdePackages.arianna
-- kdePackages.arianna.debug
-- kdePackages.arianna.dev
-- kdePackages.arianna.devtools
-- kdePackages.ark
-- kdePackages.ark.debug
-- kdePackages.ark.dev
-- kdePackages.ark.devtools
-- kdePackages.baloo
-- kdePackages.baloo-widgets
-- kdePackages.baloo-widgets.debug
-- kdePackages.baloo-widgets.dev
-- kdePackages.baloo-widgets.devtools
-- kdePackages.baloo.debug
-- kdePackages.baloo.dev
-- kdePackages.baloo.devtools
-- kdePackages.calligra
-- kdePackages.calligra.debug
-- kdePackages.calligra.dev
-- kdePackages.calligra.devtools
-- kdePackages.dolphin
-- kdePackages.dolphin-plugins
-- kdePackages.dolphin-plugins.debug
-- kdePackages.dolphin-plugins.dev
-- kdePackages.dolphin-plugins.devtools
-- kdePackages.dolphin.debug
-- kdePackages.dolphin.dev
-- kdePackages.dolphin.devtools
-- kdePackages.elisa
-- kdePackages.elisa.debug
-- kdePackages.elisa.dev
-- kdePackages.elisa.devtools
-- kdePackages.gwenview
-- kdePackages.gwenview.debug
-- kdePackages.gwenview.dev
-- kdePackages.gwenview.devtools
-- kdePackages.k3b
-- kdePackages.k3b.debug
-- kdePackages.k3b.dev
-- kdePackages.k3b.devtools
-- kdePackages.kdegraphics-thumbnailers
-- kdePackages.kdegraphics-thumbnailers.debug
-- kdePackages.kdegraphics-thumbnailers.dev
-- kdePackages.kdegraphics-thumbnailers.devtools
-- kdePackages.kdenlive
-- kdePackages.kdenlive.debug
-- kdePackages.kdenlive.dev
-- kdePackages.kdenlive.devtools
-- kdePackages.kdeplasma-addons
-- kdePackages.kdeplasma-addons.debug
-- kdePackages.kdeplasma-addons.dev
-- kdePackages.kdeplasma-addons.devtools
-- kdePackages.kfilemetadata
-- kdePackages.kfilemetadata.debug
-- kdePackages.kfilemetadata.dev
-- kdePackages.kfilemetadata.devtools
-- kdePackages.kfind
-- kdePackages.kfind.debug
-- kdePackages.kfind.dev
-- kdePackages.kfind.devtools
-- kdePackages.kio-extras
-- kdePackages.kio-extras-kf5
-- kdePackages.kio-extras.debug
-- kdePackages.kio-extras.dev
-- kdePackages.kio-extras.devtools
-- kdePackages.koko
-- kdePackages.koko.debug
-- kdePackages.koko.dev
-- kdePackages.koko.devtools
-- kdePackages.libkexiv2
-- kdePackages.libkexiv2.debug
-- kdePackages.libkexiv2.dev
-- kdePackages.libkexiv2.devtools
-- kdePackages.okular
-- kdePackages.okular.debug
-- kdePackages.okular.dev
-- kdePackages.okular.devtools
-- kdePackages.plasma-browser-integration
-- kdePackages.plasma-browser-integration.debug
-- kdePackages.plasma-browser-integration.dev
-- kdePackages.plasma-browser-integration.devtools
-- kdePackages.plasma-desktop
-- kdePackages.plasma-desktop.debug
-- kdePackages.plasma-desktop.dev
-- kdePackages.plasma-desktop.devtools
-- kdePackages.plasma-mobile
-- kdePackages.plasma-mobile.debug
-- kdePackages.plasma-mobile.dev
-- kdePackages.plasma-mobile.devtools
-- kdePackages.plasma-pa
-- kdePackages.plasma-pa.debug
-- kdePackages.plasma-pa.dev
-- kdePackages.plasma-pa.devtools
-- kdePackages.plasma-workspace
-- kdePackages.plasma-workspace.debug
-- kdePackages.plasma-workspace.dev
-- kdePackages.plasma-workspace.devtools
-- kdePackages.powerdevil
-- kdePackages.powerdevil.debug
-- kdePackages.powerdevil.dev
-- kdePackages.powerdevil.devtools
-- kile
-- kphotoalbum
-- krename
-- krita
-- krita-plugin-gmic
-- latte-dock
-- layan-kde
-- libextractor
-- libsForQt5.applet-window-appmenu
-- libsForQt5.arianna
-- libsForQt5.baloo
-- libsForQt5.baloo-widgets
-- libsForQt5.baloo-widgets.dev
-- libsForQt5.baloo.dev
-- libsForQt5.bismuth
-- libsForQt5.dolphin
-- libsForQt5.dolphin-plugins
-- libsForQt5.dolphin-plugins.dev
-- libsForQt5.dolphin.dev
-- libsForQt5.dragon
-- libsForQt5.dragon.dev
-- libsForQt5.elisa
-- libsForQt5.elisa.dev
-- libsForQt5.gwenview
-- libsForQt5.kde-cli-tools
-- libsForQt5.kdegraphics-thumbnailers
-- libsForQt5.kdenlive
-- libsForQt5.kdeplasma-addons
-- libsForQt5.kdev-php
-- libsForQt5.kdev-python
-- libsForQt5.kdevelop
-- libsForQt5.kdevelop-unwrapped
-- libsForQt5.kfilemetadata
-- libsForQt5.kfilemetadata.bin
-- libsForQt5.kfilemetadata.dev
-- libsForQt5.kfind
-- libsForQt5.khotkeys
-- libsForQt5.khotkeys.bin
-- libsForQt5.khotkeys.dev
-- libsForQt5.kinfocenter
-- libsForQt5.kio-extras
-- libsForQt5.kmenuedit
-- libsForQt5.koko
-- libsForQt5.kolourpaint
-- libsForQt5.krohnkite
-- libsForQt5.kwin-dynamic-workspaces
-- libsForQt5.kwin-tiling
-- libsForQt5.kzones
-- libsForQt5.libkexiv2
-- libsForQt5.libkexiv2.dev
-- libsForQt5.mauikit-documents
-- libsForQt5.mauikit-imagetools
-- libsForQt5.okular
-- libsForQt5.parachute
-- libsForQt5.pix
-- libsForQt5.plasma-bigscreen
-- libsForQt5.plasma-browser-integration
-- libsForQt5.plasma-desktop
-- libsForQt5.plasma-disks
-- libsForQt5.plasma-disks.bin
-- libsForQt5.plasma-disks.dev
-- libsForQt5.plasma-mobile
-- libsForQt5.plasma-remotecontrollers
-- libsForQt5.plasma-workspace
-- libsForQt5.plasma-workspace.dev
-- libsForQt5.powerdevil
-- libsForQt5.shelf
-- libsForQt5.systemsettings
-- libsForQt5.systemsettings.bin
-- libsForQt5.systemsettings.dev
-- libsForQt5.xdg-desktop-portal-kde
-- lightly-boehs
-- lightly-qt
-- localsearch
-- lomiri.lomiri-camera-app
-- lomiri.lomiri-filemanager-app
-- lomiri.lomiri-gallery-app
-- lomiri.lomiri-terminal-app
-- lomiri.lomiri-ui-extras
-- lomiri.morph-browser
-- lomiri.morph-browser.doc
-- merkaartor
-- mythtv
-- nautilus
-- nautilus-open-any-terminal
-- nautilus-open-any-terminal.dist
-- nautilus-open-in-blackbox
-- nautilus-python
-- nautilus-python.dev
-- nautilus-python.devdoc
-- nautilus-python.doc
-- nautilus.dev
-- nautilus.devdoc
-- nemo-fileroller
-- nemo-with-extensions
-- nomacs
-- nomacs-qt6
-- nomacs-qt6.man
-- nomacs.man
-- nordic
-- nordic.sddm
-- nufraw
-- nufraw-thumbnailer
-- pantheon.elementary-greeter
-- pantheon.elementary-onboarding
-- pantheon.elementary-photos
-- pantheon.elementary-settings-daemon
-- pantheon.file-roller-contract
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-quick-settings
-- pantheon.wingpanel-with-indicators
-- papers
-- papers.dev
-- papers.devdoc
-- pdf2djvu
-- peruse
-- phosh
-- phosh-mobile-settings
-- photini
-- photini.dist
-- photoprism
-- photoqt
-- phototonic
-- pineapple-pictures
-- pix
-- plasma-panel-colorizer
-- plasma-panel-spacer-extended
-- previewqt
-- python312Packages.exiv2
-- python312Packages.exiv2.dist
-- python312Packages.py3exiv2
-- python312Packages.py3exiv2.dist
-- python313Packages.exiv2
-- python313Packages.exiv2.dist
-- python313Packages.py3exiv2
-- python313Packages.py3exiv2.dist
-- qgis
-- qgis-ltr
-- qimgv
-- rapid-photo-downloader
-- rapid-photo-downloader.dist
-- rawtherapee
-- shotwell
-- siril
-- stellarium
-- taler-challenger
-- taler-exchange
-- taler-merchant
-- taler-sync
-- tellico
-- themechanger
-- utterly-nord-plasma
-- variety
-- variety.dist
-- vdrPlugins.xineliboutput
-- viewnior
-- viking
-- vimiv-qt
-- vimiv-qt.dist
-- vkdt
-- wacomtablet
-- xpano
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385223
+base-commit: 177fade1ee0702eca39c0892e0f4019cb729bf76

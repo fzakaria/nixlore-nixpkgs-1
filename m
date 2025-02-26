@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tail-tray: 0.2.15 -> 0.2.16
-Date: Wed, 26 Feb 2025 17:49:13 +0000
-Message-ID: <385052.merged.1740592153@nixpkgs.nixlore.dev>
-In-Reply-To: <385052@nixpkgs.nixlore.dev>
-References: <385052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-whiteboard-server: add meta.mainProgram
+Date: Wed, 26 Feb 2025 17:51:06 +0000
+Message-ID: <384859.merged.1740592266@nixpkgs.nixlore.dev>
+In-Reply-To: <384859@nixpkgs.nixlore.dev>
+References: <384859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385052
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384859
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8a0595bd4ac76f75e9af15f047a1e2b912fa065.
+Merged into master as 6903277d3317aeb15c19e70b1f904327152c307c.

@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] linux_testing: 6.14-rc3 -> 6.14-rc4
-Date: Wed, 26 Feb 2025 16:50:36 +0000
-Message-ID: <385302.merged.1740588636@nixpkgs.nixlore.dev>
-In-Reply-To: <385302@nixpkgs.nixlore.dev>
-References: <385302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi-unwrapped: 25.2.11 -> 25.2.26
+Date: Wed, 26 Feb 2025 16:51:49 +0000
+Message-ID: <385283.r2645179621@nixpkgs.nixlore.dev>
+In-Reply-To: <385283@nixpkgs.nixlore.dev>
+References: <385283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385302
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385283#pullrequestreview-2645179621
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as bd30cf51cafe0de8ec7549f0f609d24d356afa40.
+does the `env.VERGEN_BUILD_DATE` in line 44 require an update as well?
+
+Other than that, builds and works fine for me on x86_64-linux, thanks

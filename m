@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dino: 0.4.4 -> 0.4.5
-Date: Wed, 26 Feb 2025 19:42:19 +0000
-Message-ID: <384917.c2686025675@nixpkgs.nixlore.dev>
-In-Reply-To: <384917@nixpkgs.nixlore.dev>
-References: <384917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simulide: fix darwin build and clean up
+Date: Wed, 26 Feb 2025 19:44:35 +0000
+Message-ID: <384999.r2645687713@nixpkgs.nixlore.dev>
+In-Reply-To: <384999@nixpkgs.nixlore.dev>
+References: <384999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384917#issuecomment-2686025675
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384999#pullrequestreview-2645687713
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #385358
+Approved.
+
+Reviewed-by: 9999years <9999years@users.noreply.github.com>

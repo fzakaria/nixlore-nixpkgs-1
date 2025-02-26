@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-vackup: init at 0-unstable-2024-11-01
-Date: Wed, 26 Feb 2025 21:24:03 +0000
-Message-ID: <385023.r2645970520@nixpkgs.nixlore.dev>
-In-Reply-To: <385023@nixpkgs.nixlore.dev>
-References: <385023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] public-inbox: use Xapian over SearchXapian
+Date: Wed, 26 Feb 2025 21:36:34 +0000
+Message-ID: <384817.rc1972452494@nixpkgs.nixlore.dev>
+In-Reply-To: <384817.rc1970518132@nixpkgs.nixlore.dev>
+References: <384817@nixpkgs.nixlore.dev> <384817.rc1970518132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385023#pullrequestreview-2645970520
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384817#discussion_r1972452494
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And the script contains a hardcoded reference to `/bin/bash` that should be patched:
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -28609,6 +28594,35 @@ with self; {
+> [...]
+> +      export PERL_ARCH="$PERL_LIB/$(perl -MConfig -e 'print $Config{archname}')"
+> +    '';
+> +    configureFlags = [
+> +      "--with-perl"
+> +    ];
+> +    outputs = [ "out" ]; # no "devdoc"
+> +    # Use default phases
+> +    buildPhase = null;
 
-https://github.com/BretFisher/docker-vackup/blob/2a8a73136302af0bebeb7f210fc14be868ab2958/vackup#L16C5-L16C14
+oh sorry, I missed that comment in Github's view, thanks, I didn't know we could do that.

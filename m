@@ -1,49 +1,62 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.safetensors: 0.5.2 -> 0.5.3
-Date: Wed, 26 Feb 2025 09:30:36 +0000
-Message-ID: <385210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.safetensors: 0.5.2 -> 0.5.3
+Date: Wed, 26 Feb 2025 09:30:37 +0000
+Message-ID: <385210.patch.cdf29635ffee@nixpkgs.nixlore.dev>
+In-Reply-To: <385210@nixpkgs.nixlore.dev>
+References: <385210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385210/commits/cdf29635ffee70f07a568e9165968a6e29053511
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/huggingface/safetensors/compare/v0.5.2...v0.5.3
 
-Changelog: https://github.com/huggingface/safetensors/releases/tag/v0.5.3
-
-cc @bcdarwin
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog:
+https://github.com/huggingface/safetensors/releases/tag/v0.5.3
 ---
+ .../python-modules/safetensors/default.nix        | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385210
-base-commit: e537703c621ec741c71f86a9b36302ddb4c48e2a
+diff --git a/pkgs/development/python-modules/safetensors/default.nix b/pkgs/development/python-modules/safetensors/default.nix
+index 2a5e5648765d..eb7d1b502d91 100644
+--- a/pkgs/development/python-modules/safetensors/default.nix
++++ b/pkgs/development/python-modules/safetensors/default.nix
+@@ -5,11 +5,6 @@
+   fetchFromGitHub,
+   rustPlatform,
+ 
+-  # nativeBuildInputs
+-  cargo,
+-  rustc,
+-  setuptools-rust,
+-
+   # tests
+   h5py,
+   numpy,
+@@ -29,20 +24,16 @@ buildPythonPackage rec {
+     hash = "sha256-dtHHLiTgrg/a/SQ/Z1w0BsuFDClgrMsGiSTCpbJasUs=";
+   };
+ 
++  sourceRoot = "${src.name}/bindings/python";
++
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit src;
+-    sourceRoot = "${src.name}/bindings/python";
++    inherit pname src sourceRoot;
+     hash = "sha256-hjV2cfS/0WFyAnATt+A8X8sQLzQViDzkNI7zN0ltgpU=";
+   };
+ 
+-  sourceRoot = "${src.name}/bindings/python";
+-
+   nativeBuildInputs = [
+-    cargo
+-    rustc
+     rustPlatform.cargoSetupHook
+     rustPlatform.maturinBuildHook
+-    setuptools-rust
+   ];
+ 
+   nativeCheckInputs = [

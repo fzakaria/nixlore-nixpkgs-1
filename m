@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "danielbarter" <danielbarter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 6.3.6.6315 -> 6.3.10.7150
-Date: Tue, 25 Feb 2025 17:55:39 +0000
-Message-ID: <369514.merged.1740506139@nixpkgs.nixlore.dev>
-In-Reply-To: <369514@nixpkgs.nixlore.dev>
-References: <369514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust: fix splicing for rust hooks
+Date: Wed, 26 Feb 2025 02:30:07 +0000
+Message-ID: <369424.c2683739473@nixpkgs.nixlore.dev>
+In-Reply-To: <369424@nixpkgs.nixlore.dev>
+References: <369424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369514
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369424#issuecomment-2683739473
+X-GitHub-Login: danielbarter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 541fbe698afc1d7a4dca2bb0c29f3b22815d3c55.
+@DavHau: I think this broke cross building some packages: https://github.com/NixOS/nixpkgs/issues/384662.
+
+`nix build .#pkgsCross.aarch64-multiplatform.helix` breaks on `db4cf6cb1dd04630efa35706050884d18a700374` but works on `06d633e659b6bf004b309018d1edfa2a7a7010ae`
+
+Would you be able to take a look? I am not an expert, but it seems like the nix build env is not successfully communicating to `cargo` that this should be a cross build.

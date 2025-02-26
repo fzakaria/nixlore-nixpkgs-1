@@ -1,17 +1,30 @@
-From: "remyvv" <remyvv@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddev: 1.24.2 -> 1.24.3
-Date: Wed, 26 Feb 2025 13:17:44 +0000
-Message-ID: <385251.r2644455462@nixpkgs.nixlore.dev>
-In-Reply-To: <385251@nixpkgs.nixlore.dev>
-References: <385251@nixpkgs.nixlore.dev>
+Subject: Re: netbox-documents & netbox-floorplan-plugin: fails to launch for netbox
+Date: Wed, 26 Feb 2025 13:17:53 +0000
+Message-ID: <385193.c2684935100@nixpkgs.nixlore.dev>
+In-Reply-To: <385193@nixpkgs.nixlore.dev>
+References: <385193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385251#pullrequestreview-2644455462
-X-GitHub-Login: remyvv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385193#issuecomment-2684935100
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: remyvv <remyvv@users.noreply.github.com>
+You're also right on documents. Try:
+```nix
+(netbox-documents.overridePythonAttrs {
+  dependencies = [
+    (drf-extra-fields.overridePythonAttrs (previous: {
+      dependencies = previous.dependencies ++ [ pytz ];
+      disabledTests = [
+        "test_create"
+        "test_create_with_base64_prefix"
+        "test_create_with_webp_image"
+        "test_remove_with_empty_string"
+      ];
+    }))
+  ];
+})
+```

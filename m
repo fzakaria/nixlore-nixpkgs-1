@@ -1,27 +1,26 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kikit: 1.7.0 -> 1.7.1, use newer `pyproject = true`
-Date: Wed, 26 Feb 2025 18:42:10 +0000
-Message-ID: <385032.rc1972150449@nixpkgs.nixlore.dev>
-In-Reply-To: <385032.rc1972140624@nixpkgs.nixlore.dev>
-References: <385032@nixpkgs.nixlore.dev> <385032.rc1972140624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: build against electron ABI
+Date: Wed, 26 Feb 2025 18:45:02 +0000
+Message-ID: <385029.rc1972162116@nixpkgs.nixlore.dev>
+In-Reply-To: <385029.rc1970068528@nixpkgs.nixlore.dev>
+References: <385029@nixpkgs.nixlore.dev> <385029.rc1970068528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385032#discussion_r1972150449
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385029#discussion_r1972162116
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kikit/default.nix b/pkgs/by-name/ki/kikit/default.nix
-> @@ -19,25 +19,29 @@
-> [...]
->    pname = "kikit";
-> -  version = "1.7.0";
-> -  format = "setuptools";
-> +  version = "1.7.1";
-> +  pyproject = true;
-> +  build-system = [
-> +    setuptools
-> +  ];
+> diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
+> @@ -31,6 +32,12 @@ let
+>      rev = "822f8ea833a94fb48cd8e304ef8dc557b67a9f7b";
+>      hash = "sha256-fum8zLRXb8xW8TwNyelIZVZR6XXsdPHSt1WDo+TX4CU=";
+>    };
+> +
+> +  electron-headers = runCommand "electron-headers" { } ''
+> +    mkdir -p $out
+> +    tar -C $out --strip-components=1 -xvf ${electron.headers}
+> +  '';
 
-Done
+#385341

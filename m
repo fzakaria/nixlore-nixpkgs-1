@@ -1,48 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python312Packages.lm-format-enforcer: 0.10.9 -> 0.10.11
-Date: Wed, 26 Feb 2025 15:30:35 +0000
-Message-ID: <385277.patch.fd716163fc61@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] msolve: improve darwin support
+Date: Wed, 26 Feb 2025 15:30:36 +0000
+Message-ID: <385277.patch.2f396a357785@nixpkgs.nixlore.dev>
 In-Reply-To: <385277@nixpkgs.nixlore.dev>
 References: <385277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/fd716163fc619d54a569fb97e021c7ba45c840d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/2f396a3577859ebe629f4fc3ed5a41c62cb8d0f9
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lm-format-enforcer/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ms/msolve/package.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lm-format-enforcer/default.nix b/pkgs/development/python-modules/lm-format-enforcer/default.nix
-index 95cc641fbee0..26764b305987 100644
---- a/pkgs/development/python-modules/lm-format-enforcer/default.nix
-+++ b/pkgs/development/python-modules/lm-format-enforcer/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/by-name/ms/msolve/package.nix b/pkgs/by-name/ms/msolve/package.nix
+index e7b8fac4fe33..a38a81c1d6e6 100644
+--- a/pkgs/by-name/ms/msolve/package.nix
++++ b/pkgs/by-name/ms/msolve/package.nix
+@@ -3,9 +3,10 @@
+   stdenv,
+   fetchFromGitHub,
+   autoreconfHook,
+-  flint,
++  flint3,
+   gmp,
+   mpfr,
++  llvmPackages,
+ }:
  
- buildPythonPackage rec {
-   pname = "lm-format-enforcer";
--  version = "0.10.9";
-+  version = "0.10.11";
-   pyproject = true;
- 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -15,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
-     owner = "noamgat";
-     repo = pname;
-     tag = "v${version}";
--    hash = "sha256-8+hve/6YezM07+4BmmBEAPZ0B2d8xDguXoHf7FuQWP8=";
-+    hash = "sha256-8BsfA1R/X+wA0H0MqQKn+CljUIT8VdoInoczSGvu74o=";
+     owner = "algebraic-solving";
+     repo = "msolve";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-9IPDaIbcVp1LLkKSKnmyCEF+g7HKnmUklnbrkglWClg=";
    };
  
-   build-system = [ poetry-core ];
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
+@@ -27,11 +28,15 @@ stdenv.mkDerivation (finalAttrs: {
+     autoreconfHook
+   ];
  
-   meta = with lib; {
-     description = "Enforce the output format (JSON Schema, Regex etc) of a language model";
--    changelog = "https://github.com/noamgat/lm-format-enforcer/releases/tag/v${version}";
-+    changelog = "https://github.com/noamgat/lm-format-enforcer/releases/tag/${src.tag}";
-     homepage = "https://github.com/noamgat/lm-format-enforcer";
-     license = licenses.mit;
-     maintainers = with maintainers; [ cfhammill ];
+-  buildInputs = [
+-    flint
+-    gmp
+-    mpfr
+-  ];
++  buildInputs =
++    [
++      flint3
++      gmp
++      mpfr
++    ]
++    ++ lib.optionals stdenv.cc.isClang [
++      llvmPackages.openmp
++    ];
+ 
+   doCheck = true;
+ 

@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libreoffice-fresh (on aarch64-linux)
-Date: Fri, 21 Feb 2025 10:27:44 +0000
-Message-ID: <339942.closed.1740133664@nixpkgs.nixlore.dev>
-In-Reply-To: <339942@nixpkgs.nixlore.dev>
-References: <339942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: accept nativeBuildInputs
+Date: Wed, 26 Feb 2025 01:14:41 +0000
+Message-ID: <339989.r2642798740@nixpkgs.nixlore.dev>
+In-Reply-To: <339989@nixpkgs.nixlore.dev>
+References: <339989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339942
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339989#pullrequestreview-2642798740
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

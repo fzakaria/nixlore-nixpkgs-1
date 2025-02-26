@@ -1,15 +1,15 @@
-From: "sodiboo" <sodiboo@users.noreply.github.com>
+From: "remyvv" <remyvv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wootility: 4.7.3 -> 4.7.4
-Date: Wed, 26 Feb 2025 13:21:49 +0000
-Message-ID: <385243.closed.1740576109@nixpkgs.nixlore.dev>
-In-Reply-To: <385243@nixpkgs.nixlore.dev>
-References: <385243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddev: 1.24.2 -> 1.24.3
+Date: Wed, 26 Feb 2025 13:22:09 +0000
+Message-ID: <385251.c2684945170@nixpkgs.nixlore.dev>
+In-Reply-To: <385251@nixpkgs.nixlore.dev>
+References: <385251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385243
-X-GitHub-Login: sodiboo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385251#issuecomment-2684945170
+X-GitHub-Login: remyvv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,15 +1,19 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] rPackages.prqlr: fixed build
-Date: Wed, 26 Feb 2025 23:04:35 +0000
-Message-ID: <385277.r2646151897@nixpkgs.nixlore.dev>
-In-Reply-To: <385277@nixpkgs.nixlore.dev>
-References: <385277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cosmic-store: refactor
+Date: Wed, 26 Feb 2025 23:06:22 +0000
+Message-ID: <385376.r2646154295@nixpkgs.nixlore.dev>
+In-Reply-To: <385376@nixpkgs.nixlore.dev>
+References: <385376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277#pullrequestreview-2646151897
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385376#pullrequestreview-2646154295
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Still opens (nothing loads but that is expected on NixOS).
+
+Reviewed-by: ahoneybun <ahoneybun@users.noreply.github.com>

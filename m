@@ -1,51 +1,33 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "rinx" <rinx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pylance: 0.23.1 -> 0.23.2
-Date: Wed, 26 Feb 2025 06:49:52 +0000
-Message-ID: <385179.patch.4b47bdf9be37@nixpkgs.nixlore.dev>
-In-Reply-To: <385179@nixpkgs.nixlore.dev>
-References: <385179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regal: 0.31.0 -> 0.31.1
+Date: Wed, 26 Feb 2025 06:50:17 +0000
+Message-ID: <385163.r2643299919@nixpkgs.nixlore.dev>
+In-Reply-To: <385163@nixpkgs.nixlore.dev>
+References: <385163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385179/commits/4b47bdf9be379f5c6c017d2437df9f1b3b6e09da
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385163#pullrequestreview-2643299919
+X-GitHub-Login: rinx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lancedb/lance/compare/refs/tags/v0.23.1...v0.23.2
+Approved.
 
-Changelog: https://github.com/lancedb/lance/releases/tag/v0.23.2
----
- pkgs/development/python-modules/pylance/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+tested on aarch64-darwin
 
-diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
-index 0e81a83962d2..9df9cc6b259a 100644
---- a/pkgs/development/python-modules/pylance/default.nix
-+++ b/pkgs/development/python-modules/pylance/default.nix
-@@ -34,14 +34,14 @@
- 
- buildPythonPackage rec {
-   pname = "pylance";
--  version = "0.23.1";
-+  version = "0.23.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lancedb";
-     repo = "lance";
-     tag = "v${version}";
--    hash = "sha256-H5C4gaXC/Vvzq/5Mr0ZeO3waJJ+v43IWDOVziSb9rgk=";
-+    hash = "sha256-HVT/39zhcviVkF6dKM+ZIy7vGW6tOWEBUXTEIuFaVno=";
-   };
- 
-   sourceRoot = "${src.name}/python";
-@@ -53,7 +53,7 @@ buildPythonPackage rec {
-       src
-       sourceRoot
-       ;
--    hash = "sha256-QSqDxkI4O11s34fL397KPCSBKRieNhzAQu2QZuqD3yE=";
-+    hash = "sha256-H5Z6YgaSfRrRPGZVbgNWxcFboS1I65p+08c1VgaL+lE=";
-   };
- 
-   nativeBuildInputs = [
+```bash
+❯ nix build 'github:r-ryantm/nixpkgs/3edc29a5d9b5e171c37f5cb3ed11a2d250114c36#regal'
+
+❯ ./result/bin/regal version                                                        
+Version:    0.31.1
+Go Version: go1.23.6
+Platform:   darwin/arm64
+Commit:     0.31.1
+Timestamp:  unknown
+Hostname:   unknown
+```
+
+LGTM :+1:
+
+Reviewed-by: rinx <rinx@users.noreply.github.com>

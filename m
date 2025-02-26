@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] infrastructure-agent: 1.60.1 -> 1.62.0
-Date: Wed, 26 Feb 2025 15:30:17 +0000
-Message-ID: <385277.patch.b98b569e15e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] prometheus-artifactory-exporter: 1.15.0 -> 1.15.1
+Date: Wed, 26 Feb 2025 15:30:18 +0000
+Message-ID: <385277.patch.dbc029cc2585@nixpkgs.nixlore.dev>
 In-Reply-To: <385277@nixpkgs.nixlore.dev>
 References: <385277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/b98b569e15e106cc791c7257d7467591b8009219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/dbc029cc25856b40690be679e4d7386e291a3d30
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/in/infrastructure-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/monitoring/prometheus/artifactory-exporter.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/in/infrastructure-agent/package.nix b/pkgs/by-name/in/infrastructure-agent/package.nix
-index 0150e8ea741b..5401ab10bd67 100644
---- a/pkgs/by-name/in/infrastructure-agent/package.nix
-+++ b/pkgs/by-name/in/infrastructure-agent/package.nix
-@@ -6,16 +6,16 @@
- }:
+diff --git a/pkgs/servers/monitoring/prometheus/artifactory-exporter.nix b/pkgs/servers/monitoring/prometheus/artifactory-exporter.nix
+index 869298901b4f..5f409cc0e964 100644
+--- a/pkgs/servers/monitoring/prometheus/artifactory-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/artifactory-exporter.nix
+@@ -7,14 +7,14 @@
+ 
  buildGoModule rec {
-   pname = "infrastructure-agent";
--  version = "1.60.1";
-+  version = "1.62.0";
+   pname = "artifactory_exporter";
+-  version = "1.15.0";
++  version = "1.15.1";
+   rev = "v${version}";
  
    src = fetchFromGitHub {
-     owner = "newrelic";
-     repo = "infrastructure-agent";
-     rev = version;
--    hash = "sha256-ZLRaNEERDu2oVcZJ3xUrqJZ7eIt1bB8vihdweXFMLTg=";
-+    hash = "sha256-qwbYDPj47Tya1De+4hawgkz+StZ5seR+UNPc2vhl+pk=";
+     owner = "peimanja";
+     repo = pname;
+     rev = rev;
+-    hash = "sha256-5aE+ga8tK7EpkcH1exmIdROCnZ49Fz/GGkk993uYcGY=";
++    hash = "sha256-9ghp7VQoZk8/WjWVs7T0TUOCj/HLTYQn27h2DrW+KjE=";
    };
  
--  vendorHash = "sha256-5w2pzyS5z6Zxg77UoE/c3saPHOo8+70zqlrBQb6V5FU=";
-+  vendorHash = "sha256-Oxhraf5xsnowNWZznB6JE+nCnGc3D5dOi/EWIvyv81M=";
- 
-   ldflags = [
-     "-s"
+   vendorHash = "sha256-CQ7JvXcutj63UzaYk/jbmd9G2whN48Xv1PCllaI9Nuo=";

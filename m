@@ -1,15 +1,15 @@
-From: "beeb" <beeb@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lintspec: init at 0.2.0
-Date: Wed, 26 Feb 2025 07:12:49 +0000
-Message-ID: <383585.c2684129477@nixpkgs.nixlore.dev>
-In-Reply-To: <383585@nixpkgs.nixlore.dev>
-References: <383585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fsautocomplete: 0.75.0 -> 0.77.2
+Date: Wed, 26 Feb 2025 07:32:31 +0000
+Message-ID: <383587.merged.1740555151@nixpkgs.nixlore.dev>
+In-Reply-To: <383587@nixpkgs.nixlore.dev>
+References: <383587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383585#issuecomment-2684129477
-X-GitHub-Login: beeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383587
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whom could I ping to merge this? @wegank do you maybe have the required rights? :)
+Merged into master as 8bafef9901566d93a5237c66e873756aee531361.

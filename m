@@ -1,38 +1,75 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k3d: 5.8.2 -> 5.8.3
-Date: Wed, 26 Feb 2025 08:21:12 +0000
-Message-ID: <385197.patch.46817a30d41a@nixpkgs.nixlore.dev>
-In-Reply-To: <385197@nixpkgs.nixlore.dev>
-References: <385197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pylance: 0.23.1 -> 0.23.2
+Date: Wed, 26 Feb 2025 08:26:56 +0000
+Message-ID: <385179.c2684264284@nixpkgs.nixlore.dev>
+In-Reply-To: <385179@nixpkgs.nixlore.dev>
+References: <385179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385197/commits/46817a30d41ae874238c8d8f86cc2b798beec75e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385179#issuecomment-2684264284
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/k3/k3d/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/k3/k3d/package.nix b/pkgs/by-name/k3/k3d/package.nix
-index 368f9ca87b5e..722ecebf6470 100644
---- a/pkgs/by-name/k3/k3d/package.nix
-+++ b/pkgs/by-name/k3/k3d/package.nix
-@@ -16,13 +16,13 @@ let
- in
- buildGoModule rec {
-   pname = "k3d";
--  version = "5.8.2";
-+  version = "5.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "k3d-io";
-     repo = "k3d";
-     tag = "v${version}";
--    hash = "sha256-O/dAD49SACJBLSYr0tNtUv1NEQuNHRapdLbY/bb2C8o=";
-+    hash = "sha256-UBiDDZf/UtgPGRV9WUnoC32wc64nthBpBheEYOTp6Hk=";
-   };
- 
-   vendorHash = "sha256-lFmIRtkUiohva2Vtg4AqHaB5McVOWW5+SFShkNqYVZ8=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385179`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.lancedb
+- python312Packages.lancedb.dist
+- python312Packages.pylance
+- python312Packages.pylance.dist
+- python313Packages.lancedb
+- python313Packages.lancedb.dist
+- python313Packages.pylance
+- python313Packages.pylance.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.lancedb
+- python312Packages.lancedb.dist
+- python312Packages.pylance
+- python312Packages.pylance.dist
+- python313Packages.lancedb
+- python313Packages.lancedb.dist
+- python313Packages.pylance
+- python313Packages.pylance.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.lancedb
+- python312Packages.lancedb.dist
+- python312Packages.pylance
+- python312Packages.pylance.dist
+- python313Packages.lancedb
+- python313Packages.lancedb.dist
+- python313Packages.pylance
+- python313Packages.pylance.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.lancedb
+- python312Packages.lancedb.dist
+- python312Packages.pylance
+- python312Packages.pylance.dist
+- python313Packages.lancedb
+- python313Packages.lancedb.dist
+- python313Packages.pylance
+- python313Packages.pylance.dist

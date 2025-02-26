@@ -1,15 +1,17 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vpn-sclice: Doesn't work on darwin without distutils
-Date: Wed, 26 Feb 2025 17:33:47 +0000
-Message-ID: <385323.c2685745967@nixpkgs.nixlore.dev>
-In-Reply-To: <385323@nixpkgs.nixlore.dev>
-References: <385323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi-unwrapped: 25.2.11 -> 25.2.26
+Date: Wed, 26 Feb 2025 17:34:27 +0000
+Message-ID: <385283.c2685748150@nixpkgs.nixlore.dev>
+In-Reply-To: <385283@nixpkgs.nixlore.dev>
+References: <385283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385323#issuecomment-2685745967
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385283#issuecomment-2685748150
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the problem, I would be very surprised if this is not also broken for linux users that use a new enough python3, which should be at least everyone on 24.11, as that is using python 3.12.
+> does the `env.VERGEN_BUILD_DATE` in line 44 require an update as well?
+
+Yeap you're right

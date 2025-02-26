@@ -1,48 +1,38 @@
-From: "Gabor" <gesperon@mac.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] lenovo-legion-app: 0.0.18 -> unstable-2025-02-20
-Date: Wed, 26 Feb 2025 15:29:51 +0000
-Message-ID: <385277.patch.cc8d1eeb9f6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] fwupd: use libredirect.hook
+Date: Wed, 26 Feb 2025 15:29:52 +0000
+Message-ID: <385277.patch.16ac89e7ab54@nixpkgs.nixlore.dev>
 In-Reply-To: <385277@nixpkgs.nixlore.dev>
 References: <385277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/cc8d1eeb9f6a088e88b1d548335cbc7d328c21e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/16ac89e7ab543c62d1e1edb0137de43e245599dc
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/lenovo-legion/app.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/fw/fwupd/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/lenovo-legion/app.nix b/pkgs/os-specific/linux/lenovo-legion/app.nix
-index 22aaaab92b8f..86ea88b54618 100644
---- a/pkgs/os-specific/linux/lenovo-legion/app.nix
-+++ b/pkgs/os-specific/linux/lenovo-legion/app.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/fw/fwupd/package.nix b/pkgs/by-name/fw/fwupd/package.nix
+index e62ec1da3f04..7468ee58c715 100644
+--- a/pkgs/by-name/fw/fwupd/package.nix
++++ b/pkgs/by-name/fw/fwupd/package.nix
+@@ -317,6 +317,7 @@ stdenv.mkDerivation (finalAttrs: {
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "lenovo-legion-app";
--  version = "0.0.18";
-+  version = "0.0.19-unstable-2025-02-20";
+   nativeCheckInputs = [
+     polkit
++    libredirect.hook
+   ];
  
-   src = fetchFromGitHub {
-     owner = "johnfanv2";
-     repo = "LenovoLegionLinux";
--    rev = "e9c1d8157a7b25e4334d0b1d887338c670e39f6a";
--    hash = "sha256-6JYOTDzz9/flyEDQo1UPjWT5+Cuea5fsdbdc6AooDxU=";
-+    rev = "43f2ad0ea67b69f509a0c5f0254272fe85f3b070";
-+    hash = "sha256-k7CHL59tRjfly1xV+TXjNitkhV7q6qtMhuc+QO5ASkI=";
-   };
+   preCheck = ''
+@@ -324,7 +325,6 @@ stdenv.mkDerivation (finalAttrs: {
  
-   sourceRoot = "${src.name}/python/legion_linux";
-@@ -33,7 +33,7 @@ python3.pkgs.buildPythonApplication rec {
-     # only fixup application (legion-linux-gui), service (legiond) currently not installed so do not fixup
-     # version
-     substituteInPlace ./setup.cfg \
--      --replace-fail "_VERSION" "${version}"
-+      --replace-fail "_VERSION" "${builtins.head (lib.splitString "-" version)}"
+     echo "12345678901234567890123456789012" > machine-id
+     export NIX_REDIRECTS=/etc/machine-id=$(realpath machine-id) \
+-    LD_PRELOAD=${libredirect}/lib/libredirect.so
+   '';
  
-     # /etc
-     substituteInPlace ./legion_linux/legion.py \
+   postInstall = ''

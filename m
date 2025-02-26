@@ -1,17 +1,15 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] air-formatter: init at 0.4.0
-Date: Wed, 26 Feb 2025 20:43:32 +0000
-Message-ID: <384848.c2686149328@nixpkgs.nixlore.dev>
-In-Reply-To: <384848@nixpkgs.nixlore.dev>
-References: <384848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bento: 1.5.0 -> 1.5.1
+Date: Wed, 26 Feb 2025 20:46:01 +0000
+Message-ID: <385007.merged.1740602761@nixpkgs.nixlore.dev>
+In-Reply-To: <385007@nixpkgs.nixlore.dev>
+References: <385007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384848#issuecomment-2686149328
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385007
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was super impressed as well. Also the code looks better than the formatters I used before.
-
-If you guys can also check the code and suggest changes or approve that could help geting it merged.
+Merged into master as 3b110e50694c755a199872cdbfc501b4ff6b26d3.

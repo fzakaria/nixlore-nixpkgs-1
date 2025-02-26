@@ -1,17 +1,67 @@
-From: "jslight90" <jslight90@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 17.8.2 -> 17.9.1
-Date: Wed, 26 Feb 2025 18:17:55 +0000
-Message-ID: <383916.c2685841552@nixpkgs.nixlore.dev>
-In-Reply-To: <383916@nixpkgs.nixlore.dev>
-References: <383916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wgpu-py: init at 0.21.1
+Date: Wed, 26 Feb 2025 18:26:16 +0000
+Message-ID: <383803.c2685858478@nixpkgs.nixlore.dev>
+In-Reply-To: <383803@nixpkgs.nixlore.dev>
+References: <383803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383916#issuecomment-2685841552
-X-GitHub-Login: jslight90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383803#issuecomment-2685858478
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-17.9.1 was just released with important security fixes.
+## `nixpkgs-review` result
 
-https://about.gitlab.com/releases/2025/02/27/patch-release-gitlab-17-9-1-released/
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383803`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.wgpu-py
+- python312Packages.wgpu-py.dist
+- python312Packages.wgpu-py.doc
+- python313Packages.wgpu-py
+- python313Packages.wgpu-py.dist
+- python313Packages.wgpu-py.doc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.wgpu-py
+- python312Packages.wgpu-py.dist
+- python312Packages.wgpu-py.doc
+- python313Packages.wgpu-py
+- python313Packages.wgpu-py.dist
+- python313Packages.wgpu-py.doc
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.wgpu-py
+- python312Packages.wgpu-py.dist
+- python312Packages.wgpu-py.doc
+- python313Packages.wgpu-py
+- python313Packages.wgpu-py.dist
+- python313Packages.wgpu-py.doc
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.wgpu-py
+- python312Packages.wgpu-py.dist
+- python312Packages.wgpu-py.doc
+- python313Packages.wgpu-py
+- python313Packages.wgpu-py.dist
+- python313Packages.wgpu-py.doc

@@ -1,15 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.types-aiobotocore: 2.19.0 -> 2.20.0
-Date: Wed, 26 Feb 2025 18:53:39 +0000
-Message-ID: <385173.merged.1740596019@nixpkgs.nixlore.dev>
-In-Reply-To: <385173@nixpkgs.nixlore.dev>
-References: <385173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] nixos/auto-upgrade: introduce the concept of desync, for often-failing packages
+Date: Wed, 26 Feb 2025 18:53:54 +0000
+Message-ID: <385143.rc1972175956@nixpkgs.nixlore.dev>
+In-Reply-To: <385143.rc1970880191@nixpkgs.nixlore.dev>
+References: <385143@nixpkgs.nixlore.dev> <385143.rc1970880191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385173
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#discussion_r1972175956
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b99261c3203aa732fcc4d84198109afa196aac9.
+> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
+> @@ -189,6 +494,8 @@ in
+>        }
+>      ];
+>  
+> +    environment.systemPackages = lib.optional (cfg.desync != { }) upgradeDesyncsPkg;
+
+`optional false` results in a definition of `[ ]` while `mkIf false` (usually\*) results in no definition.
+
+Practically speaking, there's not _much_ difference to the final value. But there is a subtle difference in how the definitions get merged, how they'd appear in warnings, etc.
+
+\* one exception being "lazy" types that have an `emptyValue` used when undefined

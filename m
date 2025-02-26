@@ -1,15 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] chromium,chromedriver: 133.0.6943.126 -> 133.0.6943.141
-Date: Wed, 26 Feb 2025 13:07:47 +0000
-Message-ID: <385118.merged.1740575267@nixpkgs.nixlore.dev>
-In-Reply-To: <385118@nixpkgs.nixlore.dev>
-References: <385118@nixpkgs.nixlore.dev>
+Subject: Re: Package request: gnat (for aarch64-darwin)
+Date: Wed, 26 Feb 2025 13:07:55 +0000
+Message-ID: <385174.c2684910723@nixpkgs.nixlore.dev>
+In-Reply-To: <385174@nixpkgs.nixlore.dev>
+References: <385174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385118
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385174#issuecomment-2684910723
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as fe515f0b3a2d0633f6c9e0b3c92cdde190fb1908.
+> It doesn't really work on x86_64-darwin either: https://hydra.nixos.org/job/nixpkgs/trunk/gnat.x86_64-darwin
+
+I'm sure (at least as of last December) that gnat actually builds on a machine with Xcode command line tools installed, so I'd consider it a regression if #361939 or #385189 breaks it on the same machine. I don't have time to investigate the impurity, though...

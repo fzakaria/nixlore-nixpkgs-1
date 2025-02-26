@@ -1,23 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] nixos/iosched: init module
-Date: Wed, 26 Feb 2025 19:06:08 +0000
-Message-ID: <385016.rc1972222780@nixpkgs.nixlore.dev>
-In-Reply-To: <385016.rc1969778715@nixpkgs.nixlore.dev>
-References: <385016@nixpkgs.nixlore.dev> <385016.rc1969778715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tftpy: 0.8.2 -> 0.8.5
+Date: Wed, 26 Feb 2025 19:10:17 +0000
+Message-ID: <384771.r2645614349@nixpkgs.nixlore.dev>
+In-Reply-To: <384771@nixpkgs.nixlore.dev>
+References: <384771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385016#discussion_r1972222780
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384771#pullrequestreview-2645614349
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-> @@ -72,6 +72,8 @@
->    ./hardware/hackrf.nix
->    ./hardware/i2c.nix
->    ./hardware/infiniband.nix
-> +  ./hardware/inputmodule.nix
-> +  ./hardware/iosched.nix
+Approved.
 
-Okay wild I actually reproduced this bug in plain git; this is git's doing o.O
+Reviewed-by: 9999years <9999years@users.noreply.github.com>

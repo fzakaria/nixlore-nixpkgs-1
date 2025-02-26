@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traderepublic-portfolio-downloader: init at 0.18.0
-Date: Wed, 26 Feb 2025 14:06:43 +0000
-Message-ID: <379381.merged.1740578803@nixpkgs.nixlore.dev>
-In-Reply-To: <379381@nixpkgs.nixlore.dev>
-References: <379381@nixpkgs.nixlore.dev>
+Subject: Re: open-webui: python3.12-torch is marked as broken, refusing to evaluate.
+Date: Wed, 26 Feb 2025 20:07:39 +0000
+Message-ID: <379354.c2686079189@nixpkgs.nixlore.dev>
+In-Reply-To: <379354@nixpkgs.nixlore.dev>
+References: <379354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379381
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379354#issuecomment-2686079189
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21d55dd87e040944379bfe0574d9e24caf3dec20.
+Your issue will be fixed by https://github.com/NixOS/nixpkgs/pull/367695 , I've built it locally with rocmSupport=true and it worked. Though good luck trying to build it, I barely managed it with 96 cores and 300Gb RAM in total. RAM is critical, cores are not.

@@ -1,49 +1,125 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ignition: init at 1.1.3
-Date: Wed, 26 Feb 2025 11:38:57 +0000
-Message-ID: <385228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ignition: init at 1.1.3
+Date: Wed, 26 Feb 2025 11:38:58 +0000
+Message-ID: <385228.patch.94dfe0d69353@nixpkgs.nixlore.dev>
+In-Reply-To: <385228@nixpkgs.nixlore.dev>
+References: <385228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385228/commits/94dfe0d693532b6470720399454129b378bfab7a
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/384520
-
-Repo: https://github.com/flattool/ignition
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ig/ignition/fix-gjs.patch | 26 ++++++++++
+ pkgs/by-name/ig/ignition/package.nix   | 66 ++++++++++++++++++++++++++
+ 2 files changed, 92 insertions(+)
+ create mode 100644 pkgs/by-name/ig/ignition/fix-gjs.patch
+ create mode 100644 pkgs/by-name/ig/ignition/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385228
-base-commit: 0e794ab144139082e102c209768c5f471a0251f5
+diff --git a/pkgs/by-name/ig/ignition/fix-gjs.patch b/pkgs/by-name/ig/ignition/fix-gjs.patch
+new file mode 100644
+index 000000000000..312042bb5b1c
+--- /dev/null
++++ b/pkgs/by-name/ig/ignition/fix-gjs.patch
+@@ -0,0 +1,26 @@
++diff --git a/src/io.github.flattool.Ignition.in b/src/io.github.flattool.Ignition.in
++index 5c71c3c..0b2ec00 100644
++--- a/src/io.github.flattool.Ignition.in
+++++ b/src/io.github.flattool.Ignition.in
++@@ -1,7 +1,8 @@
++-#!@GJS@ -m
+++#!/usr/bin/env gjs -m
++ 
++ import { exit, programArgs, programInvocationName } from "system";
++ 
+++imports.package._findEffectiveEntryPointName = () => 'io.github.flattool.Ignition';
++ imports.package.init({
++   name: "@PACKAGE_NAME@",
++   version: "@PACKAGE_VERSION@",
++diff --git a/src/meson.build b/src/meson.build
++index 488fa06..751f8ed 100644
++--- a/src/meson.build
+++++ b/src/meson.build
++@@ -23,7 +23,6 @@ data_res = gnome.compile_resources('io.github.flattool.Ignition.data',
++ )
++ 
++ bin_conf = configuration_data()
++-bin_conf.set('GJS', find_program('gjs').full_path())
++ bin_conf.set('PACKAGE_VERSION', meson.project_version())
++ bin_conf.set('PACKAGE_NAME', meson.project_name())
++ bin_conf.set('prefix', get_option('prefix'))
+diff --git a/pkgs/by-name/ig/ignition/package.nix b/pkgs/by-name/ig/ignition/package.nix
+new file mode 100644
+index 000000000000..3d934752cce4
+--- /dev/null
++++ b/pkgs/by-name/ig/ignition/package.nix
+@@ -0,0 +1,66 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++
++  appstream,
++  blueprint-compiler,
++  desktop-file-utils,
++  gettext,
++  meson,
++  ninja,
++  pkg-config,
++  wrapGAppsHook4,
++
++  gjs,
++  gtk4,
++  libadwaita,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ignition";
++  version = "1.1.3";
++
++  src = fetchFromGitHub {
++    owner = "flattool";
++    repo = "ignition";
++    tag = finalAttrs.version;
++    hash = "sha256-XVBlwonMHb78XF6mpPYLJ68E5Tb+dFVFqNSsVCCS0xc=";
++  };
++
++  patches = [
++    # Don't use find_program for detecting gjs. (we don't want to use the build-platform's gjs binary)
++    # We instead rely on the fact that fixupPhase uses patchShebangs on the script.
++    # Also, we manually set the effective entrypoint to make gjs properly find our binary.
++    ./fix-gjs.patch
++  ];
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    appstream
++    blueprint-compiler
++    desktop-file-utils
++    gettext
++    gtk4
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    gjs
++    gtk4
++    libadwaita
++  ];
++
++  meta = {
++    description = "Manage startup apps and scripts";
++    homepage = "https://github.com/flattool/ignition";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ tomasajt ];
++    mainProgram = "io.github.flattool.Ignition";
++    platforms = lib.platforms.linux;
++  };
++})

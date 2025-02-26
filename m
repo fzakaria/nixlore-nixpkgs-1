@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-vackup: init at 0-unstable-2024-11-01
-Date: Wed, 26 Feb 2025 12:24:24 +0000
-Message-ID: <385023.rc1971494649@nixpkgs.nixlore.dev>
-In-Reply-To: <385023.rc1971312851@nixpkgs.nixlore.dev>
-References: <385023@nixpkgs.nixlore.dev> <385023.rc1971312851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-desktop.keytar: build against electron's node headers
+Date: Wed, 26 Feb 2025 12:28:56 +0000
+Message-ID: <384979.c2684821672@nixpkgs.nixlore.dev>
+In-Reply-To: <384979@nixpkgs.nixlore.dev>
+References: <384979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385023#discussion_r1971494649
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384979#issuecomment-2684821672
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/docker-vackup/package.nix b/pkgs/by-name/do/docker-vackup/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +
-> +    wrapProgram $out/bin/vackup \
-> +      --prefix PATH : ${lib.makeBinPath [ docker ]}
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-
-Ok, so they do have a license. Yes, set `lib.licenses.unlicense`.
+@TomaSajt implemented your improvements

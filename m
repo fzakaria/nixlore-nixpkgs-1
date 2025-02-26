@@ -1,33 +1,38 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] nixos/release-notes: mention GRUB boot loader entries
-Date: Wed, 26 Feb 2025 15:30:29 +0000
-Message-ID: <385277.patch.7b71abeaac8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] msolve: 0.7.3 -> 0.7.4
+Date: Wed, 26 Feb 2025 15:30:30 +0000
+Message-ID: <385277.patch.2dbb1fbb498c@nixpkgs.nixlore.dev>
 In-Reply-To: <385277@nixpkgs.nixlore.dev>
 References: <385277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/7b71abeaac8f9c370512bcb93016e3de92eefaaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/2dbb1fbb498c538dadea5eae8b98f9c4cc9c03e9
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2505.section.md | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/ms/msolve/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 351cba01c58a..f03ec4cafcc2 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -510,6 +510,10 @@
+diff --git a/pkgs/by-name/ms/msolve/package.nix b/pkgs/by-name/ms/msolve/package.nix
+index 152b610d7bd5..e7b8fac4fe33 100644
+--- a/pkgs/by-name/ms/msolve/package.nix
++++ b/pkgs/by-name/ms/msolve/package.nix
+@@ -10,13 +10,13 @@
  
- - `services.gitea` now supports CAPTCHA usage through the `services.gitea.captcha` variable.
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "msolve";
+-  version = "0.7.3";
++  version = "0.7.4";
  
-+- The GRUB bootloader (`boot.loader.grub`) now generates [boot loader entries](https://uapi-group.org/specifications/specs/boot_loader_specification/).
-+  These files are used by userspace tools (for example, `bootctl`) to inspect the bootloader status, getting the default boot entry, the path of the kernel binary, etc.
-+  As a consequence, `systemctl kexec` now works automatically: specifying the kernel and its arguments with `kexec --load` is no longer required.
-+
- - `bind.cacheNetworks` now only controls access for recursive queries, where it previously controlled access for all queries.
+   src = fetchFromGitHub {
+     owner = "algebraic-solving";
+     repo = "msolve";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-F4jEZ3+bA3FADiVZMDNE0T9kd1K1ZBInIaORqQtv+sY=";
++    hash = "sha256-9IPDaIbcVp1LLkKSKnmyCEF+g7HKnmUklnbrkglWClg=";
+   };
  
- - [`services.mongodb.enableAuth`](#opt-services.mongodb.enableAuth) now uses the newer [mongosh](https://github.com/mongodb-js/mongosh) shell instead of the legacy shell to configure the initial superuser. You can configure the mongosh package to use through the [`services.mongodb.mongoshPackage`](#opt-services.mongodb.mongoshPackage) option.
+   postPatch = ''

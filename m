@@ -1,31 +1,27 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/h2o: TLS recommendations
-Date: Wed, 26 Feb 2025 00:50:12 +0000
-Message-ID: <384730.rc1970740448@nixpkgs.nixlore.dev>
-In-Reply-To: <384730.rc1969593685@nixpkgs.nixlore.dev>
-References: <384730@nixpkgs.nixlore.dev> <384730.rc1969593685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.graph-tool: 2.85 -> 2.91
+Date: Wed, 26 Feb 2025 01:27:13 +0000
+Message-ID: <384612.c2683664182@nixpkgs.nixlore.dev>
+In-Reply-To: <384612@nixpkgs.nixlore.dev>
+References: <384612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384730#discussion_r1970740448
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384612#issuecomment-2683664182
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/h2o/common.nix b/nixos/modules/services/web-servers/h2o/common.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +        "modern"
-> +        "intermediate"
-> +        "old"
-> +      ]
-> +    );
-> +    default = null;
-> +    example = "intermediate";
-> +    description = ''
+## `nixpkgs-review` result
 
-If I were coming to this module knowing nothing about h2o, and just a basic understanding of http and https, I'd be wondering things like:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- "How dangerous is the default behavior here?"
-- "Why isn't one of these chosen for me?"
-- "Why am I not being forced to pick one of these?"
+Command: `nixpkgs-review pr 384612`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.graph-tool
+- python313Packages.graph-tool

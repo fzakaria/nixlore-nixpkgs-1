@@ -1,47 +1,131 @@
-From: "fee1-dead" <fee1-dead@users.noreply.github.com>
+From: "Deadbeef" <ent3rm4n@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stegsolve: 1.3 -> 1.3.1
-Date: Wed, 26 Feb 2025 11:08:54 +0000
-Message-ID: <385223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stegsolve: 1.3 -> 1.3.1
+Date: Wed, 26 Feb 2025 11:08:55 +0000
+Message-ID: <385223.patch.e12ca1b0a8be@nixpkgs.nixlore.dev>
+In-Reply-To: <385223@nixpkgs.nixlore.dev>
+References: <385223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385223/commits/e12ca1b0a8bee4109192eff58dc50c33fb958e08
 X-GitHub-Login: fee1-dead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package now builds from source with license changed to the MIT license. I have obtained permission from the original author of stegsolve, see the [new repository](https://github.com/fee1-dead/Stegsolve?tab=readme-ov-file#stegsolve) for more info. Also add myself to the maintainers list.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The package now builds from source with license changed to the MIT
+license. I have obtained permission from the original author of
+stegsolve, see the new repository for more info. Also add myself to the
+maintainers list.
 ---
+ pkgs/by-name/st/stegsolve/package.nix | 75 +++++++++++++++------------
+ 1 file changed, 41 insertions(+), 34 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385223
-base-commit: 177fade1ee0702eca39c0892e0f4019cb729bf76
+diff --git a/pkgs/by-name/st/stegsolve/package.nix b/pkgs/by-name/st/stegsolve/package.nix
+index bd03768e4dea..0124cefd0dc6 100644
+--- a/pkgs/by-name/st/stegsolve/package.nix
++++ b/pkgs/by-name/st/stegsolve/package.nix
+@@ -1,63 +1,70 @@
+ {
+   lib,
+-  stdenvNoCC,
+-  fetchurl,
+-  jre,
++  stdenv,
++  fetchFromGitHub,
++  jdk,
+   makeWrapper,
+   copyDesktopItems,
+   makeDesktopItem,
+ }:
+ 
+-stdenvNoCC.mkDerivation (finalAttrs: {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "stegsolve";
+-  version = "1.3";
++  version = "1.3.1";
+ 
+-  src = fetchurl {
+-    # No versioned binary is published :(
+-    url = "https://web.archive.org/web/20230319054116if_/http://www.caesum.com/handbook/Stegsolve.jar";
+-    sha256 = "0np5zb28sg6yzkp1vic80pm8iiaamvjpbf5dxmi9kwvqcrh4jyq0";
++  src = fetchFromGitHub {
++    owner = "fee1-dead";
++    repo = "Stegsolve";
++    rev = finalAttrs.version;
++    hash = "sha256-WiIZymeYnub0JilWGLXKhQKEoO1hce5DarbEjp+rTGQ==";
+   };
+ 
+-  dontUnpack = true;
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      type = "Application";
+-      name = "stegsolve";
+-      desktopName = "Stegsolve";
+-      comment = "A steganographic image analyzer, solver and data extractor for challanges";
+-      exec = "stegsolve";
+-      categories = [ "Graphics" ];
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     makeWrapper
+     copyDesktopItems
+   ];
++  buildInputs = [ jdk ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    mkdir -p out/
++    javac -d out/ -sourcepath src/ -classpath out/ -encoding utf8 src/**/*.java
++
++    runHook postBuild
++  '';
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    export JAR=$out/share/java/stegsolve/stegsolve.jar
+-    install -D $src $JAR
+-    makeWrapper ${jre}/bin/java $out/bin/stegsolve \
+-      --add-flags "-jar $JAR"
++    mkdir -p $out/lib/
++    mv out $out/lib/stegsolve
++
++    makeWrapper ${jdk}/bin/java $out/bin/stegsolve \
++      --add-flags "-classpath $out/lib/stegsolve stegsolve.StegSolve"
+ 
+     runHook postInstall
+   '';
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      type = "Application";
++      name = "stegsolve";
++      desktopName = "Stegsolve";
++      comment = "A steganographic image analyzer, solver and data extractor for challanges";
++      exec = "stegsolve";
++      categories = [ "Graphics" ];
++    })
++  ];
++
+   meta = {
+     description = "Steganographic image analyzer, solver and data extractor for challanges";
+     homepage = "https://www.wechall.net/forum/show/thread/527/Stegsolve_1.3/";
+-    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+-    license = {
+-      fullName = "Cronos License";
+-      url = "http://www.caesum.com/legal.php";
+-      free = false;
+-      redistributable = true;
+-    };
+-    maintainers = with lib.maintainers; [ emilytrau ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      emilytrau
++      fee1-dead
++    ];
+     platforms = lib.platforms.all;
+     mainProgram = "stegsolve";
+   };

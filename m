@@ -1,15 +1,19 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb3: init at 0-unstable-2025-02-17
-Date: Wed, 26 Feb 2025 08:26:45 +0000
-Message-ID: <383186.c2684263904@nixpkgs.nixlore.dev>
-In-Reply-To: <383186@nixpkgs.nixlore.dev>
-References: <383186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] gradle: Drop init-deps.gradle script
+Date: Wed, 26 Feb 2025 09:14:41 +0000
+Message-ID: <383115.r2643712941@nixpkgs.nixlore.dev>
+In-Reply-To: <383115@nixpkgs.nixlore.dev>
+References: <383115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383186#issuecomment-2684263904
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383115#pullrequestreview-2643712941
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Addressed review comments
+Approved.
+
+`fastddsgen` still works, so I'm not against :-)
+
+Reviewed-by: wentasah <wentasah@users.noreply.github.com>

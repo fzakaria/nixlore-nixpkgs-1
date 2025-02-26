@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.llama-index-embeddings-huggingface: 0.5.1 -> 0.5.2
-Date: Wed, 26 Feb 2025 18:54:20 +0000
-Message-ID: <385178.r2645539636@nixpkgs.nixlore.dev>
+Date: Wed, 26 Feb 2025 18:54:52 +0000
+Message-ID: <385178.merged.1740596092@nixpkgs.nixlore.dev>
 In-Reply-To: <385178@nixpkgs.nixlore.dev>
 References: <385178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385178#pullrequestreview-2645539636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385178
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as c6827c9eb7e88fd0e9aace774f7c4f4e8c3fa0ff.

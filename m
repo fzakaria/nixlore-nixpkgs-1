@@ -1,31 +1,17 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.fcl: fixed build
-Date: Wed, 26 Feb 2025 14:29:04 +0000
-Message-ID: <385270.patch.d4b6d9dba5eb@nixpkgs.nixlore.dev>
-In-Reply-To: <385270@nixpkgs.nixlore.dev>
-References: <385270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kulala-ls: init at 1.9.0
+Date: Wed, 26 Feb 2025 14:29:29 +0000
+Message-ID: <385105.c2685194194@nixpkgs.nixlore.dev>
+In-Reply-To: <385105@nixpkgs.nixlore.dev>
+References: <385105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385270/commits/d4b6d9dba5eba091f4f0fd8f22138116f1430c68
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385105#issuecomment-2685194194
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Also, a concern can be that this software may not be mature enough for nixpkgs yet: there are still just 37 commits on main and the owner seems to tag a new release every couple of days or even hours:
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 33d62cd4de67..4da9bf075840 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -372,7 +372,7 @@ let
-     EMCluster = [ pkgs.lapack ];
-     fangs = [ pkgs.cargo ];
-     fastpng = [ pkgs.zlib.dev ];
--    fcl = [ pkgs.cargo ];
-+    fcl = with pkgs; [ cargo rustc ];
-     fftw = [ pkgs.fftw.dev ];
-     fftwtools = with pkgs; [ fftw.dev pkg-config ];
-     fingerPro = [ pkgs.gsl ];
+![image](https://github.com/user-attachments/assets/24d12670-7fa8-419b-8e69-0a5a8c02618a)

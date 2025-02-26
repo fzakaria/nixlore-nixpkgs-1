@@ -1,158 +1,258 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] orthanc: init at 1.12.6
-Date: Wed, 26 Feb 2025 17:57:12 +0000
-Message-ID: <385329.patch.aca562168544@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/orthanc: init
+Date: Wed, 26 Feb 2025 17:57:13 +0000
+Message-ID: <385329.patch.933f83521984@nixpkgs.nixlore.dev>
 In-Reply-To: <385329@nixpkgs.nixlore.dev>
 References: <385329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385329/commits/aca562168544175b3e4675a2c061fdf769666b07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385329/commits/933f83521984bf87871c76e283ba51d778311cb9
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../or/orthanc/add-missing-include.patch      |  10 ++
- pkgs/by-name/or/orthanc/package.nix           | 115 ++++++++++++++++++
- 2 files changed, 125 insertions(+)
- create mode 100644 pkgs/by-name/or/orthanc/add-missing-include.patch
- create mode 100644 pkgs/by-name/or/orthanc/package.nix
+ .../manual/release-notes/rl-2505.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/misc/orthanc.nix       | 134 ++++++++++++++++++
+ nixos/tests/all-tests.nix                     |   1 +
+ nixos/tests/orthanc.nix                       |  27 ++++
+ pkgs/by-name/or/orthanc/package.nix           |   5 +
+ 6 files changed, 170 insertions(+)
+ create mode 100644 nixos/modules/services/misc/orthanc.nix
+ create mode 100644 nixos/tests/orthanc.nix
 
-diff --git a/pkgs/by-name/or/orthanc/add-missing-include.patch b/pkgs/by-name/or/orthanc/add-missing-include.patch
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 91fe7eca35bf..46c03cf6ad4a 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -187,6 +187,8 @@
+ 
+ - [Limine](https://github.com/limine-bootloader/limine) a modern, advanced, portable, multiprotocol bootloader and boot manager. Available as [boot.loader.limine](#opt-boot.loader.limine.enable)
+ 
++- [Orthanc](https://orthanc.uclouvain.be/) a lightweight, RESTful DICOM server for healthcare and medical research. Available as [services.orthanc](#opt-services.orthanc.enable).
++
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
+ ## Backward Incompatibilities {#sec-release-25.05-incompatibilities}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 719fce2f4e6c..edfc7ceed64b 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -848,6 +848,7 @@
+   ./services/misc/ombi.nix
+   ./services/misc/omnom.nix
+   ./services/misc/open-webui.nix
++  ./services/misc/orthanc.nix
+   ./services/misc/osrm.nix
+   ./services/misc/owncast.nix
+   ./services/misc/packagekit.nix
+diff --git a/nixos/modules/services/misc/orthanc.nix b/nixos/modules/services/misc/orthanc.nix
 new file mode 100644
-index 000000000000..48ada55a9ece
+index 000000000000..4a5d3876494e
 --- /dev/null
-+++ b/pkgs/by-name/or/orthanc/add-missing-include.patch
-@@ -0,0 +1,10 @@
-+diff -r cba3e8ca3a87 OrthancServer/Sources/OrthancInitialization.cpp
-+--- a/Sources/OrthancInitialization.cpp   Tue Mar 11 10:46:15 2025 +0100
-++++ b/Sources/OrthancInitialization.cpp   Thu Mar 13 18:20:00 2025 +0100
-+@@ -59,6 +59,7 @@
-+ #    undef __FILE__
-+ #    define __FILE__ __ORTHANC_FILE__
-+ #  endif
-++#  include <google/protobuf/stubs/common.h>
-+ #  include <google/protobuf/any.h>
-+ #endif
-diff --git a/pkgs/by-name/or/orthanc/package.nix b/pkgs/by-name/or/orthanc/package.nix
-new file mode 100644
-index 000000000000..3f48c94beff9
---- /dev/null
-+++ b/pkgs/by-name/or/orthanc/package.nix
-@@ -0,0 +1,115 @@
++++ b/nixos/modules/services/misc/orthanc.nix
+@@ -0,0 +1,134 @@
 +{
++  config,
++  options,
 +  lib,
-+  stdenv,
-+  fetchhg,
-+  boost,
-+  charls,
-+  civetweb,
-+  cmake,
-+  curl,
-+  dcmtk,
-+  gtest,
-+  jsoncpp,
-+  libjpeg,
-+  libpng,
-+  libuuid,
-+  log4cplus,
-+  lua,
-+  openssl,
-+  protobuf,
-+  pugixml,
-+  python3,
-+  sqlite,
-+  unzip,
-+  versionCheckHook,
++  pkgs,
++  ...
 +}:
++let
++  inherit (lib) types;
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "orthanc";
-+  version = "1.12.6";
++  cfg = config.services.orthanc;
++  opt = options.services.orthanc;
 +
-+  src = fetchhg {
-+    url = "https://orthanc.uclouvain.be/hg/orthanc/";
-+    rev = "Orthanc-${finalAttrs.version}";
-+    hash = "sha256-1ztA95PiCGL1oD6zVfsEhwrwGNID13/NcyZDD3eHYv0=";
++  settingsFormat = pkgs.formats.json { };
++in
++{
++  options = {
++    services.orthanc = {
++      enable = lib.mkEnableOption "Orthanc server";
++      package = lib.mkPackageOption pkgs "orthanc" { };
++
++      stateDir = lib.mkOption {
++        type = types.path;
++        default = "/var/lib/orthanc";
++        example = "/home/foo";
++        description = "State directory of Orthanc.";
++      };
++
++      environment = lib.mkOption {
++        type = types.attrsOf types.str;
++        default = {
++        };
++        example = ''
++          {
++            ORTHANC_NAME = "Orthanc server";
++          }
++        '';
++        description = ''
++          Extra environment variables
++          For more details see <https://orthanc.uclouvain.be/book/users/configuration.html>
++        '';
++      };
++
++      environmentFile = lib.mkOption {
++        description = ''
++          Environment file to be passed to the systemd service.
++          Useful for passing secrets to the service to prevent them from being
++          world-readable in the Nix store.
++        '';
++        type = lib.types.nullOr lib.types.path;
++        default = null;
++        example = "/var/lib/secrets/orthancSecrets";
++      };
++
++      settings = lib.mkOption {
++        type = lib.types.submodule {
++          freeformType = settingsFormat.type;
++        };
++        default = {
++          HttpPort = lib.mkDefault 8042;
++          IndexDirectory = lib.mkDefault "/var/lib/orthanc/";
++          StorageDirectory = lib.mkDefault "/var/lib/orthanc/";
++        };
++        example = {
++          Name = "My Orthanc Server";
++          HttpPort = 12345;
++        };
++        description = ''
++          Configuration written to a json file that is read by orthanc.
++          See <https://orthanc.uclouvain.be/book/index.html> for more.
++        '';
++      };
++
++      openFirewall = lib.mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to open the firewall for Orthanc.
++          This adds `services.orthanc.settings.HttpPort` to `networking.firewall.allowedTCPPorts`.
++        '';
++      };
++    };
 +  };
 +
-+  patches = [
-+    # Without this patch, the build fails to find `GOOGLE_PROTOBUF_VERIFY_VERSION`
-+    # The patch has been included upstream, it need to be removed in the next release.
-+    ./add-missing-include.patch
-+  ];
++  config = lib.mkIf cfg.enable {
++    services.orthanc.settings = options.services.orthanc.settings.default;
 +
-+  sourceRoot = "${finalAttrs.src.name}/OrthancServer";
++    systemd.services.orthanc = {
++      description = "Orthanc is a lightweight, RESTful DICOM server for healthcare and medical research";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
 +
-+  nativeBuildInputs = [
-+    cmake
-+    protobuf
-+    python3
-+    unzip
-+  ];
++      environment = cfg.environment;
 +
-+  buildInputs = [
-+    protobuf
-+    boost
-+    charls
-+    civetweb
-+    curl
-+    dcmtk
-+    gtest
-+    jsoncpp
-+    libjpeg
-+    libpng
-+    libuuid
-+    log4cplus
-+    lua
-+    openssl
-+    pugixml
-+    sqlite
-+  ];
++      serviceConfig =
++        let
++          config-json = settingsFormat.generate "orthanc-config.json" (cfg.settings);
++        in
++        {
++          ExecStart = "${lib.getExe cfg.package} ${config-json}";
++          EnvironmentFile = lib.optional (cfg.environmentFile != null) cfg.environmentFile;
++          WorkingDirectory = cfg.stateDir;
++          BindReadOnlyPaths = [
++            "-/etc/localtime"
++          ];
++          StateDirectory = "orthanc";
++          RuntimeDirectory = "orthanc";
++          RuntimeDirectoryMode = "0755";
++          PrivateTmp = true;
++          DynamicUser = true;
++          DevicePolicy = "closed";
++          LockPersonality = true;
++          PrivateUsers = true;
++          ProtectHome = true;
++          ProtectHostname = true;
++          ProtectKernelLogs = true;
++          ProtectKernelModules = true;
++          ProtectKernelTunables = true;
++          ProtectControlGroups = true;
++          RestrictNamespaces = true;
++          RestrictRealtime = true;
++          SystemCallArchitectures = "native";
++          UMask = "0077";
++        };
++    };
 +
-+  strictDeps = true;
++    networking.firewall = lib.mkIf cfg.openFirewall { allowedTCPPorts = [ cfg.settings.HttpPort ]; };
 +
-+  enableParallelBuilding = true;
-+
-+  cmakeFlags = [
-+    (lib.cmakeFeature "DCMTK_DICTIONARY_DIR_AUTO" "${dcmtk}/share/dcmtk-${dcmtk.version}")
-+    (lib.cmakeFeature "DCMTK_LIBRARIES" "dcmjpls;oflog;ofstd")
-+    (lib.cmakeFeature "CMAKE_BUILD_TYPE" "Release")
-+
-+    (lib.cmakeBool "BUILD_CONNECTIVITY_CHECKS" false)
-+    (lib.cmakeBool "UNIT_TESTS_WITH_HTTP_CONNEXIONS" false)
-+    (lib.cmakeBool "STANDALONE_BUILD" true)
-+    (lib.cmakeBool "USE_SYSTEM_BOOST" true)
-+    (lib.cmakeBool "USE_SYSTEM_CIVETWEB" true)
-+    (lib.cmakeBool "USE_SYSTEM_DCMTK" true)
-+    (lib.cmakeBool "USE_SYSTEM_GOOGLE_TEST" true)
-+    (lib.cmakeBool "USE_SYSTEM_JSONCPP" true)
-+    (lib.cmakeBool "USE_SYSTEM_LIBICONV" true)
-+    (lib.cmakeBool "USE_SYSTEM_LIBJPEG" true)
-+    (lib.cmakeBool "USE_SYSTEM_LIBPNG" true)
-+    (lib.cmakeBool "USE_SYSTEM_LUA" true)
-+    (lib.cmakeBool "USE_SYSTEM_OPENSSL" true)
-+    (lib.cmakeBool "USE_SYSTEM_PROTOBUF" true)
-+    (lib.cmakeBool "USE_SYSTEM_PUGIXML" true)
-+    (lib.cmakeBool "USE_SYSTEM_SQLITE" true)
-+    (lib.cmakeBool "USE_SYSTEM_UUID" true)
-+    (lib.cmakeBool "USE_SYSTEM_ZLIB" true)
-+  ];
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Orthanc is a lightweight, RESTful DICOM server for healthcare and medical research";
-+    homepage = "https://www.orthanc-server.com/";
-+    license = lib.licenses.gpl3Plus;
-+    mainProgram = "Orthanc";
-+    maintainers = with lib.maintainers; [ drupol ];
-+    platforms = lib.platforms.linux;
++    # Orthanc requires /etc/localtime to be present
++    time.timeZone = lib.mkDefault "UTC";
 +  };
-+})
++
++  meta.maintainers = with lib.maintainers; [ drupol ];
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index f1e11ba0ccd3..910c1c80b618 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -862,6 +862,7 @@ in {
+   opentelemetry-collector = handleTest ./opentelemetry-collector.nix {};
+   open-web-calendar = handleTest ./web-apps/open-web-calendar.nix {};
+   ocsinventory-agent = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./ocsinventory-agent.nix {};
++  orthanc = runTest ./orthanc.nix;
+   owncast = handleTest ./owncast.nix {};
+   outline = handleTest ./outline.nix {};
+   image-contents = handleTest ./image-contents.nix {};
+diff --git a/nixos/tests/orthanc.nix b/nixos/tests/orthanc.nix
+new file mode 100644
+index 000000000000..127568942de9
+--- /dev/null
++++ b/nixos/tests/orthanc.nix
+@@ -0,0 +1,27 @@
++{ lib, ... }:
++
++{
++  name = "orthanc";
++
++  nodes = {
++    machine =
++      { pkgs, ... }:
++      {
++        services.orthanc = {
++          enable = true;
++          settings = {
++            HttpPort = 12345;
++          };
++        };
++      };
++  };
++
++  testScript = ''
++    machine.start()
++    machine.wait_for_unit("orthanc.service")
++    machine.wait_for_open_port(12345)
++    machine.wait_for_open_port(4242)
++  '';
++
++  meta.maintainers = [ lib.maintainers.drupol ];
++}
+diff --git a/pkgs/by-name/or/orthanc/package.nix b/pkgs/by-name/or/orthanc/package.nix
+index 3f48c94beff9..292338d09451 100644
+--- a/pkgs/by-name/or/orthanc/package.nix
++++ b/pkgs/by-name/or/orthanc/package.nix
+@@ -22,6 +22,7 @@
+   sqlite,
+   unzip,
+   versionCheckHook,
++  nixosTests,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -104,6 +105,10 @@ stdenv.mkDerivation (finalAttrs: {
+   versionCheckProgramArg = "--version";
+   doInstallCheck = true;
+ 
++  passthru.tests = {
++    inherit (nixosTests) orthanc;
++  };
++
+   meta = {
+     description = "Orthanc is a lightweight, RESTful DICOM server for healthcare and medical research";
+     homepage = "https://www.orthanc-server.com/";

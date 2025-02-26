@@ -1,27 +1,27 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cosmic-wallpapers: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
-Date: Wed, 26 Feb 2025 22:16:45 +0000
-Message-ID: <385072.rc1972499197@nixpkgs.nixlore.dev>
-In-Reply-To: <385072.rc1972494090@nixpkgs.nixlore.dev>
-References: <385072@nixpkgs.nixlore.dev> <385072.rc1972494090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.itk: unbreak
+Date: Wed, 26 Feb 2025 22:19:00 +0000
+Message-ID: <385166.c2686334810@nixpkgs.nixlore.dev>
+In-Reply-To: <385166@nixpkgs.nixlore.dev>
+References: <385166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385072#discussion_r1972499197
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385166#issuecomment-2686334810
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-wallpapers/package.nix b/pkgs/by-name/co/cosmic-wallpapers/package.nix
-> @@ -8,12 +8,12 @@
-> [...]
->    src = fetchFromGitHub {
->      owner = "pop-os";
->      repo = "cosmic-wallpapers";
-> -    rev = "epoch-${finalAttrs.version}";
-> +    tag = "epoch-${finalAttrs.version}";
->      forceFetchGit = true;
->      fetchLFS = true;
->      hash = "sha256-Exrps3DicL/G/g0kbSsCvoFhiJn1k3v8I09GhW7EwNM=";
+## `nixpkgs-review` result
 
-It doesn't need, it is the same commit
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385166`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.itk
+- python313Packages.itk

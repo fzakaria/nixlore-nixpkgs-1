@@ -1,15 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clorinde: 0.12.0 -> 0.12.1 and refactor
-Date: Wed, 26 Feb 2025 00:09:38 +0000
-Message-ID: <384372.merged.1740528578@nixpkgs.nixlore.dev>
-In-Reply-To: <384372@nixpkgs.nixlore.dev>
-References: <384372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovide: 0.14.0 -> 0.14.1
+Date: Wed, 26 Feb 2025 01:00:47 +0000
+Message-ID: <384483.c2683630781@nixpkgs.nixlore.dev>
+In-Reply-To: <384483@nixpkgs.nixlore.dev>
+References: <384483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384372
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384483#issuecomment-2683630781
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cc7c1d0364178570dc64a0bd54a3346ee6df917.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384483`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- neovide

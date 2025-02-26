@@ -1,86 +1,95 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/tests/networking: test hostname via DHCP
-Date: Wed, 26 Feb 2025 18:46:19 +0000
-Message-ID: <385348.patch.54a6949722e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/dhcpcd: add option to allow setuid binaries
+Date: Wed, 26 Feb 2025 18:46:20 +0000
+Message-ID: <385348.patch.66db09eb6225@nixpkgs.nixlore.dev>
 In-Reply-To: <385348@nixpkgs.nixlore.dev>
 References: <385348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385348/commits/54a6949722e1e290cf934f246a40d88d60835987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385348/commits/66db09eb6225dbc3b013a70513ce8ae82d32edf6
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The promise in the networking.dhcpcd.runHook description was broken by
+further restrictions added in 21bb7ea9.
 ---
- nixos/modules/services/networking/dhcpcd.nix  |  3 ++-
- .../networking/networkd-and-scripted.nix      | 23 +++++++++++++++++++
- pkgs/by-name/dh/dhcpcd/package.nix            |  7 +++++-
- 3 files changed, 31 insertions(+), 2 deletions(-)
+ nixos/modules/services/networking/dhcpcd.nix | 36 +++++++++++++-------
+ 1 file changed, 24 insertions(+), 12 deletions(-)
 
 diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-index bfade11ebacd..32ddc2757bff 100644
+index 32ddc2757bff..6aecbec7bd4a 100644
 --- a/nixos/modules/services/networking/dhcpcd.nix
 +++ b/nixos/modules/services/networking/dhcpcd.nix
-@@ -284,7 +284,8 @@ in
-           [
-             dhcpcd
-             config.networking.resolvconf.package
--          ] ++ lib.optional cfg.setHostname (
-+          ]
-+          ++ lib.optional cfg.setHostname (
-             pkgs.writeShellScriptBin "hostname" ''
-               ${lib.getExe' pkgs.systemd "hostnamectl"} set-hostname --transient $1
-             ''
-diff --git a/nixos/tests/networking/networkd-and-scripted.nix b/nixos/tests/networking/networkd-and-scripted.nix
-index f2211738db2b..312981317735 100644
---- a/nixos/tests/networking/networkd-and-scripted.nix
-+++ b/nixos/tests/networking/networkd-and-scripted.nix
-@@ -178,6 +178,29 @@ let
-             router.wait_until_succeeds("ping -c 1 fd00:1234:5678:2::2")
+@@ -202,6 +202,15 @@ in
        '';
      };
-+    dhcpHostname = {
-+      name = "hostnameDHCP";
-+      nodes.router = router;
-+      nodes.client = clientConfig {
-+        # use the name given by the DHCP server
-+        system.name = "client";
-+        networking.hostName = lib.mkForce "";
-+        security.polkit.enable = true;
-+        virtualisation.interfaces.enp1s0.vlan = 1;
-+        networking.interfaces.enp1s0.useDHCP = true;
-+      };
-+      testScript = ''
-+        router.start()
-+        router.systemctl("start network-online.target")
-+        router.wait_for_unit("network-online.target")
-+
-+        client.start()
-+        client.wait_for_unit("network.target")
-+
-+        with subtest("Wait until we have received the hostname"):
-+            client.wait_until_succeeds("hostname | grep -q 'client1'")
+ 
++    networking.dhcpcd.allowSetuid = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = ''
++        Whether to relax the security sandbox to allow running setuid
++        binaries (e.g. `sudo`) in the dhcpcd hooks.
 +      '';
 +    };
-     dhcpOneIf = {
-       name = "OneInterfaceDHCP";
-       nodes.router = router;
-diff --git a/pkgs/by-name/dh/dhcpcd/package.nix b/pkgs/by-name/dh/dhcpcd/package.nix
-index 3c47105a9a1f..b6b814248050 100644
---- a/pkgs/by-name/dh/dhcpcd/package.nix
-+++ b/pkgs/by-name/dh/dhcpcd/package.nix
-@@ -63,7 +63,12 @@ stdenv.mkDerivation rec {
-   ) "[ -e ${placeholder "out"}/lib/dhcpcd/dev/udev.so ]";
++
+     networking.dhcpcd.runHook = lib.mkOption {
+       type = lib.types.lines;
+       default = "";
+@@ -213,7 +222,7 @@ in
+         ::: {.note}
+         To use sudo or similar tools in your script you may have to set:
  
-   passthru.tests = {
--    inherit (nixosTests.networking.scripted) macvlan dhcpSimple dhcpOneIf;
-+    inherit (nixosTests.networking.scripted)
-+      macvlan
-+      dhcpSimple
-+      dhcpHostname
-+      dhcpOneIf
-+      ;
-   };
+-            systemd.services.dhcpcd.serviceConfig.NoNewPrivileges = false;
++            networking.dhcpcd.allowSetuid = true;
  
-   meta = with lib; {
+         In addition, as most of the filesystem is inaccessible to dhcpcd
+         by default, you may want to define some exceptions, e.g.
+@@ -321,7 +330,7 @@ in
+             "CAP_NET_RAW"
+             "CAP_NET_BIND_SERVICE"
+           ];
+-          CapabilityBoundingSet = [
++          CapabilityBoundingSet = lib.optionals (!cfg.allowSetuid) [
+             "CAP_NET_ADMIN"
+             "CAP_NET_RAW"
+             "CAP_NET_BIND_SERVICE"
+@@ -335,7 +344,7 @@ in
+           DeviceAllow = "";
+           LockPersonality = true;
+           MemoryDenyWriteExecute = true;
+-          NoNewPrivileges = lib.mkDefault true; # may be disabled for sudo in runHook
++          NoNewPrivileges = lib.mkDefault (!cfg.allowSetuid); # may be disabled for sudo in runHook
+           PrivateDevices = true;
+           PrivateMounts = true;
+           PrivateTmp = true;
+@@ -360,15 +369,18 @@ in
+           RestrictNamespaces = true;
+           RestrictRealtime = true;
+           RestrictSUIDSGID = true;
+-          SystemCallFilter = [
+-            "@system-service"
+-            "~@aio"
+-            "~@keyring"
+-            "~@memlock"
+-            "~@mount"
+-            "~@privileged"
+-            "~@resources"
+-          ];
++          SystemCallFilter =
++            [
++              "@system-service"
++              "~@aio"
++              "~@keyring"
++              "~@memlock"
++              "~@mount"
++            ]
++            ++ lib.optionals (!cfg.allowSetuid) [
++              "~@privileged"
++              "~@resources"
++            ];
+           SystemCallArchitectures = "native";
+           UMask = "0027";
+         };

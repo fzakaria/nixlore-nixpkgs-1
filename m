@@ -1,128 +1,372 @@
-From: "soulwhisper" <soulwhisper@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: netbox-documents & netbox-floorplan-plugin: fails to launch for netbox
-Date: Wed, 26 Feb 2025 07:53:50 +0000
-Message-ID: <385193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiv2: 0.28.4 -> 0.28.5
+Date: Wed, 26 Feb 2025 07:57:10 +0000
+Message-ID: <385186.c2684206046@nixpkgs.nixlore.dev>
+In-Reply-To: <385186@nixpkgs.nixlore.dev>
+References: <385186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385193
-X-GitHub-Login: soulwhisper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385186#issuecomment-2684206046
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (24.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-netbox-documents: cant build, test-phrase needs "pytz" package;
-
-netbox-floorplan-plugin: version too high for current netbox;
-
-### Steps to reproduce
-```shell
-services.netbox = {
-    enable = true;
-    ## configs skipped ##
-    plugins = python3Packages:
-       with python3Packages; [
-          netbox-documents
-          netbox-floorplan-plugin
-      ];
-    settings = {
-        PLUGINS = [
-            "netbox_documents"
-            "netbox_floorplan"
-            ];
-        };
-    };
-```
-### Expected behaviour
-
-netbox service active and running with no errors
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-## netbox-documents
-
-
-building the system configuration...
-error: builder for '/nix/store/igcms33ms8w6rlf1zi8w8ln27ymrdpg0-python3.12-drf-extra-fields-3.7.0.drv' failed with exit code 2;
-       last 25 log lines:
-       > Running phase: pytestCheckPhase
-       > Executing pytestCheckPhase
-       > ============================= test session starts ==============================
-       > platform linux -- Python 3.12.8, pytest-8.3.3, pluggy-1.5.0
-       > django: version: 5.1.6, settings: drf_extra_fields.runtests.settings (from ini)
-       > rootdir: /build/source
-       > configfile: pytest.ini
-       > testpaths: tests
-       > plugins: django-4.9.0
-       > collected 6 items / 1 error
-       >
-       > ==================================== ERRORS ====================================
-       > ____________________ ERROR collecting tests/test_fields.py _____________________
-       > ImportError while importing test module '/build/source/tests/test_fields.py'.
-       > Hint: make sure your test modules/packages have valid Python names.
-       > Traceback:
-       > /nix/store/kjgslpdqchx1sm7a5h9xibi5rrqcqfnl-python3-3.12.8/lib/python3.12/importlib/__init__.py:90: in import_module
-       >     return _bootstrap._gcd_import(name[level:], package, level)
-       > tests/test_fields.py:10: in <module>
-       >     import pytz
-       > E   ModuleNotFoundError: No module named 'pytz'
-       > =========================== short test summary info ============================
-       > ERROR tests/test_fields.py
-       > !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-       > =============================== 1 error in 0.24s ===============================
-       For full logs, run 'nix log /nix/store/igcms33ms8w6rlf1zi8w8ln27ymrdpg0-python3.12-drf-extra-fields-3.7.0.drv'.
-error: 1 dependencies of derivation '/nix/store/pds0a1pspqndk095mhq7854ppl7ly7gv-netbox-manage.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/bdjb5ybxanj7ln6kv10ppg3r5sqagr66-unit-netbox-housekeeping.service.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/cxg5m5vjxs77sjg7pyfi8mfh0c6wzmd6-man-paths.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/8d1m0nzdzjfdpbpj623rax2v2d1fqki5-netbox-manage_fish-completions.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/1bmbqjw7s6gs5rn2cyc4cfc061szlykq-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/rf9g5adrp9wn25g39vlkgg4ck3zr7aff-system-units.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/rxi2afs3dcifi383ha7gy4lvrzg94hq5-nixos-system-nix-nas-24.11.20250210.44534bc.drv' failed to build
-```
-### Additional context
-
-_No response_
-
-### System metadata
-```shell
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.76, NixOS, 24.11 (Vicuna), 24.11.20250210.44534bc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.12`
- - nixpkgs: `/nix/store/z88hhaq46sdqzkm0zas1sn284h7w87k9-source`
-```
-### Notify maintainers
-
-netbox-documents: @felbinger
-
-netbox-floorplan-plugin: @Chaostheorie
+Command: `nixpkgs-review pr 384910`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :fast_forward: 2 packages marked as broken and skipped:
 
-### I assert that this issue is relevant for Nixpkgs
+- gimpPlugins.exposureBlend
+- gimpPlugins.resynthesizer
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+  :x: 7 packages failed to build:
 
-### Is this issue important to you?
+- kgeotag
+- libsForQt5.k3b
+- luminanceHDR
+- mediagoblin
+- mediagoblin.dist
+- plasticity
+- toppler
 
-Add a :+1: [reaction] to [issues you find important].
+  :white_check_mark: 332 packages built:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/385193
+- ansel
+- art
+- breath-theme
+- budgie-control-center
+- budgie-control-center.debug
+- bulk_extractor
+- cinnamon-gsettings-overrides
+- collision
+- colloid-kde
+- colloid-kde.sddm
+- darktable
+- deltatouch
+- digikam
+- doodle
+- dropbox-cli
+- dropbox-cli.nautilusExtension
+- eiciel
+- eiciel.nautilusExtension
+- entangle
+- exiv2
+- exiv2.dev
+- exiv2.doc
+- exiv2.lib
+- exiv2.man
+- file-roller
+- geeqie
+- gegl
+- gegl.dev
+- gegl.devdoc
+- gexiv2
+- gexiv2.dev
+- gexiv2.devdoc
+- gimp
+- gimp-with-plugins
+- gimp.dev
+- gimpPlugins.bimp
+- gimpPlugins.farbfeld
+- gimpPlugins.fourier
+- gimpPlugins.gimplensfun
+- gimpPlugins.gmic
+- gimpPlugins.lightning
+- gimpPlugins.lqrPlugin
+- gimpPlugins.texturize
+- gimpPlugins.waveletSharpen
+- gnome-color-manager
+- gnome-commander
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-photos
+- gnome-photos.installedTests
+- gnome-terminal
+- gnomeExtensions.gtk4-desktop-icons-ng-ding
+- gnunet
+- gnunet-gtk
+- gpscorrelate
+- gramps
+- gramps.dist
+- graphite-kde-theme
+- gthumb
+- haruna
+- hdrmerge
+- hugin
+- insync-nautilus
+- kdePackages.arianna
+- kdePackages.arianna.debug
+- kdePackages.arianna.dev
+- kdePackages.arianna.devtools
+- kdePackages.ark
+- kdePackages.ark.debug
+- kdePackages.ark.dev
+- kdePackages.ark.devtools
+- kdePackages.baloo
+- kdePackages.baloo-widgets
+- kdePackages.baloo-widgets.debug
+- kdePackages.baloo-widgets.dev
+- kdePackages.baloo-widgets.devtools
+- kdePackages.baloo.debug
+- kdePackages.baloo.dev
+- kdePackages.baloo.devtools
+- kdePackages.calligra
+- kdePackages.calligra.debug
+- kdePackages.calligra.dev
+- kdePackages.calligra.devtools
+- kdePackages.dolphin
+- kdePackages.dolphin-plugins
+- kdePackages.dolphin-plugins.debug
+- kdePackages.dolphin-plugins.dev
+- kdePackages.dolphin-plugins.devtools
+- kdePackages.dolphin.debug
+- kdePackages.dolphin.dev
+- kdePackages.dolphin.devtools
+- kdePackages.elisa
+- kdePackages.elisa.debug
+- kdePackages.elisa.dev
+- kdePackages.elisa.devtools
+- kdePackages.gwenview
+- kdePackages.gwenview.debug
+- kdePackages.gwenview.dev
+- kdePackages.gwenview.devtools
+- kdePackages.k3b
+- kdePackages.k3b.debug
+- kdePackages.k3b.dev
+- kdePackages.k3b.devtools
+- kdePackages.kdegraphics-thumbnailers
+- kdePackages.kdegraphics-thumbnailers.debug
+- kdePackages.kdegraphics-thumbnailers.dev
+- kdePackages.kdegraphics-thumbnailers.devtools
+- kdePackages.kdenlive
+- kdePackages.kdenlive.debug
+- kdePackages.kdenlive.dev
+- kdePackages.kdenlive.devtools
+- kdePackages.kdeplasma-addons
+- kdePackages.kdeplasma-addons.debug
+- kdePackages.kdeplasma-addons.dev
+- kdePackages.kdeplasma-addons.devtools
+- kdePackages.kfilemetadata
+- kdePackages.kfilemetadata.debug
+- kdePackages.kfilemetadata.dev
+- kdePackages.kfilemetadata.devtools
+- kdePackages.kfind
+- kdePackages.kfind.debug
+- kdePackages.kfind.dev
+- kdePackages.kfind.devtools
+- kdePackages.kio-extras
+- kdePackages.kio-extras-kf5
+- kdePackages.kio-extras.debug
+- kdePackages.kio-extras.dev
+- kdePackages.kio-extras.devtools
+- kdePackages.koko
+- kdePackages.koko.debug
+- kdePackages.koko.dev
+- kdePackages.koko.devtools
+- kdePackages.libkexiv2
+- kdePackages.libkexiv2.debug
+- kdePackages.libkexiv2.dev
+- kdePackages.libkexiv2.devtools
+- kdePackages.okular
+- kdePackages.okular.debug
+- kdePackages.okular.dev
+- kdePackages.okular.devtools
+- kdePackages.plasma-browser-integration
+- kdePackages.plasma-browser-integration.debug
+- kdePackages.plasma-browser-integration.dev
+- kdePackages.plasma-browser-integration.devtools
+- kdePackages.plasma-desktop
+- kdePackages.plasma-desktop.debug
+- kdePackages.plasma-desktop.dev
+- kdePackages.plasma-desktop.devtools
+- kdePackages.plasma-mobile
+- kdePackages.plasma-mobile.debug
+- kdePackages.plasma-mobile.dev
+- kdePackages.plasma-mobile.devtools
+- kdePackages.plasma-pa
+- kdePackages.plasma-pa.debug
+- kdePackages.plasma-pa.dev
+- kdePackages.plasma-pa.devtools
+- kdePackages.plasma-workspace
+- kdePackages.plasma-workspace.debug
+- kdePackages.plasma-workspace.dev
+- kdePackages.plasma-workspace.devtools
+- kdePackages.powerdevil
+- kdePackages.powerdevil.debug
+- kdePackages.powerdevil.dev
+- kdePackages.powerdevil.devtools
+- kile
+- kphotoalbum
+- krename
+- krita
+- krita-plugin-gmic
+- latte-dock
+- layan-kde
+- libextractor
+- libsForQt5.applet-window-appmenu
+- libsForQt5.arianna
+- libsForQt5.baloo
+- libsForQt5.baloo-widgets
+- libsForQt5.baloo-widgets.dev
+- libsForQt5.baloo.dev
+- libsForQt5.bismuth
+- libsForQt5.dolphin
+- libsForQt5.dolphin-plugins
+- libsForQt5.dolphin-plugins.dev
+- libsForQt5.dolphin.dev
+- libsForQt5.dragon
+- libsForQt5.dragon.dev
+- libsForQt5.elisa
+- libsForQt5.elisa.dev
+- libsForQt5.gwenview
+- libsForQt5.kde-cli-tools
+- libsForQt5.kdegraphics-thumbnailers
+- libsForQt5.kdenlive
+- libsForQt5.kdeplasma-addons
+- libsForQt5.kdev-php
+- libsForQt5.kdev-python
+- libsForQt5.kdevelop
+- libsForQt5.kdevelop-unwrapped
+- libsForQt5.kfilemetadata
+- libsForQt5.kfilemetadata.bin
+- libsForQt5.kfilemetadata.dev
+- libsForQt5.kfind
+- libsForQt5.khotkeys
+- libsForQt5.khotkeys.bin
+- libsForQt5.khotkeys.dev
+- libsForQt5.kinfocenter
+- libsForQt5.kio-extras
+- libsForQt5.kmenuedit
+- libsForQt5.koko
+- libsForQt5.kolourpaint
+- libsForQt5.krohnkite
+- libsForQt5.kwin-dynamic-workspaces
+- libsForQt5.kwin-tiling
+- libsForQt5.kzones
+- libsForQt5.libkexiv2
+- libsForQt5.libkexiv2.dev
+- libsForQt5.mauikit-documents
+- libsForQt5.mauikit-imagetools
+- libsForQt5.okular
+- libsForQt5.parachute
+- libsForQt5.pix
+- libsForQt5.plasma-bigscreen
+- libsForQt5.plasma-browser-integration
+- libsForQt5.plasma-desktop
+- libsForQt5.plasma-disks
+- libsForQt5.plasma-disks.bin
+- libsForQt5.plasma-disks.dev
+- libsForQt5.plasma-mobile
+- libsForQt5.plasma-remotecontrollers
+- libsForQt5.plasma-workspace
+- libsForQt5.plasma-workspace.dev
+- libsForQt5.powerdevil
+- libsForQt5.shelf
+- libsForQt5.systemsettings
+- libsForQt5.systemsettings.bin
+- libsForQt5.systemsettings.dev
+- libsForQt5.xdg-desktop-portal-kde
+- lightly-boehs
+- lightly-qt
+- localsearch
+- lomiri.lomiri-camera-app
+- lomiri.lomiri-filemanager-app
+- lomiri.lomiri-gallery-app
+- lomiri.lomiri-terminal-app
+- lomiri.lomiri-ui-extras
+- lomiri.morph-browser
+- lomiri.morph-browser.doc
+- merkaartor
+- mythtv
+- nautilus
+- nautilus-open-any-terminal
+- nautilus-open-any-terminal.dist
+- nautilus-open-in-blackbox
+- nautilus-python
+- nautilus-python.dev
+- nautilus-python.devdoc
+- nautilus-python.doc
+- nautilus.dev
+- nautilus.devdoc
+- nemo-fileroller
+- nemo-with-extensions
+- nomacs
+- nomacs-qt6
+- nomacs-qt6.man
+- nomacs.man
+- nordic
+- nordic.sddm
+- nufraw
+- nufraw-thumbnailer
+- pantheon.elementary-greeter
+- pantheon.elementary-onboarding
+- pantheon.elementary-photos
+- pantheon.elementary-settings-daemon
+- pantheon.file-roller-contract
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+- papers
+- papers.dev
+- papers.devdoc
+- pdf2djvu
+- peruse
+- phosh
+- phosh-mobile-settings
+- photini
+- photini.dist
+- photoprism
+- photoqt
+- phototonic
+- pineapple-pictures
+- pix
+- plasma-panel-colorizer
+- plasma-panel-spacer-extended
+- previewqt
+- python312Packages.exiv2
+- python312Packages.exiv2.dist
+- python312Packages.py3exiv2
+- python312Packages.py3exiv2.dist
+- python313Packages.exiv2
+- python313Packages.exiv2.dist
+- python313Packages.py3exiv2
+- python313Packages.py3exiv2.dist
+- qgis
+- qgis-ltr
+- qimgv
+- rapid-photo-downloader
+- rapid-photo-downloader.dist
+- rawtherapee
+- shotwell
+- siril
+- stellarium
+- taler-challenger
+- taler-exchange
+- taler-merchant
+- taler-sync
+- tellico
+- themechanger
+- utterly-nord-plasma
+- variety
+- variety.dist
+- vdrPlugins.xineliboutput
+- viewnior
+- viking
+- vimiv-qt
+- vimiv-qt.dist
+- vkdt
+- wacomtablet
+- xpano

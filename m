@@ -1,53 +1,141 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] opencloud: init at 1.1.0
-Date: Wed, 26 Feb 2025 01:41:32 +0000
-Message-ID: <385145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] opencloud: init at 1.1.0
+Date: Wed, 26 Feb 2025 01:41:33 +0000
+Message-ID: <385145.patch.d05938ce3a6d@nixpkgs.nixlore.dev>
+In-Reply-To: <385145@nixpkgs.nixlore.dev>
+References: <385145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385145/commits/d05938ce3a6de74b8a2a8b7da945bef876f71133
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[OpenCloud](https://opencloud.eu/) is a fully FLOSS and unencumbered fork of oCIS, backed by [OpenCloud GmbH](https://opencloud.eu/en/about-us/company) and [heinlein](https://www.heinlein-support.de/). See also their [annoucement](https://opencloud.eu/en/news/opencloud-available-now).
-
-The packging properly builds it entirely from source. The service module & accompanying tests are mostly taken from oCIS, fixing a few things along the way.
-
-~~TODO:~~
-- [x] Fix tests
-- [x] Release notes entry
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
+ pkgs/by-name/op/opencloud/package.nix | 115 ++++++++++++++++++++++++++
+ 1 file changed, 115 insertions(+)
+ create mode 100644 pkgs/by-name/op/opencloud/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385145
-base-commit: b7487bca4ed2616e3847f039cdfdf8fddf0ad891
+diff --git a/pkgs/by-name/op/opencloud/package.nix b/pkgs/by-name/op/opencloud/package.nix
+new file mode 100644
+index 000000000000..1cf79abb4b3a
+--- /dev/null
++++ b/pkgs/by-name/op/opencloud/package.nix
+@@ -0,0 +1,115 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  ncurses,
++  gettext,
++  pigeon,
++  go-mockery,
++  protoc-go-inject-tag,
++  libxcrypt,
++  vips,
++  pkg-config,
++  nixosTests,
++  nix-update-script,
++  versionCheckHook,
++}:
++
++let
++  bingoBinsMakefile = builtins.concatStringsSep "\n" (
++    lib.mapAttrsToList (n: v: "${n} := ${v}\n\\$(${n}):") {
++      GO_XGETTEXT = "xgettext";
++      MOCKERY = "mockery";
++      PIGEON = "pigeon";
++      PROTOC_GO_INJECT_TAG = "protoc-go-inject-tag";
++    }
++  );
++
++  version = "1.1.0";
++in
++buildGoModule {
++  pname = "opencloud";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "opencloud-eu";
++    repo = "opencloud";
++    tag = "v${version}";
++    hash = "sha256-Nw2R+CdtsI9S0f7Xif9Ea5zOM5ZS5HzPUAMFBlHrJhA=";
++  };
++
++  postPatch = ''
++    echo "${bingoBinsMakefile}" >.bingo/Variables.mk
++
++    # tries to build web assets, done separately
++    substituteInPlace services/idp/Makefile \
++      --replace-fail 'node-generate-prod: assets' 'node-generate-prod:'
++    # tries to download something web assets ..
++    substituteInPlace services/web/Makefile \
++      --replace-fail 'node-generate-prod: download-assets' 'node-generate-prod:'
++
++    # tries to build some random binaries off the internet and
++    # no need to build protobuf bindings anyway, as they are in-repo already
++    sed -i -e '/\$(BINGO) get/d' -e '/\$(BUF) generate/d' .make/protobuf.mk
++  '';
++
++  vendorHash = null;
++
++  preConfigure = ''
++    export HOME=$(mktemp -d)
++    make generate
++  '';
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X"
++    "github.com/opencloud-eu/opencloud/pkg/version.String=nixos"
++    "-X"
++    "github.com/opencloud-eu/opencloud/pkg/version.Tag=${version}"
++    "-X"
++    "github.com/opencloud-eu/opencloud/pkg/version.Date=19700101"
++  ];
++
++  tags = [ "enable_vips" ];
++
++  nativeBuildInputs = [
++    ncurses
++    gettext
++    pigeon
++    go-mockery
++    protoc-go-inject-tag
++    pkg-config
++  ];
++
++  buildInputs = [
++    libxcrypt
++    vips
++  ];
++
++  env = {
++    # avoids 'make generate' calling `git`, otherwise no-op
++    STRING = version;
++    VERSION = version;
++  };
++
++  excludedPackages = [ "tests/*" ];
++
++  passthru = {
++    tests = { inherit (nixosTests) opencloud; };
++    updateScript = nix-update-script { };
++  };
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = [ "version" ];
++
++  meta = {
++    description = "OpenCloud gives you a secure and private way to store, access, and share your files.";
++    homepage = "https://github.com/opencloud-eu/opencloud";
++    changelog = "https://github.com/opencloud-eu/opencloud/blob/v${version}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ christoph-heiss ];
++    mainProgram = "opencloud";
++  };
++}

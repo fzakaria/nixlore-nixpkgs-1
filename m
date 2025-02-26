@@ -1,36 +1,20 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cosmic-randr: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
-Date: Wed, 26 Feb 2025 22:14:42 +0000
-Message-ID: <385386.c2686327466@nixpkgs.nixlore.dev>
-In-Reply-To: <385386@nixpkgs.nixlore.dev>
-References: <385386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/dhcpcd: fix hostname via DHCP
+Date: Wed, 26 Feb 2025 22:15:06 +0000
+Message-ID: <385348.c2686328091@nixpkgs.nixlore.dev>
+In-Reply-To: <385348@nixpkgs.nixlore.dev>
+References: <385348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385386#issuecomment-2686327466
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385348#issuecomment-2686328091
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Commit message
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> The promise in networking.dhcpcd.runHook description was broken by
+further restrictions were applyed in https://github.com/NixOS/nixpkgs/commit/21bb7ea94809608f2a8e2516b55ef8f34fe35e3b.
 
-Command: `nixpkgs-review pr 385386`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- cosmic-applibrary
-- cosmic-ext-calculator
-- cosmic-ext-tweaks
-- cosmic-idle
-- cosmic-osd
-- cosmic-randr
-- cosmic-settings
-- forecast
-- libcosmicAppHook
-- oboete
-- tasks
+broke my english parser. Drop "were applyed"?

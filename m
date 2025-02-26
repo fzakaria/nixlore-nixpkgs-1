@@ -1,16 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] network: make network setup service do not depend on udev, and fix typo with greTunnels
-Date: Tue, 25 Feb 2025 09:29:04 +0000
-Message-ID: <373931.c2681298124@nixpkgs.nixlore.dev>
-In-Reply-To: <373931@nixpkgs.nixlore.dev>
-References: <373931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polyglot: 3.6->3.6.1
+Date: Wed, 26 Feb 2025 07:58:32 +0000
+Message-ID: <373890.c2684208780@nixpkgs.nixlore.dev>
+In-Reply-To: <373890@nixpkgs.nixlore.dev>
+References: <373890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373931#issuecomment-2681298124
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373890#issuecomment-2684208780
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #384965
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373890`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- polyglot
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- polyglot

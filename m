@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "aos" <aos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scaleway-cli: 2.36.0 -> 2.37.0
-Date: Wed, 26 Feb 2025 03:11:02 +0000
-Message-ID: <385156.c2683786237@nixpkgs.nixlore.dev>
-In-Reply-To: <385156@nixpkgs.nixlore.dev>
-References: <385156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.llm-*: add tests
+Date: Wed, 26 Feb 2025 03:11:37 +0000
+Message-ID: <385116.c2683786906@nixpkgs.nixlore.dev>
+In-Reply-To: <385116@nixpkgs.nixlore.dev>
+References: <385116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385156#issuecomment-2683786237
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385116#issuecomment-2683786906
+X-GitHub-Login: aos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Yeah that sounds helpful. You can merge it all into this PR and mention the other maintainers.

@@ -1,47 +1,83 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rusty-psn: 0.3.7 -> 0.5.6
-Date: Wed, 26 Feb 2025 22:57:26 +0000
-Message-ID: <385408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rusty-psn: 0.3.7 -> 0.5.6
+Date: Wed, 26 Feb 2025 22:57:27 +0000
+Message-ID: <385408.patch.2fc670873f0d@nixpkgs.nixlore.dev>
+In-Reply-To: <385408@nixpkgs.nixlore.dev>
+References: <385408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385408/commits/2fc670873f0d50e734f81224fe868746e8f3594a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/RainbowCookie32/rusty-psn/releases/tag/v0.5.6
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ru/rusty-psn/fix-cargo-lock.patch | 13 -------------
+ pkgs/by-name/ru/rusty-psn/package.nix          | 16 +++++++---------
+ 2 files changed, 7 insertions(+), 22 deletions(-)
+ delete mode 100644 pkgs/by-name/ru/rusty-psn/fix-cargo-lock.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385408
-base-commit: 0ca83b9d944ae12975bbef80077b7016460e7f27
+diff --git a/pkgs/by-name/ru/rusty-psn/fix-cargo-lock.patch b/pkgs/by-name/ru/rusty-psn/fix-cargo-lock.patch
+deleted file mode 100644
+index 8e9275366ced..000000000000
+--- a/pkgs/by-name/ru/rusty-psn/fix-cargo-lock.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/Cargo.lock b/Cargo.lock
+-index 3b63c3d..38a0fc0 100644
+---- a/Cargo.lock
+-+++ b/Cargo.lock
+-@@ -3141,7 +3141,7 @@ dependencies = [
+- 
+- [[package]]
+- name = "rusty-psn"
+--version = "0.3.3"
+-+version = "0.3.7"
+- dependencies = [
+-  "bytesize",
+-  "clap",
+diff --git a/pkgs/by-name/ru/rusty-psn/package.nix b/pkgs/by-name/ru/rusty-psn/package.nix
+index 0f2cbef080d8..d8d28ce6848b 100644
+--- a/pkgs/by-name/ru/rusty-psn/package.nix
++++ b/pkgs/by-name/ru/rusty-psn/package.nix
+@@ -18,19 +18,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rusty-psn";
+-  version = "0.3.7";
++  version = "0.5.6";
+ 
+   src = fetchFromGitHub {
+     owner = "RainbowCookie32";
+     repo = "rusty-psn";
+-    rev = "v${version}";
+-    sha256 = "sha256-EGj9VVY+Zbmth7H1oTgq38KNLT/aWoTPn8k4sVkScgg=";
++    tag = "v${version}";
++    hash = "sha256-Nx73PkHmhGQo6arr5a878htKd2DXuz2q95++ute0oPg=";
+   };
+ 
+-  cargoPatches = [ ./fix-cargo-lock.patch ];
+-
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-FhY4Yf7e0Kk/a1ngPUQcd6R6MDpoyt/2WJhcCeTjKJE=";
++  cargoHash = "sha256-cMrN7EkRPsb+NLUgXP9K9bw1kL1j/3Qpp9iwM4B+AWo=";
+ 
+   # Tests require network access
+   doCheck = false;
+@@ -92,12 +90,12 @@ rustPlatform.buildRustPackage rec {
+   });
+   desktopItems = lib.optionals withGui [ desktopItem ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Simple tool to grab updates for PS3 games, directly from Sony's servers using their updates API";
+     homepage = "https://github.com/RainbowCookie32/rusty-psn/";
+-    license = licenses.mit;
++    license = lib.licenses.mit;
+     platforms = [ "x86_64-linux" ];
+-    maintainers = with maintainers; [ AngryAnt ];
++    maintainers = with lib.maintainers; [ AngryAnt ];
+     mainProgram = "rusty-psn";
+   };
+ }

@@ -1,40 +1,69 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llama-cpp: 4731 -> 4783
-Date: Wed, 26 Feb 2025 18:05:10 +0000
-Message-ID: <385333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llama-cpp: switch to ggml-org
+Date: Wed, 26 Feb 2025 18:05:11 +0000
+Message-ID: <385333.patch.2596b70a88e8@nixpkgs.nixlore.dev>
+In-Reply-To: <385333@nixpkgs.nixlore.dev>
+References: <385333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385333/commits/2596b70a88e82f72b667ea9b532d50b868a32acc
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, update to [`ggml-org`](https://github.com/ggml-org). See https://github.com/ggml-org/llama.cpp/discussions/11801 for the announcement.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See https://github.com/ggml-org/llama.cpp/discussions/11801 for the announcement.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/385333
-base-commit: 6caa7442e925dd59faa005c87bbc10684b4b5418
+ pkgs/by-name/ll/llama-cpp/package.nix                        | 4 ++--
+ pkgs/by-name/lo/local-ai/package.nix                         | 2 +-
+ pkgs/development/python-modules/llama-cpp-python/default.nix | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+index 3330e6a1733b..068c8ef6f3b6 100644
+--- a/pkgs/by-name/ll/llama-cpp/package.nix
++++ b/pkgs/by-name/ll/llama-cpp/package.nix
+@@ -85,7 +85,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+   version = "4731";
+ 
+   src = fetchFromGitHub {
+-    owner = "ggerganov";
++    owner = "ggml-org";
+     repo = "llama.cpp";
+     tag = "b${finalAttrs.version}";
+     hash = "sha256-XB7TI1/Ui9BGdsD5TVH5MMZalgEGquW9wYcAhxgAcP0=";
+@@ -194,7 +194,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+ 
+   meta = with lib; {
+     description = "Inference of Meta's LLaMA model (and others) in pure C/C++";
+-    homepage = "https://github.com/ggerganov/llama.cpp/";
++    homepage = "https://github.com/ggml-org/llama.cpp";
+     license = licenses.mit;
+     mainProgram = "llama";
+     maintainers = with maintainers; [
+diff --git a/pkgs/by-name/lo/local-ai/package.nix b/pkgs/by-name/lo/local-ai/package.nix
+index d1517bc690f3..4607c27d9c26 100644
+--- a/pkgs/by-name/lo/local-ai/package.nix
++++ b/pkgs/by-name/lo/local-ai/package.nix
+@@ -149,7 +149,7 @@ let
+       final: prev: {
+         name = "llama-cpp-grpc";
+         src = fetchFromGitHub {
+-          owner = "ggerganov";
++          owner = "ggml-org";
+           repo = "llama.cpp";
+           rev = "ba8a1f9c5b675459c55a83e3f97f10df3a66c788";
+           hash = "sha256-YunQh1760AcknBFwHc6uMZJ7V4OzEAKiwB9HBH1n4bc=";
+diff --git a/pkgs/development/python-modules/llama-cpp-python/default.nix b/pkgs/development/python-modules/llama-cpp-python/default.nix
+index 12ee8778bebb..db736284c427 100644
+--- a/pkgs/development/python-modules/llama-cpp-python/default.nix
++++ b/pkgs/development/python-modules/llama-cpp-python/default.nix
+@@ -55,7 +55,7 @@ buildPythonPackage rec {
+   patches = [
+     # fix segfault when running tests due to missing default Metal devices
+     (fetchpatch2 {
+-      url = "https://github.com/ggerganov/llama.cpp/commit/acd38efee316f3a5ed2e6afcbc5814807c347053.patch?full_index=1";
++      url = "https://github.com/ggml-org/llama.cpp/commit/acd38efee316f3a5ed2e6afcbc5814807c347053.patch?full_index=1";
+       stripLen = 1;
+       extraPrefix = "vendor/llama.cpp/";
+       hash = "sha256-71+Lpg9z5KPlaQTX9D85KS2LXFWLQNJJ18TJyyq3/pU=";

@@ -1,19 +1,22 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "z0w13" <z0w13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.gymnasium: 1.0.0 -> 1.1.0
-Date: Wed, 26 Feb 2025 13:53:45 +0000
-Message-ID: <385238.r2644583989@nixpkgs.nixlore.dev>
-In-Reply-To: <385238@nixpkgs.nixlore.dev>
-References: <385238@nixpkgs.nixlore.dev>
+Subject: Re: tmuxPlugins.catppuccin: resulting derivation is older version than version specified in nixpkgs-unstable
+Date: Wed, 26 Feb 2025 13:57:08 +0000
+Message-ID: <385119.c2685104755@nixpkgs.nixlore.dev>
+In-Reply-To: <385119@nixpkgs.nixlore.dev>
+References: <385119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385238#pullrequestreview-2644583989
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385119#issuecomment-2685104755
+X-GitHub-Login: z0w13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I have just tried directly on the installation live CD and observe this issue on there as well using 
+```sh
+nix build -L github:NixOS/nixpkgs/nixpkgs-unstable#tmuxPlugins.catppuccin
+```
 
-lgtm
+![Image](https://github.com/user-attachments/assets/d1821d7f-397f-45d8-9268-26ef57ebf4a6)
 
-Reviewed-by: DerDennisOP <DerDennisOP@users.noreply.github.com>
+Can you check that there's no `.sh` files in `/nix/store/yj0nvanw8c4srf3dparha44dgz8acijw-tmuxplugin-catppuccin-2.1.2/share/tmux-plugins/catppuccin/status`? Those were replaced by native tmux config files in [v0.4.0](https://github.com/catppuccin/tmux/releases/tag/v0.4.0) of catppuccin/tmux

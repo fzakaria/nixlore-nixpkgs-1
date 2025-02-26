@@ -1,47 +1,107 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-compose: 2.33.0 -> 2.33.1
-Date: Wed, 26 Feb 2025 08:28:23 +0000
-Message-ID: <385198.patch.d4ca63988ad3@nixpkgs.nixlore.dev>
-In-Reply-To: <385198@nixpkgs.nixlore.dev>
-References: <385198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.gym: cleanup & patch to fix shimmy
+Date: Wed, 26 Feb 2025 08:28:48 +0000
+Message-ID: <385183.c2684268817@nixpkgs.nixlore.dev>
+In-Reply-To: <385183@nixpkgs.nixlore.dev>
+References: <385183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385198/commits/d4ca63988ad3df9a08481e3fc0023fb4df073f5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385183#issuecomment-2684268817
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/docker/compose.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/virtualization/docker/compose.nix b/pkgs/applications/virtualization/docker/compose.nix
-index 01c2b361893e..0d578230a7e7 100644
---- a/pkgs/applications/virtualization/docker/compose.nix
-+++ b/pkgs/applications/virtualization/docker/compose.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "docker-compose";
--  version = "2.33.0";
-+  version = "2.33.1";
- 
-   src = fetchFromGitHub {
-     owner = "docker";
-     repo = "compose";
-     rev = "v${version}";
--    hash = "sha256-4fZzSCEiaauym+Bq327Aj4+XIRaUwIUmzc+63k35Yf4=";
-+    hash = "sha256-qallG81eGJXrBoC6Ww3Zlq1amovObOGayVzHFTOA0xw=";
-   };
- 
-   postPatch = ''
-@@ -16,7 +16,7 @@ buildGoModule rec {
-     rm -rf e2e/
-   '';
- 
--  vendorHash = "sha256-9WbGLpj3O9Wk58QyuGaGoLlQ4pwra+63bWwCMFqb/uI=";
-+  vendorHash = "sha256-1yIWVuI8+2tmS0gg4kebKiFxQASPVcc6XgFyN3LvXJA=";
- 
-   ldflags = [ "-X github.com/docker/compose/v2/internal.Version=${version}" "-s" "-w" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385183`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+  :white_check_mark: 14 packages built:
+
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.gym
+- python312Packages.gym.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.gym
+- python313Packages.gym.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+  :white_check_mark: 14 packages built:
+
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.gym
+- python312Packages.gym.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.gym
+- python313Packages.gym.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 12 packages failed to build:
+
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.gym
+- python312Packages.gym.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.gym
+- python313Packages.gym.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 14 packages failed to build:
+
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.gym
+- python312Packages.gym.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.gym
+- python313Packages.gym.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist

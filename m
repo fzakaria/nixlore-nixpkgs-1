@@ -1,17 +1,19 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi-unwrapped: 25.2.11 -> 25.2.26
-Date: Wed, 26 Feb 2025 17:34:27 +0000
-Message-ID: <385283.c2685748150@nixpkgs.nixlore.dev>
-In-Reply-To: <385283@nixpkgs.nixlore.dev>
-References: <385283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.safetensors: 0.5.2 -> 0.5.3
+Date: Wed, 26 Feb 2025 17:36:09 +0000
+Message-ID: <385210.r2645303551@nixpkgs.nixlore.dev>
+In-Reply-To: <385210@nixpkgs.nixlore.dev>
+References: <385210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385283#issuecomment-2685748150
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385210#pullrequestreview-2645303551
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> does the `env.VERGEN_BUILD_DATE` in line 44 require an update as well?
+Approved.
 
-Yeap you're right
+LGTM, thanks.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>

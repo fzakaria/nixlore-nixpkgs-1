@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: add missing VERSION file
-Date: Wed, 26 Feb 2025 10:37:20 +0000
-Message-ID: <384519.merged.1740566240@nixpkgs.nixlore.dev>
-In-Reply-To: <384519@nixpkgs.nixlore.dev>
-References: <384519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qelectrotech: 0.8.0 -> 0.9.0
+Date: Wed, 26 Feb 2025 12:05:58 +0000
+Message-ID: <384369.merged.1740571558@nixpkgs.nixlore.dev>
+In-Reply-To: <384369@nixpkgs.nixlore.dev>
+References: <384369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384519
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384369
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as bb67a5265089965f990fb9550af67406fac36aa3.
+Merged into master as eab9aa8faedb5ec922fce0d9c84ffbee5559f740.

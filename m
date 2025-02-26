@@ -1,45 +1,162 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.gym: cleanup & patch to fix shimmy
-Date: Wed, 26 Feb 2025 07:00:57 +0000
-Message-ID: <385183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.gym: cleanup & enable tests
+Date: Wed, 26 Feb 2025 07:00:58 +0000
+Message-ID: <385183.patch.3726b26ce3b3@nixpkgs.nixlore.dev>
+In-Reply-To: <385183@nixpkgs.nixlore.dev>
+References: <385183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385183/commits/3726b26ce3b3c0f2f543c2de0dd91dd266151e88
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/gym/default.nix            | 108 ++++++++++++++++--
+ 1 file changed, 98 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385183
-base-commit: bda170a6cbccef266d0b50d9c8e05e5a4b077d7b
+diff --git a/pkgs/development/python-modules/gym/default.nix b/pkgs/development/python-modules/gym/default.nix
+index a2951074a122..598ac1c6f09b 100644
+--- a/pkgs/development/python-modules/gym/default.nix
++++ b/pkgs/development/python-modules/gym/default.nix
+@@ -1,41 +1,129 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  numpy,
++
++  # build-system
++  setuptools,
++
++  # dependencies
+   cloudpickle,
++  numpy,
+   gym-notices,
+   importlib-metadata,
+   pythonOlder,
++
++  # tests
++  moviepy,
++  pybox2d,
++  pygame,
++  pytestCheckHook,
++  opencv-python,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "gym";
+   version = "0.26.2";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "openai";
+-    repo = pname;
++    repo = "gym";
+     tag = version;
+     hash = "sha256-uJgm8l1SxIRC5PV6BIH/ht/1ucGT5UaUhkFMdusejgA=";
+   };
+ 
+-  propagatedBuildInputs = [
++  # Fix numpy2 compatibility
++  postPatch = ''
++    substituteInPlace gym/envs/classic_control/acrobot.py \
++      --replace-fail "np.float_" "np.float64"
++
++    substituteInPlace gym/utils/passive_env_checker.py \
++      --replace-fail "np.bool8" "np.bool"
++
++    substituteInPlace tests/envs/test_action_dim_check.py \
++      --replace-fail "np.cast[dtype](OOB_VALUE)" "np.asarray(OOB_VALUE, dtype=dtype)" \
++      --replace-fail "np.alltrue" "np.all"
++
++    substituteInPlace tests/spaces/test_box.py \
++      --replace-fail "np.bool8" "np.bool" \
++      --replace-fail "np.complex_" "np.complex128"
++
++    substituteInPlace tests/wrappers/test_record_episode_statistics.py \
++      --replace-fail "np.alltrue" "np.all"
++  '';
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
+     cloudpickle
+     numpy
+     gym-notices
+   ] ++ lib.optionals (pythonOlder "3.10") [ importlib-metadata ];
+ 
+-  # The test needs MuJoCo that is not free library.
+-  doCheck = false;
+-
+   pythonImportsCheck = [ "gym" ];
+ 
+-  meta = with lib; {
++  nativeCheckInputs = [
++    moviepy
++    opencv-python
++    pybox2d
++    pygame
++    pytestCheckHook
++  ];
++
++  disabledTests =
++    [
++      # TypeError: Converting from sequence to b2Vec2, expected int/float arguments index 0
++      "test_box_actions_out_of_bound"
++      "test_env_determinism_rollout"
++      "test_envs_pass_env_checker"
++      "test_frame_stack"
++      "test_make_autoreset_true"
++      "test_passive_checker_wrapper_warnings"
++      "test_pickle_env"
++      "test_render_modes"
++
++      # TypeError: in method 'b2RevoluteJoint___SetMotorSpeed', argument 2 of type 'float32'
++      "test_box_actions_out_of_bound"
++
++      # TypeError: exceptions must be derived from Warning, not <class 'NoneType'>
++      "test_dict_init"
++
++      # ValueError: setting an array element with a sequence.
++      # The requested array has an inhomogeneous shape after 1 dimensions.
++      # The detected shape was (2,) + inhomogeneous part
++      "test_sample_contains"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # Fatal Python error: Aborted
++      # gym/envs/classic_control/cartpole.py", line 227 in render
++      "test_autoclose"
++      "test_call_async_vector_env"
++      "test_call_sync_vector_env"
++      "test_human_rendering"
++      "test_make_render_mode"
++      "test_order_enforcing"
++      "test_record_simple"
++      "test_record_video_reset"
++      "test_record_video_step_trigger"
++      "test_record_video_using_default_trigger"
++      "test_record_video_within_vecto"
++      "test_text_envs"
++    ];
++
++  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
++    # Fatal Python error: Aborted
++    # gym/utils/play.py", line 62 in __init__
++    "tests/utils/test_play.py"
++  ];
++
++  meta = {
+     description = "Toolkit for developing and comparing your reinforcement learning agents";
+     homepage = "https://www.gymlibrary.dev/";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ hyphon81 ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ hyphon81 ];
+   };
+ }

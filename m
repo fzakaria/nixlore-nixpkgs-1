@@ -1,83 +1,110 @@
 From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qxmpp: 1.10.0 -> 1.10.1
-Date: Wed, 26 Feb 2025 18:29:03 +0000
-Message-ID: <385339.patch.c775a485f7cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kaidan: 0.10.1 -> 0.11.0
+Date: Wed, 26 Feb 2025 18:29:04 +0000
+Message-ID: <385339.patch.4736025ec27c@nixpkgs.nixlore.dev>
 In-Reply-To: <385339@nixpkgs.nixlore.dev>
 References: <385339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385339/commits/c775a485f7cc83f4519eac896afbf6816ca4ad48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385339/commits/4736025ec27c9ca22ad2422273911f2bd4db2ca0
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qxmpp/default.nix | 17 ++++++++++-------
- pkgs/top-level/all-packages.nix              |  2 +-
- 2 files changed, 11 insertions(+), 8 deletions(-)
+ .../instant-messengers/kaidan/default.nix     | 24 ++++++++++++-------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 16 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/qxmpp/default.nix b/pkgs/development/libraries/qxmpp/default.nix
-index 4fd0b0656ca7..3fbabba69469 100644
---- a/pkgs/development/libraries/qxmpp/default.nix
-+++ b/pkgs/development/libraries/qxmpp/default.nix
-@@ -1,28 +1,30 @@
--{ mkDerivation
-+{ stdenv
- , lib
- , fetchFromGitHub
- , cmake
- , pkg-config
-+, wrapQtAppsNoGuiHook
-+, qtbase
-+, qca
- , withGstreamer ? true
- , gst_all_1
- , withOmemo ? true
--, qca-qt5
- , libomemo-c
+diff --git a/pkgs/applications/networking/instant-messengers/kaidan/default.nix b/pkgs/applications/networking/instant-messengers/kaidan/default.nix
+index d0c19f23c0e7..319ab8a94626 100644
+--- a/pkgs/applications/networking/instant-messengers/kaidan/default.nix
++++ b/pkgs/applications/networking/instant-messengers/kaidan/default.nix
+@@ -1,16 +1,18 @@
+ {
+-  mkDerivation,
++  stdenv,
+   lib,
+   fetchFromGitLab,
+   cmake,
+   extra-cmake-modules,
+   pkg-config,
+-  qtquickcontrols2,
++  wrapQtAppsHook,
++  qtbase,
++  qttools,
+   qtmultimedia,
+   qtlocation,
+   qqc2-desktop-style,
+   kirigami-addons,
+-  kirigami2,
++  kirigami,
+   kio,
+   knotifications,
+   kquickimageedit,
+@@ -18,33 +20,36 @@
+   qxmpp,
+   sonnet,
+   gst_all_1,
++  prison,
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation rec {
-   pname = "qxmpp";
--  version = "1.10.0";
-+  version = "1.10.1";
+   pname = "kaidan";
+-  version = "0.10.1";
++  version = "0.11.0";
  
-   src = fetchFromGitHub {
-     owner = "qxmpp-project";
+   src = fetchFromGitLab {
+     domain = "invent.kde.org";
+     owner = "network";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-pM0KxYoGMIukj5SX1MX5v4VJz5/zwNmaLP717o5++Ec=";
-+    hash = "sha256-mb8JMBV5M+0hFJLTxwYE47jB/FJKi/MPUwd3Nhan+QQ=";
+-    hash = "sha256-u+8uNBDfszH5YJokie4A2QhW04ANq/JTwkMeu5gY0to=";
++    hash = "sha256-8pC4vINeKSYY+LlVgCXUtBq9UjraPdTikBOwLBLeQ3Y=";
    };
  
    nativeBuildInputs = [
--    cmake
-+    cmake wrapQtAppsNoGuiHook
-   ] ++ lib.optionals (withGstreamer || withOmemo) [
+     cmake
+     extra-cmake-modules
      pkg-config
++    wrapQtAppsHook
    ];
-@@ -32,7 +34,8 @@ mkDerivation rec {
-     gst-plugins-base
-     gst-plugins-good
-   ]) ++ lib.optionals withOmemo [
--    qca-qt5
+ 
+   buildInputs = with gst_all_1; [
+-    qtquickcontrols2
 +    qtbase
-+    qca
-     libomemo-c
++    qttools
+     qtmultimedia
+     qtlocation
+     qqc2-desktop-style
+     kirigami-addons
+-    kirigami2
++    kirigami
+     kio
+     knotifications
+     kquickimageedit
+@@ -54,7 +59,8 @@ mkDerivation rec {
+     gstreamer
+     gst-plugins-bad
+     gst-plugins-base
+-    gst-plugins-good
++    (gst-plugins-good.override { qt6Support = true; })
++    prison
    ];
-   cmakeFlags = [
+   postInstall = ''
+     qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bd1df376f72d..cd400d32cc25 100644
+index cd400d32cc25..90bedbd4b087 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9017,7 +9017,7 @@ with pkgs;
-     inherit (darwin.apple_sdk_12_3.libs) xpc;
-   });
+@@ -13946,7 +13946,7 @@ with pkgs;
  
--  qxmpp = libsForQt5.callPackage ../development/libraries/qxmpp { };
-+  qxmpp = qt6Packages.callPackage ../development/libraries/qxmpp { };
+   kbibtex = libsForQt5.callPackage ../applications/office/kbibtex { };
  
-   gnu-efi = if stdenv.hostPlatform.isEfi
-               then callPackage ../development/libraries/gnu-efi { }
+-  kaidan = libsForQt5.callPackage ../applications/networking/instant-messengers/kaidan { };
++  kaidan = kdePackages.callPackage ../applications/networking/instant-messengers/kaidan { };
+ 
+   kdeltachat = libsForQt5.callPackage ../applications/networking/instant-messengers/kdeltachat { };
+ 

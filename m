@@ -1,43 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python313Packages.accuweather: 4.0.0 -> 4.1.0
-Date: Wed, 26 Feb 2025 15:29:54 +0000
-Message-ID: <385277.patch.1ca1bcfe9f02@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python313Packages.aiohomeconnect: 0.13.0 -> 0.15.1
+Date: Wed, 26 Feb 2025 15:29:55 +0000
+Message-ID: <385277.patch.43357b5c458a@nixpkgs.nixlore.dev>
 In-Reply-To: <385277@nixpkgs.nixlore.dev>
 References: <385277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/1ca1bcfe9f0296d68c0ccd341811b8a05fec6ee1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/43357b5c458a517957398b98800a30e2d9c0fcc1
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bieniu/accuweather/compare/refs/tags/4.0.0...4.1.0
+Diff: https://github.com/MartinHjelmare/aiohomeconnect/compare/refs/tags/v0.13.0...v0.15.1
 
-Changelog: https://github.com/bieniu/accuweather/releases/tag/4.1.0
+Changelog: https://github.com/MartinHjelmare/aiohomeconnect/blob/refs/tags/v0.15.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/accuweather/default.nix | 4 ++--
+ pkgs/development/python-modules/aiohomeconnect/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/accuweather/default.nix b/pkgs/development/python-modules/accuweather/default.nix
-index 17f226ddfb97..76be9367c2ea 100644
---- a/pkgs/development/python-modules/accuweather/default.nix
-+++ b/pkgs/development/python-modules/accuweather/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/aiohomeconnect/default.nix b/pkgs/development/python-modules/aiohomeconnect/default.nix
+index da4dbfa316a0..48d79709fc7a 100644
+--- a/pkgs/development/python-modules/aiohomeconnect/default.nix
++++ b/pkgs/development/python-modules/aiohomeconnect/default.nix
+@@ -19,7 +19,7 @@
  
  buildPythonPackage rec {
-   pname = "accuweather";
--  version = "4.0.0";
-+  version = "4.1.0";
+   pname = "aiohomeconnect";
+-  version = "0.13.0";
++  version = "0.15.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "bieniu";
-     repo = "accuweather";
-     tag = version;
--    hash = "sha256-7k5aA9Pm9DWjPXwsmHP6jMhnobVJpsLGPgs3YCvnzco=";
-+    hash = "sha256-j9fJDM5YOcrJ9n4umhZ5hFkAzmr5wQRq2dqZRcZsBRM=";
+   disabled = pythonOlder "3.11";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = "MartinHjelmare";
+     repo = "aiohomeconnect";
+     tag = "v${version}";
+-    hash = "sha256-pwdi9TdiX3C5Pw214QJaB1hsi99AoMQ+l2Iu1ULYW8Q=";
++    hash = "sha256-kHZUlaO0BQS9oVoqrFhaoHQPJgb5WEzWbvsc4EGcnHI=";
    };
  
    build-system = [ setuptools ];

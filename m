@@ -1,38 +1,33 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] cosmic-store: fix updateScript
-Date: Wed, 26 Feb 2025 20:41:13 +0000
-Message-ID: <385376.patch.7f96b20ad4a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] cosmic-store: remove unneeded patch
+Date: Wed, 26 Feb 2025 20:41:14 +0000
+Message-ID: <385376.patch.d7441fa0f309@nixpkgs.nixlore.dev>
 In-Reply-To: <385376@nixpkgs.nixlore.dev>
 References: <385376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385376/commits/7f96b20ad4a965420f170afc07e4b260210eb504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385376/commits/d7441fa0f3090b6ff79e29b005f66096f22306c1
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-store/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/by-name/co/cosmic-store/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/pkgs/by-name/co/cosmic-store/package.nix b/pkgs/by-name/co/cosmic-store/package.nix
-index 855f5af61fab..d76d14ef4ccf 100644
+index d76d14ef4ccf..7c3d15f9ef9a 100644
 --- a/pkgs/by-name/co/cosmic-store/package.nix
 +++ b/pkgs/by-name/co/cosmic-store/package.nix
-@@ -60,7 +60,14 @@ rustPlatform.buildRustPackage rec {
-   };
+@@ -26,10 +26,6 @@ rustPlatform.buildRustPackage rec {
+   useFetchCargoVendor = true;
+   cargoHash = "sha256-kPCE6F8/UsTJOmIjwxBLISk/Jhfljwa666WhXuKkkDE=";
  
-   passthru = {
--    updateScript = nix-update-script { };
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version"
-+        "unstable"
-+        "--version-regex"
-+        "epoch-(.*)"
-+      ];
-+    };
-   };
- 
-   meta = {
+-  postPatch = ''
+-    substituteInPlace justfile --replace '#!/usr/bin/env' "#!$(command -v env)"
+-  '';
+-
+   nativeBuildInputs = [
+     just
+     pkg-config

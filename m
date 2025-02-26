@@ -1,17 +1,21 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grimblast: 0.1-unstable-2025-02-10 -> 0.1-unstable-2025-02-13
-Date: Wed, 26 Feb 2025 11:36:01 +0000
-Message-ID: <385226.r2644160393@nixpkgs.nixlore.dev>
-In-Reply-To: <385226@nixpkgs.nixlore.dev>
-References: <385226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] codeberg-cli: 0.4.3 -> 0.4.6
+Date: Wed, 26 Feb 2025 11:36:17 +0000
+Message-ID: <385225.r2644161225@nixpkgs.nixlore.dev>
+In-Reply-To: <385225@nixpkgs.nixlore.dev>
+References: <385225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385226#pullrequestreview-2644160393
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385225#pullrequestreview-2644161225
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+Builds and runs.
+
+Changelog: https://codeberg.org/Aviac/codeberg-cli/src/branch/main/CHANGELOG.md#v0-4-6-bbb8b1d-07e5814
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

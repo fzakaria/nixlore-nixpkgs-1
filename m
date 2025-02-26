@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-vackup: init at 0-unstable-2024-11-01
-Date: Wed, 26 Feb 2025 12:01:15 +0000
-Message-ID: <385023.rc1971463620@nixpkgs.nixlore.dev>
-In-Reply-To: <385023.rc1971312851@nixpkgs.nixlore.dev>
-References: <385023@nixpkgs.nixlore.dev> <385023.rc1971312851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oterm: 0.8.3 -> 0.9.1
+Date: Wed, 26 Feb 2025 12:02:40 +0000
+Message-ID: <384885.r2644233816@nixpkgs.nixlore.dev>
+In-Reply-To: <384885@nixpkgs.nixlore.dev>
+References: <384885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385023#discussion_r1971463620
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384885#pullrequestreview-2644233816
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/docker-vackup/package.nix b/pkgs/by-name/do/docker-vackup/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +
-> +    wrapProgram $out/bin/vackup \
-> +      --prefix PATH : ${lib.makeBinPath [ docker ]}
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
+Approved.
 
-It would be worth asking upstream to clarify their situation then.
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

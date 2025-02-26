@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tektoncd-cli: 0.39.1 -> 0.40.0
-Date: Wed, 26 Feb 2025 13:07:39 +0000
-Message-ID: <385252.patch.77f341e53a22@nixpkgs.nixlore.dev>
-In-Reply-To: <385252@nixpkgs.nixlore.dev>
-References: <385252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] chromium,chromedriver: 133.0.6943.126 -> 133.0.6943.141
+Date: Wed, 26 Feb 2025 13:07:47 +0000
+Message-ID: <385118.merged.1740575267@nixpkgs.nixlore.dev>
+In-Reply-To: <385118@nixpkgs.nixlore.dev>
+References: <385118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385252/commits/77f341e53a224807ef21a95b58241242adadfd65
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385118
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/tektoncd-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/te/tektoncd-cli/package.nix b/pkgs/by-name/te/tektoncd-cli/package.nix
-index 3737db2a3638..e3b3cbe537a3 100644
---- a/pkgs/by-name/te/tektoncd-cli/package.nix
-+++ b/pkgs/by-name/te/tektoncd-cli/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "tektoncd-cli";
--  version = "0.39.1";
-+  version = "0.40.0";
- 
-   src = fetchFromGitHub {
-     owner = "tektoncd";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-84pbohnO9AFrYDKGNKOEyuzKDa6xunXTrhQgwkQlia4=";
-+    sha256 = "sha256-LcYd8v6+at/GqlEV2Qkj5g+WNiTBfnQuhDtpP7lmnuk=";
-   };
- 
-   vendorHash = null;
+Merged into release-24.11 as fe515f0b3a2d0633f6c9e0b3c92cdde190fb1908.

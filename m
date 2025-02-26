@@ -1,40 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.model-checker: 0.8.2 -> 0.8.5
-Date: Wed, 26 Feb 2025 15:29:48 +0000
-Message-ID: <385278.patch.bb7366da7695@nixpkgs.nixlore.dev>
-In-Reply-To: <385278@nixpkgs.nixlore.dev>
-References: <385278@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] c-blosc2: 2.16.0 -> 2.17.0
+Date: Wed, 26 Feb 2025 15:29:49 +0000
+Message-ID: <385277.patch.30db0eb6a48d@nixpkgs.nixlore.dev>
+In-Reply-To: <385277@nixpkgs.nixlore.dev>
+References: <385277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385278/commits/bb7366da76959e960963c80222f2670f1f696cc1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/30db0eb6a48d8f104041036cd062a229f0f53784
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/model-checker/default.nix | 4 ++--
+ pkgs/development/libraries/c-blosc/2.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/model-checker/default.nix b/pkgs/development/python-modules/model-checker/default.nix
-index 249d3190dd4b..93f32717e135 100644
---- a/pkgs/development/python-modules/model-checker/default.nix
-+++ b/pkgs/development/python-modules/model-checker/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/libraries/c-blosc/2.nix b/pkgs/development/libraries/c-blosc/2.nix
+index a6bf0dc79d65..fe719c131f73 100644
+--- a/pkgs/development/libraries/c-blosc/2.nix
++++ b/pkgs/development/libraries/c-blosc/2.nix
+@@ -14,13 +14,13 @@
  
- buildPythonPackage rec {
-   pname = "model-checker";
--  version = "0.8.2";
-+  version = "0.8.5";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "c-blosc2";
+-  version = "2.16.0";
++  version = "2.17.0";
  
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "model_checker";
-     inherit version;
--    hash = "sha256-zOAyPK70OS55D6aKG4uVhmuNAZ+JUJDEHuk97tnnuK0=";
-+    hash = "sha256-GSe33A8U8b6H8TqBra5V7MN3k46RxxM2TiPJenceVjA=";
+   src = fetchFromGitHub {
+     owner = "Blosc";
+     repo = "c-blosc2";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-Ag5541Qf9y91fHvst9NkF+NkPbRam4z+ngjZCTttVNw=";
++    sha256 = "sha256-zrUfDsbgMzexwtB6oAP8keu6NPNAMtUex3g50rdGWa4=";
    };
  
-   # z3 does not provide a dist-info, so python-runtime-deps-check will fail
+   # https://github.com/NixOS/nixpkgs/issues/144170

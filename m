@@ -1,17 +1,20 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "CG-GeisT" <CG-GeisT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Showing "No space left on device" even though clearly having enough space
-Date: Tue, 25 Feb 2025 11:50:07 +0000
-Message-ID: <368739.c2681697687@nixpkgs.nixlore.dev>
-In-Reply-To: <368739@nixpkgs.nixlore.dev>
-References: <368739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alcom: 1.8.2 -> 1.0.1
+Date: Wed, 26 Feb 2025 18:06:14 +0000
+Message-ID: <368786.c2685817406@nixpkgs.nixlore.dev>
+In-Reply-To: <368786@nixpkgs.nixlore.dev>
+References: <368786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368739#issuecomment-2681697687
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368786#issuecomment-2685817406
+X-GitHub-Login: CG-GeisT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have an old and pretty busted battery that I treat as an UPS, so no good advice there. Performance … I don't do that much stuff for performance, and I think even what I do with cpufreq is CPU-generation-specific and done in a way conflicting with what NixOS boot scripts do. 
+> Builds so far, but the issue i hope it would fix is still present. Not sure if thats just a me thing or a common thing, but ALCOM doesnt seem to detect unityhub on its own, and when i press the "Select" button to give it the path by hand, i get this error in the terminal followed by ALCOM crashing. Is this a packaging issue or a software issue? Im on Plasma 6 in case that matters here.
+> 
+> > (ALCOM:56524): GLib-GIO-ERROR **: 16:39:37.867: Settings schema 'org.gtk.Settings.FileChooser' is not installed
+> > Trace/breakpoint trap (core dumped)
 
-As for quality of life — people tell you that application isolation is security. Namespaces are OK but not super good at that from that point of view; but really, you should think of isolation as a quality of life feature. Should this program do anything with sound at all? Should this program think it has only one profile per user? Should this program have network access? Suddenly, all those questions become uniform command-line switches!
+I also had this issue on plasma 6, fixed it by adding wrapGAppsHook to nativeBuildInputs in package.nix

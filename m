@@ -1,15 +1,48 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.habanero: 2.0.0 -> 2.2.0
-Date: Wed, 26 Feb 2025 15:02:16 +0000
-Message-ID: <380015.merged.1740582136@nixpkgs.nixlore.dev>
-In-Reply-To: <380015@nixpkgs.nixlore.dev>
-References: <380015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytest-playwright: 0.6.2 -> 0.7.0
+Date: Wed, 26 Feb 2025 21:16:41 +0000
+Message-ID: <380016.c2686216712@nixpkgs.nixlore.dev>
+In-Reply-To: <380016@nixpkgs.nixlore.dev>
+References: <380016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380016#issuecomment-2686216712
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2f2859ddc345465d64cd0300a246e1b3455ea5f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380016`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- froide
+- froide.dist
+- python312Packages.froide
+- python312Packages.froide.dist
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.django-filingcabinet
+- python312Packages.django-filingcabinet.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- python313Packages.great-tables
+- python313Packages.great-tables.dist
+- python313Packages.pytest-playwright
+- python313Packages.pytest-playwright.dist
+- python313Packages.shiny
+- python313Packages.shiny.dist

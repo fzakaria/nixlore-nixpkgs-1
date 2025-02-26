@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] cosmic-applibrary: 0-unstable-2024-02-09 -> 1.0.0-alpha.6, use libcosmicAppHook and refactor
-Date: Wed, 26 Feb 2025 07:21:22 +0000
-Message-ID: <382935.merged.1740554482@nixpkgs.nixlore.dev>
-In-Reply-To: <382935@nixpkgs.nixlore.dev>
-References: <382935@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ankama-launcher:_3.12.30_=E2=86=92_3.12.35?=
+Date: Wed, 26 Feb 2025 07:38:17 +0000
+Message-ID: <382899.merged.1740555497@nixpkgs.nixlore.dev>
+In-Reply-To: <382899@nixpkgs.nixlore.dev>
+References: <382899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382935
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382899
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4f98e547f69d99859d868060e957f2194cf7f81.
+Merged into master as ba2dd55293f975aabfc5ae699e17a88e62916d23.

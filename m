@@ -1,30 +1,33 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.itk: useLibsFrom stdenv gcc12Stdenv
-Date: Wed, 26 Feb 2025 03:48:23 +0000
-Message-ID: <385166.patch.074f661685cd@nixpkgs.nixlore.dev>
-In-Reply-To: <385166@nixpkgs.nixlore.dev>
-References: <385166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] nixos/auto-upgrade: introduce the concept of desync, for often-failing packages
+Date: Wed, 26 Feb 2025 03:48:30 +0000
+Message-ID: <385143.rc1970859097@nixpkgs.nixlore.dev>
+In-Reply-To: <385143.patch.8ecffc1fc037@nixpkgs.nixlore.dev>
+References: <385143@nixpkgs.nixlore.dev> <385143.patch.8ecffc1fc037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385166/commits/074f661685cd1aaa029870b5b77bbfc1021fcb75
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#discussion_r1970859097
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
+> @@ -174,6 +252,233 @@ in
+> [...]
+> +                  Maximum number of rebuilds and switches that a specific nixpkgs version can stay alive.
+> +
+> +                  No limit if set to `null`.
+> +
+> +                  This defaults to `14` in order to avoid packages silently becoming infinitely old with
+> +                  this module simply enabled.
+> +                '';
+> +                type = lib.types.nullOr lib.types.int;
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fa6c77666d55..390702a189e6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6602,6 +6602,7 @@ self: super: with self; {
-     inherit python numpy;
-     enablePython = true;
-     enableRtk = false;
-+    stdenv = if stdenv.cc.isGNU then pkgs.stdenvAdapters.useLibsFrom stdenv pkgs.gcc12Stdenv else stdenv;
-   });
- 
- 
+```suggestion
+                type = lib.types.nullOr lib.types.ints.positive;
+```
+
+I'm assuming this should either be `unsigned` (>= 0) or `positive` (> 0)?
+
+Also, would it make sense to drop `nullOr` and use `0` to mean "no limit"?

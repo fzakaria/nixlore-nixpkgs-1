@@ -1,15 +1,15 @@
-From: "mattkang" <mattkang@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mdformat-myst: init at 0.2.1
-Date: Sun, 23 Feb 2025 14:55:50 +0000
-Message-ID: <329919.c2676908820@nixpkgs.nixlore.dev>
-In-Reply-To: <329919@nixpkgs.nixlore.dev>
-References: <329919@nixpkgs.nixlore.dev>
+Subject: Re: ebusd scanconfig parameter error on single quote
+Date: Wed, 26 Feb 2025 02:51:08 +0000
+Message-ID: <329720.closed.1740538268@nixpkgs.nixlore.dev>
+In-Reply-To: <329720@nixpkgs.nixlore.dev>
+References: <329720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329919#issuecomment-2676908820
-X-GitHub-Login: mattkang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329720
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @GaetanLepage !
+Closed.

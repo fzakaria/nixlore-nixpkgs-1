@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-tasks: 2.19.0 -> 2.19.1
-Date: Wed, 26 Feb 2025 18:38:32 +0000
-Message-ID: <385326.merged.1740595112@nixpkgs.nixlore.dev>
-In-Reply-To: <385326@nixpkgs.nixlore.dev>
-References: <385326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi-unwrapped: 25.2.11 -> 25.2.26
+Date: Wed, 26 Feb 2025 18:38:37 +0000
+Message-ID: <385283.c2685886569@nixpkgs.nixlore.dev>
+In-Reply-To: <385283@nixpkgs.nixlore.dev>
+References: <385283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385326
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385283#issuecomment-2685886569
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57eb08ddbdfa4286a40223b285fa521e22dec042.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385283`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- yazi
+- yazi-unwrapped

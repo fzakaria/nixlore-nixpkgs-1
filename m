@@ -1,34 +1,43 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_oculante:_0.9.1_=E2=86=92_0.9.2?=
-Date: Wed, 26 Feb 2025 15:04:01 +0000
-Message-ID: <385273@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_oculante:_0.9.1_=E2=86=92_0.9.2?=
+Date: Wed, 26 Feb 2025 15:04:02 +0000
+Message-ID: <385273.patch.a177a6c8a4fa@nixpkgs.nixlore.dev>
+In-Reply-To: <385273@nixpkgs.nixlore.dev>
+References: <385273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385273/commits/a177a6c8a4fa2f45d7ffcb8c29a68d7c18e77ff9
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update `oculante` from 0.9.1 to 0.9.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- No automated tests exist
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/oc/oculante/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385273
-base-commit: b2f2859ddc345465d64cd0300a246e1b3455ea5f
+diff --git a/pkgs/by-name/oc/oculante/package.nix b/pkgs/by-name/oc/oculante/package.nix
+index 8eea4cf1bcaf..d1425c3210a9 100644
+--- a/pkgs/by-name/oc/oculante/package.nix
++++ b/pkgs/by-name/oc/oculante/package.nix
+@@ -23,17 +23,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "oculante";
+-  version = "0.9.1";
++  version = "0.9.2";
+ 
+   src = fetchFromGitHub {
+     owner = "woelper";
+     repo = "oculante";
+     rev = version;
+-    hash = "sha256-6jow0ektqmEcwFEaJgPqhJPs8LlYmPRLE+zqk1T4wDk=";
++    hash = "sha256-3kDrsD24/TNcA7NkwwCHN4ez1bC5MP7g28H3jaO/M7E=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-MQ9nTWRYONZP6ZrMVrwKqbyTpWeyQNzFFcnNzwj1z8M=";
++  cargoHash = "sha256-lksAPT1nuwN5bh3x7+EN4B8ksGtvemt4tbm6/3gqdgE=";
+ 
+   nativeBuildInputs = [
+     cmake

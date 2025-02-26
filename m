@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vector:_0.44.0_=E2=86=92_0.45.0?=
+Subject: Re: [PATCH 0/4] linux_xanmod, linux_xanmod_latest: 2025-02-27
 Date: Wed, 26 Feb 2025 23:26:48 +0000
-Message-ID: <385263.merged.1740612408@nixpkgs.nixlore.dev>
-In-Reply-To: <385263@nixpkgs.nixlore.dev>
-References: <385263@nixpkgs.nixlore.dev>
+Message-ID: <385377.c2686434306@nixpkgs.nixlore.dev>
+In-Reply-To: <385377@nixpkgs.nixlore.dev>
+References: <385377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385263
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385377#issuecomment-2686434306
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ccb1950635a741580d8c274a724a0e6dbd4cad5.
+Both `lts` and `main` were built correctly on my machine under NixOS 24.11.

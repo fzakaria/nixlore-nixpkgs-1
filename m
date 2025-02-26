@@ -1,65 +1,39 @@
-From: "Matei Dibu" <contact@mateidibu.dev>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] nixos/rasdaemon: add package option
-Date: Wed, 26 Feb 2025 15:30:32 +0000
-Message-ID: <385277.patch.f91b6f3581fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] candy-icons: 0-unstable-2025-02-08 -> 0-unstable-2025-02-23
+Date: Wed, 26 Feb 2025 15:30:33 +0000
+Message-ID: <385277.patch.113035f1abae@nixpkgs.nixlore.dev>
 In-Reply-To: <385277@nixpkgs.nixlore.dev>
 References: <385277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/f91b6f3581fc3528cad571ce4a111561d1b9a884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385277/commits/113035f1abaedf4b018cfbff49100d7754f5e7d9
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/hardware/rasdaemon.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/by-name/ca/candy-icons/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/hardware/rasdaemon.nix b/nixos/modules/services/hardware/rasdaemon.nix
-index 53a0780e4e34..cd5b24281f5f 100644
---- a/nixos/modules/services/hardware/rasdaemon.nix
-+++ b/nixos/modules/services/hardware/rasdaemon.nix
-@@ -14,6 +14,8 @@ in
+diff --git a/pkgs/by-name/ca/candy-icons/package.nix b/pkgs/by-name/ca/candy-icons/package.nix
+index d4398af3e19e..8f97a3c3f79d 100644
+--- a/pkgs/by-name/ca/candy-icons/package.nix
++++ b/pkgs/by-name/ca/candy-icons/package.nix
+@@ -8,13 +8,13 @@
  
-     enable = lib.mkEnableOption "RAS logging daemon";
+ stdenvNoCC.mkDerivation {
+   pname = "candy-icons";
+-  version = "0-unstable-2025-02-08";
++  version = "0-unstable-2025-02-23";
  
-+    package = lib.mkPackageOption pkgs "rasdaemon" { };
-+
-     record = lib.mkOption {
-       type = lib.types.bool;
-       default = true;
-@@ -99,7 +101,7 @@ in
-       };
-     };
-     environment.systemPackages =
--      [ pkgs.rasdaemon ]
-+      [ cfg.package ]
-       ++ lib.optionals (cfg.testing) (
-         with pkgs.error-inject;
-         [
-@@ -151,12 +153,12 @@ in
-           StateDirectory = lib.optionalString (cfg.record) "rasdaemon";
+   src = fetchFromGitHub {
+     owner = "EliverLara";
+     repo = "candy-icons";
+-    rev = "19b7c01be70bb29475cd939638972ddbb7a33194";
+-    hash = "sha256-fUQCC4B3+DOxjvX6Fjxy8BBE+piPfbvbKbrIj1Yc6us=";
++    rev = "75e873759d68b0fe3b52c7939edeb83f01db769b";
++    hash = "sha256-tBO8aw4hYe0DxQovdJ39uWhRAQWqR06Prq9XIz1OADk=";
+   };
  
-           ExecStart =
--            "${pkgs.rasdaemon}/bin/rasdaemon --foreground" + lib.optionalString (cfg.record) " --record";
--          ExecStop = "${pkgs.rasdaemon}/bin/rasdaemon --disable";
-+            "${cfg.package}/bin/rasdaemon --foreground" + lib.optionalString (cfg.record) " --record";
-+          ExecStop = "${cfg.package}/bin/rasdaemon --disable";
-           Restart = "on-abort";
- 
-           # src/misc/rasdaemon.service.in shows this:
--          # ExecStartPost = ${pkgs.rasdaemon}/bin/rasdaemon --enable
-+          # ExecStartPost = ${cfg.package}/bin/rasdaemon --enable
-           # but that results in unpredictable existence of the database
-           # and everything seems to be enabled without this...
-         };
-@@ -167,7 +169,7 @@ in
-         wantedBy = [ "multi-user.target" ];
-         serviceConfig = {
-           Type = "oneshot";
--          ExecStart = "${pkgs.rasdaemon}/bin/ras-mc-ctl --register-labels";
-+          ExecStart = "${cfg.package}/bin/ras-mc-ctl --register-labels";
-           RemainAfterExit = true;
-         };
-       };
+   nativeBuildInputs = [ gtk3 ];

@@ -1,56 +1,19 @@
-From: "jennydaman" <jennydaman@users.noreply.github.com>
+From: "z0w13" <z0w13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_inv-sig-helper_0-unstable-2025-02-15_=E2=86=92_?= =?utf-8?q?0-unstable-2025-02-25?=
-Date: Wed, 26 Feb 2025 15:18:19 +0000
-Message-ID: <385276@nixpkgs.nixlore.dev>
+Subject: Re: tmuxPlugins.catppuccin: resulting derivation is older version than version specified in nixpkgs-unstable
+Date: Wed, 26 Feb 2025 15:24:55 +0000
+Message-ID: <385119.c2685400977@nixpkgs.nixlore.dev>
+In-Reply-To: <385119@nixpkgs.nixlore.dev>
+References: <385119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385276
-X-GitHub-Login: jennydaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385119#issuecomment-2685400977
+X-GitHub-Login: z0w13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+I'm assuming that the binary cache does the caching based on the hash, so as a result systems never tried to rebuild the package if they have a binary cache enabled, which is my main theory considering:
 
-- Unstable (25.05)
+> Running the repro on my system with nix build --option substitute false .#catppuccin dus give me a hash mismatch so I assume one of my substituters is caching it incorrectly somehow?
 
-### Package name
-
-inv-sig-helper
-
-### Upstream version
-
-0-unstable-2025-02-25
-
-### Nixpkgs version
-
-0-unstable-2025-02-15
-
-### Changelog
-
-https://github.com/iv-org/inv_sig_helper/pull/64
-
-### Notify maintainers
-
-@GaetanLepage 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/385276
+So with the `hash` not being updated last time, even though the `rev` did, it never got rebuilt for the cache

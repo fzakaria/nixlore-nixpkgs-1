@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] regal: 0.31.0 -> 0.31.1
-Date: Wed, 26 Feb 2025 18:55:25 +0000
-Message-ID: <385163.r2645544883@nixpkgs.nixlore.dev>
+Date: Wed, 26 Feb 2025 18:55:33 +0000
+Message-ID: <385163.merged.1740596133@nixpkgs.nixlore.dev>
 In-Reply-To: <385163@nixpkgs.nixlore.dev>
 References: <385163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385163#pullrequestreview-2645544883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385163
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 879bc41c684c2e790d9f0d614fafd2044b76c8c8.

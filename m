@@ -1,13 +1,13 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/iosched: init module
-Date: Tue, 25 Feb 2025 22:24:57 +0000
-Message-ID: <318600.rc1970628967@nixpkgs.nixlore.dev>
+Date: Wed, 26 Feb 2025 19:07:23 +0000
+Message-ID: <318600.rc1972226476@nixpkgs.nixlore.dev>
 In-Reply-To: <318600.rc1969757954@nixpkgs.nixlore.dev>
 References: <318600@nixpkgs.nixlore.dev> <318600.rc1969757954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318600#discussion_r1970628967
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318600#discussion_r1972226476
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    descriptionClass = "noun";
 > +  };
 
-Do you think it might be useful to have a generic framework for representing udev rules in Nix?
+That sounds like a good idea to me, though not necessarily a very high priority.

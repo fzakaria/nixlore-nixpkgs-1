@@ -1,63 +1,116 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Git: 2.48.1 -> 2.49.0
-Date: Wed, 26 Feb 2025 22:30:56 +0000
-Message-ID: <385402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] git: use make flags for all make calls
+Date: Wed, 26 Feb 2025 22:30:57 +0000
+Message-ID: <385402.patch.571d38332f17@nixpkgs.nixlore.dev>
+In-Reply-To: <385402@nixpkgs.nixlore.dev>
+References: <385402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385402/commits/571d38332f17caf2d7e00de4037233e09ccdf223
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A few changes in addition to the straightforward version bump:
+Rather than have the default stdenv builder call `make` with one set of
+flags, then call `make` with a variety of other flags in the postBuild
+and postInstall phases, build the same list of flags as the stdenv build
+script, then use that flag list as an argument to calls to make.
 
-- Update the src url handling to cope with release candidate version strings. This makes no difference for the actual releases, but made testing the release candidates as they came out easier.
-- Fix git-send-email-honor-PATH.patch to work after the upstream change in <https://github.com/gitster/git/commit/1f010d6bdf756129db13d1367c888aa4153f6d87>.
-- Use make flags in the `postBuild` and `postInstall` hooks in a way that's consistent with how the flags are handled in the main stdenv build phase. This is necessary because the inconsistent handling of `PERL_PATH` flags was causing build failures in this release.
-- Swap out zlib for the newly supported and faster zlib-ng. This adds about 176kiB to the closure size.
-
-Release notes: https://github.com/git/git/blob/v2.49.0/Documentation/RelNotes/2.49.0.adoc
-
-## Things done
-
-- Built:
-  - x86_64-linux
-    - [x] `git`
-    - [x] `git.passthru.tests`
-    - [x] `gitMinimal`
-    - [x] `gitMinimal.passthru.tests`
-    - [x] `gitFull`
-    - [x] `gitFull.passthru.tests`
-    - [x] `gitSVN`
-    - [x] `gitSVN.passthru.tests`
-    - [x] `nixosTests.gitdaemon`
-    - [x] `tests.fetchgit`
-  - aarch64-linux
-    - [x] `git`
-    - [ ] `git.passthru.tests`
-    - [x] `gitMinimal`
-    - [ ] `gitMinimal.passthru.tests`
-    - [ ] `gitFull`
-    - [ ] `gitFull.passthru.tests`
-    - [x] `gitSVN`
-    - [ ] `gitSVN.passthru.tests`
-    - [ ] `nixosTests.gitdaemon`
-    - [x] `tests.fetchgit`
-  - [ ] x86_64-darwin (I don't have access to a test system)
-  - [ ] aarch64-darwin (I don't have access to a test system)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] ~(Package updates) Added a release notes entry if the change is major or breaking~ _no major or breaking changes_
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This means the flags are more consistent across all calls.  In
+particular, that means the documentation build doesn't fail because it
+doesn't have PERL_PATH set when building Git v2.49.0-rc0.  It also means
+more build steps are run using as many cores as are available for the
+main build stages, and the install stages control their parallelism with
+consistent use of the `enableParallelInstalling` flag (which is now also
+enabled).
 ---
+ .../version-management/git/default.nix        | 39 +++++++++++++++----
+ 1 file changed, 31 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385402
-base-commit: 89c4cdde6bb2d9147eecd0d5daa573542592f307
+diff --git a/pkgs/applications/version-management/git/default.nix b/pkgs/applications/version-management/git/default.nix
+index c2a2780cd2a2..5d3f672737bb 100644
+--- a/pkgs/applications/version-management/git/default.nix
++++ b/pkgs/applications/version-management/git/default.nix
+@@ -52,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+   hardeningDisable = [ "format" ];
+ 
+   enableParallelBuilding = true;
++  enableParallelInstalling = true;
+ 
+   patches = [
+     ./docbook2texi.patch
+@@ -129,19 +130,30 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+ 
+-  postBuild = lib.optionalString withManual ''
++  postBuild = ''
++    # Set up the flags array for make in the same way as for the main build
++    # phase from stdenv.
++    local flagsArray=(
++        ''${enableParallelBuilding:+-j''${NIX_BUILD_CORES}}
++        SHELL="$SHELL"
++    )
++    concatTo flagsArray makeFlags makeFlagsArray buildFlags buildFlagsArray
++    echoCmd 'build flags' "''${flagsArray[@]}"
++  '' + lib.optionalString withManual ''
+     # Need to build the main Git documentation before building the
+     # contrib/subtree documentation, as the latter depends on the
+     # asciidoc.conf file created by the former.
+-    make -C Documentation
++    make -C Documentation "''${flagsArray[@]}"
+   '' + ''
+-    make -C contrib/subtree all ${lib.optionalString withManual "doc"}
++    make -C contrib/subtree "''${flagsArray[@]}" all ${lib.optionalString withManual "doc"}
+   '' + lib.optionalString perlSupport ''
+-    make -C contrib/diff-highlight
++    make -C contrib/diff-highlight "''${flagsArray[@]}"
+   '' + lib.optionalString osxkeychainSupport ''
+-    make -C contrib/credential/osxkeychain
++    make -C contrib/credential/osxkeychain "''${flagsArray[@]}"
+   '' + lib.optionalString withLibsecret ''
+-    make -C contrib/credential/libsecret
++    make -C contrib/credential/libsecret "''${flagsArray[@]}"
++  '' + ''
++    unset flagsArray
+   '';
+ 
+ 
+@@ -168,8 +180,17 @@ stdenv.mkDerivation (finalAttrs: {
+         unlink $1 || true
+       }
+ 
++      # Set up the flags array for make in the same way as for the main install
++      # phase from stdenv.
++      local flagsArray=(
++          ''${enableParallelInstalling:+-j''${NIX_BUILD_CORES}}
++          SHELL="$SHELL"
++      )
++      concatTo flagsArray makeFlags makeFlagsArray installFlags installFlagsArray
++      echoCmd 'install flags' "''${flagsArray[@]}"
++
+       # Install git-subtree.
+-      make -C contrib/subtree install ${lib.optionalString withManual "install-doc"}
++      make -C contrib/subtree "''${flagsArray[@]}" install ${lib.optionalString withManual "install-doc"}
+       rm -rf contrib/subtree
+ 
+       # Install contrib stuff.
+@@ -260,7 +281,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+    + lib.optionalString withManual ''
+        # Install man pages
+-       make -j $NIX_BUILD_CORES PERL_PATH="${buildPackages.perl}/bin/perl" cmd-list.made install install-html \
++       make "''${flagsArray[@]}" cmd-list.made install install-html \
+          -C Documentation
+      ''
+ 
+@@ -286,6 +307,8 @@ stdenv.mkDerivation (finalAttrs: {
+     [credential]
+       helper = osxkeychain
+     EOF
++  '' + ''
++    unset flagsArray
+   '';
+ 
+ 

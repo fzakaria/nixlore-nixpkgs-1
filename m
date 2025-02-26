@@ -1,15 +1,26 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frr: add optional grpc support via grpcSupport parameter
-Date: Wed, 26 Feb 2025 21:55:59 +0000
-Message-ID: <373865.merged.1740606959@nixpkgs.nixlore.dev>
-In-Reply-To: <373865@nixpkgs.nixlore.dev>
-References: <373865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polyglot: 3.6->3.6.1
+Date: Wed, 26 Feb 2025 23:41:58 +0000
+Message-ID: <373890.c2686453068@nixpkgs.nixlore.dev>
+In-Reply-To: <373890@nixpkgs.nixlore.dev>
+References: <373890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373865
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373890#issuecomment-2686453068
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bf8c0dea963ad2e0258dcd00ae78706e562e14f.
+Seems like it.
+```console
+$ nix-build -A polyglot --system x86_64-linux
+specified: sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+   got:    sha256-nQScNCkA+eaeL3tcLCec1qIoYO6ct28FLxGp/Cm4nn4=
+```
+
+```console
+$ nix-build -A polyglot --system aarch64-linux
+specified: sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+   got:    sha256-Tlz2I6xE8g3GqKz9N7VXRO0ObE1XOv6IfTrKZmVlscY=
+```

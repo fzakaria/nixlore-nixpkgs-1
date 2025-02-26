@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.jianpu-ly: 1.832 -> 1.839
-Date: Wed, 26 Feb 2025 14:34:14 +0000
-Message-ID: <384548.merged.1740580454@nixpkgs.nixlore.dev>
-In-Reply-To: <384548@nixpkgs.nixlore.dev>
-References: <384548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sentry-native: 0.7.19 -> 0.7.20
+Date: Wed, 26 Feb 2025 15:58:35 +0000
+Message-ID: <384541.r2645024582@nixpkgs.nixlore.dev>
+In-Reply-To: <384541@nixpkgs.nixlore.dev>
+References: <384541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384548
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384541#pullrequestreview-2645024582
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 224b44af9a8cbcc1f9479b4c49be805e34aa7dca.
+Approved.
+
+Reviewed-by: daniel-fahey <daniel-fahey@users.noreply.github.com>

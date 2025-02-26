@@ -1,43 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "heisfer" <heisfer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rewatch: 1.0.10 -> 1.0.12
-Date: Wed, 26 Feb 2025 11:23:14 +0000
-Message-ID: <385224.patch.3a0904d6fbd3@nixpkgs.nixlore.dev>
-In-Reply-To: <385224@nixpkgs.nixlore.dev>
-References: <385224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] volanta: init at 1.10.10
+Date: Wed, 26 Feb 2025 11:28:15 +0000
+Message-ID: <385206.rc1971421999@nixpkgs.nixlore.dev>
+In-Reply-To: <385206.patch.b571e6d98a0d@nixpkgs.nixlore.dev>
+References: <385206@nixpkgs.nixlore.dev> <385206.patch.b571e6d98a0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385224/commits/3a0904d6fbd352bb5454fe5a22e4e67dd9225c39
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385206#discussion_r1971421999
+X-GitHub-Login: heisfer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/rewatch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/vo/volanta/package.nix b/pkgs/by-name/vo/volanta/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  };
+> +  appImageContents = appimageTools.extractType1 { inherit pname version src; };
+> +in
+> +appimageTools.wrapType2 rec {
+> +  inherit pname version src;
+> +  # Installs the .desktop file to the appropriate location so that it can be found by launchers, etc.
+> +  # Note: Volanta needs the env variable APPIMAGE=true to be set in order to work at all.
+> +  extraInstallCommands = ''
 
-diff --git a/pkgs/by-name/re/rewatch/package.nix b/pkgs/by-name/re/rewatch/package.nix
-index d7a9ac7a6031..f73eeb2cad16 100644
---- a/pkgs/by-name/re/rewatch/package.nix
-+++ b/pkgs/by-name/re/rewatch/package.nix
-@@ -7,17 +7,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rewatch";
--  version = "1.0.10";
-+  version = "1.0.12";
- 
-   src = fetchFromGitHub {
-     owner = "rescript-lang";
-     repo = "rewatch";
-     tag = "v${version}";
--    hash = "sha256-9MowIppTEU2+g5T76qoZg2dOFyEo6uUmtZtzvuaqCrg=";
-+    hash = "sha256-UoUL3zeyrs3FdQVyAo0FsuNiPtiITbuNDdEXxWg3yiY=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-129RFd0kbhiaQOxUlnZMVK2bFXe08VBy3keYNlASRtg=";
-+  cargoHash = "sha256-scm2Uv68jN249RH2Fr8ofFjLTOv04wtDKZ5prDl4REU=";
- 
-   doCheck = true;
- 
+This program seems to also support wayland.
+You could add 
+```diff
+{
+  appimageTools,
+  fetchurl,
+  lib,
++  makeWrapper,
+}:
+```
+Above comments:
+`nativeBuildInputs = [ makeWrapper ];`
+and to line 20
+```nix
+wrapProgram $out/bin/volanta \
+        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
+```

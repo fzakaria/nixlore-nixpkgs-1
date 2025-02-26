@@ -1,20 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] usbredir: 0.13.0 -> 0.14.0
-Date: Wed, 26 Feb 2025 19:00:12 +0000
-Message-ID: <385353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] usbredir: 0.13.0 -> 0.14.0
+Date: Wed, 26 Feb 2025 19:00:13 +0000
+Message-ID: <385353.patch.cfe74bf14538@nixpkgs.nixlore.dev>
+In-Reply-To: <385353@nixpkgs.nixlore.dev>
+References: <385353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385353/commits/cfe74bf145386bbdada81000ba40d58b40065ba0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #365786.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 75299a638b82f877634a08bcc2f8b8cab392b2c8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/385353
-base-commit: 180441dc9ac9809148ba62590203397c490d2853
+ pkgs/by-name/us/usbredir/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/us/usbredir/package.nix b/pkgs/by-name/us/usbredir/package.nix
+index d6642ad20b01..c8ba1fd31260 100644
+--- a/pkgs/by-name/us/usbredir/package.nix
++++ b/pkgs/by-name/us/usbredir/package.nix
+@@ -11,14 +11,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "usbredir";
+-  version = "0.13.0";
++  version = "0.14.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "spice";
+     repo = "usbredir";
+     rev = "${pname}-${version}";
+-    sha256 = "sha256-zehf0DkqSSvmatbk/UB1oySjyqiFUYTuIhqb5xKeK7I=";
++    sha256 = "sha256-ShxysMoFSGP/dSIPthwb1Q6htotv7BP9jm09p2Nqdus=";
+   };
+ 
+   nativeBuildInputs = [

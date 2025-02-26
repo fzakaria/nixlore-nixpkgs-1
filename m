@@ -1,19 +1,17 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] poco: 1.13.3 -> 1.14.1; fix build with new poco in dependent packages
-Date: Tue, 25 Feb 2025 23:38:11 +0000
-Message-ID: <383163.r2642699898@nixpkgs.nixlore.dev>
-In-Reply-To: <383163@nixpkgs.nixlore.dev>
-References: <383163@nixpkgs.nixlore.dev>
+Subject: Re: nixos/home-assistant: xiaomi_home ping core dumps cause of capset
+Date: Wed, 26 Feb 2025 00:55:15 +0000
+Message-ID: <383276.c2683624141@nixpkgs.nixlore.dev>
+In-Reply-To: <383276@nixpkgs.nixlore.dev>
+References: <383276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383163#pullrequestreview-2642699898
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383276#issuecomment-2683624141
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/home-assistant/core/blob/bd306abace66a43cd2c42c3be7cdfecc7a6962cf/homeassistant/components/ping/helpers.py#L88-L101 does not explain why `homeassistant_alerts` would cause this.
 
-Changes to Poco and CraftOS-PC lgtm, with the added note that the patch should probably be submitted upstream (the upstream maintainer generally appreciates patches like this, that fix compatibility with bleeding-edge versions of libraries and the like).
-
-Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
+I don't see anything in the `homeassistent_alerts` component requiring the ping component.

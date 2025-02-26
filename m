@@ -1,27 +1,27 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] roomarranger: init at 10.0.1
-Date: Wed, 26 Feb 2025 19:15:38 +0000
-Message-ID: <384740.rc1972240367@nixpkgs.nixlore.dev>
-In-Reply-To: <384740.patch.d6521f550362@nixpkgs.nixlore.dev>
-References: <384740@nixpkgs.nixlore.dev> <384740.patch.d6521f550362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.akonadi: enable support for SQLite and PostgreSQL backends
+Date: Wed, 26 Feb 2025 19:15:45 +0000
+Message-ID: <384804.rc1972240519@nixpkgs.nixlore.dev>
+In-Reply-To: <384804.rc1971005031@nixpkgs.nixlore.dev>
+References: <384804@nixpkgs.nixlore.dev> <384804.rc1971005031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384740#discussion_r1972240367
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384804#discussion_r1972240519
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/roomarranger/package.nix b/pkgs/by-name/ro/roomarranger/package.nix
-> @@ -0,0 +1,78 @@
+> diff --git a/pkgs/kde/gear/akonadi/default.nix b/pkgs/kde/gear/akonadi/default.nix
+> @@ -16,24 +26,35 @@ mkKdeDerivation {
 > [...]
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "roomarranger";
-> +  version = "10.0.1";
-> +
-> +  src = fetchurl {
-> +    url = "https://f000.backblazeb2.com/file/rooarr/rooarr1001-linux64.tar.gz";
+>  
+>    # Hardcoded as a QString, which is UTF-16 so Nix can't pick it up automatically
+>    postFixup = ''
+>      mkdir -p $out/nix-support
+> -    echo "${mariadb}" > $out/nix-support/depends
+> +     ${lib.optionalString (backend == "mysql") "echo '${mariadb}' >> $out/nix-support/depends"}
+> +     ${lib.optionalString (backend == "postgres") "echo '${postgresql}' >> $out/nix-support/depends"}
+> +     ${lib.optionalString (backend == "sqlite") "echo '${sqlite}' >> $out/nix-support/depends"}
 
-This URL looks very bizarre but it is linked from the https://www.roomarranger.com/ homepage.
+i am honestly not sure what its for, so i just did the same as for mysql, but i will remove it later

@@ -1,45 +1,68 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "Tert0" <tert0byte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmatrix: refactor and adopt
-Date: Wed, 26 Feb 2025 09:53:01 +0000
-Message-ID: <385212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmatrix: refactor and adopt
+Date: Wed, 26 Feb 2025 09:53:02 +0000
+Message-ID: <385212.patch.c8847c9f651f@nixpkgs.nixlore.dev>
+In-Reply-To: <385212@nixpkgs.nixlore.dev>
+References: <385212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385212/commits/c8847c9f651f1bd8f234dc3ecd948011ba3bcc83
 X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cm/cmatrix/package.nix | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385212
-base-commit: b016a1c07bdb4123b6abe6b20ff220327b1990b8
+diff --git a/pkgs/by-name/cm/cmatrix/package.nix b/pkgs/by-name/cm/cmatrix/package.nix
+index 756cc96e8987..af5c949c7495 100644
+--- a/pkgs/by-name/cm/cmatrix/package.nix
++++ b/pkgs/by-name/cm/cmatrix/package.nix
+@@ -4,32 +4,38 @@
+   fetchFromGitHub,
+   autoreconfHook,
+   ncurses,
++  versionCheckHook,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "cmatrix";
+   version = "2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "abishekvashok";
+     repo = "cmatrix";
+-    rev = "v${version}";
+-    sha256 = "1h9jz4m4s5l8c3figaq46ja0km1gimrkfxm4dg7mf4s84icmasbm";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-dWlVWSRIE1fPa6R2N3ONL9QJlDQEqxfdYIgWTSr5MsE=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
+   buildInputs = [ ncurses ];
+ 
+-  meta = with lib; {
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "-V";
++  doInstallCheck = true;
++
++  meta = {
+     description = "Simulates the falling characters theme from The Matrix movie";
+-    license = licenses.gpl3;
+     longDescription = ''
+       CMatrix simulates the display from "The Matrix" and is based
+       on the screensaver from the movie's website.
+     '';
+     homepage = "https://github.com/abishekvashok/cmatrix";
++    changelog = "https://github.com/abishekvashok/cmatrix/releases/tag/v${finalAttrs.version}";
+     platforms = ncurses.meta.platforms;
+-    maintainers = [ ];
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ Tert0 ];
+     mainProgram = "cmatrix";
+   };
+-}
++})

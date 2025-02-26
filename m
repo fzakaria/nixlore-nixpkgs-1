@@ -1,41 +1,28 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] basedpyright: 1.27.1 -> 1.28.0
-Date: Wed, 26 Feb 2025 17:19:24 +0000
-Message-ID: <385320.patch.db2b9da243de@nixpkgs.nixlore.dev>
-In-Reply-To: <385320@nixpkgs.nixlore.dev>
-References: <385320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renovate: 39.153.1 -> 39.191.0
+Date: Wed, 26 Feb 2025 17:20:41 +0000
+Message-ID: <385130.c2685713485@nixpkgs.nixlore.dev>
+In-Reply-To: <385130@nixpkgs.nixlore.dev>
+References: <385130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385320/commits/db2b9da243dea3aa349ab1e140aa5f24db6d78c1
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385130#issuecomment-2685713485
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/DetachHead/basedpyright/releases/tag/v1.28.0
+## `nixpkgs-review` result
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385130 --package renovate.passthru.tests --package renovate`
+
 ---
- pkgs/by-name/ba/basedpyright/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ba/basedpyright/package.nix b/pkgs/by-name/ba/basedpyright/package.nix
-index 17925d011d54..2b35e363a5ea 100644
---- a/pkgs/by-name/ba/basedpyright/package.nix
-+++ b/pkgs/by-name/ba/basedpyright/package.nix
-@@ -16,13 +16,13 @@
- 
- buildNpmPackage rec {
-   pname = "basedpyright";
--  version = "1.27.1";
-+  version = "1.28.0";
- 
-   src = fetchFromGitHub {
-     owner = "detachhead";
-     repo = "basedpyright";
-     tag = "v${version}";
--    hash = "sha256-Rl3BcSbTDZERUUOjhf1LXgxni4gB3XiSMMp53OJ7sT8=";
-+    hash = "sha256-2jky/76rcoHTgOQnsaZT5hy+GXvwgJAY4R3RLCpD99c=";
-   };
- 
-   npmDepsHash = "sha256-4EFl0hOI6DcpzcSedanQBOrNbHTxR0G7C8L4+7EnESE=";
+  :white_check_mark: 3 packages built:
+
+- renovate
+- renovate.passthru.tests.version
+- renovate.passthru.tests.vm-test

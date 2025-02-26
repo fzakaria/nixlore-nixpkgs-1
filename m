@@ -1,17 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_oculante:_0.9.1_=E2=86=92_0.9.2?=
-Date: Wed, 26 Feb 2025 22:08:36 +0000
-Message-ID: <385273.c2686317183@nixpkgs.nixlore.dev>
-In-Reply-To: <385273@nixpkgs.nixlore.dev>
-References: <385273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose: 2.33.0 -> 2.33.1
+Date: Wed, 26 Feb 2025 22:09:27 +0000
+Message-ID: <385198.merged.1740607767@nixpkgs.nixlore.dev>
+In-Reply-To: <385198@nixpkgs.nixlore.dev>
+References: <385198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385273#issuecomment-2686317183
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385198
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even after fixing this, tests fail in a clean environment anyhow: `thumbnails::test_thumb` seem to assume a dev environment where someone already looked at `tests/*.{png,webp}`.
-
-Given that upstream seems to be a waste of time to engage with, I might just disable the test and get on with life.
+Merged into master as 247dc49afb101f5e8eb09d2b4bd6d6dceafcf28c.

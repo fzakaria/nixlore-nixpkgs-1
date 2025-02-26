@@ -1,47 +1,112 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rpi-imager: 1.8.5 -> 1.9.0
-Date: Wed, 26 Feb 2025 20:55:57 +0000
-Message-ID: <385381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rpi-imager: 1.8.5 -> 1.9.0
+Date: Wed, 26 Feb 2025 20:55:58 +0000
+Message-ID: <385381.patch.ecae691634ef@nixpkgs.nixlore.dev>
+In-Reply-To: <385381@nixpkgs.nixlore.dev>
+References: <385381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385381/commits/ecae691634efc385db73b551194c05deaa1de7e4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/raspberrypi/rpi-imager/releases/tag/v1.9.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rp/rpi-imager/package.nix | 36 +++++++++++++++-----------
+ 1 file changed, 21 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385381
-base-commit: 93a18509f37ad2a3b544393691be27d5c23ec269
+diff --git a/pkgs/by-name/rp/rpi-imager/package.nix b/pkgs/by-name/rp/rpi-imager/package.nix
+index 3de04bd57cae..14cc7a16434f 100644
+--- a/pkgs/by-name/rp/rpi-imager/package.nix
++++ b/pkgs/by-name/rp/rpi-imager/package.nix
+@@ -7,22 +7,23 @@
+   libarchive,
+   nix-update-script,
+   pkg-config,
+-  qt5,
++  qt6,
+   testers,
+   util-linux,
+   xz,
++  gnutls,
+   enableTelemetry ? false,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rpi-imager";
+-  version = "1.8.5";
++  version = "1.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "raspberrypi";
+     repo = "rpi-imager";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-JrotKMyAgQO3Y5RsFAar9N5/wDpWiBcy8RfvBWDiJMs=";
++    hash = "sha256-7rkoOKG0yMSIgQjqBBFUMgX/4szHn2NXoBR+5PnKlH4=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/src";
+@@ -32,10 +33,16 @@ stdenv.mkDerivation (finalAttrs: {
+   # This patch removes the check.
+   patches = [ ./lsblkCheckFix.patch ];
+ 
++  # avoid duplicate path prefixes
++  postPatch = ''
++    substituteInPlace dependencies/xz-5.6.2/CMakeLists.txt \
++      --replace-fail '\''${D}/' ""
++  '';
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+-    qt5.wrapQtAppsHook
++    qt6.wrapQtAppsHook
+     util-linux
+   ];
+ 
+@@ -43,16 +50,15 @@ stdenv.mkDerivation (finalAttrs: {
+     [
+       curl
+       libarchive
+-      qt5.qtbase
+-      qt5.qtdeclarative
+-      qt5.qtgraphicaleffects
+-      qt5.qtquickcontrols2
+-      qt5.qtsvg
+-      qt5.qttools
++      qt6.qtbase
++      qt6.qtdeclarative
++      qt6.qtsvg
++      qt6.qttools
+       xz
++      gnutls
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isLinux [
+-      qt5.qtwayland
++      qt6.qtwayland
+     ];
+ 
+   # Disable telemetry and update check.
+@@ -69,17 +75,17 @@ stdenv.mkDerivation (finalAttrs: {
+     updateScript = nix-update-script { };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Raspberry Pi Imaging Utility";
+     homepage = "https://github.com/raspberrypi/rpi-imager/";
+     changelog = "https://github.com/raspberrypi/rpi-imager/releases/tag/v${finalAttrs.version}";
+-    license = licenses.asl20;
++    license = lib.licenses.asl20;
+     mainProgram = "rpi-imager";
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       ymarkus
+       anthonyroussel
+     ];
+-    platforms = platforms.all;
++    platforms = lib.platforms.all;
+     # does not build on darwin
+     broken = stdenv.hostPlatform.isDarwin;
+   };

@@ -1,15 +1,17 @@
-From: "siphc" <siphc@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [24.11] pyfa: 2.60.2 -> 2.61.3
-Date: Thu, 27 Feb 2025 04:26:59 +0000
-Message-ID: <383826.closed.1740630419@nixpkgs.nixlore.dev>
-In-Reply-To: <383826@nixpkgs.nixlore.dev>
-References: <383826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-changes: 0.0.68 -> 0.0.75
+Date: Thu, 27 Feb 2025 07:22:46 +0000
+Message-ID: <383963.r2646830689@nixpkgs.nixlore.dev>
+In-Reply-To: <383963@nixpkgs.nixlore.dev>
+References: <383963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383826
-X-GitHub-Login: siphc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383963#pullrequestreview-2646830689
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

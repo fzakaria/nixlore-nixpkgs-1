@@ -1,16 +1,15 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.udev.extraRules doesnt work with udev rules that use uaccess
-Date: Sun, 16 Feb 2025 14:57:00 +0000
-Message-ID: <308681.c2661468606@nixpkgs.nixlore.dev>
-In-Reply-To: <308681@nixpkgs.nixlore.dev>
-References: <308681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] glitchtip: init at 4.0.9
+Date: Thu, 27 Feb 2025 21:00:22 +0000
+Message-ID: <308647.c2689101111@nixpkgs.nixlore.dev>
+In-Reply-To: <308647@nixpkgs.nixlore.dev>
+References: <308647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308681#issuecomment-2661468606
-X-GitHub-Login: mahyarmirrashed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308647#issuecomment-2689101111
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rnhmjoj See https://wiki.archlinux.org/title/Udev#Allowing_regular_users_to_use_devices .
-They seem to already know that it was an issue: https://github.com/systemd/systemd/issues/4288#issuecomment-348166161
+Are you still interested in maintaining this? I'm really looking forward to have this packaged. If you need assistance, I might have some spare time left :)

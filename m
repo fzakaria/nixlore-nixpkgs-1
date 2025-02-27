@@ -1,27 +1,47 @@
-From: "codebam" <codebam@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tenderly: init at 1.6.5
-Date: Thu, 27 Feb 2025 07:12:20 +0000
-Message-ID: <383394.rc1972998017@nixpkgs.nixlore.dev>
-In-Reply-To: <383394.rc1966625319@nixpkgs.nixlore.dev>
-References: <383394@nixpkgs.nixlore.dev> <383394.rc1966625319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powwow: init at 1.2.23
+Date: Thu, 27 Feb 2025 09:32:10 +0000
+Message-ID: <383522.c2687388727@nixpkgs.nixlore.dev>
+In-Reply-To: <383522@nixpkgs.nixlore.dev>
+References: <383522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383394#discussion_r1972998017
-X-GitHub-Login: codebam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383522#issuecomment-2687388727
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/tenderly-cli/package.nix b/pkgs/by-name/te/tenderly-cli/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "Tenderly";
-> +    repo = "tenderly-cli";
-> +    tag = "v${version}";
-> +    hash = "sha256-7l6Od/U8vVZ1oKlmvMAUBQIT78aYwf7q3IjTbpmw1Nk=";
-> +  };
-> +
-> +  doCheck = false;
+## `nixpkgs-review` result
 
-Sorry, I don't know how to do that. How can I disable individual tests?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383522`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- powwow
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- powwow
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- powwow
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- powwow

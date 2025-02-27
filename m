@@ -1,17 +1,27 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pycuda: 2024.1.2 -> 2025.1
-Date: Thu, 27 Feb 2025 00:50:58 +0000
-Message-ID: <385387.r2646280178@nixpkgs.nixlore.dev>
-In-Reply-To: <385387@nixpkgs.nixlore.dev>
-References: <385387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rset: 2.1 -> 3.2
+Date: Thu, 27 Feb 2025 00:51:19 +0000
+Message-ID: <385404.rc1972638419@nixpkgs.nixlore.dev>
+In-Reply-To: <385404.rc1972635222@nixpkgs.nixlore.dev>
+References: <385404@nixpkgs.nixlore.dev> <385404.rc1972635222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385387#pullrequestreview-2646280178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385404#discussion_r1972638419
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/rs/rset/package.nix b/pkgs/by-name/rs/rset/package.nix
+> @@ -1,37 +1,39 @@
+> [...]
+> +      --replace-fail @rinstall@  $out/bin/rinstall \
+> +      --replace-fail @rsub@      $out/bin/rsub
+>  
+>      substituteInPlace execute.c \
+> -      --replace @ssh@     ${openssh}/bin/ssh \
+> -      --replace @ssh-add@ ${openssh}/bin/ssh-add \
+> -      --replace @tar@     ${gnutar}/bin/tar
+> +      --replace-fail @ssh@     ${openssh}/bin/ssh \
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+What is the difference between replace-warn and replace-fail?

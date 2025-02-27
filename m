@@ -1,15 +1,17 @@
-From: "YvanDaSilva" <YvanDaSilva@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bento: 1.5.0 -> 1.5.1
-Date: Thu, 27 Feb 2025 13:02:43 +0000
-Message-ID: <385007.c2687902085@nixpkgs.nixlore.dev>
-In-Reply-To: <385007@nixpkgs.nixlore.dev>
-References: <385007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: 5.5.9 -> 5.5.10
+Date: Thu, 27 Feb 2025 14:08:43 +0000
+Message-ID: <385002.c2688071970@nixpkgs.nixlore.dev>
+In-Reply-To: <385002@nixpkgs.nixlore.dev>
+References: <385002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385007#issuecomment-2687902085
-X-GitHub-Login: YvanDaSilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385002#issuecomment-2688071970
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the merge @NickCao ❤️ appreciate your time.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2275

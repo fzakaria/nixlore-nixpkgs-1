@@ -1,17 +1,17 @@
-From: "d4ilyrun" <d4ilyrun@users.noreply.github.com>
+From: "dennisoderwald" <dennisoderwald@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miru: 5.5.9 -> 5.5.10
-Date: Thu, 27 Feb 2025 15:00:06 +0000
-Message-ID: <385002.r2648080240@nixpkgs.nixlore.dev>
-In-Reply-To: <385002@nixpkgs.nixlore.dev>
-References: <385002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus-ui-canonical: 0.14.6 -> 0.15
+Date: Thu, 27 Feb 2025 15:11:22 +0000
+Message-ID: <385042.c2688251228@nixpkgs.nixlore.dev>
+In-Reply-To: <385042@nixpkgs.nixlore.dev>
+References: <385042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385002#pullrequestreview-2648080240
-X-GitHub-Login: d4ilyrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385042#issuecomment-2688251228
+X-GitHub-Login: dennisoderwald
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@adamcstephens I just upgraded to the latest version of nixpkgs and now my Incus WebUI is broken. When logging in, the logo has disappeared and in addition, the commands for the certificate speak of “lxc” and no longer Incus.
 
-Reviewed-by: d4ilyrun <d4ilyrun@users.noreply.github.com>
+How can I go back to the last working version?

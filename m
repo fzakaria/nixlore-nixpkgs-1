@@ -1,25 +1,26 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "lluchs" <lluchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: 19.2.0 -> 19.2.1
-Date: Thu, 27 Feb 2025 17:11:31 +0000
-Message-ID: <381075.c2688596334@nixpkgs.nixlore.dev>
-In-Reply-To: <381075@nixpkgs.nixlore.dev>
-References: <381075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] canon-cups-ufr2: Rework build script with RPM spec
+Date: Thu, 27 Feb 2025 17:35:29 +0000
+Message-ID: <381315.rc1974056573@nixpkgs.nixlore.dev>
+In-Reply-To: <381315.rc1973931821@nixpkgs.nixlore.dev>
+References: <381315@nixpkgs.nixlore.dev> <381315.rc1973931821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381075#issuecomment-2688596334
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381315#discussion_r1974056573
+X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I just got back from a longer absence and I'll see if I can test this in the near future.
+> diff --git a/pkgs/by-name/ca/canon-cups-ufr2/replace_incorrect_int_with_char.patch b/pkgs/by-name/ca/canon-cups-ufr2/replace_incorrect_int_with_char.patch
+> @@ -0,0 +1,11 @@
+> +--- ./cnrdrvcups-lb-6.00/cngplp/cngplpmod/execjob.c	2024-01-08 04:18:42.000000000 +0100
+> ++++ ./cnrdrvcups-lb-6.00/cngplp/cngplpmod/execjob.c	2024-08-06 17:13:52.234522912 +0200
+> +@@ -1161,7 +1161,7 @@
+> + 			ptr_param += num;
+> + 			list_num += num;
+> + 			if (strlen(ppd_opt->job_result_notice_address) > 0){
+> +-				num = add_param_int(ptr_param, kPPD_Items_CNJobResultNoticeAddress, ppd_opt->job_result_notice_address);
+> ++				num = add_param_char(ptr_param, kPPD_Items_CNJobResultNoticeAddress, ppd_opt->job_result_notice_address);
 
-Excellent, let me know once you got a chance to test, on 24.11 is also good!
-
-> Since this is a patch version I assume there are plans to backport this to 24.11?
-
-@benaryorg No opinion on that so far; generally NixOS policies allow it, and the Ceph release notes mention no special steps necessary for that upgrade, so we could do it. But Ceph is usually very data critical for people, so if anybody objects, we can also choose to not backport it.
-
-> Go ahead if you want to.
-
-See PR #385596
+We only want to replace that single call to `add_param_int`, not any other calls.

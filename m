@@ -1,17 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "waspoza" <waspoza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discrete-scroll: minor fixes
-Date: Thu, 27 Feb 2025 20:36:06 +0000
-Message-ID: <385412.r2649027174@nixpkgs.nixlore.dev>
-In-Reply-To: <385412@nixpkgs.nixlore.dev>
-References: <385412@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_exim:_error_while_starting_the_service:_cannot_create_direc?= =?utf-8?q?tory_=E2=80=98/var/spool/exim=E2=80=99:_Permission_denied?=
+Date: Thu, 27 Feb 2025 20:37:21 +0000
+Message-ID: <385522.c2689059636@nixpkgs.nixlore.dev>
+In-Reply-To: <385522@nixpkgs.nixlore.dev>
+References: <385522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385412#pullrequestreview-2649027174
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385522#issuecomment-2689059636
+X-GitHub-Login: waspoza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 9999years <9999years@users.noreply.github.com>
+In my local mod to exim i used tmpfiles, but this home dir solution looks pretty neat i must admit. :)

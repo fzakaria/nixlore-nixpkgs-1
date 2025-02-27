@@ -1,15 +1,23 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "herrwiese" <herrwiese@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: air-formatter
-Date: Thu, 27 Feb 2025 22:58:19 +0000
-Message-ID: <384760.closed.1740697099@nixpkgs.nixlore.dev>
-In-Reply-To: <384760@nixpkgs.nixlore.dev>
-References: <384760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgmatic: 1.9.5 -> 1.9.12
+Date: Thu, 27 Feb 2025 23:02:13 +0000
+Message-ID: <384909.rc1974467194@nixpkgs.nixlore.dev>
+In-Reply-To: <384909.rc1973460276@nixpkgs.nixlore.dev>
+References: <384909@nixpkgs.nixlore.dev> <384909.rc1973460276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384760
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384909#discussion_r1974467194
+X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/bo/borgmatic/package.nix b/pkgs/by-name/bo/borgmatic/package.nix
+> @@ -40,7 +40,7 @@ python3Packages.buildPythonApplication rec {
+>    # by default only 70.02% coverage is reached
+>    postPatch = ''
+>      substituteInPlace pyproject.toml \
+> -      --replace '--cov-fail-under=100' '--cov-fail-under=70'
+> +      --replace '--cov-fail-under=100' '--cov-fail-under=68'
+
+You're totally right.  I just (half-way) adopted that to the status quo, but of course this should go.

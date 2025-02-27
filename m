@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tailspin: fix build and refactor
-Date: Thu, 27 Feb 2025 01:11:14 +0000
-Message-ID: <385327.r2646302220@nixpkgs.nixlore.dev>
-In-Reply-To: <385327@nixpkgs.nixlore.dev>
-References: <385327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-blackbox-exporter: 0.25.0 -> 0.26.0
+Date: Thu, 27 Feb 2025 01:12:43 +0000
+Message-ID: <385432.r2646303861@nixpkgs.nixlore.dev>
+In-Reply-To: <385432@nixpkgs.nixlore.dev>
+References: <385432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385327#pullrequestreview-2646302220
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385432#pullrequestreview-2646303861
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Reviewed-by: Frostman <Frostman@users.noreply.github.com>

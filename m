@@ -1,50 +1,35 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_roboto:_keep_the_original_font_=E2=80=98modified?= =?utf-8?q?=E2=80=99_timestamp?=
-Date: Thu, 27 Feb 2025 02:53:50 +0000
-Message-ID: <385453@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_roboto:_keep_the_original_font_=E2=80=98modified?= =?utf-8?q?=E2=80=99_timestamp?=
+Date: Thu, 27 Feb 2025 02:53:51 +0000
+Message-ID: <385453.patch.bb8b838a0a1e@nixpkgs.nixlore.dev>
+In-Reply-To: <385453@nixpkgs.nixlore.dev>
+References: <385453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385453/commits/bb8b838a0a1ec195a97d94e488ad804872575738
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the option `--no-recalc-timestamp`, ttx uses the mtime of the font file when generating the
-timestamp (https://github.com/fonttools/fonttools/blob/b86a36fa46383947330f309121ec1b0feaf391ab/Lib/fontTools/ttx.py#L329), resulting in an unreproducible package.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/384579
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Without the option --no-recalc-timestamp, ttx uses the mtime of the font
+file when generating the
+timestamp (https://github.com/fonttools/fonttools/blob/b86a36fa46383947330f309121ec1b0feaf391ab/Lib/fontTools/ttx.py#L329),
+resulting in an unreproducible package.
 ---
+ pkgs/by-name/ro/roboto/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385453
-base-commit: 2aa37bb93fb33769ee887e399313a21b52dce710
+diff --git a/pkgs/by-name/ro/roboto/package.nix b/pkgs/by-name/ro/roboto/package.nix
+index b2b7880f9726..fe4a666fbc6a 100644
+--- a/pkgs/by-name/ro/roboto/package.nix
++++ b/pkgs/by-name/ro/roboto/package.nix
+@@ -30,7 +30,7 @@ stdenvNoCC.mkDerivation rec {
+       ttx -v -o $fontname.xml $file
+       substituteInPlace $fontname.xml \
+         --replace-fail "<usWidthClass value=\"5\"/>" "<usWidthClass value=\"3\"/>"
+-      ttx $fontname.xml -o $fontname.ttf
++      ttx --no-recalc-timestamp $fontname.xml -o $fontname.ttf
+     done
+ 
+     install -Dm644 *.ttf -t $out/share/fonts/truetype

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah-unwrapped: 1.39.0 -> 1.39.1
-Date: Thu, 27 Feb 2025 20:24:20 +0000
-Message-ID: <385429.merged.1740687860@nixpkgs.nixlore.dev>
-In-Reply-To: <385429@nixpkgs.nixlore.dev>
-References: <385429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.modernz: 0.2.5 -> 0.2.6
+Date: Thu, 27 Feb 2025 20:24:45 +0000
+Message-ID: <385423.r2649005897@nixpkgs.nixlore.dev>
+In-Reply-To: <385423@nixpkgs.nixlore.dev>
+References: <385423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385423#pullrequestreview-2649005897
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04a75429ca97e3e32a82052929a0a3c5d2c801bf.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] nixos/auto-upgrade: introduce the concept of desync, for often-failing packages
-Date: Thu, 27 Feb 2025 12:08:14 +0000
-Message-ID: <385143.rc1973453142@nixpkgs.nixlore.dev>
-In-Reply-To: <385143.patch.8ecffc1fc037@nixpkgs.nixlore.dev>
-References: <385143@nixpkgs.nixlore.dev> <385143.patch.8ecffc1fc037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi-unwrapped: 25.2.11 -> 25.2.26
+Date: Thu, 27 Feb 2025 12:08:49 +0000
+Message-ID: <385283.r2647561894@nixpkgs.nixlore.dev>
+In-Reply-To: <385283@nixpkgs.nixlore.dev>
+References: <385283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#discussion_r1973453142
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385283#pullrequestreview-2647561894
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
-> @@ -1,12 +1,84 @@
-> [...]
-> +  modulesPath,
->    pkgs,
->    ...
->  }:
->  let
->    cfg = config.system.autoUpgrade;
-> +  nixpkgs-cfg = config.nixpkgs;
-> +  nixos-rebuild = "${config.system.build.nixos-rebuild}/bin/nixos-rebuild";
+Approved.
 
-```suggestion
-  nixos-rebuild = lib.getExe config.system.build.nixos-rebuild;
-```
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>

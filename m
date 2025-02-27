@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k0sctl: 0.22.0 -> 0.23.0
-Date: Thu, 27 Feb 2025 14:35:38 +0000
-Message-ID: <385562.r2647993478@nixpkgs.nixlore.dev>
-In-Reply-To: <385562@nixpkgs.nixlore.dev>
-References: <385562@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_sqruff_0.20.2_=E2=86=92_0.25.10?=
+Date: Thu, 27 Feb 2025 14:38:04 +0000
+Message-ID: <385565.c2688153433@nixpkgs.nixlore.dev>
+In-Reply-To: <385565@nixpkgs.nixlore.dev>
+References: <385565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385562#pullrequestreview-2647993478
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385565#issuecomment-2688153433
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Duplicated of #385088

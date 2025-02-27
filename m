@@ -1,47 +1,53 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.ray: 2.42.1 -> 2.43.0
-Date: Thu, 27 Feb 2025 22:36:52 +0000
-Message-ID: <385655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.ray: add prefetch.sh script
+Date: Thu, 27 Feb 2025 22:36:53 +0000
+Message-ID: <385655.patch.440a99b8bfc6@nixpkgs.nixlore.dev>
+In-Reply-To: <385655@nixpkgs.nixlore.dev>
+References: <385655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385655/commits/440a99b8bfc6d9e6b0dd6cca83049e88fd85fcd5
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Changelog: https://github.com/ray-project/ray/releases/tag/ray-2.43.0
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/ray/prefetch.sh            | 28 +++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100755 pkgs/development/python-modules/ray/prefetch.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385655
-base-commit: 103327fa5cf350b90bd397060cd8fc7f4d3262fa
+diff --git a/pkgs/development/python-modules/ray/prefetch.sh b/pkgs/development/python-modules/ray/prefetch.sh
+new file mode 100755
+index 000000000000..81276a01783f
+--- /dev/null
++++ b/pkgs/development/python-modules/ray/prefetch.sh
+@@ -0,0 +1,28 @@
++#! /usr/bin/env nix-shell
++#! nix-shell -i sh -p jq
++
++outfile="ray-hashes.nix"
++# Clear file
++echo "" >$outfile
++
++prefetch() {
++    package_attr="python${1}Packages.ray"
++    echo "Fetching hash for $package_attr on $2"
++
++    expr="(import <nixpkgs> { system = \"$2\"; }).$package_attr.src.url"
++    url=$(NIX_PATH=.. nix-instantiate --eval -E "$expr" | jq -r)
++
++    sha256=$(nix-prefetch-url "$url")
++    hash=$(nix hash convert --to sri --hash-algo sha256 "$sha256")
++
++    echo -e "  cp${1} = \"${hash}\";" >>$outfile
++    echo
++}
++
++for system in "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin"; do
++    echo "${system} = {" >>$outfile
++    for python_version in "39" "310" "311" "312"; do
++        prefetch "$python_version" "$system"
++    done
++    echo "};" >>$outfile
++done

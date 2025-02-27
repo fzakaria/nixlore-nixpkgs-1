@@ -1,100 +1,95 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] beets: modernize and disable failing test
-Date: Thu, 27 Feb 2025 16:59:22 +0000
-Message-ID: <385592.c2688565495@nixpkgs.nixlore.dev>
-In-Reply-To: <385592@nixpkgs.nixlore.dev>
-References: <385592@nixpkgs.nixlore.dev>
+Subject: forgejo: changing `stateDir` makes service unable to start
+Date: Thu, 27 Feb 2025 17:02:17 +0000
+Message-ID: <385595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385592#issuecomment-2688565495
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385595
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Stable (24.11)
 
-Command: `nixpkgs-review pr 385592`
+### Describe the bug
 
----
-### `x86_64-linux`
+Using the option `services.forgejo.stateDir` makes the service unable to start. It complains about app.ini being unwritable after trying to access secrets files in `/run/credentials`.
 
-  :white_check_mark: 17 packages built:
+### Steps to reproduce
 
-- beets (beetsPackages.beets, beetsPackages.beets-stable)
-- beets-unstable (beetsPackages.beets-unstable)
-- beets-unstable.dist (beetsPackages.beets-unstable.dist)
-- beets-unstable.doc (beetsPackages.beets-unstable.doc)
-- beets-unstable.man (beetsPackages.beets-unstable.man)
-- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
-- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
-- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
-- beetsPackages.alternatives
-- beetsPackages.alternatives.dist
-- beetsPackages.beets-minimal
-- beetsPackages.beets-minimal.dist
-- beetsPackages.beets-minimal.doc
-- beetsPackages.beets-minimal.man
-- beetsPackages.copyartifacts
-- beetsPackages.copyartifacts.dist
-- supergee
+Set `stateDir` to a different location
 
----
-### `aarch64-linux`
+### Expected behaviour
 
-  :white_check_mark: 8 packages built:
+It works and uses the new statedir.
 
-- beetsPackages.alternatives
-- beetsPackages.alternatives.dist
-- beetsPackages.beets-minimal
-- beetsPackages.beets-minimal.dist
-- beetsPackages.beets-minimal.doc
-- beetsPackages.beets-minimal.man
-- beetsPackages.copyartifacts
-- beetsPackages.copyartifacts.dist
+### Screenshots
 
----
-### `x86_64-darwin`
+_No response_
 
-  :x: 16 packages failed to build:
+### Relevant log output
 
-- beets (beetsPackages.beets, beetsPackages.beets-stable)
-- beets-unstable (beetsPackages.beets-unstable)
-- beets-unstable.dist (beetsPackages.beets-unstable.dist)
-- beets-unstable.doc (beetsPackages.beets-unstable.doc)
-- beets-unstable.man (beetsPackages.beets-unstable.man)
-- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
-- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
-- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
-- beetsPackages.alternatives
-- beetsPackages.alternatives.dist
-- beetsPackages.beets-minimal
-- beetsPackages.beets-minimal.dist
-- beetsPackages.beets-minimal.doc
-- beetsPackages.beets-minimal.man
-- beetsPackages.copyartifacts
-- beetsPackages.copyartifacts.dist
+```console
+Feb 26 14:47:37 uWebServer systemd[1]: Starting Forgejo (Beyond coding. We forge.)...
+Feb 26 14:47:37 uWebServer forgejo-pre-start[1764]: 2025/02/26 14:47:37 ...etting/config_env.go:134:EnvironmentToConfig() [E] Error reading file for FORGEJO__SECURITY__SECRET_KEY__FILE : /run/credentials/forgejo.service/FORGEJO__SECURITY__SECRET_KEY__FILE%!(EXTRA *fs.PathError=open /run/credentials/forgejo.service/FORGEJO__SECURITY__SECRET_KEY__FILE: permission denied)
+Feb 26 14:47:37 uWebServer forgejo-pre-start[1764]: 2025/02/26 14:47:37 ...etting/config_env.go:134:EnvironmentToConfig() [E] Error reading file for FORGEJO__OAUTH2__JWT_SECRET__FILE : /run/credentials/forgejo.service/FORGEJO__OAUTH2__JWT_SECRET__FILE%!(EXTRA *fs.PathError=open /run/credentials/forgejo.service/FORGEJO__OAUTH2__JWT_SECRET__FILE: permission denied)
+Feb 26 14:47:37 uWebServer forgejo-pre-start[1771]: 2025/02/26 14:47:37 .../setting/security.go:100:generateSaveInternalToken() [F] Error saving internal token: failed to save "/media2/forgejo/repos/custom/conf/app.ini": open /media2/forgejo/repos/custom/conf/app.ini: permission denied
+Feb 26 14:47:37 uWebServer systemd[1]: forgejo.service: Control process exited, code=exited, status=1/FAILURE
+Feb 26 14:47:37 uWebServer systemd[1]: forgejo.service: Failed with result 'exit-code'.
+Feb 26 14:47:37 uWebServer systemd[1]: Failed to start Forgejo (Beyond coding. We forge.).
+```
+
+### Additional context
+
+I ran out of space on my main disk, necessitating this.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.11, NixOS, 24.11 (Vicuna), 24.11.20250223.04ef94c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.92.0
+System type: x86_64-linux
+Additional system types: aarch64-linux, i686-linux, riscv64-linux, x86_64-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/krutonium/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/krutonium/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/krutonium/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/krutonium/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/5scf0nbm0j6b2g4szwc4wkymgdzpk6b2-lix-2.92.0/share`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/qxm3knblqapg1463b1pwjn7isla5v164-source`
+
+### Notify maintainers
+
+@emilylange 
+@urandom2 
+@bendlas 
+@adamcstephens 
+@NyCodeGHG 
+@pyrox0 
 
 ---
-### `aarch64-darwin`
 
-  :x: 16 packages failed to build:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- beets (beetsPackages.beets, beetsPackages.beets-stable)
-- beets-unstable (beetsPackages.beets-unstable)
-- beets-unstable.dist (beetsPackages.beets-unstable.dist)
-- beets-unstable.doc (beetsPackages.beets-unstable.doc)
-- beets-unstable.man (beetsPackages.beets-unstable.man)
-- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
-- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
-- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
-- beetsPackages.alternatives
-- beetsPackages.alternatives.dist
-- beetsPackages.beets-minimal
-- beetsPackages.beets-minimal.dist
-- beetsPackages.beets-minimal.doc
-- beetsPackages.beets-minimal.man
-- beetsPackages.copyartifacts
-- beetsPackages.copyartifacts.dist
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/385595

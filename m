@@ -1,350 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.{oslo-{concurrency,utils},swift}: use libredirect.hook
-Date: Thu, 27 Feb 2025 22:55:45 +0000
-Message-ID: <385605.c2689297760@nixpkgs.nixlore.dev>
-In-Reply-To: <385605@nixpkgs.nixlore.dev>
-References: <385605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.aiohomeconnect: 0.13.0 -> 0.15.1
+Date: Thu, 27 Feb 2025 22:56:52 +0000
+Message-ID: <385661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385605#issuecomment-2689297760
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385661
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/MartinHjelmare/aiohomeconnect/compare/refs/tags/v0.13.0...v0.15.1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/MartinHjelmare/aiohomeconnect/blob/refs/tags/v0.15.1/CHANGELOG.md
 
-Command: `nixpkgs-review pr 385605`
+## Things done
 
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python312Packages.subunit2sql
-- python312Packages.subunit2sql.dist
-
-  :white_check_mark: 71 packages built:
-
-- barbicanclient (python312Packages.python-barbicanclient)
-- barbicanclient.dist (python312Packages.python-barbicanclient.dist)
-- glanceclient (python312Packages.python-glanceclient)
-- glanceclient.dist (python312Packages.python-glanceclient.dist)
-- heatclient (python312Packages.python-heatclient)
-- heatclient.dist (python312Packages.python-heatclient.dist)
-- ironicclient (python312Packages.python-ironicclient)
-- ironicclient.dist (python312Packages.python-ironicclient.dist)
-- magnumclient (python312Packages.python-magnumclient)
-- magnumclient.dist (python312Packages.python-magnumclient.dist)
-- manilaclient (python312Packages.python-manilaclient)
-- manilaclient.dist (python312Packages.python-manilaclient.dist)
-- mistralclient (python312Packages.python-mistralclient)
-- mistralclient.dist (python312Packages.python-mistralclient.dist)
-- openstackclient (python312Packages.python-openstackclient)
-- openstackclient-full
-- openstackclient-full.dist
-- openstackclient.dist (python312Packages.python-openstackclient.dist)
-- python312Packages.keystoneauth1
-- python312Packages.keystoneauth1.dist
-- python312Packages.openstacksdk
-- python312Packages.openstacksdk.dist
-- python312Packages.openstacksdk.man
-- python312Packages.os-client-config
-- python312Packages.os-client-config.dist
-- python312Packages.osc-lib
-- python312Packages.osc-lib.dist
-- python312Packages.osc-placement
-- python312Packages.osc-placement.dist
-- python312Packages.oslo-concurrency
-- python312Packages.oslo-concurrency.dist
-- python312Packages.oslo-db
-- python312Packages.oslo-db.dist
-- python312Packages.oslo-log
-- python312Packages.oslo-log.dist
-- python312Packages.oslo-serialization
-- python312Packages.oslo-serialization.dist
-- python312Packages.oslo-utils
-- python312Packages.oslo-utils.dist
-- python312Packages.osprofiler
-- python312Packages.osprofiler.dist
-- python312Packages.python-aodhclient
-- python312Packages.python-aodhclient.dist
-- python312Packages.python-cinderclient
-- python312Packages.python-cinderclient.dist
-- python312Packages.python-designateclient
-- python312Packages.python-designateclient.dist
-- python312Packages.python-keystoneclient
-- python312Packages.python-keystoneclient.dist
-- python312Packages.python-neutronclient
-- python312Packages.python-neutronclient.dist
-- python312Packages.python-novaclient
-- python312Packages.python-novaclient.dist
-- python312Packages.python-octaviaclient
-- python312Packages.python-octaviaclient.dist
-- swiftclient (python312Packages.python-swiftclient)
-- swiftclient.dist (python312Packages.python-swiftclient.dist)
-- troveclient (python312Packages.python-troveclient)
-- troveclient.dist (python312Packages.python-troveclient.dist)
-- watcherclient (python312Packages.python-watcherclient)
-- watcherclient.dist (python312Packages.python-watcherclient.dist)
-- python312Packages.python-zaqarclient
-- python312Packages.python-zaqarclient.dist
-- zunclient (python312Packages.python-zunclient)
-- zunclient.dist (python312Packages.python-zunclient.dist)
-- python312Packages.swift
-- python312Packages.swift.dist
-- python312Packages.tempest
-- python312Packages.tempest.dist
-- python313Packages.swift
-- python313Packages.swift.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.subunit2sql
-- python312Packages.subunit2sql.dist
-
-  :white_check_mark: 71 packages built:
-
-- barbicanclient (python312Packages.python-barbicanclient)
-- barbicanclient.dist (python312Packages.python-barbicanclient.dist)
-- glanceclient (python312Packages.python-glanceclient)
-- glanceclient.dist (python312Packages.python-glanceclient.dist)
-- heatclient (python312Packages.python-heatclient)
-- heatclient.dist (python312Packages.python-heatclient.dist)
-- ironicclient (python312Packages.python-ironicclient)
-- ironicclient.dist (python312Packages.python-ironicclient.dist)
-- magnumclient (python312Packages.python-magnumclient)
-- magnumclient.dist (python312Packages.python-magnumclient.dist)
-- manilaclient (python312Packages.python-manilaclient)
-- manilaclient.dist (python312Packages.python-manilaclient.dist)
-- mistralclient (python312Packages.python-mistralclient)
-- mistralclient.dist (python312Packages.python-mistralclient.dist)
-- openstackclient (python312Packages.python-openstackclient)
-- openstackclient-full
-- openstackclient-full.dist
-- openstackclient.dist (python312Packages.python-openstackclient.dist)
-- python312Packages.keystoneauth1
-- python312Packages.keystoneauth1.dist
-- python312Packages.openstacksdk
-- python312Packages.openstacksdk.dist
-- python312Packages.openstacksdk.man
-- python312Packages.os-client-config
-- python312Packages.os-client-config.dist
-- python312Packages.osc-lib
-- python312Packages.osc-lib.dist
-- python312Packages.osc-placement
-- python312Packages.osc-placement.dist
-- python312Packages.oslo-concurrency
-- python312Packages.oslo-concurrency.dist
-- python312Packages.oslo-db
-- python312Packages.oslo-db.dist
-- python312Packages.oslo-log
-- python312Packages.oslo-log.dist
-- python312Packages.oslo-serialization
-- python312Packages.oslo-serialization.dist
-- python312Packages.oslo-utils
-- python312Packages.oslo-utils.dist
-- python312Packages.osprofiler
-- python312Packages.osprofiler.dist
-- python312Packages.python-aodhclient
-- python312Packages.python-aodhclient.dist
-- python312Packages.python-cinderclient
-- python312Packages.python-cinderclient.dist
-- python312Packages.python-designateclient
-- python312Packages.python-designateclient.dist
-- python312Packages.python-keystoneclient
-- python312Packages.python-keystoneclient.dist
-- python312Packages.python-neutronclient
-- python312Packages.python-neutronclient.dist
-- python312Packages.python-novaclient
-- python312Packages.python-novaclient.dist
-- python312Packages.python-octaviaclient
-- python312Packages.python-octaviaclient.dist
-- swiftclient (python312Packages.python-swiftclient)
-- swiftclient.dist (python312Packages.python-swiftclient.dist)
-- troveclient (python312Packages.python-troveclient)
-- troveclient.dist (python312Packages.python-troveclient.dist)
-- watcherclient (python312Packages.python-watcherclient)
-- watcherclient.dist (python312Packages.python-watcherclient.dist)
-- python312Packages.python-zaqarclient
-- python312Packages.python-zaqarclient.dist
-- zunclient (python312Packages.python-zunclient)
-- zunclient.dist (python312Packages.python-zunclient.dist)
-- python312Packages.swift
-- python312Packages.swift.dist
-- python312Packages.tempest
-- python312Packages.tempest.dist
-- python313Packages.swift
-- python313Packages.swift.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python312Packages.subunit2sql
-- python312Packages.subunit2sql.dist
-
-  :x: 34 packages failed to build:
-
-- heatclient (python312Packages.python-heatclient)
-- heatclient.dist (python312Packages.python-heatclient.dist)
-- ironicclient (python312Packages.python-ironicclient)
-- ironicclient.dist (python312Packages.python-ironicclient.dist)
-- magnumclient (python312Packages.python-magnumclient)
-- magnumclient.dist (python312Packages.python-magnumclient.dist)
-- manilaclient (python312Packages.python-manilaclient)
-- manilaclient.dist (python312Packages.python-manilaclient.dist)
-- mistralclient (python312Packages.python-mistralclient)
-- mistralclient.dist (python312Packages.python-mistralclient.dist)
-- openstackclient (python312Packages.python-openstackclient)
-- openstackclient-full
-- openstackclient-full.dist
-- openstackclient.dist (python312Packages.python-openstackclient.dist)
-- python312Packages.osc-lib
-- python312Packages.osc-lib.dist
-- python312Packages.osc-placement
-- python312Packages.osc-placement.dist
-- python312Packages.python-aodhclient
-- python312Packages.python-aodhclient.dist
-- python312Packages.python-designateclient
-- python312Packages.python-designateclient.dist
-- python312Packages.python-neutronclient
-- python312Packages.python-neutronclient.dist
-- python312Packages.python-octaviaclient
-- python312Packages.python-octaviaclient.dist
-- troveclient (python312Packages.python-troveclient)
-- troveclient.dist (python312Packages.python-troveclient.dist)
-- watcherclient (python312Packages.python-watcherclient)
-- watcherclient.dist (python312Packages.python-watcherclient.dist)
-- python312Packages.python-zaqarclient
-- python312Packages.python-zaqarclient.dist
-- zunclient (python312Packages.python-zunclient)
-- zunclient.dist (python312Packages.python-zunclient.dist)
-
-  :white_check_mark: 37 packages built:
-
-- barbicanclient (python312Packages.python-barbicanclient)
-- barbicanclient.dist (python312Packages.python-barbicanclient.dist)
-- glanceclient (python312Packages.python-glanceclient)
-- glanceclient.dist (python312Packages.python-glanceclient.dist)
-- python312Packages.keystoneauth1
-- python312Packages.keystoneauth1.dist
-- python312Packages.openstacksdk
-- python312Packages.openstacksdk.dist
-- python312Packages.openstacksdk.man
-- python312Packages.os-client-config
-- python312Packages.os-client-config.dist
-- python312Packages.oslo-concurrency
-- python312Packages.oslo-concurrency.dist
-- python312Packages.oslo-db
-- python312Packages.oslo-db.dist
-- python312Packages.oslo-log
-- python312Packages.oslo-log.dist
-- python312Packages.oslo-serialization
-- python312Packages.oslo-serialization.dist
-- python312Packages.oslo-utils
-- python312Packages.oslo-utils.dist
-- python312Packages.osprofiler
-- python312Packages.osprofiler.dist
-- python312Packages.python-cinderclient
-- python312Packages.python-cinderclient.dist
-- python312Packages.python-keystoneclient
-- python312Packages.python-keystoneclient.dist
-- python312Packages.python-novaclient
-- python312Packages.python-novaclient.dist
-- swiftclient (python312Packages.python-swiftclient)
-- swiftclient.dist (python312Packages.python-swiftclient.dist)
-- python312Packages.swift
-- python312Packages.swift.dist
-- python312Packages.tempest
-- python312Packages.tempest.dist
-- python313Packages.swift
-- python313Packages.swift.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python312Packages.subunit2sql
-- python312Packages.subunit2sql.dist
-
-  :white_check_mark: 71 packages built:
-
-- barbicanclient (python312Packages.python-barbicanclient)
-- barbicanclient.dist (python312Packages.python-barbicanclient.dist)
-- glanceclient (python312Packages.python-glanceclient)
-- glanceclient.dist (python312Packages.python-glanceclient.dist)
-- heatclient (python312Packages.python-heatclient)
-- heatclient.dist (python312Packages.python-heatclient.dist)
-- ironicclient (python312Packages.python-ironicclient)
-- ironicclient.dist (python312Packages.python-ironicclient.dist)
-- magnumclient (python312Packages.python-magnumclient)
-- magnumclient.dist (python312Packages.python-magnumclient.dist)
-- manilaclient (python312Packages.python-manilaclient)
-- manilaclient.dist (python312Packages.python-manilaclient.dist)
-- mistralclient (python312Packages.python-mistralclient)
-- mistralclient.dist (python312Packages.python-mistralclient.dist)
-- openstackclient (python312Packages.python-openstackclient)
-- openstackclient-full
-- openstackclient-full.dist
-- openstackclient.dist (python312Packages.python-openstackclient.dist)
-- python312Packages.keystoneauth1
-- python312Packages.keystoneauth1.dist
-- python312Packages.openstacksdk
-- python312Packages.openstacksdk.dist
-- python312Packages.openstacksdk.man
-- python312Packages.os-client-config
-- python312Packages.os-client-config.dist
-- python312Packages.osc-lib
-- python312Packages.osc-lib.dist
-- python312Packages.osc-placement
-- python312Packages.osc-placement.dist
-- python312Packages.oslo-concurrency
-- python312Packages.oslo-concurrency.dist
-- python312Packages.oslo-db
-- python312Packages.oslo-db.dist
-- python312Packages.oslo-log
-- python312Packages.oslo-log.dist
-- python312Packages.oslo-serialization
-- python312Packages.oslo-serialization.dist
-- python312Packages.oslo-utils
-- python312Packages.oslo-utils.dist
-- python312Packages.osprofiler
-- python312Packages.osprofiler.dist
-- python312Packages.python-aodhclient
-- python312Packages.python-aodhclient.dist
-- python312Packages.python-cinderclient
-- python312Packages.python-cinderclient.dist
-- python312Packages.python-designateclient
-- python312Packages.python-designateclient.dist
-- python312Packages.python-keystoneclient
-- python312Packages.python-keystoneclient.dist
-- python312Packages.python-neutronclient
-- python312Packages.python-neutronclient.dist
-- python312Packages.python-novaclient
-- python312Packages.python-novaclient.dist
-- python312Packages.python-octaviaclient
-- python312Packages.python-octaviaclient.dist
-- swiftclient (python312Packages.python-swiftclient)
-- swiftclient.dist (python312Packages.python-swiftclient.dist)
-- troveclient (python312Packages.python-troveclient)
-- troveclient.dist (python312Packages.python-troveclient.dist)
-- watcherclient (python312Packages.python-watcherclient)
-- watcherclient.dist (python312Packages.python-watcherclient.dist)
-- python312Packages.python-zaqarclient
-- python312Packages.python-zaqarclient.dist
-- zunclient (python312Packages.python-zunclient)
-- zunclient.dist (python312Packages.python-zunclient.dist)
-- python312Packages.swift
-- python312Packages.swift.dist
-- python312Packages.tempest
-- python312Packages.tempest.dist
-- python313Packages.swift
-- python313Packages.swift.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/385661
+base-commit: 32d2826f35a49b9decf7ef40f5904d7c6ee86ecb

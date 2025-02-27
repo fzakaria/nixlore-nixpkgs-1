@@ -1,17 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-webui: 0.5.16 -> 0.5.18
-Date: Thu, 27 Feb 2025 21:10:26 +0000
-Message-ID: <385546.r2649090935@nixpkgs.nixlore.dev>
-In-Reply-To: <385546@nixpkgs.nixlore.dev>
-References: <385546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xkeysnail: fix build
+Date: Thu, 27 Feb 2025 21:10:49 +0000
+Message-ID: <385401.rc1974342001@nixpkgs.nixlore.dev>
+In-Reply-To: <385401.rc1974310558@nixpkgs.nixlore.dev>
+References: <385401@nixpkgs.nixlore.dev> <385401.rc1974310558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385546#pullrequestreview-2649090935
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385401#discussion_r1974342001
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/xk/xkeysnail/package.nix b/pkgs/by-name/xk/xkeysnail/package.nix
+> @@ -1,38 +1,38 @@
+> [...]
+> -    sha256 = "0plcpb4ndzfsd5hj32m0g32swnhyph9sd759cdhhzmjvlq3j8q6p";
+> +    hash = "sha256-12AkB6Zb1g9hY6mcphO8HlquxXigiiFhadr9Zsm6jF4=";
+>    };
+>  
+> -  nativeBuildInputs = [ makeWrapper ];
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/mooz/xkeysnail/pull/181.patch";
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+That's also true, but considerably less likely in my experience. Fortunately(?), all forks on GitHub share a backing repository, so we could refer to the commit on the fork from the upstream repository instead:
+
+```
+https://github.com/mooz/xkeysnail/commit/457ab424fb32c4bfc6e6ea307752a2ce5d77853b.patch
+```

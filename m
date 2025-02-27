@@ -1,17 +1,25 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-atlas-cli: merge previous init pr
-Date: Thu, 27 Feb 2025 21:25:44 +0000
-Message-ID: <385465.r2649118634@nixpkgs.nixlore.dev>
-In-Reply-To: <385465@nixpkgs.nixlore.dev>
-References: <385465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron: simplify usage of headers
+Date: Thu, 27 Feb 2025 21:26:28 +0000
+Message-ID: <385341.rc1974358608@nixpkgs.nixlore.dev>
+In-Reply-To: <385341.rc1974259424@nixpkgs.nixlore.dev>
+References: <385341@nixpkgs.nixlore.dev> <385341.rc1974259424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385465#pullrequestreview-2649118634
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385341#discussion_r1974358608
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/electron/binary/generic.nix b/pkgs/development/tools/electron/binary/generic.nix
+> @@ -86,7 +87,17 @@ let
+>    common = platform: {
+>      inherit pname version meta;
+>      src = fetcher version (get tags platform) (get hashes platform);
+> -    passthru.headers = headersFetcher version hashes.headers;
+> +    passthru =
+> +      let
+> +        headers-packed = headersFetcher version hashes.headers;
 
-Reviewed-by: 9999years <9999years@users.noreply.github.com>
+That's beyond me. The update script is to complex for me.

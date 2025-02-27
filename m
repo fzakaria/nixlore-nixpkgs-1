@@ -1,55 +1,55 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "DarkKronicle" <DarkKronicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] beetsPackages.alternatives: 0.13.0 -> 0.13.1
-Date: Thu, 27 Feb 2025 16:49:02 +0000
-Message-ID: <385592.patch.2b3b74c58e51@nixpkgs.nixlore.dev>
-In-Reply-To: <385592@nixpkgs.nixlore.dev>
-References: <385592@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_swayfx-unwrapped_0.4_=E2=86=92_0.5?=
+Date: Thu, 27 Feb 2025 16:54:41 +0000
+Message-ID: <385593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385592/commits/2b3b74c58e51fd92161ef4a9416f7cb2897bab1e
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385593
+X-GitHub-Login: DarkKronicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/geigerzaehler/beets-alternatives/compare/refs/tags/v0.13.0...v0.13.1
+### Nixpkgs version
 
-Changelog: https://github.com/geigerzaehler/beets-alternatives/blob/v0.13.1/CHANGELOG.md
+- Unstable (25.05)
+
+### Package name
+
+swayfx-unwrapped
+
+### Upstream version
+
+0.5
+
+### Nixpkgs version
+
+0.4
+
+### Changelog
+
+https://github.com/WillPower3309/swayfx/releases/tag/0.5
+
+### Notify maintainers
+
+@RicArch97 
 ---
- pkgs/tools/audio/beets/plugins/alternatives.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/audio/beets/plugins/alternatives.nix b/pkgs/tools/audio/beets/plugins/alternatives.nix
-index bcd35f8de701..4df52d61d45c 100644
---- a/pkgs/tools/audio/beets/plugins/alternatives.nix
-+++ b/pkgs/tools/audio/beets/plugins/alternatives.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "beets-alternatives";
--  version = "0.13.0";
-+  version = "0.13.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     repo = "beets-alternatives";
-     owner = "geigerzaehler";
-     tag = "v${version}";
--    hash = "sha256-i67Bzdh84TuVwcgwo5SgHFp1W04KF3VA6cbrFz82je0=";
-+    hash = "sha256-+LvQC7hYtbJeWJiDEKtSFZaEtnuXZ+4mI75rrX9Sd64=";
-   };
- 
-   nativeBuildInputs = [
-@@ -38,6 +38,12 @@ python3Packages.buildPythonApplication rec {
-       writableTmpDirAsHomeHook
-     ];
- 
-+  disabledTests = [
-+    # ValueError: too many values to unpack (expected 2)
-+    # https://github.com/geigerzaehler/beets-alternatives/issues/122
-+    "test_embed_art"
-+  ];
-+
-   meta = {
-     description = "Beets plugin to manage external files";
-     homepage = "https://github.com/geigerzaehler/beets-alternatives";
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/385593

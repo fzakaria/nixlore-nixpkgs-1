@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastjet-contrib: 1.100 -> 1.101
-Date: Thu, 27 Feb 2025 03:22:25 +0000
-Message-ID: <385445.merged.1740626545@nixpkgs.nixlore.dev>
-In-Reply-To: <385445@nixpkgs.nixlore.dev>
-References: <385445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picolisp: fix darwin build
+Date: Thu, 27 Feb 2025 03:24:14 +0000
+Message-ID: <385459.c2686756937@nixpkgs.nixlore.dev>
+In-Reply-To: <385459@nixpkgs.nixlore.dev>
+References: <385459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385445
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385459#issuecomment-2686756937
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 842fbe3e4a7b65cd10b5edd51498566fb7846ecd.
+Oops - missed `nixfmt`-ing it. Fixing it now… **Edit**: Done.
+
+There are still a few references to `/usr` in the final build, but I don't know enough yet to feel confident trying to fix those.

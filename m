@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "kiike" <kiike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeium: 1.32.1 -> 1.38.0
-Date: Thu, 27 Feb 2025 11:17:23 +0000
-Message-ID: <383062.c2687652746@nixpkgs.nixlore.dev>
-In-Reply-To: <383062@nixpkgs.nixlore.dev>
-References: <383062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joomla: init at 5.2.3
+Date: Thu, 27 Feb 2025 14:10:16 +0000
+Message-ID: <383176.rc1973655366@nixpkgs.nixlore.dev>
+In-Reply-To: <383176.rc1966625661@nixpkgs.nixlore.dev>
+References: <383176@nixpkgs.nixlore.dev> <383176.rc1966625661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383062#issuecomment-2687652746
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383176#discussion_r1973655366
+X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/jo/joomla/package.nix b/pkgs/by-name/jo/joomla/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  sourceRoot = ".";
+> +
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    mkdir $out
+> +    cp -r * $out/
+> +  '';
+
+:sweat_smile: true! Added in the latest commit! Thanks!

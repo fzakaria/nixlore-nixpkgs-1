@@ -1,15 +1,77 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Swarsel" <Swarsel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.rlax: skip failing tests
-Date: Thu, 27 Feb 2025 22:43:47 +0000
-Message-ID: <385584.r2649259319@nixpkgs.nixlore.dev>
-In-Reply-To: <385584@nixpkgs.nixlore.dev>
-References: <385584@nixpkgs.nixlore.dev>
+Subject: swayfx-unwrapped: parsing issue in drag_lock
+Date: Thu, 27 Feb 2025 22:44:17 +0000
+Message-ID: <385658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385584#pullrequestreview-2649259319
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385658
+X-GitHub-Login: Swarsel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`build-system` is not set.
+### Nixpkgs version
+
+- Unstable (25.05)
+
+### Describe the bug
+
+https://github.com/NixOS/nixpkgs/pull/376189 introduced a regression that was introduced in https://github.com/swaywm/sway/commit/bbadf9b8b10d171a6d5196da7716ea50ee7a6062 and fixed in https://github.com/swaywm/sway/pull/8491 where the `drag_lock` option would not be properly parsed.
+
+### Steps to reproduce
+
+- `swaymsg input type:touchpad drag_lock disabled`
+- Check your inputs and notice that `tap_drag_lock` is unchanged, e.g. `swaymsg -t get_inputs --raw | jq '.[] | select(.type=="touchpad")'`
+
+### Expected behaviour
+
+`tap_drag_lock` should be set to `disabled`, but is instead set to `enabled_sticky`
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.13.4, NixOS, 25.05 (Warbler), 25.05.20250224.0196c01`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/nix/store/593xvgv994xlkm5mb7w4p1xxnzrs9wv6-source`
+
+
+
+### Notify maintainers
+
+@RicArch97 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/385658

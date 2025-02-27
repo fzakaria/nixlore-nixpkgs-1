@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python312Packages.mypy-boto3-iotfleetwise: 1.37.0 -> 1.37.2
-Date: Thu, 27 Feb 2025 23:12:48 +0000
-Message-ID: <385667.patch.8c006eb88120@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] python312Packages.mypy-boto3-oam: 1.37.0 -> 1.37.2
+Date: Thu, 27 Feb 2025 23:12:49 +0000
+Message-ID: <385667.patch.39a2150c3ca1@nixpkgs.nixlore.dev>
 In-Reply-To: <385667@nixpkgs.nixlore.dev>
 References: <385667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385667/commits/8c006eb88120d1c7739334c0ed47be71d2f3f814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385667/commits/39a2150c3ca1897cbe719f0318c9bf2d2f5f9da7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index e93c5b372bfb..9c2c406840ad 100644
+index 9c2c406840ad..30bcb8cb4435 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -674,8 +674,8 @@ rec {
-       "sha256-eEq8LDmORpA464IecxTI6FqVIitn3t+t4ElsHkfSAs4=";
+@@ -962,8 +962,8 @@ rec {
+       "sha256-gs9eGyRaZN7Fsl0D5fSqtTiYZ+Exp0s8QW/X8ZR7guA=";
  
-   mypy-boto3-iotfleetwise =
--    buildMypyBoto3Package "iotfleetwise" "1.37.0"
--      "sha256-ViOnoKmbADiCE/xShDF+in4SoORIjM88kZbimPR1Hrk=";
-+    buildMypyBoto3Package "iotfleetwise" "1.37.2"
-+      "sha256-VEXpL5IiyU+M33+s3QctkqbKubPwK0ouag5F1MSpO1Q=";
+   mypy-boto3-oam =
+-    buildMypyBoto3Package "oam" "1.37.0"
+-      "sha256-jdta5Yck9D+l25d8Nf6HCxtvFJb35qSbAe12VApACno=";
++    buildMypyBoto3Package "oam" "1.37.2"
++      "sha256-XJE33wPIGIlSVxrJ3qE09AmFLkYwKR6zWXXtDnEVvSA=";
  
-   mypy-boto3-iotsecuretunneling =
-     buildMypyBoto3Package "iotsecuretunneling" "1.37.0"
+   mypy-boto3-omics =
+     buildMypyBoto3Package "omics" "1.37.0"

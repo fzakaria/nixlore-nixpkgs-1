@@ -1,17 +1,22 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "lukts30" <lukts30@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headscale: 0.25.0 -> 0.25.1
-Date: Thu, 27 Feb 2025 18:33:25 +0000
-Message-ID: <385346.r2648719020@nixpkgs.nixlore.dev>
-In-Reply-To: <385346@nixpkgs.nixlore.dev>
-References: <385346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.guestfs: disable
+Date: Thu, 27 Feb 2025 18:35:11 +0000
+Message-ID: <385536.rc1974139373@nixpkgs.nixlore.dev>
+In-Reply-To: <385536.rc1974121496@nixpkgs.nixlore.dev>
+References: <385536@nixpkgs.nixlore.dev> <385536.rc1974121496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385346#pullrequestreview-2648719020
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385536#discussion_r1974139373
+X-GitHub-Login: lukts30
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/guestfs/default.nix b/pkgs/development/python-modules/guestfs/default.nix
+> @@ -11,6 +12,9 @@ buildPythonPackage rec {
+>    version = "1.40.1";
+>    format = "setuptools";
+>  
+> +  # undefined symbol: PyEval_CallObject
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+ `PyEval_CallObject` is the error when running on NixOS 24.11.20250225.5d7db46 but I do get `PyEval_ThreadsInitialized` when ruining on master.

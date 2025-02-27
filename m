@@ -1,112 +1,51 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rust/cargo/rustPlatform: Override footguns
-Date: Thu, 27 Feb 2025 05:06:16 +0000
-Message-ID: <385473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: 9.2.0 -> 9.2.2
+Date: Thu, 27 Feb 2025 05:09:49 +0000
+Message-ID: <385474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385473
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385474
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Fixes: #385407
 
-- Unstable (25.05)
+The hash seems to have changed between #381882 being committed and now. and it is stuck in staging
 
-### Describe the bug
+https://nixpk.gs/pr-tracker.html?pr=381882
 
-One nice pattern Nix has for overriding derivations is the `pkgs.callPackage ./file.nix { thing = newThing; }`. This often works well. But there is a case it does not work well and nix will actively tell the user to do the wrong thing. This is when using and overriding rustPlatform. I use this a lot at work for cross building and other various things. 
+## Things done
 
-### Steps to reproduce
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-1. Make the simple and obvious implementation
-https://github.com/RossSmyth/rustNixExample/blob/779da1541725677af700105e0e23371ebca3a285/default.nix
-2. In the top level file override the toolchain with nightly or whatever is desired
-https://github.com/RossSmyth/rustNixExample/blob/779da1541725677af700105e0e23371ebca3a285/flake.nix#L28-L30
-3. `nix build`
-4. See a warning
-```nix
-evaluation warning: rustPlatform.rust.rustc is deprecated. Use rustc instead.
-evaluation warning: rustPlatform.rust.cargo is deprecated. Use cargo instead.
-```
-5. Naively make the change it suggestions
-https://github.com/RossSmyth/rustNixExample/commit/0a01ff236d9a80692be5609a9a22947ab4093e39
-6. Build breaks, or worse, silently works for now.
-
-### Expected behaviour
-
-I expect that overriding the rustPlatform does the right thing. I also expect that warnings tell me to do the right thing. But intead the wrong version of rust is added to my build closure (whatever is in nixpkgs), and the rust-overlay is removed.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-nix-diff output:
-
-• The set of input derivation names do not match:
-    - rust-minimal-1.85.0
-    + cargo-1.84.1
-    + rustc-wrapper-1.84.1
-• The environments do not match:
-    nativeBuildInputs=''
-    /nix/store/dns8d2jjqyk3dass4vnvwddsyl9zgc4y-rust-minimal-1.85.0/nix/store/4ranj0rglfp2ggycci9fmnkjc6z7zsd2-rustc-wrapper-1.84.1 /nix/store/dns8d2jjqyk3dass4vnvwddsyl9zgc4y-rust-minimal-1.85.0/nix/store/ac8da0sqpg4pyhzyr0qgl26d5dnpn7qp-cargo-1.84.1
-''
-    src=''
-    /nix/store/64zakclv6yl1a30r77d5iahk8jwa73jy-xwlvsm5ka5cn55j6q3s4wh6df2njyrhx-source/nix/store/3psmj9hk9jl54g4wwilnqayd8s8ba89g-r104qgsabqmjkz2rgvb2zjz7lsyhqgia-source
-''
-```
-
-### Additional context
-
-The alternative is to do
-```nix
-callPackage ./default.nix {
-    inherit rustPlatform;
-    rustc = toolchain;
-    cargo = toolchain;
-}
-```
-or something along those lines. But that's sort of annoying to write, as you write the same thing twice. Also it is definitely a footgun for those unaware. I'm not sure what the best solution is, but the current diagnostics are quite misleading.
-
-### System metadata
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.167.4-microsoft-standard-WSL2, NixOS, 25.05 (Warbler), 25.05.20250218.73cf49b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.12`
- - nixpkgs: `/nix/store/kdynjy1mbgkdg4p196v9gx6ljpf7q4nk-source`
-```
-
-### Notify maintainers
-
-#294432
-#230951 
-@alyssais 
-@Havvy 
-@NixOS/rust
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/385473
+GitHub: https://github.com/NixOS/nixpkgs/pull/385474
+base-commit: 281541f86a4e77519b74faa0371ded25febdab17

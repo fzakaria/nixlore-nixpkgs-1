@@ -1,54 +1,31 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lego.tests: fix the eval
-Date: Thu, 27 Feb 2025 22:21:49 +0000
-Message-ID: <385653.patch.ae3b2edfefe5@nixpkgs.nixlore.dev>
-In-Reply-To: <385653@nixpkgs.nixlore.dev>
-References: <385653@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python313Packages.pymilter:_remove_unused_libre?= =?utf-8?q?direct,_use_substitute=E2=80=A6?=
+Date: Thu, 27 Feb 2025 22:23:37 +0000
+Message-ID: <385606.c2689241048@nixpkgs.nixlore.dev>
+In-Reply-To: <385606@nixpkgs.nixlore.dev>
+References: <385606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385653/commits/ae3b2edfefe5964592f4e1dd4724aaf372063b60
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385606#issuecomment-2689241048
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the eval fails as:
+## `nixpkgs-review` result
 
-    $ nix build --no-link -f. lego.tests
-    error:
-       … while evaluating the attribute 'lego-dns'
-         at pkgs/by-name/le/lego/package.nix:34:5:
-           33|     lego-http = nixosTests.acme.http01-builtin;
-           34|     lego-dns = nixosTests.acme.dns01-builtin;
-             |     ^
-           35|   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-       … while evaluating the attribute 'acme.dns01-builtin'
-         at nixos/tests/all-tests.nix:149:3:
-          148|   aaaaxy = runTest ./aaaaxy.nix;
-          149|   acme = import ./acme/default.nix { inherit runTest; };
-             |   ^
-          150|   acme-dns = handleTest ./acme-dns.nix {};
+Command: `nixpkgs-review pr 385606`
 
-       error: attribute 'dns01-builtin' missing
-       at pkgs/by-name/le/lego/package.nix:34:16:
-           33|     lego-http = nixosTests.acme.http01-builtin;
-           34|     lego-dns = nixosTests.acme.dns01-builtin;
-             |                ^
-           35|   };
 ---
- pkgs/by-name/le/lego/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/le/lego/package.nix b/pkgs/by-name/le/lego/package.nix
-index da4f053d5221..113408fd109c 100644
---- a/pkgs/by-name/le/lego/package.nix
-+++ b/pkgs/by-name/le/lego/package.nix
-@@ -31,6 +31,6 @@ buildGoModule rec {
- 
-   passthru.tests = {
-     lego-http = nixosTests.acme.http01-builtin;
--    lego-dns = nixosTests.acme.dns01-builtin;
-+    lego-dns = nixosTests.acme.dns01;
-   };
- }
+  :white_check_mark: 6 packages built:
+
+- python312Packages.pymilter
+- python312Packages.pymilter.dist
+- python313Packages.pymilter
+- python313Packages.pymilter.dist
+- spf-engine
+- spf-engine.dist

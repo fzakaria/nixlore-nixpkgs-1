@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] testers.testBuildFailure': init
-Date: Thu, 27 Feb 2025 18:32:11 +0000
-Message-ID: <383511.merged.1740681131@nixpkgs.nixlore.dev>
-In-Reply-To: <383511@nixpkgs.nixlore.dev>
-References: <383511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tetris: init at 0.1.6
+Date: Thu, 27 Feb 2025 18:34:25 +0000
+Message-ID: <383351.c2688787964@nixpkgs.nixlore.dev>
+In-Reply-To: <383351@nixpkgs.nixlore.dev>
+References: <383351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383511
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383351#issuecomment-2688787964
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce17d93450ce1e7fe1ee1989bb18e03017a1239b.
+I just have 300+ github notifactions

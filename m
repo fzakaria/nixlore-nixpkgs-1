@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] .editorconfig: Format .bash files like .sh
-Date: Wed, 26 Feb 2025 23:36:19 +0000
-Message-ID: <354885.rc1972582602@nixpkgs.nixlore.dev>
+Date: Thu, 27 Feb 2025 06:35:15 +0000
+Message-ID: <354885.rc1972960616@nixpkgs.nixlore.dev>
 In-Reply-To: <354885.rc1968828182@nixpkgs.nixlore.dev>
 References: <354885@nixpkgs.nixlore.dev> <354885.rc1968828182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354885#discussion_r1972582602
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354885#discussion_r1972960616
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +            cat <<EOF
 > +$attr = import <nix/fetchurl.nix> {
 
-We don’t discourage users from reporting bugs, do we? “Expecting someone here to fix the issue for you” seems like weird phrasing – a patch has already been provided and non‐committers rely on committers to merge any fix they propose regardless. Usually we would consider the default obligation to fix a PR that introduced a regression to reside with the committer who approved and merged it (@Scrumplex in this case).
+> non‐committers rely on committers to merge any fix they propose regardless.
+
+Merge, yes, but anyone can create a PR.

@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hey-mail: init at 1.2.16
-Date: Thu, 27 Feb 2025 10:38:11 +0000
-Message-ID: <378952.merged.1740652691@nixpkgs.nixlore.dev>
-In-Reply-To: <378952@nixpkgs.nixlore.dev>
-References: <378952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/acme: Refactor test suite
+Date: Thu, 27 Feb 2025 22:23:02 +0000
+Message-ID: <378705.c2689240227@nixpkgs.nixlore.dev>
+In-Reply-To: <378705@nixpkgs.nixlore.dev>
+References: <378705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378952
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378705#issuecomment-2689240227
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a41d5b841088847bd534e6e152c33523dacfb0b8.
+229640ed3a1d0a1c637a729f0db1f482c1ee063b `nixos/tests/acme: Refactor test suite` caused a minor eval regression. Proposed the fix as:
+- https://github.com/NixOS/nixpkgs/pull/385653

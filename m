@@ -1,29 +1,38 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "lukts30" <lukts30@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: 19.2.0 -> 19.2.1
-Date: Thu, 27 Feb 2025 19:00:25 +0000
-Message-ID: <381075.c2688845328@nixpkgs.nixlore.dev>
-In-Reply-To: <381075@nixpkgs.nixlore.dev>
-References: <381075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libguestfs-appliance-debian: init at 1.54.1
+Date: Thu, 27 Feb 2025 21:23:58 +0000
+Message-ID: <381224.rc1974355604@nixpkgs.nixlore.dev>
+In-Reply-To: <381224.patch.256b5aa9b0e5@nixpkgs.nixlore.dev>
+References: <381224@nixpkgs.nixlore.dev> <381224.patch.256b5aa9b0e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381075#issuecomment-2688845328
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381224#discussion_r1974355604
+X-GitHub-Login: lukts30
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But Ceph is usually very data critical for people, so if anybody objects, we can also choose to not backport it.
+> diff --git a/pkgs/by-name/li/libguestfs-appliance-debian/package.nix b/pkgs/by-name/li/libguestfs-appliance-debian/package.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +      libguestfs-make-fixed-appliance $out
+> +      ${qemu-utils}/bin/qemu-img convert -f raw -O qcow2 $out/root $out/root.qcow2
+> +      mv $out/root.qcow2 $out/root
+> +
+> +      runHook postBuild
+> +    '';
+> +
+> +    passthru = { inherit debClosures; };
 
-Well, quoting [the Ceph 19.2.1 release notes](https://docs.ceph.com/en/latest/releases/squid/#v19-2-1-squid):
+Rebase is required.
 
-> This is the first backport release in the Squid series. We recommend that all users update to this release.
-
-But I understand the rationale.
-
-Since I would upgrade one (or more) machines to the new version it's easier for me to upgrade to the new Ceph version while keeping them at 24.11 with a temporary overlay and then drop the overlay once it's merged, so I can avoid running Ceph via an overlay as much as possible.
-That however is a Me-issue, not something that should influence the backporting process as a whole.
-For that, see the quote above.
-
----
-
-Either way I'm hoping to get around to it this weekend.
+With that `libguestfs-appliance-debian` can declare to be compatible with newer `libguestfs` and in `libguestfs-with-appliance` only the variable assignment needs to be changed.
+```suggestion
+    passthru = {
+      inherit debClosures;
+      # this v1.52 based appliance is known to work with libguestfs up to 1.54
+      # https://github.com/NixOS/nixpkgs/issues/280881
+      libguestfsCompatible =
+        libguestfs: builtins.compareVersions (lib.versions.majorMinor libguestfs.version) "1.54" <= 0;
+    };
+```

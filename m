@@ -1,22 +1,33 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/doc/immich: init
-Date: Thu, 27 Feb 2025 12:25:51 +0000
-Message-ID: <344300.r2647589416@nixpkgs.nixlore.dev>
-In-Reply-To: <344300@nixpkgs.nixlore.dev>
-References: <344300@nixpkgs.nixlore.dev>
+Date: Thu, 27 Feb 2025 12:30:16 +0000
+Message-ID: <344300.rc1973486391@nixpkgs.nixlore.dev>
+In-Reply-To: <344300.patch.2d4b7ce5e5ee@nixpkgs.nixlore.dev>
+References: <344300@nixpkgs.nixlore.dev> <344300.patch.2d4b7ce5e5ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344300#pullrequestreview-2647589416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344300#discussion_r1973486391
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/web-apps/immich.md b/nixos/modules/services/web-apps/immich.md
+> @@ -0,0 +1,269 @@
+> [...]
+> +In summary, the goal is to replace the `upload/` prefix with the new
+> +*absolute* media location path `TARGET_LOCATION`.
+> +
+> +In order to change these file paths in the database dump, we can use
+> +the following `sed` command:
+> +
+> +```console
+> +# sed "s#upload/(.*)/#$TARGET_LOCATION/\1/#g" ./immich-fixed-search-path.sql > ./immich-final.sql
 
-This guide did not work for my docker-compose based setup and needs to be changed accordingly.
+Oh, right and this didn't work for me at all.
 
-Additionally I think @diogotcorreia's method of modifying the data via SQL feels a little cleaner but OTOH we need to modify the SQL dump anyways for the search path. (Postgres really ought to have a flag to just allow it.)  
-This is not something that needs to be implemented in this PR though.
+@karb94's command worked for me:
 
-Once that is fixed, this looks very good to me and we should have it.
+```suggestion
+# sed -E "s#upload/([^\t]+)/#$TARGET_LOCATION/\1/#g" ./immich-fixed-search-path.sql > ./immich-final.sql
+```

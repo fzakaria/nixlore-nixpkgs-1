@@ -1,22 +1,26 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages: add IPC Cmd
-Date: Thu, 27 Feb 2025 13:01:50 +0000
-Message-ID: <385490.c2687899589@nixpkgs.nixlore.dev>
-In-Reply-To: <385490@nixpkgs.nixlore.dev>
-References: <385490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-anywhere: 1.7.0 -> 1.8.0
+Date: Thu, 27 Feb 2025 13:04:14 +0000
+Message-ID: <385539.c2687905683@nixpkgs.nixlore.dev>
+In-Reply-To: <385539@nixpkgs.nixlore.dev>
+References: <385539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385490#issuecomment-2687899589
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385539#issuecomment-2687905683
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi there, `IPC::Cmd` is a core module shipped with `perl`. So unless you need the newest version, you don't need to package it.
+## `nixpkgs-review` result
 
-```
-$ corelist IPC::Cmd                                                                     
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Data for 2024-06-04
-IPC::Cmd was first released with perl v5.9.5
-```
+Command: `nixpkgs-review pr 385539 --skip-package-regex .*(tensor|torch|webengine).*`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nixos-anywhere

@@ -1,17 +1,19 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.174.6 -> 0.175.5
-Date: Thu, 27 Feb 2025 19:43:41 +0000
-Message-ID: <385589.r2648918991@nixpkgs.nixlore.dev>
-In-Reply-To: <385589@nixpkgs.nixlore.dev>
-References: <385589@nixpkgs.nixlore.dev>
+Subject: Re: forgejo: changing `stateDir` makes service unable to start
+Date: Thu, 27 Feb 2025 19:43:48 +0000
+Message-ID: <385595.c2688952895@nixpkgs.nixlore.dev>
+In-Reply-To: <385595@nixpkgs.nixlore.dev>
+References: <385595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385589#pullrequestreview-2648918991
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385595#issuecomment-2688952895
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I didn't need access to your machine to reproduce, but thank you for the offer. I tried removing the trailing slash from the line where you set `stateDir`, and that seemed to fix it in my test vm, please try that and see if it works!
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+~~Edit: that fixed one problem but seems to have caused another. Looking into this more.~~
+
+Edit 2: ignore previous note, please just try removing the trailing slash and restarting the service, which allows the service to start for me.

@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] lx-music-desktop: 2.9.0 -> 2.10.0
-Date: Thu, 27 Feb 2025 19:08:44 +0000
-Message-ID: <385435.merged.1740683324@nixpkgs.nixlore.dev>
-In-Reply-To: <385435@nixpkgs.nixlore.dev>
-References: <385435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-synapse: 1.124.0 -> 1.125
+Date: Thu, 27 Feb 2025 19:08:54 +0000
+Message-ID: <385068.r2648811309@nixpkgs.nixlore.dev>
+In-Reply-To: <385068@nixpkgs.nixlore.dev>
+References: <385068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385435
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385068#pullrequestreview-2648811309
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 9ebebbbabe670c43a1ff7cecea87d9c413c66e14.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

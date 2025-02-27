@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "rolfschr" <rolfschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.reportlab: 4.2.5 -> 4.3.1
-Date: Wed, 26 Feb 2025 23:29:33 +0000
-Message-ID: <382231.merged.1740612573@nixpkgs.nixlore.dev>
-In-Reply-To: <382231@nixpkgs.nixlore.dev>
-References: <382231@nixpkgs.nixlore.dev>
+Subject: Re: Virtualbox: failed to load libGL.so.1: VERR_FILE_NOT_FOUND
+Date: Thu, 27 Feb 2025 20:33:56 +0000
+Message-ID: <382233.c2689053447@nixpkgs.nixlore.dev>
+In-Reply-To: <382233@nixpkgs.nixlore.dev>
+References: <382233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382231
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382233#issuecomment-2689053447
+X-GitHub-Login: rolfschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3a4264a401361850eb984271124868a6fac2fdd.
+@blitz Could you have a look into this?

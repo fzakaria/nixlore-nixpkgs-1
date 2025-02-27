@@ -1,17 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alcom: 1.8.2 -> 1.0.1
-Date: Thu, 27 Feb 2025 17:55:24 +0000
-Message-ID: <368786.r2648622120@nixpkgs.nixlore.dev>
-In-Reply-To: <368786@nixpkgs.nixlore.dev>
-References: <368786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oci-containers: support rootless containers & healthchecks
+Date: Thu, 27 Feb 2025 18:59:35 +0000
+Message-ID: <368565.merged.1740682775@nixpkgs.nixlore.dev>
+In-Reply-To: <368565@nixpkgs.nixlore.dev>
+References: <368565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368786#pullrequestreview-2648622120
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368565
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>
+Merged into master as 659f9ea390c4ce8e25c784c917219daa84e82ddc.

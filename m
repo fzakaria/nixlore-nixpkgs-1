@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 9.2.0 -> 9.2.2
-Date: Thu, 27 Feb 2025 08:08:30 +0000
-Message-ID: <385474.c2687195860@nixpkgs.nixlore.dev>
-In-Reply-To: <385474@nixpkgs.nixlore.dev>
-References: <385474@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: qemu
+Date: Thu, 27 Feb 2025 08:09:04 +0000
+Message-ID: <385407.c2687197010@nixpkgs.nixlore.dev>
+In-Reply-To: <385407@nixpkgs.nixlore.dev>
+References: <385407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385474#issuecomment-2687195860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385407#issuecomment-2687197010
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Targeting `staging`, as this doesn't seem urgent and lots of NixOS tests would get rebuilt.
+The hash mismatch is now avoided on all branches, after 281541f86a4e77519b74faa0371ded25febdab17

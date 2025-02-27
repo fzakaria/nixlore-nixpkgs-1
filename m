@@ -1,48 +1,17 @@
-From: "Gabor" <gesperon@mac.com>
+From: "Chili-Man" <Chili-Man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lenovo-legion-app: 0.0.18 -> unstable-2025-02-20
-Date: Thu, 27 Feb 2025 16:56:22 +0000
-Message-ID: <385594.patch.cc8d1eeb9f6a@nixpkgs.nixlore.dev>
-In-Reply-To: <385594@nixpkgs.nixlore.dev>
-References: <385594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: 1.10.5 -> 1.11.0
+Date: Thu, 27 Feb 2025 16:57:40 +0000
+Message-ID: <385591.r2648469718@nixpkgs.nixlore.dev>
+In-Reply-To: <385591@nixpkgs.nixlore.dev>
+References: <385591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385594/commits/cc8d1eeb9f6a088e88b1d548335cbc7d328c21e0
-X-GitHub-Login: gesperon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385591#pullrequestreview-2648469718
+X-GitHub-Login: Chili-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/lenovo-legion/app.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/lenovo-legion/app.nix b/pkgs/os-specific/linux/lenovo-legion/app.nix
-index 22aaaab92b8f..86ea88b54618 100644
---- a/pkgs/os-specific/linux/lenovo-legion/app.nix
-+++ b/pkgs/os-specific/linux/lenovo-legion/app.nix
-@@ -8,13 +8,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "lenovo-legion-app";
--  version = "0.0.18";
-+  version = "0.0.19-unstable-2025-02-20";
- 
-   src = fetchFromGitHub {
-     owner = "johnfanv2";
-     repo = "LenovoLegionLinux";
--    rev = "e9c1d8157a7b25e4334d0b1d887338c670e39f6a";
--    hash = "sha256-6JYOTDzz9/flyEDQo1UPjWT5+Cuea5fsdbdc6AooDxU=";
-+    rev = "43f2ad0ea67b69f509a0c5f0254272fe85f3b070";
-+    hash = "sha256-k7CHL59tRjfly1xV+TXjNitkhV7q6qtMhuc+QO5ASkI=";
-   };
- 
-   sourceRoot = "${src.name}/python/legion_linux";
-@@ -33,7 +33,7 @@ python3.pkgs.buildPythonApplication rec {
-     # only fixup application (legion-linux-gui), service (legiond) currently not installed so do not fixup
-     # version
-     substituteInPlace ./setup.cfg \
--      --replace-fail "_VERSION" "${version}"
-+      --replace-fail "_VERSION" "${builtins.head (lib.splitString "-" version)}"
- 
-     # /etc
-     substituteInPlace ./legion_linux/legion.py \
+Reviewed-by: Chili-Man <Chili-Man@users.noreply.github.com>

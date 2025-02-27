@@ -1,18 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xen: build is not reproducible
-Date: Sat, 22 Feb 2025 15:20:26 +0000
-Message-ID: <343389.c2676258813@nixpkgs.nixlore.dev>
-In-Reply-To: <343389@nixpkgs.nixlore.dev>
-References: <343389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rebuilderd: init at 0.22.1
+Date: Thu, 27 Feb 2025 17:51:59 +0000
+Message-ID: <343334.rc1974079673@nixpkgs.nixlore.dev>
+In-Reply-To: <343334.rc1827060420@nixpkgs.nixlore.dev>
+References: <343334@nixpkgs.nixlore.dev> <343334.rc1827060420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343389#issuecomment-2676258813
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343334#discussion_r1974079673
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Xen 4.20 has additional fixes from Debian.
-https://lore.kernel.org/xen-devel/cover.1735585600.git.maxi@daemonizer.de/
+> diff --git a/pkgs/by-name/re/rebuilderd/package.nix b/pkgs/by-name/re/rebuilderd/package.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +      bzip2
+> +      openssl
+> +      shared-mime-info
+> +      sqlite
+> +      xz
+> +      zstd
+> +    ]
+> +    ++ lib.optionals stdenv.isDarwin [
 
-I'll try to get this done with #373294
+Fixed

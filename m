@@ -1,15 +1,26 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_oculante:_0.9.1_=E2=86=92_0.9.2?=
-Date: Thu, 27 Feb 2025 14:32:27 +0000
-Message-ID: <385273.c2688137171@nixpkgs.nixlore.dev>
-In-Reply-To: <385273@nixpkgs.nixlore.dev>
-References: <385273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snyk: 1.1295.3 -> 1.1295.4
+Date: Thu, 27 Feb 2025 14:34:37 +0000
+Message-ID: <385489.c2688143637@nixpkgs.nixlore.dev>
+In-Reply-To: <385489@nixpkgs.nixlore.dev>
+References: <385489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385273#issuecomment-2688137171
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385489#issuecomment-2688143637
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @mkg20001 :heart:
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385489`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- snyk

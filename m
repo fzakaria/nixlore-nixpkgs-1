@@ -1,29 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lenovo-legion-app: 0.0.18 -> unstable-2025-02-20
-Date: Thu, 27 Feb 2025 17:05:08 +0000
-Message-ID: <385594.rc1974003775@nixpkgs.nixlore.dev>
-In-Reply-To: <385594.patch.cc8d1eeb9f6a@nixpkgs.nixlore.dev>
-References: <385594@nixpkgs.nixlore.dev> <385594.patch.cc8d1eeb9f6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ceph: Add benaryorg as co-maintainer
+Date: Thu, 27 Feb 2025 17:10:49 +0000
+Message-ID: <385596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385594#discussion_r1974003775
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385596
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/lenovo-legion/app.nix b/pkgs/os-specific/linux/lenovo-legion/app.nix
-> @@ -6,15 +6,18 @@
-> [...]
->  
-> +let
-> +  prevVersion = "0.0.19";
-> +in
->  python3.pkgs.buildPythonApplication rec {
->    pname = "lenovo-legion-app";
-> -  version = "0.0.18";
-> +  version = "unstable-2025-02-20";
+See https://github.com/NixOS/nixpkgs/pull/381075#issuecomment-2687732295
 
-```suggestion
-  version = "0.0.19-unstable-2025-02-20";
-```
+@benaryorg Has helped with multiple Ceph issues and tests in the past, as well as reviewing version upgrades.
+
+## Things done
+
+- [x] Maintainers-only change
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385596
+base-commit: 15b46a9c5aae323dab8ebafec8d2865a70cd6842

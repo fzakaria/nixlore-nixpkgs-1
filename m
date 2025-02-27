@@ -1,17 +1,17 @@
-From: "pta2002" <pta2002@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/radarr,lidarr,readarr,whisparr,prowlarr: add settings option
-Date: Thu, 27 Feb 2025 12:52:20 +0000
-Message-ID: <384052.r2647683545@nixpkgs.nixlore.dev>
-In-Reply-To: <384052@nixpkgs.nixlore.dev>
-References: <384052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.enum-compat: remove
+Date: Thu, 27 Feb 2025 13:20:39 +0000
+Message-ID: <383874.r2647761275@nixpkgs.nixlore.dev>
+In-Reply-To: <383874@nixpkgs.nixlore.dev>
+References: <383874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384052#pullrequestreview-2647683545
-X-GitHub-Login: pta2002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383874#pullrequestreview-2647761275
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: pta2002 <pta2002@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

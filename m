@@ -1,8 +1,8 @@
 From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: nemo-seahorse
-Date: Thu, 27 Feb 2025 21:01:28 +0000
-Message-ID: <385631.closed.1740690088@nixpkgs.nixlore.dev>
+Date: Thu, 27 Feb 2025 21:01:37 +0000
+Message-ID: <385631.reopened.1740690097@nixpkgs.nixlore.dev>
 In-Reply-To: <385631@nixpkgs.nixlore.dev>
 References: <385631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.

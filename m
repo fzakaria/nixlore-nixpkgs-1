@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: move Connection header to have it for http and location blocks
-Date: Thu, 27 Feb 2025 18:31:11 +0000
-Message-ID: <385322.c2688781305@nixpkgs.nixlore.dev>
-In-Reply-To: <385322@nixpkgs.nixlore.dev>
-References: <385322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.9.2 -> 3.9.3
+Date: Thu, 27 Feb 2025 18:31:55 +0000
+Message-ID: <385167.merged.1740681115@nixpkgs.nixlore.dev>
+In-Reply-To: <385167@nixpkgs.nixlore.dev>
+References: <385167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385322#issuecomment-2688781305
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385167
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can probably move the websocket settings below recommendedProxyConfig. Then the Connection Header should be overwritten, no?
+Merged into master as a425b9daefb550f855ff8d393eb473f0c32dd604.

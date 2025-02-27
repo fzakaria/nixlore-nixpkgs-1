@@ -1,95 +1,55 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen: patch with XSA-467
+Subject: [PATCH 5/6] chromaprint: add pkg-config validation
 Date: Thu, 27 Feb 2025 22:05:15 +0000
-Message-ID: <385642.c2689212125@nixpkgs.nixlore.dev>
-In-Reply-To: <385642@nixpkgs.nixlore.dev>
-References: <385642@nixpkgs.nixlore.dev>
+Message-ID: <385652.patch.4c97e7d59655@nixpkgs.nixlore.dev>
+In-Reply-To: <385652@nixpkgs.nixlore.dev>
+References: <385652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385642#issuecomment-2689212125
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385652/commits/4c97e7d59655177ee84f52a33a86ee1b92d6785e
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385642`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/ch/chromaprint/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-  :fast_forward: 1 package marked as broken and skipped:
-
-- qubes-core-vchan-xen
-
-  :x: 3 packages failed to build:
-
-- htcondor
-- python313Packages.guestfs
-- python313Packages.guestfs.dist
-
-  :white_check_mark: 60 packages built:
-
-- appvm
-- collectd
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- docker-machine-kvm2
-- fdroidserver
-- fdroidserver.dist
-- gnome-boxes
-- libguestfs
-- libguestfs.guestfsd
-- librenms
-- libvirt
-- libvirt-glib
-- libvirt-glib.dev
-- libvirt-glib.devdoc
-- libvmi
-- libvmi.dev
-- libvmi.lib
-- mgmt
-- minikube
-- multipass
-- perl538Packages.SysVirt
-- perl538Packages.SysVirt.devdoc
-- perl540Packages.SysVirt
-- perl540Packages.SysVirt.devdoc
-- prometheus-libvirt-exporter
-- python312Packages.guestfs
-- python312Packages.guestfs.dist
-- python312Packages.libvirt
-- python312Packages.libvirt.dist
-- xen (python312Packages.xen)
-- xen.boot (python312Packages.xen.boot)
-- xen.dev (python312Packages.xen.dev)
-- xen.doc (python312Packages.xen.doc)
-- xen.man (python312Packages.xen.man)
-- python313Packages.libvirt
-- python313Packages.libvirt.dist
-- python313Packages.xen
-- python313Packages.xen.boot
-- python313Packages.xen.dev
-- python313Packages.xen.doc
-- python313Packages.xen.man
-- qemu_xen
-- qemu_xen.debug
-- qemu_xen.doc
-- qemu_xen.ga
-- rubyPackages.ruby-libvirt (rubyPackages_3_3.ruby-libvirt)
-- rubyPackages_3_1.ruby-libvirt
-- rubyPackages_3_2.ruby-libvirt
-- rubyPackages_3_4.ruby-libvirt
-- vagrant
-- virt-manager
-- virt-manager-qt
-- virt-top
-- virt-v2v
-- virt-viewer
-- virtnbdbackup
-- virtnbdbackup.dist
-- xen-guest-agent
+diff --git a/pkgs/by-name/ch/chromaprint/package.nix b/pkgs/by-name/ch/chromaprint/package.nix
+index 88bdec77a49b..742243276234 100644
+--- a/pkgs/by-name/ch/chromaprint/package.nix
++++ b/pkgs/by-name/ch/chromaprint/package.nix
+@@ -9,6 +9,8 @@
+   ffmpeg-headless,
+   darwin,
+   zlib,
++  testers,
++  validatePkgConfig,
+   withExamples ? true,
+   withTools ? true,
+ }:
+@@ -48,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     cmake
+     ninja
++    validatePkgConfig
+   ];
+ 
+   buildInputs =
+@@ -67,12 +70,15 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "BUILD_TOOLS" withTools)
+   ];
+ 
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
+   meta =
+     {
+       homepage = "https://acoustid.org/chromaprint";
+       description = "AcoustID audio fingerprinting library";
+       license = lib.licenses.lgpl21Plus;
+       platforms = lib.platforms.unix;
++      pkgConfigModules = [ "libchromaprint" ];
+     }
+     // lib.attrsets.optionalAttrs withTools {
+       mainProgram = "fpcalc";

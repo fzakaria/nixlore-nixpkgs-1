@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] beets: modernize and disable failing test
-Date: Thu, 27 Feb 2025 23:58:27 +0000
-Message-ID: <385592.rc1974513896@nixpkgs.nixlore.dev>
-In-Reply-To: <385592.rc1974016406@nixpkgs.nixlore.dev>
-References: <385592@nixpkgs.nixlore.dev> <385592.rc1974016406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.nicegui: 2.9.1 -> 2.11.1
+Date: Thu, 27 Feb 2025 23:58:30 +0000
+Message-ID: <385669.r2649358109@nixpkgs.nixlore.dev>
+In-Reply-To: <385669@nixpkgs.nixlore.dev>
+References: <385669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385592#discussion_r1974513896
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385669#pullrequestreview-2649358109
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/beets/common.nix b/pkgs/tools/audio/beets/common.nix
-> @@ -137,14 +138,16 @@ python3Packages.buildPythonApplication {
-> [...]
->        pytestCheckHook
->        pytest-cov
->        mock
->        rarfile
->        responses
-> -    ]
-> +    ])
->      ++ pluginWrapperBins;
+Approved.
 
-Is that what you were thinking of?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

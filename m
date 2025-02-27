@@ -1,76 +1,55 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] beetsPackages.alternatives: modernize
-Date: Thu, 27 Feb 2025 16:49:01 +0000
-Message-ID: <385592.patch.f3060e1468db@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] beetsPackages.alternatives: 0.13.0 -> 0.13.1
+Date: Thu, 27 Feb 2025 16:49:02 +0000
+Message-ID: <385592.patch.2b3b74c58e51@nixpkgs.nixlore.dev>
 In-Reply-To: <385592@nixpkgs.nixlore.dev>
 References: <385592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385592/commits/f3060e1468dbeafeb46f0455ea9ae9de4faee925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385592/commits/2b3b74c58e51fd92161ef4a9416f7cb2897bab1e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/geigerzaehler/beets-alternatives/compare/refs/tags/v0.13.0...v0.13.1
+
+Changelog: https://github.com/geigerzaehler/beets-alternatives/blob/v0.13.1/CHANGELOG.md
 ---
- .../audio/beets/plugins/alternatives.nix      | 29 ++++++++++++-------
- 1 file changed, 18 insertions(+), 11 deletions(-)
+ pkgs/tools/audio/beets/plugins/alternatives.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/audio/beets/plugins/alternatives.nix b/pkgs/tools/audio/beets/plugins/alternatives.nix
-index d2520fcaca63..bcd35f8de701 100644
+index bcd35f8de701..4df52d61d45c 100644
 --- a/pkgs/tools/audio/beets/plugins/alternatives.nix
 +++ b/pkgs/tools/audio/beets/plugins/alternatives.nix
-@@ -3,6 +3,7 @@
-   fetchFromGitHub,
-   beets,
-   python3Packages,
-+  writableTmpDirAsHomeHook,
- }:
+@@ -8,14 +8,14 @@
  
  python3Packages.buildPythonApplication rec {
-@@ -13,28 +14,34 @@ python3Packages.buildPythonApplication rec {
+   pname = "beets-alternatives";
+-  version = "0.13.0";
++  version = "0.13.1";
+   pyproject = true;
+ 
    src = fetchFromGitHub {
      repo = "beets-alternatives";
      owner = "geigerzaehler";
--    rev = "refs/tags/v${version}";
--    sha256 = "sha256-i67Bzdh84TuVwcgwo5SgHFp1W04KF3VA6cbrFz82je0=";
-+    tag = "v${version}";
-+    hash = "sha256-i67Bzdh84TuVwcgwo5SgHFp1W04KF3VA6cbrFz82je0=";
+     tag = "v${version}";
+-    hash = "sha256-i67Bzdh84TuVwcgwo5SgHFp1W04KF3VA6cbrFz82je0=";
++    hash = "sha256-+LvQC7hYtbJeWJiDEKtSFZaEtnuXZ+4mI75rrX9Sd64=";
    };
  
    nativeBuildInputs = [
-     beets
--    python3Packages.poetry-core
-   ];
+@@ -38,6 +38,12 @@ python3Packages.buildPythonApplication rec {
+       writableTmpDirAsHomeHook
+     ];
  
--  nativeCheckInputs = with python3Packages; [
--    pytestCheckHook
--    pytest-cov
--    mock
--    typeguard
-+  dependencies = [
-+    python3Packages.poetry-core
-   ];
--  preCheck = ''
--    export HOME=$(mktemp -d)
--  '';
++  disabledTests = [
++    # ValueError: too many values to unpack (expected 2)
++    # https://github.com/geigerzaehler/beets-alternatives/issues/122
++    "test_embed_art"
++  ];
 +
-+  nativeCheckInputs =
-+    with python3Packages;
-+    [
-+      pytestCheckHook
-+      pytest-cov-stub
-+      mock
-+      typeguard
-+    ]
-+    ++ [
-+      writableTmpDirAsHomeHook
-+    ];
- 
    meta = {
      description = "Beets plugin to manage external files";
      homepage = "https://github.com/geigerzaehler/beets-alternatives";
-+    changelog = "https://github.com/geigerzaehler/beets-alternatives/blob/v${version}/CHANGELOG.md";
-     maintainers = with lib.maintainers; [
-       aszlig
-       lovesegfault

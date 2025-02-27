@@ -1,51 +1,45 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] datasette: Backport setuptools fix & disable broken test
-Date: Thu, 27 Feb 2025 13:50:24 +0000
-Message-ID: <385555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] datasette: Backport setuptools fix & disable broken test
+Date: Thu, 27 Feb 2025 13:50:25 +0000
+Message-ID: <385555.patch.74e1d8f9d27a@nixpkgs.nixlore.dev>
+In-Reply-To: <385555@nixpkgs.nixlore.dev>
+References: <385555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385555/commits/74e1d8f9d27a3eaf56a474c207375929741c958e
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If `setuptools` is not in the dependencies, datasette will fail on startup.
+If `setuptools` is not in the dependencies, datasette will fail on
+startup.
 
-The test is broken, I’m not sure how it was able to be built before, probably works on larger machines than my laptop and is flaky otherwise.
-
-<s>!!! I don’t know which branch to backport this to, there’s a bunch of 24.11 branches to choose from</s> Okay ofborg told me which branch to target
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The test is broken, I’m not sure how it was able to be built before,
+probably works on larger machines than my laptop and is flaky
+otherwise.
 ---
+ pkgs/development/python-modules/datasette/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385555
-base-commit: 7a2a86a4984a527093b104480f9002410b2731de
+diff --git a/pkgs/development/python-modules/datasette/default.nix b/pkgs/development/python-modules/datasette/default.nix
+index 21f2d497ef21..d3afa28bbe72 100644
+--- a/pkgs/development/python-modules/datasette/default.nix
++++ b/pkgs/development/python-modules/datasette/default.nix
+@@ -73,6 +73,7 @@ buildPythonPackage rec {
+     platformdirs
+     pluggy
+     pyyaml
++    setuptools
+     typing-extensions
+     uvicorn
+   ];
+@@ -99,6 +100,8 @@ buildPythonPackage rec {
+   disabledTests = [
+     "facet"
+     "_invalid_database" # checks error message when connecting to invalid database
++    # skip the max_csv_mb test see https://github.com/simonw/datasette/issues/2355
++    "test_max_csv_mb"
+   ];
+ 
+   pythonImportsCheck = [

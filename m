@@ -1,30 +1,20 @@
-From: "minhtrancccp" <minhtrancccp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cloudflare-warp: shell completions unavailable
-Date: Thu, 27 Feb 2025 15:16:04 +0000
-Message-ID: <385573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] raycast: 1.92.1 -> 1.93.0
+Date: Thu, 27 Feb 2025 15:17:07 +0000
+Message-ID: <385574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385573
-X-GitHub-Login: minhtrancccp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385574
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since `warp-cli` supports generating shell completions, it would be great if nixpkgs could generate completions in post-installation
+Bot-based backport to `release-24.11`, triggered by a label in #385267.
 
-`warp-cli help generate-completions`
-```log
-Generate completions for a given shell and print to stdout
-
-Usage: warp-cli generate-completions [OPTIONS] <SHELL>
-
-Arguments:
-  <SHELL>  [possible values: bash, elvish, fish, powershell, zsh]
-
-Options:
-      --no-paginate  Disable automatic pagination
-  -h, --help         Print help
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/385573
+GitHub: https://github.com/NixOS/nixpkgs/pull/385574
+base-commit: 927406c6f0006a0f9a4d6f5a8e45cdeff2596453

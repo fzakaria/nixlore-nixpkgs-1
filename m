@@ -1,88 +1,55 @@
 From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.ogmios: init at 1.3.0
-Date: Thu, 27 Feb 2025 23:58:59 +0000
-Message-ID: <385675.patch.7276d27bb51c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.blockfrost-python: patch version number
+Date: Thu, 27 Feb 2025 23:59:00 +0000
+Message-ID: <385675.patch.41f973ccb160@nixpkgs.nixlore.dev>
 In-Reply-To: <385675@nixpkgs.nixlore.dev>
 References: <385675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385675/commits/7276d27bb51c410244b1f324b3005cc2f850c7ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385675/commits/41f973ccb1609ef92947ad06971aae4e6c1c72e2
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ogmios/default.nix         | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/ogmios/default.nix
+ .../python-modules/blockfrost-python/default.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ogmios/default.nix b/pkgs/development/python-modules/ogmios/default.nix
-new file mode 100644
-index 000000000000..0d412dc76b30
---- /dev/null
-+++ b/pkgs/development/python-modules/ogmios/default.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  hatchling,
-+  setuptools,
-+  # Python deps
-+  cachetools,
-+  cardano-tools,
-+  coloredlogs,
-+  orjson,
-+  pydantic,
-+  websockets,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ogmios";
-+  version = "1.3.0";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    pname = "ogmios";
-+    inherit version;
-+    hash = "sha256-b5L1J9lqHEQmlw7alv5HnpXM0gpE26cGkddEKH5cSU0=";
-+  };
+diff --git a/pkgs/development/python-modules/blockfrost-python/default.nix b/pkgs/development/python-modules/blockfrost-python/default.nix
+index 0c0582290b7e..1f1c3c98e849 100644
+--- a/pkgs/development/python-modules/blockfrost-python/default.nix
++++ b/pkgs/development/python-modules/blockfrost-python/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch2,
+   # Python deps
+   requests,
+   setuptools,
+@@ -20,11 +21,22 @@ buildPythonPackage rec {
+     hash = "sha256-mN26QXxizDR+o2V5C2MlqVEbRns1BTmwZdUnnHNcFzw=";
+   };
+ 
+-  propagatedBuildInputs = [
+-    requests
++  patches = [
++    (fetchpatch2 {
++      name = "blockfrost-python-fix-version";
++      url = "https://github.com/blockfrost/blockfrost-python/commit/02fdc67ff6d1333c0855e740114585852bbfa0bc.patch?full_index=1";
++      hash = "sha256-070tnWxOnVNsCYXmBFo39JUgQDqphdpqx3A9OIuC94U=";
++    })
++  ];
 +
 +  build-system = [
-+    hatchling
-+    setuptools
-+  ];
-+
+     setuptools
+   ];
+ 
 +  dependencies = [
-+    cachetools
-+    cardano-tools
-+    coloredlogs
-+    orjson
-+    pydantic
-+    websockets
++    requests
 +  ];
 +
-+  pythonImportsCheck = [ "ogmios" ];
-+
-+  meta = with lib; {
-+    description = "Python client for Ogmios";
-+    homepage = "https://gitlab.com/viperscience/ogmios-python";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ t4ccer ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dcc17fd29c3c..958af9668ac3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9732,6 +9732,8 @@ self: super: with self; {
+   pythonImportsCheck = [ "blockfrost" ];
  
-   oemthermostat = callPackage ../development/python-modules/oemthermostat { };
- 
-+  ogmios = callPackage ../development/python-modules/ogmios { };
-+
-   okonomiyaki = callPackage ../development/python-modules/okonomiyaki { };
- 
-   okta = callPackage ../development/python-modules/okta { };
+   meta = with lib; {

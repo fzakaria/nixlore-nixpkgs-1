@@ -1,311 +1,49 @@
-From: "emaryn" <197520219+emaryn@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sc-controller: move to pkgs/by-name
-Date: Thu, 27 Feb 2025 16:31:57 +0000
-Message-ID: <385590.patch.e35b8c0b4d0c@nixpkgs.nixlore.dev>
-In-Reply-To: <385590@nixpkgs.nixlore.dev>
-References: <385590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform: 1.10.5 -> 1.11.0
+Date: Thu, 27 Feb 2025 16:42:40 +0000
+Message-ID: <385591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385590/commits/e35b8c0b4d0cc2525c4f0532bd1e8a39f277fe95
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385591
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/sc-controller/package.nix     | 103 ++++++++++++++++++
- .../sc/sc-controller/scc_osd_keyboard.patch   |  21 ++++
- pkgs/misc/drivers/sc-controller/default.nix   | 103 ------------------
- .../sc-controller/scc_osd_keyboard.patch      |  21 ----
- pkgs/top-level/all-packages.nix               |   2 -
- 5 files changed, 124 insertions(+), 126 deletions(-)
- create mode 100644 pkgs/by-name/sc/sc-controller/package.nix
- create mode 100644 pkgs/by-name/sc/sc-controller/scc_osd_keyboard.patch
- delete mode 100644 pkgs/misc/drivers/sc-controller/default.nix
- delete mode 100644 pkgs/misc/drivers/sc-controller/scc_osd_keyboard.patch
+Diff: https://github.com/hashicorp/terraform/compare/v1.10.5...v1.11.0
 
-diff --git a/pkgs/by-name/sc/sc-controller/package.nix b/pkgs/by-name/sc/sc-controller/package.nix
-new file mode 100644
-index 000000000000..9c956bfe15c3
---- /dev/null
-+++ b/pkgs/by-name/sc/sc-controller/package.nix
-@@ -0,0 +1,103 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  wrapGAppsHook3,
-+  gtk3,
-+  gobject-introspection,
-+  libappindicator-gtk3,
-+  librsvg,
-+  bluez,
-+  linuxHeaders,
-+  libX11,
-+  libXext,
-+  libXfixes,
-+  libusb1,
-+  udev,
-+  gtk-layer-shell,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "sc-controller";
-+  version = "0.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "C0rn3j";
-+    repo = "sc-controller";
-+    tag = "v${version}";
-+    hash = "sha256-Zxzka9zM9u7AJxrqh8011plP/HgQK61e6ejKksYfPz0=";
-+  };
-+
-+  nativeBuildInputs = [
-+    wrapGAppsHook3
-+    gobject-introspection
-+  ];
-+
-+  buildInputs = [
-+    gtk3
-+    libappindicator-gtk3
-+    librsvg
-+  ];
-+
-+  dependencies =
-+    with python3Packages;
-+    [
-+      evdev
-+      pygobject3
-+      pylibacl
-+      vdf
-+      ioctl-opt
-+    ]
-+    ++ [
-+      gtk-layer-shell
-+      python3Packages.libusb1
-+    ];
-+
-+  nativeCheckInputs = [
-+    python3Packages.pytestCheckHook
-+    python3Packages.libusb1
-+    python3Packages.toml
-+  ];
-+
-+  patches = [ ./scc_osd_keyboard.patch ];
-+
-+  postPatch = ''
-+    substituteInPlace scc/paths.py --replace sys.prefix "'$out'"
-+    substituteInPlace scc/uinput.py --replace /usr/include ${linuxHeaders}/include
-+    substituteInPlace scc/device_monitor.py --replace "find_library('bluetooth')" "'libbluetooth.so.3'"
-+  '';
-+
-+  LD_LIBRARY_PATH = lib.makeLibraryPath [
-+    libX11
-+    libXext
-+    libXfixes
-+    libusb1
-+    udev
-+    bluez
-+  ];
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : "$LD_LIBRARY_PATH")
-+  '';
-+
-+  postFixup = ''
-+    (
-+      # scc runs these scripts as programs. (See find_binary() in scc/tools.py.)
-+      cd $out/lib/python*/site-packages/scc/x11
-+      patchPythonScript scc-autoswitch-daemon.py
-+      patchPythonScript scc-osd-daemon.py
-+    )
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/C0rn3j/sc-controller";
-+    # donations: https://www.patreon.com/kozec
-+    description = "User-mode driver and GUI for Steam Controller and other controllers";
-+    license = lib.licenses.gpl2Only;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [
-+      orivej
-+      rnhmjoj
-+    ];
-+  };
-+}
-diff --git a/pkgs/by-name/sc/sc-controller/scc_osd_keyboard.patch b/pkgs/by-name/sc/sc-controller/scc_osd_keyboard.patch
-new file mode 100644
-index 000000000000..d27cb76de393
---- /dev/null
-+++ b/pkgs/by-name/sc/sc-controller/scc_osd_keyboard.patch
-@@ -0,0 +1,21 @@
-+diff --git a/scc/bin/scc_osd_keyboard.py b/scc/bin/scc_osd_keyboard.py
-+index 832d6e0..29e0cda 100755
-+--- a/scc/bin/scc_osd_keyboard.py
-++++ b/scc/bin/scc_osd_keyboard.py
-+@@ -5,7 +5,7 @@ def sigint(*a):
-+ 	print("\n*break*")
-+ 	sys.exit(0)
-+ 
-+-if __name__ == "__main__":
-++def main():
-+ 	signal.signal(signal.SIGINT, sigint)
-+ 
-+ 	import gi
-+@@ -23,3 +23,6 @@ if __name__ == "__main__":
-+ 		sys.exit(1)
-+ 	k.run()
-+ 	sys.exit(k.get_exit_code())
-++
-++if __name__ == "__main__":
-++	main()
-+
-diff --git a/pkgs/misc/drivers/sc-controller/default.nix b/pkgs/misc/drivers/sc-controller/default.nix
-deleted file mode 100644
-index 9c956bfe15c3..000000000000
---- a/pkgs/misc/drivers/sc-controller/default.nix
-+++ /dev/null
-@@ -1,103 +0,0 @@
--{
--  lib,
--  python3Packages,
--  fetchFromGitHub,
--  wrapGAppsHook3,
--  gtk3,
--  gobject-introspection,
--  libappindicator-gtk3,
--  librsvg,
--  bluez,
--  linuxHeaders,
--  libX11,
--  libXext,
--  libXfixes,
--  libusb1,
--  udev,
--  gtk-layer-shell,
--}:
--
--python3Packages.buildPythonApplication rec {
--  pname = "sc-controller";
--  version = "0.5.0";
--
--  src = fetchFromGitHub {
--    owner = "C0rn3j";
--    repo = "sc-controller";
--    tag = "v${version}";
--    hash = "sha256-Zxzka9zM9u7AJxrqh8011plP/HgQK61e6ejKksYfPz0=";
--  };
--
--  nativeBuildInputs = [
--    wrapGAppsHook3
--    gobject-introspection
--  ];
--
--  buildInputs = [
--    gtk3
--    libappindicator-gtk3
--    librsvg
--  ];
--
--  dependencies =
--    with python3Packages;
--    [
--      evdev
--      pygobject3
--      pylibacl
--      vdf
--      ioctl-opt
--    ]
--    ++ [
--      gtk-layer-shell
--      python3Packages.libusb1
--    ];
--
--  nativeCheckInputs = [
--    python3Packages.pytestCheckHook
--    python3Packages.libusb1
--    python3Packages.toml
--  ];
--
--  patches = [ ./scc_osd_keyboard.patch ];
--
--  postPatch = ''
--    substituteInPlace scc/paths.py --replace sys.prefix "'$out'"
--    substituteInPlace scc/uinput.py --replace /usr/include ${linuxHeaders}/include
--    substituteInPlace scc/device_monitor.py --replace "find_library('bluetooth')" "'libbluetooth.so.3'"
--  '';
--
--  LD_LIBRARY_PATH = lib.makeLibraryPath [
--    libX11
--    libXext
--    libXfixes
--    libusb1
--    udev
--    bluez
--  ];
--
--  preFixup = ''
--    gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : "$LD_LIBRARY_PATH")
--  '';
--
--  postFixup = ''
--    (
--      # scc runs these scripts as programs. (See find_binary() in scc/tools.py.)
--      cd $out/lib/python*/site-packages/scc/x11
--      patchPythonScript scc-autoswitch-daemon.py
--      patchPythonScript scc-osd-daemon.py
--    )
--  '';
--
--  meta = {
--    homepage = "https://github.com/C0rn3j/sc-controller";
--    # donations: https://www.patreon.com/kozec
--    description = "User-mode driver and GUI for Steam Controller and other controllers";
--    license = lib.licenses.gpl2Only;
--    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [
--      orivej
--      rnhmjoj
--    ];
--  };
--}
-diff --git a/pkgs/misc/drivers/sc-controller/scc_osd_keyboard.patch b/pkgs/misc/drivers/sc-controller/scc_osd_keyboard.patch
-deleted file mode 100644
-index d27cb76de393..000000000000
---- a/pkgs/misc/drivers/sc-controller/scc_osd_keyboard.patch
-+++ /dev/null
-@@ -1,21 +0,0 @@
--diff --git a/scc/bin/scc_osd_keyboard.py b/scc/bin/scc_osd_keyboard.py
--index 832d6e0..29e0cda 100755
----- a/scc/bin/scc_osd_keyboard.py
--+++ b/scc/bin/scc_osd_keyboard.py
--@@ -5,7 +5,7 @@ def sigint(*a):
-- 	print("\n*break*")
-- 	sys.exit(0)
-- 
---if __name__ == "__main__":
--+def main():
-- 	signal.signal(signal.SIGINT, sigint)
-- 
-- 	import gi
--@@ -23,3 +23,6 @@ if __name__ == "__main__":
-- 		sys.exit(1)
-- 	k.run()
-- 	sys.exit(k.get_exit_code())
--+
--+if __name__ == "__main__":
--+	main()
--
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e22f1b8eb576..2fda6830dcd1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17823,8 +17823,6 @@ with pkgs;
- 
-   sane-frontends = callPackage ../applications/graphics/sane/frontends.nix { };
- 
--  sc-controller = callPackage ../misc/drivers/sc-controller {};
--
-   slock = callPackage ../misc/screensavers/slock {
-     conf = config.slock.conf or null;
-   };
+Changelog: https://github.com/hashicorp/terraform/blob/v1.11.0/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385591
+base-commit: 15b46a9c5aae323dab8ebafec8d2865a70cd6842

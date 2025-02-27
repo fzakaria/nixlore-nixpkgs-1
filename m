@@ -1,47 +1,77 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rye: 0.43.0 -> 0.44.0
-Date: Thu, 27 Feb 2025 10:13:39 +0000
-Message-ID: <385517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rye: 0.43.0 -> 0.44.0
+Date: Thu, 27 Feb 2025 10:13:40 +0000
+Message-ID: <385517.patch.93609c09dbcf@nixpkgs.nixlore.dev>
+In-Reply-To: <385517@nixpkgs.nixlore.dev>
+References: <385517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385517/commits/93609c09dbcf7f04e41c7e7e955d95a09e65152a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/mitsuhiko/rye/compare/refs/tags/0.43.0...0.44.0
 
 Changelog: https://github.com/mitsuhiko/rye/releases/tag/0.44.0
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ry/rye/package.nix | 23 ++++++++++++++---------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385517
-base-commit: 20663d550217a51b5967390654b451c3c4ff5272
+diff --git a/pkgs/by-name/ry/rye/package.nix b/pkgs/by-name/ry/rye/package.nix
+index e710dcff70fb..89dc923d09d8 100644
+--- a/pkgs/by-name/ry/rye/package.nix
++++ b/pkgs/by-name/ry/rye/package.nix
+@@ -11,6 +11,7 @@
+   openssl,
+   stdenv,
+ 
++  buildPackages,
+   versionCheckHook,
+ 
+   # passthru
+@@ -19,17 +20,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rye";
+-  version = "0.43.0";
++  version = "0.44.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mitsuhiko";
+     repo = "rye";
+     tag = version;
+-    hash = "sha256-AhHLSEEqfbUGb5roxZukW4Pd8XjOrmQ14Yoi+wUzAk4=";
++    hash = "sha256-K9xad5Odza0Oxz49yMJjqpfh3cCgmWnbAlv069fHV6Q=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-Jfht+6DlaOLoNQaX45bItEaf8E++XWXbwCgI8jojhX0=";
++  cargoHash = "sha256-+gFa8hruXIweFm24XvfhqXZxNLAYKVNX+xBSCdAk54A=";
+ 
+   env = {
+     OPENSSL_NO_VENDOR = 1;
+@@ -44,12 +45,16 @@ rustPlatform.buildRustPackage rec {
+     openssl
+   ];
+ 
+-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-    installShellCompletion --cmd rye \
+-      --bash <($out/bin/rye self completion -s bash) \
+-      --fish <($out/bin/rye self completion -s fish) \
+-      --zsh <($out/bin/rye self completion -s zsh)
+-  '';
++  postInstall =
++    let
++      emulator = stdenv.hostPlatform.emulator buildPackages;
++    in
++    ''
++      installShellCompletion --cmd rye \
++        --bash <(${emulator} $out/bin/rye self completion -s bash) \
++        --fish <(${emulator} $out/bin/rye self completion -s fish) \
++        --zsh <(${emulator} $out/bin/rye self completion -s zsh)
++    '';
+ 
+   checkFlags = [
+     "--skip=utils::test_is_inside_git_work_tree"

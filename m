@@ -2,14 +2,14 @@ From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] video2x: init at 6.4.0
 Date: Thu, 27 Feb 2025 20:36:47 +0000
-Message-ID: <384665.c2689058635@nixpkgs.nixlore.dev>
+Message-ID: <384665.closed.1740688607@nixpkgs.nixlore.dev>
 In-Reply-To: <384665@nixpkgs.nixlore.dev>
 References: <384665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384665#issuecomment-2689058635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384665
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alper-han closing this PR as I made a new one - #385636
+Closed without merging.

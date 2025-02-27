@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exo: 0.0.10-alpha -> 0.0.14-alpha
-Date: Thu, 27 Feb 2025 12:35:55 +0000
-Message-ID: <385540.c2687836819@nixpkgs.nixlore.dev>
-In-Reply-To: <385540@nixpkgs.nixlore.dev>
-References: <385540@nixpkgs.nixlore.dev>
+Subject: Re: Package request: nodejs_lts
+Date: Thu, 27 Feb 2025 12:49:15 +0000
+Message-ID: <385508.c2687869013@nixpkgs.nixlore.dev>
+In-Reply-To: <385508@nixpkgs.nixlore.dev>
+References: <385508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385540#issuecomment-2687836819
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385508#issuecomment-2687869013
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+We already have aliases for those, they just don't appear in the search https://github.com/NixOS/nixpkgs/blob/7ebf23d4f9e0c3f4c97227877e712000887e6365/pkgs/top-level/all-packages.nix#L4013C3-L4015 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385540`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- exo
-- exo.dist
+maybe https://github.com/NixOS/nixos-search/issues/708 or https://github.com/NixOS/nixos-search/issues/345

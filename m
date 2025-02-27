@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hey-mail: 1.2.16 -> 1.2.17
-Date: Thu, 27 Feb 2025 13:17:28 +0000
-Message-ID: <385547.patch.7e487db9da44@nixpkgs.nixlore.dev>
-In-Reply-To: <385547@nixpkgs.nixlore.dev>
-References: <385547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] nixos-anywhere: 1.5.0 -> 1.6.0
+Date: Thu, 27 Feb 2025 13:20:34 +0000
+Message-ID: <385545.c2687947175@nixpkgs.nixlore.dev>
+In-Reply-To: <385545@nixpkgs.nixlore.dev>
+References: <385545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385547/commits/7e487db9da440ce3e5acca17c60eda93e00b0c8b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385545#issuecomment-2687947175
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/hey-mail/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/he/hey-mail/package.nix b/pkgs/by-name/he/hey-mail/package.nix
-index 4278b4ca5656..52b0add9188e 100644
---- a/pkgs/by-name/he/hey-mail/package.nix
-+++ b/pkgs/by-name/he/hey-mail/package.nix
-@@ -84,12 +84,12 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hey-mail";
--  version = "1.2.16";
--  rev = "27";
-+  version = "1.2.17";
-+  rev = "28";
- 
-   src = fetchurl {
-     url = "https://api.snapcraft.io/api/v1/snaps/download/lfWUNpR7PrPGsDfuxIhVxbj0wZHoH7bK_${finalAttrs.rev}.snap";
--    hash = "sha512-kq/AkJMzhd4B82TZ9r1JYOd+QJLDtdp3IEvkiACNVgVVOMSbfKHd93a38X9SGxntmnuwoFGZVYh18KjAkOU6XA==";
-+    hash = "sha512-X4iJ8r0VFHD+dtFkyABUEFeoI3CSpmT70JjgJGsW7nqzCLriF4eekdHKJgySusnLW250RlEVtEO5wKMW+2bqCQ==";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385545`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nixos-anywhere

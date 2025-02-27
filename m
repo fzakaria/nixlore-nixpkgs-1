@@ -1,69 +1,58 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hab25" <hab25@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tensordict: 0.7.1 -> 0.7.2
-Date: Thu, 27 Feb 2025 14:38:19 +0000
-Message-ID: <385563.c2688154125@nixpkgs.nixlore.dev>
-In-Reply-To: <385563@nixpkgs.nixlore.dev>
-References: <385563@nixpkgs.nixlore.dev>
+Subject: Package request: powershell LTS
+Date: Thu, 27 Feb 2025 14:56:16 +0000
+Message-ID: <385567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385563#issuecomment-2688154125
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385567
+X-GitHub-Login: hab25
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Describe the package
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> PowerShell is a cross-platform task automation solution made up of a command-line shell, a scripting language, and a configuration management framework. PowerShell runs on Windows, Linux, and macOS.
 
-Command: `nixpkgs-review pr 385563`
+### Upstream homepage
 
----
-### `x86_64-linux`
+https://learn.microsoft.com/en-us/powershell/
 
-  :fast_forward: 2 packages marked as broken and skipped:
+### Source URL
 
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
+https://github.com/PowerShell/PowerShell
 
-  :white_check_mark: 4 packages built:
+### License
 
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
-- python313Packages.tensordict
-- python313Packages.tensordict.dist
+MIT
 
----
-### `aarch64-linux`
+### Platforms
 
-  :fast_forward: 2 packages marked as broken and skipped:
+x86_64-linux, x86_64-darwin, aarch64-darwin, Exotic
 
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
+### Additional context
 
-  :white_check_mark: 4 packages built:
+- a non-LTS version is already packaged and is maintained by @wegank, see https://github.com/NixOS/nixpkgs/blob/baca9f36e91419e4511fd21e4f34be4c8a83b61b/pkgs/by-name/po/powershell/package.nix
+- "Exotic" is aarch32-linux; see
+https://learn.microsoft.com/en-us/powershell/scripting/install/powershell-on-arm?view=powershell-7.5
 
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
-- python313Packages.tensordict
-- python313Packages.tensordict.dist
+### I assert that this issue is relevant for Nixpkgs
 
----
-### `x86_64-darwin`
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-  :white_check_mark: 4 packages built:
+### For this package's maintainers:
 
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
-- python313Packages.tensordict
-- python313Packages.tensordict.dist
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
 ---
-### `aarch64-darwin`
 
-  :white_check_mark: 4 packages built:
+Add a :+1: [reaction] to [issues you find important].
 
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
-- python313Packages.tensordict
-- python313Packages.tensordict.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/385567

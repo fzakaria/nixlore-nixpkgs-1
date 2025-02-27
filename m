@@ -1,26 +1,27 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "josephfinlayson" <josephfinlayson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polyglot: 3.6->3.6.1
-Date: Wed, 26 Feb 2025 23:41:58 +0000
-Message-ID: <373890.c2686453068@nixpkgs.nixlore.dev>
-In-Reply-To: <373890@nixpkgs.nixlore.dev>
-References: <373890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] simplenote: init at version 2.22.2
+Date: Thu, 27 Feb 2025 07:40:12 +0000
+Message-ID: <373955.rc1973029544@nixpkgs.nixlore.dev>
+In-Reply-To: <373955.rc1963044728@nixpkgs.nixlore.dev>
+References: <373955@nixpkgs.nixlore.dev> <373955.rc1963044728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373890#issuecomment-2686453068
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373955#discussion_r1973029544
+X-GitHub-Login: josephfinlayson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like it.
-```console
-$ nix-build -A polyglot --system x86_64-linux
-specified: sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
-   got:    sha256-nQScNCkA+eaeL3tcLCec1qIoYO6ct28FLxGp/Cm4nn4=
-```
+> diff --git a/pkgs/by-name/si/simplenote/package.nix b/pkgs/by-name/si/simplenote/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +      icon = "simplenote";
+> +      description = "The simplest way to keep notes";
+> +    }
+> +  ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = with lib; {
 
-```console
-$ nix-build -A polyglot --system aarch64-linux
-specified: sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
-   got:    sha256-Tlz2I6xE8g3GqKz9N7VXRO0ObE1XOv6IfTrKZmVlscY=
-```
+Ah, what should I use instead?

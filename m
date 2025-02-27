@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsend: init at 1.4.9
-Date: Thu, 27 Feb 2025 16:00:06 +0000
-Message-ID: <383912.c2688398199@nixpkgs.nixlore.dev>
-In-Reply-To: <383912@nixpkgs.nixlore.dev>
-References: <383912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightburn: 1.7.04 -> 1.7.06
+Date: Thu, 27 Feb 2025 16:00:07 +0000
+Message-ID: <383906.c2688398249@nixpkgs.nixlore.dev>
+In-Reply-To: <383906@nixpkgs.nixlore.dev>
+References: <383906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383912#issuecomment-2688398199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383906#issuecomment-2688398249
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.{oslo-{concurrency,utils},swift}: use libredirect.hook
-Date: Thu, 27 Feb 2025 23:43:40 +0000
-Message-ID: <385605.c2689356332@nixpkgs.nixlore.dev>
-In-Reply-To: <385605@nixpkgs.nixlore.dev>
-References: <385605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.ray: 2.42.1 -> 2.43.0
+Date: Thu, 27 Feb 2025 23:44:07 +0000
+Message-ID: <385655.r2649337845@nixpkgs.nixlore.dev>
+In-Reply-To: <385655@nixpkgs.nixlore.dev>
+References: <385655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385605#issuecomment-2689356332
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385655#pullrequestreview-2649337845
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could not reproduce the build failure on darwin locally.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

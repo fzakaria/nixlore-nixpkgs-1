@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libguestfs: 1.54.0 -> 1.54.1
-Date: Thu, 27 Feb 2025 18:36:03 +0000
-Message-ID: <385519.merged.1740681363@nixpkgs.nixlore.dev>
-In-Reply-To: <385519@nixpkgs.nixlore.dev>
-References: <385519@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsLLVM.firefox-unwrapped
+Date: Thu, 27 Feb 2025 18:42:06 +0000
+Message-ID: <385466.c2688805769@nixpkgs.nixlore.dev>
+In-Reply-To: <385466@nixpkgs.nixlore.dev>
+References: <385466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385519
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385466#issuecomment-2688805769
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c1b58db0a1128b327d3b2ecef131012494b9b34.
+The issue still occurs with jemalloc enabled so this is likely a C++ issue in Firefox's source.

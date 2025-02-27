@@ -1,63 +1,36 @@
-From: "blockloop" <blockloop@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: evremap only supports one device
-Date: Thu, 27 Feb 2025 22:38:55 +0000
-Message-ID: <385656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] strfry: init at 1.0.4
+Date: Thu, 27 Feb 2025 22:39:36 +0000
+Message-ID: <385587.rc1974438099@nixpkgs.nixlore.dev>
+In-Reply-To: <385587.patch.e6b51c9110db@nixpkgs.nixlore.dev>
+References: <385587@nixpkgs.nixlore.dev> <385587.patch.e6b51c9110db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385656
-X-GitHub-Login: blockloop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385587#discussion_r1974438099
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`services.evremap` currently only supports a single device. When I dock my laptop I use an external keyboard that also needs remapping.
+> diff --git a/pkgs/by-name/st/strfry/package.nix b/pkgs/by-name/st/strfry/package.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "hoytech";
+> +    repo = "strfry";
+> +    rev = "1.0.4";
+> +    sha256 = "sha256-2+kPUgyb9ZtC51EK66d3SX2zyqnS6lju2jkIhakcudg=";
+> +    fetchSubmodules = true;
+> +    leaveDotGit = true;
+> +  };
 
-The config should be updated to accept multiple evremap configs then move the `evremap.service` to `evremap@.service` and use %i in the Exec to map to the individual configs. Alternatively create `evremap-<name>.service`, etc. The implementation seems pretty straightforward to me.
-
-The evremap repo has an open issue to allow many devices in a single config, but it has very little traction on it.
-
-I'm relatively new to Nix but this is what I'm currently using for my second device:
-```
-{ pkgs, config, ... }:
-{
-
-  environment.etc."evremap-keychron.toml" = {
-    text = ''
-      device_name = "Keytron Keytron K2"
-      phys = "usb-0000:00:14.0-2.4.1.1.4/input0"
-      remap = []
-
-      [[dual_role]]
-      input = "KEY_CAPSLOCK"
-      hold = ["KEY_LEFTCTRL"]
-      tap = ["KEY_ESC"]
-
-      [[dual_role]]
-      input = "KEY_BACKSLASH"
-      hold = ["KEY_LEFTMETA"]
-      tap = ["KEY_BACKSLASH"]
-    '';
+```suggestion
+  src = fetchFromGitHub {
+    owner = "hoytech";
+    repo = "strfry";
+    tag = "1.0.4";
+    hash = "sha256-2+kPUgyb9ZtC51EK66d3SX2zyqnS6lju2jkIhakcudg=";
+    fetchSubmodules = true;
+    leaveDotGit = true;
   };
-
-  systemd.services.evremap-keychron = {
-    enable = true;
-    description = "evremap keys for keychron";
-    path = [
-      pkgs.evremap
-      pkgs.bash
-    ];
-    serviceConfig = {
-      Type = "simple";
-      ExecStart = ''${pkgs.bash}/bin/bash -c "${pkgs.evremap}/bin/evremap remap ${
-        config.environment.etc."evremap-keychron.toml".source.outPath
-      }";'';
-      Restart = "always";
-      RestartSec = "5";
-    };
-    wantedBy = [ "multi-user.target" ];
-  };
-}
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/385656

@@ -1,15 +1,69 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_sqruff_0.20.2_=E2=86=92_0.25.10?=
-Date: Thu, 27 Feb 2025 14:38:05 +0000
-Message-ID: <385565.closed.1740667085@nixpkgs.nixlore.dev>
-In-Reply-To: <385565@nixpkgs.nixlore.dev>
-References: <385565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tensordict: 0.7.1 -> 0.7.2
+Date: Thu, 27 Feb 2025 14:38:19 +0000
+Message-ID: <385563.c2688154125@nixpkgs.nixlore.dev>
+In-Reply-To: <385563@nixpkgs.nixlore.dev>
+References: <385563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385565
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385563#issuecomment-2688154125
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385563`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python313Packages.tensordict
+- python313Packages.tensordict.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python313Packages.tensordict
+- python313Packages.tensordict.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python313Packages.tensordict
+- python313Packages.tensordict.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python313Packages.tensordict
+- python313Packages.tensordict.dist

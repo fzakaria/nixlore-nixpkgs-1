@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.h3-pg: 4.1.4 -> 4.2.2
-Date: Thu, 27 Feb 2025 10:54:38 +0000
-Message-ID: <384680.c2687596785@nixpkgs.nixlore.dev>
-In-Reply-To: <384680@nixpkgs.nixlore.dev>
-References: <384680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-notifications: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
+Date: Thu, 27 Feb 2025 11:15:56 +0000
+Message-ID: <384951.r2647441101@nixpkgs.nixlore.dev>
+In-Reply-To: <384951@nixpkgs.nixlore.dev>
+References: <384951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384680#issuecomment-2687596785
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384951#pullrequestreview-2647441101
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #385527
+Approved.
+
+https://github.com/pop-os/cosmic-notifications/compare/epoch-1.0.0-alpha.5.1...epoch-1.0.0-alpha.6
+
+Reviewed-by: wineee <wineee@users.noreply.github.com>

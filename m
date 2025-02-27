@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.plaid-python: 29.0.0 -> 29.1.0
-Date: Thu, 27 Feb 2025 15:04:28 +0000
-Message-ID: <385569.patch.728b8e8e8bcc@nixpkgs.nixlore.dev>
-In-Reply-To: <385569@nixpkgs.nixlore.dev>
-References: <385569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] maintainers/team-list: add snu to cyberus
+Date: Thu, 27 Feb 2025 15:06:16 +0000
+Message-ID: <385570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385569/commits/728b8e8e8bcce960b46584db1e6f51df99cdfc6c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385570
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plaid-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #385544.
 
-diff --git a/pkgs/development/python-modules/plaid-python/default.nix b/pkgs/development/python-modules/plaid-python/default.nix
-index ef8da460c2c2..ef6699440c7a 100644
---- a/pkgs/development/python-modules/plaid-python/default.nix
-+++ b/pkgs/development/python-modules/plaid-python/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "plaid-python";
--  version = "29.0.0";
-+  version = "29.1.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.6";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "plaid_python";
-     inherit version;
--    hash = "sha256-/HznxgYQvNxyAbYrvDK1yq8crZcd3fH5j9n2XmfGWTY=";
-+    hash = "sha256-wDYjgHg0FbQYNsa3aIAbSl3TtZe9lbe8tti5HZJq4Vc=";
-   };
- 
-   build-system = [ setuptools ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385570
+base-commit: 927406c6f0006a0f9a4d6f5a8e45cdeff2596453

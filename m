@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] prowlarr: 1.28.2.4885 -> 1.29.2.4915
-Date: Thu, 27 Feb 2025 18:20:42 +0000
-Message-ID: <382770.merged.1740680442@nixpkgs.nixlore.dev>
-In-Reply-To: <382770@nixpkgs.nixlore.dev>
-References: <382770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-mcbopomofo: enable strictDeps
+Date: Thu, 27 Feb 2025 22:45:59 +0000
+Message-ID: <382760.merged.1740696359@nixpkgs.nixlore.dev>
+In-Reply-To: <382760@nixpkgs.nixlore.dev>
+References: <382760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382770
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382760
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 0dd399b498a1e9be143e3a71d659bf0f9a1d7ce8.
+Merged into master as ef87feb7b06bda449d6c72bf8934054571664079.

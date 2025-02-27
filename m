@@ -1,38 +1,43 @@
-From: "techknowlogick" <techknowlogick@gitea.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform: 1.10.5 -> 1.11.0
-Date: Thu, 27 Feb 2025 16:42:41 +0000
-Message-ID: <385591.patch.c62102995999@nixpkgs.nixlore.dev>
-In-Reply-To: <385591@nixpkgs.nixlore.dev>
-References: <385591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cleanlab: 2.7.0 -> 2.7.1
+Date: Thu, 27 Feb 2025 16:43:32 +0000
+Message-ID: <385579.c2688523991@nixpkgs.nixlore.dev>
+In-Reply-To: <385579@nixpkgs.nixlore.dev>
+References: <385579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385591/commits/c62102995999834e55af42cc653341696cd076c7
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385579#issuecomment-2688523991
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hashicorp/terraform/compare/v1.10.5...v1.11.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/hashicorp/terraform/blob/v1.11.0/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385579`
+
 ---
- pkgs/applications/networking/cluster/terraform/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index 58dd2c5f4e45..974ab0b89c0f 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -184,9 +184,9 @@ rec {
-   mkTerraform = attrs: pluggable (generic attrs);
- 
-   terraform_1 = mkTerraform {
--    version = "1.10.5";
--    hash = "sha256-6Y9r3VxL3DRvUaU6hLE+SdqjfIF+PAlXEYBPBc571QE=";
--    vendorHash = "sha256-xyFguSjqUweZyoO97nkjLfJWS+eifNV7hpJUjh/6Z54=";
-+    version = "1.11.0";
-+    hash = "sha256-CPt1SxZZEvK2MXk45vvtKb2/NR/4yNWXBEUm6dvBXkU=";
-+    vendorHash = "sha256-xF9m67GE3MgeKqy7DGAf8RO1/MCZ5Uis1XNrajogQcI=";
-     patches = [ ./provider-path-0_15.patch ];
-     passthru = {
-       inherit plugins;
+  :white_check_mark: 2 packages built:
+
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist

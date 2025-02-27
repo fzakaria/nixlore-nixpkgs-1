@@ -1,40 +1,37 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slurm: 24.11.1.1 -> 24.11.2.1
+Subject: [PATCH 1/1] gifsicle: 1.95 -> 1.96
 Date: Thu, 27 Feb 2025 08:54:57 +0000
-Message-ID: <385504.patch.30b5fafcc40e@nixpkgs.nixlore.dev>
-In-Reply-To: <385504@nixpkgs.nixlore.dev>
-References: <385504@nixpkgs.nixlore.dev>
+Message-ID: <385505.patch.f28d05b85eca@nixpkgs.nixlore.dev>
+In-Reply-To: <385505@nixpkgs.nixlore.dev>
+References: <385505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385504/commits/30b5fafcc40e189621bbcd150431bd86aa395cd1
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385505/commits/f28d05b85eca96ee3d06dd254f94ed5c55daf8bb
+X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://www.lcdf.org/gifsicle/changes.html
 ---
- pkgs/by-name/sl/slurm/package.nix | 4 ++--
+ pkgs/by-name/gi/gifsicle/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sl/slurm/package.nix b/pkgs/by-name/sl/slurm/package.nix
-index 60ccaecca0cc..faedabdd38aa 100644
---- a/pkgs/by-name/sl/slurm/package.nix
-+++ b/pkgs/by-name/sl/slurm/package.nix
-@@ -41,7 +41,7 @@
+diff --git a/pkgs/by-name/gi/gifsicle/package.nix b/pkgs/by-name/gi/gifsicle/package.nix
+index 60f352844e5e..7290e8f086eb 100644
+--- a/pkgs/by-name/gi/gifsicle/package.nix
++++ b/pkgs/by-name/gi/gifsicle/package.nix
+@@ -11,11 +11,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "slurm";
--  version = "24.11.1.1";
-+  version = "24.11.2.1";
+   pname = "gifsicle";
+-  version = "1.95";
++  version = "1.96";
  
-   # N.B. We use github release tags instead of https://www.schedmd.com/downloads.php
-   # because the latter does not keep older releases.
-@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
-     repo = "slurm";
-     # The release tags use - instead of .
-     rev = "${pname}-${builtins.replaceStrings [ "." ] [ "-" ] version}";
--    hash = "sha256-0Vev64P0nx0M/fW4XOX/bR92RJNBuQyWggaNeoE6SN0=";
-+    hash = "sha256-MsV/1fPEWMociQfpPQjmyQIXXo9oDtkgIKUlgEG3zHY=";
+   src = fetchurl {
+     url = "https://www.lcdf.org/gifsicle/gifsicle-${version}.tar.gz";
+-    hash = "sha256-snEWRwCf0qExMPO+FgUy7UZTjnYr/A8CDepQYYp9yVA=";
++    hash = "sha256-/SPSeWgabf48FSZOM/NEBFs7pHPaTRn0nmelCZSwd/s=";
    };
  
-   outputs = [
+   buildInputs = lib.optionals gifview [

@@ -1,38 +1,15 @@
-From: "Octelly" <Octelly@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ALVR: Steam crash or pitch black view in headset (nixpkgs stable branch)
-Date: Mon, 24 Feb 2025 20:55:22 +0000
-Message-ID: <359680.c2679625425@nixpkgs.nixlore.dev>
-In-Reply-To: <359680@nixpkgs.nixlore.dev>
-References: <359680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sweethome3d: fix list of platforms and darwin build
+Date: Thu, 27 Feb 2025 14:34:31 +0000
+Message-ID: <359837.closed.1740666871@nixpkgs.nixlore.dev>
+In-Reply-To: <359837@nixpkgs.nixlore.dev>
+References: <359837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359680#issuecomment-2679625425
-X-GitHub-Login: Octelly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359837
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to get ALVR 20.12.0 on my current generation with an override, but I lack Nix + Rust experience. This doesn't work:
-
-```nix
-   pkgs.alvr.overrideAttrs (final: prev: rec {
-      pname = "alvr";
-      version = "20.12.0";
-
-      src = pkgs.fetchFromGitHub {
-        owner = "alvr-org";
-        repo = "ALVR";
-        tag = "v${version}";
-        fetchSubmodules = true;
-        hash = "sha256-4tilgZCUY5PehR0SQDOBahLaPVH4n5cgE7Ghw+SCgQk=";
-      };
-
-      cargoDeps = prev.cargoDeps.overrideAttrs (lib.const {
-        name = "${pname}-vendor.tar.gz";
-        inherit (final) src;
-        outputHash = "sha256-ocwNVdozZeF0hYDhYMshSbRHKfBFawIcO7UbTwk10xc=";
-      });
-    });
-```
-
-Got at least this far by following this advice: https://discourse.nixos.org/t/overriding-version-cant-find-new-cargohash/31502/6
+Closed without merging.

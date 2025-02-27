@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "sjmonson" <sjmonson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250225 -> 1.0.2.20250227
-Date: Thu, 27 Feb 2025 14:38:49 +0000
-Message-ID: <385550.r2648002926@nixpkgs.nixlore.dev>
-In-Reply-To: <385550@nixpkgs.nixlore.dev>
-References: <385550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system76-power: 1.2.2 -> 1.2.3
+Date: Thu, 27 Feb 2025 14:41:14 +0000
+Message-ID: <385434.c2688162094@nixpkgs.nixlore.dev>
+In-Reply-To: <385434@nixpkgs.nixlore.dev>
+References: <385434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385550#pullrequestreview-2648002926
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385434#issuecomment-2688162094
+X-GitHub-Login: sjmonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

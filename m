@@ -1,44 +1,91 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spire: 1.11.1 -> 1.11.2
-Date: Thu, 27 Feb 2025 12:55:28 +0000
-Message-ID: <385542.patch.94fee8ec54ea@nixpkgs.nixlore.dev>
-In-Reply-To: <385542@nixpkgs.nixlore.dev>
-References: <385542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clorinde: 0.12.1 -> 0.13.1
+Date: Thu, 27 Feb 2025 12:57:00 +0000
+Message-ID: <385132.c2687887579@nixpkgs.nixlore.dev>
+In-Reply-To: <385132@nixpkgs.nixlore.dev>
+References: <385132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385542/commits/94fee8ec54ea34c861723134eb39d9eb6181b526
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385132#issuecomment-2687887579
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spire/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/spire/package.nix b/pkgs/by-name/sp/spire/package.nix
-index f322e3e13599..5e07b18b1030 100644
---- a/pkgs/by-name/sp/spire/package.nix
-+++ b/pkgs/by-name/sp/spire/package.nix
-@@ -6,7 +6,7 @@
- 
- buildGoModule rec {
-   pname = "spire";
--  version = "1.11.1";
-+  version = "1.11.2";
- 
-   outputs = [
-     "out"
-@@ -18,10 +18,10 @@ buildGoModule rec {
-     owner = "spiffe";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-rwtXPR97MvNTjAsEb8lxkHhhbqX/TTryVc5ZBnDb3GM=";
-+    sha256 = "sha256-aLAJbNnFd7fcxLJ/htoFacU5NjPnnrlC6/LiT/sVHwk=";
-   };
- 
--  vendorHash = "sha256-ldMzKLxhnN5h7JqtdAAnAV1ILDce+D1MYIjIthbcl6Q=";
-+  vendorHash = "sha256-QE0+3TzJQ9Ue6V1QjNJzkrleXPZrd17lY+KqcPf/Hwg=";
- 
-   subPackages = [
-     "cmd/spire-agent"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 385132`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/13566667022
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-385132-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/3imbn1i2aw1n4rx6cpb68qkhm789j0f3-clorinde-0.13.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-385132-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/ygj30irsw5xh79dms7g2m55b3rgqfm6c-clorinde-0.13.1
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-385132-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/3yxmpbgylkqk41gznl1iaqa56gv71q7k-clorinde-0.13.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-385132-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/n78pbx04n3r2nfk9cmm3k932fa21rlzq-clorinde-0.13.1
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clorinde
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clorinde
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- clorinde
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- clorinde

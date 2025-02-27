@@ -1,17 +1,100 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pingvin-share-backend: incompatible prisma-engines
-Date: Thu, 27 Feb 2025 17:31:29 +0000
-Message-ID: <385601.c2688642144@nixpkgs.nixlore.dev>
-In-Reply-To: <385601@nixpkgs.nixlore.dev>
-References: <385601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] beets: modernize and disable failing test
+Date: Thu, 27 Feb 2025 17:33:26 +0000
+Message-ID: <385592.c2688648116@nixpkgs.nixlore.dev>
+In-Reply-To: <385592@nixpkgs.nixlore.dev>
+References: <385592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385601#issuecomment-2688642144
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385592#issuecomment-2688648116
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Error { status: InvalidArg, reason: "missing field `enableTracing`", maybe_raw: 0x0 }
+## `nixpkgs-review` result
 
-The `enableTracing` flag was added in https://github.com/prisma/prisma/commit/aa35416c592f9fa521761a157ef8f4b62d3ebe15
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385592`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 17 packages built:
+
+- beets (beetsPackages.beets, beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
+- beetsPackages.alternatives
+- beetsPackages.alternatives.dist
+- beetsPackages.beets-minimal
+- beetsPackages.beets-minimal.dist
+- beetsPackages.beets-minimal.doc
+- beetsPackages.beets-minimal.man
+- beetsPackages.copyartifacts
+- beetsPackages.copyartifacts.dist
+- supergee
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- beetsPackages.alternatives
+- beetsPackages.alternatives.dist
+- beetsPackages.beets-minimal
+- beetsPackages.beets-minimal.dist
+- beetsPackages.beets-minimal.doc
+- beetsPackages.beets-minimal.man
+- beetsPackages.copyartifacts
+- beetsPackages.copyartifacts.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 16 packages failed to build:
+
+- beets (beetsPackages.beets, beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
+- beetsPackages.alternatives
+- beetsPackages.alternatives.dist
+- beetsPackages.beets-minimal
+- beetsPackages.beets-minimal.dist
+- beetsPackages.beets-minimal.doc
+- beetsPackages.beets-minimal.man
+- beetsPackages.copyartifacts
+- beetsPackages.copyartifacts.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 16 packages failed to build:
+
+- beets (beetsPackages.beets, beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
+- beetsPackages.alternatives
+- beetsPackages.alternatives.dist
+- beetsPackages.beets-minimal
+- beetsPackages.beets-minimal.dist
+- beetsPackages.beets-minimal.doc
+- beetsPackages.beets-minimal.man
+- beetsPackages.copyartifacts
+- beetsPackages.copyartifacts.dist

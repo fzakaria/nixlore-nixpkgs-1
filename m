@@ -1,27 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orca-slicer: 2.2.0-unstable-2025-01-23 -> 2.3.0-rc
-Date: Thu, 27 Feb 2025 15:54:54 +0000
-Message-ID: <385289.c2688383717@nixpkgs.nixlore.dev>
-In-Reply-To: <385289@nixpkgs.nixlore.dev>
-References: <385289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.2.3 -> 1.2.4
+Date: Thu, 27 Feb 2025 15:55:52 +0000
+Message-ID: <385496.r2648280166@nixpkgs.nixlore.dev>
+In-Reply-To: <385496@nixpkgs.nixlore.dev>
+References: <385496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385289#issuecomment-2688383717
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385496#pullrequestreview-2648280166
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385289`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- orca-slicer
-- orca-slicer.debug
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>

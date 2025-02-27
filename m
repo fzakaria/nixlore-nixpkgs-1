@@ -1,47 +1,99 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] chromaprint: modernize derivation
-Date: Thu, 27 Feb 2025 22:05:10 +0000
-Message-ID: <385652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] chromaprint: format with nixfmt and refactor
+Date: Thu, 27 Feb 2025 22:05:11 +0000
+Message-ID: <385652.patch.43529b6db8eb@nixpkgs.nixlore.dev>
+In-Reply-To: <385652@nixpkgs.nixlore.dev>
+References: <385652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385652/commits/43529b6db8eb715b02896d1b6275e96c3a50432f
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refactors the package and adds `validatePkgConfig` test. Reduces closure size by switching from `ffmpeg` to `ffmpeg-headless` since it's only used as a library.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ch/chromaprint/package.nix | 56 ++++++++++++++++---------
+ 1 file changed, 36 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385652
-base-commit: aee8a2cba8207e62de6e7e7ca28f7a26ce8fd0c6
+diff --git a/pkgs/by-name/ch/chromaprint/package.nix b/pkgs/by-name/ch/chromaprint/package.nix
+index 539e6333419d..cb06f24c4dbe 100644
+--- a/pkgs/by-name/ch/chromaprint/package.nix
++++ b/pkgs/by-name/ch/chromaprint/package.nix
+@@ -1,21 +1,22 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, fetchpatch
+-, fetchpatch2
+-, cmake
+-, ninja
+-, ffmpeg
+-, darwin
+-, zlib
++{
++  lib,
++  stdenv,
++  fetchurl,
++  fetchpatch,
++  fetchpatch2,
++  cmake,
++  ninja,
++  ffmpeg,
++  darwin,
++  zlib,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "chromaprint";
+   version = "1.5.1";
+ 
+   src = fetchurl {
+-    url = "https://github.com/acoustid/chromaprint/releases/download/v${version}/${pname}-${version}.tar.gz";
++    url = "https://github.com/acoustid/chromaprint/releases/download/v${finalAttrs.version}/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
+     sha256 = "sha256-oarY+juLGLeNN1Wzdn+v+au2ckLgG0eOyaZOGQ8zXhw=";
+   };
+ 
+@@ -40,18 +41,33 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  nativeBuildInputs = [ cmake ninja ];
++  nativeBuildInputs = [
++    cmake
++    ninja
++  ];
+ 
+-  buildInputs = [ ffmpeg ] ++ lib.optionals stdenv.hostPlatform.isDarwin
+-    (with darwin.apple_sdk.frameworks; [ Accelerate CoreGraphics CoreVideo zlib ]);
++  buildInputs =
++    [ ffmpeg ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin (
++      with darwin.apple_sdk.frameworks;
++      [
++        Accelerate
++        CoreGraphics
++        CoreVideo
++        zlib
++      ]
++    );
+ 
+-  cmakeFlags = [ "-DBUILD_EXAMPLES=ON" "-DBUILD_TOOLS=ON" ];
++  cmakeFlags = [
++    "-DBUILD_EXAMPLES=ON"
++    "-DBUILD_TOOLS=ON"
++  ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://acoustid.org/chromaprint";
+     description = "AcoustID audio fingerprinting library";
+     mainProgram = "fpcalc";
+-    license = licenses.lgpl21Plus;
+-    platforms = platforms.unix;
++    license = lib.licenses.lgpl21Plus;
++    platforms = lib.platforms.unix;
+   };
+-}
++})

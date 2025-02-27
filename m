@@ -1,29 +1,29 @@
 From: "yomaq" <yomaq@bsjm.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pydantic-graph: init at 0.0.29
-Date: Thu, 27 Feb 2025 04:32:26 +0000
-Message-ID: <385468.patch.cdfc1de9bda5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pydantic-ai-slim: init at 0.0.29
+Date: Thu, 27 Feb 2025 04:32:27 +0000
+Message-ID: <385468.patch.675ebaecd283@nixpkgs.nixlore.dev>
 In-Reply-To: <385468@nixpkgs.nixlore.dev>
 References: <385468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385468/commits/cdfc1de9bda59a191f7f142e37d83c810c4ffc5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385468/commits/675ebaecd2834c0f508c15d0ea55b0dcbe47210a
 X-GitHub-Login: yomaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pydantic-graph/default.nix | 55 +++++++++++++++++++
+ .../pydantic-ai-slim/default.nix              | 64 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/pydantic-graph/default.nix
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pydantic-ai-slim/default.nix
 
-diff --git a/pkgs/development/python-modules/pydantic-graph/default.nix b/pkgs/development/python-modules/pydantic-graph/default.nix
+diff --git a/pkgs/development/python-modules/pydantic-ai-slim/default.nix b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
 new file mode 100644
-index 000000000000..29f516df305d
+index 000000000000..e662db5a395d
 --- /dev/null
-+++ b/pkgs/development/python-modules/pydantic-graph/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
+@@ -0,0 +1,64 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -32,11 +32,14 @@ index 000000000000..29f516df305d
 +  pydantic,
 +  logfire-api,
 +  httpx,
++  eval-type-backport,
++  griffe,
++  pydantic-graph,
 +  pythonOlder,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pydantic-graph";
++  pname = "pydantic-ai-slim";
 +  version = "0.0.29";
 +  pyproject = true;
 +
@@ -49,30 +52,36 @@ index 000000000000..29f516df305d
 +    hash = "sha256-UT2Nls4JRy2grefIn+1z2V/YxWnrl0uzzjIkpqyDGZM=";
 +  };
 +
-+  sourceRoot = "source/pydantic_graph";
-+
 +  build-system = [
 +    hatchling
 +  ];
++
++  sourceRoot = "source/pydantic_ai_slim";
 +
 +  dependencies = [
 +    pydantic
 +    logfire-api
 +    httpx
++    eval-type-backport
++    griffe
++    pydantic-graph
 +  ];
 +
 +  nativeCheckInputs = [
 +    pydantic
 +    logfire-api
 +    httpx
++    eval-type-backport
++    griffe
++    pydantic-graph
 +  ];
 +
 +  pythonImportsCheck = [
-+    "pydantic_graph"
++    "pydantic-ai-slim[openai,vertexai,groq,anthropic,mistral,cohere]"
 +  ];
 +
 +  meta = {
-+    description = "PydanticAI core logic with minimal required dependencies.";
++    description = "Graph and finite state machine library";
 +    homepage = "https://github.com/pydantic/pydantic-ai";
 +    changelog = "https://github.com/pydantic/pydantic-ai/releases/tag/v${version}";
 +    license = lib.licenses.mit;
@@ -80,15 +89,15 @@ index 000000000000..29f516df305d
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 531c12d47472..985412f6d886 100644
+index 985412f6d886..09899d7c4bf8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11780,6 +11780,8 @@ self: super: with self; {
+@@ -11774,6 +11774,8 @@ self: super: with self; {
  
-   pydantic-extra-types = callPackage ../development/python-modules/pydantic-extra-types { };
+   pydantic_1 = callPackage ../development/python-modules/pydantic/1.nix { };
  
-+  pydantic-graph = callPackage ../development/python-modules/pydantic-graph { };
++  pydantic-ai-slim = callPackage ../development/python-modules/pydantic-ai-slim { };
 +
-   pydantic-scim = callPackage ../development/python-modules/pydantic-scim { };
+   pydantic-compat = callPackage ../development/python-modules/pydantic-compat { };
  
-   pydantic-settings = callPackage ../development/python-modules/pydantic-settings { };
+   pydantic-core = callPackage ../development/python-modules/pydantic-core { };

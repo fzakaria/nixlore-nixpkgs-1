@@ -1,15 +1,21 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uwsm: 0.20.5 -> 0.21.1
-Date: Thu, 27 Feb 2025 08:40:04 +0000
-Message-ID: <385498.merged.1740645604@nixpkgs.nixlore.dev>
-In-Reply-To: <385498@nixpkgs.nixlore.dev>
-References: <385498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.avante-nvim: 0.0.19 -> 0.0.21
+Date: Thu, 27 Feb 2025 08:44:14 +0000
+Message-ID: <385493.c2687273104@nixpkgs.nixlore.dev>
+In-Reply-To: <385493@nixpkgs.nixlore.dev>
+References: <385493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385498
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385493#issuecomment-2687273104
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce71b208825139334a25afb14a6db2e1cfbff93e.
+Thanks for your contribution.
+Could you please split your changes in multiple commits?
+- `maintainers: add jackres`
+- `vimPlugins.avante-nvim: add jackres to maintainers`
+- `vimPlugins.avante-nvim: 0.0.19 -> 0.0.21`
+
+Also, evaluation seems to be broken. See the GitHub CI result.

@@ -1,15 +1,17 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: beets
-Date: Thu, 27 Feb 2025 12:57:42 +0000
-Message-ID: <385389.c2687889146@nixpkgs.nixlore.dev>
-In-Reply-To: <385389@nixpkgs.nixlore.dev>
-References: <385389@nixpkgs.nixlore.dev>
+Subject: Re: nixos/kmscon: prevents entering the desktop environment
+Date: Thu, 27 Feb 2025 12:58:04 +0000
+Message-ID: <385497.c2687890001@nixpkgs.nixlore.dev>
+In-Reply-To: <385497@nixpkgs.nixlore.dev>
+References: <385497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385389#issuecomment-2687889146
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385497#issuecomment-2687890001
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jackwilsdon do you want to open a nixpkgs PR to add your patch?
+Confirmed on my system.
+
+@hustlerone is it possible this is caused by #383631?

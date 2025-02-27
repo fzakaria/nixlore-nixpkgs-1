@@ -1,25 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron: simplify usage of headers
-Date: Thu, 27 Feb 2025 20:07:39 +0000
-Message-ID: <385341.rc1974268958@nixpkgs.nixlore.dev>
-In-Reply-To: <385341.rc1974259424@nixpkgs.nixlore.dev>
-References: <385341@nixpkgs.nixlore.dev> <385341.rc1974259424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kaidan: 0.10.1 -> 0.11.0
+Date: Thu, 27 Feb 2025 20:15:17 +0000
+Message-ID: <385339.merged.1740687317@nixpkgs.nixlore.dev>
+In-Reply-To: <385339@nixpkgs.nixlore.dev>
+References: <385339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385341#discussion_r1974268958
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385339
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/electron/binary/generic.nix b/pkgs/development/tools/electron/binary/generic.nix
-> @@ -86,7 +87,17 @@ let
->    common = platform: {
->      inherit pname version meta;
->      src = fetcher version (get tags platform) (get hashes platform);
-> -    passthru.headers = headersFetcher version hashes.headers;
-> +    passthru =
-> +      let
-> +        headers-packed = headersFetcher version hashes.headers;
-
-Maybe, but the `update.py` script would also need to be change to handle unpacking.
+Merged into master as db1f1f3846ce2ff8ab457e90c8ddf0ecd5ea4a36.

@@ -1,52 +1,53 @@
-From: "tv" <tv@krebsco.de>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/exim: create spoolDir via systemd-tmpfiles
-Date: Thu, 27 Feb 2025 19:32:03 +0000
-Message-ID: <385623.patch.4f21ac3e6263@nixpkgs.nixlore.dev>
-In-Reply-To: <385623@nixpkgs.nixlore.dev>
-References: <385623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/exim: create spoolDir as home directory
+Date: Thu, 27 Feb 2025 19:32:17 +0000
+Message-ID: <385624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385623/commits/4f21ac3e6263f74469a6bc768150ca19add68df2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385624
 X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes an issue causing exim.service to fail starting unless the
-spool directory already exists or the exim user is allowed to create
-it.
+This fixes an issue causing exim.service to fail starting unless the spool directory already exists or the exim user is allowed to create it.
 
-Closes #385522
+_Note: there are competing #385623 and #437138._
+
+Resolves #385522
+Closes #385623
+Closes #437138
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/mail/exim.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/mail/exim.nix b/nixos/modules/services/mail/exim.nix
-index 77f8bd4b0dca..6a9b1b656788 100644
---- a/nixos/modules/services/mail/exim.nix
-+++ b/nixos/modules/services/mail/exim.nix
-@@ -127,12 +127,18 @@ in
-         ExecReload = "!${coreutils}/bin/kill -HUP $MAINPID";
-         User = cfg.user;
-       };
--      preStart = ''
--        if ! test -d ${cfg.spoolDir}; then
--          ${coreutils}/bin/mkdir -p ${cfg.spoolDir}
--          ${coreutils}/bin/chown ${cfg.user}:${cfg.group} ${cfg.spoolDir}
--        fi
--      '';
-+    };
-+
-+    systemd.tmpfiles.settings = {
-+      exim = {
-+        ${cfg.spoolDir} = {
-+          d = {
-+            mode = "0700";
-+            user = cfg.user;
-+            group = cfg.group;
-+          };
-+        };
-+      };
-     };
- 
-   };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385624
+base-commit: 871a887bf33197ef4b2c8a7c91f76c9663db6b43

@@ -1,17 +1,23 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 1.126.1 -> 1.127.0
-Date: Thu, 27 Feb 2025 02:13:05 +0000
-Message-ID: <385301.r2646387917@nixpkgs.nixlore.dev>
-In-Reply-To: <385301@nixpkgs.nixlore.dev>
-References: <385301@nixpkgs.nixlore.dev>
+Subject: Re: quarto: rendering to pdf with xelatex (default) fails because libfontconfig.so.1 and libfreetype.so.6 libraries are not found
+Date: Thu, 27 Feb 2025 02:13:46 +0000
+Message-ID: <385330.c2686656739@nixpkgs.nixlore.dev>
+In-Reply-To: <385330@nixpkgs.nixlore.dev>
+References: <385330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385301#pullrequestreview-2646387917
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385330#issuecomment-2686656739
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+You may know this already, but this is probably happening because you're using a LaTex distribution which isn't a part of the nix store. 
 
-Reviewed-by: Titaniumtown <Titaniumtown@users.noreply.github.com>
+The easiest way I know to render your example is with the following:
+
+```
+nix-shell -p pkgs.quarto pkgs.texliveSmall
+```
+
+Your question may be more, why isn't nix including a distribution of LaTex with quarto by default? It's something we could consider, however it feels like a lot to include by default when it's not *strictly* necessary. What does the non-nix version of quarto do when it doesn't detect LaTex? If I recall, it suggests one like tinytex?

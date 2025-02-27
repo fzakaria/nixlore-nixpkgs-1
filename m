@@ -1,18 +1,29 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnet: add 10.0 preview.1 packages
-Date: Thu, 27 Feb 2025 03:42:07 +0000
-Message-ID: <385259.c2686776019@nixpkgs.nixlore.dev>
-In-Reply-To: <385259@nixpkgs.nixlore.dev>
-References: <385259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.llm-anthropic: 0.12 -> 0.14.1
+Date: Thu, 27 Feb 2025 03:43:44 +0000
+Message-ID: <385463.c2686777724@nixpkgs.nixlore.dev>
+In-Reply-To: <385463@nixpkgs.nixlore.dev>
+References: <385463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385259#issuecomment-2686776019
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385463#issuecomment-2686777724
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the source build now needs libssl:
-```
-/build/dotnet-10.0.0-preview.1.25080.5/.dotnet/sdk/10.0.100-preview.1.25121.1/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.CrossGen.targets(467,5): error : No usable version of libssl was found [/build/dotnet-10.0.0-preview.1.25080.5/src/runtime/src/coreclr/tools/aot/ILCompiler/ILCompiler_inbuild.csproj]
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385463`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.llm-anthropic
+- python312Packages.llm-anthropic.dist
+- python313Packages.llm-anthropic
+- python313Packages.llm-anthropic.dist

@@ -1,19 +1,15 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snyk: 1.1295.3 -> 1.1295.4
-Date: Thu, 27 Feb 2025 14:35:50 +0000
-Message-ID: <385489.r2647994046@nixpkgs.nixlore.dev>
-In-Reply-To: <385489@nixpkgs.nixlore.dev>
-References: <385489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-verge-rev: 2.0.3 -> 2.1.2
+Date: Thu, 27 Feb 2025 14:36:42 +0000
+Message-ID: <385142.c2688149666@nixpkgs.nixlore.dev>
+In-Reply-To: <385142@nixpkgs.nixlore.dev>
+References: <385142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385489#pullrequestreview-2647994046
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385142#issuecomment-2688149666
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: momeemt <momeemt@users.noreply.github.com>
+2.1.0 was deleted in upstream.

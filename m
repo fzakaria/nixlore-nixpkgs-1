@@ -1,27 +1,26 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sc-controller: 0.4.8.21 -> 0.5.0
-Date: Thu, 27 Feb 2025 22:51:53 +0000
-Message-ID: <385590.rc1974454738@nixpkgs.nixlore.dev>
-In-Reply-To: <385590.patch.bcd12f578bab@nixpkgs.nixlore.dev>
-References: <385590@nixpkgs.nixlore.dev> <385590.patch.bcd12f578bab@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_verilator:_5.028_=E2=86=92_5.034?=
+Date: Thu, 27 Feb 2025 22:52:13 +0000
+Message-ID: <385580.c2689291680@nixpkgs.nixlore.dev>
+In-Reply-To: <385580@nixpkgs.nixlore.dev>
+References: <385580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385590#discussion_r1974454738
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385580#issuecomment-2689291680
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ioctl-opt/default.nix b/pkgs/development/python-modules/ioctl-opt/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  };
-> +
-> +  build-system = [ setuptools ];
-> +
-> +  pythonImportsCheck = [ "ioctl_opt" ];
-> +
-> +  meta = {
-> +    description = "Pythonified linux asm-generic/ioctl.h";
-
-I guess you can add me as a maintainer since it's a new dependency.
+```
+> checking for references to /private/tmp/nix-build-python3.12-okonomiyaki-2.0.0.drv-0/ in /nix/store/bgri9haysxpanq491vlx4n8342mzn8qz-python3.12-okonomiyaki-2.0.0...
+       > patching script interpreter paths in /nix/store/bgri9haysxpanq491vlx4n8342mzn8qz-python3.12-okonomiyaki-2.0.0
+       > stripping (with command strip and flags -S) in  /nix/store/bgri9haysxpanq491vlx4n8342mzn8qz-python3.12-okonomiyaki-2.0.0/lib
+       > checking for references to /private/tmp/nix-build-python3.12-okonomiyaki-2.0.0.drv-0/ in /nix/store/lav2r219453yfb7i9k0lrmx6v3k70npw-python3.12-okonomiyaki-2.0.0-dist...
+       > patching script interpreter paths in /nix/store/lav2r219453yfb7i9k0lrmx6v3k70npw-python3.12-okonomiyaki-2.0.0-dist
+       > Executing pythonRemoveTestsDir
+       > Finished executing pythonRemoveTestsDir
+       > Running phase: installCheckPhase
+       > no Makefile or custom installCheckPhase, doing nothing
+       > Running phase: pythonCatchConflictsPhase
+```

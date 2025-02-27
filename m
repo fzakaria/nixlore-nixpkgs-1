@@ -1,22 +1,27 @@
-From: "kr-nn" <kr-nn@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/postgresql: Regression for syscall filters
-Date: Thu, 27 Feb 2025 22:12:41 +0000
-Message-ID: <385603.c2689224106@nixpkgs.nixlore.dev>
-In-Reply-To: <385603@nixpkgs.nixlore.dev>
-References: <385603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] chromaprint: modernize derivation
+Date: Thu, 27 Feb 2025 22:13:56 +0000
+Message-ID: <385652.rc1974409220@nixpkgs.nixlore.dev>
+In-Reply-To: <385652.patch.38a133a96601@nixpkgs.nixlore.dev>
+References: <385652@nixpkgs.nixlore.dev> <385652.patch.38a133a96601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385603#issuecomment-2689224106
-X-GitHub-Login: kr-nn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385652#discussion_r1974409220
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree systemd-analyze is a fantastic tool. I use it a lot in some of my audit work.
-That said, I also think security overreach is a big problem in the security world. Unfortunately a lot of threatmodeling is skipped when considering policy.
+> diff --git a/pkgs/by-name/ch/chromaprint/package.nix b/pkgs/by-name/ch/chromaprint/package.nix
+> @@ -1,22 +1,30 @@
+> [...]
+>    version = "1.5.1";
+>  
+> -  src = fetchurl {
+> -    url = "https://github.com/acoustid/chromaprint/releases/download/v${version}/${pname}-${version}.tar.gz";
+> -    sha256 = "sha256-oarY+juLGLeNN1Wzdn+v+au2ckLgG0eOyaZOGQ8zXhw=";
+> +  src = fetchFromGitHub {
+> +    owner = "acoustid";
+> +    repo = finalAttrs.pname;
 
-I'm not familiar enough with this specific feature to accurately comment on it, but I think the scope of effect is quite large.
-I agree with this take: https://github.com/NixOS/nixpkgs/pull/344925#issuecomment-2387206155
-Maybe implementing an off switch for the ~@ line or an override so more savvy users can pick a better syscall filter for their usecase.
-
-There's so many plugin possibilities with postgres I think this might be too locked down without an "out".
+use of pname lime this is discouraged

@@ -1,12 +1,12 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] oo7-portal: init at 0.4.0
-Date: Thu, 27 Feb 2025 10:11:53 +0000
-Message-ID: <385515.patch.6fee7756bd0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] oo7-server: init at 0.4.0
+Date: Thu, 27 Feb 2025 10:11:54 +0000
+Message-ID: <385515.patch.3244bcff7ac7@nixpkgs.nixlore.dev>
 In-Reply-To: <385515@nixpkgs.nixlore.dev>
 References: <385515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385515/commits/6fee7756bd0ae3c96a723392fdf4c5ecba50bad2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385515/commits/3244bcff7ac7501a25b5b39490b608f3e3fa9dd6
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,15 +14,15 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/by-name/oo/oo7-portal/package.nix | 42 ++++++++++++++++++++++++++
+ pkgs/by-name/oo/oo7-server/package.nix | 42 ++++++++++++++++++++++++++
  1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/oo/oo7-portal/package.nix
+ create mode 100644 pkgs/by-name/oo/oo7-server/package.nix
 
-diff --git a/pkgs/by-name/oo/oo7-portal/package.nix b/pkgs/by-name/oo/oo7-portal/package.nix
+diff --git a/pkgs/by-name/oo/oo7-server/package.nix b/pkgs/by-name/oo/oo7-server/package.nix
 new file mode 100644
-index 000000000000..2622e3f9f382
+index 000000000000..4c5cae927acd
 --- /dev/null
-+++ b/pkgs/by-name/oo/oo7-portal/package.nix
++++ b/pkgs/by-name/oo/oo7-server/package.nix
 @@ -0,0 +1,42 @@
 +{
 +  cargo,
@@ -36,10 +36,10 @@ index 000000000000..2622e3f9f382
 +  systemdLibs,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "oo7-portal";
++  pname = "oo7-server";
 +  inherit (oo7) version src cargoDeps;
 +
-+  sourceRoot = "${finalAttrs.src.name}/portal";
++  sourceRoot = "${finalAttrs.src.name}/server";
 +  cargoRoot = "../";
 +
 +  nativeBuildInputs = [
@@ -63,6 +63,6 @@ index 000000000000..2622e3f9f382
 +      maintainers
 +      platforms
 +      ;
-+    description = "${oo7.meta.description} (XDG Desktop Portal)";
++    description = "${oo7.meta.description} (Daemon)";
 +  };
 +})

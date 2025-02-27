@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] nixos/auto-upgrade: introduce the concept of desync, for often-failing packages
-Date: Thu, 27 Feb 2025 17:39:37 +0000
-Message-ID: <385143.c2688662162@nixpkgs.nixlore.dev>
-In-Reply-To: <385143@nixpkgs.nixlore.dev>
-References: <385143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rkpd2: 2.0.6 -> 2.0.7
+Date: Thu, 27 Feb 2025 17:42:51 +0000
+Message-ID: <385161.r2648592774@nixpkgs.nixlore.dev>
+In-Reply-To: <385161@nixpkgs.nixlore.dev>
+References: <385161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#issuecomment-2688662162
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385161#pullrequestreview-2648592774
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A browser is another bad example like most graphical programs. Especially QT stuff super easily breaks mixing versions. Similar things for hardware accelerated things.
+Approved.
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>

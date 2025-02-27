@@ -1,27 +1,26 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rset: 2.1 -> 3.2
-Date: Thu, 27 Feb 2025 00:51:19 +0000
-Message-ID: <385404.rc1972638419@nixpkgs.nixlore.dev>
-In-Reply-To: <385404.rc1972635222@nixpkgs.nixlore.dev>
-References: <385404@nixpkgs.nixlore.dev> <385404.rc1972635222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpi-imager: 1.8.5 -> 1.9.0
+Date: Thu, 27 Feb 2025 00:53:50 +0000
+Message-ID: <385381.c2686538417@nixpkgs.nixlore.dev>
+In-Reply-To: <385381@nixpkgs.nixlore.dev>
+References: <385381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385404#discussion_r1972638419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385381#issuecomment-2686538417
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rs/rset/package.nix b/pkgs/by-name/rs/rset/package.nix
-> @@ -1,37 +1,39 @@
-> [...]
-> +      --replace-fail @rinstall@  $out/bin/rinstall \
-> +      --replace-fail @rsub@      $out/bin/rsub
->  
->      substituteInPlace execute.c \
-> -      --replace @ssh@     ${openssh}/bin/ssh \
-> -      --replace @ssh-add@ ${openssh}/bin/ssh-add \
-> -      --replace @tar@     ${gnutar}/bin/tar
-> +      --replace-fail @ssh@     ${openssh}/bin/ssh \
+## `nixpkgs-review` result
 
-What is the difference between replace-warn and replace-fail?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385381`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- rpi-imager

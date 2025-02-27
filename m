@@ -1,24 +1,19 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-atlas-cli: merge previous init pr
-Date: Thu, 27 Feb 2025 03:59:35 +0000
-Message-ID: <385465.c2686796748@nixpkgs.nixlore.dev>
-In-Reply-To: <385465@nixpkgs.nixlore.dev>
-References: <385465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnet: add 10.0 preview.1 packages
+Date: Thu, 27 Feb 2025 04:00:52 +0000
+Message-ID: <385259.c2686798064@nixpkgs.nixlore.dev>
+In-Reply-To: <385259@nixpkgs.nixlore.dev>
+References: <385259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385465#issuecomment-2686796748
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385259#issuecomment-2686798064
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Question...
+I'm working on that one.  It seems that `crossgen2` is linked against the native aot libs from the bootstrap packages, which aren't patched.
 
-Apart from mongodb-atlas-cli, I would like to add mongodb-atlas
+I might ask upstream if this is intended, because at the very least it's confusing.
 
-Would it be allowed to also add an alternative package like this?
-
-[mongodb-atlas/package.nix](https://github.com/Iamanaws/dotfiles/blob/main/pkgs/mongodb-atlas/package.nix)
-
-
-Or is there a better way?
+We could probably work around it by disabling AOT in stage0.  stage1 would be fine.

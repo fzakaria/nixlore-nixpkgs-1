@@ -1,17 +1,16 @@
-From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
-Date: Thu, 27 Feb 2025 05:23:01 +0000
-Message-ID: <367695.c2686943998@nixpkgs.nixlore.dev>
-In-Reply-To: <367695@nixpkgs.nixlore.dev>
-References: <367695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-anywhere: 1.5.0 -> 1.6.0
+Date: Thu, 27 Feb 2025 13:09:15 +0000
+Message-ID: <367919.c2687917797@nixpkgs.nixlore.dev>
+In-Reply-To: <367919@nixpkgs.nixlore.dev>
+References: <367919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#issuecomment-2686943998
-X-GitHub-Login: GZGavinZhao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367919#issuecomment-2687917797
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aside from LLVM fixes (which @LunNova found her own fix), I think all of my changes are either refactors or NFC, so I think not incorporating my changes is fine.
-
-Given the time this PR has been open, I'd prioritize getting it merged and we can do refactors and cleanups later.
+Successfully created backport PR for `release-24.11`:
+- #385545

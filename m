@@ -1,13 +1,13 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-blackbox-exporter: 0.25.0 -> 0.26.0
-Date: Thu, 27 Feb 2025 01:06:11 +0000
-Message-ID: <385432.c2686552505@nixpkgs.nixlore.dev>
-In-Reply-To: <385432@nixpkgs.nixlore.dev>
-References: <385432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.25.0 -> 0.25.1
+Date: Thu, 27 Feb 2025 01:06:52 +0000
+Message-ID: <385346.c2686553357@nixpkgs.nixlore.dev>
+In-Reply-To: <385346@nixpkgs.nixlore.dev>
+References: <385346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385432#issuecomment-2686552505
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385346#issuecomment-2686553357
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 385432 --package prometheus-blackbox-exporter`
+Command: `nixpkgs-review pr 385346`
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- prometheus-blackbox-exporter
+- headscale

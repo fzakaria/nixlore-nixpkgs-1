@@ -1,40 +1,47 @@
-From: "denisfalqueto" <denisfalqueto@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] applet-window-buttons6: fix build with plasma 6.3
-Date: Thu, 27 Feb 2025 09:43:26 +0000
-Message-ID: <384233.c2687415701@nixpkgs.nixlore.dev>
-In-Reply-To: <384233@nixpkgs.nixlore.dev>
-References: <384233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: 8.0.8 -> 9.0.0
+Date: Thu, 27 Feb 2025 10:58:17 +0000
+Message-ID: <384150.r2647400344@nixpkgs.nixlore.dev>
+In-Reply-To: <384150@nixpkgs.nixlore.dev>
+References: <384150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384233#issuecomment-2687415701
-X-GitHub-Login: denisfalqueto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384150#pullrequestreview-2647400344
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The final commit should be only:
+Approved.
 
-```
-diff --git a/pkgs/kde/third-party/applet-window-buttons6/default.nix b/pkgs/kde/third-party/applet-window-buttons6/default.nix
-index 282978fbc338..33ab54b180cf 100644
---- a/pkgs/kde/third-party/applet-window-buttons6/default.nix
-+++ b/pkgs/kde/third-party/applet-window-buttons6/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "applet-window-buttons6";
--  version = "0.13.0";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "moodyhunter";
-     repo = "applet-window-buttons6";
-     rev = "v${version}";
--    hash = "sha256-S7JcDPo4QDqi/RtvreFNoPKwTg14bgaFGsuGSDxs5nM=";
-+    hash = "sha256-HnlgBQKT99vVkl6DWqMkN8Vz+QzzZBGj5tqOJ22VkJ8=";
-   };
- 
-   dontWrapQtApps = true;
-```
+`kicad`, `kicad-small`, `kicad-unstable` launch fine and there are no obvious issues.
 
-Hope that helps.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384150`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- kicad
+- kicad-small
+- kicad-testing
+- kicad-testing-small
+- kicad-unstable
+- kicad-unstable-small
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- kikit.dist
+- python312Packages.kicad
+- python312Packages.pcbnewtransition
+- python312Packages.pcbnewtransition.dist
+- python313Packages.kicad
+- python313Packages.pcbnewtransition
+- python313Packages.pcbnewtransition.dist
+
+Reviewed-by: xokdvium <xokdvium@users.noreply.github.com>

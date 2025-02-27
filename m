@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alpaca: 4.0.1 -> 5.0.5
-Date: Thu, 27 Feb 2025 03:57:42 +0000
-Message-ID: <384988.merged.1740628662@nixpkgs.nixlore.dev>
-In-Reply-To: <384988@nixpkgs.nixlore.dev>
-References: <384988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-edit: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
+Date: Thu, 27 Feb 2025 04:08:48 +0000
+Message-ID: <384715.c2686811176@nixpkgs.nixlore.dev>
+In-Reply-To: <384715@nixpkgs.nixlore.dev>
+References: <384715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384988
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384715#issuecomment-2686811176
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 475c88384831214fb012a0d8b0116b264519a4b0.
+Updated the commit date.

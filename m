@@ -1,13 +1,13 @@
-From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Nerd Dictation
-Date: Sat, 22 Feb 2025 17:32:05 +0000
-Message-ID: <343986.closed.1740245525@nixpkgs.nixlore.dev>
-In-Reply-To: <343986@nixpkgs.nixlore.dev>
-References: <343986@nixpkgs.nixlore.dev>
+Subject: Re: paperless-ngx file permissions seem to be wrong
+Date: Thu, 27 Feb 2025 20:57:39 +0000
+Message-ID: <343961.closed.1740689859@nixpkgs.nixlore.dev>
+In-Reply-To: <343961@nixpkgs.nixlore.dev>
+References: <343961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343986
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343961
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

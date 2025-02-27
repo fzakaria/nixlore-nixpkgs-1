@@ -1,15 +1,27 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cht-sh: 0-unstable-2024-12-31 -> 0-unstable-2025-07-29
-Date: Thu, 27 Feb 2025 08:48:23 +0000
-Message-ID: <379326.c2687281745@nixpkgs.nixlore.dev>
-In-Reply-To: <379326@nixpkgs.nixlore.dev>
-References: <379326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wemeet: init at 3.19.2.400
+Date: Thu, 27 Feb 2025 14:43:32 +0000
+Message-ID: <379095.rc1973721753@nixpkgs.nixlore.dev>
+In-Reply-To: <379095.patch.930539872994@nixpkgs.nixlore.dev>
+References: <379095@nixpkgs.nixlore.dev> <379095.patch.930539872994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379326#issuecomment-2687281745
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379095#discussion_r1973721753
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main script wasn't changed
+> diff --git a/pkgs/by-name/we/wemeet/package.nix b/pkgs/by-name/we/wemeet/package.nix
+> @@ -0,0 +1,250 @@
+> [...]
+> +      opencv4WithoutCuda
+> +      pipewire
+> +      xorg.libXdamage
+> +      xorg.libXrandr
+> +      xorg.libX11
+> +    ];
+> +
+> +    dontWrapQtApps = true;
+
+How will the line do?

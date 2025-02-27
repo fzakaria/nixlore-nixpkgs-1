@@ -1,15 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veridian: init at 0-unstable-2024-12-25
-Date: Thu, 27 Feb 2025 19:28:48 +0000
-Message-ID: <382957.c2688912910@nixpkgs.nixlore.dev>
-In-Reply-To: <382957@nixpkgs.nixlore.dev>
-References: <382957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] linuxPackages.rtl8821ce: unstable-2024-03-26 -> unstable-2025-02-08 and refactor
+Date: Thu, 27 Feb 2025 19:42:18 +0000
+Message-ID: <382972.r2648911263@nixpkgs.nixlore.dev>
+In-Reply-To: <382972@nixpkgs.nixlore.dev>
+References: <382972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382957#issuecomment-2688912910
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382972#pullrequestreview-2648911263
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was that other branch merged into this one on accident?
+Approved.
+
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>

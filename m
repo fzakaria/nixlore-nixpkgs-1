@@ -1,37 +1,40 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.captcha: 0.6.0 -> 0.7.1
-Date: Thu, 27 Feb 2025 00:48:32 +0000
-Message-ID: <385400.c2686532205@nixpkgs.nixlore.dev>
+Date: Thu, 27 Feb 2025 00:49:00 +0000
+Message-ID: <385400.c2686532807@nixpkgs.nixlore.dev>
 In-Reply-To: <385400@nixpkgs.nixlore.dev>
 References: <385400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385400#issuecomment-2686532205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385400#issuecomment-2686532807
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385400`
-
----
-### `aarch64-darwin`
-
-  :x: 3 packages failed to build:
-
-- powerdns-admin
-- python312Packages.flask-session-captcha
-- python312Packages.flask-session-captcha.dist
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.captcha
-- python312Packages.captcha.dist
-- python313Packages.captcha
-- python313Packages.captcha.dist
-- python313Packages.flask-session-captcha
-- python313Packages.flask-session-captcha.dist
+```
+>
+       > tests/test_sqlalchemy.py::TestSQLAlchemy::test_use_signer
+       > tests/test_sqlalchemy.py::TestSQLAlchemy::test_use_signer
+       > tests/test_sqlalchemy.py::TestSQLAlchemy::test_use_signer
+       > tests/test_sqlalchemy.py::TestSQLAlchemy::test_use_signer
+       > tests/test_sqlalchemy.py::TestSQLAlchemy::test_use_signer
+       > tests/test_sqlalchemy.py::TestSQLAlchemy::test_use_signer
+       >   /nix/store/pf60n3h7zk4shijjq53hpmy27qkbqra6-python3.12-flask-session-0.8.0/lib/python3.12/site-packages/flask_session/sqlalchemy/sqlalchemy.py:168: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+       >     storage_expiration_datetime = datetime.utcnow() + session_lifetime
+       >
+       > tests/test_sqlalchemy.py::TestSQLAlchemy::test_use_signer
+       > tests/test_sqlalchemy.py::TestSQLAlchemy::test_use_signer
+       > tests/test_sqlalchemy.py::TestSQLAlchemy::test_use_signer
+       > tests/test_sqlalchemy.py::TestSQLAlchemy::test_use_signer
+       > tests/test_sqlalchemy.py::TestSQLAlchemy::test_use_signer
+       >   /nix/store/pf60n3h7zk4shijjq53hpmy27qkbqra6-python3.12-flask-session-0.8.0/lib/python3.12/site-packages/flask_session/sqlalchemy/sqlalchemy.py:141: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+       >     if record and (record.expiry is None or record.expiry <= datetime.utcnow()):
+       >
+       > -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+       > =========================== short test summary info ============================
+       > FAILED tests/test_memcached.py::TestMemcachedSession::test_memcached_default - PermissionError: [Errno 1] Operation not permitted
+       > FAILED tests/test_redis.py::TestRedisSession::test_redis_default - redis.exceptions.ConnectionError: Error 8 connecting to localhost:6379. nod...
+       > ============ 2 failed, 4 passed, 1 deselected, 13 warnings in 0.97s ============
+       For full logs, run 'nix log /nix/store/shcgz48zlkijyckwihsdzmsyfj0bjkq4-python3.12-flask-session-0.8.0.drv'.
+```

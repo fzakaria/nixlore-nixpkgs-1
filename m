@@ -1,15 +1,15 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nextcloudPackages.camerarawpreviews:_init_at_0.?= =?utf-8?q?8.4,_nextcloudPackages=E2=80=A6?=
-Date: Wed, 22 Jan 2025 11:00:59 +0000
-Message-ID: <312128.closed.1737543659@nixpkgs.nixlore.dev>
-In-Reply-To: <312128@nixpkgs.nixlore.dev>
-References: <312128@nixpkgs.nixlore.dev>
+Subject: Re: bwrap: Unexpected capabilities but not setuid, old file caps config? when run in bspwm
+Date: Thu, 27 Feb 2025 00:57:30 +0000
+Message-ID: <312195.c2686542516@nixpkgs.nixlore.dev>
+In-Reply-To: <312195@nixpkgs.nixlore.dev>
+References: <312195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312128
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312195#issuecomment-2686542516
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+dupe of #217119

@@ -1,15 +1,17 @@
-From: "QF0xB" <QF0xB@users.noreply.github.com>
+From: "CHN-beta" <CHN-beta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nemo-seahorse
-Date: Thu, 27 Feb 2025 21:05:18 +0000
-Message-ID: <385631.c2689109961@nixpkgs.nixlore.dev>
-In-Reply-To: <385631@nixpkgs.nixlore.dev>
-References: <385631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lenovo-legion-app: 0.0.18 -> unstable-2025-02-20
+Date: Thu, 27 Feb 2025 21:07:28 +0000
+Message-ID: <385594.r2649085804@nixpkgs.nixlore.dev>
+In-Reply-To: <385594@nixpkgs.nixlore.dev>
+References: <385594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385631#issuecomment-2689109961
-X-GitHub-Login: QF0xB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385594#pullrequestreview-2649085804
+X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies. I missed that one @felbinger
+Approved.
+
+Reviewed-by: CHN-beta <CHN-beta@users.noreply.github.com>

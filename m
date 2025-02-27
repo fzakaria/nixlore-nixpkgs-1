@@ -1,19 +1,19 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Pydantic-ai: init 0.0.27
-Date: Thu, 27 Feb 2025 23:59:25 +0000
-Message-ID: <385468.rc1974514550@nixpkgs.nixlore.dev>
-In-Reply-To: <385468.patch.4e5591a19d50@nixpkgs.nixlore.dev>
-References: <385468@nixpkgs.nixlore.dev> <385468.patch.4e5591a19d50@nixpkgs.nixlore.dev>
+Date: Thu, 27 Feb 2025 23:59:33 +0000
+Message-ID: <385468.rc1974514619@nixpkgs.nixlore.dev>
+In-Reply-To: <385468.patch.cdfc1de9bda5@nixpkgs.nixlore.dev>
+References: <385468@nixpkgs.nixlore.dev> <385468.patch.cdfc1de9bda5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385468#discussion_r1974514550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385468#discussion_r1974514619
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydantic-ai/default.nix b/pkgs/development/python-modules/pydantic-ai/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/development/python-modules/pydantic-graph/default.nix b/pkgs/development/python-modules/pydantic-graph/default.nix
+> @@ -0,0 +1,48 @@
 > [...]
 > +  pyproject = true;
 > +

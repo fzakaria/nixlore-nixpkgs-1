@@ -1,66 +1,40 @@
 From: "alper-han" <89567766+alper-han@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] r8125: 9.014.01 -> 9.015.00
-Date: Thu, 27 Feb 2025 16:10:04 +0000
-Message-ID: <385583.patch.6adb0b1c2e9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] Back to the old repo
+Date: Thu, 27 Feb 2025 16:10:05 +0000
+Message-ID: <385583.patch.4eb0e879359f@nixpkgs.nixlore.dev>
 In-Reply-To: <385583@nixpkgs.nixlore.dev>
 References: <385583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385583/commits/6adb0b1c2e9db07b17d63b03bd4660de0708d275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385583/commits/4eb0e879359fd6f3a07db88887a87ed4e24d0f13
 X-GitHub-Login: alper-han
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/r8125/default.nix | 24 ++++++------------------
- 1 file changed, 6 insertions(+), 18 deletions(-)
+ pkgs/os-specific/linux/r8125/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/r8125/default.nix b/pkgs/os-specific/linux/r8125/default.nix
-index 3b2bdb45e812..0deb868b8c9b 100644
+index 0deb868b8c9b..b799eb3be19e 100644
 --- a/pkgs/os-specific/linux/r8125/default.nix
 +++ b/pkgs/os-specific/linux/r8125/default.nix
-@@ -7,22 +7,15 @@
- 
- stdenv.mkDerivation rec {
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
    pname = "r8125";
--  # On update please verify (using `diff -r`) that the source matches the
--  # realtek version.
--  version = "9.014.01";
--
--  # This is a mirror. The original website[1] doesn't allow non-interactive
--  # downloads, instead emailing you a download link.
--  # [1] https://www.realtek.com/en/component/zoo/category/network-interface-controllers-10-100-1000m-gigabit-ethernet-pci-express-software
-+  version = "9.015.00";
+   version = "9.015.00";
    src = fetchFromGitHub {
--    owner = "louistakepillz";
-+    owner = "alper-han";
+-    owner = "alper-han";
++    owner = "louistakepillz";
      repo = "r8125";
      rev = version;
--    sha256 = "sha256-vYgAOmKFQZDKrZsS3ynXB0DrT3wU0JWzNTYO6FyMG9M=";
-+    sha256 = "sha256-ceJXSOyAFis2RVhjVhtoGai4/22Si4j1OG083A2jlt0=";
-   };
- 
-   hardeningDisable = [ "pic" ];
--
-   nativeBuildInputs = kernel.moduleBuildDependencies;
- 
-   preBuild = ''
-@@ -37,14 +30,9 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-ceJXSOyAFis2RVhjVhtoGai4/22Si4j1OG083A2jlt0=";
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
    buildFlags = [ "modules" ];
  
    meta = with lib; {
--    homepage = "https://github.com/louistakepillz/r8125";
--    downloadPage = "https://www.realtek.com/en/component/zoo/category/network-interface-controllers-10-100-1000m-gigabit-ethernet-pci-express-software";
--    description = "Realtek r8125 driver";
--    longDescription = ''
--      A kernel module for Realtek 8125 2.5G network cards.
--    '';
--    # r8125 has been integrated into the kernel as of v5.9.1
--    broken = lib.versionAtLeast kernel.version "5.9.1";
-+    homepage = "https://github.com/alper-han/r8125";
-+    downloadPage = "https://www.realtek.com/Download/List?cate_id=584";
-+    description = "Realtek r8125 2.5G Ethernet driver";
+-    homepage = "https://github.com/alper-han/r8125";
++    homepage = "https://github.com/louistakepillz/r8125";
+     downloadPage = "https://www.realtek.com/Download/List?cate_id=584";
+     description = "Realtek r8125 2.5G Ethernet driver";
      license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ peelz ];

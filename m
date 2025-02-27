@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.stdlib-list: 0.11.0 -> 0.11.1
-Date: Thu, 27 Feb 2025 21:47:00 +0000
-Message-ID: <385582.r2649157480@nixpkgs.nixlore.dev>
+Date: Thu, 27 Feb 2025 21:47:04 +0000
+Message-ID: <385582.merged.1740692824@nixpkgs.nixlore.dev>
 In-Reply-To: <385582@nixpkgs.nixlore.dev>
 References: <385582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385582#pullrequestreview-2649157480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385582
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 2b5246ed8ae04d6364379225a50a7b60bfb8f834.

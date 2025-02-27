@@ -1,27 +1,17 @@
-From: "thomaseizinger" <thomaseizinger@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/firezone: init module and packages
-Date: Wed, 26 Feb 2025 11:24:53 +0000
-Message-ID: <374647.rc1971417808@nixpkgs.nixlore.dev>
-In-Reply-To: <374647.rc1958738021@nixpkgs.nixlore.dev>
-References: <374647@nixpkgs.nixlore.dev> <374647.rc1958738021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] speechd: 0.11.5 -> 0.12.1
+Date: Thu, 27 Feb 2025 16:06:00 +0000
+Message-ID: <375043.c2688415329@nixpkgs.nixlore.dev>
+In-Reply-To: <375043@nixpkgs.nixlore.dev>
+References: <375043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374647#discussion_r1971417808
-X-GitHub-Login: thomaseizinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375043#issuecomment-2688415329
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/firezone/gui-client.nix b/nixos/modules/services/networking/firezone/gui-client.nix
-> @@ -0,0 +1,142 @@
-> [...]
-> +          if [[ ! -e client_id ]]; then
-> +            uuidgen -r > client_id
-> +          fi
-> +          export FIREZONE_ID=$(< client_id)
-> +        fi
-> +
-> +        # run-debug logs to stdout instead of file, which is preferrable
-> +        exec ${getExe' cfg.package "firezone-client-ipc"} run-debug
+Upstream recently released 0.12.0, so I updated the PR accordingly (and removed a check that's no longer needed since PR #375038 got merged). I had a quick look at the [upstream diff between 0.12.0-rc4 and 0.12.0](https://github.com/brailcom/speechd/compare/0.12.0-rc4...0.12.0). It looks fine to me. Tested compilation again both on `aarch64-darwin` and `x86_64-linux`.
 
-The latest release now logs to stdout in addition to the files.
+@jtojnar: Could you take another look at this? Would love to get this merged. :slightly_smiling_face:

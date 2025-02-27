@@ -1,42 +1,15 @@
-From: "Omar Crespo" <crespomerchano@gmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages: add IPC Cmd
-Date: Thu, 27 Feb 2025 07:30:27 +0000
-Message-ID: <385490.patch.30d4bd5b53c3@nixpkgs.nixlore.dev>
-In-Reply-To: <385490@nixpkgs.nixlore.dev>
-References: <385490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux_xanmod, linux_xanmod_latest: 2025-02-27
+Date: Thu, 27 Feb 2025 07:30:47 +0000
+Message-ID: <385377.c2687125773@nixpkgs.nixlore.dev>
+In-Reply-To: <385377@nixpkgs.nixlore.dev>
+References: <385377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385490/commits/30d4bd5b53c319994bc226010d1d1ad2e9335603
-X-GitHub-Login: omarcresp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385377#issuecomment-2687125773
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 63c2aad17653..71fc86e84cf7 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -13139,6 +13139,19 @@ with self; {
-     };
-   };
- 
-+  IPCCmd = buildPerlPackage {
-+    pname = "IPC-Cmd";
-+    version = "1.04";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/B/BI/BINGOS/IPC-Cmd-1.04.tar.gz";
-+      hash = "sha256-0RCg9g41xlchRUIA8NLw+JZVKaKt2WSdH6b0+ezLZDA=";
-+    };
-+    meta = {
-+      description = "A cross platform way of running (interactive) commandline programs";
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   IPCConcurrencyLimit = buildPerlPackage {
-     pname = "IPC-ConcurrencyLimit";
-     version = "0.17";
+Both kernels have been [successfully built by Ofborg](https://logs.ofborg.org/?attempt_id=7b3998d8-c61f-438d-9ee0-581fc490411b&key=nixos%2Fnixpkgs.385377), so I think we're good to merge.

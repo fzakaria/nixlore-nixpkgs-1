@@ -1,17 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-cursors: 1.0.2 -> 2.0.0
-Date: Thu, 27 Feb 2025 06:11:56 +0000
-Message-ID: <384820.c2687005816@nixpkgs.nixlore.dev>
-In-Reply-To: <384820@nixpkgs.nixlore.dev>
-References: <384820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.akonadi: enable support for SQLite and PostgreSQL backends
+Date: Thu, 27 Feb 2025 06:43:38 +0000
+Message-ID: <384804.rc1972968791@nixpkgs.nixlore.dev>
+In-Reply-To: <384804.rc1971005031@nixpkgs.nixlore.dev>
+References: <384804@nixpkgs.nixlore.dev> <384804.rc1971005031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384820#issuecomment-2687005816
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384804#discussion_r1972968791
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM. Since the new version mainly affects hyprcursor and I don't use it, if anyone could confirm that the cursors work as expected, that would be great.
+> diff --git a/pkgs/kde/gear/akonadi/default.nix b/pkgs/kde/gear/akonadi/default.nix
+> @@ -16,24 +26,35 @@ mkKdeDerivation {
+> [...]
+>  
+>    # Hardcoded as a QString, which is UTF-16 so Nix can't pick it up automatically
+>    postFixup = ''
+>      mkdir -p $out/nix-support
+> -    echo "${mariadb}" > $out/nix-support/depends
+> +     ${lib.optionalString (backend == "mysql") "echo '${mariadb}' >> $out/nix-support/depends"}
+> +     ${lib.optionalString (backend == "postgres") "echo '${postgresql}' >> $out/nix-support/depends"}
+> +     ${lib.optionalString (backend == "sqlite") "echo '${sqlite}' >> $out/nix-support/depends"}
 
-Can confirm that the hyprcursor builds and works on my machine.
+Postgres does need a reference: https://invent.kde.org/pim/akonadi/-/blob/master/src/server/storage/dbconfigpostgresql.cpp?ref_type=heads#L145

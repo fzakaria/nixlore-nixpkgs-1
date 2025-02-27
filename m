@@ -1,17 +1,32 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Conni2461" <Conni2461@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.2.3 -> 1.2.4
-Date: Thu, 27 Feb 2025 15:55:52 +0000
-Message-ID: <385496.r2648280166@nixpkgs.nixlore.dev>
-In-Reply-To: <385496@nixpkgs.nixlore.dev>
-References: <385496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_23: 23.8.0 -> 23.9.0
+Date: Thu, 27 Feb 2025 16:35:46 +0000
+Message-ID: <385308.c2688502659@nixpkgs.nixlore.dev>
+In-Reply-To: <385308@nixpkgs.nixlore.dev>
+References: <385308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385496#pullrequestreview-2648280166
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385308#issuecomment-2688502659
+X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385308`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- corepack_23 (corepack_latest)
+- devmode
+- nodejs-slim_23 (nodejs-slim_latest)
+- nodejs-slim_23.libv8 (nodejs-slim_latest.libv8)
+- nodejs_23 (nodejs_latest)
+- nodejs_23.libv8 (nodejs_latest.libv8)
+- tailwindcss-language-server

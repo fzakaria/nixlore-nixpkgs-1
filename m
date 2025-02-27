@@ -1,42 +1,15 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] chromaprint: add nix-update-script
-Date: Thu, 27 Feb 2025 22:05:16 +0000
-Message-ID: <385652.patch.38a133a96601@nixpkgs.nixlore.dev>
-In-Reply-To: <385652@nixpkgs.nixlore.dev>
-References: <385652@nixpkgs.nixlore.dev>
+Subject: Re: forgejo: changing `stateDir` makes service unable to start
+Date: Thu, 27 Feb 2025 22:11:15 +0000
+Message-ID: <385595.c2689221862@nixpkgs.nixlore.dev>
+In-Reply-To: <385595@nixpkgs.nixlore.dev>
+References: <385595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385652/commits/38a133a966018812de2b9672c420888ef8de4d32
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385595#issuecomment-2689221862
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chromaprint/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ch/chromaprint/package.nix b/pkgs/by-name/ch/chromaprint/package.nix
-index 742243276234..457f6985a7e0 100644
---- a/pkgs/by-name/ch/chromaprint/package.nix
-+++ b/pkgs/by-name/ch/chromaprint/package.nix
-@@ -11,6 +11,7 @@
-   zlib,
-   testers,
-   validatePkgConfig,
-+  nix-update-script,
-   withExamples ? true,
-   withTools ? true,
- }:
-@@ -70,7 +71,10 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "BUILD_TOOLS" withTools)
-   ];
- 
--  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+  };
- 
-   meta =
-     {
+That worked! Should I close this or should it be kept open?

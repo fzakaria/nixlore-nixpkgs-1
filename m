@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python312Packages.moviepy` build failure on x86_64-linux as of `21931cc8`
-Date: Thu, 27 Feb 2025 18:26:43 +0000
-Message-ID: <385450.c2688768623@nixpkgs.nixlore.dev>
-In-Reply-To: <385450@nixpkgs.nixlore.dev>
-References: <385450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: move Connection header to have it for http and location blocks
+Date: Thu, 27 Feb 2025 18:31:11 +0000
+Message-ID: <385322.c2688781305@nixpkgs.nixlore.dev>
+In-Reply-To: <385322@nixpkgs.nixlore.dev>
+References: <385322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385450#issuecomment-2688768623
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385322#issuecomment-2688781305
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-60s is apparently not enough #382140. I would suggest 600s
+We can probably move the websocket settings below recommendedProxyConfig. Then the Connection Header should be overwritten, no?

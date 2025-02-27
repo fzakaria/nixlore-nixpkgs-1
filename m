@@ -1,27 +1,25 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.akonadi: enable support for SQLite and PostgreSQL backends
-Date: Thu, 27 Feb 2025 06:43:38 +0000
-Message-ID: <384804.rc1972968791@nixpkgs.nixlore.dev>
-In-Reply-To: <384804.rc1971005031@nixpkgs.nixlore.dev>
-References: <384804@nixpkgs.nixlore.dev> <384804.rc1971005031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/movim: H2O support, H2O + Ejabberd + `runTest`
+Date: Thu, 27 Feb 2025 07:39:31 +0000
+Message-ID: <385040.rc1973028585@nixpkgs.nixlore.dev>
+In-Reply-To: <385040.rc1971828959@nixpkgs.nixlore.dev>
+References: <385040@nixpkgs.nixlore.dev> <385040.rc1971828959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384804#discussion_r1972968791
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385040#discussion_r1973028585
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/gear/akonadi/default.nix b/pkgs/kde/gear/akonadi/default.nix
-> @@ -16,24 +26,35 @@ mkKdeDerivation {
-> [...]
->  
->    # Hardcoded as a QString, which is UTF-16 so Nix can't pick it up automatically
->    postFixup = ''
->      mkdir -p $out/nix-support
-> -    echo "${mariadb}" > $out/nix-support/depends
-> +     ${lib.optionalString (backend == "mysql") "echo '${mariadb}' >> $out/nix-support/depends"}
-> +     ${lib.optionalString (backend == "postgres") "echo '${postgresql}' >> $out/nix-support/depends"}
-> +     ${lib.optionalString (backend == "sqlite") "echo '${sqlite}' >> $out/nix-support/depends"}
+> diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
+> @@ -179,6 +179,17 @@ let
+>        "mysql" = "mysql.service";
+>      }
+>      .${cfg.database.type};
+> +
+> +  # https://github.com/movim/movim/issues/314
 
-Postgres does need a reference: https://invent.kde.org/pim/akonadi/-/blob/master/src/server/storage/dbconfigpostgresql.cpp?ref_type=heads#L145
+> I think the ticket is worded improperly
+
+Perhaps the best improvement here would be for you to leave a comment asking/clarifying this on that ticket?

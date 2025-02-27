@@ -1,52 +1,79 @@
-From: "yomaq" <yomaq@users.noreply.github.com>
+From: "yomaq" <yomaq@bsjm.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Pydantic-ai: init 0.0.27
-Date: Thu, 27 Feb 2025 04:32:24 +0000
-Message-ID: <385468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] logfire-api: init at 3.6.4
+Date: Thu, 27 Feb 2025 04:32:25 +0000
+Message-ID: <385468.patch.1a9410d116f5@nixpkgs.nixlore.dev>
+In-Reply-To: <385468@nixpkgs.nixlore.dev>
+References: <385468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385468/commits/1a9410d116f5797dbc2d475b1fc575fe7c9f5ae5
 X-GitHub-Login: yomaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pydantic/pydantic-ai
-Python agent framework for work with LLMs.
-
-Also had to package [logfire-api](https://pypi.org/project/logfire-api/) as it was dependency.
-
-Pydantic-ai has two smaller dependencies contained within its github repo, and I am not sure exactly how this should be handled, so I packaged them up separately as well.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/logfire-api/default.nix    | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/logfire-api/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385468
-base-commit: f61bd35c9f3711d85a39a1acffb3f85d2f521e1d
+diff --git a/pkgs/development/python-modules/logfire-api/default.nix b/pkgs/development/python-modules/logfire-api/default.nix
+new file mode 100644
+index 000000000000..ac29cdc0b8a6
+--- /dev/null
++++ b/pkgs/development/python-modules/logfire-api/default.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  pythonOlder,
++}:
++
++buildPythonPackage rec {
++  pname = "logfire-api";
++  version = "3.6.4";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "pydantic";
++    repo = "logfire";
++    tag = "v${version}";
++    hash = "sha256-otU1ncpg1HYYh/tnrqAdqoETirGJM7BV8HsH9CYxrnU=";
++  };
++
++  sourceRoot = "source/logfire-api";
++
++  build-system = [
++    hatchling
++  ];
++
++  pythonImportsCheck = [
++    "logfire_api"
++  ];
++
++  meta = {
++    description = "Shim for the Logfire SDK which does nothing unless Logfire is installed";
++    homepage = "https://pypi.org/project/logfire-api/";
++    changelog = "https://github.com/pydantic/logfire/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ yomaq ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 958af9668ac3..531c12d47472 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7796,6 +7796,8 @@ self: super: with self; {
+ 
+   logbook = callPackage ../development/python-modules/logbook { };
+ 
++  logfire-api = callPackage ../development/python-modules/logfire-api { };
++
+   logfury = callPackage ../development/python-modules/logfury { };
+ 
+   logging-journald = callPackage ../development/python-modules/logging-journald { };

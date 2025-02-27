@@ -1,15 +1,26 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] maintainers/team-list: add snu to cyberus
-Date: Thu, 27 Feb 2025 15:59:33 +0000
-Message-ID: <385570.closed.1740671973@nixpkgs.nixlore.dev>
-In-Reply-To: <385570@nixpkgs.nixlore.dev>
-References: <385570@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_elfio:_3.10_=E2=86=92_3.12?=
+Date: Thu, 27 Feb 2025 16:00:59 +0000
+Message-ID: <385577.c2688400598@nixpkgs.nixlore.dev>
+In-Reply-To: <385577@nixpkgs.nixlore.dev>
+References: <385577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385570
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385577#issuecomment-2688400598
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385577`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- elfio

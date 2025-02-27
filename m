@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] amazon-ssm-agent: 3.3.1611.0 -> 3.3.1802.0
-Date: Thu, 27 Feb 2025 21:09:55 +0000
-Message-ID: <384481.merged.1740690595@nixpkgs.nixlore.dev>
-In-Reply-To: <384481@nixpkgs.nixlore.dev>
-References: <384481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factoriolab: 3.11.4 -> 3.12.0
+Date: Thu, 27 Feb 2025 21:52:30 +0000
+Message-ID: <384146.merged.1740693150@nixpkgs.nixlore.dev>
+In-Reply-To: <384146@nixpkgs.nixlore.dev>
+References: <384146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384481
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384146
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as cbcc14c9da8ea04db0bfaaced0e70f3b777d89d8.
+Merged into master as 4d9a034519c25e33e42ec2e9a30ad4cf2842dfce.

@@ -1,26 +1,27 @@
-From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wcurl: 2024.12.08 -> 2025.02.24
-Date: Thu, 27 Feb 2025 22:51:28 +0000
-Message-ID: <385651.c2689290682@nixpkgs.nixlore.dev>
-In-Reply-To: <385651@nixpkgs.nixlore.dev>
-References: <385651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sc-controller: 0.4.8.21 -> 0.5.0
+Date: Thu, 27 Feb 2025 22:51:53 +0000
+Message-ID: <385590.rc1974454738@nixpkgs.nixlore.dev>
+In-Reply-To: <385590.patch.bcd12f578bab@nixpkgs.nixlore.dev>
+References: <385590@nixpkgs.nixlore.dev> <385590.patch.bcd12f578bab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385651#issuecomment-2689290682
-X-GitHub-Login: MithicSpirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385590#discussion_r1974454738
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/ioctl-opt/default.nix b/pkgs/development/python-modules/ioctl-opt/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  };
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  pythonImportsCheck = [ "ioctl_opt" ];
+> +
+> +  meta = {
+> +    description = "Pythonified linux asm-generic/ioctl.h";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385651`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wcurl
+I guess you can add me as a maintainer since it's a new dependency.

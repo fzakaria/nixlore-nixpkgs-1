@@ -1,45 +1,43 @@
 From: "yomaq" <yomaq@bsjm.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pydantic-ai-slim: init at 0.0.29
-Date: Thu, 27 Feb 2025 04:32:27 +0000
-Message-ID: <385468.patch.675ebaecd283@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pydantic-ai: init at 0.0.29
+Date: Thu, 27 Feb 2025 04:32:28 +0000
+Message-ID: <385468.patch.4e5591a19d50@nixpkgs.nixlore.dev>
 In-Reply-To: <385468@nixpkgs.nixlore.dev>
 References: <385468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385468/commits/675ebaecd2834c0f508c15d0ea55b0dcbe47210a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385468/commits/4e5591a19d50729bbc88e6c02b193b2d14c36ea7
 X-GitHub-Login: yomaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pydantic-ai-slim/default.nix              | 64 +++++++++++++++++++
+ .../python-modules/pydantic-ai/default.nix    | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/development/python-modules/pydantic-ai-slim/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pydantic-ai/default.nix
 
-diff --git a/pkgs/development/python-modules/pydantic-ai-slim/default.nix b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
+diff --git a/pkgs/development/python-modules/pydantic-ai/default.nix b/pkgs/development/python-modules/pydantic-ai/default.nix
 new file mode 100644
-index 000000000000..e662db5a395d
+index 000000000000..da4da1ed5a71
 --- /dev/null
-+++ b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-@@ -0,0 +1,64 @@
++++ b/pkgs/development/python-modules/pydantic-ai/default.nix
+@@ -0,0 +1,53 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  hatchling,
-+  pydantic,
-+  logfire-api,
-+  httpx,
-+  eval-type-backport,
-+  griffe,
-+  pydantic-graph,
++  pydantic-ai-slim,
 +  pythonOlder,
++  pytestCheckHook,
++  pytest-vcr,
++  dirty-equals,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pydantic-ai-slim";
++  pname = "pydantic-ai";
 +  version = "0.0.29";
 +  pyproject = true;
 +
@@ -56,32 +54,23 @@ index 000000000000..e662db5a395d
 +    hatchling
 +  ];
 +
-+  sourceRoot = "source/pydantic_ai_slim";
-+
 +  dependencies = [
-+    pydantic
-+    logfire-api
-+    httpx
-+    eval-type-backport
-+    griffe
-+    pydantic-graph
++    pydantic-ai-slim
 +  ];
 +
 +  nativeCheckInputs = [
-+    pydantic
-+    logfire-api
-+    httpx
-+    eval-type-backport
-+    griffe
-+    pydantic-graph
++    pydantic-ai-slim
++    pytest-vcr
++    dirty-equals
++    # pytestCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "pydantic-ai-slim[openai,vertexai,groq,anthropic,mistral,cohere]"
++    "pydantic_ai"
 +  ];
 +
 +  meta = {
-+    description = "Graph and finite state machine library";
++    description = "Agent Framework / shim to use Pydantic with LLMs";
 +    homepage = "https://github.com/pydantic/pydantic-ai";
 +    changelog = "https://github.com/pydantic/pydantic-ai/releases/tag/v${version}";
 +    license = lib.licenses.mit;
@@ -89,15 +78,15 @@ index 000000000000..e662db5a395d
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 985412f6d886..09899d7c4bf8 100644
+index 09899d7c4bf8..3cb677f52502 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -11774,6 +11774,8 @@ self: super: with self; {
  
    pydantic_1 = callPackage ../development/python-modules/pydantic/1.nix { };
  
-+  pydantic-ai-slim = callPackage ../development/python-modules/pydantic-ai-slim { };
++  pydantic-ai = callPackage ../development/python-modules/pydantic-ai { };
 +
-   pydantic-compat = callPackage ../development/python-modules/pydantic-compat { };
+   pydantic-ai-slim = callPackage ../development/python-modules/pydantic-ai-slim { };
  
-   pydantic-core = callPackage ../development/python-modules/pydantic-core { };
+   pydantic-compat = callPackage ../development/python-modules/pydantic-compat { };

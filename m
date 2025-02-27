@@ -1,17 +1,20 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-skyline: init at 0.1.3
-Date: Thu, 27 Feb 2025 21:08:47 +0000
-Message-ID: <372227.r2649088051@nixpkgs.nixlore.dev>
-In-Reply-To: <372227@nixpkgs.nixlore.dev>
-References: <372227@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: blas (pkgsStatic)
+Date: Thu, 27 Feb 2025 21:34:28 +0000
+Message-ID: <372554.c2689161364@nixpkgs.nixlore.dev>
+In-Reply-To: <372554@nixpkgs.nixlore.dev>
+References: <372554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372227#pullrequestreview-2649088051
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372554#issuecomment-2689161364
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Seems to work:
 
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+```
+% nix-build -A pkgsStatic.blas
+/nix/store/aq8724faar2gsjn689s2zhz5l1lalp1x-blas-static-x86_64-unknown-linux-musl-3
+```

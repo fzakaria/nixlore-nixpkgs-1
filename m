@@ -1,19 +1,27 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: forgejo: changing `stateDir` makes service unable to start
-Date: Thu, 27 Feb 2025 19:43:48 +0000
-Message-ID: <385595.c2688952895@nixpkgs.nixlore.dev>
-In-Reply-To: <385595@nixpkgs.nixlore.dev>
-References: <385595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sc-controller: 0.4.8.21 -> 0.5.0
+Date: Thu, 27 Feb 2025 19:49:31 +0000
+Message-ID: <385590.c2688965701@nixpkgs.nixlore.dev>
+In-Reply-To: <385590@nixpkgs.nixlore.dev>
+References: <385590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385595#issuecomment-2688952895
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385590#issuecomment-2688965701
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't need access to your machine to reproduce, but thank you for the offer. I tried removing the trailing slash from the line where you set `stateDir`, and that seemed to fix it in my test vm, please try that and see if it works!
-
-~~Edit: that fixed one problem but seems to have caused another. Looking into this more.~~
-
-Edit 2: ignore previous note, please just try removing the trailing slash and restarting the service, which allows the service to start for me.
+```
+Traceback (most recent call last):
+  File "/nix/store/8yqi800a56hh52b7rbsbp45w6z8g7zb4-sc-controller-0.5.0/bin/..scc-daemon-wrapped-wrapped", line 6, in <module>
+    from scc.bin.scc_daemon import main
+  File "/nix/store/8yqi800a56hh52b7rbsbp45w6z8g7zb4-sc-controller-0.5.0/lib/python3.12/site-packages/scc/bin/scc_daemon.py", line 5, in <module>
+    from scc.sccdaemon import SCCDaemon
+  File "/nix/store/8yqi800a56hh52b7rbsbp45w6z8g7zb4-sc-controller-0.5.0/lib/python3.12/site-packages/scc/sccdaemon.py", line 12, in <module>
+    from scc.device_monitor import create_device_monitor
+  File "/nix/store/8yqi800a56hh52b7rbsbp45w6z8g7zb4-sc-controller-0.5.0/lib/python3.12/site-packages/scc/device_monitor.py", line 11, in <module>
+    from ioctl_opt import IOR
+ModuleNotFoundError: No module named 'ioctl_opt'
+```
+It seems to be this [python-ioctl-opt](https://github.com/vpelletier/python-ioctl-opt) package, not already in Nixpkgs.

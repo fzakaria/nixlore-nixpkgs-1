@@ -1,18 +1,19 @@
-From: "alper-han" <alper-han@users.noreply.github.com>
+From: "andreashgk" <andreashgk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] r8125: 9.014.01 -> 9.015.00
-Date: Thu, 27 Feb 2025 23:52:04 +0000
-Message-ID: <385583.c2689369980@nixpkgs.nixlore.dev>
-In-Reply-To: <385583@nixpkgs.nixlore.dev>
-References: <385583@nixpkgs.nixlore.dev>
+Subject: Re: prismlauncher: Crash when opening file picker
+Date: Thu, 27 Feb 2025 23:52:40 +0000
+Message-ID: <385645.c2689370629@nixpkgs.nixlore.dev>
+In-Reply-To: <385645@nixpkgs.nixlore.dev>
+References: <385645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385583#issuecomment-2689369980
-X-GitHub-Login: alper-han
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385645#issuecomment-2689370629
+X-GitHub-Login: andreashgk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@notpeelz Yes, I know that, but I'd like someone to supervise me in case I make a mistake. So I changed the repo again.
-Updates don't need to be that fast, as the driver is now problem-free.
+> This seems more about the XDG desktop portal that manages the filepicker, in this case the GTK portal, than Prismlauncher.
+> 
+> Could you check if `xdg-desktop-portal-gtk.service` is up and running?
 
-Can you keep it going for a while? Thanks
+It did indeed fail to start, but even after starting it the same crash occurs.

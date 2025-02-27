@@ -2,14 +2,14 @@ From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Capabilities and executables
 Date: Thu, 27 Feb 2025 01:11:55 +0000
-Message-ID: <289640.c2686558859@nixpkgs.nixlore.dev>
+Message-ID: <289640.closed.1740618715@nixpkgs.nixlore.dev>
 In-Reply-To: <289640@nixpkgs.nixlore.dev>
 References: <289640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289640#issuecomment-2686558859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289640
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dupe of #217119
+Closed.

@@ -1,30 +1,23 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ceph: Add benaryorg as co-maintainer
-Date: Thu, 27 Feb 2025 17:10:50 +0000
-Message-ID: <385596.patch.da349fc2bae1@nixpkgs.nixlore.dev>
-In-Reply-To: <385596@nixpkgs.nixlore.dev>
-References: <385596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] beets: modernize and disable failing test
+Date: Thu, 27 Feb 2025 17:12:11 +0000
+Message-ID: <385592.rc1974014932@nixpkgs.nixlore.dev>
+In-Reply-To: <385592.patch.75bddc6a8fb8@nixpkgs.nixlore.dev>
+References: <385592@nixpkgs.nixlore.dev> <385592.patch.75bddc6a8fb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385596/commits/da349fc2bae199a89f069caa5cb2555cdaf542ea
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385592#discussion_r1974014932
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/ceph/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/tools/audio/beets/common.nix b/pkgs/tools/audio/beets/common.nix
+> @@ -158,6 +161,8 @@ python3Packages.buildPythonApplication {
+>      "test/plugins/test_autobpm.py::TestAutoBPMPlugin::test_import"
+>      # AssertionError: assert 0 == 117
+>      "test/plugins/test_autobpm.py::TestAutoBPMPlugin::test_command"
+> +    # AssertionError: Image written is not /build/source/test/rsrc/abbey-similar.jpg
+> +    "test_accept_similar_art"
 
-diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-index f11752d5e094..d10f5a71b3fc 100644
---- a/pkgs/tools/filesystems/ceph/default.nix
-+++ b/pkgs/tools/filesystems/ceph/default.nix
-@@ -174,6 +174,7 @@ let
-       johanot
-       krav
-       nh2
-+      benaryorg
-     ];
-     platforms = [
-       "x86_64-linux"
+Could we separate this build failure fix to a separate commit? Also note https://github.com/beetbox/beets/pull/5650 and https://github.com/NixOS/nixpkgs/issues/385389 . I'd like to wait a day or so for upstream to merge that PR.

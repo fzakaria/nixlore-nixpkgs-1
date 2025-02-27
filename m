@@ -1,19 +1,34 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 1.126.1 -> 1.127.0
-Date: Thu, 27 Feb 2025 00:47:15 +0000
-Message-ID: <385301.r2646276560@nixpkgs.nixlore.dev>
-In-Reply-To: <385301@nixpkgs.nixlore.dev>
-References: <385301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.asana: 5.0.15 -> 5.1.0
+Date: Thu, 27 Feb 2025 00:47:18 +0000
+Message-ID: <385403.c2686530787@nixpkgs.nixlore.dev>
+In-Reply-To: <385403@nixpkgs.nixlore.dev>
+References: <385403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385301#pullrequestreview-2646276560
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385403#issuecomment-2686530787
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Successfully deployed on x86_64-linux instance
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: tebriel <tebriel@users.noreply.github.com>
+Command: `nixpkgs-review pr 385403`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- syncall
+- syncall.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.asana
+- python312Packages.asana.dist
+- python313Packages.asana
+- python313Packages.asana.dist

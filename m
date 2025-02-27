@@ -1,26 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] man-pages: 6.11 -> 6.12
-Date: Thu, 27 Feb 2025 09:24:51 +0000
-Message-ID: <385507.c2687370534@nixpkgs.nixlore.dev>
-In-Reply-To: <385507@nixpkgs.nixlore.dev>
-References: <385507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst: fix high cpu load when using `typst watch`
+Date: Thu, 27 Feb 2025 09:24:55 +0000
+Message-ID: <385509.r2647141731@nixpkgs.nixlore.dev>
+In-Reply-To: <385509@nixpkgs.nixlore.dev>
+References: <385509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385507#issuecomment-2687370534
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385509#pullrequestreview-2647141731
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385507`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- man-pages
+Reviewed-by: drupol <drupol@users.noreply.github.com>

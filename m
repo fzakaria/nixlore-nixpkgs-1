@@ -1,17 +1,110 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinymist: 0.13.0 -> 0.13.2
-Date: Thu, 27 Feb 2025 11:54:58 +0000
-Message-ID: <385529.r2647525807@nixpkgs.nixlore.dev>
-In-Reply-To: <385529@nixpkgs.nixlore.dev>
-References: <385529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cvxpy: 1.6.1 -> 1.6.2
+Date: Thu, 27 Feb 2025 11:59:34 +0000
+Message-ID: <385526.c2687747103@nixpkgs.nixlore.dev>
+In-Reply-To: <385526@nixpkgs.nixlore.dev>
+References: <385526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385529#pullrequestreview-2647525807
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385526#issuecomment-2687747103
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385526`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.blackjax
+- python312Packages.blackjax.dist
+- python312Packages.cvxpy
+- python312Packages.cvxpy.dist
+- python312Packages.jaxopt
+- python312Packages.jaxopt.dist
+- python312Packages.pepit
+- python312Packages.pepit.dist
+- python312Packages.qutip
+- python312Packages.qutip.dist
+- python313Packages.blackjax
+- python313Packages.blackjax.dist
+- python313Packages.cvxpy
+- python313Packages.cvxpy.dist
+- python313Packages.jaxopt
+- python313Packages.jaxopt.dist
+- python313Packages.pepit
+- python313Packages.pepit.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.blackjax
+- python312Packages.blackjax.dist
+- python312Packages.cvxpy
+- python312Packages.cvxpy.dist
+- python312Packages.jaxopt
+- python312Packages.jaxopt.dist
+- python312Packages.pepit
+- python312Packages.pepit.dist
+- python313Packages.blackjax
+- python313Packages.blackjax.dist
+- python313Packages.cvxpy
+- python313Packages.cvxpy.dist
+- python313Packages.jaxopt
+- python313Packages.jaxopt.dist
+- python313Packages.pepit
+- python313Packages.pepit.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.cvxpy
+- python312Packages.cvxpy.dist
+- python312Packages.pepit
+- python312Packages.pepit.dist
+- python313Packages.cvxpy
+- python313Packages.cvxpy.dist
+- python313Packages.pepit
+- python313Packages.pepit.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 8 packages failed to build:
+
+- python313Packages.blackjax
+- python313Packages.blackjax.dist
+- python313Packages.cvxpy
+- python313Packages.cvxpy.dist
+- python313Packages.jaxopt
+- python313Packages.jaxopt.dist
+- python313Packages.pepit
+- python313Packages.pepit.dist
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.blackjax
+- python312Packages.blackjax.dist
+- python312Packages.cvxpy
+- python312Packages.cvxpy.dist
+- python312Packages.jaxopt
+- python312Packages.jaxopt.dist
+- python312Packages.pepit
+- python312Packages.pepit.dist

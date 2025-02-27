@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] tclPackages.tclreadline: 2.4.0 -> 2.4.1
-Date: Thu, 27 Feb 2025 18:34:39 +0000
-Message-ID: <383669.merged.1740681279@nixpkgs.nixlore.dev>
-In-Reply-To: <383669@nixpkgs.nixlore.dev>
-References: <383669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] organicmaps: 2025.01.26-9 -> 2025.02.17-3
+Date: Thu, 27 Feb 2025 21:55:20 +0000
+Message-ID: <383694.merged.1740693320@nixpkgs.nixlore.dev>
+In-Reply-To: <383694@nixpkgs.nixlore.dev>
+References: <383694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383669
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383694
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as cbed143f168c98dfce02391080d51e9d669b4fc3.
+Merged into master as 439d34ffd18d8c82180fb4ef61fbb11b3396b97b.

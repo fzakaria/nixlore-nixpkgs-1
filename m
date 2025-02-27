@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-24.11] ofono: 2.3 -> 2.14, fix some CVEs
-Date: Thu, 27 Feb 2025 18:16:08 +0000
-Message-ID: <381553.c2688742417@nixpkgs.nixlore.dev>
+Date: Thu, 27 Feb 2025 18:26:12 +0000
+Message-ID: <381553.c2688767561@nixpkgs.nixlore.dev>
 In-Reply-To: <381553@nixpkgs.nixlore.dev>
 References: <381553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381553#issuecomment-2688742417
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381553#issuecomment-2688767561
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased after #383316 was merged.
+#383316 is still going through the staging process: https://nixpk.gs/pr-tracker.html?pr=383316

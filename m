@@ -1,13 +1,13 @@
-From: "peret" <peret@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hey-mail: init at 1.2.16
-Date: Wed, 26 Feb 2025 21:01:09 +0000
-Message-ID: <378952.rc1972405535@nixpkgs.nixlore.dev>
+Date: Thu, 27 Feb 2025 10:32:32 +0000
+Message-ID: <378952.rc1973311147@nixpkgs.nixlore.dev>
 In-Reply-To: <378952.rc1969909646@nixpkgs.nixlore.dev>
 References: <378952@nixpkgs.nixlore.dev> <378952.rc1969909646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378952#discussion_r1972405535
-X-GitHub-Login: peret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378952#discussion_r1973311147
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    set -eu -o pipefail
 
-I.e. note, that the update script uses nix-shell to dynamically install the dependencies it needs, in the second line of the script. Therefore, executing the script in bash won't work.
+Thanks for investigating. We can definitely keep it like this.

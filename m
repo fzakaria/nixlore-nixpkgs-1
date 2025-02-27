@@ -1,10 +1,10 @@
 From: "QF0xB" <QF0xB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: nemo-pastebin
-Date: Thu, 27 Feb 2025 20:19:47 +0000
-Message-ID: <385632@nixpkgs.nixlore.dev>
+Subject: Package request: nemo-compare
+Date: Thu, 27 Feb 2025 20:21:01 +0000
+Message-ID: <385633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385633
 X-GitHub-Login: QF0xB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,20 +12,19 @@ Content-Transfer-Encoding: 8bit
 
 ### Describe the package
 
-nemo-pastebin is an extension for the Nemo file manager, which allows
-users to send files to pastebins just a right-click away.
+An utility which compares two files using meld.
 
 ### Upstream homepage
 
-https://github.com/linuxmint/nemo-extensions/tree/master/nemo-pastebin
+https://github.com/linuxmint/nemo-extensions/tree/master/nemo-compare
 
 ### Source URL
 
-https://github.com/linuxmint/nemo-extensions/tree/master/nemo-pastebin
+https://github.com/linuxmint/nemo-extensions/tree/master/nemo-compare
 
 ### License
 
-GNUv2
+GNUv3
 
 ### Platforms
 
@@ -54,4 +53,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/385632
+GitHub: https://github.com/NixOS/nixpkgs/issues/385633

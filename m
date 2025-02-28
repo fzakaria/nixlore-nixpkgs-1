@@ -1,52 +1,87 @@
-From: "alper-han" <alper-han@users.noreply.github.com>
+From: "alper-han" <89567766+alper-han@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxPackages.r8125: 9.014.01 -> 9.015.00
-Date: Fri, 28 Feb 2025 13:36:31 +0000
-Message-ID: <385800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages.r8125: 9.014.01 -> 9.015.00
+Date: Fri, 28 Feb 2025 13:36:32 +0000
+Message-ID: <385800.patch.7f0a888b1f8b@nixpkgs.nixlore.dev>
+In-Reply-To: <385800@nixpkgs.nixlore.dev>
+References: <385800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385800/commits/7f0a888b1f8b2501658eea0080e1ef6e028ef35d
 X-GitHub-Login: alper-han
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This drive is no longer broken.
-This update is necessary because some kernel versions do not include the new driver.
+The package has been updated to use the debian repo.
 
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I have to use this driver on my ASUS X870 motherboard.
-That's why I keep track of version updates and the status of the driver.
-I have not encountered any problems at the moment.
-
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
+ pkgs/os-specific/linux/r8125/default.nix | 43 +++++++++++-------------
+ 1 file changed, 19 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385800
-base-commit: 527ba9f9f45479cd58c167aa8eb71d4b8caa545b
+diff --git a/pkgs/os-specific/linux/r8125/default.nix b/pkgs/os-specific/linux/r8125/default.nix
+index 3b2bdb45e812..71d34528657d 100644
+--- a/pkgs/os-specific/linux/r8125/default.nix
++++ b/pkgs/os-specific/linux/r8125/default.nix
+@@ -1,24 +1,20 @@
+ {
+   stdenv,
+   lib,
+-  fetchFromGitHub,
++  fetchFromGitLab,
+   kernel,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "r8125";
+-  # On update please verify (using `diff -r`) that the source matches the
+-  # realtek version.
+-  version = "9.014.01";
+-
+-  # This is a mirror. The original website[1] doesn't allow non-interactive
+-  # downloads, instead emailing you a download link.
+-  # [1] https://www.realtek.com/en/component/zoo/category/network-interface-controllers-10-100-1000m-gigabit-ethernet-pci-express-software
+-  src = fetchFromGitHub {
+-    owner = "louistakepillz";
++  version = "9.015.00";
++
++  src = fetchFromGitLab {
++    domain = "salsa.debian.org";
++    owner = "debian";
+     repo = "r8125";
+-    rev = version;
+-    sha256 = "sha256-vYgAOmKFQZDKrZsS3ynXB0DrT3wU0JWzNTYO6FyMG9M=";
++    rev = "upstream/${version}";
++    sha256 = "sha256-RA7rvvF2Ngeu+hSACBbKfAJgLbPqhaXG14DH2NmztTE=";
+   };
+ 
+   hardeningDisable = [ "pic" ];
+@@ -36,17 +32,16 @@ stdenv.mkDerivation rec {
+ 
+   buildFlags = [ "modules" ];
+ 
+-  meta = with lib; {
+-    homepage = "https://github.com/louistakepillz/r8125";
+-    downloadPage = "https://www.realtek.com/en/component/zoo/category/network-interface-controllers-10-100-1000m-gigabit-ethernet-pci-express-software";
+-    description = "Realtek r8125 driver";
+-    longDescription = ''
+-      A kernel module for Realtek 8125 2.5G network cards.
+-    '';
+-    # r8125 has been integrated into the kernel as of v5.9.1
+-    broken = lib.versionAtLeast kernel.version "5.9.1";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ peelz ];
++  installPhase = ''
++    mkdir -p $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/ethernet/realtek
++    cp src/r8125.ko $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/ethernet/realtek/
++  '';
++
++  meta = {
++    homepage = "https://salsa.debian.org/debian/r8125";
++    description = "Realtek r8125 2.5G Ethernet driver";
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = [ lib.maintainers.peelz ];
+   };
+ }

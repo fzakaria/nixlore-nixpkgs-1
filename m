@@ -1,37 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] cppreference-doc: 20241110 -> 20250209
-Date: Fri, 28 Feb 2025 01:55:38 +0000
-Message-ID: <385695.patch.06573f5a1d98@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] switch-to-configuration-ng: don't block when the lockfile is already locked
+Date: Fri, 28 Feb 2025 01:55:39 +0000
+Message-ID: <385695.patch.f464592d2779@nixpkgs.nixlore.dev>
 In-Reply-To: <385695@nixpkgs.nixlore.dev>
 References: <385695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385695/commits/06573f5a1d9838a7ad9a0ca8d8400398815cb44f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385695/commits/f464592d2779933bd2e2f918e239bae217082aaf
 X-GitHub-Login: c4lliope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 55e9df7f95048d4db59f9ed9387a620c6b92586b)
----
- pkgs/by-name/cp/cppreference-doc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+When the lockfile is already locked, stc-ng currently blocks without any
+message indicating what is going on.
+This is very confusing to users, especially because most will not know
+about the lockfile.
+Since the current call blocks, we actually never end up in the else
+branch.
 
-diff --git a/pkgs/by-name/cp/cppreference-doc/package.nix b/pkgs/by-name/cp/cppreference-doc/package.nix
-index 33827e12132e..abb5931e7323 100644
---- a/pkgs/by-name/cp/cppreference-doc/package.nix
-+++ b/pkgs/by-name/cp/cppreference-doc/package.nix
-@@ -6,11 +6,11 @@
+Switching to a non-blocking call, makes sure that we print out an error
+and exit in case the lockfile is already locked by another process,
+which makes it a lot clearer what's going on and gives the user a clue
+as to what to do to unblock the situation.
+
+(cherry picked from commit 7a56ddaf9d42e9aee8ddbf2d95f9ea82502d094c)
+---
+ pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
+index 489259700d21..d24b580e0984 100644
+--- a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
++++ b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
+@@ -1027,7 +1027,7 @@ fn do_system_switch(action: Action) -> anyhow::Result<()> {
+         die();
+     };
  
- stdenvNoCC.mkDerivation rec {
-   pname = "cppreference-doc";
--  version = "20241110";
-+  version = "20250209";
- 
-   src = fetchurl {
-     url = "https://github.com/PeterFeicht/${pname}/releases/download/v${version}/html-book-${version}.tar.xz";
--    hash = "sha256-Qx6Ahi63D9R5OmDX07bBPIYFKEl4+eoFKVcuj9FWLMY=";
-+    hash = "sha256-rFBnGh9S1/CrCRHRRFDrNejC+BLt0OQmss0ePZ25HW8=";
-   };
- 
-   sourceRoot = ".";
+-    let Ok(_lock) = Flock::lock(lock, FlockArg::LockExclusive) else {
++    let Ok(_lock) = Flock::lock(lock, FlockArg::LockExclusiveNonblock) else {
+         eprintln!("Could not acquire lock");
+         die();
+     };

@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] materialgram: 5.10.3.1 -> 5.11.1.1
-Date: Fri, 28 Feb 2025 00:03:04 +0000
-Message-ID: <384361.merged.1740700984@nixpkgs.nixlore.dev>
-In-Reply-To: <384361@nixpkgs.nixlore.dev>
-References: <384361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liquid-dsp: don't leak impure builder cpu extensions into the build
+Date: Fri, 28 Feb 2025 00:27:10 +0000
+Message-ID: <384350.merged.1740702430@nixpkgs.nixlore.dev>
+In-Reply-To: <384350@nixpkgs.nixlore.dev>
+References: <384350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384361
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384350
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93c81c0a7caa1453e5ffb8f7053191698a46d40c.
+Merged into master as 4d9976fd8623667648e9349a73ff0fb5e116f19e.

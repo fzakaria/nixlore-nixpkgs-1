@@ -1,47 +1,48 @@
-From: "cor" <cor@users.noreply.github.com>
+From: "cor" <cor@pruijs.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aider-chat: v0.74.1 -> v0.75.1
-Date: Fri, 28 Feb 2025 13:08:05 +0000
-Message-ID: <385795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.aider-chat: 0.74.1 -> 0.75.1
+Date: Fri, 28 Feb 2025 13:08:06 +0000
+Message-ID: <385795.patch.0c6721eeb751@nixpkgs.nixlore.dev>
+In-Reply-To: <385795@nixpkgs.nixlore.dev>
+References: <385795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385795/commits/0c6721eeb751a42a88d4c383af15d213a6e88eee
 X-GitHub-Login: cor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes: https://github.com/NixOS/nixpkgs/issues/385773
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/aider-chat/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385795
-base-commit: ca33ca19cfbdd9a58275b5b05ed3e4092b986e6b
+diff --git a/pkgs/development/python-modules/aider-chat/default.nix b/pkgs/development/python-modules/aider-chat/default.nix
+index 518bc74638ac..ad95824015d0 100644
+--- a/pkgs/development/python-modules/aider-chat/default.nix
++++ b/pkgs/development/python-modules/aider-chat/default.nix
+@@ -12,7 +12,7 @@ let
+     self = python3;
+     packageOverrides = _: super: { tree-sitter = super.tree-sitter_0_21; };
+   };
+-  version = "0.74.1";
++  version = "0.75.1";
+   aider-chat = python3.pkgs.buildPythonPackage {
+     pname = "aider-chat";
+     inherit version;
+@@ -22,7 +22,7 @@ let
+       owner = "Aider-AI";
+       repo = "aider";
+       tag = "v${version}";
+-      hash = "sha256-JXzkvuSOOEUxNqF6l5USzIPftpnIW+CptEv/0yp0eGM=";
++      hash = "sha256-TQDYrkSW58E1/lIBuJsgpXst8OAbaTyNX1SM8mdFgzU";
+     };
+ 
+     pythonRelaxDeps = true;
+@@ -100,6 +100,7 @@ let
+       smmap
+       sniffio
+       sounddevice
++      socksio
+       soundfile
+       soupsieve
+       tiktoken

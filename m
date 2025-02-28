@@ -1,15 +1,15 @@
-From: "c4lliope" <c4lliope@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [upgrade] zoxide -> 0.9.7
-Date: Fri, 28 Feb 2025 14:30:10 +0000
-Message-ID: <385698.closed.1740753010@nixpkgs.nixlore.dev>
-In-Reply-To: <385698@nixpkgs.nixlore.dev>
-References: <385698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: update on 2025-02-28
+Date: Fri, 28 Feb 2025 14:32:23 +0000
+Message-ID: <385809.c2690792642@nixpkgs.nixlore.dev>
+In-Reply-To: <385809@nixpkgs.nixlore.dev>
+References: <385809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385698
-X-GitHub-Login: c4lliope
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385809#issuecomment-2690792642
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GaetanLepage on vacation atm, so can't really verify on all platforms right now if you can kick off a review and see if anything broke.

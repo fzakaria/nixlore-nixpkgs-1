@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pretender: 1.3.1 -> 1.3.2
-Date: Fri, 28 Feb 2025 22:57:58 +0000
-Message-ID: <385781.r2651920738@nixpkgs.nixlore.dev>
+Date: Fri, 28 Feb 2025 22:58:04 +0000
+Message-ID: <385781.merged.1740783484@nixpkgs.nixlore.dev>
 In-Reply-To: <385781@nixpkgs.nixlore.dev>
 References: <385781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385781#pullrequestreview-2651920738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385781
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 5ee5315fc18a75dfd1abef19bb55138f71271c4f.

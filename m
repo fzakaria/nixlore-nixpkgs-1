@@ -1,51 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "RicArch97" <RicArch97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beetsPackages.alternatives: 0.13.1 -> 0.13.2
-Date: Fri, 28 Feb 2025 12:21:57 +0000
-Message-ID: <385784.c2690513426@nixpkgs.nixlore.dev>
-In-Reply-To: <385784@nixpkgs.nixlore.dev>
-References: <385784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swayfx-unwrapped 0.4 -> 0.5; scenefx 0.1 -> 0.2.1
+Date: Fri, 28 Feb 2025 12:22:19 +0000
+Message-ID: <385660.r2650597691@nixpkgs.nixlore.dev>
+In-Reply-To: <385660@nixpkgs.nixlore.dev>
+References: <385660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385784#issuecomment-2690513426
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385660#pullrequestreview-2650597691
+X-GitHub-Login: RicArch97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks!
 
-Command: `nixpkgs-review pr 385784`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- beetsPackages.alternatives
-- beetsPackages.alternatives.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- beetsPackages.alternatives
-- beetsPackages.alternatives.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- beetsPackages.alternatives
-- beetsPackages.alternatives.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- beetsPackages.alternatives
-- beetsPackages.alternatives.dist
+Reviewed-by: RicArch97 <RicArch97@users.noreply.github.com>

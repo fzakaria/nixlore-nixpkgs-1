@@ -1,77 +1,56 @@
-From: "Alex James" <git@alextjam.es>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo: avoid using system curl on darwin (again)
-Date: Fri, 28 Feb 2025 02:17:48 +0000
-Message-ID: <385702.patch.5892776ee2ae@nixpkgs.nixlore.dev>
-In-Reply-To: <385702@nixpkgs.nixlore.dev>
-References: <385702@nixpkgs.nixlore.dev>
+Subject: Package request: pinpoint-aprs
+Date: Fri, 28 Feb 2025 02:20:28 +0000
+Message-ID: <385703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385702/commits/5892776ee2ae833186c1546d6bca0481f5812776
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385703
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Modern versions of macOS link the system-provided curl library against
-the system-provided libressl library. On recent versions of macOS, the
-system libressl library reads from /private/etc/ssl/openssl.cnf. As this
-path is not included in the default Nix sandbox profile, applications
-that use the system curl library will report a permission error [1].
+### Describe the package
 
-PR #300521 previously addressed this for the prebuilt cargo binary used
-by the bootstrap version of cargo. It appears that rustc-unwrapped,
-which includes its own cargo binary, has the same issue [2]. Similarly
-patch it with `install_name_tool` to replace use of the system curl
-library with one from nixpkgs.
+A modern APRS client
 
-[1]: https://github.com/NixOS/nix/issues/9625
-[2]: https://gist.github.com/al3xtjames/645c8be2c23021aadfe062cfc319c8c4
+### Upstream homepage
+
+https://pinpointaprs.com/
+
+### Source URL
+
+https://pinpointaprs.com/download.html
+
+### License
+
+proprietary (non-commerical)
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
 ---
- pkgs/development/compilers/rust/binary.nix | 27 +++++++++++++---------
- 1 file changed, 16 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
-index 05cd7c213d91..89190a3a69f6 100644
---- a/pkgs/development/compilers/rust/binary.nix
-+++ b/pkgs/development/compilers/rust/binary.nix
-@@ -53,16 +53,21 @@ rec {
-       patchShebangs .
-     '';
- 
--    installPhase = ''
--      ./install.sh --prefix=$out \
--        --components=${installComponents}
--
--      # Do NOT, I repeat, DO NOT use `wrapProgram` on $out/bin/rustc
--      # (or similar) here. It causes strange effects where rustc loads
--      # the wrong libraries in a bootstrap-build causing failures that
--      # are very hard to track down. For details, see
--      # https://github.com/rust-lang/rust/issues/34722#issuecomment-232164943
--    '';
-+    installPhase =
-+      ''
-+        ./install.sh --prefix=$out \
-+          --components=${installComponents}
-+
-+        # Do NOT, I repeat, DO NOT use `wrapProgram` on $out/bin/rustc
-+        # (or similar) here. It causes strange effects where rustc loads
-+        # the wrong libraries in a bootstrap-build causing failures that
-+        # are very hard to track down. For details, see
-+        # https://github.com/rust-lang/rust/issues/34722#issuecomment-232164943
-+      ''
-+      + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+        install_name_tool -change "/usr/lib/libcurl.4.dylib" \
-+        "${lib.getLib curl}/lib/libcurl.4.dylib" "$out/bin/cargo"
-+      '';
- 
-     # The strip tool in cctools 973.0.1 and up appears to break rlibs in the
-     # binaries. The lib.rmeta object inside the ar archive should contain an
-@@ -166,7 +171,7 @@ rec {
-       ''
-       + lib.optionalString stdenv.hostPlatform.isDarwin ''
-         install_name_tool -change "/usr/lib/libcurl.4.dylib" \
--          "${curl.out}/lib/libcurl.4.dylib" "$out/bin/cargo"
-+          "${lib.getLib curl}/lib/libcurl.4.dylib" "$out/bin/cargo"
-       ''
-       + ''
-         wrapProgram "$out/bin/cargo" \
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/385703

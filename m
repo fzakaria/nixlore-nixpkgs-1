@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ch1keen" <Ch1keen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.folium: 0.19.4 -> 0.19.5
-Date: Fri, 28 Feb 2025 14:14:34 +0000
-Message-ID: <385807.patch.f70879f8d8ec@nixpkgs.nixlore.dev>
-In-Reply-To: <385807@nixpkgs.nixlore.dev>
-References: <385807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.152.0 -> 3.153.0
+Date: Fri, 28 Feb 2025 14:16:17 +0000
+Message-ID: <385744.c2690756502@nixpkgs.nixlore.dev>
+In-Reply-To: <385744@nixpkgs.nixlore.dev>
+References: <385744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385807/commits/f70879f8d8ec8e9de94bdf0aa05ed781b37377f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385744#issuecomment-2690756502
+X-GitHub-Login: Ch1keen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/folium/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/folium/default.nix b/pkgs/development/python-modules/folium/default.nix
-index 5a45f37e4100..c45f97fec14b 100644
---- a/pkgs/development/python-modules/folium/default.nix
-+++ b/pkgs/development/python-modules/folium/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "folium";
--  version = "0.19.4";
-+  version = "0.19.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "python-visualization";
-     repo = "folium";
-     tag = "v${version}";
--    hash = "sha256-qTTJK12nHIhcMkPu4rb2IYWm96EjRafftacrlfeGqZg=";
-+    hash = "sha256-jZrGJWSmQXQNlZYldeNSh5AhlTHow5gxCEkksEoKZ7E=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385744`
+
+### Note
+
+Have no idea why the nixpkgs-review did not build the package, but I can build the updated pulumi, and see `v3.153.0` when I run `pulumi version`.

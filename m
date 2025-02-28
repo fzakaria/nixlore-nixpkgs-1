@@ -1,38 +1,64 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] msolve: 0.7.3 -> 0.7.4
-Date: Fri, 28 Feb 2025 09:29:18 +0000
-Message-ID: <385758.patch.2dbb1fbb498c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] msolve: improve darwin support
+Date: Fri, 28 Feb 2025 09:29:19 +0000
+Message-ID: <385758.patch.2f396a357785@nixpkgs.nixlore.dev>
 In-Reply-To: <385758@nixpkgs.nixlore.dev>
 References: <385758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385758/commits/2dbb1fbb498c538dadea5eae8b98f9c4cc9c03e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385758/commits/2f396a3577859ebe629f4fc3ed5a41c62cb8d0f9
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ms/msolve/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ms/msolve/package.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/ms/msolve/package.nix b/pkgs/by-name/ms/msolve/package.nix
-index 152b610d7bd5..e7b8fac4fe33 100644
+index e7b8fac4fe33..a38a81c1d6e6 100644
 --- a/pkgs/by-name/ms/msolve/package.nix
 +++ b/pkgs/by-name/ms/msolve/package.nix
-@@ -10,13 +10,13 @@
+@@ -3,9 +3,10 @@
+   stdenv,
+   fetchFromGitHub,
+   autoreconfHook,
+-  flint,
++  flint3,
+   gmp,
+   mpfr,
++  llvmPackages,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "msolve";
--  version = "0.7.3";
-+  version = "0.7.4";
- 
+@@ -15,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
      owner = "algebraic-solving";
      repo = "msolve";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-F4jEZ3+bA3FADiVZMDNE0T9kd1K1ZBInIaORqQtv+sY=";
-+    hash = "sha256-9IPDaIbcVp1LLkKSKnmyCEF+g7HKnmUklnbrkglWClg=";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-9IPDaIbcVp1LLkKSKnmyCEF+g7HKnmUklnbrkglWClg=";
    };
  
-   postPatch = ''
+@@ -27,11 +28,15 @@ stdenv.mkDerivation (finalAttrs: {
+     autoreconfHook
+   ];
+ 
+-  buildInputs = [
+-    flint
+-    gmp
+-    mpfr
+-  ];
++  buildInputs =
++    [
++      flint3
++      gmp
++      mpfr
++    ]
++    ++ lib.optionals stdenv.cc.isClang [
++      llvmPackages.openmp
++    ];
+ 
+   doCheck = true;
+ 

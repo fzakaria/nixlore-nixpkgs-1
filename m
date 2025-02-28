@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.equinusocio.vsc-material-theme*: remove
-Date: Fri, 28 Feb 2025 22:30:57 +0000
-Message-ID: <385914.c2691656272@nixpkgs.nixlore.dev>
-In-Reply-To: <385914@nixpkgs.nixlore.dev>
-References: <385914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infrastructure-agent: 1.60.1 -> 1.62.0
+Date: Fri, 28 Feb 2025 22:31:40 +0000
+Message-ID: <385692.r2651893015@nixpkgs.nixlore.dev>
+In-Reply-To: <385692@nixpkgs.nixlore.dev>
+References: <385692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385914#issuecomment-2691656272
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385692#pullrequestreview-2651893015
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5248
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

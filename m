@@ -1,24 +1,17 @@
-From: "BastianAsmussen" <BastianAsmussen@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airtame: init at 4.12.0
-Date: Fri, 28 Feb 2025 07:38:43 +0000
-Message-ID: <385723.rc1974945464@nixpkgs.nixlore.dev>
-In-Reply-To: <385723.rc1974916879@nixpkgs.nixlore.dev>
-References: <385723@nixpkgs.nixlore.dev> <385723.rc1974916879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sc-controller: 0.4.8.21 -> 0.5.0
+Date: Fri, 28 Feb 2025 07:39:28 +0000
+Message-ID: <385590.r2649981310@nixpkgs.nixlore.dev>
+In-Reply-To: <385590@nixpkgs.nixlore.dev>
+References: <385590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385723#discussion_r1974945464
-X-GitHub-Login: BastianAsmussen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385590#pullrequestreview-2649981310
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ai/airtame/package.nix b/pkgs/by-name/ai/airtame/package.nix
-> @@ -0,0 +1,134 @@
-> +{
-> +  stdenv,
-> +  fetchurl,
-> +  autoPatchelfHook,
-> +  dpkg,
-> +  makeWrapper,
+Approved.
 
-Just checked, it seems to work just fine with `makeBinaryWrapper`.
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>

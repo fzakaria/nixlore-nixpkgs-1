@@ -1,47 +1,44 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "azban" <me@azban.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: (services.firefox-syncserver) add mysql expectations
-Date: Fri, 28 Feb 2025 22:22:53 +0000
-Message-ID: <385919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: (services.firefox-syncserver) add mysql expectations
+Date: Fri, 28 Feb 2025 22:22:54 +0000
+Message-ID: <385919.patch.309039a14aff@nixpkgs.nixlore.dev>
+In-Reply-To: <385919@nixpkgs.nixlore.dev>
+References: <385919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385919/commits/309039a14aff6439c9f85f1c511fe06e563d6454
 X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into an issue where the firefox sync server would fail to connect to the database once restarted. Not sure if it actually was successful, or why it was successful the first time, but this change fixes that, and seems like a reasonable change given how the service is working (i.e. not creating the database).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The existing documentation did not create the necessary database and
+give the user permission, so the minimal configuration was incomplete.
 ---
+ .../services/networking/firefox-syncserver.md       | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385919
-base-commit: eb8be568c3991e14f9a2084d3f31d76a08fb3173
+diff --git a/nixos/modules/services/networking/firefox-syncserver.md b/nixos/modules/services/networking/firefox-syncserver.md
+index f6b515e67f15..31f2907c6ed7 100644
+--- a/nixos/modules/services/networking/firefox-syncserver.md
++++ b/nixos/modules/services/networking/firefox-syncserver.md
+@@ -8,7 +8,18 @@ The absolute minimal configuration for the sync server looks like this:
+ 
+ ```nix
+ {
+-  services.mysql.package = pkgs.mariadb;
++  services.mysql = {
++    ensureDatabases = [ "firefox_syncserver" ];
++    ensureUsers = [
++      {
++        name = "firefox-syncserver";
++        ensurePermissions = {
++          "firefox_syncserver.*" = "ALL PRIVILEGES";
++        };
++      }
++    ];
++    package = pkgs.mariadb;
++  };
+ 
+   services.firefox-syncserver = {
+     enable = true;

@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] part-db: init at 1.14.5
-Date: Fri, 28 Feb 2025 17:16:53 +0000
-Message-ID: <365249.rc1975758671@nixpkgs.nixlore.dev>
-In-Reply-To: <365249.patch.c4568961089f@nixpkgs.nixlore.dev>
-References: <365249@nixpkgs.nixlore.dev> <365249.patch.c4568961089f@nixpkgs.nixlore.dev>
+Date: Fri, 28 Feb 2025 18:08:40 +0000
+Message-ID: <365249.rc1975834436@nixpkgs.nixlore.dev>
+In-Reply-To: <365249.rc1975758671@nixpkgs.nixlore.dev>
+References: <365249@nixpkgs.nixlore.dev> <365249.rc1975758671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365249#discussion_r1975758671
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365249#discussion_r1975834436
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    let
 > +      phpEnv = cfg.phpPackage.buildEnv {
 
-And should we move that into the php package option?
+how? I tried to manipulate the default with buildEnv, but this didn't work

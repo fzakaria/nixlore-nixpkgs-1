@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freefilesync: 14.0 -> 14.2
-Date: Fri, 28 Feb 2025 15:55:14 +0000
-Message-ID: <384269.rc1975643792@nixpkgs.nixlore.dev>
-In-Reply-To: <384269.rc1975634170@nixpkgs.nixlore.dev>
-References: <384269@nixpkgs.nixlore.dev> <384269.rc1975634170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sql-formatter: 15.4.10 -> 15.4.11
+Date: Fri, 28 Feb 2025 16:22:26 +0000
+Message-ID: <384288.r2651219492@nixpkgs.nixlore.dev>
+In-Reply-To: <384288@nixpkgs.nixlore.dev>
+References: <384288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384269#discussion_r1975643792
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384288#pullrequestreview-2651219492
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freefilesync/skip-missing-Animal.dat.patch b/pkgs/by-name/fr/freefilesync/skip-missing-Animal.dat.patch
-> @@ -0,0 +1,66 @@
-> [...]
-> +     //have animal + text match *final* dialog width
-> +@@ -150,13 +150,13 @@ AboutDlg::AboutDlg(wxWindow* parent) : AboutDlgGenerated(parent)
-> + #endif
-> +
-> +     {
-> +-        const int imageWidth = (m_panelDonate->GetSize().GetWidth() - 5 - 5 - 5 /* grey border*/) / 2;
-> +-        const int textWidth  =  m_panelDonate->GetSize().GetWidth() - 5 - 5 - 5 - imageWidth;
-> ++        // const int imageWidth = (m_panelDonate->GetSize().GetWidth() - 5 - 5 - 5 /* grey border*/) / 2;
+Approved.
 
-Done.
+Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>

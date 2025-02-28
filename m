@@ -1,39 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alper-han" <alper-han@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.rlax: skip failing tests
-Date: Fri, 28 Feb 2025 00:39:29 +0000
-Message-ID: <385584.c2689430793@nixpkgs.nixlore.dev>
-In-Reply-To: <385584@nixpkgs.nixlore.dev>
-References: <385584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] r8125: 9.014.01 -> 9.015.00
+Date: Fri, 28 Feb 2025 00:40:32 +0000
+Message-ID: <385583.rc1974552835@nixpkgs.nixlore.dev>
+In-Reply-To: <385583.rc1974541723@nixpkgs.nixlore.dev>
+References: <385583@nixpkgs.nixlore.dev> <385583.rc1974541723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385584#issuecomment-2689430793
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385583#discussion_r1974552835
+X-GitHub-Login: alper-han
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/os-specific/linux/r8125/default.nix b/pkgs/os-specific/linux/r8125/default.nix
+> @@ -7,22 +7,15 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "r8125";
+> -  # On update please verify (using `diff -r`) that the source matches the
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385584`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.distrax
-- python312Packages.distrax.dist
-- python312Packages.rlax
-- python312Packages.rlax.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.distrax
-- python312Packages.distrax.dist
-- python312Packages.rlax
-- python312Packages.rlax.dist
+I changed the old url

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serial-studio: 1.1.7 -> 3.0.6 + fixes
-Date: Fri, 28 Feb 2025 00:29:03 +0000
-Message-ID: <383768.merged.1740702543@nixpkgs.nixlore.dev>
-In-Reply-To: <383768@nixpkgs.nixlore.dev>
-References: <383768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.scaleway: 2.49.0 -> 2.50.0
+Date: Fri, 28 Feb 2025 02:58:58 +0000
+Message-ID: <383857.merged.1740711538@nixpkgs.nixlore.dev>
+In-Reply-To: <383857@nixpkgs.nixlore.dev>
+References: <383857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383768
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383857
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e22d318671a67909e9182c9321d45f391576408.
+Merged into master as 42a84338f0b71d34a0ec713866326ee2c3b39aaa.

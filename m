@@ -1,42 +1,43 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] postgresql: disable unconditional plperl in versions before 17
-Date: Fri, 28 Feb 2025 18:12:51 +0000
-Message-ID: <385859.patch.1173e312e303@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] postgresql: switch to makeBinaryWrapper
+Date: Fri, 28 Feb 2025 18:12:52 +0000
+Message-ID: <385859.patch.82e2064212d9@nixpkgs.nixlore.dev>
 In-Reply-To: <385859@nixpkgs.nixlore.dev>
 References: <385859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385859/commits/1173e312e303a4cfe3049d70f188d77493220228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385859/commits/82e2064212d95ab00c0caa46e900e71f8fdb1bd3
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We accidentally enabled building plperl in versions before 17
-unconditionally, which was not intended.
-
-Happened in be8612e15a2849936faf954d46da0d29e3f2c24e.
+This could be slightly faster and since "postgres" is called for every
+connection, it could theoretically make a difference with high
+throughput.
 ---
- pkgs/servers/sql/postgresql/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/sql/postgresql/generic.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-index 93a5b24aea76..1361c3f8559f 100644
+index 1361c3f8559f..b38083fcd599 100644
 --- a/pkgs/servers/sql/postgresql/generic.nix
 +++ b/pkgs/servers/sql/postgresql/generic.nix
-@@ -269,6 +269,7 @@ let
-           "--enable-debug"
-           (lib.optionalString systemdSupport "--with-systemd")
-           (if stdenv.hostPlatform.isFreeBSD then "--with-uuid=bsd" else "--with-uuid=e2fs")
-+          (withFeature perlSupport "perl")
-         ]
-         ++ lib.optionals lz4Enabled [ "--with-lz4" ]
-         ++ lib.optionals zstdEnabled [ "--with-zstd" ]
-@@ -292,7 +293,6 @@ let
-             [
-               "LDFLAGS_EX_BE=-Wl,--export-dynamic"
-             ]
--        ++ lib.optionals (atLeast "17" && !perlSupport) [ "--without-perl" ]
-         ++ lib.optionals ldapSupport [ "--with-ldap" ]
-         ++ lib.optionals tclSupport [ "--with-tcl" ]
-         ++ lib.optionals selinuxSupport [ "--with-selinux" ]
+@@ -36,7 +36,7 @@ let
+       docbook_xml_dtd_45,
+       flex,
+       libxslt,
+-      makeWrapper,
++      makeBinaryWrapper,
+       pkg-config,
+       removeReferencesTo,
+ 
+@@ -229,7 +229,7 @@ let
+           flex
+           libxml2
+           libxslt
+-          makeWrapper
++          makeBinaryWrapper
+           perl
+           pkg-config
+           removeReferencesTo

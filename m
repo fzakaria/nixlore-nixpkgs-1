@@ -1,33 +1,27 @@
-From: "K900" <me@0upti.me>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux_6_6: 6.6.79 -> 6.6.80
-Date: Fri, 28 Feb 2025 05:24:12 +0000
-Message-ID: <385734.patch.3485418a7534@nixpkgs.nixlore.dev>
-In-Reply-To: <385734@nixpkgs.nixlore.dev>
-References: <385734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] newt, python3Packages.snack: fix darwin linking
+Date: Fri, 28 Feb 2025 05:25:12 +0000
+Message-ID: <385725.rc1974801347@nixpkgs.nixlore.dev>
+In-Reply-To: <385725.patch.cb1a729adc6c@nixpkgs.nixlore.dev>
+References: <385725@nixpkgs.nixlore.dev> <385725.patch.cb1a729adc6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385734/commits/3485418a7534fe0595465752819d625c621a669b
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385725#discussion_r1974801347
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ne/newt/package.nix b/pkgs/by-name/ne/newt/package.nix
+> @@ -32,24 +33,26 @@ stdenv.mkDerivation rec {
+> [...]
+>      unset CPP
+>    '';
+>  
+> -  configureFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+> -    "--disable-nls"
+> -  ];
+> -
+>    makeFlags = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 12dce7741c76..a2ea7145804e 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -20,8 +20,8 @@
-         "hash": "sha256:0mm4q8f6kbqddy4zaxjf5xyqpnla5qprvsf7v3vq01gmlzr3rivc"
-     },
-     "6.6": {
--        "version": "6.6.79",
--        "hash": "sha256:13gyklpaxil0dc08pxrq4hpxi7crb81f70qnmacs188d8w2gk9h7"
-+        "version": "6.6.80",
-+        "hash": "sha256:09qkadl9fm0c589qyjdwhgryr85xampz0k7lsafmrx142g813ybc"
-     },
-     "6.11": {
-         "version": "6.11.11",
+`--disable-nls` can be removed now as the required gettext is added for darwin.

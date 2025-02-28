@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "c4lliope" <c4lliope@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocm: 1.0.3 -> 1.0.4
-Date: Fri, 28 Feb 2025 02:02:02 +0000
-Message-ID: <385697.patch.abf22991c704@nixpkgs.nixlore.dev>
-In-Reply-To: <385697@nixpkgs.nixlore.dev>
-References: <385697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [upgrade] zoxide -> 0.9.7
+Date: Fri, 28 Feb 2025 02:03:25 +0000
+Message-ID: <385698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385697/commits/abf22991c704c58291023f4bcb0d4b1ef186e80a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385698
+X-GitHub-Login: c4lliope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oc/ocm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+repairs an issue in code produced by `zoxide init nushell`. see https://github.com/ajeetdsouza/zoxide/releases/tag/v0.9.7
 
-diff --git a/pkgs/by-name/oc/ocm/package.nix b/pkgs/by-name/oc/ocm/package.nix
-index f24654a0c479..0b023d981518 100644
---- a/pkgs/by-name/oc/ocm/package.nix
-+++ b/pkgs/by-name/oc/ocm/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "ocm";
--  version = "1.0.3";
-+  version = "1.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "openshift-online";
-     repo = "ocm-cli";
-     rev = "v${version}";
--    sha256 = "sha256-RuGUIG58cyyWvHD/0T7xwtzFy9XJUmavkQg4MRAHQqQ=";
-+    sha256 = "sha256-K/hAxzstRY0Mh7qYMqwWfIbop+AhgzvPZsrZo8eTzsQ=";
-   };
- 
--  vendorHash = "sha256-qkTh+tkU6MXBJkX0XwktRCMjoySe1/9uWHFGTc7ozRM=";
-+  vendorHash = "sha256-RQioZq/fdqr6baTTDeLUhFh/dlByNM5Ys0L4pAYXkHI=";
- 
-   # Strip the final binary.
-   ldflags = [
+I'm unsure how rust packages usually go, I made no change to `cargoHash` regardless of a local build error using `.overrideAttrs`.
+
+ping
+- @ysndr
+- @cole-h
+- @SuperSandro2000
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385698
+base-commit: 1f82f2aea88e9756fd4998e8d7ca07e950a748e1

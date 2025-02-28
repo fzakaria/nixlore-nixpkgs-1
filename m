@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedifetcher: 7.1.14 -> 7.1.15
-Date: Fri, 28 Feb 2025 19:05:33 +0000
-Message-ID: <385867.merged.1740769533@nixpkgs.nixlore.dev>
-In-Reply-To: <385867@nixpkgs.nixlore.dev>
-References: <385867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] fedifetcher: 7.1.14 -> 7.1.15
+Date: Fri, 28 Feb 2025 19:06:04 +0000
+Message-ID: <385870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385867
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385870
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f55a529b3b0d0e38db16230eb2ff8be7e64b8bf5.
+Bot-based backport to `release-24.11`, triggered by a label in #385867.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385870
+base-commit: d0ed7626ecc3e4a3cbbb9476c4b98e0b6119c8e7

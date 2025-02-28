@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beekeeper-studio: 5.0.9 -> 5.1.5
-Date: Fri, 28 Feb 2025 23:09:12 +0000
-Message-ID: <385931.patch.431cc09cfe12@nixpkgs.nixlore.dev>
-In-Reply-To: <385931@nixpkgs.nixlore.dev>
-References: <385931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.equinusocio.vsc-material-theme*: remove
+Date: Fri, 28 Feb 2025 23:09:40 +0000
+Message-ID: <385914.rc1976104067@nixpkgs.nixlore.dev>
+In-Reply-To: <385914.rc1976099389@nixpkgs.nixlore.dev>
+References: <385914@nixpkgs.nixlore.dev> <385914.rc1976099389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385931/commits/431cc09cfe12999c93cda36d83231c8a2c491e68
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385914#discussion_r1976104067
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/beekeeper-studio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -1780,23 +1780,8 @@ let
+> [...]
+> -          description = "Material Theme Icons, the most epic icons theme for Visual Studio Code and Material Theme";
+> -          downloadPage = "https://marketplace.visualstudio.com/items?itemName=Equinusocio.vsc-material-theme-icons";
+> -          homepage = "https://github.com/material-theme/vsc-material-theme-icons";
+> -          license = lib.licenses.asl20;
+> -          maintainers = [ lib.maintainers.themaxmur ];
+> -        };
+> -      };
+> +      equinusocio.vsc-material-theme = throw "'equinusocio.vsc-material-theme' has been removed due to security concerns. The extension contained potentially malicious code and was taken down."; # Added 2025-02-28
 
-diff --git a/pkgs/by-name/be/beekeeper-studio/package.nix b/pkgs/by-name/be/beekeeper-studio/package.nix
-index 03b439ff058e..d490da8c5503 100644
---- a/pkgs/by-name/be/beekeeper-studio/package.nix
-+++ b/pkgs/by-name/be/beekeeper-studio/package.nix
-@@ -8,7 +8,7 @@
- 
- let
-   pname = "beekeeper-studio";
--  version = "5.0.9";
-+  version = "5.1.5";
- 
-   plat =
-     {
-@@ -20,7 +20,7 @@ let
-   hash =
-     {
-       aarch64-linux = "sha256-Ky7nowci7PNp9IAbmnr1W8+sN8A9f2BakBRUQHx14HY=";
--      x86_64-linux = "sha256-DAxY2b6WAl9llgDr5SNlvp8ZnwQuVKVrC4T++1FyiZE=";
-+      x86_64-linux = "sha256-7zKYObFLjdbM27DT1KWWyjtTRxlFVCRrw+oKcIWnOhs=";
-     }
-     .${stdenv.hostPlatform.system};
- 
+Indeed, I forgot that. I can fix that tomorrow unless someone else beat me to it before.

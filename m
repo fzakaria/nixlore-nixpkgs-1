@@ -1,33 +1,35 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/59] rPackages.nanoparquet: fixed build
-Date: Fri, 28 Feb 2025 22:52:17 +0000
-Message-ID: <385925.patch.c14fc535f321@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/59] rPackages.clarabel: fix build
+Date: Fri, 28 Feb 2025 22:52:18 +0000
+Message-ID: <385925.patch.faa7eb22626f@nixpkgs.nixlore.dev>
 In-Reply-To: <385925@nixpkgs.nixlore.dev>
 References: <385925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385925/commits/c14fc535f321f579e20a683ed3f18231614b1603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385925/commits/faa7eb22626fc8cb94555efc14606a4c25bca8c8
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/r-modules/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 4fdf10261125..ac80cdc870ac 100644
+index 4fdf10261125..49e606c76edd 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -1129,6 +1129,10 @@ let
-       preConfigure = "patchShebangs configure";
+@@ -1101,6 +1101,12 @@ let
+       ];
      });
  
-+    nanoparquet = old.nanoparquet.overrideAttrs (attrs: {
-+      postPatch = "patchShebangs configure";
++    clarabel = old.clarabel.overrideAttrs (attrs: {
++      postPatch = ''
++        patchShebangs configure
++      '';
 +    });
 +
-     clustermq = old.clustermq.overrideAttrs (attrs: {
-       preConfigure = "patchShebangs configure";
-     });
+     lwgeom = old.lwgeom.overrideAttrs (attrs: {
+       configureFlags = [
+         "--with-proj-lib=${pkgs.lib.getLib pkgs.proj}/lib"

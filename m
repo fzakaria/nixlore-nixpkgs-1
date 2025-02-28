@@ -1,25 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beetsPackages.alternatives: 0.13.1 -> 0.13.2
-Date: Fri, 28 Feb 2025 12:30:55 +0000
-Message-ID: <385784.c2690530666@nixpkgs.nixlore.dev>
-In-Reply-To: <385784@nixpkgs.nixlore.dev>
-References: <385784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple-sdk: add multiple URLs for fetching SDK
+Date: Fri, 28 Feb 2025 12:32:11 +0000
+Message-ID: <385650.r2650620107@nixpkgs.nixlore.dev>
+In-Reply-To: <385650@nixpkgs.nixlore.dev>
+References: <385650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385784#issuecomment-2690530666
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385650#pullrequestreview-2650620107
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. Feel free to merge (can't from my phone).
+I'm in favor of this change (I'm not confident in the legality of archiving the SDK and don't want to put that burden on the Internet Archive TBH).
 
-On 28 February 2025 14:15:21 GMT+02:00, "Gaétan Lepage" ***@***.***> wrote:
->@GaetanLepage requested your review on: NixOS/nixpkgs#385784 beetsPackages.alternatives: 0.13.1 -&gt; 0.13.2.
->
->-- 
->Reply to this email directly or view it on GitHub:
->https://github.com/NixOS/nixpkgs/pull/385784#event-16511575613
->You are receiving this because your review was requested.
->
->Message ID: ***@***.***>
+I'd go a step further and have the archive links be the fallbacks even, let Apple be responsible for the bandwidth of their own product.
+
+(This is an approving comment instead of an approval because I know others feel relatively strongly about this.)

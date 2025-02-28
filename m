@@ -1,19 +1,19 @@
-From: "RicArch97" <RicArch97@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swayfx-unwrapped 0.4 -> 0.5; scenefx 0.1 -> 0.2.1
-Date: Fri, 28 Feb 2025 12:22:19 +0000
-Message-ID: <385660.r2650597691@nixpkgs.nixlore.dev>
-In-Reply-To: <385660@nixpkgs.nixlore.dev>
-References: <385660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] candy-icons: 0-unstable-2025-02-08 -> 0-unstable-2025-02-23
+Date: Fri, 28 Feb 2025 12:26:28 +0000
+Message-ID: <385762.r2650606069@nixpkgs.nixlore.dev>
+In-Reply-To: <385762@nixpkgs.nixlore.dev>
+References: <385762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385660#pullrequestreview-2650597691
-X-GitHub-Login: RicArch97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385762#pullrequestreview-2650606069
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks!
+LGTM
 
-Reviewed-by: RicArch97 <RicArch97@users.noreply.github.com>
+Reviewed-by: arunoruto <arunoruto@users.noreply.github.com>

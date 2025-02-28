@@ -1,44 +1,39 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/59] rPackages.SharedObject: fix build
+Subject: [PATCH 02/11] emiluaPlugins.bech32: 1.1.0 -> 1.1.1
 Date: Fri, 28 Feb 2025 22:52:41 +0000
-Message-ID: <385925.patch.6b9f15e4b3e3@nixpkgs.nixlore.dev>
-In-Reply-To: <385925@nixpkgs.nixlore.dev>
-References: <385925@nixpkgs.nixlore.dev>
+Message-ID: <385926.patch.83b1af634488@nixpkgs.nixlore.dev>
+In-Reply-To: <385926@nixpkgs.nixlore.dev>
+References: <385926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385925/commits/6b9f15e4b3e3d2ba9233847f173ee5725a8542bb
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385926/commits/83b1af634488399041a904e6d4cb4133f41d09fb
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove backport patches
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- pkgs/development/r-modules/default.nix | 14 --------------
- 1 file changed, 14 deletions(-)
+ pkgs/development/emilua-plugins/bech32/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 615ddf5e866c..4a33fa79b441 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1834,20 +1834,6 @@ let
-       postPatch = "patchShebangs configure";
-     });
+diff --git a/pkgs/development/emilua-plugins/bech32/default.nix b/pkgs/development/emilua-plugins/bech32/default.nix
+index 338913764b66..dee2e9973768 100644
+--- a/pkgs/development/emilua-plugins/bech32/default.nix
++++ b/pkgs/development/emilua-plugins/bech32/default.nix
+@@ -21,13 +21,13 @@
  
--    SharedObject = old.SharedObject.overrideAttrs (attrs: {
--      # backport PR resolving build issues: https://github.com/Jiefei-Wang/SharedObject/pull/17
--      patches = let inherit (pkgs) fetchpatch; in [
--        (fetchpatch {
--          url = "https://github.com/Jiefei-Wang/SharedObject/pull/17/commits/50c4b2964649d7f5a14d843bd7089ab62650fcd3.patch";
--          sha256 = "sha256-zn535IeOYRvyQ2yxgoGEq2wccrl9xdu9nREmy7sV+PQ=";
--        })
--        (fetchpatch {
--          url = "https://github.com/Jiefei-Wang/SharedObject/pull/17/commits/bf096a39858e9210cbe246d4b136905d4cfbfaf4.patch";
--          sha256 = "sha256-Z+BZOkFnLgIBiVuPsAHp7bMXzADcvuHV4hILdmLvd+k=";
--        })
--      ];
--    });
--
-     httr2 = old.httr2.overrideAttrs (attrs: {
-       preConfigure = "patchShebangs configure";
-     });
+ stdenv.mkDerivation rec {
+   pname = "emilua-bech32";
+-  version = "1.1.0";
++  version = "1.1.1";
+ 
+   src = fetchFromGitLab {
+     owner = "emilua";
+     repo = "bech32";
+     rev = "v${version}";
+-    hash = "sha256-f4KFL2RV+fAVJrgaAQWKuLwlN440j9vBbiyk5fHrwiE=";
++    hash = "sha256-DJUdwnX9jHKpVYRkP/UFYNefphbqCoUIjXLTNQ5umis=";
+   };
+ 
+   buildInputs = [

@@ -1,27 +1,15 @@
-From: "BastianAsmussen" <BastianAsmussen@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airtame: init at 4.12.0
-Date: Fri, 28 Feb 2025 06:47:18 +0000
-Message-ID: <385723.rc1974891781@nixpkgs.nixlore.dev>
-In-Reply-To: <385723.rc1974875840@nixpkgs.nixlore.dev>
-References: <385723@nixpkgs.nixlore.dev> <385723.rc1974875840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qhexedit2: 0.8.9 -> 0.9.0
+Date: Fri, 28 Feb 2025 06:48:43 +0000
+Message-ID: <385711.c2689869033@nixpkgs.nixlore.dev>
+In-Reply-To: <385711@nixpkgs.nixlore.dev>
+References: <385711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385723#discussion_r1974891781
-X-GitHub-Login: BastianAsmussen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385711#issuecomment-2689869033
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ai/airtame/package.nix b/pkgs/by-name/ai/airtame/package.nix
-> @@ -0,0 +1,136 @@
-> [...]
-> +  xorg,
-> +  lib,
-> +  libnotify,
-> +  libappindicator-gtk3,
-> +  systemd,
-> +  pciutils,
-> +}:
-> +let
-
-I can appreciate that. :)
+Looks like CI is currently broken; could a committer rebase this once CI is fixed?

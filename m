@@ -1,24 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] beets: modernize and disable failing test
-Date: Fri, 28 Feb 2025 09:13:47 +0000
-Message-ID: <385592.rc1975069732@nixpkgs.nixlore.dev>
-In-Reply-To: <385592.rc1975060329@nixpkgs.nixlore.dev>
-References: <385592@nixpkgs.nixlore.dev> <385592.rc1975060329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.3.4 -> 1.3.9
+Date: Fri, 28 Feb 2025 09:14:31 +0000
+Message-ID: <385731.r2650179269@nixpkgs.nixlore.dev>
+In-Reply-To: <385731@nixpkgs.nixlore.dev>
+References: <385731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385592#discussion_r1975069732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385731#pullrequestreview-2650179269
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/beets/common.nix b/pkgs/tools/audio/beets/common.nix
-> @@ -162,6 +162,9 @@ python3Packages.buildPythonApplication {
->      "test/plugins/test_autobpm.py::TestAutoBPMPlugin::test_import"
->      # AssertionError: assert 0 == 117
->      "test/plugins/test_autobpm.py::TestAutoBPMPlugin::test_command"
-> +    # AssertionError: Image written is not /build/source/test/rsrc/abbey-similar.jpg
-> +    # https://github.com/beetbox/beets/pull/5650
-> +    "test_accept_similar_art"
+Approved.
 
-Sure, done!
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

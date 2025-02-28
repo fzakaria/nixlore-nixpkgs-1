@@ -1,27 +1,17 @@
-From: "bellackn" <bellackn@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] roomarranger: init at 10.0.1
-Date: Fri, 28 Feb 2025 16:45:12 +0000
-Message-ID: <384740.rc1975715709@nixpkgs.nixlore.dev>
-In-Reply-To: <384740.rc1974056155@nixpkgs.nixlore.dev>
-References: <384740@nixpkgs.nixlore.dev> <384740.rc1974056155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-bin: don't wrap inside libexec
+Date: Fri, 28 Feb 2025 17:17:12 +0000
+Message-ID: <384865.c2691167164@nixpkgs.nixlore.dev>
+In-Reply-To: <384865@nixpkgs.nixlore.dev>
+References: <384865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384740#discussion_r1975715709
-X-GitHub-Login: bellackn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384865#issuecomment-2691167164
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/roomarranger/package.nix b/pkgs/by-name/ro/roomarranger/package.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/lib $out/bin
-> +    cp -r rooarr-bin/* $out/lib/
-> +
-> +    # Remove bundled dynamic libraries
-> +    rm -f $out/lib/*.so*
+When packaging an electron based app on linux, we immediately remove the electron that's copied into the package and re-wrap the app using the ${electron}/bin/electron binary.
 
-BTW, this also happens if i don't delete any of the `.so` files at all. shouldn't that also be the normal behavior? i thought `autoPatchelfHook` is exactly there so it fixes these precompiled binaries.
+So, no, currently it won't do anything to impact users.

@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.ipwhois: use libredirect.hook
-Date: Fri, 28 Feb 2025 15:41:29 +0000
-Message-ID: <385608.merged.1740757289@nixpkgs.nixlore.dev>
-In-Reply-To: <385608@nixpkgs.nixlore.dev>
-References: <385608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coc-diagnostic: fix by removing dangling symlink
+Date: Fri, 28 Feb 2025 15:42:04 +0000
+Message-ID: <385820.r2651122072@nixpkgs.nixlore.dev>
+In-Reply-To: <385820@nixpkgs.nixlore.dev>
+References: <385820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385608
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385820#pullrequestreview-2651122072
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 482814a6bc89a721af4449f3949bf2fe1d22cfdd.
+Approved.
+
+If it builds, LGTM
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>

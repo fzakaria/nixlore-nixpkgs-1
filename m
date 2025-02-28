@@ -1,27 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sc-controller: 0.4.8.21 -> 0.5.0
-Date: Fri, 28 Feb 2025 06:56:43 +0000
-Message-ID: <385590.rc1974901966@nixpkgs.nixlore.dev>
-In-Reply-To: <385590.rc1974455363@nixpkgs.nixlore.dev>
-References: <385590@nixpkgs.nixlore.dev> <385590.rc1974455363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.strings: init splitStringBy
+Date: Fri, 28 Feb 2025 07:04:51 +0000
+Message-ID: <385643.c2689893814@nixpkgs.nixlore.dev>
+In-Reply-To: <385643@nixpkgs.nixlore.dev>
+References: <385643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385590#discussion_r1974901966
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385643#issuecomment-2689893814
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/sc-controller/scc_osd_keyboard.patch b/pkgs/misc/drivers/sc-controller/scc_osd_keyboard.patch
-> @@ -0,0 +1,21 @@
-> [...]
-> +index 832d6e0..29e0cda 100755
-> +--- a/scc/bin/scc_osd_keyboard.py
-> ++++ b/scc/bin/scc_osd_keyboard.py
-> +@@ -5,7 +5,7 @@ def sigint(*a):
-> + 	print("\n*break*")
-> + 	sys.exit(0)
-> + 
-> +-if __name__ == "__main__":
+Something like that, yeah, you got the point. Here are some more examples:
 
-It would be good to upstream if it required to build the package, then.
+```nix
+{
+  # example1
+  onLowerToUpper = (c1: c2: (builtins.match "[a-z]" c1 != null) && (builtins.match "[A-Z]" c2 != null));
+  example = splitStringBy onLowerToUpper "fooBarBaz";
+
+  # example2
+  onSeparators = separators: c1: c2: builtins.elem c2 separators;
+  example = splitStringBy (onSeparators [ "." "-" ]) "foo.bar-baz";
+}
+```

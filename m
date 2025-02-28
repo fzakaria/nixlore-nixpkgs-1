@@ -1,27 +1,17 @@
-From: "levigross" <levigross@users.noreply.github.com>
+From: "yomaq" <yomaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.temporalio: init at v1.10.0
-Date: Fri, 28 Feb 2025 03:39:30 +0000
-Message-ID: <385461.rc1974712307@nixpkgs.nixlore.dev>
-In-Reply-To: <385461.rc1974514109@nixpkgs.nixlore.dev>
-References: <385461@nixpkgs.nixlore.dev> <385461.rc1974514109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Pydantic-ai: init 0.0.27
+Date: Fri, 28 Feb 2025 03:53:58 +0000
+Message-ID: <385468.c2689656204@nixpkgs.nixlore.dev>
+In-Reply-To: <385468@nixpkgs.nixlore.dev>
+References: <385468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385461#discussion_r1974712307
-X-GitHub-Login: levigross
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385468#issuecomment-2689656204
+X-GitHub-Login: yomaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/temporalio/default.nix b/pkgs/development/python-modules/temporalio/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +
-> +  dependencies = [
-> +    protobuf
-> +    types-protobuf
-> +    typing-extensions
-> +  ];
-> +  pythonImportsCheck = [ "temporalio" ];
-> +
+@ethancedwards8 Thanks, made the changes from rev to tag, and added changelogs to meta.
 
-This causes the tests to fail (because the binary artifact is a part of the test). Can I skip it?
+This is my first python package, and I am running into errors with pytestCheckHook, and the built in tests that I don't have the experience to resolve. If the tests are required, which it makes sense that they are, then I should probably leave this for someone else to package.

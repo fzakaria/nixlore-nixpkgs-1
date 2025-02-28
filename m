@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.extructures: fix dependency
-Date: Fri, 28 Feb 2025 10:05:32 +0000
-Message-ID: <385748.merged.1740737132@nixpkgs.nixlore.dev>
-In-Reply-To: <385748@nixpkgs.nixlore.dev>
-References: <385748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qlog: 0.42.0 -> 0.42.1
+Date: Fri, 28 Feb 2025 10:13:59 +0000
+Message-ID: <385756.merged.1740737639@nixpkgs.nixlore.dev>
+In-Reply-To: <385756@nixpkgs.nixlore.dev>
+References: <385756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385748
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385756
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 856a4ff055604d1321ca4bb3940fa04a19114ff8.
+Merged into master as aed9fca513162c496d58f09b3aa6ed6972bfb9df.

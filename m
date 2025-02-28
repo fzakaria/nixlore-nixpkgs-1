@@ -1,13 +1,13 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goose-lang: 0.9.1 -> 0.9.2
-Date: Fri, 28 Feb 2025 18:54:13 +0000
-Message-ID: <385866.c2691338606@nixpkgs.nixlore.dev>
-In-Reply-To: <385866@nixpkgs.nixlore.dev>
-References: <385866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] msolve: 0.7.3 -> 0.7.4
+Date: Fri, 28 Feb 2025 18:57:23 +0000
+Message-ID: <385758.c2691344596@nixpkgs.nixlore.dev>
+In-Reply-To: <385758@nixpkgs.nixlore.dev>
+References: <385758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385866#issuecomment-2691338606
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385758#issuecomment-2691344596
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,18 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 385866`
+Command: `nixpkgs-review pr 385758`
 
 ---
-### `aarch64-darwin`
+### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- goose-lang
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- goose-lang
+- msolve

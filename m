@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages: update on 2025-02-28
-Date: Fri, 28 Feb 2025 16:35:13 +0000
-Message-ID: <385811.c2691082610@nixpkgs.nixlore.dev>
-In-Reply-To: <385811@nixpkgs.nixlore.dev>
-References: <385811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-ci-ls: 1.0.1 -> 1.0.2
+Date: Fri, 28 Feb 2025 16:36:19 +0000
+Message-ID: <385691.merged.1740760579@nixpkgs.nixlore.dev>
+In-Reply-To: <385691@nixpkgs.nixlore.dev>
+References: <385691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385811#issuecomment-2691082610
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385691
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you drop the teal-language-server chunk if it's failing
+Merged into master as 76c8a8631c5f91c16a599721eaea39fffb42836c.

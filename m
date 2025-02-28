@@ -1,42 +1,106 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apprun-cli: 0.0.2 -> 0
-Date: Fri, 28 Feb 2025 08:03:21 +0000
-Message-ID: <385749.patch.72755d4635d7@nixpkgs.nixlore.dev>
-In-Reply-To: <385749@nixpkgs.nixlore.dev>
-References: <385749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] beets: modernize and disable failing test
+Date: Fri, 28 Feb 2025 08:04:27 +0000
+Message-ID: <385592.c2689985541@nixpkgs.nixlore.dev>
+In-Reply-To: <385592@nixpkgs.nixlore.dev>
+References: <385592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385749/commits/72755d4635d743922317d6e4ad4a6a1ef23d3a82
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385592#issuecomment-2689985541
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apprun-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ap/apprun-cli/package.nix b/pkgs/by-name/ap/apprun-cli/package.nix
-index 1f2d7f5ced4e..cd7ec9d653fe 100644
---- a/pkgs/by-name/ap/apprun-cli/package.nix
-+++ b/pkgs/by-name/ap/apprun-cli/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "apprun-cli";
--  version = "0.0.2";
-+  version = "0";
- 
-   src = fetchFromGitHub {
-     owner = "fujiwara";
-     repo = "apprun-cli";
-     tag = "v${version}";
--    hash = "sha256-SvFShjAHjIKhz/YolgmFeaAxflh3FRPEZDx57+AtXeQ=";
-+    hash = "sha256-iobVUpgyNb+7YPSw1vnfBoM6K47RvmHngAxWAlRzgjA=";
-   };
- 
--  vendorHash = "sha256-pz97Eihc/6b2J+JuEZJQoqBkKtf1J5XbSFMQa1CJrRo=";
-+  vendorHash = "sha256-WQRDkxL52RQmZn2aeE13pU4YGk8UjuZtS1lTNb53/hQ=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385592`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 17 packages built:
+
+- beets (beetsPackages.beets, beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
+- beetsPackages.alternatives
+- beetsPackages.alternatives.dist
+- beetsPackages.beets-minimal
+- beetsPackages.beets-minimal.dist
+- beetsPackages.beets-minimal.doc
+- beetsPackages.beets-minimal.man
+- beetsPackages.copyartifacts
+- beetsPackages.copyartifacts.dist
+- supergee
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- beetsPackages.alternatives
+- beetsPackages.alternatives.dist
+- beetsPackages.beets-minimal
+- beetsPackages.beets-minimal.dist
+- beetsPackages.beets-minimal.doc
+- beetsPackages.beets-minimal.man
+- beetsPackages.copyartifacts
+- beetsPackages.copyartifacts.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- beetsPackages.alternatives
+- beetsPackages.alternatives.dist
+
+  :white_check_mark: 14 packages built:
+
+- beets (beetsPackages.beets, beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
+- beetsPackages.beets-minimal
+- beetsPackages.beets-minimal.dist
+- beetsPackages.beets-minimal.doc
+- beetsPackages.beets-minimal.man
+- beetsPackages.copyartifacts
+- beetsPackages.copyartifacts.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- beetsPackages.alternatives
+- beetsPackages.alternatives.dist
+
+  :white_check_mark: 14 packages built:
+
+- beets (beetsPackages.beets, beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
+- beetsPackages.beets-minimal
+- beetsPackages.beets-minimal.dist
+- beetsPackages.beets-minimal.doc
+- beetsPackages.beets-minimal.man
+- beetsPackages.copyartifacts
+- beetsPackages.copyartifacts.dist

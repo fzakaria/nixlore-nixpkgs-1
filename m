@@ -1,49 +1,55 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "Timo Gottszky" <timogottszky+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kbibtex: add temporary patch to allow compilation with icu version 76
-Date: Fri, 28 Feb 2025 11:48:00 +0000
-Message-ID: <385778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kbibtex: add temporary patch to allow compilation with icu version 76
+Date: Fri, 28 Feb 2025 11:48:01 +0000
+Message-ID: <385778.patch.70e36f903e7c@nixpkgs.nixlore.dev>
+In-Reply-To: <385778@nixpkgs.nixlore.dev>
+References: <385778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385778/commits/70e36f903e7ceb21373de0a7b72f9b516c0fb3b4
 X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-The recent update of the default icu version to 76 by #372692 broke the compilation of KBibTeX. This PR fixes this issue by adding a patch to compile KBibTeX against C++17 instead of C++11.
-
-This has already been implemented upstream, but the patch of the corresponding upstream commit doesn't apply easily. Therefore, I added a separate patch file.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../office/kbibtex/cpp-17-for-icu.patch             | 13 +++++++++++++
+ pkgs/applications/office/kbibtex/default.nix        |  5 +++++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/applications/office/kbibtex/cpp-17-for-icu.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385778
-base-commit: 31782c65e25099b60cbb79329c78157a126c8344
+diff --git a/pkgs/applications/office/kbibtex/cpp-17-for-icu.patch b/pkgs/applications/office/kbibtex/cpp-17-for-icu.patch
+new file mode 100644
+index 000000000000..0bb72f184b6a
+--- /dev/null
++++ b/pkgs/applications/office/kbibtex/cpp-17-for-icu.patch
+@@ -0,0 +1,13 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 901e6979..d4fd549e 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -10,7 +10,7 @@ project(
++     LANGUAGES CXX
++ )
++ 
++-set(CMAKE_CXX_STANDARD 11)
+++set(CMAKE_CXX_STANDARD 17)
++ set(QT_MIN_VERSION 5.9.0)
++ # Somewhat arbitrary chosen version number ...
++ set(KF5_MIN_VERSION 5.51)
+diff --git a/pkgs/applications/office/kbibtex/default.nix b/pkgs/applications/office/kbibtex/default.nix
+index 3cfa32da90e6..a43636a2417f 100644
+--- a/pkgs/applications/office/kbibtex/default.nix
++++ b/pkgs/applications/office/kbibtex/default.nix
+@@ -41,6 +41,11 @@ mkDerivation rec {
+       hash = "sha256-sSeyQKfNd8U4YZ3IgqOZs8bM13oEQopJevkG8U0JuMQ=";
+     };
+ 
++  patches = [
++    # TODO remove when kbibtex updates past 0.10.0
++    ./cpp-17-for-icu.patch
++  ];
++
+   nativeBuildInputs = [
+     extra-cmake-modules
+     shared-mime-info

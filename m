@@ -1,60 +1,59 @@
 From: "Greg Hellings" <greg.hellings@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libkiwix: 13.1.0 -> 14.0.0
-Date: Fri, 28 Feb 2025 17:20:00 +0000
-Message-ID: <385849.patch.2451a49e55b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] kiwix: 2.3.1-unstable-2024-02-20 -> 2.4.1
+Date: Fri, 28 Feb 2025 17:20:01 +0000
+Message-ID: <385849.patch.41462bcdb049@nixpkgs.nixlore.dev>
 In-Reply-To: <385849@nixpkgs.nixlore.dev>
 References: <385849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385849/commits/2451a49e55b571e5659dc68461379e92edc8049b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385849/commits/41462bcdb049392f7401545839b733ebd978f986
 X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/kiwix/lib.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/kiwix/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/misc/kiwix/lib.nix b/pkgs/applications/misc/kiwix/lib.nix
-index dfaddd3212af..93381ecce06b 100644
---- a/pkgs/applications/misc/kiwix/lib.nix
-+++ b/pkgs/applications/misc/kiwix/lib.nix
+diff --git a/pkgs/applications/misc/kiwix/default.nix b/pkgs/applications/misc/kiwix/default.nix
+index 2c9eafb16c11..bc78318d075e 100644
+--- a/pkgs/applications/misc/kiwix/default.nix
++++ b/pkgs/applications/misc/kiwix/default.nix
 @@ -2,6 +2,7 @@
    lib,
-   stdenv,
+   mkDerivation,
    fetchFromGitHub,
 +  nix-update-script,
-   meson,
-   ninja,
+   libkiwix,
    pkg-config,
-@@ -18,13 +19,13 @@
+   qmake,
+@@ -12,15 +13,15 @@
+   aria2,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libkiwix";
--  version = "13.1.0";
-+  version = "14.0.0";
+-mkDerivation {
++mkDerivation rec {
+   pname = "kiwix";
+-  version = "2.3.1-unstable-2024-02-20";
++  version = "2.4.1";
  
    src = fetchFromGitHub {
      owner = "kiwix";
-     repo = "libkiwix";
-     rev = finalAttrs.version;
--    hash = "sha256-DKOwzfGyad/3diOaV1K8hXqT8YGfqCP6QDKDkxWu/1U=";
-+    hash = "sha256-QP23ZS0FJsMVtnWOofywaAPIU0GJ2L+hLP/x0LXMKiU=";
+     repo = "kiwix-desktop";
+-    rev = "17ac566b07814aefb1decf108e4ba6d7ad9ef7bc";
+-    hash = "sha256-BZzFnQE8/dyZkpY0X3zZ6yC6yLZ002Q/RoDzEhSOa/g=";
++    rev = version;
++    hash = "sha256-B3RcYr/b8pZTJV35BWuqmWbq+C2WkkcwBR0oNaUXPRw=";
    };
  
    nativeBuildInputs = [
-@@ -55,8 +56,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     patchShebangs scripts
-+    substituteInPlace meson.build \
-+        --replace-fail "libicu_dep = dependency('icu-i18n', static:static_deps)" \
-+                       "libicu_dep = [dependency('icu-i18n', static:static_deps), dependency('icu-uc', static:static_deps)]"
-   '';
+@@ -40,6 +41,8 @@ mkDerivation {
+     "--prefix PATH : ${lib.makeBinPath [ aria2 ]}"
+   ];
  
 +  passthru.updateScript = nix-update-script { };
 +
    meta = with lib; {
-     description = "Common code base for all Kiwix ports";
-     homepage = "https://kiwix.org";
+     description = "Offline reader for Web content";
+     mainProgram = "kiwix-desktop";

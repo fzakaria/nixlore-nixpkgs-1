@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] mastodon: 4.3.3 -> 4.3.4
-Date: Fri, 28 Feb 2025 11:25:39 +0000
-Message-ID: <385668.merged.1740741939@nixpkgs.nixlore.dev>
-In-Reply-To: <385668@nixpkgs.nixlore.dev>
-References: <385668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: 1.300053.0 -> 1.300052.1
+Date: Fri, 28 Feb 2025 11:34:02 +0000
+Message-ID: <385753.c2690418579@nixpkgs.nixlore.dev>
+In-Reply-To: <385753@nixpkgs.nixlore.dev>
+References: <385753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385668
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385753#issuecomment-2690418579
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as a6a04e91a3c230a7d63f2d8efb4f64e48a25e59e.
+Not sure how to configure the update script to ignore the tag and only use the github release..

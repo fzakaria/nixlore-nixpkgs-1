@@ -1,19 +1,16 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openrct2: 0.4.19.1 -> 0.4.20, asset fixes and overall cleanup
-Date: Fri, 28 Feb 2025 22:44:47 +0000
-Message-ID: <385785.c2691671023@nixpkgs.nixlore.dev>
-In-Reply-To: <385785@nixpkgs.nixlore.dev>
-References: <385785@nixpkgs.nixlore.dev>
+Subject: nix-remote-build.nix NixOS module does not allow configuring ssh port
+Date: Fri, 28 Feb 2025 22:47:02 +0000
+Message-ID: <385924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385785#issuecomment-2691671023
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385924
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> ERROR[/build/source/src/openrct2-ui/windows/Changelog.cpp:283 (ReadFile)]: Unable to read text file
-> ```
+The nix-remote-build.nix NixOS module does not allow configuring which port to use for sshing into the remote machine. Setting an ssh port other than 22 is standard practice afaik to reduce spam.
 
-@kylerisse Are you willing to build this PR and test the changelog on your end as well? Just want to make sure I'm not doing anything wrong.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/385924

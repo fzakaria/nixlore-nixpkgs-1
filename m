@@ -1,52 +1,114 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Matteo Pacini" <m+github@matteopacini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dedup-darwin: init at 0.0.6
-Date: Fri, 28 Feb 2025 21:02:41 +0000
-Message-ID: <385897@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dedup-darwin: init at 0.0.6
+Date: Fri, 28 Feb 2025 21:02:42 +0000
+Message-ID: <385897.patch.a09de6a90256@nixpkgs.nixlore.dev>
+In-Reply-To: <385897@nixpkgs.nixlore.dev>
+References: <385897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385897/commits/a09de6a90256438bbe75297a46f0784b03c49b1a
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a new package, `dedup`, a duplicate data handler tool for Darwin only.
-
-I chose the name `dedup-darwin` because of the high number of packages named (or containing the word) "dedup":
-https://search.nixos.org/packages?type=packages&query=dedup
-
-Fixes #385229.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../de/dedup-darwin/build-date-fix.patch      | 13 ++++++
+ .../by-name/de/dedup-darwin/no-codesign.patch | 18 ++++++++
+ pkgs/by-name/de/dedup-darwin/package.nix      | 42 +++++++++++++++++++
+ 3 files changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/de/dedup-darwin/build-date-fix.patch
+ create mode 100644 pkgs/by-name/de/dedup-darwin/no-codesign.patch
+ create mode 100644 pkgs/by-name/de/dedup-darwin/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385897
-base-commit: def3915dd436a08a1e4af342355aec751ed37a0f
+diff --git a/pkgs/by-name/de/dedup-darwin/build-date-fix.patch b/pkgs/by-name/de/dedup-darwin/build-date-fix.patch
+new file mode 100644
+index 000000000000..0e70af1976bb
+--- /dev/null
++++ b/pkgs/by-name/de/dedup-darwin/build-date-fix.patch
+@@ -0,0 +1,13 @@
++diff --git a/Makefile b/Makefile
++index c9c56ec..75654f7 100644
++--- a/Makefile
+++++ b/Makefile
++@@ -29,7 +29,7 @@ CFLAGS += \
++     -mtune=generic \
++     -O \
++     '-DVERSION="$(VERSION)"' \
++-    '-DBUILD_DATE="$(shell date '+%Y%m%d')"'
+++    '-DBUILD_DATE="19700101"'
++ 
++ ENTITLEMENT_FLAGS =
++ 
+diff --git a/pkgs/by-name/de/dedup-darwin/no-codesign.patch b/pkgs/by-name/de/dedup-darwin/no-codesign.patch
+new file mode 100644
+index 000000000000..fd432bd33dbd
+--- /dev/null
++++ b/pkgs/by-name/de/dedup-darwin/no-codesign.patch
+@@ -0,0 +1,18 @@
++Entitlements & code signature are only needed 
++for ASAN and other debugging tools.
++See official README for more details.
++
++diff --git a/Makefile b/Makefile
++index c9c56ec..36b81e0 100644
++--- a/Makefile
+++++ b/Makefile
++@@ -63,9 +63,6 @@ dedup.x86_64: CFLAGS += -target x86_64-apple-macos11
++ 
++ dedup dedup.arm dedup.x86_64: $(OBJECTS)
++ 	$(CC) $(CFLAGS) -o $@ $^
++-	mv $@ $@.unsigned
++-	codesign -s - -v -f $(ENTITLEMENT_FLAGS) $@.unsigned
++-	mv $@.unsigned $@
++ 
++ dedup.universal:
++ 	rm -f *.o
+diff --git a/pkgs/by-name/de/dedup-darwin/package.nix b/pkgs/by-name/de/dedup-darwin/package.nix
+new file mode 100644
+index 000000000000..9f177323afb5
+--- /dev/null
++++ b/pkgs/by-name/de/dedup-darwin/package.nix
+@@ -0,0 +1,42 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "dedup-darwin";
++  version = "0.0.6";
++
++  src = fetchFromGitHub {
++    owner = "ttkb-oss";
++    repo = "dedup";
++    tag = "release-${finalAttrs.version}";
++    hash = "sha256-/qVrZVSVJPANMuKphbekB4p4ehjrOg6097yvjdIdl7I=";
++  };
++
++  patches = [
++    ./build-date-fix.patch
++    ./no-codesign.patch
++  ];
++
++  postPatch = ''
++    # Fix the prefix
++    substituteInPlace Makefile --replace-fail \
++      "PREFIX ?= /usr/local" "PREFIX ?= ${placeholder "out"}"
++  '';
++
++  preInstall = ''
++    # Install complains of missing directories, hence this fix.
++    mkdir -p $out/{bin,share/man/man1}
++  '';
++
++  meta = {
++    description = "Darwin utility to replace duplicate file data with a copy-on-write clone";
++    homepage = "https://github.com/ttkb-oss/dedup";
++    license = lib.licenses.bsd2;
++    maintainers = [ lib.maintainers.matteopacini ];
++    platforms = lib.platforms.darwin;
++    mainProgram = "dedup";
++  };
++})

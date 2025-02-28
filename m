@@ -1,47 +1,62 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shopware-cli: 0.5.2 -> 0.5.7
-Date: Fri, 28 Feb 2025 21:58:45 +0000
-Message-ID: <385912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shopware-cli: 0.5.2 -> 0.5.7
+Date: Fri, 28 Feb 2025 21:58:46 +0000
+Message-ID: <385912.patch.35537223a8f1@nixpkgs.nixlore.dev>
+In-Reply-To: <385912@nixpkgs.nixlore.dev>
+References: <385912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385912/commits/35537223a8f1eb8847b6ff36c2275230f2848ae4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/shopware/shopware-cli/releases/tag/0.5.7
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sh/shopware-cli/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385912
-base-commit: 616deb295288029ced19f4aaf6521e6bd2050939
+diff --git a/pkgs/by-name/sh/shopware-cli/package.nix b/pkgs/by-name/sh/shopware-cli/package.nix
+index fb55686c20cb..b48a858cac0e 100644
+--- a/pkgs/by-name/sh/shopware-cli/package.nix
++++ b/pkgs/by-name/sh/shopware-cli/package.nix
+@@ -10,12 +10,12 @@
+ 
+ buildGoModule rec {
+   pname = "shopware-cli";
+-  version = "0.5.2";
++  version = "0.5.7";
+   src = fetchFromGitHub {
+     repo = "shopware-cli";
+     owner = "FriendsOfShopware";
+     tag = version;
+-    hash = "sha256-JgoFYCcCNMPQ8+ZAq7WcLaXI4YGrscweOJ8Ju1kAHHw=";
++    hash = "sha256-2Ld1ANokNGvA4nen5dKdZvMHzU1VvWr/28Ech3vvqfk=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -27,7 +27,7 @@ buildGoModule rec {
+     dart-sass
+   ];
+ 
+-  vendorHash = "sha256-PCyxnrVEXlJF69EEBBBq7kbJsnEl35PZxr5kgCovY7I=";
++  vendorHash = "sha256-Q2M0ia2OF5rDiqqpTaNm2NzcM7Ul8pHcKn2r00/k4jM=";
+ 
+   postInstall = ''
+     installShellCompletion --cmd shopware-cli \
+@@ -47,12 +47,12 @@ buildGoModule rec {
+     "-X 'github.com/FriendsOfShopware/shopware-cli/cmd.version=${version}'"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Command line tool for Shopware 6";
+     mainProgram = "shopware-cli";
+     homepage = "https://github.com/FriendsOfShopware/shopware-cli";
+     changelog = "https://github.com/FriendsOfShopware/shopware-cli/releases/tag/${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ shyim ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ shyim ];
+   };
+ }

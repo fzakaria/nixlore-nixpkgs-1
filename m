@@ -1,15 +1,33 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfswitch: 1.3.0 -> 1.4.0
-Date: Fri, 28 Feb 2025 15:25:19 +0000
-Message-ID: <385717.c2690928301@nixpkgs.nixlore.dev>
-In-Reply-To: <385717@nixpkgs.nixlore.dev>
-References: <385717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hot-resize: init at 0.1.1
+Date: Fri, 28 Feb 2025 15:25:49 +0000
+Message-ID: <385815.c2690930028@nixpkgs.nixlore.dev>
+In-Reply-To: <385815@nixpkgs.nixlore.dev>
+References: <385815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385717#issuecomment-2690928301
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385815#issuecomment-2690930028
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385815`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hot-resize
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- hot-resize

@@ -1,15 +1,17 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services.mealie: Unstable mealie fails to start up with alembic path missing
-Date: Fri, 28 Feb 2025 08:23:17 +0000
-Message-ID: <385271.c2690022074@nixpkgs.nixlore.dev>
-In-Reply-To: <385271@nixpkgs.nixlore.dev>
-References: <385271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kargo: init at 1.3.0
+Date: Fri, 28 Feb 2025 08:30:50 +0000
+Message-ID: <385092.r2650081927@nixpkgs.nixlore.dev>
+In-Reply-To: <385092@nixpkgs.nixlore.dev>
+References: <385092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385271#issuecomment-2690022074
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385092#pullrequestreview-2650081927
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I did, I have this version already running on my own infra. The nixos test passes in hydra. https://hydra.nixos.org/build/291188329/log
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

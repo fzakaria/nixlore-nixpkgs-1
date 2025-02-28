@@ -1,17 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua51Packages.lualine-nvim: init
-Date: Fri, 28 Feb 2025 10:50:32 +0000
-Message-ID: <382668.c2690333202@nixpkgs.nixlore.dev>
-In-Reply-To: <382668@nixpkgs.nixlore.dev>
-References: <382668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind.dnsutils: remove reference to main output
+Date: Fri, 28 Feb 2025 18:17:49 +0000
+Message-ID: <382577.merged.1740766669@nixpkgs.nixlore.dev>
+In-Reply-To: <382577@nixpkgs.nixlore.dev>
+References: <382577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382668#issuecomment-2690333202
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382577
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I commented because I had to hunt for why my config started including it (I want to show that it's not just a one person issue). I tried using an overlay to get rid of it while waiting for the next update in nixpkgs, but it fails during the `installPhase` with LuaRocks unfortunately.
-
-I can configure `oil.nvim` to not use icons for now, so that's okay.
+Merged into master as 5a931a17db1092b315af768eb75601f0ef6ff7b9.

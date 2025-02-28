@@ -1,15 +1,23 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-cursors: 1.0.2 -> 2.0.0
-Date: Thu, 27 Feb 2025 23:58:56 +0000
-Message-ID: <384820.merged.1740700736@nixpkgs.nixlore.dev>
-In-Reply-To: <384820@nixpkgs.nixlore.dev>
-References: <384820@nixpkgs.nixlore.dev>
+Subject: Re: nixos/redmine: Can't send email via system-sendmail + Postfix due to hardening (since NixOS 24.11)
+Date: Fri, 28 Feb 2025 00:19:14 +0000
+Message-ID: <384998.c2689403114@nixpkgs.nixlore.dev>
+In-Reply-To: <384998@nixpkgs.nixlore.dev>
+References: <384998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384820
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384998#issuecomment-2689403114
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 511c954ee2138a85a87f644a94ad91ae7ee62ee4.
+@pvgoran Since the log messages complain about missing IPv6, could you please try this? Also, make sure to enable `NoNewPrivileges` again.
+
+```
+systemd.services.redmine.serviceConfig.RestrictAddressFamilies = lib.mkForce [
+  "AF_UNIX"
+  "AF_INET"
+  "AF_INET6"
+];
+```

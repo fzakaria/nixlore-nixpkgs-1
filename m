@@ -1,47 +1,48 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amazon-cloudwatch-agent: 1.300053.0 -> 1.300052.1
-Date: Fri, 28 Feb 2025 08:47:24 +0000
-Message-ID: <385753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amazon-cloudwatch-agent: 1.300053.0 -> 1.300052.1
+Date: Fri, 28 Feb 2025 08:47:25 +0000
+Message-ID: <385753.patch.d559cafaf147@nixpkgs.nixlore.dev>
+In-Reply-To: <385753@nixpkgs.nixlore.dev>
+References: <385753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385753/commits/d559cafaf147c30b8a50c10b67dd4bbf480e3320
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-53 tag was moved [after the last update](https://github.com/NixOS/nixpkgs/pull/383620) and it looks like it would always point to the last commit on main. There is no corresponting github release and they released a patch for the previous version,so maybe we should consume the latest github release instead of the latest tag.
+53 tag was moved after the last update and it looks like it would always
+point to the last commit on main. There is no corresponting github
+release and they released a patch for the previous version,so maybe we
+should consume the latest github release instead of the latest tag.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
+ pkgs/by-name/am/amazon-cloudwatch-agent/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385753
-base-commit: a245263038c1878db54ef6df5bc496784a5eb8cf
+diff --git a/pkgs/by-name/am/amazon-cloudwatch-agent/package.nix b/pkgs/by-name/am/amazon-cloudwatch-agent/package.nix
+index 40550d3368dd..ddc047ec3b9a 100644
+--- a/pkgs/by-name/am/amazon-cloudwatch-agent/package.nix
++++ b/pkgs/by-name/am/amazon-cloudwatch-agent/package.nix
+@@ -11,16 +11,16 @@
+ 
+ buildGoModule rec {
+   pname = "amazon-cloudwatch-agent";
+-  version = "1.300053.0";
++  version = "1.300052.1";
+ 
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = "amazon-cloudwatch-agent";
+     tag = "v${version}";
+-    hash = "sha256-nM/QwyYhE8QTa3wpNJ1KZ9nWJjLeBkMHufOS58OWGmE=";
++    hash = "sha256-7E5jAkX9AHlURl27PfpnSk4qauSytGx7qEbz2XV3K9w=";
+   };
+ 
+-  vendorHash = "sha256-UIwFUXEMtxPVHrioptYjslSm0qTBCyVR9OudkBR01tg=";
++  vendorHash = "sha256-EyhT1gfrd189jqcEQ97CSKziKrT2bBeQ9pWIEK039Io=";
+ 
+   # See the list in https://github.com/aws/amazon-cloudwatch-agent/blob/v1.300049.1/Makefile#L68-L77.
+   subPackages = [

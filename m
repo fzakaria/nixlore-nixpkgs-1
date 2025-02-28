@@ -1,55 +1,26 @@
-From: "mlncn" <mlncn@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_PWAsForFirefox_firefoxpwa_2.13.3_=E2=86=92_2.14?= =?utf-8?q?.1?=
-Date: Fri, 28 Feb 2025 15:59:52 +0000
-Message-ID: <385823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: 0.661 -> 0.662
+Date: Fri, 28 Feb 2025 16:00:27 +0000
+Message-ID: <385814.c2691012208@nixpkgs.nixlore.dev>
+In-Reply-To: <385814@nixpkgs.nixlore.dev>
+References: <385814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385823
-X-GitHub-Login: mlncn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385814#issuecomment-2691012208
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-firefoxpwa
-
-### Upstream version
-
-2.14.1
-
-### Nixpkgs version
-
-2.13.3
-
-### Changelog
-
-https://github.com/filips123/PWAsForFirefox/releases/tag/v2.14.1
-
-### Notify maintainers
-
-[PWAsForFirefox 2.14.1](https://github.com/filips123/PWAsForFirefox/releases/tag/v2.14.1)
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Command: `nixpkgs-review pr 385814`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/385823
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- luau

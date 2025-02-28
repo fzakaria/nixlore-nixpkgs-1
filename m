@@ -1,15 +1,34 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.btp: 1.9.0 -> 1.10.0
-Date: Fri, 28 Feb 2025 02:58:47 +0000
-Message-ID: <383188.merged.1740711527@nixpkgs.nixlore.dev>
-In-Reply-To: <383188@nixpkgs.nixlore.dev>
-References: <383188@nixpkgs.nixlore.dev>
+Subject: Re: nixos/home-assistant: xiaomi_home ping core dumps cause of capset
+Date: Fri, 28 Feb 2025 03:03:27 +0000
+Message-ID: <383276.c2689603420@nixpkgs.nixlore.dev>
+In-Reply-To: <383276@nixpkgs.nixlore.dev>
+References: <383276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383188
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383276#issuecomment-2689603420
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7f1c1a263de54473166ee35a84f0f5130bddc4e.
+@dotlambda 
+> You probably configured some components in the UI that aren't listed in there.
+
+
+Actually I have an almost empty UI config, following is it:
+
+```nix
+    services.home-assistant.lovelaceConfigWritable = false;
+    services.home-assistant.lovelaceConfig = {
+      title = "My Awesome Home (111)";
+      views = [ {
+        title = "Example (222)";
+        cards = [ {
+          type = "markdown";
+          title = "Lovelace (333)";
+          content = "Welcome to your **Lovelace UI**. (444)";
+        } ];
+      } ];
+    };
+```

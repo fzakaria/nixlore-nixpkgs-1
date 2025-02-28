@@ -1,31 +1,85 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "imoBooze" <imoBooze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.meminfo: unstable-2022-03-25 -> 1.1.1
-Date: Fri, 28 Feb 2025 02:59:42 +0000
-Message-ID: <385712.patch.1b36d08dbc4c@nixpkgs.nixlore.dev>
-In-Reply-To: <385712@nixpkgs.nixlore.dev>
-References: <385712@nixpkgs.nixlore.dev>
+Subject: kdePackages.plasma-desktop: IBus is pulled in
+Date: Fri, 28 Feb 2025 03:10:26 +0000
+Message-ID: <385713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385712/commits/1b36d08dbc4cd45084054436be63e18ece74dfef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385713
+X-GitHub-Login: imoBooze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/meminfo/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/php-packages/meminfo/default.nix b/pkgs/development/php-packages/meminfo/default.nix
-index d7cca10ba328..d6e4495df45e 100644
---- a/pkgs/development/php-packages/meminfo/default.nix
-+++ b/pkgs/development/php-packages/meminfo/default.nix
-@@ -5,7 +5,7 @@
- }:
- 
- buildPecl rec {
--  version = "unstable-2022-03-25";
-+  version = "1.1.1";
-   pname = "meminfo";
- 
-   src = fetchFromGitHub {
+- Unstable (25.05)
+
+### Describe the bug
+
+After installing KDE, I noticed IBus is a possible input option even though I did not explicitly install it. There does not appear to be a way to disable it through `environment.plasma6.excludePackages` either. I apologize if this is intended behaviour.
+
+
+
+### Steps to reproduce
+
+1. Set `services.desktopManager.plasma6.enable` to `true`.
+2. IBus is installed and able to be used (can be enabled in the Virtual Keyboard settings page).
+
+### Expected behaviour
+
+IBus should not be available.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.13.3-zen1, NixOS, 25.05 (Warbler), 25.05.20250224.0196c01`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/nix/store/593xvgv994xlkm5mb7w4p1xxnzrs9wv6-source`
+
+
+### Notify maintainers
+
+@ilya-fedin
+@K900
+@LunNova
+@mjm
+@LunNova
+@NickCao
+@SuperSandro2000
+@ttuegel 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/385713

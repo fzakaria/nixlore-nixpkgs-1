@@ -1,49 +1,55 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] llvmPackages_20.libc-full: fix building
-Date: Fri, 28 Feb 2025 02:22:58 +0000
-Message-ID: <385706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] llvmPackages_20.libc-full: fix building
+Date: Fri, 28 Feb 2025 02:22:59 +0000
+Message-ID: <385706.patch.14647cefc084@nixpkgs.nixlore.dev>
+In-Reply-To: <385706@nixpkgs.nixlore.dev>
+References: <385706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385706/commits/14647cefc084282ea02fb4d5c1b896960533962c
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fixes unpacking so LLVM libc can build.
-
-Fixes Hydra build https://hydra.nixos.org/job/nixpkgs/trunk/llvmPackages_20.libc-full.aarch64-linux
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../compilers/llvm/common/libc/default.nix    | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385706
-base-commit: 2e7f4d30d6d08141e7051bee63a9a9f11b367151
+diff --git a/pkgs/development/compilers/llvm/common/libc/default.nix b/pkgs/development/compilers/llvm/common/libc/default.nix
+index 6ccc7e44ff61..6e54fef55d9b 100644
+--- a/pkgs/development/compilers/llvm/common/libc/default.nix
++++ b/pkgs/development/compilers/llvm/common/libc/default.nix
+@@ -46,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+   outputs = [ "out" ] ++ (lib.optional isFullBuild "dev");
+ 
+   postUnpack = lib.optionalString isFullBuild ''
++    chmod +w $sourceRoot/../$pname/utils/hdrgen
+     patchShebangs $sourceRoot/../$pname/utils/hdrgen/main.py
+     chmod +x $sourceRoot/../$pname/utils/hdrgen/main.py
+   '';
+@@ -65,10 +66,20 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   libc = if (!isFullBuild) then stdenv.cc.libc else null;
+ 
+-  cmakeFlags = [
+-    (lib.cmakeBool "LLVM_LIBC_FULL_BUILD" isFullBuild)
+-    (lib.cmakeFeature "LLVM_ENABLE_RUNTIMES" "libc")
+-  ];
++  cmakeFlags =
++    [
++      (lib.cmakeBool "LLVM_LIBC_FULL_BUILD" isFullBuild)
++      (lib.cmakeFeature "LLVM_ENABLE_RUNTIMES" "libc")
++      # Tests requires the host to have a libc.
++      (lib.cmakeBool "LLVM_INCLUDE_TESTS" (stdenv.cc.libc != null))
++    ]
++    ++ lib.optional (isFullBuild && stdenv.cc.libc == null) [
++      # CMake runs a check to see if the compiler works.
++      # This includes including headers which requires a libc.
++      # Skip these checks because a libc cannot be used when one doesn't exist.
++      (lib.cmakeBool "CMAKE_C_COMPILER_WORKS" true)
++      (lib.cmakeBool "CMAKE_CXX_COMPILER_WORKS" true)
++    ];
+ 
+   # For the update script:
+   passthru = {

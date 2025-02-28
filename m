@@ -1,46 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbeaver-bin: 24.3.4 -> 24.3.5
-Date: Fri, 28 Feb 2025 18:09:46 +0000
-Message-ID: <385858.patch.72fe6ca5f1f9@nixpkgs.nixlore.dev>
-In-Reply-To: <385858@nixpkgs.nixlore.dev>
-References: <385858@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] postgresql: provide PL/Perl, PL/Python and PL/Tcl as packages
+Date: Fri, 28 Feb 2025 18:12:47 +0000
+Message-ID: <385859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385858/commits/72fe6ca5f1f9339d0fa2e1234504d30552c59951
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385859
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dbeaver-bin/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+This follows up on https://github.com/NixOS/nixpkgs/pull/372655#issuecomment-2583632238 and allows this:
+```
+postgresql.withPackages (pgps: [ pgps.plpython3.withPackages (pyps: [ pyps.base58 ]) ])
+```
+The same is done for `plperl` and `pltcl`.
 
-diff --git a/pkgs/by-name/db/dbeaver-bin/package.nix b/pkgs/by-name/db/dbeaver-bin/package.nix
-index bc85dc350031..b90a9ca71bf0 100644
---- a/pkgs/by-name/db/dbeaver-bin/package.nix
-+++ b/pkgs/by-name/db/dbeaver-bin/package.nix
-@@ -17,7 +17,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "dbeaver-bin";
--  version = "24.3.4";
-+  version = "24.3.5";
- 
-   src =
-     let
-@@ -30,10 +30,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-         aarch64-darwin = "macos-aarch64.dmg";
-       };
-       hash = selectSystem {
--        x86_64-linux = "sha256-t9yhOgcka7zRSP1QyZvnc3iefKn9gv+pjobFJongb3A=";
--        aarch64-linux = "sha256-JanACJPOgHqhjLt2BzR+H9ZHwA2uPIrmyluVkRBqAhY=";
--        x86_64-darwin = "sha256-6FFMRBj6Z4UhqENclixtcgOrrmcYuabBqeIFGEqRQEA=";
--        aarch64-darwin = "sha256-vBb1w7Y8ADvhpEx/bf4W5llNIlng6kfZEUKB5bzQ8TY=";
-+        x86_64-linux = "sha256-Kt+CPPgeqKMxZZeWG3NjNKdlcQFyS9NvEaAQSI9c5CI=";
-+        aarch64-linux = "sha256-9O0BhsrhVMpf3FMzqZeaNrCKdSscsOrLmo6Mq42aRLU=";
-+        x86_64-darwin = "sha256-4uZrlgjHJz7zOgGn7mTRtz/qjlvzBglXAVcjf7SDmCs=";
-+        aarch64-darwin = "sha256-Hm9215hcoNEc/amTQ9mBX2wl95aTCF1/T+5crctbaeA=";
-       };
-     in
-     fetchurl {
+While the extensions are split at run-time, they are still built in the main `postgresql` build and only stored in separate outputs. This allowed me to enable them by default, which has the following benefits:
+- Those code paths are tested, they were not before. Neither `tclSupport` nor `perlSupport` worked properly before.
+- Users avoid rebuilds when actually using them.
+- They are not provided out of the box, reducing the attack surface for stuff like https://www.postgresql.org/support/security/CVE-2024-10979 (and if only by being able to confidently say "nope, I don't have it installed").
+
+This is a breaking change for users of `pythonSupport`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+- [x] Tested, as applicable:
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385859
+base-commit: 4b631f71010404223d48c87cd042b4de1d67b095

@@ -1,31 +1,21 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [24.11] pyfa: 2.60.2 -> 2.61.3
-Date: Fri, 28 Feb 2025 02:41:16 +0000
-Message-ID: <385471.rc1974674752@nixpkgs.nixlore.dev>
-In-Reply-To: <385471.rc1974296940@nixpkgs.nixlore.dev>
-References: <385471@nixpkgs.nixlore.dev> <385471.rc1974296940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.accelerate: 1.3.0 -> 1.5.2
+Date: Fri, 28 Feb 2025 03:20:14 +0000
+Message-ID: <385484.r2649618843@nixpkgs.nixlore.dev>
+In-Reply-To: <385484@nixpkgs.nixlore.dev>
+References: <385484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385471#discussion_r1974674752
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385484#pullrequestreview-2649618843
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
-> @@ -1,31 +1,124 @@
-> [...]
-> +  #
-> +  # upstream does not include setup.py
-> +  #
-> +  patchPhase = ''
-> +    cat > setup.py <<EOF
-> +      from setuptools import setup
-> +      setup(
-> +        name = "${pname}",
+Approved.
 
-I agree, backport PRs are not the place to change this kind of stuff. 
+LGTM.
 
-Backports are purely meant for porting changes made on unstable back to stable and similar actions. 
+Can now optionally use `torchao` backend, but it's not in Nixpkgs yet.
 
-On top of that, the creator of this PR didnt make this package, doesnt maintain it, said themselves that they arent well versed with git, so lets just not do this here and now.
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>

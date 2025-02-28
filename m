@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lego.tests: fix the eval
-Date: Fri, 28 Feb 2025 01:04:03 +0000
-Message-ID: <385653.merged.1740704643@nixpkgs.nixlore.dev>
-In-Reply-To: <385653@nixpkgs.nixlore.dev>
-References: <385653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.rlax: skip failing tests
+Date: Fri, 28 Feb 2025 01:07:55 +0000
+Message-ID: <385584.r2649456824@nixpkgs.nixlore.dev>
+In-Reply-To: <385584@nixpkgs.nixlore.dev>
+References: <385584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385653
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385584#pullrequestreview-2649456824
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5b9cec119853bc9a0b2bbf50b90232ef5402e24.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

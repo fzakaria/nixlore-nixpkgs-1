@@ -1,56 +1,17 @@
-From: "cor" <cor@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_aider-chat_v0.74.1_=E2=86=92_v0.75.1?=
-Date: Fri, 28 Feb 2025 11:15:19 +0000
-Message-ID: <385773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bfs: 4.0.5 -> 4.0.6
+Date: Fri, 28 Feb 2025 11:15:30 +0000
+Message-ID: <385688.r2650459536@nixpkgs.nixlore.dev>
+In-Reply-To: <385688@nixpkgs.nixlore.dev>
+References: <385688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385773
-X-GitHub-Login: cor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385688#pullrequestreview-2650459536
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Unstable (25.05)
-
-### Package name
-
-aider-chat
-
-### Upstream version
-
-0.75.1
-
-### Nixpkgs version
-
-0.74.1
-
-### Changelog
-
-https://aider.chat/HISTORY.html
-
-### Notify maintainers
-
-
-@taha-yassine 
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/385773
+Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>

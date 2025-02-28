@@ -1,27 +1,29 @@
 From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
-Date: Fri, 28 Feb 2025 07:15:46 +0000
-Message-ID: <367695.c2689910071@nixpkgs.nixlore.dev>
+Date: Fri, 28 Feb 2025 16:10:43 +0000
+Message-ID: <367695.c2691034386@nixpkgs.nixlore.dev>
 In-Reply-To: <367695@nixpkgs.nixlore.dev>
 References: <367695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#issuecomment-2689910071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#issuecomment-2691034386
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I think the remaining failures aren't newly broken comparing with master.  Old magma versions are broken due to rocm 5 clr failing, dbx is broken due to a pydantic version mismatch, pymc has a source hash mismatch.
+
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 367695 --checkout commit`
+Command: `nixpkgs-review pr 367695 --checkout commit --skip-package-regex python313Packages.*`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 38 packages marked as broken and skipped:
+  :fast_forward: 32 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
@@ -47,12 +49,6 @@ Command: `nixpkgs-review pr 367695 --checkout commit`
 - python312Packages.treex.dist
 - python312Packages.vllm
 - python312Packages.vllm.dist
-- python313Packages.causal-conv1d
-- python313Packages.causal-conv1d.dist
-- python313Packages.haystack-ai
-- python313Packages.haystack-ai.dist
-- python313Packages.mamba-ssm
-- python313Packages.mamba-ssm.dist
 - rocmPackages.rpp-opencl
 - rocmPackages_5.mivisionx
 - rocmPackages_5.mivisionx-cpu
@@ -62,16 +58,8 @@ Command: `nixpkgs-review pr 367695 --checkout commit`
 - vllm
 - vllm.dist
 
-  :x: 53 packages failed to build:
+  :x: 22 packages failed to build:
 
-- beets (beetsPackages.beets, beetsPackages.beets-stable)
-- beets-unstable (beetsPackages.beets-unstable)
-- beets-unstable.dist (beetsPackages.beets-unstable.dist)
-- beets-unstable.doc (beetsPackages.beets-unstable.doc)
-- beets-unstable.man (beetsPackages.beets-unstable.man)
-- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
-- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
-- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
 - dbx
 - dbx.dist
 - magma_2_6_2
@@ -80,6 +68,8 @@ Command: `nixpkgs-review pr 367695 --checkout commit`
 - magma_2_7_2.test
 - python312Packages.bambi
 - python312Packages.bambi.dist
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
 - python312Packages.ezyrb
 - python312Packages.ezyrb.dist
 - python312Packages.nutpie
@@ -88,43 +78,26 @@ Command: `nixpkgs-review pr 367695 --checkout commit`
 - python312Packages.pydmd.dist
 - python312Packages.pymc
 - python312Packages.pymc.dist
-- python312Packages.rlax
-- python312Packages.rlax.dist
 - python312Packages.tiny-cuda-nn
 - python312Packages.x-transformers
 - python312Packages.x-transformers.dist
-- python313Packages.compressai
-- python313Packages.compressai.dist
-- python313Packages.detectron2
-- python313Packages.detectron2.dist
-- python313Packages.finetuning-scheduler
-- python313Packages.finetuning-scheduler.dist
-- python313Packages.optuna
-- python313Packages.optuna.dist
-- python313Packages.pyannote-pipeline
-- python313Packages.pyannote-pipeline.dist
-- python313Packages.pytorch-pfn-extras
-- python313Packages.pytorch-pfn-extras.dist
-- python313Packages.resampy
-- python313Packages.resampy.dist
-- python313Packages.tiny-cuda-nn
-- python313Packages.torch-geometric
-- python313Packages.torch-geometric.dist
-- python313Packages.x-transformers
-- python313Packages.x-transformers.dist
-- python313Packages.xgrammar
-- rocmPackages.mivisionx (rocmPackages.mivisionx-hip, rocmPackages_6.mivisionx, rocmPackages_6.mivisionx-hip)
-- rocmPackages.mivisionx-cpu (rocmPackages_6.mivisionx-cpu)
-- supergee
 - zluda
 
-  :white_check_mark: 983 packages built:
+  :white_check_mark: 688 packages built:
 
 - adaptivecpp
 - adaptivecppWithCuda
 - adaptivecppWithRocm
 - backgroundremover
 - backgroundremover.dist
+- beets (beetsPackages.beets, beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
 - blender-hip
 - btop-rocm
 - docling (python312Packages.docling)
@@ -200,8 +173,6 @@ Command: `nixpkgs-review pr 367695 --checkout commit`
 - python312Packages.captum.dist
 - python312Packages.clean-fid
 - python312Packages.clean-fid.dist
-- python312Packages.cleanlab
-- python312Packages.cleanlab.dist
 - python312Packages.cleanvision
 - python312Packages.cleanvision.dist
 - python312Packages.clip
@@ -530,6 +501,8 @@ Command: `nixpkgs-review pr 367695 --checkout commit`
 - python312Packages.resize-right.dist
 - python312Packages.retinaface
 - python312Packages.retinaface.dist
+- python312Packages.rlax
+- python312Packages.rlax.dist
 - python312Packages.rlcard
 - python312Packages.rlcard.dist
 - python312Packages.roma
@@ -690,312 +663,6 @@ Command: `nixpkgs-review pr 367695 --checkout commit`
 - python312Packages.xformers
 - python312Packages.xformers.dist
 - python312Packages.xgrammar
-- python313Packages.accelerate
-- python313Packages.accelerate.dist
-- python313Packages.albumentations
-- python313Packages.albumentations.dist
-- python313Packages.apptools
-- python313Packages.apptools.dist
-- python313Packages.apricot-select
-- python313Packages.apricot-select.dist
-- python313Packages.argos-translate-files
-- python313Packages.argos-translate-files.dist
-- python313Packages.argostranslate
-- python313Packages.argostranslate.dist
-- python313Packages.array-api-compat
-- python313Packages.array-api-compat.dist
-- python313Packages.asteroid-filterbanks
-- python313Packages.asteroid-filterbanks.dist
-- python313Packages.attacut
-- python313Packages.attacut.dist
-- python313Packages.ax-platform
-- python313Packages.ax-platform.dist
-- python313Packages.bitsandbytes
-- python313Packages.bitsandbytes.dist
-- python313Packages.blosc2
-- python313Packages.blosc2.dist
-- python313Packages.botorch
-- python313Packages.botorch.dist
-- python313Packages.captum
-- python313Packages.captum.dist
-- python313Packages.clean-fid
-- python313Packages.clean-fid.dist
-- python313Packages.cleanvision
-- python313Packages.cleanvision.dist
-- python313Packages.clip
-- python313Packages.clip-anytorch
-- python313Packages.clip-anytorch.dist
-- python313Packages.clip.dist
-- python313Packages.cnvkit
-- python313Packages.cnvkit.dist
-- python313Packages.colbert-ai
-- python313Packages.colbert-ai.dist
-- python313Packages.compressed-tensors
-- python313Packages.compressed-tensors.dist
-- python313Packages.ctranslate2
-- python313Packages.ctranslate2.dist
-- python313Packages.curated-transformers
-- python313Packages.curated-transformers.dist
-- python313Packages.dctorch
-- python313Packages.dctorch.dist
-- python313Packages.deepdish
-- python313Packages.deepdish.dist
-- python313Packages.deepsearch-toolkit
-- python313Packages.deepsearch-toolkit.dist
-- python313Packages.deepwave
-- python313Packages.deepwave.dist
-- python313Packages.diffusers
-- python313Packages.diffusers.dist
-- python313Packages.docling
-- python313Packages.docling-core
-- python313Packages.docling-core.dist
-- python313Packages.docling-ibm-models
-- python313Packages.docling-ibm-models.dist
-- python313Packages.docling-parse
-- python313Packages.docling-parse.dist
-- python313Packages.docling.dist
-- python313Packages.easyocr
-- python313Packages.easyocr.dist
-- python313Packages.effdet
-- python313Packages.effdet.dist
-- python313Packages.envisage
-- python313Packages.envisage.dist
-- python313Packages.experiment-utilities
-- python313Packages.experiment-utilities.dist
-- python313Packages.facenet-pytorch
-- python313Packages.facenet-pytorch.dist
-- python313Packages.fairscale
-- python313Packages.fairscale.dist
-- python313Packages.faster-whisper
-- python313Packages.faster-whisper.dist
-- python313Packages.fastmri
-- python313Packages.fastmri.dist
-- python313Packages.fickling
-- python313Packages.fickling.dist
-- python313Packages.flammkuchen
-- python313Packages.flammkuchen.dist
-- python313Packages.flyingsquid
-- python313Packages.flyingsquid.dist
-- python313Packages.funsor
-- python313Packages.funsor.dist
-- python313Packages.fvcore
-- python313Packages.fvcore.dist
-- python313Packages.gpytorch
-- python313Packages.gpytorch.dist
-- python313Packages.grad-cam
-- python313Packages.grad-cam.dist
-- python313Packages.gradio
-- python313Packages.gradio-client
-- python313Packages.gradio-client.dist
-- python313Packages.gradio-pdf
-- python313Packages.gradio-pdf.dist
-- python313Packages.gradio.dist
-- python313Packages.graphtage
-- python313Packages.graphtage.dist
-- python313Packages.guidance
-- python313Packages.guidance.dist
-- python313Packages.ignite
-- python313Packages.ignite.dist
-- python313Packages.imagededup
-- python313Packages.imagededup.dist
-- python313Packages.insightface
-- python313Packages.insightface.dist
-- python313Packages.invisible-watermark
-- python313Packages.invisible-watermark.dist
-- python313Packages.iopath
-- python313Packages.iopath.dist
-- python313Packages.julius
-- python313Packages.julius.dist
-- python313Packages.k-diffusion
-- python313Packages.k-diffusion.dist
-- python313Packages.kornia
-- python313Packages.kornia.dist
-- python313Packages.lacuscore
-- python313Packages.lacuscore.dist
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.langchain-huggingface
-- python313Packages.langchain-huggingface.dist
-- python313Packages.layoutparser
-- python313Packages.layoutparser.dist
-- python313Packages.libretranslate
-- python313Packages.libretranslate.dist
-- python313Packages.linear-operator
-- python313Packages.linear-operator.dist
-- python313Packages.lion-pytorch
-- python313Packages.lion-pytorch.dist
-- python313Packages.manifest-ml
-- python313Packages.manifest-ml.dist
-- python313Packages.markitdown
-- python313Packages.markitdown.dist
-- python313Packages.mdtraj
-- python313Packages.mdtraj.dist
-- python313Packages.meshtastic
-- python313Packages.meshtastic.dist
-- python313Packages.mlflow
-- python313Packages.mlflow.dist
-- python313Packages.monai
-- python313Packages.monai.dist
-- python313Packages.monotonic-alignment-search
-- python313Packages.monotonic-alignment-search.dist
-- python313Packages.monty
-- python313Packages.monty.dist
-- python313Packages.nianet
-- python313Packages.nianet.dist
-- python313Packages.open-clip-torch
-- python313Packages.open-clip-torch.dist
-- python313Packages.openai-whisper
-- python313Packages.openai-whisper.dist
-- python313Packages.optimum
-- python313Packages.optimum.dist
-- python313Packages.outlines
-- python313Packages.outlines-core
-- python313Packages.outlines-core.dist
-- python313Packages.outlines.dist
-- python313Packages.pandantic
-- python313Packages.pandantic.dist
-- python313Packages.pandas-stubs
-- python313Packages.pandas-stubs.dist
-- python313Packages.pandera
-- python313Packages.pandera.dist
-- python313Packages.pdfplumber
-- python313Packages.pdfplumber.dist
-- python313Packages.peft
-- python313Packages.peft.dist
-- python313Packages.pgmpy
-- python313Packages.pgmpy.dist
-- python313Packages.pomegranate
-- python313Packages.pomegranate.dist
-- python313Packages.pylance
-- python313Packages.pylance.dist
-- python313Packages.pymanopt
-- python313Packages.pymanopt.dist
-- python313Packages.pyro-ppl
-- python313Packages.pyro-ppl.dist
-- python313Packages.pyseries
-- python313Packages.pyseries.dist
-- python313Packages.pytorch-bench
-- python313Packages.pytorch-bench.dist
-- python313Packages.pytorch-lightning
-- python313Packages.pytorch-lightning.dist
-- python313Packages.pytorch-metric-learning
-- python313Packages.pytorch-metric-learning.dist
-- python313Packages.pytorch-msssim
-- python313Packages.pytorch-msssim.dist
-- python313Packages.pytorch3d
-- python313Packages.pytorch3d.dist
-- python313Packages.rerun-sdk
-- python313Packages.rerun-sdk.dist
-- python313Packages.resize-right
-- python313Packages.resize-right.dist
-- python313Packages.rlcard
-- python313Packages.rlcard.dist
-- python313Packages.roma
-- python313Packages.roma.dist
-- python313Packages.rotary-embedding-torch
-- python313Packages.rotary-embedding-torch.dist
-- python313Packages.safetensors
-- python313Packages.safetensors.dist
-- python313Packages.sagemaker-mlflow
-- python313Packages.sagemaker-mlflow.dist
-- python313Packages.sentence-transformers
-- python313Packages.sentence-transformers.dist
-- python313Packages.shap
-- python313Packages.shap.dist
-- python313Packages.slicer
-- python313Packages.slicer.dist
-- python313Packages.snorkel
-- python313Packages.snorkel.dist
-- python313Packages.spacy-loggers
-- python313Packages.spacy-loggers.dist
-- python313Packages.speechbrain
-- python313Packages.speechbrain.dist
-- python313Packages.speechrecognition
-- python313Packages.speechrecognition.dist
-- python313Packages.stanza
-- python313Packages.stanza.dist
-- python313Packages.stytra
-- python313Packages.stytra.dist
-- python313Packages.tables
-- python313Packages.tables.dist
-- python313Packages.tensorboardx
-- python313Packages.tensorboardx.dist
-- python313Packages.tensordict
-- python313Packages.tensordict.dist
-- python313Packages.timm
-- python313Packages.timm.dist
-- python313Packages.torch (python313Packages.torchWithoutCuda, python313Packages.torchWithoutRocm)
-- python313Packages.torch-no-triton
-- python313Packages.torch-no-triton.cxxdev
-- python313Packages.torch-no-triton.dev
-- python313Packages.torch-no-triton.dist
-- python313Packages.torch-no-triton.lib
-- python313Packages.torch-pitch-shift
-- python313Packages.torch-pitch-shift.dist
-- python313Packages.torch-tb-profiler
-- python313Packages.torch-tb-profiler.dist
-- python313Packages.torch.cxxdev (python313Packages.torchWithoutCuda.cxxdev, python313Packages.torchWithoutRocm.cxxdev)
-- python313Packages.torch.dev (python313Packages.torchWithoutCuda.dev, python313Packages.torchWithoutRocm.dev)
-- python313Packages.torch.dist (python313Packages.torchWithoutCuda.dist, python313Packages.torchWithoutRocm.dist)
-- python313Packages.torch.lib (python313Packages.torchWithoutCuda.lib, python313Packages.torchWithoutRocm.lib)
-- python313Packages.torchWithCuda
-- python313Packages.torchWithCuda.cxxdev
-- python313Packages.torchWithCuda.dev
-- python313Packages.torchWithCuda.dist
-- python313Packages.torchWithCuda.lib
-- python313Packages.torchWithVulkan
-- python313Packages.torchWithVulkan.cxxdev
-- python313Packages.torchWithVulkan.dev
-- python313Packages.torchWithVulkan.dist
-- python313Packages.torchWithVulkan.lib
-- python313Packages.torchaudio
-- python313Packages.torchaudio.dist
-- python313Packages.torchbench
-- python313Packages.torchbench.dist
-- python313Packages.torchdiffeq
-- python313Packages.torchdiffeq.dist
-- python313Packages.torcheval
-- python313Packages.torcheval.dist
-- python313Packages.torchinfo
-- python313Packages.torchinfo.dist
-- python313Packages.torchio
-- python313Packages.torchio.dist
-- python313Packages.torchmetrics
-- python313Packages.torchmetrics.dist
-- python313Packages.torchprofile
-- python313Packages.torchprofile.dist
-- python313Packages.torchsde
-- python313Packages.torchsde.dist
-- python313Packages.torchsnapshot
-- python313Packages.torchsnapshot.dist
-- python313Packages.torchsummary
-- python313Packages.torchsummary.dist
-- python313Packages.torchtnt
-- python313Packages.torchtnt-nightly
-- python313Packages.torchtnt-nightly.dist
-- python313Packages.torchtnt.dist
-- python313Packages.torchvision
-- python313Packages.torchvision.dist
-- python313Packages.trainer
-- python313Packages.trainer.dist
-- python313Packages.transformers
-- python313Packages.transformers.dist
-- python313Packages.translatehtml
-- python313Packages.translatehtml.dist
-- python313Packages.treescope
-- python313Packages.treescope.dist
-- python313Packages.ttach
-- python313Packages.ttach.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- python313Packages.unstructured-inference
-- python313Packages.unstructured-inference.dist
-- python313Packages.wandb
-- python313Packages.wandb.dist
-- python313Packages.webdataset
-- python313Packages.webdataset.dist
-- python313Packages.xformers
-- python313Packages.xformers.dist
 - rclip
 - rclip.dist
 - rocmPackages.amdsmi (rocmPackages_6.amdsmi)
@@ -1046,6 +713,8 @@ Command: `nixpkgs-review pr 367695 --checkout commit`
 - rocmPackages.stdenv (rocmPackages.llvm.rocmClangStdenv, rocmPackages_6.llvm.rocmClangStdenv, rocmPackages_6.stdenv)
 - rocmPackages.migraphx (rocmPackages_6.migraphx)
 - rocmPackages.miopen (rocmPackages.miopen-hip, rocmPackages_6.miopen, rocmPackages_6.miopen-hip)
+- rocmPackages.mivisionx (rocmPackages.mivisionx-hip, rocmPackages_6.mivisionx, rocmPackages_6.mivisionx-hip)
+- rocmPackages.mivisionx-cpu (rocmPackages_6.mivisionx-cpu)
 - rocmPackages.mpi (rocmPackages.openmpi, rocmPackages_6.mpi, rocmPackages_6.openmpi)
 - rocmPackages.mpi.dev (rocmPackages.openmpi.dev, rocmPackages_6.mpi.dev, rocmPackages_6.openmpi.dev)
 - rocmPackages.mpi.man (rocmPackages.openmpi.man, rocmPackages_6.mpi.man, rocmPackages_6.openmpi.man)
@@ -1091,6 +760,7 @@ Command: `nixpkgs-review pr 367695 --checkout commit`
 - rocmPackages.triton-llvm.doc (rocmPackages_6.triton-llvm.doc)
 - rocmPackages.triton-llvm.man (rocmPackages_6.triton-llvm.man)
 - rocmPackages.triton.dist (rocmPackages_6.triton.dist)
+- supergee
 - tocpdf
 - tocpdf.dist
 - unstructured-api

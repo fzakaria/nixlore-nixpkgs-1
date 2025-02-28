@@ -1,27 +1,20 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] vimPlugins: update on 2025-02-28
-Date: Fri, 28 Feb 2025 20:37:11 +0000
-Message-ID: <385809.c2691504945@nixpkgs.nixlore.dev>
+Date: Fri, 28 Feb 2025 20:37:19 +0000
+Message-ID: <385809.c2691505126@nixpkgs.nixlore.dev>
 In-Reply-To: <385809@nixpkgs.nixlore.dev>
 References: <385809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385809#issuecomment-2691504945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385809#issuecomment-2691505126
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### `x86_64-darwin`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385809 --package vimPlugins`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2037 packages built:
+  :white_check_mark: 2035 packages built:
 
 - vimPlugins.BetterLua-vim
 - vimPlugins.BufOnly-vim
@@ -1444,7 +1437,6 @@ Command: `nixpkgs-review pr 385809 --package vimPlugins`
 - vimPlugins.statuscol-nvim
 - vimPlugins.stay-centered-nvim
 - vimPlugins.styler-nvim
-- vimPlugins.stylish-nvim
 - vimPlugins.substitute-nvim
 - vimPlugins.substrata-nvim
 - vimPlugins.supermaven-nvim
@@ -1991,7 +1983,6 @@ Command: `nixpkgs-review pr 385809 --package vimPlugins`
 - vimPlugins.vim-wordmotion
 - vimPlugins.vim-wordy
 - vimPlugins.vim-xdebug
-- vimPlugins.vim-xkbswitch
 - vimPlugins.vim-xtabline
 - vimPlugins.vim-yaml
 - vimPlugins.vim-yapf
@@ -2062,7 +2053,7 @@ Command: `nixpkgs-review pr 385809 --package vimPlugins`
 - vimPlugins.zoxide-vim
 
 ---
-### `aarch64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 2035 packages built:
 
@@ -2265,6 +2256,7 @@ Command: `nixpkgs-review pr 385809 --package vimPlugins`
 - vimPlugins.cmp-snippy
 - vimPlugins.cmp-spell
 - vimPlugins.cmp-tabby
+- vimPlugins.cmp-tabnine
 - vimPlugins.cmp-tmux
 - vimPlugins.cmp-treesitter
 - vimPlugins.cmp-under-comparator
@@ -2350,6 +2342,7 @@ Command: `nixpkgs-review pr 385809 --package vimPlugins`
 - vimPlugins.compiler-nvim
 - vimPlugins.completion-buffers
 - vimPlugins.completion-nvim
+- vimPlugins.completion-tabnine
 - vimPlugins.completion-treesitter
 - vimPlugins.concealedyank-vim
 - vimPlugins.conflict-marker-vim
@@ -3485,7 +3478,6 @@ Command: `nixpkgs-review pr 385809 --package vimPlugins`
 - vimPlugins.statuscol-nvim
 - vimPlugins.stay-centered-nvim
 - vimPlugins.styler-nvim
-- vimPlugins.stylish-nvim
 - vimPlugins.substitute-nvim
 - vimPlugins.substrata-nvim
 - vimPlugins.supermaven-nvim
@@ -4032,7 +4024,6 @@ Command: `nixpkgs-review pr 385809 --package vimPlugins`
 - vimPlugins.vim-wordmotion
 - vimPlugins.vim-wordy
 - vimPlugins.vim-xdebug
-- vimPlugins.vim-xkbswitch
 - vimPlugins.vim-xtabline
 - vimPlugins.vim-yaml
 - vimPlugins.vim-yapf

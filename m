@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: 0.13.0 -> 0.13.1
-Date: Fri, 28 Feb 2025 15:38:40 +0000
-Message-ID: <385817.merged.1740757120@nixpkgs.nixlore.dev>
-In-Reply-To: <385817@nixpkgs.nixlore.dev>
-References: <385817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coc-diagnostic: fix by removing dangling symlink
+Date: Fri, 28 Feb 2025 15:40:35 +0000
+Message-ID: <385820.r2651118573@nixpkgs.nixlore.dev>
+In-Reply-To: <385820@nixpkgs.nixlore.dev>
+References: <385820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385817
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385820#pullrequestreview-2651118573
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d857a857cef1f7884e4cf92140d751a4ae172ca1.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

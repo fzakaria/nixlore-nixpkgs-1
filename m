@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.rlax: skip failing tests
-Date: Fri, 28 Feb 2025 01:08:03 +0000
-Message-ID: <385584.merged.1740704883@nixpkgs.nixlore.dev>
-In-Reply-To: <385584@nixpkgs.nixlore.dev>
-References: <385584@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_electron-fiddle:_0.32.6_=E2=86=92_0.36.5?=
+Date: Fri, 28 Feb 2025 01:09:54 +0000
+Message-ID: <385681.r2649458573@nixpkgs.nixlore.dev>
+In-Reply-To: <385681@nixpkgs.nixlore.dev>
+References: <385681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385584
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385681#pullrequestreview-2649458573
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42389e561c63cf43d63aa4d5aaf8a47fe47ab04b.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

@@ -1,39 +1,40 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] emiluaPlugins.bech32: 1.1.0 -> 1.1.1
-Date: Fri, 28 Feb 2025 22:52:41 +0000
-Message-ID: <385926.patch.83b1af634488@nixpkgs.nixlore.dev>
-In-Reply-To: <385926@nixpkgs.nixlore.dev>
-References: <385926@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/59] rPackages.EBSeq: backport fix
+Date: Fri, 28 Feb 2025 22:52:42 +0000
+Message-ID: <385925.patch.2debac024e8b@nixpkgs.nixlore.dev>
+In-Reply-To: <385925@nixpkgs.nixlore.dev>
+References: <385925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385926/commits/83b1af634488399041a904e6d4cb4133f41d09fb
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385925/commits/2debac024e8b934b3f101c69e4686428833e7f66
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- pkgs/development/emilua-plugins/bech32/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/r-modules/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/development/emilua-plugins/bech32/default.nix b/pkgs/development/emilua-plugins/bech32/default.nix
-index 338913764b66..dee2e9973768 100644
---- a/pkgs/development/emilua-plugins/bech32/default.nix
-+++ b/pkgs/development/emilua-plugins/bech32/default.nix
-@@ -21,13 +21,13 @@
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 615ddf5e866c..bc6f9e5cfafc 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -1179,6 +1179,17 @@ let
+       postPatch = "patchShebangs configure";
+     });
  
- stdenv.mkDerivation rec {
-   pname = "emilua-bech32";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchFromGitLab {
-     owner = "emilua";
-     repo = "bech32";
-     rev = "v${version}";
--    hash = "sha256-f4KFL2RV+fAVJrgaAQWKuLwlN440j9vBbiyk5fHrwiE=";
-+    hash = "sha256-DJUdwnX9jHKpVYRkP/UFYNefphbqCoUIjXLTNQ5umis=";
-   };
- 
-   buildInputs = [
++    EBSeq = old.EBSeq.overrideAttrs (attrs: {
++      postPatch = ''
++        # https://code.bioconductor.org/browse/EBSeq/commit/d18c41cc3eb96ca82a7c55f0d60287e28785281e
++        substituteInPlace "DESCRIPTION" \
++          --replace-fail "c++11" "c++14"
++        # https://code.bioconductor.org/browse/EBSeq/commit/fd9ccf425b3c8c0f209de77e7d6e9a1d0c839d68
++        substituteInPlace "src/Makevars" \
++          --replace-fail "#CXX_STD = CXX11" "CXX_STD = CXX14"
++      '';
++    });
++
+    gmailr = old.gmailr.overrideAttrs (attrs: {
+       postPatch = "patchShebangs configure";
+     });

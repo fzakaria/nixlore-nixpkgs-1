@@ -1,15 +1,26 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio: 2024.04.2+764 -> 2024.12.1+563
-Date: Fri, 28 Feb 2025 18:26:25 +0000
-Message-ID: <384339.c2691292002@nixpkgs.nixlore.dev>
-In-Reply-To: <384339@nixpkgs.nixlore.dev>
-References: <384339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freefilesync: 14.0 -> 14.2
+Date: Fri, 28 Feb 2025 18:53:51 +0000
+Message-ID: <384269.c2691338052@nixpkgs.nixlore.dev>
+In-Reply-To: <384269@nixpkgs.nixlore.dev>
+References: <384269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384339#issuecomment-2691292002
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384269#issuecomment-2691338052
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like a network issue... Can you download `https://registry.yarnpkg.com/@automerge/automerge-wasm/-/automerge-wasm-0.2.4.tgz` outside of a the builder?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384269`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- freefilesync

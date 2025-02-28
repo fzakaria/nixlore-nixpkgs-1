@@ -1,17 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages: update on 2025-02-28
-Date: Fri, 28 Feb 2025 15:27:34 +0000
-Message-ID: <385811.rc1975601551@nixpkgs.nixlore.dev>
-In-Reply-To: <385811.rc1975546529@nixpkgs.nixlore.dev>
-References: <385811@nixpkgs.nixlore.dev> <385811.rc1975546529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hot-resize: init at 0.1.1
+Date: Fri, 28 Feb 2025 15:28:59 +0000
+Message-ID: <385815.c2690942942@nixpkgs.nixlore.dev>
+In-Reply-To: <385815@nixpkgs.nixlore.dev>
+References: <385815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385811#discussion_r1975601551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385815#issuecomment-2690942942
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-
-Oh you can't.
+Fails on aarch64:
+```
+install: cannot stat 'target/x86_64-unknown-linux-gnu/release/hot-resize': No such file or directory
+```

@@ -1,52 +1,92 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] open-web-calendar: 1.42 -> 1.48
-Date: Fri, 28 Feb 2025 13:37:01 +0000
-Message-ID: <385801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.icalendar-compatibility: init at 0.1.4
+Date: Fri, 28 Feb 2025 13:37:02 +0000
+Message-ID: <385801.patch.473c1988ab0e@nixpkgs.nixlore.dev>
+In-Reply-To: <385801@nixpkgs.nixlore.dev>
+References: <385801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385801/commits/473c1988ab0e3760a5dd48acf9256a127f7a4d96
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #383089
-
-New packages:
-
-- icalendar-compatibility
-- mergecal
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../icalendar-compatibility/default.nix       | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/icalendar-compatibility/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385801
-base-commit: fb8582733f380cd09da9864029b1b4b5a6d98640
+diff --git a/pkgs/development/python-modules/icalendar-compatibility/default.nix b/pkgs/development/python-modules/icalendar-compatibility/default.nix
+new file mode 100644
+index 000000000000..b5969bcca32b
+--- /dev/null
++++ b/pkgs/development/python-modules/icalendar-compatibility/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  hatch-vcs,
++  icalendar,
++  pytestCheckHook,
++  git,
++}:
++
++buildPythonPackage rec {
++  pname = "icalendar-compatibility";
++  version = "0.1.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "niccokunzmann";
++    repo = "icalendar_compatibility";
++    tag = "v${version}";
++    hash = "sha256-h9rpbltNEPMteicPJ6oC32NsZS8QXQphLbC0Qiu7j5Q=";
++  };
++
++  # hatch-vcs tries to read the current git commit hash
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace 'dynamic = ["urls", "version"]' 'version = "${version}"'
++  '';
++
++  build-system = [
++    hatchling
++    hatch-vcs
++  ];
++
++  dependencies = [ icalendar ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    git
++  ];
++
++  pythonImportsCheck = [ "icalendar_compatibility" ];
++
++  # env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  meta = {
++    homepage = "https://icalendar-compatibility.readthedocs.io/en/latest/";
++    changelog = "https://icalendar-compatibility.readthedocs.io/en/latest/changes.html";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ erictapen ];
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0c046157350e..391b9ced629c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6306,6 +6306,8 @@ self: super: with self; {
+ 
+   icalendar = callPackage ../development/python-modules/icalendar { };
+ 
++  icalendar-compatibility = callPackage ../development/python-modules/icalendar-compatibility { };
++
+   icalevents = callPackage ../development/python-modules/icalevents { };
+ 
+   icecream = callPackage ../development/python-modules/icecream { };

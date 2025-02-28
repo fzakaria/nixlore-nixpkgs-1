@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.akamai: 6.6.1 -> 7.0.0
-Date: Fri, 28 Feb 2025 02:58:10 +0000
-Message-ID: <382658.merged.1740711490@nixpkgs.nixlore.dev>
-In-Reply-To: <382658@nixpkgs.nixlore.dev>
-References: <382658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua51Packages.lualine-nvim: init
+Date: Fri, 28 Feb 2025 10:29:10 +0000
+Message-ID: <382668.c2690289046@nixpkgs.nixlore.dev>
+In-Reply-To: <382668@nixpkgs.nixlore.dev>
+References: <382668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382658
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382668#issuecomment-2690289046
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f2c961355e7fb5c2b78a1d4850810172e15afb2.
+Agreed with @toastal, I had to hunt down why my configuration started including `nvim-web-devicons` (which "broke" `oil.nvim` because I do _not_ use a patched font and don't _want_ icons displayed).

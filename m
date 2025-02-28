@@ -1,47 +1,92 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <197520219+emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scons: 4.7.0 -> 4.9.1
-Date: Fri, 28 Feb 2025 01:44:47 +0000
-Message-ID: <385693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scons: 4.7.0 -> 4.9.1
+Date: Fri, 28 Feb 2025 01:44:48 +0000
+Message-ID: <385693.patch.98e3e8fcdc40@nixpkgs.nixlore.dev>
+In-Reply-To: <385693@nixpkgs.nixlore.dev>
+References: <385693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385693/commits/98e3e8fcdc400e87385a9e9db485736623ba23ca
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/SCons/scons/releases/tag/4.9.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sc/scons/no-man-pages.patch | 14 ------------
+ pkgs/by-name/sc/scons/package.nix        | 29 +++++++-----------------
+ 2 files changed, 8 insertions(+), 35 deletions(-)
+ delete mode 100644 pkgs/by-name/sc/scons/no-man-pages.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385693
-base-commit: 5d534b6d7d35106f2cc2467cba16f062b5274bd0
+diff --git a/pkgs/by-name/sc/scons/no-man-pages.patch b/pkgs/by-name/sc/scons/no-man-pages.patch
+deleted file mode 100644
+index 4dd459b8261e..000000000000
+--- a/pkgs/by-name/sc/scons/no-man-pages.patch
++++ /dev/null
+@@ -1,14 +0,0 @@
+---- a/setup.cfg
+-+++ b/setup.cfg
+-@@ -67,11 +67,6 @@ console_scripts =
+- SCons.Tool.docbook = *.*
+- 
+- 
+--[options.data_files]
+--. = scons.1
+--    scons-time.1
+--    sconsign.1
+--
+- [sdist]
+-     dist_dir=build/dist
+- 
+diff --git a/pkgs/by-name/sc/scons/package.nix b/pkgs/by-name/sc/scons/package.nix
+index 3f5c39877a11..cd4728817314 100644
+--- a/pkgs/by-name/sc/scons/package.nix
++++ b/pkgs/by-name/sc/scons/package.nix
+@@ -1,39 +1,26 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  fetchpatch,
+   python3Packages,
+ }:
+ python3Packages.buildPythonApplication rec {
+   pname = "scons";
+-  version = "4.7.0";
++  version = "4.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Scons";
+     repo = "scons";
+-    rev = version;
+-    hash = "sha256-7VzGuz9CAUF6MRCEpj5z1FkZD19/Ic+YBukYQocvkr0=";
++    tag = version;
++    hash = "sha256-G0ckAsDBnDQTP9/9K/k47xDDK5naufPOJpJAf532+kM=";
+   };
+ 
+   pyproject = true;
+ 
+-  patches = [
+-    ./env.patch
+-    ./no-man-pages.patch
+-    # Fix builds on sandboxed Darwin: https://github.com/SCons/scons/pull/4603
+-    (fetchpatch {
+-      url = "https://github.com/SCons/scons/commit/2d5e3a40a613225b329776ab9dbd9abcd2d24222.patch";
+-      hash = "sha256-N1xQOvsPTi7a2maEZJQVu6vJ9AoWMqDOsScXHp9KuXI=";
+-    })
+-  ];
+-
+-  build-system = [
+-    python3Packages.setuptools
+-  ];
+-
+-  dependencies = [
+-    python3Packages.distutils
+-  ];
++  patches = [ ./env.patch ];
++
++  build-system = [ python3Packages.setuptools ];
++
++  dependencies = [ python3Packages.distutils ];
+ 
+   setupHook = ./setup-hook.sh;
+ 

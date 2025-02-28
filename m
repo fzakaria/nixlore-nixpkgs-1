@@ -1,46 +1,60 @@
 From: "Matteo Pacini" <m+github@matteopacini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vscode-extensions.equinusocio.vsc-material-theme-icons: remove at 3.8.8
-Date: Fri, 28 Feb 2025 22:34:01 +0000
-Message-ID: <385921.patch.b6fd406ff4b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions.equinusocio.vsc-material-theme: remove at 34.7.5
+Date: Fri, 28 Feb 2025 22:34:02 +0000
+Message-ID: <385921.patch.a2626d5886cd@nixpkgs.nixlore.dev>
 In-Reply-To: <385921@nixpkgs.nixlore.dev>
 References: <385921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385921/commits/b6fd406ff4b92a1a1956c4fab68a39969974d213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385921/commits/a2626d5886cdbee58c80e5d88e53599d48d3a5dc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6c70dec0e2018e8e51e2830edca8e89694ad5248)
+(cherry picked from commit cddd94c4ce2b91eece0d9055b6fb253da61112e5)
 ---
- .../editors/vscode/extensions/default.nix        | 16 +---------------
- 1 file changed, 1 insertion(+), 15 deletions(-)
+ .../editors/vscode/extensions/default.nix     |  3 +--
+ .../default.nix                               | 19 -------------------
+ 2 files changed, 1 insertion(+), 21 deletions(-)
+ delete mode 100644 pkgs/applications/editors/vscode/extensions/equinusocio.vsc-material-theme/default.nix
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 593d37463b90..e4510cbed0a7 100644
+index e4510cbed0a7..25dae8682307 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1732,21 +1732,7 @@ let
+@@ -1730,8 +1730,7 @@ let
+         };
+       };
  
-       equinusocio.vsc-material-theme = callPackage ./equinusocio.vsc-material-theme { };
- 
--      equinusocio.vsc-material-theme-icons = buildVscodeMarketplaceExtension {
--        mktplcRef = {
--          name = "vsc-material-theme-icons";
--          publisher = "Equinusocio";
--          version = "3.8.8";
--          hash = "sha256-el2hQaq1gZBn2PZ+f+S1fHM/g3V0sX7Chyre04sds8k=";
--        };
--        meta = {
--          description = "Material Theme Icons, the most epic icons theme for Visual Studio Code and Material Theme";
--          downloadPage = "https://marketplace.visualstudio.com/items?itemName=Equinusocio.vsc-material-theme-icons";
--          homepage = "https://github.com/material-theme/vsc-material-theme-icons";
--          license = lib.licenses.asl20;
--          maintainers = [ lib.maintainers.themaxmur ];
--        };
--      };
-+      equinusocio.vsc-material-theme-icons = throw "'equinusocio.vsc-material-theme-icons' has been removed due to security concerns. The extension contained potentially malicious code and was taken down."; # Added 2025-02-28
+-      equinusocio.vsc-material-theme = callPackage ./equinusocio.vsc-material-theme { };
+-
++      equinusocio.vsc-material-theme = throw "'equinusocio.vsc-material-theme' has been removed due to security concerns. The extension contained potentially malicious code and was taken down."; # Added 2025-02-28
+       equinusocio.vsc-material-theme-icons = throw "'equinusocio.vsc-material-theme-icons' has been removed due to security concerns. The extension contained potentially malicious code and was taken down."; # Added 2025-02-28
  
        esbenp.prettier-vscode = buildVscodeMarketplaceExtension {
-         mktplcRef = {
+diff --git a/pkgs/applications/editors/vscode/extensions/equinusocio.vsc-material-theme/default.nix b/pkgs/applications/editors/vscode/extensions/equinusocio.vsc-material-theme/default.nix
+deleted file mode 100644
+index 79d080cb13e8..000000000000
+--- a/pkgs/applications/editors/vscode/extensions/equinusocio.vsc-material-theme/default.nix
++++ /dev/null
+@@ -1,19 +0,0 @@
+-{ lib, vscode-utils }:
+-
+-vscode-utils.buildVscodeMarketplaceExtension {
+-  mktplcRef = {
+-    name = "vsc-material-theme";
+-    publisher = "Equinusocio";
+-    version = "34.7.5";
+-    hash = "sha256-6YMr64MTtJrmMMMPW/s6hMh/IilDqLMrspKRPT4uSpM=";
+-  };
+-
+-  meta = with lib; {
+-    changelog = "https://marketplace.visualstudio.com/items/Equinusocio.vsc-material-theme/changelog";
+-    description = "Most epic theme now for Visual Studio Code";
+-    downloadPage = "https://marketplace.visualstudio.com/items?itemName=Equinusocio.vsc-material-theme";
+-    homepage = "https://www.material-theme.dev/";
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ stunkymonkey ];
+-  };
+-}

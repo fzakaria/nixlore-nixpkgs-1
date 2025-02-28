@@ -1,15 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins: update on 2025-02-28
-Date: Fri, 28 Feb 2025 14:37:14 +0000
-Message-ID: <385809.c2690803266@nixpkgs.nixlore.dev>
-In-Reply-To: <385809@nixpkgs.nixlore.dev>
-References: <385809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python312Packages.mypy-boto3-*: updates
+Date: Fri, 28 Feb 2025 14:38:15 +0000
+Message-ID: <385667.merged.1740753495@nixpkgs.nixlore.dev>
+In-Reply-To: <385667@nixpkgs.nixlore.dev>
+References: <385667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385809#issuecomment-2690803266
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385667
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~I was in the process of creating the same PR... Oh well, then I will do only lua updates~~...
+Merged into master as 50ceb1411145c702ed91bbfdb47279eb073fc831.

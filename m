@@ -1,19 +1,33 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opencv: fix ade hash to fix gapi support
-Date: Fri, 28 Feb 2025 16:55:01 +0000
-Message-ID: <385821.r2651297364@nixpkgs.nixlore.dev>
-In-Reply-To: <385821@nixpkgs.nixlore.dev>
-References: <385821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: 26.0.4 -> 26.0.16
+Date: Fri, 28 Feb 2025 16:58:16 +0000
+Message-ID: <385837.c2691130378@nixpkgs.nixlore.dev>
+In-Reply-To: <385837@nixpkgs.nixlore.dev>
+References: <385837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385821#pullrequestreview-2651297364
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385837#issuecomment-2691130378
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-FWIW, looks good to me! Thanks
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: autra <autra@users.noreply.github.com>
+Command: `nixpkgs-review pr 385837`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- drawio
+- drawio-headless
+- pandoc-drawio-filter
+- pandoc-drawio-filter.dist
+- python312Packages.mkdocs-drawio-exporter
+- python312Packages.mkdocs-drawio-exporter.dist
+- python313Packages.mkdocs-drawio-exporter
+- python313Packages.mkdocs-drawio-exporter.dist

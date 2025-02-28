@@ -1,18 +1,27 @@
-From: "litchipi" <litchipi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services.mealie: Unstable mealie fails to start up with alembic path missing
-Date: Fri, 28 Feb 2025 07:44:11 +0000
-Message-ID: <385271.c2689953150@nixpkgs.nixlore.dev>
-In-Reply-To: <385271@nixpkgs.nixlore.dev>
-References: <385271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aonsoku: init at 0.8.3
+Date: Fri, 28 Feb 2025 08:14:25 +0000
+Message-ID: <385245.rc1974989888@nixpkgs.nixlore.dev>
+In-Reply-To: <385245.rc1974556732@nixpkgs.nixlore.dev>
+References: <385245@nixpkgs.nixlore.dev> <385245.rc1974556732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385271#issuecomment-2689953150
-X-GitHub-Login: litchipi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385245#discussion_r1974989888
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's because of https://github.com/NixOS/nixpkgs/pull/382604/commits/1feaad04030d5dcd4ccad5376a95faf7ac4f87b9#diff-0e5339b1f703666cc9fa23c19414240cac7eb3a1555fafce266abacd6194699eL105, they changed it to https://github.com/mealie-recipes/mealie/commit/a6cbf1308e36a91ce67a2af354b6f005ddb095fc#diff-241663d8ec2a6b8e490e55530d0c040ef2e612182a75c5ffb2802769aad07b18R25 but it should have been removed from the package
+> diff --git a/pkgs/by-name/ao/aonsoku/package.nix b/pkgs/by-name/ao/aonsoku/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  openssl,
+> +  libsoup_2_4,
+> +  webkitgtk_4_1,
+> +  glib-networking,
+> +  nix-update-script,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
 
-@xanderio Did you test your PR #382604 before merging it ? (even if I didn't approve)
-Could you fix this and ensure the changes you made didn't break anything else, please
+The `finalAttrs` pattern is globally preferred as it eases overriding.

@@ -1,50 +1,78 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] theforceengine: 1.10.000 -> 1.15.000
-Date: Fri, 28 Feb 2025 12:07:14 +0000
-Message-ID: <385783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] theforceengine: 1.10.000 -> 1.15.000
+Date: Fri, 28 Feb 2025 12:07:15 +0000
+Message-ID: <385783.patch.c90c03523ce7@nixpkgs.nixlore.dev>
+In-Reply-To: <385783@nixpkgs.nixlore.dev>
+References: <385783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385783/commits/c90c03523ce71e865dbe3ba00712c3b7b76c6561
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/luciusDXL/TheForceEngine/compare/v1.10.000...v1.15.000
-- add patch for https://github.com/luciusDXL/TheForceEngine/pull/493 to fix data outside program directory
-
-Note: in-application version is incorrect due to upstream not bumping the version string until after they tagged the release
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/th/theforceengine/package.nix | 22 ++++++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385783
-base-commit: 31782c65e25099b60cbb79329c78157a126c8344
+diff --git a/pkgs/by-name/th/theforceengine/package.nix b/pkgs/by-name/th/theforceengine/package.nix
+index dc46c63c0800..5135dda20a5e 100644
+--- a/pkgs/by-name/th/theforceengine/package.nix
++++ b/pkgs/by-name/th/theforceengine/package.nix
+@@ -2,12 +2,14 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   SDL2,
+   SDL2_image,
+   rtaudio,
+   rtmidi,
+   glew,
+   alsa-lib,
++  angelscript,
+   cmake,
+   pkg-config,
+   zenity,
+@@ -20,15 +22,23 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "theforceengine";
+-  version = "1.10.000";
++  version = "1.15.000";
+ 
+   src = fetchFromGitHub {
+     owner = "luciusDXL";
+     repo = "TheForceEngine";
+     rev = "v${version}";
+-    hash = "sha256-oEcjHb6HY5qxKuPoNBuobPbdi39hUUWtKSb7FbAfEpc=";
++    hash = "sha256-pcPR2KCGbyL1JABF30yJrlcLPGU2h0//Ghf7e7zYO0s=";
+   };
+ 
++  patches = [
++    # https://github.com/luciusDXL/TheForceEngine/pull/493 -- fixes finding data files outside program directory
++    (fetchpatch {
++      url = "https://github.com/luciusDXL/TheForceEngine/commit/476a5277666bfdffb33ed10bdd1177bfe8ec3a70.diff";
++      hash = "sha256-ZcfKIXQMcWMmnM4xfQRd/Ozl09vkQr3jUxZ5e4Mw5CU=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+@@ -41,6 +51,14 @@ stdenv.mkDerivation rec {
+     rtmidi
+     glew
+     alsa-lib
++    angelscript
++  ];
++
++  hardeningDisable = [ "format" ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "ENABLE_EDITOR" true)
++    (lib.cmakeBool "ENABLE_FORCE_SCRIPT" true)
+   ];
+ 
+   prePatch = ''

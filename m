@@ -1,30 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] zoho-mail: init at 1.6.5
-Date: Fri, 28 Feb 2025 09:06:23 +0000
-Message-ID: <381390.rc1975059868@nixpkgs.nixlore.dev>
-In-Reply-To: <381390.patch.919dbe19f4f3@nixpkgs.nixlore.dev>
-References: <381390@nixpkgs.nixlore.dev> <381390.patch.919dbe19f4f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] element-{web,desktop}: 1.11.91 -> 1.11.95
+Date: Fri, 28 Feb 2025 09:39:18 +0000
+Message-ID: <381196.c2690181659@nixpkgs.nixlore.dev>
+In-Reply-To: <381196@nixpkgs.nixlore.dev>
+References: <381196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381390#discussion_r1975059868
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381196#issuecomment-2690181659
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zo/zoho-mail/package.nix b/pkgs/by-name/zo/zoho-mail/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +, stdenv
-> +, fetchurl
-> +, autoPatchelfHook
-> +, dpkg
-> +, ffmpeg-full
-> +, glib
-> +, gtk3
-> +, wrapGAppsHook
-
-```suggestion
-, wrapGAppsHook3
-```
-Also please format with the new formatter (nixfmt-rfc-style).
+On `aarch64-darwin`, some nodejs import error pops up, but the app runs fine otherwise. A lot of `ENOENT` for translation files are thrown in the `stderr` (also `aarch64-darwin`), but the language selector in the app works - and the sidebar icon is a generic Electron Icon titled `Electron`, so something is still off :/

@@ -1,44 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gqlgen: 0.17.65 -> 0.17.66
-Date: Fri, 28 Feb 2025 08:33:11 +0000
-Message-ID: <385751.patch.5c9f26d8a72a@nixpkgs.nixlore.dev>
-In-Reply-To: <385751@nixpkgs.nixlore.dev>
-References: <385751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi-pack: 0.3.2 -> 0.3.3
+Date: Fri, 28 Feb 2025 08:35:50 +0000
+Message-ID: <385733.r2650091688@nixpkgs.nixlore.dev>
+In-Reply-To: <385733@nixpkgs.nixlore.dev>
+References: <385733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385751/commits/5c9f26d8a72ad7614449bcff92367d327e6297b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385733#pullrequestreview-2650091688
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gq/gqlgen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/gq/gqlgen/package.nix b/pkgs/by-name/gq/gqlgen/package.nix
-index 02ee9092ca30..3307b544a802 100644
---- a/pkgs/by-name/gq/gqlgen/package.nix
-+++ b/pkgs/by-name/gq/gqlgen/package.nix
-@@ -6,7 +6,7 @@
- }:
- 
- let
--  version = "0.17.65";
-+  version = "0.17.66";
- in
- buildGoModule {
-   pname = "gqlgen";
-@@ -16,10 +16,10 @@ buildGoModule {
-     owner = "99designs";
-     repo = "gqlgen";
-     tag = "v${version}";
--    hash = "sha256-6Gsu7ff/7nqWZ/MMfUdESbW3ECkFvq69bEkFPkaMBzg=";
-+    hash = "sha256-1r4HUMKdbci57XrZVbuLF5qNqhyWR591uXA2dd2G4Ys=";
-   };
- 
--  vendorHash = "sha256-6miXaPMSX1CctY0nrOM/3KIAc/bz4h1+AzLK5Neybbk=";
-+  vendorHash = "sha256-vF3eRvYeSz7fQfDAKxm60ejNFpl380vJlpiyQ+UUowA=";
- 
-   subPackages = [ "." ];
- 
+LGTM
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

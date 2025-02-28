@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sc-controller: 0.4.8.21 -> 0.5.0
-Date: Fri, 28 Feb 2025 07:41:41 +0000
-Message-ID: <385590.merged.1740728501@nixpkgs.nixlore.dev>
-In-Reply-To: <385590@nixpkgs.nixlore.dev>
-References: <385590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shattered-pixel-dungeon: 2.5.4 -> 3.0.0
+Date: Fri, 28 Feb 2025 07:42:26 +0000
+Message-ID: <385684.r2649986453@nixpkgs.nixlore.dev>
+In-Reply-To: <385684@nixpkgs.nixlore.dev>
+References: <385684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385590
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385684#pullrequestreview-2649986453
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4653d8346e9055e06b23674baf4d19da7575493a.
+Approved.
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>

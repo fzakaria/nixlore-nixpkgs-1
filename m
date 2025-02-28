@@ -1,21 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_exim:_error_while_starting_the_service:_cannot_create_direc?= =?utf-8?q?tory_=E2=80=98/var/spool/exim=E2=80=99:_Permission_denied?=
-Date: Fri, 28 Feb 2025 09:21:23 +0000
-Message-ID: <385522.c2690139355@nixpkgs.nixlore.dev>
+Date: Fri, 28 Feb 2025 10:10:05 +0000
+Message-ID: <385522.c2690249713@nixpkgs.nixlore.dev>
 In-Reply-To: <385522@nixpkgs.nixlore.dev>
 References: <385522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385522#issuecomment-2690139355
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385522#issuecomment-2690249713
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@waspoza](https://github.com/waspoza) I've drafted two competing solutions, which work equally well: [#385623](https://github.com/NixOS/nixpkgs/pull/385623), [#385624](https://github.com/NixOS/nixpkgs/pull/385624)
-> 
-> Why two? Because arguably creating the spool directory using systemd-tmpfiles is the proper way, but creating it as the Exim user's home directory seems so much neater to me. :D
+I don't have anything against `PermissionsStartOnly=true`.
 
-What about setting PermissionsStartOnly=true instead?
-
-What I like about preStart is that it's bound to the service lifecycle. If I want to wipe service state and start clean, the two proposed solutions break down.
+Just for clarification, by "break down" you mean that in the proposed solutions you have to more carefully say `rm -fR ${spoolDir}/*` instead of being able to bluntly `rm -fR ${spoolDir}`ing the state in order to start over, rigth?

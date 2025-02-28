@@ -1,63 +1,47 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] llvmPackages_20.libc: enable scudo & link Scrt1
-Date: Fri, 28 Feb 2025 02:23:03 +0000
-Message-ID: <385706.patch.9f9526053a98@nixpkgs.nixlore.dev>
-In-Reply-To: <385706@nixpkgs.nixlore.dev>
-References: <385706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] seamly2d: 2022-08-15.0339 -> 2025.2.24.204
+Date: Fri, 28 Feb 2025 02:32:28 +0000
+Message-ID: <385707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385706/commits/9f9526053a98e772a123d1015eece437babf1edd
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385707
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/llvm/common/libc/default.nix    | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+https://github.com/FashionFreedom/Seamly2D/releases/tag/v2025.2.24.204
 
-diff --git a/pkgs/development/compilers/llvm/common/libc/default.nix b/pkgs/development/compilers/llvm/common/libc/default.nix
-index 6e54fef55d9b..ecb70c783431 100644
---- a/pkgs/development/compilers/llvm/common/libc/default.nix
-+++ b/pkgs/development/compilers/llvm/common/libc/default.nix
-@@ -23,6 +23,7 @@ let
-     cp -r ${monorepoSrc}/cmake "$out"
-     cp -r ${monorepoSrc}/runtimes "$out"
-     cp -r ${monorepoSrc}/llvm "$out"
-+    cp -r ${monorepoSrc}/compiler-rt "$out"
-     cp -r ${monorepoSrc}/${pname} "$out"
-   '');
- in
-@@ -60,18 +61,28 @@ stdenv.mkDerivation (finalAttrs: {
-     cd ../runtimes
-   '';
- 
--  postInstall = lib.optionalString (!isFullBuild) ''
--    substituteAll ${./libc-shim.tpl} $out/lib/libc.so
--  '';
-+  postInstall =
-+    lib.optionalString (!isFullBuild) ''
-+      substituteAll ${./libc-shim.tpl} $out/lib/libc.so
-+    ''
-+    # LLVM libc doesn't recognize static vs dynamic yet.
-+    # Treat LLVM libc as a static libc, requires this symlink until upstream fixes it.
-+    + lib.optionalString (isFullBuild && stdenv.hostPlatform.isLinux) ''
-+      ln $out/lib/crt1.o $out/lib/Scrt1.o
-+    '';
- 
-   libc = if (!isFullBuild) then stdenv.cc.libc else null;
- 
-   cmakeFlags =
-     [
-       (lib.cmakeBool "LLVM_LIBC_FULL_BUILD" isFullBuild)
--      (lib.cmakeFeature "LLVM_ENABLE_RUNTIMES" "libc")
-+      (lib.cmakeFeature "LLVM_ENABLE_RUNTIMES" "libc;compiler-rt")
-       # Tests requires the host to have a libc.
-       (lib.cmakeBool "LLVM_INCLUDE_TESTS" (stdenv.cc.libc != null))
-+      (lib.cmakeBool "LLVM_LIBC_INCLUDE_SCUDO" true)
-+      (lib.cmakeBool "COMPILER_RT_BUILD_SCUDO_STANDALONE_WITH_LLVM_LIBC" true)
-+      (lib.cmakeBool "COMPILER_RT_BUILD_GWP_ASAN" false)
-+      (lib.cmakeBool "COMPILER_RT_SCUDO_STANDALONE_BUILD_SHARED" false)
-     ]
-     ++ lib.optional (isFullBuild && stdenv.cc.libc == null) [
-       # CMake runs a check to see if the compiler works.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385707
+base-commit: 03528fb7721377c63edc7f5c2e22cbe8c2a45e4a

@@ -1,29 +1,17 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Pydantic-ai: init 0.0.27
-Date: Thu, 27 Feb 2025 23:59:33 +0000
-Message-ID: <385468.rc1974514619@nixpkgs.nixlore.dev>
-In-Reply-To: <385468.patch.cdfc1de9bda5@nixpkgs.nixlore.dev>
-References: <385468@nixpkgs.nixlore.dev> <385468.patch.cdfc1de9bda5@nixpkgs.nixlore.dev>
+Date: Fri, 28 Feb 2025 00:00:17 +0000
+Message-ID: <385468.r2649358708@nixpkgs.nixlore.dev>
+In-Reply-To: <385468@nixpkgs.nixlore.dev>
+References: <385468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385468#discussion_r1974514619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385468#pullrequestreview-2649358708
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydantic-graph/default.nix b/pkgs/development/python-modules/pydantic-graph/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  pyproject = true;
-> +
-> +  disabled = pythonOlder "3.8";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "pydantic";
-> +    repo = "pydantic-ai";
-> +    rev = "v${version}";
+Changes requested.
 
-```suggestion
-    tag = "v${version}";
-```
+Please add changelogs to meta and pytestCheckHook to nativeCheckInputs where applicable please

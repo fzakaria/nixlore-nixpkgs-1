@@ -1,18 +1,27 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veridian: init at 0-unstable-2024-12-25
-Date: Fri, 28 Feb 2025 19:45:37 +0000
-Message-ID: <382957.c2691425162@nixpkgs.nixlore.dev>
-In-Reply-To: <382957@nixpkgs.nixlore.dev>
-References: <382957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pglive: init at 0.8.2
+Date: Fri, 28 Feb 2025 19:47:00 +0000
+Message-ID: <383022.rc1975935755@nixpkgs.nixlore.dev>
+In-Reply-To: <383022.patch.d07b582d44b7@nixpkgs.nixlore.dev>
+References: <383022@nixpkgs.nixlore.dev> <383022.patch.d07b582d44b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382957#issuecomment-2691425162
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383022#discussion_r1975935755
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> To resolve this problem: `` (.text+0x131): undefined reference to `mi_new_aligned_nothrow' `` I added: `RUSTFLAGS = "-C link-args=-lmimalloc";`.
+> diff --git a/pkgs/development/python-modules/pglive/default.nix b/pkgs/development/python-modules/pglive/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    repo = "pglive";
+> +    tag = "v${version}";
+> +    hash = "sha256-/z4hpWqxW4WkHa9SXfu7UXHoNrVpbqR7+YbsRQUuEA8=";
+> +  };
+> +
+> +  # Add support for numpy >=2.x
+> +  prePatch = ''
+> +    substituteInPlace pyproject.toml \
 
-I think this solution is fine.
-Another solution would be to use the nixpkgs-specific `NIX_LDFLAGS` env var, which forces the linker to run with the specified link args.
+does https://nixos.org/manual/nixpkgs/unstable/#using-pythonrelaxdepshook work here ?

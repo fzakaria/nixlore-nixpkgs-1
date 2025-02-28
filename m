@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.flax: 0.10.3 -> 0.10.4
-Date: Fri, 28 Feb 2025 09:00:15 +0000
-Message-ID: <385676.c2690093420@nixpkgs.nixlore.dev>
-In-Reply-To: <385676@nixpkgs.nixlore.dev>
-References: <385676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] beets: modernize and disable failing test
+Date: Fri, 28 Feb 2025 09:04:04 +0000
+Message-ID: <385592.c2690101632@nixpkgs.nixlore.dev>
+In-Reply-To: <385592@nixpkgs.nixlore.dev>
+References: <385592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385676#issuecomment-2690093420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385592#issuecomment-2690101632
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,153 +16,85 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 385676`
+Command: `nixpkgs-review pr 385592`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 6 packages marked as broken and skipped:
+  :white_check_mark: 17 packages built:
 
-- python312Packages.elegy
-- python312Packages.elegy.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python312Packages.treex
-- python312Packages.treex.dist
-
-  :white_check_mark: 40 packages built:
-
-- minari (python312Packages.minari)
-- minari.dist (python312Packages.minari.dist)
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.corner
-- python312Packages.corner.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.flaxlib
-- python312Packages.flaxlib.dist
-- python312Packages.flowmc
-- python312Packages.flowmc.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
+- beets (beetsPackages.beets, beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
+- beetsPackages.alternatives
+- beetsPackages.alternatives.dist
+- beetsPackages.beets-minimal
+- beetsPackages.beets-minimal.dist
+- beetsPackages.beets-minimal.doc
+- beetsPackages.beets-minimal.man
+- beetsPackages.copyartifacts
+- beetsPackages.copyartifacts.dist
+- supergee
 
 ---
 ### `aarch64-linux`
 
-  :fast_forward: 6 packages marked as broken and skipped:
+  :white_check_mark: 8 packages built:
 
-- python312Packages.elegy
-- python312Packages.elegy.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python312Packages.treex
-- python312Packages.treex.dist
-
-  :white_check_mark: 40 packages built:
-
-- minari (python312Packages.minari)
-- minari.dist (python312Packages.minari.dist)
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.corner
-- python312Packages.corner.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.flaxlib
-- python312Packages.flaxlib.dist
-- python312Packages.flowmc
-- python312Packages.flowmc.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
+- beetsPackages.alternatives
+- beetsPackages.alternatives.dist
+- beetsPackages.beets-minimal
+- beetsPackages.beets-minimal.dist
+- beetsPackages.beets-minimal.doc
+- beetsPackages.beets-minimal.man
+- beetsPackages.copyartifacts
+- beetsPackages.copyartifacts.dist
 
 ---
 ### `x86_64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 16 packages built:
 
-- python312Packages.flaxlib
-- python312Packages.flaxlib.dist
-- python313Packages.flaxlib
-- python313Packages.flaxlib.dist
+- beets (beetsPackages.beets, beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
+- beetsPackages.alternatives
+- beetsPackages.alternatives.dist
+- beetsPackages.beets-minimal
+- beetsPackages.beets-minimal.dist
+- beetsPackages.beets-minimal.doc
+- beetsPackages.beets-minimal.man
+- beetsPackages.copyartifacts
+- beetsPackages.copyartifacts.dist
 
 ---
 ### `aarch64-darwin`
 
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.elegy
-- python312Packages.elegy.dist
-- python312Packages.treex
-- python312Packages.treex.dist
-
   :white_check_mark: 16 packages built:
 
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.flaxlib
-- python312Packages.flaxlib.dist
-- python312Packages.flowmc
-- python312Packages.flowmc.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
+- beets (beetsPackages.beets, beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
+- beetsPackages.alternatives
+- beetsPackages.alternatives.dist
+- beetsPackages.beets-minimal
+- beetsPackages.beets-minimal.dist
+- beetsPackages.beets-minimal.doc
+- beetsPackages.beets-minimal.man
+- beetsPackages.copyartifacts
+- beetsPackages.copyartifacts.dist

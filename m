@@ -1,42 +1,29 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] n98-magerun2: 7.5.0 -> 8.0.0
-Date: Fri, 28 Feb 2025 14:49:22 +0000
-Message-ID: <385812.patch.f633c4e69d4f@nixpkgs.nixlore.dev>
-In-Reply-To: <385812@nixpkgs.nixlore.dev>
-References: <385812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiohomeconnect: 0.13.0 -> 0.15.1
+Date: Fri, 28 Feb 2025 14:50:52 +0000
+Message-ID: <385661.c2690834009@nixpkgs.nixlore.dev>
+In-Reply-To: <385661@nixpkgs.nixlore.dev>
+References: <385661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385812/commits/f633c4e69d4f6c7821a3aed13b63835970cc7feb
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385661#issuecomment-2690834009
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/n9/n98-magerun2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/n9/n98-magerun2/package.nix b/pkgs/by-name/n9/n98-magerun2/package.nix
-index 62a7b565b408..46b2a63d0283 100644
---- a/pkgs/by-name/n9/n98-magerun2/package.nix
-+++ b/pkgs/by-name/n9/n98-magerun2/package.nix
-@@ -7,16 +7,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "n98-magerun2";
--  version = "7.5.0";
-+  version = "8.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "netz98";
-     repo = "n98-magerun2";
-     tag = finalAttrs.version;
--    hash = "sha256-1wHRzh/Fdxdgx70fIPNOIpqBX9IvYPJnV7CZ5hLQ0qE=";
-+    hash = "sha256-MzJJkbT3AgSX+lLEfKlfg0zTY/79CcFelOK83NnSWI0=";
-   };
- 
--  vendorHash = "sha256-KULTijHG5717dDOfvB4yR+ztrB+mbYaosgmg8aV/GAs=";
-+  vendorHash = "sha256-4w4HqYSSeVZnsgMGt+m8XN98RuAv7XmVo1vHtEXA0Uk=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "--version";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385661`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.aiohomeconnect
+- python312Packages.aiohomeconnect.dist
+- python313Packages.aiohomeconnect
+- python313Packages.aiohomeconnect.dist

@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.systemd: use libredirect.hook
-Date: Fri, 28 Feb 2025 23:44:56 +0000
-Message-ID: <385612.merged.1740786296@nixpkgs.nixlore.dev>
-In-Reply-To: <385612@nixpkgs.nixlore.dev>
-References: <385612@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_bettercap:_2.32.0_=E2=86=92_2.41.0?=
+Date: Fri, 28 Feb 2025 23:46:31 +0000
+Message-ID: <385937.r2651963793@nixpkgs.nixlore.dev>
+In-Reply-To: <385937@nixpkgs.nixlore.dev>
+References: <385937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385612
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385937#pullrequestreview-2651963793
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 626e6e784ca39c9da4d7856b24d69050d9c4b982.
+thanks, diff looks good and builds fine on x86_64-linux.
+
+however, it would be better to stick to the [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+
+the commit and PR title should be formatted like `pname: previous_version -> update_version`, in this case `bettercap: 2.32.0 -> 2.41.0`

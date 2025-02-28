@@ -1,24 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] organicmaps: 2025.01.26-9 -> 2025.02.17-3
-Date: Thu, 27 Feb 2025 21:55:58 +0000
-Message-ID: <383694.c2689196400@nixpkgs.nixlore.dev>
-In-Reply-To: <383694@nixpkgs.nixlore.dev>
-References: <383694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] xsnow: 3.4.4 -> 3.7.9, use wrapGAppsHook3
+Date: Fri, 28 Feb 2025 00:04:52 +0000
+Message-ID: <383655.c2689385765@nixpkgs.nixlore.dev>
+In-Reply-To: <383655@nixpkgs.nixlore.dev>
+References: <383655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383694#issuecomment-2689196400
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383655#issuecomment-2689385765
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> > current package in 24.11 is broken
+> 
+> Not for me - it built fine for all 4 systems. To the contrary of this PR, which only builds on x86_64-linux and fails on the other 3 platforms.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-383694-to-release-24.11 origin/release-24.11
-cd .worktree/backport-383694-to-release-24.11
-git switch --create backport-383694-to-release-24.11
-git cherry-pick -x a609f05d15bb95d02469fcb56650c995b217ed11 439d34ffd18d8c82180fb4ef61fbb11b3396b97b
-```
+it builds but its an unwrapped gtk app (wont run)  
+
+(also huh i assume sth else broke it, ill take a look at it bit later)

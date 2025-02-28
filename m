@@ -1,19 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_bettercap:_2.32.0_=E2=86=92_2.41.0?=
-Date: Fri, 28 Feb 2025 23:46:31 +0000
-Message-ID: <385937.r2651963793@nixpkgs.nixlore.dev>
-In-Reply-To: <385937@nixpkgs.nixlore.dev>
-References: <385937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] voicevox-engine: 0.22.2 -> 0.23.0; voicevox: 0.22.4 -> 0.23.0
+Date: Fri, 28 Feb 2025 23:46:48 +0000
+Message-ID: <385895.merged.1740786408@nixpkgs.nixlore.dev>
+In-Reply-To: <385895@nixpkgs.nixlore.dev>
+References: <385895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385937#pullrequestreview-2651963793
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385895
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks, diff looks good and builds fine on x86_64-linux.
-
-however, it would be better to stick to the [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
-
-the commit and PR title should be formatted like `pname: previous_version -> update_version`, in this case `bettercap: 2.32.0 -> 2.41.0`
+Merged into master as 47c271667487cdcaa24c88d9b18b2df2bc47c30f.

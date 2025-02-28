@@ -1,161 +1,49 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.python-engineio: use libredirect.hook
-Date: Fri, 28 Feb 2025 00:01:42 +0000
-Message-ID: <385609.c2689381826@nixpkgs.nixlore.dev>
-In-Reply-To: <385609@nixpkgs.nixlore.dev>
-References: <385609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.flax: 0.10.3 -> 0.10.4
+Date: Fri, 28 Feb 2025 00:02:58 +0000
+Message-ID: <385676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385609#issuecomment-2689381826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385676
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/google/flax/releases/tag/v0.10.4
 
-Command: `nixpkgs-review pr 385609`
+cc @ndl
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 66 packages built:
-
-- appdaemon
-- appdaemon.dist
-- faraday-agent-dispatcher
-- faraday-agent-dispatcher.dist
-- gdbgui
-- gdbgui.dist
-- home-assistant-component-tests.ambient_network
-- home-assistant-component-tests.ambient_station
-- home-assistant-component-tests.august
-- home-assistant-component-tests.yale
-- onionshare
-- onionshare-gui
-- onionshare-gui.dist
-- onionshare.dist
-- open-webui
-- open-webui.dist
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-- powerhub
-- powerhub.dist
-- python312Packages.aioambient
-- python312Packages.aioambient.dist
-- python312Packages.flask-socketio
-- python312Packages.flask-socketio.dist
-- python312Packages.nicegui
-- python312Packages.nicegui-highcharts
-- python312Packages.nicegui-highcharts.dist
-- python312Packages.nicegui.dist
-- python312Packages.python-engineio
-- python312Packages.python-engineio.dist
-- python312Packages.python-socketio
-- python312Packages.python-socketio.dist
-- python312Packages.reflex
-- python312Packages.reflex.dist
-- python312Packages.tago
-- python312Packages.tago.dist
-- python312Packages.tagoio-sdk
-- python312Packages.tagoio-sdk.dist
-- python312Packages.uptime-kuma-api
-- python312Packages.uptime-kuma-api.dist
-- python312Packages.yalexs
-- python312Packages.yalexs.dist
-- python313Packages.aioambient
-- python313Packages.aioambient.dist
-- python313Packages.flask-socketio
-- python313Packages.flask-socketio.dist
-- python313Packages.nicegui
-- python313Packages.nicegui-highcharts
-- python313Packages.nicegui-highcharts.dist
-- python313Packages.nicegui.dist
-- python313Packages.python-engineio
-- python313Packages.python-engineio.dist
-- python313Packages.python-socketio
-- python313Packages.python-socketio.dist
-- python313Packages.reflex
-- python313Packages.reflex.dist
-- python313Packages.tago
-- python313Packages.tago.dist
-- python313Packages.tagoio-sdk
-- python313Packages.tagoio-sdk.dist
-- python313Packages.uptime-kuma-api
-- python313Packages.uptime-kuma-api.dist
-- python313Packages.yalexs
-- python313Packages.yalexs.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 64 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- appdaemon
-- appdaemon.dist
-- faraday-agent-dispatcher
-- faraday-agent-dispatcher.dist
-- gdbgui
-- gdbgui.dist
-- home-assistant-component-tests.ambient_network
-- home-assistant-component-tests.ambient_station
-- home-assistant-component-tests.august
-- home-assistant-component-tests.yale
-- onionshare
-- onionshare-gui
-- onionshare-gui.dist
-- onionshare.dist
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-- powerhub
-- powerhub.dist
-- python312Packages.aioambient
-- python312Packages.aioambient.dist
-- python312Packages.flask-socketio
-- python312Packages.flask-socketio.dist
-- python312Packages.nicegui
-- python312Packages.nicegui-highcharts
-- python312Packages.nicegui-highcharts.dist
-- python312Packages.nicegui.dist
-- python312Packages.python-engineio
-- python312Packages.python-engineio.dist
-- python312Packages.python-socketio
-- python312Packages.python-socketio.dist
-- python312Packages.reflex
-- python312Packages.reflex.dist
-- python312Packages.tago
-- python312Packages.tago.dist
-- python312Packages.tagoio-sdk
-- python312Packages.tagoio-sdk.dist
-- python312Packages.uptime-kuma-api
-- python312Packages.uptime-kuma-api.dist
-- python312Packages.yalexs
-- python312Packages.yalexs.dist
-- python313Packages.aioambient
-- python313Packages.aioambient.dist
-- python313Packages.flask-socketio
-- python313Packages.flask-socketio.dist
-- python313Packages.nicegui
-- python313Packages.nicegui-highcharts
-- python313Packages.nicegui-highcharts.dist
-- python313Packages.nicegui.dist
-- python313Packages.python-engineio
-- python313Packages.python-engineio.dist
-- python313Packages.python-socketio
-- python313Packages.python-socketio.dist
-- python313Packages.reflex
-- python313Packages.reflex.dist
-- python313Packages.tago
-- python313Packages.tago.dist
-- python313Packages.tagoio-sdk
-- python313Packages.tagoio-sdk.dist
-- python313Packages.uptime-kuma-api
-- python313Packages.uptime-kuma-api.dist
-- python313Packages.yalexs
-- python313Packages.yalexs.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385676
+base-commit: 8adec9b9884ebbb35db9a7a4aeb46ff22f6792dc

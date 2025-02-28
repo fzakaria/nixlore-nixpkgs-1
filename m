@@ -1,41 +1,30 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] p4est: use mpiCheckPhaseHook
-Date: Fri, 28 Feb 2025 21:03:23 +0000
-Message-ID: <385898.patch.5c5accb6977e@nixpkgs.nixlore.dev>
-In-Reply-To: <385898@nixpkgs.nixlore.dev>
-References: <385898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lovely-injector: 0.6.0 -> 0.7.1
+Date: Fri, 28 Feb 2025 21:05:22 +0000
+Message-ID: <385875.rc1976008849@nixpkgs.nixlore.dev>
+In-Reply-To: <385875.patch.2f53307606dc@nixpkgs.nixlore.dev>
+References: <385875@nixpkgs.nixlore.dev> <385875.patch.2f53307606dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385898/commits/5c5accb6977e3502311cbc16762267281072413c
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385875#discussion_r1976008849
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/p4est/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/by-name/lo/lovely-injector/package.nix b/pkgs/by-name/lo/lovely-injector/package.nix
+> @@ -4,20 +4,20 @@
+> [...]
+> -  version = "0.6.0";
+> +  version = "0.7.1";
+>    lovelyInjector = fetchFromGitHub {
+>      owner = "vgskye";
+>      repo = "lovely-injector";
+> -    rev = "3224915f4d47b557c34b5012797cf92d4cc629af";
+> -    hash = "sha256-fzkuuu6pmvqeJa7qlX8jhtCLC4oYRLUm1hqHTRiYEX8=";
+> +    rev = "5dde1ff2647683d3c7fed748146720c30cc69826";
 
-diff --git a/pkgs/development/libraries/science/math/p4est/default.nix b/pkgs/development/libraries/science/math/p4est/default.nix
-index 4f2e1bcc159c..24b1b75a011e 100644
---- a/pkgs/development/libraries/science/math/p4est/default.nix
-+++ b/pkgs/development/libraries/science/math/p4est/default.nix
-@@ -7,6 +7,7 @@
-   p4est-withMetis ? true,
-   metis,
-   p4est-sc,
-+  mpiCheckPhaseHook,
- }:
- 
- let
-@@ -56,6 +57,10 @@ stdenv.mkDerivation {
-     doCheck
-     ;
- 
-+  nativeCheckInputs = lib.optionals mpiSupport [
-+    mpiCheckPhaseHook
-+  ];
-+
-   meta = {
-     branch = "prev3-develop";
-     description = "Parallel AMR on Forests of Octrees";
+```suggestion
+    tag = "v${version}";
+```
+Upstream tags releases

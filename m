@@ -1,56 +1,203 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "Bryan Lai" <bryanlais@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] newt, python3Packages.snack: fix darwin linking
-Date: Fri, 28 Feb 2025 04:14:33 +0000
-Message-ID: <385725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] newt: move to by-name
+Date: Fri, 28 Feb 2025 04:14:34 +0000
+Message-ID: <385725.patch.67117cc6f7de@nixpkgs.nixlore.dev>
+In-Reply-To: <385725@nixpkgs.nixlore.dev>
+References: <385725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385725/commits/67117cc6f7def604afa10224f174926299a02257
 X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The python module "snack" (packaged along with "newt") has been [failing on darwin](https://hydra.nixos.org/build/289850022/nixlog/1) (the job succeeds but the python c extension fails to be built and is simply absent). This causes commands that relies on `python3Packages.snack` to fail, e.g. byobu-config from the byobu package.
-
-This patch uses some linker magic borrowed from https://github.com/NixOS/nixpkgs/blob/f61bd35c9f3711d85a39a1acffb3f85d2f521e1d/pkgs/by-name/sp/spade/package.nix#L55 to fix the issue.
-
-This patch only changes the derivation hash on darwin; it should cause zero rebuild on linux. There are 3 commits:
-1. move to by-name and adopt the package
-2. clean up and explicitly add gettext for clang on darwin
-3. fix python module (c extensions) with some linker magic
-4. **(new)** add a (nonblocking) pythonImportsCheck to passthru.tests
-5. **(new)** fix up the dylib names in _snack (bug revealed by the previous test)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ne/newt/package.nix            | 71 +++++++++++++++++++++
+ pkgs/development/libraries/newt/default.nix | 71 ---------------------
+ pkgs/top-level/all-packages.nix             |  2 -
+ pkgs/top-level/python-packages.nix          |  2 +-
+ 4 files changed, 72 insertions(+), 74 deletions(-)
+ create mode 100644 pkgs/by-name/ne/newt/package.nix
+ delete mode 100644 pkgs/development/libraries/newt/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385725
-base-commit: 15e8110e28b69617a9c7ba61de80e1894aaac21a
+diff --git a/pkgs/by-name/ne/newt/package.nix b/pkgs/by-name/ne/newt/package.nix
+new file mode 100644
+index 000000000000..401cb03e075d
+--- /dev/null
++++ b/pkgs/by-name/ne/newt/package.nix
+@@ -0,0 +1,71 @@
++{
++  lib,
++  fetchurl,
++  stdenv,
++  slang,
++  popt,
++  python3,
++}:
++
++let
++  pythonIncludePath = "${lib.getDev python3}/include/python";
++in
++stdenv.mkDerivation rec {
++  pname = "newt";
++  version = "0.52.24";
++
++  src = fetchurl {
++    url = "https://releases.pagure.org/${pname}/${pname}-${version}.tar.gz";
++    sha256 = "sha256-Xe1+Ih+F9kJSHEmxgmyN4ZhFqjcrr11jClF3S1RPvbs=";
++  };
++
++  postPatch = ''
++    sed -i -e s,/usr/bin/install,install, -e s,-I/usr/include/slang,, Makefile.in po/Makefile
++
++    substituteInPlace configure \
++      --replace "/usr/include/python" "${pythonIncludePath}"
++    substituteInPlace configure.ac \
++      --replace "/usr/include/python" "${pythonIncludePath}"
++
++    substituteInPlace Makefile.in \
++      --replace "ar rv" "${stdenv.cc.targetPrefix}ar rv"
++  '';
++
++  strictDeps = true;
++  nativeBuildInputs = [ python3 ];
++  buildInputs = [
++    slang
++    popt
++  ];
++
++  NIX_LDFLAGS = "-lncurses";
++
++  preConfigure = ''
++    # If CPP is set explicitly, configure and make will not agree about which
++    # programs to use at different stages.
++    unset CPP
++  '';
++
++  configureFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    "--disable-nls"
++  ];
++
++  makeFlags = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++    "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
++  ];
++
++  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    install_name_tool -id $out/lib/libnewt.so.${version} $out/lib/libnewt.so.${version}
++    install_name_tool -change libnewt.so.${version} $out/lib/libnewt.so.${version} $out/bin/whiptail
++  '';
++
++  meta = with lib; {
++    description = "Library for color text mode, widget based user interfaces";
++    mainProgram = "whiptail";
++    homepage = "https://pagure.io/newt";
++    changelog = "https://pagure.io/newt/blob/master/f/CHANGES";
++    license = licenses.lgpl2;
++    platforms = platforms.unix;
++    maintainers = [ ];
++  };
++}
+diff --git a/pkgs/development/libraries/newt/default.nix b/pkgs/development/libraries/newt/default.nix
+deleted file mode 100644
+index 4e6f408acc33..000000000000
+--- a/pkgs/development/libraries/newt/default.nix
++++ /dev/null
+@@ -1,71 +0,0 @@
+-{
+-  lib,
+-  fetchurl,
+-  stdenv,
+-  slang,
+-  popt,
+-  python,
+-}:
+-
+-let
+-  pythonIncludePath = "${lib.getDev python}/include/python";
+-in
+-stdenv.mkDerivation rec {
+-  pname = "newt";
+-  version = "0.52.24";
+-
+-  src = fetchurl {
+-    url = "https://releases.pagure.org/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-Xe1+Ih+F9kJSHEmxgmyN4ZhFqjcrr11jClF3S1RPvbs=";
+-  };
+-
+-  postPatch = ''
+-    sed -i -e s,/usr/bin/install,install, -e s,-I/usr/include/slang,, Makefile.in po/Makefile
+-
+-    substituteInPlace configure \
+-      --replace "/usr/include/python" "${pythonIncludePath}"
+-    substituteInPlace configure.ac \
+-      --replace "/usr/include/python" "${pythonIncludePath}"
+-
+-    substituteInPlace Makefile.in \
+-      --replace "ar rv" "${stdenv.cc.targetPrefix}ar rv"
+-  '';
+-
+-  strictDeps = true;
+-  nativeBuildInputs = [ python ];
+-  buildInputs = [
+-    slang
+-    popt
+-  ];
+-
+-  NIX_LDFLAGS = "-lncurses";
+-
+-  preConfigure = ''
+-    # If CPP is set explicitly, configure and make will not agree about which
+-    # programs to use at different stages.
+-    unset CPP
+-  '';
+-
+-  configureFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+-    "--disable-nls"
+-  ];
+-
+-  makeFlags = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+-    "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
+-  ];
+-
+-  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    install_name_tool -id $out/lib/libnewt.so.${version} $out/lib/libnewt.so.${version}
+-    install_name_tool -change libnewt.so.${version} $out/lib/libnewt.so.${version} $out/bin/whiptail
+-  '';
+-
+-  meta = with lib; {
+-    description = "Library for color text mode, widget based user interfaces";
+-    mainProgram = "whiptail";
+-    homepage = "https://pagure.io/newt";
+-    changelog = "https://pagure.io/newt/blob/master/f/CHANGES";
+-    license = licenses.lgpl2;
+-    platforms = platforms.unix;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e40fe12a25a6..bcb9f2470f64 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9740,8 +9740,6 @@ with pkgs;
+ 
+   nettle = import ../development/libraries/nettle { inherit callPackage fetchurl; };
+ 
+-  newt = callPackage ../development/libraries/newt { python = python3; };
+-
+   libnghttp2 = nghttp2.lib;
+ 
+   nghttp3 = callPackage ../development/libraries/nghttp3 { inherit (darwin.apple_sdk.frameworks) CoreServices; };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d42500f8352e..c7ea49b48ca0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16542,7 +16542,7 @@ self: super: with self; {
+ 
+   smtpdfix = callPackage ../development/python-modules/smtpdfix { };
+ 
+-  snack = toPythonModule (pkgs.newt.override { inherit (self) python; });
++  snack = toPythonModule (pkgs.newt.override { python3 = self.python; });
+ 
+   snakebite = callPackage ../development/python-modules/snakebite { };
+ 

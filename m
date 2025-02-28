@@ -1,15 +1,30 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_31: 1.31.5 -> 1.31.6
-Date: Fri, 28 Feb 2025 21:07:16 +0000
-Message-ID: <385770.merged.1740776836@nixpkgs.nixlore.dev>
-In-Reply-To: <385770@nixpkgs.nixlore.dev>
-References: <385770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lovely-injector: 0.6.0 -> 0.7.1
+Date: Fri, 28 Feb 2025 21:07:31 +0000
+Message-ID: <385875.rc1976010467@nixpkgs.nixlore.dev>
+In-Reply-To: <385875.patch.2f53307606dc@nixpkgs.nixlore.dev>
+References: <385875@nixpkgs.nixlore.dev> <385875.patch.2f53307606dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385770
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385875#discussion_r1976010467
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 178028674a59c976f20ea7c82be0feb421b85d3a.
+> diff --git a/pkgs/by-name/lo/lovely-injector/package.nix b/pkgs/by-name/lo/lovely-injector/package.nix
+> @@ -4,20 +4,20 @@
+> [...]
+> +    rev = "5dde1ff2647683d3c7fed748146720c30cc69826";
+> +    hash = "sha256-j03/DOnLFfFYTwGGh+7BalS779jyg+p0UqtcTTyHgv4=";
+>    };
+>  in
+>  rustPlatform.buildRustPackage rec {
+>    pname = "lovely-injector";
+>    inherit version;
+>    src = lovelyInjector;
+
+```suggestion
+  src = fetchFromGitHub {
+```
+We can replace `lovelyInjector` with its value to avoid the unnecessary variable

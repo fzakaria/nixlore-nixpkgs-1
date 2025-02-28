@@ -1,49 +1,52 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.python-openstackclient: 7.2.1 -> 7.4.0
-Date: Fri, 28 Feb 2025 13:33:48 +0000
-Message-ID: <385799.patch.d343afa12b56@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.openstacksdk: 4.3.0 -> 4.4.0
+Date: Fri, 28 Feb 2025 13:33:49 +0000
+Message-ID: <385799.patch.b803de6e930b@nixpkgs.nixlore.dev>
 In-Reply-To: <385799@nixpkgs.nixlore.dev>
 References: <385799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385799/commits/d343afa12b56532903779dfe6fc64f34c1fbdbd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385799/commits/b803de6e930bcdf4d25591194fb040a348eae36d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-openstackclient/default.nix  | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/openstacksdk/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-openstackclient/default.nix b/pkgs/development/python-modules/python-openstackclient/default.nix
-index 7e754f154968..28dff7ae2dfc 100644
---- a/pkgs/development/python-modules/python-openstackclient/default.nix
-+++ b/pkgs/development/python-modules/python-openstackclient/default.nix
-@@ -22,7 +22,6 @@
-   python-watcherclient,
-   python-zaqarclient,
-   python-zunclient,
+diff --git a/pkgs/development/python-modules/openstacksdk/default.nix b/pkgs/development/python-modules/openstacksdk/default.nix
+index cd29b4b03639..97c829362e26 100644
+--- a/pkgs/development/python-modules/openstacksdk/default.nix
++++ b/pkgs/development/python-modules/openstacksdk/default.nix
+@@ -14,7 +14,6 @@
+   os-service-types,
+   pbr,
+   psutil,
 -  pythonOlder,
-   requests-mock,
-   requests,
+   pyyaml,
+   requestsexceptions,
    setuptools,
-@@ -34,14 +33,13 @@
+@@ -23,11 +22,9 @@
  
  buildPythonPackage rec {
-   pname = "python-openstackclient";
--  version = "7.2.1";
-+  version = "7.4.0";
+   pname = "openstacksdk";
+-  version = "4.3.0";
++  version = "4.4.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.9";
+-  disabled = pythonOlder "3.8";
 -
+   outputs = [
+     "out"
+     "man"
+@@ -35,7 +32,7 @@ buildPythonPackage rec {
+ 
    src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-65q+VrUnJiRbmb37U5ps1RlsBSA5gJcDxlxpBJ5Eyjk=";
-+    pname = "python_openstackclient";
-+    inherit version;
-+    hash = "sha256-6BfhGgHLK1FvvZnc5FwJnI5BxD0RuxHmZycDqDhEnZ8=";
+     inherit pname version;
+-    hash = "sha256-6NIRsSqBqedjca5O3cqXVh6h/bUEefB3QAz0Ry0q2Jw=";
++    hash = "sha256-FXQ3Vj1k8/b+7BeW+9hVLVYnczJGF3jE2+dtGCj9MeA=";
    };
  
-   build-system = [
+   postPatch = ''

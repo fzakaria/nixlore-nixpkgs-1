@@ -1,19 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_exim:_error_while_starting_the_service:_cannot_create_direc?= =?utf-8?q?tory_=E2=80=98/var/spool/exim=E2=80=99:_Permission_denied?=
-Date: Fri, 28 Feb 2025 10:20:08 +0000
-Message-ID: <385522.c2690270941@nixpkgs.nixlore.dev>
-In-Reply-To: <385522@nixpkgs.nixlore.dev>
-References: <385522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtr-exporter: 0.5.0 -> 0.5.1
+Date: Fri, 28 Feb 2025 10:57:40 +0000
+Message-ID: <385534.r2650424053@nixpkgs.nixlore.dev>
+In-Reply-To: <385534@nixpkgs.nixlore.dev>
+References: <385534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385522#issuecomment-2690270941
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385534#pullrequestreview-2650424053
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't have anything against `PermissionsStartOnly=true`.
-> 
-> Just for clarification, by "break down" you mean that in the proposed solutions you have to more carefully say `rm -fR ${spoolDir}/*` instead of being able to bluntly `rm -fR ${spoolDir}`ing the state in order to start over, rigth?
+Approved.
 
-Yes.
+Nice.
+
+Reviewed-by: jakubgs <jakubgs@users.noreply.github.com>

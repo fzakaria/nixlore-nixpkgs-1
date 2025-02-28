@@ -1,15 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n98-magerun2: 7.5.0 -> 8.0.0
-Date: Fri, 28 Feb 2025 15:14:03 +0000
-Message-ID: <385812.merged.1740755643@nixpkgs.nixlore.dev>
-In-Reply-To: <385812@nixpkgs.nixlore.dev>
-References: <385812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openttd: Fix packaging issues
+Date: Fri, 28 Feb 2025 15:15:30 +0000
+Message-ID: <385790.rc1975580218@nixpkgs.nixlore.dev>
+In-Reply-To: <385790.patch.3c7045c28ab1@nixpkgs.nixlore.dev>
+References: <385790@nixpkgs.nixlore.dev> <385790.patch.3c7045c28ab1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385812
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385790#discussion_r1975580218
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 287fd17090bba8072025cf5a5240d876c5fa25e8.
+> diff --git a/pkgs/games/openttd/default.nix b/pkgs/games/openttd/default.nix
+> @@ -123,27 +116,22 @@ stdenv.mkDerivation rec {
+>      "--without-liblzo2"
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace src/music/fluidsynth.cpp \
+> +      --replace "/usr/share/soundfonts/default.sf2" "${soundfont-fluid}/share/soundfonts/FluidR3_GM2-2.sf2"
+
+```suggestion
+      --replace-fail "/usr/share/soundfonts/default.sf2" "${soundfont-fluid}/share/soundfonts/FluidR3_GM2-2.sf2"
+```

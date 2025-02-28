@@ -1,51 +1,180 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] build-support/php: support `lib.extendMkDerivation`
-Date: Fri, 28 Feb 2025 16:14:53 +0000
-Message-ID: <385830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] build-support/php: support `lib.extendMkDerivation` for `php.buildComposerProject2`
+Date: Fri, 28 Feb 2025 16:14:54 +0000
+Message-ID: <385830.patch.d9d04707e174@nixpkgs.nixlore.dev>
+In-Reply-To: <385830@nixpkgs.nixlore.dev>
+References: <385830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385830/commits/d9d04707e174c403c9ca810c195973d2f06bf154
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PHP builders were supporting the `finalAttrs` pattern from the beginning (thanks @jtojnar for this!). This PR update the builders using `lib.extendMkDerivation`.
-
 Inspired from https://github.com/NixOS/nixpkgs/pull/382550
 
 Context: https://github.com/NixOS/nixpkgs/pull/234651
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../builders/v2/build-composer-project.nix    | 94 +++++++++++--------
+ 1 file changed, 54 insertions(+), 40 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385830
-base-commit: 5954d3359cc7178623da6c7fd23dc7f7504d7187
+diff --git a/pkgs/build-support/php/builders/v2/build-composer-project.nix b/pkgs/build-support/php/builders/v2/build-composer-project.nix
+index bfbd2327812b..a777b8a830e2 100644
+--- a/pkgs/build-support/php/builders/v2/build-composer-project.nix
++++ b/pkgs/build-support/php/builders/v2/build-composer-project.nix
+@@ -3,100 +3,114 @@
+   stdenvNoCC,
+   lib,
+   php,
+-}:
++}@toplevel:
+ 
+ let
+   buildComposerProjectOverride =
+-    finalAttrs: previousAttrs:
+-
+-    let
+-      phpDrv = finalAttrs.php or php;
+-      composer = finalAttrs.composer or phpDrv.packages.composer;
+-    in
++    finalAttrs:
+     {
+-      composerLock = previousAttrs.composerLock or null;
+-      composerNoDev = previousAttrs.composerNoDev or true;
+-      composerNoPlugins = previousAttrs.composerNoPlugins or true;
+-      composerNoScripts = previousAttrs.composerNoScripts or true;
+-      composerStrictValidation = previousAttrs.composerStrictValidation or true;
+-
+-      nativeBuildInputs = (previousAttrs.nativeBuildInputs or [ ]) ++ [
++      php ? toplevel.php,
++      composer ? toplevel.php.packages.composer,
++      composerVendor ? null,
++      vendorHash ? null,
++      composerLock ? null,
++      composerNoDev ? true,
++      composerNoPlugins ? true,
++      composerNoScripts ? true,
++      composerStrictValidation ? true,
++      buildInputs ? [ ],
++      nativeBuildInputs ? [ ],
++      strictDeps ? true,
++      patches ? [ ],
++      doCheck ? true,
++      doInstallCheck ? true,
++      passthru ? { },
++      meta ? { },
++      ...
++    }@args:
++    {
++      inherit
++        patches
++        strictDeps
++        doCheck
++        doInstallCheck
++        ;
++      nativeBuildInputs = nativeBuildInputs ++ [
+         composer
+-        phpDrv
+-        phpDrv.composerHooks2.composerInstallHook
++        php
++        php.composerHooks2.composerInstallHook
+       ];
+ 
+-      buildInputs = (previousAttrs.buildInputs or [ ]) ++ [ phpDrv ];
+-
+-      patches = previousAttrs.patches or [ ];
+-      strictDeps = previousAttrs.strictDeps or true;
++      buildInputs = buildInputs ++ [ php ];
+ 
+       # Should we keep these empty phases?
+       configurePhase =
+-        previousAttrs.configurePhase or ''
++        args.configurePhase or ''
+           runHook preConfigure
+ 
+           runHook postConfigure
+         '';
+ 
+       buildPhase =
+-        previousAttrs.buildPhase or ''
++        args.buildPhase or ''
+           runHook preBuild
+ 
+           runHook postBuild
+         '';
+ 
+-      doCheck = previousAttrs.doCheck or true;
+       checkPhase =
+-        previousAttrs.checkPhase or ''
++        args.checkPhase or ''
+           runHook preCheck
+ 
+           runHook postCheck
+         '';
+ 
+       installPhase =
+-        previousAttrs.installPhase or ''
++        args.installPhase or ''
+           runHook preInstall
+ 
+           runHook postInstall
+         '';
+ 
+-      doInstallCheck = previousAttrs.doInstallCheck or false;
+       installCheckPhase =
+-        previousAttrs.installCheckPhase or ''
++        args.installCheckPhase or ''
+           runHook preInstallCheck
+ 
+           runHook postInstallCheck
+         '';
+ 
+       composerVendor =
+-        previousAttrs.composerVendor or (phpDrv.mkComposerVendor {
+-          inherit composer;
++        args.composerVendor or (php.mkComposerVendor {
++          inherit
++            composer
++            composerLock
++            composerNoDev
++            composerNoPlugins
++            composerNoScripts
++            composerStrictValidation
++            vendorHash
++            ;
+           inherit (finalAttrs)
+             patches
+             pname
+             src
+-            vendorHash
+             version
+             ;
+-
+-          composerLock = previousAttrs.composerLock or null;
+-          composerNoDev = previousAttrs.composerNoDev or true;
+-          composerNoPlugins = previousAttrs.composerNoPlugins or true;
+-          composerNoScripts = previousAttrs.composerNoScripts or true;
+-          composerStrictValidation = previousAttrs.composerStrictValidation or true;
+         });
+ 
+       # Projects providing a lockfile from upstream can be automatically updated.
+-      passthru = previousAttrs.passthru or { } // {
++      passthru = passthru // {
+         updateScript =
+-          previousAttrs.passthru.updateScript
++          args.passthru.updateScript
+             or (if finalAttrs.composerVendor.composerLock == null then nix-update-script { } else null);
+       };
+ 
+-      meta = previousAttrs.meta or { } // {
++      meta = meta // {
+         platforms = lib.platforms.all;
+       };
+     };
+ in
+-args: (stdenvNoCC.mkDerivation args).overrideAttrs buildComposerProjectOverride
++lib.extendMkDerivation {
++  constructDrv = stdenvNoCC.mkDerivation;
++  extendDrvArgs = buildComposerProjectOverride;
++}

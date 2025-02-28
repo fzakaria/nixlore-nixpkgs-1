@@ -1,26 +1,19 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_bettercap:_2.32.0_=E2=86=92_2.41.0?=
-Date: Fri, 28 Feb 2025 23:41:55 +0000
-Message-ID: <385937.c2691724929@nixpkgs.nixlore.dev>
-In-Reply-To: <385937@nixpkgs.nixlore.dev>
-References: <385937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] voicevox-engine: 0.22.2 -> 0.23.0; voicevox: 0.22.4 -> 0.23.0
+Date: Fri, 28 Feb 2025 23:43:08 +0000
+Message-ID: <385895.r2651961444@nixpkgs.nixlore.dev>
+In-Reply-To: <385895@nixpkgs.nixlore.dev>
+References: <385895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385937#issuecomment-2691724929
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385895#pullrequestreview-2651961444
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks for the update. Everything seems to be working fine.
 
-Command: `nixpkgs-review pr 385937`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bettercap
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>

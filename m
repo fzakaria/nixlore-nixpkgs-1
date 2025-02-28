@@ -1,15 +1,55 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/59] rPackages.EBSeq: backport fix (#387137)
-Date: Fri, 28 Feb 2025 22:52:56 +0000
-Message-ID: <385925.patch.79bc0ef8fe9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/59] rPackages: fix place of rPackages.arrow comment
+Date: Fri, 28 Feb 2025 22:52:57 +0000
+Message-ID: <385925.patch.b99e8d923b64@nixpkgs.nixlore.dev>
 In-Reply-To: <385925@nixpkgs.nixlore.dev>
 References: <385925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385925/commits/79bc0ef8fe9bc2b9eda2f2111ff36cc55bf6ff2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385925/commits/b99e8d923b6467051f4489c0b3d732ec206188b1
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 79bc0ef8fe9bc2b9eda2f2111ff36cc55bf6ff2a is a merge and has no patch of its own.]
+---
+ pkgs/development/r-modules/default.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 890112c4d635..4c05436a9f14 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -1025,16 +1025,6 @@ let
+   ];
+ 
+   otherOverrides = old: new: {
+-    # it can happen that the major version of arrow-cpp is ahead of the
+-    # rPackages.arrow that would be built from CRAN sources; therefore, to avoid
+-    # build failures and manual updates of the hash, we use the R source at
+-    # the GitHub release state of libarrow (arrow-cpp) in Nixpkgs. This may
+-    # not exactly represent the CRAN sources, but because patching of the
+-    # CRAN R package is mostly done to meet special CRAN build requirements,
+-    # this is a straightforward approach. Example where patching was necessary
+-    # -> arrow 14.0.0.2 on CRAN; was lagging behind libarrow release:
+-    #   https://github.com/apache/arrow/issues/39698 )
+-
+     ACME = old.ACME.overrideAttrs (attrs: {
+       env = (attrs.env or { }) // {
+         # Avoid incompatible pointer type error
+@@ -1046,6 +1036,15 @@ let
+       RGL_USE_NULL = "true";
+     });
+ 
++    # it can happen that the major version of arrow-cpp is ahead of the
++    # rPackages.arrow that would be built from CRAN sources; therefore, to avoid
++    # build failures and manual updates of the hash, we use the R source at
++    # the GitHub release state of libarrow (arrow-cpp) in Nixpkgs. This may
++    # not exactly represent the CRAN sources, but because patching of the
++    # CRAN R package is mostly done to meet special CRAN build requirements,
++    # this is a straightforward approach. Example where patching was necessary
++    # -> arrow 14.0.0.2 on CRAN; was lagging behind libarrow release:
++    #   https://github.com/apache/arrow/issues/39698 )
+     arrow = old.arrow.overrideAttrs (attrs: {
+       src = pkgs.arrow-cpp.src;
+       name = "r-arrow-${pkgs.arrow-cpp.version}";

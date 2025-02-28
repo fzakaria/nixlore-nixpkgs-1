@@ -1,15 +1,15 @@
 From: "c4lliope" <c4lliope@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_075/100]_[Backport_release-24.11]_inv-sig-helper:_0-unst?= =?utf-8?q?able-2025-02-07_->_0-u=E2=80=A6?=
-Date: Fri, 28 Feb 2025 01:56:29 +0000
-Message-ID: <385695.patch.016f61f6a652@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] [Backport release-24.11] rundeck: 5.8.0 -> 5.9.0 (#383634)
+Date: Fri, 28 Feb 2025 01:56:30 +0000
+Message-ID: <385695.patch.a47b881e04af@nixpkgs.nixlore.dev>
 In-Reply-To: <385695@nixpkgs.nixlore.dev>
 References: <385695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385695/commits/016f61f6a65204b573eb0a1d348cfc68ecd122fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385695/commits/a47b881e04af1dd6d414618846407b2d6c759380
 X-GitHub-Login: c4lliope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 016f61f6a65204b573eb0a1d348cfc68ecd122fa is a merge and has no patch of its own.]
+[nixlore: commit a47b881e04af1dd6d414618846407b2d6c759380 is a merge and has no patch of its own.]

@@ -1,16 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-bin: 128.6.1esr -> 128.7.1esr [High security fixes]
-Date: Fri, 28 Feb 2025 02:49:26 +0000
-Message-ID: <384250.c2689589300@nixpkgs.nixlore.dev>
-In-Reply-To: <384250@nixpkgs.nixlore.dev>
-References: <384250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] add new tool find_dc to nixpkgs
+Date: Fri, 28 Feb 2025 06:34:21 +0000
+Message-ID: <384374.r2649875219@nixpkgs.nixlore.dev>
+In-Reply-To: <384374@nixpkgs.nixlore.dev>
+References: <384374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384250#issuecomment-2689589300
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384374#pullrequestreview-2649875219
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #385710
+Changes requested.
+
+Hello again,
+
+You haven't addressed any of the comments... I put it back in draft mode.
+
+Please make sure to read the contributing guide and how to write correct commit messages.
+
+Your PR title is wrong too, have a look at other PRs to give you some hints on what to do.
+
+Thanks.

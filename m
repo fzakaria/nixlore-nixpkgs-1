@@ -1,27 +1,17 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lightning-terminal: init at 0.14.1-alpha
-Date: Fri, 28 Feb 2025 21:28:53 +0000
-Message-ID: <383162.rc1976028719@nixpkgs.nixlore.dev>
-In-Reply-To: <383162.rc1975955581@nixpkgs.nixlore.dev>
-References: <383162@nixpkgs.nixlore.dev> <383162.rc1975955581@nixpkgs.nixlore.dev>
+Date: Fri, 28 Feb 2025 21:30:23 +0000
+Message-ID: <383162.r2651807074@nixpkgs.nixlore.dev>
+In-Reply-To: <383162@nixpkgs.nixlore.dev>
+References: <383162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383162#discussion_r1976028719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383162#pullrequestreview-2651807074
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/lightning-terminal/package.nix b/pkgs/by-name/li/lightning-terminal/package.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +    versionCheckHook
-> +  ];
-> +
-> +  lightning-app = mkYarnPackage {
-> +    pname = "lightning-app";
-> +    src = "${src}/app";
-> +    version = "0.0.1";
-> +    packageJSON = ./package.json;
+Approved.
 
-okay, let's keep this one too
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>

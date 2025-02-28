@@ -1,33 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] onnxruntime: Add support for openvino execution provider
-Date: Fri, 28 Feb 2025 05:26:01 +0000
-Message-ID: <380543.c2689756460@nixpkgs.nixlore.dev>
-In-Reply-To: <380543@nixpkgs.nixlore.dev>
-References: <380543@nixpkgs.nixlore.dev>
+Date: Fri, 28 Feb 2025 15:30:42 +0000
+Message-ID: <380543.rc1975607456@nixpkgs.nixlore.dev>
+In-Reply-To: <380543.patch.aee7b54142dc@nixpkgs.nixlore.dev>
+References: <380543@nixpkgs.nixlore.dev> <380543.patch.aee7b54142dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380543#issuecomment-2689756460
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380543#discussion_r1975607456
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My current reproducer to show this is not yet working is `immich-machine-learning`, which fails tests that iterates over available execution providers in onnxruntime.
+> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
+> @@ -236,13 +246,17 @@ effectiveStdenv.mkDerivation rec {
+>        ../include/onnxruntime/core/framework/provider_options.h \
+>        ../include/onnxruntime/core/providers/cpu/cpu_provider_factory.h \
+>        ../include/onnxruntime/core/session/onnxruntime_*.h
+> +  '' + lib.optionalString openvinoSupport ''
+> +    # hack to allow onnxruntime to find openvino libraries
+> +    ln -s ${lib.getLib openvino}/runtime/lib/*/libopenvino{,_c,_auto*,_intel*,_hetero*,_onnx*}.so.* $out/lib/
 
-```python
-    @property
-    def _providers_default(self) -> list[str]:
-        available_providers = set(ort.get_available_providers())
-        log.debug(f"Available ORT providers: {available_providers}")
-        if (openvino := "OpenVINOExecutionProvider") in available_providers:
->           device_ids: list[str] = ort.capi._pybind_state.get_available_openvino_device_ids()
-E           RuntimeError: /build/source/onnxruntime/core/session/provider_bridge_ort.cc:1539 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /nix/store/0d0l820v8vnw7kf959xr6bvpvyg21r2b-onnxruntime-1.20.2/lib/libonnxruntime_providers_openvino.so with error: /nix/store/0d0l820v8vnw7kf959xr6bvpvyg21r2b-onnxruntime-1.20.2/lib/libonnxruntime_providers_openvino.so: undefined symbol: _ZN9OrtDevice3NPUE
-```
-
-Clearer:
-
-> /nix/store/0d0l820v8vnw7kf959xr6bvpvyg21r2b-onnxruntime-1.20.2/lib/libonnxruntime_providers_openvino.so: undefined symbol: _ZN9OrtDevice3NPUE
-
-The symbol points to `OrtDevice::NPU`, which originates here https://sourcegraph.com/github.com/microsoft/onnxruntime/-/blob/include/onnxruntime/core/framework/ortdevice.h?L19, but which for some reason isn't found.
-
-I'm super out of my depth here.
+We could maybe use patchelf here instead

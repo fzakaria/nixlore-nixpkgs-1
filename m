@@ -1,15 +1,20 @@
-From: "teekuningas" <teekuningas@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_pipewire_1.2.7_=E2=86=92_1.3.83?=
-Date: Fri, 28 Feb 2025 07:36:53 +0000
-Message-ID: <385746.closed.1740728213@nixpkgs.nixlore.dev>
-In-Reply-To: <385746@nixpkgs.nixlore.dev>
-References: <385746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos-anywhere: 1.6.0 -> 1.7.0
+Date: Fri, 28 Feb 2025 07:38:23 +0000
+Message-ID: <385747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385746
-X-GitHub-Login: teekuningas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385747
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-24.11`, triggered by a label in #381462.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385747
+base-commit: 99a831a4d130a7c123b3a7eaae61b9c70d6f563c

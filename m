@@ -1,36 +1,47 @@
-From: "Moritz Angermann" <moritz.angermann@gmail.com>
+From: "BastianAsmussen" <BastianAsmussen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidndk-pkgs: do not force armv4t for armv7a
-Date: Fri, 28 Feb 2025 03:52:38 +0000
-Message-ID: <385722.patch.37b40409fde8@nixpkgs.nixlore.dev>
-In-Reply-To: <385722@nixpkgs.nixlore.dev>
-References: <385722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] airtame: init at 4.12.0
+Date: Fri, 28 Feb 2025 03:54:58 +0000
+Message-ID: <385723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385722/commits/37b40409fde84c7020ca338b6e20aafe523790e7
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385723
+X-GitHub-Login: BastianAsmussen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Passing `arm-linux-androideabi` as `-target` will cause clang to assume `armv4t` instead of `armv7a` and subsequently inject all kinds of builtins into the produced code. However the necessary polyfills for the builtins do not exist in any of the shipped libraries. E.g. `__sync_val_compare_and_swap_1`
----
- pkgs/development/androidndk-pkgs/androidndk-pkgs.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+I created the [Airtame](https://airtame.com/) package.
 
-diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-index ee9c6857afc3..0ac73b119028 100644
---- a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-+++ b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-@@ -156,7 +156,11 @@ rec {
-       echo "-D__ANDROID_API__=${stdenv.targetPlatform.androidSdkVersion}" >> $out/nix-support/cc-cflags
-       # Android needs executables linked with -pie since version 5.0
-       # Use -fPIC for compilation, and link with -pie if no -shared flag used in ldflags
--      echo "-target ${targetInfo.triple} -fPIC" >> $out/nix-support/cc-cflags
-+      if [ ${targetInfo.triple} == arm-linux-androideabi ]; then
-+        echo "-target armv7a-linux-androideabi -fPIC" >> $out/nix-support/cc-cflags
-+      else
-+        echo "-target ${targetInfo.triple} -fPIC" >> $out/nix-support/cc-cflags
-+      fi
-       echo "-z,noexecstack -z,relro -z,now -z,muldefs" >> $out/nix-support/cc-ldflags
-       echo 'expandResponseParams "$@"' >> $out/nix-support/add-flags.sh
-       echo 'if [[ ! (" ''${params[@]} " =~ " -shared ") && ! (" ''${params[@]} " =~ " -no-pie ") ]]; then NIX_LDFLAGS_${suffixSalt}+=" -pie"; fi' >> $out/nix-support/add-flags.sh
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385723
+base-commit: d8604e6ea867e932d776dead4353f019b35d7785

@@ -1,18 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "jcollie" <jcollie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/ghostty: init
-Date: Fri, 28 Feb 2025 18:59:16 +0000
-Message-ID: <383728.c2691347746@nixpkgs.nixlore.dev>
+Date: Fri, 28 Feb 2025 19:10:41 +0000
+Message-ID: <383728.c2691368571@nixpkgs.nixlore.dev>
 In-Reply-To: <383728@nixpkgs.nixlore.dev>
 References: <383728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383728#issuecomment-2691347746
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383728#issuecomment-2691368571
+X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't this the same as the home manager module it directly configures it through the https://nix-community.github.io/home-manager/options.xhtml#opt-programs.ghostty.settings but globally on all users?
-
-Also jcollie mentioned this in the previous pr:
-https://github.com/NixOS/nixpkgs/pull/383645#issuecomment-2671950857
+The main issue is that I don't want to be locked into this "wrapped/unwrapped" package split when all we have to do is wait a while for Ghostty to support loading configuration from a config file in `/etc` or some other global configuration mechanism. It's just plain ugly and unnecessary.

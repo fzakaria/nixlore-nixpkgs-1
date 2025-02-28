@@ -1,15 +1,22 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "MatthiasvB" <MatthiasvB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rasdaemon: 0.8.0 -> 0.8.2
-Date: Fri, 28 Feb 2025 11:47:16 +0000
-Message-ID: <369375.merged.1740743236@nixpkgs.nixlore.dev>
-In-Reply-To: <369375@nixpkgs.nixlore.dev>
-References: <369375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add data dir config for meilisearch
+Date: Fri, 28 Feb 2025 19:47:42 +0000
+Message-ID: <369216.rc1975936447@nixpkgs.nixlore.dev>
+In-Reply-To: <369216.rc1900236788@nixpkgs.nixlore.dev>
+References: <369216@nixpkgs.nixlore.dev> <369216.rc1900236788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369375
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369216#discussion_r1975936447
+X-GitHub-Login: MatthiasvB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31782c65e25099b60cbb79329c78157a126c8344.
+> diff --git a/nixos/modules/services/search/meilisearch.nix b/nixos/modules/services/search/meilisearch.nix
+> @@ -64,6 +58,15 @@ in
+>        type = with types; nullOr path;
+>      };
+>  
+> +    datadir = mkOption {
+
+done

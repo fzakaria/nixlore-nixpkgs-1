@@ -1,10 +1,10 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Command and Conquer: Renegade
-Date: Fri, 28 Feb 2025 07:17:22 +0000
-Message-ID: <385740@nixpkgs.nixlore.dev>
+Subject: Package request: Command and Conquer: Red Alert
+Date: Fri, 28 Feb 2025 07:18:25 +0000
+Message-ID: <385741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385741
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,15 +12,15 @@ Content-Transfer-Encoding: 8bit
 
 ### Describe the package
 
-2002 video game
+1996 video game
 
 ### Upstream homepage
 
-https://store.steampowered.com/app/2229890/Command__Conquer_Renegade/
+https://store.steampowered.com/app/2229840/Command__Conquer_Red_Alert_Counterstrike_and_The_Aftermath/
 
 ### Source URL
 
-https://github.com/electronicarts/CnC_Renegade
+https://github.com/electronicarts/CnC_Red_Alert
 
 ### License
 
@@ -53,4 +53,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/385740
+GitHub: https://github.com/NixOS/nixpkgs/issues/385741

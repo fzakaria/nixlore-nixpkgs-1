@@ -1,41 +1,94 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] signal-cli: add meta.sourceProvenance
-Date: Fri, 28 Feb 2025 13:15:10 +0000
-Message-ID: <385798.patch.d491e9b2fada@nixpkgs.nixlore.dev>
-In-Reply-To: <385798@nixpkgs.nixlore.dev>
-References: <385798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] electron{-source,-bin,-chromedriver}: 32.3.1 -> 32.3.2, 33.4.1 -> 33.4.2, 34.2.0 -> 34.3.0
+Date: Fri, 28 Feb 2025 13:17:19 +0000
+Message-ID: <385597.c2690630701@nixpkgs.nixlore.dev>
+In-Reply-To: <385597@nixpkgs.nixlore.dev>
+References: <385597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385798/commits/d491e9b2fada2d96e0d2d2aaaa420fa7365cffa9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385597#issuecomment-2690630701
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/signal-cli/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+`electron-source.electron_32` doesn't build due to `patches/chromium/fix_osr_stutter_in_both_cpu_and_gpu_capture_when_page_has_animation.patch` not applying.
+Upstream uses `git apply --3way`, which allows them to apply the patch as is. We OTOH don't have a full `.git` checkout of the chromium source to do the same.
 
-diff --git a/pkgs/by-name/si/signal-cli/package.nix b/pkgs/by-name/si/signal-cli/package.nix
-index b2bcc4de188d..0448ecb7bd32 100644
---- a/pkgs/by-name/si/signal-cli/package.nix
-+++ b/pkgs/by-name/si/signal-cli/package.nix
-@@ -64,13 +64,14 @@ stdenv.mkDerivation rec {
-     signal-cli --version
-   '';
+This is a patch to patch the patch so it applies:
+```diff
+diff --git a/patches/chromium/fix_osr_stutter_in_both_cpu_and_gpu_capture_when_page_has_animation.patch b/patches/chromium/fix_osr_stutter_in_both_cpu_and_gpu_capture_when_page_has_animation.patch
+index a8d4bc910..1d9b97e5f 100644
+--- a/patches/chromium/fix_osr_stutter_in_both_cpu_and_gpu_capture_when_page_has_animation.patch
++++ b/patches/chromium/fix_osr_stutter_in_both_cpu_and_gpu_capture_when_page_has_animation.patch
+@@ -10,10 +10,10 @@ The upstream has a fix, which will be available in Chromium M135.
+ Backport this fix for Electron versions before that.
  
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/AsamK/signal-cli";
-     description = "Command-line and dbus interface for communicating with the Signal messaging service";
-     mainProgram = "signal-cli";
-     changelog = "https://github.com/AsamK/signal-cli/blob/v${version}/CHANGELOG.md";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ ivan ];
--    platforms = platforms.all;
-+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [ ivan ];
-+    platforms = lib.platforms.all;
-   };
- }
+ diff --git a/media/capture/content/video_capture_oracle.cc b/media/capture/content/video_capture_oracle.cc
+-index dad9598799a670b3cfb14965bc8a7b4ea3b4f95f..05a82788ae1e5c304ee150a2390f346d7b454630 100644
++index 43a35d394ee045f78ffecfeea582300b4083091f..ae0cdf0dcda5df71df55776f0842071eaa1b87da 100644
+ --- a/media/capture/content/video_capture_oracle.cc
+ +++ b/media/capture/content/video_capture_oracle.cc
+-@@ -118,8 +118,9 @@ void VideoCaptureOracle::SetCaptureSizeConstraints(
++@@ -113,8 +113,9 @@ void VideoCaptureOracle::SetCaptureSizeConstraints(
+  void VideoCaptureOracle::SetAutoThrottlingEnabled(bool enabled) {
+    const bool was_enabled =
+        (capture_size_throttling_mode_ != kThrottlingDisabled);
+@@ -24,7 +24,7 @@ index dad9598799a670b3cfb14965bc8a7b4ea3b4f95f..05a82788ae1e5c304ee150a2390f346d
+    capture_size_throttling_mode_ =
+        enabled ? kThrottlingEnabled : kThrottlingDisabled;
+    VLOG(1) << "Capture size auto-throttling is now "
+-@@ -127,19 +128,22 @@ void VideoCaptureOracle::SetAutoThrottlingEnabled(bool enabled) {
++@@ -122,19 +123,22 @@ void VideoCaptureOracle::SetAutoThrottlingEnabled(bool enabled) {
+  
+    // When not auto-throttling, have the CaptureResolutionChooser target the max
+    // resolution within constraints.
+@@ -51,7 +51,7 @@ index dad9598799a670b3cfb14965bc8a7b4ea3b4f95f..05a82788ae1e5c304ee150a2390f346d
+  }
+  
+  bool VideoCaptureOracle::ObserveEventAndDecideCapture(
+-@@ -172,6 +176,15 @@ bool VideoCaptureOracle::ObserveEventAndDecideCapture(
++@@ -167,6 +171,15 @@ bool VideoCaptureOracle::ObserveEventAndDecideCapture(
+          if (should_sample) {
+            event_time = content_sampler_.frame_timestamp();
+            duration_of_next_frame_ = content_sampler_.sampling_period();
+@@ -67,8 +67,8 @@ index dad9598799a670b3cfb14965bc8a7b4ea3b4f95f..05a82788ae1e5c304ee150a2390f346d
+          }
+          last_time_animation_was_detected_ = event_time;
+        } else {
+-@@ -198,8 +211,9 @@ bool VideoCaptureOracle::ObserveEventAndDecideCapture(
+-       NOTREACHED();
++@@ -194,8 +207,9 @@ bool VideoCaptureOracle::ObserveEventAndDecideCapture(
++       break;
+    }
+  
+ -  if (!should_sample)
+@@ -78,7 +78,7 @@ index dad9598799a670b3cfb14965bc8a7b4ea3b4f95f..05a82788ae1e5c304ee150a2390f346d
+  
+    // If the exact duration of the next frame has not been determined, estimate
+    // it using the difference between the current and last frame.
+-@@ -373,16 +387,18 @@ void VideoCaptureOracle::RecordConsumerFeedback(
++@@ -369,16 +383,18 @@ void VideoCaptureOracle::RecordConsumerFeedback(
+  
+    // resource_utilization feedback.
+  
+@@ -99,7 +99,7 @@ index dad9598799a670b3cfb14965bc8a7b4ea3b4f95f..05a82788ae1e5c304ee150a2390f346d
+  
+    if (capture_size_throttling_mode_ != kThrottlingActive) {
+      VLOG(1) << "Received consumer feedback at frame #" << frame_number
+-@@ -553,12 +569,14 @@ int VideoCaptureOracle::AnalyzeForIncreasedArea(base::TimeTicks analyze_time) {
++@@ -549,12 +565,14 @@ int VideoCaptureOracle::AnalyzeForIncreasedArea(base::TimeTicks analyze_time) {
+    const int current_area = capture_size_.GetArea();
+    const int increased_area =
+        resolution_chooser_.FindLargerFrameSize(current_area, 1).GetArea();
+@@ -116,7 +116,7 @@ index dad9598799a670b3cfb14965bc8a7b4ea3b4f95f..05a82788ae1e5c304ee150a2390f346d
+    if (buffer_pool_utilization_.current() > 0.0) {
+      const int buffer_capable_area = base::saturated_cast<int>(
+          current_area / buffer_pool_utilization_.current());
+-@@ -593,8 +611,9 @@ int VideoCaptureOracle::AnalyzeForIncreasedArea(base::TimeTicks analyze_time) {
++@@ -589,8 +607,9 @@ int VideoCaptureOracle::AnalyzeForIncreasedArea(base::TimeTicks analyze_time) {
+  
+    // At this point, the system is currently under-utilized.  Reset the start
+    // time if the system was not under-utilized when the last analysis was made.
+
+```

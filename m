@@ -1,40 +1,39 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/59] rPackages.EBSeq: backport fix
+Subject: [PATCH 03/11] emiluaPlugins.botan: 1.1.0 -> 1.1.1
 Date: Fri, 28 Feb 2025 22:52:42 +0000
-Message-ID: <385925.patch.2debac024e8b@nixpkgs.nixlore.dev>
-In-Reply-To: <385925@nixpkgs.nixlore.dev>
-References: <385925@nixpkgs.nixlore.dev>
+Message-ID: <385926.patch.7fab5aa86945@nixpkgs.nixlore.dev>
+In-Reply-To: <385926@nixpkgs.nixlore.dev>
+References: <385926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385925/commits/2debac024e8b934b3f101c69e4686428833e7f66
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385926/commits/7fab5aa8694522c20e2dc7792be8c8be3f7a9114
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- pkgs/development/r-modules/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/development/emilua-plugins/botan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 615ddf5e866c..bc6f9e5cfafc 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1179,6 +1179,17 @@ let
-       postPatch = "patchShebangs configure";
-     });
+diff --git a/pkgs/development/emilua-plugins/botan/default.nix b/pkgs/development/emilua-plugins/botan/default.nix
+index 895e40028198..9f9ec4cce648 100644
+--- a/pkgs/development/emilua-plugins/botan/default.nix
++++ b/pkgs/development/emilua-plugins/botan/default.nix
+@@ -20,13 +20,13 @@
  
-+    EBSeq = old.EBSeq.overrideAttrs (attrs: {
-+      postPatch = ''
-+        # https://code.bioconductor.org/browse/EBSeq/commit/d18c41cc3eb96ca82a7c55f0d60287e28785281e
-+        substituteInPlace "DESCRIPTION" \
-+          --replace-fail "c++11" "c++14"
-+        # https://code.bioconductor.org/browse/EBSeq/commit/fd9ccf425b3c8c0f209de77e7d6e9a1d0c839d68
-+        substituteInPlace "src/Makevars" \
-+          --replace-fail "#CXX_STD = CXX11" "CXX_STD = CXX14"
-+      '';
-+    });
-+
-    gmailr = old.gmailr.overrideAttrs (attrs: {
-       postPatch = "patchShebangs configure";
-     });
+ stdenv.mkDerivation rec {
+   pname = "emilua-botan";
+-  version = "1.1.0";
++  version = "1.1.1";
+ 
+   src = fetchFromGitLab {
+     owner = "emilua";
+     repo = "botan";
+     rev = "v${version}";
+-    hash = "sha256-5/vcm6vNucBhl1Aki+OFNjAU7Hvc7OLAAH4CYchlBIY=";
++    hash = "sha256-oqJEsVe/mF/v6pCrDDG/Tug4st+LsSlYs4oRvfri8Tc=";
+   };
+ 
+   buildInputs = [

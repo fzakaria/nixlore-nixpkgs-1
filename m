@@ -1,40 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsurf: 1.3.4 -> 1.3.9
-Date: Fri, 28 Feb 2025 09:05:57 +0000
-Message-ID: <385731.c2690105613@nixpkgs.nixlore.dev>
-In-Reply-To: <385731@nixpkgs.nixlore.dev>
-References: <385731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] beets: modernize and disable failing test
+Date: Fri, 28 Feb 2025 09:06:44 +0000
+Message-ID: <385592.rc1975060329@nixpkgs.nixlore.dev>
+In-Reply-To: <385592.patch.75bddc6a8fb8@nixpkgs.nixlore.dev>
+References: <385592@nixpkgs.nixlore.dev> <385592.patch.75bddc6a8fb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385731#issuecomment-2690105613
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385592#discussion_r1975060329
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/tools/audio/beets/common.nix b/pkgs/tools/audio/beets/common.nix
+> @@ -162,6 +162,9 @@ python3Packages.buildPythonApplication {
+>      "test/plugins/test_autobpm.py::TestAutoBPMPlugin::test_import"
+>      # AssertionError: assert 0 == 117
+>      "test/plugins/test_autobpm.py::TestAutoBPMPlugin::test_command"
+> +    # AssertionError: Image written is not /build/source/test/rsrc/abbey-similar.jpg
+> +    # https://github.com/beetbox/beets/pull/5650
+> +    "test_accept_similar_art"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385731`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- windsurf
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- windsurf
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- windsurf
+You know, I'd really prefer a patch here, as upstream's PR is definitely fixing this (I tested), and with a patch, on the next version bump we'd remove the patch and we'd the build will naturally continue to run this test; Whereas, with this disable the next version bumper might miss the fact this PR was merged and hence the test can be enabled again... Let's give upstream a few hours at least :pray: ? I don't see any reason they shouldn't merge that PR and hence provide us with a stable link to a patch..

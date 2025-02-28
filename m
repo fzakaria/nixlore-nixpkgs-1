@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidndk-pkgs: do not force armv4t for armv7a
-Date: Fri, 28 Feb 2025 17:25:53 +0000
-Message-ID: <385722.r2651385254@nixpkgs.nixlore.dev>
-In-Reply-To: <385722@nixpkgs.nixlore.dev>
-References: <385722@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: webpack-cli
+Date: Fri, 28 Feb 2025 17:26:42 +0000
+Message-ID: <385848.c2691184936@nixpkgs.nixlore.dev>
+In-Reply-To: <385848@nixpkgs.nixlore.dev>
+References: <385848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385722#pullrequestreview-2651385254
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385848#issuecomment-2691184936
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why are we using `arm-....` in the first place?
+Should get fixed by #379373

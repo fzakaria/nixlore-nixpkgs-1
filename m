@@ -1,63 +1,40 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] nodejs_23: 23.7.0 -> 23.8.0
-Date: Fri, 28 Feb 2025 01:56:27 +0000
-Message-ID: <385695.patch.d78cc28a7310@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] inv-sig-helper: 0-unstable-2025-02-07 -> 0-unstable-2025-02-15
+Date: Fri, 28 Feb 2025 01:56:28 +0000
+Message-ID: <385695.patch.d313e2c7efe3@nixpkgs.nixlore.dev>
 In-Reply-To: <385695@nixpkgs.nixlore.dev>
 References: <385695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385695/commits/d78cc28a73103dd281829eb006b7e638e40fc91e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385695/commits/d313e2c7efe37c27fc4d18de85e381d12cad0af3
 X-GitHub-Login: c4lliope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 36e10e883f13daf62835b3d230aae83434cd62f9)
+(cherry picked from commit dfe2c94d9c392b486e6696ef9555dd5487978268)
 ---
- pkgs/development/web/nodejs/v23.nix | 26 ++++++++++++++++++++++++--
- 1 file changed, 24 insertions(+), 2 deletions(-)
+ pkgs/by-name/in/inv-sig-helper/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v23.nix b/pkgs/development/web/nodejs/v23.nix
-index c4f537b67672..4de53400ce36 100644
---- a/pkgs/development/web/nodejs/v23.nix
-+++ b/pkgs/development/web/nodejs/v23.nix
-@@ -14,8 +14,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "23.7.0";
--  sha256 = "8de192ef2fee2ee8a230dd8d0e9aee182ee9c9856ccdb5fd95188abe84f77242";
-+  version = "23.8.0";
-+  sha256 = "6ec5d54d0e8423fc5986f6efa4f661e8370659818b14f458cdc9d1b9f75d3b88";
-   patches = [
-     ./configure-emulator.patch
-     ./configure-armv6-vfpv2.patch
-@@ -56,6 +56,28 @@ buildNodejs {
-       hash = "sha256-gmIyiSyNzC3pClL1SM2YicckWM+/2tsbV1xv2S3d5G0=";
-       revert = true;
-     })
-+    (fetchpatch2 {
-+      url = "https://github.com/nodejs/node/commit/5669cb03d896130475a1668421264d19054207d1.patch?full_index=1";
-+      hash = "sha256-FWJYC5/v9nLyt3jBc6DI2rN0SQv6JABusfYTNEtvtp0=";
-+      revert = true;
-+    })
-+    (fetchpatch2 {
-+      url = "https://github.com/nodejs/node/commit/f32054ffde4bf77a041ba22716c6460ee50ced51.patch?full_index=1";
-+      hash = "sha256-Z4fjHPNpzuxo4VZ6Cg0vBf+0dT0R5JEcy2JDDWRtrjI=";
-+      revert = true;
-+      excludes = [ "doc/*" ];
-+    })
-+    (fetchpatch2 {
-+      url = "https://github.com/nodejs/node/commit/d7aacbebd66899f085c1aa835c2ebc4edba71ff9.patch?full_index=1";
-+      hash = "sha256-WFuKITD953nKuqOX7x7jgn1GuqY6RCCoj69qIcpROdY=";
-+      revert = true;
-+      excludes = [ "doc/*" ];
-+    })
-+    (fetchpatch2 {
-+      url = "https://github.com/nodejs/node/commit/7ba05b8065d38ab7d16f217045e0557661e00d4a.patch?full_index=1";
-+      hash = "sha256-BaEwd1WHHNZXn6GK/UlyVMn1CnTyjYD8OYzldwrakSk=";
-+      revert = true;
-+    })
-     # test-icu-env is failing without the reverts
-     (fetchpatch2 {
-       url = "https://github.com/nodejs/node/commit/869d0cbca3b0b5e594b3254869a34d549664e089.patch?full_index=1";
+diff --git a/pkgs/by-name/in/inv-sig-helper/package.nix b/pkgs/by-name/in/inv-sig-helper/package.nix
+index 716af6e814b7..01814ccbea85 100644
+--- a/pkgs/by-name/in/inv-sig-helper/package.nix
++++ b/pkgs/by-name/in/inv-sig-helper/package.nix
+@@ -16,13 +16,13 @@
+ 
+ rustPlatform.buildRustPackage {
+   pname = "inv-sig-helper";
+-  version = "0-unstable-2025-02-07";
++  version = "0-unstable-2025-02-15";
+ 
+   src = fetchFromGitHub {
+     owner = "iv-org";
+     repo = "inv_sig_helper";
+-    rev = "ac006283c0b6821c856d6293c2ce49b61fa8c46a";
+-    hash = "sha256-cQXWo+idyfFeJ2nnT8HKgjCd0Htc4pOE6aODsl3sf/8=";
++    rev = "35bc77247b8718ff2705a5f4cbbb3845d02eb65f";
++    hash = "sha256-WMIKJb85yauEmyfgSl0zNFBfeXya8Ms2MWGNKo6+T1s=";
+   };
+ 
+   useFetchCargoVendor = true;

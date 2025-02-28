@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pfassina" <pfassina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.subliminal: set setuptools as build system
-Date: Fri, 28 Feb 2025 22:56:52 +0000
-Message-ID: <385786.merged.1740783412@nixpkgs.nixlore.dev>
-In-Reply-To: <385786@nixpkgs.nixlore.dev>
-References: <385786@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_vimPlugins.blink-cmp_0.10.0_=E2=86=92_0.13.?= =?utf-8?q?1?=
+Date: Fri, 28 Feb 2025 22:57:41 +0000
+Message-ID: <385726.c2691684287@nixpkgs.nixlore.dev>
+In-Reply-To: <385726@nixpkgs.nixlore.dev>
+References: <385726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385786
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385726#issuecomment-2691684287
+X-GitHub-Login: pfassina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87ec83b6a5f6790ae69637ccb7d49cfd082cd6b7.
+Apparently mynixos does not point to the current branch, that got me confused.
+Either way, I just updated my config and it fixed the issue.

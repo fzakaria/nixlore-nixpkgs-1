@@ -1,37 +1,53 @@
-From: "antipatico" <antipatico@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] balatro: 1.0.1n -> 1.0.1o
-Date: Fri, 28 Feb 2025 19:31:12 +0000
-Message-ID: <385878.patch.47d6267828b0@nixpkgs.nixlore.dev>
-In-Reply-To: <385878@nixpkgs.nixlore.dev>
-References: <385878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixos/grub: generate BLS entries"
+Date: Fri, 28 Feb 2025 19:32:30 +0000
+Message-ID: <385879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385878/commits/47d6267828b0b5a2688def52a048382fb067a910
-X-GitHub-Login: antipatico
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385879
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/balatro/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Reverts NixOS/nixpkgs#95901
 
-diff --git a/pkgs/by-name/ba/balatro/package.nix b/pkgs/by-name/ba/balatro/package.nix
-index 181cd305411b..473c70260ae7 100644
---- a/pkgs/by-name/ba/balatro/package.nix
-+++ b/pkgs/by-name/ba/balatro/package.nix
-@@ -12,12 +12,12 @@
-   withLinuxPatch ? true,
- }:
- let
--  version = "1.0.1n";
-+  version = "1.0.1o";
-   balatroExe = requireFile {
-     name = "Balatro-${version}.exe";
-     url = "https://store.steampowered.com/app/2379780/Balatro/";
-     # Use `nix hash file --sri --type sha256` to get the correct hash
--    hash = "sha256-mJ5pL+Qj3+ldOLFcQc64dM0edTeQSePIYpp5EuwxKXo=";
-+    hash = "sha256-DXX+FkrM8zEnNNSzesmHiN0V8Ljk+buLf5DE5Z3pP0c=";
-   };
- in
- stdenv.mkDerivation {
+See: https://github.com/NixOS/nixpkgs/pull/95901#issuecomment-2691206119
+
+If this commit is in Hydra evals, they should be canceled so that no channel bumps contains it, ***as it can lead to breakage on user's systems***. [At the time of writing, it is not in any channel bump](https://nixpk.gs/pr-tracker.html?pr=95901).
+
+Test available here, please cherry-pick into the fixing PR:
+
+ - https://github.com/samueldr/nixpkgs/commit/47450fa49ec3e2ac9351788e4edf5921b3cd565b
+
+cc @rnhmjoj
+
+cc *”all grub maintainers”* `ENOTFOUND`
+
+* * *
+
+This new behaviour is breaking assumptions under the BLS:
+
+> # The Boot Loader Specification
+>
+> This document defines a set of file formats and naming conventions that
+> allow the boot loader menu entries to be shared **between multiple
+> operating systems** and boot loaders installed on one device.
+
+(Emphasis my own.)
+
+The changes here are currently breaking multi-boot setups where a BLS-aware bootloader is handling some boot options, and a NixOS is booted with GRUB.
+
+It will remove the whole `loader/entries` folder, which may have included entries from another operating system.
+
+Note that this also differs in behaviour compared to:
+
+ - [nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py](https://github.com/NixOS/nixpkgs/blob/5954d3359cc7178623da6c7fd23dc7f7504d7187/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix)
+
+Not re-using the same generator for all BLS entries generation has led to accidentally having diverging implementations.
+
+***Additionally***, this behaviour should be behind an option, so it can be disabled. It probably should be a default-false option, too. The added BLS entries will be shown in the BLS entries menu, which may not be desirable when specifically configuring NixOS for GRUB usage.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385879
+base-commit: 8113e2003d97888d43693e4631689dca515e6954

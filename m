@@ -1,19 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_exim:_error_while_starting_the_service:_cannot_create_direc?= =?utf-8?q?tory_=E2=80=98/var/spool/exim=E2=80=99:_Permission_denied?=
-Date: Fri, 28 Feb 2025 11:32:32 +0000
-Message-ID: <385522.c2690415825@nixpkgs.nixlore.dev>
-In-Reply-To: <385522@nixpkgs.nixlore.dev>
-References: <385522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cosmic-randr: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
+Date: Fri, 28 Feb 2025 11:33:58 +0000
+Message-ID: <385386.merged.1740742438@nixpkgs.nixlore.dev>
+In-Reply-To: <385386@nixpkgs.nixlore.dev>
+References: <385386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385522#issuecomment-2690415825
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385386
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I don't have anything against `PermissionsStartOnly=true`.
-> 
-> Isn't that option deprecated tho?
-
-Oh, I missed that. Apparently the replacement is executable prefixes: https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html#Command%20lines. So we can add a `ExecStartPre=+/path/to/command with options` and it'll run with root privileges.
+Merged into master as e9ca61ee193f060c7f978e987261e8b4bed16c40.

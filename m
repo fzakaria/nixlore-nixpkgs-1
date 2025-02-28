@@ -1,90 +1,47 @@
-From: "Tomas Drtina" <tdrtina-ext@arista.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.hyperscan: 0.7.8 -> 0.7.9
-Date: Fri, 28 Feb 2025 16:15:50 +0000
-Message-ID: <385831.patch.43779a71ee07@nixpkgs.nixlore.dev>
-In-Reply-To: <385831@nixpkgs.nixlore.dev>
-References: <385831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: Install desktop entry for opening the web interface
+Date: Fri, 28 Feb 2025 16:17:24 +0000
+Message-ID: <385832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385831/commits/43779a71ee07690b0e5683f8268f92e6f3a217ca
-X-GitHub-Login: tm-drtina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385832
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/hyperscan/default.nix      | 41 +++++++++++--------
- 1 file changed, 25 insertions(+), 16 deletions(-)
+This installs the syncthing-ui.desktop file included in the Syncthing project to /share/applications. This makes it possible to open Syncthing like one would with any applications.
 
-diff --git a/pkgs/development/python-modules/hyperscan/default.nix b/pkgs/development/python-modules/hyperscan/default.nix
-index 9b32d7c80813..b2b16464db70 100644
---- a/pkgs/development/python-modules/hyperscan/default.nix
-+++ b/pkgs/development/python-modules/hyperscan/default.nix
-@@ -3,42 +3,51 @@
-   pkgs,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pdm-backend,
--  setuptools,
--  wheel,
-+  symlinkJoin,
-+  cmake,
-+  ninja,
-+  pathspec,
-   pcre,
--  pkg-config,
-+  scikit-build-core,
-   pytestCheckHook,
-   pytest-mock,
- }:
--
-+let
-+  lib-deps = symlinkJoin {
-+    name = "hyperscan-static-deps";
-+    paths = [
-+      (pkgs.hyperscan.override { withStatic = true; })
-+      (pcre.overrideAttrs { dontDisableStatic = 0; }).out
-+    ];
-+  };
-+in
- buildPythonPackage rec {
-   pname = "hyperscan";
--  version = "0.7.8";
-+  version = "0.7.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "darvid";
-     repo = "python-hyperscan";
-     tag = "v${version}";
--    hash = "sha256-gNXE2VjHRTmIMyoLyTsmC9CuY3YT5ZsKfNZvMRthPn0=";
-+    hash = "sha256-tf3dQgY0p+J6GIS8pB3+kvomNVYcbMJ+72T8IVbrnrU=";
-   };
- 
--  buildInputs = [
--    (pkgs.hyperscan.override { withStatic = true; })
--    # we need static pcre to be built, by default only shared library is built
--    (pcre.overrideAttrs { dontDisableStatic = 0; })
--  ];
-+  env.CMAKE_ARGS = "-DHS_SRC_ROOT=${pkgs.hyperscan.src} -DHS_BUILD_LIB_ROOT=${lib-deps}/lib";
-+
-+  dontUseCmakeConfigure = true;
- 
-   nativeBuildInputs = [
--    pkg-config
--    pdm-backend
--    setuptools
--    wheel
-+    cmake
-+    pathspec
-+    ninja
-+    scikit-build-core
-   ];
- 
-   pythonImportsCheck = [ "hyperscan" ];
- 
-+  pytestFlagsArray = [ "tests" ];
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-     pytest-mock
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385832
+base-commit: 0c5c10cb2b7208dda47a8c8a94e04a48fbc0b889

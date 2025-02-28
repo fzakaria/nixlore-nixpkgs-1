@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.groq: 0.15.0 -> 0.18.0
-Date: Wed, 26 Feb 2025 23:54:04 +0000
-Message-ID: <379832.closed.1740614044@nixpkgs.nixlore.dev>
-In-Reply-To: <379832@nixpkgs.nixlore.dev>
-References: <379832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.libunwind: fix mingw build problem
+Date: Fri, 28 Feb 2025 05:29:30 +0000
+Message-ID: <379996.c2689760137@nixpkgs.nixlore.dev>
+In-Reply-To: <379996@nixpkgs.nixlore.dev>
+References: <379996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379832
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379996#issuecomment-2689760137
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bumping the request to merge this

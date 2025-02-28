@@ -1,15 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdq: init at 0.3.1
-Date: Fri, 28 Feb 2025 00:03:51 +0000
-Message-ID: <385510.r2649360447@nixpkgs.nixlore.dev>
-In-Reply-To: <385510@nixpkgs.nixlore.dev>
-References: <385510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xkeysnail: fix build
+Date: Fri, 28 Feb 2025 00:07:44 +0000
+Message-ID: <385401.r2649366995@nixpkgs.nixlore.dev>
+In-Reply-To: <385401@nixpkgs.nixlore.dev>
+References: <385401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385510#pullrequestreview-2649360447
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385401#pullrequestreview-2649366995
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+LGTM, thanks for the tweaks!
+
+Reviewed-by: 9999years <9999years@users.noreply.github.com>

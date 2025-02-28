@@ -1,38 +1,50 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] postfix: 3.9.1 -> 3.9.2
-Date: Fri, 28 Feb 2025 01:55:25 +0000
-Message-ID: <385695.patch.efa186981034@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] jellyfin-web: 10.10.5 -> 10.10.6
+Date: Fri, 28 Feb 2025 01:55:26 +0000
+Message-ID: <385695.patch.e43323c8fbc1@nixpkgs.nixlore.dev>
 In-Reply-To: <385695@nixpkgs.nixlore.dev>
 References: <385695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385695/commits/efa1869810341ca4ab28dd7030ac075dd104ea79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385695/commits/e43323c8fbc1ea028f8ed1677830eaa9ed56b155
 X-GitHub-Login: c4lliope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.postfix.org/announcements/postfix-3.9.2.html
-(cherry picked from commit 3407bbec54a5dedc9f189d45174ccdf1e4cdf5e8)
+(cherry picked from commit f486df02f71c8138389b4406cd645f3017c07a96)
 ---
- pkgs/servers/mail/postfix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/je/jellyfin-web/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
-index bed6bcd27720..b08891ec4984 100644
---- a/pkgs/servers/mail/postfix/default.nix
-+++ b/pkgs/servers/mail/postfix/default.nix
-@@ -67,11 +67,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "postfix";
--  version = "3.9.1";
-+  version = "3.9.2";
+diff --git a/pkgs/by-name/je/jellyfin-web/package.nix b/pkgs/by-name/je/jellyfin-web/package.nix
+index d6cc188201bc..ee0e3c737a8c 100644
+--- a/pkgs/by-name/je/jellyfin-web/package.nix
++++ b/pkgs/by-name/je/jellyfin-web/package.nix
+@@ -14,7 +14,7 @@
+ }:
+ buildNpmPackage rec {
+   pname = "jellyfin-web";
+-  version = "10.10.5";
++  version = "10.10.6";
  
-   src = fetchurl {
-     url = "https://de.postfix.org/ftpmirror/official/postfix-${version}.tar.gz";
--    hash = "sha256-xIiUTrA2JXbRj1+MxLmzKjW8s11xuUfarJdkr0dw9kM=";
-+    hash = "sha256-ApB+N9OpZz81eaMmMaimkCWCfqQnnm7gIk2E0fRNhl4=";
-   };
+   src =
+     assert version == jellyfin.version;
+@@ -22,7 +22,7 @@ buildNpmPackage rec {
+       owner = "jellyfin";
+       repo = "jellyfin-web";
+       rev = "v${version}";
+-      hash = "sha256-bmLEFnP5HalQ7w42pTJt4iV7uISLnMrOsrXKjPAezog";
++      hash = "sha256-A6Y4tAJtocfRZ8R8Sio1RhgIDfvRG4Mk2JMhz2QZNwo=";
+     };
  
-   nativeBuildInputs = [
+   postPatch = ''
+@@ -30,7 +30,7 @@ buildNpmPackage rec {
+       --replace-fail "git describe --always --dirty" "echo ${src.rev}" \
+   '';
+ 
+-  npmDepsHash = "sha256-MoXE7hzavOS86UjLzpJtSQxded98YjL4h7L1IC5KLas";
++  npmDepsHash = "sha256-ggRbZ7vjFe4KG+amcLEcjiZMtUc0JwSZoiKE9qwy0y4=";
+ 
+   preBuild = ''
+     # using sass-embedded fails at executing node_modules/sass-embedded-linux-x64/dart-sass/src/dart

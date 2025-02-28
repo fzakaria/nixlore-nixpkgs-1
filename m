@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: Games in nixpkgs
-Date: Fri, 28 Feb 2025 11:51:57 +0000
-Message-ID: <380688.c2690452184@nixpkgs.nixlore.dev>
-In-Reply-To: <380688@nixpkgs.nixlore.dev>
-References: <380688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owntone: init at 28.11
+Date: Fri, 28 Feb 2025 12:15:54 +0000
+Message-ID: <380701.c2690502088@nixpkgs.nixlore.dev>
+In-Reply-To: <380701@nixpkgs.nixlore.dev>
+References: <380701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380688#issuecomment-2690452184
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380701#issuecomment-2690502088
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Funny. Probably not for a while as they do not support Linux.
+We should add `meta.platforms = lib.platforms.linux;` for now.

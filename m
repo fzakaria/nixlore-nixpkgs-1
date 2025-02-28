@@ -1,26 +1,27 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "tetov" <tetov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n98-magerun2: 7.5.0 -> 8.0.0
-Date: Fri, 28 Feb 2025 14:59:23 +0000
-Message-ID: <385812.c2690859558@nixpkgs.nixlore.dev>
-In-Reply-To: <385812@nixpkgs.nixlore.dev>
-References: <385812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] liblzf: init at 3.6
+Date: Fri, 28 Feb 2025 15:01:47 +0000
+Message-ID: <385666.rc1975559942@nixpkgs.nixlore.dev>
+In-Reply-To: <385666.patch.7133f618d560@nixpkgs.nixlore.dev>
+References: <385666@nixpkgs.nixlore.dev> <385666.patch.7133f618d560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385812#issuecomment-2690859558
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385666#discussion_r1975559942
+X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/liblzf/package.nix b/pkgs/by-name/li/liblzf/package.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +  src = fetchurl {
+> +    url = "http://dist.schmorp.de/liblzf/liblzf-${finalAttrs.version}.tar.gz";
+> +    hash = "sha256-nF3gH3ucyuQMP2GdJqer7JmGwGw20mDBec7dBLiftGo=";
+> +  };
+> +
+> +  doCheck = true;
+> +
+> +  preCheck = ''
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385812`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- n98-magerun2
+Good point. I've fixed that but I realized I need to patch some files to get a shared library out of the build process. I'll push a new commit soon-ish.

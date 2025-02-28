@@ -1,15 +1,19 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "rseichter" <rseichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goose-cli: 1.0.7 -> 1.0.10, add cloudripper as maintainer
-Date: Fri, 28 Feb 2025 13:49:42 +0000
-Message-ID: <383788.merged.1740750582@nixpkgs.nixlore.dev>
-In-Reply-To: <383788@nixpkgs.nixlore.dev>
-References: <383788@nixpkgs.nixlore.dev>
+Subject: Re: docker: listenOptions doesn't take effec
+Date: Fri, 28 Feb 2025 15:29:03 +0000
+Message-ID: <383904.c2690943090@nixpkgs.nixlore.dev>
+In-Reply-To: <383904@nixpkgs.nixlore.dev>
+References: <383904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383788
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383904#issuecomment-2690943090
+X-GitHub-Login: rseichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 986bdfdfa350435310283f19ba07aad6c881e1dc.
+No objections from me.
+
+I think it might be helpful to add a notice in some prominent location, for example [here](https://nixos.wiki/wiki/Docker#Docker_Containers_as_systemd_Services), briefly explaining the need to restart certain services manually.
+
+Even better would be to have `nixos-rebuild switch` take care of all required services automatically.

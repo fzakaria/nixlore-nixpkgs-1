@@ -1,45 +1,160 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "shivaraj-bh" <me@shivaraj-bh.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] omnix: init at 1.0.3
-Date: Fri, 28 Feb 2025 10:24:27 +0000
-Message-ID: <385761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] omnix: init at 1.0.3
+Date: Fri, 28 Feb 2025 10:24:28 +0000
+Message-ID: <385761.patch.84f6e47e3101@nixpkgs.nixlore.dev>
+In-Reply-To: <385761@nixpkgs.nixlore.dev>
+References: <385761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385761/commits/84f6e47e31010641823373b8add9763c705823c4
 X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://omnix.page/
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/om/omnix/package.nix | 135 ++++++++++++++++++++++++++++++
+ 1 file changed, 135 insertions(+)
+ create mode 100644 pkgs/by-name/om/omnix/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385761
-base-commit: 963f97c0792f299d42f6ff9245618383bbce825e
+diff --git a/pkgs/by-name/om/omnix/package.nix b/pkgs/by-name/om/omnix/package.nix
+new file mode 100644
+index 000000000000..cc7fa4da2666
+--- /dev/null
++++ b/pkgs/by-name/om/omnix/package.nix
+@@ -0,0 +1,135 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  installShellFiles,
++  openssl,
++  cachix,
++  versionCheckHook,
++  nix-update-script,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "omnix";
++  version = "1.0.3";
++
++  src = fetchFromGitHub {
++    owner = "juspay";
++    repo = "omnix";
++    tag = finalAttrs.version;
++    hash = "sha256-vpjYVfs3gS+gkMSgeR3BH4hTLmi/fkWHmCKvSjFq7cg=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-Yv5X/lZdQ2vdxLzSPeLx5TNapKtCIQNc6Wy0I+4q4CI=";
++
++  nativeBuildInputs = [
++    installShellFiles
++    pkg-config
++  ];
++
++  buildInputs = [
++    openssl
++  ];
++
++  # Note: The ENVs below will have to be kept in sync with <https://github.com/juspay/omnix/blob/main/nix/envs/default.nix>
++  env = {
++    OMNIX_SOURCE = finalAttrs.src;
++    CACHIX_BIN = lib.getExe cachix;
++    OM_INIT_REGISTRY = "path:${finalAttrs.src}/crates/omnix-init/registry";
++    DEVOUR_FLAKE = fetchFromGitHub {
++      owner = "srid";
++      repo = "devour-flake";
++      rev = "9fe4db872c107ea217c13b24527b68d9e4a4c01b";
++      hash = "sha256-R7MHvTh5fskzxNLBe9bher+GQBZ8ZHjz75CPQG3fSRI=";
++    };
++    NIX_SYSTEMS =
++      let
++        x86_64-linux = fetchFromGitHub {
++          owner = "nix-systems";
++          repo = "x86_64-linux";
++          rev = "2ecfcac5e15790ba6ce360ceccddb15ad16d08a8";
++          hash = "sha256-Gtqg8b/v49BFDpDetjclCYXm8mAnTrUzR0JnE2nv5aw=";
++        };
++        aarch64-linux = fetchFromGitHub {
++          owner = "nix-systems";
++          repo = "aarch64-linux";
++          rev = "aa1ce1b64c822dff925d63d3e771113f71ada1bb";
++          hash = "sha256-1Zp7TRYLXj4P5FLhQ8jBChrgAmQxR3iTypmWf9EFTnc=";
++        };
++        x86_64-darwin = fetchFromGitHub {
++          owner = "nix-systems";
++          repo = "x86_64-darwin";
++          rev = "db0463cce4cd60fb791f33a83d29a1ed53edab9b";
++          hash = "sha256-+xT9B1ZbhMg/zpJqd00S06UCZb/A2URW9bqqrZ/JTOg=";
++        };
++        aarch64-darwin = fetchFromGitHub {
++          owner = "nix-systems";
++          repo = "aarch64-darwin";
++          rev = "75e6c6912484d28ebba5769b794ffa4aff653ba2";
++          hash = "sha256-PHVNQ7y0EQYzujQRYoRdb96K0m1KSeAjSrbz2b75S6Q=";
++        };
++      in
++      builtins.toJSON {
++        inherit
++          x86_64-linux
++          aarch64-linux
++          x86_64-darwin
++          aarch64-darwin
++          ;
++      };
++    FALSE_FLAKE = fetchFromGitHub {
++      owner = "boolean-option";
++      repo = "false";
++      rev = "d06b4794a134686c70a1325df88a6e6768c6b212";
++      hash = "sha256-vLy8GQr0noEcoA+jX24FgUVBA/poV36zDWAUChN3hIY=";
++    };
++    TRUE_FLAKE = fetchFromGitHub {
++      owner = "boolean-option";
++      repo = "true";
++      rev = "6ecb49143ca31b140a5273f1575746ba93c3f698";
++      hash = "sha256-L9eyTL7njtPBUYmZRYFKCzQFDgua9U9oE7UwCzjZfl8=";
++    };
++    INSPECT_FLAKE = fetchFromGitHub {
++      owner = "juspay";
++      repo = "inspect";
++      rev = "e82e65949d2ba5283865609b8728c50ebe7573e3";
++      hash = "sha256-GTxRovvYWYn2/LDvjA73YttGuqvtKaOFZfOR9YxtST0=";
++    };
++    DEFAULT_FLAKE_SCHEMAS = "path:${finalAttrs.src}/nix/flake-schemas";
++    FLAKE_METADATA = "path:${finalAttrs.src}/crates/nix_rs/src/flake/functions/metadata";
++    FLAKE_ADDSTRINGCONTEXT = "path:${finalAttrs.src}/crates/nix_rs/src/flake/functions/addstringcontext";
++  };
++
++  # Requires networking and/or nix sandbox disabled
++  doCheck = false;
++
++  postInstall = ''
++    installShellCompletion --cmd om \
++      --bash <($out/bin/om completion bash) \
++      --fish <($out/bin/om completion fish) \
++      --zsh <($out/bin/om completion zsh)
++  '';
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgram = "${placeholder "out"}/bin/om";
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Nix companion to improve developer experience";
++    homepage = "https://omnix.page";
++    changelog = "https://omnix.page/history.html#${finalAttrs.version}";
++    maintainers = with lib.maintainers; [
++      shivaraj-bh
++    ];
++    license = lib.licenses.agpl3Only;
++    mainProgram = "om";
++  };
++})

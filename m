@@ -1,15 +1,26 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "Ch1keen" <Ch1keen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlroots: clear up
-Date: Thu, 20 Feb 2025 05:08:45 +0000
-Message-ID: <344635.merged.1740028125@nixpkgs.nixlore.dev>
-In-Reply-To: <344635@nixpkgs.nixlore.dev>
-References: <344635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beef: init at 0.43.5
+Date: Fri, 28 Feb 2025 13:47:39 +0000
+Message-ID: <344933.c2690692547@nixpkgs.nixlore.dev>
+In-Reply-To: <344933@nixpkgs.nixlore.dev>
+References: <344933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344635
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344933#issuecomment-2690692547
+X-GitHub-Login: Ch1keen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b0b1bd87982c7a1343066934421fe3ea201b7bd.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 344933`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- beef

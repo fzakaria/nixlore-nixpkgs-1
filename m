@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] beets: modernize and disable failing test
-Date: Fri, 28 Feb 2025 09:13:06 +0000
-Message-ID: <385592.rc1975068744@nixpkgs.nixlore.dev>
+Date: Fri, 28 Feb 2025 09:13:47 +0000
+Message-ID: <385592.rc1975069732@nixpkgs.nixlore.dev>
 In-Reply-To: <385592.rc1975060329@nixpkgs.nixlore.dev>
 References: <385592@nixpkgs.nixlore.dev> <385592.rc1975060329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385592#discussion_r1975068744
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385592#discussion_r1975069732
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    # https://github.com/beetbox/beets/pull/5650
 > +    "test_accept_similar_art"
 
-They merged it just now.
+Sure, done!

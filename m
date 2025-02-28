@@ -1,21 +1,26 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] nixos/auto-upgrade: introduce the concept of desync, for often-failing packages
-Date: Fri, 28 Feb 2025 23:41:52 +0000
-Message-ID: <385143.rc1976122232@nixpkgs.nixlore.dev>
-In-Reply-To: <385143.rc1973430682@nixpkgs.nixlore.dev>
-References: <385143@nixpkgs.nixlore.dev> <385143.rc1973430682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.3.4 -> 1.3.9
+Date: Fri, 28 Feb 2025 23:44:11 +0000
+Message-ID: <385436.c2691726755@nixpkgs.nixlore.dev>
+In-Reply-To: <385436@nixpkgs.nixlore.dev>
+References: <385436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#discussion_r1976122232
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385436#issuecomment-2691726755
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
-> @@ -1,12 +1,84 @@
->  {
+## `nixpkgs-review` result
 
-What you're mentioning is exactly what I tried to implement indeed! Just, I'm not sure I understand your point 4 :sweat_smile: 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-In what you're suggesting, I guess `track` and `gate` are the two I'd prefer! I'd still love to hear feedback from other people, I hadn't noticed the negative connotation to `desync` at all :)
+Command: `nixpkgs-review pr 385436`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- windsurf

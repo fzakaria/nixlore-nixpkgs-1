@@ -1,26 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2025-02-04 -> 0-unstable-2025-02-28
-Date: Fri, 28 Feb 2025 23:24:53 +0000
-Message-ID: <385910.c2691710515@nixpkgs.nixlore.dev>
-In-Reply-To: <385910@nixpkgs.nixlore.dev>
-References: <385910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] emilua: 0.10.1 -> 0.11.1, update plugins
+Date: Fri, 28 Feb 2025 23:24:58 +0000
+Message-ID: <385926.c2691710614@nixpkgs.nixlore.dev>
+In-Reply-To: <385926@nixpkgs.nixlore.dev>
+References: <385926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385910#issuecomment-2691710515
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385926#issuecomment-2691710614
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385910`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ladybird
+@manipuladordedados told me in off that the newer versions of the libraries fixed support for emilua 0.11. Let's see. These are the only packages affected anyway. It can't be more broken AFAIK.

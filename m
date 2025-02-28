@@ -1,19 +1,26 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiostreammagic: 2.10.0 -> 2.11.0
-Date: Fri, 28 Feb 2025 14:55:05 +0000
-Message-ID: <385664.r2650985809@nixpkgs.nixlore.dev>
-In-Reply-To: <385664@nixpkgs.nixlore.dev>
-References: <385664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sedutil: 1.20.0 -> 1.49.6
+Date: Fri, 28 Feb 2025 14:56:26 +0000
+Message-ID: <385805.c2690850680@nixpkgs.nixlore.dev>
+In-Reply-To: <385805@nixpkgs.nixlore.dev>
+References: <385805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385664#pullrequestreview-2650985809
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385805#issuecomment-2690850680
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: momeemt <momeemt@users.noreply.github.com>
+Command: `nixpkgs-review pr 385805`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sedutil

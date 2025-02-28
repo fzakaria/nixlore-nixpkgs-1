@@ -1,47 +1,158 @@
-From: "BastianAsmussen" <BastianAsmussen@users.noreply.github.com>
+From: "Bastian Asmussen" <bastian@asmussen.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] airtame: init at 4.12.0
-Date: Fri, 28 Feb 2025 03:54:58 +0000
-Message-ID: <385723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] airtame: init at 4.12.0
+Date: Fri, 28 Feb 2025 03:54:59 +0000
+Message-ID: <385723.patch.e0eaefa7f609@nixpkgs.nixlore.dev>
+In-Reply-To: <385723@nixpkgs.nixlore.dev>
+References: <385723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385723/commits/e0eaefa7f609906e250f5786b589aba375c88fd6
 X-GitHub-Login: BastianAsmussen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created the [Airtame](https://airtame.com/) package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ai/airtame/package.nix | 133 ++++++++++++++++++++++++++++
+ 1 file changed, 133 insertions(+)
+ create mode 100644 pkgs/by-name/ai/airtame/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385723
-base-commit: d8604e6ea867e932d776dead4353f019b35d7785
+diff --git a/pkgs/by-name/ai/airtame/package.nix b/pkgs/by-name/ai/airtame/package.nix
+new file mode 100644
+index 000000000000..50d792059907
+--- /dev/null
++++ b/pkgs/by-name/ai/airtame/package.nix
+@@ -0,0 +1,133 @@
++{
++  stdenv,
++  fetchurl,
++  autoPatchelfHook,
++  dpkg,
++  makeBinaryWrapper,
++  libgcc,
++  glib,
++  nss,
++  nspr,
++  at-spi2-atk,
++  cups,
++  libdrm,
++  gtk3,
++  pango,
++  cairo,
++  libgbm,
++  expat,
++  libxkbcommon,
++  alsa-lib,
++  libva-minimal,
++  pulseaudio,
++  libGL,
++  vulkan-loader,
++  curlWithGnuTls,
++  xorg,
++  lib,
++  libnotify,
++  libappindicator-gtk3,
++  systemd,
++  pciutils,
++}:
++let
++  xorgDeps = with xorg; [
++    libXdamage
++    libXext
++    libXfixes
++    libXcomposite
++    libXrandr
++  ];
++
++  deps = [
++    libgcc.lib
++    glib
++    nss
++    nspr
++    at-spi2-atk
++    cups
++    libdrm
++    gtk3
++    pango
++    cairo
++    libgbm
++    expat
++    libxkbcommon
++    alsa-lib
++    libva-minimal
++    pulseaudio
++    libGL
++    vulkan-loader
++    curlWithGnuTls
++  ] ++ xorgDeps;
++
++  libPath = lib.makeLibraryPath deps + ":" + lib.makeSearchPathOutput "lib" "lib64" deps;
++  binPath = lib.makeBinPath deps;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "airtame-application";
++  version = "4.12.0";
++
++  src = fetchurl {
++    url = "https://downloads.airtame.com/app/latest/linux/Airtame-${finalAttrs.version}.deb";
++    hash = "sha256-HTqJ637iPtiReFLoGdgKkpxW0UGRPvLjgMMcVV+cRfY=";
++  };
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    dpkg
++    makeBinaryWrapper
++  ];
++
++  buildInputs = deps;
++  runtimeDependencies = [
++    (lib.getLib systemd)
++    libnotify
++    libappindicator-gtk3
++    pulseaudio
++    pciutils
++  ];
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,share/Airtame}
++    mv usr/share/* $out/share
++    mv opt/Airtame/* $out/share/Airtame
++
++    # Ensure ANGLE libGLESv2.so finds libGL and libvulkan.
++    ln -sf ${lib.getLib vulkan-loader}/lib/libvulkan.so.1 $out/share/Airtame/libvulkan.so.1
++    patchelf $out/share/Airtame/lib*GL* --set-rpath ${libPath}
++
++    for elf in $out/share/Airtame/{chrome-sandbox,chrome_crashpad_handler}; do
++      patchelf $elf --set-rpath ${libPath} --set-interpreter ${stdenv.cc.bintools.dynamicLinker}
++    done
++
++    makeBinaryWrapper $out/share/Airtame/airtame-application $out/bin/airtame-application \
++      --prefix LD_LIBRARY_PATH : ${libPath} \
++      --prefix PATH : ${binPath}
++
++    # Install licenses.
++    install -m 644 -D $out/share/Airtame/LICENSE.electron.txt $out/share/licenses/airtame-application/LICENSE.electron.txt
++    install -m 644 -D $out/share/Airtame/LICENSES.chromium.html $out/share/licenses/airtame-application/LICENSES.chromium.html
++
++    # Fix the Exec path in the .desktop file.
++    sed -i "s|Exec.*$|Exec=$out/bin/airtame-application \$U|" $out/share/applications/airtame-application.desktop
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Airtame official screen streaming application";
++    homepage = "https://airtame.com";
++    downloadPage = "https://downloads.airtame.com/app/latest/linux/Airtame-${finalAttrs.version}.deb";
++    mainProgram = "airtame-application";
++    license = lib.licenses.unfree;
++    platforms = lib.platforms.linux;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [ BastianAsmussen ];
++  };
++})

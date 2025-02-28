@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "teekuningas" <teekuningas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pot: use fetchCargoVendor
-Date: Fri, 28 Feb 2025 07:35:53 +0000
-Message-ID: <385657.merged.1740728153@nixpkgs.nixlore.dev>
-In-Reply-To: <385657@nixpkgs.nixlore.dev>
-References: <385657@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_pipewire_1.2.7_=E2=86=92_1.3.83?=
+Date: Fri, 28 Feb 2025 07:36:53 +0000
+Message-ID: <385746.c2689942733@nixpkgs.nixlore.dev>
+In-Reply-To: <385746@nixpkgs.nixlore.dev>
+References: <385746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385657
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385746#issuecomment-2689942733
+X-GitHub-Login: teekuningas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8604e6ea867e932d776dead4353f019b35d7785.
+Ok, thanks!

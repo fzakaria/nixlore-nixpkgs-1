@@ -1,17 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: 26.0.4 -> 26.0.16
-Date: Fri, 28 Feb 2025 16:58:31 +0000
-Message-ID: <385837.r2651305513@nixpkgs.nixlore.dev>
-In-Reply-To: <385837@nixpkgs.nixlore.dev>
-References: <385837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-ngx: set meta.mainProgram
+Date: Fri, 28 Feb 2025 17:00:50 +0000
+Message-ID: <385841.merged.1740762050@nixpkgs.nixlore.dev>
+In-Reply-To: <385841@nixpkgs.nixlore.dev>
+References: <385841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385837#pullrequestreview-2651305513
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385841
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Merged into master as fcce15116981116dbe7268da57819b78b57943e3.

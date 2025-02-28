@@ -1,45 +1,82 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] segger-ozone: 3.30b -> 3.38c
-Date: Fri, 28 Feb 2025 14:53:53 +0000
-Message-ID: <385813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] segger-ozone: 3.30b -> 3.38c
+Date: Fri, 28 Feb 2025 14:53:54 +0000
+Message-ID: <385813.patch.ed071e42cb46@nixpkgs.nixlore.dev>
+In-Reply-To: <385813@nixpkgs.nixlore.dev>
+References: <385813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385813/commits/ed071e42cb468234c3d92576b50b2fc7b0c4c6f7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/se/segger-ozone/package.nix | 23 +++++++++++++----------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385813
-base-commit: d57b2746e4dcc7a24c058431a19a49ae4ab1162c
+diff --git a/pkgs/by-name/se/segger-ozone/package.nix b/pkgs/by-name/se/segger-ozone/package.nix
+index b8a177e09e6e..cf64022a9df1 100644
+--- a/pkgs/by-name/se/segger-ozone/package.nix
++++ b/pkgs/by-name/se/segger-ozone/package.nix
+@@ -16,7 +16,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "segger-ozone";
+-  version = "3.30b";
++  version =
++    {
++      x86_64-linux = "3.38c";
++      i686-linux = "3.36";
++    }
++    .${stdenv.hostPlatform.system} or (throw "unsupported system: ${stdenv.hostPlatform.system}");
+ 
+   src =
+     {
+@@ -24,20 +29,18 @@ stdenv.mkDerivation rec {
+         url = "https://www.segger.com/downloads/jlink/Ozone_Linux_V${
+           builtins.replaceStrings [ "." ] [ "" ] version
+         }_x86_64.tgz";
+-        hash = "sha256-W8Fo0q58pAn1aB92CjYARcN3vMLEguvsyozsS7VRArQ=";
++        hash = "sha256-GYiFP3aK+dqpZuoJlTxJbTboYtWY9WACbxB11TctsQE=";
+       };
+       i686-linux = fetchurl {
+         url = "https://www.segger.com/downloads/jlink/Ozone_Linux_V${
+           builtins.replaceStrings [ "." ] [ "" ] version
+         }_i386.tgz";
+-        hash = "sha256-Xq/69lwF2Ll5VdkYMDNRtc0YUUvWc+XR0FHJXxOLNQ4=";
++        hash = "sha256-u2HGOsv46BRlmqiusZD9iakLx5T530DqauNDY3YTiDY=";
+       };
+     }
+     .${stdenv.hostPlatform.system} or (throw "unsupported system: ${stdenv.hostPlatform.system}");
+ 
+-  nativeBuildInputs = [
+-    autoPatchelfHook
+-  ];
++  nativeBuildInputs = [ autoPatchelfHook ];
+ 
+   buildInputs = [
+     fontconfig
+@@ -63,7 +66,7 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "J-Link Debugger and Performance Analyzer";
+     longDescription = ''
+       Ozone is a cross-platform debugger and performance analyzer for J-Link
+@@ -86,9 +89,9 @@ stdenv.mkDerivation rec {
+       not guaranteed to be.
+     '';
+     homepage = "https://www.segger.com/products/development-tools/ozone-j-link-debugger";
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    license = licenses.unfree;
+-    maintainers = [ maintainers.bmilanov ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.unfree;
++    maintainers = [ lib.maintainers.bmilanov ];
+     platforms = [
+       "x86_64-linux"
+       "i686-linux"

@@ -1,24 +1,20 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supertag: drop package
-Date: Fri, 28 Feb 2025 20:27:55 +0000
-Message-ID: <385889.rc1975975380@nixpkgs.nixlore.dev>
-In-Reply-To: <385889.r2651715325@nixpkgs.nixlore.dev>
-References: <385889@nixpkgs.nixlore.dev> <385889.r2651715325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] open-adventure: init at 1.20
+Date: Fri, 28 Feb 2025 20:27:57 +0000
+Message-ID: <385890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385889#discussion_r1975975380
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385890
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-> @@ -314,6 +314,8 @@
->  
->  - `sm64ex-coop` has been removed as it was archived upstream. Consider migrating to `sm64coopdx`.
->  
-> +- `supertag` supertag has been removed as it was abandoned upstream and fails to build.
+Bot-based backport to `release-24.11`, triggered by a label in #370955.
 
-```suggestion
-- `supertag` has been removed as it was abandoned upstream and fails to build.
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385890
+base-commit: 55d249043fc7b5c1626aa563ac75386b71c2904e

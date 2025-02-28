@@ -1,30 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] albert: 0.26.13 -> 0.27.5
-Date: Fri, 28 Feb 2025 09:59:41 +0000
-Message-ID: <385648.r2650297219@nixpkgs.nixlore.dev>
-In-Reply-To: <385648@nixpkgs.nixlore.dev>
-References: <385648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Reapply "Fix Xf86videointel driver immediate crash on NixOS (Mesa Patch Backport)"
+Date: Fri, 28 Feb 2025 10:00:38 +0000
+Message-ID: <385760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385648#pullrequestreview-2650297219
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385760
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385648`
+Reverts NixOS/nixpkgs#385486
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- albert
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/385760
+base-commit: b2af5ff292fe1d418efbc54945a7e774882241d7

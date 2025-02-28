@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] canon-cups-ufr2: Rework build script with RPM spec
-Date: Thu, 27 Feb 2025 23:26:52 +0000
-Message-ID: <381315.merged.1740698812@nixpkgs.nixlore.dev>
-In-Reply-To: <381315@nixpkgs.nixlore.dev>
-References: <381315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-anywhere: 1.6.0 -> 1.7.0
+Date: Fri, 28 Feb 2025 07:38:23 +0000
+Message-ID: <381462.c2689944954@nixpkgs.nixlore.dev>
+In-Reply-To: <381462@nixpkgs.nixlore.dev>
+References: <381462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381315
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381462#issuecomment-2689944954
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd5a0d1a9664cc25ddf8db493a82531d42935aed.
+Successfully created backport PR for `release-24.11`:
+- #385747

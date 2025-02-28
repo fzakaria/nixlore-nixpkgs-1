@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taze: init at 18.6.0
-Date: Fri, 28 Feb 2025 14:26:40 +0000
-Message-ID: <385729.r2650907960@nixpkgs.nixlore.dev>
-In-Reply-To: <385729@nixpkgs.nixlore.dev>
-References: <385729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bumpp: init at 10.0.3
+Date: Fri, 28 Feb 2025 14:28:11 +0000
+Message-ID: <385728.r2650912618@nixpkgs.nixlore.dev>
+In-Reply-To: <385728@nixpkgs.nixlore.dev>
+References: <385728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385729#pullrequestreview-2650907960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385728#pullrequestreview-2650912618
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

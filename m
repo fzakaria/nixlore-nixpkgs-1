@@ -1,62 +1,63 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beetsPackages.alternatives: 0.13.1 -> 0.13.2
-Date: Fri, 28 Feb 2025 12:14:06 +0000
-Message-ID: <385784.patch.fdf10c7f6dd2@nixpkgs.nixlore.dev>
-In-Reply-To: <385784@nixpkgs.nixlore.dev>
-References: <385784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] openrct2: 0.4.19.1 -> 0.4.20, asset fixes and overall cleanup
+Date: Fri, 28 Feb 2025 12:20:59 +0000
+Message-ID: <385785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385784/commits/fdf10c7f6dd20ef867f16f277cfe8f2714cdb34e
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385785
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/geigerzaehler/beets-alternatives/compare/refs/tags/v0.13.1...v0.13.2
+Release notes: https://github.com/OpenRCT2/OpenRCT2/releases/tag/v0.4.20
+Compare: https://github.com/OpenRCT2/OpenRCT2/compare/v0.4.19.1...v0.4.20
 
-Changelog: https://github.com/geigerzaehler/beets-alternatives/blob/v0.13.2/CHANGELOG.md
+## Things done
+
+- Bumped to 0.4.20
+- Changed assets to download via `fetchurl` instead of `fetchFomGitHub`. Close https://github.com/NixOS/nixpkgs/issues/315875
+- Added `innoextract` for GOG installer extraction
+- Added `substituteInPlace` to close https://github.com/NixOS/nixpkgs/issues/315871
+- Added me as a maintainer and meta cleanup
+- ~Changed to all platforms. **Did not test this!**~
+- finalAttrs pattern
+
+Supersedes https://github.com/NixOS/nixpkgs/pull/385184.
+Did not factor in changes from https://github.com/NixOS/nixpkgs/pull/225894. (Should it?)
+
+Willing to squash, drop, or rebase!
+
+@oxzi
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/audio/beets/plugins/alternatives.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/tools/audio/beets/plugins/alternatives.nix b/pkgs/tools/audio/beets/plugins/alternatives.nix
-index 4df52d61d45c..27b7011c3109 100644
---- a/pkgs/tools/audio/beets/plugins/alternatives.nix
-+++ b/pkgs/tools/audio/beets/plugins/alternatives.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "beets-alternatives";
--  version = "0.13.1";
-+  version = "0.13.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     repo = "beets-alternatives";
-     owner = "geigerzaehler";
-     tag = "v${version}";
--    hash = "sha256-+LvQC7hYtbJeWJiDEKtSFZaEtnuXZ+4mI75rrX9Sd64=";
-+    hash = "sha256-OoQsP+QVIOnSA4oy1a8JJ3VeCUS+GR8sPPOysvmRMqI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -32,18 +32,13 @@ python3Packages.buildPythonApplication rec {
-       pytestCheckHook
-       pytest-cov-stub
-       mock
-+      pillow
-       typeguard
-     ]
-     ++ [
-       writableTmpDirAsHomeHook
-     ];
- 
--  disabledTests = [
--    # ValueError: too many values to unpack (expected 2)
--    # https://github.com/geigerzaehler/beets-alternatives/issues/122
--    "test_embed_art"
--  ];
--
-   meta = {
-     description = "Beets plugin to manage external files";
-     homepage = "https://github.com/geigerzaehler/beets-alternatives";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385785
+base-commit: 01845e415e17baa16a3d35424a8dc5251ec334ae

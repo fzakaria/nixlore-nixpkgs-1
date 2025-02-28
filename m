@@ -1,15 +1,17 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_18: 18.20.6 -> 18.20.7
-Date: Fri, 28 Feb 2025 10:07:36 +0000
-Message-ID: <383613.c2690244524@nixpkgs.nixlore.dev>
-In-Reply-To: <383613@nixpkgs.nixlore.dev>
-References: <383613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emitter: init at 3.1
+Date: Fri, 28 Feb 2025 17:57:37 +0000
+Message-ID: <383665.c2691241594@nixpkgs.nixlore.dev>
+In-Reply-To: <383665@nixpkgs.nixlore.dev>
+References: <383665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383613#issuecomment-2690244524
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383665#issuecomment-2691241594
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's likely unrelated yes, but hard to tell without the error output and the general context of those other packages
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2279

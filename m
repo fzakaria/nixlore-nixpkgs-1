@@ -1,19 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: Games in nixpkgs
-Date: Fri, 28 Feb 2025 06:59:03 +0000
-Message-ID: <380688.c2689885196@nixpkgs.nixlore.dev>
-In-Reply-To: <380688@nixpkgs.nixlore.dev>
-References: <380688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound: backport reproducibility fix for man pages
+Date: Fri, 28 Feb 2025 08:27:21 +0000
+Message-ID: <380875.c2690029575@nixpkgs.nixlore.dev>
+In-Reply-To: <380875@nixpkgs.nixlore.dev>
+References: <380875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380688#issuecomment-2689885196
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380875#issuecomment-2690029575
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ready for some work, ethancedwards8?
-https://github.com/electronicarts/CnC_Tiberian_Dawn
-https://github.com/electronicarts/CnC_Red_Alert
-https://github.com/electronicarts/CnC_Renegade
-https://github.com/electronicarts/CnC_Generals_Zero_Hour
+Upstream PR has been merged

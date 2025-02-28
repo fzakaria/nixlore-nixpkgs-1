@@ -1,17 +1,15 @@
-From: "yomaq" <yomaq@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Pydantic-ai: init 0.0.27
-Date: Fri, 28 Feb 2025 03:53:58 +0000
-Message-ID: <385468.c2689656204@nixpkgs.nixlore.dev>
-In-Reply-To: <385468@nixpkgs.nixlore.dev>
-References: <385468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-artifact-registry: 1.15.0 -> 1.15.1
+Date: Fri, 28 Feb 2025 04:29:12 +0000
+Message-ID: <385363.merged.1740716952@nixpkgs.nixlore.dev>
+In-Reply-To: <385363@nixpkgs.nixlore.dev>
+References: <385363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385468#issuecomment-2689656204
-X-GitHub-Login: yomaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385363
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ethancedwards8 Thanks, made the changes from rev to tag, and added changelogs to meta.
-
-This is my first python package, and I am running into errors with pytestCheckHook, and the built in tests that I don't have the experience to resolve. If the tests are required, which it makes sense that they are, then I should probably leave this for someone else to package.
+Merged into master as d7edfd5dafa01d843ce0331273e876ea64ed6db3.

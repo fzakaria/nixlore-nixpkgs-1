@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tfswitch: 1.3.0 -> 1.4.0
-Date: Fri, 28 Feb 2025 03:25:39 +0000
-Message-ID: <385717.patch.882343a39d53@nixpkgs.nixlore.dev>
-In-Reply-To: <385717@nixpkgs.nixlore.dev>
-References: <385717@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.plasma-desktop: IBus is pulled in
+Date: Fri, 28 Feb 2025 03:26:26 +0000
+Message-ID: <385713.c2689630699@nixpkgs.nixlore.dev>
+In-Reply-To: <385713@nixpkgs.nixlore.dev>
+References: <385713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385717/commits/882343a39d53f90ed8eafcc6b0fa7b8413f6f22c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385713#issuecomment-2689630699
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tf/tfswitch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/tf/tfswitch/package.nix b/pkgs/by-name/tf/tfswitch/package.nix
-index c28d39cd7dc1..4b51d8eb74f5 100644
---- a/pkgs/by-name/tf/tfswitch/package.nix
-+++ b/pkgs/by-name/tf/tfswitch/package.nix
-@@ -5,16 +5,16 @@
- }:
- buildGoModule rec {
-   pname = "tfswitch";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "warrensbox";
-     repo = "terraform-switcher";
-     rev = "v${version}";
--    sha256 = "sha256-Rpr/S22UX6+fHc71jnMo6kR+8kjJAboLog9vMwYTpnQ=";
-+    sha256 = "sha256-PiYyufx6kXM1QH94LhJnt/cQHD9lpp+hA7hS7p3LNTU=";
-   };
- 
--  vendorHash = "sha256-9oM7VrPZrZlR1s+vvjwpWvKdmknfbgd3hpvYByKQtgs=";
-+  vendorHash = "sha256-nyCa8pGgTpcaEmGHqEIvqmp53eTO4o6NmS88w2QlnPA=";
- 
-   # Disable tests since it requires network access and relies on the
-   # presence of release.hashicorp.com
+dupe of #303593

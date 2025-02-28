@@ -1,54 +1,54 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python312Packages.archinfo: 9.2.141 -> 9.2.144
-Date: Fri, 28 Feb 2025 18:31:48 +0000
-Message-ID: <385864.patch.6cc542a9a8bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python312Packages.ailment: 9.2.141 -> 9.2.144
+Date: Fri, 28 Feb 2025 18:31:49 +0000
+Message-ID: <385864.patch.7c5d5f478500@nixpkgs.nixlore.dev>
 In-Reply-To: <385864@nixpkgs.nixlore.dev>
 References: <385864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385864/commits/6cc542a9a8bd3698154535eac95e80c1adc0690f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385864/commits/7c5d5f47850027f0a18ac2e327157ad350cffa65
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/archinfo/default.nix | 7 +++++--
+ pkgs/development/python-modules/ailment/default.nix | 7 +++++--
  1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
-index fd16daacfbb8..584ecea5937d 100644
---- a/pkgs/development/python-modules/archinfo/default.nix
-+++ b/pkgs/development/python-modules/archinfo/default.nix
+diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
+index 855cd8902a6d..bac75bd75a51 100644
+--- a/pkgs/development/python-modules/ailment/default.nix
++++ b/pkgs/development/python-modules/ailment/default.nix
 @@ -6,11 +6,12 @@
-   pytestCheckHook,
-   pythonOlder,
+   pyvex,
    setuptools,
+   typing-extensions,
 +  nix-update-script,
  }:
  
  buildPythonPackage rec {
-   pname = "archinfo";
+   pname = "ailment";
 -  version = "9.2.141";
 +  version = "9.2.144";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.11";
 @@ -19,7 +20,7 @@ buildPythonPackage rec {
      owner = "angr";
-     repo = "archinfo";
+     repo = "ailment";
      tag = "v${version}";
--    hash = "sha256-DRkviSduWDxps5XPdoTRL+Sy/fXrjsZjO4aeBVFjT9E=";
-+    hash = "sha256-6OFdXY+hpCm7duKcM4UQFFWEhQowESALRmt+96bHk9E=";
+-    hash = "sha256-TNwqf5MMqIaugOEiB0CQKAPI7AvjKTp9zJocc4GUvpg=";
++    hash = "sha256-ZA/XSKp6Xn1mciVMJ/FVHdz0Orstx1ib2feBtIfGLa0=";
    };
  
    build-system = [ setuptools ];
-@@ -30,6 +31,8 @@ buildPythonPackage rec {
+@@ -34,6 +35,8 @@ buildPythonPackage rec {
  
-   pythonImportsCheck = [ "archinfo" ];
+   pythonImportsCheck = [ "ailment" ];
  
 +  passthru.updateScript = nix-update-script { };
 +
    meta = with lib; {
-     description = "Classes with architecture-specific information";
-     homepage = "https://github.com/angr/archinfo";
+     description = "Angr Intermediate Language";
+     homepage = "https://github.com/angr/ailment";

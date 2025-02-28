@@ -1,65 +1,37 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] mautrix-signal: fix darwin build
-Date: Fri, 28 Feb 2025 01:56:23 +0000
-Message-ID: <385695.patch.839976e628a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] rundeck: 5.8.0 -> 5.9.0
+Date: Fri, 28 Feb 2025 01:56:24 +0000
+Message-ID: <385695.patch.cf766e36896e@nixpkgs.nixlore.dev>
 In-Reply-To: <385695@nixpkgs.nixlore.dev>
 References: <385695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385695/commits/839976e628a527cacc4101d762aa646104075fe9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385695/commits/cf766e36896eea5e925403523132440bff6216b4
 X-GitHub-Login: c4lliope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 31924d36b6b62e059a83b84b8c88110e836a8d81)
+(cherry picked from commit 0152e191dd2ef89af1402ee88ab5f06d67ac5f45)
 ---
- pkgs/by-name/li/libsignal-ffi/package.nix | 2 +-
- pkgs/servers/mautrix-signal/default.nix   | 7 +++++--
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/ru/rundeck/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libsignal-ffi/package.nix b/pkgs/by-name/li/libsignal-ffi/package.nix
-index 7b9cc44a430e..441622494ecd 100644
---- a/pkgs/by-name/li/libsignal-ffi/package.nix
-+++ b/pkgs/by-name/li/libsignal-ffi/package.nix
-@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage rec {
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ xcodebuild ];
+diff --git a/pkgs/by-name/ru/rundeck/package.nix b/pkgs/by-name/ru/rundeck/package.nix
+index 88d5d920ed08..3dd0074c7a19 100644
+--- a/pkgs/by-name/ru/rundeck/package.nix
++++ b/pkgs/by-name/ru/rundeck/package.nix
+@@ -11,11 +11,11 @@
  
-   env.BORING_BSSL_PATH = "${boringssl-wrapper}";
--  env.NIX_LDFLAGS = "-lstdc++";
-+  env.NIX_LDFLAGS = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rundeck";
+-  version = "5.8.0-20241205";
++  version = "5.9.0-20250205";
  
-   useFetchCargoVendor = true;
-   cargoHash = "sha256-a3Xb37gFs7GWk8/9cFdaC9tsYCv/MQGJ78r5YCQ0DOo=";
-diff --git a/pkgs/servers/mautrix-signal/default.nix b/pkgs/servers/mautrix-signal/default.nix
-index 5c0f89638dc4..2559b4f1f47d 100644
---- a/pkgs/servers/mautrix-signal/default.nix
-+++ b/pkgs/servers/mautrix-signal/default.nix
-@@ -14,6 +14,9 @@
-   withGoolm ? false,
- }:
+   src = fetchurl {
+     url = "https://packagecloud.io/pagerduty/rundeck/packages/java/org.rundeck/rundeck-${finalAttrs.version}.war/artifacts/rundeck-${finalAttrs.version}.war/download?distro_version_id=167";
+-    hash = "sha256-fqmRYzmBteiZjCmBj30J6RLBzgZgwLcFzUKNFIsH2MQ=";
++    hash = "sha256-3FDZJMw/ix54mSrMZ56CxibTjnI+6NxmjmKn59TAWtI=";
+   };
  
-+let
-+  cppStdLib = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
-+in
- buildGoModule rec {
-   pname = "mautrix-signal";
-   version = "0.8.0";
-@@ -36,7 +39,7 @@ buildGoModule rec {
- 
-   tags = lib.optional withGoolm "goolm";
- 
--  CGO_LDFLAGS = lib.optional withGoolm [ "-lstdc++" ];
-+  CGO_LDFLAGS = lib.optional withGoolm [ cppStdLib ];
- 
-   vendorHash = "sha256-nulCcnnQD3cgk4ntWeUwY/+izTxhJCLV0XJRx1h8emY=";
- 
-@@ -48,7 +51,7 @@ buildGoModule rec {
-     ''
-     + (lib.optionalString (!withGoolm) ''
-       # When using libolm, the tests need explicit linking to libstdc++
--      export CGO_LDFLAGS="-lstdc++"
-+      export CGO_LDFLAGS="${cppStdLib}"
-     '');
- 
-   postCheck = ''
+   nativeBuildInputs = [ makeWrapper ];

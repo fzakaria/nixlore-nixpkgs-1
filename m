@@ -1,13 +1,13 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [24.11] pyfa: 2.60.2 -> 2.61.3
-Date: Fri, 28 Feb 2025 01:15:40 +0000
-Message-ID: <385471.rc1974588358@nixpkgs.nixlore.dev>
+Date: Fri, 28 Feb 2025 02:41:16 +0000
+Message-ID: <385471.rc1974674752@nixpkgs.nixlore.dev>
 In-Reply-To: <385471.rc1974296940@nixpkgs.nixlore.dev>
 References: <385471@nixpkgs.nixlore.dev> <385471.rc1974296940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385471#discussion_r1974588358
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385471#discussion_r1974674752
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +      setup(
 > +        name = "${pname}",
 
-I think while I generally agree we should do best practice a backport PR is probably not the best time to fix those issues. I think finalAttrs is currently not supported for python packages otherwise we would have gone with that
+I agree, backport PRs are not the place to change this kind of stuff. 
+
+Backports are purely meant for porting changes made on unstable back to stable and similar actions. 
+
+On top of that, the creator of this PR didnt make this package, doesnt maintain it, said themselves that they arent well versed with git, so lets just not do this here and now.

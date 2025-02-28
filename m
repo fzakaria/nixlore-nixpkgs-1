@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb3: init at 0-unstable-2025-02-17
-Date: Fri, 28 Feb 2025 08:46:49 +0000
-Message-ID: <383186.c2690066231@nixpkgs.nixlore.dev>
-In-Reply-To: <383186@nixpkgs.nixlore.dev>
-References: <383186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] efibootmgr: fetch patch to allow reordering boot entries
+Date: Fri, 28 Feb 2025 08:53:29 +0000
+Message-ID: <383167.r2650130693@nixpkgs.nixlore.dev>
+In-Reply-To: <383167@nixpkgs.nixlore.dev>
+References: <383167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383186#issuecomment-2690066231
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383167#pullrequestreview-2650130693
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #385752
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] thunderbird-bin: 128.6.1esr -> 128.7.1esr [High security fixes]
-Date: Fri, 28 Feb 2025 06:54:07 +0000
-Message-ID: <385710.merged.1740725647@nixpkgs.nixlore.dev>
-In-Reply-To: <385710@nixpkgs.nixlore.dev>
-References: <385710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sc-controller: 0.4.8.21 -> 0.5.0
+Date: Fri, 28 Feb 2025 06:56:43 +0000
+Message-ID: <385590.rc1974901966@nixpkgs.nixlore.dev>
+In-Reply-To: <385590.rc1974455363@nixpkgs.nixlore.dev>
+References: <385590@nixpkgs.nixlore.dev> <385590.rc1974455363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385710
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385590#discussion_r1974901966
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 99a831a4d130a7c123b3a7eaae61b9c70d6f563c.
+> diff --git a/pkgs/misc/drivers/sc-controller/scc_osd_keyboard.patch b/pkgs/misc/drivers/sc-controller/scc_osd_keyboard.patch
+> @@ -0,0 +1,21 @@
+> [...]
+> +index 832d6e0..29e0cda 100755
+> +--- a/scc/bin/scc_osd_keyboard.py
+> ++++ b/scc/bin/scc_osd_keyboard.py
+> +@@ -5,7 +5,7 @@ def sigint(*a):
+> + 	print("\n*break*")
+> + 	sys.exit(0)
+> + 
+> +-if __name__ == "__main__":
+
+It would be good to upstream if it required to build the package, then.

@@ -1,30 +1,20 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lovely-injector: 0.6.0 -> 0.7.1
-Date: Fri, 28 Feb 2025 21:07:31 +0000
-Message-ID: <385875.rc1976010467@nixpkgs.nixlore.dev>
-In-Reply-To: <385875.patch.2f53307606dc@nixpkgs.nixlore.dev>
-References: <385875@nixpkgs.nixlore.dev> <385875.patch.2f53307606dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] k3s_1_29: 1.29.13 -> 1.29.14
+Date: Fri, 28 Feb 2025 21:09:57 +0000
+Message-ID: <385900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385875#discussion_r1976010467
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385900
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/lovely-injector/package.nix b/pkgs/by-name/lo/lovely-injector/package.nix
-> @@ -4,20 +4,20 @@
-> [...]
-> +    rev = "5dde1ff2647683d3c7fed748146720c30cc69826";
-> +    hash = "sha256-j03/DOnLFfFYTwGGh+7BalS779jyg+p0UqtcTTyHgv4=";
->    };
->  in
->  rustPlatform.buildRustPackage rec {
->    pname = "lovely-injector";
->    inherit version;
->    src = lovelyInjector;
+Bot-based backport to `release-24.11`, triggered by a label in #385768.
 
-```suggestion
-  src = fetchFromGitHub {
-```
-We can replace `lovelyInjector` with its value to avoid the unnecessary variable
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385900
+base-commit: 943e5e3b7a0ecae5d15500b7ae7445a174ff56b3

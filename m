@@ -1,25 +1,23 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "nobodyinperson" <nobodyinperson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] acme: add TLS ALPN challenge
-Date: Fri, 28 Feb 2025 10:22:34 +0000
-Message-ID: <340136.c2690275845@nixpkgs.nixlore.dev>
+Date: Fri, 28 Feb 2025 14:47:10 +0000
+Message-ID: <340136.c2690825490@nixpkgs.nixlore.dev>
 In-Reply-To: <340136@nixpkgs.nixlore.dev>
 References: <340136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340136#issuecomment-2690275845
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340136#issuecomment-2690825490
+X-GitHub-Login: nobodyinperson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Here someone put SSL on a different port, but putting lego on a different port sounds way more elegant. That'll be `--tls.port`, right?
-> 
-> https://serverfault.com/a/958868
+> We would likely want to update the nginx and Httpd modules to provide the option to use tls-alpn, opening up the possibility for not listening on port 80 at all. 
 
-That would be used in combo with what @Skyb0rg007  suggested. LetsEncrypt is only going to try port 443, so you would proxy from the web server to Lego.
+Would be very cool if nginx wouldn't need to be shut down. But this PR provides a working solution for the problem of having port 80 blocked and not controlling DNS, so I'd say let's first finish this and improve later separetely.
 
-What I would say is: this I already a problem for HTTP-01. Users decide between having acme run on port 80 or another web server which proxies requests to it. The same should be true for tls-01.
+> you will need to rebase now
 
-We would likely want to update the nginx and Httpd modules to provide the option to use tls-alpn, opening up the possibility for not listening on port 80 at all. Whether you do that in this PR or not is up to you, but that will absolutely need accompanying tests to merge.
+Done. Couldn't test it on my live NixOS 24.11 deployment though because the PR patch doesn't apply properly anymore. But the squashed patch before rebasing works fine, so I guess it should be okay.
 
-I still don't mind the conflictingServices option. It seems low enough overhead to have it there and give users the option. We don't have to gate keep how a user sets things up by not adding it.
+On that note, there's still no tests.

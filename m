@@ -1,15 +1,20 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_59/59]_rPackages.findpython:_add_nixpkgs_python_to_list_?= =?utf-8?q?of_python=5Fcmds_(#387=E2=80=A6?=
-Date: Fri, 28 Feb 2025 22:53:12 +0000
-Message-ID: <385925.patch.6c745acde855@nixpkgs.nixlore.dev>
-In-Reply-To: <385925@nixpkgs.nixlore.dev>
-References: <385925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] hot-resize: init at 0.1.1
+Date: Fri, 28 Feb 2025 22:53:29 +0000
+Message-ID: <385927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385925/commits/6c745acde8553303d5ea1c393918465f5814c7a8
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385927
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6c745acde8553303d5ea1c393918465f5814c7a8 is a merge and has no patch of its own.]
+Bot-based backport to `release-24.11`, triggered by a label in #385815.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385927
+base-commit: dd5c2540983641bbaabdfc665931592d4c9989e8

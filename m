@@ -1,27 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paperless: move paperless-manage to proper systemPackage
-Date: Fri, 28 Feb 2025 10:27:26 +0000
-Message-ID: <367496.rc1975179766@nixpkgs.nixlore.dev>
-In-Reply-To: <367496.patch.36a3c6c11df8@nixpkgs.nixlore.dev>
-References: <367496@nixpkgs.nixlore.dev> <367496.patch.36a3c6c11df8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/teams: vim -> neovim
+Date: Fri, 28 Feb 2025 11:13:53 +0000
+Message-ID: <367471.c2690380442@nixpkgs.nixlore.dev>
+In-Reply-To: <367471@nixpkgs.nixlore.dev>
+References: <367471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367496#discussion_r1975179766
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367471#issuecomment-2690380442
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-> @@ -32,11 +32,22 @@ let
-> [...]
-> +      ${
-> +        if config.security.sudo.enable then
-> +          "sudo='exec ${config.security.wrapperDir}/sudo -u ${cfg.user} -E'"
-> +        else
-> +          ">&2 echo 'Aborting, paperless-manage must be run as user `${cfg.user}`!'; exit 2"
-> +      }
-> +    fi
-> +    $sudo ${lib.getExe cfg.package} "$@"
+FYI `githubTeams` don't seem to show on https://search.nixos.org and maybe some other tooling to find maintainers
 
-This is an eval warning because `paperless-ngx` does not have `meta.mainProgram` set.
+As a result, to this reddit user neovim appears unmaintained
+https://www.reddit.com/r/NixOS/comments/1j04wrf/lots_of_packages_without_maintainers/
+
+I don't use reddit so if anyone would like to comment there that'd be great

@@ -1,15 +1,17 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "tjkeller-xyz" <tjkeller-xyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pcl: fix build on darwin
-Date: Fri, 28 Feb 2025 13:23:26 +0000
-Message-ID: <385701.c2690643065@nixpkgs.nixlore.dev>
-In-Reply-To: <385701@nixpkgs.nixlore.dev>
-References: <385701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Reapply "Fix Xf86videointel driver immediate crash on NixOS (Mesa Patch Backport)"
+Date: Fri, 28 Feb 2025 13:24:02 +0000
+Message-ID: <385760.c2690644111@nixpkgs.nixlore.dev>
+In-Reply-To: <385760@nixpkgs.nixlore.dev>
+References: <385760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385701#issuecomment-2690643065
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385760#issuecomment-2690644111
+X-GitHub-Login: tjkeller-xyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be OK now. Thanks!
+> 24.11 is already a major Mesa version behind, I'm not sure this fix will apply, or is needed there.
+
+The patch is needed to fix both #342763 and #282155 on 24.11. So it is nessesary to either backport the patch or update to 25.01 on 24.11

@@ -1,15 +1,15 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libzim
-Date: Fri, 28 Feb 2025 15:59:20 +0000
-Message-ID: <385351.c2691009867@nixpkgs.nixlore.dev>
-In-Reply-To: <385351@nixpkgs.nixlore.dev>
-References: <385351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kargo: init at 1.3.0
+Date: Fri, 28 Feb 2025 16:04:43 +0000
+Message-ID: <385092.c2691021515@nixpkgs.nixlore.dev>
+In-Reply-To: <385092@nixpkgs.nixlore.dev>
+References: <385092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385351#issuecomment-2691009867
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385092#issuecomment-2691021515
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dupe of https://github.com/NixOS/nixpkgs/issues/384684?
+Thanks everyone!

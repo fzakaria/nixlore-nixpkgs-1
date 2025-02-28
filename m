@@ -1,17 +1,15 @@
-From: "waspoza" <waspoza@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_exim:_error_while_starting_the_service:_cannot_create_direc?= =?utf-8?q?tory_=E2=80=98/var/spool/exim=E2=80=99:_Permission_denied?=
-Date: Fri, 28 Feb 2025 11:04:12 +0000
-Message-ID: <385522.c2690360563@nixpkgs.nixlore.dev>
-In-Reply-To: <385522@nixpkgs.nixlore.dev>
-References: <385522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cosmic-design-demo: refactor
+Date: Fri, 28 Feb 2025 11:23:06 +0000
+Message-ID: <385355.merged.1740741786@nixpkgs.nixlore.dev>
+In-Reply-To: <385355@nixpkgs.nixlore.dev>
+References: <385355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385522#issuecomment-2690360563
-X-GitHub-Login: waspoza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385355
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't have anything against `PermissionsStartOnly=true`.
-
-Isn't that option deprecated tho?
+Merged into master as 0823e91eaaf9d866cd3bc60928e638846a432141.

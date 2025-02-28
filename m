@@ -1,23 +1,30 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moondeck-buddy: init at 1.6.3
-Date: Fri, 28 Feb 2025 12:53:30 +0000
-Message-ID: <375287.c2690578486@nixpkgs.nixlore.dev>
-In-Reply-To: <375287@nixpkgs.nixlore.dev>
-References: <375287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xrsh: init at 0.143
+Date: Fri, 28 Feb 2025 13:28:21 +0000
+Message-ID: <375328.rc1975412132@nixpkgs.nixlore.dev>
+In-Reply-To: <375328.patch.75507ec6f8c4@nixpkgs.nixlore.dev>
+References: <375328@nixpkgs.nixlore.dev> <375328.patch.75507ec6f8c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375287#issuecomment-2690578486
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375328#discussion_r1975412132
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package was updated upstream with the same version, so it needs to be updated to `sha256-OMgcxRpXhZNfvixq4PTeKfddCTzaqMGaaxaNFOWEnTw=`
+> diff --git a/pkgs/by-name/xr/xrsh/package.nix b/pkgs/by-name/xr/xrsh/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +  version = "0.143-unstable-2025-02-21";
+> +
+> +  src = fetchFromGitea {
+> +    fetchSubmodules = true;
+> +    domain = "codeberg.org";
+> +    owner = "xrsh";
+> +    repo = "xrsh";
+> +    url = "https://codeberg.org/xrsh/xrsh.git";
 
-This is how I have this all working in my setup.
-- [Sunshine setup](https://github.com/keenanweaver/nix-config/blob/f5909a4f4c92e4f56601609cee7e9f986e40d267/modules/apps/sunshine/default.nix#L30)
-- [Firewall](https://github.com/keenanweaver/nix-config/blob/f5909a4f4c92e4f56601609cee7e9f986e40d267/modules/profiles/gaming/gaming.nix#L266)
-- [Overlay](https://github.com/keenanweaver/nix-config/blob/f5909a4f4c92e4f56601609cee7e9f986e40d267/packages/overlay.nix#L9)
-- [Autostart so I don't have to think about.](https://github.com/keenanweaver/nix-config/blob/f5909a4f4c92e4f56601609cee7e9f986e40d267/modules/profiles/gaming/gaming.nix#L815)
+Not necessary, that's what `domain`, `owner` and `repo` are for.
 
-I do have to remove the pairing and readd it to Moonlight every so often, but otherwise seems to work normally.
+```suggestion
+```

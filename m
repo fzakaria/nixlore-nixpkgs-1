@@ -1,54 +1,54 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python312Packages.cle: 9.2.141 -> 9.2.144
-Date: Fri, 28 Feb 2025 18:31:47 +0000
-Message-ID: <385864.patch.6bce0392db02@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python312Packages.archinfo: 9.2.141 -> 9.2.144
+Date: Fri, 28 Feb 2025 18:31:48 +0000
+Message-ID: <385864.patch.6cc542a9a8bd@nixpkgs.nixlore.dev>
 In-Reply-To: <385864@nixpkgs.nixlore.dev>
 References: <385864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385864/commits/6bce0392db02c490e0dd64ca4a44407da1a6e70e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385864/commits/6cc542a9a8bd3698154535eac95e80c1adc0690f
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cle/default.nix | 7 +++++--
+ pkgs/development/python-modules/archinfo/default.nix | 7 +++++--
  1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
-index b9f3a48bdf30..22459cdcdf61 100644
---- a/pkgs/development/python-modules/cle/default.nix
-+++ b/pkgs/development/python-modules/cle/default.nix
-@@ -12,11 +12,12 @@
-   pyvex,
+diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
+index fd16daacfbb8..584ecea5937d 100644
+--- a/pkgs/development/python-modules/archinfo/default.nix
++++ b/pkgs/development/python-modules/archinfo/default.nix
+@@ -6,11 +6,12 @@
+   pytestCheckHook,
+   pythonOlder,
    setuptools,
-   sortedcontainers,
 +  nix-update-script,
  }:
  
- let
-   # The binaries are following the argr projects release cycle
+ buildPythonPackage rec {
+   pname = "archinfo";
 -  version = "9.2.141";
 +  version = "9.2.144";
+   pyproject = true;
  
-   # Binary files from https://github.com/angr/binaries (only used for testing and only here)
-   binaries = fetchFromGitHub {
-@@ -37,7 +38,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.8";
+@@ -19,7 +20,7 @@ buildPythonPackage rec {
      owner = "angr";
-     repo = "cle";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-1l3wiyRhUuaw2eO+34lBcS2POlJoBVBuiOY6VoglD+A=";
-+    hash = "sha256-q+4uf+yXlUebL5yqk3/KnhKR145NMCa79edknHYebWc=";
+     repo = "archinfo";
+     tag = "v${version}";
+-    hash = "sha256-DRkviSduWDxps5XPdoTRL+Sy/fXrjsZjO4aeBVFjT9E=";
++    hash = "sha256-6OFdXY+hpCm7duKcM4UQFFWEhQowESALRmt+96bHk9E=";
    };
  
    build-system = [ setuptools ];
-@@ -76,6 +77,8 @@ buildPythonPackage rec {
+@@ -30,6 +31,8 @@ buildPythonPackage rec {
  
-   pythonImportsCheck = [ "cle" ];
+   pythonImportsCheck = [ "archinfo" ];
  
 +  passthru.updateScript = nix-update-script { };
 +
    meta = with lib; {
-     description = "Python loader for many binary formats";
-     homepage = "https://github.com/angr/cle";
+     description = "Classes with architecture-specific information";
+     homepage = "https://github.com/angr/archinfo";

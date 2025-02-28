@@ -1,37 +1,41 @@
 From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/59] rPackages.bandle: fix build
-Date: Fri, 28 Feb 2025 22:53:04 +0000
-Message-ID: <385925.patch.a83305a9934b@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/59] rPackages.scDDboost: fix build
+Date: Fri, 28 Feb 2025 22:53:05 +0000
+Message-ID: <385925.patch.d4dc93d483d2@nixpkgs.nixlore.dev>
 In-Reply-To: <385925@nixpkgs.nixlore.dev>
 References: <385925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385925/commits/a83305a9934b172ba9be1e704167dccd18100d86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385925/commits/d4dc93d483d25fea363d90b224c3c50538f8e151
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/r-modules/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 890112c4d635..9f26d36849cb 100644
+index 890112c4d635..4d5b3d7c4714 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -1267,6 +1267,14 @@ let
-       postPatch = "patchShebangs configure";
+@@ -1139,6 +1139,18 @@ let
+       ];
      });
  
-+    bandle = old.bandle.overrideAttrs (attrs: {
++    scDDboost = old.scDDboost.overrideAttrs (attrs: {
 +      postPatch = ''
-+        # https://code.bioconductor.org/browse/bandle/commit/e8f7aaa29c1ba772cee5d51e09b1f500bfee44b8
++        # https://code.bioconductor.org/browse/scDDboost/commit/f704a727c906075a2e271e9e2db93cf31e3822f5
++        substituteInPlace "DESCRIPTION" \
++          --replace-fail "c++11" "c++14"
++        # https://code.bioconductor.org/browse/scDDboost/commit/74d46e266957b38fe77185fa3ce683f891706538
 +        substituteInPlace "src/Makevars" \
-+          --replace-fail "CXX_STD = CXX11" "CXX_STD = CXX14"
++          --replace-fail "#CXX_STD = CXX11" "CXX_STD = CXX14"
 +      '';
 +    });
 +
-    ocf = old.ocf.overrideAttrs (attrs: {
-       postPatch = "patchShebangs configure";
-     });
++
+     sf = old.sf.overrideAttrs (attrs: {
+       configureFlags = [
+         "--with-proj-lib=${pkgs.lib.getLib pkgs.proj}/lib"

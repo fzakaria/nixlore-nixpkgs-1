@@ -1,19 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] voicevox-engine: 0.22.2 -> 0.23.0; voicevox: 0.22.4 -> 0.23.0
-Date: Fri, 28 Feb 2025 23:43:08 +0000
-Message-ID: <385895.r2651961444@nixpkgs.nixlore.dev>
-In-Reply-To: <385895@nixpkgs.nixlore.dev>
-References: <385895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.systemd: use libredirect.hook
+Date: Fri, 28 Feb 2025 23:44:56 +0000
+Message-ID: <385612.merged.1740786296@nixpkgs.nixlore.dev>
+In-Reply-To: <385612@nixpkgs.nixlore.dev>
+References: <385612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385895#pullrequestreview-2651961444
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385612
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for the update. Everything seems to be working fine.
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Merged into master as 626e6e784ca39c9da4d7856b24d69050d9c4b982.

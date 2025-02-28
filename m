@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arkade: 0.11.33 -> 0.11.34
-Date: Fri, 28 Feb 2025 23:08:22 +0000
-Message-ID: <385930.patch.d5bcd47e83c6@nixpkgs.nixlore.dev>
-In-Reply-To: <385930@nixpkgs.nixlore.dev>
-References: <385930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] emilua: 0.10.1 -> 0.11.1, update plugins
+Date: Fri, 28 Feb 2025 23:08:59 +0000
+Message-ID: <385926.c2691695940@nixpkgs.nixlore.dev>
+In-Reply-To: <385926@nixpkgs.nixlore.dev>
+References: <385926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385930/commits/d5bcd47e83c65bcb39542f372714421eabe5f284
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385926#issuecomment-2691695940
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arkade/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ar/arkade/package.nix b/pkgs/by-name/ar/arkade/package.nix
-index 88c31711007c..1df95f02dfa3 100644
---- a/pkgs/by-name/ar/arkade/package.nix
-+++ b/pkgs/by-name/ar/arkade/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "arkade";
--  version = "0.11.33";
-+  version = "0.11.34";
- 
-   src = fetchFromGitHub {
-     owner = "alexellis";
-     repo = "arkade";
-     rev = version;
--    hash = "sha256-E7xdF1aqUiZFEA1LGwA+f1XOFex3VkiC2Km198cstxA=";
-+    hash = "sha256-cbSRNGQgH+dqBPK81JbrnvtxjCBeUXG3DpUYMagMBXI=";
-   };
- 
-   env.CGO_ENABLED = 0;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385926`
+
+---
+### `x86_64-linux`
+
+  :x: 8 packages failed to build:
+
+- emiluaPlugins.beast
+- emiluaPlugins.bech32
+- emiluaPlugins.botan
+- emiluaPlugins.qt5
+- emiluaPlugins.qt6
+- emiluaPlugins.secp256k1
+- emiluaPlugins.tdlib
+- emiluaPlugins.this-thread
+
+  :white_check_mark: 1 package built:
+
+- emilua (emiluaPlugins.emilua)

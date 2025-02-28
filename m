@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.11] [staging-next] qt6: 6.8.1 -> 6.8.2
-Date: Fri, 28 Feb 2025 06:55:47 +0000
-Message-ID: <378285.c2689879989@nixpkgs.nixlore.dev>
-In-Reply-To: <378285@nixpkgs.nixlore.dev>
-References: <378285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fix Xf86videointel driver immediate crash on NixOS (Mesa Patch Backport)
+Date: Fri, 28 Feb 2025 10:33:20 +0000
+Message-ID: <378393.c2690297743@nixpkgs.nixlore.dev>
+In-Reply-To: <378393@nixpkgs.nixlore.dev>
+References: <378393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378285#issuecomment-2689879989
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378393#issuecomment-2690297743
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed.
+Created as https://github.com/NixOS/nixpkgs/pull/385760

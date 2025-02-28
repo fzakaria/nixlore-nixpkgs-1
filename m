@@ -1,83 +1,17 @@
-From: "Rebecca Turner" <rbt@sent.as>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-revise: macOS: Skip failing GPG test
-Date: Fri, 28 Feb 2025 18:31:59 +0000
-Message-ID: <385865.patch.b5ab55f25640@nixpkgs.nixlore.dev>
-In-Reply-To: <385865@nixpkgs.nixlore.dev>
-References: <385865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dependency-track: 4.12.5 -> 4.12.6
+Date: Fri, 28 Feb 2025 18:32:05 +0000
+Message-ID: <385839.c2691301480@nixpkgs.nixlore.dev>
+In-Reply-To: <385839@nixpkgs.nixlore.dev>
+References: <385839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385865/commits/b5ab55f2564034f98150e532fce74d8e0e5527cf
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385839#issuecomment-2691301480
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a failure due to no GPG agent being run for the test suite:
+Since the update fixes https://github.com/DependencyTrack/dependency-track/security/advisories/GHSA-9582-88hr-54w3 we should merge and fix/analyze the test later.
 
-```
-E               subprocess.CalledProcessError: Command '['gpg', '--batch', '--passphrase', '', '--quick-gen-key', b'Test User <test@example.com>']' returned non-zero exit status 2.
-
-/nix/store/wwqdmdr2f5wrjnsjs64bny8df471rh9b-python3-3.12.9/lib/python3.12/subprocess.py:573: CalledProcessError
------------------------------ Captured stdout call -----------------------------
-[master (root-commit) 5aa2dc9] commit 1
- Author: Bash Author <bash_author@example.com>
------------------------------ Captured stderr call -----------------------------
-gpg: keybox '/private/tmp/nix-build-python3.12-git-revise-0.7.0-unstable-2025-01-28.drv-0/tmpfmshzluc/pubring.kbx' created
-gpg: error running '/nix/store/69pwwprid9rhgkz9ip9nq71p0r2b73b7-gnupg-2.4.7/bin/gpg-agent': exit status 2
-gpg: failed to start gpg-agent '/nix/store/69pwwprid9rhgkz9ip9nq71p0r2b73b7-gnupg-2.4.7/bin/gpg-agent': General error
-gpg: can't connect to the gpg-agent: General error
-gpg: agent_genkey failed: No agent running
-gpg: key generation failed: No agent running
-=========================== short test summary info ============================
-FAILED tests/test_gpgsign.py::test_gpgsign - subprocess.CalledProcessError: Command '['gpg', '--batch', '--passphrase', ...
-======================== 1 failed, 37 passed in 20.81s =========================
-```
-
-I've also marked myself as a maintiner, as @emilazy no longer uses Git
-directly.
----
- .../python-modules/git-revise/default.nix     | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/git-revise/default.nix b/pkgs/development/python-modules/git-revise/default.nix
-index 8e796abdf3c7..3f3526b70481 100644
---- a/pkgs/development/python-modules/git-revise/default.nix
-+++ b/pkgs/development/python-modules/git-revise/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   pythonOlder,
-   git,
-@@ -23,10 +24,18 @@ buildPythonPackage rec {
- 
-   disabled = pythonOlder "3.8";
- 
--  nativeCheckInputs = [
--    git
--    gnupg
--    pytestCheckHook
-+  nativeCheckInputs =
-+    [
-+      git
-+      pytestCheckHook
-+    ]
-+    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-+      gnupg
-+    ];
-+
-+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # `gpg: agent_genkey failed: No agent running`
-+    "test_gpgsign"
-   ];
- 
-   meta = with lib; {
-@@ -35,6 +44,6 @@ buildPythonPackage rec {
-     changelog = "https://github.com/mystor/git-revise/blob/${version}/CHANGELOG.md";
-     license = licenses.mit;
-     mainProgram = "git-revise";
--    maintainers = with maintainers; [ emily ];
-+    maintainers = with maintainers; [ _9999years ];
-   };
- }
+@NixOS/nixpkgs-merge-bot merge

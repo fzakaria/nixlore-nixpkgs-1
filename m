@@ -1,24 +1,47 @@
-From: "notpeelz" <notpeelz@users.noreply.github.com>
+From: "rollschild" <rollschild@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] r8125: 9.014.01 -> 9.015.00
-Date: Fri, 28 Feb 2025 00:28:17 +0000
-Message-ID: <385583.rc1974541723@nixpkgs.nixlore.dev>
-In-Reply-To: <385583.patch.72fced4470a4@nixpkgs.nixlore.dev>
-References: <385583@nixpkgs.nixlore.dev> <385583.patch.72fced4470a4@nixpkgs.nixlore.dev>
+Subject: [SOLVED] sddm hangs on boot with message `Started session c1 of User sddm`
+Date: Fri, 28 Feb 2025 00:38:54 +0000
+Message-ID: <385679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385583#discussion_r1974541723
-X-GitHub-Login: notpeelz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385679
+X-GitHub-Login: rollschild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/r8125/default.nix b/pkgs/os-specific/linux/r8125/default.nix
-> @@ -7,22 +7,15 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "r8125";
-> -  # On update please verify (using `diff -r`) that the source matches the
+Yesterday after running the usual `sudo nixos-rebuild switch --upgrade`, my machine hangs on bootup like forever, with the last message being `Started session c1 of User sddm`. 
+![Image](https://github.com/user-attachments/assets/b42cf018-a9c1-41f6-ad09-79523681df4d)
 
-You should probably keep the comments.
+I'm using Hyprland but at this point it hasn't even reached that step yet, IMHO. Relative configs:
+`configuration.nix`:
+```
+services.displayManager.sddm.enable = true;
 
-I was told to add a disclaimer when I contributed this package: https://github.com/NixOS/nixpkgs/pull/81835#discussion_r389370675
+services.displayManager.sddm.wayland.enable = true;
+  programs.uwsm = {
+    enable = true;
+    waylandCompositors = {
+      hyprland = {
+        prettyName = "Hyprland";
+        comment = "Hyprland compositor managed by UWSM";
+        binPath = "/run/current-system/sw/bin/Hyprland";
+      };
+    };
+  };
+  programs.hyprland.withUWSM = true;
+  programs.hyprland.enable = true;
+
+```
+
+I'm running `nixos-unstable`. Recently switched from qt5 to qt6 if that matters at all. Also recently switched to Hyprland. 
+
+Any help would be much appreciated!
+
+EDIT:
+I tried to look for suspicious things in `journalctl` but I'm not very good at this so didn't find anything interesting. If you have any ideas on how to troubleshoot, please let me know as well. Thanks.
+
+I suspect it is because `sddm` has some compatibility issues with the latest kernel or something but I'm unsure.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/385679

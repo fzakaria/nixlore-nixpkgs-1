@@ -1,17 +1,23 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencv: 4.9.0 -> 4.11.0
-Date: Fri, 28 Feb 2025 09:16:40 +0000
-Message-ID: <374246.c2690129474@nixpkgs.nixlore.dev>
-In-Reply-To: <374246@nixpkgs.nixlore.dev>
-References: <374246@nixpkgs.nixlore.dev>
+Date: Fri, 28 Feb 2025 15:45:13 +0000
+Message-ID: <374246.rc1975629153@nixpkgs.nixlore.dev>
+In-Reply-To: <374246.rc1974944929@nixpkgs.nixlore.dev>
+References: <374246@nixpkgs.nixlore.dev> <374246.rc1974944929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374246#issuecomment-2690129474
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374246#discussion_r1975629153
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since this bump the gapi module is gone, any idea?
+> diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+> @@ -44,7 +44,7 @@
+>  , enableCublas ? enableCuda
+>  , enableCudnn ? false # NOTE: CUDNN has a large impact on closure size so we disable it by default
+>  , enableCufft ? enableCuda
+> -, cudaPackages ? {}
+> +, cudaPackages ? cudaPackages
 
-I've noticed it as well in #375774. @mweinelt did you bisect to confirm that this specific commit did it? It could be an unrelated change...
+will be fixed in #385821

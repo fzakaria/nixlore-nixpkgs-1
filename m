@@ -1,15 +1,33 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weblate: 5.10.1 -> 5.10.2
-Date: Fri, 28 Feb 2025 16:00:53 +0000
-Message-ID: <385776.merged.1740758453@nixpkgs.nixlore.dev>
-In-Reply-To: <385776@nixpkgs.nixlore.dev>
-References: <385776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hot-resize: init at 0.1.1
+Date: Fri, 28 Feb 2025 16:02:55 +0000
+Message-ID: <385815.c2691017534@nixpkgs.nixlore.dev>
+In-Reply-To: <385815@nixpkgs.nixlore.dev>
+References: <385815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385776
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385815#issuecomment-2691017534
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb2b0b6e6b5cbc6fe1cf8887a1bb09aa7c55bd31.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385815`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hot-resize
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hot-resize

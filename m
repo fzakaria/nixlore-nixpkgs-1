@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud31: init at 31.0.0
-Date: Fri, 28 Feb 2025 22:12:23 +0000
-Message-ID: <385060.r2651861088@nixpkgs.nixlore.dev>
-In-Reply-To: <385060@nixpkgs.nixlore.dev>
-References: <385060@nixpkgs.nixlore.dev>
+Subject: Re: The 'vscode-extensions.equinusocio.vsc-material-theme' seems to contain malicious code
+Date: Fri, 28 Feb 2025 22:33:28 +0000
+Message-ID: <385253.closed.1740782008@nixpkgs.nixlore.dev>
+In-Reply-To: <385253@nixpkgs.nixlore.dev>
+References: <385253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385060#pullrequestreview-2651861088
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385253
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Closed.

@@ -1,33 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "siphc" <siphc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aonsoku: init at 0.8.3
-Date: Fri, 28 Feb 2025 00:48:32 +0000
-Message-ID: <385245.c2689442013@nixpkgs.nixlore.dev>
-In-Reply-To: <385245@nixpkgs.nixlore.dev>
-References: <385245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [24.11] pyfa: 2.60.2 -> 2.61.3
+Date: Fri, 28 Feb 2025 00:52:38 +0000
+Message-ID: <385471.rc1974566194@nixpkgs.nixlore.dev>
+In-Reply-To: <385471.rc1974296940@nixpkgs.nixlore.dev>
+References: <385471@nixpkgs.nixlore.dev> <385471.rc1974296940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385245#issuecomment-2689442013
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385471#discussion_r1974566194
+X-GitHub-Login: siphc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
+> @@ -1,31 +1,124 @@
+> [...]
+> +  #
+> +  # upstream does not include setup.py
+> +  #
+> +  patchPhase = ''
+> +    cat > setup.py <<EOF
+> +      from setuptools import setup
+> +      setup(
+> +        name = "${pname}",
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385245`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- aonsoku
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- aonsoku
+It's showing me an error in another file when trying to build the package. I think `pname` is used somewhere else?

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] fedifetcher: 7.1.14 -> 7.1.15
-Date: Fri, 28 Feb 2025 19:22:29 +0000
-Message-ID: <385870.merged.1740770549@nixpkgs.nixlore.dev>
-In-Reply-To: <385870@nixpkgs.nixlore.dev>
-References: <385870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: 0-unstable-2025-02-05 -> 0-unstable-2025-02-28
+Date: Fri, 28 Feb 2025 19:24:46 +0000
+Message-ID: <385842.merged.1740770686@nixpkgs.nixlore.dev>
+In-Reply-To: <385842@nixpkgs.nixlore.dev>
+References: <385842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385870
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385842
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 55d249043fc7b5c1626aa563ac75386b71c2904e.
+Merged into master as 9f03bab37c6df866341a4f62dc7abb4d56db872e.

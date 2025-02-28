@@ -1,17 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "karb94" <karb94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wemeet: init at 3.19.2.400
-Date: Fri, 28 Feb 2025 12:53:53 +0000
-Message-ID: <379095.r2650674855@nixpkgs.nixlore.dev>
-In-Reply-To: <379095@nixpkgs.nixlore.dev>
-References: <379095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opentelemetry-instrumentation-sqlalchemy: init at 0.50b0
+Date: Fri, 28 Feb 2025 13:27:56 +0000
+Message-ID: <379424.c2690651692@nixpkgs.nixlore.dev>
+In-Reply-To: <379424@nixpkgs.nixlore.dev>
+References: <379424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379095#pullrequestreview-2650674855
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379424#issuecomment-2690651692
+X-GitHub-Login: karb94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379424`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.opentelemetry-instrumentation-sqlalchemy
+- python312Packages.opentelemetry-instrumentation-sqlalchemy.dist
+- python313Packages.opentelemetry-instrumentation-sqlalchemy
+- python313Packages.opentelemetry-instrumentation-sqlalchemy.dist

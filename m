@@ -1,12 +1,12 @@
 From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rasdaemon: 0.8.0 -> 0.8.2
-Date: Fri, 28 Feb 2025 09:19:32 +0000
-Message-ID: <369375.rc1975078156@nixpkgs.nixlore.dev>
+Date: Fri, 28 Feb 2025 09:47:18 +0000
+Message-ID: <369375.rc1975122895@nixpkgs.nixlore.dev>
 In-Reply-To: <369375.rc1957511172@nixpkgs.nixlore.dev>
 References: <369375@nixpkgs.nixlore.dev> <369375.rc1957511172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369375#discussion_r1975078156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369375#discussion_r1975122895
 X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    patches = [
 > +    # these 3 patches fix nixosTests.rasdaemon for v0.8.2
 
-of course, there might be some hacks that could get us in the middle ground
+I've rebased and pushed with your suggestions

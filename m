@@ -1,27 +1,28 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "RogerWeihrauch" <RogerWeihrauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] muvm: init from krun as 0.2.0
-Date: Tue, 25 Feb 2025 15:50:33 +0000
-Message-ID: <347792.rc1970060166@nixpkgs.nixlore.dev>
-In-Reply-To: <347792.rc1969314423@nixpkgs.nixlore.dev>
-References: <347792@nixpkgs.nixlore.dev> <347792.rc1969314423@nixpkgs.nixlore.dev>
+Subject: Re: virtiofsd: Unable to find a satisfying virtiofsd when starting VM
+Date: Fri, 28 Feb 2025 08:43:44 +0000
+Message-ID: <347942.c2690060336@nixpkgs.nixlore.dev>
+In-Reply-To: <347942@nixpkgs.nixlore.dev>
+References: <347942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347792#discussion_r1970060166
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347942#issuecomment-2690060336
+X-GitHub-Login: RogerWeihrauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/muvm/package.nix b/pkgs/by-name/mu/muvm/package.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +    udev
-> +  ];
-> +
-> +  # Allow for sommelier to be disabled as it can cause problems.
-> +  wrapArgs = [
-> +    "--prefix PATH : ${
-> +      lib.makeBinPath (
-> +        lib.optional withSommelier [ sommelier ]
+Hi all.
+I ran into the same issue on Debian 12.
+Following did solve my issue:
+1) 09:42 28.02[debian@bigdeb:~] _0_ $> sudo apt search virtiofsd
+librust-virtiofsd-dev/testing 1.13.0-5 amd64
+  Virtio-fs vhost-user device daemon - Rust source code
 
-Fixed
+virtiofsd/testing,now 1.13.0-5 amd64
+  Virtio-fs vhost-user device daemon
+
+09:43 28.02[debian@bigdeb:~] _0_ $>
+2) sudo apt install virtiofsd
+Regards,
+Roger

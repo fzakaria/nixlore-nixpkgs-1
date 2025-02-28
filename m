@@ -1,16 +1,17 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-remote-build.nix NixOS module does not allow configuring ssh port
-Date: Fri, 28 Feb 2025 22:47:02 +0000
-Message-ID: <385924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.152.0 -> 3.153.0
+Date: Fri, 28 Feb 2025 22:49:40 +0000
+Message-ID: <385744.r2651912092@nixpkgs.nixlore.dev>
+In-Reply-To: <385744@nixpkgs.nixlore.dev>
+References: <385744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385924
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385744#pullrequestreview-2651912092
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nix-remote-build.nix NixOS module does not allow configuring which port to use for sshing into the remote machine. Setting an ssh port other than 22 is standard practice afaik to reduce spam.
+Approved.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/385924
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

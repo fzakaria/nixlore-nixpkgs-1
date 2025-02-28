@@ -1,88 +1,40 @@
-From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
+From: "StefanoDeVuono" <StefanoDeVuono@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taze: init at 18.6.0
-Date: Fri, 28 Feb 2025 05:00:18 +0000
-Message-ID: <385729.patch.188e27a26c94@nixpkgs.nixlore.dev>
-In-Reply-To: <385729@nixpkgs.nixlore.dev>
-References: <385729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] xeus: 3.2.0 -> 5.2.0
+Date: Fri, 28 Feb 2025 05:01:58 +0000
+Message-ID: <385730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385729/commits/188e27a26c9470468e535f963dd5548cda15d31e
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385730
+X-GitHub-Login: StefanoDeVuono
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/taze/package.nix | 63 ++++++++++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/ta/taze/package.nix
+Xeus is quite out of date. This PR updates it.
 
-diff --git a/pkgs/by-name/ta/taze/package.nix b/pkgs/by-name/ta/taze/package.nix
-new file mode 100644
-index 000000000000..af7d9dd1202b
---- /dev/null
-+++ b/pkgs/by-name/ta/taze/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  nodejs,
-+  pnpm_9,
-+  npmHooks,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+let
-+  pnpm = pnpm_9;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "taze";
-+  version = "18.6.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "antfu-collective";
-+    repo = "taze";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-IHWDBX2j+HQ77gGLcUBxywDbN6jHEVxT+x6ojWKPr3I=";
-+  };
-+
-+  pnpmDeps = pnpm.fetchDeps {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-dlGW5WQMctVoVWLd+MnnNlmSh/MRxwcnlkCb5Dm7qsU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    nodejs
-+    pnpm.configHook
-+    npmHooks.npmInstallHook
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    pnpm run build
-+    find dist -type f \( -name '*.cjs' -or -name '*.cts' -or -name '*.ts' \) -delete
-+
-+    runHook postBuild
-+  '';
-+
-+  dontNpmPrune = true;
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = [ "--version" ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Modern cli tool that keeps your deps fresh";
-+    homepage = "https://github.com/antfu-collective/taze";
-+    changelog = "https://github.com/antfu-collective/taze/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ xiaoxiangmoe ];
-+    mainProgram = "taze";
-+  };
-+})
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385730
+base-commit: 7c928d74ae58602ebbf1fd54ab9b0052519ea917

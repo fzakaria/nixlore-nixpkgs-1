@@ -1,19 +1,17 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "waspoza" <waspoza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtr-exporter: 0.5.0 -> 0.5.1
-Date: Fri, 28 Feb 2025 10:57:40 +0000
-Message-ID: <385534.r2650424053@nixpkgs.nixlore.dev>
-In-Reply-To: <385534@nixpkgs.nixlore.dev>
-References: <385534@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_exim:_error_while_starting_the_service:_cannot_create_direc?= =?utf-8?q?tory_=E2=80=98/var/spool/exim=E2=80=99:_Permission_denied?=
+Date: Fri, 28 Feb 2025 11:04:12 +0000
+Message-ID: <385522.c2690360563@nixpkgs.nixlore.dev>
+In-Reply-To: <385522@nixpkgs.nixlore.dev>
+References: <385522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385534#pullrequestreview-2650424053
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385522#issuecomment-2690360563
+X-GitHub-Login: waspoza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I don't have anything against `PermissionsStartOnly=true`.
 
-Nice.
-
-Reviewed-by: jakubgs <jakubgs@users.noreply.github.com>
+Isn't that option deprecated tho?

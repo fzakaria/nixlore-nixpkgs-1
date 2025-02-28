@@ -1,15 +1,19 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/lemurs: init
-Date: Thu, 27 Feb 2025 22:55:01 +0000
-Message-ID: <329496.c2689296373@nixpkgs.nixlore.dev>
+Date: Fri, 28 Feb 2025 03:29:20 +0000
+Message-ID: <329496.c2689633728@nixpkgs.nixlore.dev>
 In-Reply-To: <329496@nixpkgs.nixlore.dev>
 References: <329496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329496#issuecomment-2689296373
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329496#issuecomment-2689633728
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Stunkymonkey thanks! didn't know it's in a non working state, don't have bandwidth to troubleshoot it ATM. Have you tried with the newer lemurs (0.3.2-unstable) that was just merged?
+FYI, #384243 was also merged, which updates lemurs to 0.4.0. 
+
+I've been doing some testing on my own module which uses the latest version and I've been running into the same sort of issues, TTY login works fine but I can't seem to get a graphical session working correctly. Not sure what's up, mine has something to do with dbus saying it can't initialize an X11 session, even though I'm trying to start a wayland one. Haven't tested for X11 yet. 
+
+I think I might give some testing on this module a shot as well, see if I can figure out anything.

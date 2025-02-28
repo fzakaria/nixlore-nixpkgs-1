@@ -1,55 +1,42 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] postgresql: fix cross-compilation with perlSupport
-Date: Fri, 28 Feb 2025 18:12:54 +0000
-Message-ID: <385859.patch.0ccd46978742@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] postgresql: fix tclSupport with strictDeps
+Date: Fri, 28 Feb 2025 18:12:55 +0000
+Message-ID: <385859.patch.2888972b4f11@nixpkgs.nixlore.dev>
 In-Reply-To: <385859@nixpkgs.nixlore.dev>
 References: <385859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385859/commits/0ccd469787428f546e7ed4993ed72d8df6ca2fc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385859/commits/2888972b4f11eeb5f3d0d54a002c65709baf6d55
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perl is available in nativeBuildInputs, but the perl used at runtime,
-must be a different one. Thus, we need to explicitly tell configure
-about it, similar to how we did with python.
+Can't find tcl anymore ever since we enabled strictDeps. Need to do the
+same as for perl and python.
 ---
- pkgs/servers/sql/postgresql/generic.nix | 23 +++++++++++++----------
- 1 file changed, 13 insertions(+), 10 deletions(-)
+ pkgs/servers/sql/postgresql/generic.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-index ddfb491fd817..cd6a877db188 100644
+index cd6a877db188..8b7accabccd8 100644
 --- a/pkgs/servers/sql/postgresql/generic.nix
 +++ b/pkgs/servers/sql/postgresql/generic.nix
-@@ -244,16 +244,19 @@ let
+@@ -216,7 +216,6 @@ let
+         ++ lib.optionals pamSupport [ linux-pam ]
+         ++ lib.optionals perlSupport [ perl ]
+         ++ lib.optionals ldapSupport [ openldap ]
+-        ++ lib.optionals tclSupport [ tcl ]
+         ++ lib.optionals selinuxSupport [ libselinux ]
+         ++ lib.optionals nlsSupport [ gettext ];
  
-       buildFlags = [ "world" ];
- 
--      env = {
--        # libpgcommon.a and libpgport.a contain all paths returned by pg_config and are linked
--        # into all binaries. However, almost no binaries actually use those paths. The following
--        # flags will remove unused sections from all shared libraries and binaries - including
--        # those paths. This avoids a lot of circular dependency problems with different outputs,
--        # and allows splitting them cleanly.
--        CFLAGS =
--          "-fdata-sections -ffunction-sections"
--          + (if stdenv'.cc.isClang then " -flto" else " -fmerge-constants -Wl,--gc-sections");
--      } // lib.optionalAttrs pythonSupport { PYTHON = lib.getExe python3; };
-+      env =
-+        {
-+          # libpgcommon.a and libpgport.a contain all paths returned by pg_config and are linked
-+          # into all binaries. However, almost no binaries actually use those paths. The following
-+          # flags will remove unused sections from all shared libraries and binaries - including
-+          # those paths. This avoids a lot of circular dependency problems with different outputs,
-+          # and allows splitting them cleanly.
-+          CFLAGS =
-+            "-fdata-sections -ffunction-sections"
-+            + (if stdenv'.cc.isClang then " -flto" else " -fmerge-constants -Wl,--gc-sections");
-+        }
-+        // lib.optionalAttrs perlSupport { PERL = lib.getExe perl; }
-+        // lib.optionalAttrs pythonSupport { PYTHON = lib.getExe python3; };
+@@ -256,7 +255,8 @@ let
+             + (if stdenv'.cc.isClang then " -flto" else " -fmerge-constants -Wl,--gc-sections");
+         }
+         // lib.optionalAttrs perlSupport { PERL = lib.getExe perl; }
+-        // lib.optionalAttrs pythonSupport { PYTHON = lib.getExe python3; };
++        // lib.optionalAttrs pythonSupport { PYTHON = lib.getExe python3; }
++        // lib.optionalAttrs tclSupport { TCLSH = "${lib.getBin tcl}/bin/tclsh"; };
  
        configureFlags =
          let

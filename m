@@ -1,36 +1,67 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_jasmin-compiler:_2024.07.3_=E2=86=92_2025.02.0?=
-Date: Fri, 28 Feb 2025 19:51:40 +0000
-Message-ID: <385884.patch.2c9dad224120@nixpkgs.nixlore.dev>
-In-Reply-To: <385884@nixpkgs.nixlore.dev>
-References: <385884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.eliot: 1.16.0 -> 1.17.5
+Date: Fri, 28 Feb 2025 19:53:12 +0000
+Message-ID: <385880.c2691437089@nixpkgs.nixlore.dev>
+In-Reply-To: <385880@nixpkgs.nixlore.dev>
+References: <385880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385884/commits/2c9dad22412006e0163eebb8d69c598daf60e84a
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385880#issuecomment-2691437089
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jasmin-compiler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ja/jasmin-compiler/package.nix b/pkgs/by-name/ja/jasmin-compiler/package.nix
-index 53700ac974cb..00ad828a85f6 100644
---- a/pkgs/by-name/ja/jasmin-compiler/package.nix
-+++ b/pkgs/by-name/ja/jasmin-compiler/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jasmin-compiler";
--  version = "2024.07.3";
-+  version = "2025.02.0";
- 
-   src = fetchurl {
-     url = "https://github.com/jasmin-lang/jasmin/releases/download/v${version}/jasmin-compiler-v${version}.tar.bz2";
--    hash = "sha256-z5J4zxnsykNWXeAfS0GhU4oK0GJFa5qca9HhgzWx/34=";
-+    hash = "sha256-xLTMdyFyZGlnhuZ1iOg8Tgm7aLijg5lceJxgLdEHw+Q=";
-   };
- 
-   nativeBuildInputs = with ocamlPackages; [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385880`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- eliot-tree
+- eliot-tree.dist
+- python312Packages.eliot
+- python312Packages.eliot.dist
+- python313Packages.eliot
+- python313Packages.eliot.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- eliot-tree
+- eliot-tree.dist
+- python312Packages.eliot
+- python312Packages.eliot.dist
+- python313Packages.eliot
+- python313Packages.eliot.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- eliot-tree
+- eliot-tree.dist
+- python312Packages.eliot
+- python312Packages.eliot.dist
+- python313Packages.eliot
+- python313Packages.eliot.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- eliot-tree
+- eliot-tree.dist
+- python312Packages.eliot
+- python312Packages.eliot.dist
+- python313Packages.eliot
+- python313Packages.eliot.dist

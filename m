@@ -1,33 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-python.python: 2025.1.2025021102 -> 2024.15.2024091301
-Date: Fri, 28 Feb 2025 20:47:06 +0000
-Message-ID: <385894.patch.d10f1e27386d@nixpkgs.nixlore.dev>
-In-Reply-To: <385894@nixpkgs.nixlore.dev>
-References: <385894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_32: 1.32.1 -> 1.32.2
+Date: Fri, 28 Feb 2025 20:47:52 +0000
+Message-ID: <385771.c2691520004@nixpkgs.nixlore.dev>
+In-Reply-To: <385771@nixpkgs.nixlore.dev>
+References: <385771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385894/commits/d10f1e27386d6c3b83ab4ff1b01338b9af2fa7c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385771#issuecomment-2691520004
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/ms-python.python/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
-index aeddb79a2792..19f8a59e37ec 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
-@@ -21,8 +21,8 @@ vscode-utils.buildVscodeMarketplaceExtension rec {
-   mktplcRef = {
-     name = "python";
-     publisher = "ms-python";
--    version = "2025.1.2025021102";
--    hash = "sha256-qXQrBEKzZthZu1fdnRJXjryyHjpcxJA4c5LrhOI3deM=";
-+    version = "2024.15.2024091301";
-+    hash = "sha256-MB8Vq2rjO37yW3Zh+f8ek/yz0qT+ZYHn/JnF5ZA6CXQ=";
-   };
- 
-   buildInputs = [ icu ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385771`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- k3s (k3s_1_32)

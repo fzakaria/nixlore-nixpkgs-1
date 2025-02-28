@@ -1,55 +1,44 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] llvmPackages_20.libc-full: fix building
-Date: Fri, 28 Feb 2025 02:22:59 +0000
-Message-ID: <385706.patch.14647cefc084@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] llvmPackages_20.libc-full: fix infinite recursion with pkgsLLVMLibc in cmake & python3
+Date: Fri, 28 Feb 2025 02:23:00 +0000
+Message-ID: <385706.patch.bf31adf9adef@nixpkgs.nixlore.dev>
 In-Reply-To: <385706@nixpkgs.nixlore.dev>
 References: <385706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385706/commits/14647cefc084282ea02fb4d5c1b896960533962c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385706/commits/bf31adf9adef8c165b6d61b33aab495288563001
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/llvm/common/libc/default.nix    | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ pkgs/development/compilers/llvm/common/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/compilers/llvm/common/libc/default.nix b/pkgs/development/compilers/llvm/common/libc/default.nix
-index 6ccc7e44ff61..6e54fef55d9b 100644
---- a/pkgs/development/compilers/llvm/common/libc/default.nix
-+++ b/pkgs/development/compilers/llvm/common/libc/default.nix
-@@ -46,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
-   outputs = [ "out" ] ++ (lib.optional isFullBuild "dev");
+diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+index 225abc626e42..5cf68c1dd695 100644
+--- a/pkgs/development/compilers/llvm/common/default.nix
++++ b/pkgs/development/compilers/llvm/common/default.nix
+@@ -14,6 +14,7 @@
+   overrideCC,
+   wrapCCWith,
+   wrapBintoolsWith,
++  buildPackages,
+   buildLlvmTools, # tools, but from the previous stage, for cross
+   targetLlvmLibraries, # libraries, but from the next stage, for cross
+   targetLlvm,
+@@ -576,6 +577,13 @@ let
+           # Use clang due to "gnu::naked" not working on aarch64.
+           # Issue: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=77882
+           stdenv = overrideCC stdenv buildLlvmTools.clangNoLibcNoRt;
++          cmake =
++            if stdenv.targetPlatform.libc == "llvm" then buildPackages.cmakeMinimal else buildPackages.cmake;
++          python3 =
++            if stdenv.targetPlatform.libc == "llvm" then
++              buildPackages.python3Minimal
++            else
++              buildPackages.python3;
+         };
  
-   postUnpack = lib.optionalString isFullBuild ''
-+    chmod +w $sourceRoot/../$pname/utils/hdrgen
-     patchShebangs $sourceRoot/../$pname/utils/hdrgen/main.py
-     chmod +x $sourceRoot/../$pname/utils/hdrgen/main.py
-   '';
-@@ -65,10 +66,20 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   libc = if (!isFullBuild) then stdenv.cc.libc else null;
- 
--  cmakeFlags = [
--    (lib.cmakeBool "LLVM_LIBC_FULL_BUILD" isFullBuild)
--    (lib.cmakeFeature "LLVM_ENABLE_RUNTIMES" "libc")
--  ];
-+  cmakeFlags =
-+    [
-+      (lib.cmakeBool "LLVM_LIBC_FULL_BUILD" isFullBuild)
-+      (lib.cmakeFeature "LLVM_ENABLE_RUNTIMES" "libc")
-+      # Tests requires the host to have a libc.
-+      (lib.cmakeBool "LLVM_INCLUDE_TESTS" (stdenv.cc.libc != null))
-+    ]
-+    ++ lib.optional (isFullBuild && stdenv.cc.libc == null) [
-+      # CMake runs a check to see if the compiler works.
-+      # This includes including headers which requires a libc.
-+      # Skip these checks because a libc cannot be used when one doesn't exist.
-+      (lib.cmakeBool "CMAKE_C_COMPILER_WORKS" true)
-+      (lib.cmakeBool "CMAKE_CXX_COMPILER_WORKS" true)
-+    ];
- 
-   # For the update script:
-   passthru = {
+         libc = if stdenv.targetPlatform.libc == "llvm" then libraries.libc-full else libraries.libc-overlay;

@@ -1,15 +1,38 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/59] rPackages.graper: fix build (#388516)
-Date: Fri, 28 Feb 2025 22:53:10 +0000
-Message-ID: <385925.patch.a59cbcfc9dfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/59] rPackages.findpython: add nixpkgs python to list of python_cmds
+Date: Fri, 28 Feb 2025 22:53:11 +0000
+Message-ID: <385925.patch.e9b2dfbb550b@nixpkgs.nixlore.dev>
 In-Reply-To: <385925@nixpkgs.nixlore.dev>
 References: <385925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385925/commits/a59cbcfc9dfbf76b10803dc46e66fe6727f59410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385925/commits/e9b2dfbb550b0df383dcbbb27fbba494e66b6c35
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a59cbcfc9dfbf76b10803dc46e66fe6727f59410 is a merge and has no patch of its own.]
+---
+ pkgs/development/r-modules/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index fc1a05996893..2322f0b02d23 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -1123,6 +1123,15 @@ let
+         '';
+     });
+ 
++    findpython = old.findpython.overrideAttrs (attrs: {
++      postPatch = ''
++        substituteInPlace "R/find_python_cmd.r" \
++          --replace-fail 'python_cmds[which(python_cmds != "")]' \
++          'python_cmds <- c(python_cmds, file.path("${lib.getBin pkgs.python3}", "bin", "python3"))
++           python_cmds[which(python_cmds != "")]'
++      '';
++    });
++
+     alcyon = old.alcyon.overrideAttrs (attrs: {
+       configureFlags = [
+         "--enable-force-openmp"

@@ -1,10 +1,12 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas.gerbet@enalean.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fleetctl: init at 4.64.1
-Date: Fri, 28 Feb 2025 17:08:46 +0000
-Message-ID: <385845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fleetctl: init at 4.64.1
+Date: Fri, 28 Feb 2025 17:08:47 +0000
+Message-ID: <385845.patch.6d116c0603cc@nixpkgs.nixlore.dev>
+In-Reply-To: <385845@nixpkgs.nixlore.dev>
+References: <385845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385845/commits/6d116c0603cc1060d5931c42c5a3fa8bec630923
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,63 @@ Content-Transfer-Encoding: 8bit
 https://fleetdm.com/guides/fleetctl
 
 CLI tool for interacting with FleetDM.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fl/fleetctl/package.nix | 49 ++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/fl/fleetctl/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385845
-base-commit: 428ea92d25bc68cd76e95d92c1093125b05df366
+diff --git a/pkgs/by-name/fl/fleetctl/package.nix b/pkgs/by-name/fl/fleetctl/package.nix
+new file mode 100644
+index 000000000000..17f8b940a8c3
+--- /dev/null
++++ b/pkgs/by-name/fl/fleetctl/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  writableTmpDirAsHomeHook,
++  versionCheckHook,
++  stdenv,
++}:
++
++buildGoModule rec {
++  pname = "fleectl";
++  version = "4.64.1";
++
++  src = fetchFromGitHub {
++    owner = "fleetdm";
++    repo = "fleet";
++    tag = "fleet-v${version}";
++    hash = "sha256-cZ0YTFcyPt7NMZUDZCdlVPTuhwRy7mTp7JCdINqiwOM=";
++  };
++  vendorHash = "sha256-gFAotYho18Jn8MaFK6ShoMA1VLXVENcrASvHWZGFOFg=";
++
++  subPackages = [
++    "cmd/fleetctl"
++  ];
++
++  ldflags = [
++    "-X github.com/fleetdm/fleet/v4/server/version.appName=${pname}"
++    "-X github.com/fleetdm/fleet/v4/server/version.version=${version}"
++  ];
++
++  nativeCheckInputs = [
++    writableTmpDirAsHomeHook
++    versionCheckHook
++  ];
++
++  # Try to access /var/empty/.goquery/history subfolders
++  doCheck = !stdenv.hostPlatform.isDarwin;
++
++  meta = {
++    homepage = "https://github.com/fleetdm/fleet";
++    changelog = "https://github.com/fleetdm/fleet/releases/tag/fleet-v${version}";
++    description = "CLI tool for managing Fleet";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      lesuisse
++    ];
++    mainProgram = "fleetctl";
++  };
++}

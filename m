@@ -1,21 +1,26 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsLLVM.firefox-unwrapped
-Date: Fri, 28 Feb 2025 00:01:01 +0000
-Message-ID: <385466.c2689381043@nixpkgs.nixlore.dev>
-In-Reply-To: <385466@nixpkgs.nixlore.dev>
-References: <385466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdq: init at 0.3.1
+Date: Fri, 28 Feb 2025 00:03:23 +0000
+Message-ID: <385510.c2689383841@nixpkgs.nixlore.dev>
+In-Reply-To: <385510@nixpkgs.nixlore.dev>
+References: <385510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385466#issuecomment-2689381043
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385510#issuecomment-2689383841
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A temporary fix for the C++ stdlib issue has been to set:
-```
-HOST_CXXSTDLIB=c++
-TARGET_CXXSTDLIB=c++
-```
+## `nixpkgs-review` result
 
-Another issue has cropped up as https://bugzilla.mozilla.org/show_bug.cgi?id=1951010.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385510`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mdq

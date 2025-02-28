@@ -1,84 +1,49 @@
-From: "Doosty" <Doosty@users.noreply.github.com>
+From: "lylythechosenone" <lylythechosenone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uwsm: stop propagating wrapped tools
-Date: Fri, 28 Feb 2025 23:28:31 +0000
-Message-ID: <385933.c2691713781@nixpkgs.nixlore.dev>
-In-Reply-To: <385933@nixpkgs.nixlore.dev>
-References: <385933@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_bettercap:_2.32.0_=E2=86=92_2.41.0?=
+Date: Fri, 28 Feb 2025 23:28:38 +0000
+Message-ID: <385937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385933#issuecomment-2691713781
-X-GitHub-Login: Doosty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385937
+X-GitHub-Login: lylythechosenone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested and working.
+Update `bettercap` to 2.41.0 (from 2.32.0)
 
-What i did:
-- fetched your nixpkgs fork as a flake input
-- created nixpkgs overlay that replaced my uwsm with the one from your fork
-- rebuilt my system and tested with the following commands:
-```sh
-# this shows that previously all the propagatedInputs were in my PATH
-❯ echo "$PATH" | tr ':' '\n'
-/home/blazp/.config/carapace/bin
-/run/wrappers/bin
-/home/blazp/.local/share/flatpak/exports/bin
-/var/lib/flatpak/exports/bin
-/home/blazp/.nix-profile/bin
-/home/blazp/.local/state/nix/profile/bin
-/etc/profiles/per-user/blazp/bin
-/nix/var/nix/profiles/default/bin
-/run/current-system/sw/bin
-/nix/store/8qp4dnhf02xg43c3yrqc63ivhxwhk950-util-linux-2.40.4-bin/bin
-/nix/store/x9xiy1gq0l1bvhklp4v73lcd8ilidc7d-newt-0.52.24/bin
-/nix/store/9saxpxh61mqd03vl0n7a998qf8l87l06-libnotify-0.8.3/bin
-/nix/store/4k90qpzh1a4sldhnf7cxwkm9c0agq4fp-bash-interactive-5.2p37/bin
-/nix/store/83a0wfzmb0v5bzr5bv0zvx14g733x3dv-systemd-257.2/bin
-/nix/store/9f05pgmsqwyf1nwvqm94da1p4bx5xdp4-python3-3.12.9-env/bin
-/nix/store/0cdc1p45p88kr1x3mkwp04fz894gp9az-dmenu-5.3/bin
-/home/blazp/.local/bin
+[changelog](https://github.com/bettercap/bettercap/releases/tag/v2.41.0)
 
-# now reload the shell
-❯ su myuser
-Password:
+## Things done
 
-# the propagatedInputs are gone
-❯ echo "$PATH" | tr ':' '\n'
-/home/blazp/.config/carapace/bin
-/run/wrappers/bin
-/home/blazp/.local/share/flatpak/exports/bin
-/var/lib/flatpak/exports/bin
-/home/blazp/.nix-profile/bin
-/nix/profile/bin
-/home/blazp/.local/state/nix/profile/bin
-/etc/profiles/per-user/blazp/bin
-/nix/var/nix/profiles/default/bin
-/run/current-system/sw/bin
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-# UWSM still works
-❯ uwsm --help
-usage: .uwsm-wrapped [-h] {subcommand} ...
+---
 
-Universal Wayland Session Manager.
+Add a :+1: [reaction] to [pull requests you find important].
 
-Launches arbitrary wayland compositor via a set of systemd user units to provide graphical user session with environment management, XDG autostart support,
-scoped application launch helpers, clean shutdown.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-options:
-  -h, --help    show this help message and exit
-
-Action subcommands:
-  {subcommand}
-    select      Select default compositor entry
-    start       Start compositor
-    stop        Stop compositor
-    finalize    Export variables from compositor, notify systemd of unit startup.
-    app         Application unit launcher
-    check       Performs state checks
-    aux         Auxiliary functions
-
-See "uwsm {subcommand} -h" for further help on each subcommand.
-
-See "man uwsm" for more detailed info on integration and operation.
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385937
+base-commit: 65e806326eb069eddc8641a7ef9af47d52192e3c

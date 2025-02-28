@@ -1,26 +1,27 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mdq: init at 0.3.1
-Date: Fri, 28 Feb 2025 00:03:23 +0000
-Message-ID: <385510.c2689383841@nixpkgs.nixlore.dev>
-In-Reply-To: <385510@nixpkgs.nixlore.dev>
-References: <385510@nixpkgs.nixlore.dev>
+Date: Fri, 28 Feb 2025 00:03:41 +0000
+Message-ID: <385510.rc1974517249@nixpkgs.nixlore.dev>
+In-Reply-To: <385510.patch.635c44c48fa0@nixpkgs.nixlore.dev>
+References: <385510@nixpkgs.nixlore.dev> <385510.patch.635c44c48fa0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385510#issuecomment-2689383841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385510#discussion_r1974517249
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/md/mdq/package.nix b/pkgs/by-name/md/mdq/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    repo = "mdq";
+> +    tag = "v${version}";
+> +    hash = "sha256-0KymmQ6uCViwB2TJ0Uj6dxaH26qbtvZ30hmzb+HwEuc=";
+> +  };
+> +
+> +  useFetchCargoVendor = true;
+> +  cargoHash = "sha256-PJW4ByZ19jqQl6Yj07Shtnnd0x66BWz32A/P7oWUZbM=";
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385510`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mdq
+add versionCheckHook

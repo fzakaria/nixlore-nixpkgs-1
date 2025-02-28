@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ibrokemypie" <ibrokemypie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sweethome3d: add darwin support
-Date: Thu, 27 Feb 2025 14:34:29 +0000
-Message-ID: <375760.merged.1740666869@nixpkgs.nixlore.dev>
-In-Reply-To: <375760@nixpkgs.nixlore.dev>
-References: <375760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prettier-plugin-sql-cst: init at 0.12.2
+Date: Fri, 28 Feb 2025 01:02:36 +0000
+Message-ID: <376044.c2689465375@nixpkgs.nixlore.dev>
+In-Reply-To: <376044@nixpkgs.nixlore.dev>
+References: <376044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375760
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376044#issuecomment-2689465375
+X-GitHub-Login: ibrokemypie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0454e85185282cd525be6424d2106d89986dc045.
+rebased to resolve merge conflict with maintainers list, but unless this gets merged new conflicts will just continue to crop up as master gets developed. 
+
+will this be merged? or should I just close the PR?

@@ -1,128 +1,133 @@
 From: "daspk04" <dpratyush.k@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] shark: init at 4.0-unstable-2024-05-25
-Date: Sat, 01 Mar 2025 09:50:29 +0000
-Message-ID: <386032.patch.1a9a49498d73@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] otb: init at 9.0.0
+Date: Sat, 01 Mar 2025 09:50:30 +0000
+Message-ID: <386032.patch.668987aee90e@nixpkgs.nixlore.dev>
 In-Reply-To: <386032@nixpkgs.nixlore.dev>
 References: <386032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386032/commits/1a9a49498d73ff7809b2b5a7a5ab4c8629c86635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386032/commits/668987aee90e56958f17ee87d59ac669ed1919b2
 X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* init at an unstable version based on commit on 2024-05-25 as no more official release from 4.0.1 onwards.
 ---
- pkgs/by-name/sh/shark/package.nix             | 52 +++++++++++++++++++
- .../sh/shark/shark-1-disable-hdf5-all.diff    | 21 ++++++++
- .../shark/shark-2-ext-num-literals-all.diff   | 13 +++++
- 3 files changed, 86 insertions(+)
- create mode 100644 pkgs/by-name/sh/shark/package.nix
- create mode 100644 pkgs/by-name/sh/shark/shark-1-disable-hdf5-all.diff
- create mode 100644 pkgs/by-name/sh/shark/shark-2-ext-num-literals-all.diff
+ pkgs/by-name/ot/otb/package.nix | 108 ++++++++++++++++++++++++++++++++
+ 1 file changed, 108 insertions(+)
+ create mode 100644 pkgs/by-name/ot/otb/package.nix
 
-diff --git a/pkgs/by-name/sh/shark/package.nix b/pkgs/by-name/sh/shark/package.nix
+diff --git a/pkgs/by-name/ot/otb/package.nix b/pkgs/by-name/ot/otb/package.nix
 new file mode 100644
-index 000000000000..0400abbe2f02
+index 000000000000..8e5e4dbd76aa
 --- /dev/null
-+++ b/pkgs/by-name/sh/shark/package.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/by-name/ot/otb/package.nix
+@@ -0,0 +1,108 @@
 +{
-+  lib,
-+  boost,
 +  cmake,
++  callPackage,
 +  fetchFromGitHub,
-+  openssl,
++  makeWrapper,
++  lib,
 +  stdenv,
++  swig,
++  which,
++  boost,
++  curl,
++  gdal,
++  libsvm,
++  libgeotiff,
++  muparser,
++  muparserx,
++  opencv,
++  perl,
++  python3,
++  shark,
++  tinyxml,
++  enableFeatureExtraction ? true,
++  enableHyperspectral ? true,
++  enableLearning ? true,
++  enableMiscellaneous ? true,
 +  enableOpenMP ? false,
++  enablePython ? true,
++  extraPythonPackages ? ps: with ps; [ ],
++  enableRemote ? true,
++  enableSAR ? true,
++  enableSegmentation ? true,
++  enableStereoProcessing ? true,
 +}:
++let
++  inherit (lib) optionalString optionals optional;
++  pythonInputs =
++    optionals enablePython (with python3.pkgs; [ numpy ]) ++ (extraPythonPackages python3.pkgs);
++
++  otb-itk = callPackage ./itk_4_13/package.nix { };
++  otb-shark = shark.override { enableOpenMP = enableOpenMP; };
++
++in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "shark";
-+  version = "4.0-unstable-2024-05-25";
++  pname = "otb";
++  version = "9.0.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "Shark-ML";
-+    repo = "Shark";
-+    rev = "16a7cecf1c012ceaa406e3a5af54d1a6a47d5cda";
-+    hash = "sha256-xwniI2+Kry04zQqlYjMTp60O6YLibFy+Q/2CY0PHpqs=";
++    owner = "orfeotoolbox";
++    repo = "otb";
++    tag = finalAttrs.version;
++    hash = "sha256-Ut2aimQL6Reg62iceoaM7/nRuEV8PBWtOK7KFHKp0ws=";
 +  };
 +
-+  # https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/tree/develop/SuperBuild/patches/SHARK?ref_type=heads
-+  # patch of hdf5 seems to be not needed based on latest master branch of shark as HDF5 has been removed
-+  # c.f https://github.com/Shark-ML/Shark/commit/221c1f2e8abfffadbf3c5ef7cf324bc6dc9b4315
-+  patches = [ ./shark-2-ext-num-literals-all.diff ];
-+
-+  # https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/blob/develop/SuperBuild/CMake/External_shark.cmake?ref_type=heads
-+  cmakeFlags =
-+    [
-+      (lib.cmakeBool "BUILD_SHARED_LIBS" true)
-+      (lib.cmakeBool "BUILD_EXAMPLES" false)
-+      (lib.cmakeBool "BUILD_DOCS" false)
-+      (lib.cmakeBool "BUILD_TESTING" false)
-+      (lib.cmakeBool "ENABLE_CBLAS" false)
-+    ]
-+    ++ lib.optionals (!enableOpenMP) [
-+      (lib.cmakeBool "ENABLE_OPENMP" false)
-+    ];
-+
-+  buildInputs = [
-+    boost
-+    openssl
++  nativeBuildInputs = [
++    cmake
++    makeWrapper
++    swig
++    which
 +  ];
 +
-+  nativeBuildInputs = [ cmake ];
++  # https://www.orfeo-toolbox.org/CookBook/CompilingOTBFromSource.html#native-build-with-system-dependencies
++  # activates all modules and python by default
++  cmakeFlags =
++    optional enableFeatureExtraction (lib.cmakeBool "OTB_BUILD_FeaturesExtraction" true)
++    ++ optional enableHyperspectral (lib.cmakeBool "OTB_BUILD_Hyperspectral" true)
++    ++ optional enableLearning (lib.cmakeBool "OTB_BUILD_Learning" true)
++    ++ optional enableMiscellaneous (lib.cmakeBool "OTB_BUILD_Miscellaneous" true)
++    ++ optional enableOpenMP (lib.cmakeBool "OTB_USE_OPENMP" true)
++    ++ optional enableRemote (lib.cmakeBool "OTB_BUILD_RemoteModules" true)
++    ++ optional enableSAR (lib.cmakeBool "OTB_BUILD_SAR" true)
++    ++ optional enableSegmentation (lib.cmakeBool "OTB_BUILD_Segmentation" true)
++    ++ optional enableStereoProcessing (lib.cmakeBool "OTB_BUILD_StereoProcessing" true)
++    ++ optional enablePython (lib.cmakeBool "OTB_WRAP_PYTHON" true)
++    ++ optional finalAttrs.doInstallCheck (lib.cmakeBool "BUILD_TESTING" true);
++
++  propagatedBuildInputs = [
++    boost
++    curl
++    gdal
++    libgeotiff
++    libsvm
++    muparser
++    muparserx
++    opencv
++    otb-itk
++    otb-shark
++    perl
++    swig
++    tinyxml
++  ] ++ optionals enablePython ([ python3 ] ++ pythonInputs);
++
++  doInstallCheck = true;
++
++  pythonPath = optionals enablePython pythonInputs;
++
++  postInstall = ''
++    wrapProgram $out/bin/otbcli \
++    --set OTB_INSTALL_DIR "$out" \
++    --set OTB_APPLICATION_PATH "$out/lib/otb/applications"
++  '';
 +
 +  meta = {
-+    description = "Fast, modular, general open-source C++ machine learning library";
-+    homepage = "https://shark-ml.github.io/Shark/";
-+    license = lib.licenses.lgpl3Only;
++    description = "Open Source processing of remote sensing images";
++    homepage = "https://www.orfeo-toolbox.org/";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ daspk04 ];
 +  };
 +})
-diff --git a/pkgs/by-name/sh/shark/shark-1-disable-hdf5-all.diff b/pkgs/by-name/sh/shark/shark-1-disable-hdf5-all.diff
-new file mode 100644
-index 000000000000..e7fba1953d4d
---- /dev/null
-+++ b/pkgs/by-name/sh/shark/shark-1-disable-hdf5-all.diff
-@@ -0,0 +1,21 @@
-+diff -burN Shark.orig/CMakeLists.txt Shark/CMakeLists.txt
-+--- Shark.orig/CMakeLists.txt	2016-09-02 17:04:54.000000000 +0200
-++++ Shark/CMakeLists.txt	2017-07-31 16:41:18.563473752 +0200
-+@@ -194,6 +194,8 @@
-+ #####################################################################
-+ #           HDF5 configuration
-+ #####################################################################
-++option(ENABLE_HDF5 "Use HDF5" ON)
-++if(ENABLE_HDF5)
-+ find_package(HDF5 COMPONENTS C CXX HL QUIET)
-+ mark_as_advanced(HDF5_DIR)
-+ if(HDF5_FOUND)
-+@@ -215,7 +217,7 @@
-+ else()
-+ 	message(STATUS "HDF5 not found, skip")
-+ endif()
-+-
-++endif() #ENABLE_HDF5
-+ #####################################################################
-+ #           ATLAS configuration
-+ #####################################################################
-diff --git a/pkgs/by-name/sh/shark/shark-2-ext-num-literals-all.diff b/pkgs/by-name/sh/shark/shark-2-ext-num-literals-all.diff
-new file mode 100644
-index 000000000000..0b964c1b9ada
---- /dev/null
-+++ b/pkgs/by-name/sh/shark/shark-2-ext-num-literals-all.diff
-@@ -0,0 +1,13 @@
-+diff -burN Shark.orig/CMakeLists.txt Shark/CMakeLists.txt
-+--- Shark.orig/CMakeLists.txt	2018-02-05 18:04:58.012612932 +0100
-++++ Shark/CMakeLists.txt	2018-02-05 18:20:50.032233165 +0100
-+@@ -415,6 +415,9 @@
-+ #####################################################################
-+ #                       General Path settings
-+ #####################################################################
-++if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
-++  add_definitions(-fext-numeric-literals)
-++endif()
-+ include_directories( ${shark_SOURCE_DIR}/include )
-+ include_directories( ${shark_BINARY_DIR}/include )
-+ add_subdirectory( include )

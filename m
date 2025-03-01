@@ -1,48 +1,62 @@
-From: "DrVoidest" <DrVoidest@users.noreply.github.com>
+From: "Dr. Void" <dr.void_industries@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Abnes-font: init 1.0.0
-Date: Sat, 01 Mar 2025 22:25:25 +0000
-Message-ID: <386241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] Abnes-font: init 1.0.0
+Date: Sat, 01 Mar 2025 22:25:26 +0000
+Message-ID: <386241.patch.1a5bf33610b7@nixpkgs.nixlore.dev>
+In-Reply-To: <386241@nixpkgs.nixlore.dev>
+References: <386241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386241/commits/1a5bf33610b7f2f79f6d6441e279bd1ff28dc068
 X-GitHub-Login: DrVoidest
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://177studio.com/product/abnes-elegant-sans-serif-font/
-A sci-fi font, perfect for a lock screen or other locations where a decorative font is desired.  Tested by building on local system and ensuring apps could find the font.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [X] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/abnes-font/default.nix | 37 ++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/data/fonts/abnes-font/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386241
-base-commit: 616bf7f312300e2acdc202d55c0a2b0edccead76
+diff --git a/pkgs/data/fonts/abnes-font/default.nix b/pkgs/data/fonts/abnes-font/default.nix
+new file mode 100644
+index 000000000000..8879605ed9be
+--- /dev/null
++++ b/pkgs/data/fonts/abnes-font/default.nix
+@@ -0,0 +1,37 @@
++{ 
++  stdenvNoCC,
++  fetchzip,
++  lib,
++}:
++stdenvNoCC.mkDerivation {
++  pname = "abnes-font";
++  version = "1.0.0";
++  
++  src = fetchzip {
++    url = "https://fonts.resourceboy.com/file/rb-fonts/2024/08/58962/Abnes-Font.zip";
++    hash = "sha256-x/AhooCW0+JF66kNaY96iB3+HpAd+l6QJ3bDZxf1xXk=";
++    stripRoot = false;
++  };
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm644 $src/*.ttf -t $out/share/fonts/truetype
++    install -Dm644 $src/*.otf -t $out/share/fonts/opentype
++
++    cp -p $src/Misc/License.txt $out/
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Abnes Font made by 177 Studio free only for indivduals";
++    homepage = "https://177studio.com/product/abnes-elegant-sans-serif-font/"; 
++    license = lib.licenses.unfreeRedistributable;
++    platforms = lib.platforms.all; 
++    maintainers = with lib.maintainers; [
++      DrVoidest
++    ];
++  };
++}

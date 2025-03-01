@@ -1,22 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dump1090-fa: init
-Date: Sat, 01 Mar 2025 10:30:07 +0000
-Message-ID: <381375.rc1976382544@nixpkgs.nixlore.dev>
-In-Reply-To: <381375.patch.cc93e4f438d0@nixpkgs.nixlore.dev>
-References: <381375@nixpkgs.nixlore.dev> <381375.patch.cc93e4f438d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mwxml: 0.3.4 -> 0.3.5
+Date: Sat, 01 Mar 2025 14:05:51 +0000
+Message-ID: <381522.rc1976426315@nixpkgs.nixlore.dev>
+In-Reply-To: <381522.patch.875148c924ab@nixpkgs.nixlore.dev>
+References: <381522@nixpkgs.nixlore.dev> <381522.patch.875148c924ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381375#discussion_r1976382544
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381522#discussion_r1976426315
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -332,6 +332,7 @@ mapAliases {
->    dtv-scan-tables_tvheadend = dtv-scan-tables; # Added 2023-03-03
->    du-dust = dust; # Added 2024-01-19
->    dump1090 = dump1090-fa; # Added 2024-02-12
-> +  dwfv = throw "'dwfv' has been removed due to lack of upstream maintenance";
+> diff --git a/pkgs/development/python-modules/mwxml/default.nix b/pkgs/development/python-modules/mwxml/default.nix
+> @@ -12,23 +11,14 @@
+> [...]
+> +    hash = "sha256-K/5c6BfX2Jo/jcKhCa3hCQ8PtWzqSFZ8xFqe1R/CSEs=";
+>    };
+>  
+> -  patches = [
+> -    # https://github.com/mediawiki-utilities/python-mwxml/pull/21
+> -    (fetchpatch2 {
+> -      name = "nose-to-pytest.patch";
+> -      url = "https://github.com/mediawiki-utilities/python-mwxml/compare/2b477be6aa9794064d03b5be38c7759d1570488b...71bbfd2b309e0720a34a4e783b71169aebc571ef.patch";
 
-This is removed in the first commit, added back in the second. Please move the addition back into the first commit.
+(note for next time: when using `fetchpatch2` with Github urls, you must add `?full_index=1` to get a stable hash)

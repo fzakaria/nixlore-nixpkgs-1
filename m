@@ -1,19 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: move to by-name
-Date: Sat, 01 Mar 2025 23:18:30 +0000
-Message-ID: <386253.c2692464834@nixpkgs.nixlore.dev>
-In-Reply-To: <386253@nixpkgs.nixlore.dev>
-References: <386253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dukpy: mark as broken on clang
+Date: Sat, 01 Mar 2025 23:19:21 +0000
+Message-ID: <386247.merged.1740871161@nixpkgs.nixlore.dev>
+In-Reply-To: <386247@nixpkgs.nixlore.dev>
+References: <386247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386253#issuecomment-2692464834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386247
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I thought manual by-name migrations should not be performed: did something change in the policy?
-
-Yes, I remember seeing infinisil green-lighting the manual moves to `by-name`.
-Some people have already merged more or less "big" treewide migrations.
-Also several PRs moving individual packages have been merged too.
+Merged into master as b32bb86a454fcb9ea5205bbbe1f0342f8e6de746.

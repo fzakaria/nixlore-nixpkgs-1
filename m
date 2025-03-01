@@ -1,13 +1,13 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] part-db: init at 1.14.5
-Date: Fri, 28 Feb 2025 18:08:40 +0000
-Message-ID: <365249.rc1975834436@nixpkgs.nixlore.dev>
+Date: Sat, 01 Mar 2025 16:52:44 +0000
+Message-ID: <365249.rc1976453360@nixpkgs.nixlore.dev>
 In-Reply-To: <365249.rc1975758671@nixpkgs.nixlore.dev>
 References: <365249@nixpkgs.nixlore.dev> <365249.rc1975758671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365249#discussion_r1975834436
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365249#discussion_r1976453360
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    let
 > +      phpEnv = cfg.phpPackage.buildEnv {
 
-how? I tried to manipulate the default with buildEnv, but this didn't work
+We could use apply like https://github.com/NixOS/nixpkgs/blob/c3bb7450f2be4c01acc9d1b3e2ff45b7a21cd584/nixos/modules/services/misc/paperless.nix#L209

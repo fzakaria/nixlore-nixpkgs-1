@@ -1,88 +1,83 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.mwcli: drop (unmaintained)
-Date: Sat, 01 Mar 2025 14:32:53 +0000
-Message-ID: <386111.patch.f1392e695aef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.para: drop (unmaintained)
+Date: Sat, 01 Mar 2025 14:32:54 +0000
+Message-ID: <386111.patch.9672cba62203@nixpkgs.nixlore.dev>
 In-Reply-To: <386111@nixpkgs.nixlore.dev>
 References: <386111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386111/commits/f1392e695aeff1c4cc917e98d004542cfe3609bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386111/commits/9672cba62203b206f4e24020e05b14b0a7346a58
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mwcli/default.nix          | 36 -------------------
+ .../python-modules/para/default.nix           | 31 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 38 deletions(-)
- delete mode 100644 pkgs/development/python-modules/mwcli/default.nix
+ 3 files changed, 1 insertion(+), 33 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/para/default.nix
 
-diff --git a/pkgs/development/python-modules/mwcli/default.nix b/pkgs/development/python-modules/mwcli/default.nix
+diff --git a/pkgs/development/python-modules/para/default.nix b/pkgs/development/python-modules/para/default.nix
 deleted file mode 100644
-index 9c644cf9c41b..000000000000
---- a/pkgs/development/python-modules/mwcli/default.nix
+index f34260bf1531..000000000000
+--- a/pkgs/development/python-modules/para/default.nix
 +++ /dev/null
-@@ -1,36 +0,0 @@
+@@ -1,31 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
 -  fetchPypi,
--  docopt,
--  para,
+-  pytestCheckHook,
+-  setuptools,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "mwcli";
--  version = "0.0.3";
--  format = "setuptools";
+-  pname = "para";
+-  version = "0.0.8";
+-  pyproject = true;
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    hash = "sha256-ADMb0P8WtXIcnGJ02R4l/TVfRewHc8ig45JurAWHGaA=";
+-    hash = "sha256-RsMjKunY6p2IbP0IzdESiSICvthkX0C2JVWXukz+8hc=";
 -  };
 -
--  # Prevent circular dependency
--  pythonRemoveDeps = [ "mwxml" ];
+-  build-system = [ setuptools ];
 -
--  propagatedBuildInputs = [
--    docopt
--    para
--  ];
+-  nativeCheckInputs = [ pytestCheckHook ];
 -
--  # Tests require mwxml which itself depends on this package (circular dependency)
--  doCheck = false;
+-  pythonImportsCheck = [ "para" ];
 -
--  meta = with lib; {
--    description = "Set of helper functions and classes for mediawiki-utilities command-line utilities";
--    homepage = "https://github.com/mediawiki-utilities/python-mwcli";
--    license = licenses.mit;
--    maintainers = with maintainers; [ GaetanLepage ];
+-  meta = {
+-    description = "Set utilities that ake advantage of python's 'multiprocessing' module to distribute CPU-intensive tasks";
+-    homepage = "https://pypi.org/project/para";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ GaetanLepage ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 23ae502df25c..d93c451bf2c6 100644
+index d93c451bf2c6..d4803a5ee2bc 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -389,6 +389,7 @@ mapAliases ({
-   mrkd = throw "mrkd has been promoted to a top-level attribute name: `pkgs.mrkd`"; # added 2023-08-01
-   multi_key_dict = multi-key-dict; # added 2023-11-05
-   mutmut = throw "mutmut has been promoted to a top-level attribute name: `pkgs.mutmut`"; # added 2022-10-02
-+  mwcli = throw "mwcli has been removed because it is unmaintained"; # added 2025-03-01
-   n3fit = throw "n3fit has been removed since it relies on a dependency that was removed"; # added 2024-08-24
-   nbmerge = throw "nbmerge has moved to pkgs.nbmerge"; # added 2024-07-05
-   mypy-boto3-alexaforbusiness = throw "mypy-boto3-alexaforbusiness was removed because it is unmaintained"; # added 2024-09-04
+@@ -435,6 +435,7 @@ mapAliases ({
+   ordereddict = throw "ordereddict has been removed because it is only useful on unsupported python versions."; # added 2022-05-28
+   pafy = throw "pafy has been removed because it is unmaintained and only a dependency of mps-youtube, itself superseded by yewtube"; # Added 2023-01-19
+   pam = python-pam; # added 2020-09-07.
++  para = throw "para has been removed because it is unmaintained"; # added 2025-03-01
+   PasteDeploy = pastedeploy; # added 2021-10-07
+   pathlib = throw "pathlib was removed as it has been integrated in python standard library in version 3.4"; # added 2024-05-13
+   pathpy = path; # added 2022-04-12
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c9f6b609a007..8b9c1b266039 100644
+index 8b9c1b266039..625eb29b5c4e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8748,8 +8748,6 @@ self: super: with self; {
+@@ -10179,8 +10179,6 @@ self: super: with self; {
  
-   mujson = callPackage ../development/python-modules/mujson { };
+   papis-python-rofi = callPackage ../development/python-modules/papis-python-rofi { };
  
--  mwcli = callPackage ../development/python-modules/mwcli { };
+-  para = callPackage ../development/python-modules/para { };
 -
-   mwclient = callPackage ../development/python-modules/mwclient { };
+   paragraphs = callPackage ../development/python-modules/paragraphs { };
  
-   mwdblib = callPackage ../development/python-modules/mwdblib { };
+   parallel-ssh = callPackage ../development/python-modules/parallel-ssh { };

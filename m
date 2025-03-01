@@ -1,25 +1,86 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librsvg: generate loaders.cache even when cross compiling
-Date: Sat, 01 Mar 2025 09:10:43 +0000
-Message-ID: <384957.rc1976370748@nixpkgs.nixlore.dev>
-In-Reply-To: <384957.rc1969621766@nixpkgs.nixlore.dev>
-References: <384957@nixpkgs.nixlore.dev> <384957.rc1969621766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: enable tests
+Date: Sat, 01 Mar 2025 09:24:31 +0000
+Message-ID: <384838.c2692091176@nixpkgs.nixlore.dev>
+In-Reply-To: <384838@nixpkgs.nixlore.dev>
+References: <384838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384957#discussion_r1976370748
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384838#issuecomment-2692091176
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-> @@ -164,6 +161,10 @@ stdenv.mkDerivation (finalAttrs: {
->      # https://gitlab.gnome.org/GNOME/librsvg/-/issues/1150
->      substituteInPlace rsvg/meson.build \
->        --replace-fail 'requires: library_dependencies_sole,' 'requires: [cairo_dep, gio_dep, glib_dep, pixbuf_dep],'
-> +
-> +    # Upstream disables loaders.cache generation when cross-compiling, but unnecessarily so.
-> +    substituteInPlace gdk-pixbuf-loader/meson.build \
-> +      --replace-fail 'meson.is_cross_build()' 'false'
+## `nixpkgs-review` result
 
-To me this looks very similar to https://gitlab.gnome.org/GNOME/librsvg/-/commit/84f24b1f5767f807f8d0442bbf3f149a0defcf78, where at first they had an overly restrictive check, and then loosened it when somebody pointed that out.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 384838`
+
+Logs: https://github.com/MisileLab/nixpkgs-review-gha/actions/runs/13602439731
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- windmill
+
+  :white_check_mark: 9 packages built:
+
+- deno
+- era
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- silverbullet
+
+---
+### `aarch64-linux`
+
+  :x: 10 packages failed to build:
+
+- deno
+- era
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- silverbullet
+- windmill
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 9 packages built:
+
+- deno
+- era
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- silverbullet
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 9 packages built:
+
+- deno
+- era
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- silverbullet

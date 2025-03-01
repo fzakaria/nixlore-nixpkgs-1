@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "kylerisse" <kylerisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapret: 70 -> 70.3
-Date: Sat, 01 Mar 2025 17:52:11 +0000
-Message-ID: <385846.c2692341596@nixpkgs.nixlore.dev>
-In-Reply-To: <385846@nixpkgs.nixlore.dev>
-References: <385846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openrct2: 0.4.19.1 -> 0.4.20, asset fixes and overall cleanup
+Date: Sat, 01 Mar 2025 17:55:02 +0000
+Message-ID: <385785.r2652550779@nixpkgs.nixlore.dev>
+In-Reply-To: <385785@nixpkgs.nixlore.dev>
+References: <385785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385846#issuecomment-2692341596
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385785#pullrequestreview-2652550779
+X-GitHub-Login: kylerisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: kylerisse <kylerisse@users.noreply.github.com>

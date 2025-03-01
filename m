@@ -1,53 +1,64 @@
 From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/incus: add AppArmor rules
-Date: Sat, 01 Mar 2025 10:56:20 +0000
-Message-ID: <386060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/incus: add AppArmor rules to allow access to Nix store
+Date: Sat, 01 Mar 2025 10:56:21 +0000
+Message-ID: <386060.patch.9b7d65ad87ab@nixpkgs.nixlore.dev>
+In-Reply-To: <386060@nixpkgs.nixlore.dev>
+References: <386060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386060/commits/9b7d65ad87ab7423dd2f6d53ce536bd189ef1624
 X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the necessary AppArmor rules when `incusd` tries to extract an image to create a new instance.
-
 Fix #350012
-
-Details can be found [here](https://discuss.linuxcontainers.org/t/creating-new-containers-vms-blocked-by-apparmor-on-nixos/21908/10?u=makisekurisu).
-
-CC @NixOS/lxc @umbra @broizter since I can't select them as reviewers.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/incus.nix | 33 ++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386060
-base-commit: 4024d3c5e719281489a894872137b04304cebcac
+diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
+index c29c3215b722..3c5c7240873b 100644
+--- a/nixos/modules/virtualisation/incus.nix
++++ b/nixos/modules/virtualisation/incus.nix
+@@ -335,7 +335,40 @@ in
+         "lxc-containers".profile = ''
+           include ${cfg.lxcPackage}/etc/apparmor.d/lxc-containers
+         '';
++        "incusd".profile = ''
++          # This profile allows everything and only exists to give the
++          # application a name instead of having the label "unconfined"
++
++          abi <abi/4.0>,
++          include <tunables/global>
++
++          profile incusd ${lib.getExe' config.virtualisation.incus.package "incusd"} flags=(unconfined) {
++            userns,
++            </var/lib/incus/security/apparmor/cache>
++            </var/lib/incus/security/apparmor/profiles>
++
++            # Site-specific additions and overrides. See local/README for details.
++            include if exists <local/incusd>
++          }
++        '';
+       };
++      includes."abstractions/base" =
++        ''
++          # Allow incusd's various AA profiles to load dynamic libraries from Nix store
++          # https://discuss.linuxcontainers.org/t/creating-new-containers-vms-blocked-by-apparmor-on-nixos/21908/6
++          mr /nix/store/*/lib/*.so*,
++          r ${pkgs.stdenv.cc.libc}/lib/gconv/gconv-modules,
++          r ${pkgs.stdenv.cc.libc}/lib/gconv/gconv-modules.d/,
++          r ${pkgs.stdenv.cc.libc}/lib/gconv/gconv-modules.d/gconv-modules-extra.conf,
++
++          # Support use of VM instance
++          mrix ${pkgs.qemu_kvm}/bin/*,
++          k ${OVMF2MB.fd}/FV/*.fd,
++          k ${pkgs.OVMFFull.fd}/FV/*.fd,
++        ''
++        + lib.optionalString pkgs.stdenv.hostPlatform.isx86_64 ''
++          k ${pkgs.seabios-qemu}/share/seabios/bios.bin,
++        '';
+     };
+ 
+     systemd.services.incus = {

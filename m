@@ -1,18 +1,20 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages.tensorrt: 10.3.0.26 -> 10.8.0.43
-Date: Sat, 01 Mar 2025 21:18:20 +0000
-Message-ID: <386143.c2692424826@nixpkgs.nixlore.dev>
-In-Reply-To: <386143@nixpkgs.nixlore.dev>
-References: <386143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] dcmtk: 3.6.8 -> 3.6.9
+Date: Sat, 01 Mar 2025 21:18:52 +0000
+Message-ID: <386216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386143#issuecomment-2692424826
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386216
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This won’t cause any breakages with `onnx-tensorrt` or `onnxruntime`?
+Bot-based backport to `release-24.11`, triggered by a label in #364413.
 
-there was no rebuild of `onnxruntime`.
-`onnx-tensorrt` does not exist.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/386216
+base-commit: b1282fc939399c4cb772f9523e2adacb53a95b70

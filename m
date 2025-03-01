@@ -1,44 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wait4x: 2.14.3 -> 3.0.0
-Date: Sat, 01 Mar 2025 01:34:19 +0000
-Message-ID: <385969.patch.abf668fb611f@nixpkgs.nixlore.dev>
-In-Reply-To: <385969@nixpkgs.nixlore.dev>
-References: <385969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo: avoid using system curl on darwin (again)
+Date: Sat, 01 Mar 2025 01:38:04 +0000
+Message-ID: <385702.rc1976207467@nixpkgs.nixlore.dev>
+In-Reply-To: <385702.rc1975208132@nixpkgs.nixlore.dev>
+References: <385702@nixpkgs.nixlore.dev> <385702.rc1975208132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385969/commits/abf668fb611fadfa12f0aab5a1e30caa9c53d204
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385702#discussion_r1976207467
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wait4x/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
+> @@ -53,16 +53,21 @@ rec {
+> [...]
+> +        # (or similar) here. It causes strange effects where rustc loads
+> +        # the wrong libraries in a bootstrap-build causing failures that
+> +        # are very hard to track down. For details, see
+> +        # https://github.com/rust-lang/rust/issues/34722#issuecomment-232164943
+> +      ''
+> +      + lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +        install_name_tool -change "/usr/lib/libcurl.4.dylib" \
+> +        "${curl.out}/lib/libcurl.4.dylib" "$out/bin/cargo"
 
-diff --git a/pkgs/by-name/wa/wait4x/package.nix b/pkgs/by-name/wa/wait4x/package.nix
-index a0f44e50ad40..5d08ccfacaf7 100644
---- a/pkgs/by-name/wa/wait4x/package.nix
-+++ b/pkgs/by-name/wa/wait4x/package.nix
-@@ -5,7 +5,7 @@
- }:
- let
-   pname = "wait4x";
--  version = "2.14.3";
-+  version = "3.0.0";
- in
- buildGoModule {
-   inherit pname version;
-@@ -14,10 +14,10 @@ buildGoModule {
-     owner = "atkrad";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-tqUqiq+U+C+1KCsCw9h1uufL1ognUyvLwJfRU8aiAWI=";
-+    hash = "sha256-w/ruvlvHoKO42YRrc7x8vUtkoVM1QMASNwptdmZTL1M=";
-   };
- 
--  vendorHash = "sha256-KtEOLLsbTfgaXy/0aj5zT5qbgW6qBFMuU3EnnXRu+Ig=";
-+  vendorHash = "sha256-ODcHrmmHHeZbi1HVDkYPCyHs7mcs2UGdBzicP1+eOSI=";
- 
-   # Tests make network access
-   doCheck = false;
+I replaced this and the other instance of `curl.out`. Thanks!

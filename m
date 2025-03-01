@@ -1,15 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "manipuladordedados" <manipuladordedados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] k3s_1_29: 1.29.13 -> 1.29.14
-Date: Sat, 01 Mar 2025 14:12:04 +0000
-Message-ID: <385900.merged.1740838324@nixpkgs.nixlore.dev>
-In-Reply-To: <385900@nixpkgs.nixlore.dev>
-References: <385900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] emilua: 0.10.1 -> 0.11.1, update plugins
+Date: Sat, 01 Mar 2025 14:20:49 +0000
+Message-ID: <385926.r2652486556@nixpkgs.nixlore.dev>
+In-Reply-To: <385926@nixpkgs.nixlore.dev>
+References: <385926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385900
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385926#pullrequestreview-2652486556
+X-GitHub-Login: manipuladordedados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 053da3e8dc60fb5a4da0fe85705a9fbcd3c60ac3.
+Approved.
+
+Reviewed-by: manipuladordedados <manipuladordedados@users.noreply.github.com>

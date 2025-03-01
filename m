@@ -1,19 +1,26 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wait4x: 2.14.3 -> 3.0.0
-Date: Sat, 01 Mar 2025 03:40:38 +0000
-Message-ID: <385969.r2652192619@nixpkgs.nixlore.dev>
-In-Reply-To: <385969@nixpkgs.nixlore.dev>
-References: <385969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smokeping: 2.8.2 -> 2.9.0
+Date: Sat, 01 Mar 2025 03:45:05 +0000
+Message-ID: <385974.c2691907656@nixpkgs.nixlore.dev>
+In-Reply-To: <385974@nixpkgs.nixlore.dev>
+References: <385974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385969#pullrequestreview-2652192619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385974#issuecomment-2691907656
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Command: `nixpkgs-review pr 385974`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- smokeping

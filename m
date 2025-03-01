@@ -1,50 +1,81 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] nixos/glitchtip: init module
-Date: Sat, 01 Mar 2025 09:10:11 +0000
-Message-ID: <386013@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] python3Packages.mock-django: init at 0.6.10
+Date: Sat, 01 Mar 2025 09:10:12 +0000
+Message-ID: <386013.patch.059e4a4932d0@nixpkgs.nixlore.dev>
+In-Reply-To: <386013@nixpkgs.nixlore.dev>
+References: <386013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386013/commits/059e4a4932d0e224fbc5c2d36916f135c793e3ed
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://glitchtip.com/
-
-Closes #277585
-Supersedes #308647
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/mock-django/default.nix    | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mock-django/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386013
-base-commit: e1c3cec88cc3565ca20d3279c0da871ba8d8f9aa
+diff --git a/pkgs/development/python-modules/mock-django/default.nix b/pkgs/development/python-modules/mock-django/default.nix
+new file mode 100644
+index 000000000000..6101b1d71339
+--- /dev/null
++++ b/pkgs/development/python-modules/mock-django/default.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  wheel,
++  django,
++  mock,
++}:
++
++buildPythonPackage {
++  pname = "mock-django";
++  version = "0.6.10";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "dcramer";
++    repo = "mock-django";
++    rev = "1168d3255e0d67fbf74a9c71feaccbdafef59d21";
++    hash = "sha256-sjrRxu2754sAaXZRlAfBhdLFHqiRlqPHVPQv4B6oArw=";
++  };
++
++  build-system = [
++    setuptools
++    wheel
++  ];
++
++  dependencies = [
++    django
++    mock
++  ];
++
++  # tests are based on nose, which is not supported anymore
++  doCheck = false;
++
++  meta = {
++    description = "Simple library for mocking certain Django behavior, such as the ORM";
++    homepage = "https://github.com/dcramer/mock-django";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ defelo ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9263045ae0fa..fa170b2472d6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8503,6 +8503,8 @@ self: super: with self; {
+ 
+   mockito = callPackage ../development/python-modules/mockito { };
+ 
++  mock-django = callPackage ../development/python-modules/mock-django { };
++
+   mock-open = callPackage ../development/python-modules/mock-open { };
+ 
+   mock-services = callPackage ../development/python-modules/mock-services { };

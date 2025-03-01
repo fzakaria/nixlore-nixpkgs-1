@@ -1,45 +1,86 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xlsxsql: init at 0.4.0
-Date: Sat, 01 Mar 2025 15:49:51 +0000
-Message-ID: <386125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xlsxsql: init at 0.4.0
+Date: Sat, 01 Mar 2025 15:49:52 +0000
+Message-ID: <386125.patch.cc026dfbf5c2@nixpkgs.nixlore.dev>
+In-Reply-To: <386125@nixpkgs.nixlore.dev>
+References: <386125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386125/commits/cc026dfbf5c2d4677ce5ef5807a928447cb486b3
 X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/xl/xlsxsql/package.nix | 61 +++++++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/xl/xlsxsql/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386125
-base-commit: cb04ce958b9a3156922c7f8dcac09264d679ede8
+diff --git a/pkgs/by-name/xl/xlsxsql/package.nix b/pkgs/by-name/xl/xlsxsql/package.nix
+new file mode 100644
+index 000000000000..21b98b2ade6e
+--- /dev/null
++++ b/pkgs/by-name/xl/xlsxsql/package.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++  buildPackages,
++  versionCheckHook,
++  nix-update-script,
++}:
++buildGoModule rec {
++  pname = "xlsxsql";
++  version = "0.4.0";
++
++  src = fetchFromGitHub {
++    owner = "noborus";
++    repo = "xlsxsql";
++    tag = "v${version}";
++    hash = "sha256-OmNYrohWs4l7cReTBB6Ha9VuKPit1+P7a4QKhYwK5g8=";
++  };
++
++  vendorHash = "sha256-Zrt4NMoQePvipFyYpN+Ipgl2D6j/thCPhrQy4AbXOfQ=";
++
++  ldflags = [
++    "-X main.version=v${version}"
++    "-X main.revision=${src.rev}"
++  ];
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (
++    let
++      emulator = stdenv.hostPlatform.emulator buildPackages;
++    in
++    ''
++      installShellCompletion --cmd xlsxsql \
++        --bash <(${emulator} $out/bin/xlsxsql completion bash) \
++        --fish <(${emulator} $out/bin/xlsxsql completion fish) \
++        --zsh <(${emulator} $out/bin/xlsxsql completion zsh)
++    ''
++  );
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = [ "--version" ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "CLI tool that executes SQL queries on various files including xlsx files and outputs the results to various files";
++    homepage = "https://github.com/noborus/xlsxsql";
++    changelog = "https://github.com/noborus/xlsxsql/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ xiaoxiangmoe ];
++    mainProgram = "xlsxsql";
++  };
++}

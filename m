@@ -1,63 +1,96 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] dbus: Do not propagate expat
-Date: Sat, 01 Mar 2025 19:02:30 +0000
-Message-ID: <386170.patch.f82cda2388c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] dbus: Reorder attributes
+Date: Sat, 01 Mar 2025 19:02:31 +0000
+Message-ID: <386170.patch.7b66a35a1426@nixpkgs.nixlore.dev>
 In-Reply-To: <386170@nixpkgs.nixlore.dev>
 References: <386170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386170/commits/f82cda2388c1a47a72d4ea44ff04086d7b241d2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386170/commits/7b66a35a142664d3b5080415efe90366bd107032
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The propagation was introduced in 7d9607f1511bfe496fcd77ef735e7fc7f1c6eb9f without any context.
-But the library is only used by dbus-daemon so it does not make sense to propagate it.
+Move `postPatch` to the bottom and `outputs` to the top as per
+https://github.com/jtojnar/nixpkgs-hammering/blob/main/explanations/attribute-ordering.md
 ---
- pkgs/by-name/db/dbus/package.nix | 30 ++++++++++++++----------------
- 1 file changed, 14 insertions(+), 16 deletions(-)
+ pkgs/by-name/db/dbus/package.nix | 48 +++++++++++++++++---------------
+ 1 file changed, 25 insertions(+), 23 deletions(-)
 
 diff --git a/pkgs/by-name/db/dbus/package.nix b/pkgs/by-name/db/dbus/package.nix
-index 5e38403c93cc..637f22a3ab5b 100644
+index 637f22a3ab5b..5bdb41a9b955 100644
 --- a/pkgs/by-name/db/dbus/package.nix
 +++ b/pkgs/by-name/db/dbus/package.nix
-@@ -64,24 +64,22 @@ stdenv.mkDerivation rec {
-     xmlto
-   ];
+@@ -22,29 +22,6 @@ stdenv.mkDerivation rec {
+   pname = "dbus";
+   version = "1.14.10";
  
--  propagatedBuildInputs = [
-+  buildInputs = [
-     expat
-+  ]
-+  ++ lib.optionals x11Support (
-+    with xorg;
-+    [
-+      libX11
-+      libICE
-+      libSM
-+    ]
-+  )
-+  ++ lib.optional enableSystemd systemdMinimal
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    audit
-+    libapparmor
-   ];
+-  src = fetchurl {
+-    url = "https://dbus.freedesktop.org/releases/dbus/dbus-${version}.tar.xz";
+-    sha256 = "sha256-uh8h0r2dM52i1KqHgMCd8y/qh5mLc9ok9Jq53x42pQ8=";
+-  };
 -
--  buildInputs =
--    lib.optionals x11Support (
--      with xorg;
--      [
--        libX11
--        libICE
--        libSM
--      ]
--    )
--    ++ lib.optional enableSystemd systemdMinimal
--    ++ lib.optionals stdenv.hostPlatform.isLinux [
--      audit
--      libapparmor
--    ];
-   # ToDo: optional selinux?
+-  patches = lib.optional stdenv.hostPlatform.isSunOS ./implement-getgrouplist.patch;
+-
+-  postPatch = ''
+-    substituteInPlace bus/Makefile.am \
+-      --replace 'install-data-hook:' 'disabled:' \
+-      --replace '$(mkinstalldirs) $(DESTDIR)$(localstatedir)/run/dbus' ':'
+-    substituteInPlace tools/Makefile.am \
+-      --replace 'install-data-local:' 'disabled:' \
+-      --replace 'installcheck-local:' 'disabled:'
+-  ''
+-  # cleanup of runtime references
+-  + ''
+-    substituteInPlace ./dbus/dbus-sysdeps-unix.c \
+-      --replace 'DBUS_BINDIR "/dbus-launch"' "\"$lib/bin/dbus-launch\""
+-    substituteInPlace ./tools/dbus-launch.c \
+-      --replace 'DBUS_DAEMONDIR"/dbus-daemon"' '"/run/current-system/sw/bin/dbus-daemon"'
+-  '';
+-
+   outputs = [
+     "out"
+     "dev"
+@@ -52,9 +29,18 @@ stdenv.mkDerivation rec {
+     "doc"
+     "man"
+   ];
++
+   separateDebugInfo = true;
  
-   __darwinAllowLocalNetworking = true;
++  src = fetchurl {
++    url = "https://dbus.freedesktop.org/releases/dbus/dbus-${version}.tar.xz";
++    sha256 = "sha256-uh8h0r2dM52i1KqHgMCd8y/qh5mLc9ok9Jq53x42pQ8=";
++  };
++
++  patches = lib.optional stdenv.hostPlatform.isSunOS ./implement-getgrouplist.patch;
++
+   strictDeps = true;
++
+   nativeBuildInputs = [
+     autoreconfHook
+     autoconf-archive
+@@ -121,6 +107,22 @@ stdenv.mkDerivation rec {
+     "datadir=${placeholder "out"}/share"
+   ];
+ 
++  postPatch = ''
++    substituteInPlace bus/Makefile.am \
++      --replace 'install-data-hook:' 'disabled:' \
++      --replace '$(mkinstalldirs) $(DESTDIR)$(localstatedir)/run/dbus' ':'
++    substituteInPlace tools/Makefile.am \
++      --replace 'install-data-local:' 'disabled:' \
++      --replace 'installcheck-local:' 'disabled:'
++  ''
++  # cleanup of runtime references
++  + ''
++    substituteInPlace ./dbus/dbus-sysdeps-unix.c \
++      --replace 'DBUS_BINDIR "/dbus-launch"' "\"$lib/bin/dbus-launch\""
++    substituteInPlace ./tools/dbus-launch.c \
++      --replace 'DBUS_DAEMONDIR"/dbus-daemon"' '"/run/current-system/sw/bin/dbus-daemon"'
++  '';
++
+   # it's executed from $lib by absolute path
+   postFixup = ''
+     moveToOutput bin/dbus-launch "$lib"

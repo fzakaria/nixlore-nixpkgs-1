@@ -1,47 +1,158 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wtfutil: rename wtf to wtfutil
-Date: Sat, 01 Mar 2025 17:08:40 +0000
-Message-ID: <386150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wtfutil: rename wtf to wtfutil
+Date: Sat, 01 Mar 2025 17:08:41 +0000
+Message-ID: <386150.patch.6cbe4bd3ade9@nixpkgs.nixlore.dev>
+In-Reply-To: <386150@nixpkgs.nixlore.dev>
+References: <386150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386150/commits/6cbe4bd3ade9024df540cfb5dcab537773223fe9
 X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In homebrew and macports, archlinux aur, termux, and void linux, this package is called `wtfutil`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2505.section.md   |  2 +
+ pkgs/by-name/wt/wtf/package.nix               | 49 -------------------
+ pkgs/by-name/wt/wtfutil/package.nix           | 49 +++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |  1 +
+ 4 files changed, 52 insertions(+), 49 deletions(-)
+ delete mode 100644 pkgs/by-name/wt/wtf/package.nix
+ create mode 100644 pkgs/by-name/wt/wtfutil/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386150
-base-commit: 293f97544cc49cc0a8308aeeb1574e8c6719d408
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 1140e9b5ddff..7cf681b8b8cd 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -185,6 +185,8 @@
+ 
+ - `ast-grep` remove `sg` command to prevent conflict with `sg` command from shadow-utils. If you need legacy sg command compatibility with old code, you can use `ast-grep.override { enableLegacySg = true; }`
+ 
++- rename package `wtf` to `wtfutil`.
++
+ - `python3Packages.beancount` was updated to 3.1.0. Previous major version remains available as `python3Packages.beancount_2`.
+ 
+ - `binwalk` was updated to 3.1.0, which has been rewritten in rust. The python module is no longer available.
+diff --git a/pkgs/by-name/wt/wtf/package.nix b/pkgs/by-name/wt/wtf/package.nix
+deleted file mode 100644
+index 6bb27c9f932c..000000000000
+--- a/pkgs/by-name/wt/wtf/package.nix
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{
+-  buildGoModule,
+-  fetchFromGitHub,
+-  lib,
+-  makeWrapper,
+-  ncurses,
+-}:
+-
+-buildGoModule rec {
+-  pname = "wtf";
+-  version = "0.43.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "wtfutil";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-DFrA4bx+wSOxmt1CVA1oNiYVmcWeW6wpfR5F1tnhyDY=";
+-  };
+-
+-  vendorHash = "sha256-mQdKw3DeBEkCOtV2/B5lUIHv5EBp+8QSxpA13nFxESw=";
+-  proxyVendor = true;
+-
+-  doCheck = false;
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X main.version=${version}"
+-  ];
+-
+-  subPackages = [ "." ];
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  postInstall = ''
+-    mv "$out/bin/wtf" "$out/bin/wtfutil"
+-    wrapProgram "$out/bin/wtfutil" --prefix PATH : "${ncurses.dev}/bin"
+-  '';
+-
+-  meta = with lib; {
+-    description = "Personal information dashboard for your terminal";
+-    homepage = "https://wtfutil.com/";
+-    changelog = "https://github.com/wtfutil/wtf/raw/v${version}/CHANGELOG.md";
+-    license = licenses.mpl20;
+-    maintainers = with maintainers; [ kalbasit ];
+-    mainProgram = "wtfutil";
+-    platforms = platforms.linux ++ platforms.darwin;
+-  };
+-}
+diff --git a/pkgs/by-name/wt/wtfutil/package.nix b/pkgs/by-name/wt/wtfutil/package.nix
+new file mode 100644
+index 000000000000..0648c72d9504
+--- /dev/null
++++ b/pkgs/by-name/wt/wtfutil/package.nix
+@@ -0,0 +1,49 @@
++{
++  buildGoModule,
++  fetchFromGitHub,
++  lib,
++  makeWrapper,
++  ncurses,
++}:
++
++buildGoModule rec {
++  pname = "wtfutil";
++  version = "0.43.0";
++
++  src = fetchFromGitHub {
++    owner = "wtfutil";
++    repo = "wtf";
++    rev = "v${version}";
++    sha256 = "sha256-DFrA4bx+wSOxmt1CVA1oNiYVmcWeW6wpfR5F1tnhyDY=";
++  };
++
++  vendorHash = "sha256-mQdKw3DeBEkCOtV2/B5lUIHv5EBp+8QSxpA13nFxESw=";
++  proxyVendor = true;
++
++  doCheck = false;
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${version}"
++  ];
++
++  subPackages = [ "." ];
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  postInstall = ''
++    mv "$out/bin/wtf" "$out/bin/wtfutil"
++    wrapProgram "$out/bin/wtfutil" --prefix PATH : "${ncurses.dev}/bin"
++  '';
++
++  meta = with lib; {
++    description = "Personal information dashboard for your terminal";
++    homepage = "https://wtfutil.com/";
++    changelog = "https://github.com/wtfutil/wtf/raw/v${version}/CHANGELOG.md";
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ kalbasit ];
++    mainProgram = "wtfutil";
++    platforms = platforms.linux ++ platforms.darwin;
++  };
++}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 8ccf7791d8c6..2f12b0bbc463 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1607,6 +1607,7 @@ mapAliases {
+   wmii_hg = wmii;
+   wrapGAppsHook = wrapGAppsHook3; # Added 2024-03-26
+   write_stylus = styluslabs-write-bin; # Added 2024-10-09
++  wtf = lib.warnOnInstantiate "'wtf' has been renamed to 'wtfutil'." wtfutil; # Added 2025-03-01
+ 
+   ### X ###
+ 

@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: update license
-Date: Sat, 01 Mar 2025 15:24:37 +0000
-Message-ID: <385857.c2692281715@nixpkgs.nixlore.dev>
-In-Reply-To: <385857@nixpkgs.nixlore.dev>
-References: <385857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.cudnn_9_7: init at 9.7.1.26
+Date: Sat, 01 Mar 2025 15:36:30 +0000
+Message-ID: <386044.merged.1740843390@nixpkgs.nixlore.dev>
+In-Reply-To: <386044@nixpkgs.nixlore.dev>
+References: <386044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385857#issuecomment-2692281715
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386044
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does it allow applying `patchelf` and other tweaks?
+Merged into master as 4171849b85c7cabf4d1a83afb0ec959bb4adb22e.

@@ -1,15 +1,17 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] immich: update geonames hash and allow overriding of sourcesJSON
-Date: Sat, 01 Mar 2025 20:47:52 +0000
-Message-ID: <386137.c2692410725@nixpkgs.nixlore.dev>
-In-Reply-To: <386137@nixpkgs.nixlore.dev>
-References: <386137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ayugram-desktop: 5.10.3 -> 5.11.1
+Date: Sat, 01 Mar 2025 20:48:19 +0000
+Message-ID: <386201.r2652577753@nixpkgs.nixlore.dev>
+In-Reply-To: <386201@nixpkgs.nixlore.dev>
+References: <386201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386137#issuecomment-2692410725
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386201#pullrequestreview-2652577753
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tebriel I also see that hash update, this hash was changed in https://github.com/NixOS/nixpkgs/pull/385945.
+Approved.
+
+Reviewed-by: s0me1newithhand7s <s0me1newithhand7s@users.noreply.github.com>

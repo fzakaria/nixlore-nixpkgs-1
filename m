@@ -1,44 +1,55 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "developomp" <developomp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] switch-to-configuration-ng: increase dbus timeout to 10s
-Date: Sat, 01 Mar 2025 07:11:05 +0000
-Message-ID: <385997.patch.5cc934707eb6@nixpkgs.nixlore.dev>
-In-Reply-To: <385997@nixpkgs.nixlore.dev>
-References: <385997@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_charliermarsh.ruff_2024.34.0_=E2=86=92_2025.14.?= =?utf-8?q?0?=
+Date: Sat, 01 Mar 2025 07:17:44 +0000
+Message-ID: <385998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385997/commits/5cc934707eb6e56c8a7f5356fcf6cf2447b7c5ca
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385998
+X-GitHub-Login: developomp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In certain cases, systemd might take more than 5 seconds to reply
-through dbus, causing the switch to appear to fail even though it
-succeeded. This commit increases the timeout to 10 seconds, which should
-make it more reliable. Additionally, the timeout for the login dbus was
-also increased for consistency.
+### Nixpkgs version
 
-Fix #378535
+- Unstable (25.05)
+
+### Package name
+
+charliermarsh.ruff (vscode extension)
+
+### Upstream version
+
+2025.14.0
+
+### Nixpkgs version
+
+2024.34.0
+
+### Changelog
+
+https://github.com/astral-sh/ruff-vscode/releases/tag/2025.14.0
+
+### Notify maintainers
+
+@Azd325 
 ---
- pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-index 64fc71e85aed..8baf5924a7db 100644
---- a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-+++ b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-@@ -892,12 +892,12 @@ fn new_dbus_proxies(
-         conn.with_proxy(
-             "org.freedesktop.systemd1",
-             "/org/freedesktop/systemd1",
--            Duration::from_millis(5000),
-+            Duration::from_millis(10000),
-         ),
-         conn.with_proxy(
-             "org.freedesktop.login1",
-             "/org/freedesktop/login1",
--            Duration::from_millis(5000),
-+            Duration::from_millis(10000),
-         ),
-     )
- }
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/385998

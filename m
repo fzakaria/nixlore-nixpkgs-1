@@ -1,53 +1,70 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] xdg-desktop-portal-cosmic: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
-Date: Sat, 01 Mar 2025 20:18:17 +0000
-Message-ID: <386198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] xdg-desktop-portal-cosmic: use libcosmicAppHook
+Date: Sat, 01 Mar 2025 20:18:18 +0000
+Message-ID: <386198.patch.1f062083d3cd@nixpkgs.nixlore.dev>
+In-Reply-To: <386198@nixpkgs.nixlore.dev>
+References: <386198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386198/commits/1f062083d3cd75ed4b466f8c9cc67d39f4a0ce68
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Remove vendored `Cargo.lock` that was forgotten to be removed
-- Fix service execution
-- `xdg-desktop-portal-cosmic` is now using `libcosmicAppHook`
-- Modernized the package
-- Added myself as one of the maintainers of the package
-- Updated it from `1.0.0-alpha.5.1` to `1.0.0-alpha.6`
-- Added an updateScript
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../xd/xdg-desktop-portal-cosmic/package.nix  | 24 +++++--------------
+ 1 file changed, 6 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386198
-base-commit: ba8dc49f2f304891182ec3a8684e66ced7812c3c
+diff --git a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
+index 32802ddbd60b..286cc25bac9c 100644
+--- a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
++++ b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
+@@ -2,13 +2,11 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
+-  gst_all_1,
+-  libgbm,
++  libcosmicAppHook,
+   pkg-config,
+-  libglvnd,
+-  libxkbcommon,
++  libgbm,
+   pipewire,
+-  wayland,
++  gst_all_1,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -31,27 +29,17 @@ rustPlatform.buildRustPackage rec {
+   separateDebugInfo = true;
+ 
+   nativeBuildInputs = [
++    libcosmicAppHook
+     rustPlatform.bindgenHook
+     pkg-config
+   ];
++
+   buildInputs = [
+-    libglvnd
+-    libxkbcommon
+     libgbm
+     pipewire
+-    wayland
+   ];
+-  checkInputs = [ gst_all_1.gstreamer ];
+ 
+-  # Force linking to libEGL, which is always dlopen()ed, and to
+-  # libwayland-client, which is always dlopen()ed except by the
+-  # obscure winit backend.
+-  RUSTFLAGS = map (a: "-C link-arg=${a}") [
+-    "-Wl,--push-state,--no-as-needed"
+-    "-lEGL"
+-    "-lwayland-client"
+-    "-Wl,--pop-state"
+-  ];
++  checkInputs = [ gst_all_1.gstreamer ];
+ 
+   postInstall = ''
+     mkdir -p $out/share/{dbus-1/services,icons,xdg-desktop-portal/portals}

@@ -1,23 +1,18 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "Hasnep" <Hasnep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.nanoparquet: fixed build
-Date: Sat, 01 Mar 2025 22:26:58 +0000
-Message-ID: <385275.rc1976501243@nixpkgs.nixlore.dev>
-In-Reply-To: <385275.rc1976497360@nixpkgs.nixlore.dev>
-References: <385275@nixpkgs.nixlore.dev> <385275.rc1976497360@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_sqruff_0.20.2_=E2=86=92_0.25.9?=
+Date: Sat, 01 Mar 2025 22:27:18 +0000
+Message-ID: <385088.c2692448713@nixpkgs.nixlore.dev>
+In-Reply-To: <385088@nixpkgs.nixlore.dev>
+References: <385088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385275#discussion_r1976501243
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385088#issuecomment-2692448713
+X-GitHub-Login: Hasnep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-> @@ -1129,6 +1129,10 @@ let
->        preConfigure = "patchShebangs configure";
->      });
->  
-> +    nanoparquet = old.nanoparquet.overrideAttrs (attrs: {
-> +      preConfigure = "patchShebangs configure";
+@zspher 
+> had to disable the `ui_with_dbt` test; still haven't found a way to patch that.
 
-wew I checked out master instead of r-updates, hope I didn't ping a billion maintainers
+Yeah that's the one I'm stuck on, I'll just create the PR with the test disabled and come back to it :)

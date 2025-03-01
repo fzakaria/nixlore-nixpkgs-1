@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openrgb: 0.9 -> 1.0rc1
-Date: Fri, 28 Feb 2025 17:38:35 +0000
-Message-ID: <381881.r2651417033@nixpkgs.nixlore.dev>
-In-Reply-To: <381881@nixpkgs.nixlore.dev>
-References: <381881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handbrake: 1.9.0 -> 1.9.2
+Date: Sat, 01 Mar 2025 02:59:44 +0000
+Message-ID: <381922.c2691880099@nixpkgs.nixlore.dev>
+In-Reply-To: <381922@nixpkgs.nixlore.dev>
+References: <381922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381881#pullrequestreview-2651417033
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381922#issuecomment-2691880099
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5249

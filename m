@@ -1,15 +1,19 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver-bin: 24.3.4 -> 24.3.5
-Date: Sat, 01 Mar 2025 09:06:28 +0000
-Message-ID: <385858.merged.1740819988@nixpkgs.nixlore.dev>
-In-Reply-To: <385858@nixpkgs.nixlore.dev>
-References: <385858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipcat: 0.20.0 -> 0.21.0
+Date: Sat, 01 Mar 2025 09:06:59 +0000
+Message-ID: <385995.r2652357706@nixpkgs.nixlore.dev>
+In-Reply-To: <385995@nixpkgs.nixlore.dev>
+References: <385995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385858
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385995#pullrequestreview-2652357706
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e63c0f8dd93815a9c82d34e1a09f7b70df8a34a6.
+Approved.
+
+Thanks!
+
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>

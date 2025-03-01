@@ -1,42 +1,47 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacs: set 30 as default version and remove 28
-Date: Sat, 01 Mar 2025 19:44:24 +0000
-Message-ID: <386173.c2692383050@nixpkgs.nixlore.dev>
-In-Reply-To: <386173@nixpkgs.nixlore.dev>
-References: <386173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] framework-tool: 0.1.0-unstable-2024-06-14 -> 0.2.1
+Date: Sat, 01 Mar 2025 19:48:39 +0000
+Message-ID: <386187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386173#issuecomment-2692383050
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386187
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for you contribution.
+Diff: https://github.com/FrameworkComputer/framework-system/compare/705805ce3fd9acf23ae4e310227ca62b7d686a69...v0.2.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-However, bumping default Emacs version has to go to `staging` if you do not [disable builds of epkgs](https://github.com/linj-fork/nixpkgs/commit/8d2e6a530786f1e9c9440f9cda3a841db1c769cb).  
+Add a :+1: [reaction] to [pull requests you find important].
 
-Going through staging means delaying secure fixes.  Fortunately, given that we already have emacs30 available, just marking older versions as insecure and tell users to use emacs30 should be enough and this method has no delay.  See https://github.com/NixOS/nixpkgs/pull/386174.
-
----
-
-Removing a package has to add an alias to `pkgs/top-level/aliases.nix`.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-> the convention that seems to be in place here: support the current one (30) plus the previous one (29).
-
-I would not consider that as convention.  `emacs28` was kindly kept to support a [downstream project][1] (CC @ckiee @Atemu) when we added `emacs29`.
-
-Before that, only the latest stable release is maintained in Nixpkgs.
-
-> the policy that regulates which versions of GNU Emacs are supported upstream
-
-Upstream Emacs only support one release, i.e., the latest release.  I think we (downstream, Nixpkgs) should follow them since the divergence of version support policy between upstream Emacs and downstream Nixpkgs does incur maintenance burden such as backporting security fixes.
-
-I once [took that maintenance burden][2].  However, if people want to have old and unsupported-by-upstream Emacs in Nixpkgs, they must take the maintenance burden because I, one of current Emacs maintainers, would like to use my limited spare time in other places in the future
-
-[1]: https://github.com/nix-community/nix-doom-emacs
-[2]: https://github.com/NixOS/nixpkgs/pull/298986
+GitHub: https://github.com/NixOS/nixpkgs/pull/386187
+base-commit: 3f22849c956e423d844fad903f021fbae839ad2d

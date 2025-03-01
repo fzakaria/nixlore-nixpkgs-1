@@ -1,40 +1,55 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "88572" <88572@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dosage-tracker: 1.8.3 -> 1.9.1
-Date: Sat, 01 Mar 2025 21:10:12 +0000
-Message-ID: <386212.patch.6e1569c27309@nixpkgs.nixlore.dev>
-In-Reply-To: <386212@nixpkgs.nixlore.dev>
-References: <386212@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_Gajim_1.9.5_=E2=86=92_2.0.0?=
+Date: Sat, 01 Mar 2025 21:10:16 +0000
+Message-ID: <386213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386212/commits/6e1569c2730930e84014ff5a06c7665f892d9f28
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386213
+X-GitHub-Login: 88572
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/diegopvlk/Dosage/compare/v1.8.3...v1.9.1
-(cherry picked from commit ca69347aea5df11f53056538b6e5f22662f598e5)
----
- pkgs/by-name/do/dosage-tracker/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/do/dosage-tracker/package.nix b/pkgs/by-name/do/dosage-tracker/package.nix
-index c7d9721bb1fa..ca8959146243 100644
---- a/pkgs/by-name/do/dosage-tracker/package.nix
-+++ b/pkgs/by-name/do/dosage-tracker/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dosage";
--  version = "1.8.3";
-+  version = "1.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "diegopvlk";
-     repo = "Dosage";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BEKhIIM0/uaqFD56W+fgsE78KVgqj6HqpS7KRp9Lt3c=";
-+    hash = "sha256-Bj/459bBxkR0hh5KrmHSfokpdMgyF5mz+tp6bZgR+ek=";
-   };
- 
-   # https://github.com/NixOS/nixpkgs/issues/318830
+- Unstable (25.05)
+
+### Package name
+
+gajim
+
+### Upstream version
+
+2.0.0
+
+### Nixpkgs version
+
+1.9.5
+
+### Changelog
+
+https://gajim.org/post/2025-02-28-gajim-2.0.0-released/
+
+### Notify maintainers
+
+@7c6f434c @abbradar 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/386213

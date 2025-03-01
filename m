@@ -1,67 +1,20 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-image-renderer: 3.12.0 -> 3.12.1
-Date: Sat, 01 Mar 2025 14:05:42 +0000
-Message-ID: <386103.patch.7af2edac8123@nixpkgs.nixlore.dev>
-In-Reply-To: <386103@nixpkgs.nixlore.dev>
-References: <386103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] meshcentral: 1.1.38 -> 1.1.39
+Date: Sat, 01 Mar 2025 14:06:40 +0000
+Message-ID: <386104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386103/commits/7af2edac81239a50088c0e58200be17fcb8c354b
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386104
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/grafana/grafana-image-renderer/releases/tag/v3.12.1
----
- pkgs/by-name/gr/grafana-image-renderer/package.json | 3 ++-
- pkgs/by-name/gr/grafana-image-renderer/package.nix  | 6 +++---
- 2 files changed, 5 insertions(+), 4 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #385838.
 
-diff --git a/pkgs/by-name/gr/grafana-image-renderer/package.json b/pkgs/by-name/gr/grafana-image-renderer/package.json
-index e662b6b4645c..b25b17da9fa6 100644
---- a/pkgs/by-name/gr/grafana-image-renderer/package.json
-+++ b/pkgs/by-name/gr/grafana-image-renderer/package.json
-@@ -53,7 +53,7 @@
-     "@types/express": "^4.17.14",
-     "@types/jest": "^29.5.12",
-     "@types/jsdom": "20.0.0",
--    "@types/multer": "1.4.7",
-+    "@types/multer": "^1.4.7",
-     "@types/node": "^18.7.18",
-     "@types/pixelmatch": "^5.2.6",
-     "@types/supertest": "^2.0.15",
-@@ -75,6 +75,7 @@
-     "typescript": "4.8.3"
-   },
-   "resolutions": {
-+    "@types/express": "^4.17.14",
-     "xml2js": "^0.6.2"
-   },
-   "lint-staged": {
-diff --git a/pkgs/by-name/gr/grafana-image-renderer/package.nix b/pkgs/by-name/gr/grafana-image-renderer/package.nix
-index b611f476d891..1da7b4fc9b3d 100644
---- a/pkgs/by-name/gr/grafana-image-renderer/package.nix
-+++ b/pkgs/by-name/gr/grafana-image-renderer/package.nix
-@@ -14,18 +14,18 @@
- 
- mkYarnPackage rec {
-   pname = "grafana-image-renderer";
--  version = "3.12.0";
-+  version = "3.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "grafana-image-renderer";
-     rev = "v${version}";
--    hash = "sha256-iTWkr7mruGda7CVz0L6puHeObnogXHfqjF9KAY+ExJg=";
-+    hash = "sha256-j01C5h8RKZi/jcJyzXqgw0sAiBdVphi1kLxgqygVhkg=";
-   };
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = src + "/yarn.lock";
--    hash = "sha256-h4i27yNnVU+h5/oboAq6S4+dqjkvJ6TFqtljM3ffgTI=";
-+    hash = "sha256-eYn69tlwCu3ohSCFdifMifvLgHgogv9aq6n8N363Hbw=";
-   };
- 
-   packageJSON = ./package.json;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/386104
+base-commit: 3c68be9b127f6f318ab246837ac32a3ccc7aae68

@@ -1,15 +1,25 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlkit: set dontCheckForBrokenSymlinks
-Date: Sat, 01 Mar 2025 21:41:05 +0000
-Message-ID: <385089.c2692432744@nixpkgs.nixlore.dev>
-In-Reply-To: <385089@nixpkgs.nixlore.dev>
-References: <385089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.nanoparquet: fixed build
+Date: Sat, 01 Mar 2025 21:54:39 +0000
+Message-ID: <385275.rc1976497360@nixpkgs.nixlore.dev>
+In-Reply-To: <385275.patch.c14fc535f321@nixpkgs.nixlore.dev>
+References: <385275@nixpkgs.nixlore.dev> <385275.patch.c14fc535f321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385089#issuecomment-2692432744
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385275#discussion_r1976497360
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Installing the test suite is part of the upstream vision for some reason, and I'd rather not change it.
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -1129,6 +1129,10 @@ let
+>        preConfigure = "patchShebangs configure";
+>      });
+>  
+> +    nanoparquet = old.nanoparquet.overrideAttrs (attrs: {
+> +      preConfigure = "patchShebangs configure";
+
+```suggestion
+      postPatch = "patchShebangs configure";
+```

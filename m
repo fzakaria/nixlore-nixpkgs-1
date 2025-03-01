@@ -1,58 +1,15 @@
-From: "athyfr" <athyfr@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: trollrestore
-Date: Sat, 01 Mar 2025 15:57:44 +0000
-Message-ID: <386129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] meshcentral: 1.1.38 -> 1.1.39
+Date: Sat, 01 Mar 2025 16:00:00 +0000
+Message-ID: <386104.merged.1740844800@nixpkgs.nixlore.dev>
+In-Reply-To: <386104@nixpkgs.nixlore.dev>
+References: <386104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386129
-X-GitHub-Login: athyfr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386104
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
-
-TrollRestore is a TrollStore installer for iOS/iPadOS 15.2 - 16.7 RC (20H18) and 17.0.
-
-TrollStore is a permasigned jailed app that can permanently install any IPA you open in it.
-
-### Upstream homepage
-
-https://github.com/JJTech0130/TrollRestore
-
-### Source URL
-
-https://github.com/JJTech0130/TrollRestore
-
-### License
-
-MIT
-
-### Platforms
-
-x86_64-linux, x86_64-darwin
-
-### Additional context
-
-_No response_
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/386129
+Merged into release-24.11 as b1282fc939399c4cb772f9523e2adacb53a95b70.

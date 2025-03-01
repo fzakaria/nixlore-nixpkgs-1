@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "parnavh" <parnavh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl-cnpg: 1.25.0 -> 1.25.1
-Date: Sat, 01 Mar 2025 01:19:42 +0000
-Message-ID: <385964.patch.8eb7390a763f@nixpkgs.nixlore.dev>
-In-Reply-To: <385964@nixpkgs.nixlore.dev>
-References: <385964@nixpkgs.nixlore.dev>
+Subject: Package request: cloudflare-cli
+Date: Sat, 01 Mar 2025 01:21:09 +0000
+Message-ID: <385965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385964/commits/8eb7390a763f7b528eee464821cfc1635f8a995a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385965
+X-GitHub-Login: parnavh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubectl-cnpg/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/by-name/ku/kubectl-cnpg/package.nix b/pkgs/by-name/ku/kubectl-cnpg/package.nix
-index fa9e163e5a73..5db7f96f0baa 100644
---- a/pkgs/by-name/ku/kubectl-cnpg/package.nix
-+++ b/pkgs/by-name/ku/kubectl-cnpg/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "kubectl-cnpg";
--  version = "1.25.0";
-+  version = "1.25.1";
- 
-   src = fetchFromGitHub {
-     owner = "cloudnative-pg";
-     repo = "cloudnative-pg";
-     rev = "v${version}";
--    hash = "sha256-pU8OgGmRzZEfcMOhMHXhwK+oA/6zyj7F7QZ0ZNJIjsQ=";
-+    hash = "sha256-lAcCOHYtEO2v08REvJXvx+S6YzOsh6EcSUTmOXcpks8=";
-   };
- 
--  vendorHash = "sha256-sKYREfo107RYGACXn37X9ENz/rwkdiBswRlFN4Z20yY=";
-+  vendorHash = "sha256-KTGvOAAhJ3eP7gSrG4yF2bwX0D/vlzeeH7iHixfLwrM=";
- 
-   subPackages = [ "cmd/kubectl-cnpg" ];
- 
+It is a CLI for interacting with Cloudflare
+
+### Upstream homepage
+
+https://github.com/danielpigott/cloudflare-cli
+
+### Source URL
+
+https://github.com/danielpigott/cloudflare-cli
+
+### License
+
+MIT
+
+### Platforms
+
+aarch64-darwin, x86_64-darwin, x86_64-linux, aarch64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/385965

@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/grub: generate BLS entries"
-Date: Sat, 01 Mar 2025 02:48:32 +0000
-Message-ID: <385879.c2691874350@nixpkgs.nixlore.dev>
-In-Reply-To: <385879@nixpkgs.nixlore.dev>
-References: <385879@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_bettercap:_2.32.0_=E2=86=92_2.41.0?=
+Date: Sat, 01 Mar 2025 03:05:12 +0000
+Message-ID: <385937.rc1976245739@nixpkgs.nixlore.dev>
+In-Reply-To: <385937.rc1976124704@nixpkgs.nixlore.dev>
+References: <385937@nixpkgs.nixlore.dev> <385937.rc1976124704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385879#issuecomment-2691874350
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385937#discussion_r1976245739
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cancelled unstable-small until this is sorted.
+> diff --git a/pkgs/by-name/be/bettercap/package.nix b/pkgs/by-name/be/bettercap/package.nix
+> @@ -12,16 +12,16 @@
+>  
+>  buildGo122Module rec {
+
+go 1.22 is a bit old and we want to get slowly rid of it

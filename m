@@ -1,15 +1,17 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.bmewburn.vscode-intelephense-client: 1.14.1 -> 1.14.2
-Date: Sat, 01 Mar 2025 10:21:43 +0000
-Message-ID: <386020.merged.1740824503@nixpkgs.nixlore.dev>
-In-Reply-To: <386020@nixpkgs.nixlore.dev>
-References: <386020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.equinusocio.vsc-material-theme{-icons}: move to aliases
+Date: Sat, 01 Mar 2025 10:21:58 +0000
+Message-ID: <386023.r2652377438@nixpkgs.nixlore.dev>
+In-Reply-To: <386023@nixpkgs.nixlore.dev>
+References: <386023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386023#pullrequestreview-2652377438
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77877ec9659aaac4eac09dc76d3e62b3436cf2cc.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

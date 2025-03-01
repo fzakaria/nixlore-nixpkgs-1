@@ -1,55 +1,29 @@
-From: "PotatOverlord" <PotatOverlord@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_space-station-14-launcher_0.29.1_=E2=86=92_0.30?= =?utf-8?q?.2?=
-Date: Sat, 01 Mar 2025 09:51:34 +0000
-Message-ID: <386033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.influxdb3-python: 0.10.0 -> 0.11.0
+Date: Sat, 01 Mar 2025 09:51:36 +0000
+Message-ID: <386025.c2692109901@nixpkgs.nixlore.dev>
+In-Reply-To: <386025@nixpkgs.nixlore.dev>
+References: <386025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386033
-X-GitHub-Login: PotatOverlord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386025#issuecomment-2692109901
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (24.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-space-station-14-launcher
-
-### Upstream version
-
-0.30.2
-
-### Nixpkgs version
-
-0.29.1
-
-### Changelog
-
-https://github.com/space-wizards/SS14.Launcher/commit/38c4e65cb4291e77443ccad204f72f186da53b0b
-
-### Notify maintainers
-
+Command: `nixpkgs-review pr 386025`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 4 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/386033
+- python312Packages.influxdb3-python
+- python312Packages.influxdb3-python.dist
+- python313Packages.influxdb3-python
+- python313Packages.influxdb3-python.dist

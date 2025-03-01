@@ -1,19 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shopware-cli: 0.5.2 -> 0.5.7
-Date: Sat, 01 Mar 2025 04:00:13 +0000
-Message-ID: <385912.r2652197401@nixpkgs.nixlore.dev>
-In-Reply-To: <385912@nixpkgs.nixlore.dev>
-References: <385912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/grub: generate BLS entries"
+Date: Sat, 01 Mar 2025 04:07:24 +0000
+Message-ID: <385879.c2691917002@nixpkgs.nixlore.dev>
+In-Reply-To: <385879@nixpkgs.nixlore.dev>
+References: <385879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385912#pullrequestreview-2652197401
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385879#issuecomment-2691917002
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+I spot several things wrong with the original PR. I will leave a review on the original PR after merging this revert. If the work is to be redone (and I'm not sure it should be), my review can be addressed in a new PR.

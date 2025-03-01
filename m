@@ -1,47 +1,62 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spades: 4.0.0 -> 4.1.0
-Date: Sat, 01 Mar 2025 11:12:50 +0000
-Message-ID: <386062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spades: 4.0.0 -> 4.1.0
+Date: Sat, 01 Mar 2025 11:12:51 +0000
+Message-ID: <386062.patch.bb9abd73464c@nixpkgs.nixlore.dev>
+In-Reply-To: <386062@nixpkgs.nixlore.dev>
+References: <386062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386062/commits/bb9abd73464c9ec1bc79673e78a1b7e01b72f243
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ablab/spades/releases/tag/v4.1.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sp/spades/package.nix | 18 +++---------------
+ 1 file changed, 3 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386062
-base-commit: db2f00a160d80dbfb092d5a0c0820b7a0bc4832c
+diff --git a/pkgs/by-name/sp/spades/package.nix b/pkgs/by-name/sp/spades/package.nix
+index f17d0f6d0ebd..01f8063cbb3d 100644
+--- a/pkgs/by-name/sp/spades/package.nix
++++ b/pkgs/by-name/sp/spades/package.nix
+@@ -4,7 +4,6 @@
+   bzip2,
+   cmake,
+   fetchFromGitHub,
+-  fetchpatch,
+   ncurses,
+   python3,
+   readline,
+@@ -12,28 +11,17 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "spades";
+-  version = "4.0.0";
++  version = "4.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ablab";
+     repo = "spades";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-k2+ddJIgGE41KGZODovU9VdurbWerEtdqNrFDwyuFjo=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-JKtWlVf0nXXLgb6BxMgVVtEdjUOOYc0bPaFMDm5O6vg=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/src";
+ 
+-  patches = [
+-    # https://github.com/ablab/spades/pull/1314
+-    (fetchpatch {
+-      name = "copytree.patch";
+-      url = "https://github.com/ablab/spades/commit/af1f756a46c5da669897b841d4f753af1eaa9588.patch";
+-      hash = "sha256-tkT7hb0TqsbLkcTs9u43nzvV8bVdh3G9VKYqFFLrQv8=";
+-      stripLen = 3;
+-      extraPrefix = "projects/";
+-    })
+-  ];
+-
+   cmakeFlags = [
+     "-DZLIB_ENABLE_TESTS=OFF"
+     "-DSPADES_BUILD_INTERNAL=OFF"

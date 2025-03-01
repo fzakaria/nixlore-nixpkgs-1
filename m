@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lastversion, python3Packages.lastversion: init at 3.5.0
-Date: Sat, 01 Mar 2025 18:06:40 +0000
-Message-ID: <291176.rc1976467174@nixpkgs.nixlore.dev>
+Date: Sat, 01 Mar 2025 18:08:03 +0000
+Message-ID: <291176.rc1976467410@nixpkgs.nixlore.dev>
 In-Reply-To: <291176.rc1836712264@nixpkgs.nixlore.dev>
 References: <291176@nixpkgs.nixlore.dev> <291176.rc1836712264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291176#discussion_r1976467174
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291176#discussion_r1976467410
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "-k"
 > +    "test_cli_format"
 
-> You could try `disabledTests = [ "test_cli_format" ]`. Unless there are more tests named `test_cli_format`.
-
-Why? The only test I would like to run is `test_cli_format`. Using `disabledTests`, I'll have to blacklist all other tests prefixed with `test_`.
+Oh, in that case your solution is fine

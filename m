@@ -1,40 +1,39 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python312Packages.langgraph-cli: 0.1.71 -> 0.1.74
-Date: Sat, 01 Mar 2025 21:48:19 +0000
-Message-ID: <386226.patch.0cf6f144e8ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python312Packages.langgraph-checkpoint: 2.0.10 -> 2.0.16
+Date: Sat, 01 Mar 2025 21:48:20 +0000
+Message-ID: <386226.patch.81501ab26c11@nixpkgs.nixlore.dev>
 In-Reply-To: <386226@nixpkgs.nixlore.dev>
 References: <386226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386226/commits/0cf6f144e8ecc33fddbb3ecce40d264656fc90a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386226/commits/81501ab26c118eb15f40c7860d944b6f86a5d0f9
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langgraph-cli/default.nix | 4 ++--
+ .../python-modules/langgraph-checkpoint/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langgraph-cli/default.nix b/pkgs/development/python-modules/langgraph-cli/default.nix
-index ea74852e47d4..9403d86784db 100644
---- a/pkgs/development/python-modules/langgraph-cli/default.nix
-+++ b/pkgs/development/python-modules/langgraph-cli/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/langgraph-checkpoint/default.nix b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
+index d8b74d1e8ec5..31b175ff1e9f 100644
+--- a/pkgs/development/python-modules/langgraph-checkpoint/default.nix
++++ b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage rec {
-   pname = "langgraph-cli";
--  version = "0.1.71";
-+  version = "0.1.74";
+   pname = "langgraph-checkpoint";
+-  version = "2.0.10";
++  version = "2.0.16";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langgraph";
-     tag = "cli==${version}";
--    hash = "sha256-bTW+je4wuoR0YX5T1wdAee4w/T2jMTQybLLpCxouJxA=";
-+    hash = "sha256-9/lL2TyOPiRIy6PfWEcd2fBNjn3n3Rpg0/7DL/4+Qpc=";
+     tag = "checkpoint==${version}";
+-    hash = "sha256-Bs8XWSyI/6a756iWXT40vvNIe/XZ/vnMsZbXjTW3770=";
++    hash = "sha256-HieCzNM+z7d0UGL8QOyjNP5P2IbLf0x0xhaUCWM/c0k=";
    };
  
-   sourceRoot = "${src.name}/libs/cli";
+   sourceRoot = "${src.name}/libs/checkpoint";

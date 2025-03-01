@@ -1,44 +1,76 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "drako-esoteric" <drako-esoteric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clipcat: 0.20.0 -> 0.21.0
-Date: Sat, 01 Mar 2025 06:56:24 +0000
-Message-ID: <385995.patch.9cdbb89b30b2@nixpkgs.nixlore.dev>
-In-Reply-To: <385995@nixpkgs.nixlore.dev>
-References: <385995@nixpkgs.nixlore.dev>
+Subject: mullvad: 2025.3 fails to build
+Date: Sat, 01 Mar 2025 07:07:03 +0000
+Message-ID: <385996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385995/commits/9cdbb89b30b22d237991adfc81b1bf56e6e89084
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385996
+X-GitHub-Login: drako-esoteric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/xrelkd/clipcat/compare/refs/tags/v0.20.0...v0.21.0
----
- pkgs/by-name/cl/clipcat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/cl/clipcat/package.nix b/pkgs/by-name/cl/clipcat/package.nix
-index cd86574a23d7..22597dd1f781 100644
---- a/pkgs/by-name/cl/clipcat/package.nix
-+++ b/pkgs/by-name/cl/clipcat/package.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "clipcat";
--  version = "0.20.0";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "xrelkd";
-     repo = "clipcat";
-     tag = "v${version}";
--    hash = "sha256-MqA/ELIX16H7dDPZkg9OmNO/df7Bui3an1CSj5kGWwM=";
-+    hash = "sha256-CIqV5V7NN2zsqBwheJrcBnOTOBEncIwqqXdsZ9DLAog=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-Pt7mChXZX95pedUmF8QaiG3OlJr0MlM8n5sR+kL+EH0=";
-+  cargoHash = "sha256-UA+NTtZ2qffUPUmvCidnTHwFzD3WOPTlxHR2e2vKwPQ=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.apple_sdk.frameworks.Cocoa
+- Unstable (25.05)
+
+### Describe the bug
+
+When upgrading from Mullvad 2025.2 -> 2025.3, there is a build error that seems related to ```apisocks5```.
+
+### Steps to reproduce
+
+Under and unstable nixpkgs installation, set ```services.mullvad-vpn.enable``` to ```true```, and attempt a rebuild (```nixos-rebuild switch```)
+
+### Expected behaviour
+
+Mullvad 2025.2 -> 2025.3 upgrade should happen without error.
+
+### Screenshots
+
+![Image](https://github.com/user-attachments/assets/4a24da1b-dba7-4bad-8ce9-b21aedea2ed4)
+
+### Relevant log output
+
+```console
+Had to pastebin because the log exceeded the text limit.
+
+https://pastebin.com/UsuBBs8v
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.13.4, NixOS, 25.05 (Warbler), 25.05.20250226.5135c59`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/nix/store/vdyq3cl640n39sclkc8br4xgd09fdj2w-source`
+
+### Notify maintainers
+
+@cole-h
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/385996

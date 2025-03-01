@@ -1,27 +1,17 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python312Packages.angr: 9.2.141 -> 9.2.144
-Date: Sat, 01 Mar 2025 01:32:29 +0000
-Message-ID: <385864.rc1976205434@nixpkgs.nixlore.dev>
-In-Reply-To: <385864.rc1975898215@nixpkgs.nixlore.dev>
-References: <385864@nixpkgs.nixlore.dev> <385864.rc1975898215@nixpkgs.nixlore.dev>
+Date: Sat, 01 Mar 2025 01:33:00 +0000
+Message-ID: <385864.c2691820677@nixpkgs.nixlore.dev>
+In-Reply-To: <385864@nixpkgs.nixlore.dev>
+References: <385864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385864#discussion_r1976205434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385864#issuecomment-2691820677
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydemumble/default.nix b/pkgs/development/python-modules/pydemumble/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    repo = "pydemumble";
-> +    tag = "v${version}";
-> +    hash = "sha256-JAUMTOYGHu64L0zLK2dzf0poHrGGiE29WoAR5kRsR+s=";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  build-system = [
-> +    nanobind
+> FYI python has a default updater named update-python-libraries
 
-good catch!
+Which often fails to find the new version, hence why I configure nix-update.

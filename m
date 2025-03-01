@@ -1,15 +1,17 @@
-From: "fred-drake" <fred-drake@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added fdrake to maintainers
-Date: Fri, 28 Feb 2025 22:51:12 +0000
-Message-ID: <383240.closed.1740783072@nixpkgs.nixlore.dev>
-In-Reply-To: <383240@nixpkgs.nixlore.dev>
-References: <383240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plasma-panel-colorizer: fix presets not being listed
+Date: Sat, 01 Mar 2025 10:12:43 +0000
+Message-ID: <383192.r2652376096@nixpkgs.nixlore.dev>
+In-Reply-To: <383192@nixpkgs.nixlore.dev>
+References: <383192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383240
-X-GitHub-Login: fred-drake
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383192#pullrequestreview-2652376096
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: ShadowRZ <ShadowRZ@users.noreply.github.com>

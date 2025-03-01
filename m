@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ryanccn" <ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvc: 1.15.1 -> 1.15.2
-Date: Sat, 01 Mar 2025 15:33:34 +0000
-Message-ID: <386097.merged.1740843214@nixpkgs.nixlore.dev>
-In-Reply-To: <386097@nixpkgs.nixlore.dev>
-References: <386097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nrr: 0.9.5 -> 0.10.0
+Date: Sat, 01 Mar 2025 15:34:25 +0000
+Message-ID: <386095.r2652499197@nixpkgs.nixlore.dev>
+In-Reply-To: <386095@nixpkgs.nixlore.dev>
+References: <386095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386097
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386095#pullrequestreview-2652499197
+X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 750e3f179ba7e2f4f39951ba42aa0666575de281.
+Approved.
+
+Reviewed-by: ryanccn <ryanccn@users.noreply.github.com>

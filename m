@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fleetctl: init at 4.64.1
-Date: Sat, 01 Mar 2025 19:37:32 +0000
-Message-ID: <385845.rc1976479725@nixpkgs.nixlore.dev>
+Date: Sat, 01 Mar 2025 19:38:05 +0000
+Message-ID: <385845.rc1976479770@nixpkgs.nixlore.dev>
 In-Reply-To: <385845.patch.6d116c0603cc@nixpkgs.nixlore.dev>
 References: <385845@nixpkgs.nixlore.dev> <385845.patch.6d116c0603cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385845#discussion_r1976479725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385845#discussion_r1976479770
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/fl/fleetctl/package.nix b/pkgs/by-name/fl/fleetctl/package.nix
 > @@ -0,0 +1,47 @@
 > [...]
-> +buildGoModule rec {
-> +  pname = "fleectl";
-> +  version = "4.64.1";
+> +    "-X github.com/fleetdm/fleet/v4/server/version.appName=${pname}"
+> +    "-X github.com/fleetdm/fleet/v4/server/version.version=${version}"
+> +  ];
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "fleetdm";
-> +    repo = "fleet";
-> +    rev = "fleet-v${version}";
+> +  preCheck = ''
+> +    # Workaround tests attempting to write in /homeless-shelter/.fleet/config
+> +    export HOME="$(mktemp -d)"
+> +  '';
 
-```suggestion
-    tag = "fleet-v${version}";
-```
+add `writableTmpDirAsHomeHook` to nativeCheckInputs instead

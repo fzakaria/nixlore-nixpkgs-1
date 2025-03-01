@@ -1,15 +1,33 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gfs2-utils: 3.5.1 -> 3.6.0
-Date: Sat, 01 Mar 2025 08:55:12 +0000
-Message-ID: <385553.merged.1740819312@nixpkgs.nixlore.dev>
-In-Reply-To: <385553@nixpkgs.nixlore.dev>
-References: <385553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nats-server: 2.10.25 -> 2.10.26
+Date: Sat, 01 Mar 2025 09:29:53 +0000
+Message-ID: <385157.c2692093170@nixpkgs.nixlore.dev>
+In-Reply-To: <385157@nixpkgs.nixlore.dev>
+References: <385157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385553
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385157#issuecomment-2692093170
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea9c81bc8d62cf8b50b9900e095c4d31050e1c18.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385157`
+
+---
+### `aarch64-darwin`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.nats-py
+- python312Packages.nats-py.dist
+- python313Packages.nats-py
+- python313Packages.nats-py.dist
+
+  :white_check_mark: 1 package built:
+
+- nats-server

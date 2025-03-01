@@ -1,27 +1,21 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "sanderhollaar" <sanderhollaar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wtfutil: rename wtf to wtfutil
-Date: Sat, 01 Mar 2025 18:03:14 +0000
-Message-ID: <386150.rc1976466727@nixpkgs.nixlore.dev>
-In-Reply-To: <386150.patch.9b301c5b1ba0@nixpkgs.nixlore.dev>
-References: <386150@nixpkgs.nixlore.dev> <386150.patch.9b301c5b1ba0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] servo: update hash
+Date: Sat, 01 Mar 2025 18:03:48 +0000
+Message-ID: <386145.c2692346199@nixpkgs.nixlore.dev>
+In-Reply-To: <386145@nixpkgs.nixlore.dev>
+References: <386145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386150#discussion_r1976466727
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386145#issuecomment-2692346199
+X-GitHub-Login: sanderhollaar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wt/wtfutil/package.nix b/pkgs/by-name/wt/wtfutil/package.nix
-> @@ -25,24 +27,36 @@ buildGoModule rec {
-> [...]
-> +  '';
-> +
->    postInstall = ''
->      mv "$out/bin/wtf" "$out/bin/wtfutil"
->      wrapProgram "$out/bin/wtfutil" --prefix PATH : "${ncurses.dev}/bin"
->    '';
->  
-> +  doInstallCheck = false; # FIXME: ERROR Could not create the '~/.config/wtf/' directory.
+> Wow, I'm now seeing `sha256-pvH01rNQrR0cX8NXQHjwL0w9IDK+cMFkd5OKthaOV3c=` for the source hash.
+> 
+> I think something about the git source is being normalized on various file systems.
 
-I think you can use the `tmpdirAsHomeHook` in `nativeCheckInputs` to work around this.
+With `rev = "5fa014d389f4d47c76f5a82e6c06b73338b1a4ff";` ?
+
+I had `hash mismatch in fixed-output derivation` for servo since early Feb 24, tracking `nixpkgs-unstable`, but this builds servo for me.

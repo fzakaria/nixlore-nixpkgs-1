@@ -1,37 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "breaking-loss" <breaking-loss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memcached: 1.6.35 -> 1.6.37
-Date: Sat, 01 Mar 2025 17:02:14 +0000
-Message-ID: <386148.patch.21970f052ad8@nixpkgs.nixlore.dev>
-In-Reply-To: <386148@nixpkgs.nixlore.dev>
-References: <386148@nixpkgs.nixlore.dev>
+Subject: Package request: stmps
+Date: Sat, 01 Mar 2025 17:08:24 +0000
+Message-ID: <386149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386148/commits/21970f052ad830dee10eb26d423bfbd7fb77df78
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386149
+X-GitHub-Login: breaking-loss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/memcached/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/by-name/me/memcached/package.nix b/pkgs/by-name/me/memcached/package.nix
-index b8362c2535a8..86c0a3421c48 100644
---- a/pkgs/by-name/me/memcached/package.nix
-+++ b/pkgs/by-name/me/memcached/package.nix
-@@ -1,12 +1,12 @@
- {lib, stdenv, fetchurl, cyrus_sasl, libevent, nixosTests }:
- 
- stdenv.mkDerivation rec {
--  version = "1.6.35";
-+  version = "1.6.37";
-   pname = "memcached";
- 
-   src = fetchurl {
-     url = "https://memcached.org/files/${pname}-${version}.tar.gz";
--    sha256 = "sha256-60UpMX7sgY78RDUt3R+Vn9IIgr7RrikqV4i9eklm98E=";
-+    sha256 = "sha256-dKBik3D2v2CHOTfkOc1ZZZ+9eoTyTBCVvAgtoMhAaWk=";
-   };
- 
-   configureFlags = [
+STMPS (Subsonic Terminal Music Player S)
+Stamps is a terminal client for *sonic music servers, inspired by ncmpcpp and musickube.
+
+### Upstream homepage
+
+https://github.com/spezifisch/stmps
+
+### Source URL
+
+https://github.com/spezifisch/stmps
+
+### License
+
+GNU General Public License v3.0
+
+### Platforms
+
+x86_64-linux, aarch64-darwin, x86_64-darwin, aarch64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/386149

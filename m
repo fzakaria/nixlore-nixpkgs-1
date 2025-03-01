@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.python-smarttub: 0.0.38 -> 0.0.39
-Date: Sat, 01 Mar 2025 10:30:58 +0000
-Message-ID: <386034.c2692129324@nixpkgs.nixlore.dev>
-In-Reply-To: <386034@nixpkgs.nixlore.dev>
-References: <386034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.sqlmodel: 0.0.22 -> 0.0.23
+Date: Sat, 01 Mar 2025 10:33:53 +0000
+Message-ID: <386035.c2692130546@nixpkgs.nixlore.dev>
+In-Reply-To: <386035@nixpkgs.nixlore.dev>
+References: <386035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386034#issuecomment-2692129324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386035#issuecomment-2692130546
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,53 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 386034`
+Command: `nixpkgs-review pr 386035`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :fast_forward: 2 packages marked as broken and skipped:
 
-- home-assistant-component-tests.smarttub
-- python312Packages.python-smarttub
-- python312Packages.python-smarttub.dist
-- python313Packages.python-smarttub
-- python313Packages.python-smarttub.dist
+- khoj
+- khoj.dist
+
+  :white_check_mark: 38 packages built:
+
+- open-webui
+- open-webui.dist
+- private-gpt
+- private-gpt.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.pgvector
+- python312Packages.pgvector.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.reflex
+- python312Packages.reflex.dist
+- python312Packages.sqlalchemy-file
+- python312Packages.sqlalchemy-file.dist
+- python312Packages.sqlmodel
+- python312Packages.sqlmodel.dist
+- python312Packages.starlette-admin
+- python312Packages.starlette-admin.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-postgres.dist
+- python313Packages.pgvector
+- python313Packages.pgvector.dist
+- python313Packages.reflex
+- python313Packages.reflex.dist
+- python313Packages.sqlalchemy-file
+- python313Packages.sqlalchemy-file.dist
+- python313Packages.sqlmodel
+- python313Packages.sqlmodel.dist
+- python313Packages.starlette-admin
+- python313Packages.starlette-admin.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist

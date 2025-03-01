@@ -1,50 +1,88 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.{mwcli,para}: drop (unmaintained)
-Date: Sat, 01 Mar 2025 14:32:52 +0000
-Message-ID: <386111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.mwcli: drop (unmaintained)
+Date: Sat, 01 Mar 2025 14:32:53 +0000
+Message-ID: <386111.patch.f1392e695aef@nixpkgs.nixlore.dev>
+In-Reply-To: <386111@nixpkgs.nixlore.dev>
+References: <386111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386111/commits/f1392e695aeff1c4cc917e98d004542cfe3609bc
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python312Packages.mwcli: drop (unmaintained)**
-- **python312Packages.para: drop (unmaintained)**
-
-Last commit 6 years ago
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/mwcli/default.nix          | 36 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 38 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/mwcli/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386111
-base-commit: 56e397616bde95fdd94fb834789e928bbae99af1
+diff --git a/pkgs/development/python-modules/mwcli/default.nix b/pkgs/development/python-modules/mwcli/default.nix
+deleted file mode 100644
+index 9c644cf9c41b..000000000000
+--- a/pkgs/development/python-modules/mwcli/default.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  docopt,
+-  para,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "mwcli";
+-  version = "0.0.3";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-ADMb0P8WtXIcnGJ02R4l/TVfRewHc8ig45JurAWHGaA=";
+-  };
+-
+-  # Prevent circular dependency
+-  pythonRemoveDeps = [ "mwxml" ];
+-
+-  propagatedBuildInputs = [
+-    docopt
+-    para
+-  ];
+-
+-  # Tests require mwxml which itself depends on this package (circular dependency)
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "Set of helper functions and classes for mediawiki-utilities command-line utilities";
+-    homepage = "https://github.com/mediawiki-utilities/python-mwcli";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ GaetanLepage ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 23ae502df25c..d93c451bf2c6 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -389,6 +389,7 @@ mapAliases ({
+   mrkd = throw "mrkd has been promoted to a top-level attribute name: `pkgs.mrkd`"; # added 2023-08-01
+   multi_key_dict = multi-key-dict; # added 2023-11-05
+   mutmut = throw "mutmut has been promoted to a top-level attribute name: `pkgs.mutmut`"; # added 2022-10-02
++  mwcli = throw "mwcli has been removed because it is unmaintained"; # added 2025-03-01
+   n3fit = throw "n3fit has been removed since it relies on a dependency that was removed"; # added 2024-08-24
+   nbmerge = throw "nbmerge has moved to pkgs.nbmerge"; # added 2024-07-05
+   mypy-boto3-alexaforbusiness = throw "mypy-boto3-alexaforbusiness was removed because it is unmaintained"; # added 2024-09-04
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c9f6b609a007..8b9c1b266039 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8748,8 +8748,6 @@ self: super: with self; {
+ 
+   mujson = callPackage ../development/python-modules/mujson { };
+ 
+-  mwcli = callPackage ../development/python-modules/mwcli { };
+-
+   mwclient = callPackage ../development/python-modules/mwclient { };
+ 
+   mwdblib = callPackage ../development/python-modules/mwdblib { };

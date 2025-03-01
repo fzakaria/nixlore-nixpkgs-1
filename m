@@ -1,51 +1,115 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tests.srcOnly: Add test cases
-Date: Sat, 01 Mar 2025 21:47:39 +0000
-Message-ID: <386225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tests.srcOnly: Add test cases for equivalences in the interface
+Date: Sat, 01 Mar 2025 21:47:40 +0000
+Message-ID: <386225.patch.af9b49edab7b@nixpkgs.nixlore.dev>
+In-Reply-To: <386225@nixpkgs.nixlore.dev>
+References: <386225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386225/commits/af9b49edab7bb92b319ff459c9ed52bd4a45f1ec
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add some tests.
-
-## Context
-
-- Uncertainty in https://github.com/NixOS/nixpkgs/pull/333900
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/src-only/tests.nix | 78 ++++++++++++++++++++++-----
+ 1 file changed, 64 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386225
-base-commit: d77f686cb30c90dc3e6d6122241e0da2c7881971
+diff --git a/pkgs/build-support/src-only/tests.nix b/pkgs/build-support/src-only/tests.nix
+index 7ea7c23621be..51f5b4c96181 100644
+--- a/pkgs/build-support/src-only/tests.nix
++++ b/pkgs/build-support/src-only/tests.nix
+@@ -1,28 +1,78 @@
+ {
+   runCommand,
+   srcOnly,
++  hello,
+   emptyDirectory,
+   glibc,
++  stdenv,
++  testers,
+ }:
+ 
+ let
+   emptySrc = srcOnly emptyDirectory;
+   glibcSrc = srcOnly glibc;
++
++  # It can be invoked in a number of ways. Let's make sure they're equivalent.
++  glibcSrcDrvAttrs = srcOnly glibc.drvAttrs;
++  # glibcSrcFreeform = # ???;
++  helloSrc = srcOnly hello;
++  helloSrcDrvAttrs = srcOnly hello.drvAttrs;
++
++  # The srcOnly <drv> invocation leaks a lot of attrs into the srcOnly derivation,
++  # so for comparing with the freeform invocation, we need to make a selection.
++  # Otherwise, we'll be comparing against whatever attribute the fancy hello drv
++  # has.
++  helloDrvSimple = stdenv.mkDerivation {
++    inherit (hello)
++      name
++      pname
++      version
++      src
++      patches
++      ;
++  };
++  helloDrvSimpleSrc = srcOnly helloDrvSimple;
++  helloDrvSimpleSrcFreeform = srcOnly {
++    inherit (helloDrvSimple)
++      name
++      pname
++      version
++      src
++      patches
++      stdenv
++      ;
++  };
++
+ in
+ 
+-runCommand "srcOnly-tests" { } ''
+-  # Test that emptySrc is empty
+-  if [ -n "$(ls -A ${emptySrc})" ]; then
+-    echo "emptySrc is not empty"
+-    exit 1
+-  fi
++runCommand "srcOnly-tests"
++  {
++    moreTests = [
++      (testers.testEqualDerivation "glibcSrcDrvAttrs == glibcSrc" glibcSrcDrvAttrs glibcSrc)
++      # (testers.testEqualDerivation
++      #   "glibcSrcFreeform == glibcSrc"
++      #   glibcSrcFreeform
++      #   glibcSrc)
++      (testers.testEqualDerivation "helloSrcDrvAttrs == helloSrc" helloSrcDrvAttrs helloSrc)
++      (testers.testEqualDerivation "helloDrvSimpleSrcFreeform == helloDrvSimpleSrc"
++        helloDrvSimpleSrcFreeform
++        helloDrvSimpleSrc
++      )
++    ];
++  }
++  ''
++    # Test that emptySrc is empty
++    if [ -n "$(ls -A ${emptySrc})" ]; then
++      echo "emptySrc is not empty"
++      exit 1
++    fi
+ 
+-  # Test that glibcSrc is not empty
+-  if [ -z "$(ls -A ${glibcSrc})" ]; then
+-    echo "glibcSrc is empty"
+-    exit 1
+-  fi
++    # Test that glibcSrc is not empty
++    if [ -z "$(ls -A ${glibcSrc})" ]; then
++      echo "glibcSrc is empty"
++      exit 1
++    fi
+ 
+-  # Make $out exist to avoid build failure
+-  mkdir -p $out
+-''
++    # Make $out exist to avoid build failure
++    mkdir -p $out
++  ''

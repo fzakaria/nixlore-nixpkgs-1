@@ -1,38 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes-helmPlugins.helm-secrets: 4.6.2 -> 4.6.3
-Date: Sat, 01 Mar 2025 00:37:25 +0000
-Message-ID: <385951.patch.76d0c7214306@nixpkgs.nixlore.dev>
-In-Reply-To: <385951@nixpkgs.nixlore.dev>
-References: <385951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] {makeSetupHook',sourceGuard}: init
+Date: Sat, 01 Mar 2025 00:39:04 +0000
+Message-ID: <385952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385951/commits/76d0c7214306edc8c15b981f555589ac4c52e163
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385952
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/helm/plugins/helm-secrets.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> [!IMPORTANT]
+>
+> This PR is largely made obsolete by #363191; I made this prior to upgrading to a version of Nixpkgs with this fix. However, there might be something worthwhile in the implementation of `sourceGuard` which includes logging the offsets with which a hook was sourced.
 
-diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
-index cd063d17d6b7..90253a131ffe 100644
---- a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
-+++ b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "helm-secrets";
--  version = "4.6.2";
-+  version = "4.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "jkroepke";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-s76XIB7s92zSzG8GGsJJuTG3cwbGHL7oc1x30k/WoOU=";
-+    hash = "sha256-5vsUyeQH/kCaHo7aze1xA1NVLXrxpFB19P708ikKTpg=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+This PR introduces two new packages with the aim of easing writing (more) idempotent setup hooks.
+
+Since setup hooks typically modify global state (e.g., registering hooks for different phases or modifying environment variables) and rarely guard against being sourced multiple times, the utmost care must be taken to ensure they are sourced at most once.
+
+### `sourceGuard`
+
+This hook provides a bash function of the same name which ensures scripts are sourced at most once.
+
+### `makeSetupHook'`
+
+Using `sourceGuard`, this variant of `makeSetupHook` prevents multiple-sourcing of setup hooks and frames dependencies to be provided to the setup hook in terms of the setup hook's offsets.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+[^1]: https://nixos.org/manual/nixpkgs/stable/#ssec-setup-hooks
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/385952
+base-commit: f3e1ea276ce4b082e2d19e16da6ddb1a7b2eba97

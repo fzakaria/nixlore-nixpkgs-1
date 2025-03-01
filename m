@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vcpkg-tool: 2025-01-29 -> 2025-03-13
-Date: Sat, 01 Mar 2025 16:08:42 +0000
-Message-ID: <386132.patch.6e34d299b140@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vcpkg-tool-unwrapped: fix build
+Date: Sat, 01 Mar 2025 16:08:43 +0000
+Message-ID: <386132.patch.147ca41c71ef@nixpkgs.nixlore.dev>
 In-Reply-To: <386132@nixpkgs.nixlore.dev>
 References: <386132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386132/commits/6e34d299b1403564af039b7050fd34e3fc7148dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386132/commits/147ca41c71effa706b1f68ae8a39c50068bc630b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vc/vcpkg-tool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/vc/vcpkg-tool/package.nix b/pkgs/by-name/vc/vcpkg-tool/package.nix
-index 5dc50afcfce6..0cdd12ae13d9 100644
---- a/pkgs/by-name/vc/vcpkg-tool/package.nix
-+++ b/pkgs/by-name/vc/vcpkg-tool/package.nix
-@@ -24,13 +24,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vcpkg-tool";
--  version = "2025-01-29";
-+  version = "2025-03-13";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e40fe12a25a6..e0e71733f85e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8112,7 +8112,7 @@ with pkgs;
  
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "vcpkg-tool";
-     rev = finalAttrs.version;
--    hash = "sha256-eCeq7HKjK0aTsPqFP8jP6gIrzcF6YBEJG1MdbQse42Y=";
-+    hash = "sha256-tu6mN9y2lYsf71LUmRPMdZHE6VIWODOOQFs8+v0KIt8=";
-   };
+   qcachegrind = libsForQt5.callPackage ../development/tools/analysis/qcachegrind { };
  
-   nativeBuildInputs = [
+-  vcpkg-tool-unwrapped = callPackage ../by-name/vc/vcpkg-tool/package.nix { doWrap = false; };
++  vcpkg-tool-unwrapped = vcpkg-tool.override { doWrap = false; };
+ 
+   wails = callPackage ../development/tools/wails {
+     stdenv = gccStdenv;

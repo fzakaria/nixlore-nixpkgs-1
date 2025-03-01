@@ -1,109 +1,55 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages.cutensor: 2.0.2.4 -> 2.1.0.9
-Date: Sat, 01 Mar 2025 17:50:56 +0000
-Message-ID: <386158.patch.8c3455422640@nixpkgs.nixlore.dev>
-In-Reply-To: <386158@nixpkgs.nixlore.dev>
-References: <386158@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_librewolf_135.0-1_=E2=86=92_135.0.1-1?=
+Date: Sat, 01 Mar 2025 17:55:16 +0000
+Message-ID: <386159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386158/commits/8c3455422640eead447477425324e84b7a9348e5
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386159
+X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cuda-modules/cutensor/extension.nix       |  1 +
- .../cutensor/manifests/feature_2.1.0.json     | 34 +++++++++++++++++++
- .../cutensor/manifests/redistrib_2.1.0.json   | 29 ++++++++++++++++
- 3 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/cuda-modules/cutensor/manifests/feature_2.1.0.json
- create mode 100644 pkgs/development/cuda-modules/cutensor/manifests/redistrib_2.1.0.json
+### Nixpkgs version
 
-diff --git a/pkgs/development/cuda-modules/cutensor/extension.nix b/pkgs/development/cuda-modules/cutensor/extension.nix
-index 94f4404c5b55..e1abcd706c6a 100644
---- a/pkgs/development/cuda-modules/cutensor/extension.nix
-+++ b/pkgs/development/cuda-modules/cutensor/extension.nix
-@@ -41,6 +41,7 @@ let
-     "1.6.2"
-     "1.7.0"
-     "2.0.2"
-+    "2.1.0"
-   ];
- 
-   # Manifests :: { redistrib, feature }
-diff --git a/pkgs/development/cuda-modules/cutensor/manifests/feature_2.1.0.json b/pkgs/development/cuda-modules/cutensor/manifests/feature_2.1.0.json
-new file mode 100644
-index 000000000000..4d6a398605a1
---- /dev/null
-+++ b/pkgs/development/cuda-modules/cutensor/manifests/feature_2.1.0.json
-@@ -0,0 +1,34 @@
-+{
-+  "libcutensor": {
-+    "linux-sbsa": {
-+      "outputs": {
-+        "bin": false,
-+        "dev": true,
-+        "doc": false,
-+        "lib": true,
-+        "sample": false,
-+        "static": true
-+      }
-+    },
-+    "linux-x86_64": {
-+      "outputs": {
-+        "bin": false,
-+        "dev": true,
-+        "doc": false,
-+        "lib": true,
-+        "sample": false,
-+        "static": true
-+      }
-+    },
-+    "windows-x86_64": {
-+      "outputs": {
-+        "bin": false,
-+        "dev": true,
-+        "doc": false,
-+        "lib": false,
-+        "sample": false,
-+        "static": false
-+      }
-+    }
-+  }
-+}
-diff --git a/pkgs/development/cuda-modules/cutensor/manifests/redistrib_2.1.0.json b/pkgs/development/cuda-modules/cutensor/manifests/redistrib_2.1.0.json
-new file mode 100644
-index 000000000000..cf0ce0aa4b9a
---- /dev/null
-+++ b/pkgs/development/cuda-modules/cutensor/manifests/redistrib_2.1.0.json
-@@ -0,0 +1,29 @@
-+{
-+    "release_date": "2025-01-27",
-+    "release_label": "2.1.0",
-+    "release_product": "cutensor",
-+    "libcutensor": {
-+        "name": "NVIDIA cuTENSOR",
-+        "license": "cuTensor",
-+        "license_path": "libcutensor/LICENSE.txt",
-+        "version": "2.1.0.9",
-+        "linux-x86_64": {
-+            "relative_path": "libcutensor/linux-x86_64/libcutensor-linux-x86_64-2.1.0.9-archive.tar.xz",
-+            "sha256": "ee59fcb4e8d59fc0d8cebf5f7f23bf2a196a76e6bcdcaa621aedbdcabd20a759",
-+            "md5": "ed15120c512dfb3e32b49103850bb9dd",
-+            "size": "814871140"
-+        },
-+        "linux-sbsa": {
-+            "relative_path": "libcutensor/linux-sbsa/libcutensor-linux-sbsa-2.1.0.9-archive.tar.xz",
-+            "sha256": "cef7819c4ecf3120d4f99b08463b8db1a8591be25147d1688371024885b1d2f0",
-+            "md5": "fec00a1a825a05c0166eda6625dc587d",
-+            "size": "782008004"
-+        },
-+        "windows-x86_64": {
-+            "relative_path": "libcutensor/windows-x86_64/libcutensor-windows-x86_64-2.1.0.9-archive.zip",
-+            "sha256": "ed835ba7fd617000f77e1dff87403d123edf540bd99339e3da2eaab9d32a4040",
-+            "md5": "9efcbc0c9c372b0e71e11d4487aa5ffa",
-+            "size": "1514752712"
-+        }
-+    }
-+}
+- Unstable (25.05)
+
+### Package name
+
+librewolf
+
+### Upstream version
+
+135.0.1-1
+
+### Nixpkgs version
+
+135.0-1
+
+### Changelog
+
+_No response_
+
+### Notify maintainers
+
+@DominicWrege @squalus 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/386159

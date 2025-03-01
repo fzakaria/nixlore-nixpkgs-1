@@ -1,28 +1,34 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: update license
-Date: Sat, 01 Mar 2025 13:33:47 +0000
-Message-ID: <385857.rc1976408554@nixpkgs.nixlore.dev>
-In-Reply-To: <385857.rc1976366946@nixpkgs.nixlore.dev>
-References: <385857@nixpkgs.nixlore.dev> <385857.rc1976366946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] emilua: 0.10.1 -> 0.11.1, update plugins
+Date: Sat, 01 Mar 2025 13:41:03 +0000
+Message-ID: <385926.c2692214234@nixpkgs.nixlore.dev>
+In-Reply-To: <385926@nixpkgs.nixlore.dev>
+References: <385926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385857#discussion_r1976408554
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385926#issuecomment-2692214234
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/licenses.nix b/lib/licenses.nix
-> @@ -545,6 +545,13 @@ lib.mapAttrs mkLicense ({
->      free = false;
->    };
->  
-> +  firefox = {
-> +    fullName = "Firefox Terms of Use";
-> +    url = "https://www.mozilla.org/about/legal/terms/firefox/";
-> +    free = false;
-> +    redistributable = false;
+## `nixpkgs-review` result
 
-Good point! [The file containing that text](https://github.com/mozilla/gecko-dev/blob/63ee2f21e89042133837bff57786a768462d696a/browser/base/content/overrides/app-license.html) has not been touched in nearly 2 years, so I would _presume_ so, but I haven't downloaded a recent binary to check.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The binaries definitely at least used to be MPL-2.0: https://bugzilla.mozilla.org/show_bug.cgi?id=464994#c15
+Command: `nixpkgs-review pr 385926`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- emilua (emiluaPlugins.emilua)
+- emiluaPlugins.beast
+- emiluaPlugins.bech32
+- emiluaPlugins.botan
+- emiluaPlugins.qt5
+- emiluaPlugins.qt6
+- emiluaPlugins.secp256k1
+- emiluaPlugins.tdlib
+- emiluaPlugins.this-thread

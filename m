@@ -1,17 +1,15 @@
 From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shopware-cli: 0.5.2 -> 0.5.7
-Date: Sat, 01 Mar 2025 06:33:57 +0000
-Message-ID: <385912.r2652304016@nixpkgs.nixlore.dev>
+Date: Sat, 01 Mar 2025 06:34:10 +0000
+Message-ID: <385912.c2692013572@nixpkgs.nixlore.dev>
 In-Reply-To: <385912@nixpkgs.nixlore.dev>
 References: <385912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385912#pullrequestreview-2652304016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385912#issuecomment-2692013572
 X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+thank you :)

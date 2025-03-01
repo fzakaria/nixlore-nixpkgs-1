@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.angr: 9.2.141 -> 9.2.144
-Date: Sat, 01 Mar 2025 03:06:47 +0000
-Message-ID: <385864.rc1976246406@nixpkgs.nixlore.dev>
-In-Reply-To: <385864.rc1975898215@nixpkgs.nixlore.dev>
-References: <385864@nixpkgs.nixlore.dev> <385864.rc1975898215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.equinusocio.vsc-material-theme*: remove
+Date: Sat, 01 Mar 2025 03:07:31 +0000
+Message-ID: <385914.rc1976246508@nixpkgs.nixlore.dev>
+In-Reply-To: <385914.rc1976099389@nixpkgs.nixlore.dev>
+References: <385914@nixpkgs.nixlore.dev> <385914.rc1976099389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385864#discussion_r1976246406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385914#discussion_r1976246508
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydemumble/default.nix b/pkgs/development/python-modules/pydemumble/default.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -1780,23 +1780,8 @@ let
 > [...]
-> +    repo = "pydemumble";
-> +    tag = "v${version}";
-> +    hash = "sha256-JAUMTOYGHu64L0zLK2dzf0poHrGGiE29WoAR5kRsR+s=";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  build-system = [
-> +    nanobind
+> -          description = "Material Theme Icons, the most epic icons theme for Visual Studio Code and Material Theme";
+> -          downloadPage = "https://marketplace.visualstudio.com/items?itemName=Equinusocio.vsc-material-theme-icons";
+> -          homepage = "https://github.com/material-theme/vsc-material-theme-icons";
+> -          license = lib.licenses.asl20;
+> -          maintainers = [ lib.maintainers.themaxmur ];
+> -        };
+> -      };
+> +      equinusocio.vsc-material-theme = throw "'equinusocio.vsc-material-theme' has been removed due to security concerns. The extension contained potentially malicious code and was taken down."; # Added 2025-02-28
 
-But we want to use our nanobind and not the submodule, do we?
+yep, that's it

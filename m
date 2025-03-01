@@ -1,61 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alper-han" <alper-han@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich: 1.127.0 -> 1.128.0
-Date: Sat, 01 Mar 2025 00:21:19 +0000
-Message-ID: <385945.patch.3d368ed050ba@nixpkgs.nixlore.dev>
-In-Reply-To: <385945@nixpkgs.nixlore.dev>
-References: <385945@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_networkmanager_1.50.2_=E2=86=92_1.52.0?=
+Date: Sat, 01 Mar 2025 00:23:17 +0000
+Message-ID: <385946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385945/commits/3d368ed050ba9915c7ccda13175f5deab3638374
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385946
+X-GitHub-Login: alper-han
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/immich/sources.json | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/im/immich/sources.json b/pkgs/by-name/im/immich/sources.json
-index fe812ff8b2b0..031cb33bd394 100644
---- a/pkgs/by-name/im/immich/sources.json
-+++ b/pkgs/by-name/im/immich/sources.json
-@@ -1,26 +1,26 @@
- {
--  "version": "1.127.0",
--  "hash": "sha256-9lCMVQxMNNZgu9KTxNJfE4woZ+xLhS8JvfurtC/nf8c=",
-+  "version": "1.128.0",
-+  "hash": "sha256-g/lDI8/ap+CfoXH6dZKKt6xQJ79YqvWD44qW/HpOwFg=",
-   "components": {
-     "cli": {
--      "npmDepsHash": "sha256-iKKENhyGgAfpetYt4SPxvJZrxYWevMID0jjCou9t8X8=",
--      "version": "2.2.51"
-+      "npmDepsHash": "sha256-hQlCvMkUJNUJ2QkXuQ6w7U/P3EjgYdd+qG40cKKeSzw=",
-+      "version": "2.2.52"
-     },
-     "server": {
--      "npmDepsHash": "sha256-ZWRiQlXHXofUiyxNY74RL4IMIpv5XhNrR6g/GUcyaDA=",
--      "version": "1.127.0"
-+      "npmDepsHash": "sha256-s5T/IAcpW3u7Gb37dCuIY8PR9CbR/gjye9PbQ+eLQeo=",
-+      "version": "1.128.0"
-     },
-     "web": {
--      "npmDepsHash": "sha256-A7bhxO/l0x5UoFCSy48BbUZX4mOXsXQwSS3EQHnAsFE=",
--      "version": "1.127.0"
-+      "npmDepsHash": "sha256-/CCemxeHiitcRF2r4RWSkHHZ5BU54SjShnv4AE0l7sM=",
-+      "version": "1.128.0"
-     },
-     "open-api/typescript-sdk": {
--      "npmDepsHash": "sha256-14bcRhQi0VoodQl+GoK+uXFSqqDou7C2Rh50UoW71J8=",
--      "version": "1.127.0"
-+      "npmDepsHash": "sha256-tLj6Wd8i1NGC5Udbd/Or4FK1IXHDMVXY6QZkkg1Ixys=",
-+      "version": "1.128.0"
-     },
-     "geonames": {
--      "timestamp": "20250129185843",
--      "hash": "sha256-poOvoBprzlEe4WDOdcO0TnIcwUp5xuKScumHMJ8YgO8="
-+      "timestamp": "20250228235146",
-+      "hash": "sha256-ljkYXqotHYkJOWRYIGHUhEWN0hVb2ELBAsZnTxLm2tU="
-     }
-   }
- }
+- Unstable (25.05)
+
+### Package name
+
+networkmanager
+
+### Upstream version
+
+1.52.0
+
+### Nixpkgs version
+
+1.50.2
+
+### Changelog
+
+https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/blob/1.52.0/NEWS
+
+### Notify maintainers
+
+@domenkozar @obadz 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/385946

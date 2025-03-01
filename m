@@ -1,24 +1,17 @@
-From: "YellowOnion" <YellowOnion@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openttd: Fix packaging issues
-Date: Sat, 01 Mar 2025 06:32:22 +0000
-Message-ID: <385790.rc1976330458@nixpkgs.nixlore.dev>
-In-Reply-To: <385790.rc1975580218@nixpkgs.nixlore.dev>
-References: <385790@nixpkgs.nixlore.dev> <385790.rc1975580218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shopware-cli: 0.5.2 -> 0.5.7
+Date: Sat, 01 Mar 2025 06:33:57 +0000
+Message-ID: <385912.r2652304016@nixpkgs.nixlore.dev>
+In-Reply-To: <385912@nixpkgs.nixlore.dev>
+References: <385912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385790#discussion_r1976330458
-X-GitHub-Login: YellowOnion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385912#pullrequestreview-2652304016
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/openttd/default.nix b/pkgs/games/openttd/default.nix
-> @@ -123,27 +116,22 @@ stdenv.mkDerivation rec {
->      "--without-liblzo2"
->    ];
->  
-> +  postPatch = ''
-> +    substituteInPlace src/music/fluidsynth.cpp \
-> +      --replace "/usr/share/soundfonts/default.sf2" "${soundfont-fluid}/share/soundfonts/FluidR3_GM2-2.sf2"
+Approved.
 
-What's the difference here? is --replace just renamed / depreciated?
+Reviewed-by: shyim <shyim@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "axman6" <axman6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.emoji: refactor
-Date: Wed, 26 Feb 2025 17:44:10 +0000
-Message-ID: <376905.merged.1740591850@nixpkgs.nixlore.dev>
-In-Reply-To: <376905@nixpkgs.nixlore.dev>
-References: <376905@nixpkgs.nixlore.dev>
+Subject: Re: xcbuild.xcrun: issues in fallback handling
+Date: Sat, 01 Mar 2025 11:55:15 +0000
+Message-ID: <376958.c2692167849@nixpkgs.nixlore.dev>
+In-Reply-To: <376958@nixpkgs.nixlore.dev>
+References: <376958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376905
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376958#issuecomment-2692167849
+X-GitHub-Login: axman6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bb9e59db4dece546b194ea9f6a2cdd2bc0815cb.
+Is this issue likely to be related to a processes which Activity Monitor calls `.xcrun-wrapped` spawning infinite versions of itself? I've run into an issue where xcrun turned into a forkbomb and crashed my machine twice.

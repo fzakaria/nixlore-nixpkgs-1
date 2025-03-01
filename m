@@ -1,43 +1,56 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evcc: 0.200.4 -> 0.200.5
-Date: Sat, 01 Mar 2025 19:38:36 +0000
-Message-ID: <386183.patch.00e5607c2a4c@nixpkgs.nixlore.dev>
-In-Reply-To: <386183@nixpkgs.nixlore.dev>
-References: <386183@nixpkgs.nixlore.dev>
+Subject: Package request: nix-heuristic-gc
+Date: Sat, 01 Mar 2025 19:39:38 +0000
+Message-ID: <386184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386183/commits/00e5607c2a4cc7cd820c67c946b858c9e2d5f643
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386184
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/evcc-io/evcc/releases/tag/0.200.5
----
- pkgs/by-name/ev/evcc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/by-name/ev/evcc/package.nix b/pkgs/by-name/ev/evcc/package.nix
-index 798d839a198b..d8be0f642687 100644
---- a/pkgs/by-name/ev/evcc/package.nix
-+++ b/pkgs/by-name/ev/evcc/package.nix
-@@ -17,16 +17,16 @@
- }:
- 
- let
--  version = "0.200.4";
-+  version = "0.200.5";
- 
-   src = fetchFromGitHub {
-     owner = "evcc-io";
-     repo = "evcc";
-     tag = version;
--    hash = "sha256-ld90jN3IuYPzKLef13a437rCTf5rt1Lxo+Sxj8atYF4=";
-+    hash = "sha256-4ZtFVHx3L9/62B9YP0noVcWnzlypWdnayhFJ2hLzFms=";
-   };
- 
--  vendorHash = "sha256-sx04fyRXX9H2182yz8qvdLv/sSLXTrzhlwpf8lMSVew=";
-+  vendorHash = "sha256-w524bw5A20Ur4jDFpTKJIShev54oVLL9Dm72wFnBK4E=";
- 
-   commonMeta = with lib; {
-     license = licenses.mit;
+An alternative to `nix-collect-garbage` that provides means to prioritise which derivations get deleted when collecting garbage.
+
+### Upstream homepage
+
+https://github.com/risicle/nix-heuristic-gc
+
+### Source URL
+
+https://github.com/risicle/nix-heuristic-gc
+
+### License
+
+LGPL 2.1
+
+### Platforms
+
+x86_64-linux, aarch64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/386184

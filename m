@@ -1,46 +1,49 @@
-From: "pca006132" <john.lck40@gmail.com>
+From: "willfish" <willfish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meshlab: support gltf
-Date: Sat, 01 Mar 2025 16:05:07 +0000
-Message-ID: <386130.patch.f0b31540c803@nixpkgs.nixlore.dev>
-In-Reply-To: <386130@nixpkgs.nixlore.dev>
-References: <386130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] variety: 0.8.12 -> 0.8.13
+Date: Sat, 01 Mar 2025 16:07:41 +0000
+Message-ID: <386131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386130/commits/f0b31540c803eaa54fee892c3039c33e26c77058
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386131
+X-GitHub-Login: willfish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/meshlab/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Bumps variety to 0.8.13
 
-diff --git a/pkgs/applications/graphics/meshlab/default.nix b/pkgs/applications/graphics/meshlab/default.nix
-index c22679a75d88..710ab40c6dbc 100644
---- a/pkgs/applications/graphics/meshlab/default.nix
-+++ b/pkgs/applications/graphics/meshlab/default.nix
-@@ -28,6 +28,14 @@
-   structuresynth,
- }:
- 
-+let
-+  tinygltf-src = fetchFromGitHub {
-+    owner = "syoyo";
-+    repo = "tinygltf";
-+    rev = "v2.6.3";
-+    hash = "sha256-IyezvHzgLRyc3z8HdNsQMqDEhP+Ytw0stFNak3C8lTo=";
-+  };
-+in
- mkDerivation rec {
-   pname = "meshlab";
-   version = "2023.12";
-@@ -69,6 +77,8 @@ mkDerivation rec {
- 
-   preConfigure = ''
-     substituteAll ${./meshlab.desktop} resources/linux/meshlab.desktop
-+    substituteInPlace src/external/tinygltf.cmake \
-+      --replace-fail '$'{MESHLAB_EXTERNAL_DOWNLOAD_DIR}/tinygltf-2.6.3 ${tinygltf-src}
-     substituteInPlace src/external/libigl.cmake \
-       --replace-fail '$'{MESHLAB_EXTERNAL_DOWNLOAD_DIR}/libigl-2.4.0 ${libigl}
-     substituteInPlace src/external/nexus.cmake \
+This version included various bug fixes and compatibility changes for simple window managers run on NixOS (see https://github.com/varietywalls/variety/pull/752 for some of the details but also other fixes were included).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/386131
+base-commit: 8bddb61b6582caef70a8bf6c252e6fa5364861f1

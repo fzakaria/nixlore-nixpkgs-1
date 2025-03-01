@@ -1,40 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kew: 1.5.2->3.0.3, darwin support, add darwin maintainer, derivation cleanup
-Date: Sat, 01 Mar 2025 23:17:14 +0000
-Message-ID: <386250.c2692464419@nixpkgs.nixlore.dev>
-In-Reply-To: <386250@nixpkgs.nixlore.dev>
-References: <386250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dukpy: mark as broken on clang
+Date: Sat, 01 Mar 2025 23:17:54 +0000
+Message-ID: <386247.r2652596278@nixpkgs.nixlore.dev>
+In-Reply-To: <386247@nixpkgs.nixlore.dev>
+References: <386247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386250#issuecomment-2692464419
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386247#pullrequestreview-2652596278
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 386250`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- kew
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- kew
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kew
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

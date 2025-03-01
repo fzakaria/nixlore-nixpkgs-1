@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthingtray: 1.7.1 -> 1.7.2
-Date: Sat, 01 Mar 2025 04:27:34 +0000
-Message-ID: <385982.patch.08f0a70efb30@nixpkgs.nixlore.dev>
-In-Reply-To: <385982@nixpkgs.nixlore.dev>
-References: <385982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stylelint: 16.14.1 -> 16.15.0
+Date: Sat, 01 Mar 2025 04:30:17 +0000
+Message-ID: <385966.c2691936895@nixpkgs.nixlore.dev>
+In-Reply-To: <385966@nixpkgs.nixlore.dev>
+References: <385966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385982/commits/08f0a70efb30aaa0ec2e88218655a549cc9a3169
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385966#issuecomment-2691936895
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/syncthingtray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/misc/syncthingtray/default.nix b/pkgs/applications/misc/syncthingtray/default.nix
-index 9acd79fbf379..ead7ac60d409 100644
---- a/pkgs/applications/misc/syncthingtray/default.nix
-+++ b/pkgs/applications/misc/syncthingtray/default.nix
-@@ -38,14 +38,14 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.7.1";
-+  version = "1.7.2";
-   pname = "syncthingtray";
- 
-   src = fetchFromGitHub {
-     owner = "Martchus";
-     repo = "syncthingtray";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-97ehL61C6q/8Hlbt3bMkrZ33V+Z4a4xatc5p1Tw5NIw=";
-+    hash = "sha256-pQd6Ngxcn5qJKhjqXXJ6LZLgSI8gJ/d9TNuIAZlWHGA=";
-   };
- 
-   buildInputs =
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385966`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- stylelint

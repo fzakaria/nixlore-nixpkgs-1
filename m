@@ -1,17 +1,33 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpupad: init at 2.4.0
-Date: Sat, 01 Mar 2025 19:48:02 +0000
-Message-ID: <384398.r2652568528@nixpkgs.nixlore.dev>
-In-Reply-To: <384398@nixpkgs.nixlore.dev>
-References: <384398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jinjax: init at 0.48
+Date: Sat, 01 Mar 2025 20:17:00 +0000
+Message-ID: <384432.rc1976485005@nixpkgs.nixlore.dev>
+In-Reply-To: <384432.patch.10d234fd2349@nixpkgs.nixlore.dev>
+References: <384432@nixpkgs.nixlore.dev> <384432.patch.10d234fd2349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384398#pullrequestreview-2652568528
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384432#discussion_r1976485005
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/jinjax/default.nix b/pkgs/development/python-modules/jinjax/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  dependencies = [
+> +    jinja2
+> +    markupsafe
+> +  ];
+> +
+> +  pythonImportsCheck = [ "jinjax" ];
+> +
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+```suggestion
+
+  nativeCheckInputs = [
+    versionCheckHook
+  ];
+
+```

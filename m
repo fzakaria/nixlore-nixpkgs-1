@@ -1,15 +1,24 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] testers.shellcheck: refactor, update docs, and simplify tests
-Date: Sat, 01 Mar 2025 17:27:40 +0000
-Message-ID: <385940.c2692329279@nixpkgs.nixlore.dev>
-In-Reply-To: <385940@nixpkgs.nixlore.dev>
-References: <385940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testers.shfmt: init
+Date: Sat, 01 Mar 2025 17:28:55 +0000
+Message-ID: <385939.rc1976460016@nixpkgs.nixlore.dev>
+In-Reply-To: <385939.patch.6f52f21ad2ca@nixpkgs.nixlore.dev>
+References: <385939@nixpkgs.nixlore.dev> <385939.patch.6f52f21ad2ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385940#issuecomment-2692329279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385939#discussion_r1976460016
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure why was I requested for a review here, I barely know this tester. My 2 cents though are: There seems to be many changes that are somewhat coupled, and I have a feeling they can be decoupled to different commits, but I'm not sure.
+> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
+> @@ -165,6 +165,67 @@ testers.shellcheck {
+>  A derivation that runs `shellcheck` on the given script(s).
+>  The build will fail if `shellcheck` finds any issues.
+>  
+> +## `shfmt` {#tester-shfmt}
+> +
+> +Runs files through `shfmt`, a shell script formatter.
+
+So is this a test? Or a file transforming function? :smiley:

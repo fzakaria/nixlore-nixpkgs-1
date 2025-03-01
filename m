@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] httping: 4.2.0 -> 4.4.0
-Date: Sat, 01 Mar 2025 08:46:47 +0000
-Message-ID: <386012.patch.8a8d3423958b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] httping: fix version test
+Date: Sat, 01 Mar 2025 08:46:48 +0000
+Message-ID: <386012.patch.00586bd85978@nixpkgs.nixlore.dev>
 In-Reply-To: <386012@nixpkgs.nixlore.dev>
 References: <386012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386012/commits/8a8d3423958b0542bee8b5bdc9da07ce2c794ba0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386012/commits/00586bd8597847e409ea1ce585681832b64a7d8e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ht/httping/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ht/httping/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/ht/httping/package.nix b/pkgs/by-name/ht/httping/package.nix
-index ae1bbbcc0d59..41c9e3dd3e71 100644
+index 41c9e3dd3e71..b1624175d465 100644
 --- a/pkgs/by-name/ht/httping/package.nix
 +++ b/pkgs/by-name/ht/httping/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "httping";
--  version = "4.2.0";
-+  version = "4.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "folkertvanheusden";
-     repo = "HTTPing";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6PXus8lg+2L9RoRe4nPI1+2iYDKKEhVfJJZMoKWSCb0=";
-+    hash = "sha256-qvi+8HwEipI8vkhPgFSN+q+3BsUCQTOqPVUUzzDn3Uo=";
+@@ -45,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+     tests.version = testers.testVersion {
+       command = "${lib.getExe finalAttrs.finalPackage} --version";
+       package = finalAttrs.finalPackage;
++      version = "v${finalAttrs.version}";
+     };
+     updateScript = nix-update-script { };
    };
- 
-   nativeBuildInputs = [

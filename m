@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ApolisUniverse21" <ApolisUniverse21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgmatic: 1.9.5 -> 1.9.12
-Date: Sat, 01 Mar 2025 14:50:02 +0000
-Message-ID: <384909.merged.1740840602@nixpkgs.nixlore.dev>
-In-Reply-To: <384909@nixpkgs.nixlore.dev>
-References: <384909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xash3d-fwgs: init at 0-unstable-2026-02-25
+Date: Sat, 01 Mar 2025 16:09:12 +0000
+Message-ID: <384728.r2652505745@nixpkgs.nixlore.dev>
+In-Reply-To: <384728@nixpkgs.nixlore.dev>
+References: <384728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384909
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384728#pullrequestreview-2652505745
+X-GitHub-Login: ApolisUniverse21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7973101d8c8e2c15249a76d8899e68ef20e78b55.
+Approved.
+
+Reviewed-by: ApolisUniverse21 <ApolisUniverse21@users.noreply.github.com>

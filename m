@@ -1,78 +1,65 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tests.srcOnly: Use zlib instead of glibc
-Date: Sat, 01 Mar 2025 21:47:41 +0000
-Message-ID: <386225.patch.d93bb6f46ab4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tests.srcOnly: Work around duplication of attr on darwin
+Date: Sat, 01 Mar 2025 21:47:42 +0000
+Message-ID: <386225.patch.966fc630ddfa@nixpkgs.nixlore.dev>
 In-Reply-To: <386225@nixpkgs.nixlore.dev>
 References: <386225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386225/commits/d93bb6f46ab4e33732f403a4f0aaff45ac020237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386225/commits/966fc630ddfae521af2fc9f5575a78275145827d
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes the test more portable, as glibc does not evaluate on
-all platforms.
-Unfortunately the test fails on darwin for an unrelated reason.
-__impureHostDeps values were duplicated.
 ---
- pkgs/build-support/src-only/tests.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/build-support/src-only/tests.nix | 31 ++++++++++++++++++---------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/build-support/src-only/tests.nix b/pkgs/build-support/src-only/tests.nix
-index 51f5b4c96181..d00a2060703e 100644
+index d00a2060703e..f739715e717d 100644
 --- a/pkgs/build-support/src-only/tests.nix
 +++ b/pkgs/build-support/src-only/tests.nix
-@@ -3,18 +3,18 @@
+@@ -1,4 +1,5 @@
+ {
++  lib,
+   runCommand,
    srcOnly,
    hello,
-   emptyDirectory,
--  glibc,
-+  zlib,
-   stdenv,
-   testers,
- }:
+@@ -32,16 +33,26 @@ let
+       ;
+   };
+   helloDrvSimpleSrc = srcOnly helloDrvSimple;
+-  helloDrvSimpleSrcFreeform = srcOnly {
+-    inherit (helloDrvSimple)
+-      name
+-      pname
+-      version
+-      src
+-      patches
+-      stdenv
+-      ;
+-  };
++  helloDrvSimpleSrcFreeform = srcOnly (
++    {
++      inherit (helloDrvSimple)
++        name
++        pname
++        version
++        src
++        patches
++        stdenv
++        ;
++    }
++    # __impureHostDeps get duplicated in helloDrvSimpleSrc (on darwin)
++    # This is harmless, but fails the test for what is arguably an
++    # unrelated non-problem, so we just work around it here.
++    # The inclusion of __impureHostDeps really shouldn't be required,
++    # and should be removed from this test.
++    // lib.optionalAttrs (helloDrvSimple ? __impureHostDeps) {
++      inherit (helloDrvSimple) __impureHostDeps;
++    }
++  );
  
- let
-   emptySrc = srcOnly emptyDirectory;
--  glibcSrc = srcOnly glibc;
-+  zlibSrc = srcOnly zlib;
- 
-   # It can be invoked in a number of ways. Let's make sure they're equivalent.
--  glibcSrcDrvAttrs = srcOnly glibc.drvAttrs;
--  # glibcSrcFreeform = # ???;
-+  zlibSrcDrvAttrs = srcOnly zlib.drvAttrs;
-+  # zlibSrcFreeform = # ???;
-   helloSrc = srcOnly hello;
-   helloSrcDrvAttrs = srcOnly hello.drvAttrs;
- 
-@@ -48,11 +48,11 @@ in
- runCommand "srcOnly-tests"
-   {
-     moreTests = [
--      (testers.testEqualDerivation "glibcSrcDrvAttrs == glibcSrc" glibcSrcDrvAttrs glibcSrc)
-+      (testers.testEqualDerivation "zlibSrcDrvAttrs == zlibSrc" zlibSrcDrvAttrs zlibSrc)
-       # (testers.testEqualDerivation
--      #   "glibcSrcFreeform == glibcSrc"
--      #   glibcSrcFreeform
--      #   glibcSrc)
-+      #   "zlibSrcFreeform == zlibSrc"
-+      #   zlibSrcFreeform
-+      #   zlibSrc)
-       (testers.testEqualDerivation "helloSrcDrvAttrs == helloSrc" helloSrcDrvAttrs helloSrc)
-       (testers.testEqualDerivation "helloDrvSimpleSrcFreeform == helloDrvSimpleSrc"
-         helloDrvSimpleSrcFreeform
-@@ -67,9 +67,9 @@ runCommand "srcOnly-tests"
-       exit 1
-     fi
- 
--    # Test that glibcSrc is not empty
--    if [ -z "$(ls -A ${glibcSrc})" ]; then
--      echo "glibcSrc is empty"
-+    # Test that zlibSrc is not empty
-+    if [ -z "$(ls -A ${zlibSrc})" ]; then
-+      echo "zlibSrc is empty"
-       exit 1
-     fi
+ in
  

@@ -1,15 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.SDL: fix build with GCC 14
-Date: Fri, 28 Feb 2025 20:54:18 +0000
-Message-ID: <370538.merged.1740776058@nixpkgs.nixlore.dev>
-In-Reply-To: <370538@nixpkgs.nixlore.dev>
-References: <370538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tt-rss-plugin-freshapi: init at unstable-2024-11-14
+Date: Sat, 01 Mar 2025 14:23:32 +0000
+Message-ID: <370518.r2652487009@nixpkgs.nixlore.dev>
+In-Reply-To: <370518@nixpkgs.nixlore.dev>
+References: <370518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370538
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370518#pullrequestreview-2652487009
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1ba41ff494206cccc433ceb3efdcaf0971872da.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

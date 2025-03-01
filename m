@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tgt: 1.0.94 -> 1.0.95
-Date: Sat, 01 Mar 2025 12:59:37 +0000
-Message-ID: <386082.patch.447c48d5d7c7@nixpkgs.nixlore.dev>
-In-Reply-To: <386082@nixpkgs.nixlore.dev>
-References: <386082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.nifty8: 8.5.4 -> 8.5.6
+Date: Sat, 01 Mar 2025 13:01:13 +0000
+Message-ID: <386061.c2692193347@nixpkgs.nixlore.dev>
+In-Reply-To: <386061@nixpkgs.nixlore.dev>
+References: <386061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386082/commits/447c48d5d7c799d6ab51ec8ec9c5664cdc5885a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386061#issuecomment-2692193347
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tg/tgt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Hi @GaetanLepage,
+> 
+> thank you so much for your patches. Highly appreciated that you put time into this. `nifty8` actually consists out of two pretty separate packages: one backed by `numpy` and one backed by `jax` (called `nifty8.re`). The part backed by `jax` is somewhat unstable and currently does not work with the latest `jax` version.
+> 
+> Upstream is working on that but I do not know how long it will take for them (see parts of the discussion here https://gitlab.mpcdf.mpg.de/ift/nifty/-/issues/414).
+> 
+> For us here at nixpkgs I see the following options:
+> 
+>     * Remove `nifty.re` from both the codebase (`rm -r src/re`) and the test suite (`rm -r test/test_re`) and remove the jax dependency. Add everything back in when the issue is fixed upstream.
+> 
+>     * Remove all `nifty.re` tests but leave the `nifty.re` sources in.
+> 
+> 
+> I have a preference for the first solution because I do not feel comfortable distributing `nifty.re` via `nixpkgs` when the tests are failing.
+> 
+> What do you think?
+> 
+> Thank you so much for your work on nixpkgs, @GaetanLepage :)
 
-diff --git a/pkgs/by-name/tg/tgt/package.nix b/pkgs/by-name/tg/tgt/package.nix
-index 52c0ebc3324b..81c042a0d153 100644
---- a/pkgs/by-name/tg/tgt/package.nix
-+++ b/pkgs/by-name/tg/tgt/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tgt";
--  version = "1.0.94";
-+  version = "1.0.95";
- 
-   src = fetchFromGitHub {
-     owner = "fujita";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-4zPTAdAXO8Km8a50ST3mdHW3RlKD1pmLACeFOY48lv0=";
-+    hash = "sha256-e7rI8/WQl1L78l2Nk9ajomRucPwsSqZ7fLSHSw11jeY=";
-   };
- 
-   nativeBuildInputs = [
+Thank you very much for this context.
+I agree: let's go for option 1.
+I reworked the PR and cleaned the git history. Can you have another look please?

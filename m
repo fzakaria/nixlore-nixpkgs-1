@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uwsm: stop propagating wrapped tools
-Date: Sat, 01 Mar 2025 10:41:34 +0000
-Message-ID: <385933.c2692135593@nixpkgs.nixlore.dev>
-In-Reply-To: <385933@nixpkgs.nixlore.dev>
-References: <385933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgpool: 4.5.5 -> 4.6.0
+Date: Sat, 01 Mar 2025 10:42:22 +0000
+Message-ID: <385788.merged.1740825742@nixpkgs.nixlore.dev>
+In-Reply-To: <385788@nixpkgs.nixlore.dev>
+References: <385788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385933#issuecomment-2692135593
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385788
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another concern I might add is: wrapping with Python (required) leaks it to the environment of the running WM as well, which I would love a solution for, to prevent it.
+Merged into master as 4a32d8cda6d501697768b0dcc16580abed841107.

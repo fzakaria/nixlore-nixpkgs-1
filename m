@@ -1,47 +1,96 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sortmerna: 4.2.0 -> 4.3.7
-Date: Sat, 01 Mar 2025 04:37:57 +0000
-Message-ID: <385984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sortmerna: 4.2.0 -> 4.3.7
+Date: Sat, 01 Mar 2025 04:37:58 +0000
+Message-ID: <385984.patch.f27d4d4a3622@nixpkgs.nixlore.dev>
+In-Reply-To: <385984@nixpkgs.nixlore.dev>
+References: <385984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385984/commits/f27d4d4a362250fde0e6f53450ff561385bd42ed
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sortmerna/sortmerna/releases/tag/v4.3.7
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/so/sortmerna/package.nix | 31 +++++++++++++++------------
+ 1 file changed, 17 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385984
-base-commit: 92b3a1e0302d1347362a646ccc434dc0ce53b6ef
+diff --git a/pkgs/by-name/so/sortmerna/package.nix b/pkgs/by-name/so/sortmerna/package.nix
+index 7a177a2fa560..9c19c90c6d17 100644
+--- a/pkgs/by-name/so/sortmerna/package.nix
++++ b/pkgs/by-name/so/sortmerna/package.nix
+@@ -11,22 +11,29 @@
+ 
+ let
+   rocksdb = rocksdb_8_3;
++  concurrentqueue = fetchFromGitHub {
++    owner = "cameron314";
++    repo = "concurrentqueue";
++    tag = "v1.0.4";
++    hash = "sha256-MkhlDme6ZwKPuRINhfpv7cxliI2GU3RmTfC6O0ke/IQ=";
++  };
+ in
+ stdenv.mkDerivation rec {
+   pname = "sortmerna";
+-  version = "4.2.0";
++  version = "4.3.7";
+ 
+   src = fetchFromGitHub {
++    owner = "sortmerna";
+     repo = "sortmerna";
+-    owner = "biocore";
+-    rev = "v${version}";
+-    sha256 = "0r91viylzr069jm7kpcgb45kagvf8sqcj5zc1af4arl9sgfs1f3j";
++    tag = "v${version}";
++    hash = "sha256-oxwZBkeW3usEcJE1XLu1UigKsgOsljwGFTpb7U3845I=";
+   };
+ 
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+   ];
++
+   buildInputs = [
+     zlib
+     rocksdb
+@@ -37,19 +44,15 @@ stdenv.mkDerivation rec {
+     "-DPORTABLE=off"
+     "-DRAPIDJSON_HOME=${rapidjson}"
+     "-DROCKSDB_HOME=${rocksdb}"
++    "-DCONCURRENTQUEUE_HOME=${concurrentqueue}"
+     "-DROCKSDB_STATIC=off"
+     "-DZLIB_STATIC=off"
+   ];
+ 
+   postPatch = ''
+-    # Fix formatting string error:
+-    # https://github.com/biocore/sortmerna/issues/255
+-    substituteInPlace src/sortmerna/indexdb.cpp \
+-      --replace 'is_verbose, ss' 'is_verbose, "%s", ss'
+-
+     # Fix missing pthread dependency for the main binary.
+     substituteInPlace src/sortmerna/CMakeLists.txt \
+-      --replace "target_link_libraries(sortmerna" \
++      --replace-fail "target_link_libraries(sortmerna" \
+         "target_link_libraries(sortmerna Threads::Threads"
+ 
+     # Fix gcc-13 build by adding missing <cstdint> includes:
+@@ -57,13 +60,13 @@ stdenv.mkDerivation rec {
+     sed -e '1i #include <cstdint>' -i include/kseq_load.hpp
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Tools for filtering, mapping, and OTU-picking from shotgun genomics data";
+     mainProgram = "sortmerna";
+-    license = licenses.lgpl3;
+-    platforms = platforms.x86_64;
++    license = lib.licenses.lgpl3;
++    platforms = lib.platforms.x86_64;
+     homepage = "https://bioinfo.lifl.fr/RNA/sortmerna/";
+-    maintainers = with maintainers; [ luispedro ];
++    maintainers = with lib.maintainers; [ luispedro ];
+     broken = stdenv.hostPlatform.isDarwin;
+   };
+ }

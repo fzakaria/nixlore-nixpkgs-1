@@ -1,56 +1,32 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.tappy: 3.1 -> 3.2.1
-Date: Sat, 01 Mar 2025 16:47:30 +0000
-Message-ID: <386142.patch.c98c1cc231eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.tappy: remove sfrijters as maintainer
+Date: Sat, 01 Mar 2025 16:47:31 +0000
+Message-ID: <386142.patch.51568be07d3e@nixpkgs.nixlore.dev>
 In-Reply-To: <386142@nixpkgs.nixlore.dev>
 References: <386142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386142/commits/c98c1cc231eb13e8895f9c715cb181915425bd65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386142/commits/51568be07d3ec7c03b912464a2cb48f0e6e80c7d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I added this package when it was a direct dependency for a package I used,
+but it is now a load bearing package and hard to test and maintain.
 ---
- pkgs/development/python-modules/tappy/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/tappy/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/tappy/default.nix b/pkgs/development/python-modules/tappy/default.nix
-index 916ac21e3d8e..a31bb123d129 100644
+index a31bb123d129..670e29f69238 100644
 --- a/pkgs/development/python-modules/tappy/default.nix
 +++ b/pkgs/development/python-modules/tappy/default.nix
-@@ -3,7 +3,7 @@
-   buildPythonPackage,
-   pythonOlder,
-   fetchPypi,
--  setuptools,
-+  hatchling,
-   pyyaml,
-   more-itertools,
-   pytestCheckHook,
-@@ -11,18 +11,19 @@
- 
- buildPythonPackage rec {
-   pname = "tap.py";
--  version = "3.1";
-+  version = "3.2.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-PAzUUhKtWiWzVEWWTiUX76AAoRihv8NDfa6CiJLq8eE=";
-+    pname = "tap_py";
-+    inherit version;
-+    hash = "sha256-0DyeavClb62ZTxxp8UBB5naBHXPu7vIL9Ad8Q9Yh1gg=";
+@@ -43,6 +43,6 @@ buildPythonPackage rec {
+     changelog = "https://tappy.readthedocs.io/en/latest/releases.html";
+     mainProgram = "tappy";
+     license = licenses.bsd2;
+-    maintainers = with maintainers; [ sfrijters ];
++    maintainers = with maintainers; [ ];
    };
- 
-   build-system = [
--    setuptools
-+    hatchling
-   ];
- 
-   optional-dependencies = {
+ }

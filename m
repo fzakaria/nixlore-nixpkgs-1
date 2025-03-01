@@ -1,15 +1,21 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymc: fix source hash
-Date: Sat, 01 Mar 2025 17:17:12 +0000
-Message-ID: <386147.merged.1740849432@nixpkgs.nixlore.dev>
-In-Reply-To: <386147@nixpkgs.nixlore.dev>
-References: <386147@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: servo
+Date: Sat, 01 Mar 2025 17:17:51 +0000
+Message-ID: <386088.c2692325663@nixpkgs.nixlore.dev>
+In-Reply-To: <386088@nixpkgs.nixlore.dev>
+References: <386088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386147
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386088#issuecomment-2692325663
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66e887f966abde29a7547e58baf4e7f312485583.
+Your update suffers from a similar issue:
+```
+error: hash mismatch in fixed-output derivation '/nix/store/32gli853in6n81ylh2wsm4w17faxh15i-source.drv':
+        likely URL: https://github.com/servo/servo/archive/0065e63190dba501d23c16759a2a1ea1e8f15cd8.tar.gz
+         specified: sha256-5VvKGNBJ+1bWW9XcXk0DU0owBmdkTpX8voAVO4QMdrQ=
+            got:    sha256-pvH01rNQrR0cX8NXQHjwL0w9IDK+cMFkd5OKthaOV3c=
+```

@@ -1,20 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_bettercap:_2.32.0_=E2=86=92_2.41.0?=
-Date: Sat, 01 Mar 2025 03:05:12 +0000
-Message-ID: <385937.rc1976245739@nixpkgs.nixlore.dev>
-In-Reply-To: <385937.rc1976124704@nixpkgs.nixlore.dev>
-References: <385937@nixpkgs.nixlore.dev> <385937.rc1976124704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.angr: 9.2.141 -> 9.2.144
+Date: Sat, 01 Mar 2025 03:06:47 +0000
+Message-ID: <385864.rc1976246406@nixpkgs.nixlore.dev>
+In-Reply-To: <385864.rc1975898215@nixpkgs.nixlore.dev>
+References: <385864@nixpkgs.nixlore.dev> <385864.rc1975898215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385937#discussion_r1976245739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385864#discussion_r1976246406
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/bettercap/package.nix b/pkgs/by-name/be/bettercap/package.nix
-> @@ -12,16 +12,16 @@
->  
->  buildGo122Module rec {
+> diff --git a/pkgs/development/python-modules/pydemumble/default.nix b/pkgs/development/python-modules/pydemumble/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    repo = "pydemumble";
+> +    tag = "v${version}";
+> +    hash = "sha256-JAUMTOYGHu64L0zLK2dzf0poHrGGiE29WoAR5kRsR+s=";
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  build-system = [
+> +    nanobind
 
-go 1.22 is a bit old and we want to get slowly rid of it
+But we want to use our nanobind and not the submodule, do we?

@@ -1,62 +1,48 @@
-From: "Honnip" <me@honnip.page>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.valent: 1.0.0.alpha.46 -> 1.0.0.alpha.47
-Date: Sat, 01 Mar 2025 07:45:56 +0000
-Message-ID: <386001.patch.eb6f5a927b89@nixpkgs.nixlore.dev>
-In-Reply-To: <386001@nixpkgs.nixlore.dev>
-References: <386001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lazygit: 0.47.2 -> 0.48.0
+Date: Sat, 01 Mar 2025 07:46:10 +0000
+Message-ID: <386002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386001/commits/eb6f5a927b89229bde8ba536abe9e7c5b73471e0
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386002
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gnome/extensions/valent/default.nix       | 21 ++++++++++++-------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+Changelog: https://github.com/jesseduffield/lazygit/releases/tag/v0.48.0
+Diff: https://github.com/jesseduffield/lazygit/compare/v0.47.2...v0.48.0
 
-diff --git a/pkgs/desktops/gnome/extensions/valent/default.nix b/pkgs/desktops/gnome/extensions/valent/default.nix
-index 0e3b976ac2c5..a806c9c1547e 100644
---- a/pkgs/desktops/gnome/extensions/valent/default.nix
-+++ b/pkgs/desktops/gnome/extensions/valent/default.nix
-@@ -1,19 +1,21 @@
--{ stdenv
--, lib
--, fetchFromGitHub
--, meson
--, ninja
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  gitUpdater,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-extension-valent";
--  version = "1.0.0.alpha.46";
-+  version = "1.0.0.alpha.47";
- 
-   src = fetchFromGitHub {
-     owner = "andyholmes";
-     repo = "gnome-shell-extension-valent";
--    rev = "v${version}";
--    hash = "sha256-OY0fxO6IYg7xukYYuK0QM9YriaEAlM2dH6t8Wv3XKIs=";
-+    tag = "v${version}";
-+    hash = "sha256-KynVbJtpGl4moIAlxzXouM+nxOGImIcCWdevveshbbo=";
-   };
- 
-   nativeBuildInputs = [
-@@ -24,6 +26,9 @@ stdenv.mkDerivation rec {
-   passthru = {
-     extensionUuid = "valent@andyholmes.ca";
-     extensionPortalSlug = "valent";
-+    updateScript = gitUpdater {
-+      rev-prefix = "v";
-+    };
-   };
- 
-   meta = {
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/386002
+base-commit: be3ccfb06c0701b4466e771821617da2683a6ce5

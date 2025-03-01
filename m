@@ -1,28 +1,27 @@
 From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
-Date: Sat, 01 Mar 2025 01:38:52 +0000
-Message-ID: <367695.rc1976207893@nixpkgs.nixlore.dev>
+Date: Sat, 01 Mar 2025 01:40:20 +0000
+Message-ID: <367695.rc1976208469@nixpkgs.nixlore.dev>
 In-Reply-To: <367695.patch.b03b26488c8d@nixpkgs.nixlore.dev>
 References: <367695@nixpkgs.nixlore.dev> <367695.patch.b03b26488c8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#discussion_r1976207893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#discussion_r1976208469
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/6/migraphx/default.nix b/pkgs/development/rocm-modules/6/migraphx/default.nix
-> @@ -7,21 +7,22 @@
+> diff --git a/pkgs/development/rocm-modules/6/miopen/default.nix b/pkgs/development/rocm-modules/6/miopen/default.nix
+> @@ -122,11 +136,11 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +  abseil-cpp,
->    half,
->    nlohmann_json,
->    msgpack,
->    sqlite,
->    oneDNN_2,
->    blaze,
->    cppcheck,
+>        hash = "sha256-ST4snUcTmmSI1Ogx815KEX9GdMnmubsavDzXCGJkiKs=";
+>      })
+> -    (fetchpatch {
+> -      name = "Extend-MIOpen-ISA-compatibility.patch";
+> -      url = "https://github.com/GZGavinZhao/MIOpen/commit/416088b534618bd669a765afce59cfc7197064c1.patch";
+> -      hash = "sha256-OwONCA68y8s2GqtQj+OtotXwUXQ5jM8tpeM92iaD4MU=";
+> -    })
+> +    # (fetchpatch {
 
-```suggestion
-```
+Missed this arch compat patch. Might cause missing kernels for some ops for GPUs that aren't officially supported like iGPUs.

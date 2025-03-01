@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "skrobul" <skrobul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-extensions.charliermarsh.ruff:_2024.34.0?= =?utf-8?q?_=E2=86=92_2025.14.0?=
-Date: Sat, 01 Mar 2025 18:22:22 +0000
-Message-ID: <386140.merged.1740853342@nixpkgs.nixlore.dev>
-In-Reply-To: <386140@nixpkgs.nixlore.dev>
-References: <386140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keystoneauth-websso: init at 0.2.0
+Date: Sat, 01 Mar 2025 18:30:36 +0000
+Message-ID: <386101.rc1976470752@nixpkgs.nixlore.dev>
+In-Reply-To: <386101.rc1976464570@nixpkgs.nixlore.dev>
+References: <386101@nixpkgs.nixlore.dev> <386101.rc1976464570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386140
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386101#discussion_r1976470752
+X-GitHub-Login: skrobul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3efc5280fe028ab010747dc81d476544dbb87bec.
+> diff --git a/pkgs/development/python-modules/keystoneauth-websso/default.nix b/pkgs/development/python-modules/keystoneauth-websso/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  checkPhase = ''
+> +    runHook preCheck
+> +    runHook postCheck
+> +  '';
+> +
+> +  pythonImportsCheck = [ "keystoneauth_websso" ];
+> +
+> +  meta = with lib; {
+
+done.

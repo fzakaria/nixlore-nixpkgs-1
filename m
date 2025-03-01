@@ -1,84 +1,29 @@
-From: "Ellie Frost" <web@stillinbeta.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.karney: init at 1.0.10
-Date: Sat, 01 Mar 2025 06:37:00 +0000
-Message-ID: <385993.patch.3ff60d72fd35@nixpkgs.nixlore.dev>
-In-Reply-To: <385993@nixpkgs.nixlore.dev>
-References: <385993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.guestfs: build and use from pkgs.libguestfs
+Date: Sat, 01 Mar 2025 06:37:13 +0000
+Message-ID: <385635.rc1976331298@nixpkgs.nixlore.dev>
+In-Reply-To: <385635.patch.dc50b96e8a4c@nixpkgs.nixlore.dev>
+References: <385635@nixpkgs.nixlore.dev> <385635.patch.dc50b96e8a4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385993/commits/3ff60d72fd3566be889bedf64bdcb8b8999aa4a5
-X-GitHub-Login: stillinbeta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385635#discussion_r1976331298
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- .../python-modules/karney/default.nix         | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/karney/default.nix
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -5774,9 +5774,7 @@ self: super: with self; {
+>  
+>    guessit = callPackage ../development/python-modules/guessit { };
+>  
+> -  guestfs = callPackage ../development/python-modules/guestfs {
+> -    qemu = pkgs.qemu;
+> -  };
+> +  guestfs = toPythonModule pkgs.libguestfs;
 
-diff --git a/pkgs/development/python-modules/karney/default.nix b/pkgs/development/python-modules/karney/default.nix
-new file mode 100644
-index 000000000000..218e4af870d3
---- /dev/null
-+++ b/pkgs/development/python-modules/karney/default.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hypothesis,
-+  numpy,
-+  poetry-core,
-+  pytestCheckHook,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "karney";
-+  version = "1.0.10";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "pbrod";
-+    repo = "karney";
-+    tag = "v${version}";
-+    hash = "sha256-UuHj7fBtWH6+kFsrOQya9odeQ1hR4UdlyXK48G4gH7o=";
-+  };
-+
-+  doCheck = true;
-+
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [ numpy ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    hypothesis
-+  ];
-+
-+  pythonImportsCheck = [ "karney" ];
-+
-+  meta = {
-+    changelog = "https://github.com/pbrod/karney/blob/v${version}/CHANGELOG.md";
-+    homepage = "https://github.com/pbrod/karney";
-+    description = "Provides native Python geodesic calculations";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ stillinbeta ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9263045ae0fa..1f01a4226159 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7014,6 +7014,8 @@ self: super: with self; {
- 
-   kaptan = callPackage ../development/python-modules/kaptan { };
- 
-+  karney = callPackage ../development/python-modules/karney { };
-+
-   karton-asciimagic = callPackage ../development/python-modules/karton-asciimagic { };
- 
-   karton-autoit-ripper = callPackage ../development/python-modules/karton-autoit-ripper { };
+```suggestion
+  guestfs = toPythonModule (pkgs.libguestfs.override {
+    python3 = python;
+  });
+```

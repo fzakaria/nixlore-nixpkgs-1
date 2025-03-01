@@ -1,19 +1,17 @@
-From: "softinio" <softinio@users.noreply.github.com>
+From: "mjmaurer" <mjmaurer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aider-chat: add playwright version
-Date: Sat, 01 Mar 2025 19:32:56 +0000
-Message-ID: <354796.c2692379250@nixpkgs.nixlore.dev>
+Date: Sat, 01 Mar 2025 20:23:35 +0000
+Message-ID: <354796.c2692400682@nixpkgs.nixlore.dev>
 In-Reply-To: <354796@nixpkgs.nixlore.dev>
 References: <354796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354796#issuecomment-2692379250
-X-GitHub-Login: softinio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354796#issuecomment-2692400682
+X-GitHub-Login: mjmaurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mjmaurer with your derivation I still get:
+@softinio as far as I can tell, aider [just uses playwright](https://aider.chat/docs/install/optional.html#enable-playwright) for the `/web` command, which is what my change addresses.
 
-https://github.com/user-attachments/assets/eb9c78de-4cdf-4624-ba4d-261da71f7628
-
-any thoughts?
+It looks like there's a separate issue for the browser changes: https://github.com/NixOS/nixpkgs/issues/367141

@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.guestfs: disable
-Date: Sat, 01 Mar 2025 03:21:00 +0000
-Message-ID: <385536.closed.1740799260@nixpkgs.nixlore.dev>
-In-Reply-To: <385536@nixpkgs.nixlore.dev>
-References: <385536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 9.2.0 -> 9.2.2
+Date: Sat, 01 Mar 2025 03:38:47 +0000
+Message-ID: <385474.merged.1740800327@nixpkgs.nixlore.dev>
+In-Reply-To: <385474@nixpkgs.nixlore.dev>
+References: <385474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385474
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging as 5e5ae72b6771dcad7f75b8f7b84abc307825d04b.

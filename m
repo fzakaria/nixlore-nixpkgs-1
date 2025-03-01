@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] backrest: 1.7.1 -> 1.7.2
-Date: Sat, 01 Mar 2025 00:17:25 +0000
-Message-ID: <385944.patch.fd05773a2982@nixpkgs.nixlore.dev>
-In-Reply-To: <385944@nixpkgs.nixlore.dev>
-References: <385944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openrct2: 0.4.19.1 -> 0.4.20, asset fixes and overall cleanup
+Date: Sat, 01 Mar 2025 00:17:53 +0000
+Message-ID: <385785.rc1976156564@nixpkgs.nixlore.dev>
+In-Reply-To: <385785.rc1976125594@nixpkgs.nixlore.dev>
+References: <385785@nixpkgs.nixlore.dev> <385785.rc1976125594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385944/commits/fd05773a2982e6f9cd11dcd1baf8378bb2160800
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385785#discussion_r1976156564
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/backrest/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/op/openrct2/package.nix b/pkgs/by-name/op/openrct2/package.nix
+> @@ -118,12 +110,17 @@ stdenv.mkDerivation {
+> [...]
+>  
+>    postUnpack = ''
+> -    mkdir -p $sourceRoot/data/assetpack
+> +    mkdir -p $sourceRoot/data/{object,sequence}
+> +    unzip -o ${objects} -d $sourceRoot/data/object
+> +    unzip -o ${openmsx} -d $sourceRoot/data
+> +    unzip -o ${opensfx} -d $sourceRoot/data
+> +    unzip -o ${title-sequences} -d $sourceRoot/data/sequence
 
-diff --git a/pkgs/by-name/ba/backrest/package.nix b/pkgs/by-name/ba/backrest/package.nix
-index 393ff7e1c25f..99398f055167 100644
---- a/pkgs/by-name/ba/backrest/package.nix
-+++ b/pkgs/by-name/ba/backrest/package.nix
-@@ -11,13 +11,13 @@
- }:
- let
-   pname = "backrest";
--  version = "1.7.1";
-+  version = "1.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "garethgeorge";
-     repo = "backrest";
-     tag = "v${version}";
--    hash = "sha256-I6UGxqZRtCai86Yq5VIg1ROYSQx4voQccPGRf7XdxYo=";
-+    hash = "sha256-90xz03aB2v5ItTdQL64/6kQ1oFGbdXxsss3yckI/bpY=";
-   };
- 
-   frontend = stdenv.mkDerivation (finalAttrs: {
+I tried doing this but found it's easier to download & extract to the sourceRoot. There are duplicate directories in the archives.

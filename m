@@ -1,50 +1,27 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beam: fix locale errors on darwin
-Date: Sat, 01 Mar 2025 22:02:48 +0000
-Message-ID: <386233.patch.a293bbb21077@nixpkgs.nixlore.dev>
-In-Reply-To: <386233@nixpkgs.nixlore.dev>
-References: <386233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types.functionTo: preserve functionArgs
+Date: Sat, 01 Mar 2025 22:03:30 +0000
+Message-ID: <386208.rc1976498554@nixpkgs.nixlore.dev>
+In-Reply-To: <386208.patch.0de1d1879508@nixpkgs.nixlore.dev>
+References: <386208@nixpkgs.nixlore.dev> <386208.patch.0de1d1879508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386233/commits/a293bbb2107755be54ccaa25a40af583666e84ac
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386208#discussion_r1976498554
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-C.UTF-8 is non-standard and generates errors such as:
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -873,8 +873,13 @@ rec {
+>        description = "function that evaluates to a(n) ${optionDescriptionPhrase (class: class == "noun" || class == "composite") elemType}";
+>        descriptionClass = "composite";
+>        check = isFunction;
+> -      merge = loc: defs:
+> -        fnArgs: (mergeDefinitions (loc ++ [ "<function body>" ]) elemType (map (fn: { inherit (fn) file; value = fn.value fnArgs; }) defs)).mergedValue;
+> +      merge = loc: defs: {
+> +        __functionArgs = lib.pipe defs [
 
-bash: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): Bad file descriptor
----
- pkgs/development/beam-modules/build-mix.nix   | 3 ++-
- pkgs/development/beam-modules/mix-release.nix | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/beam-modules/build-mix.nix b/pkgs/development/beam-modules/build-mix.nix
-index ed286c4c2bd1..dd2d3f7dea97 100644
---- a/pkgs/development/beam-modules/build-mix.nix
-+++ b/pkgs/development/beam-modules/build-mix.nix
-@@ -57,7 +57,8 @@ let
-           in
-           "[${lib.concatStringsSep "," options}]";
- 
--        LC_ALL = "C.UTF-8";
-+        LANG = if stdenv.isLinux then "C.UTF-8" else "C";
-+        LC_CTYPE = if stdenv.isLinux then "C.UTF-8" else "UTF-8";
- 
-         # add to ERL_LIBS so other modules can find at runtime.
-         # http://erlang.org/doc/man/code.html#code-path
-diff --git a/pkgs/development/beam-modules/mix-release.nix b/pkgs/development/beam-modules/mix-release.nix
-index 5c5f833119aa..986ff9843864 100644
---- a/pkgs/development/beam-modules/mix-release.nix
-+++ b/pkgs/development/beam-modules/mix-release.nix
-@@ -134,7 +134,8 @@ stdenv.mkDerivation (
-       in
-       "[${lib.concatStringsSep "," options}]";
- 
--    LC_ALL = "C.UTF-8";
-+    LANG = if stdenv.isLinux then "C.UTF-8" else "C";
-+    LC_CTYPE = if stdenv.isLinux then "C.UTF-8" else "UTF-8";
- 
-     postUnpack =
-       ''
+Could you rephrase this without the `pipe` call?
+That will save a number of list allocations and not strictly necessary function calls in the definition of `pipe`.
+(Wouldn't matter for individual call sites, but we try to keep the module system as quickly interpreted as it reasonably can.)

@@ -1,47 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] distant: fix on aarch64-linux, modernize
-Date: Sat, 01 Mar 2025 21:37:13 +0000
-Message-ID: <386217.c2692431439@nixpkgs.nixlore.dev>
+Date: Sat, 01 Mar 2025 21:37:50 +0000
+Message-ID: <386217.r2652584258@nixpkgs.nixlore.dev>
 In-Reply-To: <386217@nixpkgs.nixlore.dev>
 References: <386217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386217#issuecomment-2692431439
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386217#pullrequestreview-2652584258
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 386217`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- distant
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- distant
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- distant
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- distant
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

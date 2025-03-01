@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtmqtt: 6.8.1 -> 6.8.2
-Date: Sat, 01 Mar 2025 20:33:19 +0000
-Message-ID: <386193.c2692405584@nixpkgs.nixlore.dev>
-In-Reply-To: <386193@nixpkgs.nixlore.dev>
-References: <386193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mochi: init at 1.18.7
+Date: Sat, 01 Mar 2025 20:39:29 +0000
+Message-ID: <386106.c2692407789@nixpkgs.nixlore.dev>
+In-Reply-To: <386106@nixpkgs.nixlore.dev>
+References: <386106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386193#issuecomment-2692405584
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386106#issuecomment-2692407789
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 386193`
+Command: `nixpkgs-review pr 386106`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 1 package built:
 
-- qt6.full (kdePackages.full, qt6Packages.full)
-- qt6.qtmqtt (kdePackages.qtmqtt, qt6Packages.qtmqtt)
-- qt6.qtmqtt.debug (kdePackages.qtmqtt.debug, qt6Packages.qtmqtt.debug)
-- qt6.qtmqtt.dev (kdePackages.qtmqtt.dev, qt6Packages.qtmqtt.dev)
-- rssguard
+- mochi

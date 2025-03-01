@@ -1,17 +1,16 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nix-heuristic-gc
-Date: Sat, 01 Mar 2025 21:13:47 +0000
-Message-ID: <386184.c2692422770@nixpkgs.nixlore.dev>
-In-Reply-To: <386184@nixpkgs.nixlore.dev>
-References: <386184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.{mwcli,para}: drop (unmaintained)
+Date: Sat, 01 Mar 2025 21:14:53 +0000
+Message-ID: <386111.c2692423103@nixpkgs.nixlore.dev>
+In-Reply-To: <386111@nixpkgs.nixlore.dev>
+References: <386111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386184#issuecomment-2692422770
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386111#issuecomment-2692423103
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've had a go at packaging this myself at https://github.com/me-and/nixcfg/blob/main/pkgs/nhgc/package.nix, but I don't think this is suitable for general use until it's had the `NIX_SYSTEM` definition fixed to be able to cope with cross-compilation.
-
-Ideally we'd make use of the `default.nix` that @risicle has already included in the repository, but I've no idea how to do that in nixpkgs without using an import-from-derivation.
+Well... [mwxml](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/mwcli/default.nix) is a consumer of `para` and `mwcli` and it still looks maintained.
+I guess that we should keep those dependencies then.

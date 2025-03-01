@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2025-02-04 -> 0-unstable-2025-02-28
-Date: Sat, 01 Mar 2025 15:40:44 +0000
-Message-ID: <385910.c2692288335@nixpkgs.nixlore.dev>
-In-Reply-To: <385910@nixpkgs.nixlore.dev>
-References: <385910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nixos/glitchtip: init module
+Date: Sat, 01 Mar 2025 15:51:06 +0000
+Message-ID: <386013.rc1976441154@nixpkgs.nixlore.dev>
+In-Reply-To: <386013.rc1976424650@nixpkgs.nixlore.dev>
+References: <386013@nixpkgs.nixlore.dev> <386013.rc1976424650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385910#issuecomment-2692288335
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386013#discussion_r1976441154
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nixos test is passing for me locally, but running the binary results in SIGILL.
+> diff --git a/pkgs/by-name/gl/glitchtip/package.nix b/pkgs/by-name/gl/glitchtip/package.nix
+> @@ -0,0 +1,131 @@
+> [...]
+> +  src = fetchFromGitLab {
+> +    owner = "glitchtip";
+> +    repo = "glitchtip-backend";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-OTf2rvx+ONnB7pLB7rinztXL7l2eZfIuI7PosCXaOH8=";
+> +  };
+> +
+> +  propagatedBuildInputs = pythonPackages;
+
+This is not a buildPython... so these parameters doesn't exist, right?

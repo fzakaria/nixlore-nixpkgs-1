@@ -1,19 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Conni2461" <Conni2461@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] xsnow: 3.4.4 -> 3.7.9, use wrapGAppsHook3
-Date: Fri, 28 Feb 2025 20:35:50 +0000
-Message-ID: <383655.c2691503058@nixpkgs.nixlore.dev>
-In-Reply-To: <383655@nixpkgs.nixlore.dev>
-References: <383655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_18: 18.20.6 -> 18.20.7
+Date: Sat, 01 Mar 2025 09:40:57 +0000
+Message-ID: <383613.c2692104148@nixpkgs.nixlore.dev>
+In-Reply-To: <383613@nixpkgs.nixlore.dev>
+References: <383613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383655#issuecomment-2691503058
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383613#issuecomment-2692104148
+X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it builds but its an unwrapped gtk app (wont run)
-
-Can't test that.
-
-So, you are saying that this PR is 100% an improvement over the status quo, even if technically we get 3 more broken builds, correct?
+All 4 packages are currently already broken

@@ -1,19 +1,17 @@
-From: "0mniteck" <0mniteck@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_signal-desktop(aarch64-linux)_7.36.0_?= =?utf-8?q?=E2=86=92_7.42.0?=
-Date: Sat, 01 Mar 2025 08:50:54 +0000
-Message-ID: <382881.c2692076756@nixpkgs.nixlore.dev>
-In-Reply-To: <382881@nixpkgs.nixlore.dev>
-References: <382881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octodns-cloudflare: init at 0.0.9
+Date: Sat, 01 Mar 2025 20:12:03 +0000
+Message-ID: <383034.r2652572272@nixpkgs.nixlore.dev>
+In-Reply-To: <383034@nixpkgs.nixlore.dev>
+References: <383034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382881#issuecomment-2692076756
-X-GitHub-Login: 0mniteck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383034#pullrequestreview-2652572272
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I base my builds on https://github.com/signalapp/Signal-Desktop/tree/main/reproducible-builds 
+Changes requested.
 
-I look at their CI runs to make sense of what is changing https://github.com/signalapp/Signal-Desktop/actions/runs/13554574678/job/37886210750
-
-But have limited time to work on issues, right now the switch to `pnpm` seems to be causing network timeout issues on my builds
+You need to have two separate commits. One for the package and one for the maintainers entry

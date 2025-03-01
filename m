@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud31: init at 31.0.0
-Date: Sat, 01 Mar 2025 12:48:30 +0000
-Message-ID: <385060.c2692188597@nixpkgs.nixlore.dev>
-In-Reply-To: <385060@nixpkgs.nixlore.dev>
-References: <385060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esp-generate: 0.2.2 -> 0.3.0
+Date: Sat, 01 Mar 2025 14:00:38 +0000
+Message-ID: <385084.merged.1740837638@nixpkgs.nixlore.dev>
+In-Reply-To: <385084@nixpkgs.nixlore.dev>
+References: <385084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385060#issuecomment-2692188597
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385084
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs a non-breaking backport to 24.11: will hopefully get to that this weekend.
+Merged into master as a79a42a6f00de5234c2c9bbf9d76bede3622778e.

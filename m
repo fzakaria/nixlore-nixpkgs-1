@@ -1,27 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.dragonmapper: init at 0.2.7
-Date: Sun, 16 Feb 2025 22:24:16 +0000
-Message-ID: <335514.rc1957428774@nixpkgs.nixlore.dev>
-In-Reply-To: <335514.rc1957424165@nixpkgs.nixlore.dev>
-References: <335514@nixpkgs.nixlore.dev> <335514.rc1957424165@nixpkgs.nixlore.dev>
+Date: Sat, 01 Mar 2025 18:52:25 +0000
+Message-ID: <335514.c2692364878@nixpkgs.nixlore.dev>
+In-Reply-To: <335514@nixpkgs.nixlore.dev>
+References: <335514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335514#discussion_r1957428774
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335514#issuecomment-2692364878
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dragonmapper/default.nix b/pkgs/development/python-modules/dragonmapper/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    hanzidentifier
-> +    zhon
-> +  ];
-> +
-> +  nativeCheckInputs = [ unittestCheckHook ];
-> +
-> +  pythonImportsCheck = [ "dragonmapper" ];
-> +
-
-good to know. Thanks!
+@ethancedwards8 Thank you for reviewing and sorry for late reply. Your suggestions require rebasing this feature branch. I'll rebase and apply them.

@@ -1,49 +1,64 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-of-theseus: init at unstable-2023-11-25
-Date: Sat, 01 Mar 2025 18:54:38 +0000
-Message-ID: <386169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-of-theseus: init at unstable-2023-11-25
+Date: Sat, 01 Mar 2025 18:54:39 +0000
+Message-ID: <386169.patch.e41382f92d99@nixpkgs.nixlore.dev>
+In-Reply-To: <386169@nixpkgs.nixlore.dev>
+References: <386169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386169/commits/e41382f92d992a5b613350451e88beb248e94bce
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A nice little tool for analyzing git repo histories.
-
-https://github.com/erikbern/git-of-theseus
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gi/git-of-theseus/package.nix | 39 ++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/gi/git-of-theseus/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386169
-base-commit: 13c05aa091a869b569116b2bd5a7071e3cdbb708
+diff --git a/pkgs/by-name/gi/git-of-theseus/package.nix b/pkgs/by-name/gi/git-of-theseus/package.nix
+new file mode 100644
+index 000000000000..5e3ba5a834be
+--- /dev/null
++++ b/pkgs/by-name/gi/git-of-theseus/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++}:
++python3Packages.buildPythonApplication {
++  pname = "git-of-theseus";
++  version = "unstable-2023-11-25";
++
++  src = fetchFromGitHub {
++    owner = "erikbern";
++    repo = "git-of-theseus";
++    rev = "961bda027ffa9fcd8bbe99d5b8809cc0eaa86464";
++    hash = "sha256-FZXLJbximJWrDyuRril6whlOYWppGLns3k8sDNRmOuI=";
++  };
++
++  pyproject = true;
++  build-system = [ python3Packages.setuptools ];
++  dependencies = with python3Packages; [
++    gitpython
++    numpy
++    tqdm
++    wcmatch
++    pygments
++    matplotlib
++  ];
++
++  doCheck = false; # no tests
++  pythonImportsCheck = [ "git_of_theseus" ];
++
++  meta = {
++    description = "Analyze how a Git repo grows over time";
++    homepage = "https://github.com/erikbern/git-of-theseus";
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.unix;
++    mainProgram = "git-of-theseus-analyze";
++    maintainers = with lib.maintainers; [ ofalvai ];
++  };
++}

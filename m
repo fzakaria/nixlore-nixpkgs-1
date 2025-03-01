@@ -1,15 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc: enable split sections for windows
-Date: Thu, 27 Feb 2025 18:12:10 +0000
-Message-ID: <268080.c2688734068@nixpkgs.nixlore.dev>
-In-Reply-To: <268080@nixpkgs.nixlore.dev>
-References: <268080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] comfyui: init
+Date: Sat, 01 Mar 2025 18:07:08 +0000
+Message-ID: <268378.closed.1740852428@nixpkgs.nixlore.dev>
+In-Reply-To: <268378@nixpkgs.nixlore.dev>
+References: <268378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268080#issuecomment-2688734068
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't enable it yet - I had to disable for 9.12 on https://github.com/NixOS/nixpkgs/pull/357744
+Closed without merging.

@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.mwxml: 0.3.4 -> 0.3.5
-Date: Sat, 01 Mar 2025 14:10:06 +0000
-Message-ID: <381522.c2692251854@nixpkgs.nixlore.dev>
-In-Reply-To: <381522@nixpkgs.nixlore.dev>
-References: <381522@nixpkgs.nixlore.dev>
+Date: Sat, 01 Mar 2025 14:11:01 +0000
+Message-ID: <381522.rc1976427083@nixpkgs.nixlore.dev>
+In-Reply-To: <381522.rc1976426315@nixpkgs.nixlore.dev>
+References: <381522@nixpkgs.nixlore.dev> <381522.rc1976426315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381522#issuecomment-2692251854
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381522#discussion_r1976427083
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #386107
+> diff --git a/pkgs/development/python-modules/mwxml/default.nix b/pkgs/development/python-modules/mwxml/default.nix
+> @@ -12,23 +11,14 @@
+> [...]
+> +    hash = "sha256-K/5c6BfX2Jo/jcKhCa3hCQ8PtWzqSFZ8xFqe1R/CSEs=";
+>    };
+>  
+> -  patches = [
+> -    # https://github.com/mediawiki-utilities/python-mwxml/pull/21
+> -    (fetchpatch2 {
+> -      name = "nose-to-pytest.patch";
+> -      url = "https://github.com/mediawiki-utilities/python-mwxml/compare/2b477be6aa9794064d03b5be38c7759d1570488b...71bbfd2b309e0720a34a4e783b71169aebc571ef.patch";
+
+Or rather, not use fetchpatch2 at all with these `compare`-based patches. Since they do not support full_index=1.

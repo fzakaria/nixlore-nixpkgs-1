@@ -1,26 +1,47 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "brumik" <brumik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: update license
-Date: Sat, 01 Mar 2025 08:44:29 +0000
-Message-ID: <385857.rc1976366946@nixpkgs.nixlore.dev>
-In-Reply-To: <385857@nixpkgs.nixlore.dev>
-References: <385857@nixpkgs.nixlore.dev>
+Subject: Module Request: nixos/freshrss OIDC support
+Date: Sat, 01 Mar 2025 08:44:39 +0000
+Message-ID: <386011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385857#discussion_r1976366946
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386011
+X-GitHub-Login: brumik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/licenses.nix b/lib/licenses.nix
-> @@ -545,6 +545,13 @@ lib.mapAttrs mkLicense ({
->      free = false;
->    };
->  
-> +  firefox = {
-> +    fullName = "Firefox Terms of Use";
-> +    url = "https://www.mozilla.org/about/legal/terms/firefox/";
-> +    free = false;
-> +    redistributable = false;
+### Nixpkgs version
 
-Given that the terms don't mention redistribution, and that the free licenses still apply, I don't see why the additional terms would suddenly make it non-redistributable.
+- Stable (24.11)
+
+### Describe the proposed module
+
+FreshRSS supports in both Apache Server and Docker image an OIDC module (see here: https://freshrss.github.io/FreshRSS/en/admins/16_OpenID-Connect.html). I am not sure how it is possible using nginx, but I would love to see this somehow incorporated to the `services.fresrss`. 
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@etu @Stunkymonkey @mattchrist 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/386011

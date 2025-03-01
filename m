@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron-bin: don't wrap inside libexec
-Date: Sat, 01 Mar 2025 05:35:01 +0000
-Message-ID: <384865.merged.1740807301@nixpkgs.nixlore.dev>
-In-Reply-To: <384865@nixpkgs.nixlore.dev>
-References: <384865@nixpkgs.nixlore.dev>
+Subject: Re: electron-bin: using makeWrapper breaks fuse logic
+Date: Sat, 01 Mar 2025 05:35:02 +0000
+Message-ID: <384854.closed.1740807302@nixpkgs.nixlore.dev>
+In-Reply-To: <384854@nixpkgs.nixlore.dev>
+References: <384854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384854
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54b7b07b9d2d0323f550109b1b6343fc6888756f.
+Closed.

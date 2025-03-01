@@ -1,43 +1,73 @@
-From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
+From: "[Assassin]" <ShyAssassin@assassin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vrcx: 2025.01.31 -> 2025.03.01
-Date: Sat, 01 Mar 2025 00:32:03 +0000
-Message-ID: <385950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vrcx: 2025.01.31 -> 2025.03.01
+Date: Sat, 01 Mar 2025 00:32:04 +0000
+Message-ID: <385950.patch.e2ea484dd67f@nixpkgs.nixlore.dev>
+In-Reply-To: <385950@nixpkgs.nixlore.dev>
+References: <385950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385950/commits/e2ea484dd67f74f4bed14a719c86f97cafd68544
 X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/vr/vrcx/package.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385950
-base-commit: 47c271667487cdcaa24c88d9b18b2df2bc47c30f
+diff --git a/pkgs/by-name/vr/vrcx/package.nix b/pkgs/by-name/vr/vrcx/package.nix
+index e7c618d6b28b..81e4bd785906 100644
+--- a/pkgs/by-name/vr/vrcx/package.nix
++++ b/pkgs/by-name/vr/vrcx/package.nix
+@@ -2,14 +2,14 @@
+   lib,
+   fetchurl,
+   appimageTools,
+-  dotnet-runtime,
++  dotnet-runtime_9,
+ }:
+ let
+   pname = "vrcx";
+-  version = "2025.01.31";
++  version = "2025.03.01";
+   filename = builtins.replaceStrings [ "." ] [ "" ] version;
+   src = fetchurl {
+-    hash = "sha256-hrAsy/yv8GW0mIDA5PJLUs4EYNufPiOplLlmb9pFwX4=";
++    hash = "sha256-d+sqebPDZC0GWtd+5/R1KXIKUbpZ0k9YFupsf29IHCs=";
+     url = "https://github.com/vrcx-team/VRCX/releases/download/v${version}/VRCX_${filename}.AppImage";
+   };
+   appimageContents = appimageTools.extract {
+@@ -18,17 +18,17 @@ let
+ in
+ appimageTools.wrapType2 rec {
+   inherit pname version src;
+-  extraPkgs = pkgs: [ dotnet-runtime ];
++  extraPkgs = pkgs: [ dotnet-runtime_9 ];
+   extraInstallCommands = ''
+     install -m 444 -D ${appimageContents}/vrcx.desktop \
+-      $out/share/applications/vrcx.desktop
++      $out/share/applications/VRCX.desktop
+     install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/256x256/apps/vrcx.png \
+-      $out/share/icons/hicolor/256x256/apps/vrcx.png
++      $out/share/icons/hicolor/256x256/apps/VRCX.png
+ 
+-    substituteInPlace $out/share/applications/vrcx.desktop \
+-      --replace-fail 'Exec=AppRun' 'Exec=${pname}'
+-    substituteInPlace $out/share/applications/vrcx.desktop \
+-      --replace-fail 'Icon=VRCX' "Icon=$out/share/icons/hicolor/256x256/apps/vrcx.png"
++    substituteInPlace $out/share/applications/VRCX.desktop \
++      --replace-fail 'Exec=AppRun' 'Exec=${pname} --no-install --ozone-platform-hint=auto'
++    substituteInPlace $out/share/applications/VRCX.desktop \
++      --replace-fail 'Icon=VRCX' "Icon=$out/share/icons/hicolor/256x256/apps/VRCX.png"
+   '';
+ 
+   meta = {
+@@ -42,6 +42,6 @@ appimageTools.wrapType2 rec {
+     downloadPage = "https://github.com/vrcx-team/VRCX/releases";
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     maintainers = with lib.maintainers; [ ShyAssassin ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = lib.platforms.linux;
+   };
+ }

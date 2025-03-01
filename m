@@ -1,69 +1,31 @@
 From: "Matteo Pacini" <m+github@matteopacini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] kew: 1.5.2->3.0.3, darwin support
-Date: Sat, 01 Mar 2025 22:59:28 +0000
-Message-ID: <386250.patch.d4a61733e859@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] kew: add matteopacini as darwin maintainer
+Date: Sat, 01 Mar 2025 22:59:29 +0000
+Message-ID: <386250.patch.9a9f331ee51c@nixpkgs.nixlore.dev>
 In-Reply-To: <386250@nixpkgs.nixlore.dev>
 References: <386250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386250/commits/d4a61733e859129841b608c02fb96177b7314960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386250/commits/9a9f331ee51c0e708131123b86dc35f303cafcd8
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ke/kew/package.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/by-name/ke/kew/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ke/kew/package.nix b/pkgs/by-name/ke/kew/package.nix
-index 7cab080e0fe4..6302c5d983a5 100644
+index 6302c5d983a5..e3670b7fe1b1 100644
 --- a/pkgs/by-name/ke/kew/package.nix
 +++ b/pkgs/by-name/ke/kew/package.nix
-@@ -1,27 +1,31 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, ffmpeg
- , fftwFloat
- , chafa
--, freeimage
- , glib
-+, libopus
-+, opusfile
-+, libvorbis
-+, taglib
-+, faad2
-+, libogg
- , pkg-config
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "kew";
--  version = "1.5.2";
-+  version = "3.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "ravachol";
-     repo = "kew";
--    rev = "v${version}";
--    hash = "sha256-Om7v8eTlYxXQYf1MG+L0I5ICQ2LS7onouhPGosuK8NM=";
-+    tag = "v${version}";
-+    hash = "sha256-DzJ+7PanA15A9nIbFPWZ/tdxq4aDyParJORcuqHV7jc=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ ffmpeg freeimage fftwFloat chafa glib ];
-+  buildInputs = [ fftwFloat.dev chafa glib.dev libopus opusfile libvorbis taglib faad2 libogg ];
- 
-   installFlags = [
-     "MAN_DIR=${placeholder "out"}/share/man"
-@@ -31,7 +35,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Command-line music player for Linux";
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
      homepage = "https://github.com/ravachol/kew";
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
+     platforms = platforms.unix;
      license = licenses.gpl2Only;
-     maintainers = with maintainers; [ demine ];
+-    maintainers = with maintainers; [ demine ];
++    maintainers = with maintainers; [ demine matteopacini ];
      mainProgram = "kew";
+   };
+ }

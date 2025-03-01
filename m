@@ -1,22 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] libguestfs-appliance-debian: init at 1.54.1
-Date: Sat, 01 Mar 2025 03:30:40 +0000
-Message-ID: <381224.rc1976256260@nixpkgs.nixlore.dev>
-In-Reply-To: <381224.patch.61342e9a5cb1@nixpkgs.nixlore.dev>
-References: <381224@nixpkgs.nixlore.dev> <381224.patch.61342e9a5cb1@nixpkgs.nixlore.dev>
+Date: Sat, 01 Mar 2025 03:32:05 +0000
+Message-ID: <381224.rc1976258631@nixpkgs.nixlore.dev>
+In-Reply-To: <381224.patch.afded69f04eb@nixpkgs.nixlore.dev>
+References: <381224@nixpkgs.nixlore.dev> <381224.patch.afded69f04eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381224#discussion_r1976256260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381224#discussion_r1976258631
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -762,6 +762,7 @@ mapAliases {
->    libgme = game-music-emu; # Added 2022-07-20
->    libgnome-keyring3 = libgnome-keyring; # Added 2024-06-22
->    libgpgerror = throw "'libgpgerror' has been renamed to/replaced by 'libgpg-error'"; # Converted to throw 2024-10-17
-> +  libguestfs-appliance = throw "'libguestfs-appliance' has been renamed to 'libguestfs-appliance-fedora-bin'; also consider using 'libguestfs-appliance-debian' instead";
+> diff --git a/pkgs/by-name/li/libguestfs/package.nix b/pkgs/by-name/li/libguestfs/package.nix
+> @@ -47,6 +47,11 @@ assert appliance == null || lib.isDerivation appliance;
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "libguestfs";
+> +
+> +  # It is advisable to keep the `libguestfs` and `libguestfs-appliance-debian`
+> +  # packages in sync to prevent issues like https://github.com/NixOS/nixpkgs/issues/280881.
+> +  # In particular, this package should be updated only after the update in
+> +  # question lands in Debian testing (see `libguestfs-appliance-debian` package).
 
-Renames usually are not throws in the beginning to allow a smoother migration.
+We shouldn't rely on Debian and limit our updates based on them.

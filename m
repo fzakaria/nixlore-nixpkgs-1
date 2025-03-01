@@ -1,47 +1,149 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.xgrammar: 0.1.11 -> 0.1.14
-Date: Sat, 01 Mar 2025 23:32:24 +0000
-Message-ID: <386255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.xgrammar: 0.1.11 -> 0.1.14
+Date: Sat, 01 Mar 2025 23:32:25 +0000
+Message-ID: <386255.patch.9225072017ae@nixpkgs.nixlore.dev>
+In-Reply-To: <386255@nixpkgs.nixlore.dev>
+References: <386255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386255/commits/9225072017ae20814d8e567c8a22e2d82ae1bc63
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff:
+https://github.com/mlc-ai/xgrammar/compare/refs/tags/v0.1.11...v0.1.14
 
 Changelog: https://github.com/mlc-ai/xgrammar/releases/tag/v0.1.14
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/xgrammar/default.nix       | 77 +++++++++----------
+ 1 file changed, 37 insertions(+), 40 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386255
-base-commit: 3996a40a27b07cbc6c9019c3c497ad919388f795
+diff --git a/pkgs/development/python-modules/xgrammar/default.nix b/pkgs/development/python-modules/xgrammar/default.nix
+index b422e74bc023..d97fac3743e3 100644
+--- a/pkgs/development/python-modules/xgrammar/default.nix
++++ b/pkgs/development/python-modules/xgrammar/default.nix
+@@ -3,57 +3,63 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
+   cmake,
+   ninja,
+-  pip,
+-  pytestCheckHook,
+-  python3,
+   pybind11,
++  scikit-build-core,
++
++  # dependencies
+   pydantic,
+   sentencepiece,
+   tiktoken,
+   torch,
+   transformers,
+   triton,
++
++  # tests
++  pytestCheckHook,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "xgrammar";
+-  version = "0.1.11";
+-  format = "other";
++  version = "0.1.14";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mlc-ai";
+-    repo = pname;
++    repo = "xgrammar";
+     tag = "v${version}";
+-    hash = "sha256-q5d8/9S9p9M8HlCIernT9IwPEDnbC1R9nGsLuS15RXY=";
+     fetchSubmodules = true;
++    hash = "sha256-ohsoc3g5XUp9vSXxyOGj20wXzCXZC02ktHYVQjDqNeM=";
+   };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     cmake
+     ninja
++    pybind11
++    scikit-build-core
+   ];
++  dontUseCmakeConfigure = true;
+ 
+-  buildInputs = [ pip ];
+-
+-  dontUseNinjaInstall = true;
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    cd ../python
+-    ${python3.interpreter} -m pip install --prefix=$out .
+-    cd ..
+-
+-    runHook postInstall
+-  '';
++  dependencies =
++    [
++      pydantic
++      sentencepiece
++      tiktoken
++      torch
++      transformers
++    ]
++    ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64) [
++      triton
++    ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  preCheck = ''
+-    cd tests/python/
+-  '';
++  nativeCheckInputs = [
++    pytestCheckHook
++    writableTmpDirAsHomeHook
++  ];
+ 
+   disabledTests = [
+     # You are trying to access a gated repo.
+@@ -64,27 +70,18 @@ buildPythonPackage rec {
+     "test_grammar_matcher_json_schema"
+     "test_grammar_matcher_tag_dispatch"
+     "test_regex_converter"
++    "test_tokenizer_info"
++
+     # Torch not compiled with CUDA enabled
+     "test_token_bitmask_operations"
+-    # You are trying to access a gated repo.
+-    "test_tokenizer_info"
+   ];
+ 
+   pythonImportsCheck = [ "xgrammar" ];
+ 
+-  dependencies = [
+-    pybind11
+-    pydantic
+-    sentencepiece
+-    tiktoken
+-    torch
+-    transformers
+-    triton
+-  ];
+-
+-  meta = with lib; {
++  meta = {
+     description = "Efficient, Flexible and Portable Structured Generation";
+     homepage = "https://xgrammar.mlc.ai";
+-    license = licenses.asl20;
++    changelog = "https://github.com/mlc-ai/xgrammar/releases/tag/v${version}";
++    license = lib.licenses.asl20;
+   };
+ }

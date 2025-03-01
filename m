@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipcat: 0.20.0 -> 0.21.0
-Date: Sat, 01 Mar 2025 14:55:32 +0000
-Message-ID: <385995.merged.1740840932@nixpkgs.nixlore.dev>
-In-Reply-To: <385995@nixpkgs.nixlore.dev>
-References: <385995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tally: 1.0.58 -> 1.0.59
+Date: Sat, 01 Mar 2025 14:55:52 +0000
+Message-ID: <385994.r2652492541@nixpkgs.nixlore.dev>
+In-Reply-To: <385994@nixpkgs.nixlore.dev>
+References: <385994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385994#pullrequestreview-2652492541
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05ed073ffc3e8c56b266fbbb9328f168ee235500.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "parrot7483" <parrot7483@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vpn-slice: fix script startup with python > 3.11 on darwin, modernize a little
-Date: Sat, 01 Mar 2025 20:26:43 +0000
-Message-ID: <385356.c2692402644@nixpkgs.nixlore.dev>
-In-Reply-To: <385356@nixpkgs.nixlore.dev>
-References: <385356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.fstarlang.fstar-vscode-assistant: init at 0.17.1
+Date: Sat, 01 Mar 2025 21:17:27 +0000
+Message-ID: <385058.c2692424158@nixpkgs.nixlore.dev>
+In-Reply-To: <385058@nixpkgs.nixlore.dev>
+References: <385058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385356#issuecomment-2692402644
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385058#issuecomment-2692424158
+X-GitHub-Login: parrot7483
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@9999years and @SuperSandro2000 Do you approve these changes, or would you need additional changes?
+Thank you for your fast answer. I applied the feedback. 
+
+Why are some extensions in default.nix and other in their own directory?

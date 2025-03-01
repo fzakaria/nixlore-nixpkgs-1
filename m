@@ -1,53 +1,71 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "Wroclaw" <wroclaw223@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.types.functionTo: preserve functionArgs
-Date: Sat, 01 Mar 2025 21:00:16 +0000
-Message-ID: <386208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.types.functionTo: preserve functionArgs
+Date: Sat, 01 Mar 2025 21:00:17 +0000
+Message-ID: <386208.patch.0de1d1879508@nixpkgs.nixlore.dev>
+In-Reply-To: <386208@nixpkgs.nixlore.dev>
+References: <386208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386208/commits/0de1d18795089b381d72a35fc4c3b178e26f7c06
 X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, if function in defs had set pattern in argument, this information would be lost.
+Previously if function in defs had set pattern in argument,
+this information would be lost.
 
-This keeps functionArgs in set pattern, by using functor and `__functionArgs` used by `lib.functionArgs`.
-
-If multiple functions with different attrset arguments are provided in `defs`, they will be merged following least required arguments. Specifically, if one function requires an argument `x`, and another makes it optional, the final result will be that the required argument will be shown as required through `lib.functionArgs`.
-
-I added appriopriate test for it, which fails before this change.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This keeps functionArgs in set pattern,
+by using functor and `__functionArgs`
+that is later used by `lib.functionArgs`.
 ---
+ lib/tests/misc.nix | 15 +++++++++++++++
+ lib/types.nix      |  9 +++++++--
+ 2 files changed, 22 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386208
-base-commit: 2f9286da9cf57682ff2414570ac529c13955bf98
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 498f9064d2ff..e86c366d4ce4 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -2521,6 +2521,21 @@ runTests {
+     expr = (with types; either int (listOf (either bool str))).description;
+     expected = "signed integer or list of (boolean or string)";
+   };
++  testTypeFunctionToPropagateFunctionArgs = {
++    expr = lib.functionArgs ((types.functionTo types.null).merge [] [
++      {
++        value = {a, b ? false, ... }: null;
++      }
++      {
++        value = {b, c ? false, ... }: null;
++      }
++    ]);
++    expected = {
++      a = false;
++      b = false;
++      c = true;
++    };
++  };
+ 
+ # Meta
+   testGetExe'Output = {
+diff --git a/lib/types.nix b/lib/types.nix
+index cda048fd10ca..cdba500ae07f 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -873,8 +873,13 @@ rec {
+       description = "function that evaluates to a(n) ${optionDescriptionPhrase (class: class == "noun" || class == "composite") elemType}";
+       descriptionClass = "composite";
+       check = isFunction;
+-      merge = loc: defs:
+-        fnArgs: (mergeDefinitions (loc ++ [ "<function body>" ]) elemType (map (fn: { inherit (fn) file; value = fn.value fnArgs; }) defs)).mergedValue;
++      merge = loc: defs: {
++        # An argument attribute has a default when it has a default in all definitions
++        __functionArgs = lib.zipAttrsWith (_: lib.all (x: x)) (
++          lib.map (fn: lib.functionArgs fn.value) defs
++        );
++        __functor = _: callerArgs: (mergeDefinitions (loc ++ [ "<function body>" ]) elemType (map (fn: { inherit (fn) file; value = fn.value callerArgs; }) defs)).mergedValue;
++      };
+       getSubOptions = prefix: elemType.getSubOptions (prefix ++ [ "<function body>" ]);
+       getSubModules = elemType.getSubModules;
+       substSubModules = m: functionTo (elemType.substSubModules m);

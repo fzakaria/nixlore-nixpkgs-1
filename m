@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dukpy: mark as broken on clang
-Date: Sat, 01 Mar 2025 23:19:21 +0000
-Message-ID: <386247.merged.1740871161@nixpkgs.nixlore.dev>
-In-Reply-To: <386247@nixpkgs.nixlore.dev>
-References: <386247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-tui: 1.3.1 -> 1.4.0
+Date: Sat, 01 Mar 2025 23:21:06 +0000
+Message-ID: <386085.c2692465691@nixpkgs.nixlore.dev>
+In-Reply-To: <386085@nixpkgs.nixlore.dev>
+References: <386085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386247
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386085#issuecomment-2692465691
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b32bb86a454fcb9ea5205bbbe1f0342f8e6de746.
+@NixOS/nixpkgs-merge-bot merge

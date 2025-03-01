@@ -1,27 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nixos/glitchtip: init module
-Date: Sat, 01 Mar 2025 13:54:09 +0000
-Message-ID: <386013.rc1976424650@nixpkgs.nixlore.dev>
-In-Reply-To: <386013.patch.dd87a30c58b9@nixpkgs.nixlore.dev>
-References: <386013@nixpkgs.nixlore.dev> <386013.patch.dd87a30c58b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] llvmPackages_20.libc-full: fix building
+Date: Sat, 01 Mar 2025 13:59:19 +0000
+Message-ID: <385706.rc1976425377@nixpkgs.nixlore.dev>
+In-Reply-To: <385706.rc1976369932@nixpkgs.nixlore.dev>
+References: <385706@nixpkgs.nixlore.dev> <385706.rc1976369932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386013#discussion_r1976424650
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385706#discussion_r1976425377
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glitchtip/package.nix b/pkgs/by-name/gl/glitchtip/package.nix
-> @@ -0,0 +1,131 @@
-> [...]
-> +  src = fetchFromGitLab {
-> +    owner = "glitchtip";
-> +    repo = "glitchtip-backend";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-OTf2rvx+ONnB7pLB7rinztXL7l2eZfIuI7PosCXaOH8=";
-> +  };
-> +
-> +  propagatedBuildInputs = pythonPackages;
+> diff --git a/pkgs/development/compilers/llvm/common/libc/default.nix b/pkgs/development/compilers/llvm/common/libc/default.nix
+> @@ -46,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    outputs = [ "out" ] ++ (lib.optional isFullBuild "dev");
+>  
+>    postUnpack = lib.optionalString isFullBuild ''
+> +    chmod u+rw $sourceRoot/../$pname
 
-We want to use use dependencies and build-system here, too
+Huh wait why did it work for me then?

@@ -1,15 +1,27 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shopware-cli: 0.5.2 -> 0.5.7
-Date: Sat, 01 Mar 2025 06:34:10 +0000
-Message-ID: <385912.c2692013572@nixpkgs.nixlore.dev>
-In-Reply-To: <385912@nixpkgs.nixlore.dev>
-References: <385912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openrct2: 0.4.19.1 -> 0.4.20, asset fixes and overall cleanup
+Date: Sat, 01 Mar 2025 06:35:50 +0000
+Message-ID: <385785.rc1976331106@nixpkgs.nixlore.dev>
+In-Reply-To: <385785.rc1976125594@nixpkgs.nixlore.dev>
+References: <385785@nixpkgs.nixlore.dev> <385785.rc1976125594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385912#issuecomment-2692013572
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385785#discussion_r1976331106
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you :)
+> diff --git a/pkgs/by-name/op/openrct2/package.nix b/pkgs/by-name/op/openrct2/package.nix
+> @@ -118,12 +110,17 @@ stdenv.mkDerivation {
+> [...]
+>  
+>    postUnpack = ''
+> -    mkdir -p $sourceRoot/data/assetpack
+> +    mkdir -p $sourceRoot/data/{object,sequence}
+> +    unzip -o ${objects} -d $sourceRoot/data/object
+> +    unzip -o ${openmsx} -d $sourceRoot/data
+> +    unzip -o ${opensfx} -d $sourceRoot/data
+> +    unzip -o ${title-sequences} -d $sourceRoot/data/sequence
+
+we could use some tools like lndir for that but likely not worth it.

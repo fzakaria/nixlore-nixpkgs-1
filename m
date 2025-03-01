@@ -1,15 +1,26 @@
-From: "meenzen" <meenzen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [SOLVED] sddm hangs on boot with message `Started session c1 of User sddm`
-Date: Sat, 01 Mar 2025 11:48:26 +0000
-Message-ID: <385679.c2692165598@nixpkgs.nixlore.dev>
-In-Reply-To: <385679@nixpkgs.nixlore.dev>
-References: <385679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.88.13 -> 3.88.14
+Date: Sat, 01 Mar 2025 11:50:40 +0000
+Message-ID: <386040.c2692166350@nixpkgs.nixlore.dev>
+In-Reply-To: <386040@nixpkgs.nixlore.dev>
+References: <386040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385679#issuecomment-2692165598
-X-GitHub-Login: meenzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386040#issuecomment-2692166350
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dweee I do not use kmscon and just get stuck on the screen as seen in the image above. I am however able to manually switch to a tty.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386040`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- trufflehog

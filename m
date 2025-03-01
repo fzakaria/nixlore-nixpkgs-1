@@ -1,29 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.nifty8: 8.5.4 -> 8.5.6
-Date: Sat, 01 Mar 2025 13:34:00 +0000
-Message-ID: <386061.c2692205625@nixpkgs.nixlore.dev>
-In-Reply-To: <386061@nixpkgs.nixlore.dev>
-References: <386061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sphinxygen: 1.0.4 -> 1.0.10
+Date: Sat, 01 Mar 2025 13:35:21 +0000
+Message-ID: <386089.c2692206255@nixpkgs.nixlore.dev>
+In-Reply-To: <386089@nixpkgs.nixlore.dev>
+References: <386089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386061#issuecomment-2692205625
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386089#issuecomment-2692206255
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That looks perfect - thank you.
-> 
-
-Thanks! Can you approve the PR maybe?
-
-> I will put the linux-aarch64 failure on my todo long list.
-> 
-
-Ok great :)
-
-> Not sure about the failing darwin tests though. I do not have access to a darwin machine to fix this.
-
-They are unrelated. The test actually crashes `Fatal Python error: Aborted` when running some `matplotlib` function.
-This has happened all over the python package set.
-There is not much to do about this on the `nifty8` side.
+The PR's base branch is set to staging, but 18 commits from the master branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the master branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to master
+- If the changes should go to the staging branch, rebase your PR onto the merge base with the staging branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto e318dabd6397aee8ef35f656c929762ccc373c86 35f9e7750646dcc81f10e893e13cb628739136b2
+  git push --force-with-lease
+  ```

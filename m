@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "ernestha" <ernestha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] Update ROCm to 6.3.0
-Date: Thu, 27 Feb 2025 12:13:19 +0000
-Message-ID: <364423.closed.1740658399@nixpkgs.nixlore.dev>
-In-Reply-To: <364423@nixpkgs.nixlore.dev>
-References: <364423@nixpkgs.nixlore.dev>
+Subject: Re: whatsapp-for-mac on aarch64-darwin does not build
+Date: Sat, 01 Mar 2025 10:27:38 +0000
+Message-ID: <364195.c2692128116@nixpkgs.nixlore.dev>
+In-Reply-To: <364195@nixpkgs.nixlore.dev>
+References: <364195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364423
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364195#issuecomment-2692128116
+X-GitHub-Login: ernestha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can confirm the error still persists - or possibly has reappeared.

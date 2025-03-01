@@ -1,15 +1,27 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages.nsight_systems: fix crash
-Date: Thu, 27 Feb 2025 04:31:57 +0000
-Message-ID: <291471.closed.1740630717@nixpkgs.nixlore.dev>
-In-Reply-To: <291471@nixpkgs.nixlore.dev>
-References: <291471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lastversion, python3Packages.lastversion: init at 3.5.0
+Date: Sat, 01 Mar 2025 14:43:50 +0000
+Message-ID: <291176.rc1976431589@nixpkgs.nixlore.dev>
+In-Reply-To: <291176.rc1836712264@nixpkgs.nixlore.dev>
+References: <291176@nixpkgs.nixlore.dev> <291176.rc1836712264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291471
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291176#discussion_r1976431589
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/lastversion/default.nix b/pkgs/development/python-modules/lastversion/default.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +  ];
+> +
+> +  nativeCheckInputs = [ pytestCheckHook ];
+> +
+> +  pytestFlagsArray = [
+> +    "tests/test_cli.py"
+> +    "-k"
+> +    "test_cli_format"
+
+You could try `disabledTests = [ "test_cli_format" ]`. Unless there are more tests named `test_cli_format`.

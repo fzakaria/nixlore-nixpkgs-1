@@ -1,52 +1,53 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python312Packages.nifty8: 8.5.4 -> 8.5.6
-Date: Sat, 01 Mar 2025 11:08:54 +0000
-Message-ID: <386061.patch.d00bbbecb9ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python312Packages.nifty8: refactor checkPhase
+Date: Sat, 01 Mar 2025 11:08:55 +0000
+Message-ID: <386061.patch.d2673def8eab@nixpkgs.nixlore.dev>
 In-Reply-To: <386061@nixpkgs.nixlore.dev>
 References: <386061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386061/commits/d00bbbecb9cac30f283d605ff4da01ff6aa3ee71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386061/commits/d2673def8eab8ed292ae5267b86b912a9672b85c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.mpcdf.mpg.de/ift/nifty/-/compare/refs/tags/v8.5.4...8.5.6
-
-Changelog: https://gitlab.mpcdf.mpg.de/ift/nifty/-/blob/v8.5.6/ChangeLog.md
 ---
- pkgs/development/python-modules/nifty8/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/nifty8/default.nix         | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/development/python-modules/nifty8/default.nix b/pkgs/development/python-modules/nifty8/default.nix
-index e833fc419715..d0f65fec43f3 100644
+index d0f65fec43f3..2c57393731e4 100644
 --- a/pkgs/development/python-modules/nifty8/default.nix
 +++ b/pkgs/development/python-modules/nifty8/default.nix
-@@ -28,7 +28,7 @@
+@@ -70,18 +70,18 @@ buildPythonPackage rec {
+     openssh
+   ];
  
- buildPythonPackage rec {
-   pname = "nifty8";
--  version = "8.5.4";
-+  version = "8.5.6";
-   pyproject = true;
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    python3 -m pytest test
+-
+-    if [ "${stdenv.buildPlatform.system}" != "aarch64-linux" ] && \
+-       [ "${stdenv.buildPlatform.system}" != "x86_64-darwin" ]; then
+-    ${mpi}/bin/mpiexec -n 2 --bind-to none python3 -m pytest test/test_mpi
+-    fi
+-
+-    runHook postCheck
+-  '';
++  __darwinAllowLocalNetworking = true;
++  postCheck =
++    lib.optionalString
++      (
++        # Fails on aarch64-linux with:
++        # hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
++        # All nodes which are allocated for this job are already filled.
++        !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64)
++      )
++      ''
++        ${lib.getExe' mpi "mpirun"} -n 2 --bind-to none python3 -m pytest test/test_mpi
++      '';
  
-   src = fetchFromGitLab {
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-     owner = "ift";
-     repo = "nifty";
-     tag = "v${version}";
--    hash = "sha256-Q42ZhQ/T8JmkG75BexevbvVKQqfDmMG6+oTYR0Ze718=";
-+    hash = "sha256-DQPCLRVl/UE1zv7nUZtPJa/sRwmAkHgrcDsxRa/ndX4=";
-   };
+   pythonImportsCheck = [ "nifty8" ];
  
-   # nifty8.re is the jax-backed version of nifty8 (the regular one uses numpy).
-@@ -87,7 +87,7 @@ buildPythonPackage rec {
- 
-   meta = {
-     homepage = "https://gitlab.mpcdf.mpg.de/ift/nifty";
--    changelog = "https://gitlab.mpcdf.mpg.de/ift/nifty/-/blob/${src.tag}/ChangeLog.md";
-+    changelog = "https://gitlab.mpcdf.mpg.de/ift/nifty/-/blob/v${version}/ChangeLog.md";
-     description = "Bayesian Imaging library for high-dimensional posteriors";
-     longDescription = ''
-       NIFTy, "Numerical Information Field Theory", is a Bayesian imaging library.

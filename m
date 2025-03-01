@@ -1,21 +1,43 @@
-From: "sanderhollaar" <sanderhollaar@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] servo: update hash
-Date: Sat, 01 Mar 2025 18:03:48 +0000
-Message-ID: <386145.c2692346199@nixpkgs.nixlore.dev>
-In-Reply-To: <386145@nixpkgs.nixlore.dev>
-References: <386145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.cutensor: 2.0.2.4 -> 2.1.0.9
+Date: Sat, 01 Mar 2025 18:06:39 +0000
+Message-ID: <386158.c2692347482@nixpkgs.nixlore.dev>
+In-Reply-To: <386158@nixpkgs.nixlore.dev>
+References: <386158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386145#issuecomment-2692346199
-X-GitHub-Login: sanderhollaar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386158#issuecomment-2692347482
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wow, I'm now seeing `sha256-pvH01rNQrR0cX8NXQHjwL0w9IDK+cMFkd5OKthaOV3c=` for the source hash.
-> 
-> I think something about the git source is being normalized on various file systems.
+## `nixpkgs-review` result
 
-With `rev = "5fa014d389f4d47c76f5a82e6c06b73338b1a4ff";` ?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I had `hash mismatch in fixed-output derivation` for servo since early Feb 24, tracking `nixpkgs-unstable`, but this builds servo for me.
+Command: `nixpkgs-review pr 386158`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- cudaPackages.cutensor
+- cudaPackages.cutensor.dev
+- cudaPackages.cutensor.lib
+- cudaPackages.cutensor.static
+- cudaPackages.cutensor_2_0
+- cudaPackages.cutensor_2_0.dev
+- cudaPackages.cutensor_2_0.lib
+- cudaPackages.cutensor_2_0.static
+- cudaPackages_11.cutensor
+- cudaPackages_11.cutensor.dev
+- cudaPackages_11.cutensor.lib
+- cudaPackages_11.cutensor.static
+- cudaPackages_11.cutensor_2_0
+- cudaPackages_11.cutensor_2_0.dev
+- cudaPackages_11.cutensor_2_0.lib
+- cudaPackages_11.cutensor_2_0.static
+- python312Packages.cupy
+- python312Packages.cupy.dist

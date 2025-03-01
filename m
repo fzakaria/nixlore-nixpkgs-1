@@ -1,15 +1,15 @@
-From: "axman6" <axman6@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xcbuild.xcrun: issues in fallback handling
-Date: Sat, 01 Mar 2025 11:55:15 +0000
-Message-ID: <376958.c2692167849@nixpkgs.nixlore.dev>
-In-Reply-To: <376958@nixpkgs.nixlore.dev>
-References: <376958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mattermost: 9.11.11 -> 10.5.2; use formats.json; squash systemd-tmpfiles warning
+Date: Sat, 01 Mar 2025 21:14:21 +0000
+Message-ID: <376838.c2692422924@nixpkgs.nixlore.dev>
+In-Reply-To: <376838@nixpkgs.nixlore.dev>
+References: <376838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376958#issuecomment-2692167849
-X-GitHub-Login: axman6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376838#issuecomment-2692422924
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this issue likely to be related to a processes which Activity Monitor calls `.xcrun-wrapped` spawning infinite versions of itself? I've run into an issue where xcrun turned into a forkbomb and crashed my machine twice.
+Should be good to go.

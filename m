@@ -1,43 +1,35 @@
-From: "stillinbeta" <stillinbeta@users.noreply.github.com>
+From: "Ellie Frost" <web@stillinbeta.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.karney: init at 1.0.10
-Date: Sat, 01 Mar 2025 06:36:58 +0000
-Message-ID: <385993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add stillinbeta
+Date: Sat, 01 Mar 2025 06:36:59 +0000
+Message-ID: <385993.patch.424b0882d031@nixpkgs.nixlore.dev>
+In-Reply-To: <385993@nixpkgs.nixlore.dev>
+References: <385993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385993/commits/424b0882d0318f70a5c8c0bb48a75256e07e1f9e
 X-GitHub-Login: stillinbeta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm adding a small python library that does geodesic calculations (distance between points on a sphere)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/385993
-base-commit: 953f9b7930f62401c32beb2db556ed4924e587c5
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 566b70056df9..951d5eb754c5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -22490,6 +22490,12 @@
+     keys = [ { fingerprint = "4E2D9B26940E0DABF376B7AF76762421D45837DE"; } ];
+     matrix = "@qe7ftcyrpg:matrix.org";
+   };
++  stillinbeta = {
++    email = "web@stillinbeta.com";
++    github = "stillinbeta";
++    githubId = 523632;
++    name = "Liz Frost";
++  };
+   stites = {
+     email = "sam@stites.io";
+     github = "stites";

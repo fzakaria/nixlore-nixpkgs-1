@@ -1,32 +1,319 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] luaPackages: update on 2025-02-28
-Date: Sat, 01 Mar 2025 11:37:55 +0000
-Message-ID: <385811.c2692161142@nixpkgs.nixlore.dev>
+Date: Sat, 01 Mar 2025 11:38:08 +0000
+Message-ID: <385811.c2692161224@nixpkgs.nixlore.dev>
 In-Reply-To: <385811@nixpkgs.nixlore.dev>
 References: <385811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385811#issuecomment-2692161142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385811#issuecomment-2692161224
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This fixes it
-> 
-> ```diff
-> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-> index 1570aca4962b..3d274be28b21 100644
-> --- a/pkgs/development/lua-modules/overrides.nix
-> +++ b/pkgs/development/lua-modules/overrides.nix
-> @@ -500,6 +500,7 @@ in
->      nativeCheckInputs = [
->        final.nlua
->        final.busted
-> +      final.nvim-web-devicons
->        gitMinimal
->        writableTmpDirAsHomeHook
->      ];
-> ```
+## `nixpkgs-review` result
 
-Thanks @PerchunPak!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385811`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- lua54Packages.nvim-cmp
+
+  :white_check_mark: 65 packages built:
+
+- fennel-ls
+- fnlfmt
+- lua51Packages.alt-getopt
+- lua51Packages.cyan
+- lua51Packages.fennel
+- lua51Packages.fzf-lua
+- lua51Packages.ldbus
+- lua51Packages.lualine-nvim
+- lua51Packages.moonscript
+- lua51Packages.nvim-cmp
+- lua51Packages.orgmode
+- lua51Packages.rustaceanvim
+- lua51Packages.tree-sitter-orgmode
+- luaPackages.alt-getopt (lua52Packages.alt-getopt)
+- luaPackages.cyan (lua52Packages.cyan)
+- luaPackages.fennel (lua52Packages.fennel)
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.ldbus (lua52Packages.ldbus)
+- luaPackages.lualine-nvim (lua52Packages.lualine-nvim)
+- luaPackages.moonscript (lua52Packages.moonscript)
+- luaPackages.nvim-cmp (lua52Packages.nvim-cmp)
+- luaPackages.orgmode (lua52Packages.orgmode)
+- luaPackages.rustaceanvim (lua52Packages.rustaceanvim)
+- luaPackages.tree-sitter-orgmode (lua52Packages.tree-sitter-orgmode)
+- lua53Packages.alt-getopt
+- lua53Packages.cyan
+- lua53Packages.fennel
+- lua53Packages.fzf-lua
+- lua53Packages.ldbus
+- lua53Packages.lualine-nvim
+- lua53Packages.moonscript
+- lua53Packages.nvim-cmp
+- lua53Packages.orgmode
+- lua53Packages.rustaceanvim
+- lua53Packages.tree-sitter-orgmode
+- lua54Packages.alt-getopt
+- lua54Packages.cyan
+- lua54Packages.fennel
+- lua54Packages.fzf-lua
+- lua54Packages.ldbus
+- lua54Packages.lualine-nvim
+- lua54Packages.moonscript
+- lua54Packages.orgmode
+- lua54Packages.rustaceanvim
+- lua54Packages.tree-sitter-orgmode
+- luajitPackages.alt-getopt
+- luajitPackages.cyan
+- luajitPackages.fennel
+- luajitPackages.fzf-lua
+- luajitPackages.ldbus
+- luajitPackages.lualine-nvim
+- luajitPackages.moonscript
+- luajitPackages.nvim-cmp
+- luajitPackages.orgmode
+- luajitPackages.rustaceanvim
+- luajitPackages.tree-sitter-orgmode
+- mpvScripts.mpv-webm
+- vimPlugins.cmp-async-path
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.lualine-nvim
+- vimPlugins.nvim-cmp
+- vimPlugins.orgmode
+- vimPlugins.rustaceanvim
+- vimPlugins.sg-nvim
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- lua54Packages.nvim-cmp
+
+  :white_check_mark: 65 packages built:
+
+- fennel-ls
+- fnlfmt
+- lua51Packages.alt-getopt
+- lua51Packages.cyan
+- lua51Packages.fennel
+- lua51Packages.fzf-lua
+- lua51Packages.ldbus
+- lua51Packages.lualine-nvim
+- lua51Packages.moonscript
+- lua51Packages.nvim-cmp
+- lua51Packages.orgmode
+- lua51Packages.rustaceanvim
+- lua51Packages.tree-sitter-orgmode
+- luaPackages.alt-getopt (lua52Packages.alt-getopt)
+- luaPackages.cyan (lua52Packages.cyan)
+- luaPackages.fennel (lua52Packages.fennel)
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.ldbus (lua52Packages.ldbus)
+- luaPackages.lualine-nvim (lua52Packages.lualine-nvim)
+- luaPackages.moonscript (lua52Packages.moonscript)
+- luaPackages.nvim-cmp (lua52Packages.nvim-cmp)
+- luaPackages.orgmode (lua52Packages.orgmode)
+- luaPackages.rustaceanvim (lua52Packages.rustaceanvim)
+- luaPackages.tree-sitter-orgmode (lua52Packages.tree-sitter-orgmode)
+- lua53Packages.alt-getopt
+- lua53Packages.cyan
+- lua53Packages.fennel
+- lua53Packages.fzf-lua
+- lua53Packages.ldbus
+- lua53Packages.lualine-nvim
+- lua53Packages.moonscript
+- lua53Packages.nvim-cmp
+- lua53Packages.orgmode
+- lua53Packages.rustaceanvim
+- lua53Packages.tree-sitter-orgmode
+- lua54Packages.alt-getopt
+- lua54Packages.cyan
+- lua54Packages.fennel
+- lua54Packages.fzf-lua
+- lua54Packages.ldbus
+- lua54Packages.lualine-nvim
+- lua54Packages.moonscript
+- lua54Packages.orgmode
+- lua54Packages.rustaceanvim
+- lua54Packages.tree-sitter-orgmode
+- luajitPackages.alt-getopt
+- luajitPackages.cyan
+- luajitPackages.fennel
+- luajitPackages.fzf-lua
+- luajitPackages.ldbus
+- luajitPackages.lualine-nvim
+- luajitPackages.moonscript
+- luajitPackages.nvim-cmp
+- luajitPackages.orgmode
+- luajitPackages.rustaceanvim
+- luajitPackages.tree-sitter-orgmode
+- mpvScripts.mpv-webm
+- vimPlugins.cmp-async-path
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.lualine-nvim
+- vimPlugins.nvim-cmp
+- vimPlugins.orgmode
+- vimPlugins.rustaceanvim
+- vimPlugins.sg-nvim
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- lua54Packages.nvim-cmp
+
+  :white_check_mark: 65 packages built:
+
+- fennel-ls
+- fnlfmt
+- lua51Packages.alt-getopt
+- lua51Packages.cyan
+- lua51Packages.fennel
+- lua51Packages.fzf-lua
+- lua51Packages.ldbus
+- lua51Packages.lualine-nvim
+- lua51Packages.moonscript
+- lua51Packages.nvim-cmp
+- lua51Packages.orgmode
+- lua51Packages.rustaceanvim
+- lua51Packages.tree-sitter-orgmode
+- luaPackages.alt-getopt (lua52Packages.alt-getopt)
+- luaPackages.cyan (lua52Packages.cyan)
+- luaPackages.fennel (lua52Packages.fennel)
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.ldbus (lua52Packages.ldbus)
+- luaPackages.lualine-nvim (lua52Packages.lualine-nvim)
+- luaPackages.moonscript (lua52Packages.moonscript)
+- luaPackages.nvim-cmp (lua52Packages.nvim-cmp)
+- luaPackages.orgmode (lua52Packages.orgmode)
+- luaPackages.rustaceanvim (lua52Packages.rustaceanvim)
+- luaPackages.tree-sitter-orgmode (lua52Packages.tree-sitter-orgmode)
+- lua53Packages.alt-getopt
+- lua53Packages.cyan
+- lua53Packages.fennel
+- lua53Packages.fzf-lua
+- lua53Packages.ldbus
+- lua53Packages.lualine-nvim
+- lua53Packages.moonscript
+- lua53Packages.nvim-cmp
+- lua53Packages.orgmode
+- lua53Packages.rustaceanvim
+- lua53Packages.tree-sitter-orgmode
+- lua54Packages.alt-getopt
+- lua54Packages.cyan
+- lua54Packages.fennel
+- lua54Packages.fzf-lua
+- lua54Packages.ldbus
+- lua54Packages.lualine-nvim
+- lua54Packages.moonscript
+- lua54Packages.orgmode
+- lua54Packages.rustaceanvim
+- lua54Packages.tree-sitter-orgmode
+- luajitPackages.alt-getopt
+- luajitPackages.cyan
+- luajitPackages.fennel
+- luajitPackages.fzf-lua
+- luajitPackages.ldbus
+- luajitPackages.lualine-nvim
+- luajitPackages.moonscript
+- luajitPackages.nvim-cmp
+- luajitPackages.orgmode
+- luajitPackages.rustaceanvim
+- luajitPackages.tree-sitter-orgmode
+- mpvScripts.mpv-webm
+- vimPlugins.cmp-async-path
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.lualine-nvim
+- vimPlugins.nvim-cmp
+- vimPlugins.orgmode
+- vimPlugins.rustaceanvim
+- vimPlugins.sg-nvim
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- lua54Packages.nvim-cmp
+
+  :white_check_mark: 65 packages built:
+
+- fennel-ls
+- fnlfmt
+- lua51Packages.alt-getopt
+- lua51Packages.cyan
+- lua51Packages.fennel
+- lua51Packages.fzf-lua
+- lua51Packages.ldbus
+- lua51Packages.lualine-nvim
+- lua51Packages.moonscript
+- lua51Packages.nvim-cmp
+- lua51Packages.orgmode
+- lua51Packages.rustaceanvim
+- lua51Packages.tree-sitter-orgmode
+- luaPackages.alt-getopt (lua52Packages.alt-getopt)
+- luaPackages.cyan (lua52Packages.cyan)
+- luaPackages.fennel (lua52Packages.fennel)
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.ldbus (lua52Packages.ldbus)
+- luaPackages.lualine-nvim (lua52Packages.lualine-nvim)
+- luaPackages.moonscript (lua52Packages.moonscript)
+- luaPackages.nvim-cmp (lua52Packages.nvim-cmp)
+- luaPackages.orgmode (lua52Packages.orgmode)
+- luaPackages.rustaceanvim (lua52Packages.rustaceanvim)
+- luaPackages.tree-sitter-orgmode (lua52Packages.tree-sitter-orgmode)
+- lua53Packages.alt-getopt
+- lua53Packages.cyan
+- lua53Packages.fennel
+- lua53Packages.fzf-lua
+- lua53Packages.ldbus
+- lua53Packages.lualine-nvim
+- lua53Packages.moonscript
+- lua53Packages.nvim-cmp
+- lua53Packages.orgmode
+- lua53Packages.rustaceanvim
+- lua53Packages.tree-sitter-orgmode
+- lua54Packages.alt-getopt
+- lua54Packages.cyan
+- lua54Packages.fennel
+- lua54Packages.fzf-lua
+- lua54Packages.ldbus
+- lua54Packages.lualine-nvim
+- lua54Packages.moonscript
+- lua54Packages.orgmode
+- lua54Packages.rustaceanvim
+- lua54Packages.tree-sitter-orgmode
+- luajitPackages.alt-getopt
+- luajitPackages.cyan
+- luajitPackages.fennel
+- luajitPackages.fzf-lua
+- luajitPackages.ldbus
+- luajitPackages.lualine-nvim
+- luajitPackages.moonscript
+- luajitPackages.nvim-cmp
+- luajitPackages.orgmode
+- luajitPackages.rustaceanvim
+- luajitPackages.tree-sitter-orgmode
+- mpvScripts.mpv-webm
+- vimPlugins.cmp-async-path
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.lualine-nvim
+- vimPlugins.nvim-cmp
+- vimPlugins.orgmode
+- vimPlugins.rustaceanvim
+- vimPlugins.sg-nvim

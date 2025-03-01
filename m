@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heimdall-proxy: 0.15.5 -> 0.15.7
-Date: Sat, 01 Mar 2025 14:56:54 +0000
-Message-ID: <386100.r2652492760@nixpkgs.nixlore.dev>
-In-Reply-To: <386100@nixpkgs.nixlore.dev>
-References: <386100@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nextcloud: error while loading secretFile
+Date: Sat, 01 Mar 2025 14:58:53 +0000
+Message-ID: <386112.c2692270712@nixpkgs.nixlore.dev>
+In-Reply-To: <386112@nixpkgs.nixlore.dev>
+References: <386112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386100#pullrequestreview-2652492760
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386112#issuecomment-2692270712
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+looks like `systemctl restart phpfpm-nextcloud.service` clears the cache, so a workaround could be something like https://github.com/ryantm/agenix/issues/84 - but it's be nicer to be able to solve it on the nextcloud side somehow.

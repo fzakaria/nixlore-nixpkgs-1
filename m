@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.python-smarttub: 0.0.38 -> 0.0.39
-Date: Sat, 01 Mar 2025 15:05:07 +0000
-Message-ID: <386034.merged.1740841507@nixpkgs.nixlore.dev>
-In-Reply-To: <386034@nixpkgs.nixlore.dev>
-References: <386034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sql-proxy: 2.15.0 -> 2.15.1
+Date: Sat, 01 Mar 2025 15:05:20 +0000
+Message-ID: <386031.merged.1740841520@nixpkgs.nixlore.dev>
+In-Reply-To: <386031@nixpkgs.nixlore.dev>
+References: <386031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386031
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09d43d2da651b2eb93d632307df25a5e39d61c54.
+Merged into master as 6c5a874b111a19b3f2f73f9ad4cecbc95b0a05dd.

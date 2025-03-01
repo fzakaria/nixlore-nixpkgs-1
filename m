@@ -1,48 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phiadaarr" <phiadaarr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.sagemaker: 2.239.1 -> 2.240.0
-Date: Sat, 01 Mar 2025 11:59:42 +0000
-Message-ID: <386071.patch.e00633276154@nixpkgs.nixlore.dev>
-In-Reply-To: <386071@nixpkgs.nixlore.dev>
-References: <386071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.nifty8: 8.5.4 -> 8.5.6
+Date: Sat, 01 Mar 2025 12:06:35 +0000
+Message-ID: <386061.c2692172235@nixpkgs.nixlore.dev>
+In-Reply-To: <386061@nixpkgs.nixlore.dev>
+References: <386061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386071/commits/e00633276154711122f361994ec9b0a43316a4b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386061#issuecomment-2692172235
+X-GitHub-Login: phiadaarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sagemaker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hi @GaetanLepage,
 
-diff --git a/pkgs/development/python-modules/sagemaker/default.nix b/pkgs/development/python-modules/sagemaker/default.nix
-index c00bb040c521..601aea43b8f1 100644
---- a/pkgs/development/python-modules/sagemaker/default.nix
-+++ b/pkgs/development/python-modules/sagemaker/default.nix
-@@ -40,14 +40,14 @@
- 
- buildPythonPackage rec {
-   pname = "sagemaker";
--  version = "2.239.1";
-+  version = "2.240.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "sagemaker-python-sdk";
-     tag = "v${version}";
--    hash = "sha256-cjKuxTocWzNintsD/7lKluOk1+1FADg6LM0+M59LEo0=";
-+    hash = "sha256-DgyGWNb4zkJj+Gv0K2Imp+2q9zznCqQ7fnotTEZIoA4=";
-   };
- 
-   build-system = [
-@@ -113,7 +113,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Library for training and deploying machine learning models on Amazon SageMaker";
-     homepage = "https://github.com/aws/sagemaker-python-sdk/";
--    changelog = "https://github.com/aws/sagemaker-python-sdk/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/aws/sagemaker-python-sdk/blob/${src.tag}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ nequissimus ];
-   };
+thank you so much for your patches. Highly appreciated that you put time into this.
+`nifty8` actually consists out of two pretty separate packages: one backed by `numpy` and one backed by `jax` (called `nifty8.re`). The part backed by `jax` is somewhat unstable and currently does not work with the latest `jax` version.
+
+Upstream is working on that but I do not know how long it will take for them (see parts of the discussion here https://gitlab.mpcdf.mpg.de/ift/nifty/-/issues/414).
+
+For us here at nixpkgs I see the following options:
+
+- Remove `nifty.re` from both the codebase (`rm -r src/re`) and the test suite (`rm -r test/test_re`) and remove the jax dependency. Add everything back in when the issue is fixed upstream.
+- Remove all `nifty.re` tests but leave the `nifty.re` sources in.
+
+I have a preference for the first solution because I do not feel comfortable distributing `nifty.re` via `nixpkgs` when the tests are failing.
+
+What do you think?
+
+Thank you so much for your work on nixpkgs, @GaetanLepage :)

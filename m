@@ -1,32 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss_latest: 3.108 -> 3.109
-Date: Sat, 01 Mar 2025 18:48:26 +0000
-Message-ID: <386166.patch.501a766733e6@nixpkgs.nixlore.dev>
-In-Reply-To: <386166@nixpkgs.nixlore.dev>
-References: <386166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] servo: 0-unstable-2025-02-27 -> 0-unstable-2025-03-01
+Date: Sat, 01 Mar 2025 18:49:05 +0000
+Message-ID: <386157.merged.1740854945@nixpkgs.nixlore.dev>
+In-Reply-To: <386157@nixpkgs.nixlore.dev>
+References: <386157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386166/commits/501a766733e65b362f1495040741300f7fdd3347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386157
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nss-dev/nss/blob/NSS_3_109_RTM/doc/rst/releases/nss_3_109.rst
----
- pkgs/development/libraries/nss/latest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index 28847d10520f..756cf74e878c 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,6 +5,6 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
- 
- import ./generic.nix {
--  version = "3.108";
--  hash = "sha256-L2XRj3D8SsS2QYQFDLwGtaPoZ7tN4kz8hGdVKefFSu8=";
-+  version = "3.109";
-+  hash = "sha256-hvTDvltqhX7oXtoFTk8EHRFCU5YgObNXoRMbEe1DV1I=";
- }
+Merged into master as 1639f1fda65b170f0181ebad3524a5eca9007121.

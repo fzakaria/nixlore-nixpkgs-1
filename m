@@ -1,74 +1,47 @@
-From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdtsql: init at 0.1.0
-Date: Sat, 01 Mar 2025 15:50:52 +0000
-Message-ID: <386127.patch.c8fab731982e@nixpkgs.nixlore.dev>
-In-Reply-To: <386127@nixpkgs.nixlore.dev>
-References: <386127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlpage: 0.32.1 -> 0.33.1
+Date: Sat, 01 Mar 2025 15:53:38 +0000
+Message-ID: <386128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386127/commits/c8fab731982eb9307be138766d2b7c0bc85da2f7
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386128
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdtsql/package.nix | 49 ++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/md/mdtsql/package.nix
+https://github.com/sqlpage/SQLPage/releases/tag/v0.33.1
 
-diff --git a/pkgs/by-name/md/mdtsql/package.nix b/pkgs/by-name/md/mdtsql/package.nix
-new file mode 100644
-index 000000000000..69c3935d2934
---- /dev/null
-+++ b/pkgs/by-name/md/mdtsql/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  stdenv,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  buildPackages,
-+  nix-update-script,
-+}:
-+buildGoModule rec {
-+  pname = "mdtsql";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "noborus";
-+    repo = "mdtsql";
-+    tag = "v${version}";
-+    hash = "sha256-D9suWLrVQOztz0rRjEo+pjxQlGWOOsk3EUbkN9yuriY=";
-+  };
-+
-+  vendorHash = "sha256-psXnLMhrApyBjDY/S4WwIM1GLczyn4dUmX2fWSTq7mQ=";
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (
-+    let
-+      emulator = stdenv.hostPlatform.emulator buildPackages;
-+    in
-+    ''
-+      installShellCompletion --cmd mdtsql \
-+        --bash <(${emulator} $out/bin/mdtsql completion bash) \
-+        --fish <(${emulator} $out/bin/mdtsql completion fish) \
-+        --zsh <(${emulator} $out/bin/mdtsql completion zsh)
-+    ''
-+  );
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Execute SQL to markdown table and convert to other format";
-+    homepage = "https://github.com/noborus/mdtsql";
-+    changelog = "https://github.com/noborus/mdtsql/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ xiaoxiangmoe ];
-+    mainProgram = "mdtsql";
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/386128
+base-commit: cb04ce958b9a3156922c7f8dcac09264d679ede8

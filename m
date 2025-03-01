@@ -1,46 +1,52 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] xdg-desktop-portal-cosmic: fix service execution
-Date: Sat, 01 Mar 2025 20:18:24 +0000
-Message-ID: <386198.patch.18f5ab940abe@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] xdg-desktop-portal-cosmic: replace `rec` with `finalAttrs`
+Date: Sat, 01 Mar 2025 20:18:25 +0000
+Message-ID: <386198.patch.da351bad71ae@nixpkgs.nixlore.dev>
 In-Reply-To: <386198@nixpkgs.nixlore.dev>
 References: <386198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386198/commits/18f5ab940abe09baf095383b17091b7cf7061f93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386198/commits/da351bad71ae559e614d5ddba5ba9ed525246508
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The service file was configured to use /bin/false which has two issues:
-1. /bin
-2. The service intentionally fails to start
 ---
- pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-index 11758dbac7e7..763f2af42921 100644
+index 763f2af42921..24ff66d7fc0c 100644
 --- a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
 +++ b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-@@ -9,6 +9,7 @@
-   libgbm,
-   pipewire,
-   gst_all_1,
-+  coreutils,
+@@ -13,20 +13,20 @@
    nix-update-script,
  }:
  
-@@ -47,6 +48,12 @@ rustPlatform.buildRustPackage rec {
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "xdg-desktop-portal-cosmic";
+   version = "1.0.0-alpha.6";
  
-   checkInputs = [ gst_all_1.gstreamer ];
+   src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "xdg-desktop-portal-cosmic";
+-    tag = "epoch-${version}";
++    tag = "epoch-${finalAttrs.version}";
+     hash = "sha256-ymBmnSEXGCNbLTIVzHP3tjKAG0bgvEFU1C8gnxiow98=";
+   };
  
-+  # Also modifies the functionality by replacing 'false' with 'true' to enable the portal to start properly.
-+  postPatch = ''
-+    substituteInPlace data/org.freedesktop.impl.portal.desktop.cosmic.service \
-+      --replace-fail 'Exec=/bin/false' 'Exec=${lib.getExe' coreutils "true"}'
-+  '';
-+
-   dontCargoInstall = true;
+   env = {
+     VERGEN_GIT_COMMIT_DATE = "2025-02-20";
+-    VERGEN_GIT_SHA = src.rev;
++    VERGEN_GIT_SHA = finalAttrs.src.rev;
+   };
  
-   makeFlags = [
+   useFetchCargoVendor = true;
+@@ -81,4 +81,4 @@ rustPlatform.buildRustPackage rec {
+     mainProgram = "xdg-desktop-portal-cosmic";
+     platforms = lib.platforms.linux;
+   };
+-}
++})

@@ -1,34 +1,27 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] emilua: 0.10.1 -> 0.11.1, update plugins
-Date: Sat, 01 Mar 2025 13:41:03 +0000
-Message-ID: <385926.c2692214234@nixpkgs.nixlore.dev>
-In-Reply-To: <385926@nixpkgs.nixlore.dev>
-References: <385926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nixos/glitchtip: init module
+Date: Sat, 01 Mar 2025 13:41:34 +0000
+Message-ID: <386013.rc1976413489@nixpkgs.nixlore.dev>
+In-Reply-To: <386013.patch.5da710d274e7@nixpkgs.nixlore.dev>
+References: <386013@nixpkgs.nixlore.dev> <386013.patch.5da710d274e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385926#issuecomment-2692214234
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386013#discussion_r1976413489
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/web-apps/glitchtip.nix b/nixos/modules/services/web-apps/glitchtip.nix
+> @@ -0,0 +1,283 @@
+> [...]
+> +  cfg = config.services.glitchtip;
+> +  pkg = cfg.package;
+> +  inherit (pkg.passthru) python;
+> +
+> +  manage = pkgs.writeShellScript "manage" ''
+> +    set -o allexport
+> +    ${lib.toShellVars environment}
+> +    ${lib.getExe pkgs.sudo} -E -u glitchtip ${lib.getExe pkg} "$@"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385926`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- emilua (emiluaPlugins.emilua)
-- emiluaPlugins.beast
-- emiluaPlugins.bech32
-- emiluaPlugins.botan
-- emiluaPlugins.qt5
-- emiluaPlugins.qt6
-- emiluaPlugins.secp256k1
-- emiluaPlugins.tdlib
-- emiluaPlugins.this-thread
+We need to use the sudo wrapper under /run/wrappers otherwise the binary does not have the setuid bit

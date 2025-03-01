@@ -1,24 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: servo
-Date: Sat, 01 Mar 2025 17:26:06 +0000
-Message-ID: <386088.c2692328724@nixpkgs.nixlore.dev>
-In-Reply-To: <386088@nixpkgs.nixlore.dev>
-References: <386088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mochi: init at 1.18.7
+Date: Sat, 01 Mar 2025 17:27:20 +0000
+Message-ID: <386106.c2692329160@nixpkgs.nixlore.dev>
+In-Reply-To: <386106@nixpkgs.nixlore.dev>
+References: <386106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386088#issuecomment-2692328724
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386106#issuecomment-2692329160
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Your update suffers from a similar issue:
-> 
-> ```
-> error: hash mismatch in fixed-output derivation '/nix/store/32gli853in6n81ylh2wsm4w17faxh15i-source.drv':
->         likely URL: https://github.com/servo/servo/archive/0065e63190dba501d23c16759a2a1ea1e8f15cd8.tar.gz
->          specified: sha256-5VvKGNBJ+1bWW9XcXk0DU0owBmdkTpX8voAVO4QMdrQ=
->             got:    sha256-pvH01rNQrR0cX8NXQHjwL0w9IDK+cMFkd5OKthaOV3c=
-> ```
+## `nixpkgs-review` result
 
-I'm getting that hash now as well, but https://github.com/NixOS/nixpkgs/pull/386145/ gets yet another hash.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386106`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- mochi

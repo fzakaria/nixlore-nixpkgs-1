@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-anywhere: 1.7.0 -> 1.8.0
-Date: Sat, 01 Mar 2025 19:11:20 +0000
-Message-ID: <385539.c2692371324@nixpkgs.nixlore.dev>
-In-Reply-To: <385539@nixpkgs.nixlore.dev>
-References: <385539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] losslesscut: init at 3.64.0
+Date: Sat, 01 Mar 2025 19:42:50 +0000
+Message-ID: <385535.r2652567754@nixpkgs.nixlore.dev>
+In-Reply-To: <385535@nixpkgs.nixlore.dev>
+References: <385535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385539#issuecomment-2692371324
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385535#pullrequestreview-2652567754
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #386172
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

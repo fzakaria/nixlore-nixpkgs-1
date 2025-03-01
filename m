@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] devpod: 0.5.20 -> 0.6.13
-Date: Sun, 16 Feb 2025 10:42:44 +0000
-Message-ID: <346139.c2661371192@nixpkgs.nixlore.dev>
+Date: Sat, 01 Mar 2025 17:33:20 +0000
+Message-ID: <346139.c2692331492@nixpkgs.nixlore.dev>
 In-Reply-To: <346139@nixpkgs.nixlore.dev>
 References: <346139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346139#issuecomment-2661371192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346139#issuecomment-2692331492
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for devpod is: https://devpod.sh
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/loft-sh/devpod/releases/tag/v0.6.12)
+- [Release on GitHub](https://github.com/loft-sh/devpod/releases/tag/v0.6.13)
 
-- [Compare changes on GitHub](https://github.com/loft-sh/devpod/compare/v0.5.20...v0.6.12)
+- [Compare changes on GitHub](https://github.com/loft-sh/devpod/compare/v0.5.20...v0.6.13)
 
 ###### Impact
 
@@ -35,8 +35,8 @@ meta.homepage for devpod is: https://devpod.sh
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0.6.12 with grep in /nix/store/h051207f1ff1ngaqcghx778msvwv46hd-devpod-0.6.12
-- found 0.6.12 in filename of file in /nix/store/h051207f1ff1ngaqcghx778msvwv46hd-devpod-0.6.12
+- found 0.6.13 with grep in /nix/store/xkv7gyw8kf92cwghqs86769m1ncx548k-devpod-0.6.13
+- found 0.6.13 in filename of file in /nix/store/xkv7gyw8kf92cwghqs86769m1ncx548k-devpod-0.6.13
 
 ---
 
@@ -56,7 +56,7 @@ devpod-desktop
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/h051207f1ff1ngaqcghx778msvwv46hd-devpod-0.6.12 \
+nix-store -r /nix/store/xkv7gyw8kf92cwghqs86769m1ncx548k-devpod-0.6.13 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -68,16 +68,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A devpod https://github.com/r-ryantm/nixpkgs/archive/78f2cf28620d02e86ad71918c71bd69b96a3b8cc.tar.gz
+nix-build -A devpod https://github.com/r-ryantm/nixpkgs/archive/fbf9b98c8706d9330ec10fd3aae2b70911755e5b.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/78f2cf28620d02e86ad71918c71bd69b96a3b8cc#devpod
+nix build github:r-ryantm/nixpkgs/fbf9b98c8706d9330ec10fd3aae2b70911755e5b#devpod
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/h051207f1ff1ngaqcghx778msvwv46hd-devpod-0.6.12
-ls -la /nix/store/h051207f1ff1ngaqcghx778msvwv46hd-devpod-0.6.12/bin
+ls -la /nix/store/xkv7gyw8kf92cwghqs86769m1ncx548k-devpod-0.6.13
+ls -la /nix/store/xkv7gyw8kf92cwghqs86769m1ncx548k-devpod-0.6.13/bin
 ```
 ---
 

@@ -1,39 +1,63 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] jack2: Add expat
-Date: Sat, 01 Mar 2025 19:02:29 +0000
-Message-ID: <386170.patch.cc6447dfaa97@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] dbus: Do not propagate expat
+Date: Sat, 01 Mar 2025 19:02:30 +0000
+Message-ID: <386170.patch.f82cda2388c1@nixpkgs.nixlore.dev>
 In-Reply-To: <386170@nixpkgs.nixlore.dev>
 References: <386170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386170/commits/cc6447dfaa97966d8367740009befb18e7f8b69e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386170/commits/f82cda2388c1a47a72d4ea44ff04086d7b241d2d
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is an explicit dependency, currently being obtained from dbus, which incorrectly propagates it.
+The propagation was introduced in 7d9607f1511bfe496fcd77ef735e7fc7f1c6eb9f without any context.
+But the library is only used by dbus-daemon so it does not make sense to propagate it.
 ---
- pkgs/by-name/ja/jack2/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/db/dbus/package.nix | 30 ++++++++++++++----------------
+ 1 file changed, 14 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/by-name/ja/jack2/package.nix b/pkgs/by-name/ja/jack2/package.nix
-index 5ff5b4b47661..5f460514b1d7 100644
---- a/pkgs/by-name/ja/jack2/package.nix
-+++ b/pkgs/by-name/ja/jack2/package.nix
-@@ -16,6 +16,7 @@
+diff --git a/pkgs/by-name/db/dbus/package.nix b/pkgs/by-name/db/dbus/package.nix
+index 5e38403c93cc..637f22a3ab5b 100644
+--- a/pkgs/by-name/db/dbus/package.nix
++++ b/pkgs/by-name/db/dbus/package.nix
+@@ -64,24 +64,22 @@ stdenv.mkDerivation rec {
+     xmlto
+   ];
  
-   # Optional Dependencies
-   dbus ? null,
-+  expat, # for dbus
-   libffado ? null,
-   alsa-lib ? null,
+-  propagatedBuildInputs = [
++  buildInputs = [
+     expat
++  ]
++  ++ lib.optionals x11Support (
++    with xorg;
++    [
++      libX11
++      libICE
++      libSM
++    ]
++  )
++  ++ lib.optional enableSystemd systemdMinimal
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    audit
++    libapparmor
+   ];
+-
+-  buildInputs =
+-    lib.optionals x11Support (
+-      with xorg;
+-      [
+-        libX11
+-        libICE
+-        libSM
+-      ]
+-    )
+-    ++ lib.optional enableSystemd systemdMinimal
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [
+-      audit
+-      libapparmor
+-    ];
+   # ToDo: optional selinux?
  
-@@ -66,6 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
-     optLibffado
-     optAlsaLib
-   ]
-+  ++ lib.optionals (optDbus != null) [ expat ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     aften
-   ]
+   __darwinAllowLocalNetworking = true;

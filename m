@@ -1,19 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: servo
-Date: Sat, 01 Mar 2025 18:02:02 +0000
-Message-ID: <386088.c2692345365@nixpkgs.nixlore.dev>
-In-Reply-To: <386088@nixpkgs.nixlore.dev>
-References: <386088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wtfutil: rename wtf to wtfutil
+Date: Sat, 01 Mar 2025 18:03:14 +0000
+Message-ID: <386150.rc1976466727@nixpkgs.nixlore.dev>
+In-Reply-To: <386150.patch.9b301c5b1ba0@nixpkgs.nixlore.dev>
+References: <386150@nixpkgs.nixlore.dev> <386150.patch.9b301c5b1ba0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386088#issuecomment-2692345365
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386150#discussion_r1976466727
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue originates in the attrs python package, but was fixed 7 months ago in https://github.com/python-attrs/attrs/commit/da2333cd37747d692d5c78b0c94bd400ff883a9a.
+> diff --git a/pkgs/by-name/wt/wtfutil/package.nix b/pkgs/by-name/wt/wtfutil/package.nix
+> @@ -25,24 +27,36 @@ buildGoModule rec {
+> [...]
+> +  '';
+> +
+>    postInstall = ''
+>      mv "$out/bin/wtf" "$out/bin/wtfutil"
+>      wrapProgram "$out/bin/wtfutil" --prefix PATH : "${ncurses.dev}/bin"
+>    '';
+>  
+> +  doInstallCheck = false; # FIXME: ERROR Could not create the '~/.config/wtf/' directory.
 
-To fix this upstream a bump to attrs would be required here: https://github.com/web-platform-tests/wpt/blob/master/tools/third_party/attrs/.git_archival.txt#L4
-
-Upstream already an issue https://github.com/web-platform-tests/wpt/issues/47124
+I think you can use the `tmpdirAsHomeHook` in `nativeCheckInputs` to work around this.

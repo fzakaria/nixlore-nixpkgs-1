@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] nixos/glitchtip: init module
-Date: Sat, 01 Mar 2025 13:42:12 +0000
-Message-ID: <386013.rc1976414821@nixpkgs.nixlore.dev>
-In-Reply-To: <386013.rc1976413489@nixpkgs.nixlore.dev>
-References: <386013@nixpkgs.nixlore.dev> <386013.rc1976413489@nixpkgs.nixlore.dev>
+Date: Sat, 01 Mar 2025 13:42:39 +0000
+Message-ID: <386013.rc1976415496@nixpkgs.nixlore.dev>
+In-Reply-To: <386013.patch.5da710d274e7@nixpkgs.nixlore.dev>
+References: <386013@nixpkgs.nixlore.dev> <386013.patch.5da710d274e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386013#discussion_r1976414821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386013#discussion_r1976415496
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/glitchtip.nix b/nixos/modules/services/web-apps/glitchtip.nix
 > @@ -0,0 +1,283 @@
 > [...]
-> +  cfg = config.services.glitchtip;
-> +  pkg = cfg.package;
-> +  inherit (pkg.passthru) python;
+> +        type = lib.types.str;
+> +        default = "glitchtip";
+> +        description = "Group under which glitchtip runs.";
+> +      };
 > +
-> +  manage = pkgs.writeShellScript "manage" ''
-> +    set -o allexport
-> +    ${lib.toShellVars environment}
-> +    ${lib.getExe pkgs.sudo} -E -u glitchtip ${lib.getExe pkg} "$@"
+> +      listenAddress = lib.mkOption {
+> +        type = lib.types.str;
+> +        default = "localhost";
 
-Also we want to use cfg.user here
+Does this mean ipv4, ipv6 or both?

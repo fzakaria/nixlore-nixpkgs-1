@@ -1,34 +1,46 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] xdg-desktop-portal-cosmic: add HeitorAugustoLN as a maintainer
-Date: Sat, 01 Mar 2025 20:18:23 +0000
-Message-ID: <386198.patch.bd2e0b9a3603@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] xdg-desktop-portal-cosmic: fix service execution
+Date: Sat, 01 Mar 2025 20:18:24 +0000
+Message-ID: <386198.patch.18f5ab940abe@nixpkgs.nixlore.dev>
 In-Reply-To: <386198@nixpkgs.nixlore.dev>
 References: <386198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386198/commits/bd2e0b9a36031cf19e3dcf51b8f1588ceff9949e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386198/commits/18f5ab940abe09baf095383b17091b7cf7061f93
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The service file was configured to use /bin/false which has two issues:
+1. /bin
+2. The service intentionally fails to start
 ---
- pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-index bfa409e7b9ad..11758dbac7e7 100644
+index 11758dbac7e7..763f2af42921 100644
 --- a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
 +++ b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-@@ -67,7 +67,10 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/pop-os/xdg-desktop-portal-cosmic";
-     description = "XDG Desktop Portal for the COSMIC Desktop Environment";
-     license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ nyabinary ];
-+    maintainers = with lib.maintainers; [
-+      nyabinary
-+      HeitorAugustoLN
-+    ];
-     mainProgram = "xdg-desktop-portal-cosmic";
-     platforms = lib.platforms.linux;
-   };
+@@ -9,6 +9,7 @@
+   libgbm,
+   pipewire,
+   gst_all_1,
++  coreutils,
+   nix-update-script,
+ }:
+ 
+@@ -47,6 +48,12 @@ rustPlatform.buildRustPackage rec {
+ 
+   checkInputs = [ gst_all_1.gstreamer ];
+ 
++  # Also modifies the functionality by replacing 'false' with 'true' to enable the portal to start properly.
++  postPatch = ''
++    substituteInPlace data/org.freedesktop.impl.portal.desktop.cosmic.service \
++      --replace-fail 'Exec=/bin/false' 'Exec=${lib.getExe' coreutils "true"}'
++  '';
++
+   dontCargoInstall = true;
+ 
+   makeFlags = [

@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pyoverkiz: 1.16.0 -> 1.16.1
-Date: Sat, 01 Mar 2025 15:00:29 +0000
-Message-ID: <386042.r2652493442@nixpkgs.nixlore.dev>
-In-Reply-To: <386042@nixpkgs.nixlore.dev>
-References: <386042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.88.13 -> 3.88.14
+Date: Sat, 01 Mar 2025 15:01:16 +0000
+Message-ID: <386040.r2652493594@nixpkgs.nixlore.dev>
+In-Reply-To: <386040@nixpkgs.nixlore.dev>
+References: <386040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386042#pullrequestreview-2652493442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386040#pullrequestreview-2652493594
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,46 +1,49 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] xdg-desktop-portal-cosmic: add updateScript
-Date: Sat, 01 Mar 2025 20:18:21 +0000
-Message-ID: <386198.patch.5bbe8d8baa03@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] xdg-desktop-portal-cosmic: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
+Date: Sat, 01 Mar 2025 20:18:22 +0000
+Message-ID: <386198.patch.5135729b97ec@nixpkgs.nixlore.dev>
 In-Reply-To: <386198@nixpkgs.nixlore.dev>
 References: <386198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386198/commits/5bbe8d8baa031541bea8286d05e0ab943aff4001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386198/commits/5135729b97ecba62f98ea4e1acd420d266f28e9c
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-index 9405db40d097..bffe23f2ab2e 100644
+index bffe23f2ab2e..bfa409e7b9ad 100644
 --- a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
 +++ b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-@@ -9,6 +9,7 @@
-   libgbm,
-   pipewire,
-   gst_all_1,
-+  nix-update-script,
- }:
+@@ -14,22 +14,22 @@
  
  rustPlatform.buildRustPackage rec {
-@@ -53,6 +54,15 @@ rustPlatform.buildRustPackage rec {
-     "CARGO_TARGET_DIR=target/${stdenv.hostPlatform.rust.cargoShortTarget}"
-   ];
+   pname = "xdg-desktop-portal-cosmic";
+-  version = "1.0.0-alpha.5.1";
++  version = "1.0.0-alpha.6";
  
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version"
-+      "unstable"
-+      "--version-regex"
-+      "epoch-(.*)"
-+    ];
-+  };
-+
-   meta = {
-     homepage = "https://github.com/pop-os/xdg-desktop-portal-cosmic";
-     description = "XDG Desktop Portal for the COSMIC Desktop Environment";
+   src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "xdg-desktop-portal-cosmic";
+     tag = "epoch-${version}";
+-    hash = "sha256-wff805IIXrXC/kn5l4HrYenxNRTGDYHPmT7qTTtBi/c=";
++    hash = "sha256-ymBmnSEXGCNbLTIVzHP3tjKAG0bgvEFU1C8gnxiow98=";
+   };
+ 
+   env = {
+-    VERGEN_GIT_COMMIT_DATE = "2025-01-14";
++    VERGEN_GIT_COMMIT_DATE = "2025-02-20";
+     VERGEN_GIT_SHA = src.rev;
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-Dwlow5nUl7qHLfu4Acic2CRCJViylpPLyLBVtBgWd9A=";
++  cargoHash = "sha256-FO/GIzv9XVu8SSV+JbOf98UX/XriRgqTthtzvRIWNjo=";
+ 
+   separateDebugInfo = true;
+ 

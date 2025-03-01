@@ -1,86 +1,56 @@
-From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xlsxsql: init at 0.4.0
-Date: Sat, 01 Mar 2025 15:49:52 +0000
-Message-ID: <386125.patch.cc026dfbf5c2@nixpkgs.nixlore.dev>
-In-Reply-To: <386125@nixpkgs.nixlore.dev>
-References: <386125@nixpkgs.nixlore.dev>
+Subject: Package request: numlockw
+Date: Sat, 01 Mar 2025 15:50:20 +0000
+Message-ID: <386126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386125/commits/cc026dfbf5c2d4677ce5ef5807a928447cb486b3
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386126
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xl/xlsxsql/package.nix | 61 +++++++++++++++++++++++++++++
- 1 file changed, 61 insertions(+)
- create mode 100644 pkgs/by-name/xl/xlsxsql/package.nix
+### Describe the package
 
-diff --git a/pkgs/by-name/xl/xlsxsql/package.nix b/pkgs/by-name/xl/xlsxsql/package.nix
-new file mode 100644
-index 000000000000..21b98b2ade6e
---- /dev/null
-+++ b/pkgs/by-name/xl/xlsxsql/package.nix
-@@ -0,0 +1,61 @@
-+{
-+  lib,
-+  stdenv,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  buildPackages,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+buildGoModule rec {
-+  pname = "xlsxsql";
-+  version = "0.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "noborus";
-+    repo = "xlsxsql";
-+    tag = "v${version}";
-+    hash = "sha256-OmNYrohWs4l7cReTBB6Ha9VuKPit1+P7a4QKhYwK5g8=";
-+  };
-+
-+  vendorHash = "sha256-Zrt4NMoQePvipFyYpN+Ipgl2D6j/thCPhrQy4AbXOfQ=";
-+
-+  ldflags = [
-+    "-X main.version=v${version}"
-+    "-X main.revision=${src.rev}"
-+  ];
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (
-+    let
-+      emulator = stdenv.hostPlatform.emulator buildPackages;
-+    in
-+    ''
-+      installShellCompletion --cmd xlsxsql \
-+        --bash <(${emulator} $out/bin/xlsxsql completion bash) \
-+        --fish <(${emulator} $out/bin/xlsxsql completion fish) \
-+        --zsh <(${emulator} $out/bin/xlsxsql completion zsh)
-+    ''
-+  );
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = [ "--version" ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "CLI tool that executes SQL queries on various files including xlsx files and outputs the results to various files";
-+    homepage = "https://github.com/noborus/xlsxsql";
-+    changelog = "https://github.com/noborus/xlsxsql/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ xiaoxiangmoe ];
-+    mainProgram = "xlsxsql";
-+  };
-+}
+A wayland clone of `numlockx`, useful for wayland compositors that don't provide an option to enable numlock at boot.
+
+### Upstream homepage
+
+https://github.com/xz-dev/numlockw
+
+### Source URL
+
+https://github.com/xz-dev/numlockw/archive/refs/tags/0.1.2.tar.gz
+
+### License
+
+GPL-3.0
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/386126

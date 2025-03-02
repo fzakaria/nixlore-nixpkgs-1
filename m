@@ -1,15 +1,23 @@
-From: "DrVoidest" <DrVoidest@users.noreply.github.com>
+From: "Naitrate" <Naitrate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Abnes-font: init 1.0.0
-Date: Sun, 02 Mar 2025 04:51:56 +0000
-Message-ID: <386241.c2692557226@nixpkgs.nixlore.dev>
-In-Reply-To: <386241@nixpkgs.nixlore.dev>
-References: <386241@nixpkgs.nixlore.dev>
+Subject: Re: unityhub: Vulkan unavailable in projects regardless of forcing it with launch parameters or adjusting project settings
+Date: Sun, 02 Mar 2025 05:00:18 +0000
+Message-ID: <386291.c2692559098@nixpkgs.nixlore.dev>
+In-Reply-To: <386291@nixpkgs.nixlore.dev>
+References: <386291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386241#issuecomment-2692557226
-X-GitHub-Login: DrVoidest
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386291#issuecomment-2692559098
+X-GitHub-Login: Naitrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I apologize for such a messy I made for tree you all. I tried to squash the commits, but it looks like I just worsened it. 177 Studio allows redistribution for personal use from the following sites (based on the license they include with the font): https://befonts.com/author/177studio, https://www.fontspace.com/177studio, https://www.dafont.com/kenz.d8820 and I as such changed the fetch url to befonts. I have also contacted them for explicated permission to redistribute the font on nixos.
+> If you want to test it in your system config specifically, you can use `.override`: https://github.com/huantianad/nixos-config/blob/99f9bc4fb7aa128165878753dd4af7c343089d0c/modules/dev/unity.nix#L19-L25
+> 
+> If you're getting the error about non-free packages when trying to `nix build` or `nix run` or whatever, have you tried setting the env variable and passing `--impure?`
+> 
+> (dw if you can't get it working btw, I can do the PR myself easily, just wanted to give some advice)
+
+I tried passing the environment variable, even with an export. Haven't tried --impure.
+
+I will give the override a try once I get back to my PC (it's late), but I can confirm that the commands I listed earlier does result in Vulkan working.

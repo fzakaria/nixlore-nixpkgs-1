@@ -1,27 +1,27 @@
 From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] digiham: 0.6.0 -> 0.6.2, fix build
-Date: Sun, 02 Mar 2025 20:34:59 +0000
-Message-ID: <384311.rc1976710328@nixpkgs.nixlore.dev>
-In-Reply-To: <384311.rc1971099568@nixpkgs.nixlore.dev>
-References: <384311@nixpkgs.nixlore.dev> <384311.rc1971099568@nixpkgs.nixlore.dev>
+Date: Sun, 02 Mar 2025 20:35:07 +0000
+Message-ID: <384311.rc1976710338@nixpkgs.nixlore.dev>
+In-Reply-To: <384311.rc1971101258@nixpkgs.nixlore.dev>
+References: <384311@nixpkgs.nixlore.dev> <384311.rc1971101258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384311#discussion_r1976710328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384311#discussion_r1976710338
 X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/di/digiham/package.nix b/pkgs/by-name/di/digiham/package.nix
-> @@ -7,19 +7,25 @@
+> @@ -31,11 +37,15 @@ stdenv.mkDerivation rec {
 > [...]
->  
->    src = fetchFromGitHub {
->      owner = "jketterl";
-> -    repo = pname;
-> -    rev = version;
-> -    sha256 = "sha256-nKNA5xAhM/lyyvFJnajWwY0hwVZhLApbDkXoUYFjlt0=";
-> +    repo = finalAttrs.pname;
-> +    rev = finalAttrs.version;
+> -  meta = with lib; {
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgram = "${builtins.placeholder "out"}/bin/dmr_decoder";
+> +  doInstallCheck = true;
+> +
+> +  meta = {
+>      homepage = "https://github.com/jketterl/digiham";
+>      description = "tools for decoding digital ham communication";
 
 Fixed, thanks

@@ -1,17 +1,26 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdq: init at 0.3.1
-Date: Sun, 02 Mar 2025 17:00:24 +0000
-Message-ID: <385510.r2652772073@nixpkgs.nixlore.dev>
-In-Reply-To: <385510@nixpkgs.nixlore.dev>
-References: <385510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.readabilipy: fix Readability.js support
+Date: Sun, 02 Mar 2025 17:15:46 +0000
+Message-ID: <385146.rc1976674867@nixpkgs.nixlore.dev>
+In-Reply-To: <385146.rc1976666105@nixpkgs.nixlore.dev>
+References: <385146@nixpkgs.nixlore.dev> <385146.rc1976666105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385510#pullrequestreview-2652772073
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385146#discussion_r1976674867
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/readabilipy/default.nix b/pkgs/development/python-modules/readabilipy/default.nix
+> @@ -34,23 +53,36 @@ buildPythonPackage rec {
+>      regex
+>    ];
+>  
+> -  nativeCheckInputs = [ pytestCheckHook ];
+> +  postPatch = ''
+> +    ln -s ${javascript}/lib/node_modules/ReadabiliPy/node_modules readabilipy/javascript/node_modules
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Should I just refactor to avoid `rec` entire?
+
+Edit: Oh you mean, actually allow `javascript` in `overrideAttrs`?

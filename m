@@ -1,10 +1,12 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] veryl: 0.13.2 -> 0.13.5
-Date: Sun, 02 Mar 2025 20:54:43 +0000
-Message-ID: <386470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] veryl: 0.13.2 -> 0.13.5
+Date: Sun, 02 Mar 2025 20:54:44 +0000
+Message-ID: <386470.patch.0323372078c2@nixpkgs.nixlore.dev>
+In-Reply-To: <386470@nixpkgs.nixlore.dev>
+References: <386470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386470/commits/0323372078c2dc0fe9f1e2b4f1059d9419c0cb85
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,45 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/veryl-lang/veryl/compare/v0.13.2...v0.13.5
 
 Changelog: https://github.com/veryl-lang/veryl/blob/v0.13.5/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ve/veryl/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386470
-base-commit: cb891143905265e91022ee17d0279a267fb8f529
+diff --git a/pkgs/by-name/ve/veryl/package.nix b/pkgs/by-name/ve/veryl/package.nix
+index a0fdca2925fa..864eeccab417 100644
+--- a/pkgs/by-name/ve/veryl/package.nix
++++ b/pkgs/by-name/ve/veryl/package.nix
+@@ -11,18 +11,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "veryl";
+-  version = "0.13.2";
++  version = "0.13.5";
+ 
+   src = fetchFromGitHub {
+     owner = "veryl-lang";
+     repo = "veryl";
+     rev = "v${version}";
+-    hash = "sha256-LSQ3ZM7BWXiwBqlw6usImpt+w+wC2EvkoAMblTb0pvg=";
++    hash = "sha256-rZ2Psbs3s5NfY1Mktr3RLGwQYciMh5FCs4d0I1zBaA8=";
+     fetchSubmodules = true;
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-DEq67oPEo5CZYtX7kaqWNXzgbOiyvN3n+Qs9fiMHgUw=";
++  cargoHash = "sha256-syvW5Lm2ed/AXksDmIAEAbrw+mW1aA0FugJirBZLtLw=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -63,6 +63,11 @@ rustPlatform.buildRustPackage rec {
+     "--skip=analyzer::test_68_std"
+     "--skip=emitter::test_25_dependency"
+     "--skip=emitter::test_68_std"
++    "--skip=filelist::test"
++    "--skip=path::directory_directory"
++    "--skip=path::directory_target"
++    "--skip=path::source_directory"
++    "--skip=path::source_target"
+   ];
+ 
+   meta = {

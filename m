@@ -1,68 +1,97 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] c-siphash: init at 1.1.0
-Date: Sun, 02 Mar 2025 18:07:00 +0000
-Message-ID: <386440.patch.6abfccb7dde3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python312Packages.siphash24: init at 1.7
+Date: Sun, 02 Mar 2025 18:07:01 +0000
+Message-ID: <386440.patch.190100c498cb@nixpkgs.nixlore.dev>
 In-Reply-To: <386440@nixpkgs.nixlore.dev>
 References: <386440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386440/commits/6abfccb7dde317a2343e1b671605b7ad93aa7958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386440/commits/190100c498cb25e462f49482f4d291d0b129c819
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/c-/c-siphash/package.nix | 43 +++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/c-/c-siphash/package.nix
+ .../python-modules/siphash24/default.nix      | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  6 ++-
+ 2 files changed, 56 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/python-modules/siphash24/default.nix
 
-diff --git a/pkgs/by-name/c-/c-siphash/package.nix b/pkgs/by-name/c-/c-siphash/package.nix
+diff --git a/pkgs/development/python-modules/siphash24/default.nix b/pkgs/development/python-modules/siphash24/default.nix
 new file mode 100644
-index 000000000000..442d863c710c
+index 000000000000..f700a76b6123
 --- /dev/null
-+++ b/pkgs/by-name/c-/c-siphash/package.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/siphash24/default.nix
+@@ -0,0 +1,52 @@
 +{
 +  lib,
-+  stdenv,
 +  fetchFromGitHub,
-+  fetchpatch,
++  buildPythonPackage,
 +  meson,
++  meson-python,
++  cython,
 +  pkg-config,
-+  ninja,
-+  c-stdaux,
++  c-siphash,
++  pytestCheckHook,
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "c-siphash";
-+  version = "1.1.0";
++buildPythonPackage rec {
++  version = "1.7";
++  pname = "siphash24";
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "c-util";
-+    repo = "c-siphash";
++    owner = "dnicolodi";
++    repo = "python-siphash24";
 +    tag = "v${version}";
-+    hash = "sha256-S5eAlLR6p0Tpd6aYPGGGOH1sCGOyflVyhICi2pYt/8U=";
++    hash = "sha256-/7XrRD4e7jLTUY/8mBbJ4dSo5P6pj8GRpSreIOZpKp0=";
 +  };
 +
-+  nativeBuildInputs = [
++  nativeBuildInputs = [ pkg-config ];
++
++  build-system = [
 +    meson
-+    pkg-config
-+    ninja
++    meson-python
++    cython
 +  ];
 +
-+  propagatedBuildInputs = [ c-stdaux ];
++  buildInputs = [
++    c-siphash
++  ];
 +
-+  doCheck = true;
++  pythonImportsCheck = [
++    "siphash24"
++  ];
++
++  pytestFlagsArray = [ "test.py" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
 +
 +  meta = {
-+    homepage = "https://github.com/c-util/c-siphash";
++    homepage = "https://github.com/dnicolodi/python-siphash24";
 +    description = "Streaming-capable SipHash Implementation";
-+    changelog = "https://github.com/c-util/c-siphash/releases/tag/${src.tag}";
-+    license = with lib.licenses; [
-+      asl20
-+      lgpl2Plus
-+    ];
++    changelog = "https://github.com/dnicolodi/python-siphash24/releases/tag/${src.tag}";
++    license = lib.licenses.lgpl2Plus;
 +    maintainers = with lib.maintainers; [ qbisi ];
 +  };
 +}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ccc3fb12e80c..9dc865d832d1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15146,10 +15146,12 @@ self: super: with self; {
+ 
+   sip = callPackage ../development/python-modules/sip { };
+ 
+-  siphashc = callPackage ../development/python-modules/siphashc { };
+-
+   sip4 = callPackage ../development/python-modules/sip/4.x.nix { };
+ 
++  siphash24 = callPackage ../development/python-modules/siphash24 { };
++
++  siphashc = callPackage ../development/python-modules/siphashc { };
++
+   sipyco = callPackage ../development/python-modules/sipyco { };
+ 
+   sirius = toPythonModule (pkgs.sirius.override {

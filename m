@@ -1,15 +1,27 @@
-From: "mackereldev" <mackereldev@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdragon-docker: init at 12.0.4
-Date: Sun, 02 Mar 2025 06:36:22 +0000
-Message-ID: <386309.c2692585199@nixpkgs.nixlore.dev>
-In-Reply-To: <386309@nixpkgs.nixlore.dev>
-References: <386309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/h2o: add simple listen.host setting, add example
+Date: Sun, 02 Mar 2025 06:37:41 +0000
+Message-ID: <386318.rc1976552555@nixpkgs.nixlore.dev>
+In-Reply-To: <386318.patch.28aa29014589@nixpkgs.nixlore.dev>
+References: <386318@nixpkgs.nixlore.dev> <386318.patch.28aa29014589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386309#issuecomment-2692585199
-X-GitHub-Login: mackereldev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386318#discussion_r1976552555
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've done some manual testing for almost all commands besides `disasm`, since I'm not knowledgeable enough on this topic to test it. All tested commands work as expected, except for swapping the `libdragon` branch of an existing `libdragon-docker` container. Via the [source's instructions](https://github.com/anacierdem/libdragon-docker?tab=readme-ov-file#switching-to-a-different-branch-of-libdragon), the tool doesn't seem to update the docker image used by the container, which I've checked using `sudo docker container ls`. It uses the correct image only if [the project is initialised with the branch specified](https://github.com/anacierdem/libdragon-docker?tab=readme-ov-file#using-a-different-libdragon-branch). Though of course, I could be missing something obvious here.
+> diff --git a/nixos/modules/services/web-servers/h2o/default.nix b/nixos/modules/services/web-servers/h2o/default.nix
+> @@ -278,6 +284,16 @@ in
+> [...]
+>        };
+>  
+> +      defaultListenHost = mkOption {
+> +        type = types.nullOr types.nonEmptyStr;
+> +        default = null;
+> +        example = "0.0.0.0";
+> +        description = ''
+> +          Adds this to all listen.host blocks by default. Useful for using
+
+What is "this"? A `host` directive? A listen address? And how does the Dualstack variant of this look like?

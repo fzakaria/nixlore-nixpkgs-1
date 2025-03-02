@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgscv: init package + module
-Date: Sun, 02 Mar 2025 05:39:56 +0000
-Message-ID: <386064.merged.1740893996@nixpkgs.nixlore.dev>
-In-Reply-To: <386064@nixpkgs.nixlore.dev>
-References: <386064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 25.2.7 -> 25.2.9
+Date: Sun, 02 Mar 2025 05:52:12 +0000
+Message-ID: <386310.r2652636657@nixpkgs.nixlore.dev>
+In-Reply-To: <386310@nixpkgs.nixlore.dev>
+References: <386310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386064
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386310#pullrequestreview-2652636657
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed22fbec7263e00d6033701e290060a2b3dc16c4.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: pbek <pbek@users.noreply.github.com>

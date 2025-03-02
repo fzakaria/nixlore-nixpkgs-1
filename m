@@ -1,43 +1,56 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/61] python313Packages.arcam-fmj: 1.8.0 -> 1.8.1
-Date: Sun, 02 Mar 2025 20:03:33 +0000
-Message-ID: <386461.patch.5a778846501d@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/61] python313Packages.async-interrupt: 1.2.0 -> 1.2.2
+Date: Sun, 02 Mar 2025 20:03:34 +0000
+Message-ID: <386461.patch.63b6c596b136@nixpkgs.nixlore.dev>
 In-Reply-To: <386461@nixpkgs.nixlore.dev>
 References: <386461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/5a778846501d7fee618c489b258e9caf457f1322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/63b6c596b1363afc528deaf29232887e8a496966
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/elupus/arcam_fmj/compare/refs/tags/1.8.0...1.8.1
+Diff: https://github.com/bdraco/async_interrupt/compare/refs/tags/v1.2.0...v1.2.2
 
-Changelog: https://github.com/elupus/arcam_fmj/releases/tag/1.8.1
+Changelog: https://github.com/bdraco/async_interrupt/blob/1.2.2/CHANGELOG.md
 ---
- pkgs/development/python-modules/arcam-fmj/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/async-interrupt/default.nix            | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/arcam-fmj/default.nix b/pkgs/development/python-modules/arcam-fmj/default.nix
-index e7d6d11e9708..b5c3690adb11 100644
---- a/pkgs/development/python-modules/arcam-fmj/default.nix
-+++ b/pkgs/development/python-modules/arcam-fmj/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/async-interrupt/default.nix b/pkgs/development/python-modules/async-interrupt/default.nix
+index 1e29876f17b3..5bf276c12eb6 100644
+--- a/pkgs/development/python-modules/async-interrupt/default.nix
++++ b/pkgs/development/python-modules/async-interrupt/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "arcam-fmj";
--  version = "1.8.0";
-+  version = "1.8.1";
+   pname = "async-interrupt";
+-  version = "1.2.0";
++  version = "1.2.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "elupus";
-     repo = "arcam_fmj";
-     tag = version;
--    hash = "sha256-G+TbZ95KiAunvzhpY6IRZy6xrBn4ceZwixZw37KB298=";
-+    hash = "sha256-sNV2k3cbQe60Jpq1J2T6TQAz+NEyLXvS97//vXJ17TM=";
+   disabled = pythonOlder "3.9";
+@@ -20,10 +20,10 @@ buildPythonPackage rec {
+     owner = "bdraco";
+     repo = "async_interrupt";
+     tag = "v${version}";
+-    hash = "sha256-opV5h3aLDDpjlRZRZ9OnrPjUOf/i7g+B9T6msk8wtgI=";
++    hash = "sha256-M0ftyHstBP7+6M2b6yV33mSuO4B8QF3ixRvNJ/WeSEA=";
    };
  
-   build-system = [ setuptools ];
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
+   nativeCheckInputs = [
+     pytest-asyncio
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Context manager to raise an exception when a future is done";
+     homepage = "https://github.com/bdraco/async_interrupt";
+-    changelog = "https://github.com/bdraco/async_interrupt/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/bdraco/async_interrupt/blob/${src.tag}/CHANGELOG.md";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ fab ];
+   };

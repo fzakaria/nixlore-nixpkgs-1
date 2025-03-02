@@ -1,55 +1,49 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yazi-unwrapped: 25.2.26 -> 25.3.2
-Date: Sun, 02 Mar 2025 15:18:34 +0000
-Message-ID: <386399.patch.fd19e10b526f@nixpkgs.nixlore.dev>
-In-Reply-To: <386399@nixpkgs.nixlore.dev>
-References: <386399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: add COSMIC section
+Date: Sun, 02 Mar 2025 15:19:08 +0000
+Message-ID: <386400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386399/commits/fd19e10b526f2d77f80df25104d62430183539f4
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386400
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/sxyazi/yazi/releases/tag/v25.3.2
-Diff: https://github.com/sxyazi/yazi/compare/v25.2.26...v25.3.2
----
- pkgs/by-name/ya/yazi-unwrapped/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Adds a section for packaging COSMIC applications in the nixpkgs documentation
 
-diff --git a/pkgs/by-name/ya/yazi-unwrapped/package.nix b/pkgs/by-name/ya/yazi-unwrapped/package.nix
-index a9cc88e17e60..1d6bca02300e 100644
---- a/pkgs/by-name/ya/yazi-unwrapped/package.nix
-+++ b/pkgs/by-name/ya/yazi-unwrapped/package.nix
-@@ -10,18 +10,18 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "yazi";
--  version = "25.2.26";
-+  version = "25.3.2";
- 
-   srcs = builtins.attrValues finalAttrs.passthru.srcs;
- 
-   sourceRoot = finalAttrs.passthru.srcs.code_src.name;
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-xg37aypFKY0ZG9GOkygTHlOAjqkTuhLNKo8Fz6MF2ZY=";
-+  cargoHash = "sha256-3uQ+DDEzi4mo8yTv21ftoSjjFqjQfWMzjUczP6dasO4=";
- 
-   env.YAZI_GEN_COMPLETIONS = true;
-   env.VERGEN_GIT_SHA = "Nixpkgs";
--  env.VERGEN_BUILD_DATE = "2025-02-26";
-+  env.VERGEN_BUILD_DATE = "2025-03-02";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   buildInputs = [ rust-jemalloc-sys ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ Foundation ];
-@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       owner = "sxyazi";
-       repo = "yazi";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-DqhqpQRCSBTGonL9+bP7pA3mO2CemlbhwzShVdrL1/0=";
-+      hash = "sha256-xx/SGINyvbXZh0J8LgG2/jjFT1l6krNOzM5JAsRtxGE=";
-     };
- 
-     man_src = fetchFromGitHub {
+cc @a-kenji
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/386400
+base-commit: dd3ce8aa1b1f5841909ee22f60ef687a23b420c0

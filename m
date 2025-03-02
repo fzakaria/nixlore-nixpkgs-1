@@ -1,36 +1,28 @@
-From: "freshprince" <freshprince@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: Expose dev output
-Date: Sun, 02 Mar 2025 17:34:21 +0000
-Message-ID: <385850.c2692829526@nixpkgs.nixlore.dev>
-In-Reply-To: <385850@nixpkgs.nixlore.dev>
-References: <385850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openttd: Fix packaging issues
+Date: Sun, 02 Mar 2025 18:02:15 +0000
+Message-ID: <385790.rc1976682956@nixpkgs.nixlore.dev>
+In-Reply-To: <385790.rc1976367697@nixpkgs.nixlore.dev>
+References: <385790@nixpkgs.nixlore.dev> <385790.rc1976367697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385850#issuecomment-2692829526
-X-GitHub-Login: freshprince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385790#discussion_r1976682956
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the commit should be changed to move headers to dev output or simiar.
+> diff --git a/pkgs/games/openttd/default.nix b/pkgs/games/openttd/default.nix
+> @@ -55,13 +55,6 @@ let
+>      url = "https://cdn.openttd.org/openmsx-releases/0.4.2/openmsx-0.4.2-all.zip";
+>      sha256 = "sha256-Cgrg2m+uTODFg39mKgX+hE8atV7v5bVyZd716vSZB8M=";
+>    };
+> -
+> -  playmidi = writeScriptBin "playmidi" ''
+> -    #!${runtimeShell}
+> -    trap "${procps}/bin/pkill fluidsynth" EXIT
+> -    ${fluidsynth}/bin/fluidsynth -a ${audioDriver} -i ${soundfont-fluid}/share/soundfonts/FluidR3_GM2-2.sf2 $*
 
-With this patch the header already ends up in the dev output.
+> `withFluidSynth` can also be removed.
 
-```
-$ nix-build -A weechat-unwrapped.dev -o weechat
-/nix/store/43pini8l82yynkmnllj0vp59zkgk78f0-weechat-4.5.1-dev
-$ tree weechat-dev
-weechat-dev
-├── include
-│   └── weechat
-│       └── weechat-plugin.h
-├── lib
-│   └── pkgconfig
-│       └── weechat.pc
-└── nix-support
-    └── propagated-build-inputs
-
-6 directories, 3 files
-```
-
-I also have now checked if there's already a package in nixpkgs that uses weechat-unwrapped as buildInput but I couldn't find any.
+Sure? It still controls what goes into `buildInputs`.

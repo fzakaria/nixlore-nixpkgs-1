@@ -1,44 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xescure" <xescure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prowlarr: 1.30.2.4939 -> 1.31.2.4975
-Date: Sun, 02 Mar 2025 12:15:45 +0000
-Message-ID: <386365.patch.8d94bc56745c@nixpkgs.nixlore.dev>
-In-Reply-To: <386365@nixpkgs.nixlore.dev>
-References: <386365@nixpkgs.nixlore.dev>
+Subject: Package request: Netinstall
+Date: Sun, 02 Mar 2025 12:17:37 +0000
+Message-ID: <386366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386365/commits/8d94bc56745c647759f2df0d613e2da3b335fd39
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386366
+X-GitHub-Login: xescure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prowlarr/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/by-name/pr/prowlarr/package.nix b/pkgs/by-name/pr/prowlarr/package.nix
-index 148d6baf185a..41052aba6f28 100644
---- a/pkgs/by-name/pr/prowlarr/package.nix
-+++ b/pkgs/by-name/pr/prowlarr/package.nix
-@@ -37,16 +37,16 @@ let
- 
-   hash =
-     {
--      aarch64-darwin = "sha256-F6q0JFiwESTenh9xAjqoqqQh911d8DMEWYm3CrYHoxI=";
--      aarch64-linux = "sha256-izh5er3uLUKFMjUCiZYBqtS9sosicSCo+qvavcnX/6s=";
--      x86_64-darwin = "sha256-BLklmXj8UbN8jjEXnHe1xsr2fF5H1enwztbKDU3IpPU=";
--      x86_64-linux = "sha256-aiH4bv47cnBzUtFwfJfmrY+2LaqgZkRXT2Jx8FkSX7M=";
-+      aarch64-darwin = "sha256-ZKs6zHcwRrzwRqJWs6pAAnfn7oiu2D6HclIj2/ADEm4=";
-+      aarch64-linux = "sha256-QJHJQEP5OBgMpCdOxURP98+e6mMBcNTAYSCORKnFXpw=";
-+      x86_64-darwin = "sha256-k3DchyolwqszS6m0N1t1tdqFCUvBrDrhKIQ56E74bUQ=";
-+      x86_64-linux = "sha256-7HKf5Pn0PUo3NPMdEcrw9dZl4EJkrchi2k9jtfqiXlg=";
-     }
-     .${stdenv.hostPlatform.system} or unsupported;
- in
- stdenv.mkDerivation rec {
-   inherit pname;
--  version = "1.30.2.4939";
-+  version = "1.31.2.4975";
- 
-   src = fetchurl {
-     url = "https://github.com/Prowlarr/Prowlarr/releases/download/v${version}/Prowlarr.master.${version}.${os}-core-${arch}.tar.gz";
+Netinstall is a CLI tool used for reisntalling RouterOS on MikroTik routers.
+
+### Upstream homepage
+
+https://help.mikrotik.com/docs/spaces/ROS/pages/24805390/Netinstall#Netinstall-InstructionsforLinux
+
+### Source URL
+
+https://mikrotik.com/download
+
+### License
+
+unfree
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/386366

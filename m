@@ -1,27 +1,15 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] otb: fix build for unstable branch
-Date: Sun, 02 Mar 2025 13:59:21 +0000
-Message-ID: <383071.rc1976634725@nixpkgs.nixlore.dev>
-In-Reply-To: <383071.rc1976623336@nixpkgs.nixlore.dev>
-References: <383071@nixpkgs.nixlore.dev> <383071.rc1976623336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3: 3.2.2 -> 3.2.6, fix version regex
+Date: Sun, 02 Mar 2025 14:38:43 +0000
+Message-ID: <383127.c2692762147@nixpkgs.nixlore.dev>
+In-Reply-To: <383127@nixpkgs.nixlore.dev>
+References: <383127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383071#discussion_r1976634725
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383127#issuecomment-2692762147
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ot/otb/package.nix b/pkgs/by-name/ot/otb/package.nix
-> @@ -60,38 +216,44 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      tinyxml
-> +    ]
-> +    ++ otb-itk.propagatedBuildInputs
-> +    ++ optionals enablePython ([ python3 ] ++ pythonInputs)
-> +    ++ optionals enableShark [ otb-shark ];
->  
-> -  pythonPath = optionals enablePython pythonInputs;
-> +  doInstallCheck = false;
-
-I have enabled them.
+3.2.6 was released: <https://github.com/libsdl-org/SDL/releases/tag/release-3.2.6>

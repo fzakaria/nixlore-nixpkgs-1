@@ -1,38 +1,34 @@
-From: "programmerlexi" <programmerlexi@users.noreply.github.com>
+From: "programmerlexi" <lexi@reyer.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/limine: init module
-Date: Sun, 02 Mar 2025 12:38:54 +0000
-Message-ID: <386368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add programmerlexi
+Date: Sun, 02 Mar 2025 12:38:55 +0000
+Message-ID: <386368.patch.3716f1c352f1@nixpkgs.nixlore.dev>
+In-Reply-To: <386368@nixpkgs.nixlore.dev>
+References: <386368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386368/commits/3716f1c352f1b56dd0011c77e70e090266a8d337
 X-GitHub-Login: programmerlexi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch adds a nixos module for the Limine Bootloader.
-
-Currently only UEFI x86_64, i686 and aarch64 is supported by the module.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Nixos tests
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md)
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386368
-base-commit: fad4b47f7989897ec9d6f587f0efcaf54010764c
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index da1751fb2ec5..4535bb80e97c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18982,6 +18982,11 @@
+     githubId = 74465;
+     name = "James Fargher";
+   };
++  programmerlexi = {
++    name = "programmerlexi";
++    github = "programmerlexi";
++    githubId = 60185691;
++  };
+   progrm_jarvis = {
+     email = "mrjarviscraft+nix@gmail.com";
+     github = "JarvisCraft";

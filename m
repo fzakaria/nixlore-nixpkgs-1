@@ -1,85 +1,51 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] tailscale: move back to buildGoModule
-Date: Sun, 02 Mar 2025 22:27:48 +0000
-Message-ID: <386492.patch.b10b8846883e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tailscale-nginx-auth: move back to buildGoModule
+Date: Sun, 02 Mar 2025 22:27:49 +0000
+Message-ID: <386492.patch.a0ec8cf1e4c3@nixpkgs.nixlore.dev>
 In-Reply-To: <386492@nixpkgs.nixlore.dev>
 References: <386492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386492/commits/b10b8846883e20f78b1c9d72ca691dee1dbe7ecb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386492/commits/a0ec8cf1e4c363926e85d2c6aaed3b1fbd00152f
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/tailscale/package.nix | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ pkgs/by-name/ta/tailscale-nginx-auth/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index 1a07ba95d71e..ef69761a98e5 100644
---- a/pkgs/by-name/ta/tailscale/package.nix
-+++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -1,25 +1,30 @@
+diff --git a/pkgs/by-name/ta/tailscale-nginx-auth/package.nix b/pkgs/by-name/ta/tailscale-nginx-auth/package.nix
+index 5a5f8e354447..50d5d8e577e4 100644
+--- a/pkgs/by-name/ta/tailscale-nginx-auth/package.nix
++++ b/pkgs/by-name/ta/tailscale-nginx-auth/package.nix
+@@ -1,11 +1,11 @@
  {
    lib,
    stdenv,
 -  buildGo123Module,
-+
 +  buildGoModule,
-   fetchFromGitHub,
-   fetchpatch,
-+
-   makeWrapper,
-+  installShellFiles,
-+  # runtime tooling - linux
-   getent,
-   iproute2,
-   iptables,
--  lsof,
-   shadow,
-   procps,
-+  # runtime tooling - darwin
-+  lsof,
-+
-   nixosTests,
--  installShellFiles,
-   tailscale-nginx-auth,
+   tailscale,
  }:
  
- let
-   version = "1.80.2";
- in
 -buildGo123Module {
 +buildGoModule {
-   pname = "tailscale";
-   inherit version;
+   pname = "tailscale-nginx-auth";
+   inherit (tailscale) version src vendorHash;
  
-@@ -93,9 +98,9 @@ buildGo123Module {
-       wrapProgram $out/bin/tailscaled \
-         --prefix PATH : ${
-           lib.makeBinPath [
-+            getent
-             iproute2
-             iptables
--            getent
-             shadow
-           ]
-         } \
-@@ -116,13 +121,13 @@ buildGo123Module {
-     inherit tailscale-nginx-auth;
-   };
+@@ -27,11 +27,11 @@ buildGo123Module {
+     install -D -m0444 -t $out/lib/systemd/system ./cmd/nginx-auth/tailscale.nginx-auth.socket
+   '';
  
 -  meta = with lib; {
 +  meta = {
      homepage = "https://tailscale.com";
-     description = "Node agent for Tailscale, a mesh VPN built on WireGuard";
-     changelog = "https://github.com/tailscale/tailscale/releases/tag/v${version}";
+     description = "Tool that allows users to use Tailscale Whois authentication with NGINX as a reverse proxy";
 -    license = licenses.bsd3;
 +    license = lib.licenses.bsd3;
-     mainProgram = "tailscale";
--    maintainers = with maintainers; [
-+    maintainers = with lib.maintainers; [
-       mbaillie
-       jk
-       mfrw
+     mainProgram = "tailscale.nginx-auth";
+-    maintainers = with maintainers; [ phaer ];
++    maintainers = with lib.maintainers; [ phaer ];
+   };
+ }

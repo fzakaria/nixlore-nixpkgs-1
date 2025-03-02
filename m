@@ -1,17 +1,19 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Abnes-font: init 1.0.0
-Date: Sun, 02 Mar 2025 01:15:23 +0000
-Message-ID: <386241.rc1976519211@nixpkgs.nixlore.dev>
-In-Reply-To: <386241.patch.5cceda2be9cf@nixpkgs.nixlore.dev>
-References: <386241@nixpkgs.nixlore.dev> <386241.patch.5cceda2be9cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] xdg-desktop-portal-cosmic: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
+Date: Sun, 02 Mar 2025 01:16:40 +0000
+Message-ID: <386198.c2692501349@nixpkgs.nixlore.dev>
+In-Reply-To: <386198@nixpkgs.nixlore.dev>
+References: <386198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386241#discussion_r1976519211
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386198#issuecomment-2692501349
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/abnes-font/default.nix b/pkgs/data/fonts/abnes-font/default.nix
+> Not happy about the usage of the libcosmicAppHook without proper documentation for it first akin to how the [Gnome Hooks](https://nixos.org/manual/nixpkgs/stable/#ssec-gnome-hooks) are documented.
+>
+> So I personally prefer that being done first, or at least in a follow up PR.
 
-New packages should be added to `pkgs/by-name`. Please consult the [documentation](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md) for more information. Right now, there's no way to access this package from its attribute set, so I'm not sure how you even managed to build it.
+I can write documentation for it tomorrow in another PR

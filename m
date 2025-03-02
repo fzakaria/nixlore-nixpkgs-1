@@ -1,94 +1,80 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/61] python313Packages.sensorpush-api init at 2.1.1
-Date: Sun, 02 Mar 2025 20:04:06 +0000
-Message-ID: <386461.patch.d8bed5f0c290@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/61] python313Packages.sensorpush-ha init at 1.3.2
+Date: Sun, 02 Mar 2025 20:04:07 +0000
+Message-ID: <386461.patch.f67ec8b4b4c8@nixpkgs.nixlore.dev>
 In-Reply-To: <386461@nixpkgs.nixlore.dev>
 References: <386461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/d8bed5f0c290047e4d0aa2375a3fcd3ff62fbd4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/f67ec8b4b4c8e34b047edde154e7d00f55078f86
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sensorpush-api/default.nix | 55 +++++++++++++++++++
+ .../python-modules/sensorpush-ha/default.nix  | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/sensorpush-api/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sensorpush-ha/default.nix
 
-diff --git a/pkgs/development/python-modules/sensorpush-api/default.nix b/pkgs/development/python-modules/sensorpush-api/default.nix
+diff --git a/pkgs/development/python-modules/sensorpush-ha/default.nix b/pkgs/development/python-modules/sensorpush-ha/default.nix
 new file mode 100644
-index 000000000000..ec0a254577ba
+index 000000000000..647104ee4aea
 --- /dev/null
-+++ b/pkgs/development/python-modules/sensorpush-api/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/sensorpush-ha/default.nix
+@@ -0,0 +1,41 @@
 +{
-+  aiohttp,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  lib,
 +  pydantic,
-+  pytestCheckHook,
-+  python-dateutil,
++  sensorpush-api,
 +  setuptools,
-+  urllib3,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sensorpush-api";
-+  version = "2.1.1";
++  pname = "sensorpush-ha";
++  version = "1.3.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "sstallion";
-+    repo = "sensorpush-api";
++    repo = "sensorpush-ha";
 +    tag = "v${version}";
-+    hash = "sha256-Gkvd0MbySk4jdl+hJd0wFGqj2/qOkq/jThe+5b4n0XM=";
++    hash = "sha256-Gs6WprGscr9fiu78S0OY6624LA87Of7OWkNNnaWIxJk=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  pythonRelaxDeps = [
-+    "urllib3"
-+  ];
-+
-+  pythonRemoveDeps = [
-+    "aenum" # https://github.com/sstallion/sensorpush-api/pull/3
-+  ];
-+
 +  dependencies = [
-+    aiohttp
 +    pydantic
-+    python-dateutil
-+    urllib3
++    sensorpush-api
 +  ];
 +
-+  pythonImportsCheck = [ "sensorpush_api" ];
++  pythonImportsCheck = [ "sensorpush_ha" ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
++  # upstream has no tests
++  doCheck = false;
 +
 +  meta = {
-+    changelog = "https://github.com/sstallion/sensorpush-api/blob/${src.tag}/CHANGELOG.md";
-+    description = "SensorPush Public API for Python";
-+    homepage = "https://github.com/sstallion/sensorpush-api";
++    changelog = "https://github.com/sstallion/sensorpush-ha/blob/${src.tag}/CHANGELOG.md";
++    description = "SensorPush Cloud Home Assistant Library";
++    homepage = "https://github.com/sstallion/sensorpush-ha";
 +    license = lib.licenses.bsd2;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4a80989958fc..8d7a8c9d6889 100644
+index 8d7a8c9d6889..e2245891d3c6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14964,6 +14964,8 @@ self: super: with self; {
+@@ -14968,6 +14968,8 @@ self: super: with self; {
  
-   sensorpro-ble = callPackage ../development/python-modules/sensorpro-ble { };
- 
-+  sensorpush-api = callPackage ../development/python-modules/sensorpush-api { };
-+
    sensorpush-ble = callPackage ../development/python-modules/sensorpush-ble { };
  
++  sensorpush-ha = callPackage ../development/python-modules/sensorpush-ha { };
++
    sensoterra = callPackage ../development/python-modules/sensoterra { };
+ 
+   sentencepiece = callPackage ../development/python-modules/sentencepiece {

@@ -1,50 +1,39 @@
 From: "Jameel Al-Aziz" <jameel@bastion.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] go-mockery: 2.52.1 -> 2.52.4
-Date: Sun, 02 Mar 2025 00:27:05 +0000
-Message-ID: <386264.patch.a6bf99b99009@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] go-mockery: use go 1.24 for tests
+Date: Sun, 02 Mar 2025 00:27:06 +0000
+Message-ID: <386264.patch.df51ec004e37@nixpkgs.nixlore.dev>
 In-Reply-To: <386264@nixpkgs.nixlore.dev>
 References: <386264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386264/commits/a6bf99b99009eabee7053a479a5d0ffaf700a9c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386264/commits/df51ec004e377033a29aeb1f2f2a3dcb3673ba3a
 X-GitHub-Login: jalaziz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The Go version shouldn't matter, but this keeps it consistent with the
+version used for building.
 ---
- pkgs/by-name/go/go-mockery/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/go/go-mockery/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/go/go-mockery/package.nix b/pkgs/by-name/go/go-mockery/package.nix
-index c5bd0378d456..e866ccdd7725 100644
+index e866ccdd7725..32e47e311b19 100644
 --- a/pkgs/by-name/go/go-mockery/package.nix
 +++ b/pkgs/by-name/go/go-mockery/package.nix
-@@ -1,14 +1,14 @@
--{ lib, buildGoModule, fetchFromGitHub, go-mockery, runCommand, go }:
-+{ lib, buildGo124Module, fetchFromGitHub, go-mockery, runCommand, go }:
+@@ -1,4 +1,4 @@
+-{ lib, buildGo124Module, fetchFromGitHub, go-mockery, runCommand, go }:
++{ lib, buildGo124Module, fetchFromGitHub, go-mockery, runCommand, go_1_24 }:
  
--buildGoModule rec {
-+buildGo124Module rec {
+ buildGo124Module rec {
    pname = "go-mockery";
--  version = "2.52.1";
-+  version = "2.52.4";
- 
-   src = fetchFromGitHub {
-     owner = "vektra";
-     repo = "mockery";
-     rev = "v${version}";
--    sha256 = "sha256-algCErKmB43r/t7wo8BJSM0MHRxvxVWZ2u0n1xuLLdw=";
-+    sha256 = "sha256-5LGwBnUWO9iB8NVm0qxOChLri7lIQM9TYhIUTZeA1UI=";
-   };
- 
-   preCheck = ''
-@@ -24,7 +24,7 @@ buildGoModule rec {
-   env.CGO_ENABLED = false;
- 
-   proxyVendor = true;
--  vendorHash = "sha256-nL6dDGifhtmDHfz1ae+wnmVPPQDLrRgI7v8c5cQzo8Q=";
-+  vendorHash = "sha256-oNecP9ruwv/tD5Xf9zOhK6x8O2U4zHrgQJk29Ro1QGU=";
- 
-   subPackages = [ "." ];
- 
+@@ -31,7 +31,7 @@ buildGo124Module rec {
+   passthru.tests = {
+     generateMock = runCommand "${pname}-test" {
+       nativeBuildInputs = [ go-mockery ];
+-      buildInputs = [ go ];
++      buildInputs = [ go_1_24 ];
+     } ''
+       if [[ $(mockery --version) != *"${version}"* ]]; then
+         echo "Error: program version does not match package version"

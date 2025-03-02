@@ -1,43 +1,88 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/61] python313Packages.habluetooth: 3.21.1 -> 3.24.1
-Date: Sun, 02 Mar 2025 20:03:45 +0000
-Message-ID: <386461.patch.5e4871acfdba@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/61] python313Packages.home-assistant-bluetooth: 1.13.0 -> 1.13.1
+Date: Sun, 02 Mar 2025 20:03:46 +0000
+Message-ID: <386461.patch.027739139b95@nixpkgs.nixlore.dev>
 In-Reply-To: <386461@nixpkgs.nixlore.dev>
 References: <386461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/5e4871acfdbacb38905449068845f44f48580419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/027739139b95dc1039024180bf222550ccd72266
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/habluetooth/compare/refs/tags/v3.21.1...v3.24.1
+Diff: https://github.com/home-assistant-libs/home-assistant-bluetooth/compare/refs/tags/v1.13.0...v1.13.1
 
-Changelog: https://github.com/Bluetooth-Devices/habluetooth/blob/v3.24.1/CHANGELOG.md
+Changelog: https://github.com/home-assistant-libs/home-assistant-bluetooth/blob/v1.13.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/habluetooth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../home-assistant-bluetooth/default.nix      | 21 +++++++------------
+ 1 file changed, 8 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/habluetooth/default.nix b/pkgs/development/python-modules/habluetooth/default.nix
-index 98d59951661a..3e0c613357f0 100644
---- a/pkgs/development/python-modules/habluetooth/default.nix
-+++ b/pkgs/development/python-modules/habluetooth/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/home-assistant-bluetooth/default.nix b/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
+index 881ffeec97a6..4fe4e650fc12 100644
+--- a/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
++++ b/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
+@@ -5,7 +5,6 @@
+   pythonOlder,
+ 
+   # build-system
+-  cython,
+   poetry-core,
+   setuptools,
+ 
+@@ -14,12 +13,13 @@
+ 
+   # tests
+   bleak,
++  pytest-cov-stub,
+   pytestCheckHook,
+ }:
  
  buildPythonPackage rec {
-   pname = "habluetooth";
--  version = "3.21.1";
-+  version = "3.24.1";
+   pname = "home-assistant-bluetooth";
+-  version = "1.13.0";
++  version = "1.13.1";
    pyproject = true;
  
    disabled = pythonOlder "3.11";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = "habluetooth";
+@@ -28,16 +28,10 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
+     repo = "home-assistant-bluetooth";
      tag = "v${version}";
--    hash = "sha256-r7pDQ0CoLXpiIMPi0SA/gHByKhFzkEhGCiS52bvhT4c=";
-+    hash = "sha256-/aLldKbww60XRmTtGd7zTt1KCk7OZsHzJ74vhM215Vk=";
+-    hash = "sha256-+2bw4im09TyjJ5/7ct42ZCFwU7yKWQnbSo7b+44VtpE=";
++    hash = "sha256-piX812Uzd2F8A8+IF/17N+xy6ENpfRVJ1BxsAxL5aj0=";
    };
  
+-  postPatch = ''
+-    # drop pytest parametrization (coverage, etc.)
+-    sed -i '/addopts/d' pyproject.toml
+-  '';
+-
    build-system = [
+-    cython
+     poetry-core
+     setuptools
+   ];
+@@ -46,16 +40,17 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     bleak
++    pytest-cov-stub
+     pytestCheckHook
+   ];
+ 
+   pythonImportsCheck = [ "home_assistant_bluetooth" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Basic bluetooth models used by Home Assistant";
+-    changelog = "https://github.com/home-assistant-libs/home-assistant-bluetooth/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/home-assistant-libs/home-assistant-bluetooth/blob/${src.tag}/CHANGELOG.md";
+     homepage = "https://github.com/home-assistant-libs/home-assistant-bluetooth";
+-    license = licenses.asl20;
+-    maintainers = teams.home-assistant.members;
++    license = lib.licenses.asl20;
++    maintainers = lib.teams.home-assistant.members;
+   };
+ }

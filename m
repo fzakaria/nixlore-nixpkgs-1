@@ -1,43 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/61] python313Packages.onedrive-personal-sdk: 0.0.11 -> 0.0.13
-Date: Sun, 02 Mar 2025 20:03:53 +0000
-Message-ID: <386461.patch.efa69a186ca8@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/61] python312Packages.plugwise: 1.6.4 -> 1.7.2
+Date: Sun, 02 Mar 2025 20:03:54 +0000
+Message-ID: <386461.patch.4974c86dac1b@nixpkgs.nixlore.dev>
 In-Reply-To: <386461@nixpkgs.nixlore.dev>
 References: <386461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/efa69a186ca8540b91e664f22ff8a07df2cab61d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/4974c86dac1bc7036e8ce4e5e48813efd7f86bce
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zweckj/onedrive-personal-sdk/compare/refs/tags/v0.0.11...v0.0.13
-
-Changelog: https://github.com/zweckj/onedrive-personal-sdk/releases/tag/v0.0.12
-           https://github.com/zweckj/onedrive-personal-sdk/releases/tag/v0.0.13
 ---
- .../python-modules/onedrive-personal-sdk/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/plugwise/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/onedrive-personal-sdk/default.nix b/pkgs/development/python-modules/onedrive-personal-sdk/default.nix
-index 53bd78b822fa..635ec7a857aa 100644
---- a/pkgs/development/python-modules/onedrive-personal-sdk/default.nix
-+++ b/pkgs/development/python-modules/onedrive-personal-sdk/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
+index 9254d9e17962..f74c9758604d 100644
+--- a/pkgs/development/python-modules/plugwise/default.nix
++++ b/pkgs/development/python-modules/plugwise/default.nix
+@@ -17,16 +17,16 @@
  
  buildPythonPackage rec {
-   pname = "onedrive-personal-sdk";
--  version = "0.0.11";
-+  version = "0.0.13";
+   pname = "plugwise";
+-  version = "1.6.4";
++  version = "1.7.2";
    pyproject = true;
  
+-  disabled = pythonOlder "3.11";
++  disabled = pythonOlder "3.12";
+ 
    src = fetchFromGitHub {
-     owner = "zweckj";
-     repo = "onedrive-personal-sdk";
+     owner = "plugwise";
+     repo = "python-plugwise";
      tag = "v${version}";
--    hash = "sha256-4/v1kAgpg/D7HPTirS+HBs46Vs/OK81MzUW8ixhzU+Y=";
-+    hash = "sha256-uR3uqMgRGY3KNWZtNO2OIM2/LcZKyeWvhnFuQvmgPrE=";
+-    hash = "sha256-mzMa+i+DESgOo67SIUBofeY+KoEWdFCcNac7oqEZFgU=";
++    hash = "sha256-WuEVLpFQlPiCYNbAGy3IIOmcbm9MertEQ4tlbd/8OqQ=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''
+@@ -58,7 +58,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python module for Plugwise Smiles, Stretch and USB stick";
+     homepage = "https://github.com/plugwise/python-plugwise";
+-    changelog = "https://github.com/plugwise/python-plugwise/releases/tag/v${version}";
++    changelog = "https://github.com/plugwise/python-plugwise/releases/tag/${src.tag}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };

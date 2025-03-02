@@ -1,27 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] video2x: init at 6.4.0
-Date: Sun, 02 Mar 2025 21:26:17 +0000
-Message-ID: <385636.rc1976721665@nixpkgs.nixlore.dev>
-In-Reply-To: <385636.rc1976720238@nixpkgs.nixlore.dev>
-References: <385636@nixpkgs.nixlore.dev> <385636.rc1976720238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add gcc-arm-embedded-14
+Date: Sun, 02 Mar 2025 21:27:53 +0000
+Message-ID: <385908.c2692916428@nixpkgs.nixlore.dev>
+In-Reply-To: <385908@nixpkgs.nixlore.dev>
+References: <385908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385636#discussion_r1976721665
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385908#issuecomment-2692916428
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/video2x/package.nix b/pkgs/by-name/vi/video2x/package.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +      boost
-> +      ffmpeg.dev
-> +      ncnn
-> +      shaderc
-> +      spdlog
-> +      vulkan-headers
-> +      vulkan-loader
-> +      vulkan-tools
+> I'm sorry but I cannot find the source for the `pkgsCross.arm-embedded.buildPackages.gcc14`? I want to check it out and fix it (basically what I've done in this PR).
 
-You're right, removing those
+It's just `pkgs/development/compilers/gcc`, same as the native one.

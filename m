@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] video2x: init at 6.4.0
-Date: Sun, 02 Mar 2025 09:52:44 +0000
-Message-ID: <385636.rc1976586055@nixpkgs.nixlore.dev>
-In-Reply-To: <385636.patch.7c12d2cf8931@nixpkgs.nixlore.dev>
-References: <385636@nixpkgs.nixlore.dev> <385636.patch.7c12d2cf8931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Reapply "Fix Xf86videointel driver immediate crash on NixOS (Mesa Patch Backport)"
+Date: Sun, 02 Mar 2025 09:52:57 +0000
+Message-ID: <385760.c2692651134@nixpkgs.nixlore.dev>
+In-Reply-To: <385760@nixpkgs.nixlore.dev>
+References: <385760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385636#discussion_r1976586055
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385760#issuecomment-2692651134
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/video2x/package.nix b/pkgs/by-name/vi/video2x/package.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +    spdlog
-> +    boost
-> +    vulkan-headers
-> +    vulkan-loader
-> +    vulkan-tools
-> +    shaderc
-> +    glslang
-> +    llvmPackages.openmp
-
-I would order those alphabetically.
+I would merge this as-is, backport it to 24.11 and remove the patch one Mesa is ready.

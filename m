@@ -1,47 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] outline: 0.82.0 -> 0.82.1-15
-Date: Sat, 01 Mar 2025 23:58:52 +0000
-Message-ID: <386258.patch.5f0412263602@nixpkgs.nixlore.dev>
-In-Reply-To: <386258@nixpkgs.nixlore.dev>
-References: <386258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kew: 1.5.2->3.0.3, darwin support, add darwin maintainer, derivation cleanup
+Date: Sun, 02 Mar 2025 00:00:28 +0000
+Message-ID: <386250.c2692476795@nixpkgs.nixlore.dev>
+In-Reply-To: <386250@nixpkgs.nixlore.dev>
+References: <386250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386258/commits/5f04122636025891ada6a6182562849ebc39e55b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386250#issuecomment-2692476795
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/outline/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/web-apps/outline/default.nix b/pkgs/servers/web-apps/outline/default.nix
-index 49f0ae356713..c865dbe851cf 100644
---- a/pkgs/servers/web-apps/outline/default.nix
-+++ b/pkgs/servers/web-apps/outline/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "outline";
--  version = "0.82.0";
-+  version = "0.82.1-15";
- 
-   src = fetchFromGitHub {
-     owner = "outline";
-     repo = "outline";
-     rev = "v${version}";
--    hash = "sha256-nCXyR4k/Ny0OLAE18B+GJDyOMTjt6rc375yj+d+c8zQ=";
-+    hash = "sha256-PGQWl61PzKjwpyorw+v88sC8J+BbDdkbz77HKZsJSKQ=";
-   };
- 
-   nativeBuildInputs = [
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${src}/yarn.lock";
--    hash = "sha256-RDMVlSVYPGAuyOTcI2CBgaaZ5wNT7lznYb4jbirKmqk=";
-+    hash = "sha256-FK0Y9RHKnJau6GCj/7VsTtmneT0QuQoVWq7c5152Rb8=";
-   };
- 
-   configurePhase = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386250`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kew
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kew
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- kew
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- kew

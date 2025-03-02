@@ -1,59 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/61] python312Packages.aiowebostv: 0.6.2 -> 0.7.3
-Date: Sun, 02 Mar 2025 20:03:31 +0000
-Message-ID: <386461.patch.cec4cda45a6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/61] python313Packages.aioshelly: 12.4.2 -> 13.1.0
+Date: Sun, 02 Mar 2025 20:03:32 +0000
+Message-ID: <386461.patch.2be582a1f3de@nixpkgs.nixlore.dev>
 In-Reply-To: <386461@nixpkgs.nixlore.dev>
 References: <386461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/cec4cda45a6a6392c332a5e7f06e02f165884d08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/2be582a1f3deec6e98d66d7b9dbd728787708c1e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/aiowebostv/compare/refs/tags/v0.6.2...v0.7.3
+Diff: https://github.com/home-assistant-libs/aioshelly/compare/refs/tags/12.4.2...13.1.0
 
-Changelog: https://github.com/home-assistant-libs/aiowebostv/releases/tag/v0.7.0
-           https://github.com/home-assistant-libs/aiowebostv/releases/tag/v0.7.1
-           https://github.com/home-assistant-libs/aiowebostv/releases/tag/v0.7.2
-           https://github.com/home-assistant-libs/aiowebostv/releases/tag/v0.7.3
+Changelog: https://github.com/home-assistant-libs/aioshelly/releases/tag/13.0.0
+           https://github.com/home-assistant-libs/aioshelly/releases/tag/13.1.0
 ---
- pkgs/development/python-modules/aiowebostv/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/aioshelly/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiowebostv/default.nix b/pkgs/development/python-modules/aiowebostv/default.nix
-index 5720666d7865..8e1cd4c42d57 100644
---- a/pkgs/development/python-modules/aiowebostv/default.nix
-+++ b/pkgs/development/python-modules/aiowebostv/default.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/development/python-modules/aioshelly/default.nix b/pkgs/development/python-modules/aioshelly/default.nix
+index cf635121e312..4dc4e14023dd 100644
+--- a/pkgs/development/python-modules/aioshelly/default.nix
++++ b/pkgs/development/python-modules/aioshelly/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "aiowebostv";
--  version = "0.6.2";
-+  version = "0.7.3";
+   pname = "aioshelly";
+-  version = "12.4.2";
++  version = "13.1.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.9";
-+  disabled = pythonOlder "3.11";
- 
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.11";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
      owner = "home-assistant-libs";
-     repo = "aiowebostv";
-     tag = "v${version}";
--    hash = "sha256-H5ZhG69F5w1fZBepxqWGo29XnK3Tn6dgota64k2GJbw=";
-+    hash = "sha256-ssoWWLGP+0WGGtvOB0Pr1LMzAOh3qK1PHA99D16azeI=";
+     repo = "aioshelly";
+     tag = version;
+-    hash = "sha256-QwO1Vi69rj4tCSSkp/j3vtdV6zpgkgM33waDw7ZjApw=";
++    hash = "sha256-Wh4kwyNi0ql0plymkE6XM54SQug9BRvXcI0oEMI2ajA=";
    };
  
    build-system = [ setuptools ];
-@@ -33,8 +33,8 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Module to interact with LG webOS based TV devices";
-     homepage = "https://github.com/home-assistant-libs/aiowebostv";
--    changelog = "https://github.com/home-assistant-libs/aiowebostv/releases/tag/v${version}";
--    license = with licenses; [ asl20 ];
-+    changelog = "https://github.com/home-assistant-libs/aiowebostv/releases/tag/${src.tag}";
-+    license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
-   };
- }

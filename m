@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curv: 0.5-unstable-2025-01-06 -> 0.5-unstable-2025-01-20
-Date: Sun, 02 Mar 2025 21:30:16 +0000
-Message-ID: <386478.r2652824067@nixpkgs.nixlore.dev>
-In-Reply-To: <386478@nixpkgs.nixlore.dev>
-References: <386478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqalculate: 5.5.1 -> 5.5.2
+Date: Sun, 02 Mar 2025 21:33:24 +0000
+Message-ID: <386457.merged.1740951204@nixpkgs.nixlore.dev>
+In-Reply-To: <386457@nixpkgs.nixlore.dev>
+References: <386457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386478#pullrequestreview-2652824067
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386457
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as e1257eac2641c6aec5ada993f05475ffc39ade63.

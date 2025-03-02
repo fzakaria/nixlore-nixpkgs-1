@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.fstarlang.fstar-vscode-assistant: init at 0.17.1
-Date: Sun, 02 Mar 2025 18:26:24 +0000
-Message-ID: <385058.r2652787631@nixpkgs.nixlore.dev>
-In-Reply-To: <385058@nixpkgs.nixlore.dev>
-References: <385058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyixapi: 0.2.3 -> 0.2.5
+Date: Sun, 02 Mar 2025 18:56:35 +0000
+Message-ID: <385115.r2652793084@nixpkgs.nixlore.dev>
+In-Reply-To: <385115@nixpkgs.nixlore.dev>
+References: <385115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385058#pullrequestreview-2652787631
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385115#pullrequestreview-2652793084
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Change looks to good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

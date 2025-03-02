@@ -1,15 +1,30 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ada: 3.1.2 -> 3.1.3
-Date: Sun, 02 Mar 2025 00:03:31 +0000
-Message-ID: <386197.merged.1740873811@nixpkgs.nixlore.dev>
-In-Reply-To: <386197@nixpkgs.nixlore.dev>
-References: <386197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kew: 1.5.2->3.0.3, darwin support, add darwin maintainer, derivation cleanup
+Date: Sun, 02 Mar 2025 00:10:10 +0000
+Message-ID: <386250.rc1976512462@nixpkgs.nixlore.dev>
+In-Reply-To: <386250.patch.0c2bb58465bf@nixpkgs.nixlore.dev>
+References: <386250@nixpkgs.nixlore.dev> <386250.patch.0c2bb58465bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386197
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386250#discussion_r1976512462
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f03c983c83471408ef16fcb9f47078491070064f.
+> diff --git a/pkgs/by-name/ke/kew/package.nix b/pkgs/by-name/ke/kew/package.nix
+> @@ -1,39 +1,68 @@
+> [...]
+> +  version = "3.0.3";
+>  
+>    src = fetchFromGitHub {
+>      owner = "ravachol";
+>      repo = "kew";
+> -    rev = "v${version}";
+> -    hash = "sha256-Om7v8eTlYxXQYf1MG+L0I5ICQ2LS7onouhPGosuK8NM=";
+> +    rev = "v${finalAttrs.version}";
+
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
+Final nit!

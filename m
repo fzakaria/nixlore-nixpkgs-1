@@ -1,51 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/61] python312Packages.plugwise: 1.6.4 -> 1.7.2
-Date: Sun, 02 Mar 2025 20:03:54 +0000
-Message-ID: <386461.patch.4974c86dac1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/61] python313Packages.py-synologydsm-api: 2.6.3 -> 2.7.0
+Date: Sun, 02 Mar 2025 20:03:55 +0000
+Message-ID: <386461.patch.0192f3d50ceb@nixpkgs.nixlore.dev>
 In-Reply-To: <386461@nixpkgs.nixlore.dev>
 References: <386461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/4974c86dac1bc7036e8ce4e5e48813efd7f86bce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/0192f3d50ceb6c4c251855ce011f7d7118926019
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plugwise/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/mib1185/py-synologydsm-api/compare/refs/tags/v2.6.3...v2.7.0
 
-diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
-index 9254d9e17962..f74c9758604d 100644
---- a/pkgs/development/python-modules/plugwise/default.nix
-+++ b/pkgs/development/python-modules/plugwise/default.nix
-@@ -17,16 +17,16 @@
+Changelog: https://github.com/mib1185/py-synologydsm-api/releases/tag/v2.7.0
+---
+ .../python-modules/py-synologydsm-api/default.nix           | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/py-synologydsm-api/default.nix b/pkgs/development/python-modules/py-synologydsm-api/default.nix
+index f269875ec423..b3b33cfc4bd6 100644
+--- a/pkgs/development/python-modules/py-synologydsm-api/default.nix
++++ b/pkgs/development/python-modules/py-synologydsm-api/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   aiofiles,
+   aiohttp,
++  awesomeversion,
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytest-asyncio,
+@@ -12,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "plugwise";
--  version = "1.6.4";
-+  version = "1.7.2";
+   pname = "py-synologydsm-api";
+-  version = "2.6.3";
++  version = "2.7.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.11";
-+  disabled = pythonOlder "3.12";
- 
-   src = fetchFromGitHub {
-     owner = "plugwise";
-     repo = "python-plugwise";
+   disabled = pythonOlder "3.9";
+@@ -21,7 +22,7 @@ buildPythonPackage rec {
+     owner = "mib1185";
+     repo = "py-synologydsm-api";
      tag = "v${version}";
--    hash = "sha256-mzMa+i+DESgOo67SIUBofeY+KoEWdFCcNac7oqEZFgU=";
-+    hash = "sha256-WuEVLpFQlPiCYNbAGy3IIOmcbm9MertEQ4tlbd/8OqQ=";
+-    hash = "sha256-BkkI2dhzf58vBoT6UhBsn6MyS7KvYo70C80ZLGOJG08=";
++    hash = "sha256-Zou0l/t9dWls2GKxcU3SDPxb0RaI2emyg07xLyengDo=";
    };
  
-   postPatch = ''
-@@ -58,7 +58,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python module for Plugwise Smiles, Stretch and USB stick";
-     homepage = "https://github.com/plugwise/python-plugwise";
--    changelog = "https://github.com/plugwise/python-plugwise/releases/tag/v${version}";
-+    changelog = "https://github.com/plugwise/python-plugwise/releases/tag/${src.tag}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+   build-system = [ setuptools ];
+@@ -29,6 +30,7 @@ buildPythonPackage rec {
+   dependencies = [
+     aiofiles
+     aiohttp
++    awesomeversion
+   ];
+ 
+   nativeCheckInputs = [

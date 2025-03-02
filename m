@@ -1,78 +1,54 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/61] python313Packages.upb-lib: 0.5.9 -> 0.6.0
-Date: Sun, 02 Mar 2025 20:04:11 +0000
-Message-ID: <386461.patch.20023d0c06b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/61] python313Packages.weheat: 2025.2.13 -> 2025.2.27
+Date: Sun, 02 Mar 2025 20:04:12 +0000
+Message-ID: <386461.patch.3435b8e4286d@nixpkgs.nixlore.dev>
 In-Reply-To: <386461@nixpkgs.nixlore.dev>
 References: <386461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/20023d0c06b00b41802d8a5303a4e1029ce67cd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/3435b8e4286defa21efb076a4142d1a2bded70a9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gwww/upb-lib/compare/refs/tags/0.5.9...0.6.0
-
-Changelog: https://github.com/gwww/upb-lib/releases/tag/0.6.0
+Diff: https://github.com/wefabricate/wh-python/compare/refs/tags/2025.2.13...2025.2.27
 ---
- .../python-modules/upb-lib/default.nix        | 21 +++++++------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/weheat/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/upb-lib/default.nix b/pkgs/development/python-modules/upb-lib/default.nix
-index 6bcdb0953fb6..88ccbc6d90d2 100644
---- a/pkgs/development/python-modules/upb-lib/default.nix
-+++ b/pkgs/development/python-modules/upb-lib/default.nix
-@@ -2,16 +2,16 @@
-   lib,
-   buildPythonPackage,
+diff --git a/pkgs/development/python-modules/weheat/default.nix b/pkgs/development/python-modules/weheat/default.nix
+index c99ebbb8a758..445920702abc 100644
+--- a/pkgs/development/python-modules/weheat/default.nix
++++ b/pkgs/development/python-modules/weheat/default.nix
+@@ -7,28 +7,24 @@
    fetchFromGitHub,
-+  hatchling,
-   pyserial-asyncio-fast,
-   pytestCheckHook,
-   pythonOlder,
-   pytz,
--  poetry-core,
+   pydantic,
+   python-dateutil,
+-  pythonOlder,
+   setuptools,
+   urllib3,
  }:
  
  buildPythonPackage rec {
-   pname = "upb-lib";
--  version = "0.5.9";
-+  version = "0.6.0";
+   pname = "weheat";
+-  version = "2025.2.13";
++  version = "2025.2.27";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -20,10 +20,10 @@ buildPythonPackage rec {
-     owner = "gwww";
-     repo = "upb-lib";
-     tag = version;
--    hash = "sha256-GnNzKU4mqBu2pUOju+4+HMLsTupd8s+nAAieixkBCDk=";
-+    hash = "sha256-4RDatZXEwjNVbz1/ZNA6HY2fDHMq2dE/Huf4Ui3wU3c=";
-   };
- 
--  build-system = [ poetry-core ];
-+  build-system = [ hatchling ];
- 
-   dependencies = [
-     pyserial-asyncio-fast
-@@ -34,16 +34,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "upb_lib" ];
- 
--  disabledTests = [
--    # AssertionError
--    "test_create_control_word_all"
--  ];
+-  disabled = pythonOlder "3.7";
 -
--  meta = with lib; {
-+  meta = {
-     description = "Library for interacting with UPB PIM";
-     homepage = "https://github.com/gwww/upb-lib";
--    changelog = "https://github.com/gwww/upb-lib/releases/tag/${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ dotlambda ];
-+    changelog = "https://github.com/gwww/upb-lib/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ dotlambda ];
+   src = fetchFromGitHub {
+     owner = "wefabricate";
+     repo = "wh-python";
+     tag = version;
+-    hash = "sha256-YXo+pwgCjw2CWUCS9DY9jaLjhj+q+ZqfW3uh1aSXnM0=";
++    hash = "sha256-DrBOx++Rp/5s8sU07+/cuy2Je27i84WCY3/mljLfawk=";
    };
- }
+ 
+   pythonRelaxDeps = [
+     "urllib3"
+-    "pydantic"
+   ];
+ 
+   build-system = [ setuptools ];

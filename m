@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 25.2.7 -> 25.2.9
-Date: Sun, 02 Mar 2025 09:18:49 +0000
-Message-ID: <386310.r2652669849@nixpkgs.nixlore.dev>
-In-Reply-To: <386310@nixpkgs.nixlore.dev>
-References: <386310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kew: 1.5.2->3.0.3, darwin support, add darwin maintainer, derivation cleanup
+Date: Sun, 02 Mar 2025 09:19:36 +0000
+Message-ID: <386250.c2692638575@nixpkgs.nixlore.dev>
+In-Reply-To: <386250@nixpkgs.nixlore.dev>
+References: <386250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386310#pullrequestreview-2652669849
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386250#issuecomment-2692638575
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+@GaetanLepage done, thanks for the feedback so far!

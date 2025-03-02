@@ -1,47 +1,75 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] televido: 0.4.0 -> 0.5.0
-Date: Sun, 02 Mar 2025 20:53:10 +0000
-Message-ID: <386469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] televido: 0.4.0 -> 0.5.0
+Date: Sun, 02 Mar 2025 20:53:11 +0000
+Message-ID: <386469.patch.6a0034b2fb83@nixpkgs.nixlore.dev>
+In-Reply-To: <386469@nixpkgs.nixlore.dev>
+References: <386469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386469/commits/6a0034b2fb8398284f00de1599844a757ef8fb9b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/d-k-bo/televido/releases/tag/v0.5.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/te/televido/package.nix | 22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386469
-base-commit: 9b71d9aa366f7d646a54d3c107c63fce3b5885c6
+diff --git a/pkgs/by-name/te/televido/package.nix b/pkgs/by-name/te/televido/package.nix
+index 014f23f73af9..1a3e5ce4658c 100644
+--- a/pkgs/by-name/te/televido/package.nix
++++ b/pkgs/by-name/te/televido/package.nix
+@@ -13,23 +13,25 @@
+   libadwaita,
+   desktop-file-utils,
+   openssl,
++  gst_all_1,
++  clapper,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "televido";
+-  version = "0.4.0";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "d-k-bo";
+     repo = "televido";
+-    rev = "v${version}";
+-    hash = "sha256-pMrMXRnfvpDLFkL2IqYJKRao/OF78mXUCBqBgT97+hc=";
++    tag = "v${version}";
++    hash = "sha256-9hoKX1fGjMOlvU3kNx4aLMV++k+nynDIK1UQRrw242k=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-o857QBRfANkk6e/zIwc0JLpsiP2+wCb5U7Umlx4xMdI=";
++    hash = "sha256-D9gchFS5zrD1cttq/gveT7wY2Y/5hfiUrwBa7qHD9cs=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -47,14 +49,18 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     libadwaita
+     desktop-file-utils
++    clapper
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-libav
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Viewer for German-language public broadcasting live streams and archives";
+     homepage = "https://github.com/d-k-bo/televido";
+-    license = licenses.gpl3;
++    license = lib.licenses.gpl3;
+     mainProgram = "televido";
+-    maintainers = with maintainers; [ seineeloquenz ];
+-    platforms = platforms.linux;
++    maintainers = with lib.maintainers; [ seineeloquenz ];
++    platforms = lib.platforms.linux;
+   };
+ }

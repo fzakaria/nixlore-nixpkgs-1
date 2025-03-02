@@ -1,26 +1,29 @@
-From: "fx-chun" <fx-chun@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsStatic.qemu-user segfaults on startup on arm64
-Date: Sun, 02 Mar 2025 01:11:07 +0000
-Message-ID: <366902.c2692499968@nixpkgs.nixlore.dev>
-In-Reply-To: <366902@nixpkgs.nixlore.dev>
-References: <366902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grenedalf: init at 0.6.2
+Date: Sun, 02 Mar 2025 15:06:32 +0000
+Message-ID: <366618.rc1976649187@nixpkgs.nixlore.dev>
+In-Reply-To: <366618.patch.261feca650f1@nixpkgs.nixlore.dev>
+References: <366618@nixpkgs.nixlore.dev> <366618.patch.261feca650f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366902#issuecomment-2692499968
-X-GitHub-Login: fx-chun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366618#discussion_r1976649187
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just ran into this FWIW; disabling PIE did indeed make the static build work on aarch64. This was with `9.2.0`.
+> diff --git a/pkgs/by-name/gr/grenedalf/package.nix b/pkgs/by-name/gr/grenedalf/package.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp ../bin/grenedalf $out/bin
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/lczech/grenedalf";
+> +    description = "A collection of commands for working with population genetic data";
 
-The above change in overlay form if someone needs to get this working:
-```nix
-nixpkgs.overlays = [
-  (final: prev: {
-    qemu-user = prev.qemu-user.overrideAttrs (old: {
-      configureFlags = old.configureFlags ++ [ "--disable-pie" ];     
-    });
-  })
-];
+```suggestion
+    description = "Collection of commands for working with population genetic data";
 ```

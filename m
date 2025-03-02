@@ -1,31 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ente-web: 0.9.97 -> 0.9.98
-Date: Sun, 02 Mar 2025 07:13:57 +0000
-Message-ID: <386325.patch.d51f4c5bc18e@nixpkgs.nixlore.dev>
-In-Reply-To: <386325@nixpkgs.nixlore.dev>
-References: <386325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wtfutil: rename wtf to wtfutil
+Date: Sun, 02 Mar 2025 07:14:00 +0000
+Message-ID: <386150.rc1976557190@nixpkgs.nixlore.dev>
+In-Reply-To: <386150.rc1976466727@nixpkgs.nixlore.dev>
+References: <386150@nixpkgs.nixlore.dev> <386150.rc1976466727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386325/commits/d51f4c5bc18ef5dca9da02e20291d30b9b25d9ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386150#discussion_r1976557190
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/ente-web/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/wt/wtfutil/package.nix b/pkgs/by-name/wt/wtfutil/package.nix
+> @@ -25,24 +27,36 @@ buildGoModule rec {
+> [...]
+> +  '';
+> +
+>    postInstall = ''
+>      mv "$out/bin/wtf" "$out/bin/wtfutil"
+>      wrapProgram "$out/bin/wtfutil" --prefix PATH : "${ncurses.dev}/bin"
+>    '';
+>  
+> +  doInstallCheck = false; # FIXME: ERROR Could not create the '~/.config/wtf/' directory.
 
-diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
-index 4f97681dd5bf..551df15ae747 100644
---- a/pkgs/by-name/en/ente-web/package.nix
-+++ b/pkgs/by-name/en/ente-web/package.nix
-@@ -12,7 +12,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ente-web";
--  version = "0.9.97";
-+  version = "0.9.98";
- 
-   src = fetchFromGitHub {
-     owner = "ente-io";
+I tried `nix-build -A wtfutil.tests`. But it also not works. 😭

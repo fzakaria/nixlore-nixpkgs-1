@@ -1,47 +1,48 @@
-From: "2hexed" <2hexed@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions.illixion.vscode-vibrancy-continued: init at 1.1.44
-Date: Sun, 02 Mar 2025 10:41:46 +0000
-Message-ID: <386350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hydrus: 612 -> 614
+Date: Sun, 02 Mar 2025 10:41:47 +0000
+Message-ID: <386349.patch.58561fac4b3d@nixpkgs.nixlore.dev>
+In-Reply-To: <386349@nixpkgs.nixlore.dev>
+References: <386349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386350
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386349/commits/58561fac4b3db9ddc4dde1ba441ea250facd66ed
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added illixion.vscode-vibrancy-continued theme extension for VSCode which enables transparency and blur
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/hy/hydrus/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386350
-base-commit: 6a721b7f07f1988e8b2062071a04ef4f837f5857
+diff --git a/pkgs/by-name/hy/hydrus/package.nix b/pkgs/by-name/hy/hydrus/package.nix
+index 2aa59e74eb9a..f539663e8845 100644
+--- a/pkgs/by-name/hy/hydrus/package.nix
++++ b/pkgs/by-name/hy/hydrus/package.nix
+@@ -16,14 +16,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "hydrus";
+-  version = "612";
++  version = "614";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "hydrusnetwork";
+     repo = "hydrus";
+     tag = "v${version}";
+-    hash = "sha256-zRaabW1QwNNgA3F84CFSDbxyALV74T3t8u8WdL8GwG0=";
++    hash = "sha256-7UYi2dbpoGy373akOKFJjssxMdCKjpv4IgPMqBoe93Q=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -162,7 +162,7 @@ python3Packages.buildPythonApplication rec {
+     description = "Danbooru-like image tagging and searching system for the desktop";
+     license = lib.licenses.wtfpl;
+     homepage = "https://hydrusnetwork.github.io/hydrus/";
+-    changelog = "https://github.com/hydrusnetwork/hydrus/releases/tag/v${version}";
++    changelog = "https://github.com/hydrusnetwork/hydrus/releases/tag/${src.tag}";
+     maintainers = with lib.maintainers; [
+       dandellion
+       evanjs

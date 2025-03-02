@@ -1,15 +1,15 @@
-From: "tmssngr" <tmssngr@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] smartgithg: 24.1.1 -> 24.1.2
-Date: Sun, 02 Mar 2025 14:09:40 +0000
-Message-ID: <384989.c2692750640@nixpkgs.nixlore.dev>
-In-Reply-To: <384989@nixpkgs.nixlore.dev>
-References: <384989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo-rs: 0.2.3 -> 0.2.4
+Date: Sun, 02 Mar 2025 15:15:03 +0000
+Message-ID: <385039.c2692777075@nixpkgs.nixlore.dev>
+In-Reply-To: <385039@nixpkgs.nixlore.dev>
+References: <385039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384989#issuecomment-2692750640
-X-GitHub-Login: tmssngr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385039#issuecomment-2692777075
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also would like to change the package name to **smartgit**, because the application name *SmartGitHg* had been replaced with *SmartGit* in version 6.5, more than 10 years ago. Should I create a new package named "smartgit" or should I modify this package's name?
+I don't have time to work on the module, but since this seems ready to go and has approvals I'll go ahead and merge.

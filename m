@@ -1,13 +1,13 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uniex: init at 0.1.6
-Date: Sun, 02 Mar 2025 08:18:58 +0000
-Message-ID: <371096.rc1976567639@nixpkgs.nixlore.dev>
+Date: Sun, 02 Mar 2025 09:48:46 +0000
+Message-ID: <371096.rc1976585361@nixpkgs.nixlore.dev>
 In-Reply-To: <371096.rc1964585071@nixpkgs.nixlore.dev>
 References: <371096@nixpkgs.nixlore.dev> <371096.rc1964585071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371096#discussion_r1976567639
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371096#discussion_r1976585361
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +
 
-Can you (any) please give me some more details on this advice?
+Sure! Sorry, I did not give a lot of context.
+Setting `passthru.updateScript` will actually tell the update bot how to update this package.
+Maybe the bot tries something nonetheless if this attribute is not set, but it is more robust to have it.
 
-With my other projects I use successfully the work of your update-bot: https://github.com/r-ryantm,
-without any pkg local infrastructure, hooks or scripts needed within package.nix.
-
-Example application opnborg:
-automatic bot changes -> https://github.com/NixOS/nixpkgs/commit/1b7f3f7963714272fa67be4d7cf183e223b0a9e2 , https://github.com/NixOS/nixpkgs/commit/ff136653ef9a554edd784e9c3f4292d4cece6d0c , ... 
-
-I always try to keep the package.nix as small as possible.
-Hope to make maintenance, reviews and future updates as painless as possible for anyone.
+Regarding `versionCheckHook`, it helps check that the packaged program can successfully run (`foo—- version`) at build time and that the correct version is packaged.
+Such low-effort checks prevent obvious packaging mishaps, which is essential when we rely on automation to update the packages.

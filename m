@@ -1,17 +1,15 @@
-From: "LucianU" <LucianU@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.pyroma
-Date: Tue, 25 Feb 2025 11:20:50 +0000
-Message-ID: <303325.c2681625099@nixpkgs.nixlore.dev>
-In-Reply-To: <303325@nixpkgs.nixlore.dev>
-References: <303325@nixpkgs.nixlore.dev>
+Subject: Re: plasma6 lock-screen: virtual keyboard not working
+Date: Sun, 02 Mar 2025 17:33:50 +0000
+Message-ID: <303526.c2692829345@nixpkgs.nixlore.dev>
+In-Reply-To: <303526@nixpkgs.nixlore.dev>
+References: <303526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303325#issuecomment-2681625099
-X-GitHub-Login: LucianU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303526#issuecomment-2692829345
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be a good idea to simply not package a package with a version of Python it doesn't support (yet)? That way people can go for an older version, like in my case where I can use the package with Python 3.11 just fine.
-
-Otherwise, if they try a broken package they might incorrectly assume that it's broken in general and not look any further.
+@Worble, I tried using that in https://github.com/pbek/nixcfg/commit/eac4801631c26bfba7661e3802695f37078fb8a4 on my ROG Ally, but when I lock the Plasma session the *Virtual Keyboard* button still does nothing. 😬

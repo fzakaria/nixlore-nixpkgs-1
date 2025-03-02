@@ -1,69 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sesh: fix version
-Date: Sun, 02 Mar 2025 17:29:41 +0000
-Message-ID: <386428.c2692827921@nixpkgs.nixlore.dev>
-In-Reply-To: <386428@nixpkgs.nixlore.dev>
-References: <386428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2025-02-10 -> 2025-02-24
+Date: Sun, 02 Mar 2025 17:31:19 +0000
+Message-ID: <386295.c2692828519@nixpkgs.nixlore.dev>
+In-Reply-To: <386295@nixpkgs.nixlore.dev>
+References: <386295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386428#issuecomment-2692827921
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386295#issuecomment-2692828519
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# [nixpkgs-reviewd](https://github.com/nixosbrasil/nixpkgs-reviewd) workflow finished
+Comments in review message do not work?
 
-**Status and logs**: https://github.com/phanirithvij/nixpkgs-reviewd/actions/runs/13617528710
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 386428`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- sesh
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 386428`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sesh
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 386428`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sesh
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 386428`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- sesh
+@NixOS/nixpkgs-merge-bot merge

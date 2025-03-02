@@ -1,44 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Naitrate" <Naitrate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mitra: 3.16.0 -> 3.18.0
-Date: Sun, 02 Mar 2025 03:13:38 +0000
-Message-ID: <386300.patch.c18030889123@nixpkgs.nixlore.dev>
-In-Reply-To: <386300@nixpkgs.nixlore.dev>
-References: <386300@nixpkgs.nixlore.dev>
+Subject: Re: unityhub: Vulkan unavailable in projects regardless of forcing it with launch parameters or adjusting project settings
+Date: Sun, 02 Mar 2025 03:14:54 +0000
+Message-ID: <386291.c2692533767@nixpkgs.nixlore.dev>
+In-Reply-To: <386291@nixpkgs.nixlore.dev>
+References: <386291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386300/commits/c180308891232473d76b3f1368ca8d60f79dde20
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386291#issuecomment-2692533767
+X-GitHub-Login: Naitrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mitra/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+So an update on this, I found out that you could do these two commands from the terminal to get Vulkan working in Unity:
 
-diff --git a/pkgs/by-name/mi/mitra/package.nix b/pkgs/by-name/mi/mitra/package.nix
-index e5db5f942940..f8cdc707ba81 100644
---- a/pkgs/by-name/mi/mitra/package.nix
-+++ b/pkgs/by-name/mi/mitra/package.nix
-@@ -6,18 +6,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mitra";
--  version = "3.16.0";
-+  version = "3.18.0";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "silverpill";
-     repo = "mitra";
-     rev = "v${version}";
--    hash = "sha256-jVm1ftFSOxEseNgze6xsF9k8G02UJc3f/CGxzdNzfhw=";
-+    hash = "sha256-PBlAxQvuXS/qoPcze9CKsD18HYzORj9yL+sWC+l1jUk=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-QQRl9/Rc0cVs1ug5LXN9OFZI4uTO7Jgu1vQQM/RQsLo=";
-+  cargoHash = "sha256-lTGrj02v0vmWg50GZZzf7Mmb40gM4Iid5invxiB2ue0=";
- 
-   # require running database
-   doCheck = false;
+```
+export LD_LIBRARY_PATH=$(nix eval --raw 'github:NixOS/nixpkgs/nixpkgs-unstable#vulkan-loader.outPath')/lib:$LD_LIBRARY_PATH
+unityhub
+```
+
+From what I see, adding ``vulkan-loader`` to the libraries list of the package would solve the issue.

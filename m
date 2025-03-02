@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mackereldev" <mackereldev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: mark version < 30 as insecure and tell users to use emacs30
-Date: Sun, 02 Mar 2025 05:56:37 +0000
-Message-ID: <386174.c2692574227@nixpkgs.nixlore.dev>
-In-Reply-To: <386174@nixpkgs.nixlore.dev>
-References: <386174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdragon-docker: init at 12.0.4
+Date: Sun, 02 Mar 2025 05:58:07 +0000
+Message-ID: <386309.c2692574587@nixpkgs.nixlore.dev>
+In-Reply-To: <386309@nixpkgs.nixlore.dev>
+References: <386309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386174#issuecomment-2692574227
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386309#issuecomment-2692574587
+X-GitHub-Login: mackereldev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It also made Emacs no longer get built on Hydra: https://hydra.nixos.org/eval/1812644
+> @mackereldev you can run `nix run github:nixos/nixpkgs/refs/pull/386309/merge#libdragon-docker -- init` for eg. to test it. you need to have flakes enabled.
+
+Aha. I've been trying to test it from a clone of your branch. Thanks for the tip.

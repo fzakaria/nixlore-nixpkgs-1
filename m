@@ -1,49 +1,86 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "Anton Tetov" <anton@tetov.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fetchFromBitbucket: url escape rev
-Date: Sun, 02 Mar 2025 20:02:38 +0000
-Message-ID: <386460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fetchFromBitbucket: add test, repro need for url escape
+Date: Sun, 02 Mar 2025 20:02:39 +0000
+Message-ID: <386460.patch.1ea957198f60@nixpkgs.nixlore.dev>
+In-Reply-To: <386460@nixpkgs.nixlore.dev>
+References: <386460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386460/commits/1ea957198f60f99c7a271ebf8c9026d520c8ceaf
 X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As brought up in #29733. Closes #29733.
-
-The original repo reported has moved so have no target to test against, since Bitbucket no longer allows spaces in rev. I did find one issue and that's if the user specifies a rev with "%20" in it (for a tag or branch with %20 in it). It's a bit convoluted but shows that fetchFromBitbucket currently does not support all revision names possible on the Bitbucket service.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Looking into #29733
 ---
+ pkgs/build-support/fetchbitbucket/default.nix |  1 +
+ pkgs/build-support/fetchbitbucket/tests.nix   | 18 ++++++++++++++++++
+ pkgs/test/default.nix                         |  1 +
+ pkgs/top-level/all-packages.nix               |  4 +++-
+ 4 files changed, 23 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/build-support/fetchbitbucket/tests.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386460
-base-commit: a9e3bbb8995849e5daa0cf5e03a09c1df63bf933
+diff --git a/pkgs/build-support/fetchbitbucket/default.nix b/pkgs/build-support/fetchbitbucket/default.nix
+index 9e64954bebff..17c4020719cf 100644
+--- a/pkgs/build-support/fetchbitbucket/default.nix
++++ b/pkgs/build-support/fetchbitbucket/default.nix
+@@ -12,6 +12,7 @@ lib.makeOverridable (
+     {
+       inherit name;
+       url = "https://bitbucket.org/${owner}/${repo}/get/${rev}.tar.gz";
++      # url = "https://bitbucket.org/${owner}/${repo}/get/${lib.strings.escapeURL rev}.tar.gz";
+       meta.homepage = "https://bitbucket.org/${owner}/${repo}/";
+     }
+     // removeAttrs args [
+diff --git a/pkgs/build-support/fetchbitbucket/tests.nix b/pkgs/build-support/fetchbitbucket/tests.nix
+new file mode 100644
+index 000000000000..4e9b97b7e709
+--- /dev/null
++++ b/pkgs/build-support/fetchbitbucket/tests.nix
+@@ -0,0 +1,18 @@
++{ testers, fetchFromBitbucket, ... }:
++{
++  withEncodedWhitespace = testers.invalidateFetcherByDrvHash fetchFromBitbucket {
++    name = "withWhitespace";
++    owner = "tetov";
++    repo = "fetchbitbucket_tester";
++    rev = "tag%20with%20encoded%20spaces";
++    sha256 = "sha256-Nf1Cvbx7Sbab8EeSSBU5baLBiuFYiQtITED+f4tfjC0=";
++  };
++
++  withoutWhitespace = testers.invalidateFetcherByDrvHash fetchFromBitbucket {
++    name = "withoutWhitespace";
++    owner = "tetov";
++    repo = "fetchbitbucket_tester";
++    rev = "main";
++    sha256 = "sha256-eTd773gE1z4+Fl2YPBbbsrADD4Dr7sFGoOWgphXUhtE=";
++  };
++}
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+index 7804ea23b06e..ece627b900e6 100644
+--- a/pkgs/test/default.nix
++++ b/pkgs/test/default.nix
+@@ -129,6 +129,7 @@ with pkgs;
+   fetchDebianPatch = recurseIntoAttrs (callPackages ../build-support/fetchdebianpatch/tests.nix { });
+   fetchzip = recurseIntoAttrs (callPackages ../build-support/fetchzip/tests.nix { });
+   fetchgit = recurseIntoAttrs (callPackages ../build-support/fetchgit/tests.nix { });
++  fetchFromBitbucket = recurseIntoAttrs (callPackages ../build-support/fetchbitbucket/tests.nix { });
+   fetchFirefoxAddon = recurseIntoAttrs (
+     callPackages ../build-support/fetchfirefoxaddon/tests.nix { }
+   );
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 330e39efac2c..31d3df739075 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -701,7 +701,9 @@ with pkgs;
+ 
+   fetchFromGitHub = callPackage ../build-support/fetchgithub { };
+ 
+-  fetchFromBitbucket = callPackage ../build-support/fetchbitbucket { };
++  fetchFromBitbucket = callPackage ../build-support/fetchbitbucket { } // {
++    tests = pkgs.tests.fetchFromBitbucket;
++  };
+ 
+   fetchFromSavannah = callPackage ../build-support/fetchsavannah { };
+ 

@@ -1,56 +1,78 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/61] python313Packages.async-interrupt: 1.2.0 -> 1.2.2
-Date: Sun, 02 Mar 2025 20:03:34 +0000
-Message-ID: <386461.patch.63b6c596b136@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/61] python313Packages.bleak-retry-connector: 3.8.1 -> 3.9.0
+Date: Sun, 02 Mar 2025 20:03:35 +0000
+Message-ID: <386461.patch.a52e0f507cd3@nixpkgs.nixlore.dev>
 In-Reply-To: <386461@nixpkgs.nixlore.dev>
 References: <386461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/63b6c596b1363afc528deaf29232887e8a496966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/a52e0f507cd3016c400d5e6ff4bc97e6577518e9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bdraco/async_interrupt/compare/refs/tags/v1.2.0...v1.2.2
+Diff: https://github.com/Bluetooth-Devices/bleak-retry-connector/compare/refs/tags/v3.8.1...v3.9.0
 
-Changelog: https://github.com/bdraco/async_interrupt/blob/1.2.2/CHANGELOG.md
+Changelog: https://github.com/bluetooth-devices/bleak-retry-connector/blob/v3.9.0/CHANGELOG.md
 ---
- .../python-modules/async-interrupt/default.nix            | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../bleak-retry-connector/default.nix            | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/async-interrupt/default.nix b/pkgs/development/python-modules/async-interrupt/default.nix
-index 1e29876f17b3..5bf276c12eb6 100644
---- a/pkgs/development/python-modules/async-interrupt/default.nix
-+++ b/pkgs/development/python-modules/async-interrupt/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/bleak-retry-connector/default.nix b/pkgs/development/python-modules/bleak-retry-connector/default.nix
+index aecce4c13171..9d18f221997c 100644
+--- a/pkgs/development/python-modules/bleak-retry-connector/default.nix
++++ b/pkgs/development/python-modules/bleak-retry-connector/default.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  async-timeout,
+   bleak,
+   bluetooth-adapters,
+   dbus-fast,
+@@ -8,29 +7,25 @@
+   fetchFromGitHub,
+   poetry-core,
+   pytestCheckHook,
+-  pythonOlder,
+   pytest-asyncio,
+   pytest-cov-stub,
+ }:
  
  buildPythonPackage rec {
-   pname = "async-interrupt";
--  version = "1.2.0";
-+  version = "1.2.2";
+   pname = "bleak-retry-connector";
+-  version = "3.8.1";
++  version = "3.9.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -20,10 +20,10 @@ buildPythonPackage rec {
-     owner = "bdraco";
-     repo = "async_interrupt";
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
+     owner = "Bluetooth-Devices";
+     repo = "bleak-retry-connector";
      tag = "v${version}";
--    hash = "sha256-opV5h3aLDDpjlRZRZ9OnrPjUOf/i7g+B9T6msk8wtgI=";
-+    hash = "sha256-M0ftyHstBP7+6M2b6yV33mSuO4B8QF3ixRvNJ/WeSEA=";
+-    hash = "sha256-Vkmn+CKQm+i+MRx12U6AmDGUyhtagoXbpeC/uou311o=";
++    hash = "sha256-weZ44YhbCoDRByzta/tkl1maEuxewS+53jxFRDHK6so=";
    };
  
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
+   build-system = [ poetry-core ];
  
-   nativeCheckInputs = [
-     pytest-asyncio
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
+   dependencies = [
+-    async-timeout
+     bleak
+     bluetooth-adapters
+     dbus-fast
+@@ -42,13 +37,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  disabledTests = [
+-    # broken mocking
+-    "test_establish_connection_can_cache_services_services_missing"
+-    "test_establish_connection_with_dangerous_use_cached_services"
+-    "test_establish_connection_without_dangerous_use_cached_services"
+-  ];
+-
+   pythonImportsCheck = [ "bleak_retry_connector" ];
+ 
    meta = with lib; {
-     description = "Context manager to raise an exception when a future is done";
-     homepage = "https://github.com/bdraco/async_interrupt";
--    changelog = "https://github.com/bdraco/async_interrupt/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/bdraco/async_interrupt/blob/${src.tag}/CHANGELOG.md";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
-   };

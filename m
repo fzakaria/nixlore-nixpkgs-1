@@ -1,86 +1,403 @@
-From: "dweee" <dweee@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/kmscon: prevents entering the desktop environment
-Date: Sun, 02 Mar 2025 10:57:39 +0000
-Message-ID: <385497.c2692674860@nixpkgs.nixlore.dev>
-In-Reply-To: <385497@nixpkgs.nixlore.dev>
-References: <385497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.safetensors: 0.5.2 -> 0.5.3
+Date: Sun, 02 Mar 2025 11:34:38 +0000
+Message-ID: <385210.c2692688593@nixpkgs.nixlore.dev>
+In-Reply-To: <385210@nixpkgs.nixlore.dev>
+References: <385210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385497#issuecomment-2692674860
-X-GitHub-Login: dweee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385210#issuecomment-2692688593
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Spent a lot of time trying to figure this issue out, just going to disable kmscon for now and keep a specialisation around to test it later if any updates/patches come along. Please ping me if there is anything I can test or any logs that could help find the actual fault. Only thing worth noting I figure out is that this does not seem to be display manager related as both sddm and gdm had this issue.
+## `nixpkgs-review` result
 
-sddm display-manager.service log dump:
-```
-systemd: Started Display Manager.
-░░ Subject: A start job for unit display-manager.service has finished successfully
-░░ Defined-By: systemd
-░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
-░░ 
-░░ A start job for unit display-manager.service has finished successfully.
-░░ 
-░░ The job identifier is 407.
-sddm: Initializing...
-sddm: Starting...
-sddm: Logind interface found
-sddm: Adding new display...
-sddm: Loaded empty theme configuration
-sddm: Using VT 7
-sddm: Display server started.
-sddm: Socket server starting...
-sddm: Socket server started.
-sddm: Loading theme configuration from "/run/current-system/sw/share/sddm/themes/[SNIP]/theme.conf"
-sddm: Greeter starting...
-sddm-helper: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
-Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
-If this causes problems, reconfigure your locale. See the locale(1) manual
-for more information.
-sddm-helper: [PAM] Starting...
-sddm-helper: [PAM] Authenticating...
-sddm-helper: [PAM] returning.
-sddm: Greeter session started successfully
-sddm: Auth: sddm-helper exited successfully
-sddm: Greeter stopped. SDDM::Auth::HELPER_SUCCESS
-systemd: Stopping Display Manager...
-sddm: Signal received: SIGTERM
-sddm: Socket server stopping...
-sddm: Socket server stopped.
-systemd: display-manager.service: Deactivated successfully.
-systemd: Stopped Display Manager.
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-gdm display-manager.service log dump:
-```
-systemd: Starting Display Manager...
-systemd: Started Display Manager.
-gdm: Gdm: GdmDisplay: Session never registered, failing
-gdm: Gdm: Child process -2529 was already dead.
-gdm: Gdm: GdmDisplay: Session never registered, failing
-gdm: Gdm: Child process -2529 was already dead.
-gdm: Gdm: GdmDisplay: Session never registered, failing
-gdm: Gdm: Child process -2584 was already dead.
-gdm: Gdm: GdmDisplay: Session never registered, failing
-gdm: Gdm: Child process -2584 was already dead.
-gdm: Gdm: GdmDisplay: Session never registered, failing
-gdm: Gdm: Child process -2601 was already dead.
-gdm: Gdm: GdmDisplay: Session never registered, failing
-gdm: Gdm: Child process -2601 was already dead.
-gdm: Gdm: GdmDisplay: Session never registered, failing
-gdm: Gdm: Child process -2618 was already dead.
-gdm: Gdm: GdmDisplay: Session never registered, failing
-gdm: Gdm: Child process -2618 was already dead.
-gdm: Gdm: GdmDisplay: Session never registered, failing
-gdm: Gdm: Child process -2635 was already dead.
-gdm: Gdm: GdmDisplay: Session never registered, failing
-gdm: Gdm: Child process -2635 was already dead.
-gdm: Gdm: GdmDisplay: Session never registered, failing
-gdm: Gdm: GdmLocalDisplayFactory: maximum number of X display failures reached: check X server log for errors
-gdm: Gdm: Child process -2652 was already dead.
-systemd: Stopping Display Manager...
-systemd: display-manager.service: Deactivated successfully.
-systemd: Stopped Display Manager.
-```
+Command: `nixpkgs-review pr 385210 --skip-package-regex .*private-gpt --skip-package-regex .*gradio`
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 34 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+- libretranslate
+- libretranslate.dist
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.argostranslate
+- python312Packages.argostranslate.dist
+- python312Packages.haystack-ai
+- python312Packages.haystack-ai.dist
+- python312Packages.libretranslate
+- python312Packages.libretranslate.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.translatehtml
+- python312Packages.translatehtml.dist
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
+- python313Packages.argostranslate
+- python313Packages.argostranslate.dist
+- python313Packages.haystack-ai
+- python313Packages.haystack-ai.dist
+- python313Packages.libretranslate
+- python313Packages.libretranslate.dist
+- python313Packages.open-clip-torch
+- python313Packages.open-clip-torch.dist
+- python313Packages.translatehtml
+- python313Packages.translatehtml.dist
+- rclip
+- rclip.dist
+
+  :white_check_mark: 145 packages built:
+
+- docling (python312Packages.docling)
+- docling.dist (python312Packages.docling.dist)
+- lacus
+- lacus.dist
+- mokuro
+- mokuro.dist
+- open-webui
+- open-webui.dist
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.colbert-ai
+- python312Packages.colbert-ai.dist
+- python312Packages.compressed-tensors
+- python312Packages.compressed-tensors.dist
+- python312Packages.ctranslate2
+- python312Packages.ctranslate2.dist
+- python312Packages.deepsearch-toolkit
+- python312Packages.deepsearch-toolkit.dist
+- python312Packages.diffusers
+- python312Packages.diffusers.dist
+- python312Packages.docling-core
+- python312Packages.docling-core.dist
+- python312Packages.docling-ibm-models
+- python312Packages.docling-ibm-models.dist
+- python312Packages.docling-parse
+- python312Packages.docling-parse.dist
+- python312Packages.effdet
+- python312Packages.effdet.dist
+- python312Packages.faster-whisper
+- python312Packages.faster-whisper.dist
+- python312Packages.guidance
+- python312Packages.guidance.dist
+- python312Packages.k-diffusion
+- python312Packages.k-diffusion.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llguidance
+- python312Packages.llguidance.dist
+- python312Packages.lm-eval
+- python312Packages.lm-eval.dist
+- python312Packages.manga-ocr
+- python312Packages.manga-ocr.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.markitdown
+- python312Packages.markitdown.dist
+- python312Packages.optimum
+- python312Packages.optimum.dist
+- python312Packages.outlines
+- python312Packages.outlines-core
+- python312Packages.outlines-core.dist
+- python312Packages.outlines.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.safetensors
+- python312Packages.safetensors.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.skorch
+- python312Packages.skorch.dist
+- python312Packages.spacy-transformers
+- python312Packages.spacy-transformers.dist
+- python312Packages.speechrecognition
+- python312Packages.speechrecognition.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.timm
+- python312Packages.timm.dist
+- python312Packages.torchinfo
+- python312Packages.torchinfo.dist
+- python312Packages.transformers
+- python312Packages.transformers.dist
+- python312Packages.unstructured-inference
+- python312Packages.unstructured-inference.dist
+- python312Packages.xgrammar
+- python312Packages.xgrammar.dist
+- python313Packages.accelerate
+- python313Packages.accelerate.dist
+- python313Packages.colbert-ai
+- python313Packages.colbert-ai.dist
+- python313Packages.compressed-tensors
+- python313Packages.compressed-tensors.dist
+- python313Packages.ctranslate2
+- python313Packages.ctranslate2.dist
+- python313Packages.deepsearch-toolkit
+- python313Packages.deepsearch-toolkit.dist
+- python313Packages.diffusers
+- python313Packages.diffusers.dist
+- python313Packages.docling
+- python313Packages.docling-core
+- python313Packages.docling-core.dist
+- python313Packages.docling-ibm-models
+- python313Packages.docling-ibm-models.dist
+- python313Packages.docling-parse
+- python313Packages.docling-parse.dist
+- python313Packages.docling.dist
+- python313Packages.effdet
+- python313Packages.effdet.dist
+- python313Packages.faster-whisper
+- python313Packages.faster-whisper.dist
+- python313Packages.k-diffusion
+- python313Packages.k-diffusion.dist
+- python313Packages.lacuscore
+- python313Packages.lacuscore.dist
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-huggingface.dist
+- python313Packages.manifest-ml
+- python313Packages.manifest-ml.dist
+- python313Packages.markitdown
+- python313Packages.markitdown.dist
+- python313Packages.optimum
+- python313Packages.optimum.dist
+- python313Packages.outlines
+- python313Packages.outlines-core
+- python313Packages.outlines-core.dist
+- python313Packages.outlines.dist
+- python313Packages.peft
+- python313Packages.peft.dist
+- python313Packages.safetensors
+- python313Packages.safetensors.dist
+- python313Packages.sentence-transformers
+- python313Packages.sentence-transformers.dist
+- python313Packages.speechrecognition
+- python313Packages.speechrecognition.dist
+- python313Packages.stanza
+- python313Packages.stanza.dist
+- python313Packages.timm
+- python313Packages.timm.dist
+- python313Packages.torchinfo
+- python313Packages.torchinfo.dist
+- python313Packages.transformers
+- python313Packages.transformers.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- python313Packages.xgrammar
+- python313Packages.xgrammar.dist
+- unstructured-api
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 12 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.haystack-ai
+- python312Packages.haystack-ai.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python313Packages.haystack-ai
+- python313Packages.haystack-ai.dist
+
+  :white_check_mark: 175 packages built:
+
+- docling (python312Packages.docling)
+- docling.dist (python312Packages.docling.dist)
+- lacus
+- lacus.dist
+- libretranslate (python312Packages.libretranslate)
+- libretranslate.dist (python312Packages.libretranslate.dist)
+- mokuro
+- mokuro.dist
+- open-webui
+- open-webui.dist
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.argostranslate
+- python312Packages.argostranslate.dist
+- python312Packages.colbert-ai
+- python312Packages.colbert-ai.dist
+- python312Packages.compressed-tensors
+- python312Packages.compressed-tensors.dist
+- python312Packages.ctranslate2
+- python312Packages.ctranslate2.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.deepsearch-toolkit
+- python312Packages.deepsearch-toolkit.dist
+- python312Packages.diffusers
+- python312Packages.diffusers.dist
+- python312Packages.docling-core
+- python312Packages.docling-core.dist
+- python312Packages.docling-ibm-models
+- python312Packages.docling-ibm-models.dist
+- python312Packages.docling-parse
+- python312Packages.docling-parse.dist
+- python312Packages.effdet
+- python312Packages.effdet.dist
+- python312Packages.faster-whisper
+- python312Packages.faster-whisper.dist
+- python312Packages.guidance
+- python312Packages.guidance.dist
+- python312Packages.k-diffusion
+- python312Packages.k-diffusion.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llguidance
+- python312Packages.llguidance.dist
+- python312Packages.lm-eval
+- python312Packages.lm-eval.dist
+- python312Packages.manga-ocr
+- python312Packages.manga-ocr.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.markitdown
+- python312Packages.markitdown.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.optimum
+- python312Packages.optimum.dist
+- python312Packages.outlines
+- python312Packages.outlines-core
+- python312Packages.outlines-core.dist
+- python312Packages.outlines.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.safetensors
+- python312Packages.safetensors.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.skorch
+- python312Packages.skorch.dist
+- python312Packages.spacy-transformers
+- python312Packages.spacy-transformers.dist
+- python312Packages.speechrecognition
+- python312Packages.speechrecognition.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.timm
+- python312Packages.timm.dist
+- python312Packages.torchinfo
+- python312Packages.torchinfo.dist
+- python312Packages.transformers
+- python312Packages.transformers.dist
+- python312Packages.translatehtml
+- python312Packages.translatehtml.dist
+- python312Packages.unstructured-inference
+- python312Packages.unstructured-inference.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.xgrammar
+- python312Packages.xgrammar.dist
+- python313Packages.accelerate
+- python313Packages.accelerate.dist
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
+- python313Packages.argostranslate
+- python313Packages.argostranslate.dist
+- python313Packages.colbert-ai
+- python313Packages.colbert-ai.dist
+- python313Packages.compressed-tensors
+- python313Packages.compressed-tensors.dist
+- python313Packages.ctranslate2
+- python313Packages.ctranslate2.dist
+- python313Packages.deepsearch-toolkit
+- python313Packages.deepsearch-toolkit.dist
+- python313Packages.diffusers
+- python313Packages.diffusers.dist
+- python313Packages.docling
+- python313Packages.docling-core
+- python313Packages.docling-core.dist
+- python313Packages.docling-ibm-models
+- python313Packages.docling-ibm-models.dist
+- python313Packages.docling-parse
+- python313Packages.docling-parse.dist
+- python313Packages.docling.dist
+- python313Packages.effdet
+- python313Packages.effdet.dist
+- python313Packages.faster-whisper
+- python313Packages.faster-whisper.dist
+- python313Packages.k-diffusion
+- python313Packages.k-diffusion.dist
+- python313Packages.lacuscore
+- python313Packages.lacuscore.dist
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-huggingface.dist
+- python313Packages.libretranslate
+- python313Packages.libretranslate.dist
+- python313Packages.manifest-ml
+- python313Packages.manifest-ml.dist
+- python313Packages.markitdown
+- python313Packages.markitdown.dist
+- python313Packages.open-clip-torch
+- python313Packages.open-clip-torch.dist
+- python313Packages.optimum
+- python313Packages.optimum.dist
+- python313Packages.outlines
+- python313Packages.outlines-core
+- python313Packages.outlines-core.dist
+- python313Packages.outlines.dist
+- python313Packages.peft
+- python313Packages.peft.dist
+- python313Packages.safetensors
+- python313Packages.safetensors.dist
+- python313Packages.sentence-transformers
+- python313Packages.sentence-transformers.dist
+- python313Packages.speechrecognition
+- python313Packages.speechrecognition.dist
+- python313Packages.stanza
+- python313Packages.stanza.dist
+- python313Packages.timm
+- python313Packages.timm.dist
+- python313Packages.torchinfo
+- python313Packages.torchinfo.dist
+- python313Packages.transformers
+- python313Packages.transformers.dist
+- python313Packages.translatehtml
+- python313Packages.translatehtml.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- python313Packages.xgrammar
+- python313Packages.xgrammar.dist
+- rclip
+- rclip.dist
+- tts
+- tts.dist
+- unstructured-api
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist

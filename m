@@ -1,19 +1,25 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildPython*: unify the use of standard library function
-Date: Sun, 02 Mar 2025 19:00:24 +0000
-Message-ID: <386449.c2692860138@nixpkgs.nixlore.dev>
-In-Reply-To: <386449@nixpkgs.nixlore.dev>
-References: <386449@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: davinci-resolve
+Date: Sun, 02 Mar 2025 19:03:25 +0000
+Message-ID: <386401.c2692861276@nixpkgs.nixlore.dev>
+In-Reply-To: <386401@nixpkgs.nixlore.dev>
+References: <386401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386449#issuecomment-2692860138
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386401#issuecomment-2692861276
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Hydra currently errors out with a 500. I can't check it.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Hydra doesn’t build this anyway, as it is unfree.
 
-Command: `nixpkgs-review pr 386449`
+> The issue is in the SpiderMonkey 128.5.0 build process, which is a dependency of DaVinci Resolve through the appimage-run chain
+
+Indeed…that makes it not a davinci-resolve problem, unless it’s some override we do. Consider opening an issue about the drv that is actually failing.
+
+---
+
+I cannot reproduce on latest nixos-unstable (303bd8071377433a2d8f76e684ec773d70c5b642) with x86_64-linux anyway, so closing. Feel free to reopen if you believe this is in error.

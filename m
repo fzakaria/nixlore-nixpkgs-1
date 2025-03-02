@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "cherryman" <cherryman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subversion: remove obsolete Darwin cruft
-Date: Sun, 02 Mar 2025 16:41:56 +0000
-Message-ID: <371316.merged.1740933716@nixpkgs.nixlore.dev>
-In-Reply-To: <371316@nixpkgs.nixlore.dev>
-References: <371316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frida-python: support aarch64-{darwin,linux}, x86_64-darwin
+Date: Sun, 02 Mar 2025 18:57:39 +0000
+Message-ID: <371232.c2692859156@nixpkgs.nixlore.dev>
+In-Reply-To: <371232@nixpkgs.nixlore.dev>
+References: <371232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371316
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371232#issuecomment-2692859156
+X-GitHub-Login: cherryman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5b09895b86b8c98b395666d5d4afc8cf62b3cc0.
+@GaetanLepage those packages are unrelated, so i'm not sure why they're breaking. issue might be on your end. i've rebased and pushed again in case that helps.
+
+at the very least, you could share the build logs? otherwise, there is nothing i can do here.

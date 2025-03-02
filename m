@@ -1,15 +1,17 @@
-From: "fondfinnel" <fondfinnel@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: beets
-Date: Sun, 02 Mar 2025 00:31:28 +0000
-Message-ID: <385389.c2692488571@nixpkgs.nixlore.dev>
-In-Reply-To: <385389@nixpkgs.nixlore.dev>
-References: <385389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clorinde: 0.12.1 -> 0.13.1
+Date: Sun, 02 Mar 2025 00:52:53 +0000
+Message-ID: <385132.r2652607026@nixpkgs.nixlore.dev>
+In-Reply-To: <385132@nixpkgs.nixlore.dev>
+References: <385132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385389#issuecomment-2692488571
-X-GitHub-Login: fondfinnel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385132#pullrequestreview-2652607026
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just had this happen after updating my flake but I wanted to chime in that the minimal package does not fail building for me. Just in case anyone really needs beets running ASAP.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

@@ -1,88 +1,90 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/61] python313Packages.home-assistant-bluetooth: 1.13.0 -> 1.13.1
-Date: Sun, 02 Mar 2025 20:03:46 +0000
-Message-ID: <386461.patch.027739139b95@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/61] python313Packages.iometer: init at 0.1.0
+Date: Sun, 02 Mar 2025 20:03:47 +0000
+Message-ID: <386461.patch.e6f8c5dd96b1@nixpkgs.nixlore.dev>
 In-Reply-To: <386461@nixpkgs.nixlore.dev>
 References: <386461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/027739139b95dc1039024180bf222550ccd72266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/e6f8c5dd96b1dab615b7df5113e02c991306ea8c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/home-assistant-bluetooth/compare/refs/tags/v1.13.0...v1.13.1
-
-Changelog: https://github.com/home-assistant-libs/home-assistant-bluetooth/blob/v1.13.1/CHANGELOG.md
 ---
- .../home-assistant-bluetooth/default.nix      | 21 +++++++------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+ .../python-modules/iometer/default.nix        | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/iometer/default.nix
 
-diff --git a/pkgs/development/python-modules/home-assistant-bluetooth/default.nix b/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
-index 881ffeec97a6..4fe4e650fc12 100644
---- a/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
-+++ b/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
-@@ -5,7 +5,6 @@
-   pythonOlder,
- 
-   # build-system
--  cython,
-   poetry-core,
-   setuptools,
- 
-@@ -14,12 +13,13 @@
- 
-   # tests
-   bleak,
-+  pytest-cov-stub,
-   pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "home-assistant-bluetooth";
--  version = "1.13.0";
-+  version = "1.13.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -28,16 +28,10 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "home-assistant-bluetooth";
-     tag = "v${version}";
--    hash = "sha256-+2bw4im09TyjJ5/7ct42ZCFwU7yKWQnbSo7b+44VtpE=";
-+    hash = "sha256-piX812Uzd2F8A8+IF/17N+xy6ENpfRVJ1BxsAxL5aj0=";
-   };
- 
--  postPatch = ''
--    # drop pytest parametrization (coverage, etc.)
--    sed -i '/addopts/d' pyproject.toml
--  '';
--
-   build-system = [
--    cython
-     poetry-core
-     setuptools
-   ];
-@@ -46,16 +40,17 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     bleak
-+    pytest-cov-stub
-     pytestCheckHook
-   ];
- 
-   pythonImportsCheck = [ "home_assistant_bluetooth" ];
- 
--  meta = with lib; {
+diff --git a/pkgs/development/python-modules/iometer/default.nix b/pkgs/development/python-modules/iometer/default.nix
+new file mode 100644
+index 000000000000..270e11b35060
+--- /dev/null
++++ b/pkgs/development/python-modules/iometer/default.nix
+@@ -0,0 +1,51 @@
++{
++  aiohttp,
++  aioresponses,
++  buildPythonPackage,
++  fetchFromGitHub,
++  lib,
++  poetry-core,
++  pytest-asyncio,
++  pytestCheckHook,
++  yarl,
++}:
++
++buildPythonPackage rec {
++  pname = "iometer";
++  version = "0.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "iometer-gmbh";
++    repo = "iometer.py";
++    tag = "v${version}";
++    hash = "sha256-+Ox9FlS2mswCt2jaJfKuvt21byjUrnCYp3vcv1D83Rs=";
++  };
++
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    aiohttp
++    yarl
++  ];
++
++  pythonImportsCheck = [ "iometer" ];
++
++  nativeCheckInputs = [
++    aioresponses
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pytestFlagsArray = [
++    "tests/test.py"
++  ];
++
 +  meta = {
-     description = "Basic bluetooth models used by Home Assistant";
--    changelog = "https://github.com/home-assistant-libs/home-assistant-bluetooth/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/home-assistant-libs/home-assistant-bluetooth/blob/${src.tag}/CHANGELOG.md";
-     homepage = "https://github.com/home-assistant-libs/home-assistant-bluetooth";
--    license = licenses.asl20;
--    maintainers = teams.home-assistant.members;
-+    license = lib.licenses.asl20;
-+    maintainers = lib.teams.home-assistant.members;
-   };
- }
++    changelog = "https://github.com/iometer-gmbh/iometer.py/releases/tag/${src.tag}";
++    description = "Python client for interacting with IOmeter devices over HTTP";
++    homepage = "https://github.com/iometer-gmbh/iometer.py";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6f1f0a2dc0fb..c8e16579ca94 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6530,6 +6530,8 @@ self: super: with self; {
+ 
+   ioctl-opt = callPackage ../development/python-modules/ioctl-opt { };
+ 
++  iometer = callPackage ../development/python-modules/iometer { };
++
+   ionhash = callPackage ../development/python-modules/ionhash { };
+ 
+   ionoscloud = callPackage ../development/python-modules/ionoscloud { };

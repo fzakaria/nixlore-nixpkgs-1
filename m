@@ -1,15 +1,21 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.network_cmds: remove obsolete TARGET_OS_* workaround
-Date: Sun, 02 Mar 2025 15:30:06 +0000
-Message-ID: <371312.merged.1740929406@nixpkgs.nixlore.dev>
-In-Reply-To: <371312@nixpkgs.nixlore.dev>
-References: <371312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subversion: remove obsolete Darwin cruft
+Date: Sun, 02 Mar 2025 15:52:18 +0000
+Message-ID: <371316.r2652759029@nixpkgs.nixlore.dev>
+In-Reply-To: <371316@nixpkgs.nixlore.dev>
+References: <371316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371312
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371316#pullrequestreview-2652759029
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 63c564ec348b551f4d5032ee5b14a3292714b801.
+Approved.
+
+LGTM
+
+I assume the linux build for subversion failing in the last Nixpkgs-review is unrelated?
+
+Reviewed-by: toonn <toonn@users.noreply.github.com>

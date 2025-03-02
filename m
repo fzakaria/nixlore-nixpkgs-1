@@ -1,23 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnotify: 0.8.3 -> 0.8.4
-Date: Sun, 02 Mar 2025 19:35:56 +0000
-Message-ID: <384286.rc1976699467@nixpkgs.nixlore.dev>
-In-Reply-To: <384286.rc1976502011@nixpkgs.nixlore.dev>
-References: <384286@nixpkgs.nixlore.dev> <384286.rc1976502011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.python-technove: 1.3.1 -> 1.3.2
+Date: Sun, 02 Mar 2025 20:20:02 +0000
+Message-ID: <384331.r2652808044@nixpkgs.nixlore.dev>
+In-Reply-To: <384331@nixpkgs.nixlore.dev>
+References: <384331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384286#discussion_r1976699467
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384331#pullrequestreview-2652808044
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libnotify/package.nix b/pkgs/by-name/li/libnotify/package.nix
-> @@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
->        ninja
->        pkg-config
->        libxslt
-> -      docbook-xsl-ns
-> +      docbook_xsl
-
-Reverted just this patch and switched back to `xsl-ns`.
+2.0.0 was released

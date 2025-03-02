@@ -1,47 +1,90 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swaysettings: 0.4.0 -> 0.5.0
-Date: Sun, 02 Mar 2025 12:50:37 +0000
-Message-ID: <386374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swaysettings: 0.4.0 -> 0.5.0
+Date: Sun, 02 Mar 2025 12:50:38 +0000
+Message-ID: <386374.patch.5f43e96a8d11@nixpkgs.nixlore.dev>
+In-Reply-To: <386374@nixpkgs.nixlore.dev>
+References: <386374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386374/commits/5f43e96a8d112ed075a7f4923ba33d8d99ba1764
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ErikReider/SwaySettings/releases/tag/v0.5.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sw/swaysettings/package.nix | 28 +++++++++++++++++-------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386374
-base-commit: 5632647cdd2e314a48f6c5497d3fc847f89bc4c8
+diff --git a/pkgs/by-name/sw/swaysettings/package.nix b/pkgs/by-name/sw/swaysettings/package.nix
+index 099b9eb3c694..7922cb18b99b 100644
+--- a/pkgs/by-name/sw/swaysettings/package.nix
++++ b/pkgs/by-name/sw/swaysettings/package.nix
+@@ -24,17 +24,23 @@
+   stdenv,
+   vala,
+   wrapGAppsHook3,
++  blueprint-compiler,
++  gtk4,
++  libadwaita,
++  udisks,
++  libgtop,
++  gtk4-layer-shell,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "swaysettings";
+-  version = "0.4.0";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ErikReider";
+     repo = "SwaySettings";
+-    rev = "v${version}";
+-    hash = "sha256-dn3n5DOAsw0FeXBkh19A2qB/5O+RyA2/Fj5PVtMOyL0=";
++    tag = "v${version}";
++    hash = "sha256-XP0Q3Q40cvAl3MEqShY+VMWjlCtqs9e91nkxocVNQQQ=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -48,6 +54,10 @@ stdenv.mkDerivation rec {
+     vala
+     wrapGAppsHook3
+     gobject-introspection
++    blueprint-compiler
++    udisks
++    libgtop
++    gtk4-layer-shell
+   ];
+ 
+   buildInputs = [
+@@ -62,22 +72,24 @@ stdenv.mkDerivation rec {
+     libhandy
+     libpulseaudio
+     libxml2
+-    pantheon.granite
++    pantheon.granite7
++    gtk4
++    libadwaita
+   ];
+ 
+   postPatch = ''
+     patchShebangs build-aux/meson/postinstall.py
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "GUI for configuring your sway desktop";
+     longDescription = ''
+       Sway settings enables easy configuration of a sway desktop environment
+       such as selection of application or icon themes.
+     '';
+     homepage = "https://github.com/ErikReider/SwaySettings";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-    maintainers = [ maintainers.aacebedo ];
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    maintainers = [ lib.maintainers.aacebedo ];
+   };
+ }

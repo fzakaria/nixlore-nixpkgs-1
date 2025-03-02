@@ -1,29 +1,35 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/h2o: add simple listen.host setting, add example
-Date: Sun, 02 Mar 2025 07:08:29 +0000
-Message-ID: <386318.rc1976556471@nixpkgs.nixlore.dev>
-In-Reply-To: <386318.rc1976552642@nixpkgs.nixlore.dev>
-References: <386318@nixpkgs.nixlore.dev> <386318.rc1976552642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wtfutil: rename wtf to wtfutil
+Date: Sun, 02 Mar 2025 07:12:19 +0000
+Message-ID: <386150.rc1976557063@nixpkgs.nixlore.dev>
+In-Reply-To: <386150.rc1976466727@nixpkgs.nixlore.dev>
+References: <386150@nixpkgs.nixlore.dev> <386150.rc1976466727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386318#discussion_r1976556471
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386150#discussion_r1976557063
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/h2o/default.nix b/nixos/modules/services/web-servers/h2o/default.nix
-> @@ -278,6 +284,16 @@ in
+> diff --git a/pkgs/by-name/wt/wtfutil/package.nix b/pkgs/by-name/wt/wtfutil/package.nix
+> @@ -25,24 +27,36 @@ buildGoModule rec {
 > [...]
+> +  '';
+> +
+>    postInstall = ''
+>      mv "$out/bin/wtf" "$out/bin/wtfutil"
+>      wrapProgram "$out/bin/wtfutil" --prefix PATH : "${ncurses.dev}/bin"
+>    '';
 >  
-> +      defaultListenHost = mkOption {
-> +        type = types.nullOr types.nonEmptyStr;
-> +        default = null;
-> +        example = "0.0.0.0";
-> +        description = ''
-> +          Adds this to all listen.host blocks by default. Useful for using
-> +          `0.0.0.0` to expose all virtual hosts to the internet.
+> +  doInstallCheck = false; # FIXME: ERROR Could not create the '~/.config/wtf/' directory.
 
-> Useful for using `0.0.0.0` to expose all virtual hosts any network interface.
+Oh yeah, sorry. I forgor that `versionCheckHook` unsets all env variables. You'd have to use `testers.version` for this:
 
-This looking any nicer?
+```nix
+passthru.tests.version = testers.testVersion {
+  package = wtfutil;
+  command = "HOME=$(mktemp -d) wtfutil -v";
+  version = "v${version}";
+};
+```

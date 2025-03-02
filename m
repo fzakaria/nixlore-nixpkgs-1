@@ -1,45 +1,59 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "TYTheBeast" <TYTheBeast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warp-terminal: 0.2025.02.19.08.02.stable_05 -> 0.2025.02.26.08.02.stable_02
-Date: Sun, 02 Mar 2025 15:40:59 +0000
-Message-ID: <386402.patch.d427919e1502@nixpkgs.nixlore.dev>
-In-Reply-To: <386402@nixpkgs.nixlore.dev>
-References: <386402@nixpkgs.nixlore.dev>
+Subject: Package request: quantframe
+Date: Sun, 02 Mar 2025 15:42:01 +0000
+Message-ID: <386403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386402/commits/d427919e1502b5f6f6dd2771a777f9a8c8cfcc47
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386403
+X-GitHub-Login: TYTheBeast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://docs.warp.dev/getting-started/changelog#id-2025.02.26-v0.2025.02.26.08.02
-(cherry picked from commit 09e87c7df8eec55ff7fb2c09c815416db62e5d1a)
----
- pkgs/by-name/wa/warp-terminal/versions.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
-index 0f7d2fd35839..73475eebf7c2 100644
---- a/pkgs/by-name/wa/warp-terminal/versions.json
-+++ b/pkgs/by-name/wa/warp-terminal/versions.json
-@@ -1,14 +1,14 @@
- {
-   "darwin": {
--    "hash": "sha256-guzskf6U2kmHTZHTJZuH6v3y43FgbZ5XRbW1JRmk1VU=",
--    "version": "0.2025.02.19.08.02.stable_05"
-+    "hash": "sha256-s8SBoSCRgmgWB0P0YngHegqVvwVOPcYwQHpdTfzDGlE=",
-+    "version": "0.2025.02.26.08.02.stable_02"
-   },
-   "linux_x86_64": {
--    "hash": "sha256-eR5AC2MhXcfOWBXefn6ipy0JfbnTNImt0ffH2ypDxxw=",
--    "version": "0.2025.02.19.08.02.stable_05"
-+    "hash": "sha256-kwlX0UpKcY+YrYe46bkDz8BT/dtmezA95hONAzyqatE=",
-+    "version": "0.2025.02.26.08.02.stable_02"
-   },
-   "linux_aarch64": {
--    "hash": "sha256-W/6pNDeaq3v5mqoh+urbt0ZVfclTQV5CbBVYZ7ebWGA=",
--    "version": "0.2025.02.19.08.02.stable_05"
-+    "hash": "sha256-skIH8OBy5rtM193T3yUPTCEQ/etnQYqo6yaT+IJBX9U=",
-+    "version": "0.2025.02.26.08.02.stable_02"
-   }
- }
+From the [Quantframe FAQ](https://quantframe.app/):
+
+> Quantframe is a tool that helps you manage your Warframe Market listings and transactions. It's designed to make your life easier by automating the process of buying and selling items in Warframe. Additionally, QF is an algorithmic trading program for Warframe that scans [warframe.market](https://warframe.market/) for good deals. It identifies items that can be purchased at a low price and sold for profit, helping users take advantage of dynamic market conditions.
+
+### Upstream homepage
+
+https://quantframe.app/
+
+### Source URL
+
+https://github.com/Kenya-DK/quantframe-react
+
+### License
+
+mit
+
+### Platforms
+
+x86_64-linux, aarch64-darwin
+
+### Additional context
+
+The application is a Tauri project.
+Provided AppImage doesn't show anything in its window due to OpenGL issues: `Could not create default EGL display: EGL_BAD_PARAMETER. Aborting...`
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/386403

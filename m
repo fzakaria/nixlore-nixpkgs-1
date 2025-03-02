@@ -1,65 +1,115 @@
-From: "acuteaangle" <acuteaangle@users.noreply.github.com>
+From: "Summer Tea" <zestypurple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dvrescue: init at 24.07
-Date: Sun, 02 Mar 2025 11:27:22 +0000
-Message-ID: <386357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dvrescue: init at 24.07
+Date: Sun, 02 Mar 2025 11:27:23 +0000
+Message-ID: <386357.patch.e043f253ff81@nixpkgs.nixlore.dev>
+In-Reply-To: <386357@nixpkgs.nixlore.dev>
+References: <386357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386357/commits/e043f253ff81d08b4c570f93a743583d0fac82e3
 X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### This is a draft. While the package builds on my main system, I have not yet tested the functionality of all included programs.
-
-***
-This PR adds [dvrescue](https://www.mipops.org/dvrescue/), a tool for transferring videos from DV tapes to a computer, with the ability to check for errors and retry portions of the tape.
-
-Homepage URL:
-https://mediaarea.net/DVRescue
-
-Source URL:
-https://github.com/mipops/dvrescue
-
-License:
-[BSD-3-Clause](https://github.com/mipops/dvrescue/blob/main/LICENSE.txt)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-  - [ ] `dvloupe`
-  - [ ] `dvmap`
-  - [ ] `dvpackager`
-  - [ ] `dvplay`
-  - [ ] `dvrescue`
-  - [ ] `dvsampler`
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/dv/dvrescue/package.nix | 90 ++++++++++++++++++++++++++++
+ 1 file changed, 90 insertions(+)
+ create mode 100644 pkgs/by-name/dv/dvrescue/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386357
-base-commit: 2ffed2bc3d27861b821f9bec127cf51a4dbfabb4
+diff --git a/pkgs/by-name/dv/dvrescue/package.nix b/pkgs/by-name/dv/dvrescue/package.nix
+new file mode 100644
+index 000000000000..82bcfefb6def
+--- /dev/null
++++ b/pkgs/by-name/dv/dvrescue/package.nix
+@@ -0,0 +1,90 @@
++{
++  stdenv,
++  fetchFromGitHub,
++  pkgs,
++  lib,
++  nix-update-script,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  name = "dvrescue";
++  version = "24.07";
++
++  src = fetchFromGitHub {
++    owner = "mipops";
++    repo = "dvrescue";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-cR7az1F/K+/88oWKI0ns/jkOzIg6JGXzzO0IB6ZK5HM=";
++  };
++
++  nativeBuildInputs = with pkgs; [
++    autoreconfHook
++    pkg-config
++    libmediainfo
++    libavc1394
++    libiec61883
++    zlib
++    makeWrapper
++  ];
++
++  buildInputs = with pkgs; [
++    libzen
++  ];
++
++  postPatch = ''
++    # dvplay otherwise hardcodes a path to the liberation font on Linux
++    font_path="${pkgs.liberation_ttf}/share/fonts/truetype/LiberationSans-Regular.ttf"
++    if [ ! -e "$font_path" ]; then
++       echo >&2 "ERROR: A file was expected to exist at:"
++       echo >&2 "$font_path"
++       echo >&2 "On Linux, dvplay will fail at runtime if this file does not exist."
++       echo >&2 "If this file moves, the dvrescue package must be updated."
++       exit 1
++    fi
++    substituteInPlace "tools/dvplay" \
++      --replace-fail /usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf "$font_path"
++  '';
++
++  preAutoreconf = ''
++    cd "./Project/GNU/CLI"
++  '';
++
++  postFixup = ''
++    for program in dvplay; do
++      wrapProgram "$out/bin/$program" \
++        --set PATH ${
++          lib.makeBinPath [
++            pkgs.which
++            pkgs.coreutils
++            pkgs.mediainfo
++            pkgs.ffmpeg
++            pkgs.ncurses # tput
++            pkgs.gnugrep
++            pkgs.gnused
++          ]
++        }
++    done
++  '';
++
++  passthru = {
++    updateScript = nix-update-script;
++  };
++
++  meta = {
++    description = "Archivist-made software that supports data migration from DV tapes into digital files suitable for long-term preservation";
++    longDescription = ''
++      DVRescue is cross-platform archivist made and designed software for the
++      advanced support of data migration from DV tapes into digital files suitable
++      for long-term preservation. It facilitates both high-quality digital capture
++      via FireWire as well as provides deep levels of context and analysis of
++      embedded DV metadata that can be used, among other things, to create files with
++      highly reduced error rate via amalgamating across multiple captures.
++    '';
++    homepage = "https://mediaarea.net/DVRescue";
++    license = lib.licenses.bsd3;
++    changelog = "https://github.com/mipops/dvrescue/blob/v${finalAttrs.version}/History.txt";
++    maintainers = with lib.maintainers; [
++      acuteaangle
++    ];
++    mainProgram = "dvrescue";
++  };
++})

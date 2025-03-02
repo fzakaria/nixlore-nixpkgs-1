@@ -1,43 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/61] python312Packages.bluetooth-auto-recovery: 1.4.2 -> 1.4.4
-Date: Sun, 02 Mar 2025 20:03:38 +0000
-Message-ID: <386461.patch.ea1b27d7bf8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/61] python313Packages.cached-ipaddress: 0.8.0 -> 0.9.2
+Date: Sun, 02 Mar 2025 20:03:39 +0000
+Message-ID: <386461.patch.943f3a63de13@nixpkgs.nixlore.dev>
 In-Reply-To: <386461@nixpkgs.nixlore.dev>
 References: <386461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/ea1b27d7bf8ddcc2f57d0a29ff0de1183cdcd5e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/943f3a63de137c9987b6d067eaddd3af4ee3674d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/bluetooth-auto-recovery/compare/refs/tags/v1.4.2...v1.4.4
+Diff: https://github.com/bdraco/cached-ipaddress/compare/refs/tags/v0.8.0...v0.9.2
 
-Changelog: https://github.com/Bluetooth-Devices/bluetooth-auto-recovery/blob/v1.4.4/CHANGELOG.md
+Changelog: https://github.com/bdraco/cached-ipaddress/blob/refs/tags/v0.9.2/CHANGELOG.md
 ---
- .../python-modules/bluetooth-auto-recovery/default.nix        | 4 ++--
+ pkgs/development/python-modules/cached-ipaddress/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix b/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-index ba7579711ee7..068bcb17b089 100644
---- a/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-+++ b/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/cached-ipaddress/default.nix b/pkgs/development/python-modules/cached-ipaddress/default.nix
+index 7ee7b44c66e1..4ef791086c42 100644
+--- a/pkgs/development/python-modules/cached-ipaddress/default.nix
++++ b/pkgs/development/python-modules/cached-ipaddress/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "bluetooth-auto-recovery";
--  version = "1.4.2";
-+  version = "1.4.4";
+   pname = "cached-ipaddress";
+-  version = "0.8.0";
++  version = "0.9.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = "bluetooth-auto-recovery";
+   disabled = pythonOlder "3.8";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "bdraco";
+     repo = "cached-ipaddress";
      tag = "v${version}";
--    hash = "sha256-JaFazXjbHohj4+rPkQA/SaBP0irHrre3vaCqz7T2bwE=";
-+    hash = "sha256-Sm3VLgWttMVXH+s1m1ab8kE6dHPit0GY4FVAld5Yg88=";
+-    hash = "sha256-VD5z9lKECglx77VYDUeI4iD6mbncSutSlavxY+f3OVo=";
++    hash = "sha256-ojPza3DeeAJgUO0OS1J5YXTtzNWqLUf6YiOG9hohc+A=";
    };
  
-   build-system = [ poetry-core ];
+   build-system = [

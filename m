@@ -1,38 +1,43 @@
 From: "Ratchanan Srirattanamet" <peathot@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] raspberrypifw: 1.20241008 -> 1.20250127
-Date: Sun, 02 Mar 2025 19:29:08 +0000
-Message-ID: <386454.patch.44f808159363@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] raspberrypiWirelessFirmware: unstable-2024-02-26 -> unstable-2024-12-23
+Date: Sun, 02 Mar 2025 19:29:09 +0000
+Message-ID: <386454.patch.4b634a960ef2@nixpkgs.nixlore.dev>
 In-Reply-To: <386454@nixpkgs.nixlore.dev>
 References: <386454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386454/commits/44f8081593639d50cb2ad925ff404e3f9cd4913d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386454/commits/4b634a960ef2d4abe73a1d86e815334892098858
 X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- RPi-Distro/firmware-nonfree is upgraded to a6ed59a078 from 23 Dec 2024
 ---
- pkgs/os-specific/linux/firmware/raspberrypi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ra/raspberrypiWirelessFirmware/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
-index 497bc3c326b2..d2d56f3e0962 100644
---- a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
-+++ b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
-@@ -3,13 +3,13 @@
- stdenvNoCC.mkDerivation rec {
-   # NOTE: this should be updated with linux_rpi
-   pname = "raspberrypi-firmware";
--  version = "1.20241008";
-+  version = "1.20250127";
+diff --git a/pkgs/by-name/ra/raspberrypiWirelessFirmware/package.nix b/pkgs/by-name/ra/raspberrypiWirelessFirmware/package.nix
+index a8d4dc74c601..d85f71ab776f 100644
+--- a/pkgs/by-name/ra/raspberrypiWirelessFirmware/package.nix
++++ b/pkgs/by-name/ra/raspberrypiWirelessFirmware/package.nix
+@@ -6,7 +6,7 @@
  
-   src = fetchFromGitHub {
-     owner = "raspberrypi";
-     repo = "firmware";
-     rev = version;
--    hash = "sha256-4gnK0KbqFnjBmWia9Jt2gveVWftmHrprpwBqYVqE/k0=";
-+    hash = "sha256-gdZt9xS3X1Prh+TU0DLy6treFoJjiUUUiZ3IoDbopzI=";
-   };
+ stdenvNoCC.mkDerivation {
+   pname = "raspberrypi-wireless-firmware";
+-  version = "unstable-2024-02-26";
++  version = "unstable-2024-12-23";
  
-   installPhase = ''
+   srcs = [
+     (fetchFromGitHub {
+@@ -20,8 +20,8 @@ stdenvNoCC.mkDerivation {
+       name = "firmware-nonfree";
+       owner = "RPi-Distro";
+       repo = "firmware-nonfree";
+-      rev = "223ccf3a3ddb11b3ea829749fbbba4d65b380897";
+-      hash = "sha256-BGq0+cr+xBRwQM/LqiQuRWuZpQsKM5jfcrNCqWMuVzM=";
++      rev = "a6ed59a078d52ad72f0f2b99e68f324e7411afa1";
++      hash = "sha256-Yu9hoy4lWQlkjq9LTTmXaLpUKzaEkJaMz9oYmOfbDos=";
+     })
+   ];
+ 

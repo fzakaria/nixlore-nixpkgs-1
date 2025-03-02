@@ -1,27 +1,15 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "DrVoidest" <DrVoidest@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wtfutil: rename wtf to wtfutil
-Date: Sun, 02 Mar 2025 04:51:40 +0000
-Message-ID: <386150.rc1976541414@nixpkgs.nixlore.dev>
-In-Reply-To: <386150.rc1976466727@nixpkgs.nixlore.dev>
-References: <386150@nixpkgs.nixlore.dev> <386150.rc1976466727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Abnes-font: init 1.0.0
+Date: Sun, 02 Mar 2025 04:51:56 +0000
+Message-ID: <386241.c2692557226@nixpkgs.nixlore.dev>
+In-Reply-To: <386241@nixpkgs.nixlore.dev>
+References: <386241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386150#discussion_r1976541414
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386241#issuecomment-2692557226
+X-GitHub-Login: DrVoidest
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wt/wtfutil/package.nix b/pkgs/by-name/wt/wtfutil/package.nix
-> @@ -25,24 +27,36 @@ buildGoModule rec {
-> [...]
-> +  '';
-> +
->    postInstall = ''
->      mv "$out/bin/wtf" "$out/bin/wtfutil"
->      wrapProgram "$out/bin/wtfutil" --prefix PATH : "${ncurses.dev}/bin"
->    '';
->  
-> +  doInstallCheck = false; # FIXME: ERROR Could not create the '~/.config/wtf/' directory.
-
-I tried but it not works
+I apologize for such a messy I made for tree you all. I tried to squash the commits, but it looks like I just worsened it. 177 Studio allows redistribution for personal use from the following sites (based on the license they include with the font): https://befonts.com/author/177studio, https://www.fontspace.com/177studio, https://www.dafont.com/kenz.d8820 and I as such changed the fetch url to befonts. I have also contacted them for explicated permission to redistribute the font on nixos.

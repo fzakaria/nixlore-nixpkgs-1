@@ -1,47 +1,31 @@
-From: "ZeroEcks" <ZeroEcks@users.noreply.github.com>
+From: "Melody Kelly" <melody@melody.blue>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] opencv: use c++ 17 to fix protobuf support
-Date: Sun, 02 Mar 2025 09:58:22 +0000
-Message-ID: <386339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] opencv: use c++ 17 to fix protobuf support
+Date: Sun, 02 Mar 2025 09:58:23 +0000
+Message-ID: <386339.patch.fbced4e70d46@nixpkgs.nixlore.dev>
+In-Reply-To: <386339@nixpkgs.nixlore.dev>
+References: <386339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386339/commits/fbced4e70d4663a5b5c7c317fe4dfe899c6b8d66
 X-GitHub-Login: ZeroEcks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At some point protobuf was disabled due to not using C++ 17. This commit enables it just like [what they had to do over in brew.](https://github.com/Homebrew/homebrew-core/pull/163045). This fixes #386327
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+fixes #386327
 ---
+ pkgs/development/libraries/opencv/4.x.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386339
-base-commit: 014f8fbad46a34154d5382c41f4f2f1df1157dcc
+diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+index dd9a3fd73bb2..bb187a70b395 100644
+--- a/pkgs/development/libraries/opencv/4.x.nix
++++ b/pkgs/development/libraries/opencv/4.x.nix
+@@ -417,6 +417,7 @@ effectiveStdenv.mkDerivation {
+     (cmakeBool "OPENCV_GENERATE_PKGCONFIG" true)
+     (cmakeBool "WITH_OPENMP" true)
+     (cmakeBool "BUILD_PROTOBUF" false)
++    (cmakeFeature "CMAKE_CXX_STANDARD" "17") # required to enable protobuf
+     (cmakeBool "PROTOBUF_UPDATE_FILES" true)
+     (cmakeBool "OPENCV_ENABLE_NONFREE" enableUnfree)
+     (cmakeBool "BUILD_TESTS" runAccuracyTests)

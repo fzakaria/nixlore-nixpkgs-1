@@ -1,17 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: unleashed-recompiled
-Date: Sun, 02 Mar 2025 17:14:53 +0000
-Message-ID: <386262.c2692822814@nixpkgs.nixlore.dev>
-In-Reply-To: <386262@nixpkgs.nixlore.dev>
-References: <386262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.universal-remote-card: 4.3.10 -> 4.3.12
+Date: Sun, 02 Mar 2025 17:17:26 +0000
+Message-ID: <386432.merged.1740935846@nixpkgs.nixlore.dev>
+In-Reply-To: <386432@nixpkgs.nixlore.dev>
+References: <386432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386262#issuecomment-2692822814
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386432
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's obviously not ideal, but the official flatpak version should probably still work on NixOS if you want to try that.
-
-Yeah, that's how I've been playing. The non-flatpak artifact from their CI works as well, at least through a distrobox container. `steam-run` yells about a missing `libSM`, at least for me.
+Merged into master as 0d84998d5f285031533e431c03738424b47e8487.

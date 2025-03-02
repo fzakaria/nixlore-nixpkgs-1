@@ -1,47 +1,68 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] symmetrica: 3.0.1 -> 3.1.0
-Date: Sun, 02 Mar 2025 14:27:42 +0000
-Message-ID: <386389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] symmetrica: 3.0.1 -> 3.1.0
+Date: Sun, 02 Mar 2025 14:27:43 +0000
+Message-ID: <386389.patch.30fd93ff6508@nixpkgs.nixlore.dev>
+In-Reply-To: <386389@nixpkgs.nixlore.dev>
+References: <386389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386389/commits/30fd93ff65081fd37b3dd1d5fbb56ba3f13cd0a9
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/sagemath/symmetrica/-/releases/3.1.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sy/symmetrica/package.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386389
-base-commit: 2a0bde2bc726c5b21c05d9d23f7f7318edfe0509
+diff --git a/pkgs/by-name/sy/symmetrica/package.nix b/pkgs/by-name/sy/symmetrica/package.nix
+index e578ccc91e8c..188a794022aa 100644
+--- a/pkgs/by-name/sy/symmetrica/package.nix
++++ b/pkgs/by-name/sy/symmetrica/package.nix
+@@ -3,10 +3,12 @@
+   lib,
+   fetchFromGitLab,
+   autoreconfHook,
++  pkg-config,
+ }:
++
+ stdenv.mkDerivation rec {
+   pname = "symmetrica";
+-  version = "3.0.1";
++  version = "3.1.0";
+ 
+   # Fork of the original symmetrica, which can be found here
+   # http://www.algorithm.uni-bayreuth.de/en/research/SYMMETRICA/index.html
+@@ -16,12 +18,13 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitLab {
+     owner = "sagemath";
+     repo = "symmetrica";
+-    rev = version;
+-    sha256 = "0wfmrzw82f5i91d7rf24mcdqcj2fmgrgy02pw4pliz7ncwaq14w3";
++    tag = version;
++    hash = "sha256-unaNQfmDcQFUKApka7eEkjceurMnX0FICQXGDbOAOXo=";
+   };
+ 
+   nativeBuildInputs = [
+     autoreconfHook
++    pkg-config
+   ];
+ 
+   # clang warning: passing arguments to '...' without a prototype is deprecated
+@@ -30,11 +33,11 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Collection of routines for representation theory and combinatorics";
+-    license = licenses.isc;
+-    maintainers = teams.sage.members;
+-    platforms = platforms.unix;
++    license = lib.licenses.isc;
++    maintainers = lib.teams.sage.members;
++    platforms = lib.platforms.unix;
+     homepage = "https://gitlab.com/sagemath/symmetrica";
+   };
+ }

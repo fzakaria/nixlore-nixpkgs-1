@@ -1,47 +1,25 @@
-From: "Andrea Ciceri" <andrea.ciceri@autistici.org>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencpn: use wrapGAppsHook3
-Date: Sun, 02 Mar 2025 10:27:15 +0000
-Message-ID: <386346.patch.71601a787446@nixpkgs.nixlore.dev>
-In-Reply-To: <386346@nixpkgs.nixlore.dev>
-References: <386346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/h2o: add simple listen.host setting, add example
+Date: Sun, 02 Mar 2025 10:27:32 +0000
+Message-ID: <386318.rc1976592811@nixpkgs.nixlore.dev>
+In-Reply-To: <386318.patch.1e3e30d56649@nixpkgs.nixlore.dev>
+References: <386318@nixpkgs.nixlore.dev> <386318.patch.1e3e30d56649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386346/commits/71601a7874469b78e91f528890089c37b15738ac
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386318#discussion_r1976592811
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/opencpn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-servers/h2o/vhost-options.nix b/nixos/modules/services/web-servers/h2o/vhost-options.nix
+> @@ -37,6 +37,15 @@ in
+>        '';
+>      };
+>  
+> +    host = mkOption {
+> +      type = types.nullOr types.nonEmptyStr;
+> +      default = null;
+> +      example = "127.0.0.1";
 
-diff --git a/pkgs/applications/misc/opencpn/default.nix b/pkgs/applications/misc/opencpn/default.nix
-index cf253fa3bc52..2837666d49b1 100644
---- a/pkgs/applications/misc/opencpn/default.nix
-+++ b/pkgs/applications/misc/opencpn/default.nix
-@@ -12,7 +12,7 @@
-   fetchFromGitHub,
-   flac,
-   gitMinimal,
--  gtk3,
-+  wrapGAppsHook3,
-   glew,
-   gtest,
-   jasper,
-@@ -68,6 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
-       cmake
-       pkg-config
-       gtest
-+      wrapGAppsHook3
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isLinux [
-       lsb-release
-@@ -89,7 +90,6 @@ stdenv.mkDerivation (finalAttrs: {
-       AppKit
-     ]
-     ++ [
--      gtk3
-       glew
-       jasper
-       libGLU
+Wouldn't a good example be something that sets this to the non-default, like listening on all addresses? `::`, or however the syntax for this is?

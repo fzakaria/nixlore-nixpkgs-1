@@ -1,13 +1,13 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] wtfutil: rename wtf to wtfutil
-Date: Sun, 02 Mar 2025 07:14:00 +0000
-Message-ID: <386150.rc1976557190@nixpkgs.nixlore.dev>
+Date: Sun, 02 Mar 2025 07:20:09 +0000
+Message-ID: <386150.rc1976558090@nixpkgs.nixlore.dev>
 In-Reply-To: <386150.rc1976466727@nixpkgs.nixlore.dev>
 References: <386150@nixpkgs.nixlore.dev> <386150.rc1976466727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386150#discussion_r1976557190
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386150#discussion_r1976558090
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  doInstallCheck = false; # FIXME: ERROR Could not create the '~/.config/wtf/' directory.
 
-I tried `nix-build -A wtfutil.tests`. But it also not works. 😭
+Huh, that's strange. I double-checked that this works for your changes locally before replying.

@@ -1,88 +1,58 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/61] python313Packages.pysmhi: init at 1.0.0
-Date: Sun, 02 Mar 2025 20:03:59 +0000
-Message-ID: <386461.patch.3d5131d8dca2@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/61] python313Packages.pysmlight: 0.1.7 -> 0.2.3
+Date: Sun, 02 Mar 2025 20:04:00 +0000
+Message-ID: <386461.patch.11b742210960@nixpkgs.nixlore.dev>
 In-Reply-To: <386461@nixpkgs.nixlore.dev>
 References: <386461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/3d5131d8dca28bd25a910cef061fdf010c35d5f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/11b74221096053edf1fd23452f34bb13afce5e2c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pysmhi/default.nix         | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/pysmhi/default.nix
+Diff: https://github.com/smlight-tech/pysmlight/compare/refs/tags/v0.1.7...v0.2.3
 
-diff --git a/pkgs/development/python-modules/pysmhi/default.nix b/pkgs/development/python-modules/pysmhi/default.nix
-new file mode 100644
-index 000000000000..6e07d4b89cd2
---- /dev/null
-+++ b/pkgs/development/python-modules/pysmhi/default.nix
-@@ -0,0 +1,49 @@
-+{
-+  aiohttp,
-+  aresponses,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  freezegun,
-+  lib,
-+  poetry-core,
-+  pytest-cov-stub,
-+  pytestCheckHook,
-+  syrupy,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pysmhi";
-+  version = "1.0.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "gjohansson-ST";
-+    repo = "pysmhi";
-+    tag = "v${version}";
-+    hash = "sha256-QwL4WkKrp1CWvJQK/H0iua2Eupe3FvZ4WkYV8OtONhI=";
-+  };
-+
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [
-+    aiohttp
-+  ];
-+
-+  pythonImportsCheck = [ "pysmhi" ];
-+
-+  nativeCheckInputs = [
-+    aresponses
-+    freezegun
-+    pytest-cov-stub
-+    pytestCheckHook
-+    syrupy
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/gjohansson-ST/pysmhi/releases/tag/${src.tag}";
-+    description = "Retrieve open data from SMHI api";
-+    homepage = "https://github.com/gjohansson-ST/pysmhi";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 154f09b9adca..e69028c5f95d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10972,6 +10972,8 @@ self: super: with self; {
+Changelog: https://github.com/smlight-tech/pysmlight/releases/tag/v0.2.3
+---
+ pkgs/development/python-modules/pysmlight/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pysmlight/default.nix b/pkgs/development/python-modules/pysmlight/default.nix
+index 343c02851979..cc8796ca4456 100644
+--- a/pkgs/development/python-modules/pysmlight/default.nix
++++ b/pkgs/development/python-modules/pysmlight/default.nix
+@@ -2,6 +2,7 @@
+   aiohttp,
+   aiohttp-sse-client2,
+   aresponses,
++  awesomeversion,
+   buildPythonPackage,
+   fetchFromGitHub,
+   lib,
+@@ -13,14 +14,14 @@
  
-   pyskyqremote = callPackage ../development/python-modules/pyskyqremote { };
+ buildPythonPackage rec {
+   pname = "pysmlight";
+-  version = "0.1.7";
++  version = "0.2.3";
+   pyproject = true;
  
-+  pysmhi = callPackage ../development/python-modules/pysmhi { };
-+
-   pysolcast = callPackage ../development/python-modules/pysolcast { };
+   src = fetchFromGitHub {
+     owner = "smlight-tech";
+     repo = "pysmlight";
+     tag = "v${version}";
+-    hash = "sha256-gEqsCHe8U1p1uKarCzzppFAKC5OGNUJk/Hif5VXnojw=";
++    hash = "sha256-9aJ69t+zuWsmU9JIYgz12DRxFkhUCrrA0lBaUFbsEVM=";
+   };
  
-   pystac = callPackage ../development/python-modules/pystac { };
+   build-system = [ poetry-core ];
+@@ -28,6 +29,7 @@ buildPythonPackage rec {
+   dependencies = [
+     aiohttp
+     aiohttp-sse-client2
++    awesomeversion
+     mashumaro
+   ];
+ 

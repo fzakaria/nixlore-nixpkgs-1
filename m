@@ -1,42 +1,38 @@
 From: "Ratchanan Srirattanamet" <peathot@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] linux-rpi: 6.6.51-stable_20241008 -> 6.6.74-stable_20250127
-Date: Sun, 02 Mar 2025 19:29:07 +0000
-Message-ID: <386454.patch.adeaab4e535a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] raspberrypifw: 1.20241008 -> 1.20250127
+Date: Sun, 02 Mar 2025 19:29:08 +0000
+Message-ID: <386454.patch.44f808159363@nixpkgs.nixlore.dev>
 In-Reply-To: <386454@nixpkgs.nixlore.dev>
 References: <386454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386454/commits/adeaab4e535a47b5371eb23bbac54b3b14f67445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386454/commits/44f8081593639d50cb2ad925ff404e3f9cd4913d
 X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-rpi.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/firmware/raspberrypi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rpi.nix b/pkgs/os-specific/linux/kernel/linux-rpi.nix
-index fb229afe8314..528212129ecd 100644
---- a/pkgs/os-specific/linux/kernel/linux-rpi.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rpi.nix
-@@ -12,8 +12,8 @@
+diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
+index 497bc3c326b2..d2d56f3e0962 100644
+--- a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
++++ b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
+@@ -3,13 +3,13 @@
+ stdenvNoCC.mkDerivation rec {
+   # NOTE: this should be updated with linux_rpi
+   pname = "raspberrypi-firmware";
+-  version = "1.20241008";
++  version = "1.20250127";
  
- let
-   # NOTE: raspberrypifw & raspberryPiWirelessFirmware should be updated with this
--  modDirVersion = "6.6.51";
--  tag = "stable_20241008";
-+  modDirVersion = "6.6.74";
-+  tag = "stable_20250127";
- in
- lib.overrideDerivation
-   (buildLinux (
-@@ -27,7 +27,7 @@ lib.overrideDerivation
-         owner = "raspberrypi";
-         repo = "linux";
-         rev = tag;
--        hash = "sha256-phCxkuO+jUGZkfzSrBq6yErQeO2Td+inIGHxctXbD5U=";
-+        hash = "sha256-17PrkPUGBKU+nO40OP+O9dzZeCfRPlKnnk/PJOGamU8=";
-       };
+   src = fetchFromGitHub {
+     owner = "raspberrypi";
+     repo = "firmware";
+     rev = version;
+-    hash = "sha256-4gnK0KbqFnjBmWia9Jt2gveVWftmHrprpwBqYVqE/k0=";
++    hash = "sha256-gdZt9xS3X1Prh+TU0DLy6treFoJjiUUUiZ3IoDbopzI=";
+   };
  
-       defconfig =
+   installPhase = ''

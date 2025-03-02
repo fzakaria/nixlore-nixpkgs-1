@@ -1,17 +1,28 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] otb: fix build for unstable branch
-Date: Sun, 02 Mar 2025 12:27:04 +0000
-Message-ID: <383071.c2692708270@nixpkgs.nixlore.dev>
-In-Reply-To: <383071@nixpkgs.nixlore.dev>
-References: <383071@nixpkgs.nixlore.dev>
+Date: Sun, 02 Mar 2025 12:41:55 +0000
+Message-ID: <383071.rc1976618603@nixpkgs.nixlore.dev>
+In-Reply-To: <383071.patch.ed7f817ad0f3@nixpkgs.nixlore.dev>
+References: <383071@nixpkgs.nixlore.dev> <383071.patch.ed7f817ad0f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383071#issuecomment-2692708270
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383071#discussion_r1976618603
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @SomeoneSerge !
+> diff --git a/pkgs/by-name/ot/otb/package.nix b/pkgs/by-name/ot/otb/package.nix
+> @@ -18,39 +23,191 @@
+> [...]
+> +  patches = [
+> +    # fixes for gdal 10
+> +    # https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/merge_requests/1056
+> +    (fetchpatch {
+> +      url = "https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/merge_requests/1056/diffs.patch";
+> +      hash = "sha256-Zj/wkx0vxn5vqj0hszn7NxoYW1yf63G3HPVKbSdZIOY=";
+> +    })
+> +
 
-Just a gentle ping, waiting for your review on this PR 🙏
+```suggestion
+```

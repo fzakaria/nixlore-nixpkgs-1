@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.github: 6.5.0 -> 6.6.0
-Date: Sun, 02 Mar 2025 21:11:55 +0000
-Message-ID: <386451.merged.1740949915@nixpkgs.nixlore.dev>
-In-Reply-To: <386451@nixpkgs.nixlore.dev>
-References: <386451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkite-agent: override buildVersion sentinel value to fix crashes
+Date: Sun, 02 Mar 2025 21:18:54 +0000
+Message-ID: <386414.r2652821739@nixpkgs.nixlore.dev>
+In-Reply-To: <386414@nixpkgs.nixlore.dev>
+References: <386414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386451
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386414#pullrequestreview-2652821739
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 462768e02bb66a9b93b699fad0605afa5883fee7.
+Approved.
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>

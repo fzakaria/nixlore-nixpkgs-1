@@ -1,44 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "boomshroom" <boomshroom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolt: 1.49.1 -> 1.50.5
-Date: Sun, 02 Mar 2025 21:22:47 +0000
-Message-ID: <386481.patch.beec56153e4b@nixpkgs.nixlore.dev>
-In-Reply-To: <386481@nixpkgs.nixlore.dev>
-References: <386481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/limine: init module
+Date: Sun, 02 Mar 2025 21:23:30 +0000
+Message-ID: <386368.rc1976721041@nixpkgs.nixlore.dev>
+In-Reply-To: <386368.rc1976658896@nixpkgs.nixlore.dev>
+References: <386368@nixpkgs.nixlore.dev> <386368.rc1976658896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386481/commits/beec56153e4b6ee841b5c0e26ca315d918427ebf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386368#discussion_r1976721041
+X-GitHub-Login: boomshroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dolt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/system/boot/loader/limine/limine.nix b/nixos/modules/system/boot/loader/limine/limine.nix
+> @@ -0,0 +1,155 @@
+> [...]
+> +        Whether to allow editing the boot entries before booting them.
+> +        It is recommended to set this to false, as it allows gaining root
+> +        access by passing `init=/bin/sh` as a kernel parameter.
+> +      '';
+> +    };
+> +
+> +    maxGenerations = mkOption {
+> +      default = 10;
 
-diff --git a/pkgs/by-name/do/dolt/package.nix b/pkgs/by-name/do/dolt/package.nix
-index a06d84a0a821..f63a7866b456 100644
---- a/pkgs/by-name/do/dolt/package.nix
-+++ b/pkgs/by-name/do/dolt/package.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "dolt";
--  version = "1.49.1";
-+  version = "1.50.5";
- 
-   src = fetchFromGitHub {
-     owner = "dolthub";
-     repo = "dolt";
-     rev = "v${version}";
--    sha256 = "sha256-AaJlp7bLjZ8OlBwztUGvG6uswPCuHoRuGU4CwNog0E8=";
-+    sha256 = "sha256-dVBE2j+vr2BUBpXSFy9iM4hd6Q032J0v9UFEh+QRV/c=";
-   };
- 
-   modRoot = "./go";
-   subPackages = [ "cmd/dolt" ];
--  vendorHash = "sha256-QZ34FecHoZ8mhupmpIhguDnhmk/L5vKIa2AnapQCbXM=";
-+  vendorHash = "sha256-5875DFFoR0Xq+5aORLpHklt+L53PbeoCVom/1LEmGpo=";
-   proxyVendor = true;
-   doCheck = false;
- 
+A complicating factor is that systemd-boot and grub support ext4, meaning they can mount the Nix store partition on most systems and avoid copying kernels and initrds. Limine by-design only supports FAT and ISO9660, meaning a dedicated boot partition is required even with BIOS boot (unless you somehow managed to put your nix store on a FAT32 partition).
+
+When copying kernels, it can make disk usage inconsistent, since it can vary drastically depending on how much the generations share kernels and initrds. Adding in alternate profiles and specialisations makes it even more complex, since they can range between not increasing the usage at all, to doubling the usage depending on whether or not the differences affect the kernel or initrd.

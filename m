@@ -1,12 +1,12 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libphonenumber: 8.13.53 -> 8.13.55
-Date: Sun, 02 Mar 2025 10:18:50 +0000
-Message-ID: <378175.c2692661186@nixpkgs.nixlore.dev>
+Date: Sun, 02 Mar 2025 10:55:55 +0000
+Message-ID: <378175.c2692674269@nixpkgs.nixlore.dev>
 In-Reply-To: <378175@nixpkgs.nixlore.dev>
 References: <378175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378175#issuecomment-2692661186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378175#issuecomment-2692674269
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,20 +30,11 @@ Command: `nixpkgs-review pr 378175`
 - kdePackages.itinerary.devtools
 - xmonad_log_applet
 
-  :x: 7 packages failed to build:
-
-- ayatana-indicator-datetime
-- endeavour
-- lomiri.lomiri
-- lomiri.lomiri-session
-- lomiri.lomiri-system-settings
-- lomiri.lomiri-system-settings-unwrapped
-- lomiri.lomiri-system-settings-unwrapped.dev
-
-  :white_check_mark: 85 packages built:
+  :white_check_mark: 92 packages built:
 
 - adapta-gtk-theme
 - almanah
+- ayatana-indicator-datetime
 - bubblemail
 - bubblemail.dist
 - calls
@@ -51,6 +42,7 @@ Command: `nixpkgs-review pr 378175`
 - cinnamon-common
 - cinnamon-gsettings-overrides
 - cinnamon-screensaver
+- endeavour
 - evolution
 - evolution-data-server
 - evolution-data-server-gtk4
@@ -103,8 +95,13 @@ Command: `nixpkgs-review pr 378175`
 - libsForQt5.plasma-dialer (plasma5Packages.plasma-dialer)
 - libsForQt5.plasma-mobile (plasma5Packages.plasma-mobile)
 - libsForQt5.spacebar (plasma5Packages.spacebar)
+- lomiri.lomiri
 - lomiri.lomiri-history-service
 - lomiri.lomiri-history-service.dev
+- lomiri.lomiri-session
+- lomiri.lomiri-system-settings
+- lomiri.lomiri-system-settings-unwrapped
+- lomiri.lomiri-system-settings-unwrapped.dev
 - lomiri.lomiri-telephony-service
 - matrix-gtk-theme
 - mmsd-tng

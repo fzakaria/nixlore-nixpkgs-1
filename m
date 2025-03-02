@@ -1,15 +1,33 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-webui: python3.12-torch is marked as broken, refusing to evaluate.
-Date: Sat, 01 Mar 2025 15:55:28 +0000
-Message-ID: <379354.c2692293761@nixpkgs.nixlore.dev>
-In-Reply-To: <379354@nixpkgs.nixlore.dev>
-References: <379354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wemeet: init at 3.19.2.400
+Date: Sun, 02 Mar 2025 10:03:17 +0000
+Message-ID: <379095.c2692655396@nixpkgs.nixlore.dev>
+In-Reply-To: <379095@nixpkgs.nixlore.dev>
+References: <379095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379354#issuecomment-2692293761
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379095#issuecomment-2692655396
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess it could, if someone does it...
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379095`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wemeet
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wemeet

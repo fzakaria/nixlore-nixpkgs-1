@@ -1,35 +1,26 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/limine: init module
-Date: Sun, 02 Mar 2025 15:39:33 +0000
-Message-ID: <386368.rc1976656232@nixpkgs.nixlore.dev>
-In-Reply-To: <386368.patch.12779dc09152@nixpkgs.nixlore.dev>
-References: <386368@nixpkgs.nixlore.dev> <386368.patch.12779dc09152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2025.02.19.08.02.stable_05 -> 0.2025.02.26.08.02.stable_02
+Date: Sun, 02 Mar 2025 15:40:21 +0000
+Message-ID: <386115.c2692786810@nixpkgs.nixlore.dev>
+In-Reply-To: <386115@nixpkgs.nixlore.dev>
+References: <386115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386368#discussion_r1976656232
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386115#issuecomment-2692786810
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/limine/limine.nix b/nixos/modules/system/boot/loader/limine/limine.nix
-> @@ -0,0 +1,155 @@
-> [...]
-> +      additionalFiles = cfg.additionalFiles;
-> +      useStorePaths = cfg.useStorePaths;
-> +      validateChecksums = cfg.validateChecksums;
-> +      panicOnChecksumMismatch = cfg.panicOnChecksumMismatch;
-> +    }
-> +  );
-> +in
-> +{
+## `nixpkgs-review` result
 
-```suggestion
-{
-  meta.maintainers = with lib.maintainers; [
-    lzcunt
-    phip1611
-    programmerlexi
-  ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
+Command: `nixpkgs-review pr 386115`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- warp-terminal

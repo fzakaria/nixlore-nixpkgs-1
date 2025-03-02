@@ -1,17 +1,26 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rebels-in-the-sky: init at 1.0.29
-Date: Sun, 02 Mar 2025 16:09:32 +0000
-Message-ID: <385836.r2652762273@nixpkgs.nixlore.dev>
-In-Reply-To: <385836@nixpkgs.nixlore.dev>
-References: <385836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lunatask: 2.0.16 -> 2.0.18, switch to nix-update-script
+Date: Sun, 02 Mar 2025 16:43:53 +0000
+Message-ID: <385622.c2692810325@nixpkgs.nixlore.dev>
+In-Reply-To: <385622@nixpkgs.nixlore.dev>
+References: <385622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385836#pullrequestreview-2652762273
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385622#issuecomment-2692810325
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385622`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lunatask

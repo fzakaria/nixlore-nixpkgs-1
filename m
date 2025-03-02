@@ -1,49 +1,113 @@
-From: "josh" <josh@users.noreply.github.com>
+From: "Joshua Peek" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llm-jq: init at 0.1.1
-Date: Sun, 02 Mar 2025 17:49:15 +0000
-Message-ID: <386438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llm-jq: init at 0.1.1
+Date: Sun, 02 Mar 2025 17:49:16 +0000
+Message-ID: <386438.patch.105bae2869e1@nixpkgs.nixlore.dev>
+In-Reply-To: <386438@nixpkgs.nixlore.dev>
+References: <386438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386438/commits/105bae2869e1a6390d938fb13b7f497d149bc3e9
 X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Joins the family of other `llm` plugins along with `llm-anthropic`, `llm-cmd`, `llm-gguf` and `llm-ollama`.
-
-<https://github.com/simonw/llm-jq>
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/llm-jq/default.nix         | 43 +++++++++++++++++++
+ .../llm-jq/tests/llm-plugin.nix               | 23 ++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llm-jq/default.nix
+ create mode 100644 pkgs/development/python-modules/llm-jq/tests/llm-plugin.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386438
-base-commit: 6fb2a6516fc12cb7d2d920436c8c97b62797518a
+diff --git a/pkgs/development/python-modules/llm-jq/default.nix b/pkgs/development/python-modules/llm-jq/default.nix
+new file mode 100644
+index 000000000000..14ab4046712e
+--- /dev/null
++++ b/pkgs/development/python-modules/llm-jq/default.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  callPackage,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  llm,
++  nix-update-script,
++}:
++buildPythonPackage rec {
++  pname = "llm-jq";
++  version = "0.1.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "simonw";
++    repo = "llm-jq";
++    tag = version;
++    hash = "sha256-Mf/tbB9+UdmSRpulqv5Wagr8wjDcRrNs2741DNQZhO4=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    llm
++  ];
++
++  pythonImportsCheck = [ "llm_jq" ];
++
++  passthru.tests = {
++    llm-plugin = callPackage ./tests/llm-plugin.nix { };
++  };
++
++  meta = {
++    description = "Write and execute jq programs with the help of LLM";
++    homepage = "https://github.com/simonw/llm-jq";
++    changelog = "https://github.com/simonw/llm-jq/releases/tag/${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ josh ];
++  };
++}
+diff --git a/pkgs/development/python-modules/llm-jq/tests/llm-plugin.nix b/pkgs/development/python-modules/llm-jq/tests/llm-plugin.nix
+new file mode 100644
+index 000000000000..d659a2d52198
+--- /dev/null
++++ b/pkgs/development/python-modules/llm-jq/tests/llm-plugin.nix
+@@ -0,0 +1,23 @@
++{
++  runCommand,
++  python,
++  yq,
++}:
++let
++  venv = python.withPackages (ps: [
++    ps.llm
++    ps.llm-jq
++  ]);
++in
++runCommand "llm-jq-test-llm-plugin"
++  {
++    nativeBuildInputs = [
++      venv
++      yq
++    ];
++  }
++  ''
++    llm plugins | yq --exit-status 'any(.name == "llm-jq")'
++    llm jq --help
++    touch "$out"
++  ''
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9867ff038b73..312300f32e0a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7741,6 +7741,8 @@ self: super: with self; {
+ 
+   llm-gguf = callPackage ../development/python-modules/llm-gguf { };
+ 
++  llm-jq = callPackage ../development/python-modules/llm-jq { };
++
+   llm-ollama = callPackage ../development/python-modules/llm-ollama { };
+ 
+   llmx = callPackage ../development/python-modules/llmx { };

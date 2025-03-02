@@ -1,40 +1,36 @@
 From: "Derry Tutt" <82726593+everypizza1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Update nbxmpp to 6.0.0
-Date: Sun, 02 Mar 2025 18:28:21 +0000
-Message-ID: <386444.patch.a4f3cf9cf5f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Update gajim to 2.0.0
+Date: Sun, 02 Mar 2025 18:28:22 +0000
+Message-ID: <386444.patch.d60eb459c059@nixpkgs.nixlore.dev>
 In-Reply-To: <386444@nixpkgs.nixlore.dev>
 References: <386444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386444/commits/a4f3cf9cf5f24a16c2593fd7427ca1ac5c431abd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386444/commits/d60eb459c059e062e6463cc8952e7b6719cbd185
 X-GitHub-Login: 88572
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nbxmpp/default.nix | 4 ++--
+ .../networking/instant-messengers/gajim/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nbxmpp/default.nix b/pkgs/development/python-modules/nbxmpp/default.nix
-index b11d97f30ec9..2ab3e2f1ef63 100644
---- a/pkgs/development/python-modules/nbxmpp/default.nix
-+++ b/pkgs/development/python-modules/nbxmpp/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/applications/networking/instant-messengers/gajim/default.nix b/pkgs/applications/networking/instant-messengers/gajim/default.nix
+index 1b4f2536d20b..b770bdc34534 100644
+--- a/pkgs/applications/networking/instant-messengers/gajim/default.nix
++++ b/pkgs/applications/networking/instant-messengers/gajim/default.nix
+@@ -40,11 +40,11 @@
  
- buildPythonPackage rec {
-   pname = "nbxmpp";
--  version = "5.0.4";
-+  version = "6.0.0";
-   format = "pyproject";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "gajim";
+-  version = "1.9.5";
++  version = "2.0.0";
  
-   disabled = pythonOlder "3.10";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "gajim";
-     repo = "python-nbxmpp";
-     rev = "refs/tags/${version}";
--    hash = "sha256-5UFhR5WYxHJSRk2G5ik1IuNW1ra/IHoU/LNqiA95R94=";
-+    hash = "sha256-qy1+N5h2T4mkxuX3aaywuq8WDLuNFH5fDyJf9z57BOg=";
+   src = fetchurl {
+     url = "https://gajim.org/downloads/${lib.versions.majorMinor version}/gajim-${version}.tar.gz";
+-    hash = "sha256-f99NsOsWp+vGecI2DxRfZOCrz/DxaRPEX5LI642HVjw=";
++    hash = "sha256-q/KAWmZsHvfhEi4MkAawh+veJ4bUWEcEcFEKQUBnMmA=";
    };
  
-   nativeBuildInputs = [
+   format = "pyproject";

@@ -1,15 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] make nix.settings.system-features default mergeable again
-Date: Sun, 02 Mar 2025 02:10:37 +0000
-Message-ID: <383052.c2692516847@nixpkgs.nixlore.dev>
+Date: Sun, 02 Mar 2025 02:33:01 +0000
+Message-ID: <383052.c2692522392@nixpkgs.nixlore.dev>
 In-Reply-To: <383052@nixpkgs.nixlore.dev>
 References: <383052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383052#issuecomment-2692516847
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383052#issuecomment-2692522392
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the situation that a user wants to override the defaults, they can use `mkForce`
+All this seems to be a workaround because of limitations with lists. There should probably be an attrset of features, with enable/disable flags for each.

@@ -1,15 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yazi-unwrapped: fix update script; use finalAttrs
-Date: Sun, 02 Mar 2025 04:35:12 +0000
-Message-ID: <385409.merged.1740890112@nixpkgs.nixlore.dev>
-In-Reply-To: <385409@nixpkgs.nixlore.dev>
-References: <385409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stm32cubemx: fix missing icon
+Date: Sun, 02 Mar 2025 08:57:16 +0000
+Message-ID: <385477.r2652664996@nixpkgs.nixlore.dev>
+In-Reply-To: <385477@nixpkgs.nixlore.dev>
+References: <385477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385409
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385477#pullrequestreview-2652664996
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 228ff38be73a153fb8422596bdf69262eb37a0a2.
+Approved.
+
+Tested in GNOME.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kr-nn" <kr-nn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python313Packages.pysmlight: 0.1.4 -> 0.2.1
-Date: Sun, 02 Mar 2025 20:29:36 +0000
-Message-ID: <378470.r2652809723@nixpkgs.nixlore.dev>
-In-Reply-To: <378470@nixpkgs.nixlore.dev>
-References: <378470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailrise: init at 1.4.0
+Date: Sun, 02 Mar 2025 21:29:10 +0000
+Message-ID: <378359.c2692916854@nixpkgs.nixlore.dev>
+In-Reply-To: <378359@nixpkgs.nixlore.dev>
+References: <378359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378470#pullrequestreview-2652809723
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378359#issuecomment-2692916854
+X-GitHub-Login: kr-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase.
+Updated with adding myself as a maintainer along with @SuperSandro2000's changes

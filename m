@@ -1,45 +1,70 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github/ISSUE_TEMPLATE: Improve module request form
-Date: Sun, 02 Mar 2025 02:25:21 +0000
-Message-ID: <386288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github/ISSUE_TEMPLATE: Improve module request form
+Date: Sun, 02 Mar 2025 02:25:22 +0000
+Message-ID: <386288.patch.b2a7c5d9d13e@nixpkgs.nixlore.dev>
+In-Reply-To: <386288@nixpkgs.nixlore.dev>
+References: <386288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386288/commits/b2a7c5d9d13e4467d66bb7f5914b44e271ce39d7
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .github/ISSUE_TEMPLATE/07_module_request.yml | 25 ++++----------------
+ 1 file changed, 5 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386288
-base-commit: dce71cf375b46d9c2e949cbba3538b8f95fbaf6e
+diff --git a/.github/ISSUE_TEMPLATE/07_module_request.yml b/.github/ISSUE_TEMPLATE/07_module_request.yml
+index 34b4881018e9..f547fb155d24 100644
+--- a/.github/ISSUE_TEMPLATE/07_module_request.yml
++++ b/.github/ISSUE_TEMPLATE/07_module_request.yml
+@@ -19,27 +19,10 @@ body:
+         Welcome to Nixpkgs. Please replace the **`Module Request: nixos/MODULENAME`** template above with the correct module name (As seen in the [NixOS Option Search](https://search.nixos.org/options)).
+ 
+         > [!TIP]
+-        > For instance, if you were filing a request against the missing `hello` module, your title would be as follows:
+-        > `Module Request: nixos/hello`
++        > For instance, if you were filing a request for a new `services.hello` / `programs.hello` / `hardware.hello` module, your title would be as follows:
++        > `Module Request: nixos/{services,programs,hardware}/hello`
+ 
+         ---
+-  - type: "dropdown"
+-    id: "version"
+-    attributes:
+-      label: "Nixpkgs version"
+-      description: |
+-        What version of Nixpkgs are you using?
+-
+-        > [!IMPORTANT]
+-        > If you are using an older or stable version, please update to the latest **unstable** version and check if the module still does not exist before continuing this request.
+-      options:
+-        - "Please select a version."
+-        - "- Unstable (25.05)"
+-        - "- Stable (24.11)"
+-        - "- Previous Stable (24.05)"
+-      default: 0
+-    validations:
+-      required: true
+   - type: "textarea"
+     id: "description"
+     attributes:
+@@ -59,7 +42,7 @@ body:
+     attributes:
+       label: "Notify maintainers"
+       description: |
+-        Please mention the people who are in the **Maintainers** list of the offending package. This is done by by searching for the package on the [NixOS Package Search](https://search.nixos.org/packages) and mentioning the people listed under **Maintainers** by prefixing their GitHub usernames with an '@' character. Please add the mentions above the `---` characters in the template below.
++        Please mention the people who are in the **Maintainers** list of any related packages. This is done by by searching for the package on the [NixOS Package Search](https://search.nixos.org/packages) and mentioning the people listed under **Maintainers** by prefixing their GitHub usernames with an '@' character. Please add the mentions above the `---` characters in the template below.
+       value: |
+ 
+         ---
+@@ -72,6 +55,8 @@ body:
+     attributes:
+       label: "I assert that this issue is relevant for Nixpkgs"
+       options:
++        - label: "I assert that this module does not yet exist in [NixOS Unstable](https://search.nixos.org/options?channel=unstable)."
++          required: true
+         - label: "I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable)."
+           required: true
+         - label: "I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). "

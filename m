@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] localsend: 1.16.1 -> 1.17.0
-Date: Sun, 02 Mar 2025 16:57:06 +0000
-Message-ID: <383751.merged.1740934626@nixpkgs.nixlore.dev>
-In-Reply-To: <383751@nixpkgs.nixlore.dev>
-References: <383751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bluetooth-auto-recovery: 1.4.2 -> 1.4.4
+Date: Sun, 02 Mar 2025 20:14:22 +0000
+Message-ID: <383740.merged.1740946462@nixpkgs.nixlore.dev>
+In-Reply-To: <383740@nixpkgs.nixlore.dev>
+References: <383740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383751
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383740
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d2d00d38f3ee882304585d3a3ad30ef17f9e46e.
+Merged into home-assistant as 944536a2bdf03e7480c499f6fe7b06425d331ad4.

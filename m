@@ -1,51 +1,74 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildPython*: simplify check-related attribute inheritance
-Date: Sun, 02 Mar 2025 22:00:24 +0000
-Message-ID: <386489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildPythonPackage: simplify check-related attribute inheritance
+Date: Sun, 02 Mar 2025 22:00:25 +0000
+Message-ID: <386489.patch.55d08bb886c5@nixpkgs.nixlore.dev>
+In-Reply-To: <386489@nixpkgs.nixlore.dev>
+References: <386489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386489/commits/55d08bb886c594f10e6c020c5502e87805e71d19
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR simplifies the inheritance of check-related attributes. It essentially pass these arguments directly whenever `attrs.doCheck` is true or unspecified.
-
-This PR is implemented with a local helper function `getExistingAttrs`, which is like `getAttrs` but ignores non-existing attributes. This helps reduce boilerplate codes, and subsequent PRs will also utilize such helper function.
-
-This can be seen as the non-controvertial, backward-compatible part of #376060.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python/mk-python-derivation.nix           | 31 +++++++------------
+ 1 file changed, 11 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386489
-base-commit: a9700212c5b244fca66ca163cc62227717e0b54e
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index b35356d4603b..09d2e52d276a 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -50,6 +50,9 @@ let
+     stringLength
+     ;
+ 
++  getOptionalAttrs =
++    names: attrs: lib.getAttrs (lib.intersectLists names (lib.attrNames attrs)) attrs;
++
+   leftPadName =
+     name: against:
+     let
+@@ -196,8 +199,6 @@ in
+ 
+   doCheck ? true,
+ 
+-  disabledTestPaths ? [ ],
+-
+   # Allow passing in a custom stdenv to buildPython*
+   stdenv ? python.stdenv,
+ 
+@@ -437,24 +438,14 @@ let
+       installCheckPhase = attrs.checkPhase;
+     }
+     // optionalAttrs (attrs.doCheck or true) (
+-      optionalAttrs (disabledTestPaths != [ ]) {
+-        disabledTestPaths = disabledTestPaths;
+-      }
+-      // optionalAttrs (attrs ? disabledTests) {
+-        disabledTests = attrs.disabledTests;
+-      }
+-      // optionalAttrs (attrs ? pytestFlags) {
+-        pytestFlags = attrs.pytestFlags;
+-      }
+-      // optionalAttrs (attrs ? pytestFlagsArray) {
+-        pytestFlagsArray = attrs.pytestFlagsArray;
+-      }
+-      // optionalAttrs (attrs ? unittestFlags) {
+-        unittestFlags = attrs.unittestFlags;
+-      }
+-      // optionalAttrs (attrs ? unittestFlagsArray) {
+-        unittestFlagsArray = attrs.unittestFlagsArray;
+-      }
++      getOptionalAttrs [
++        "disabledTestPaths"
++        "disabledTests"
++        "pytestFlags"
++        "pytestFlagsArray"
++        "unittestFlags"
++        "unittestFlagsArray"
++      ] attrs
+     )
+   );
+ 

@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-judge: 1.8.9 -> 1.9.0
-Date: Sun, 02 Mar 2025 15:51:49 +0000
-Message-ID: <385958.merged.1740930709@nixpkgs.nixlore.dev>
-In-Reply-To: <385958@nixpkgs.nixlore.dev>
-References: <385958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 0.2.19 -> 0.2.27
+Date: Sun, 02 Mar 2025 15:52:14 +0000
+Message-ID: <385851.merged.1740930734@nixpkgs.nixlore.dev>
+In-Reply-To: <385851@nixpkgs.nixlore.dev>
+References: <385851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385851
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c171fa696253720dc7c921e9840df08ab15ed9d4.
+Merged into master as bb952f5ff0775b7ac9f213b52851c0d1d2144343.

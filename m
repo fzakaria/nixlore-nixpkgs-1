@@ -1,33 +1,28 @@
-From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Zen Browser
-Date: Wed, 26 Feb 2025 17:21:13 +0000
-Message-ID: <327982.c2685714626@nixpkgs.nixlore.dev>
-In-Reply-To: <327982@nixpkgs.nixlore.dev>
-References: <327982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.llm-claude-3: init at v0.4
+Date: Sun, 02 Mar 2025 18:07:39 +0000
+Message-ID: <327800.rc1976683897@nixpkgs.nixlore.dev>
+In-Reply-To: <327800.rc1681499697@nixpkgs.nixlore.dev>
+References: <327800@nixpkgs.nixlore.dev> <327800.rc1681499697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327982#issuecomment-2685714626
-X-GitHub-Login: Rexcrazy804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327800#discussion_r1976683897
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->   environment.systemPackages = with pkgs; [
->     vim
->         (import ../../packages/zen.nix {
->         appimageTools = pkgs.appimageTools;
->         fetchurl = pkgs.fetchurl;
->       })
-> 
->   ];
+> diff --git a/pkgs/development/python-modules/llm-claude-3/default.nix b/pkgs/development/python-modules/llm-claude-3/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    owner = "simonw";
+> +    repo = "llm-claude-3";
+> +    rev = "refs/tags/${version}";
+> +    hash = "sha256-5qF5BK319PNzB4XsLdYvtyq/SxBDdHJ9IoKWEnvNRp4=";
+> +  };
+> +
+> +  build-system = [ setuptools ];
+> +  buildInputs = [ llm ];
 
-can't we shorten the import to just:
-```nix
-  environment.systemPackages = with pkgs; [
-    vim
-    (callPackage ../../packages/zen.nix {})  # pretty sure you don't need to do pkgs.callPackage since ^ with pkgs; 
-  ];
-
-```
-
-Or is there some reason that we can't / the latter is preferred?
+I don't get how adding `llm` to `buildInputs` achieves anything if it is not used for linking.
+If `llm` is a runtime executable dependency, then its path can for example be patched in the plugins' source code.

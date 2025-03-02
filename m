@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcmtk: update build flags, add patches
-Date: Sun, 02 Mar 2025 20:49:12 +0000
-Message-ID: <386215.rc1976713092@nixpkgs.nixlore.dev>
-In-Reply-To: <386215.rc1976696865@nixpkgs.nixlore.dev>
-References: <386215@nixpkgs.nixlore.dev> <386215.rc1976696865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.11] linux_xanmod, linux_xanmod_latest: 2025-02-27
+Date: Sun, 02 Mar 2025 20:49:51 +0000
+Message-ID: <386458.merged.1740948591@nixpkgs.nixlore.dev>
+In-Reply-To: <386458@nixpkgs.nixlore.dev>
+References: <386458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386215#discussion_r1976713092
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386458
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dc/dcmtk/package.nix b/pkgs/by-name/dc/dcmtk/package.nix
-> @@ -14,13 +15,51 @@
-> [...]
->      hash = "sha256-mdI/YqM38WhnCbsylIlmqLLWC5/QR+a8Wn9CNcN7KXU=";
->    };
->  
-> +  # The following patches are taken from the Debian package
-> +  # See https://salsa.debian.org/med-team/dcmtk
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://salsa.debian.org/med-team/dcmtk/-/raw/master/debian/patches/01_dcmtk_3.6.0-1.patch";
-
-Thanks, fixed!
+Merged into release-24.11 as aa00ae9dbcdb5abbef94392efdaa5ad9f02177db.

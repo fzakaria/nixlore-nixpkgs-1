@@ -1,30 +1,50 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] buildPythonPackage: remove obsolete lib inheritance
-Date: Sun, 02 Mar 2025 18:46:30 +0000
-Message-ID: <386449.patch.2aa22b5edc43@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] buildPythonPackage: sort lib inheritance
+Date: Sun, 02 Mar 2025 18:46:31 +0000
+Message-ID: <386449.patch.f2cbc7da9e07@nixpkgs.nixlore.dev>
 In-Reply-To: <386449@nixpkgs.nixlore.dev>
 References: <386449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386449/commits/2aa22b5edc43cf04051610c81802e41602a2c9c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386449/commits/f2cbc7da9e0786d2c31fd6e8df2e771510c4b7ca
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/python/mk-python-derivation.nix | 1 -
- 1 file changed, 1 deletion(-)
+ .../interpreters/python/mk-python-derivation.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 09420fe778b0..db8fcbb027e2 100644
+index db8fcbb027e2..aefdd4aa11fb 100644
 --- a/pkgs/development/interpreters/python/mk-python-derivation.nix
 +++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -42,7 +42,6 @@ let
-     optionals
-     optionalAttrs
+@@ -33,19 +33,19 @@ let
+   inherit (builtins) unsafeGetAttrPos;
+   inherit (lib)
+     elem
+-    optionalString
+-    max
+-    stringLength
++    extendDerivation
+     fixedWidthString
+     getName
+-    optional
+-    optionals
+-    optionalAttrs
      hasSuffix
--    escapeShellArgs
-     extendDerivation
+-    extendDerivation
      head
-     splitString
+-    splitString
+     isBool
++    max
++    optional
++    optionalAttrs
++    optionals
++    optionalString
++    splitString
++    stringLength
+     ;
+ 
+   leftPadName =

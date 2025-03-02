@@ -1,41 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-analyzer-unwrapped: 2025-02-10 -> 2025-02-24
-Date: Sun, 02 Mar 2025 02:40:56 +0000
-Message-ID: <386295.patch.dd66961340c5@nixpkgs.nixlore.dev>
-In-Reply-To: <386295@nixpkgs.nixlore.dev>
-References: <386295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/ISSUE_TEMPLATE: Improve module request form
+Date: Sun, 02 Mar 2025 02:41:08 +0000
+Message-ID: <386288.rc1976527794@nixpkgs.nixlore.dev>
+In-Reply-To: <386288.patch.b2a7c5d9d13e@nixpkgs.nixlore.dev>
+References: <386288@nixpkgs.nixlore.dev> <386288.patch.b2a7c5d9d13e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386295/commits/dd66961340c5f8598d0540eec81e5b96a7129438
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386288#discussion_r1976527794
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/.github/ISSUE_TEMPLATE/07_module_request.yml b/.github/ISSUE_TEMPLATE/07_module_request.yml
+> @@ -19,27 +19,10 @@ body:
+>          Welcome to Nixpkgs. Please replace the **`Module Request: nixos/MODULENAME`** template above with the correct module name (As seen in the [NixOS Option Search](https://search.nixos.org/options)).
+>  
+>          > [!TIP]
+> -        > For instance, if you were filing a request against the missing `hello` module, your title would be as follows:
+> -        > `Module Request: nixos/hello`
+> +        > For instance, if you were filing a request for a new `services.hello` / `programs.hello` / `hardware.hello` module, your title would be as follows:
 
-diff --git a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
-index a67cbe9eefd4..2cf340190495 100644
---- a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
-+++ b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
-@@ -12,15 +12,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rust-analyzer-unwrapped";
--  version = "2025-02-10";
-+  version = "2025-02-24";
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-rxdXbILDMi9YFMurhELThVKwn9EZYjCrvAB0vo36OGY=";
-+  cargoHash = "sha256-Cu9phpGE2OIRG9HwvXBvU03cTBdo7GdWvS1baqxhFxo=";
- 
-   src = fetchFromGitHub {
-     owner = "rust-lang";
-     repo = "rust-analyzer";
-     rev = version;
--    hash = "sha256-YUdM2yZzQIbakgc2LdVmkgJMYTqeTu3YdWGgFfiZiTg=";
-+    hash = "sha256-eKQ7aBkNvF5AhUpyJ1cW450jxomZ4gTIaYir5qsNl7Y=";
-   };
- 
-   cargoBuildFlags = [
+I intentionally omitted the `{services,programs,hardware}` categories because it's simply not scalable to add them here. There's also `appstream`, `boot`, `colours`, `console`, `containers`, `documentation`, `ec2`, `environment`, `fileSystems`, `fonts`, `gtk`, `i18n`, `image`, `networking`, `nix`, `nixops`, `nixpkgs`, `oci`, `openstack`, `power`, `powerManagement`, `qt`, `security`, `sound`, `specialisation`, `swapDevices`, `system`, `systemd`, `time`, `users`, `virtualisation`, `xdg`, `zramSwap` and a few internal categories. Adding them here is not feasible, so most PRs/Issues opt for a simple `nixos/MODULENAME` template instead.

@@ -1,27 +1,15 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.jinjax: init at 0.48
-Date: Sun, 02 Mar 2025 02:35:09 +0000
-Message-ID: <384432.rc1976526988@nixpkgs.nixlore.dev>
-In-Reply-To: <384432.rc1976485005@nixpkgs.nixlore.dev>
-References: <384432@nixpkgs.nixlore.dev> <384432.rc1976485005@nixpkgs.nixlore.dev>
+Date: Sun, 02 Mar 2025 02:35:32 +0000
+Message-ID: <384432.c2692523119@nixpkgs.nixlore.dev>
+In-Reply-To: <384432@nixpkgs.nixlore.dev>
+References: <384432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384432#discussion_r1976526988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384432#issuecomment-2692523119
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jinjax/default.nix b/pkgs/development/python-modules/jinjax/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +  dependencies = [
-> +    jinja2
-> +    markupsafe
-> +  ];
-> +
-> +  pythonImportsCheck = [ "jinjax" ];
-> +
-
-There aren't any in the repo. Not sure what to do.
+Gonna just close this. I don't need it, was just trying to be helpful. If someone needs it, feel free to use this as a base.

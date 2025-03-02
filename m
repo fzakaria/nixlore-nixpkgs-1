@@ -1,27 +1,27 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] util-linux: add cryptsetup support
-Date: Sun, 02 Mar 2025 07:23:02 +0000
-Message-ID: <386257.rc1976558451@nixpkgs.nixlore.dev>
-In-Reply-To: <386257.rc1976551529@nixpkgs.nixlore.dev>
-References: <386257@nixpkgs.nixlore.dev> <386257.rc1976551529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/h2o: add simple listen.host setting, add example
+Date: Sun, 02 Mar 2025 07:30:11 +0000
+Message-ID: <386318.rc1976559454@nixpkgs.nixlore.dev>
+In-Reply-To: <386318.rc1976552642@nixpkgs.nixlore.dev>
+References: <386318@nixpkgs.nixlore.dev> <386318.rc1976552642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386257#discussion_r1976558451
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386318#discussion_r1976559454
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
-> @@ -113,17 +128,21 @@ stdenv.mkDerivation rec {
+> diff --git a/nixos/modules/services/web-servers/h2o/default.nix b/nixos/modules/services/web-servers/h2o/default.nix
+> @@ -278,6 +284,16 @@ in
 > [...]
-> -  ] ++ lib.optionals translateManpages [ po4a ];
-> +  nativeBuildInputs =
-> +    [
-> +      pkg-config
-> +      installShellFiles
-> +    ]
-> +    ++ lib.optionals translateManpages [ po4a ]
-> +    ++ lib.optionals (cryptsetupSupport == "dlopen") [ cryptsetup ];
+>  
+> +      defaultListenHost = mkOption {
+> +        type = types.nullOr types.nonEmptyStr;
+> +        default = null;
+> +        example = "0.0.0.0";
+> +        description = ''
+> +          Adds this to all listen.host blocks by default. Useful for using
+> +          `0.0.0.0` to expose all virtual hosts to the internet.
 
-Same as other comment.
+I was able to do another block with `ip6-loopback` as a host.

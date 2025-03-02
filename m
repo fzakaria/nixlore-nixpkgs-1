@@ -1,27 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualgl: fix library paths that were preventing it from working
-Date: Sun, 02 Mar 2025 20:25:51 +0000
-Message-ID: <385418.rc1976708748@nixpkgs.nixlore.dev>
-In-Reply-To: <385418.patch.e0bfd0e3d286@nixpkgs.nixlore.dev>
-References: <385418@nixpkgs.nixlore.dev> <385418.patch.e0bfd0e3d286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.soco: 0.30.8 -> 0.30.9
+Date: Sun, 02 Mar 2025 20:26:11 +0000
+Message-ID: <385528.merged.1740947171@nixpkgs.nixlore.dev>
+In-Reply-To: <385528@nixpkgs.nixlore.dev>
+References: <385528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385418#discussion_r1976708748
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385528
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/virtualgl/default.nix b/pkgs/tools/X11/virtualgl/default.nix
-> @@ -3,20 +3,37 @@
-> [...]
-> +  nativeBuildInputs = [ makeWrapper ];
->  
->    buildCommand =
->      ''
->        mkdir -p $out/bin
->        for i in ${virtualglLib}/bin/* ${virtualglLib}/bin/.vglrun*; do
->          ln -s "$i" $out/bin
-> +
-
-Why add blank line here?
+Merged into home-assistant as d59b58760b4219abe8d7fca0c1f692fec0a48c0a.

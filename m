@@ -1,58 +1,65 @@
-From: "nialov" <nikolasovaskainen@gmail.com>
+From: "acuteaangle" <acuteaangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ytdl-sub: add tests
-Date: Sun, 02 Mar 2025 11:22:45 +0000
-Message-ID: <386356.patch.6423ba3df4e7@nixpkgs.nixlore.dev>
-In-Reply-To: <386356@nixpkgs.nixlore.dev>
-References: <386356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dvrescue: init at 24.07
+Date: Sun, 02 Mar 2025 11:27:22 +0000
+Message-ID: <386357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386356/commits/6423ba3df4e751ee5c9ff3035d9331036261a031
-X-GitHub-Login: nialov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386357
+X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yt/ytdl-sub/package.nix | 27 ++++++++++++++++++++++++++-
- 1 file changed, 26 insertions(+), 1 deletion(-)
+### This is a draft. While the package builds on my main system, I have not yet tested the functionality of all included programs.
 
-diff --git a/pkgs/by-name/yt/ytdl-sub/package.nix b/pkgs/by-name/yt/ytdl-sub/package.nix
-index 9f9a61240a0a..14d3eca819df 100644
---- a/pkgs/by-name/yt/ytdl-sub/package.nix
-+++ b/pkgs/by-name/yt/ytdl-sub/package.nix
-@@ -42,9 +42,34 @@ python3Packages.buildPythonApplication rec {
-     "--set YTDL_SUB_FFPROBE_PATH ${lib.getExe' ffmpeg "ffprobe"}"
-   ];
- 
--  nativeCheckInputs = [ versionCheckHook ];
-+  nativeCheckInputs = [ versionCheckHook python3Packages.pytestCheckHook ];
-   versionCheckProgramArg = "--version";
- 
-+  preCheck = ''
-+    export YTDL_SUB_FFMPEG_PATH="${lib.getExe' ffmpeg "ffmpeg"}"
-+    export YTDL_SUB_FFPROBE_PATH="${lib.getExe' ffmpeg "ffprobe"}"
-+  '';
-+
-+  disabledTests = [
-+    "test_cli_dl_command"
-+    "TestPrebuiltTvShowCollectionPresets"
-+    "TestPrebuiltTVShowPresets"
-+    "TestPrebuiltMusicVideoPresets"
-+    "test_presets_run"
-+    "test_chapters_from_comments"
-+    "test_file_convert_custom_args"
-+    "test_download_archive_migration"
-+    "test_empty_info_json_and_thumb"
-+    "test_missing_thumbnail"
-+    "test_logger_can_be_cleaned_during_execution"
-+  ];
-+
-+  pytestFlagsArray = [
-+    # According to documentation, e2e tests can be flaky:
-+    # "This checksum can be inaccurate for end-to-end tests"
-+    "--ignore=tests/e2e"
-+  ];
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+***
+This PR adds [dvrescue](https://www.mipops.org/dvrescue/), a tool for transferring videos from DV tapes to a computer, with the ability to check for errors and retry portions of the tape.
+
+Homepage URL:
+https://mediaarea.net/DVRescue
+
+Source URL:
+https://github.com/mipops/dvrescue
+
+License:
+[BSD-3-Clause](https://github.com/mipops/dvrescue/blob/main/LICENSE.txt)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+  - [ ] `dvloupe`
+  - [ ] `dvmap`
+  - [ ] `dvpackager`
+  - [ ] `dvplay`
+  - [ ] `dvrescue`
+  - [ ] `dvsampler`
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/386357
+base-commit: 2ffed2bc3d27861b821f9bec127cf51a4dbfabb4

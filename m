@@ -1,17 +1,22 @@
 From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox-bin: update license
-Date: Sun, 02 Mar 2025 09:00:43 +0000
-Message-ID: <385857.c2692631170@nixpkgs.nixlore.dev>
-In-Reply-To: <385857@nixpkgs.nixlore.dev>
-References: <385857@nixpkgs.nixlore.dev>
+Date: Sun, 02 Mar 2025 09:01:27 +0000
+Message-ID: <385857.rc1976575737@nixpkgs.nixlore.dev>
+In-Reply-To: <385857.rc1976367214@nixpkgs.nixlore.dev>
+References: <385857@nixpkgs.nixlore.dev> <385857.rc1976367214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385857#issuecomment-2692631170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385857#discussion_r1976575737
 X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does it allow applying `patchelf` and other tweaks?
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -545,6 +545,13 @@ lib.mapAttrs mkLicense ({
+>      free = false;
+>    };
+>  
+> +  firefox = {
 
-That is really going back to what happened with Iceweasel, which is a discussion I'd rather not reopen right now – I personally don't have enough context for it, at least.
+Inlined.

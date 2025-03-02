@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Naitrate" <Naitrate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taskchampion-sync-server: 0.5.0 -> 0.6.1
-Date: Sun, 02 Mar 2025 03:18:45 +0000
-Message-ID: <386301.patch.ef30363e6739@nixpkgs.nixlore.dev>
-In-Reply-To: <386301@nixpkgs.nixlore.dev>
-References: <386301@nixpkgs.nixlore.dev>
+Subject: Re: unityhub: Vulkan unavailable in projects regardless of forcing it with launch parameters or adjusting project settings
+Date: Sun, 02 Mar 2025 03:18:58 +0000
+Message-ID: <386291.c2692534954@nixpkgs.nixlore.dev>
+In-Reply-To: <386291@nixpkgs.nixlore.dev>
+References: <386291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386301/commits/ef30363e67391ecfd46fccff0d1b9b2cb62b07a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386291#issuecomment-2692534954
+X-GitHub-Login: Naitrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/taskchampion-sync-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Awesome, if you would like, you can go make a PR with this change. If not, I can also do it myself later
 
-diff --git a/pkgs/by-name/ta/taskchampion-sync-server/package.nix b/pkgs/by-name/ta/taskchampion-sync-server/package.nix
-index 3fbbfc52fbae..0341554846e5 100644
---- a/pkgs/by-name/ta/taskchampion-sync-server/package.nix
-+++ b/pkgs/by-name/ta/taskchampion-sync-server/package.nix
-@@ -5,16 +5,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "taskchampion-sync-server";
--  version = "0.5.0";
-+  version = "0.6.1";
-   src = fetchFromGitHub {
-     owner = "GothenburgBitFactory";
-     repo = "taskchampion-sync-server";
-     tag = "v${version}";
--    hash = "sha256-uOlubcQ5LAECvQEqgUR/5aLuDGQrdHy+K6vSapACmoo=";
-+    hash = "sha256-spuTCRsF1uHTTWfOjkMRokZnBhqP53CPAi3WMJB3yq4=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-BOXg6Pjy4lhzdaqJkOLJNGAtX9cWmbN6QEmP0g7D6Qw=";
-+  cargoHash = "sha256-bsB/dPqPmzviHsGA8gtSew2PQdySNzifZ6dhu7XQ8IU=";
- 
-   meta = {
-     description = "Sync server for Taskwarrior 3";
+I tried making a fork of nixpkgs to test this on my own dotfiles setup, but I couldn't get it to work (due to the non-free packages) even if I set the required parameters (Which were ironically already set in my dotfiles), so if you could do the PR, that would be lovely!

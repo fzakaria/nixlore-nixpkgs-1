@@ -1,26 +1,17 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: update license
-Date: Sun, 02 Mar 2025 09:01:44 +0000
-Message-ID: <385857.rc1976575804@nixpkgs.nixlore.dev>
-In-Reply-To: <385857.rc1976366946@nixpkgs.nixlore.dev>
-References: <385857@nixpkgs.nixlore.dev> <385857.rc1976366946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] liblzf: init at 3.6
+Date: Sun, 02 Mar 2025 09:05:44 +0000
+Message-ID: <385666.r2652666657@nixpkgs.nixlore.dev>
+In-Reply-To: <385666@nixpkgs.nixlore.dev>
+References: <385666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385857#discussion_r1976575804
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385666#pullrequestreview-2652666657
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/licenses.nix b/lib/licenses.nix
-> @@ -545,6 +545,13 @@ lib.mapAttrs mkLicense ({
->      free = false;
->    };
->  
-> +  firefox = {
-> +    fullName = "Firefox Terms of Use";
-> +    url = "https://www.mozilla.org/about/legal/terms/firefox/";
-> +    free = false;
-> +    redistributable = false;
+Approved.
 
-Updated to `redistributable = true`.
+Reviewed-by: ghost <ghost@users.noreply.github.com>

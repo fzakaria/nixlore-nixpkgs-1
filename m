@@ -1,88 +1,97 @@
 From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] mangohud: add option to disable waylandSupport
-Date: Sun, 02 Mar 2025 23:21:57 +0000
-Message-ID: <386505.patch.190a9a09c973@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] mangohud: split gamescopeSupport into mangoapp & mangoctl support
+Date: Sun, 02 Mar 2025 23:21:58 +0000
+Message-ID: <386505.patch.8c3eacc220bb@nixpkgs.nixlore.dev>
 In-Reply-To: <386505@nixpkgs.nixlore.dev>
 References: <386505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386505/commits/190a9a09c973fc11fe12f51dd50900a0e354b23f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386505/commits/8c3eacc220bba912d65de5eabf231f472a66ca22
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/mangohud/default.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/tools/graphics/mangohud/default.nix | 35 ++++++++++++------------
+ 1 file changed, 17 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
-index ec4fd440f2c8..28fd1e6971ef 100644
+index 28fd1e6971ef..3b01d01450a7 100644
 --- a/pkgs/tools/graphics/mangohud/default.nix
 +++ b/pkgs/tools/graphics/mangohud/default.nix
-@@ -21,8 +21,8 @@
-   pkg-config,
-   unzip,
-   libX11,
--  libXNVCtrl,
-   wayland,
-+  libXNVCtrl,
-   nlohmann_json,
-   spdlog,
+@@ -28,11 +28,13 @@
    libxkbcommon,
-@@ -30,12 +30,17 @@
+   glew,
    glfw,
-   xorg,
+-  xorg,
++  libXrandr,
    x11Support ? true,
-+  waylandSupport ? true,
+   waylandSupport ? true,
    nvidiaSupport ? true,
-   gamescopeSupport ? true, # build mangoapp and mangohudctl
+-  gamescopeSupport ? true, # build mangoapp and mangohudctl
++  gamescopeSupport ? true,
++  mangoappSupport ? gamescopeSupport,
++  mangohudctlSupport ? gamescopeSupport,
    lowerBitnessSupport ? stdenv.hostPlatform.isx86_64, # Support 32 bit on 64bit
    nix-update-script,
  }:
+@@ -42,7 +44,7 @@ assert lib.assertMsg (
+ ) "either x11Support or waylandSupport should be enabled";
  
-+assert lib.assertMsg (
-+  x11Support || waylandSupport
-+) "either x11Support or waylandSupport should be enabled";
-+
  assert lib.assertMsg (nvidiaSupport -> x11Support) "nvidiaSupport requires x11Support";
- assert lib.assertMsg (gamescopeSupport -> x11Support) "gamescopeSupport requires x11Support";
+-assert lib.assertMsg (gamescopeSupport -> x11Support) "gamescopeSupport requires x11Support";
++assert lib.assertMsg (mangoappSupport -> x11Support) "mangoappSupport requires x11Support";
  
-@@ -163,10 +168,10 @@ stdenv.mkDerivation (finalAttrs: {
+ let
+   # Derived from subprojects/imgui.wrap
+@@ -166,18 +168,15 @@ stdenv.mkDerivation (finalAttrs: {
+     )
+   '';
  
-   mesonFlags =
+-  mesonFlags =
+-    [
+-      "-Duse_system_spdlog=enabled"
+-      "-Dtests=disabled" # amdgpu test segfaults in nix sandbox
+-      (lib.mesonEnable "with_x11" x11Support)
+-      (lib.mesonEnable "with_wayland" waylandSupport)
+-      (lib.mesonEnable "with_xnvctrl" nvidiaSupport)
+-    ]
+-    ++ lib.optionals gamescopeSupport [
+-      "-Dmangoapp=true"
+-      "-Dmangohudctl=true"
+-    ];
++  mesonFlags = [
++    "-Duse_system_spdlog=enabled"
++    "-Dtests=disabled" # amdgpu test segfaults in nix sandbox
++    (lib.mesonEnable "with_x11" x11Support)
++    (lib.mesonEnable "with_wayland" waylandSupport)
++    (lib.mesonEnable "with_xnvctrl" nvidiaSupport)
++    (lib.mesonBool "mangoapp" mangoappSupport)
++    (lib.mesonBool "mangohudctl" mangohudctlSupport)
++  ];
+ 
+   nativeBuildInputs =
      [
--      "-Dwith_wayland=enabled"
-       "-Duse_system_spdlog=enabled"
-       "-Dtests=disabled" # amdgpu test segfaults in nix sandbox
-       (lib.mesonEnable "with_x11" x11Support)
-+      (lib.mesonEnable "with_wayland" waylandSupport)
-       (lib.mesonEnable "with_xnvctrl" nvidiaSupport)
-     ]
-     ++ lib.optionals gamescopeSupport [
-@@ -183,12 +188,11 @@ stdenv.mkDerivation (finalAttrs: {
-       ninja
-       pkg-config
-       unzip
--
--      # Only the headers are used from these packages
--      # The corresponding libraries are loaded at runtime from the app's runpath
--      wayland
-     ]
-+    # Only the headers are used from these packages
-+    # The corresponding libraries are loaded at runtime from the app's runpath
-     ++ lib.optional x11Support libX11
-+    ++ lib.optional waylandSupport wayland
-     ++ lib.optional nvidiaSupport libXNVCtrl;
- 
-   buildInputs =
-@@ -196,8 +200,8 @@ stdenv.mkDerivation (finalAttrs: {
-       dbus
-       nlohmann_json
+@@ -202,10 +201,10 @@ stdenv.mkDerivation (finalAttrs: {
        spdlog
--      libxkbcommon # required by x11 or wayland support
      ]
-+    ++ lib.optional (x11Support || waylandSupport) libxkbcommon
-     ++ lib.optionals gamescopeSupport [
+     ++ lib.optional (x11Support || waylandSupport) libxkbcommon
+-    ++ lib.optionals gamescopeSupport [
++    ++ lib.optionals mangoappSupport [
        glew
        glfw
+-      xorg.libXrandr
++      libXrandr
+     ];
+ 
+   doCheck = true;
+@@ -241,7 +240,7 @@ stdenv.mkDerivation (finalAttrs: {
+       addDriverRunpath "$out/lib/mangohud/libMangoHud.so"
+       patchelf --add-rpath ${libXNVCtrl}/lib "$out/lib/mangohud/libMangoHud.so"
+     ''
+-    + lib.optionalString gamescopeSupport ''
++    + lib.optionalString mangoappSupport ''
+       addDriverRunpath "$out/bin/mangoapp"
+     '';
+ 

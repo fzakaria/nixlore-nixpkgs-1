@@ -1,47 +1,54 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] curv: 0.5-unstable-2025-01-06 -> 0.5-unstable-2025-01-20
-Date: Sun, 02 Mar 2025 21:11:52 +0000
-Message-ID: <386478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] curv: 0.5-unstable-2025-01-06 -> 0.5-unstable-2025-01-20
+Date: Sun, 02 Mar 2025 21:11:53 +0000
+Message-ID: <386478.patch.e46f7b3ec86d@nixpkgs.nixlore.dev>
+In-Reply-To: <386478@nixpkgs.nixlore.dev>
+References: <386478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386478/commits/e46f7b3ec86dbfd1d51842c7f049283b0f2a22b8
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://hydra.nixos.org/build/290592433
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cu/curv/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386478
-base-commit: d7fde720f41c373dafd38f6b7d2528f1a97763ab
+diff --git a/pkgs/by-name/cu/curv/package.nix b/pkgs/by-name/cu/curv/package.nix
+index ae6d0b8f3ac7..bb1d3bc3ca4e 100644
+--- a/pkgs/by-name/cu/curv/package.nix
++++ b/pkgs/by-name/cu/curv/package.nix
+@@ -15,18 +15,19 @@
+   xorg,
+   ilmbase,
+   llvmPackages,
++  unstableGitUpdater,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "curv";
+-  version = "0.5-unstable-2025-01-06";
++  version = "0.5-unstable-2025-01-20";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "doug-moen";
+     repo = "curv";
+-    rev = "a496d98459b65d15feae8e69036944dafb7ec26e";
+-    hash = "sha256-2pe76fBU78xRvHxol8O1xv0bBVwbpKDVPLQqqUCTO0Y=";
++    rev = "ef082c6612407dd8abce06015f9a16b1ebf661b8";
++    hash = "sha256-BGL07ZBA+ao3fg3qp56sVTe+3tM2SOp8TGu/jF7SVlM=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -70,6 +71,8 @@ stdenv.mkDerivation rec {
+     runHook postInstallCheck
+   '';
+ 
++  passthru.updateScript = unstableGitUpdater { };
++
+   meta = with lib; {
+     description = "2D and 3D geometric modelling programming language for creating art with maths";
+     homepage = "https://codeberg.org/doug-moen/curv";

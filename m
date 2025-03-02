@@ -1,19 +1,27 @@
-From: "mackereldev" <mackereldev@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdragon-docker: init at 12.0.4
-Date: Sun, 02 Mar 2025 06:45:24 +0000
-Message-ID: <386309.c2692587393@nixpkgs.nixlore.dev>
-In-Reply-To: <386309@nixpkgs.nixlore.dev>
-References: <386309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/h2o: add simple listen.host setting, add example
+Date: Sun, 02 Mar 2025 06:47:23 +0000
+Message-ID: <386318.rc1976553925@nixpkgs.nixlore.dev>
+In-Reply-To: <386318.rc1976552642@nixpkgs.nixlore.dev>
+References: <386318@nixpkgs.nixlore.dev> <386318.rc1976552642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386309#issuecomment-2692587393
-X-GitHub-Login: mackereldev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386318#discussion_r1976553925
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can you replicate this behavior in a non-nixos system?
+> diff --git a/nixos/modules/services/web-servers/h2o/default.nix b/nixos/modules/services/web-servers/h2o/default.nix
+> @@ -278,6 +284,16 @@ in
+> [...]
+>  
+> +      defaultListenHost = mkOption {
+> +        type = types.nullOr types.nonEmptyStr;
+> +        default = null;
+> +        example = "0.0.0.0";
+> +        description = ''
+> +          Adds this to all listen.host blocks by default. Useful for using
+> +          `0.0.0.0` to expose all virtual hosts to the internet.
 
-I've never set up Nix in a non-nixos system, so it may take me some time to test it properly, but I'm happy to do so.
-
-I forgot to mention: so far, testing of .z64 files produced by `libdragon-docker` has been done in [ares](https://github.com/ares-emulator/ares). The compiled ROMs seem to work as expected. I've also tested that `disasm` works, and since `ares` manages to run the .z64 file just fine, I'm inclined to believe that the output of `disasm` is at least passable. There may be a way to properly test its output, but I don't expect it to be incorrect given the context.
+Ugh. Normally `::` binds on both v4 and V6, but maybe `[::]` might be needed. It would help a lot to link to the docs of the directive we're setting here.

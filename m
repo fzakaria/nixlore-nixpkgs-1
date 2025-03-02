@@ -1,27 +1,30 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mwxml: 0.3.4 -> 0.3.5
-Date: Sat, 01 Mar 2025 14:11:01 +0000
-Message-ID: <381522.rc1976427083@nixpkgs.nixlore.dev>
-In-Reply-To: <381522.rc1976426315@nixpkgs.nixlore.dev>
-References: <381522@nixpkgs.nixlore.dev> <381522.rc1976426315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mullvad,mullvad-vpn : 2025.2 -> 2025.3
+Date: Sun, 02 Mar 2025 00:39:36 +0000
+Message-ID: <381541.c2692491378@nixpkgs.nixlore.dev>
+In-Reply-To: <381541@nixpkgs.nixlore.dev>
+References: <381541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381522#discussion_r1976427083
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381541#issuecomment-2692491378
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mwxml/default.nix b/pkgs/development/python-modules/mwxml/default.nix
-> @@ -12,23 +11,14 @@
-> [...]
-> +    hash = "sha256-K/5c6BfX2Jo/jcKhCa3hCQ8PtWzqSFZ8xFqe1R/CSEs=";
->    };
->  
-> -  patches = [
-> -    # https://github.com/mediawiki-utilities/python-mwxml/pull/21
-> -    (fetchpatch2 {
-> -      name = "nose-to-pytest.patch";
-> -      url = "https://github.com/mediawiki-utilities/python-mwxml/compare/2b477be6aa9794064d03b5be38c7759d1570488b...71bbfd2b309e0720a34a4e783b71169aebc571ef.patch";
+Builds are failing: https://hydra.nixos.org/eval/1812612?filter=mullvad&compare=1812546&full=
+```
+ > Submodule path 'wireguard-go-rs/libwg/wireguard-go': checked out '209814b584985679d7602387e6402b3a30b03014'
+ > Submodule 'maybenot' (https://github.com/mullvad/maybenot) registered for path 'wireguard-go-rs/libwg/wireguard-go/maybenot'               
+ > Cloning into '/nix/store/kx51xnfkhv141v4mpq7x0fkjjxch55dy-source/wireguard-go-rs/libwg/wireguard-go/maybenot'...                                                                                                                                 
+ > remote: Enumerating objects: 63, done.
+ > remote: Counting objects: 100% (63/63), done.                                                                       
+ > remote: Compressing objects: 100% (58/58), done.
+ > remote: Total 63 (delta 4), reused 28 (delta 1), pack-reused 0 (from 0)
+ > Receiving objects: 100% (63/63), 202.33 KiB | 430.00 KiB/s, done.
+ > Resolving deltas: 100% (4/4), done.
+ > Submodule path 'wireguard-go-rs/libwg/wireguard-go/maybenot': checked out 'd40056adfa854d86e1d515d56e9a703090e2473c' 
+ > Cloning into '/nix/store/kx51xnfkhv141v4mpq7x0fkjjxch55dy-source/dist-assets/binaries/apisocks5'...
+ > fatal: could not read Username for 'https://github.com': No such device or address
 
-Or rather, not use fetchpatch2 at all with these `compare`-based patches. Since they do not support full_index=1.
+```

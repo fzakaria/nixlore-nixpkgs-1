@@ -1,15 +1,24 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: avoid error about RO filesystem
-Date: Sun, 02 Mar 2025 21:04:40 +0000
-Message-ID: <386475.c2692907474@nixpkgs.nixlore.dev>
-In-Reply-To: <386475@nixpkgs.nixlore.dev>
-References: <386475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.13.2 -> 0.13.4
+Date: Sun, 02 Mar 2025 21:04:47 +0000
+Message-ID: <386411.rc1976717881@nixpkgs.nixlore.dev>
+In-Reply-To: <386411.rc1976717376@nixpkgs.nixlore.dev>
+References: <386411@nixpkgs.nixlore.dev> <386411.rc1976717376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386475#issuecomment-2692907474
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386411#discussion_r1976717881
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to not work well yet, I'll investigate further.
+> diff --git a/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix b/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
+> @@ -11,7 +11,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
+>      name = "tinymist";
+>      publisher = "myriad-dreamin";
+>      inherit (tinymist) version;
+> -    hash = "sha256-xdpu2dL6DQy1B6NqinTrW0DccEhsacAfYlu17rTexk0=";
+> +    hash = "";
+
+Yes, it was not yet available.
+Now it it.

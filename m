@@ -1,49 +1,87 @@
-From: "mikitsu" <mikitsu@users.noreply.github.com>
+From: "mikitsu" <srht@mikitsu.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/users-groups: don't allocate coinciding subuid ranges with autoSubUidGidRange
-Date: Sun, 02 Mar 2025 22:52:17 +0000
-Message-ID: <386501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/users-groups: don't allocate coinciding subuid ranges with autoSubUidGidRange
+Date: Sun, 02 Mar 2025 22:52:18 +0000
+Message-ID: <386501.patch.46600598f134@nixpkgs.nixlore.dev>
+In-Reply-To: <386501@nixpkgs.nixlore.dev>
+References: <386501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386501/commits/46600598f1344d4c5029a883103b0b4bd1728235
 X-GitHub-Login: mikitsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, when adding a new user when at least two users already exist, this new user was assigned the same subuid range as the second existing user.
-
-The removal of `$used->{$id} = 1;` from `allocId` is necessary since `allocSubUid` is called unconditionally for auto-allocated subuids, while uid/gid assignments do not call `alloc*` for existing ids. As it's purpose is, as far as i can determine, to avoid repeated calls to `getpwuid` / `getgrgid`, this shouldn't have much of an impact (only when adding more than one user/group at a time).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Previously, when adding a new user when at least two users already exist,
+this new user was assigned the same subuid range as the second existing user.
 ---
+ nixos/modules/config/update-users-groups.pl | 21 ++++++++-------------
+ 1 file changed, 8 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386501
-base-commit: 15c8e11398e855d5dd9ac4a134154663b6a9a016
+diff --git a/nixos/modules/config/update-users-groups.pl b/nixos/modules/config/update-users-groups.pl
+index a2be448d625b..d4cbce1fa662 100644
+--- a/nixos/modules/config/update-users-groups.pl
++++ b/nixos/modules/config/update-users-groups.pl
+@@ -54,15 +54,14 @@ sub dry_print {
+ # Functions for allocating free GIDs/UIDs. FIXME: respect ID ranges in
+ # /etc/login.defs.
+ sub allocId {
+-    my ($used, $prevUsed, $idMin, $idMax, $up, $getid) = @_;
+-    my $id = $up ? $idMin : $idMax;
++    my ($used, $prevUsed, $idMin, $idMax, $delta, $getid) = @_;
++    my $id = $delta > 0 ? $idMin : $idMax;
+     while ($id >= $idMin && $id <= $idMax) {
+         if (!$used->{$id} && !$prevUsed->{$id} && !defined &$getid($id)) {
+             $used->{$id} = 1;
+             return $id;
+         }
+-        $used->{$id} = 1;
+-        if ($up) { $id++; } else { $id--; }
++        $id += $delta;
+     }
+     die "$0: out of free UIDs or GIDs\n";
+ }
+@@ -77,19 +76,19 @@ sub allocGid {
+         $gidsUsed{$prevGid} = 1;
+         return $prevGid;
+     }
+-    return allocId(\%gidsUsed, \%gidsPrevUsed, 400, 999, 0, sub { my ($gid) = @_; getgrgid($gid) });
++    return allocId(\%gidsUsed, \%gidsPrevUsed, 400, 999, -1, sub { my ($gid) = @_; getgrgid($gid) });
+ }
+ 
+ sub allocUid {
+     my ($name, $isSystemUser) = @_;
+-    my ($min, $max, $up) = $isSystemUser ? (400, 999, 0) : (1000, 29999, 1);
++    my ($min, $max, $delta) = $isSystemUser ? (400, 999, -1) : (1000, 29999, 1);
+     my $prevUid = $uidMap->{$name};
+     if (defined $prevUid && $prevUid >= $min && $prevUid <= $max && !defined $uidsUsed{$prevUid}) {
+         dry_print("reviving", "would revive", "user '$name' with UID $prevUid");
+         $uidsUsed{$prevUid} = 1;
+         return $prevUid;
+     }
+-    return allocId(\%uidsUsed, \%uidsPrevUsed, $min, $max, $up, sub { my ($uid) = @_; getpwuid($uid) });
++    return allocId(\%uidsUsed, \%uidsPrevUsed, $min, $max, $delta, sub { my ($uid) = @_; getpwuid($uid) });
+ }
+ 
+ # Read the declared users/groups
+@@ -336,18 +335,14 @@ sub allocSubUid {
+     my ($name, @rest) = @_;
+ 
+     # TODO: No upper bounds?
+-    my ($min, $max, $up) = (100000, 100000 * 100, 1);
++    my ($min, $max, $delta) = (100000, 100000 + 100 * 65536, 65536);
+     my $prevId = $subUidMap->{$name};
+     if (defined $prevId && !defined $subUidsUsed{$prevId}) {
+         $subUidsUsed{$prevId} = 1;
+         return $prevId;
+     }
+ 
+-    my $id = allocId(\%subUidsUsed, \%subUidsPrevUsed, $min, $max, $up, sub { my ($uid) = @_; getpwuid($uid) });
+-    my $offset = $id - 100000;
+-    my $count = $offset * 65536;
+-    my $subordinate = 100000 + $count;
+-    return $subordinate;
++    return allocId(\%subUidsUsed, \%subUidsPrevUsed, $min, $max, $delta, sub { undef });
+ }
+ 
+ my @subGids;

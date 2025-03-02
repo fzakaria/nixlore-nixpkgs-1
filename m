@@ -1,15 +1,15 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Init Mobsql, Mobroute and Transito, and update Mepo
-Date: Tue, 18 Feb 2025 09:12:52 +0000
-Message-ID: <335613.c2665024867@nixpkgs.nixlore.dev>
-In-Reply-To: <335613@nixpkgs.nixlore.dev>
-References: <335613@nixpkgs.nixlore.dev>
+Subject: Re: Package request: OwOCR
+Date: Sun, 02 Mar 2025 11:16:24 +0000
+Message-ID: <335668.c2692681923@nixpkgs.nixlore.dev>
+In-Reply-To: <335668@nixpkgs.nixlore.dev>
+References: <335668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335613#issuecomment-2665024867
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335668#issuecomment-2692681923
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, and I'm glad to hear it's working again.
+PR: #335869

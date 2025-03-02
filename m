@@ -1,17 +1,26 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [24.11] otb: init at 9.0.0
-Date: Sun, 02 Mar 2025 22:32:37 +0000
-Message-ID: <386032.c2692942497@nixpkgs.nixlore.dev>
-In-Reply-To: <386032@nixpkgs.nixlore.dev>
-References: <386032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] video2x: init at 6.4.0
+Date: Sun, 02 Mar 2025 22:36:26 +0000
+Message-ID: <385636.c2692944287@nixpkgs.nixlore.dev>
+In-Reply-To: <385636@nixpkgs.nixlore.dev>
+References: <385636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386032#issuecomment-2692942497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385636#issuecomment-2692944287
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is just a backport of [OTB 9.0.0](https://github.com/NixOS/nixpkgs/pull/325630) as OTB is broken in unstable branch and until [PR](https://github.com/NixOS/nixpkgs/pull/383071) is merged we don't have a working version for OTB so backporting to stable version branch as it seems to build fine.
+## `nixpkgs-review` result
 
-Can the other PR be backported automatically?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385636`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- video2x

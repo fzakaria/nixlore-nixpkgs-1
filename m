@@ -1,236 +1,107 @@
-From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
+From: "SolAstrius" <SolAstrius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: add COSMIC section
-Date: Sun, 02 Mar 2025 15:19:09 +0000
-Message-ID: <386400.patch.4eabe8065548@nixpkgs.nixlore.dev>
-In-Reply-To: <386400@nixpkgs.nixlore.dev>
-References: <386400@nixpkgs.nixlore.dev>
+Subject: Build failure: davinci-resolve
+Date: Sun, 02 Mar 2025 15:25:56 +0000
+Message-ID: <386401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386400/commits/4eabe806554896ea70d1ea1eaf399146b7ad3084
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386401
+X-GitHub-Login: SolAstrius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/cosmic.section.md | 152 +++++++++++++++++++++
- doc/languages-frameworks/index.md          |   1 +
- doc/redirects.json                         |  27 ++++
- 3 files changed, 180 insertions(+)
- create mode 100644 doc/languages-frameworks/cosmic.section.md
+### Nixpkgs version
 
-diff --git a/doc/languages-frameworks/cosmic.section.md b/doc/languages-frameworks/cosmic.section.md
-new file mode 100644
-index 000000000000..9e07985b1295
---- /dev/null
-+++ b/doc/languages-frameworks/cosmic.section.md
-@@ -0,0 +1,152 @@
-+# COSMIC {#sec-language-cosmic}
-+
-+## Packaging COSMIC applications {#ssec-cosmic-packaging}
-+
-+COSMIC (Computer Operating System Main Interface Components) is a desktop environment developed by
-+System76, primarily for the Pop!_OS Linux distribution. Applications in the COSMIC ecosystem are
-+written in Rust and use libcosmic, which builds on the Iced GUI framework. This section explains
-+how to properly package and integrate COSMIC applications within Nix.
-+
-+### libcosmicAppHook {#ssec-cosmic-libcosmic-app-hook}
-+
-+The `libcosmicAppHook` is a setup hook that helps with this by automatically configuring
-+and wrapping applications based on libcosmic. It handles many common requirements like:
-+
-+- Setting up proper linking for libraries that may be dlopen'd by libcosmic/iced apps
-+- Configuring XDG paths for settings schemas, icons, and other resources
-+- Managing Vergen environment variables for build-time information
-+- Setting up Rust linker flags for specific libraries
-+
-+To use the hook, simply add it to your package's `nativeBuildInputs`:
-+
-+```nix
-+{
-+  lib,
-+  rustPlatform,
-+  libcosmicAppHook,
-+}:
-+rustPlatform.buildRustPackage {
-+  # ...
-+  nativeBuildInputs = [ libcosmicAppHook ];
-+  # ...
-+}
-+```
-+
-+### Settings fallback {#ssec-cosmic-settings-fallback}
-+
-+COSMIC applications use libcosmic's UI components, which may need access to theme settings. The
-+`cosmic-settings` package provides default theme settings as a fallback in its `share` directory.
-+By default, `libcosmicAppHook` includes this fallback path in `XDG_DATA_DIRS`, ensuring that COSMIC
-+applications will have access to theme settings even if they aren't available elsewhere in the
-+system.
-+
-+This fallback behavior can be disabled by setting `includeSettings = false` when including the hook:
-+
-+```nix
-+{
-+  lib,
-+  rustPlatform,
-+  libcosmicAppHook,
-+}:
-+let
-+  # Get build-time version of libcosmicAppHook
-+  libcosmicAppHook' = (libcosmicAppHook.__spliced.buildHost or libcosmicAppHook).override {
-+    includeSettings = false;
-+  };
-+in
-+rustPlatform.buildRustPackage {
-+  # ...
-+  nativeBuildInputs = [ libcosmicAppHook' ];
-+  # ...
-+}
-+```
-+
-+Note that `cosmic-settings` is a separate application and not a part of the libcosmic settings
-+system itself. It's included by default in `libcosmicAppHook` only to provide these fallback theme
-+settings.
-+
-+### Icons {#ssec-cosmic-icons}
-+
-+COSMIC applications can use icons from the COSMIC icon theme. While COSMIC applications can build
-+and run without these icons, they would be missing visual elements. The `libcosmicAppHook`
-+automatically includes `cosmic-icons` in the wrapped application's `XDG_DATA_DIRS` as a fallback,
-+ensuring that the application has access to its required icons even if the system doesn't have the
-+COSMIC icon theme installed globally.
-+
-+Unlike the `cosmic-settings` fallback, the `cosmic-icons` fallback cannot be removed or disabled, as
-+it is essential for COSMIC applications to have access to these icons for proper visual rendering.
-+
-+### Runtime Libraries {#ssec-cosmic-runtime-libraries}
-+
-+COSMIC applications built on libcosmic and Iced require several runtime libraries that are dlopen'd
-+rather than linked directly. The `libcosmicAppHook` ensures that these libraries are correctly
-+linked by setting appropriate Rust linker flags. The libraries handled include:
-+
-+- Graphics libraries (EGL, Vulkan)
-+- Input libraries (xkbcommon)
-+- Display server protocols (Wayland, X11)
-+
-+This ensures that the applications will work correctly at runtime, even though they use dynamic
-+loading for these dependencies.
-+
-+### Adding custom wrapper arguments {#ssec-cosmic-custom-wrapper-args}
-+
-+You can pass additional arguments to the wrapper using `libcosmicAppWrapperArgs` in the `preFixup` hook:
-+
-+```nix
-+{
-+  lib,
-+  rustPlatform,
-+  libcosmicAppHook,
-+}:
-+rustPlatform.buildRustPackage {
-+  # ...
-+  preFixup = ''
-+    libcosmicAppWrapperArgs+=(--set-default ENVIRONMENT_VARIABLE VALUE)
-+  '';
-+  # ...
-+}
-+```
-+
-+## Frequently encountered issues {#ssec-cosmic-common-issues}
-+
-+### Setting up Vergen environment variables {#ssec-cosmic-common-issues-vergen}
-+
-+Many COSMIC applications use the Vergen Rust crate for build-time information. The `libcosmicAppHook`
-+automatically sets up the `VERGEN_GIT_COMMIT_DATE` environment variable based on `SOURCE_DATE_EPOCH`
-+to ensure reproducible builds.
-+
-+However, some applications may explicitly require additional Vergen environment variables.
-+Without these properly set, you may encounter build failures with errors like:
-+
-+```
-+>   cargo:rerun-if-env-changed=VERGEN_GIT_COMMIT_DATE
-+>   cargo:rerun-if-env-changed=VERGEN_GIT_SHA
-+>
-+>   --- stderr
-+>   Error: no suitable 'git' command found!
-+> warning: build failed, waiting for other jobs to finish...
-+```
-+
-+While `libcosmicAppHook` handles `VERGEN_GIT_COMMIT_DATE`, you may need to explicitly set other
-+variables. For applications that require these variables, you should set them directly in the
-+package definition:
-+
-+```nix
-+{
-+  lib,
-+  rustPlatform,
-+  libcosmicAppHook,
-+}:
-+rustPlatform.buildRustPackage {
-+  # ...
-+  env = {
-+    VERGEN_GIT_COMMIT_DATE = "2025-01-01";
-+    VERGEN_GIT_SHA = "0000000000000000000000000000000000000000"; # SHA-1 hash of the commit
-+  };
-+  # ...
-+}
-+```
-+
-+Not all COSMIC applications require these variables, but for those that do, setting them explicitly
-+will prevent build failures.
-diff --git a/doc/languages-frameworks/index.md b/doc/languages-frameworks/index.md
-index 50c83ec939bc..a08318540aac 100644
---- a/doc/languages-frameworks/index.md
-+++ b/doc/languages-frameworks/index.md
-@@ -58,6 +58,7 @@ beam.section.md
- bower.section.md
- chicken.section.md
- coq.section.md
-+cosmic.section.md
- crystal.section.md
- cuda.section.md
- cuelang.section.md
-diff --git a/doc/redirects.json b/doc/redirects.json
-index 4757c2672057..a229e00a1ec7 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -62,6 +62,9 @@
-   "sec-build-helper-extendMkDerivation": [
-     "index.html#sec-build-helper-extendMkDerivation"
-   ],
-+  "sec-language-cosmic": [
-+    "index.html#sec-language-cosmic"
-+  ],
-   "sec-modify-via-packageOverrides": [
-     "index.html#sec-modify-via-packageOverrides"
-   ],
-@@ -317,6 +320,30 @@
-   "sec-tools-of-stdenv": [
-     "index.html#sec-tools-of-stdenv"
-   ],
-+  "ssec-cosmic-common-issues": [
-+    "index.html#ssec-cosmic-common-issues"
-+  ],
-+  "ssec-cosmic-common-issues-vergen": [
-+    "index.html#ssec-cosmic-common-issues-vergen"
-+  ],
-+  "ssec-cosmic-custom-wrapper-args": [
-+    "index.html#ssec-cosmic-custom-wrapper-args"
-+  ],
-+  "ssec-cosmic-icons": [
-+    "index.html#ssec-cosmic-icons"
-+  ],
-+  "ssec-cosmic-libcosmic-app-hook": [
-+    "index.html#ssec-cosmic-libcosmic-app-hook"
-+  ],
-+  "ssec-cosmic-packaging": [
-+    "index.html#ssec-cosmic-packaging"
-+  ],
-+  "ssec-cosmic-runtime-libraries": [
-+    "index.html#ssec-cosmic-runtime-libraries"
-+  ],
-+  "ssec-cosmic-settings-fallback": [
-+    "index.html#ssec-cosmic-settings-fallback"
-+  ],
-   "ssec-stdenv-dependencies": [
-     "index.html#ssec-stdenv-dependencies"
-   ],
+- Unstable (25.05)
+
+### Steps to reproduce
+
+  1. Add davinci-resolve to environment.systemPackages in NixOS configuration
+  2. Run sudo nixos-rebuild switch
+
+### Can Hydra reproduce this build failure?
+
+No, Hydra cannot reproduce this build failure.
+
+### Link to Hydra build job
+
+Hydra currently errors out with a 500. I can't check it.
+
+### Relevant log output
+```console
+error: builder for '/nix/store/qngj6araxcam82vzkiyxwbx8m4ai69gn-spidermonkey-128.5.0.drv' failed with exit code 2;
+         last 25 log lines:
+         > In member function 'void JS::Rooted<T>::registerWithRootLists(JS::RootedListHeads&) [with T = JSString*]',
+         >     inlined from 'JS::Rooted<T>::Rooted(const RootingContext&, S&&) [with RootingContext = JSContext*; S = JSString*; T = JSString*]' at
+  /build/firefox-128.5.0/obj/dist/include/js/RootingAPI.h:1184:26,
+         >     inlined from 'bool NewString(JSContext*, unsigned int, JS::Value*)' at
+  /build/firefox-128.5.0/js/src/builtin/TestingFunctions.cpp:3580:49:
+         > /build/firefox-128.5.0/obj/dist/include/js/RootingAPI.h:1151:18: warning: storing the address of local variable 'src' in
+  '((js::StackRootedBase**)MEM[(struct JSContext * const &)&cx])[6]' []
+         >  1151 |     *this->stack = this;
+         >       |     ~~~~~~~~~~~~~^~~~~~
+         > /build/firefox-128.5.0/js/src/builtin/TestingFunctions.cpp: In function 'bool NewString(JSContext*, unsigned int, JS::Value*)':
+         > /build/firefox-128.5.0/js/src/builtin/TestingFunctions.cpp:3580:16: note: 'src' declared here
+         >  3580 |   RootedString src(cx, ToString(cx, args.get(0)));
+         >       |                ^~~
+         > /build/firefox-128.5.0/js/src/builtin/TestingFunctions.cpp:3577:34: note: 'cx' declared here
+         >  3577 | static bool NewString(JSContext* cx, unsigned argc, Value* vp) {
+         >       |                       ~~~~~~~~~~~^~
+         > make[3]: Leaving directory '/build/firefox-128.5.0/obj/js/src'
+         > In file included from Unified_cpp_js_src_jit9.cpp:20:
+         > /build/firefox-128.5.0/js/src/jit/PerfSpewer.cpp: In constructor 'JS::JitOpcodeDictionary::JitOpcodeDictionary()':
+         > /build/firefox-128.5.0/js/src/jit/PerfSpewer.cpp:400:1: note: variable tracking size limit exceeded with '', retrying without
+         >   400 | JS::JitOpcodeDictionary::JitOpcodeDictionary() {
+         >       | ^~
+         > make[3]: Leaving directory '/build/firefox-128.5.0/obj/js/src/jit'
+         > make[2]: *** [/build/firefox-128.5.0/config/recurse.mk:72: js/src/jit/target-objects] Error 2
+         > make[2]: Leaving directory '/build/firefox-128.5.0/obj'
+         > make[1]: *** [/build/firefox-128.5.0/config/recurse.mk:34: compile] Error 2
+         > make[1]: Leaving directory '/build/firefox-128.5.0/obj'
+         > make: *** [/build/firefox-128.5.0/config/rules.mk:361: default] Error 2
+
+  error: 1 dependencies of derivation '/nix/store/7nnzyam888dhlid15bydhd428bya6f4b-gjs-1.82.1.drv' failed to build
+  error: 1 dependencies of derivation '/nix/store/y3njlvy9li0y1w5bxpma8q002dp67l0f-libsecret-0.21.6.drv' failed to build
+  error: 1 dependencies of derivation '/nix/store/86w9jwknrqhlasa8cc8ar2vwnkndaiyj-appimage-run-usr-multi.drv' failed to build
+  error: 1 dependencies of derivation '/nix/store/4440slyvbwk9anp9gdyhs83v5b3hys69-appimage-run-fhs.drv' failed to build
+  error: 1 dependencies of derivation '/nix/store/7czzcskkpskwn62gynid3pifrhf4dzcy-appimage-run-init.drv' failed to build
+  error: 1 dependencies of derivation '/nix/store/ql2im681s1dgjy0b6ziwph1x0iwdxl1x-appimage-run.drv' failed to build
+  error: 1 dependencies of derivation '/nix/store/5bnc1pq68sbfbbhvd82pwlsd48c91q1l-davinci-resolve-19.1.3.drv' failed to build
+  error: 1 dependencies of derivation '/nix/store/615n38nww2xzv7ssnkd4nii7qq3m993x-davinci-resolve-19.1.3.drv' failed to build
+```
+### Additional context
+
+The issue is in the SpiderMonkey 128.5.0 build process, which is a dependency of DaVinci Resolve through the appimage-run chain. The build fails during compilation with what appears to be a compiler error related to variable tracking.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.16, NixOS, 25.05 (Warbler), 25.05.20250227.6313551`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/nix/store/mipgp0fr3zlcihi4x7xb67v47yfxwcwh-source`
+
+### Notify maintainers
+
+@amarshall @jshcmpbll @orivej
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/386401

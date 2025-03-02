@@ -1,60 +1,33 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python312Packages.pytools: add siphash24 support
-Date: Sun, 02 Mar 2025 18:07:02 +0000
-Message-ID: <386440.patch.8cb1bbd47d36@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] c-stdaux: disable tests on darwin
+Date: Sun, 02 Mar 2025 18:07:03 +0000
+Message-ID: <386440.patch.135deed75a76@nixpkgs.nixlore.dev>
 In-Reply-To: <386440@nixpkgs.nixlore.dev>
 References: <386440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386440/commits/8cb1bbd47d36db0e18ddf64e44f5342e7a9ab2de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386440/commits/135deed75a76c9dea5a2a9ba7d36e2037d23a785
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytools/default.nix            | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+ pkgs/by-name/c-/c-stdaux/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pytools/default.nix b/pkgs/development/python-modules/pytools/default.nix
-index af359bda26b2..def5b583843a 100644
---- a/pkgs/development/python-modules/pytools/default.nix
-+++ b/pkgs/development/python-modules/pytools/default.nix
-@@ -8,6 +8,7 @@
-   pytestCheckHook,
-   pythonOlder,
-   typing-extensions,
-+  siphash24,
- }:
- 
- buildPythonPackage rec {
-@@ -31,10 +32,12 @@ buildPythonPackage rec {
- 
-   optional-dependencies = {
-     numpy = [ numpy ];
--    # siphash = [ siphash ];
-+    siphash = [ siphash24 ];
-   };
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ] ++ optional-dependencies.siphash;
- 
-   pythonImportsCheck = [
-     "pytools"
-@@ -42,14 +45,6 @@ buildPythonPackage rec {
-     "pytools.lex"
+diff --git a/pkgs/by-name/c-/c-stdaux/package.nix b/pkgs/by-name/c-/c-stdaux/package.nix
+index 17e04f450087..6f77d3486207 100644
+--- a/pkgs/by-name/c-/c-stdaux/package.nix
++++ b/pkgs/by-name/c-/c-stdaux/package.nix
+@@ -22,7 +22,9 @@ stdenv.mkDerivation rec {
+     ninja
    ];
  
--  disabledTests = [
--    # siphash is not available
--    "test_class_hashing"
--    "test_dataclass_hashing"
--    "test_datetime_hashing"
--    "test_hash_function"
--  ];
--
+-  doCheck = true;
++  # Assertion failed: (false && "!__builtin_constant_p(c_align_to(16, non_constant_expr ? 8 : 16))"),
++  # function test_basic_gnuc, file ../src/test-basic.c, line 548.
++  doCheck = !stdenv.hostPlatform.isDarwin;
+ 
    meta = {
-     description = "Miscellaneous Python lifesavers";
-     homepage = "https://github.com/inducer/pytools/";
+     homepage = "https://github.com/c-util/c-stdaux";

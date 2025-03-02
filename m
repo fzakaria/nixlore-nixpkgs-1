@@ -1,17 +1,26 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.network_cmds: remove obsolete TARGET_OS_* workaround
-Date: Sun, 02 Mar 2025 02:38:59 +0000
-Message-ID: <371312.c2692524025@nixpkgs.nixlore.dev>
-In-Reply-To: <371312@nixpkgs.nixlore.dev>
-References: <371312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uniex: init at 0.1.6
+Date: Sun, 02 Mar 2025 08:04:50 +0000
+Message-ID: <371096.c2692611643@nixpkgs.nixlore.dev>
+In-Reply-To: <371096@nixpkgs.nixlore.dev>
+References: <371096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371312#issuecomment-2692524025
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371096#issuecomment-2692611643
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out only one of these was actually correct, but this builds.
+## `nixpkgs-review` result
 
-@reckenrode Do you know what the static comment was about? This bootstraps fine, but I haven’t tested `pkgsStatic.darwin.network_cmds` yet (spinning up a build now).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 371096`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uniex

@@ -1,26 +1,24 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: 25.1.0 -> 25.3.1
-Date: Sun, 02 Mar 2025 12:57:36 +0000
-Message-ID: <386354.c2692719425@nixpkgs.nixlore.dev>
-In-Reply-To: <386354@nixpkgs.nixlore.dev>
-References: <386354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/h2o: add simple listen.host setting, add example
+Date: Sun, 02 Mar 2025 13:04:23 +0000
+Message-ID: <386318.rc1976623107@nixpkgs.nixlore.dev>
+In-Reply-To: <386318.rc1976610856@nixpkgs.nixlore.dev>
+References: <386318@nixpkgs.nixlore.dev> <386318.rc1976610856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386354#issuecomment-2692719425
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386318#discussion_r1976623107
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/web-servers/h2o/vhost-options.nix b/nixos/modules/services/web-servers/h2o/vhost-options.nix
+> @@ -57,7 +58,8 @@ in
+>                  config.services.h2o.defaultHTTPListenPort
+>                '';
+>                description = ''
+> -                Override the default HTTP port for this virtual host.
+> +                Override the default HTTP port for this virtual host. See
+> +                <https://h2o.examp1e.net/configure/base_directives.html#listen>.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 386354`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- actual-server
+This is _just_ the port (`hosts.<name>.listen.port`). Since ACME & TLS UX requires setting ports up for users, it’s valuable to have ports separated & folded into `settings` or `hosts.<name>.settings` & is also used to derive the `host.<name>` name (`acme.test:443`).

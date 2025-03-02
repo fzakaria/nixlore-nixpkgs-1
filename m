@@ -1,39 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lutris-unwrapped: 0.5.18 -> 0.5.19
-Date: Sun, 02 Mar 2025 00:18:40 +0000
-Message-ID: <386261.patch.877913aaac0e@nixpkgs.nixlore.dev>
-In-Reply-To: <386261@nixpkgs.nixlore.dev>
-References: <386261@nixpkgs.nixlore.dev>
+Subject: Package request: unleashed-recompiled
+Date: Sun, 02 Mar 2025 00:20:27 +0000
+Message-ID: <386262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386261/commits/877913aaac0e222847c45d92c2ae9f6ed2e827da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386262
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/lutris/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
-index ecd4d2c1c6a0..49329d9bbf0f 100644
---- a/pkgs/applications/misc/lutris/default.nix
-+++ b/pkgs/applications/misc/lutris/default.nix
-@@ -74,13 +74,13 @@ let
- in
- buildPythonApplication rec {
-   pname = "lutris-unwrapped";
--  version = "0.5.18";
-+  version = "0.5.19";
- 
-   src = fetchFromGitHub {
-     owner = "lutris";
-     repo = "lutris";
--    rev = "v${version}";
--    hash = "sha256-dI5hqWBWrOGYUEM9Mfm7bTh7BEc4e+T9gJeiZ3BiqmE=";
-+    tag = "v${version}";
-+    hash = "sha256-CAXKnx5+60MITRM8enkYgFl5ZKM6HCXhCYNyG7kHhuQ=";
-   };
- 
-   nativeBuildInputs = [
+An unofficial PC port of the Xbox 360 version of Sonic Unleashed created through the process of static recompilation.
+
+### Upstream homepage
+
+https://github.com/hedge-dev/UnleashedRecomp
+
+### Source URL
+
+https://github.com/hedge-dev/UnleashedRecomp
+
+### License
+
+GPLv3
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/386262

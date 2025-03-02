@@ -1,13 +1,13 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] video2x: init at 6.4.0
-Date: Sun, 02 Mar 2025 19:11:08 +0000
-Message-ID: <385636.rc1976695119@nixpkgs.nixlore.dev>
+Date: Sun, 02 Mar 2025 19:11:49 +0000
+Message-ID: <385636.rc1976695263@nixpkgs.nixlore.dev>
 In-Reply-To: <385636.rc1976693378@nixpkgs.nixlore.dev>
 References: <385636@nixpkgs.nixlore.dev> <385636.rc1976693378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385636#discussion_r1976695119
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385636#discussion_r1976695263
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-tlRLUSmPz4H81TGkvcEUsJeQbxi+CRaQhCKmUl0JZi4=";
 > +  };
 
-Is there a way to fetch submodules partially, i.e. I would only need those lib*-ncnn-vulkan repos?
+Not that I'm aware of.

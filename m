@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] otb: fix build for unstable branch
-Date: Sun, 02 Mar 2025 19:31:16 +0000
-Message-ID: <383071.merged.1740943876@nixpkgs.nixlore.dev>
-In-Reply-To: <383071@nixpkgs.nixlore.dev>
-References: <383071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfsprogs: 6.12.0 -> 6.13.0
+Date: Sun, 02 Mar 2025 19:50:18 +0000
+Message-ID: <383151.c2692877912@nixpkgs.nixlore.dev>
+In-Reply-To: <383151@nixpkgs.nixlore.dev>
+References: <383151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383071
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383151#issuecomment-2692877912
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51037fd434106266567884332a9d94635c5ab87e.
+More specifically, breaks the build for any 32-bit platform.
+Chimera has a patch for this: https://github.com/chimera-linux/cports/blob/master/main/xfsprogs/patches/32bit-build.patch

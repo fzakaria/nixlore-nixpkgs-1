@@ -1,15 +1,15 @@
-From: "tjkeller-xyz" <tjkeller-xyz@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Reapply "Fix Xf86videointel driver immediate crash on NixOS (Mesa Patch Backport)"
-Date: Sun, 02 Mar 2025 19:13:03 +0000
-Message-ID: <385760.c2692864668@nixpkgs.nixlore.dev>
-In-Reply-To: <385760@nixpkgs.nixlore.dev>
-References: <385760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: 0.661 -> 0.662
+Date: Sun, 02 Mar 2025 19:20:28 +0000
+Message-ID: <385814.merged.1740943228@nixpkgs.nixlore.dev>
+In-Reply-To: <385814@nixpkgs.nixlore.dev>
+References: <385814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385760#issuecomment-2692864668
-X-GitHub-Login: tjkeller-xyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385814
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem, heres the backport PR: #386450
+Merged into master as 321c59069b90d4e694a0b69f888a5a0a88b91f00.

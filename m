@@ -1,67 +1,57 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edk2: 202502 -> 202411
-Date: Sun, 02 Mar 2025 21:51:19 +0000
-Message-ID: <386486.patch.1be848df711e@nixpkgs.nixlore.dev>
-In-Reply-To: <386486@nixpkgs.nixlore.dev>
-References: <386486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocmPackages_5.clr: fix dangling symlink
+Date: Sun, 02 Mar 2025 21:52:21 +0000
+Message-ID: <386487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386486/commits/1be848df711e350a64c4c83da8957c7c632eb3e6
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386487
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Revert "edk2: 202411 -> 202502"
+This is an attempt to fix ROCm clr package. The failure is
+```
+ERROR: noBrokenSymlinks: the symlink /nix/store/ahkw37ag0q7kag89z51zjpn029l78lsg-clr-5.7.1/hip/bin/.hipVersion points to a missing target: /nix/store/ahkw37ag0q7kag89z51zjpn029l78lsg-clr-5.7.1/bin/.hipVersion
+```
+(see [Hybra](https://hydra.nixos.org/build/289929804))
 
-This reverts commit 59d6c1268a1ec26d23841fbe25f905d72f25b05b.
+From the ROCm [repo](https://github.com/search?q=repo%3AROCm%2Fclr+.hipversion&type=commits), I got the impression, that this file is probably a version and added a script similar to what is uses in `rocmPackages_6.clr`.
 
-Reverting to fix hanging tests:
-nixos.tests.systemd-boot.extraEntries.aarch64-linux
+I am however not an expert in ROCm, please review this carefully.
+
+Fixes #383730
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/ed/edk2/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ed/edk2/package.nix b/pkgs/by-name/ed/edk2/package.nix
-index 960869fbd2ef..b552a7675fe1 100644
---- a/pkgs/by-name/ed/edk2/package.nix
-+++ b/pkgs/by-name/ed/edk2/package.nix
-@@ -34,14 +34,14 @@ let
- 
-   edk2 = stdenv.mkDerivation {
-     pname = "edk2";
--    version = "202502";
-+    version = "202411";
- 
-     srcWithVendoring = fetchFromGitHub {
-       owner = "tianocore";
-       repo = "edk2";
-       rev = "edk2-stable${edk2.version}";
-       fetchSubmodules = true;
--      hash = "sha256-iobC0CeWSylS9sLuXOqAmL36hl/tY+IedT/I3xQ80Ag=";
-+      hash = "sha256-KYaTGJ3DHtWbPEbP+n8MTk/WwzLv5Vugty/tvzuEUf0=";
-     };
- 
-     src = applyPatches {
-@@ -62,16 +62,18 @@ let
-         })
-       ];
- 
-+      # EDK2 is currently working on OpenSSL 3.3.x support. Use buildpackages.openssl again,
-+      # when "https://github.com/tianocore/edk2/pull/6167" is merged.
-       postPatch = ''
--        # de-vendor OpenSSL
-+        # We don't want EDK2 to keep track of OpenSSL, they're frankly bad at it.
-         rm -r CryptoPkg/Library/OpensslLib/openssl
-         mkdir -p CryptoPkg/Library/OpensslLib/openssl
-         (
-         cd CryptoPkg/Library/OpensslLib/openssl
--        tar --strip-components=1 -xf ${buildPackages.openssl.src}
-+        tar --strip-components=1 -xf ${buildPackages.openssl_3.src}
- 
-         # Apply OpenSSL patches.
--        ${lib.pipe buildPackages.openssl.patches [
-+        ${lib.pipe buildPackages.openssl_3.patches [
-           (builtins.filter (
-             patch:
-             !builtins.elem (baseNameOf patch) [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/386487
+base-commit: 9c72c1c667cb2eab0119a8d7c4a7d580398c8bd6

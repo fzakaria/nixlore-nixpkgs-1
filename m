@@ -1,47 +1,72 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vimPlugins.blink-cmp: remove old patch and use upstream bypass method
-Date: Sun, 02 Mar 2025 23:59:36 +0000
-Message-ID: <386511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vimPlugins.blink-cmp: remove old patch and use upstream bypass method
+Date: Sun, 02 Mar 2025 23:59:37 +0000
+Message-ID: <386511.patch.e991b42b9b31@nixpkgs.nixlore.dev>
+In-Reply-To: <386511@nixpkgs.nixlore.dev>
+References: <386511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386511/commits/e991b42b9b31514e7cd27c6bb0f7c54b8ae83268
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #386404
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../vim/plugins/non-generated/blink-cmp/default.nix   | 10 ++++++++--
+ .../non-generated/blink-cmp/force-version.patch       | 11 -----------
+ 2 files changed, 8 insertions(+), 13 deletions(-)
+ delete mode 100644 pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/force-version.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386511
-base-commit: 44d63babed9c1f05d926098eb55a435c23304ecc
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix
+index 6d9edb165cd8..24c457f92ea1 100644
+--- a/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix
++++ b/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix
+@@ -2,11 +2,11 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  fetchpatch,
+   stdenv,
+   vimUtils,
+   nix-update-script,
+   git,
+-  replaceVars,
+ }:
+ let
+   version = "0.13.1";
+@@ -41,10 +41,16 @@ vimUtils.buildVimPlugin {
+     ''
+       mkdir -p target/release
+       ln -s ${blink-fuzzy-lib}/lib/libblink_cmp_fuzzy${ext} target/release/libblink_cmp_fuzzy${ext}
++      echo -n "nix" > target/release/version
+     '';
+ 
++  # TODO: Remove this patch when updating to next version
+   patches = [
+-    (replaceVars ./force-version.patch { inherit (src) tag; })
++    (fetchpatch {
++      name = "blink-add-bypass-for-nix.patch";
++      url = "https://github.com/Saghen/blink.cmp/commit/6c83ef1ae34abd7ef9a32bfcd9595ac77b61037c.patch";
++      hash = "sha256-304F1gDDKVI1nXRvvQ0T1xBN+kHr3jdmwMMp8CNl+GU=";
++    })
+   ];
+ 
+   passthru = {
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/force-version.patch b/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/force-version.patch
+deleted file mode 100644
+index 3a32ac09ef30..000000000000
+--- a/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/force-version.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- a/lua/blink/cmp/fuzzy/download/init.lua
+-+++ b/lua/blink/cmp/fuzzy/download/init.lua
+-@@ -21,7 +21,7 @@ function download.ensure_downloaded(callback)
+-       }
+-     end)
+-     :map(function(version)
+--      local target_git_tag = download_config.force_version or version.git.tag
+-+      local target_git_tag = download_config.force_version or '@tag@'
+-
+-       -- not built locally, not on a git tag, error
+-       assert(

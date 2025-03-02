@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.python-technove: 1.3.1 -> 1.3.2
-Date: Sun, 02 Mar 2025 20:20:02 +0000
-Message-ID: <384331.r2652808044@nixpkgs.nixlore.dev>
-In-Reply-To: <384331@nixpkgs.nixlore.dev>
-References: <384331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] digiham: 0.6.0 -> 0.6.2, fix build
+Date: Sun, 02 Mar 2025 20:34:59 +0000
+Message-ID: <384311.rc1976710328@nixpkgs.nixlore.dev>
+In-Reply-To: <384311.rc1971099568@nixpkgs.nixlore.dev>
+References: <384311@nixpkgs.nixlore.dev> <384311.rc1971099568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384331#pullrequestreview-2652808044
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384311#discussion_r1976710328
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.0.0 was released
+> diff --git a/pkgs/by-name/di/digiham/package.nix b/pkgs/by-name/di/digiham/package.nix
+> @@ -7,19 +7,25 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "jketterl";
+> -    repo = pname;
+> -    rev = version;
+> -    sha256 = "sha256-nKNA5xAhM/lyyvFJnajWwY0hwVZhLApbDkXoUYFjlt0=";
+> +    repo = finalAttrs.pname;
+> +    rev = finalAttrs.version;
+
+Fixed, thanks

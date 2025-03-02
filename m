@@ -1,15 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyixapi: 0.2.3 -> 0.2.5
-Date: Sun, 02 Mar 2025 18:56:45 +0000
-Message-ID: <385115.merged.1740941805@nixpkgs.nixlore.dev>
-In-Reply-To: <385115@nixpkgs.nixlore.dev>
-References: <385115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.fstarlang.fstar-vscode-assistant: init at 0.17.1
+Date: Sun, 02 Mar 2025 19:09:46 +0000
+Message-ID: <385058.rc1976694904@nixpkgs.nixlore.dev>
+In-Reply-To: <385058.rc1976687507@nixpkgs.nixlore.dev>
+References: <385058@nixpkgs.nixlore.dev> <385058.rc1976687507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385115
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385058#discussion_r1976694904
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b03a118742cc3ef79d57703f8d063d6372049925.
+> diff --git a/pkgs/applications/editors/vscode/extensions/fstarlang.fstar-vscode-assistant/default.nix b/pkgs/applications/editors/vscode/extensions/fstarlang.fstar-vscode-assistant/default.nix
+> @@ -0,0 +1,17 @@
+> +{ lib, vscode-utils }:
+> +
+> +vscode-utils.buildVscodeMarketplaceExtension {
+> +  mktplcRef = {
+> +    name = "fstar-vscode-assistant";
+> +    publisher = "FStarLang";
+> +    version = "0.17.1";
+> +    sha256 = "sha256-8Lbb1XPtcd6JHZnlLRQggbVJfynJaK2DQ/XhHy+3joE=";
+
+This is not fixed.

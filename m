@@ -1,52 +1,85 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ash" <ash@sorrel.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [24.11] lib.derivations: add warnOnInstantiate / fix aliases eval on 24.11
-Date: Sun, 02 Mar 2025 11:22:07 +0000
-Message-ID: <386355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.derivations: add warnOnInstantiate
+Date: Sun, 02 Mar 2025 11:22:08 +0000
+Message-ID: <386355.patch.606b2a3a3fcf@nixpkgs.nixlore.dev>
+In-Reply-To: <386355@nixpkgs.nixlore.dev>
+References: <386355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386355/commits/606b2a3a3fcf0543549afe14e456a3cf6f296247
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#383989 doesn't evaluate on 24.11 since `lib.warnOnInstantiate` doesn't exist there. Personally, I think it's reasonable to have it to get such warnings, so I decided to move forwarded by backproting the function to the lib of 24.11.
-
-cc @transcaffeine
-cc @roberth @infinisil
-
 (cherry picked from commit cf9805af62a0b2cd5317b8c1e188e05220af81da)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/default.nix     |  2 +-
+ lib/derivations.nix | 36 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 37 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386355
-base-commit: 5ef6c425980847c78a80d759abc476e941a9bf42
+diff --git a/lib/default.nix b/lib/default.nix
+index 6c16db1493b3..eeb4e4645f84 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -122,7 +122,7 @@ let
+     inherit (self.customisation) overrideDerivation makeOverridable
+       callPackageWith callPackagesWith extendDerivation hydraJob
+       makeScope makeScopeWithSplicing makeScopeWithSplicing';
+-    inherit (self.derivations) lazyDerivation optionalDrvAttr;
++    inherit (self.derivations) lazyDerivation optionalDrvAttr warnOnInstantiate;
+     inherit (self.meta) addMetaAttrs dontDistribute setName updateName
+       appendToName mapDerivationAttrset setPrio lowPrio lowPrioSet hiPrio
+       hiPrioSet licensesSpdx getLicenseFromSpdxId getLicenseFromSpdxIdOr
+diff --git a/lib/derivations.nix b/lib/derivations.nix
+index 06ee96ea7060..e515619aaaf4 100644
+--- a/lib/derivations.nix
++++ b/lib/derivations.nix
+@@ -4,6 +4,8 @@ let
+   inherit (lib)
+     genAttrs
+     isString
++    mapAttrs
++    removeAttrs
+     throwIfNot
+     ;
+ 
+@@ -210,4 +212,38 @@ in
+     :::
+   */
+   optionalDrvAttr = cond: value: if cond then value else null;
++
++  /**
++    Wrap a derivation such that instantiating it produces a warning.
++
++    All attributes apart from `meta`, `name`, and `type` (which are used by
++    `nix search`) will be wrapped in `lib.warn`.
++
++    # Inputs
++
++    `msg`
++    : The warning message to emit (via `lib.warn`).
++
++    `drv`
++    : The derivation to wrap.
++
++    # Examples
++    :::{.example}
++    ## `lib.derivations.warnOnInstantiate` usage example
++
++    ```nix
++    {
++      myPackage = warnOnInstantiate "myPackage has been renamed to my-package" my-package;
++    }
++    ```
++
++    :::
++  */
++  warnOnInstantiate =
++    msg: drv:
++    let
++      drvToWrap = removeAttrs drv [ "meta" "name" "type" ];
++    in
++    drv
++    // mapAttrs (_: lib.warn msg) drvToWrap;
+ }

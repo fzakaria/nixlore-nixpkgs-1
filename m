@@ -1,47 +1,63 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swayws: 1.2.0 -> 1.3.0
-Date: Sun, 02 Mar 2025 13:44:14 +0000
-Message-ID: <386382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swayws: 1.2.0 -> 1.3.0
+Date: Sun, 02 Mar 2025 13:44:15 +0000
+Message-ID: <386382.patch.31104f427e0e@nixpkgs.nixlore.dev>
+In-Reply-To: <386382@nixpkgs.nixlore.dev>
+References: <386382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386382/commits/31104f427e0e069e1f70cafaf60e3796418b6167
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/w0lff/swayws/-/tags/v1.3.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sw/swayws/package.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386382
-base-commit: 6955d1cbb78255f61baaddb1c53d94bc8a7c70de
+diff --git a/pkgs/by-name/sw/swayws/package.nix b/pkgs/by-name/sw/swayws/package.nix
+index 0923d3b65ce9..ce2ef2e9d7d9 100644
+--- a/pkgs/by-name/sw/swayws/package.nix
++++ b/pkgs/by-name/sw/swayws/package.nix
+@@ -4,31 +4,31 @@
+   rustPlatform,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage {
+   pname = "swayws";
+-  version = "1.2.0";
++  version = "1.3.0";
+ 
+   src = fetchFromGitLab {
+     owner = "w0lff";
+-    repo = pname;
++    repo = "swayws";
+     # Specifying commit hash rather than tag because upstream has
+     # rewritten a tag before:
+     # https://gitlab.com/w0lff/swayws/-/issues/1#note_1342349382
+-    rev = "98f0d5c1896b10e890e1727654f1cf3b34a2371e";
+-    hash = "sha256-zeM6/x2vjZ2IL+nZz1WBf5yY4C6ovmxyvgVLD54BKVc=";
++    rev = "0c125d65f9fe9269f78ddaf575cd39f00f749659";
++    hash = "sha256-ILS7r1gL6fXeX58CJ+gHvQ5Cst7PbK4yNw2Dh5l9IEc=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-/n41JGypLsFd02tW5WuxXsATn7/I09N+dOiq0H0QDug=";
++  cargoHash = "sha256-AS1vEnNLDLsNaIZ6pLrsQpQy9+bSoCn5oyj8SXjJ+OE=";
+ 
+   # swayws does not have any tests
+   doCheck = false;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Sway workspace tool which allows easy moving of workspaces to and from outputs";
+     mainProgram = "swayws";
+     homepage = "https://gitlab.com/w0lff/swayws";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.atila ];
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.atila ];
+   };
+ }

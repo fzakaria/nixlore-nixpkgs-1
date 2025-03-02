@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "StrangeGirlMurph" <StrangeGirlMurph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/syncthing: prevent enabling overrideFolders and autoAcceptFolders simultaneously
-Date: Sat, 01 Mar 2025 13:36:50 +0000
-Message-ID: <321872.merged.1740836210@nixpkgs.nixlore.dev>
-In-Reply-To: <321872@nixpkgs.nixlore.dev>
-References: <321872@nixpkgs.nixlore.dev>
+Subject: Re: Settings/layout is re-ordered when building which causes the frontend to behave different than expected.
+Date: Sun, 02 Mar 2025 11:59:58 +0000
+Message-ID: <321803.c2692697593@nixpkgs.nixlore.dev>
+In-Reply-To: <321803@nixpkgs.nixlore.dev>
+References: <321803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321872
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321803#issuecomment-2692697593
+X-GitHub-Login: StrangeGirlMurph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87806c913c93b1b022eeb2410ab2438001e3cbd2.
+Just stumbled across the same problem. Thanks for the workaround! Are we closer to a PR that will actually fix this?/Any updates?

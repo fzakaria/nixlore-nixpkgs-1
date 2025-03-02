@@ -1,34 +1,29 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linux_xanmod_latest: 6.13.4 -> 6.13.5
-Date: Sun, 02 Mar 2025 19:52:05 +0000
-Message-ID: <386458.patch.168242d00959@nixpkgs.nixlore.dev>
-In-Reply-To: <386458@nixpkgs.nixlore.dev>
-References: <386458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.siphash24: init at 1.7
+Date: Sun, 02 Mar 2025 19:52:27 +0000
+Message-ID: <386440.rc1976702419@nixpkgs.nixlore.dev>
+In-Reply-To: <386440.patch.6abfccb7dde3@nixpkgs.nixlore.dev>
+References: <386440@nixpkgs.nixlore.dev> <386440.patch.6abfccb7dde3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386458/commits/168242d00959782b939752984ba64253cb2ec153
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386440#discussion_r1976702419
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0af59758f4e178d3da4cca62175b4bfb68e3cf54)
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/c-/c-siphash/package.nix b/pkgs/by-name/c-/c-siphash/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    meson
+> +    pkg-config
+> +    ninja
+> +  ];
+> +
+> +  buildInputs = [ c-stdaux ];
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 0029e09043fc..64ec960dade1 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -18,8 +18,8 @@ let
-       hash = "sha256-tyYjwNVJapFZ6vnt4/6KgaB6yKbH3X9YB0927uvIb/M=";
-     };
-     main = {
--      version = "6.13.4";
--      hash = "sha256-ggOIjYPFShjEltrYz4p4y8KzBVcpQDSmTZwA/8Vb7pw=";
-+      version = "6.13.5";
-+      hash = "sha256-GwOpa1//Y3KWsApvk8jmSFmeKchehtg9DLFzZTeWgRA=";
-     };
-   };
- 
+```suggestion
+  propagatedBuildInputs = [ c-stdaux ];
+```

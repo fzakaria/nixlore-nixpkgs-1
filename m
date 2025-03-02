@@ -1,18 +1,23 @@
-From: "kr-nn" <kr-nn@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: allow customisations of SystemCallFilter
-Date: Sun, 02 Mar 2025 19:40:03 +0000
-Message-ID: <386345.c2692874166@nixpkgs.nixlore.dev>
-In-Reply-To: <386345@nixpkgs.nixlore.dev>
-References: <386345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flightgear: 2020.3.19 -> 2024.1.1
+Date: Sun, 02 Mar 2025 19:40:29 +0000
+Message-ID: <386331.rc1976700211@nixpkgs.nixlore.dev>
+In-Reply-To: <386331.rc1976580673@nixpkgs.nixlore.dev>
+References: <386331@nixpkgs.nixlore.dev> <386331.rc1976580673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386345#issuecomment-2692874166
-X-GitHub-Login: kr-nn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386331#discussion_r1976700211
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This worked exactly as it should.
-What's better is this scales forward and could likely be used as a standard for other services.*
+> diff --git a/pkgs/games/flightgear/default.nix b/pkgs/games/flightgear/default.nix
+> @@ -94,7 +95,7 @@ stdenv.mkDerivation rec {
+>      udev
+>      fltk13
+>      apr
+> -    qtbase
+> +    qt5.full
 
-A default can be configured for other services and then when a user has an edge case this is their way out if needed. Would also be a good idea to allow disabling systemCallFilters entirely with `systemCallFilter.enable = false;`. This way we have a quick method to rule out filters during debugging a service.
+done, not sure how launcher was working before without required libs

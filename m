@@ -1,56 +1,15 @@
-From: "crabdancing" <crabdancing@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: kicadAddons.jlc-fabrication-toolkit
-Date: Sun, 02 Mar 2025 01:28:41 +0000
-Message-ID: <386272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-plugins: 1.2.20 -> 1.2.21
+Date: Sun, 02 Mar 2025 01:33:51 +0000
+Message-ID: <386267.c2692505644@nixpkgs.nixlore.dev>
+In-Reply-To: <386267@nixpkgs.nixlore.dev>
+References: <386267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386272
-X-GitHub-Login: crabdancing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386267#issuecomment-2692505644
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
-
-A plugin for Kicad that gives it the ability to quickly export BOM, pick and place, and GERBER files compatible with the JLCPCB printed circuit board fab.
-
-### Upstream homepage
-
-https://github.com/bennymeg/Fabrication-Toolkit
-
-### Source URL
-
-https://github.com/bennymeg/Fabrication-Toolkit
-
-### License
-
-Apache License 2.0 (`licenses.asl20`)
-
-### Platforms
-
-x86_64-linux
-
-### Additional context
-
-_No response_
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/386272
+I can't currently test this. I'll leave this one up to you @magnetophon.

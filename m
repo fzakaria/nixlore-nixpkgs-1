@@ -1,51 +1,67 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] cosmic-settings: add missing dependencies
-Date: Sun, 02 Mar 2025 16:33:40 +0000
-Message-ID: <386420.patch.3d1c1f6f399b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] cosmic-settings: refactor
+Date: Sun, 02 Mar 2025 16:33:41 +0000
+Message-ID: <386420.patch.13aa3514f219@nixpkgs.nixlore.dev>
 In-Reply-To: <386420@nixpkgs.nixlore.dev>
 References: <386420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386420/commits/3d1c1f6f399b673eeae09f84d2a019daefa1ee16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386420/commits/13aa3514f2199dc06dc1519e692d702ee73bf458
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-settings/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/co/cosmic-settings/package.nix | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/by-name/co/cosmic-settings/package.nix b/pkgs/by-name/co/cosmic-settings/package.nix
-index 3b7f44779ca5..9b4ff2145ac0 100644
+index 9b4ff2145ac0..d1f7d245c887 100644
 --- a/pkgs/by-name/co/cosmic-settings/package.nix
 +++ b/pkgs/by-name/co/cosmic-settings/package.nix
-@@ -11,6 +11,8 @@
-   libinput,
-   fontconfig,
-   freetype,
-+  pipewire,
-+  pulseaudio,
-   udev,
-   util-linux,
-   cosmic-randr,
-@@ -44,6 +46,8 @@ rustPlatform.buildRustPackage rec {
-     just
-     libcosmicAppHook'
-     pkg-config
-+    rustPlatform.bindgenHook
-+    util-linux
-   ];
+@@ -30,17 +30,13 @@ rustPlatform.buildRustPackage rec {
+   src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "cosmic-settings";
+-    rev = "epoch-${version}";
++    tag = "epoch-${version}";
+     hash = "sha256-gTzZvhj7oBuL23dtedqfxUCT413eMoDc0rlNeqCeZ6E=";
+   };
  
-   buildInputs = [
-@@ -51,8 +55,9 @@ rustPlatform.buildRustPackage rec {
-     fontconfig
-     freetype
-     libinput
-+    pipewire
-+    pulseaudio
-     udev
--    util-linux
+   useFetchCargoVendor = true;
+   cargoHash = "sha256-zMHJc6ytbOoi9E47Zsg6zhbQKObsaOtVHuPnLAu36I4=";
+ 
+-  postPatch = ''
+-    substituteInPlace justfile --replace '#!/usr/bin/env' "#!$(command -v env)"
+-  '';
+-
+   nativeBuildInputs = [
+     cmake
+     just
+@@ -61,6 +57,7 @@ rustPlatform.buildRustPackage rec {
    ];
  
    dontUseJustBuild = true;
++  dontUseJustCheck = true;
+ 
+   justFlags = [
+     "--set"
+@@ -84,12 +81,12 @@ rustPlatform.buildRustPackage rec {
+     ];
+   };
+ 
+-  meta = with lib; {
+-    homepage = "https://github.com/pop-os/cosmic-settings";
++  meta = {
+     description = "Settings for the COSMIC Desktop Environment";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ nyabinary ];
+-    platforms = platforms.linux;
++    homepage = "https://github.com/pop-os/cosmic-settings";
++    license = lib.licenses.gpl3Only;
+     mainProgram = "cosmic-settings";
++    maintainers = with lib.maintainers; [ nyabinary ];
++    platforms = lib.platforms.linux;
+   };
+ }

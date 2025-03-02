@@ -1,45 +1,76 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syncterm: 1.1 -> 1.6
-Date: Sun, 02 Mar 2025 14:41:27 +0000
-Message-ID: <386390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syncterm: 1.1 -> 1.6
+Date: Sun, 02 Mar 2025 14:41:28 +0000
+Message-ID: <386390.patch.7834e70bf1ce@nixpkgs.nixlore.dev>
+In-Reply-To: <386390@nixpkgs.nixlore.dev>
+References: <386390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386390/commits/7834e70bf1cedc85414766ba25ee3448121806d4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sy/syncterm/package.nix | 24 ++++++++----------------
+ 1 file changed, 8 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386390
-base-commit: 4dd843d2acb147fc0741386d6382d00877545276
+diff --git a/pkgs/by-name/sy/syncterm/package.nix b/pkgs/by-name/sy/syncterm/package.nix
+index 12aff4b8ccb2..56d9c232aa05 100644
+--- a/pkgs/by-name/sy/syncterm/package.nix
++++ b/pkgs/by-name/sy/syncterm/package.nix
+@@ -14,22 +14,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "syncterm";
+-  version = "1.1";
++  version = "1.6";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/${pname}/${pname}-${version}-src.tgz";
+-    sha256 = "19m76bisipp1h3bc8mbq83b851rx3lbysxb0azpbr5nbqr2f8xyi";
++    url = "mirror://sourceforge/syncterm/syncterm-${version}-src.tgz";
++    hash = "sha256-eeOuQ9OfmKWSJo/0AJQJTaYqpYe1uSXmt0WdZqXRHUk=";
+   };
+ 
+-  patches = [
+-    # Cherry-picks from the upstream Synchronet tree, removing calls to `pthread_yield`.
+-    # See upstream issue: https://gitlab.synchro.net/main/sbbs/-/issues/299
+-    (fetchpatch {
+-      url = "https://gitlab.synchro.net/main/sbbs/-/commit/851627df99f48d8eaad33d3a98ef309b4371f359.patch";
+-      hash = "sha256-DbFAeJnrwFyfEpZgZFN8etqX6vQ3ca2TJwaqp0aHeo4=";
+-    })
+-    ./0001-use-sched-yield-53264f2b.patch
+-  ];
+   # We can't use sourceRoot, as the cherry-picked patches apply to files outside of it.
+   postPatch = ''cd src/syncterm'';
+ 
+@@ -44,6 +35,7 @@ stdenv.mkDerivation rec {
+     ++ (lib.optionals stdenv.hostPlatform.isLinux [
+       "-DUSE_ALSA_SOUND" # Don't use OSS for beeps.
+     ]);
++
+   makeFlags = [
+     "PREFIX=$(out)"
+     "RELEASE=1"
+@@ -66,15 +58,15 @@ stdenv.mkDerivation rec {
+     SDL2
+   ]; # Both of these are dlopen()'ed at runtime.
+ 
+-  meta = with lib; {
++  meta = {
+     # error: unsupported option '-fsanitize=safe-stack' for target 'x86_64-apple-darwin'
+     broken =
+       (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) || stdenv.hostPlatform.isDarwin;
+     homepage = "https://syncterm.bbsdev.net/";
+     description = "BBS terminal emulator";
+     mainProgram = "syncterm";
+-    maintainers = with maintainers; [ embr ];
+-    platforms = platforms.unix;
+-    license = licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ embr ];
++    platforms = lib.platforms.unix;
++    license = lib.licenses.gpl2Plus;
+   };
+ }

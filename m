@@ -1,27 +1,27 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/h2o: add simple listen.host setting, add example
-Date: Sun, 02 Mar 2025 07:21:14 +0000
-Message-ID: <386318.rc1976558198@nixpkgs.nixlore.dev>
-In-Reply-To: <386318.rc1976552642@nixpkgs.nixlore.dev>
-References: <386318@nixpkgs.nixlore.dev> <386318.rc1976552642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] util-linux: add cryptsetup support
+Date: Sun, 02 Mar 2025 07:22:54 +0000
+Message-ID: <386257.rc1976558430@nixpkgs.nixlore.dev>
+In-Reply-To: <386257.rc1976551532@nixpkgs.nixlore.dev>
+References: <386257@nixpkgs.nixlore.dev> <386257.rc1976551532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386318#discussion_r1976558198
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386257#discussion_r1976558430
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/h2o/default.nix b/nixos/modules/services/web-servers/h2o/default.nix
-> @@ -278,6 +284,16 @@ in
+> diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
+> @@ -113,17 +128,21 @@ stdenv.mkDerivation rec {
 > [...]
 >  
-> +      defaultListenHost = mkOption {
-> +        type = types.nullOr types.nonEmptyStr;
-> +        default = null;
-> +        example = "0.0.0.0";
-> +        description = ''
-> +          Adds this to all listen.host blocks by default. Useful for using
-> +          `0.0.0.0` to expose all virtual hosts to the internet.
+>    buildInputs =
+>      [
+>        zlib
+>        libxcrypt
+>        sqlite
+>      ]
+> +    ++ lib.optionals (cryptsetupSupport == true) [ cryptsetup ]
 
-The *binding to both* thing didn’t work (my server only allows IPv4 connections… ISP limitation)
+All the surrounding lines were using `optionals` so stuck with that.

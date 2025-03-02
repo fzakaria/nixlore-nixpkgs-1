@@ -1,12 +1,12 @@
 From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] libguestfs-appliance-debian: init at 1.54.1
-Date: Sun, 02 Mar 2025 18:03:25 +0000
-Message-ID: <381224.rc1976683160@nixpkgs.nixlore.dev>
+Date: Sun, 02 Mar 2025 19:29:44 +0000
+Message-ID: <381224.rc1976698439@nixpkgs.nixlore.dev>
 In-Reply-To: <381224.rc1976258631@nixpkgs.nixlore.dev>
 References: <381224@nixpkgs.nixlore.dev> <381224.rc1976258631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381224#discussion_r1976683160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381224#discussion_r1976698439
 X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  # In particular, this package should be updated only after the update in
 > +  # question lands in Debian testing (see `libguestfs-appliance-debian` package).
 
-Seems to work fine. Now the appliance package will update automatically with the `libguestfs` package, nice! (kind of stupid that I haven't used the nixpkgs version to begin with...)
+Ignore the last two comments, `libguestfs-make-fixed-appliance` is not in nixpkgs because supermin isn't.

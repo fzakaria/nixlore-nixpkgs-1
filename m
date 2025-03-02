@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamspeak6-client: rename the desktop entry
-Date: Sun, 02 Mar 2025 11:06:50 +0000
-Message-ID: <385586.merged.1740913610@nixpkgs.nixlore.dev>
-In-Reply-To: <385586@nixpkgs.nixlore.dev>
-References: <385586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] liblzf: init at 3.6
+Date: Sun, 02 Mar 2025 12:02:05 +0000
+Message-ID: <385666.r2652704767@nixpkgs.nixlore.dev>
+In-Reply-To: <385666@nixpkgs.nixlore.dev>
+References: <385666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385586
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385666#pullrequestreview-2652704767
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c19f3f33de0fcd50f9ff0b9a87b7f6efddc3dd6.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

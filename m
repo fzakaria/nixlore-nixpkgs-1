@@ -1,97 +1,84 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 60/61] python313Packages.paho-mqtt_1: drop
-Date: Sun, 02 Mar 2025 20:04:24 +0000
-Message-ID: <386461.patch.9d43dae293e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 61/61] python313Packages.python-picnic-api: drop
+Date: Sun, 02 Mar 2025 20:04:25 +0000
+Message-ID: <386461.patch.b00d8d5812a9@nixpkgs.nixlore.dev>
 In-Reply-To: <386461@nixpkgs.nixlore.dev>
 References: <386461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/9d43dae293e8e3ca998af2043d29679d6941b301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/b00d8d5812a9634ee4927156b868a93f2d6d572c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/paho-mqtt/1.nix            | 42 -------------------
- pkgs/top-level/python-aliases.nix             |  2 +
- pkgs/top-level/python-packages.nix            |  4 +-
- 3 files changed, 3 insertions(+), 45 deletions(-)
- delete mode 100644 pkgs/development/python-modules/paho-mqtt/1.nix
+ .../python-picnic-api/default.nix             | 32 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 34 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/python-picnic-api/default.nix
 
-diff --git a/pkgs/development/python-modules/paho-mqtt/1.nix b/pkgs/development/python-modules/paho-mqtt/1.nix
+diff --git a/pkgs/development/python-modules/python-picnic-api/default.nix b/pkgs/development/python-modules/python-picnic-api/default.nix
 deleted file mode 100644
-index 437f7899fad0..000000000000
---- a/pkgs/development/python-modules/paho-mqtt/1.nix
+index 5267f99587c0..000000000000
+--- a/pkgs/development/python-modules/python-picnic-api/default.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
+@@ -1,32 +0,0 @@
 -{
 -  lib,
--  stdenv,
 -  buildPythonPackage,
--  fetchFromGitHub,
--  isPy3k,
--  pytestCheckHook,
--  mock,
--  six,
+-  fetchPypi,
+-  requests,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "paho-mqtt";
--  version = "1.6.1";
+-  pname = "python-picnic-api";
+-  version = "1.1.0";
 -  format = "setuptools";
 -
--  src = fetchFromGitHub {
--    owner = "eclipse";
--    repo = "paho.mqtt.python";
--    rev = "v${version}";
--    hash = "sha256-9nH6xROVpmI+iTKXfwv2Ar1PAmWbEunI3HO0pZyK6Rg=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1axqw4bs3wa9mdac35h7r25v3i5g7v55cvyy48c4sg31dxnr4wcp";
 -  };
 -
--  nativeCheckInputs = [
--    pytestCheckHook
--    six
--  ] ++ lib.optionals (!isPy3k) [ mock ];
+-  propagatedBuildInputs = [ requests ];
 -
--  doCheck = !stdenv.hostPlatform.isDarwin;
+-  # Project doesn't ship tests
+-  # https://github.com/MikeBrink/python-picnic-api/issues/13
+-  doCheck = false;
 -
--  pythonImportsCheck = [ "paho.mqtt" ];
+-  pythonImportsCheck = [ "python_picnic_api" ];
 -
 -  meta = with lib; {
--    description = "MQTT version 3.1.1 client class";
--    homepage = "https://eclipse.org/paho";
--    license = licenses.epl10;
--    maintainers = with maintainers; [
--      mog
--      dotlambda
--    ];
+-    description = "Python wrapper for the Picnic API";
+-    homepage = "https://github.com/MikeBrink/python-picnic-api";
+-    license = with licenses; [ asl20 ];
+-    maintainers = with maintainers; [ fab ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 23ae502df25c..1ddc78232539 100644
+index 1ddc78232539..5c9dc87970b7 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -433,6 +433,8 @@ mapAliases ({
-   opentracing = throw "The opentracing Python module was removed due to being unmaintained upstream. Use OpenTelemetry instead."; # Added 2024-12-09
-   ordereddict = throw "ordereddict has been removed because it is only useful on unsupported python versions."; # added 2022-05-28
-   pafy = throw "pafy has been removed because it is unmaintained and only a dependency of mps-youtube, itself superseded by yewtube"; # Added 2023-01-19
-+  paho-mqtt_1 = throw "paho-mqtt_1 was removed because no package depends on it anymore"; # added 2025-03-05
-+  paho-mqtt_2 = paho-mqtt; # added 2025-03-05
-   pam = python-pam; # added 2020-09-07.
-   PasteDeploy = pastedeploy; # added 2021-10-07
-   pathlib = throw "pathlib was removed as it has been integrated in python standard library in version 3.4"; # added 2024-05-13
+@@ -519,6 +519,7 @@ mapAliases ({
+   pynose = throw "pynose was removed, because it violates the license of nose, by redistributing modified LGPL code under MIT.";
+   python-ethtool = ethtool; # added 2024-07-23
+   python-myq = throw "python-myq has been removed, as the service provider has decided to block its API requests"; # added 2023-12-07
++  python-picnic-api = throw "python-picnic-api was removed because Home Assistant switched to python-picnic-api2"; # added 2025-03-05
+   pytrends = throw "pytrends has been removed, as it no longer works and is abandoned upstream"; # added 2025-02-02
+   pyqt4 = throw "pyqt4 has been removed, because it depended on the long EOL qt4"; # added 2022-06-09
+   pyqt5_sip = pyqt5-sip; # added 2024-01-07
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e2245891d3c6..347b47bd98e3 100644
+index 347b47bd98e3..1033c0c9b275 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10164,9 +10164,7 @@ self: super: with self; {
+@@ -13616,8 +13616,6 @@ self: super: with self; {
  
-   paginate = callPackage ../development/python-modules/paginate { };
+   python-periphery = callPackage ../development/python-modules/python-periphery { };
  
--  paho-mqtt_1 = callPackage ../development/python-modules/paho-mqtt/1.nix { };
--  paho-mqtt_2 = callPackage ../development/python-modules/paho-mqtt/default.nix { };
--  paho-mqtt = paho-mqtt_2;
-+  paho-mqtt = callPackage ../development/python-modules/paho-mqtt/default.nix { };
+-  python-picnic-api = callPackage ../development/python-modules/python-picnic-api { };
+-
+   python-picnic-api2 = callPackage ../development/python-modules/python-picnic-api2 { };
  
-   paintcompiler = callPackage ../development/python-modules/paintcompiler { };
- 
+   python-pidfile = callPackage ../development/python-modules/python-pidfile { };

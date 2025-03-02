@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xash3d-fwgs: init at 0-unstable-2026-02-25
-Date: Sun, 02 Mar 2025 18:21:45 +0000
-Message-ID: <384728.c2692846722@nixpkgs.nixlore.dev>
-In-Reply-To: <384728@nixpkgs.nixlore.dev>
-References: <384728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiohue: 4.7.3 -> 4.7.4
+Date: Sun, 02 Mar 2025 20:09:42 +0000
+Message-ID: <384887.merged.1740946182@nixpkgs.nixlore.dev>
+In-Reply-To: <384887@nixpkgs.nixlore.dev>
+References: <384887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384728#issuecomment-2692846722
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384887
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another PR for xash that seems to be stalled. https://github.com/NixOS/nixpkgs/pull/361918
+Merged into home-assistant as f0a32b3bca0867e5e88bcefb1b30be346b2aa8b1.

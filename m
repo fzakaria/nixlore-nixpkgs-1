@@ -1,27 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/h2o: add simple listen.host setting, add example
-Date: Sun, 02 Mar 2025 06:48:00 +0000
-Message-ID: <386318.rc1976553970@nixpkgs.nixlore.dev>
-In-Reply-To: <386318.rc1976552642@nixpkgs.nixlore.dev>
-References: <386318@nixpkgs.nixlore.dev> <386318.rc1976552642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdragon-docker: init at 12.0.4
+Date: Sun, 02 Mar 2025 06:50:38 +0000
+Message-ID: <386309.c2692588836@nixpkgs.nixlore.dev>
+In-Reply-To: <386309@nixpkgs.nixlore.dev>
+References: <386309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386318#discussion_r1976553970
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386309#issuecomment-2692588836
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/h2o/default.nix b/nixos/modules/services/web-servers/h2o/default.nix
-> @@ -278,6 +284,16 @@ in
-> [...]
->  
-> +      defaultListenHost = mkOption {
-> +        type = types.nullOr types.nonEmptyStr;
-> +        default = null;
-> +        example = "0.0.0.0";
-> +        description = ''
-> +          Adds this to all listen.host blocks by default. Useful for using
-> +          `0.0.0.0` to expose all virtual hosts to the internet.
+> I've never set up Nix in a non-nixos system, so it may take me some time to test it properly, but I'm happy to do so.
 
-0.0.0.0 will normally only bind on ipv4, even if the machine is dualstacked.
+for this you can use github actions and/or https://github.com/DeterminateSystems/nix-installer and https://github.com/DeterminateSystems/nix-installer-action to make nix installation simple.
+
+It's fine if you don't wish to test it.

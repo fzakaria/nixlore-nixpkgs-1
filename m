@@ -1,29 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.siphash24: init at 1.7
-Date: Sun, 02 Mar 2025 18:59:37 +0000
-Message-ID: <386440.rc1976693253@nixpkgs.nixlore.dev>
-In-Reply-To: <386440.patch.8cb1bbd47d36@nixpkgs.nixlore.dev>
-References: <386440@nixpkgs.nixlore.dev> <386440.patch.8cb1bbd47d36@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildPython*: unify the use of standard library function
+Date: Sun, 02 Mar 2025 19:00:24 +0000
+Message-ID: <386449.c2692860138@nixpkgs.nixlore.dev>
+In-Reply-To: <386449@nixpkgs.nixlore.dev>
+References: <386449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386440#discussion_r1976693253
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386449#issuecomment-2692860138
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytools/default.nix b/pkgs/development/python-modules/pytools/default.nix
-> @@ -31,25 +32,20 @@ buildPythonPackage rec {
-> [...]
-> +    siphash = [ siphash24 ];
->    };
->  
-> -  nativeCheckInputs = [ pytestCheckHook ];
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    siphash24
-> +  ];
+## `nixpkgs-review` result
 
-```suggestion
-  ] ++ optional-dependencies.siphash;
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386449`

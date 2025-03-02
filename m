@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.75.178 -> 1.75.180
-Date: Sun, 02 Mar 2025 13:57:36 +0000
-Message-ID: <383497.c2692745619@nixpkgs.nixlore.dev>
-In-Reply-To: <383497@nixpkgs.nixlore.dev>
-References: <383497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghidra, ghidra-bin: 11.3 -> 11.3.1
+Date: Sun, 02 Mar 2025 16:55:23 +0000
+Message-ID: <383479.merged.1740934523@nixpkgs.nixlore.dev>
+In-Reply-To: <383479@nixpkgs.nixlore.dev>
+References: <383479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383497#issuecomment-2692745619
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383479
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #386385
+Merged into master as 0bb63e32c348459650649e5df21864066bb65275.

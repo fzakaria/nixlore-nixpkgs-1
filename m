@@ -1,60 +1,15 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swc: 0.91.369 -> 0.91.495
-Date: Sun, 02 Mar 2025 13:58:23 +0000
-Message-ID: <386386.patch.c5f894cf130e@nixpkgs.nixlore.dev>
-In-Reply-To: <386386@nixpkgs.nixlore.dev>
-References: <386386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marwaita-icons: dontWrapQtApps
+Date: Sun, 02 Mar 2025 13:59:31 +0000
+Message-ID: <386236.merged.1740923971@nixpkgs.nixlore.dev>
+In-Reply-To: <386236@nixpkgs.nixlore.dev>
+References: <386236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386386/commits/c5f894cf130ef134c80fc5ef3c93e5e94bdaf6d2
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386236
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/swc/package.nix | 20 +++++++++-----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/by-name/sw/swc/package.nix b/pkgs/by-name/sw/swc/package.nix
-index ae2a069a9bd3..3c23293878dc 100644
---- a/pkgs/by-name/sw/swc/package.nix
-+++ b/pkgs/by-name/sw/swc/package.nix
-@@ -6,28 +6,26 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "swc";
--  version = "0.91.369";
--
--  env = {
--    # swc depends on nightly features
--    RUSTC_BOOTSTRAP = 1;
--  };
-+  version = "0.91.495";
- 
-   src = fetchCrate {
-     pname = "swc_cli";
-     inherit version;
--    hash = "sha256-6n6zHMV87h1kmjzEmdE86/toHI99q2HO1EEGHUE9sg8=";
-+    hash = "sha256-th+VLeKdTqyAjyRer0GeGLprBX0XhYTd9F7kwBDrzLo=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-YuqoT5vGuUZfTenSgPPrC/7bTC0syiiiMYF/y0szG4Q=";
-+  cargoHash = "sha256-mIFZ9F0XS16OGSQlzu7H2wQZN4YUEKJlK+KHmkrc12w=";
-+
-+  # swc depends on nightly features
-+  env.RUSTC_BOOTSTRAP = 1;
- 
--  meta = with lib; {
-+  meta = {
-     description = "Rust-based platform for the Web";
-     mainProgram = "swc";
-     homepage = "https://github.com/swc-project/swc";
--    license = licenses.asl20;
--    maintainers = with maintainers; [
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-       dit7ya
-       kashw2
-     ];
+Merged into master as 96ed6e432b8fa5e8d3b404efaaee6db3ec6b4557.

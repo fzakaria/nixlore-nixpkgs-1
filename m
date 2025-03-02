@@ -1,108 +1,88 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/61] python313Packages.pysmartthings: 0.7.8 -> 2.5.0
-Date: Sun, 02 Mar 2025 20:03:58 +0000
-Message-ID: <386461.patch.410d05c41aee@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/61] python313Packages.pysmhi: init at 1.0.0
+Date: Sun, 02 Mar 2025 20:03:59 +0000
+Message-ID: <386461.patch.3d5131d8dca2@nixpkgs.nixlore.dev>
 In-Reply-To: <386461@nixpkgs.nixlore.dev>
 References: <386461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/410d05c41aeed1feb63e5ff99210405d04a5ff1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/3d5131d8dca28bd25a910cef061fdf010c35d5f1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/andrewsayre/pysmartthings/releases/tag/v1.0.0
-https://github.com/andrewsayre/pysmartthings/releases/tag/v1.1.0
-https://github.com/andrewsayre/pysmartthings/releases/tag/v1.2.0
-https://github.com/andrewsayre/pysmartthings/releases/tag/v2.0.0
-https://github.com/andrewsayre/pysmartthings/releases/tag/v2.0.1
-https://github.com/andrewsayre/pysmartthings/releases/tag/v2.1.0
-https://github.com/andrewsayre/pysmartthings/releases/tag/v2.2.0
-https://github.com/andrewsayre/pysmartthings/releases/tag/v2.3.0
-https://github.com/andrewsayre/pysmartthings/releases/tag/v2.4.0
-https://github.com/andrewsayre/pysmartthings/releases/tag/v2.4.1
-https://github.com/andrewsayre/pysmartthings/releases/tag/v2.5.0
 ---
- .../python-modules/pysmartthings/default.nix  | 41 ++++++++++++-------
- 1 file changed, 26 insertions(+), 15 deletions(-)
+ .../python-modules/pysmhi/default.nix         | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pysmhi/default.nix
 
-diff --git a/pkgs/development/python-modules/pysmartthings/default.nix b/pkgs/development/python-modules/pysmartthings/default.nix
-index dfcfeb1755c8..77dbce1895c9 100644
---- a/pkgs/development/python-modules/pysmartthings/default.nix
-+++ b/pkgs/development/python-modules/pysmartthings/default.nix
-@@ -1,40 +1,51 @@
- {
-   lib,
-   aiohttp,
-+  aioresponses,
-+  aiosseclient,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  mashumaro,
-+  orjson,
+diff --git a/pkgs/development/python-modules/pysmhi/default.nix b/pkgs/development/python-modules/pysmhi/default.nix
+new file mode 100644
+index 000000000000..6e07d4b89cd2
+--- /dev/null
++++ b/pkgs/development/python-modules/pysmhi/default.nix
+@@ -0,0 +1,49 @@
++{
++  aiohttp,
++  aresponses,
++  buildPythonPackage,
++  fetchFromGitHub,
++  freezegun,
++  lib,
 +  poetry-core,
-   pytest-asyncio,
 +  pytest-cov-stub,
-   pytestCheckHook,
-   pythonOlder,
++  pytestCheckHook,
 +  syrupy,
-+  yarl,
- }:
- 
- buildPythonPackage rec {
-   pname = "pysmartthings";
--  version = "0.7.8";
--  format = "setuptools";
-+  version = "2.5.0";
++}:
++
++buildPythonPackage rec {
++  pname = "pysmhi";
++  version = "1.0.0";
 +  pyproject = true;
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.12";
- 
-   src = fetchFromGitHub {
-     owner = "andrewsayre";
--    repo = pname;
--    rev = version;
--    hash = "sha256-r+f2+vEXJdQGDlbs/MhraFgEmsAf32PU282blLRLjzc=";
-+    repo = "pysmartthings";
-+    rev = "v${version}";
-+    hash = "sha256-0D0si3VBGtnQ8+kUKiquPo/IJXeBgR7SFc/1nxhiPvw=";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "aiohttp>=3.8.0,<4.0.0" "aiohttp<=4.0.0"
--  '';
++
++  src = fetchFromGitHub {
++    owner = "gjohansson-ST";
++    repo = "pysmhi";
++    tag = "v${version}";
++    hash = "sha256-QwL4WkKrp1CWvJQK/H0iua2Eupe3FvZ4WkYV8OtONhI=";
++  };
++
 +  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [ aiohttp ];
--
--  # https://github.com/andrewsayre/pysmartthings/issues/80
--  doCheck = lib.versionOlder aiohttp.version "3.9.0";
++
 +  dependencies = [
 +    aiohttp
-+    aiosseclient
-+    mashumaro
-+    orjson
-+    yarl
 +  ];
- 
-   nativeCheckInputs = [
-+    aioresponses
-     pytest-asyncio
++
++  pythonImportsCheck = [ "pysmhi" ];
++
++  nativeCheckInputs = [
++    aresponses
++    freezegun
 +    pytest-cov-stub
-     pytestCheckHook
++    pytestCheckHook
 +    syrupy
-   ];
++  ];
++
++  meta = {
++    changelog = "https://github.com/gjohansson-ST/pysmhi/releases/tag/${src.tag}";
++    description = "Retrieve open data from SMHI api";
++    homepage = "https://github.com/gjohansson-ST/pysmhi";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 154f09b9adca..e69028c5f95d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10972,6 +10972,8 @@ self: super: with self; {
  
-   pythonImportsCheck = [ "pysmartthings" ];
-@@ -42,7 +53,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python library for interacting with the SmartThings cloud API";
-     homepage = "https://github.com/andrewsayre/pysmartthings";
--    changelog = "https://github.com/andrewsayre/pysmartthings/releases/tag/${version}";
-+    changelog = "https://github.com/andrewsayre/pysmartthings/releases/tag/v${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+   pyskyqremote = callPackage ../development/python-modules/pyskyqremote { };
+ 
++  pysmhi = callPackage ../development/python-modules/pysmhi { };
++
+   pysolcast = callPackage ../development/python-modules/pysolcast { };
+ 
+   pystac = callPackage ../development/python-modules/pystac { };

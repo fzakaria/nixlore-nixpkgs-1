@@ -1,15 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sweethome3d: fix list of platforms and darwin build
-Date: Thu, 27 Feb 2025 14:34:31 +0000
-Message-ID: <359837.closed.1740666871@nixpkgs.nixlore.dev>
-In-Reply-To: <359837@nixpkgs.nixlore.dev>
-References: <359837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnet-dbus: init at 0.21.2
+Date: Sun, 02 Mar 2025 11:10:42 +0000
+Message-ID: <360047.rc1976600841@nixpkgs.nixlore.dev>
+In-Reply-To: <360047.patch.25c633486e3a@nixpkgs.nixlore.dev>
+References: <360047@nixpkgs.nixlore.dev> <360047.patch.25c633486e3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359837
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360047#discussion_r1976600841
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/do/dotnet-dbus/package.nix b/pkgs/by-name/do/dotnet-dbus/package.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  pname = "dotnet-dbus";
+> +  version = "0.21.2";
+> +
+> +  nugetName = "Tmds.DBus.Tool";
+> +  nugetHash = "sha256-PUJ0hvKJT/gReWkiBffw8B/oSPG/rNXISidwEQF8uzA=";
+> +
+> +  meta = with lib; {
+> +    description = "dotnet-dbus - Tmds.DBus tool for generating C# code from D-Bus XML interface descriptions";
+
+```suggestion
+    description = "Tool for generating C# code from D-Bus XML interface descriptions";
+```
+description must not repeat the package name.

@@ -1,76 +1,30 @@
 From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] blackvoxel: init at 2.5
-Date: Sun, 02 Mar 2025 11:47:17 +0000
-Message-ID: <380717.c2692693252@nixpkgs.nixlore.dev>
-In-Reply-To: <380717@nixpkgs.nixlore.dev>
-References: <380717@nixpkgs.nixlore.dev>
+Date: Sun, 02 Mar 2025 11:48:37 +0000
+Message-ID: <380717.rc1976608103@nixpkgs.nixlore.dev>
+In-Reply-To: <380717.patch.03aa4a50071b@nixpkgs.nixlore.dev>
+References: <380717@nixpkgs.nixlore.dev> <380717.patch.03aa4a50071b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380717#issuecomment-2692693252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380717#discussion_r1976608103
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It builds and runs fine on my machine, which is Radeon based.
+> diff --git a/pkgs/by-name/bl/blackvoxel/package.nix b/pkgs/by-name/bl/blackvoxel/package.nix
+> @@ -0,0 +1,60 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  makeDesktopItem,
+> +  imagemagick,
+> +  glew110,
+> +  SDL,
 
-With the patch below it also runs fine on M1 Macbook.
+This uses SDL2 under the hood which makes it work natively with wayland. Also the xwayland version behaves much nicer with regards to fullscreen.
 
-The `-m64` flags don't seem to be necessary, `pkgsi686Linux.blackvoxel` builds and runs with the same patch.
-```diff
-diff --git a/src/sc_Squirrel3/sq/Makefile b/src/sc_Squirrel3/sq/Makefile
-index 08fb2ef..89d2f9d 100644
---- a/src/sc_Squirrel3/sq/Makefile
-+++ b/src/sc_Squirrel3/sq/Makefile
-@@ -18,10 +18,10 @@ sqprof:
- 	$(CXX) -O2 -pg -fno-exceptions -fno-rtti -pie -gstabs -g3 -o $(OUT) $(SRCS) $(INCZ) $(LIBZ) $(LIB)
- 	
- sq64:
--	$(CXX) -O2 -s -m64 -fno-exceptions -fno-rtti -D_SQ64 -o $(OUT) $(SRCS) $(INCZ) $(LIBZ) $(LIB)
-+	$(CXX) -O2 -s -fno-exceptions -fno-rtti -D_SQ64 -o $(OUT) $(SRCS) $(INCZ) $(LIBZ) $(LIB)
- 	
- sq64d:
--	$(CXX) -O0 -g3 -m64 -fno-exceptions -fno-rtti -D_SQ64 -o $(OUT) $(SRCS) $(INCZ) $(LIBZ) $(LIB)
-+	$(CXX) -O0 -g3 -fno-exceptions -fno-rtti -D_SQ64 -o $(OUT) $(SRCS) $(INCZ) $(LIBZ) $(LIB)
- 	
- .PHONY: clean mrproper
- 
-diff --git a/src/sc_Squirrel3/sqstdlib/Makefile b/src/sc_Squirrel3/sqstdlib/Makefile
-index 41ee3f7..4322f46 100644
---- a/src/sc_Squirrel3/sqstdlib/Makefile
-+++ b/src/sc_Squirrel3/sqstdlib/Makefile
-@@ -36,12 +36,12 @@ sqprof:
- 	rm *.o
- 	
- sq64:
--	$(CC) -O2 -m64 -fno-exceptions -D_SQ64 -fno-rtti -Wall -fno-strict-aliasing -c $(SRCS) $(INCZ)
-+	$(CC) -O2 -fno-exceptions -D_SQ64 -fno-rtti -Wall -fno-strict-aliasing -c $(SRCS) $(INCZ)
- 	$(AR) rc $(OUT) *.o
- 	rm *.o
- 	
- sq64d:
--	$(CC) -O0 -g3 -m64 -fno-exceptions -D_SQ64 -fno-rtti -Wall -fno-strict-aliasing -c $(SRCS) $(INCZ)
-+	$(CC) -O0 -g3 -fno-exceptions -D_SQ64 -fno-rtti -Wall -fno-strict-aliasing -c $(SRCS) $(INCZ)
- 	$(AR) rc $(OUT) *.o
- 
- .PHONY: clean mrproper
-diff --git a/src/sc_Squirrel3/squirrel/Makefile b/src/sc_Squirrel3/squirrel/Makefile
-index be2c281..80c4681 100644
---- a/src/sc_Squirrel3/squirrel/Makefile
-+++ b/src/sc_Squirrel3/squirrel/Makefile
-@@ -47,12 +47,12 @@ sqprof:
- 	rm *.o
- 
- sq64:
--	$(CC) -O2 -m64 -D_SQ64 -fno-exceptions -fno-rtti -Wall -fno-strict-aliasing -c $(SRCS) $(INCZ) $(DEFS)
-+	$(CC) -O2 -D_SQ64 -fno-exceptions -fno-rtti -Wall -fno-strict-aliasing -c $(SRCS) $(INCZ) $(DEFS)
- 	$(AR) rc $(OUT) *.o
- 	rm *.o
- 
- sq64d:
--	$(CC) -O0 -g3 -m64 -D_SQ64 -fno-exceptions -fno-rtti -Wall -fno-strict-aliasing -c $(SRCS) $(INCZ) $(DEFS)
-+	$(CC) -O0 -g3 -D_SQ64 -fno-exceptions -fno-rtti -Wall -fno-strict-aliasing -c $(SRCS) $(INCZ) $(DEFS)
- 	$(AR) rc $(OUT) *.o
- 
- .PHONY: clean mrproper
+```suggestion
+  SDL_compat,
 ```

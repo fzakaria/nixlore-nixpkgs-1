@@ -1,15 +1,15 @@
-From: "ixhbinphoenix" <ixhbinphoenix@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: bs-manager
-Date: Sun, 02 Mar 2025 17:22:04 +0000
-Message-ID: <384767.c2692825494@nixpkgs.nixlore.dev>
-In-Reply-To: <384767@nixpkgs.nixlore.dev>
-References: <384767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xash3d-fwgs: init at 0-unstable-2026-02-25
+Date: Sun, 02 Mar 2025 18:02:44 +0000
+Message-ID: <384728.c2692839344@nixpkgs.nixlore.dev>
+In-Reply-To: <384728@nixpkgs.nixlore.dev>
+References: <384728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384767#issuecomment-2692825494
-X-GitHub-Login: ixhbinphoenix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384728#issuecomment-2692839344
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems to have been already done and merged both into unstable and 24.11 in #372403
+Thanks, @ethancedwards8! I've resolved these issues.

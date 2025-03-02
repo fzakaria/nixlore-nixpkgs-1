@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] video2x: init at 6.4.0
-Date: Sun, 02 Mar 2025 19:00:38 +0000
-Message-ID: <385636.rc1976693378@nixpkgs.nixlore.dev>
-In-Reply-To: <385636.patch.7c12d2cf8931@nixpkgs.nixlore.dev>
-References: <385636@nixpkgs.nixlore.dev> <385636.patch.7c12d2cf8931@nixpkgs.nixlore.dev>
+Date: Sun, 02 Mar 2025 19:07:14 +0000
+Message-ID: <385636.rc1976694450@nixpkgs.nixlore.dev>
+In-Reply-To: <385636.rc1976693378@nixpkgs.nixlore.dev>
+References: <385636@nixpkgs.nixlore.dev> <385636.rc1976693378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385636#discussion_r1976693378
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385636#discussion_r1976694450
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-tlRLUSmPz4H81TGkvcEUsJeQbxi+CRaQhCKmUl0JZi4=";
 > +  };
 
-Or just set `fetchSubmodules = true;`?
+I tried that approach, but it pulls `boost` (recursively) in its [entirety](https://github.com/boostorg/boost/blob/master/.gitmodules), `spdlog` and `ncnn` also - took ages!
+
+https://github.com/k4yt3x/video2x/blob/master/.gitmodules

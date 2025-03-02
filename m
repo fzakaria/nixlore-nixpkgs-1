@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bigpemu: 1.17 -> 1.18, fix metadata
-Date: Sun, 02 Mar 2025 20:56:19 +0000
-Message-ID: <373863.merged.1740948979@nixpkgs.nixlore.dev>
-In-Reply-To: <373863@nixpkgs.nixlore.dev>
-References: <373863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] meson: remove unnecessary stuff
+Date: Sun, 02 Mar 2025 21:34:41 +0000
+Message-ID: <373812.c2692919179@nixpkgs.nixlore.dev>
+In-Reply-To: <373812@nixpkgs.nixlore.dev>
+References: <373812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373863
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373812#issuecomment-2692919179
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72476d8a5ef9fd3615095f06b12ca8c1ec04612a.
+I wouldn’t expect removing `pbzx` to cause a rebuild in most cases. It’s used in the `fetchsdk` FOD. The only time it would is when the source SDK is uncached.

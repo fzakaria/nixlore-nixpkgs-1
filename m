@@ -1,61 +1,51 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "karb94" <karb94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tbls: 1.80.0 -> 1.82.0
-Date: Sun, 02 Mar 2025 18:13:45 +0000
-Message-ID: <386442.patch.c1db388166b9@nixpkgs.nixlore.dev>
-In-Reply-To: <386442@nixpkgs.nixlore.dev>
-References: <386442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xgboost: 2.0.3 -> 2.1.4
+Date: Sun, 02 Mar 2025 18:19:21 +0000
+Message-ID: <386437.c2692845866@nixpkgs.nixlore.dev>
+In-Reply-To: <386437@nixpkgs.nixlore.dev>
+References: <386437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386442/commits/c1db388166b9569c1bcc4ed236e40e8d046932e9
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386437#issuecomment-2692845866
+X-GitHub-Login: karb94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tb/tbls/package.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tb/tbls/package.nix b/pkgs/by-name/tb/tbls/package.nix
-index c667a4f20baf..81c6398299c8 100644
---- a/pkgs/by-name/tb/tbls/package.nix
-+++ b/pkgs/by-name/tb/tbls/package.nix
-@@ -10,16 +10,18 @@
- 
- buildGoModule rec {
-   pname = "tbls";
--  version = "1.80.0";
-+  version = "1.82.0";
- 
-   src = fetchFromGitHub {
-     owner = "k1LoW";
-     repo = "tbls";
--    rev = "v${version}";
--    hash = "sha256-3ix0BmPPHbbQReF5XRlrmIqfYGqcHLCbbe4dcXFF3ys=";
-+    tag = "v${version}";
-+    hash = "sha256-wDovKX+1QjZ/IN73nDJ8zoIq74l8E6xXH2c3ZF7YW7A=";
-   };
- 
--  vendorHash = "sha256-8Kj4G/oYKaoANU09kI56nF9kURzg+Y8pB7YO1b6nvuA=";
-+  vendorHash = "sha256-+OnlEe5znRBhLxf8M1vAP7OmvYIvIR6avbUvYbL/Mfc=";
-+
-+  excludedPackages = [ "scripts/jsonschema" ];
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-@@ -50,12 +52,12 @@ buildGoModule rec {
-     inherit version;
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Tool to generate documentation based on a database structure";
-     homepage = "https://github.com/k1LoW/tbls";
-     changelog = "https://github.com/k1LoW/tbls/blob/${src.rev}/CHANGELOG.md";
--    license = licenses.mit;
--    maintainers = with maintainers; [ azahi ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ azahi ];
-     mainProgram = "tbls";
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386437`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.orange3
+- python312Packages.orange3.dist
+- python313Packages.orange3
+- python313Packages.orange3.dist
+
+  :x: 2 packages failed to build:
+
+- haskellPackages.xgboost-haskell
+- haskellPackages.xgboost-haskell.doc
+
+  :white_check_mark: 14 packages built:
+
+- python312Packages.flyingsquid
+- python312Packages.flyingsquid.dist
+- python312Packages.pgmpy
+- python312Packages.pgmpy.dist
+- python312Packages.xgboost
+- python312Packages.xgboost.dist
+- python313Packages.flyingsquid
+- python313Packages.flyingsquid.dist
+- python313Packages.pgmpy
+- python313Packages.pgmpy.dist
+- python313Packages.xgboost
+- python313Packages.xgboost.dist
+- xgboost
+- xgboostWithCuda

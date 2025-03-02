@@ -1,90 +1,61 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/61] python313Packages.iometer: init at 0.1.0
-Date: Sun, 02 Mar 2025 20:03:47 +0000
-Message-ID: <386461.patch.e6f8c5dd96b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/61] python313Packages.music-assistant-client: 1.0.8 -> 1.1.1
+Date: Sun, 02 Mar 2025 20:03:48 +0000
+Message-ID: <386461.patch.8b0a7020e30b@nixpkgs.nixlore.dev>
 In-Reply-To: <386461@nixpkgs.nixlore.dev>
 References: <386461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/e6f8c5dd96b1dab615b7df5113e02c991306ea8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/8b0a7020e30b127c30152713bd77095e4cb7d46f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/iometer/default.nix        | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/iometer/default.nix
+Diff: https://github.com/music-assistant/client/compare/1.0.8...1.1.1
 
-diff --git a/pkgs/development/python-modules/iometer/default.nix b/pkgs/development/python-modules/iometer/default.nix
-new file mode 100644
-index 000000000000..270e11b35060
---- /dev/null
-+++ b/pkgs/development/python-modules/iometer/default.nix
-@@ -0,0 +1,51 @@
-+{
-+  aiohttp,
-+  aioresponses,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
-+  poetry-core,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  yarl,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "iometer";
-+  version = "0.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "iometer-gmbh";
-+    repo = "iometer.py";
-+    tag = "v${version}";
-+    hash = "sha256-+Ox9FlS2mswCt2jaJfKuvt21byjUrnCYp3vcv1D83Rs=";
-+  };
-+
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [
-+    aiohttp
-+    yarl
-+  ];
-+
-+  pythonImportsCheck = [ "iometer" ];
-+
-+  nativeCheckInputs = [
-+    aioresponses
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  pytestFlagsArray = [
-+    "tests/test.py"
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/iometer-gmbh/iometer.py/releases/tag/${src.tag}";
-+    description = "Python client for interacting with IOmeter devices over HTTP";
-+    homepage = "https://github.com/iometer-gmbh/iometer.py";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6f1f0a2dc0fb..c8e16579ca94 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6530,6 +6530,8 @@ self: super: with self; {
+Changelog: https://github.com/music-assistant/client/blob/1.1.1/CHANGELOG.md
+---
+ .../python-modules/music-assistant-client/default.nix  | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/music-assistant-client/default.nix b/pkgs/development/python-modules/music-assistant-client/default.nix
+index a8bf7e2beb41..a2f25196d412 100644
+--- a/pkgs/development/python-modules/music-assistant-client/default.nix
++++ b/pkgs/development/python-modules/music-assistant-client/default.nix
+@@ -15,14 +15,14 @@
  
-   ioctl-opt = callPackage ../development/python-modules/ioctl-opt { };
+ buildPythonPackage rec {
+   pname = "music-assistant-client";
+-  version = "1.0.8";
++  version = "1.1.1";
+   pyproject = true;
  
-+  iometer = callPackage ../development/python-modules/iometer { };
-+
-   ionhash = callPackage ../development/python-modules/ionhash { };
+   src = fetchFromGitHub {
+     owner = "music-assistant";
+     repo = "client";
+-    rev = version;
+-    hash = "sha256-QE2PQeXCAq7+iMomCZK+UmrPUApJxwKi/pzCaLJVS/4=";
++    tag = version;
++    hash = "sha256-KAvNPG3gMJK/iWqen35UCmSccjOkvfrmMvx4YkrOPy8=";
+   };
  
-   ionoscloud = callPackage ../development/python-modules/ionoscloud { };
+   postPatch = ''
+@@ -32,8 +32,6 @@ buildPythonPackage rec {
+ 
+   build-system = [ setuptools ];
+ 
+-  pythonRelaxDeps = [ "music-assistant-models" ];
+-
+   dependencies = [
+     aiohttp
+     music-assistant-models
+@@ -49,7 +47,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python client to interact with the Music Assistant Server API";
+     homepage = "https://github.com/music-assistant/client";
+-    changelog = "https://github.com/music-assistant/client/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/music-assistant/client/blob/${src.tag}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ ];
+   };

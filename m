@@ -1,94 +1,59 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/61] python313Packages.aiowebdav2: init at 0.3.1
-Date: Sun, 02 Mar 2025 20:03:30 +0000
-Message-ID: <386461.patch.35fadddcd452@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/61] python312Packages.aiowebostv: 0.6.2 -> 0.7.3
+Date: Sun, 02 Mar 2025 20:03:31 +0000
+Message-ID: <386461.patch.cec4cda45a6a@nixpkgs.nixlore.dev>
 In-Reply-To: <386461@nixpkgs.nixlore.dev>
 References: <386461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/35fadddcd452bd2c1cd89def4e2cefc8657188fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/cec4cda45a6a6392c332a5e7f06e02f165884d08
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aiowebdav2/default.nix     | 55 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiowebdav2/default.nix
+Diff: https://github.com/home-assistant-libs/aiowebostv/compare/refs/tags/v0.6.2...v0.7.3
 
-diff --git a/pkgs/development/python-modules/aiowebdav2/default.nix b/pkgs/development/python-modules/aiowebdav2/default.nix
-new file mode 100644
-index 000000000000..52a7bcd5a153
---- /dev/null
-+++ b/pkgs/development/python-modules/aiowebdav2/default.nix
-@@ -0,0 +1,55 @@
-+{
-+  aiofiles,
-+  aiohttp,
-+  aioresponses,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
-+  lxml,
-+  poetry-core,
-+  pytest-asyncio,
-+  pytest-cov-stub,
-+  pytestCheckHook,
-+  python-dateutil,
-+  yarl,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "aiowebdav2";
-+  version = "0.3.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "jpbede";
-+    repo = "aiowebdav2";
-+    tag = "v${version}";
-+    hash = "sha256-421c/3UYq/xtv5Zm4j2dje1KH2HOvPrVlmfMA4NX4pA=";
-+  };
-+
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [
-+    aiofiles
-+    aiohttp
-+    lxml
-+    python-dateutil
-+    yarl
-+  ];
-+
-+  pythonImportsCheck = [ "aiowebdav2" ];
-+
-+  nativeCheckInputs = [
-+    aioresponses
-+    pytest-asyncio
-+    pytest-cov-stub
-+    pytestCheckHook
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/jpbede/aiowebdav2/releases/tag/${src.tag}";
-+    description = "Async Python 3 client for WebDAV";
-+    homepage = "https://github.com/jpbede/aiowebdav2";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ebf54b29e2d1..de77d768c5ce 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -487,6 +487,8 @@ self: super: with self; {
+Changelog: https://github.com/home-assistant-libs/aiowebostv/releases/tag/v0.7.0
+           https://github.com/home-assistant-libs/aiowebostv/releases/tag/v0.7.1
+           https://github.com/home-assistant-libs/aiowebostv/releases/tag/v0.7.2
+           https://github.com/home-assistant-libs/aiowebostv/releases/tag/v0.7.3
+---
+ pkgs/development/python-modules/aiowebostv/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiowebostv/default.nix b/pkgs/development/python-modules/aiowebostv/default.nix
+index 5720666d7865..8e1cd4c42d57 100644
+--- a/pkgs/development/python-modules/aiowebostv/default.nix
++++ b/pkgs/development/python-modules/aiowebostv/default.nix
+@@ -9,16 +9,16 @@
  
-   aioweenect = callPackage ../development/python-modules/aioweenect { };
+ buildPythonPackage rec {
+   pname = "aiowebostv";
+-  version = "0.6.2";
++  version = "0.7.3";
+   pyproject = true;
  
-+  aiowebdav2 = callPackage ../development/python-modules/aiowebdav2 { };
-+
-   aiowebostv = callPackage ../development/python-modules/aiowebostv { };
+-  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.11";
  
-   aiowmi = callPackage ../development/python-modules/aiowmi { };
+   src = fetchFromGitHub {
+     owner = "home-assistant-libs";
+     repo = "aiowebostv";
+     tag = "v${version}";
+-    hash = "sha256-H5ZhG69F5w1fZBepxqWGo29XnK3Tn6dgota64k2GJbw=";
++    hash = "sha256-ssoWWLGP+0WGGtvOB0Pr1LMzAOh3qK1PHA99D16azeI=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -33,8 +33,8 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Module to interact with LG webOS based TV devices";
+     homepage = "https://github.com/home-assistant-libs/aiowebostv";
+-    changelog = "https://github.com/home-assistant-libs/aiowebostv/releases/tag/v${version}";
+-    license = with licenses; [ asl20 ];
++    changelog = "https://github.com/home-assistant-libs/aiowebostv/releases/tag/${src.tag}";
++    license = licenses.asl20;
+     maintainers = with maintainers; [ fab ];
+   };
+ }

@@ -1,71 +1,29 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: immich
-Date: Sun, 02 Mar 2025 15:07:41 +0000
-Message-ID: <386396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/limine: init module
+Date: Sun, 02 Mar 2025 15:09:42 +0000
+Message-ID: <386368.rc1976650236@nixpkgs.nixlore.dev>
+In-Reply-To: <386368.patch.12779dc09152@nixpkgs.nixlore.dev>
+References: <386368@nixpkgs.nixlore.dev> <386368.patch.12779dc09152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386396
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386368#discussion_r1976650236
+X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/nixos/modules/system/boot/loader/limine/limine.nix b/nixos/modules/system/boot/loader/limine/limine.nix
+> @@ -0,0 +1,155 @@
+> [...]
+> +    assertions = [
+> +      {
+> +        assertion = pkgs.stdenv.hostPlatform.isx86;
+> +        message = "Limine can only be installed on x86 platforms";
+> +      }
+> +      {
+> +        assertion = efi.canTouchEfiVariables;
+> +        message = "Limine can only be installed on EFI platforms";
 
-- Unstable (25.05)
+I'm fine with merging this without BIOS support *for now*, but it would be awesome to support it. `pkgs.limine` has the install command for BIOS and hybrid installations. It also has the enroll-config command which embeds the blake2b hash of the config file into the bootloader binary to make sure it isn't being tampered with - the bootloader EFI executable can then be verified by secure boot to get "secure boot" with limine.
 
-### Steps to reproduce
-
-1. Build `immich`
-2. `immich-geodata` fails due to hash mismatch
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/291276749
-
-### Relevant log output
-
-```console
-error: hash mismatch in fixed-output derivation '/nix/store/5fjlzkfnwnzylvlphji156kzqwqgy0bz-immich-geodata.drv':
-        likely URL: (unknown)
-         specified: sha256-ACwhGe9506EIlClEVAj0yjy8PcooMscuLgZBjI2xWa8=
-            got:    sha256-hCnM/JjRMYolv6k8vxK3kwn6XCnUJxv/xSo2w8CWpHM=
-```
-
-### Additional context
-
-Also tried running `pkgs/by-name/im/immich/update.sh`, it does not update the hash automatically, because it thinks immich is already up-to-date.
-
-### System metadata
-
-built on `master` (4dd843d2acb147fc0741386d6382d00877545276)
-
-### Notify maintainers
-
-@dotlambda @jvanbruegge @Scrumplex @titaniumtown
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/386396
+Also, efi.canTouchEfiVariables is *not* a check for UEFI platforms, it should only affect whether EFI variables are modified during installation. It's entirely valid to install on a UEFI system without changing EFI variables (and configuring them manually)

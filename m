@@ -1,59 +1,79 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/61] python313Packages.py-synologydsm-api: 2.6.3 -> 2.7.0
-Date: Sun, 02 Mar 2025 20:03:55 +0000
-Message-ID: <386461.patch.0192f3d50ceb@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/61] python313Packages.pypglab: init at 0.0.3
+Date: Sun, 02 Mar 2025 20:03:56 +0000
+Message-ID: <386461.patch.445519801574@nixpkgs.nixlore.dev>
 In-Reply-To: <386461@nixpkgs.nixlore.dev>
 References: <386461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/0192f3d50ceb6c4c251855ce011f7d7118926019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461/commits/4455198015741b4757755daba5ee3fc446c90f8f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mib1185/py-synologydsm-api/compare/refs/tags/v2.6.3...v2.7.0
-
-Changelog: https://github.com/mib1185/py-synologydsm-api/releases/tag/v2.7.0
 ---
- .../python-modules/py-synologydsm-api/default.nix           | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/pypglab/default.nix        | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pypglab/default.nix
 
-diff --git a/pkgs/development/python-modules/py-synologydsm-api/default.nix b/pkgs/development/python-modules/py-synologydsm-api/default.nix
-index f269875ec423..b3b33cfc4bd6 100644
---- a/pkgs/development/python-modules/py-synologydsm-api/default.nix
-+++ b/pkgs/development/python-modules/py-synologydsm-api/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   aiofiles,
-   aiohttp,
-+  awesomeversion,
-   buildPythonPackage,
-   fetchFromGitHub,
-   pytest-asyncio,
-@@ -12,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/pypglab/default.nix b/pkgs/development/python-modules/pypglab/default.nix
+new file mode 100644
+index 000000000000..12048ddc0a4d
+--- /dev/null
++++ b/pkgs/development/python-modules/pypglab/default.nix
+@@ -0,0 +1,40 @@
++{
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  lib,
++  paho-mqtt,
++  voluptuous,
++}:
++
++buildPythonPackage rec {
++  pname = "pypglab";
++  version = "0.0.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "pglab-electronics";
++    repo = "pypglab";
++    tag = version;
++    hash = "sha256-b+o98DrTK1HBKvRfTjdJ1MkdUHEg/TaQZhoLR7URZ0c=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    voluptuous
++    paho-mqtt
++  ];
++
++  pythonImportsCheck = [ "pypglab" ];
++
++  # tests require physical hardware
++  doCheck = false;
++
++  meta = {
++    description = "Asynchronous Python library to communicate with PG LAB Electronics devices over MQTT";
++    homepage = "https://github.com/pglab-electronics/pypglab";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c8e16579ca94..154f09b9adca 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10585,6 +10585,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "py-synologydsm-api";
--  version = "2.6.3";
-+  version = "2.7.0";
-   pyproject = true;
+   pymeshlab = toPythonModule (pkgs.libsForQt5.callPackage ../applications/graphics/pymeshlab { });
  
-   disabled = pythonOlder "3.9";
-@@ -21,7 +22,7 @@ buildPythonPackage rec {
-     owner = "mib1185";
-     repo = "py-synologydsm-api";
-     tag = "v${version}";
--    hash = "sha256-BkkI2dhzf58vBoT6UhBsn6MyS7KvYo70C80ZLGOJG08=";
-+    hash = "sha256-Zou0l/t9dWls2GKxcU3SDPxb0RaI2emyg07xLyengDo=";
-   };
++  pypglab = callPackage ../development/python-modules/pypglab { };
++
+   pyprecice = callPackage ../development/python-modules/pyprecice { };
  
-   build-system = [ setuptools ];
-@@ -29,6 +30,7 @@ buildPythonPackage rec {
-   dependencies = [
-     aiofiles
-     aiohttp
-+    awesomeversion
-   ];
- 
-   nativeCheckInputs = [
+   pyprobables = callPackage ../development/python-modules/pyprobables { };

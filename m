@@ -1,33 +1,27 @@
-From: "Sean Gilligan" <sean@msgilligan.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maven: add source provenance to metadata
-Date: Sun, 02 Mar 2025 02:30:43 +0000
-Message-ID: <386292.patch.348c6bfd7d90@nixpkgs.nixlore.dev>
-In-Reply-To: <386292@nixpkgs.nixlore.dev>
-References: <386292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/ISSUE_TEMPLATE: Improve module request form
+Date: Sun, 02 Mar 2025 02:30:58 +0000
+Message-ID: <386288.rc1976526578@nixpkgs.nixlore.dev>
+In-Reply-To: <386288.patch.b2a7c5d9d13e@nixpkgs.nixlore.dev>
+References: <386288@nixpkgs.nixlore.dev> <386288.patch.b2a7c5d9d13e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386292/commits/348c6bfd7d90337cd6e1483e9d806ebfa8e74e15
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386288#discussion_r1976526578
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/maven/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/.github/ISSUE_TEMPLATE/07_module_request.yml b/.github/ISSUE_TEMPLATE/07_module_request.yml
+> @@ -19,27 +19,10 @@ body:
+> [...]
+> -      options:
+> -        - "Please select a version."
+> -        - "- Unstable (25.05)"
+> -        - "- Stable (24.11)"
+> -        - "- Previous Stable (24.05)"
+> -      default: 0
+> -    validations:
+> -      required: true
 
-diff --git a/pkgs/by-name/ma/maven/package.nix b/pkgs/by-name/ma/maven/package.nix
-index 389c4c0d6284..e05b96965526 100644
---- a/pkgs/by-name/ma/maven/package.nix
-+++ b/pkgs/by-name/ma/maven/package.nix
-@@ -68,6 +68,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       manage a project's build, reporting and documentation from a central piece
-       of information.
-     '';
-+    sourceProvenance = with lib.sourceTypes; [
-+      binaryBytecode
-+      binaryNativeCode
-+    ];
-     license = lib.licenses.asl20;
-     mainProgram = "mvn";
-     maintainers = with lib.maintainers; [ tricktron ] ++ lib.teams.java.members;
+Why is this being removed? This is supposed to quickly filter people asking for modules that already exist on unstable, but don't know of their existence because they're running stable.

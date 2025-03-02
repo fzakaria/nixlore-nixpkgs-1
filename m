@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goku: 0.7.2 -> 0.8.0
-Date: Sun, 02 Mar 2025 16:23:36 +0000
-Message-ID: <384578.c2692802903@nixpkgs.nixlore.dev>
-In-Reply-To: <384578@nixpkgs.nixlore.dev>
-References: <384578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cwtch-ui: 1.15.4 -> 1.15.5
+Date: Sun, 02 Mar 2025 16:23:55 +0000
+Message-ID: <384908.merged.1740932635@nixpkgs.nixlore.dev>
+In-Reply-To: <384908@nixpkgs.nixlore.dev>
+References: <384908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384578#issuecomment-2692802903
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384908
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #386415
+Merged into master as 37691e0e64c994402dc699fcede1734f1ed16601.

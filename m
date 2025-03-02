@@ -1,25 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/h2o: add simple listen.host setting, add example
-Date: Sun, 02 Mar 2025 13:20:55 +0000
-Message-ID: <386318.rc1976626835@nixpkgs.nixlore.dev>
-In-Reply-To: <386318.rc1976592811@nixpkgs.nixlore.dev>
-References: <386318@nixpkgs.nixlore.dev> <386318.rc1976592811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs: set 30 as default version and remove 28
+Date: Sun, 02 Mar 2025 13:22:11 +0000
+Message-ID: <386173.c2692730768@nixpkgs.nixlore.dev>
+In-Reply-To: <386173@nixpkgs.nixlore.dev>
+References: <386173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386318#discussion_r1976626835
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386173#issuecomment-2692730768
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/h2o/vhost-options.nix b/nixos/modules/services/web-servers/h2o/vhost-options.nix
-> @@ -37,6 +37,15 @@ in
->        '';
->      };
->  
-> +    host = mkOption {
-> +      type = types.nullOr types.nonEmptyStr;
-> +      default = null;
-> +      example = "127.0.0.1";
-
-Ok. So maybe add a line to the description ("If unset, the default (listen on all addresses) applies.")
+#386348 is only part of this PR because it does not contain the changes of removing old Emacs version.  I created #386348 as a workaround for issues caused by #386174.  More context: https://github.com/NixOS/nixpkgs/pull/386174#issuecomment-2692670629.

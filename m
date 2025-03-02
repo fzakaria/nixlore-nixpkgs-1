@@ -1,27 +1,27 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wtfutil: rename wtf to wtfutil
-Date: Sun, 02 Mar 2025 07:20:09 +0000
-Message-ID: <386150.rc1976558090@nixpkgs.nixlore.dev>
-In-Reply-To: <386150.rc1976466727@nixpkgs.nixlore.dev>
-References: <386150@nixpkgs.nixlore.dev> <386150.rc1976466727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/h2o: add simple listen.host setting, add example
+Date: Sun, 02 Mar 2025 07:21:14 +0000
+Message-ID: <386318.rc1976558198@nixpkgs.nixlore.dev>
+In-Reply-To: <386318.rc1976552642@nixpkgs.nixlore.dev>
+References: <386318@nixpkgs.nixlore.dev> <386318.rc1976552642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386150#discussion_r1976558090
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386318#discussion_r1976558198
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wt/wtfutil/package.nix b/pkgs/by-name/wt/wtfutil/package.nix
-> @@ -25,24 +27,36 @@ buildGoModule rec {
+> diff --git a/nixos/modules/services/web-servers/h2o/default.nix b/nixos/modules/services/web-servers/h2o/default.nix
+> @@ -278,6 +284,16 @@ in
 > [...]
-> +  '';
-> +
->    postInstall = ''
->      mv "$out/bin/wtf" "$out/bin/wtfutil"
->      wrapProgram "$out/bin/wtfutil" --prefix PATH : "${ncurses.dev}/bin"
->    '';
 >  
-> +  doInstallCheck = false; # FIXME: ERROR Could not create the '~/.config/wtf/' directory.
+> +      defaultListenHost = mkOption {
+> +        type = types.nullOr types.nonEmptyStr;
+> +        default = null;
+> +        example = "0.0.0.0";
+> +        description = ''
+> +          Adds this to all listen.host blocks by default. Useful for using
+> +          `0.0.0.0` to expose all virtual hosts to the internet.
 
-Huh, that's strange. I double-checked that this works for your changes locally before replying.
+The *binding to both* thing didn’t work (my server only allows IPv4 connections… ISP limitation)

@@ -1,45 +1,197 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rott: move to pkgs/by-name tree and add shareware data
-Date: Sun, 02 Mar 2025 20:58:58 +0000
-Message-ID: <386473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rott: move to pkgs/by-name tree
+Date: Sun, 02 Mar 2025 20:58:59 +0000
+Message-ID: <386473.patch.c8def8c2181f@nixpkgs.nixlore.dev>
+In-Reply-To: <386473@nixpkgs.nixlore.dev>
+References: <386473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386473/commits/c8def8c2181fe49d78a50547fcbd1ac79aabf1f6
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ro/rott/package.nix | 74 ++++++++++++++++++++++++++++++++
+ pkgs/games/rott/default.nix      | 74 --------------------------------
+ pkgs/top-level/all-packages.nix  |  4 +-
+ 3 files changed, 75 insertions(+), 77 deletions(-)
+ create mode 100644 pkgs/by-name/ro/rott/package.nix
+ delete mode 100644 pkgs/games/rott/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386473
-base-commit: 60a902a9f54ca9ad2542f70a0680502181f2e943
+diff --git a/pkgs/by-name/ro/rott/package.nix b/pkgs/by-name/ro/rott/package.nix
+new file mode 100644
+index 000000000000..40ffb1fe3831
+--- /dev/null
++++ b/pkgs/by-name/ro/rott/package.nix
+@@ -0,0 +1,74 @@
++{
++  stdenv,
++  lib,
++  fetchurl,
++  writeShellScript,
++  SDL_compat,
++  SDL_mixer,
++  makeDesktopItem,
++  copyDesktopItems,
++  runtimeShell,
++  buildShareware ? false,
++}:
++
++let
++  # Allow the game to be launched from a user's PATH and load the game data from the user's home directory.
++  launcher = writeShellScript "rott" ''
++    set -eEuo pipefail
++    dir=$HOME/.rott/data
++    test -e $dir || mkdir -p $dir
++    cd $dir
++    exec @out@/libexec/rott "$@"
++  '';
++
++in
++stdenv.mkDerivation rec {
++  pname = "rott";
++  version = "1.1.2";
++
++  src = fetchurl {
++    url = "https://icculus.org/rott/releases/${pname}-${version}.tar.gz";
++    sha256 = "1zr7v5dv2iqx40gzxbg8mhac7fxz3kqf28y6ysxv1xhjqgl1c98h";
++  };
++
++  nativeBuildInputs = [ copyDesktopItems ];
++
++  buildInputs = [
++    SDL_compat
++    SDL_mixer
++  ];
++
++  sourceRoot = "rott-${version}/rott";
++
++  makeFlags = [
++    "SHAREWARE=${if buildShareware then "1" else "0"}"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm555 -t $out/libexec rott
++    install -Dm555 ${launcher} $out/bin/${launcher.name}
++    substituteInPlace $out/bin/rott --subst-var out
++
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "rott";
++      exec = "rott";
++      desktopName = "Rise of the Triad: ${if buildShareware then "The HUNT Begins" else "Dark War"}";
++      categories = [ "Game" ];
++    })
++  ];
++
++  meta = with lib; {
++    description = "SDL port of Rise of the Triad";
++    mainProgram = "rott";
++    homepage = "https://icculus.org/rott/";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ sander ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/games/rott/default.nix b/pkgs/games/rott/default.nix
+deleted file mode 100644
+index f9d39a527daa..000000000000
+--- a/pkgs/games/rott/default.nix
++++ /dev/null
+@@ -1,74 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  fetchurl,
+-  writeShellScript,
+-  SDL,
+-  SDL_mixer,
+-  makeDesktopItem,
+-  copyDesktopItems,
+-  runtimeShell,
+-  buildShareware ? false,
+-}:
+-
+-let
+-  # Allow the game to be launched from a user's PATH and load the game data from the user's home directory.
+-  launcher = writeShellScript "rott" ''
+-    set -eEuo pipefail
+-    dir=$HOME/.rott/data
+-    test -e $dir || mkdir -p $dir
+-    cd $dir
+-    exec @out@/libexec/rott "$@"
+-  '';
+-
+-in
+-stdenv.mkDerivation rec {
+-  pname = "rott";
+-  version = "1.1.2";
+-
+-  src = fetchurl {
+-    url = "https://icculus.org/rott/releases/${pname}-${version}.tar.gz";
+-    sha256 = "1zr7v5dv2iqx40gzxbg8mhac7fxz3kqf28y6ysxv1xhjqgl1c98h";
+-  };
+-
+-  nativeBuildInputs = [ copyDesktopItems ];
+-
+-  buildInputs = [
+-    SDL
+-    SDL_mixer
+-  ];
+-
+-  sourceRoot = "rott-${version}/rott";
+-
+-  makeFlags = [
+-    "SHAREWARE=${if buildShareware then "1" else "0"}"
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -Dm555 -t $out/libexec rott
+-    install -Dm555 ${launcher} $out/bin/${launcher.name}
+-    substituteInPlace $out/bin/rott --subst-var out
+-
+-    runHook postInstall
+-  '';
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "rott";
+-      exec = "rott";
+-      desktopName = "Rise of the Triad: ${if buildShareware then "The HUNT Begins" else "Dark War"}";
+-      categories = [ "Game" ];
+-    })
+-  ];
+-
+-  meta = with lib; {
+-    description = "SDL port of Rise of the Triad";
+-    mainProgram = "rott";
+-    homepage = "https://icculus.org/rott/";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ sander ];
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0c29393bed25..16ad662a8a84 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16412,9 +16412,7 @@ with pkgs;
+     ncurses = ncurses5;
+   };
+ 
+-  rott = callPackage ../games/rott { SDL = SDL_compat; };
+-
+-  rott-shareware = rott.override {
++  rott-shareware = callPackage ../by-name/ro/rott/package.nix {
+     buildShareware = true;
+   };
+ 

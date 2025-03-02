@@ -1,17 +1,15 @@
-From: "boomshroom" <boomshroom@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/limine: init module
-Date: Sun, 02 Mar 2025 21:35:26 +0000
-Message-ID: <386368.c2692919466@nixpkgs.nixlore.dev>
-In-Reply-To: <386368@nixpkgs.nixlore.dev>
-References: <386368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 4783 -> 4798
+Date: Sun, 02 Mar 2025 21:36:10 +0000
+Message-ID: <386352.merged.1740951370@nixpkgs.nixlore.dev>
+In-Reply-To: <386352@nixpkgs.nixlore.dev>
+References: <386352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386368#issuecomment-2692919466
-X-GitHub-Login: boomshroom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386352
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a particular reason why you're reading from the filesystem rather than the bootspec?
-
-It also doesn't appear as though you're cleaning old files, which could quickly result in the boot partition filling up.
+Merged into master as 795019b3a8347c3b78760a858235884a8e7abaea.

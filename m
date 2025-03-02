@@ -1,19 +1,33 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/limine: init module
-Date: Sun, 02 Mar 2025 13:25:00 +0000
-Message-ID: <386368.c2692732792@nixpkgs.nixlore.dev>
-In-Reply-To: <386368@nixpkgs.nixlore.dev>
-References: <386368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actual-server: 25.1.0 -> 25.3.1
+Date: Sun, 02 Mar 2025 13:27:33 +0000
+Message-ID: <386354.rc1976628381@nixpkgs.nixlore.dev>
+In-Reply-To: <386354.patch.eb70fb9dc072@nixpkgs.nixlore.dev>
+References: <386354@nixpkgs.nixlore.dev> <386354.patch.eb70fb9dc072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386368#issuecomment-2692732792
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386354#discussion_r1976628381
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome work, thanks! I'll be reviewing this in greater detail soon.
+> diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
+> @@ -77,10 +78,14 @@ let
+> [...]
+> +        x86_64-linux = "sha256-71OaB2UjqBaPXATx+KW5U+66puh93yRkZFzyqh/YNOA=";
+> +        # aarch64-linux = "sha256-j7BFAKXi+TKIlmHBjbx6rwaKuAo6gnOlv6FV8rnlld0=";
+> +        # aarch64-darwin = "sha256-YpUQYOLJHYxWuE6ToLFkXWEloAau9bLBvdbpNh8jRZQ=";
+> +        # x86_64-darwin = "sha256-AioO82Y6mK0blSQRhhZZtWmduUcYwyVAewcXEVClJUg=";
+> +        # x86_64-linux = lib.fakeHash;
+> +        aarch64-linux = lib.fakeHash;
+> +        aarch64-darwin = lib.fakeHash;
+> +        x86_64-darwin = lib.fakeHash;
 
-Consider putting `/nixos/modules/system/boot/loader/limine` in `ci/OWNERS`, and maybe ask limine package maintainers (@phip1611 @surfaceflinger and me) if they'd be interested in maintaining the nixos option too. Personally I'm interested in helping maintain this option if that's fine.
+Try these
 
-Also, I only skimmed through the patch so sorry if I missed it, is there anything preventing the limine module from taking in some `entries` or `extraEntries` for adding boot entries to limine's config? This would be useful for people who dual-boot and people who test homebrew kernels on their systems. I have some code in one of my projects, [nixstrap](https://sr.ht/~asya/nixstrap), that might prove useful for generating arbitrary entries and sub-entries from an attrset.
+```suggestion
+        aarch64-linux = "sha256-RoTQAfKtj61ten/+NLrLAxpAohKspyG+4vZhSdPn+14=";
+        aarch64-darwin = "sha256-0mC497MDxrFBO/kNiQmVYK6mSHtTBCCTyelxJKwTkD8=";
+        x86_64-darwin = "sha256-5l2V0wCpsJk8XwNuzMDn/PI2vdIPxu3FASr3bNtmAMU=";
+```

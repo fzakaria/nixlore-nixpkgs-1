@@ -1,34 +1,34 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] linux_xanmod_latest: 6.12.15 -> 6.13.4
-Date: Sun, 02 Mar 2025 19:52:03 +0000
-Message-ID: <386458.patch.adc1e1a77777@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] linux_xanmod: 6.12.16 -> 6.12.17
+Date: Sun, 02 Mar 2025 19:52:04 +0000
+Message-ID: <386458.patch.6d131b8181c3@nixpkgs.nixlore.dev>
 In-Reply-To: <386458@nixpkgs.nixlore.dev>
 References: <386458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386458/commits/adc1e1a777774f0064f45b6b290fae47ba4f6d2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386458/commits/6d131b8181c3fb53ab9f8095b0312a1ec08212ba
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c5f4171f2a9a4b9c071bc5d601ba818d705e45cd)
+(cherry picked from commit f0ea055de4a2133145f00ce6f5e2a78bd0335646)
 ---
  pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index f38e121296dc..e12c02b6e843 100644
+index e12c02b6e843..0029e09043fc 100644
 --- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -18,8 +18,8 @@ let
-       hash = "sha256-fuWlirNfup6M2XC4Tu8GX2CE46bVwTo30sm7XwO8qG4=";
+@@ -14,8 +14,8 @@ let
+   # kernel config in the xanmod version commit
+   variants = {
+     lts = {
+-      version = "6.12.16";
+-      hash = "sha256-fuWlirNfup6M2XC4Tu8GX2CE46bVwTo30sm7XwO8qG4=";
++      version = "6.12.17";
++      hash = "sha256-tyYjwNVJapFZ6vnt4/6KgaB6yKbH3X9YB0927uvIb/M=";
      };
      main = {
--      version = "6.12.15";
--      hash = "sha256-ZYmb/zkYxbmV9oUeEu0jyd0zAzWI864X32SfaD9UWU0=";
-+      version = "6.13.4";
-+      hash = "sha256-ggOIjYPFShjEltrYz4p4y8KzBVcpQDSmTZwA/8Vb7pw=";
-     };
-   };
- 
+       version = "6.13.4";

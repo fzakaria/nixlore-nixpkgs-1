@@ -1,46 +1,43 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
-Date: Sun, 02 Mar 2025 00:30:47 +0000
-Message-ID: <367695.c2692488289@nixpkgs.nixlore.dev>
+Date: Sun, 02 Mar 2025 01:25:07 +0000
+Message-ID: <367695.c2692503294@nixpkgs.nixlore.dev>
 In-Reply-To: <367695@nixpkgs.nixlore.dev>
 References: <367695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#issuecomment-2692488289
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#issuecomment-2692503294
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like there is one more failure preventing me from building everything with rocmSupport=true:
+I didn't know about this, I set mine to 6900XT (thx for the gfx1100 clue @pshirshov!) and I was able to get much further, much faster!
+>  ```
+> nixpkgs.config.packageOverrides = pkgs: {
+>      rocmPackages_6 = pkgs.rocmPackages_6.gfx1030; # RX6900XT
+>    };
+>```
+> It seems like there is one more failure preventing me
 
+Seems like **there will always** be one more failure for me... :rofl: :sob:
 
+My current one is this from python3.12-tensilelite failing hipblaslt-gfx1030 (trying to rebuild tinygrad)... now trying to wrap my head around it... [some indication of maybe being able to fix it though tricking torch into using some old version of hipBlas/hipBlasLt](https://github.com/ROCm/hipBLASLt/issues/648#issuecomment-2292597777) for my "ancient" card :exploding_head:
 ```
-       last 25 log lines:
-       >   /nix/store/066ygcw7lcsddljxxdj6dnqcjhpixfna-python3.12-accelerate-1.3.0/lib/python3.12/site-packages/accelerate/test_utils/testing.py:592: DeprecationWarning: There is no current event loop
-       >     loop = asyncio.get_event_loop()
-       >
-       > tests/test_cpu.py: 4 warnings
-       > tests/test_grad_sync.py: 3 warnings
-       > tests/test_scheduler.py: 20 warnings
-       > tests/test_state_checkpointing.py: 192 warnings
-       >   /nix/store/26yi95240650jxp5dj78xzch70i1kzlz-python3-3.12.9/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=622) is multi-threaded, use of fork() may lead to deadlocks in the child.
-       >     self.pid = os.fork()
-       >
-       > tests/test_utils.py::UtilsTester::test_honor_type
-       >   /nix/store/066ygcw7lcsddljxxdj6dnqcjhpixfna-python3.12-accelerate-1.3.0/lib/python3.12/site-packages/accelerate/utils/operations.py:126: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
-       >     return func(data, *args, **kwargs)
-       >
-       > tests/test_utils.py::UtilsTester::test_pad_across_processes
-       >   /nix/store/r86936fdc8jv4xbl1a6yc3klc5nk4d4h-python3.12-torch-2.5.1/lib/python3.12/site-packages/torch/nested/__init__.py:226: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. (Triggered internally at /build/pytorch/aten/src/ATen/NestedTensorImpl.cpp:178.)
-       >     return _nested.nested_tensor(
-       >
-       > -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-       > =========================== short test summary info ============================
-       > FAILED tests/test_accelerator.py::AcceleratorTester::test_can_unwrap_distributed_compiled_model_keep_torch_compile - TypeError: must be called with a dataclass type or instance
-       > FAILED tests/test_accelerator.py::AcceleratorTester::test_can_unwrap_distributed_compiled_model_remove_torch_compile - TypeError: must be called with a dataclass type or instance
-       > FAILED tests/test_utils.py::UtilsTester::test_convert_to_fp32 - torch._dynamo.exc.BackendCompilerFailed: backend='inductor' raised:
-       > FAILED tests/test_utils.py::UtilsTester::test_send_to_device_compiles - torch._dynamo.exc.BackendCompilerFailed: backend='inductor' raised:
-       > = 4 failed, 191 passed, 191 skipped, 32 deselected, 234 warnings in 71.70s (0:01:11) =
-       For full logs, run 'nix log /nix/store/s6x981lj6lrz9aww1gfs7d0frgar0vmv-python3.12-accelerate-1.3.0.drv'.
+Compiling source kernels: Launching 32 threads...
+Compiling source kernels: Done. (0.8 secs elapsed)
+Traceback (most recent call last):
+  File "/nix/store/2nqnxjcx4fciypb3hlshfvins2lzpckr-python3.12-tensilelite-unstable-2024-12-10/lib/python3.12/site-packages/Tensile/bin/TensileCreateLibrary", line 43, in <module>
+    TensileCreateLibrary()
+  File "/nix/store/2nqnxjcx4fciypb3hlshfvins2lzpckr-python3.12-tensilelite-unstable-2024-12-10/lib/python3.12/site-packages/Tensile/TensileCreateLibrary.py", line 1576, in TensileCreateLibrary
+    theMasterLibrary = list(masterLibraries.values())[0]
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+make[2]: *** [library/CMakeFiles/TENSILE_LIBRARY_TARGET.dir/build.make:77: Tensile/library/TensileManifest.txt] Error 1
+make[2]: *** Deleting file 'Tensile/library/TensileManifest.txt'
+make[2]: Leaving directory '/build/source/build'
+make[1]: *** [CMakeFiles/Makefile2:189: library/CMakeFiles/TENSILE_LIBRARY_TARGET.dir/all] Error 2
+make[1]: Leaving directory '/build/source/build'
+make: *** [Makefile:169: all] Error 2
+error: builder for '/nix/store/zscjilhdczvvpa323bs8fh3n5h1dnsc9-hipblaslt-gfx1030-6.3.3.drv' failed with exit code 2;
 ```

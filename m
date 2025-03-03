@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clairvoyant: 3.1.8 -> 3.1.10
-Date: Mon, 03 Mar 2025 13:15:49 +0000
-Message-ID: <386726.patch.7d71c7098f4d@nixpkgs.nixlore.dev>
-In-Reply-To: <386726@nixpkgs.nixlore.dev>
-References: <386726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: 0.60.2 -> 0.60.3
+Date: Mon, 03 Mar 2025 13:17:31 +0000
+Message-ID: <386722.r2654106585@nixpkgs.nixlore.dev>
+In-Reply-To: <386722@nixpkgs.nixlore.dev>
+References: <386722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386726/commits/7d71c7098f4dc8ddbe8588c2af5cf8dfc97ae5eb
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386722#pullrequestreview-2654106585
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 74c82582342d80bb1d887a8777cd778cc8e480ed)
----
- pkgs/by-name/cl/clairvoyant/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/cl/clairvoyant/package.nix b/pkgs/by-name/cl/clairvoyant/package.nix
-index 68a68dcb37d1..d30c7791aed8 100644
---- a/pkgs/by-name/cl/clairvoyant/package.nix
-+++ b/pkgs/by-name/cl/clairvoyant/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clairvoyant";
--  version = "3.1.8";
-+  version = "3.1.10";
- 
-   src = fetchFromGitHub {
-     owner = "cassidyjames";
-     repo = "clairvoyant";
-     rev = finalAttrs.version;
--    hash = "sha256-SksJ0hOt2CJwrQj4dz63D53GM/PYx7Q/g+OgCo76dIE=";
-+    hash = "sha256-CSORiNPqzliIpslV28NRPs/+bc9iblsLTPOm1WxxTjc=";
-   };
- 
-   nativeBuildInputs = [
+works for me on x86_64-linux
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nadiaholmquist" <nadiaholmquist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] troubadix: 25.2.0 -> 25.2.4
-Date: Mon, 03 Mar 2025 09:02:29 +0000
-Message-ID: <386592.merged.1740992549@nixpkgs.nixlore.dev>
-In-Reply-To: <386592@nixpkgs.nixlore.dev>
-References: <386592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2025-02-14 -> 0-unstable-2025-02-27
+Date: Mon, 03 Mar 2025 09:02:48 +0000
+Message-ID: <386564.c2693687777@nixpkgs.nixlore.dev>
+In-Reply-To: <386564@nixpkgs.nixlore.dev>
+References: <386564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386592
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386564#issuecomment-2693687777
+X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aff8f3021725a2d3052b67645c4d0f228aee17f7.
+@NixOS/nixpkgs-merge-bot merge

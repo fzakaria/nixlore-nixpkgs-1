@@ -1,17 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] incus: 6.9.0 -> 6.10.1, ui: 0.14.7 -> 0.15.0
-Date: Mon, 03 Mar 2025 23:09:52 +0000
-Message-ID: <386395.c2695774295@nixpkgs.nixlore.dev>
-In-Reply-To: <386395@nixpkgs.nixlore.dev>
-References: <386395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-desktop: init at 1.7.10
+Date: Mon, 03 Mar 2025 23:09:57 +0000
+Message-ID: <386162.merged.1741043397@nixpkgs.nixlore.dev>
+In-Reply-To: <386162@nixpkgs.nixlore.dev>
+References: <386162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386395#issuecomment-2695774295
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386162
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I only did a code-review, didnt run nixpkgs-review cli
-
-Just as a general question: is there a way to improve this? I can also comment "code lgtm" to make that clearer
+Merged into master as 6e15303353a1a3977447c6c26a9b9c8cadab13d5.

@@ -1,34 +1,27 @@
-From: "PickaxeHit" <95094338+PickaxeHit@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stm32cubemx: fix missing icon
-Date: Mon, 03 Mar 2025 16:19:05 +0000
-Message-ID: <386772.patch.619ca80c9431@nixpkgs.nixlore.dev>
-In-Reply-To: <386772@nixpkgs.nixlore.dev>
-References: <386772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.37.0 -> 2.38.0
+Date: Mon, 03 Mar 2025 16:19:25 +0000
+Message-ID: <386741.c2694910699@nixpkgs.nixlore.dev>
+In-Reply-To: <386741@nixpkgs.nixlore.dev>
+References: <386741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386772/commits/619ca80c9431395f4c09bc3d4f36960b26f847d1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386741#issuecomment-2694910699
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 63045b429f1b6320546c4f2d1dc15800ad5edcf2)
----
- pkgs/by-name/st/stm32cubemx/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stm32cubemx/package.nix b/pkgs/by-name/st/stm32cubemx/package.nix
-index f826d7498bc6..aaac9a7fe3eb 100644
---- a/pkgs/by-name/st/stm32cubemx/package.nix
-+++ b/pkgs/by-name/st/stm32cubemx/package.nix
-@@ -97,8 +97,9 @@ buildFHSEnv {
-   inherit (package) pname version meta;
-   runScript = "${package.outPath}/bin/stm32cubemx";
-   extraInstallCommands = ''
--    mkdir -p $out/share/applications
-+    mkdir -p $out/share/{applications,icons}
-     ln -sf ${package.outPath}/share/applications/* $out/share/applications/
-+    ln -sf ${package.outPath}/share/icons/* $out/share/icons/
-   '';
-   targetPkgs =
-     pkgs: with pkgs; [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386741`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fastfetch
+- fastfetch.man

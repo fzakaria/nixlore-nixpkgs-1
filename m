@@ -1,31 +1,30 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] pkgs/stdenv/darwin: add jq to stage 0
-Date: Mon, 03 Mar 2025 20:20:49 +0000
-Message-ID: <386822.patch.95af103be7bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] pkgs/stdenv/darwin: link `llvm-readtapi` in stage 0
+Date: Mon, 03 Mar 2025 20:20:50 +0000
+Message-ID: <386822.patch.1b86a6d935f5@nixpkgs.nixlore.dev>
 In-Reply-To: <386822@nixpkgs.nixlore.dev>
 References: <386822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386822/commits/95af103be7bdbb6ac7c5027062cbe538a00d1931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386822/commits/1b86a6d935f51e787f77d389a61ea232927f37f5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/darwin/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/stdenv/darwin/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index fd59a52ea112..ed03321ecf06 100644
+index ed03321ecf06..f2e16c9ff103 100644
 --- a/pkgs/stdenv/darwin/default.nix
 +++ b/pkgs/stdenv/darwin/default.nix
-@@ -417,7 +417,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-         gnugrep = bootstrapTools;
-         pbzx = bootstrapTools;
- 
--        jq = null;
-+        jq = bootstrapTools;
- 
-         cctools = bootstrapTools // {
-           libtool = bootstrapTools;
+@@ -537,6 +537,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+                         fi
+                       done
+                       ln -s ${bootstrapTools}/bin/dsymutil $out/bin/dsymutil
++                      ln -s ${bootstrapTools}/bin/llvm-readtapi $out/bin/llvm-readtapi
+                       ln -s ${bootstrapTools}/lib/libLLVM* $out/lib
+                     '';
+                     passthru.isFromBootstrapFiles = true;

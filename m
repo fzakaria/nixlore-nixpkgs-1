@@ -1,48 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] papis: 0.14 -> 0.14.1
-Date: Mon, 03 Mar 2025 18:07:36 +0000
-Message-ID: <386794.patch.b96a18b87d5b@nixpkgs.nixlore.dev>
-In-Reply-To: <386794@nixpkgs.nixlore.dev>
-References: <386794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OWNERS: Add @hsjobeki to lib files
+Date: Mon, 03 Mar 2025 18:13:14 +0000
+Message-ID: <386793.r2654883330@nixpkgs.nixlore.dev>
+In-Reply-To: <386793@nixpkgs.nixlore.dev>
+References: <386793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386794/commits/b96a18b87d5b9b97afc21c07d077d8d63ae383be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386793#pullrequestreview-2654883330
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/papis/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/papis/default.nix b/pkgs/development/python-modules/papis/default.nix
-index 3b99c37be970..15ec1e8c14d3 100644
---- a/pkgs/development/python-modules/papis/default.nix
-+++ b/pkgs/development/python-modules/papis/default.nix
-@@ -36,14 +36,14 @@
- }:
- buildPythonPackage rec {
-   pname = "papis";
--  version = "0.14";
-+  version = "0.14.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "papis";
-     repo = "papis";
-     tag = "v${version}";
--    hash = "sha256-UpZoMYk4URN8tSFGIynVzWMk+9S0izROAgbx6uI2cN8=";
-+    hash = "sha256-V4YswLNYwfBYe/Td0PEeDG++ClZoF08yxXjUXuyppPI=";
-   };
- 
-   build-system = [ hatchling ];
-@@ -109,7 +109,7 @@ buildPythonPackage rec {
-     description = "Powerful command-line document and bibliography manager";
-     mainProgram = "papis";
-     homepage = "https://papis.readthedocs.io/";
--    changelog = "https://github.com/papis/papis/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/papis/papis/blob/${src.tag}/CHANGELOG.md";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [
-       nico202
+:heart:
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>

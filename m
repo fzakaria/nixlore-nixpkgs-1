@@ -1,17 +1,17 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "boomshroom" <boomshroom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teleport_17: 17.2.9 -> 17.3.3; teleport_16: 16.4.16 -> 16.4.17; teleport_15: 15.4.29 -> 15.4.30
-Date: Mon, 03 Mar 2025 19:41:02 +0000
-Message-ID: <386058.r2655117459@nixpkgs.nixlore.dev>
-In-Reply-To: <386058@nixpkgs.nixlore.dev>
-References: <386058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/limine: init module
+Date: Mon, 03 Mar 2025 19:43:29 +0000
+Message-ID: <386368.c2695378934@nixpkgs.nixlore.dev>
+In-Reply-To: <386368@nixpkgs.nixlore.dev>
+References: <386368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386058#pullrequestreview-2655117459
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386368#issuecomment-2695378934
+X-GitHub-Login: boomshroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+My own attempt at a Limine installer just had the generation number (~~and maybe the build date?~~ Edit: the build date was in the comment ) as the label, and then the label as the comment, which is what appears to have been done here as well. 
 
-Reviewed-by: justinas <justinas@users.noreply.github.com>
+More granular identification information in the bootspec would be nice, but this still works fine.

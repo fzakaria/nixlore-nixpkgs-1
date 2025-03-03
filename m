@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] smartgithg: 24.1.1 -> 24.1.2
-Date: Mon, 03 Mar 2025 21:59:22 +0000
-Message-ID: <384989.c2695658884@nixpkgs.nixlore.dev>
-In-Reply-To: <384989@nixpkgs.nixlore.dev>
-References: <384989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patroni: 4.0.4 -> 4.0.5
+Date: Mon, 03 Mar 2025 22:11:58 +0000
+Message-ID: <385036.merged.1741039918@nixpkgs.nixlore.dev>
+In-Reply-To: <385036@nixpkgs.nixlore.dev>
+References: <385036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384989#issuecomment-2695658884
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385036
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-amending this one is fine :)
+Merged into master as ec3f5ee74ed509c96c187613c53f66828cff5677.

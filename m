@@ -1,15 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_opencv_4.9.0_=E2=86=92_4.10.0?=
-Date: Fri, 28 Feb 2025 09:17:34 +0000
-Message-ID: <354050.closed.1740734254@nixpkgs.nixlore.dev>
-In-Reply-To: <354050@nixpkgs.nixlore.dev>
-References: <354050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.temporalio: init at 1.11.0
+Date: Mon, 03 Mar 2025 11:32:54 +0000
+Message-ID: <353720.c2694075464@nixpkgs.nixlore.dev>
+In-Reply-To: <353720@nixpkgs.nixlore.dev>
+References: <353720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354050
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353720#issuecomment-2694075464
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Incorporated the changes from the PR by @levigross and added to maintainers.

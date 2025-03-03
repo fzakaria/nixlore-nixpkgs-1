@@ -1,13 +1,13 @@
-From: "Pleune" <Pleune@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] open-webui: add pyodide
-Date: Mon, 03 Mar 2025 17:16:29 +0000
-Message-ID: <386756.rc1977889286@nixpkgs.nixlore.dev>
+Date: Mon, 03 Mar 2025 17:18:06 +0000
+Message-ID: <386756.rc1977891396@nixpkgs.nixlore.dev>
 In-Reply-To: <386756.rc1977757933@nixpkgs.nixlore.dev>
 References: <386756@nixpkgs.nixlore.dev> <386756.rc1977757933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386756#discussion_r1977889286
-X-GitHub-Login: Pleune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386756#discussion_r1977891396
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    preBuild = ''
 > +      echo "Extracting pyodide"
 
-The terminal text you get when building like with `nix build nixpkgs#open-webui`. Anyways I have removed it.
+Oh the build log :) fine, fair enough, thank you !

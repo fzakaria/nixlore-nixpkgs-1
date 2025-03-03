@@ -1,79 +1,97 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] pulumiPackages: move implementation to pkgs/by-name
-Date: Mon, 03 Mar 2025 17:03:44 +0000
-Message-ID: <386789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] pulumi: move withPackages implementation to separate file
+Date: Mon, 03 Mar 2025 17:03:45 +0000
+Message-ID: <386789.patch.55e531a5e579@nixpkgs.nixlore.dev>
+In-Reply-To: <386789@nixpkgs.nixlore.dev>
+References: <386789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386789/commits/55e531a5e579b0af9c925d2375850b3c0e36fd7d
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Second part of #382594.
-
-- Moves pulumiPackages to `pkgs/by-name/pu/pulumi/plugins`.
-- Updates pulumiPackages implementation to use `makeScopeWithSplicing`.
-- Renames `pulumi-{go,nodejs,python}` for consistency with other plugins (with an alias if `config.allowAliases` option is enabled in Nixpkgs).
-- Adds `testResourceSchema` and `pulumiTestHook` for plugin version bumps in the next PR.
-
-Note that Pulumi requires `protobuf4` for Python packages. Build all Pulumi packages, SDKs and tests with:
-```
-nix build --impure --keep-going --expr 'with import ./. {
-  config.allowAliases = false;
-  overlays = [
-    (_: prev: {
-      pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
-        (final: _: {
-          protobuf = final.protobuf4;
-        })
-      ];
-    })
-  ];
-};
-linkFarmFromDrvs "pulumi-packages" (
-  lib.concatLists (
-    lib.mapAttrsToList (
-      _: p:
-      lib.optionals (lib.isDerivation p) (
-        [ p ] ++ lib.attrValues (p.sdks or { }) ++ lib.attrValues (p.tests or { })
-      )
-    ) (pulumiPackages // { inherit pulumi; })
-  )
-)'
-```
-Note: pulumi-yandex-unofficial Python SDK fails to build on master; this will be fixed in the version bump PR.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also do not set LD_LIBRARY_PATH for wrapper. Pulumi and its plugins are
+self-contained executables, so it does not make sense to set it.
 ---
+ pkgs/by-name/pu/pulumi/package.nix       | 16 ++---------
+ pkgs/by-name/pu/pulumi/with-packages.nix | 35 ++++++++++++++++++++++++
+ 2 files changed, 37 insertions(+), 14 deletions(-)
+ create mode 100644 pkgs/by-name/pu/pulumi/with-packages.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386789
-base-commit: a1f37e43354d5aeff193c632732b2e11d81cea38
+diff --git a/pkgs/by-name/pu/pulumi/package.nix b/pkgs/by-name/pu/pulumi/package.nix
+index a7eaaf051273..662580d68120 100644
+--- a/pkgs/by-name/pu/pulumi/package.nix
++++ b/pkgs/by-name/pu/pulumi/package.nix
+@@ -7,8 +7,7 @@
+   git,
+   buildPackages,
+   # passthru
+-  runCommand,
+-  makeWrapper,
++  callPackage,
+   testers,
+   pulumi,
+   pulumiPackages,
+@@ -118,18 +117,7 @@ buildGoModule rec {
+ 
+   passthru = {
+     pkgs = pulumiPackages;
+-    withPackages =
+-      f:
+-      runCommand "${pulumi.name}-with-packages"
+-        {
+-          nativeBuildInputs = [ makeWrapper ];
+-        }
+-        ''
+-          mkdir -p $out/bin
+-          makeWrapper ${pulumi}/bin/pulumi $out/bin/pulumi \
+-            --suffix PATH : ${lib.makeBinPath (f pulumiPackages)} \
+-            --set LD_LIBRARY_PATH "${lib.getLib stdenv.cc.cc}/lib"
+-        '';
++    withPackages = callPackage ./with-packages.nix { };
+     tests = {
+       version = testers.testVersion {
+         package = pulumi;
+diff --git a/pkgs/by-name/pu/pulumi/with-packages.nix b/pkgs/by-name/pu/pulumi/with-packages.nix
+new file mode 100644
+index 000000000000..68b98228fce9
+--- /dev/null
++++ b/pkgs/by-name/pu/pulumi/with-packages.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  runCommand,
++  pulumi,
++  pulumiPackages,
++  makeBinaryWrapper,
++}:
++f:
++# Note that Pulumi prints a warning for “ambient” plugins (i.e. from PATH). E.g.
++#   warning: using pulumi-resource-* from $PATH at /nix/store/*
++# See also https://github.com/pulumi/pulumi/issues/14525
++#
++# We can install packages alongside pulumi executable, but that would only
++# suppress the warning for packages that are bundled with the official
++# distribution. Refer to the implementation of workspace.IsPluginBundled:
++# https://pkg.go.dev/github.com/pulumi/pulumi/sdk/v3@v3.150.0/go/common/workspace#IsPluginBundled
++# https://github.com/pulumi/pulumi/blob/v3.150.0/sdk/go/common/workspace/plugins.go#L2202-L2210
++runCommand "pulumi-with-packages"
++  {
++    inherit pulumi;
++    makeWrapperArgs = [
++      "--suffix"
++      "PATH"
++      ":"
++      (lib.makeBinPath (f pulumiPackages))
++    ];
++    __structuredAttrs = true;
++    nativeBuildInputs = [ makeBinaryWrapper ];
++    meta.mainProgram = "pulumi";
++  }
++  ''
++    mkdir -p "$out/bin"
++    ln -s -t "$out" "$pulumi/share"
++    makeWrapper "$pulumi/bin/pulumi" "$out/bin/pulumi" "''${makeWrapperArgs[@]}"
++  ''

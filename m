@@ -1,15 +1,15 @@
-From: "truh" <truh@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nats: configuration verification breaks when using a resolver
-Date: Wed, 26 Feb 2025 15:46:17 +0000
-Message-ID: <333119.c2685461567@nixpkgs.nixlore.dev>
-In-Reply-To: <333119@nixpkgs.nixlore.dev>
-References: <333119@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: swift (on 24.05, x86_64-darwin)
+Date: Mon, 03 Mar 2025 16:52:53 +0000
+Message-ID: <333107.c2695000051@nixpkgs.nixlore.dev>
+In-Reply-To: <333107@nixpkgs.nixlore.dev>
+References: <333107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333119#issuecomment-2685461567
-X-GitHub-Login: truh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333107#issuecomment-2695000051
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd also like to see the build time config check reverted since it errors when I use SSL keys provided by agenix.
+24.05 is EOL now.

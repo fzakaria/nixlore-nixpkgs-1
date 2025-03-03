@@ -1,45 +1,113 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/healthchecks: add configurePostgres option
-Date: Mon, 03 Mar 2025 23:46:02 +0000
-Message-ID: <386877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/healthchecks: add configurePostgres option
+Date: Mon, 03 Mar 2025 23:46:03 +0000
+Message-ID: <386877.patch.51b454284f65@nixpkgs.nixlore.dev>
+In-Reply-To: <386877@nixpkgs.nixlore.dev>
+References: <386877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386877/commits/51b454284f6549c5cab8c45a2a9dda46d2b3e220
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/web-apps/healthchecks.nix        | 55 +++++++++++++++++--
+ 1 file changed, 49 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386877
-base-commit: e73ecef3d28d4a75ad6bb19131c400b98464c5b3
+diff --git a/nixos/modules/services/web-apps/healthchecks.nix b/nixos/modules/services/web-apps/healthchecks.nix
+index 866e59ffbf83..39f6daa5405e 100644
+--- a/nixos/modules/services/web-apps/healthchecks.nix
++++ b/nixos/modules/services/web-apps/healthchecks.nix
+@@ -3,7 +3,6 @@
+   lib,
+   options,
+   pkgs,
+-  buildEnv,
+   ...
+ }:
+ 
+@@ -45,6 +44,12 @@ in
+ 
+     package = mkPackageOption pkgs "healthchecks" { };
+ 
++    configurePostgres = mkOption {
++      default = false;
++      example = true;
++      description = "Whether to configure and create a local PostgreSQL database.";
++    };
++
+     user = mkOption {
+       default = defaultUser;
+       type = types.str;
+@@ -171,17 +176,29 @@ in
+               "postgres"
+               "mysql"
+             ];
+-            default = "sqlite";
++            default = if config.services.healthchecks.configurePostgres then "postgres" else "sqlite";
++            defaultText = ''
++              if config.services.healthchecks.configurePostgres then "postgres" else "sqlite"
++            '';
+             description = "Database engine to use.";
+           };
+ 
+           DB_NAME = mkOption {
+             type = types.str;
+-            default = if settings.config.DB == "sqlite" then "${cfg.dataDir}/healthchecks.sqlite" else "hc";
++            default =
++              if settings.config.DB == "sqlite" then
++                "${cfg.dataDir}/healthchecks.sqlite"
++              else if config.services.healthchecks.configurePostgres then
++                "healthchecks"
++              else
++                "hc";
+             defaultText = lib.literalExpression ''
+-              if config.${settings.options.DB} == "sqlite"
+-              then "''${config.${opt.dataDir}}/healthchecks.sqlite"
+-              else "hc"
++              if config.${settings.options.DB} == "sqlite" then
++                "''${config.${opt.dataDir}}/healthchecks.sqlite"
++              else if config.services.healthchecks.configurePostgres then
++                "healthchecks"
++              else
++                "hc"
+             '';
+             description = "Database name.";
+           };
+@@ -191,8 +208,34 @@ in
+   };
+ 
+   config = mkIf cfg.enable {
++    assertions = [
++      {
++        assertion = cfg.configurePostgres -> cfg.user == defaultUser;
++        message = "services.healthchecks.configurePostgres requires using the default user in services.healthchecks.user";
++      }
++    ];
++
+     environment.systemPackages = [ healthchecksManageScript ];
+ 
++    services = {
++      healthchecks.settings = lib.mkif cfg.configurePostgres {
++        DB = "postgres";
++        DB_CONN_MAX_AGE = "None";
++        DB_HOST = "/run/postgresql";
++        DB_NAME = "healthchecks";
++        DB_USER = "healthchecks";
++      };
++      postgresql = lib.mkIf cfg.configurePostgres {
++        ensureDatabases = [ "healthchecks" ];
++        ensureUsers = [
++          {
++            name = "healthchecks";
++            ensureDBOwnership = true;
++          }
++        ];
++      };
++    };
++
+     systemd.targets.healthchecks = {
+       description = "Target for all Healthchecks services";
+       wantedBy = [ "multi-user.target" ];

@@ -1,19 +1,17 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [24.11] otb: init at 9.0.0
-Date: Mon, 03 Mar 2025 12:58:40 +0000
-Message-ID: <386032.c2694317804@nixpkgs.nixlore.dev>
-In-Reply-To: <386032@nixpkgs.nixlore.dev>
-References: <386032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clairvoyant: 3.1.8 -> 3.1.10
+Date: Mon, 03 Mar 2025 13:14:47 +0000
+Message-ID: <386009.r2654100591@nixpkgs.nixlore.dev>
+In-Reply-To: <386009@nixpkgs.nixlore.dev>
+References: <386009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386032#issuecomment-2694317804
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386009#pullrequestreview-2654100591
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can the other PR be backported automatically?
+Approved.
 
-Hi @GaetanLepage !
-
-Thanks, let me try to do that, based on [doc](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automatically-backporting-changes) it seems I just have to add labels to the merged PR. I thought it was only possibly if the PR is open and not merged.
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

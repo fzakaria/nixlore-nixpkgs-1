@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pysmartthings: 0.7.8 -> 2.4.1
-Date: Mon, 03 Mar 2025 00:12:50 +0000
-Message-ID: <381578.merged.1740960770@nixpkgs.nixlore.dev>
-In-Reply-To: <381578@nixpkgs.nixlore.dev>
-References: <381578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handbrake: 1.9.0 -> 1.9.2
+Date: Mon, 03 Mar 2025 00:16:41 +0000
+Message-ID: <381922.c2692989789@nixpkgs.nixlore.dev>
+In-Reply-To: <381922@nixpkgs.nixlore.dev>
+References: <381922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381578
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381922#issuecomment-2692989789
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as 1428d266d29fa1da2b51c341befdd6568467f0b1.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381922`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- handbrake

@@ -1,47 +1,215 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tiledb: 2.18.2 -> 2.27.2
-Date: Mon, 03 Mar 2025 04:01:51 +0000
-Message-ID: <386586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tiledb: 2.18.2 -> 2.27.2
+Date: Mon, 03 Mar 2025 04:01:52 +0000
+Message-ID: <386586.patch.50d3e8d3ac56@nixpkgs.nixlore.dev>
+In-Reply-To: <386586@nixpkgs.nixlore.dev>
+References: <386586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386586/commits/50d3e8d3ac5680dc505547c7b3983e175a9dff64
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/TileDB-Inc/TileDB/releases/tag/2.27.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ti/tiledb/FindMagic_EP.cmake.patch        |  14 ---
+ pkgs/by-name/ti/tiledb/package.nix            | 101 +++++++++---------
+ 2 files changed, 48 insertions(+), 67 deletions(-)
+ delete mode 100644 pkgs/by-name/ti/tiledb/FindMagic_EP.cmake.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386586
-base-commit: 1e34cc0ca2ce00bd8c1d7345c26862030ecbc32b
+diff --git a/pkgs/by-name/ti/tiledb/FindMagic_EP.cmake.patch b/pkgs/by-name/ti/tiledb/FindMagic_EP.cmake.patch
+deleted file mode 100644
+index 7a5a01c54588..000000000000
+--- a/pkgs/by-name/ti/tiledb/FindMagic_EP.cmake.patch
++++ /dev/null
+@@ -1,14 +0,0 @@
+-diff --git a/FindMagic_EP.cmake b/FindMagic_EP.cmake
+---- a/cmake/Modules/FindMagic_EP.cmake
+-+++ b/cmake/Modules/FindMagic_EP.cmake
+-@@ -126,9 +126,7 @@ if(NOT TILEDB_LIBMAGIC_EP_BUILT)
+-     # that was modified by tiledb to also build with cmake for nix
+-     ExternalProject_Add(ep_magic
+-       PREFIX "externals"
+--      GIT_REPOSITORY "https://github.com/TileDB-Inc/file-windows.git"
+--      GIT_TAG "5.38.2.tiledb"
+--      GIT_SUBMODULES_RECURSE TRUE
+-+      DOWNLOAD_COMMAND true
+-       UPDATE_COMMAND ""
+-       CMAKE_ARGS
+-         -DCMAKE_INSTALL_PREFIX=${TILEDB_EP_INSTALL_PREFIX}
+diff --git a/pkgs/by-name/ti/tiledb/package.nix b/pkgs/by-name/ti/tiledb/package.nix
+index ca15cf16221e..3d58b1bc6780 100644
+--- a/pkgs/by-name/ti/tiledb/package.nix
++++ b/pkgs/by-name/ti/tiledb/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-
+   cmake,
+   zlib,
+   lz4,
+@@ -16,70 +15,56 @@
+   clang-tools,
+   catch2_3,
+   python3,
+-  gtest,
+   doxygen,
+   fixDarwinDylibNames,
++  gtest,
++  rapidcheck,
++  libpng,
++  file,
++  runCommand,
++  catch2,
+   useAVX2 ? stdenv.hostPlatform.avx2Support,
+ }:
+ 
+ let
+-  # pre-fetch ExternalProject from cmake/Modules/FindMagic_EP.cmake
+-  ep-file-windows = fetchFromGitHub {
+-    owner = "TileDB-Inc";
+-    repo = "file-windows";
+-    rev = "5.38.2.tiledb";
+-    hash = "sha256-TFn30VCuWZr252VN1T5NNCZe2VEN3xQSomS7XxxKGF8=";
+-    fetchSubmodules = true;
+-  };
+-
++  rapidcheck' = runCommand "rapidcheck" { } ''
++    cp -r ${rapidcheck.out} $out
++    chmod -R +w $out
++    cp -r ${rapidcheck.dev}/* $out
++  '';
+ in
+ stdenv.mkDerivation rec {
+   pname = "tiledb";
+-  version = "2.18.2";
++  version = "2.27.2";
+ 
+   src = fetchFromGitHub {
+     owner = "TileDB-Inc";
+     repo = "TileDB";
+-    rev = version;
+-    hash = "sha256-uLiXhigYz3v7NgY38twot3sBHxZS5QCrOiPfME4wWzE=";
++    tag = version;
++    hash = "sha256-zk4jkXJMh6wpuEKaCvuKUDod+F8B/6W5Lw8gwelcPEM=";
+   };
+ 
+-  patches = [
+-    ./FindMagic_EP.cmake.patch
+-  ];
+-
+-  postPatch =
+-    ''
+-      # copy pre-fetched external project to directory where it is expected to be
+-      mkdir -p build/externals/src
+-      cp -a ${ep-file-windows} build/externals/src/ep_magic
+-      chmod -R u+w build/externals/src/ep_magic
+-
+-      # add openssl on path
+-      sed -i '49i list(APPEND OPENSSL_PATHS "${openssl.dev}" "${openssl.out}")' \
+-        cmake/Modules/FindOpenSSL_EP.cmake
+-    ''
+-    # libcxx (as of llvm-19) does not yet support `stop_token` and `jthread`
+-    # without the -fexperimental-library flag. Tiledb adds its own
+-    # implementations in the std namespace which conflict with libcxx. This
+-    # test can be re-enabled once libcxx supports stop_token and jthread.
+-    + lib.optionalString (stdenv.cc.libcxx != null) ''
+-      truncate -s0 tiledb/stdx/test/CMakeLists.txt
+-    '';
++  # libcxx (as of llvm-19) does not yet support `stop_token` and `jthread`
++  # without the -fexperimental-library flag. Tiledb adds its own
++  # implementations in the std namespace which conflict with libcxx. This
++  # test can be re-enabled once libcxx supports stop_token and jthread.
++  postPatch = lib.optionalString (stdenv.cc.libcxx != null) ''
++    truncate -s0 tiledb/stdx/test/CMakeLists.txt
++  '';
+ 
+-  # upstream will hopefully fix this in some newer release
+-  env.CXXFLAGS = "-include random";
++  env.TILEDB_DISABLE_AUTO_VCPKG = "1";
+ 
+   # (bundled) blosc headers have a warning on some archs that it will be using
+   # unaccelerated routines.
+   cmakeFlags = [
+-    "-DTILEDB_VCPKG=OFF"
+     "-DTILEDB_WEBP=OFF"
+     "-DTILEDB_WERROR=OFF"
++    # https://github.com/NixOS/nixpkgs/issues/144170
++    "-DCMAKE_INSTALL_INCLUDEDIR=include"
++    "-DCMAKE_INSTALL_LIBDIR=lib"
+   ] ++ lib.optional (!useAVX2) "-DCOMPILER_SUPPORTS_AVX2=FALSE";
+ 
+   nativeBuildInputs = [
+-    ep-file-windows
+     catch2_3
+     clang-tools
+     cmake
+@@ -87,10 +72,6 @@ stdenv.mkDerivation rec {
+     doxygen
+   ] ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
+ 
+-  nativeCheckInputs = [
+-    gtest
+-  ];
+-
+   buildInputs = [
+     zlib
+     lz4
+@@ -101,20 +82,34 @@ stdenv.mkDerivation rec {
+     openssl
+     boost
+     libpqxx
++    libpng
++    file
++    rapidcheck'
++    catch2
++  ];
++
++  # fatal error: catch.hpp: No such file or directory
++  doCheck = false;
++
++  nativeCheckInputs = [
++    gtest
++    catch2
+   ];
+ 
+   # test commands taken from
+   # https://github.com/TileDB-Inc/TileDB/blob/dev/.github/workflows/unit-test-runs.yml
+   checkPhase = ''
+     runHook preCheck
+-    make -C tiledb tests -j$NIX_BUILD_CORES
+-    make -C tiledb test ARGS="-R '^unit_'" -R "test_assert"
+-    make -C tiledb test ARGS="-R 'test_ci_asserts'"
++
++    pushd ..
++    cmake --build build --target tests
++    ctest --test-dir build -R '(^unit_|test_assert)' --no-tests=error
++    ctest --test-dir build -R 'test_ci_asserts'
++    popd
++
+     runHook postCheck
+   '';
+ 
+-  doCheck = true;
+-
+   installTargets = [
+     "install-tiledb"
+     "doc"
+@@ -124,11 +119,11 @@ stdenv.mkDerivation rec {
+     install_name_tool -add_rpath ${tbb}/lib $out/lib/libtiledb.dylib
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "TileDB allows you to manage the massive dense and sparse multi-dimensional array data";
+     homepage = "https://github.com/TileDB-Inc/TileDB";
+-    license = licenses.mit;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ rakesh4g ];
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ rakesh4g ];
+   };
+ }

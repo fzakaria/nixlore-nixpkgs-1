@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiohomekit: 3.2.7 -> 3.2.8
-Date: Mon, 03 Mar 2025 22:53:54 +0000
-Message-ID: <386845.c2695750780@nixpkgs.nixlore.dev>
-In-Reply-To: <386845@nixpkgs.nixlore.dev>
-References: <386845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnick: 2025.1.0 -> 2025.2.0
+Date: Mon, 03 Mar 2025 22:55:14 +0000
+Message-ID: <386607.c2695752859@nixpkgs.nixlore.dev>
+In-Reply-To: <386607@nixpkgs.nixlore.dev>
+References: <386607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386845#issuecomment-2695750780
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386607#issuecomment-2695752859
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 386845`
+Command: `nixpkgs-review pr 386607`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 2 packages built:
 
-- home-assistant-component-tests.homekit_controller
-- python312Packages.aiohomekit
-- python312Packages.aiohomekit.dist
-- python313Packages.aiohomekit
-- python313Packages.aiohomekit.dist
+- libnick
+- parabolic

@@ -1,26 +1,22 @@
-From: "xgroleau" <xgroleau@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slint-lsp: 1.9.2 -> 1.10.0
-Date: Mon, 03 Mar 2025 16:53:00 +0000
-Message-ID: <386713.c2695000323@nixpkgs.nixlore.dev>
-In-Reply-To: <386713@nixpkgs.nixlore.dev>
-References: <386713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: add pyodide
+Date: Mon, 03 Mar 2025 16:53:03 +0000
+Message-ID: <386756.rc1977854007@nixpkgs.nixlore.dev>
+In-Reply-To: <386756.rc1977757358@nixpkgs.nixlore.dev>
+References: <386756@nixpkgs.nixlore.dev> <386756.rc1977757358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386713#issuecomment-2695000323
-X-GitHub-Login: xgroleau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386756#discussion_r1977854007
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+> @@ -167,6 +181,7 @@ python312.pkgs.buildPythonApplication rec {
+>        inherit (nixosTests) open-webui;
+>      };
+>      updateScript = ./update.sh;
+> +    inherit frontend;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 386713`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- slint-lsp
+Fair enough.

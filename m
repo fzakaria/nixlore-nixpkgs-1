@@ -1,30 +1,27 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blackvoxel: init at 2.5
-Date: Mon, 03 Mar 2025 17:41:53 +0000
-Message-ID: <386453.rc1977922423@nixpkgs.nixlore.dev>
-In-Reply-To: <386453.patch.86290471a72b@nixpkgs.nixlore.dev>
-References: <386453@nixpkgs.nixlore.dev> <386453.patch.86290471a72b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llm-jq: init at 0.1.1
+Date: Mon, 03 Mar 2025 17:44:09 +0000
+Message-ID: <386438.rc1977925339@nixpkgs.nixlore.dev>
+In-Reply-To: <386438.rc1976682916@nixpkgs.nixlore.dev>
+References: <386438@nixpkgs.nixlore.dev> <386438.rc1976682916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386453#discussion_r1977922423
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386438#discussion_r1977925339
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/blackvoxel/package.nix b/pkgs/by-name/bl/blackvoxel/package.nix
-> @@ -0,0 +1,79 @@
+> diff --git a/pkgs/development/python-modules/llm-jq/default.nix b/pkgs/development/python-modules/llm-jq/default.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +  postBuild = ''
-> +    convert gui/gametype_back.bmp blackvoxel.png
-> +  '';
+> +    repo = "llm-jq";
+> +    tag = version;
+> +    hash = "sha256-Mf/tbB9+UdmSRpulqv5Wagr8wjDcRrNs2741DNQZhO4=";
+> +  };
 > +
-> +  installFlags = [
-> +    "doinstall=true"
-> +    "BV_DATA_INSTALL_DIR=$(out)/data"
-> +    "BV_BINARY_INSTALL_DIR=$(out)/bin"
+> +  build-system = [
+> +    setuptools
+> +    llm
 
-```suggestion
-    "BV_DATA_INSTALL_DIR=${placeholder "out"}/data"
-    "BV_BINARY_INSTALL_DIR=${placeholder "out"}/bin"
-```
+Pushed 105bae2869e1a6390d938fb13b7f497d149bc3e9 moving `llm` into `dependencies`

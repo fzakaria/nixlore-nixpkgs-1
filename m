@@ -1,46 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nickel: mark as broken on aarch64-linux, cleanup
-Date: Mon, 03 Mar 2025 16:34:13 +0000
-Message-ID: <386758.c2694949568@nixpkgs.nixlore.dev>
-In-Reply-To: <386758@nixpkgs.nixlore.dev>
-References: <386758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] usbfluxd: init at 1.0
+Date: Mon, 03 Mar 2025 16:35:50 +0000
+Message-ID: <386604.r2654635182@nixpkgs.nixlore.dev>
+In-Reply-To: <386604@nixpkgs.nixlore.dev>
+References: <386604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386758#issuecomment-2694949568
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386604#pullrequestreview-2654635182
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 386758`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- nickel
-- nickel.nls
-- nls
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- nickel
-- nickel.nls
-- nls
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- nickel
-- nickel.nls
-- nls
+Welcome to nixpkgs! Here are some changes I think the package needs

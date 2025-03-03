@@ -1,21 +1,27 @@
-From: "nicccotine" <nicccotine@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ladybird: Fails to launch on x86_64-linux
-Date: Mon, 03 Mar 2025 09:48:14 +0000
-Message-ID: <386413.c2693807380@nixpkgs.nixlore.dev>
-In-Reply-To: <386413@nixpkgs.nixlore.dev>
-References: <386413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshx, sshx-server: 0.3.1 -> 0.4.1
+Date: Mon, 03 Mar 2025 10:15:51 +0000
+Message-ID: <386139.c2693880576@nixpkgs.nixlore.dev>
+In-Reply-To: <386139@nixpkgs.nixlore.dev>
+References: <386139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386413#issuecomment-2693807380
-X-GitHub-Login: nicccotine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386139#issuecomment-2693880576
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Setting programs.ladybird.enable to true fixed this for me
-> 
-> Oh no... [#350266 (comment)](https://github.com/NixOS/nixpkgs/issues/350266#issuecomment-2428787124)
-> 
-> I will try enabling the fontDir module once I get access to a NixOS machine tonight.
+## `nixpkgs-review` result
 
-Setting fonts.fontDir.enable to true and setting programs.ladybird.enable to false again allowed me to run ladybird without any issues as well.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386139`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sshx
+- sshx-server

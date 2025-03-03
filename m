@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.tencentcloud-sdk-python: 3.0.1329 -> 3.0.1330
-Date: Mon, 03 Mar 2025 14:58:14 +0000
-Message-ID: <386649.merged.1741013894@nixpkgs.nixlore.dev>
-In-Reply-To: <386649@nixpkgs.nixlore.dev>
-References: <386649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] heimdall-proxy: 0.15.7 -> 0.15.8
+Date: Mon, 03 Mar 2025 14:58:37 +0000
+Message-ID: <386724.rc1977666852@nixpkgs.nixlore.dev>
+In-Reply-To: <386724.rc1977607457@nixpkgs.nixlore.dev>
+References: <386724@nixpkgs.nixlore.dev> <386724.rc1977607457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386649
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386724#discussion_r1977666852
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10dc185c2af320f543498457fbb9b55622a5a5e6.
+> diff --git a/pkgs/by-name/he/heimdall-proxy/package.nix b/pkgs/by-name/he/heimdall-proxy/package.nix
+> @@ -38,6 +38,6 @@ buildGo124Module {
+>      homepage = "https://dadrus.github.io/heimdall";
+>      license = lib.licenses.asl20;
+>      maintainers = with lib.maintainers; [ albertilagan ];
+> -    mainProgram = "heimdall-proxy";
+> +    mainProgram = "heimdall";
+
+No, then the binary of this derivation doesn't match `meta.mainProgram`.

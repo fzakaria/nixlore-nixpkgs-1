@@ -1,15 +1,28 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] poco: 1.13.3 -> 1.14.1; fix build with new poco in dependent packages
-Date: Mon, 03 Mar 2025 12:02:52 +0000
-Message-ID: <383163.c2694148246@nixpkgs.nixlore.dev>
-In-Reply-To: <383163@nixpkgs.nixlore.dev>
-References: <383163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yutto: 2.0.0 -> 2.0.1
+Date: Mon, 03 Mar 2025 13:28:07 +0000
+Message-ID: <383260.rc1977518358@nixpkgs.nixlore.dev>
+In-Reply-To: <383260.patch.e5bf766db7f3@nixpkgs.nixlore.dev>
+References: <383260@nixpkgs.nixlore.dev> <383260.patch.e5bf766db7f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383163#issuecomment-2694148246
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383260#discussion_r1977518358
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xzfc @siraben @Lilacious Friendly ping - do you have any input on this merge request?
+> diff --git a/pkgs/by-name/yu/yutto/package.nix b/pkgs/by-name/yu/yutto/package.nix
+> @@ -8,7 +8,7 @@
+>  
+>  python3Packages.buildPythonApplication rec {
+>    pname = "yutto";
+> -  version = "2.0.0";
+> +  version = "2.0.1";
+>    pyproject = true;
+>  
+>    disabled = python3Packages.pythonOlder "3.9";
+
+```suggestion
+```
+This can be removed actually.

@@ -1,52 +1,72 @@
-From: "Winston R. Milling" <Winston@Milli.ng>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] legcord: electron_32 -> electron_34
-Date: Mon, 03 Mar 2025 09:18:27 +0000
-Message-ID: <386652.patch.5dcce2aec9f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] neatvnc: 0.8.1 -> 0.9.0
+Date: Mon, 03 Mar 2025 09:18:28 +0000
+Message-ID: <386652.patch.a678d45f1daf@nixpkgs.nixlore.dev>
 In-Reply-To: <386652@nixpkgs.nixlore.dev>
 References: <386652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386652/commits/5dcce2aec9f511f9aca8cd7ebdf6bf182ec8777e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386652/commits/a678d45f1daf638dd5811e6ad7bc2d839c4e8032
 X-GitHub-Login: bluesheeptoken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6596c4d521678b66b88e8f7f9320ce872e85f287)
----
- pkgs/by-name/le/legcord/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/any1/neatvnc/compare/v0.8.1...v0.9.0
 
-diff --git a/pkgs/by-name/le/legcord/package.nix b/pkgs/by-name/le/legcord/package.nix
-index b963e234b140..b0452d759f6a 100644
---- a/pkgs/by-name/le/legcord/package.nix
-+++ b/pkgs/by-name/le/legcord/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   pnpm_9,
-   nodejs,
--  electron_32,
-+  electron_34,
-   makeWrapper,
-   copyDesktopItems,
-   makeDesktopItem,
-@@ -42,8 +42,8 @@ stdenv.mkDerivation rec {
+Changelog: https://github.com/any1/neatvnc/releases/tag/v0.9.0
+(cherry picked from commit b4127a9f952b3f068037da7fb903f82fcf01a5cf)
+---
+ pkgs/by-name/ne/neatvnc/fix-ffmpeg.patch | 13 -------------
+ pkgs/by-name/ne/neatvnc/package.nix      | 11 ++---------
+ 2 files changed, 2 insertions(+), 22 deletions(-)
+ delete mode 100644 pkgs/by-name/ne/neatvnc/fix-ffmpeg.patch
+
+diff --git a/pkgs/by-name/ne/neatvnc/fix-ffmpeg.patch b/pkgs/by-name/ne/neatvnc/fix-ffmpeg.patch
+deleted file mode 100644
+index f4839945d104..000000000000
+--- a/pkgs/by-name/ne/neatvnc/fix-ffmpeg.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/src/h264-encoder.c b/src/h264-encoder.c
+-index 6ad0262..f4a4421 100644
+---- a/src/h264-encoder.c
+-+++ b/src/h264-encoder.c
+-@@ -547,7 +547,7 @@ struct h264_encoder* h264_encoder_create(uint32_t width, uint32_t height,
+- 		goto codec_context_failure;
+- 
+- 	self->codec_ctx->hw_frames_ctx =
+--		av_buffer_ref(self->filter_out->inputs[0]->hw_frames_ctx);
+-+		av_buffer_ref(av_buffersink_get_hw_frames_ctx(self->filter_out));
+- 
+- 	AVDictionary *opts = NULL;
+- 	av_dict_set_int(&opts, "async_depth", 1, 0);
+diff --git a/pkgs/by-name/ne/neatvnc/package.nix b/pkgs/by-name/ne/neatvnc/package.nix
+index 29f2186ec54c..d6361474fb66 100644
+--- a/pkgs/by-name/ne/neatvnc/package.nix
++++ b/pkgs/by-name/ne/neatvnc/package.nix
+@@ -15,22 +15,15 @@
  
-     npm exec electron-builder -- \
-       --dir \
--      -c.electronDist="${electron_32.dist}" \
--      -c.electronVersion="${electron_32.version}"
-+      -c.electronDist="${electron_34.dist}" \
-+      -c.electronVersion="${electron_34.version}"
+ stdenv.mkDerivation rec {
+   pname = "neatvnc";
+-  version = "0.8.1";
++  version = "0.9.0";
  
-     runHook postBuild
-   '';
-@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "any1";
+     repo = "neatvnc";
+     rev = "v${version}";
+-    hash = "sha256-2gPDcFcu1kGIDubguL38Z0K+k7WGFf7DX8yZteedcNg=";
++    hash = "sha256-O4o225zufEpd+uu5IVGn7Iq+DyUUqd4obAw2h7tEpkI=";
+   };
  
-     install -Dm644 "build/icon.png" "$out/share/icons/hicolor/256x256/apps/legcord.png"
+-  patches = [
+-    # Fix build with latest ffmpeg
+-    # Backport of https://github.com/any1/neatvnc/commit/7e008743bf872598b4fcdb2a821041064ce5dd01
+-    # FIXME: remove in next update
+-    ./fix-ffmpeg.patch
+-  ];
+-
+   strictDeps = true;
  
--    makeShellWrapper "${lib.getExe electron_32}" "$out/bin/legcord" \
-+    makeShellWrapper "${lib.getExe electron_34}" "$out/bin/legcord" \
-       --add-flags "$out/share/lib/legcord/resources/app.asar" \
-       "''${gappsWrapperArgs[@]}" \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+   nativeBuildInputs = [

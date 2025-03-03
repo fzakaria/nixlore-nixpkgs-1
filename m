@@ -1,19 +1,19 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove orphaned Cargo.lock files
+Subject: [PATCH 0/1] Revert "gitlab: 17.8.2 -> 17.9.1"
 Date: Mon, 03 Mar 2025 11:35:35 +0000
-Message-ID: <386580.r2653864863@nixpkgs.nixlore.dev>
-In-Reply-To: <386580@nixpkgs.nixlore.dev>
-References: <386580@nixpkgs.nixlore.dev>
+Message-ID: <386688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386580#pullrequestreview-2653864863
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386688
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Reverts NixOS/nixpkgs#383916
 
-Thanks
+This update broke the merge request page, see https://gitlab.com/gitlab-org/gitlab/-/issues/522960
 
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/386688
+base-commit: c9ce18fd2fa338286e68daf253072c7b18c9d930

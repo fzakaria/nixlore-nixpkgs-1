@@ -1,75 +1,40 @@
 From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] saxon: use makeWrapper to create mainProgram and additional binaries
-Date: Mon, 03 Mar 2025 23:00:38 +0000
-Message-ID: <386860.patch.a1ac54e2679f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] saxon: use sri hashes
+Date: Mon, 03 Mar 2025 23:00:39 +0000
+Message-ID: <386860.patch.09a349e10410@nixpkgs.nixlore.dev>
 In-Reply-To: <386860@nixpkgs.nixlore.dev>
 References: <386860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386860/commits/a1ac54e2679f77f09f69c5cd06acabc466cd4551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386860/commits/09a349e10410d02cd7f283c97b1ffa877a432ed9
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/java/saxon/default.nix          | 37 ++++++++++++-------
- 1 file changed, 23 insertions(+), 14 deletions(-)
+ pkgs/development/libraries/java/saxon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/java/saxon/default.nix b/pkgs/development/libraries/java/saxon/default.nix
-index e7d5cd8798a9..4d38f9a188b7 100644
+index 4d38f9a188b7..d36d0b3cc711 100644
 --- a/pkgs/development/libraries/java/saxon/default.nix
 +++ b/pkgs/development/libraries/java/saxon/default.nix
-@@ -7,6 +7,7 @@
-   jre8,
-   genericUpdater,
-   writeShellScript,
-+  makeWrapper,
-   common-updater-scripts,
-   gnused,
- }:
-@@ -36,22 +37,30 @@ let
-       {
-         inherit pname version src;
- 
--        nativeBuildInputs = [ unzip ];
-+        nativeBuildInputs = [
-+          unzip
-+          makeWrapper
-+        ];
-         dontUnpack = true;
- 
--        installPhase = ''
--          unzip $src -d $out
--          mkdir -p $out/bin $out/share $out/share/java
--          cp -s "$out"/*.jar "$out/share/java/"  # */
--          rm -rf $out/notices
--          mv $out/doc $out/share
--          cat > $out/bin/${mainProgram} <<EOF
--          #! $shell
--          export JAVA_HOME=${jre}
--          exec ${jre}/bin/java -jar $out/${jar'}.jar "\$@"
--          EOF
--          chmod a+x $out/bin/${mainProgram}
--        '';
-+        installPhase =
-+          ''
-+            unzip $src -d $out
-+            mkdir -p $out/bin $out/share $out/share/java
-+            cp -s "$out"/*.jar "$out/share/java/"  # */
-+            rm -rf $out/notices
-+            mv $out/doc $out/share
-+
-+            makeWrapper ${lib.getExe jre} $out/bin/${mainProgram} \
-+              --add-flags "-jar $out/${jar'}.jar"
-+          ''
-+          + lib.optionalString (versionAtLeast finalAttrs.version "8") ''
-+            makeWrapper ${lib.getExe jre} $out/bin/transform \
-+              --add-flags "-cp $out/${jar'}.jar net.sf.saxon.Transform"
-+
-+            makeWrapper ${lib.getExe jre} $out/bin/query \
-+              --add-flags "-cp $out/${jar'}.jar net.sf.saxon.Query"
-+          '';
- 
-         passthru = lib.optionalAttrs (updateScript != null) {
-           inherit updateScript;
+@@ -123,7 +123,7 @@ in
+     version = "6.5.3";
+     src = fetchurl {
+       url = "mirror://sourceforge/saxon/saxon${dashify version}.zip";
+-      sha256 = "0l5y3y2z4wqgh80f26dwwxwncs8v3nkz3nidv14z024lmk730vs3";
++      hash = "sha256-Q28wzqyUCPBJ2C3a8acdG2lmeee8GeEAgg9z8oUfvlA=";
+     };
+     description = "XSLT 1.0 processor";
+     # https://saxon.sourceforge.net/saxon6.5.3/conditions.html
+@@ -137,7 +137,7 @@ in
+     jar = "saxon8";
+     src = fetchurl {
+       url = "mirror://sourceforge/saxon/saxonb${dashify version}j.zip";
+-      sha256 = "15bzrfyd2f1045rsp9dp4znyhmizh1pm97q8ji2bc0b43q23xsb8";
++      hash = "sha256-aOk+BB5kAbZElAifVG+AP1bo7Se3patzISA40bzLf5U=";
+     };
+     description = "Complete and conformant processor of XSLT 2.0, XQuery 1.0, and XPath 2.0";
+     java = jre8;

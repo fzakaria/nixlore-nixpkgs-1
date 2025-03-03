@@ -1,27 +1,27 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
-Date: Mon, 03 Mar 2025 18:47:44 +0000
-Message-ID: <367695.rc1978012939@nixpkgs.nixlore.dev>
-In-Reply-To: <367695.rc1978008418@nixpkgs.nixlore.dev>
-References: <367695@nixpkgs.nixlore.dev> <367695.rc1978008418@nixpkgs.nixlore.dev>
+Date: Mon, 03 Mar 2025 18:49:15 +0000
+Message-ID: <367695.rc1978015507@nixpkgs.nixlore.dev>
+In-Reply-To: <367695.patch.b03b26488c8d@nixpkgs.nixlore.dev>
+References: <367695@nixpkgs.nixlore.dev> <367695.patch.b03b26488c8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#discussion_r1978012939
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#discussion_r1978015507
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/6/composable_kernel/base.nix b/pkgs/development/rocm-modules/6/composable_kernel/base.nix
-> @@ -0,0 +1,171 @@
+> diff --git a/pkgs/development/rocm-modules/6/clr/default.nix b/pkgs/development/rocm-modules/6/clr/default.nix
+> @@ -135,88 +164,129 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +    rev = "07339c738396ebeae57374771ded4dcf11bddf1e";
-> +    hash = "sha256-EvEBxlOpQ71BF57VW79WBo/cdxAwTKFXFMiYKyGyyEs=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    # Deliberately not using ninja
-> +    # because we're jankily composing build outputs from multiple drvs
-> +    # ninja won't believe they're up to date
+> +  disallowedRequisites = [
+> +    gcc-unwrapped
+> +  ];
+> +  # postFixup = ''
+> +  #   objdump --syms $out/lib/libamdhip64.so.6
+> +  #   readelf --debug-dump=line $out/lib/libamdhip64.so.6
+> +  #   exit 1
+> +  # '';
 
-I couldn't get `ninja -t restat` to work, ninja still wanted to rebuild everything.
+leftover debug code

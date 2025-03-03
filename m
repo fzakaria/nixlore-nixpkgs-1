@@ -1,15 +1,31 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bochs: 2.8 -> 3.0
-Date: Mon, 03 Mar 2025 23:33:50 +0000
-Message-ID: <386871.closed.1741044830@nixpkgs.nixlore.dev>
-In-Reply-To: <386871@nixpkgs.nixlore.dev>
-References: <386871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.sense-energy: 0.13.5 -> 0.13.6
+Date: Mon, 03 Mar 2025 23:34:05 +0000
+Message-ID: <386868.c2695807877@nixpkgs.nixlore.dev>
+In-Reply-To: <386868@nixpkgs.nixlore.dev>
+References: <386868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386871
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386868#issuecomment-2695807877
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386868`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- home-assistant-component-tests.emulated_kasa
+- home-assistant-component-tests.sense
+- python312Packages.sense-energy
+- python312Packages.sense-energy.dist
+- python313Packages.sense-energy
+- python313Packages.sense-energy.dist

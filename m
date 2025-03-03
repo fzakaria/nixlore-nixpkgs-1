@@ -1,15 +1,18 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc92{5,6,7}: remove
-Date: Mon, 03 Mar 2025 12:06:19 +0000
-Message-ID: <386694.merged.1741003579@nixpkgs.nixlore.dev>
-In-Reply-To: <386694@nixpkgs.nixlore.dev>
-References: <386694@nixpkgs.nixlore.dev>
+Subject: Re: bs-manager: Launches plain white window on unstable
+Date: Mon, 03 Mar 2025 12:07:03 +0000
+Message-ID: <386591.c2694157796@nixpkgs.nixlore.dev>
+In-Reply-To: <386591@nixpkgs.nixlore.dev>
+References: <386591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386694
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386591#issuecomment-2694157796
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 465a1480640e75f42f83c76f71d0277fb814cd48.
+Currently, `electron` is `electron_34-bin`.
+What I find weird is that if I replace `electron` with `electron_33` (source build), it also shows a blank screen.
+
+I'll do some more experimenting, but I have some ideas.

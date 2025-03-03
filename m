@@ -1,35 +1,325 @@
-From: "EmanuelM153" <134736553+EmanuelM153@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/by-name/el/eliza/package.nix
-Date: Mon, 03 Mar 2025 20:57:42 +0000
-Message-ID: <386830.patch.8cb478950261@nixpkgs.nixlore.dev>
-In-Reply-To: <386830@nixpkgs.nixlore.dev>
-References: <386830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.openai: 1.65.0 -> 1.65.2
+Date: Mon, 03 Mar 2025 21:00:50 +0000
+Message-ID: <386799.c2695524614@nixpkgs.nixlore.dev>
+In-Reply-To: <386799@nixpkgs.nixlore.dev>
+References: <386799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386830/commits/8cb4789502610871840016d34579698c7f09b0d4
-X-GitHub-Login: EmanuelM153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386799#issuecomment-2695524614
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use install to automatically create the installation directory
+## `nixpkgs-review` result
 
-Co-authored-by: Ethan Carter Edwards <ethan@ethancedwards.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386799`
+
 ---
- pkgs/by-name/el/eliza/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/el/eliza/package.nix b/pkgs/by-name/el/eliza/package.nix
-index 58cf2a678cef..b241cbe1de63 100644
---- a/pkgs/by-name/el/eliza/package.nix
-+++ b/pkgs/by-name/el/eliza/package.nix
-@@ -32,8 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   installPhase = ''
-     runHook preInstall
--    mkdir -p $out/bin
--    install -m555 ./eliza $out/bin
-+    install -Dm544 ./eliza $out/bin/eliza
-     runHook postInstall
-   '';
- 
+  :fast_forward: 32 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- khoj
+- khoj.dist
+- private-gpt
+- private-gpt.dist
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
+- python312Packages.great-expectations
+- python312Packages.great-expectations.dist
+- python312Packages.haystack-ai
+- python312Packages.haystack-ai.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.vllm
+- python312Packages.vllm.dist
+- python313Packages.great-expectations
+- python313Packages.great-expectations.dist
+- python313Packages.haystack-ai
+- python313Packages.haystack-ai.dist
+- seagoat
+- seagoat.dist
+- vllm
+- vllm.dist
+
+  :x: 8 packages failed to build:
+
+- dbx
+- dbx.dist
+- python312Packages.langgraph
+- python312Packages.langgraph.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+
+  :white_check_mark: 254 packages built:
+
+- aider-chat (python312Packages.aider-chat)
+- aider-chat.dist (python312Packages.aider-chat.dist)
+- alpaca
+- chatblade
+- chatblade.dist
+- checkov
+- checkov.dist
+- gnome-frog
+- home-assistant-component-tests.openai_conversation
+- imaginer
+- lacus
+- lacus.dist
+- llm (python312Packages.llm)
+- llm.dist (python312Packages.llm.dist)
+- mealie
+- mealie.dist
+- mlflow-server
+- mlflow-server.dist
+- open-interpreter (python312Packages.open-interpreter)
+- open-interpreter.dist (python312Packages.open-interpreter.dist)
+- openai (python312Packages.openai)
+- openai.dist (python312Packages.openai.dist)
+- pentestgpt
+- pentestgpt.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.fnllm
+- python312Packages.fnllm.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.jupysql
+- python312Packages.jupysql-plugin
+- python312Packages.jupysql-plugin.dist
+- python312Packages.jupysql.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.langchain
+- python312Packages.langchain-aws
+- python312Packages.langchain-aws.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-groq
+- python312Packages.langchain-groq.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-ollama
+- python312Packages.langchain-ollama.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-tests
+- python312Packages.langchain-tests.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.litellm
+- python312Packages.litellm.dist
+- python312Packages.llama-index-agent-openai
+- python312Packages.llama-index-agent-openai.dist
+- python312Packages.llama-index-core
+- python312Packages.llama-index-core.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-embeddings-openai.dist
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-nebula.dist
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neo4j.dist
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-graph-stores-neptune.dist
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-indices-managed-llama-cloud.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-program-openai
+- python312Packages.llama-index-program-openai.dist
+- python312Packages.llama-index-question-gen-openai
+- python312Packages.llama-index-question-gen-openai.dist
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-database.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-twitter.dist
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-txtai.dist
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-readers-weather.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist
+- python312Packages.llm-anthropic
+- python312Packages.llm-anthropic.dist
+- python312Packages.llm-cmd
+- python312Packages.llm-cmd.dist
+- python312Packages.llm-gguf
+- python312Packages.llm-gguf.dist
+- python312Packages.llm-ollama
+- python312Packages.llm-ollama.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+- python312Packages.markitdown
+- python312Packages.markitdown.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.ploomber-core
+- python312Packages.ploomber-core.dist
+- python312Packages.ploomber-extension
+- python312Packages.ploomber-extension.dist
+- python312Packages.posthog
+- python312Packages.posthog.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- python312Packages.speechrecognition
+- python312Packages.speechrecognition.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.fnllm
+- python313Packages.fnllm.dist
+- python313Packages.great-tables
+- python313Packages.great-tables.dist
+- python313Packages.instructor
+- python313Packages.instructor.dist
+- python313Packages.jupysql
+- python313Packages.jupysql-plugin
+- python313Packages.jupysql-plugin.dist
+- python313Packages.jupysql.dist
+- python313Packages.lacuscore
+- python313Packages.lacuscore.dist
+- python313Packages.langchain
+- python313Packages.langchain-aws
+- python313Packages.langchain-aws.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-core
+- python313Packages.langchain-core.dist
+- python313Packages.langchain-groq
+- python313Packages.langchain-groq.dist
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-huggingface.dist
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langchain-ollama
+- python313Packages.langchain-ollama.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-tests
+- python313Packages.langchain-tests.dist
+- python313Packages.langchain-text-splitters
+- python313Packages.langchain-text-splitters.dist
+- python313Packages.langchain.dist
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-duckdb
+- python313Packages.langgraph-checkpoint-duckdb.dist
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-postgres.dist
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langgraph-checkpoint-sqlite.dist
+- python313Packages.langgraph-checkpoint.dist
+- python313Packages.langsmith
+- python313Packages.langsmith.dist
+- python313Packages.litellm
+- python313Packages.litellm.dist
+- python313Packages.llm
+- python313Packages.llm-anthropic
+- python313Packages.llm-anthropic.dist
+- python313Packages.llm-cmd
+- python313Packages.llm-cmd.dist
+- python313Packages.llm-gguf
+- python313Packages.llm-gguf.dist
+- python313Packages.llm-ollama
+- python313Packages.llm-ollama.dist
+- python313Packages.llm.dist
+- python313Packages.llmx
+- python313Packages.llmx.dist
+- python313Packages.markitdown
+- python313Packages.markitdown.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.open-interpreter
+- python313Packages.open-interpreter.dist
+- python313Packages.openai
+- python313Packages.openai.dist
+- python313Packages.ploomber-core
+- python313Packages.ploomber-core.dist
+- python313Packages.ploomber-extension
+- python313Packages.ploomber-extension.dist
+- python313Packages.posthog
+- python313Packages.posthog.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python313Packages.shiny
+- python313Packages.shiny.dist
+- python313Packages.speechrecognition
+- python313Packages.speechrecognition.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- shell-genie
+- shell-genie.dist
+- shell-gpt
+- shell-gpt.dist
+- sploitscan
+- sploitscan.dist
+- tftui
+- tftui.dist

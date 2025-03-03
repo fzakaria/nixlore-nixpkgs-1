@@ -1,37 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glamoroustoolkit: 1.1.13 -> 1.1.14
-Date: Mon, 03 Mar 2025 01:22:58 +0000
-Message-ID: <386542.patch.0bebb1eff8dc@nixpkgs.nixlore.dev>
-In-Reply-To: <386542@nixpkgs.nixlore.dev>
-References: <386542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] heroic-unwrapped: 2.15.2 -> 2.16.0
+Date: Mon, 03 Mar 2025 01:24:10 +0000
+Message-ID: <386424.rc1976777255@nixpkgs.nixlore.dev>
+In-Reply-To: <386424.patch.0a1cb045b175@nixpkgs.nixlore.dev>
+References: <386424@nixpkgs.nixlore.dev> <386424.patch.0a1cb045b175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386542/commits/0bebb1eff8dcc45d0a274fa8f317441626902b76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386424#discussion_r1976777255
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glamoroustoolkit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/heroic/fhsenv.nix b/pkgs/games/heroic/fhsenv.nix
+> @@ -40,6 +41,7 @@ buildFHSEnv {
+>        xorg.xrandr
+>        zstd
+>      ]
+> +    ++ lib.optional useNixpkgsUmu pkgs.umu-launcher
 
-diff --git a/pkgs/by-name/gl/glamoroustoolkit/package.nix b/pkgs/by-name/gl/glamoroustoolkit/package.nix
-index 6401cabf738f..2082c57b49a0 100644
---- a/pkgs/by-name/gl/glamoroustoolkit/package.nix
-+++ b/pkgs/by-name/gl/glamoroustoolkit/package.nix
-@@ -29,12 +29,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glamoroustoolkit";
--  version = "1.1.13";
-+  version = "1.1.14";
- 
-   src = fetchzip {
-     url = "https://github.com/feenkcom/gtoolkit-vm/releases/download/v${finalAttrs.version}/GlamorousToolkit-x86_64-unknown-linux-gnu.zip";
-     stripRoot = false;
--    hash = "sha256-2Rr5x7gVwyksJ19t6Ho8UQGbTmv0yvZuZou1FTfHUbE=";
-+    hash = "sha256-3W3UgJiXN2ryL5MXkf7ZMtlBndp8Iy7jP2CfSWm4c9s=";
-   };
- 
-   nativeBuildInputs = [
+I don't think it makes sense for this to be driven by a derivation flag.  If someone wants to use the upstream flake, they should apply it as an overlay to their NixOS or home-manager config, and then this reference to `umu-launcher` will point to the upstream version.

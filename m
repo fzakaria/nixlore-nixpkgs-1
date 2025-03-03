@@ -1,23 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.servefile: fix build
-Date: Mon, 03 Mar 2025 05:21:51 +0000
-Message-ID: <386552.rc1976893010@nixpkgs.nixlore.dev>
-In-Reply-To: <386552.patch.303485eecc4e@nixpkgs.nixlore.dev>
-References: <386552@nixpkgs.nixlore.dev> <386552.patch.303485eecc4e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] heroic-unwrapped: 2.15.2 -> 2.16.0
+Date: Mon, 03 Mar 2025 05:29:57 +0000
+Message-ID: <386424.merged.1740979797@nixpkgs.nixlore.dev>
+In-Reply-To: <386424@nixpkgs.nixlore.dev>
+References: <386424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386552#discussion_r1976893010
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386424
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/servefile/default.nix b/pkgs/development/python-modules/servefile/default.nix
-> @@ -5,6 +5,8 @@
->    pyopenssl,
->    pytestCheckHook,
->    requests,
-> +  pythonAtLeast,
-> +  legacy-cgi,
-
-nit: let's keep this alphabetized
+Merged into master as ed8c0dc92c4b5ab13e7124a784127ea8e6befc0d.

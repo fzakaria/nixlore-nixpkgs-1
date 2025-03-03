@@ -1,38 +1,46 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] usbfluxd: init at 1.0
-Date: Mon, 03 Mar 2025 16:34:06 +0000
-Message-ID: <386604.rc1977825151@nixpkgs.nixlore.dev>
-In-Reply-To: <386604.patch.8b1f7e96adca@nixpkgs.nixlore.dev>
-References: <386604@nixpkgs.nixlore.dev> <386604.patch.8b1f7e96adca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nickel: mark as broken on aarch64-linux, cleanup
+Date: Mon, 03 Mar 2025 16:34:13 +0000
+Message-ID: <386758.c2694949568@nixpkgs.nixlore.dev>
+In-Reply-To: <386758@nixpkgs.nixlore.dev>
+References: <386758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386604#discussion_r1977825151
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386758#issuecomment-2694949568
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/us/usbfluxd/package.nix b/pkgs/by-name/us/usbfluxd/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/corellium/usbfluxd";
-> +    description = "Redirects the standard usbmuxd socket to allow connections to local and remote usbmuxd instances so remote devices appear connected locally.";
-> +    license = licenses.gpl2Plus;
-> +    maintainers = [ ];
-> +  };
+## `nixpkgs-review` result
 
-Please remove `with lib` from meta, it is discouraged. And please add yourself as a maintainer for the package.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/NixOS/nixpkgs/blob/c05c9f64192b284a87af6c1293ebc9ced99ff06d/maintainers/README.md?plain=1#L39-L41
+Command: `nixpkgs-review pr 386758`
 
-```suggestion
-  meta = {
-    homepage = "https://github.com/corellium/usbfluxd";
-    description = "Redirects the standard usbmuxd socket to allow connections to local and remote usbmuxd instances so remote devices appear connected locally.";
-    license = lib.licenses.gpl2Plus;
-    maintainers = with lib.maintainers; [ /* add your maintainer entry here */ ];
-  };
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- nickel
+- nickel.nls
+- nls
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- nickel
+- nickel.nls
+- nls
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- nickel
+- nickel.nls
+- nls

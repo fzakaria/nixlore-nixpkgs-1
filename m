@@ -1,56 +1,55 @@
-From: "kr-nn" <kr-nn@users.noreply.github.com>
+From: "kyle" <kyle@nocturnalnerd.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/discourse: bug fix databaseActuallyCreateLocally
-Date: Mon, 03 Mar 2025 00:25:11 +0000
-Message-ID: <386519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/discourse: bug fix
+Date: Mon, 03 Mar 2025 00:25:12 +0000
+Message-ID: <386519.patch.1e392bf56b6c@nixpkgs.nixlore.dev>
+In-Reply-To: <386519@nixpkgs.nixlore.dev>
+References: <386519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386519/commits/1e392bf56b6cf062997365bbeb3f996670562491
 X-GitHub-Login: kr-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/NixOS/nixpkgs/issues/375168
-databaseActuallyCreateLocally controls the discourse-postgresql.service when true but when false discourse.service still depends on it when it doesn't exist.
-
-This change makes it so you can use these options:
-services.discourse.createLocally = false;
-services.discourse.database.host = null;
-(not create the database with this module and also still use the socket connection)
-
-By extension this allows you to use the discourse module without adding ensureClauses to the postgresql module.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+databaseActuallyCreateLocally controls the discourse-postgresql.service
+when true but when false discourse.service still depends on it when it
+doesn't exist.
 ---
+ nixos/modules/services/web-apps/discourse.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-@talyz
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386519
-base-commit: 1505f2ecff639c47ad23f76bc6d5c6a0a33b699e
+diff --git a/nixos/modules/services/web-apps/discourse.nix b/nixos/modules/services/web-apps/discourse.nix
+index 1d7b3c2ff7be..36eb56c08793 100644
+--- a/nixos/modules/services/web-apps/discourse.nix
++++ b/nixos/modules/services/web-apps/discourse.nix
+@@ -728,17 +728,22 @@ in
+ 
+     systemd.services.discourse = {
+       wantedBy = [ "multi-user.target" ];
+-      after = [
+-        "redis-discourse.service"
+-        "postgresql.service"
+-        "discourse-postgresql.service"
+-      ];
++      after =
++        [
++          "redis-discourse.service"
++          "postgresql.service"
++        ]
++        ++ lib.optionals databaseActuallyCreateLocally [
++          "discourse-postgresql.service"
++        ];
+       bindsTo =
+         [
+           "redis-discourse.service"
+         ]
+-        ++ lib.optionals (cfg.database.host == null) [
++        ++ lib.optionals (config.services.postgresql.enable) [
+           "postgresql.service"
++        ]
++        ++ lib.optionals databaseActuallyCreateLocally [
+           "discourse-postgresql.service"
+         ];
+       path = cfg.package.runtimeDeps ++ [

@@ -1,49 +1,75 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] air-formatter: 0.4.0 -> 0.4.1
-Date: Mon, 03 Mar 2025 11:51:45 +0000
-Message-ID: <386693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] air-formatter: 0.4.0 -> 0.4.1
+Date: Mon, 03 Mar 2025 11:51:46 +0000
+Message-ID: <386693.patch.94e563c77fbe@nixpkgs.nixlore.dev>
+In-Reply-To: <386693@nixpkgs.nixlore.dev>
+References: <386693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386693/commits/94e563c77fbe5c56290959970130904becfbab4e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/posit-dev/air/compare/0.4.0...0.4.1
 
 Changelog: https://github.com/posit-dev/air/blob/0.4.1/CHANGELOG.md
-
-cc @Kupac
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ai/air-formatter/package.nix | 25 +++++++++++++++++------
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386693
-base-commit: af0c7c759d7fcfadc1f309914bfc029fa221ee90
+diff --git a/pkgs/by-name/ai/air-formatter/package.nix b/pkgs/by-name/ai/air-formatter/package.nix
+index e489b2cfa0e9..651668ce045a 100644
+--- a/pkgs/by-name/ai/air-formatter/package.nix
++++ b/pkgs/by-name/ai/air-formatter/package.nix
+@@ -2,30 +2,43 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
+ }:
+-rustPlatform.buildRustPackage (attrs: {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "air-formatter";
+-  version = "0.4.0";
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "posit-dev";
+     repo = "air";
+-    rev = attrs.version;
+-    hash = "sha256-BUbOG4D5UD+Z8Cpr4qodUrM3FFcMwjBd4M/YdPZPtpM=";
++    tag = finalAttrs.version;
++    hash = "sha256-ePTbXwOYIJF8xsiHR03EUwQnKP8KSN/8S8iRY8ME988=";
+   };
+ 
+   # Remove duplicate entries from cargo lock
+   cargoPatches = [ ./cargo-lock.patch ];
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-EnvhqAZK76O6g99OgLruQDBUe9m9bn5ier3bgHI/f+A=";
++  cargoHash = "sha256-EHhelQDXGLZqbUia84OqU7frlRBXfi2oPDxhLuW7d64=";
+ 
+   useNextest = true;
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgram = "${placeholder "out"}/bin/air";
++  versionCheckProgramArg = [ "--version" ];
++  doInstallCheck = true;
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
+   meta = {
+     description = "An extremely fast R code formatter";
+     homepage = "https://posit-dev.github.io/air";
+-    changelog = "https://github.com/posit-dev/air/blob/" + attrs.version + "/CHANGELOG.md";
++    changelog = "https://github.com/posit-dev/air/blob/${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.kupac ];
+     mainProgram = "air";

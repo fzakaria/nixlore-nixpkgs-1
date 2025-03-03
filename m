@@ -1,15 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.bluetooth-auto-recovery: 1.4.2 -> 1.4.4
-Date: Sun, 02 Mar 2025 20:14:22 +0000
-Message-ID: <383740.merged.1740946462@nixpkgs.nixlore.dev>
-In-Reply-To: <383740@nixpkgs.nixlore.dev>
-References: <383740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stremio: fix license, move to by-name, refactor, add maintainer
+Date: Mon, 03 Mar 2025 05:33:31 +0000
+Message-ID: <383674.rc1976900103@nixpkgs.nixlore.dev>
+In-Reply-To: <383674.patch.d44324b54316@nixpkgs.nixlore.dev>
+References: <383674@nixpkgs.nixlore.dev> <383674.patch.d44324b54316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383740
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383674#discussion_r1976900103
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as 944536a2bdf03e7480c499f6fe7b06425d331ad4.
+> diff --git a/pkgs/by-name/st/stremio/package.nix b/pkgs/by-name/st/stremio/package.nix
+> @@ -3,39 +3,41 @@
+> [...]
+>    version = "4.4.168";
+>  
+>    src = fetchFromGitHub {
+>      owner = "Stremio";
+> -    repo = pname;
+> -    rev = "v${version}";
+> -    fetchSubmodules = true;
+> +    repo = finalAttrs.pname;
+
+```suggestion
+    repo = "stremio-shell";
+```
+using pname is considered an anti pattern

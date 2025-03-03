@@ -1,124 +1,59 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "jiriks74" <jiriks74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dcmtk: update build flags, add patches
-Date: Mon, 03 Mar 2025 08:51:37 +0000
-Message-ID: <386644.patch.b81dc13e0e67@nixpkgs.nixlore.dev>
-In-Reply-To: <386644@nixpkgs.nixlore.dev>
-References: <386644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] min-ed-launcher: init at 0.11.3
+Date: Mon, 03 Mar 2025 08:53:42 +0000
+Message-ID: <386645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386644/commits/b81dc13e0e67e44e4a647ab4c78650241213091e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386645
+X-GitHub-Login: jiriks74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c9b762b935da814f68db3fc82d0d8131f0ecf67c)
----
- pkgs/by-name/dc/dcmtk/package.nix | 67 ++++++++++++++++++++++++++++---
- 1 file changed, 61 insertions(+), 6 deletions(-)
+- [`min-ed-launcher` repository](https://github.com/rfvgyhn/min-ed-launcher)
 
-diff --git a/pkgs/by-name/dc/dcmtk/package.nix b/pkgs/by-name/dc/dcmtk/package.nix
-index 3dea940a1582..f96e19b502ae 100644
---- a/pkgs/by-name/dc/dcmtk/package.nix
-+++ b/pkgs/by-name/dc/dcmtk/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchurl,
-   zlib,
-   libtiff,
-   libxml2,
-@@ -14,13 +15,51 @@
- stdenv.mkDerivation rec {
-   pname = "dcmtk";
-   version = "3.6.9";
-+
-   src = fetchFromGitHub {
-     owner = "DCMTK";
--    repo = pname;
--    rev = "DCMTK-${version}";
-+    repo = "dcmtk";
-+    tag = "DCMTK-${version}";
-     hash = "sha256-mdI/YqM38WhnCbsylIlmqLLWC5/QR+a8Wn9CNcN7KXU=";
-   };
- 
-+  # The following patches are taken from the Debian package
-+  # See https://salsa.debian.org/med-team/dcmtk
-+  patches = [
-+    (fetchurl {
-+      url = "https://salsa.debian.org/med-team/dcmtk/-/raw/debian/3.6.9-4/debian/patches/01_dcmtk_3.6.0-1.patch";
-+      hash = "sha256-kDEZvPqcF8+PYID24srMoPSBPltmnGiJ67LHsLVcPYM=";
-+    })
-+    (fetchurl {
-+      url = "https://salsa.debian.org/med-team/dcmtk/-/raw/debian/3.6.9-4/debian/patches/07_dont_export_all_executables.patch";
-+      hash = "sha256-5slFod+S7Yuj0u2CfTUw+MWZYuqQs4hgoGmh3KAUo+c=";
-+    })
-+    (fetchurl {
-+      url = "https://salsa.debian.org/med-team/dcmtk/-/raw/debian/3.6.9-4/debian/patches/remove_version.patch";
-+      hash = "sha256-jcV2xQzKdNiBgcaFtaxdJpJCCSVOqGIsi/A4iqVM8U8=";
-+    })
-+    (fetchurl {
-+      url = "https://salsa.debian.org/med-team/dcmtk/-/raw/debian/3.6.9-4/debian/patches/0007-CVE-2024-47796.patch";
-+      hash = "sha256-QYWgSbyIcOq3CVg2ynVSPCHBIrDj9uqX4ese1huoOoU=";
-+    })
-+    (fetchurl {
-+      url = "https://salsa.debian.org/med-team/dcmtk/-/raw/debian/3.6.9-4/debian/patches/0008-CVE-2024-52333.patch";
-+      hash = "sha256-/4NdauuH0v6CPMh+duMM91wWfylp6l4L2LTO80dDh9g=";
-+    })
-+    (fetchurl {
-+      url = "https://salsa.debian.org/med-team/dcmtk/-/raw/debian/3.6.9-4/debian/patches/0009-CVE-2025-25475.patch";
-+      hash = "sha256-ApuVw6aBoasuVlJ3fh/aufB2WRm2hFgLYCq1k3MPrsU=";
-+    })
-+    (fetchurl {
-+      url = "https://salsa.debian.org/med-team/dcmtk/-/raw/debian/3.6.9-4/debian/patches/0010-CVE-2025-25474.patch";
-+      hash = "sha256-aX8em1o88ND4srsYkG696elPsAIlvkRRZMT8wzD2GdQ=";
-+    })
-+    (fetchurl {
-+      url = "https://salsa.debian.org/med-team/dcmtk/-/raw/debian/3.6.9-4/debian/patches/0011-CVE-2025-25472.patch";
-+      hash = "sha256-o3/PykJFbYlasAFgPNWp09hRuH183tQuvGuaOV4MOoo=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [
-     libpng
-@@ -31,9 +70,25 @@ stdenv.mkDerivation rec {
-     libiconv
-   ];
- 
-+  cmakeFlags = [
-+    (lib.cmakeFeature "CMAKE_CXX_STANDARD" "17")
-+    (lib.cmakeBool "CMAKE_SKIP_RPATH" true)
-+    "-DCMAKE_VERBOSE_MAKEFILE=ON"
-+    (lib.cmakeBool "DCMTK_ENABLE_PRIVATE_TAGS" true)
-+    (lib.cmakeBool "DCMTK_ENABLE_STL" true)
-+    (lib.cmakeBool "DCMTK_WITH_ICONV" true)
-+    (lib.cmakeBool "DCMTK_WITH_ICU" true)
-+    (lib.cmakeBool "DCMTK_WITH_OPENSSL" true)
-+    (lib.cmakeBool "DCMTK_WITH_TIFF" true)
-+    (lib.cmakeBool "DCMTK_WITH_XML" true)
-+    (lib.cmakeBool "DCMTK_WITH_ZLIB" true)
-+    (lib.cmakeBool "USE_COMPILER_HIDDEN_VISIBILITY" true)
-+    (lib.cmakeBool "BUILD_TESTING" false)
-+  ];
-+
-   doCheck = true;
- 
--  meta = with lib; {
-+  meta = {
-     description = "Collection of libraries and applications implementing large parts of the DICOM standard";
-     longDescription = ''
-       DCMTK is a collection of libraries and applications implementing large parts of the DICOM standard.
-@@ -43,8 +98,8 @@ stdenv.mkDerivation rec {
-       It comes in complete source code and is made available as "open source" software.
-     '';
-     homepage = "https://dicom.offis.de/dcmtk";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ iimog ];
--    platforms = with platforms; linux ++ darwin;
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ iimog ];
-+    platforms = with lib.platforms; linux ++ darwin;
-   };
- }
+From project's description: Minimal Elite Dangerous Launcher
+
+It's an alternative launcher for the game Elite: Dangerous. It has provides a faster way to get into game and provides more functionality than the official Frontier launcher.
+
+Some of the advantages:
+- Faster load times compared to the official launcher
+- Auto-quit
+- Can lauch (and quit) other programs (for interacting with the game)
+  - For example EDMarketConnector https://github.com/EDCD/EDMarketConnector
+- Can run Steam, Epic and Frontier Store accounts from a single game install
+- Auto-restart
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/386645
+base-commit: 6cc98dd019d7d71cf1ad24b59b3827ef12529b65

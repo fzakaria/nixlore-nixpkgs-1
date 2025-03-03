@@ -1,17 +1,31 @@
-From: "nadiaholmquist" <nadiaholmquist@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl2-compat: 2.30.52 -> 2.32.52
-Date: Mon, 03 Mar 2025 15:59:04 +0000
-Message-ID: <386759.r2654558585@nixpkgs.nixlore.dev>
-In-Reply-To: <386759@nixpkgs.nixlore.dev>
-References: <386759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] granted: 0.37.0 -> 0.38.0
+Date: Mon, 03 Mar 2025 15:59:07 +0000
+Message-ID: <386691.rc1977769463@nixpkgs.nixlore.dev>
+In-Reply-To: <386691.patch.8c84131f68f6@nixpkgs.nixlore.dev>
+References: <386691@nixpkgs.nixlore.dev> <386691.patch.8c84131f68f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386759#pullrequestreview-2654558585
-X-GitHub-Login: nadiaholmquist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386691#discussion_r1977769463
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gr/granted/package.nix b/pkgs/by-name/gr/granted/package.nix
+> @@ -14,16 +14,16 @@
+> [...]
+>  buildGoModule rec {
+>    pname = "granted";
+> -  version = "0.37.0";
+> +  version = "0.38.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "common-fate";
+>      repo = pname;
 
-Reviewed-by: nadiaholmquist <nadiaholmquist@users.noreply.github.com>
+Abuse of `pname`.
+
+```suggestion
+    repo = "granted";
+```

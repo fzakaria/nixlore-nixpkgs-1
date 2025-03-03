@@ -1,110 +1,47 @@
-From: "Daphne Preston-Kendal" <git@dpk.io>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] racket-bin: init at 8.16
-Date: Mon, 03 Mar 2025 12:54:34 +0000
-Message-ID: <386715.patch.8072d495599b@nixpkgs.nixlore.dev>
-In-Reply-To: <386715@nixpkgs.nixlore.dev>
-References: <386715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [24.11] turbo: 2.3.3 -> 2.4.2
+Date: Mon, 03 Mar 2025 12:56:56 +0000
+Message-ID: <386716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386715/commits/8072d495599b1335292a850ef6ffe19dd6a8a926
-X-GitHub-Login: dpk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386716
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/racket/bin.nix | 72 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  1 +
- 2 files changed, 73 insertions(+)
- create mode 100644 pkgs/development/interpreters/racket/bin.nix
+Manual backport of https://github.com/NixOS/nixpkgs/pull/378048 and https://github.com/NixOS/nixpkgs/pull/381105
 
-diff --git a/pkgs/development/interpreters/racket/bin.nix b/pkgs/development/interpreters/racket/bin.nix
-new file mode 100644
-index 000000000000..a2bf9ca71602
---- /dev/null
-+++ b/pkgs/development/interpreters/racket/bin.nix
-@@ -0,0 +1,72 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  pkgs,
-+  undmg,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "racket-bin";
-+  version = "8.16";
-+  src =
-+    {
-+      aarch64-darwin = fetchurl {
-+        url = "https://download.racket-lang.org/releases/${finalAttrs.version}/installers/racket-${finalAttrs.version}-aarch64-macosx-cs.dmg";
-+        sha256 = "a15727e5eb8da18d81839c9f552e388217d49917a86298a83c9d280b249de8f7";
-+      };
-+      x86_64-darwin = fetchurl {
-+        url = "https://download.racket-lang.org/releases/${finalAttrs.version}/installers/racket-${finalAttrs.version}-x86_64-macosx-cs.dmg";
-+        sha256 = "4b7b3665cd1fae4845e3a7ff4e7f2c4fc9e5a2edf2d776a0dc58aa56e3469538";
-+      };
-+    }
-+    ."${stdenv.buildPlatform.system}";
-+
-+  nativeBuildInputs = [ undmg ];
-+
-+  sourceRoot = ".";
-+
-+  buildPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p "$out/Applications"
-+    cp -r "Racket v${finalAttrs.version}/"*.app "$out/Applications"
-+    cp -r "Racket v${finalAttrs.version}/"{bin,collects,doc,etc,include,lib,man,share} $out
-+
-+    runHook postInstall
-+  '';
-+  dontStrip = true;
-+
-+  meta = {
-+    description = "Programmable programming language (binary distribution)";
-+    longDescription = ''
-+      Racket is a full-spectrum programming language. It goes beyond
-+      Lisp and Scheme with dialects that support objects, types,
-+      laziness, and more. Racket enables programmers to link
-+      components written in different dialects, and it empowers
-+      programmers to create new, project-specific dialects. Racket's
-+      libraries support applications from web servers and databases to
-+      GUIs and charts.
-+
-+      This derivation based on the binary distribution of Racket is
-+      intended for use on Darwin/Mac OS, where the source build is
-+      especially finicky and prone to breaking.
-+    '';
-+    homepage = "https://racket-lang.org/";
-+    changelog = "https://github.com/racket/racket/releases/tag/v${finalAttrs.version}";
-+    /*
-+      > Racket is distributed under the MIT license and the Apache version 2.0
-+      > license, at your option.
-+
-+      > The Racket runtime system embeds Chez Scheme, which is distributed
-+      > under the Apache version 2.0 license.
-+    */
-+    license = with lib.licenses; [
-+      asl20
-+      mit
-+    ];
-+    maintainers = with lib.maintainers; [ dpk ];
-+    mainProgram = "racket";
-+    platforms = lib.platforms.darwin;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3c0963d06bed..8b4b7b123d19 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7209,6 +7209,7 @@ with pkgs;
-   racket-minimal = callPackage ../development/interpreters/racket/minimal.nix {
-     stdenv = stdenvAdapters.makeStaticLibraries stdenv;
-   };
-+  racket-bin = callPackage ../development/interpreters/racket/bin.nix { };
- 
-   rakudo = callPackage ../development/interpreters/rakudo { };
-   moarvm = darwin.apple_sdk_11_0.callPackage ../development/interpreters/rakudo/moarvm.nix {
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/386716
+base-commit: 3cf5817ca739bca042d0bc89586e24b256f028ba

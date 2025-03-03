@@ -1,49 +1,52 @@
 From: "Winston R. Milling" <Winston@Milli.ng>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] legcord: 1.0.8 -> 1.1.0
-Date: Mon, 03 Mar 2025 09:18:26 +0000
-Message-ID: <386652.patch.80c2b635e98c@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] legcord: electron_32 -> electron_34
+Date: Mon, 03 Mar 2025 09:18:27 +0000
+Message-ID: <386652.patch.5dcce2aec9f5@nixpkgs.nixlore.dev>
 In-Reply-To: <386652@nixpkgs.nixlore.dev>
 References: <386652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386652/commits/80c2b635e98cb388f935f5a8e9a469c3f758a43a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386652/commits/5dcce2aec9f511f9aca8cd7ebdf6bf182ec8777e
 X-GitHub-Login: bluesheeptoken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Legcord/Legcord/releases/tag/v1.1.0
-(cherry picked from commit 2a8ba25a608291ead5568a8579d5f2a8b4cb4b04)
+(cherry picked from commit 6596c4d521678b66b88e8f7f9320ce872e85f287)
 ---
- pkgs/by-name/le/legcord/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/le/legcord/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/le/legcord/package.nix b/pkgs/by-name/le/legcord/package.nix
-index cdc8a6b1ce3e..b963e234b140 100644
+index b963e234b140..b0452d759f6a 100644
 --- a/pkgs/by-name/le/legcord/package.nix
 +++ b/pkgs/by-name/le/legcord/package.nix
-@@ -12,13 +12,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "legcord";
--  version = "1.0.8";
-+  version = "1.1.0";
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   pnpm_9,
+   nodejs,
+-  electron_32,
++  electron_34,
+   makeWrapper,
+   copyDesktopItems,
+   makeDesktopItem,
+@@ -42,8 +42,8 @@ stdenv.mkDerivation rec {
  
-   src = fetchFromGitHub {
-     owner = "Legcord";
-     repo = "Legcord";
-     rev = "v${version}";
--    hash = "sha256-VjEvW5vM6ByZUzQw21iH347M1KmED+zRrRiS2glyJ1w=";
-+    hash = "sha256-IfRjblC3L6A7HgeEDeDrRxtIMvWQB3P7mpq5bhaHWqk=";
-   };
+     npm exec electron-builder -- \
+       --dir \
+-      -c.electronDist="${electron_32.dist}" \
+-      -c.electronVersion="${electron_32.version}"
++      -c.electronDist="${electron_34.dist}" \
++      -c.electronVersion="${electron_34.version}"
  
-   nativeBuildInputs = [
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+     runHook postBuild
+   '';
+@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
  
-   pnpmDeps = pnpm_9.fetchDeps {
-     inherit pname version src;
--    hash = "sha256-cgoFvCCjfR9HP1mJZJ0n/GELATO2lm0tDexSQE8fJGw=";
-+    hash = "sha256-LbHYY97HsNF9cBQzAfFw+A/tLf27y3he9Bbw9H3RKK4=";
-   };
+     install -Dm644 "build/icon.png" "$out/share/icons/hicolor/256x256/apps/legcord.png"
  
-   ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+-    makeShellWrapper "${lib.getExe electron_32}" "$out/bin/legcord" \
++    makeShellWrapper "${lib.getExe electron_34}" "$out/bin/legcord" \
+       --add-flags "$out/share/lib/legcord/resources/app.asar" \
+       "''${gappsWrapperArgs[@]}" \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \

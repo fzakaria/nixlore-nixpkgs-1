@@ -1,31 +1,27 @@
-From: "nmouha" <nmouha@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: 7.1 -> 7.1.1
-Date: Mon, 03 Mar 2025 17:21:53 +0000
-Message-ID: <386577.rc1977896423@nixpkgs.nixlore.dev>
-In-Reply-To: <386577.rc1977064065@nixpkgs.nixlore.dev>
-References: <386577@nixpkgs.nixlore.dev> <386577.rc1977064065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.http2-client: fix w/ current http2, tls, network
+Date: Mon, 03 Mar 2025 17:22:53 +0000
+Message-ID: <386711.rc1977897690@nixpkgs.nixlore.dev>
+In-Reply-To: <386711.rc1977886767@nixpkgs.nixlore.dev>
+References: <386711@nixpkgs.nixlore.dev> <386711.rc1977886767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386577#discussion_r1977896423
-X-GitHub-Login: nmouha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386711#discussion_r1977897690
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -464,9 +464,10 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2734,13 +2734,17 @@ self: super: {
 > [...]
->        })
->      ]
-> -    ++ optionals (lib.versionAtLeast version "7.1") [
-> +    ++ optionals (lib.versionAtLeast version "7.1" && lib.versionOlder version "7.1.1") [
->        ./fix-fate-ffmpeg-spec-disposition-7.1.patch
-> -
-> +    ]
-> +    ++ optionals (lib.versionAtLeast version "7.1.1") [
+> +  http2-client = appendPatches [
+>      (fetchpatch {
+> -      name = "http2-client-fix-build-with-http2-5.2.patch";
+> -      url = "https://github.com/haskell-grpc-native/http2-client/commit/952a57d1138dc31863a5e387dbda67cbdfcfd9f4.patch";
+> -      sha256 = "1q0n7338rjz7zl6xpw51lljp7xw1gl128s1d5877kfil3fc23npp";
+> -    }) super.http2-client;
+> +      name = "http2-client-fix-build-with-http2-5.3.patch";
+> +      url = "https://github.com/haskell-grpc-native/http2-client/pull/97/commits/95143e4843253913097838ab791ef39ddfd90b33.patch";
 
-If the intention was that only Chromium builds have the private API, then why not move this patch to the Chromium package? Now, this private API is also present in the many hundreds of other packages that use FFmpeg 7...
-
-I guess the most likely reason is that Arch Linux does it this way as well... But it seems to me that the maintenance burden would be lower (and this conversation would have been avoided) if patches were applied at the level where they are actually needed...
-
-That said, I agree that it's not a big deal.
+Even with the alternative the link it'll break on force pushes since GitHub usually gcs the commit iirc?

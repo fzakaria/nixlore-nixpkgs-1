@@ -1,68 +1,37 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libtmux: 0.40.1 -> 0.46.1
-Date: Mon, 03 Mar 2025 03:25:09 +0000
-Message-ID: <386576.patch.3d289fbffbff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tmuxp: 1.50.1 -> 1.55.0
+Date: Mon, 03 Mar 2025 03:25:10 +0000
+Message-ID: <386576.patch.dde45eca15ca@nixpkgs.nixlore.dev>
 In-Reply-To: <386576@nixpkgs.nixlore.dev>
 References: <386576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386576/commits/3d289fbffbff655002cc491cf33bf8b1c8757730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386576/commits/dde45eca15ca4819cfd8321703544b13308c6724
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/libtmux/default.nix        | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ pkgs/by-name/tm/tmuxp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libtmux/default.nix b/pkgs/development/python-modules/libtmux/default.nix
-index 17eaedbed5d1..732881f975e9 100644
---- a/pkgs/development/python-modules/libtmux/default.nix
-+++ b/pkgs/development/python-modules/libtmux/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/by-name/tm/tmuxp/package.nix b/pkgs/by-name/tm/tmuxp/package.nix
+index f91ea26b971f..399cd8560c4b 100644
+--- a/pkgs/by-name/tm/tmuxp/package.nix
++++ b/pkgs/by-name/tm/tmuxp/package.nix
+@@ -7,12 +7,12 @@
  
- buildPythonPackage rec {
-   pname = "libtmux";
--  version = "0.40.1";
-+  version = "0.46.1";
+ python3Packages.buildPythonApplication rec {
+   pname = "tmuxp";
+-  version = "1.50.1";
++  version = "1.55.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "tmux-python";
-     repo = "libtmux";
-     tag = "v${version}";
--    hash = "sha256-rddjRBofI5M28wvlBwH2VwuIgmulThxbfxiJSOCNkPY=";
-+    hash = "sha256-x+zEfHFTAF0m6j/WFmelcBVOzh7oJE02BdB3bz/EcNM=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-v7k0S0dMmpmwZkCJhPKiE+sEtVkOL+tE4Io66EIEXP0=";
++    hash = "sha256-reC609nY1kdmQInAphAfmSTZQQqitTD88EBv/4mU3h0=";
    };
  
-   postPatch = ''
-@@ -50,19 +50,22 @@ buildPythonPackage rec {
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       # tests/test_pane.py:113: AssertionError
-       "test_capture_pane_start"
-+      # assert (1740973920.500444 - 1740973919.015309) <= 1.1
-+      "test_retry_three_times"
-+      "test_function_times_out_no_raise"
-+      # assert False
-+      "test_retry_three_times_no_raise_assert"
-     ];
- 
--  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
--    "tests/test_test.py"
--  ];
-+  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [ "tests/test/test_retry.py" ];
- 
-   pythonImportsCheck = [ "libtmux" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Typed scripting library / ORM / API wrapper for tmux";
-     homepage = "https://libtmux.git-pull.com/";
-     changelog = "https://github.com/tmux-python/libtmux/raw/v${version}/CHANGES";
--    license = licenses.mit;
--    maintainers = with maintainers; [ otavio ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ otavio ];
-   };
- }
+   build-system = with python3Packages; [

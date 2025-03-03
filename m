@@ -1,27 +1,20 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.http2-client: fix w/ current http2, tls, network
-Date: Mon, 03 Mar 2025 17:50:29 +0000
-Message-ID: <386711.rc1977933512@nixpkgs.nixlore.dev>
-In-Reply-To: <386711.rc1977886767@nixpkgs.nixlore.dev>
-References: <386711@nixpkgs.nixlore.dev> <386711.rc1977886767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] element-call: 0.6.3 -> 0.7.1
+Date: Mon, 03 Mar 2025 17:52:26 +0000
+Message-ID: <386792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386711#discussion_r1977933512
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386792
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2734,13 +2734,17 @@ self: super: {
-> [...]
-> +  http2-client = appendPatches [
->      (fetchpatch {
-> -      name = "http2-client-fix-build-with-http2-5.2.patch";
-> -      url = "https://github.com/haskell-grpc-native/http2-client/commit/952a57d1138dc31863a5e387dbda67cbdfcfd9f4.patch";
-> -      sha256 = "1q0n7338rjz7zl6xpw51lljp7xw1gl128s1d5877kfil3fc23npp";
-> -    }) super.http2-client;
-> +      name = "http2-client-fix-build-with-http2-5.3.patch";
-> +      url = "https://github.com/haskell-grpc-native/http2-client/pull/97/commits/95143e4843253913097838ab791ef39ddfd90b33.patch";
+Bot-based backport to `release-24.11`, triggered by a label in #361044.
 
-Not sure. We've had better luck with URLs like this but nothing is certain.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/386792
+base-commit: 62a38aa64791b918f12b2e47fe3c97606f781018

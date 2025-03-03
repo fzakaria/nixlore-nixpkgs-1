@@ -1,43 +1,66 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.ripser: cleanup & skip failing tests on darwin
-Date: Mon, 03 Mar 2025 07:15:15 +0000
-Message-ID: <386620.patch.f2859fe2355d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.umap-learn: 0.5.7 -> 0.5.8
+Date: Mon, 03 Mar 2025 07:15:16 +0000
+Message-ID: <386620.patch.4cf11a00a3ee@nixpkgs.nixlore.dev>
 In-Reply-To: <386620@nixpkgs.nixlore.dev>
 References: <386620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386620/commits/f2859fe2355d0843a7a8d201fd27f9461cb54332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386620/commits/4cf11a00a3ee33816aa4ba929a077bf71520ee05
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ripser/default.nix         | 65 ++++++++++++++-----
- 1 file changed, 49 insertions(+), 16 deletions(-)
+Diff: https://github.com/lmcinnes/umap/compare/refs/tags/release-0.5.7...release-0.5.8
 
-diff --git a/pkgs/development/python-modules/ripser/default.nix b/pkgs/development/python-modules/ripser/default.nix
-index d67de41c6d75..60e3235ede62 100644
---- a/pkgs/development/python-modules/ripser/default.nix
-+++ b/pkgs/development/python-modules/ripser/default.nix
-@@ -1,53 +1,86 @@
+Changelog: https://github.com/lmcinnes/umap/releases/tag/release-0.5.8
+---
+ .../python-modules/umap-learn/default.nix     | 46 +++++++++++--------
+ 1 file changed, 28 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/python-modules/umap-learn/default.nix b/pkgs/development/python-modules/umap-learn/default.nix
+index a429e0e4fde2..616aefb657eb 100644
+--- a/pkgs/development/python-modules/umap-learn/default.nix
++++ b/pkgs/development/python-modules/umap-learn/default.nix
+@@ -1,37 +1,47 @@
  {
    lib,
-+  stdenv,
+-  bokeh,
    buildPythonPackage,
-+  fetchFromGitHub,
+-  colorcet,
+-  datashader,
+   fetchFromGitHub,
 +
 +  # build-system
-   cython,
--  fetchPypi,
-   numpy,
-+  setuptools,
+   setuptools,
+-  holoviews,
+-  matplotlib,
 +
-   persim,
++  # dependencies
+   numba,
+   numpy,
+-  pandas,
+   pynndescent,
 -  pytestCheckHook,
--  pythonOlder,
+-  scikit-image,
    scikit-learn,
    scipy,
++  tqdm,
++
++  # optional-dependencies
++  bokeh,
++  colorcet,
++  dask,
++  datashader,
++  holoviews,
++  matplotlib,
++  pandas,
++  scikit-image,
+   seaborn,
+   tensorflow,
+   tensorflow-probability,
+-  tqdm,
 +
 +  # tests
 +  pytestCheckHook,
@@ -45,81 +68,55 @@ index d67de41c6d75..60e3235ede62 100644
  }:
  
  buildPythonPackage rec {
-   pname = "ripser";
-   version = "0.6.10";
--  format = "setuptools";
--
--  disabled = pythonOlder "3.6";
-+  pyproject = true;
+   pname = "umap-learn";
+-  version = "0.5.7";
++  version = "0.5.8";
+   pyproject = true;
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-3Mr6+XrSOVvGbLN25fvg9vJkNyspj9CT5BBxMsH3lIQ=";
-+  src = fetchFromGitHub {
-+    owner = "scikit-tda";
-+    repo = "ripser.py";
-+    tag = "v${version}";
-+    hash = "sha256-w6d/JRBYoxvu1r02WbwfG94GvB1NGG2Rwd5maSNYPhg=";
+   src = fetchFromGitHub {
+     owner = "lmcinnes";
+     repo = "umap";
+     tag = "release-${version}";
+-    hash = "sha256-hPYmRDSeDa4JWGekUVq3CWf5NthHTpMpyuUQ1yIkVAE=";
++    hash = "sha256-VR+qBZyFtpW/xuFXI8pxDkkwJKt9qajnUtvuZLFZtF0=";
    };
  
--  nativeBuildInputs = [ cython ];
-+  build-system = [
-+    cython
-+    numpy
-+    setuptools
-+  ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     numpy
-     scipy
-     scikit-learn
-     persim
-   ];
+   build-system = [ setuptools ];
+@@ -49,6 +59,7 @@ buildPythonPackage rec {
+     plot = [
+       bokeh
+       colorcet
++      dask
+       datashader
+       holoviews
+       matplotlib
+@@ -67,11 +78,10 @@ buildPythonPackage rec {
+     all = plot ++ parametric_umap ++ tbb;
+   };
  
 -  nativeCheckInputs = [ pytestCheckHook ];
-+  pythonImportsCheck = [ "ripser" ];
-+
+-
+-  preCheck = ''
+-    export HOME=$TMPDIR
+-  '';
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +    writableTmpDirAsHomeHook
 +  ];
  
-   preCheck = ''
-     # specifically needed for darwin
--    export HOME=$(mktemp -d)
-     mkdir -p $HOME/.matplotlib
-     echo "backend: ps" > $HOME/.matplotlib/matplotlibrc
-   '';
- 
--  pythonImportsCheck = [ "ripser" ];
-+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # AssertionError
-+    # assert np.isinf(h0[0, 1])
-+    "test_full_nonzerobirths"
-+    # assert np.max(np.abs(h11 - h12)) <= 2 * res2["r_cover"]
-+    "test_greedyperm_circlebottleneck"
-+    # assert np.all(dgm[:,1] >= dgm[:,0])
-+    "test_returns_dgm"
-+    # assert tuple(dgm[0]) == (0,np.inf)
-+    # assert (np.float64(0....float64(0.0)) == (0, inf)
-+    "test_single_point"
-+    # assert res0["num_edges"] == res1["num_edges"]
-+    # assert 2307 == 167
-+    "test_sparse"
-+    # assert 38 < 38
-+    "test_thresh"
-+    # assert(np.allclose(r1, r2))
-+    "test_zero_edge_bug"
-+  ];
+   disabledTests = [
+     # Plot functionality requires additional packages.
+@@ -88,11 +98,11 @@ buildPythonPackage rec {
+     "test_save_load"
+   ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "Lean Persistent Homology Library for Python";
-     homepage = "https://ripser.scikit-tda.org";
-     changelog = "https://github.com/scikit-tda/ripser.py/blob/${version}/CHANGELOG.md";
--    license = licenses.mit;
-+    license = lib.licenses.mit;
+     description = "Uniform Manifold Approximation and Projection";
+     homepage = "https://github.com/lmcinnes/umap";
+     changelog = "https://github.com/lmcinnes/umap/releases/tag/release-${version}";
+-    license = licenses.bsd3;
++    license = lib.licenses.bsd3;
      maintainers = [ ];
    };
  }

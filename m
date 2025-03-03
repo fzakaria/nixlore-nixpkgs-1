@@ -1,23 +1,15 @@
-From: "albertilagan" <albertilagan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] heimdall-proxy: 0.15.7 -> 0.15.8
-Date: Mon, 03 Mar 2025 14:57:53 +0000
-Message-ID: <386724.rc1977665639@nixpkgs.nixlore.dev>
-In-Reply-To: <386724.rc1977607457@nixpkgs.nixlore.dev>
-References: <386724@nixpkgs.nixlore.dev> <386724.rc1977607457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.377 -> 3.2.379
+Date: Mon, 03 Mar 2025 14:57:55 +0000
+Message-ID: <386651.merged.1741013875@nixpkgs.nixlore.dev>
+In-Reply-To: <386651@nixpkgs.nixlore.dev>
+References: <386651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386724#discussion_r1977665639
-X-GitHub-Login: albertilagan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386651
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/heimdall-proxy/package.nix b/pkgs/by-name/he/heimdall-proxy/package.nix
-> @@ -38,6 +38,6 @@ buildGo124Module {
->      homepage = "https://dadrus.github.io/heimdall";
->      license = lib.licenses.asl20;
->      maintainers = with lib.maintainers; [ albertilagan ];
-> -    mainProgram = "heimdall-proxy";
-> +    mainProgram = "heimdall";
-
-if we can get this merge, it'll be very much appreciated 🙏🏽
+Merged into master as d402e4e793a7b588c240062651ddad01d6531fd2.

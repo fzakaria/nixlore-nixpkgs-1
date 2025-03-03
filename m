@@ -1,52 +1,128 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.docling: 2.23.0 -> 2.25.1
-Date: Mon, 03 Mar 2025 09:41:13 +0000
-Message-ID: <386660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.docling-ibm-models: 3.3.2 -> 3.4.1
+Date: Mon, 03 Mar 2025 09:41:14 +0000
+Message-ID: <386660.patch.44e8bf6e8a6d@nixpkgs.nixlore.dev>
+In-Reply-To: <386660@nixpkgs.nixlore.dev>
+References: <386660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386660/commits/44e8bf6e8a6d9b1bfee121e4717a49a03d2262f0
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/DS4SD/docling-ibm-models/compare/refs/tags/v3.3.2...v3.4.1
 
-Currently failing on `master`.
-
-- **python312Packages.docling-ibm-models: 3.3.2 -> 3.4.1**
-- **python312Packages.docling: 2.23.0 -> 2.25.1**
-
-cc @happysalada @drupol
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/DS4SD/docling-ibm-models/blob/v3.4.1/CHANGELOG.md
 ---
+ .../docling-ibm-models/default.nix            | 50 +++++++++++--------
+ 1 file changed, 29 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386660
-base-commit: 9bc6260998b53825544192052f4cb9015fac9dc0
+diff --git a/pkgs/development/python-modules/docling-ibm-models/default.nix b/pkgs/development/python-modules/docling-ibm-models/default.nix
+index 86c1c595d7b1..38137792b16c 100644
+--- a/pkgs/development/python-modules/docling-ibm-models/default.nix
++++ b/pkgs/development/python-modules/docling-ibm-models/default.nix
+@@ -2,31 +2,40 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
+   poetry-core,
++
+   # dependencies
+-  torch,
+-  torchvision,
+-  transformers,
++  docling-core,
+   huggingface-hub,
+   jsonlines,
+   numpy,
+   opencv-python-headless,
+   pillow,
+-  tqdm,
++  pydantic,
+   safetensors,
++  torch,
++  torchvision,
++  tqdm,
++  transformers,
++
++  # tests
++  datasets,
+   pytestCheckHook,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "docling-ibm-models";
+-  version = "3.3.2";
++  version = "3.4.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "DS4SD";
+     repo = "docling-ibm-models";
+     tag = "v${version}";
+-    hash = "sha256-8mqDgbTj5g6jXEumj16Me9NjHLCOdR+pXmAwn2dghfg=";
++    hash = "sha256-IgKP+4en0N6xLBjzwmddDk8z5P3J1vo+UMW+65a01Ww=";
+   };
+ 
+   build-system = [
+@@ -34,21 +43,21 @@ buildPythonPackage rec {
+   ];
+ 
+   dependencies = [
+-    torch
+-    torchvision
+-    transformers
+-    numpy
++    docling-core
++    huggingface-hub
+     jsonlines
+-    pillow
+-    tqdm
++    numpy
+     opencv-python-headless
+-    huggingface-hub
++    pillow
++    pydantic
+     safetensors
++    torch
++    torchvision
++    tqdm
++    transformers
+   ];
+ 
+   pythonRelaxDeps = [
+-    "pillow"
+-    "torchvision"
+     "transformers"
+     "numpy"
+   ];
+@@ -58,19 +67,18 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
++    datasets
+     pytestCheckHook
++    writableTmpDirAsHomeHook
+   ];
+ 
+-  preCheck = ''
+-    export HOME="$TEMPDIR"
+-  '';
+-
+   disabledTests = [
+     # Requires network access
+-    "test_layoutpredictor"
+-    "test_tf_predictor"
+     "test_code_formula_predictor" # huggingface_hub.errors.LocalEntryNotFoundError
+     "test_figure_classifier" # huggingface_hub.errors.LocalEntryNotFoundError
++    "test_layoutpredictor"
++    "test_readingorder"
++    "test_tf_predictor"
+   ];
+ 
+   meta = {

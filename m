@@ -1,15 +1,15 @@
-From: "AnnoyingRain5" <AnnoyingRain5@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: bs-manager
-Date: Mon, 03 Mar 2025 01:51:53 +0000
-Message-ID: <384767.closed.1740966713@nixpkgs.nixlore.dev>
-In-Reply-To: <384767@nixpkgs.nixlore.dev>
-References: <384767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] celeste: adjust librclone-sys path
+Date: Mon, 03 Mar 2025 02:41:22 +0000
+Message-ID: <384996.merged.1740969682@nixpkgs.nixlore.dev>
+In-Reply-To: <384996@nixpkgs.nixlore.dev>
+References: <384996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384767
-X-GitHub-Login: AnnoyingRain5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384996
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 28f656d0f6c66f647e7138366e8d1393d94b2e4b.

@@ -1,49 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jukremer" <jukremer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aiosseclient: 0.1.3 -> 0.1.6
-Date: Mon, 03 Mar 2025 20:44:09 +0000
-Message-ID: <386827.patch.6b03e9fedd86@nixpkgs.nixlore.dev>
-In-Reply-To: <386827@nixpkgs.nixlore.dev>
-References: <386827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markdown-oxide: 0.25.0 -> 0.25.1
+Date: Mon, 03 Mar 2025 20:44:28 +0000
+Message-ID: <386823.r2655247681@nixpkgs.nixlore.dev>
+In-Reply-To: <386823@nixpkgs.nixlore.dev>
+References: <386823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386827/commits/6b03e9fedd863a86a3d43c62f71c65ee697f2eea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386823#pullrequestreview-2655247681
+X-GitHub-Login: jukremer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiosseclient/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/aiosseclient/default.nix b/pkgs/development/python-modules/aiosseclient/default.nix
-index eddfa0841b48..a4813e465254 100644
---- a/pkgs/development/python-modules/aiosseclient/default.nix
-+++ b/pkgs/development/python-modules/aiosseclient/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiosseclient";
--  version = "0.1.3";
-+  version = "0.1.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ebraminio";
-     repo = "aiosseclient";
--    rev = version;
--    hash = "sha256-T97HmO53w1zNpASPU+LRcnqtnQVqPWtlOXycpBw4WmY=";
-+    tag = version;
-+    hash = "sha256-jXDZPVkCTVwcz1TCiPRGJZkq2KeqOglAZNY//LmLuNg=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Asynchronous Server Side Events (SSE) client";
-     homepage = "https://github.com/ebraminio/aiosseclient";
--    changelog = "https://github.com/ebraminio/aiosseclient/releases/tag/${version}";
-+    changelog = "https://github.com/ebraminio/aiosseclient/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
+Reviewed-by: jukremer <jukremer@users.noreply.github.com>

@@ -1,17 +1,29 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "ngn999" <ngn999@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] switch-to-configuration-ng: increase dbus timeout to 10s
-Date: Mon, 03 Mar 2025 15:13:40 +0000
-Message-ID: <386654.r2654430482@nixpkgs.nixlore.dev>
-In-Reply-To: <386654@nixpkgs.nixlore.dev>
-References: <386654@nixpkgs.nixlore.dev>
+Subject: Package request: aider-chat add Amazon Bedrock optional dependencies
+Date: Mon, 03 Mar 2025 15:16:02 +0000
+Message-ID: <386749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386654#pullrequestreview-2654430482
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386749
+X-GitHub-Login: ngn999
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+# Project description
 
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+Add [boto3](https://aider.chat/docs/llms/bedrock.html#install-boto3) optional dependencies. 
+
+# Metadata
+
+* homepage URL: https://aider.chat/
+* source URL: https://aider.chat/docs/llms/bedrock.html#install-boto3
+* license: apache2
+* platforms: unix, linux, darwin, ...
+----
+Note for maintainers: Please tag this issue in your PR.
+
+Add a 👍 [reaction](https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/) to [issues you find important](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/386749

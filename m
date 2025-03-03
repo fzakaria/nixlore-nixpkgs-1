@@ -1,37 +1,32 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gitlab: fix merge requests pages by running script of vue-demi
-Date: Mon, 03 Mar 2025 19:39:13 +0000
-Message-ID: <386816.patch.5e4153dfb29f@nixpkgs.nixlore.dev>
-In-Reply-To: <386816@nixpkgs.nixlore.dev>
-References: <386816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mantainers: add pblgomez
+Date: Mon, 03 Mar 2025 19:42:55 +0000
+Message-ID: <386790.c2695377883@nixpkgs.nixlore.dev>
+In-Reply-To: <386790@nixpkgs.nixlore.dev>
+References: <386790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386816/commits/5e4153dfb29fcd104a8041dfeecc094bd0b2792b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386790#issuecomment-2695377883
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/gitlab-org/gitlab/-/issues/522960
-(cherry picked from commit 8ba830c8bc1863006834c43c6c0af877d73078ae)
----
- pkgs/applications/version-management/gitlab/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Hello, 
 
-diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
-index e74b60d0e0df..fc0c34474d4f 100644
---- a/pkgs/applications/version-management/gitlab/default.nix
-+++ b/pkgs/applications/version-management/gitlab/default.nix
-@@ -200,6 +200,12 @@ let
-       patchShebangs node_modules/
-       patchShebangs scripts/frontend/
- 
-+      # TODO: Try to remove --ignore-scripts
-+      # Needed for the js dependency pinia to work
-+      pushd node_modules/vue-demi
-+      yarn run postinstall
-+      popd
-+
-       runHook postConfigure
-     '';
- 
+Thank you for your request and your interest in Nix!  
+
+Could you please provide some context or motivation behind your request to be added to the maintainer list? Understanding how this aligns with your intentions or contributions to the project would be helpful.  
+
+In my opinion, it might be more effective to create a PR that demonstrates why being included in the maintainer list is relevant. For instance:  
+
+- Are you planning to contribute to nixpkgs?  
+- Do you intend to adopt and maintain specific packages? In that case, please include the 
+
+If your goal is to adopt packages, there's no need for a separate PR for this request. Instead, you can include a commit in a PR where it's clear which packages you'd like to maintain.  
+
+This is not about discouraging new contributors—on the contrary! We value new maintainers, and some contextual information will help us streamline the process and support your contributions effectively.  
+
+Since this request lacks sufficient context, I will close the PR for now. However, please feel free to open a new PR with more details or reach out if you need any guidance.  
+
+Thank you!

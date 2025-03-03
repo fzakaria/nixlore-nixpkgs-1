@@ -1,45 +1,49 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.lsp_*: fix and refactor
-Date: Mon, 03 Mar 2025 13:06:13 +0000
-Message-ID: <386721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.lsp-types_2_1_0_0: make build independently
+Date: Mon, 03 Mar 2025 13:06:14 +0000
+Message-ID: <386721.patch.45fc397d2429@nixpkgs.nixlore.dev>
+In-Reply-To: <386721@nixpkgs.nixlore.dev>
+References: <386721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386721/commits/45fc397d2429e36a9f276408001a42f30b437236
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-common.nix  | 20 +++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386721
-base-commit: 3a456afc66e4f17b4a8a5a179eb2cee986fa5d41
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index dc160edc3f92..e3785e5950ad 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1456,14 +1456,18 @@ self: super: {
+     lsp-types = self.lsp-types_2_1_1_0;
+   };
+ 
+-  # 2024-02-28: The Hackage version dhall-lsp-server-1.1.3 requires
+-  # lsp-1.4.0.0 which is hard to build with this LTS. However, the latest
+-  # git version of dhall-lsp-server works with lsp-2.1.0.0, and only
+-  # needs jailbreaking to build successfully.
+-  dhall-lsp-server = super.dhall-lsp-server.overrideScope (lself: lsuper: {
+-    lsp = doJailbreak lself.lsp_2_1_0_0;  # sorted-list <0.2.2
+-    lsp-types = doJailbreak lself.lsp-types_2_1_1_0;  # lens <5.3
+-  });
++  # Needs matching lsp-types;
++  # Lift bound on sorted-list <0.2.2
++  lsp_2_1_0_0 = doDistribute (doJailbreak (super.lsp_2_1_0_0.override {
++    lsp-types = self.lsp-types_2_1_1_0;
++  }));
++  # Lift bound on lens <5.3
++  lsp-types_2_1_1_0 = doDistribute (doJailbreak super.lsp-types_2_1_1_0);
++
++  # 2025-03-03: dhall-lsp-server-1.1.4 requires lsp-2.1.0.0
++  dhall-lsp-server = super.dhall-lsp-server.override {
++    lsp = self.lsp_2_1_0_0;
++  };
+ 
+   ghcjs-dom-hello = appendPatches [
+     (fetchpatch {

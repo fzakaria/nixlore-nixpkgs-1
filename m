@@ -1,97 +1,109 @@
-From: "Lin Jian" <me@linj.tech>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] emacs29{,-gtk3,-nox,-pgtk}: remove
-Date: Mon, 03 Mar 2025 04:57:19 +0000
-Message-ID: <386593.patch.36bdbdfe3e2a@nixpkgs.nixlore.dev>
-In-Reply-To: <386593@nixpkgs.nixlore.dev>
-References: <386593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: use mirror urls
+Date: Mon, 03 Mar 2025 05:01:10 +0000
+Message-ID: <386594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386593/commits/36bdbdfe3e2a8b771cc5544982bf8838a76478a7
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386594
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are affected by CVEs which are fixed in Emacs 30.
----
- pkgs/applications/editors/emacs/default.nix | 14 --------------
- pkgs/applications/editors/emacs/sources.nix |  8 --------
- pkgs/top-level/aliases.nix                  |  4 ++++
- pkgs/top-level/all-packages.nix             |  5 -----
- 4 files changed, 4 insertions(+), 27 deletions(-)
+repeat of #347454, part of #346453, should be 0 rebuilds
 
-diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
-index 764ff6e854f4..8640d64786b3 100644
---- a/pkgs/applications/editors/emacs/default.nix
-+++ b/pkgs/applications/editors/emacs/default.nix
-@@ -32,20 +32,6 @@ lib.makeScope pkgs.newScope (
-         ;
-     };
- 
--    emacs29 = callPackage (self.sources.emacs29) inheritedArgs;
--
--    emacs29-gtk3 = self.emacs29.override {
--      withGTK3 = true;
--    };
--
--    emacs29-nox = self.emacs29.override {
--      noGui = true;
--    };
--
--    emacs29-pgtk = self.emacs29.override {
--      withPgtk = true;
--    };
--
-     emacs30 = callPackage (self.sources.emacs30) inheritedArgs;
- 
-     emacs30-gtk3 = self.emacs30.override {
-diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-index 3bfaefda164a..85a980f0a355 100644
---- a/pkgs/applications/editors/emacs/sources.nix
-+++ b/pkgs/applications/editors/emacs/sources.nix
-@@ -101,14 +101,6 @@ let
-     };
- in
- {
--  emacs29 = import ./make-emacs.nix (mkArgs {
--    pname = "emacs";
--    version = "29.4";
--    variant = "mainline";
--    rev = "29.4";
--    hash = "sha256-FCP6ySkN9mAdp2T09n6foS2OciqZXc/54guRZ0B4Z2s=";
--  });
--
-   emacs30 = import ./make-emacs.nix (mkArgs {
-     pname = "emacs";
-     version = "30.1";
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 1d4a0001c0ea..df11dbc59b84 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -419,6 +419,10 @@ mapAliases {
-   emacs28NativeComp = emacs28; # Added 2022-06-08
-   emacs28Packages = throw "'emacs28Packages' has been renamed to/replaced by 'emacs28.pkgs'"; # Converted to throw 2024-10-17
-   emacs28WithPackages = throw "'emacs28WithPackages' has been renamed to/replaced by 'emacs28.pkgs.withPackages'"; # Converted to throw 2024-10-17
-+  emacs29 = throw "Emacs 29 is removed due to CVEs which are fixed in Emacs 30"; # Added 2025-03-03
-+  emacs29-gtk3 = throw "Emacs 29 is removed due to CVEs which are fixed in Emacs 30"; # Added 2025-03-03
-+  emacs29-nox = throw "Emacs 29 is removed due to CVEs which are fixed in Emacs 30"; # Added 2025-03-03
-+  emacs29-pgtk = throw "Emacs 29 is removed due to CVEs which are fixed in Emacs 30"; # Added 2025-03-03
-   emacsMacport = emacs-macport; # Added 2023-08-10
-   emacsNativeComp = emacs; # Added 2022-06-08
-   emacsWithPackages = throw "'emacsWithPackages' has been renamed to/replaced by 'emacs.pkgs.withPackages'"; # Converted to throw 2024-10-17
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 29a49b95a9cc..8dae13cd2031 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13167,11 +13167,6 @@ with pkgs;
-   };
- 
-   inherit (recurseIntoAttrs (callPackage ../applications/editors/emacs { }))
--    emacs29
--    emacs29-gtk3
--    emacs29-nox
--    emacs29-pgtk
--
-     emacs30
-     emacs30-gtk3
-     emacs30-nox
+Made using
+```
+export NIXPKGS_ALLOW_UNFREE=1
+export NIXPKGS_ALLOW_INSECURE=1
+export NIXPKGS_ALLOW_BROKEN=1
+
+git reset
+git restore .
+
+nix eval -f pkgs/build-support/fetchurl/mirrors.nix --json |
+    jq '
+        to_entries[]
+            | .key as $key
+            | .value[]
+            | @sh "rg \(.) -l pkgs/ -tnix | xe sd \(.) mirror://\($key)/"
+        ' -r |
+    bash -x
+
+git restore -- pkgs/build-support/fetchurl/mirrors.nix
+git restore -- pkgs/applications/networking/browsers/
+git restore -- pkgs/development/haskell-modules/
+
+test -s packages.json || ( set -x;
+    time nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f ./. -qaP --json --meta --show-trace --no-allow-import-from-derivation > packages.json
+)
+
+MODIFIED="$(git ls-files --modified)"
+
+jq <packages.json 'to_entries[] | select(.value.meta.position==null|not) | "\(.key)\t\(.value.meta.position)"' -r |
+    sed -e "s#\t$(realpath .)/#\t#" |
+    sed -e 's#:\([0-9]*\)$#\t\1#' |
+    grep --fixed-strings "$MODIFIED" |
+    while read attrpath position col; do
+        if test -z $(git diff -- "$position"); then
+            continue
+        fi
+        if nix-build . -A "$attrpath".src \
+        && nix-build . -A "$attrpath".src --check \
+        && nix-build . -A "$attrpath".patches \
+        && nix-build . -A "$attrpath".patches --check
+        then
+            git add -- "$position"
+        else
+            git reset -- "$position"
+            git restore -- "$position"
+        fi
+    done
+```
+Then I verified the FOD hashes for each `--patch` i accepted.
+
+FOD hash verification:
+```
+$ nix-prefetch-url $(nix eval -f default.nix activemq.src.url --raw | tee >( cat >&2; echo >&2 )) | xargs nix hash to-sri --type sha256
+mirror://apache/activemq/6.1.5/apache-activemq-6.1.5-bin.tar.gz
+path is '/nix/store/gmh0hzsglbfyrcqkjiyf0kvwcyqqgz5p-apache-activemq-6.1.5-bin.tar.gz'
+sha256-JrLLSm6+Be1vSBTTryRcZfbiGK0PrmJ/pM2uYnGuN9E=
+
+$ nix-prefetch-url $(nix eval -f default.nix libxmlxx5.src.url --raw | tee >( cat >&2; echo >&2 )) | xargs nix hash to-sri --type sha256
+mirror://gnome/sources/libxml++/5.4/libxml++-5.4.0.tar.xz
+path is '/nix/store/8zy5makss1dcijprf5bilz5qqz59xg2p-libxml++-5.4.0.tar.xz'
+sha256-6aI8Q2aGqUaY0hOOa8uvhJEh1jv6D1DcNP77/XlWaEg=
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/386594
+base-commit: 40702a1c7a183c58aef6e5256a957c08faf0c986

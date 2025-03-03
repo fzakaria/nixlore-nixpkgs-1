@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] parted: backport upstream C23 fix
+Subject: Re: [PATCH 0/1] mujs: 1.3.5 -> 1.3.6
 Date: Mon, 03 Mar 2025 22:02:38 +0000
-Message-ID: <378578.c2695667203@nixpkgs.nixlore.dev>
-In-Reply-To: <378578@nixpkgs.nixlore.dev>
-References: <378578@nixpkgs.nixlore.dev>
+Message-ID: <378743.c2695667228@nixpkgs.nixlore.dev>
+In-Reply-To: <378743@nixpkgs.nixlore.dev>
+References: <378743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378578#issuecomment-2695667203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378743#issuecomment-2695667228
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

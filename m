@@ -1,15 +1,33 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.temporalio: init at v1.10.0
-Date: Mon, 03 Mar 2025 11:09:31 +0000
-Message-ID: <385461.c2694020908@nixpkgs.nixlore.dev>
-In-Reply-To: <385461@nixpkgs.nixlore.dev>
-References: <385461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightningstream: init at 0.4.3
+Date: Mon, 03 Mar 2025 11:32:19 +0000
+Message-ID: <385065.rc1977352921@nixpkgs.nixlore.dev>
+In-Reply-To: <385065.patch.6e23095df793@nixpkgs.nixlore.dev>
+References: <385065@nixpkgs.nixlore.dev> <385065.patch.6e23095df793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385461#issuecomment-2694020908
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385065#discussion_r1977352921
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already at #353720
+> diff --git a/pkgs/by-name/li/lightningstream/package.nix b/pkgs/by-name/li/lightningstream/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +
+> +    installShellCompletion \
+> +      --cmd lightningstream \
+> +      --bash <($out/bin/lightningstream completion bash) \
+> +      --fish <($out/bin/lightningstream completion fish) \
+> +      --zsh <($out/bin/lightningstream completion zsh)
+> +  '';
+> +
+
+```suggestion
+
+  passthru = {
+    updateScript = nix-update-script { };
+  };
+
+```

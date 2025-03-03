@@ -1,62 +1,45 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/postgresql-backup: add backupAllExcept option
-Date: Mon, 03 Mar 2025 23:44:12 +0000
-Message-ID: <386876.patch.5b540189ed1d@nixpkgs.nixlore.dev>
-In-Reply-To: <386876@nixpkgs.nixlore.dev>
-References: <386876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/healthchecks: add configurePostgres option
+Date: Mon, 03 Mar 2025 23:46:02 +0000
+Message-ID: <386877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386876/commits/5b540189ed1d768e85f68c2303ae0851e5bcc0c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386877
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/backup/postgresql-backup.nix     | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+## Things done
 
-diff --git a/nixos/modules/services/backup/postgresql-backup.nix b/nixos/modules/services/backup/postgresql-backup.nix
-index 78821ced096e..54fdb5e324e8 100644
---- a/nixos/modules/services/backup/postgresql-backup.nix
-+++ b/nixos/modules/services/backup/postgresql-backup.nix
-@@ -104,6 +104,13 @@ in
-         '';
-       };
- 
-+      backupAllExcept = lib.mkOption {
-+        type = with lib.types; listOf str;
-+        default = [ ];
-+        example = [ "lossy" ];
-+        description = "Whether to backup all databases defined in `services.postgresqlBackup.databases` except the ones listed here.";
-+      };
-+
-       databases = lib.mkOption {
-         default = [ ];
-         type = lib.types.listOf lib.types.str;
-@@ -161,6 +168,14 @@ in
-         assertion = cfg.backupAll -> cfg.databases == [ ];
-         message = "config.services.postgresqlBackup.backupAll cannot be used together with config.services.postgresqlBackup.databases";
-       }
-+      {
-+        assertion = cfg.backupAllExcept != [ ] -> cfg.databases == [ ];
-+        message = "services.postgresqlBackup.backupAllExcept cannot be used together with services.postgresqlBackup.databases";
-+      }
-+      {
-+        assertion = cfg.backupAllExcept != [ ] -> !cfg.backupAll;
-+        message = "services.postgresqlBackup.backupAllExcept cannot be used together with services.postgresqlBackup.backupAll";
-+      }
-       {
-         assertion =
-           cfg.compression == "none"
-@@ -170,6 +185,10 @@ in
-       }
-     ];
- 
-+    services.postgresqlBackup.databases = lib.mkIf (cfg.backupAllExcept != [ ]) (
-+      lib.filter (db: lib.any (x: db != x) cfg.backupAllExcept) config.services.postgresql.databases
-+    );
-+
-     systemd.tmpfiles.rules = [
-       "d '${cfg.location}' 0700 postgres - - -"
-     ];
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/386877
+base-commit: e73ecef3d28d4a75ad6bb19131c400b98464c5b3

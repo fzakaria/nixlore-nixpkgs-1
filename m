@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-web: 0.9.97 -> 0.9.98
-Date: Mon, 03 Mar 2025 08:22:58 +0000
-Message-ID: <386325.c2693599108@nixpkgs.nixlore.dev>
-In-Reply-To: <386325@nixpkgs.nixlore.dev>
-References: <386325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gowebly: init at 3.0.2
+Date: Mon, 03 Mar 2025 08:26:52 +0000
+Message-ID: <386425.c2693606719@nixpkgs.nixlore.dev>
+In-Reply-To: <386425@nixpkgs.nixlore.dev>
+References: <386425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386325#issuecomment-2693599108
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386425#issuecomment-2693606719
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5254

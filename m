@@ -1,47 +1,52 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gitlab: fix merge requests pages by running script of vue-demi
-Date: Mon, 03 Mar 2025 12:33:41 +0000
-Message-ID: <386706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitlab: update ruby and downgrade nodejs to meet upstreams recommendations
+Date: Mon, 03 Mar 2025 12:33:42 +0000
+Message-ID: <386706.patch.e52c2a686982@nixpkgs.nixlore.dev>
+In-Reply-To: <386706@nixpkgs.nixlore.dev>
+References: <386706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386706/commits/e52c2a6869829a8b2c3feaca2bbffefcfaf63564
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously the merge request pages were broken, see https://gitlab.com/gitlab-org/gitlab/-/issues/522960 for a detailed description.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/version-management/gitlab/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386706
-base-commit: ba487dbc9d04e0634c64e3b1f0d25839a0a68246
+diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
+index a784b9e22780..e74b60d0e0df 100644
+--- a/pkgs/applications/version-management/gitlab/default.nix
++++ b/pkgs/applications/version-management/gitlab/default.nix
+@@ -11,9 +11,9 @@
+   makeWrapper,
+   nettools,
+   nixosTests,
+-  nodejs,
++  nodejs_20,
+   replace,
+-  ruby_3_2,
++  ruby_3_3,
+   stdenv,
+   tzdata,
+   yarn,
+@@ -53,7 +53,7 @@ let
+ 
+   rubyEnv = bundlerEnv rec {
+     name = "gitlab-env-${version}";
+-    ruby = ruby_3_2;
++    ruby = ruby_3_3;
+     gemdir = ./rubyEnv;
+     gemset = import (gemdir + "/gemset.nix") src;
+     gemConfig = defaultGemConfig // {
+@@ -150,7 +150,7 @@ let
+     nativeBuildInputs = [
+       rubyEnv.wrappedRuby
+       rubyEnv.bundler
+-      nodejs
++      nodejs_20
+       yarn
+       git
+       cacert

@@ -1,111 +1,39 @@
-From: "jiriks74" <jiri@stefka.eu>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edmarketconnector: init at 5.13.1
-Date: Mon, 03 Mar 2025 08:55:45 +0000
-Message-ID: <386646.patch.9d1654b9816a@nixpkgs.nixlore.dev>
-In-Reply-To: <386646@nixpkgs.nixlore.dev>
-References: <386646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.botocore-stubs: 1.37.1 -> 1.37.4
+Date: Mon, 03 Mar 2025 08:58:10 +0000
+Message-ID: <386630.c2693676467@nixpkgs.nixlore.dev>
+In-Reply-To: <386630@nixpkgs.nixlore.dev>
+References: <386630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386646/commits/9d1654b9816a582b84a4965b962b8091d5c69106
-X-GitHub-Login: jiriks74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386630#issuecomment-2693676467
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- `EDMarketConnector` repository: https://github.com/EDCD/EDMarketConnector
+## `nixpkgs-review` result
 
-From project's description:
-Downloads commodity market and other station data from the game
-Elite: Dangerous for use with all popular online and offline trading tools.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It's a helper tool for the game Elite: Dangerous. Since the in game
-tools for trading and searching aren't that good the community has to
-make their own. This tool pulls the information from game and uploads it
-to various databases for other players to use.
+Command: `nixpkgs-review pr 386630`
 
-- A test for the watchdog python package had to be disabled
-
-The test basically always resulted in a `Too many open files` error:
-
-```
-       > ===End Flaky Test Report===
-       > =========================== short test summary info ============================
-       > FAILED tests/test_inotify_c.py::test_select_fd - OSError: [Errno 24] Too many open files: '/build/pytest-of-nixbld/pytest-0/test_select_fd0/new_file'
-       > =========== 1 failed, 162 passed, 3 skipped, 3 deselected in 54.29s ============
-```
-
-See https://github.com/gorakhargosh/watchdog/issues/1095
 ---
- pkgs/by-name/ed/edmarketconnector/package.nix | 63 +++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/ed/edmarketconnector/package.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ed/edmarketconnector/package.nix b/pkgs/by-name/ed/edmarketconnector/package.nix
-new file mode 100644
-index 000000000000..973ff3f43174
---- /dev/null
-+++ b/pkgs/by-name/ed/edmarketconnector/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  stdenv,
-+  python3,
-+  makeWrapper,
-+}:
-+let
-+  pythonEnv = python3.buildEnv.override {
-+    extraLibs = with python3.pkgs; [
-+      tkinter
-+      requests
-+      pillow
-+      (watchdog.overrideAttrs {
-+        disabledTests = [
-+          "test_select_fd" # Avoid `Too many open files` error. See https://github.com/gorakhargosh/watchdog/issues/1095
-+        ];
-+      })
-+      semantic-version
-+      psutil
-+    ];
-+    ignoreCollisions = true;
-+  };
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "edmarketconnector";
-+  version = "5.13.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "EDCD";
-+    repo = "EDMarketConnector";
-+    tag = "Release/${finalAttrs.version}";
-+    hash = "sha256-50OPbAXrDKodN0o6UibGUmMqQ/accF2/gNHnms+8rOI=";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    runHook preInstallPhase
-+
-+    mkdir -p $out/share/icons/hicolor/512x512/apps/
-+    ln -s ${finalAttrs.src}/io.edcd.EDMarketConnector.png $out/share/icons/hicolor/512x512/apps/io.edcd.EDMarketConnector.png
-+
-+    mkdir -p "$out/share/applications/"
-+    ln -s "${finalAttrs.src}/io.edcd.EDMarketConnector.desktop" "$out/share/applications/"
-+
-+    makeWrapper ${pythonEnv}/bin/python $out/bin/edmarketconnector \
-+      --add-flags "${finalAttrs.src}/EDMarketConnector.py $@"
-+
-+    runHook postInstallPhase
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/EDCD/EDMarketConnector";
-+    description = "Uploads Elite: Dangerous market data to popular trading tools";
-+    longDescription = "Downloads commodity market and other station data from the game Elite: Dangerous for use with all popular online and offline trading tools.";
-+    changelog = "https://github.com/EDCD/EDMarketConnector/releases/tag/Release%2F${finalAttrs.version}";
-+    license = lib.licenses.gpl2Only;
-+    platforms = lib.platforms.x86_64;
-+    mainProgram = "edmarketconnector";
-+    maintainers = with lib.maintainers; [ jiriks74 ];
-+  };
-+})
+  :white_check_mark: 14 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist

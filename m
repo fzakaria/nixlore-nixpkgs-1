@@ -1,55 +1,61 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] phpPackages.psysh: update hash, add `installCheck`
-Date: Mon, 03 Mar 2025 15:43:17 +0000
-Message-ID: <386757.patch.874a6d7d3663@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] phpPackages.phpinsights: update hash, add `installCheck`
+Date: Mon, 03 Mar 2025 15:43:18 +0000
+Message-ID: <386757.patch.7e70611b1ed0@nixpkgs.nixlore.dev>
 In-Reply-To: <386757@nixpkgs.nixlore.dev>
 References: <386757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386757/commits/874a6d7d366380bee5c87bf98b90ff6fad7a718c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386757/commits/7e70611b1ed00f61e2ea8da5a6f871ec2a06f6ea
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/psysh/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ .../php-packages/phpinsights/default.nix          | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/php-packages/psysh/default.nix b/pkgs/development/php-packages/psysh/default.nix
-index a574bcc0757e..b3c27be1d7ce 100644
---- a/pkgs/development/php-packages/psysh/default.nix
-+++ b/pkgs/development/php-packages/psysh/default.nix
-@@ -3,6 +3,7 @@
-   fetchurl,
+diff --git a/pkgs/development/php-packages/phpinsights/default.nix b/pkgs/development/php-packages/phpinsights/default.nix
+index b58a67bc5eb1..61170c75b216 100644
+--- a/pkgs/development/php-packages/phpinsights/default.nix
++++ b/pkgs/development/php-packages/phpinsights/default.nix
+@@ -2,6 +2,7 @@
    lib,
+   fetchFromGitHub,
    php,
 +  versionCheckHook,
  }:
  
- let
-@@ -26,7 +27,6 @@ php.buildComposerProject2 (finalAttrs: {
-   inherit
-     pname
-     version
--    composerLock
-     src
-     ;
- 
-@@ -45,9 +45,15 @@ php.buildComposerProject2 (finalAttrs: {
-       composer update --lock --no-install
-     '';
- 
--    vendorHash = "sha256-ODUfR7PsM1YKkEIl4KEAHcY2irqlqMGlpvmEYV1M2jk=";
-+    vendorHash = "sha256-8l5bQ+VnLOtPUspMN1f+iXo7LldPTuYqyrAeW2aVoH8=";
+ php.buildComposerProject2 (finalAttrs: {
+@@ -11,20 +12,26 @@ php.buildComposerProject2 (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "nunomaduro";
+     repo = "phpinsights";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-XuvwO/MkGBMWo2hjDPDDYS3JmfWJH75mbNn6oKsMWps=";
    };
  
+-  vendorHash = "sha256-xeruE3oCrl6usg/7Wmop/w/CrIZfT+zMTQiQJXtBExw=";
+-
+   composerLock = ./composer.lock;
++  vendorHash = "sha256-CwIfRmwJREz24Qj6J2PKQp+ix+/ZXo1oamcHc1fPUoc=";
++
 +  nativeInstallCheckInputs = [
 +    versionCheckHook
 +  ];
 +  versionCheckProgramArg = [ "--version" ];
 +  doInstallCheck = true;
-+
+ 
    meta = {
-     changelog = "https://github.com/bobthecow/psysh/releases/tag/v${finalAttrs.version}";
-     description = "PsySH is a runtime developer console, interactive debugger and REPL for PHP";
++    broken = lib.versionOlder php.version "8.2";
+     changelog = "https://github.com/nunomaduro/phpinsights/releases/tag/v${finalAttrs.version}";
+     description = "Instant PHP quality checks from your console";
+     homepage = "https://phpinsights.com/";
+     license = lib.licenses.mit;
+     mainProgram = "phpinsights";
+-    maintainers = [ ];
++    maintainers = lib.teams.php.members;
+   };
+ })

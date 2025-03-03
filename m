@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kasimeka" <kasimeka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: init at 0.2.9
-Date: Mon, 03 Mar 2025 05:36:53 +0000
-Message-ID: <384860.c2693326754@nixpkgs.nixlore.dev>
-In-Reply-To: <384860@nixpkgs.nixlore.dev>
-References: <384860@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_eslint=5Fd:_Failed_to_start_daemon_=E2=80=93_Error:_Timed_o?= =?utf-8?q?ut_waiting_for_config?=
+Date: Mon, 03 Mar 2025 06:17:15 +0000
+Message-ID: <384888.c2693381737@nixpkgs.nixlore.dev>
+In-Reply-To: <384888@nixpkgs.nixlore.dev>
+References: <384888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384860#issuecomment-2693326754
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384888#issuecomment-2693381737
+X-GitHub-Login: kasimeka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/packaging-claude-code-on-nixos/61072/5
+since `eslint_d` assumes it's gonna use each project's `node_modules` (hence the RW access), i ran `nix run nixpkgs#pnpm -- i` in my project then `eslint_d` started working normally in that project. another workaround for the issue is having an empty node project with eslint in it and settig an env var `ESLINT_D_ROOT=<that project's path>` so it becomes the central `eslint` install instead of `eslint_d`'s fallback one.

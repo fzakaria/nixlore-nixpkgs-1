@@ -1,42 +1,32 @@
 From: "Brian May" <brian@linuxpenguins.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] fix: add assertion to ensure dev is set if devRootTokenID is set
-Date: Mon, 03 Mar 2025 23:54:00 +0000
-Message-ID: <386878.patch.16d63a4c1a23@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] fix: drop useless comment
+Date: Mon, 03 Mar 2025 23:54:01 +0000
+Message-ID: <386878.patch.e0bd4656e160@nixpkgs.nixlore.dev>
 In-Reply-To: <386878@nixpkgs.nixlore.dev>
 References: <386878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386878/commits/16d63a4c1a235aac15baae559cbf915c9930088f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386878/commits/e0bd4656e1604ee4e05521c52c562f188293e075
 X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/openbao.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/op/openbao/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/nixos/modules/services/security/openbao.nix b/nixos/modules/services/security/openbao.nix
-index af339f1d8628..ce012ade6f42 100644
---- a/nixos/modules/services/security/openbao.nix
-+++ b/nixos/modules/services/security/openbao.nix
-@@ -71,7 +71,7 @@ in
-         type = lib.types.nullOr lib.types.str;
-         default = null;
-         description = ''
--          Initial root token. This only applies when {option}`services.openbao.dev` is true
-+          Initial root token. This requires {option}`services.openbao.dev` to be set to true
-         '';
-       };
+diff --git a/pkgs/by-name/op/openbao/package.nix b/pkgs/by-name/op/openbao/package.nix
+index 377d929fed0d..47dd4ec31b99 100644
+--- a/pkgs/by-name/op/openbao/package.nix
++++ b/pkgs/by-name/op/openbao/package.nix
+@@ -39,9 +39,6 @@ buildGoModule rec {
+     mv $out/bin/openbao $out/bin/bao
+   '';
  
-@@ -206,6 +206,10 @@ in
-         );
-         message = ''You must set services.openbao.storagePath only when using the "file" or "raft" backend'';
-       }
-+      {
-+        assertion = cfg.dev || cfg.devRootTokenID == null;
-+        message = "If devRootTokenID is set then dev must also be set";
-+      }
-     ];
+-  # TODO: Enable the NixOS tests after adding OpenBao as a NixOS service in an upcoming PR and
+-  # adding NixOS tests
+-  #
+   passthru.tests = { inherit (nixosTests) openbao openbao-postgresql openbao-dev; };
  
-     users.users.openbao = {
+   passthru.tests.version = testers.testVersion {

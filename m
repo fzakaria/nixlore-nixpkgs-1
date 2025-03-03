@@ -1,39 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.asteval: migrate to pytest-cov-stub
-Date: Mon, 03 Mar 2025 16:59:38 +0000
-Message-ID: <386771.c2695018222@nixpkgs.nixlore.dev>
-In-Reply-To: <386771@nixpkgs.nixlore.dev>
-References: <386771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.akonadi: fix typo, again
+Date: Mon, 03 Mar 2025 16:59:41 +0000
+Message-ID: <386788.merged.1741021181@nixpkgs.nixlore.dev>
+In-Reply-To: <386788@nixpkgs.nixlore.dev>
+References: <386788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386771#issuecomment-2695018222
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386788
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 386771`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- hledger-utils (python312Packages.hledger-utils)
-- hledger-utils.dist (python312Packages.hledger-utils.dist)
-- jrnl
-- jrnl.dist
-- python312Packages.asteval
-- python312Packages.asteval.dist
-- python312Packages.lmfit
-- python312Packages.lmfit.dist
-- python313Packages.asteval
-- python313Packages.asteval.dist
-- python313Packages.hledger-utils
-- python313Packages.hledger-utils.dist
-- python313Packages.lmfit
-- python313Packages.lmfit.dist
+Merged into master as 228594582e47d69017d6d64af42679ca92b450f6.

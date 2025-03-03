@@ -1,22 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: add pyodide
-Date: Mon, 03 Mar 2025 16:53:03 +0000
-Message-ID: <386756.rc1977854007@nixpkgs.nixlore.dev>
-In-Reply-To: <386756.rc1977757358@nixpkgs.nixlore.dev>
-References: <386756@nixpkgs.nixlore.dev> <386756.rc1977757358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl: filter out reference to `apple-sdk` package
+Date: Mon, 03 Mar 2025 16:53:20 +0000
+Message-ID: <386700.c2695001204@nixpkgs.nixlore.dev>
+In-Reply-To: <386700@nixpkgs.nixlore.dev>
+References: <386700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386756#discussion_r1977854007
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386700#issuecomment-2695001204
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-> @@ -167,6 +181,7 @@ python312.pkgs.buildPythonApplication rec {
->        inherit (nixosTests) open-webui;
->      };
->      updateScript = ./update.sh;
-> +    inherit frontend;
-
-Fair enough.
+Best to target the staging branch.

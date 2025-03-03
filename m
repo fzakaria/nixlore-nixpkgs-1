@@ -1,53 +1,34 @@
-From: "4z3" <4z3@users.noreply.github.com>
+From: "tv" <tv@krebsco.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] passage: add getopt to PATH
-Date: Mon, 03 Mar 2025 21:56:46 +0000
-Message-ID: <386850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] passage: add getopt to PATH
+Date: Mon, 03 Mar 2025 21:56:47 +0000
+Message-ID: <386850.patch.729ab87bd580@nixpkgs.nixlore.dev>
+In-Reply-To: <386850@nixpkgs.nixlore.dev>
+References: <386850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386850/commits/729ab87bd5804e8ccc9a84f22fafcfb976115b0f
 X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes an issue where passage will hang indefinitely when being called without having getopt in PATH, producing following error message:
-```
+This fixes an issue where passage will hang indefinitely when being
+called without having getopt in PATH, producing following error message:
+
 /nix/store/xxx/bin/.passage-wrapped: line 300: getopt: command not found
-```
-This issue can be reproduced using:
-```sh
-PATH= $(nix-build --no-out-link -A passage '<nixpkgs>')/bin/passage
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pa/passage/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386850
-base-commit: 28d006e6a772a624e84b74177ea6e7e435c60e25
+diff --git a/pkgs/by-name/pa/passage/package.nix b/pkgs/by-name/pa/passage/package.nix
+index 9971511b5701..eafb6651d1c0 100644
+--- a/pkgs/by-name/pa/passage/package.nix
++++ b/pkgs/by-name/pa/passage/package.nix
+@@ -43,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+     age
+     coreutils
+     findutils
++    getopt
+     git
+     gnugrep
+     gnused

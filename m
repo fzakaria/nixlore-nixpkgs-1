@@ -1,29 +1,24 @@
-From: "ngn999" <ngn999@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: aider-chat add Amazon Bedrock optional dependencies
-Date: Mon, 03 Mar 2025 15:16:02 +0000
-Message-ID: <386749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] heimdall-proxy: 0.15.7 -> 0.15.8
+Date: Mon, 03 Mar 2025 15:17:44 +0000
+Message-ID: <386724.rc1977701781@nixpkgs.nixlore.dev>
+In-Reply-To: <386724.rc1977607457@nixpkgs.nixlore.dev>
+References: <386724@nixpkgs.nixlore.dev> <386724.rc1977607457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386749
-X-GitHub-Login: ngn999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386724#discussion_r1977701781
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Project description
+> diff --git a/pkgs/by-name/he/heimdall-proxy/package.nix b/pkgs/by-name/he/heimdall-proxy/package.nix
+> @@ -38,6 +38,6 @@ buildGo124Module {
+>      homepage = "https://dadrus.github.io/heimdall";
+>      license = lib.licenses.asl20;
+>      maintainers = with lib.maintainers; [ albertilagan ];
+> -    mainProgram = "heimdall-proxy";
+> +    mainProgram = "heimdall";
 
-Add [boto3](https://aider.chat/docs/llms/bedrock.html#install-boto3) optional dependencies. 
-
-# Metadata
-
-* homepage URL: https://aider.chat/
-* source URL: https://aider.chat/docs/llms/bedrock.html#install-boto3
-* license: apache2
-* platforms: unix, linux, darwin, ...
-----
-Note for maintainers: Please tag this issue in your PR.
-
-Add a 👍 [reaction](https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/) to [issues you find important](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/386749
+The binary produced by `fluxcd` is `flux`, and `meta.mainProgram` is then `flux`. Everything is OK there.
+In this case, the binary produced by `heimdall-proxy` is `heimdall`, and `meta.mainProgram` is not `heimdall` but `heimdall-proxy`.

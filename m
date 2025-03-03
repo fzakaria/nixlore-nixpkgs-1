@@ -1,45 +1,57 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.pysigma-backend-*: refactor
-Date: Mon, 03 Mar 2025 15:57:57 +0000
-Message-ID: <386764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.pysigma-backend-elasticsearch: migrate to pytest-cov-stub
+Date: Mon, 03 Mar 2025 15:57:58 +0000
+Message-ID: <386764.patch.950676708e25@nixpkgs.nixlore.dev>
+In-Reply-To: <386764@nixpkgs.nixlore.dev>
+References: <386764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386764/commits/950676708e25c5b1586bb7ac5054e3b896ac4073
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pysigma-backend-elasticsearch/default.nix            | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386764
-base-commit: 37cb97a388ccb812bad269658613b1201f0db18d
+diff --git a/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix b/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix
+index 02f8969bd400..b1cecd44d086 100644
+--- a/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix
++++ b/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   poetry-core,
+   pysigma,
++  pytest-cov-stub,
+   pytestCheckHook,
+   pythonOlder,
+   requests,
+@@ -23,16 +24,12 @@ buildPythonPackage rec {
+     hash = "sha256-qIP+TP6lzviEAunYge/SIZQ6PI0EFnJo64FVpPmkdLY=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail " --cov=sigma --cov-report term --cov-report xml:cov.xml" ""
+-  '';
+-
+   build-system = [ poetry-core ];
+ 
+   dependencies = [ pysigma ];
+ 
+   nativeCheckInputs = [
++    pytest-cov-stub
+     pytestCheckHook
+     requests
+   ];
+@@ -50,7 +47,7 @@ buildPythonPackage rec {
+     description = "Library to support Elasticsearch for pySigma";
+     homepage = "https://github.com/SigmaHQ/pySigma-backend-elasticsearch";
+     changelog = "https://github.com/SigmaHQ/pySigma-backend-elasticsearch/releases/tag/v${version}";
+-    license = with licenses; [ lgpl21Only ];
++    license = licenses.lgpl21Only;
+     maintainers = with maintainers; [ fab ];
+   };
+ }

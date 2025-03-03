@@ -1,73 +1,85 @@
-From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
+From: "laishulu" <laishulu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] woke: init at 0.19.0
-Date: Mon, 03 Mar 2025 15:18:53 +0000
-Message-ID: <386750.patch.aea362944d07@nixpkgs.nixlore.dev>
-In-Reply-To: <386750@nixpkgs.nixlore.dev>
-References: <386750@nixpkgs.nixlore.dev>
+Subject: onlykey: fails to launch on x86_64 linux
+Date: Mon, 03 Mar 2025 15:22:47 +0000
+Message-ID: <386751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386750/commits/aea362944d07f2de6e1d057e9dceb72a30963249
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386751
+X-GitHub-Login: laishulu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/woke/package.nix | 48 ++++++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/wo/woke/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/wo/woke/package.nix b/pkgs/by-name/wo/woke/package.nix
-new file mode 100644
-index 000000000000..51d95f981f0e
---- /dev/null
-+++ b/pkgs/by-name/wo/woke/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule rec {
-+  pname = "woke";
-+  version = "0.19.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "get-woke";
-+    repo = "woke";
-+    tag = "v${version}";
-+    hash = "sha256-X9fhExHhOLjPfpwrYPMqTJkgQL2ruHCGEocEoU7m6fM=";
-+  };
-+
-+  vendorHash = "sha256-lRUvoCiE6AkYnyOCzev1o93OhXjJjBwEpT94JTbIeE8=";
-+
-+  # Tests require internet access and/or fail when building with Nix
-+  doCheck = false;
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=github.com/get-woke/woke/cmd.Version=${version}"
-+    "-X=github.com/get-woke/woke/cmd.Commit=${src.tag}"
-+    "-X=github.com/get-woke/woke/cmd.Date=1970-01-01T00:00:00Z"
-+  ];
-+
-+  postInstall = "rm $out/bin/docs";
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = "${placeholder "out"}/bin/woke";
-+  versionCheckProgramArg = [ "--version" ];
-+
-+  meta = {
-+    changelog = "https://github.com/get-woke/woke/releases/tag/${src.tag}";
-+    description = "Detect non-inclusive language in your source code";
-+    homepage = "https://github.com/get-woke/woke";
-+    license = lib.licenses.mit;
-+    mainProgram = "woke";
-+    maintainers = with lib.maintainers; [ HeitorAugustoLN ];
-+    sourceProvenance = [ lib.sourceTypes.fromSource ];
-+  };
-+}
+- Stable (24.11)
+
+### Describe the bug
+
+The app open a blank GUI, can't function well.
+
+
+
+### Steps to reproduce
+
+- open terminal
+- type: onlykey
+
+Then the GUI pops up, but with no content.
+
+### Expected behaviour
+
+the GUI functions well, no error in log.
+
+### Screenshots
+
+![Image](https://github.com/user-attachments/assets/5fc4e2ce-06db-412d-9a74-8d6d91c7aa45)
+
+### Relevant log output
+
+```console
+[0303/230852.574138:ERROR:elf_dynamic_array_reader.h(64)] tag not found
+[0303/230852.574412:ERROR:process_memory_range.cc(75)] read out of range
+[0303/230852.574438:ERROR:process_memory_range.cc(75)] read out of range
+[5131:5131:0303/230852.651742:ERROR:viz_main_impl.cc(166)] Exiting GPU process due to errors during initialization
+[5170:5170:0303/230852.812504:ERROR:viz_main_impl.cc(166)] Exiting GPU process due to errors during initialization
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.79, NixOS, 24.11 (Vicuna), 24.11.714772.11415c7ae853`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+### Notify maintainers
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/386751

@@ -1,34 +1,17 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] mumble: Enable build on Darwin
-Date: Mon, 03 Mar 2025 21:30:52 +0000
-Message-ID: <384691.c2695599236@nixpkgs.nixlore.dev>
-In-Reply-To: <384691@nixpkgs.nixlore.dev>
-References: <384691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patroni: 4.0.4 -> 4.0.5
+Date: Mon, 03 Mar 2025 21:52:06 +0000
+Message-ID: <385036.r2655440089@nixpkgs.nixlore.dev>
+In-Reply-To: <385036@nixpkgs.nixlore.dev>
+References: <385036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384691#issuecomment-2695599236
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385036#pullrequestreview-2655440089
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 384691`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mumble
-- murmur
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- mumble
+Reviewed-by: de11n <de11n@users.noreply.github.com>

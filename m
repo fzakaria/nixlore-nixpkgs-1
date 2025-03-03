@@ -1,59 +1,45 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fx: refactor, strip
-Date: Mon, 03 Mar 2025 15:52:46 +0000
-Message-ID: <386763.patch.3036434f6eee@nixpkgs.nixlore.dev>
-In-Reply-To: <386763@nixpkgs.nixlore.dev>
-References: <386763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.pysigma-backend-*: refactor
+Date: Mon, 03 Mar 2025 15:57:57 +0000
+Message-ID: <386764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386763/commits/3036434f6eeed3b28f71f5e9811a750b2cd4179d
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386764
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/fx/fx/package.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/fx/fx/package.nix b/pkgs/by-name/fx/fx/package.nix
-index 85130c463ffa..cf0507fd0116 100644
---- a/pkgs/by-name/fx/fx/package.nix
-+++ b/pkgs/by-name/fx/fx/package.nix
-@@ -11,11 +11,15 @@ buildGoModule rec {
- 
-   src = fetchFromGitHub {
-     owner = "antonmedv";
--    repo = pname;
--    rev = version;
-+    repo = "fx";
-+    tag = version;
-     hash = "sha256-EirlA/gcW77UP9I4pVCjjG3pSYnCPw+idX9YS1izEpY=";
-   };
- 
-+  ldflags = [
-+    "-s"
-+  ];
-+
-   nativeBuildInputs = [ installShellFiles ];
- 
-   vendorHash = "sha256-h9BUL7b8rNmhVxmXL3CBF39WSkX+8eS2M9NDJhbPI0o=";
-@@ -27,12 +31,12 @@ buildGoModule rec {
-       --zsh <($out/bin/fx --comp zsh)
-   '';
- 
--  meta = with lib; {
-+  meta = {
-+    changelog = "https://github.com/antonmedv/fx/releases/tag/${src.rev}";
-     description = "Terminal JSON viewer";
--    mainProgram = "fx";
-     homepage = "https://github.com/antonmedv/fx";
--    changelog = "https://github.com/antonmedv/fx/releases/tag/${src.rev}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ figsoda ];
-+    license = lib.licenses.mit;
-+    mainProgram = "fx";
-+    maintainers = with lib.maintainers; [ figsoda ];
-   };
- }
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/386764
+base-commit: 37cb97a388ccb812bad269658613b1201f0db18d

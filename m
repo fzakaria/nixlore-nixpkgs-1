@@ -1,15 +1,17 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gzdoom: 4.14.0 -> 4.14.1
-Date: Mon, 03 Mar 2025 01:36:00 +0000
-Message-ID: <386525.merged.1740965760@nixpkgs.nixlore.dev>
-In-Reply-To: <386525@nixpkgs.nixlore.dev>
-References: <386525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] heroic-unwrapped: 2.15.2 -> 2.16.0
+Date: Mon, 03 Mar 2025 01:36:01 +0000
+Message-ID: <386424.r2652905980@nixpkgs.nixlore.dev>
+In-Reply-To: <386424@nixpkgs.nixlore.dev>
+References: <386424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386525
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386424#pullrequestreview-2652905980
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8d916bc7d88df9911bf4e393940086b51f7bd0a.
+Approved.
+
+Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>

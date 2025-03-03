@@ -1,64 +1,71 @@
-From: "Sam Willcocks" <sam@wlcx.cc>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-embassy: init at 0.3.4
-Date: Mon, 03 Mar 2025 10:17:20 +0000
-Message-ID: <386666.patch.5e3c7b0bfb2c@nixpkgs.nixlore.dev>
-In-Reply-To: <386666@nixpkgs.nixlore.dev>
-References: <386666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.docling: 2.23.0 -> 2.25.1
+Date: Mon, 03 Mar 2025 10:17:38 +0000
+Message-ID: <386660.c2693885473@nixpkgs.nixlore.dev>
+In-Reply-To: <386660@nixpkgs.nixlore.dev>
+References: <386660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386666/commits/5e3c7b0bfb2c5211b0c38a20dca29a98a8afa25e
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386660#issuecomment-2693885473
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-embassy/package.nix | 39 +++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/ca/cargo-embassy/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-embassy/package.nix b/pkgs/by-name/ca/cargo-embassy/package.nix
-new file mode 100644
-index 000000000000..23999a0c6c36
---- /dev/null
-+++ b/pkgs/by-name/ca/cargo-embassy/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  udev,
-+}:
-+rustPlatform.buildRustPackage {
-+  pname = "cargo-embassy";
-+  version = "0.3.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "adinack";
-+    repo = "cargo-embassy";
-+    # 0.3.4 with cargo.lock. Switch back
-+    # to tag = when next version released
-+    rev = "989a406387ebda89acd943c57e207d78eba600c1";
-+    hash = "sha256-C8eFQFHYIj2P+zPOKLVBNX97UDVbbcdjbqh5n53ktCU=";
-+  };
-+
-+  buildInputs = [
-+    udev
-+  ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  cargoHash = "sha256-iLGoc6CKZGlq9bw1sL0jCVm9lGa0i/BXiseU1USGjfQ=";
-+  useFetchCargoVendor = true;
-+
-+  meta = {
-+    description = "Command line tool for creating Embassy projects";
-+    homepage = "https://github.com/adinack/cargo-embassy";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = [ lib.maintainers.samw ];
-+    mainProgram = "cargo-embassy";
-+  };
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386660`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- docling (python312Packages.docling)
+- docling.dist (python312Packages.docling.dist)
+- python312Packages.docling-ibm-models
+- python312Packages.docling-ibm-models.dist
+- python313Packages.docling
+- python313Packages.docling-ibm-models
+- python313Packages.docling-ibm-models.dist
+- python313Packages.docling.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.docling-ibm-models
+- python312Packages.docling-ibm-models.dist
+- python313Packages.docling-ibm-models
+- python313Packages.docling-ibm-models.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 8 packages failed to build:
+
+- docling (python312Packages.docling)
+- docling.dist (python312Packages.docling.dist)
+- python312Packages.docling-ibm-models
+- python312Packages.docling-ibm-models.dist
+- python313Packages.docling
+- python313Packages.docling-ibm-models
+- python313Packages.docling-ibm-models.dist
+- python313Packages.docling.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- docling (python312Packages.docling)
+- docling.dist (python312Packages.docling.dist)
+- python312Packages.docling-ibm-models
+- python312Packages.docling-ibm-models.dist
+- python313Packages.docling
+- python313Packages.docling-ibm-models
+- python313Packages.docling-ibm-models.dist
+- python313Packages.docling.dist

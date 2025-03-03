@@ -1,35 +1,26 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.hikari-crescent: fix build
-Date: Mon, 03 Mar 2025 00:15:54 +0000
-Message-ID: <386516.patch.63123d3574ed@nixpkgs.nixlore.dev>
-In-Reply-To: <386516@nixpkgs.nixlore.dev>
-References: <386516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 0.2.27 -> 0.2.29
+Date: Mon, 03 Mar 2025 00:17:55 +0000
+Message-ID: <386512.c2692990738@nixpkgs.nixlore.dev>
+In-Reply-To: <386512@nixpkgs.nixlore.dev>
+References: <386512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386516/commits/63123d3574ed0cde00e99c779f53fb6c2608ac49
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386512#issuecomment-2692990738
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hikari-crescent/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/hikari-crescent/default.nix b/pkgs/development/python-modules/hikari-crescent/default.nix
-index 74825dcd5f31..f3a296d12712 100644
---- a/pkgs/development/python-modules/hikari-crescent/default.nix
-+++ b/pkgs/development/python-modules/hikari-crescent/default.nix
-@@ -31,12 +31,6 @@ buildPythonPackage rec {
-     sigparse
-   ];
- 
--  postPatch = ''
--    # pythonRelaxDepsHook did not work
--    substituteInPlace pyproject.toml \
--      --replace-fail 'hikari = "==' 'hikari = ">='
--  '';
--
-   pythonImportsCheck = [ "crescent" ];
- 
-   nativeCheckInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386512`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-code

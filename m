@@ -1,38 +1,54 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_000/100]_GNOME:_47_=E2=86=92_48?=
-Date: Mon, 03 Mar 2025 00:12:47 +0000
-Message-ID: <386514@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] five-or-more: Use finalAttrs pattern
+Date: Mon, 03 Mar 2025 00:12:48 +0000
+Message-ID: <386514.patch.13992b881ebf@nixpkgs.nixlore.dev>
+In-Reply-To: <386514@nixpkgs.nixlore.dev>
+References: <386514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386514/commits/13992b881ebf2ae2afc5a528fc5c58f6d5859e7a
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This draft PR starts update work for the upcoming GNOME 48 release.
-
-- Schedule: https://release.gnome.org/calendar/ Release: 2025-03-19
-- Project: https://github.com/orgs/NixOS/projects/91
-- Previous major releases: https://github.com/NixOS/nixpkgs/pull/333911, https://github.com/NixOS/nixpkgs/pull/291339
-- Tool for reviewing changes: https://github.com/jtojnar/nonemast
-- Release announcement: https://release.gnome.org/48/
-- Hydra jobset: TBD
-
-### Major changes
-
-- GTK 4 apps will crash if init is not early enough: https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/7836
-- GI bindings might use wrong getter https://gitlab.gnome.org/GNOME/gobject-introspection/-/merge_requests/529
-- pygobject3 switched to libgirepository-2.0, there are downstream reports of some libpeas plugins breaking https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1099164
-
-### How to help
-
-TBD
-
-### Depends on
-
-- #390268
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/386514
-base-commit: 2eaed935af2d12860d609af6bfad391b0b150941
+ pkgs/by-name/fi/five-or-more/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/fi/five-or-more/package.nix b/pkgs/by-name/fi/five-or-more/package.nix
+index f1ac39fdcd3b..ce2d37de4f0f 100644
+--- a/pkgs/by-name/fi/five-or-more/package.nix
++++ b/pkgs/by-name/fi/five-or-more/package.nix
+@@ -17,12 +17,12 @@
+   vala,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "five-or-more";
+   version = "3.32.3";
+ 
+   src = fetchurl {
+-    url = "mirror://gnome/sources/five-or-more/${lib.versions.majorMinor version}/five-or-more-${version}.tar.xz";
++    url = "mirror://gnome/sources/five-or-more/${lib.versions.major finalAttrs.version}/five-or-more-${finalAttrs.version}.tar.xz";
+     hash = "sha256-LRDXLu/esyS0R9YyrwwySW4l/BWjwB230vAMm1HQnvQ=";
+   };
+ 
+@@ -50,7 +50,9 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   passthru = {
+-    updateScript = gnome.updateScript { packageName = "five-or-more"; };
++    updateScript = gnome.updateScript {
++      packageName = "five-or-more";
++    };
+   };
+ 
+   meta = with lib; {
+@@ -61,4 +63,4 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2;
+     platforms = platforms.unix;
+   };
+-}
++})

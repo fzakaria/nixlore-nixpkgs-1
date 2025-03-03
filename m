@@ -1,48 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "javaes" <javaes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sshuttle: 1.2.0 -> 1.3.0
-Date: Mon, 03 Mar 2025 10:52:50 +0000
-Message-ID: <386671.patch.1a9e6f6b072d@nixpkgs.nixlore.dev>
-In-Reply-To: <386671@nixpkgs.nixlore.dev>
-References: <386671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bruno: 1.38.1 -> 1.39.1
+Date: Mon, 03 Mar 2025 10:55:28 +0000
+Message-ID: <386672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386671/commits/1a9e6f6b072d15b21cb36edd3a4b5734132d0873
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386672
+X-GitHub-Login: javaes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ss/sshuttle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/usebruno/bruno/releases/tag/v1.39.0
+https://github.com/usebruno/bruno/releases/tag/v1.39.1
 
-diff --git a/pkgs/by-name/ss/sshuttle/package.nix b/pkgs/by-name/ss/sshuttle/package.nix
-index ca1d12bacce6..2c878db45299 100644
---- a/pkgs/by-name/ss/sshuttle/package.nix
-+++ b/pkgs/by-name/ss/sshuttle/package.nix
-@@ -15,14 +15,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "sshuttle";
--  version = "1.2.0";
-+  version = "1.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sshuttle";
-     repo = "sshuttle";
-     tag = "v${version}";
--    hash = "sha256-xJxFtyLTqPozTaPZxAYZySKIo9c23dwEzn6GHpxW1OY=";
-+    hash = "sha256-6RNH2S4GXlAWBQSSmgHFcpYECYJoQtZVScrhLMM0gEk=";
-   };
- 
-   build-system = [ python3Packages.poetry-core ];
-@@ -70,7 +70,7 @@ python3Packages.buildPythonApplication rec {
-       Works with Linux and Mac OS and supports DNS tunneling.
-     '';
-     homepage = "https://github.com/sshuttle/sshuttle";
--    changelog = "https://github.com/sshuttle/sshuttle/blob/v${version}/CHANGES.rst";
-+    changelog = "https://github.com/sshuttle/sshuttle/blob/${src.tag}/CHANGES.rst";
-     license = lib.licenses.lgpl21Plus;
-     maintainers = with lib.maintainers; [
-       domenkozar
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/386672
+base-commit: 0e3f7cb527290c27692f1054bedb225bb5b52bde

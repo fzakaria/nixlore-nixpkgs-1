@@ -1,18 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: allow customisations of SystemCallFilter
-Date: Mon, 03 Mar 2025 10:32:48 +0000
-Message-ID: <386345.c2693927907@nixpkgs.nixlore.dev>
-In-Reply-To: <386345@nixpkgs.nixlore.dev>
-References: <386345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.blink-cmp: remove old patch and use upstream bypass method
+Date: Mon, 03 Mar 2025 10:35:32 +0000
+Message-ID: <386511.rc1977275975@nixpkgs.nixlore.dev>
+In-Reply-To: <386511.rc1977016322@nixpkgs.nixlore.dev>
+References: <386511@nixpkgs.nixlore.dev> <386511.rc1977016322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386345#issuecomment-2693927907
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386511#discussion_r1977275975
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would also be a good idea to allow disabling systemCallFilters entirely with systemCallFilter.enable = false;. This way we have a quick method to rule out filters during debugging a service.
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/blink-cmp/default.nix
+> @@ -41,10 +41,16 @@ vimUtils.buildVimPlugin {
+> [...]
+>      '';
+>  
+> +  # TODO: Remove this patch when updating to next version
+>    patches = [
+> -    (replaceVars ./force-version.patch { inherit (src) tag; })
+> +    (fetchpatch {
+> +      name = "blink-add-bypass-for-nix.patch";
+> +      url = "https://github.com/Saghen/blink.cmp/commit/6c83ef1ae34abd7ef9a32bfcd9595ac77b61037c.patch";
 
-That should be doable with `systemCallFilters = mkForce {};`.
-While there's no `enable` syscall so far, it would be kinda awkward to mix this with syscall filter declarations. Also, having another level of options to remember feels kinda clunky, so I'd prefer to stick to that.
+Done.

@@ -1,40 +1,49 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bs-manager: Launches plain white window on unstable
-Date: Mon, 03 Mar 2025 10:16:18 +0000
-Message-ID: <386591.c2693881697@nixpkgs.nixlore.dev>
-In-Reply-To: <386591@nixpkgs.nixlore.dev>
-References: <386591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sourcegit: 2025.04 -> 2025.07
+Date: Mon, 03 Mar 2025 10:16:33 +0000
+Message-ID: <386665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386591#issuecomment-2693881697
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386665
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After bisecting this, I found https://github.com/NixOS/nixpkgs/pull/384865
+## Things done
 
-CC @TomaSajt
+Updated https://github.com/sourcegit-scm/sourcegit/releases/tag/v2025.07
 
-```
-# bad: [026d1f47ea04f80c8c06429d2e9bd16609d5dd69] linuxPackages.nvidiaPackages.vulkan_beta: 550.40.85 -> 570.123.01 (#386046)
-# good: [e1fb43f4633a91a015b9684e2b56f8e583c3c042] fwupd: use libredirect.hook (#385611)
-git bisect start '026d1f47ea04' 'e1fb43f4633a'
-# bad: [f5090d4920dfce82eb1c8f53e653541290391206] perlPackages.SearchXapian: remove at 1.2.25.5
-git bisect bad 0000000000000000000000000000000000000000
-# good: [47c271667487cdcaa24c88d9b18b2df2bc47c30f] voicevox-engine: 0.22.2 -> 0.23.0; voicevox: 0.22.4 -> 0.23.0 (#385895)
-git bisect good 0000000000000000000000000000000000000000
-# bad: [54b7b07b9d2d0323f550109b1b6343fc6888756f] electron-bin: don't wrap inside libexec (#384865)
-git bisect bad 0000000000000000000000000000000000000000
-# good: [2e8dff0af32d9506eb410dc2d00e28c7db601ea6] cherry-studio: init at 1.0.1 (#382728)
-git bisect good 0000000000000000000000000000000000000000
-# good: [f5f7e407cc31de13b90e443f961af1119b16c2c8] stylelint: 16.14.1 -> 16.15.0 (#385966)
-git bisect good 0000000000000000000000000000000000000000
-# good: [d3563e6b7c0141a474ac669c9c87853d866ae69e] vimPlugins: resolve github repository redirects
-git bisect good 0000000000000000000000000000000000000000
-# good: [9114ab05304c83c930673fee79948b3fb14acd9a] vimPlugins: update on 2025-02-28 (#385809)
-git bisect good 0000000000000000000000000000000000000000
-# bad: [aa3ba4cb2314c81f4de495a2d99fe60705311a5a] electron-bin: don't wrap inside libexec
-git bisect bad 0000000000000000000000000000000000000000
-# first bad commit: [aa3ba4cb2314c81f4de495a2d99fe60705311a5a] electron-bin: don't wrap inside libexec
-```
+https://github.com/user-attachments/assets/fe948be5-b99b-434d-90f4-51840577a729
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/386665
+base-commit: 3e591e4e09479e9441b29d796587e2f15ef6aeeb

@@ -1,30 +1,17 @@
-From: "huantian" <davidtianli@gmail.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unityhub: fix unity 6 editor vulkan backend
-Date: Mon, 03 Mar 2025 19:35:42 +0000
-Message-ID: <386815.patch.26aa4aaf60de@nixpkgs.nixlore.dev>
-In-Reply-To: <386815@nixpkgs.nixlore.dev>
-References: <386815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.diffenator2: 0.4.5 -> 0.4.8
+Date: Mon, 03 Mar 2025 19:36:03 +0000
+Message-ID: <386755.r2655100789@nixpkgs.nixlore.dev>
+In-Reply-To: <386755@nixpkgs.nixlore.dev>
+References: <386755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386815/commits/26aa4aaf60dee56e4347c3b0376722067d50460c
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386755#pullrequestreview-2655100789
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/unityhub/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/tools/unityhub/default.nix b/pkgs/development/tools/unityhub/default.nix
-index 67b7b2c52f14..d4139e8fcfe7 100644
---- a/pkgs/development/tools/unityhub/default.nix
-+++ b/pkgs/development/tools/unityhub/default.nix
-@@ -109,6 +109,7 @@ stdenv.mkDerivation rec {
- 
-         # Unity Editor 6000 specific dependencies
-         harfbuzz
-+        vulkan-loader
-       ]
-       ++ extraLibs pkgs;
-   };
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

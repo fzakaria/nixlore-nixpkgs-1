@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.inkbird-ble: 0.7.0 -> 0.7.1
-Date: Mon, 03 Mar 2025 09:04:53 +0000
-Message-ID: <386639.c2693692519@nixpkgs.nixlore.dev>
-In-Reply-To: <386639@nixpkgs.nixlore.dev>
-References: <386639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiohomeconnect: 0.15.1 -> 0.16.0
+Date: Mon, 03 Mar 2025 09:05:13 +0000
+Message-ID: <386640.c2693693338@nixpkgs.nixlore.dev>
+In-Reply-To: <386640@nixpkgs.nixlore.dev>
+References: <386640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386639#issuecomment-2693692519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386640#issuecomment-2693693338
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 386639`
+Command: `nixpkgs-review pr 386640`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 4 packages built:
 
-- home-assistant-component-tests.inkbird
-- python312Packages.inkbird-ble
-- python312Packages.inkbird-ble.dist
-- python313Packages.inkbird-ble
-- python313Packages.inkbird-ble.dist
+- python312Packages.aiohomeconnect
+- python312Packages.aiohomeconnect.dist
+- python313Packages.aiohomeconnect
+- python313Packages.aiohomeconnect.dist

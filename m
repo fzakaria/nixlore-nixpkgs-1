@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "xgroleau" <xgroleau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl: filter out reference to `apple-sdk` package
-Date: Mon, 03 Mar 2025 16:53:20 +0000
-Message-ID: <386700.c2695001204@nixpkgs.nixlore.dev>
-In-Reply-To: <386700@nixpkgs.nixlore.dev>
-References: <386700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slint-lsp: 1.9.2 -> 1.10.0
+Date: Mon, 03 Mar 2025 16:53:46 +0000
+Message-ID: <386713.c2695002358@nixpkgs.nixlore.dev>
+In-Reply-To: <386713@nixpkgs.nixlore.dev>
+References: <386713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386700#issuecomment-2695001204
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386713#issuecomment-2695002358
+X-GitHub-Login: xgroleau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Best to target the staging branch.
+@NixOS/nixpkgs-merge-bot merge

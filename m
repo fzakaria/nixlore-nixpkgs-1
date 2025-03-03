@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.ohme: 1.2.9 -> 1.3.0
-Date: Sun, 02 Mar 2025 20:51:43 +0000
-Message-ID: <381777.r2652814016@nixpkgs.nixlore.dev>
-In-Reply-To: <381777@nixpkgs.nixlore.dev>
-References: <381777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.pysmartthings: 0.7.8 -> 2.4.1
+Date: Mon, 03 Mar 2025 00:04:08 +0000
+Message-ID: <381578.closed.1740960248@nixpkgs.nixlore.dev>
+In-Reply-To: <381578@nixpkgs.nixlore.dev>
+References: <381578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381777#pullrequestreview-2652814016
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381578
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.3.2 was released
+Closed without merging.

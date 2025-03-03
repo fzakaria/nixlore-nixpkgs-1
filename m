@@ -1,58 +1,17 @@
-From: "arc-d3v" <arc-d3v@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_mesa_24.3_=E2=86=92_25.0?=
-Date: Mon, 03 Mar 2025 00:51:07 +0000
-Message-ID: <386532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gzdoom: 4.14.0 -> 4.14.1
+Date: Mon, 03 Mar 2025 00:53:48 +0000
+Message-ID: <386525.r2652883065@nixpkgs.nixlore.dev>
+In-Reply-To: <386525@nixpkgs.nixlore.dev>
+References: <386525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386532
-X-GitHub-Login: arc-d3v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386525#pullrequestreview-2652883065
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Unstable (25.05)
-
-### Package name
-
-mesa
-
-### Upstream version
-
-25.0
-
-### Nixpkgs version
-
-24.3.4
-
-### Changelog
-
-_No response_
-
-### Notify maintainers
-
-@K900 
-@primeos 
-@vcunat 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/386532
+Reviewed-by: r4v3n6101 <r4v3n6101@users.noreply.github.com>

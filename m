@@ -1,17 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] incus: 6.9.0 -> 6.10.1, ui: 0.14.7 -> 0.15.0
-Date: Mon, 03 Mar 2025 23:16:43 +0000
-Message-ID: <386395.c2695784047@nixpkgs.nixlore.dev>
-In-Reply-To: <386395@nixpkgs.nixlore.dev>
-References: <386395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frigate: 0.14.1 -> 0.15.0
+Date: Mon, 03 Mar 2025 23:37:29 +0000
+Message-ID: <386266.rc1978388411@nixpkgs.nixlore.dev>
+In-Reply-To: <386266.patch.5c3df8025f01@nixpkgs.nixlore.dev>
+References: <386266@nixpkgs.nixlore.dev> <386266.patch.5c3df8025f01@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386395#issuecomment-2695784047
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386266#discussion_r1978388411
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The most helpful thing is the running of the test suite `nixosTests.incus` as it exercises a lot of what Incus relies on. I appreciate the eyes on the code, to catch any errors I make, but code review alone isn't enough for the complexity of the Incus stack in my opinion. Especially with ofborg being unreliable, it's even more important to run the tests.
+> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+> @@ -578,11 +583,17 @@ in
+> [...]
+>          intel-gpu-tools
+> +        rocmPackages.rocminfo
+>        ];
+>        serviceConfig = {
+> -        ExecStartPre = pkgs.writeShellScript "frigate-clear-cache" ''
+> -          rm --recursive --force /var/cache/frigate/*
+> -        '';
+> +        ExecStartPre = [
 
-In this case, if someone had merged, it looks like VMs could have been completely broken. The VM tests are really only available on x86, which I had missed when I ran them on my work darwin machine.
+Why not use [systemd.services.<name>.preStart](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=preStart) ?

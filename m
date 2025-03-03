@@ -1,17 +1,27 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: webcord: wayland screen sharing crashes application
-Date: Mon, 03 Mar 2025 19:41:07 +0000
-Message-ID: <385588.c2695373221@nixpkgs.nixlore.dev>
-In-Reply-To: <385588@nixpkgs.nixlore.dev>
-References: <385588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support/php: support `lib.extendMkDerivation`
+Date: Mon, 03 Mar 2025 20:29:09 +0000
+Message-ID: <385830.rc1978151397@nixpkgs.nixlore.dev>
+In-Reply-To: <385830.rc1976984756@nixpkgs.nixlore.dev>
+References: <385830@nixpkgs.nixlore.dev> <385830.rc1976984756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385588#issuecomment-2695373221
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385830#discussion_r1978151397
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm pretty sure i've seen similar things in the nixpkgs bug tracker about electron crashing and such, with screenshare too? can't find it right now though.
+> diff --git a/pkgs/build-support/php/builders/v2/build-composer-project.nix b/pkgs/build-support/php/builders/v2/build-composer-project.nix
+> @@ -3,100 +3,114 @@
+> [...]
+> +            composerStrictValidation
+> +            vendorHash
+> +            ;
+>            inherit (finalAttrs)
+>              patches
+>              pname
+>              src
+> -            vendorHash
 
-this is also reported upstream https://github.com/SpacingBat3/WebCord/issues/582
+@drupol If you would like to restore the previous overriding behaviour, simply restore this line.

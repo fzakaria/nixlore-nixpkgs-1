@@ -1,12 +1,12 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] electron_32-bin: 32.3.1 -> 32.3.2
-Date: Mon, 03 Mar 2025 21:30:14 +0000
-Message-ID: <386840.patch.e2b5147917f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] electron-source.electron_32: 32.3.1 -> 32.3.2
+Date: Mon, 03 Mar 2025 21:30:15 +0000
+Message-ID: <386840.patch.030a166726e1@nixpkgs.nixlore.dev>
 In-Reply-To: <386840@nixpkgs.nixlore.dev>
 References: <386840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386840/commits/e2b5147917f550fbecc262fa9048c37583a0b0a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386840/commits/030a166726e16e6c6232c746700837497bc08b46
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,34 +18,133 @@ Content-Transfer-Encoding: 8bit
 - Fixes CVE-2025-0612
 - Fixes CVE-2025-0999
 
-(cherry picked from commit 3c20cfa3be484dd29be15d8b182193ea682ec757)
+(cherry picked from commit 67866f730bd359650986e32a4373b09ea720ff95)
 ---
- pkgs/development/tools/electron/binary/info.json | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/tools/electron/common.nix    |  6 +-
+ ...tron-32-patch-apply-without-git-3way.patch | 73 +++++++++++++++++++
+ pkgs/development/tools/electron/info.json     |  6 +-
+ 3 files changed, 81 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/tools/electron/fix-electron-32-patch-apply-without-git-3way.patch
 
-diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
-index 22043a48c759..1ec1390a5875 100644
---- a/pkgs/development/tools/electron/binary/info.json
-+++ b/pkgs/development/tools/electron/binary/info.json
-@@ -67,14 +67,14 @@
-     },
-     "32": {
-         "hashes": {
--            "aarch64-darwin": "9d2de7531f8b4baa513c8622f37415855c889b0e99e59cbdc9570f8056f148fe",
--            "aarch64-linux": "63aca27373f86044d82bb54a531288d94cb5a248438d222ee3fe4e2282667ea7",
--            "armv7l-linux": "d6152c0e36ddeea3d23fd945c6c382507fdb95bf8f0a4d2f2b00966ce59aca66",
--            "headers": "0j87666by9hbqkb3c0wxcjp5g8b7da807al9j4gjrspzp3r96a91",
--            "x86_64-darwin": "9221ca22b8902508092581c59c9910abd9324e9234699107566e5913bccebc1b",
--            "x86_64-linux": "4619dd27038abd1165c4f84caa013a0826445428c11cc29d524c5737476edaa3"
-+            "aarch64-darwin": "f644ac51590a5d2e16318aca9a2ad70f9b5c45cc2edf2524b33d15dd0add4193",
-+            "aarch64-linux": "5223d8bb21aac0a55dd09587773d93b0ca4c8c4161ac56158d93199973c8200c",
-+            "armv7l-linux": "153a37e43175064539c63550fee2104fc21b95279daaf8fc38dd617dbfcd2c52",
-+            "headers": "1sdvj3a05yrvy3b8bgzn8b2diz2ivlh4jsvhcffid0wbb17in2xj",
-+            "x86_64-darwin": "e85b8ca35d0710087c2915f5dab07828733b2a1aaad04ae4907f0754346a09c6",
-+            "x86_64-linux": "6afd83962ecbfbad19fe06d101ae00ee0662f4612c70620deb61cf6fac5b8118"
-         },
+diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
+index 005fa53c4a03..c9ac4e122915 100644
+--- a/pkgs/development/tools/electron/common.nix
++++ b/pkgs/development/tools/electron/common.nix
+@@ -67,7 +67,11 @@ in
+ 
+   src = null;
+ 
+-  patches = base.patches;
++  patches =
++    base.patches
++    ++ lib.optionals (lib.versions.major info.version == "32") [
++      ./fix-electron-32-patch-apply-without-git-3way.patch
++    ];
+ 
+   unpackPhase =
+     ''
+diff --git a/pkgs/development/tools/electron/fix-electron-32-patch-apply-without-git-3way.patch b/pkgs/development/tools/electron/fix-electron-32-patch-apply-without-git-3way.patch
+new file mode 100644
+index 000000000000..d586c69b6871
+--- /dev/null
++++ b/pkgs/development/tools/electron/fix-electron-32-patch-apply-without-git-3way.patch
+@@ -0,0 +1,73 @@
++diff --git a/electron/patches/chromium/fix_osr_stutter_in_both_cpu_and_gpu_capture_when_page_has_animation.patch b/electron/patches/chromium/fix_osr_stutter_in_both_cpu_and_gpu_capture_when_page_has_animation.patch
++index a8d4bc910..1d9b97e5f 100644
++--- a/electron/patches/chromium/fix_osr_stutter_in_both_cpu_and_gpu_capture_when_page_has_animation.patch
+++++ b/electron/patches/chromium/fix_osr_stutter_in_both_cpu_and_gpu_capture_when_page_has_animation.patch
++@@ -10,10 +10,10 @@ The upstream has a fix, which will be available in Chromium M135.
++ Backport this fix for Electron versions before that.
++ 
++ diff --git a/media/capture/content/video_capture_oracle.cc b/media/capture/content/video_capture_oracle.cc
++-index dad9598799a670b3cfb14965bc8a7b4ea3b4f95f..05a82788ae1e5c304ee150a2390f346d7b454630 100644
+++index 43a35d394ee045f78ffecfeea582300b4083091f..ae0cdf0dcda5df71df55776f0842071eaa1b87da 100644
++ --- a/media/capture/content/video_capture_oracle.cc
++ +++ b/media/capture/content/video_capture_oracle.cc
++-@@ -118,8 +118,9 @@ void VideoCaptureOracle::SetCaptureSizeConstraints(
+++@@ -113,8 +113,9 @@ void VideoCaptureOracle::SetCaptureSizeConstraints(
++  void VideoCaptureOracle::SetAutoThrottlingEnabled(bool enabled) {
++    const bool was_enabled =
++        (capture_size_throttling_mode_ != kThrottlingDisabled);
++@@ -24,7 +24,7 @@ index dad9598799a670b3cfb14965bc8a7b4ea3b4f95f..05a82788ae1e5c304ee150a2390f346d
++    capture_size_throttling_mode_ =
++        enabled ? kThrottlingEnabled : kThrottlingDisabled;
++    VLOG(1) << "Capture size auto-throttling is now "
++-@@ -127,19 +128,22 @@ void VideoCaptureOracle::SetAutoThrottlingEnabled(bool enabled) {
+++@@ -122,19 +123,22 @@ void VideoCaptureOracle::SetAutoThrottlingEnabled(bool enabled) {
++  
++    // When not auto-throttling, have the CaptureResolutionChooser target the max
++    // resolution within constraints.
++@@ -51,7 +51,7 @@ index dad9598799a670b3cfb14965bc8a7b4ea3b4f95f..05a82788ae1e5c304ee150a2390f346d
++  }
++  
++  bool VideoCaptureOracle::ObserveEventAndDecideCapture(
++-@@ -172,6 +176,15 @@ bool VideoCaptureOracle::ObserveEventAndDecideCapture(
+++@@ -167,6 +171,15 @@ bool VideoCaptureOracle::ObserveEventAndDecideCapture(
++          if (should_sample) {
++            event_time = content_sampler_.frame_timestamp();
++            duration_of_next_frame_ = content_sampler_.sampling_period();
++@@ -67,8 +67,8 @@ index dad9598799a670b3cfb14965bc8a7b4ea3b4f95f..05a82788ae1e5c304ee150a2390f346d
++          }
++          last_time_animation_was_detected_ = event_time;
++        } else {
++-@@ -198,8 +211,9 @@ bool VideoCaptureOracle::ObserveEventAndDecideCapture(
++-       NOTREACHED();
+++@@ -194,8 +207,9 @@ bool VideoCaptureOracle::ObserveEventAndDecideCapture(
+++       break;
++    }
++  
++ -  if (!should_sample)
++@@ -78,7 +78,7 @@ index dad9598799a670b3cfb14965bc8a7b4ea3b4f95f..05a82788ae1e5c304ee150a2390f346d
++  
++    // If the exact duration of the next frame has not been determined, estimate
++    // it using the difference between the current and last frame.
++-@@ -373,16 +387,18 @@ void VideoCaptureOracle::RecordConsumerFeedback(
+++@@ -369,16 +383,18 @@ void VideoCaptureOracle::RecordConsumerFeedback(
++  
++    // resource_utilization feedback.
++  
++@@ -99,7 +99,7 @@ index dad9598799a670b3cfb14965bc8a7b4ea3b4f95f..05a82788ae1e5c304ee150a2390f346d
++  
++    if (capture_size_throttling_mode_ != kThrottlingActive) {
++      VLOG(1) << "Received consumer feedback at frame #" << frame_number
++-@@ -553,12 +569,14 @@ int VideoCaptureOracle::AnalyzeForIncreasedArea(base::TimeTicks analyze_time) {
+++@@ -549,12 +565,14 @@ int VideoCaptureOracle::AnalyzeForIncreasedArea(base::TimeTicks analyze_time) {
++    const int current_area = capture_size_.GetArea();
++    const int increased_area =
++        resolution_chooser_.FindLargerFrameSize(current_area, 1).GetArea();
++@@ -116,7 +116,7 @@ index dad9598799a670b3cfb14965bc8a7b4ea3b4f95f..05a82788ae1e5c304ee150a2390f346d
++    if (buffer_pool_utilization_.current() > 0.0) {
++      const int buffer_capable_area = base::saturated_cast<int>(
++          current_area / buffer_pool_utilization_.current());
++-@@ -593,8 +611,9 @@ int VideoCaptureOracle::AnalyzeForIncreasedArea(base::TimeTicks analyze_time) {
+++@@ -589,8 +607,9 @@ int VideoCaptureOracle::AnalyzeForIncreasedArea(base::TimeTicks analyze_time) {
++  
++    // At this point, the system is currently under-utilized.  Reset the start
++    // time if the system was not under-utilized when the last analysis was made.
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index 1a1fcb674405..d6e8f5f3a717 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -47,10 +47,10 @@
+             },
+             "src/electron": {
+                 "fetcher": "fetchFromGitHub",
+-                "hash": "sha256-3W6F30x90mLX1BdL9zY/YLShFRUGirokadzEg5QX6TU=",
++                "hash": "sha256-UpLk6Kjd50UHcUV53Gz7KnnXk8T2nd4Oc2FW7CFdL04=",
+                 "owner": "electron",
+                 "repo": "electron",
+-                "rev": "v32.3.1"
++                "rev": "v32.3.2"
+             },
+             "src/media/cdm/api": {
+                 "fetcher": "fetchFromGitiles",
+@@ -938,7 +938,7 @@
+         "electron_yarn_hash": "122y1vnizwg0rwz8qf37mvpa0i78141y98wn4h11l6b9gyshrs65",
+         "modules": "128",
+         "node": "20.18.1",
 -        "version": "32.3.1"
 +        "version": "32.3.2"
      },
      "33": {
-         "hashes": {
+         "chrome": "130.0.6723.191",

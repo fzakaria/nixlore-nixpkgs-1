@@ -1,27 +1,38 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: 7.1 -> 7.1.1
-Date: Mon, 03 Mar 2025 16:33:13 +0000
-Message-ID: <386577.rc1977823823@nixpkgs.nixlore.dev>
-In-Reply-To: <386577.rc1977064065@nixpkgs.nixlore.dev>
-References: <386577@nixpkgs.nixlore.dev> <386577.rc1977064065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] usbfluxd: init at 1.0
+Date: Mon, 03 Mar 2025 16:34:06 +0000
+Message-ID: <386604.rc1977825151@nixpkgs.nixlore.dev>
+In-Reply-To: <386604.patch.8b1f7e96adca@nixpkgs.nixlore.dev>
+References: <386604@nixpkgs.nixlore.dev> <386604.patch.8b1f7e96adca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386577#discussion_r1977823823
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386604#discussion_r1977825151
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -464,9 +464,10 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/us/usbfluxd/package.nix b/pkgs/by-name/us/usbfluxd/package.nix
+> @@ -0,0 +1,54 @@
 > [...]
->        })
->      ]
-> -    ++ optionals (lib.versionAtLeast version "7.1") [
-> +    ++ optionals (lib.versionAtLeast version "7.1" && lib.versionOlder version "7.1.1") [
->        ./fix-fate-ffmpeg-spec-disposition-7.1.patch
-> -
-> +    ]
-> +    ++ optionals (lib.versionAtLeast version "7.1.1") [
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/corellium/usbfluxd";
+> +    description = "Redirects the standard usbmuxd socket to allow connections to local and remote usbmuxd instances so remote devices appear connected locally.";
+> +    license = licenses.gpl2Plus;
+> +    maintainers = [ ];
+> +  };
 
-I'm was asking about why `add-av_stream_get_first_dts-for-chromium.patch` is now only included in versions after `7.1.1` and not `7.1` anymore,
+Please remove `with lib` from meta, it is discouraged. And please add yourself as a maintainer for the package.
+
+https://github.com/NixOS/nixpkgs/blob/c05c9f64192b284a87af6c1293ebc9ced99ff06d/maintainers/README.md?plain=1#L39-L41
+
+```suggestion
+  meta = {
+    homepage = "https://github.com/corellium/usbfluxd";
+    description = "Redirects the standard usbmuxd socket to allow connections to local and remote usbmuxd instances so remote devices appear connected locally.";
+    license = lib.licenses.gpl2Plus;
+    maintainers = with lib.maintainers; [ /* add your maintainer entry here */ ];
+  };
+```

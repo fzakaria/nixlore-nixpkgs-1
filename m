@@ -1,42 +1,56 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "joaoymoreira" <joaoymoreira@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treewide: remove orphaned Cargo.lock files
-Date: Mon, 03 Mar 2025 03:42:31 +0000
-Message-ID: <386580.patch.aeaabd5b12c1@nixpkgs.nixlore.dev>
-In-Reply-To: <386580@nixpkgs.nixlore.dev>
-References: <386580@nixpkgs.nixlore.dev>
+Subject: Package request: oolite
+Date: Mon, 03 Mar 2025 03:44:24 +0000
+Message-ID: <386581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386580/commits/aeaabd5b12c199e34dbfc0391639c3d4defba736
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386581
+X-GitHub-Login: joaoymoreira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-located with
+### Describe the package
 
-   rg ' cargoHash ' pkgs/ -tnix -l | xargs grep  '/Cargo.lock'  -L | rev | cut -d/ -f2- | rev | xe -s 'fd ^Cargo\\\.lock$ "$1" --max-depth 1'
+Open-world space opera game.
+
+### Upstream homepage
+
+https://oolite.space
+
+### Source URL
+
+https://github.com/ooliteproject/oolite
+
+### License
+
+GPLv2
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
 ---
- pkgs/by-name/ae/aerogramme/Cargo.lock         | 4294 --------
- pkgs/by-name/fi/firecracker/Cargo.lock        | 1768 ----
- pkgs/by-name/sc/scryer-prolog/Cargo.lock      | 3058 ------
- pkgs/by-name/si/sirula/Cargo.lock             |  966 --
- .../xd/xdg-desktop-portal-cosmic/Cargo.lock   | 8240 ----------------
- pkgs/tools/misc/tremor-rs/Cargo.lock          | 8618 -----------------
- 6 files changed, 26944 deletions(-)
- delete mode 100644 pkgs/by-name/ae/aerogramme/Cargo.lock
- delete mode 100644 pkgs/by-name/fi/firecracker/Cargo.lock
- delete mode 100644 pkgs/by-name/sc/scryer-prolog/Cargo.lock
- delete mode 100644 pkgs/by-name/si/sirula/Cargo.lock
- delete mode 100644 pkgs/by-name/xd/xdg-desktop-portal-cosmic/Cargo.lock
- delete mode 100644 pkgs/tools/misc/tremor-rs/Cargo.lock
 
-[nixlore: this patch is 681487 bytes, so its hunks are left out. The file headers below are complete.]
+Add a :+1: [reaction] to [issues you find important].
 
-diff --git a/pkgs/by-name/ae/aerogramme/Cargo.lock b/pkgs/by-name/ae/aerogramme/Cargo.lock
-diff --git a/pkgs/by-name/fi/firecracker/Cargo.lock b/pkgs/by-name/fi/firecracker/Cargo.lock
-diff --git a/pkgs/by-name/sc/scryer-prolog/Cargo.lock b/pkgs/by-name/sc/scryer-prolog/Cargo.lock
-diff --git a/pkgs/by-name/si/sirula/Cargo.lock b/pkgs/by-name/si/sirula/Cargo.lock
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/Cargo.lock b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/Cargo.lock
-diff --git a/pkgs/tools/misc/tremor-rs/Cargo.lock b/pkgs/tools/misc/tremor-rs/Cargo.lock
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/aeaabd5b12c199e34dbfc0391639c3d4defba736.patch
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/386581

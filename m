@@ -1,64 +1,45 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] phpdocumentor: 3.6.0 -> 3.7.1
-Date: Mon, 03 Mar 2025 15:43:25 +0000
-Message-ID: <386757.patch.c0999f435e35@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] phpPackages.box: 4.6.2 -> 4.6.6, fix `installCheck`
+Date: Mon, 03 Mar 2025 15:43:26 +0000
+Message-ID: <386757.patch.1afb093ed66d@nixpkgs.nixlore.dev>
 In-Reply-To: <386757@nixpkgs.nixlore.dev>
 References: <386757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386757/commits/c0999f435e35bbee0968af460bc4db84bf9f6b11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386757/commits/1afb093ed66dcdd354ed1518ccbf46d4ea79503d
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ph/phpdocumentor/package.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ pkgs/development/php-packages/box/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ph/phpdocumentor/package.nix b/pkgs/by-name/ph/phpdocumentor/package.nix
-index d1e7603079b4..a719be228576 100644
---- a/pkgs/by-name/ph/phpdocumentor/package.nix
-+++ b/pkgs/by-name/ph/phpdocumentor/package.nix
-@@ -3,23 +3,21 @@
-   php,
-   fetchFromGitHub,
-   makeBinaryWrapper,
-+  versionCheckHook,
- }:
+diff --git a/pkgs/development/php-packages/box/default.nix b/pkgs/development/php-packages/box/default.nix
+index 00f9aa271c2c..734702b756cf 100644
+--- a/pkgs/development/php-packages/box/default.nix
++++ b/pkgs/development/php-packages/box/default.nix
+@@ -7,18 +7,19 @@
  
- php.buildComposerProject2 (finalAttrs: {
-   pname = "phpdocumentor";
--  version = "3.6.0";
-+  version = "3.7.1";
+ php82.buildComposerProject2 (finalAttrs: {
+   pname = "box";
+-  version = "4.6.2";
++  version = "4.6.6";
  
    src = fetchFromGitHub {
-     owner = "phpDocumentor";
-     repo = "phpDocumentor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8TQlqXhZ3rHmOAuxsBYa+7JD+SxMQY0NZgCyElStFag=";
-+    hash = "sha256-ylwv+tW5Lyx1rooUy7wjinsutGpbLvIvXuLDGWLv24g=";
+     owner = "box-project";
+     repo = "box";
+     tag = finalAttrs.version;
+-    hash = "sha256-gYIAP9pTjahNkpNNXx0c8sQm+9Kaq6/IAo/xI5bNy7Y=";
++    hash = "sha256-giJAcH2R9hAlUTbwRi7rbmUP+WV8Nfb9XmoHHs4RcbI=";
    };
  
--  vendorHash = "sha256-LESUhPjpj1KkFkB+JEOCGU9c6LuDQJB5Dtc/q5Bt3Og=";
--
--  # Needed because of the unbound version constraint on phpdocumentor/json-path
--  composerStrictValidation = false;
-+  vendorHash = "sha256-oPhe4yfOdsguXS3dF62mTr0+J1pfphsVJkMKR++c8go=";
+-  vendorHash = "sha256-TAubvl+rsdQdqKz+lRg1oX/ENuRyHoJQVmL1ELz24fg=";
++  vendorHash = "sha256-7oZtuQ7PhB7q9vNO2TLI46kg2q9BgdLjGUduGXAHc0E=";
  
-   nativeBuildInputs = [ makeBinaryWrapper ];
- 
-@@ -29,6 +27,13 @@ php.buildComposerProject2 (finalAttrs: {
-       --set-default APP_LOG_DIR /tmp/log
-   '';
- 
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
+   nativeInstallCheckInputs = [ versionCheckHook ];
 +  versionCheckProgramArg = [ "--version" ];
-+  doInstallCheck = true;
-+
+   doInstallCheck = true;
+ 
    meta = {
-     changelog = "https://github.com/phpDocumentor/phpDocumentor/releases/tag/v${finalAttrs.version}";
-     description = "PHP documentation generator";

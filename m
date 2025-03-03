@@ -1,15 +1,15 @@
-From: "bluesheeptoken" <bluesheeptoken@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update cargo-insta 1.40 -> 1.42.2
-Date: Mon, 03 Mar 2025 10:26:37 +0000
-Message-ID: <386657.c2693912379@nixpkgs.nixlore.dev>
-In-Reply-To: <386657@nixpkgs.nixlore.dev>
-References: <386657@nixpkgs.nixlore.dev>
+Subject: Re: bs-manager: Launches plain white window on unstable
+Date: Mon, 03 Mar 2025 10:29:01 +0000
+Message-ID: <386591.c2693918363@nixpkgs.nixlore.dev>
+In-Reply-To: <386591@nixpkgs.nixlore.dev>
+References: <386591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386657#issuecomment-2693912379
-X-GitHub-Login: bluesheeptoken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386591#issuecomment-2693918363
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you could tag me on the new MR I would be glad :), so I can see the fix
+Sorry about that, let me revert it.

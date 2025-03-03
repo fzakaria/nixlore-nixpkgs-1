@@ -1,17 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meowlnir: init at 0.2.0
-Date: Mon, 03 Mar 2025 20:19:15 +0000
-Message-ID: <386813.r2655203226@nixpkgs.nixlore.dev>
-In-Reply-To: <386813@nixpkgs.nixlore.dev>
-References: <386813@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2025-03-03
+Date: Mon, 03 Mar 2025 20:19:51 +0000
+Message-ID: <386822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386813#pullrequestreview-2655203226
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386822
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+##### Helpful links
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/380680
+- next staging-next: #389579
+
+##### Important breakages
+_nothing so far_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/386822
+base-commit: 5303bb263c6d8ae7b9dd77c4cfaa7929d4b9a081

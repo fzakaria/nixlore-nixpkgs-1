@@ -1,49 +1,23 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskellPackages.lsp-types_2_1_0_0: make build independently
-Date: Mon, 03 Mar 2025 13:06:14 +0000
-Message-ID: <386721.patch.45fc397d2429@nixpkgs.nixlore.dev>
-In-Reply-To: <386721@nixpkgs.nixlore.dev>
-References: <386721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: fix merge requests pages by running script of vue-demi
+Date: Mon, 03 Mar 2025 13:06:15 +0000
+Message-ID: <386706.rc1977489543@nixpkgs.nixlore.dev>
+In-Reply-To: <386706.patch.8ba830c8bc18@nixpkgs.nixlore.dev>
+References: <386706@nixpkgs.nixlore.dev> <386706.patch.8ba830c8bc18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386721/commits/45fc397d2429e36a9f276408001a42f30b437236
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386706#discussion_r1977489543
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-common.nix  | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
+> @@ -200,6 +200,11 @@ let
+>        patchShebangs node_modules/
+>        patchShebangs scripts/frontend/
+>  
+> +      # TODO: Try to remove --ignore-scripts
+> +      cd node_modules/vue-demi
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index dc160edc3f92..e3785e5950ad 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1456,14 +1456,18 @@ self: super: {
-     lsp-types = self.lsp-types_2_1_1_0;
-   };
- 
--  # 2024-02-28: The Hackage version dhall-lsp-server-1.1.3 requires
--  # lsp-1.4.0.0 which is hard to build with this LTS. However, the latest
--  # git version of dhall-lsp-server works with lsp-2.1.0.0, and only
--  # needs jailbreaking to build successfully.
--  dhall-lsp-server = super.dhall-lsp-server.overrideScope (lself: lsuper: {
--    lsp = doJailbreak lself.lsp_2_1_0_0;  # sorted-list <0.2.2
--    lsp-types = doJailbreak lself.lsp-types_2_1_1_0;  # lens <5.3
--  });
-+  # Needs matching lsp-types;
-+  # Lift bound on sorted-list <0.2.2
-+  lsp_2_1_0_0 = doDistribute (doJailbreak (super.lsp_2_1_0_0.override {
-+    lsp-types = self.lsp-types_2_1_1_0;
-+  }));
-+  # Lift bound on lens <5.3
-+  lsp-types_2_1_1_0 = doDistribute (doJailbreak super.lsp-types_2_1_1_0);
-+
-+  # 2025-03-03: dhall-lsp-server-1.1.4 requires lsp-2.1.0.0
-+  dhall-lsp-server = super.dhall-lsp-server.override {
-+    lsp = self.lsp_2_1_0_0;
-+  };
- 
-   ghcjs-dom-hello = appendPatches [
-     (fetchpatch {
+Could you use `pushd` and `popd`?

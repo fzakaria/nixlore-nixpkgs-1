@@ -1,47 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] steel: init at 0.6.0-unstable-2025-02-27
-Date: Mon, 03 Mar 2025 17:19:33 +0000
-Message-ID: <380503.c2695065696@nixpkgs.nixlore.dev>
-In-Reply-To: <380503@nixpkgs.nixlore.dev>
-References: <380503@nixpkgs.nixlore.dev>
+Date: Mon, 03 Mar 2025 17:19:42 +0000
+Message-ID: <380503.rc1977893591@nixpkgs.nixlore.dev>
+In-Reply-To: <380503.rc1977889648@nixpkgs.nixlore.dev>
+References: <380503@nixpkgs.nixlore.dev> <380503.rc1977889648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380503#issuecomment-2695065696
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380503#discussion_r1977893591
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/st/steel/package.nix b/pkgs/by-name/st/steel/package.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "mattwparas";
+> +    repo = "steel";
+> +    rev = "f1a605a0f3fe321f4605a80c4497eda2eac5ffce";
+> +    hash = "sha256-3Iqoy2J9wY3T5jOSjtEk1aT+Q3ncNmmpQ/LY/iyvKuY=";
+> +  };
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380503`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- steel
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- steel
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- steel
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- steel
+Thanks!

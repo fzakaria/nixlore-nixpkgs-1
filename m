@@ -1,36 +1,68 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bochs: 2.8 -> 3.0
-Date: Mon, 03 Mar 2025 23:37:23 +0000
-Message-ID: <386872.patch.0d65e960d665@nixpkgs.nixlore.dev>
-In-Reply-To: <386872@nixpkgs.nixlore.dev>
-References: <386872@nixpkgs.nixlore.dev>
+Subject: Tracking: migrate NixOS `handleTest` -> `runTest`
+Date: Mon, 03 Mar 2025 23:38:20 +0000
+Message-ID: <386873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386872/commits/0d65e960d6658f90eaeddc60e66f6099fcf3a64e
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386873
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bochs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+# What
 
-diff --git a/pkgs/by-name/bo/bochs/package.nix b/pkgs/by-name/bo/bochs/package.nix
-index 94c22670807b..d609ef99196b 100644
---- a/pkgs/by-name/bo/bochs/package.nix
-+++ b/pkgs/by-name/bo/bochs/package.nix
-@@ -27,11 +27,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bochs";
--  version = "2.8";
-+  version = "3.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/project/bochs/bochs/${finalAttrs.version}/bochs-${finalAttrs.version}.tar.gz";
--    hash = "sha256-qFsTr/fYQR96nzVrpsM7X13B+7EH61AYzCOmJjnaAFk=";
-+    hash = "sha256-y29UK1HzWizJIGsqmA21YCt80bfPLk7U8Ras1VB3gao=";
-   };
- 
-   nativeBuildInputs = [
+- Change `nixos/all-tests.nix` to use `runTest` instead of `handleTest`.
+- Change the tests to be modules.
+
+# Why
+
+Benefits of runTest and runTestOn:
+- Define values for any test option
+- Use imports to compose tests
+- Access the module arguments like hostPkgs and config.node.pkgs
+- Portable to other VM hosts, specifically Darwin
+- Faster evaluation, using a single `pkgs` instance
+- [Documented](https://nixos.org/manual/nixos/unstable/#sec-calling-nixos-tests) for external use too
+
+# How
+
+Many tests are trivial to migrate, but here's the complete guide, also available in a comment in `all-tests.nix`.
+Testing the darwin support is optional and largely unnecessary.
+
+Changes required to migrate to runTest:
+- Remove any `import ../make-test-python.nix` or similar calls, leaving only
+  the callback function.
+- Convert the function header to make it a module.
+  Packages can be taken from the following. For VM host portability, use
+  - `config.node.pkgs.<name>` or `config.nodes.foo.nixpkgs.pkgs.<name>` to refer
+    to the Nixpkgs used on the VM guest(s).
+  - `hostPkgs.<name>` when invoking commands on the VM host (e.g. in Python
+    `os.system("foo")`)
+- Since the runTest argument is a module instead of a function, arguments
+  must be passed as option definitions.
+  You may declare explicit `options` for the test parameter(s), or use the
+  less explicit `_module.args.<name>` to pass arguments to the module.
+
+  Example call with arguments:
+
+      runTest {
+        imports = [ ./test.nix ];
+        _module.args.getPackage = pkgs: pkgs.foo_1_2;
+      }
+
+- If your test requires any definitions in `nixpkgs.*` options, set
+  `node.pkgsReadOnly = false` in the test configuration.
+
+### Test matrix
+
+Pass the `runTest` function into the test file and use it instead of `make-test-python.nix` or similar.
+
+# Context
+
+Written as a Nixpkgs maintainer, nothing special.
+
+- https://github.com/NixOS/nixpkgs/pull/383870
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/386873

@@ -1,10 +1,12 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.mrsqm: r4 -> v.0.0.7
-Date: Mon, 03 Mar 2025 00:34:31 +0000
-Message-ID: <386524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.mrsqm: r4 -> v.0.0.7
+Date: Mon, 03 Mar 2025 00:34:32 +0000
+Message-ID: <386524.patch.adb168c52ec2@nixpkgs.nixlore.dev>
+In-Reply-To: <386524@nixpkgs.nixlore.dev>
+References: <386524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386524/commits/adb168c52ec2c847898608053f4e0314465b2035
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,40 @@ Content-Transfer-Encoding: 8bit
 was downgraded in bf8d14b4a0340393b69de7d6e3302a718b7942f1
 
 fixes https://hydra.nixos.org/build/287832420
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/mrsqm/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386524
-base-commit: 23e7c43f51f4c202d9b4795884c018350ce5be1e
+diff --git a/pkgs/development/python-modules/mrsqm/default.nix b/pkgs/development/python-modules/mrsqm/default.nix
+index 66136d339607..9133b0fe4910 100644
+--- a/pkgs/development/python-modules/mrsqm/default.nix
++++ b/pkgs/development/python-modules/mrsqm/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "mrsqm";
+-  version = "4";
++  version = "0.0.7";
+   pyproject = true;
+ 
+   build-system = [
+@@ -27,8 +27,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "mlgig";
+     repo = "mrsqm";
+-    tag = "r${version}";
+-    hash = "sha256-59f18zItV3K6tXcg1v1q2Z8HYrQB8T0ntaaqjxeAEbM=";
++    tag = "v.${version}";
++    hash = "sha256-5K6vCU0HExnmYNThZNDCbEtII9bUGauxDtKkJXe/85Q=";
+   };
+ 
+   buildInputs = [ fftw ];
+@@ -44,7 +44,7 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace-fail "'pytest-runner'" ""
++      --replace-fail "setup_requires=['pytest-runner']," ""
+     substituteInPlace pyproject.toml \
+       --replace-fail "numpy==" "numpy>="
+   '';

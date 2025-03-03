@@ -1,27 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frigate: 0.14.1 -> 0.15.0
-Date: Mon, 03 Mar 2025 23:37:29 +0000
-Message-ID: <386266.rc1978388411@nixpkgs.nixlore.dev>
-In-Reply-To: <386266.patch.5c3df8025f01@nixpkgs.nixlore.dev>
-References: <386266@nixpkgs.nixlore.dev> <386266.patch.5c3df8025f01@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blackvoxel: init at 2.5
+Date: Mon, 03 Mar 2025 23:38:58 +0000
+Message-ID: <386453.r2655585934@nixpkgs.nixlore.dev>
+In-Reply-To: <386453@nixpkgs.nixlore.dev>
+References: <386453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386266#discussion_r1978388411
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386453#pullrequestreview-2655585934
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-> @@ -578,11 +583,17 @@ in
-> [...]
->          intel-gpu-tools
-> +        rocmPackages.rocminfo
->        ];
->        serviceConfig = {
-> -        ExecStartPre = pkgs.writeShellScript "frigate-clear-cache" ''
-> -          rm --recursive --force /var/cache/frigate/*
-> -        '';
-> +        ExecStartPre = [
+Approved.
 
-Why not use [systemd.services.<name>.preStart](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=preStart) ?
+LGTM, well done!
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386453`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- blackvoxel
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>

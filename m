@@ -1,43 +1,27 @@
-From: "Braian A. Diez" <bdiez19@gmail.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuicam: 0.0.2 -> 0.0.3
-Date: Mon, 03 Mar 2025 16:32:43 +0000
-Message-ID: <386778.patch.1d4d3c0cfc5e@nixpkgs.nixlore.dev>
-In-Reply-To: <386778@nixpkgs.nixlore.dev>
-References: <386778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: 7.1 -> 7.1.1
+Date: Mon, 03 Mar 2025 16:33:13 +0000
+Message-ID: <386577.rc1977823823@nixpkgs.nixlore.dev>
+In-Reply-To: <386577.rc1977064065@nixpkgs.nixlore.dev>
+References: <386577@nixpkgs.nixlore.dev> <386577.rc1977064065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386778/commits/1d4d3c0cfc5ea204909a19138d354789c586817e
-X-GitHub-Login: linuxmobile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386577#discussion_r1977823823
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tuicam/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -464,9 +464,10 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>        })
+>      ]
+> -    ++ optionals (lib.versionAtLeast version "7.1") [
+> +    ++ optionals (lib.versionAtLeast version "7.1" && lib.versionOlder version "7.1.1") [
+>        ./fix-fate-ffmpeg-spec-disposition-7.1.patch
+> -
+> +    ]
+> +    ++ optionals (lib.versionAtLeast version "7.1.1") [
 
-diff --git a/pkgs/by-name/tu/tuicam/package.nix b/pkgs/by-name/tu/tuicam/package.nix
-index 6fd231e74e9e..338519fbeea1 100644
---- a/pkgs/by-name/tu/tuicam/package.nix
-+++ b/pkgs/by-name/tu/tuicam/package.nix
-@@ -11,17 +11,17 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "tuicam";
--  version = "0.0.2";
-+  version = "0.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "hlsxx";
-     repo = "tuicam";
-     tag = "v${version}";
--    hash = "sha256-4Ae9SIhKNIdHReQbAwZbxErBA66Y7IxKj5M4kEFrplA=";
-+    hash = "sha256-Ry64sd0OYGqbiVqveU05gsmf1c9kQy2QMN9Z5seMedc=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-Mvf5isXN8DQhL8fpYUn0seAFlqVeBF8apaL7RQqtjmU=";
-+  cargoHash = "sha256-z+5fVSl9zFdOFNCCf49iVltAm+rZcJtLsz+zLCUlC6o=";
- 
-   nativeBuildInputs = [
-     autoPatchelfHook
+I'm was asking about why `add-av_stream_get_first_dts-for-chromium.patch` is now only included in versions after `7.1.1` and not `7.1` anymore,

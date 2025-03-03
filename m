@@ -1,68 +1,40 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tonelib-jam: 4.7.8 -> 4.8.7
-Date: Mon, 03 Mar 2025 10:12:20 +0000
-Message-ID: <386664.patch.4b907920036d@nixpkgs.nixlore.dev>
-In-Reply-To: <386664@nixpkgs.nixlore.dev>
-References: <386664@nixpkgs.nixlore.dev>
+Subject: Re: bs-manager: Launches plain white window on unstable
+Date: Mon, 03 Mar 2025 10:16:18 +0000
+Message-ID: <386591.c2693881697@nixpkgs.nixlore.dev>
+In-Reply-To: <386591@nixpkgs.nixlore.dev>
+References: <386591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386664/commits/4b907920036d2e41f8e9d7b4c81174693780eec0
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386591#issuecomment-2693881697
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tonelib-jam/package.nix | 25 ++++++++++++++-----------
- 1 file changed, 14 insertions(+), 11 deletions(-)
+After bisecting this, I found https://github.com/NixOS/nixpkgs/pull/384865
 
-diff --git a/pkgs/by-name/to/tonelib-jam/package.nix b/pkgs/by-name/to/tonelib-jam/package.nix
-index 9b57192f1e52..09dd095d4c3d 100644
---- a/pkgs/by-name/to/tonelib-jam/package.nix
-+++ b/pkgs/by-name/to/tonelib-jam/package.nix
-@@ -17,11 +17,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tonelib-jam";
--  version = "4.7.8";
-+  version = "4.8.7";
- 
-   src = fetchurl {
--    url = "https://tonelib.net/download/221222/ToneLib-Jam-amd64.deb";
--    sha256 = "sha256-c6At2lRPngQPpE7O+VY/Hsfw+QfIb3COIuHfbqqIEuM=";
-+    url = "https://tonelib.vip/download/24-10-24/ToneLib-Jam-amd64.deb";
-+    hash = "sha256-qBCEaV9uw6HHJYK+8AK+JYQK375cY0Ae3gxiQ0+sAg4=";
-   };
- 
-   nativeBuildInputs = [
-@@ -45,19 +45,22 @@ stdenv.mkDerivation rec {
-     libjack2
-   ];
- 
--  unpackCmd = "dpkg -x $curSrc source";
--
-   installPhase = ''
--    mv usr $out
--    substituteInPlace $out/share/applications/ToneLib-Jam.desktop --replace /usr/ $out/
-+    runHook preInstall
-+
-+    cp -r usr $out
-+    substituteInPlace $out/share/applications/ToneLib-Jam.desktop \
-+      --replace-fail "/usr/" "$out/"
-+
-+    runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "ToneLib Jam – the learning and practice software for guitar players";
-     homepage = "https://tonelib.net/";
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    license = licenses.unfree;
--    maintainers = with maintainers; [ dan4ik605743 ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ dan4ik605743 ];
-     platforms = [ "x86_64-linux" ];
-     mainProgram = "ToneLib-Jam";
-   };
+CC @TomaSajt
+
+```
+# bad: [026d1f47ea04f80c8c06429d2e9bd16609d5dd69] linuxPackages.nvidiaPackages.vulkan_beta: 550.40.85 -> 570.123.01 (#386046)
+# good: [e1fb43f4633a91a015b9684e2b56f8e583c3c042] fwupd: use libredirect.hook (#385611)
+git bisect start '026d1f47ea04' 'e1fb43f4633a'
+# bad: [f5090d4920dfce82eb1c8f53e653541290391206] perlPackages.SearchXapian: remove at 1.2.25.5
+git bisect bad 0000000000000000000000000000000000000000
+# good: [47c271667487cdcaa24c88d9b18b2df2bc47c30f] voicevox-engine: 0.22.2 -> 0.23.0; voicevox: 0.22.4 -> 0.23.0 (#385895)
+git bisect good 0000000000000000000000000000000000000000
+# bad: [54b7b07b9d2d0323f550109b1b6343fc6888756f] electron-bin: don't wrap inside libexec (#384865)
+git bisect bad 0000000000000000000000000000000000000000
+# good: [2e8dff0af32d9506eb410dc2d00e28c7db601ea6] cherry-studio: init at 1.0.1 (#382728)
+git bisect good 0000000000000000000000000000000000000000
+# good: [f5f7e407cc31de13b90e443f961af1119b16c2c8] stylelint: 16.14.1 -> 16.15.0 (#385966)
+git bisect good 0000000000000000000000000000000000000000
+# good: [d3563e6b7c0141a474ac669c9c87853d866ae69e] vimPlugins: resolve github repository redirects
+git bisect good 0000000000000000000000000000000000000000
+# good: [9114ab05304c83c930673fee79948b3fb14acd9a] vimPlugins: update on 2025-02-28 (#385809)
+git bisect good 0000000000000000000000000000000000000000
+# bad: [aa3ba4cb2314c81f4de495a2d99fe60705311a5a] electron-bin: don't wrap inside libexec
+git bisect bad 0000000000000000000000000000000000000000
+# first bad commit: [aa3ba4cb2314c81f4de495a2d99fe60705311a5a] electron-bin: don't wrap inside libexec
+```

@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pavolctld: init at 1.0.1
-Date: Mon, 03 Mar 2025 17:29:41 +0000
-Message-ID: <381074.r2654789424@nixpkgs.nixlore.dev>
-In-Reply-To: <381074@nixpkgs.nixlore.dev>
-References: <381074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] ofono: 2.3 -> 2.14, fix some CVEs
+Date: Mon, 03 Mar 2025 19:00:48 +0000
+Message-ID: <381553.c2695289964@nixpkgs.nixlore.dev>
+In-Reply-To: <381553@nixpkgs.nixlore.dev>
+References: <381553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381074#pullrequestreview-2654789424
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381553#issuecomment-2695289964
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+#383316 has reached release-24.11, this should build now.

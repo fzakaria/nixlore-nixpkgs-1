@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Backport Mesa dril fixes for #342763 and #282155
-Date: Mon, 03 Mar 2025 05:34:31 +0000
-Message-ID: <386450.c2693323748@nixpkgs.nixlore.dev>
-In-Reply-To: <386450@nixpkgs.nixlore.dev>
-References: <386450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdom: add sourceProvenance to metadata
+Date: Mon, 03 Mar 2025 05:37:00 +0000
+Message-ID: <386276.c2693326905@nixpkgs.nixlore.dev>
+In-Reply-To: <386276@nixpkgs.nixlore.dev>
+References: <386276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386450#issuecomment-2693323748
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386276#issuecomment-2693326905
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow the commit message guidelines.
+Thanks, @drupol !

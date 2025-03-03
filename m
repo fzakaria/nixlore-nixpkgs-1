@@ -1,19 +1,27 @@
-From: "hyphenrf" <hyphenrf@users.noreply.github.com>
+From: "ruro" <ruro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-graphs: 1.8.2 -> 1.8.4
-Date: Mon, 03 Mar 2025 09:04:29 +0000
-Message-ID: <379865.c2693691592@nixpkgs.nixlore.dev>
-In-Reply-To: <379865@nixpkgs.nixlore.dev>
-References: <379865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] fix `release-cuda` eval errors
+Date: Mon, 03 Mar 2025 12:37:17 +0000
+Message-ID: <379768.rc1977449127@nixpkgs.nixlore.dev>
+In-Reply-To: <379768.rc1954417548@nixpkgs.nixlore.dev>
+References: <379768@nixpkgs.nixlore.dev> <379768.rc1954417548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379865#issuecomment-2693691592
-X-GitHub-Login: hyphenrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379768#discussion_r1977449127
+X-GitHub-Login: ruro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Apparently the news of the crash were highly exaggerated
+> diff --git a/pkgs/top-level/release-cuda.nix b/pkgs/top-level/release-cuda.nix
+> @@ -69,98 +72,147 @@ let
+> [...]
+>    packageSets = builtins.filter (lib.strings.hasPrefix "cudaPackages") (builtins.attrNames pkgs);
+> -  evalPackageSet = pset: mapTestOn { ${pset} = packagePlatforms pkgs.${pset}; };
+> +  evalPackageSetPlatforms = lib.genAttrs packageSets (pset: packagePlatforms pkgs.${pset});
+> +
+> +  # Explicitly select additional packages to also evaluate
+> +  # The desired platforms must be set explicitly here
+> +  evalIndividualPackagePlatforms = {
+> +    blas = linux;
 
-It crashes reliably on my system. what were the steps to detect the cause? I can do a repro
-
-Info: graphs 1.8.2, nixos 24.11, x86_64-linux
+I've refactored the code a bit to avoid the indentation change and reduce the diff size. Marking this as resolved. Feel free to reopen if there is anything else.

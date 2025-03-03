@@ -1,56 +1,51 @@
-From: "nmouha" <nmouha@users.noreply.github.com>
+From: "Nicky Mouha" <nmouha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg: 7.1 -> 7.1.1
-Date: Mon, 03 Mar 2025 03:34:52 +0000
-Message-ID: <386577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg: 7.1 -> 7.1.1
+Date: Mon, 03 Mar 2025 03:34:53 +0000
+Message-ID: <386577.patch.77050724f56d@nixpkgs.nixlore.dev>
+In-Reply-To: <386577@nixpkgs.nixlore.dev>
+References: <386577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386577/commits/77050724f56df3927b31d94d50a5308021ea9eca
 X-GitHub-Login: nmouha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ffmpeg: 7.1 -> 7.1.1
-
-* Fixes [CVE-2025-0518](https://www.ffmpeg.org/security.html). This issue was discovered by Simcha Kosman.
-* Fixes #383210
-* Fixes home-assistant-component-tests.stream.
-* Does not impact packages that do version pinning to ffmpeg 7.1 (such as HandBrake).
-
-I'm targeting master due to the CVE, please target staging instead if this was not the right choice (due to the high rebuild count).
-
-Many thanks to the FFmpeg Security team (and especially to Michael Niedermayer) for the extremely quick follow-up to my emails!
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/ffmpeg/default.nix | 4 ++--
+ pkgs/development/libraries/ffmpeg/generic.nix | 5 +++--
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386577
-base-commit: b83d370f5311a95ec91e0fc96356bbac5f3cc1a5
+diff --git a/pkgs/development/libraries/ffmpeg/default.nix b/pkgs/development/libraries/ffmpeg/default.nix
+index d07551608a54..dfeedd46896f 100644
+--- a/pkgs/development/libraries/ffmpeg/default.nix
++++ b/pkgs/development/libraries/ffmpeg/default.nix
+@@ -26,8 +26,8 @@ let
+   };
+ 
+   v7 = {
+-    version = "7.1";
+-    hash = "sha256-erTkv156VskhYEJWjpWFvHjmcr2hr6qgUi28Ho8NFYk=";
++    version = "7.1.1";
++    hash = "sha256-GyS8imOqfOUPxXrzCiQtzCQIIH6bvWmQAB0fKUcRsW4=";
+   };
+ in
+ 
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 650db88130ad..6944f223b065 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -462,9 +462,10 @@ stdenv.mkDerivation (
+           hash = "sha256-sqUUSOPTPLwu2h8GbAw4SfEf+0oWioz52BcpW1n4v3Y=";
+         })
+       ]
+-      ++ optionals (lib.versionAtLeast version "7.1") [
++      ++ optionals (lib.versionAtLeast version "7.1" && lib.versionOlder version "7.1.1") [
+         ./fix-fate-ffmpeg-spec-disposition-7.1.patch
+-
++      ]
++      ++ optionals (lib.versionAtLeast version "7.1.1") [
+         # Expose a private API for Chromium / Qt WebEngine.
+         (fetchpatch2 {
+           url = "https://gitlab.archlinux.org/archlinux/packaging/packages/ffmpeg/-/raw/a02c1a15706ea832c0d52a4d66be8fb29499801a/add-av_stream_get_first_dts-for-chromium.patch";

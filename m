@@ -1,19 +1,21 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "nicccotine" <nicccotine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cura-appimage: 5.9.0 -> 5.9.1
-Date: Mon, 03 Mar 2025 09:45:16 +0000
-Message-ID: <386520.r2653582830@nixpkgs.nixlore.dev>
-In-Reply-To: <386520@nixpkgs.nixlore.dev>
-References: <386520@nixpkgs.nixlore.dev>
+Subject: Re: ladybird: Fails to launch on x86_64-linux
+Date: Mon, 03 Mar 2025 09:48:14 +0000
+Message-ID: <386413.c2693807380@nixpkgs.nixlore.dev>
+In-Reply-To: <386413@nixpkgs.nixlore.dev>
+References: <386413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386520#pullrequestreview-2653582830
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386413#issuecomment-2693807380
+X-GitHub-Login: nicccotine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > Setting programs.ladybird.enable to true fixed this for me
+> 
+> Oh no... [#350266 (comment)](https://github.com/NixOS/nixpkgs/issues/350266#issuecomment-2428787124)
+> 
+> I will try enabling the fontDir module once I get access to a NixOS machine tonight.
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: pbek <pbek@users.noreply.github.com>
+Setting fonts.fontDir.enable to true and setting programs.ladybird.enable to false again allowed me to run ladybird without any issues as well.

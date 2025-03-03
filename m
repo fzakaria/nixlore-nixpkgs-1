@@ -1,31 +1,41 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2025-03-03
-Date: Mon, 03 Mar 2025 20:19:51 +0000
-Message-ID: <386822@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python313Packages.aiohappyeyeballs: 2.4.4 -> 2.4.6
+Date: Mon, 03 Mar 2025 20:19:52 +0000
+Message-ID: <386822.patch.4ec86479c0b4@nixpkgs.nixlore.dev>
+In-Reply-To: <386822@nixpkgs.nixlore.dev>
+References: <386822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386822/commits/4ec86479c0b4ad8846fe9844e46874c41e4f902b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/380680
-- next staging-next: #389579
-
-##### Important breakages
-_nothing so far_
-
+https://github.com/bdraco/aiohappyeyeballs/blob/v2.4.6/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/386822
-base-commit: 5303bb263c6d8ae7b9dd77c4cfaa7929d4b9a081
+ pkgs/development/python-modules/aiohappyeyeballs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiohappyeyeballs/default.nix b/pkgs/development/python-modules/aiohappyeyeballs/default.nix
+index 53759949277b..8dc49726eebf 100644
+--- a/pkgs/development/python-modules/aiohappyeyeballs/default.nix
++++ b/pkgs/development/python-modules/aiohappyeyeballs/default.nix
+@@ -21,7 +21,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiohappyeyeballs";
+-  version = "2.4.4";
++  version = "2.4.6";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     owner = "bdraco";
+     repo = "aiohappyeyeballs";
+     tag = "v${version}";
+-    hash = "sha256-zf1EkS+cdCkttce2jCjRf1693AlBYkmAuLX5IysWeUs=";
++    hash = "sha256-qTbneCb8XsZ+/Tg7JfFT/q67g7vzd11riZn5lI44Ei8=";
+   };
+ 
+   outputs = [

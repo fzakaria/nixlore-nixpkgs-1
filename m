@@ -1,18 +1,27 @@
-From: "acuteaangle" <acuteaangle@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crc-reveng: init at 3.0.6
-Date: Sun, 02 Mar 2025 10:33:39 +0000
-Message-ID: <375220.c2692666331@nixpkgs.nixlore.dev>
-In-Reply-To: <375220@nixpkgs.nixlore.dev>
-References: <375220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xrsh: init at 0.143
+Date: Mon, 03 Mar 2025 11:07:37 +0000
+Message-ID: <375328.rc1977321659@nixpkgs.nixlore.dev>
+In-Reply-To: <375328.rc1975227430@nixpkgs.nixlore.dev>
+References: <375328@nixpkgs.nixlore.dev> <375328.rc1975227430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375220#issuecomment-2692666331
-X-GitHub-Login: acuteaangle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375328#discussion_r1977321659
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have just learned of [directoryListingUpdater](https://github.com/NixOS/nixpkgs/blob/master/pkgs/common-updater/directory-listing-updater.nix), and believe crc-reveng may be a candidate at this URL:
-https://sourceforge.net/projects/reveng/files/
+> diff --git a/pkgs/by-name/xr/xrsh/package.nix b/pkgs/by-name/xr/xrsh/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  fetchFromGitea,
+> +  makeWrapper,
+> +  writeShellApplication,
+> +  python3Packages,
+> +  lib,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-I intend to grep through nixpkgs a bit tonight to see where else it's used and learn how to use it, assuming it's applicable here.
+@coderofsalvation Bump.

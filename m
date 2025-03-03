@@ -1,31 +1,15 @@
-From: "Katherine Jamison" <axertheaxe@proton.me>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.kernels.linux_lqx: fix hash after upstream re-upload
-Date: Mon, 03 Mar 2025 14:53:02 +0000
-Message-ID: <386745.patch.08ac5048e5db@nixpkgs.nixlore.dev>
-In-Reply-To: <386745@nixpkgs.nixlore.dev>
-References: <386745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trakkr: init at 0.1.7
+Date: Mon, 03 Mar 2025 14:55:53 +0000
+Message-ID: <386708.c2694673701@nixpkgs.nixlore.dev>
+In-Reply-To: <386708@nixpkgs.nixlore.dev>
+References: <386708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386745/commits/08ac5048e5db761a48bc64a7fd02f8f8e913b770
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386708#issuecomment-2694673701
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index f0482b1182e9..ff4337d96267 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -21,7 +21,7 @@ let
-     lqx = {
-       version = "6.13.5"; # lqx
-       suffix = "lqx1"; # lqx
--      sha256 = "1qk6h4g91mn0l4c78jwsbhgprajd4yqm8gzzgh89rpm151kggs82"; # lqx
-+      sha256 = "1bawcicv2qr5bm7zq5vhq6c1idvjlqxidbcv1wxbw9dkg6scffla"; # lqx
-       isLqx = true;
-     };
-   };
+squash those two commits

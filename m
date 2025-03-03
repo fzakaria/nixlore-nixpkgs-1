@@ -1,17 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support/php: support `lib.extendMkDerivation`
-Date: Mon, 03 Mar 2025 06:18:51 +0000
-Message-ID: <385830.c2693384042@nixpkgs.nixlore.dev>
-In-Reply-To: <385830@nixpkgs.nixlore.dev>
-References: <385830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [python312Packages.]lightgbm: 4.5.0 -> 4.6.0
+Date: Mon, 03 Mar 2025 06:30:25 +0000
+Message-ID: <385918.c2693399665@nixpkgs.nixlore.dev>
+In-Reply-To: <385918@nixpkgs.nixlore.dev>
+References: <385918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385830#issuecomment-2693384042
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385918#issuecomment-2693399665
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @JohnRTitor For non-leaf packages, and especially far reaching changes like this, there should be a longer review period. Probably at least a week, since many contributors only have time for review e.g. during weekends.
+> Is [microsoft/LightGBM#6786](https://github.com/microsoft/LightGBM/issues/6786) related?
 
-Thanks, I will keep this in mind, though I thought this was a straightforward change.
+Indeed, the error looks quite similar.

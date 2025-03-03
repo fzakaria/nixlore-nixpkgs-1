@@ -1,36 +1,130 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] txr: 298 -> 299
-Date: Mon, 03 Mar 2025 12:15:57 +0000
-Message-ID: <386698.patch.3164f866cd64@nixpkgs.nixlore.dev>
-In-Reply-To: <386698@nixpkgs.nixlore.dev>
-References: <386698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.torchmetrics: 1.6.1 -> 1.6.2
+Date: Mon, 03 Mar 2025 12:18:21 +0000
+Message-ID: <386687.c2694184658@nixpkgs.nixlore.dev>
+In-Reply-To: <386687@nixpkgs.nixlore.dev>
+References: <386687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386698/commits/3164f866cd64e455524a0f0e1020101bf79f8ae0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386687#issuecomment-2694184658
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tx/txr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tx/txr/package.nix b/pkgs/by-name/tx/txr/package.nix
-index 3ddd48886c21..cd7daf480539 100644
---- a/pkgs/by-name/tx/txr/package.nix
-+++ b/pkgs/by-name/tx/txr/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "txr";
--  version = "298";
-+  version = "299";
- 
-   src = fetchurl {
-     url = "https://www.kylheku.com/cgit/txr/snapshot/txr-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-ScDxAfPuVJFZw72Q7gxDTOHFc+T+I+12T4LnMHWjECM=";
-+    hash = "sha256-naDhL2ttucQmLpIhSGPJD4nNQOT6i16sK5g79lGUESo=";
-   };
- 
-   buildInputs = [ libffi ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386687`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- piper-train
+- piper-train.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+
+  :white_check_mark: 20 packages built:
+
+- python312Packages.fastmri
+- python312Packages.fastmri.dist
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist
+- python313Packages.fastmri
+- python313Packages.fastmri.dist
+- python313Packages.finetuning-scheduler
+- python313Packages.finetuning-scheduler.dist
+- python313Packages.pytorch-lightning
+- python313Packages.pytorch-lightning.dist
+- python313Packages.torchmetrics
+- python313Packages.torchmetrics.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.fastmri
+- python312Packages.fastmri.dist
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist
+- python313Packages.fastmri
+- python313Packages.fastmri.dist
+- python313Packages.finetuning-scheduler
+- python313Packages.finetuning-scheduler.dist
+- python313Packages.pytorch-lightning
+- python313Packages.pytorch-lightning.dist
+- python313Packages.torchmetrics
+- python313Packages.torchmetrics.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.fastmri
+- python312Packages.fastmri.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist
+- python313Packages.fastmri
+- python313Packages.fastmri.dist
+- python313Packages.pytorch-lightning
+- python313Packages.pytorch-lightning.dist
+- python313Packages.torchmetrics
+- python313Packages.torchmetrics.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.fastmri
+- python312Packages.fastmri.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist
+- python313Packages.fastmri
+- python313Packages.fastmri.dist
+- python313Packages.pytorch-lightning
+- python313Packages.pytorch-lightning.dist
+- python313Packages.torchmetrics
+- python313Packages.torchmetrics.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist

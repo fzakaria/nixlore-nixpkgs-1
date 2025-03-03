@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.simsimd: 6.3.3 -> 6.4.0
-Date: Mon, 03 Mar 2025 09:03:52 +0000
-Message-ID: <386635.c2693690206@nixpkgs.nixlore.dev>
-In-Reply-To: <386635@nixpkgs.nixlore.dev>
-References: <386635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.iterfzf: 1.4.0.54.3 -> 1.4.0.60.2
+Date: Mon, 03 Mar 2025 09:04:26 +0000
+Message-ID: <386638.c2693691462@nixpkgs.nixlore.dev>
+In-Reply-To: <386638@nixpkgs.nixlore.dev>
+References: <386638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386635#issuecomment-2693690206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386638#issuecomment-2693691462
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,28 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 386635`
+Command: `nixpkgs-review pr 386638`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 18 packages built:
+  :white_check_mark: 8 packages built:
 
-- immich-machine-learning
-- immich-machine-learning.dist
-- python312Packages.albucore
-- python312Packages.albucore.dist
-- python312Packages.albumentations
-- python312Packages.albumentations.dist
-- python312Packages.insightface
-- python312Packages.insightface.dist
-- python312Packages.simsimd
-- python312Packages.simsimd.dist
-- python313Packages.albucore
-- python313Packages.albucore.dist
-- python313Packages.albumentations
-- python313Packages.albumentations.dist
-- python313Packages.insightface
-- python313Packages.insightface.dist
-- python313Packages.simsimd
-- python313Packages.simsimd.dist
+- python312Packages.iterfzf
+- python312Packages.iterfzf.dist
+- python312Packages.typer-shell
+- python312Packages.typer-shell.dist
+- python313Packages.iterfzf
+- python313Packages.iterfzf.dist
+- python313Packages.typer-shell
+- python313Packages.typer-shell.dist

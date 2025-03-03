@@ -1,67 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_011/100]_gnome-nibbles:_4.1.0_=E2=86=92_4.2.rc6?=
-Date: Mon, 03 Mar 2025 00:12:58 +0000
-Message-ID: <386514.patch.f89333df4190@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_012/100]_gnome-weather:_47.0_=E2=86=92_48.beta?=
+Date: Mon, 03 Mar 2025 00:12:59 +0000
+Message-ID: <386514.patch.809c333aa237@nixpkgs.nixlore.dev>
 In-Reply-To: <386514@nixpkgs.nixlore.dev>
 References: <386514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386514/commits/f89333df41909d762fbc0dfc61d81b3b4f58467b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386514/commits/809c333aa237ecb0d3026bb661ebce77fa91e10e
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-nibbles/-/compare/4.1.0...4.2.rc6
+https://gitlab.gnome.org/GNOME/gnome-weather/-/compare/47.0...48.beta
 
 Changelog-Reviewed-By: Bobby Rong <rjl931189261@126.com>
 ---
- pkgs/by-name/gn/gnome-nibbles/package.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/by-name/gn/gnome-weather/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-nibbles/package.nix b/pkgs/by-name/gn/gnome-nibbles/package.nix
-index bd8b259efd12..57b2ac912ecc 100644
---- a/pkgs/by-name/gn/gnome-nibbles/package.nix
-+++ b/pkgs/by-name/gn/gnome-nibbles/package.nix
-@@ -7,7 +7,6 @@
-   gtk4,
-   wrapGAppsHook4,
-   librsvg,
--  gsound,
-   gettext,
-   itstool,
-   vala,
-@@ -22,11 +21,11 @@
+diff --git a/pkgs/by-name/gn/gnome-weather/package.nix b/pkgs/by-name/gn/gnome-weather/package.nix
+index c83452679078..3127ac4b006d 100644
+--- a/pkgs/by-name/gn/gnome-weather/package.nix
++++ b/pkgs/by-name/gn/gnome-weather/package.nix
+@@ -21,11 +21,11 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-nibbles";
--  version = "4.1.0";
-+  version = "4.2.rc6";
+ stdenv.mkDerivation rec {
+   pname = "gnome-weather";
+-  version = "47.0";
++  version = "48.beta";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-nibbles/${lib.versions.majorMinor finalAttrs.version}/gnome-nibbles-${finalAttrs.version}.tar.xz";
--    hash = "sha256-YyQb2KFfWRgKYYEgQeLo85hiJn3J5lLz0XNULFUNkpI=";
-+    hash = "sha256-CfDIsjToOBxgJGXAMLDMoNoL1ylQEaFPo5dS37lh4B4=";
+     url = "mirror://gnome/sources/gnome-weather/${lib.versions.major version}/gnome-weather-${version}.tar.xz";
+-    hash = "sha256-UV9YYjdN00bLyFqd3wMGstMnZXhQu2C2ycmGD86WIOY=";
++    hash = "sha256-c5dUg02ID+iKjzHMmVVhJdNW1vy3y4ImEppO1oKqtdg=";
    };
  
    nativeBuildInputs = [
-@@ -44,12 +43,18 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     gtk4
-     librsvg
--    gsound
-     libadwaita
-     libgee
-     libgnome-games-support_2_0
-   ];
- 
-+  # The "we can link with libadwaita?" valac.links() check fails otherwise.
-+  # Command line: `valac testfile.vala --pkg=libadwaita-1 --Xcc=-w --Xcc=-DVALA_STRICT_C` -> 1
-+  # testfile.vala.c:50:46: error: passing argument 2 of 'adw_about_dialog_set_developers'
-+  # from incompatible pointer type [-Wincompatible-pointer-types]
-+  # 50 |         adw_about_dialog_set_developers (ad, s);
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
-+
-   passthru = {
-     updateScript = gnome.updateScript { packageName = "gnome-nibbles"; };
-   };

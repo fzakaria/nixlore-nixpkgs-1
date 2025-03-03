@@ -1,17 +1,15 @@
 From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tideways-daemon: 1.9.32 -> 1.9.34
-Date: Mon, 03 Mar 2025 06:55:20 +0000
-Message-ID: <386583.r2653208642@nixpkgs.nixlore.dev>
+Date: Mon, 03 Mar 2025 06:55:34 +0000
+Message-ID: <386583.c2693443974@nixpkgs.nixlore.dev>
 In-Reply-To: <386583@nixpkgs.nixlore.dev>
 References: <386583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386583#pullrequestreview-2653208642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386583#issuecomment-2693443974
 X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

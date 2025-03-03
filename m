@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] driversi686Linux.amdvlk: 2025.Q1.1 -> 2025.Q1.2
-Date: Mon, 03 Mar 2025 12:09:32 +0000
-Message-ID: <386441.c2694163559@nixpkgs.nixlore.dev>
-In-Reply-To: <386441@nixpkgs.nixlore.dev>
-References: <386441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] desktopToDarwinBundle: use ARGB format
+Date: Mon, 03 Mar 2025 12:18:17 +0000
+Message-ID: <386434.r2653968561@nixpkgs.nixlore.dev>
+In-Reply-To: <386434@nixpkgs.nixlore.dev>
+References: <386434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386441#issuecomment-2694163559
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386434#pullrequestreview-2653968561
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+LGTM
+
+Reviewed-by: toonn <toonn@users.noreply.github.com>

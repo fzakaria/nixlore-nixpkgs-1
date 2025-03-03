@@ -1,39 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mangojuice: 0.8.1 -> 0.8.2
-Date: Mon, 03 Mar 2025 13:54:12 +0000
-Message-ID: <386734.patch.b8de9b49fe8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mangojuice: use vkbasalt
+Date: Mon, 03 Mar 2025 13:54:13 +0000
+Message-ID: <386734.patch.ba922183e59a@nixpkgs.nixlore.dev>
 In-Reply-To: <386734@nixpkgs.nixlore.dev>
 References: <386734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386734/commits/b8de9b49fe8ac3b92105c353c331fdaf39550d1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386734/commits/ba922183e59a2e1aa4a000dbbd9edb6f1557098c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cba76e399761ec7c00bac63f9f86322896f5460f)
+(cherry picked from commit f23fccab4f6d1cb8d384bb66ec53a1bfba0f0ab1)
 ---
- pkgs/by-name/ma/mangojuice/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ma/mangojuice/fix-vkbasalt-path.patch | 13 +++++++++++++
+ pkgs/by-name/ma/mangojuice/package.nix             |  8 ++++++++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/by-name/ma/mangojuice/fix-vkbasalt-path.patch
 
+diff --git a/pkgs/by-name/ma/mangojuice/fix-vkbasalt-path.patch b/pkgs/by-name/ma/mangojuice/fix-vkbasalt-path.patch
+new file mode 100644
+index 000000000000..194574d7f86f
+--- /dev/null
++++ b/pkgs/by-name/ma/mangojuice/fix-vkbasalt-path.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/mangojuice.vala b/src/mangojuice.vala
++index 8c2cbef..46e7f73 100644
++--- a/src/mangojuice.vala
+++++ b/src/mangojuice.vala
++@@ -2566,7 +2566,7 @@ public class MangoJuice : Adw.Application {
++     }
++ 
++     async bool check_vkbasalt_installed_async () {
++-        string[] paths = { "/usr/lib/libvkbasalt.so", "/usr/lib/x86_64-linux-gnu/libvkbasalt.so", "/usr/local/lib/libvkbasalt.so" };
+++        string[] paths = { "@vkbasalt@" };
++         foreach (var path in paths) {
++             if (FileUtils.test (path, FileTest.EXISTS)) {
++                 return true;
 diff --git a/pkgs/by-name/ma/mangojuice/package.nix b/pkgs/by-name/ma/mangojuice/package.nix
-index df011e10ab35..ae807d65288b 100644
+index ae807d65288b..aab7000014e8 100644
 --- a/pkgs/by-name/ma/mangojuice/package.nix
 +++ b/pkgs/by-name/ma/mangojuice/package.nix
-@@ -23,13 +23,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mangojuice";
--  version = "0.8.1";
-+  version = "0.8.2";
+@@ -7,6 +7,7 @@
+   vala,
+   pkg-config,
+   makeBinaryWrapper,
++  replaceVars,
  
-   src = fetchFromGitHub {
-     owner = "radiolamp";
-     repo = "mangojuice";
-     tag = finalAttrs.version;
--    hash = "sha256-nMLymCOkml5LIvZgvp1NNHyG06KVlmQBMU+N4A4/Xus=";
-+    hash = "sha256-NpNsYwktcce9R1LpoIL2vh5UzsgDqdPyS0D3mhM3F0w=";
+   gtk4,
+   libadwaita,
+@@ -18,6 +19,7 @@
+   mangohud,
+   mesa-demos,
+   vulkan-tools,
++  vkbasalt,
+ 
+   nix-update-script,
+ }:
+@@ -32,6 +34,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-NpNsYwktcce9R1LpoIL2vh5UzsgDqdPyS0D3mhM3F0w=";
    };
  
++  patches = [
++    (replaceVars ./fix-vkbasalt-path.patch {
++      vkbasalt = lib.getLib vkbasalt + "/lib/vkbasalt/libvkbasalt.so";
++    })
++  ];
++
    nativeBuildInputs = [
+     meson
+     ninja

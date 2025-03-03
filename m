@@ -1,31 +1,31 @@
 From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] granted: 0.37.0 -> 0.38.0
-Date: Mon, 03 Mar 2025 15:59:07 +0000
-Message-ID: <386691.rc1977769463@nixpkgs.nixlore.dev>
-In-Reply-To: <386691.patch.8c84131f68f6@nixpkgs.nixlore.dev>
-References: <386691@nixpkgs.nixlore.dev> <386691.patch.8c84131f68f6@nixpkgs.nixlore.dev>
+Date: Mon, 03 Mar 2025 16:02:15 +0000
+Message-ID: <386691.r2654558670@nixpkgs.nixlore.dev>
+In-Reply-To: <386691@nixpkgs.nixlore.dev>
+References: <386691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386691#discussion_r1977769463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386691#pullrequestreview-2654558670
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/granted/package.nix b/pkgs/by-name/gr/granted/package.nix
-> @@ -14,16 +14,16 @@
-> [...]
->  buildGoModule rec {
->    pname = "granted";
-> -  version = "0.37.0";
-> +  version = "0.38.0";
->  
->    src = fetchFromGitHub {
->      owner = "common-fate";
->      repo = pname;
+Changes requested.
 
-Abuse of `pname`.
+Please fix the `pname` usage.
 
-```suggestion
-    repo = "granted";
+Drive-by question, as I was driven here from nix-community/home-manager#6549.
+
+---
+
+Why there is a `withFish` option on the package? Is it because of the `substituteInPlace` (and reducing the closure size)?
+
+If so, could it simply use:
 ```
+substituteInPlace $out/share/assume.fish \
+        --replace /bin/fish fish
+```
+
+And rely on the user's `PATH` containing `fish`?

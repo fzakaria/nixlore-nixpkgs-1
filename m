@@ -1,47 +1,77 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ton: 2024.10 -> 2025.03
-Date: Mon, 03 Mar 2025 03:58:45 +0000
-Message-ID: <386585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ton: 2024.10 -> 2025.03
+Date: Mon, 03 Mar 2025 03:58:46 +0000
+Message-ID: <386585.patch.f8f15a92adca@nixpkgs.nixlore.dev>
+In-Reply-To: <386585@nixpkgs.nixlore.dev>
+References: <386585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386585/commits/f8f15a92adcae2bb8d3a6558801993acf52c5908
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ton-blockchain/ton/releases/tag/v2025.02
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/to/ton/package.nix | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386585
-base-commit: 71361af8efa2b7c46f1841a079eabf9043789c6d
+diff --git a/pkgs/by-name/to/ton/package.nix b/pkgs/by-name/to/ton/package.nix
+index 4423a274ddff..d241c8e4aa2c 100644
+--- a/pkgs/by-name/to/ton/package.nix
++++ b/pkgs/by-name/to/ton/package.nix
+@@ -14,17 +14,20 @@
+   secp256k1,
+   zlib,
+   nix-update-script,
++  autoconf,
++  automake,
++  libtool,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ton";
+-  version = "2024.10";
++  version = "2025.03";
+ 
+   src = fetchFromGitHub {
+     owner = "ton-blockchain";
+     repo = "ton";
+-    rev = "v${version}";
+-    hash = "sha256-Eab5tXP5gv9v/hu/Eh2WC/SeJ/bG1u6FKbREKB/ry9c=";
++    tag = "v${version}";
++    hash = "sha256-iqAX/DlNprWosCx40KkbldwZWSwX6RI59ElOhOMNuCI=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -37,6 +40,8 @@ stdenv.mkDerivation rec {
+     cmake
+     git
+     pkg-config
++    autoconf
++    automake
+   ];
+ 
+   buildInputs = [
+@@ -48,16 +53,17 @@ stdenv.mkDerivation rec {
+     readline
+     secp256k1
+     zlib
++    libtool
+   ];
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Fully decentralized layer-1 blockchain designed by Telegram";
+     homepage = "https://ton.org/";
+     changelog = "https://github.com/ton-blockchain/ton/blob/v${version}/Changelog.md";
+-    license = licenses.lgpl2Only;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ misuzu ];
++    license = lib.licenses.lgpl2Only;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ misuzu ];
+   };
+ }

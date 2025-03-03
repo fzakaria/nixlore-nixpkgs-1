@@ -1,27 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "qxrein" <qxrein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.http2-client: fix w/ current http2, tls, network
-Date: Mon, 03 Mar 2025 17:22:53 +0000
-Message-ID: <386711.rc1977897690@nixpkgs.nixlore.dev>
-In-Reply-To: <386711.rc1977886767@nixpkgs.nixlore.dev>
-References: <386711@nixpkgs.nixlore.dev> <386711.rc1977886767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] adwaita-fonts: Remove unused dependencies
+Date: Mon, 03 Mar 2025 17:23:30 +0000
+Message-ID: <386737.r2654775700@nixpkgs.nixlore.dev>
+In-Reply-To: <386737@nixpkgs.nixlore.dev>
+References: <386737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386711#discussion_r1977897690
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386737#pullrequestreview-2654775700
+X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2734,13 +2734,17 @@ self: super: {
-> [...]
-> +  http2-client = appendPatches [
->      (fetchpatch {
-> -      name = "http2-client-fix-build-with-http2-5.2.patch";
-> -      url = "https://github.com/haskell-grpc-native/http2-client/commit/952a57d1138dc31863a5e387dbda67cbdfcfd9f4.patch";
-> -      sha256 = "1q0n7338rjz7zl6xpw51lljp7xw1gl128s1d5877kfil3fc23npp";
-> -    }) super.http2-client;
-> +      name = "http2-client-fix-build-with-http2-5.3.patch";
-> +      url = "https://github.com/haskell-grpc-native/http2-client/pull/97/commits/95143e4843253913097838ab791ef39ddfd90b33.patch";
+Approved.
 
-Even with the alternative the link it'll break on force pushes since GitHub usually gcs the commit iirc?
+ok lgtm
+
+Reviewed-by: qxrein <qxrein@users.noreply.github.com>

@@ -1,43 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reindeer: 2025.02.17.00 -> 2025.02.24.00
-Date: Mon, 03 Mar 2025 16:04:36 +0000
-Message-ID: <386766.patch.ba3f5db96bfa@nixpkgs.nixlore.dev>
-In-Reply-To: <386766@nixpkgs.nixlore.dev>
-References: <386766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pysigma-backend-*: refactor
+Date: Mon, 03 Mar 2025 16:05:16 +0000
+Message-ID: <386764.c2694869998@nixpkgs.nixlore.dev>
+In-Reply-To: <386764@nixpkgs.nixlore.dev>
+References: <386764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386766/commits/ba3f5db96bfacaac33b27137516a99645d4d21b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386764#issuecomment-2694869998
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/reindeer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/reindeer/package.nix b/pkgs/by-name/re/reindeer/package.nix
-index 6a4027a02325..89b581079805 100644
---- a/pkgs/by-name/re/reindeer/package.nix
-+++ b/pkgs/by-name/re/reindeer/package.nix
-@@ -9,17 +9,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "reindeer";
--  version = "2025.02.17.00";
-+  version = "2025.02.24.00";
- 
-   src = fetchFromGitHub {
-     owner = "facebookincubator";
-     repo = "reindeer";
-     tag = "v${version}";
--    hash = "sha256-ANoqccJaVVybRZ9al2PAoWSDgYscSKJNZEp/2kxDNwg=";
-+    hash = "sha256-+uiVUEaBDO7c2QYo0NcCy9Ms+wz+09p6kD0muRAvOlo=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-3dYg2FqTj73L/EpUNEt9PhkRXyAUxeKT2n9/IDi9QPM=";
-+  cargoHash = "sha256-G+NAljFX0R73+sj30KHHkU78AfQCg7e3PM5oOB9iTbE=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386764`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.pysigma-backend-elasticsearch
+- python312Packages.pysigma-backend-elasticsearch.dist
+- python312Packages.pysigma-backend-opensearch
+- python312Packages.pysigma-backend-opensearch.dist
+- python313Packages.pysigma-backend-elasticsearch
+- python313Packages.pysigma-backend-elasticsearch.dist
+- python313Packages.pysigma-backend-opensearch
+- python313Packages.pysigma-backend-opensearch.dist
+- sigma-cli
+- sigma-cli.dist

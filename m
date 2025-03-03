@@ -1,15 +1,18 @@
-From: "jljox" <jljox@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upbound-main: 0.38.0-0.rc.0.29.g59359e0 -> 0.39.0-0.rc.0.12.gfb799fcb
-Date: Mon, 03 Mar 2025 00:54:44 +0000
-Message-ID: <382718.closed.1740963284@nixpkgs.nixlore.dev>
-In-Reply-To: <382718@nixpkgs.nixlore.dev>
-References: <382718@nixpkgs.nixlore.dev>
+Subject: Re: Kernel 6.x: Hardware Acceleration fails on Wayland on Electron apps and Chromium browsers
+Date: Mon, 03 Mar 2025 17:17:11 +0000
+Message-ID: <382612.c2695059719@nixpkgs.nixlore.dev>
+In-Reply-To: <382612@nixpkgs.nixlore.dev>
+References: <382612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382718
-X-GitHub-Login: jljox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382612#issuecomment-2695059719
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This is the relevant chromium bug:
+https://issues.chromium.org/issues/396434686
+
+The breaking change was backported to recent 6.12 and 6.13 kernels.

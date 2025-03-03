@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unit: 1.34.1 -> 1.34.2
-Date: Mon, 03 Mar 2025 21:38:32 +0000
-Message-ID: <386843.patch.a9f86f1b855c@nixpkgs.nixlore.dev>
-In-Reply-To: <386843@nixpkgs.nixlore.dev>
-References: <386843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.wled: migrate to pytest-cov-stub
+Date: Mon, 03 Mar 2025 21:40:41 +0000
+Message-ID: <386761.r2655413085@nixpkgs.nixlore.dev>
+In-Reply-To: <386761@nixpkgs.nixlore.dev>
+References: <386761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386843/commits/a9f86f1b855c81766f06018c035d6dee61f76a76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386761#pullrequestreview-2655413085
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/un/unit/package.nix b/pkgs/by-name/un/unit/package.nix
-index d8b32b16118b..2ea9b638d9ac 100644
---- a/pkgs/by-name/un/unit/package.nix
-+++ b/pkgs/by-name/un/unit/package.nix
-@@ -40,14 +40,14 @@ let
-   inherit (lib) optional optionals optionalString;
- in
- stdenv.mkDerivation rec {
--  version = "1.34.1";
-+  version = "1.34.2";
-   pname = "unit";
- 
-   src = fetchFromGitHub {
-     owner = "nginx";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-p3n0j/sZr+aLwfZuXTbb5+J4T48FWdsZBbSH3Yiex9g=";
-+    sha256 = "sha256-tu1JqGWtfTznTDmZqEEVF3FmiDEXvaAdgQPsvLHCWy8=";
-   };
- 
-   nativeBuildInputs = [ which ];
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

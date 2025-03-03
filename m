@@ -1,39 +1,49 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stm32cubemx: add StartupWMClass= to desktop file
-Date: Mon, 03 Mar 2025 16:21:43 +0000
-Message-ID: <386773.patch.36757fedfca3@nixpkgs.nixlore.dev>
-In-Reply-To: <386773@nixpkgs.nixlore.dev>
-References: <386773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/path: allow CA paths in hasStorePathPrefix
+Date: Mon, 03 Mar 2025 16:22:36 +0000
+Message-ID: <386774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386773/commits/36757fedfca36400a46f45c07828603117b71178
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386774
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes missing icon in the GNOME dash/dock and when alt-tabbing.
+Allow paths of content‐addressed derivations in `lib.path.hasStorePathPrefix`.
 
-(cherry picked from commit f040307d1a1d610f02db84d9c1f6e2e5c5638460)
+cf. https://github.com/NixOS/nixpkgs/pull/377007#discussion_r1977762264
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/st/stm32cubemx/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/st/stm32cubemx/package.nix b/pkgs/by-name/st/stm32cubemx/package.nix
-index aaac9a7fe3eb..be5554619c19 100644
---- a/pkgs/by-name/st/stm32cubemx/package.nix
-+++ b/pkgs/by-name/st/stm32cubemx/package.nix
-@@ -71,6 +71,13 @@ let
-       done;
- 
-       cp ${desktopItem}/share/applications/*.desktop $out/share/applications
-+      if ! grep -q StartupWMClass= "$out"/share/applications/*.desktop; then
-+          chmod +w "$out"/share/applications/*.desktop
-+          echo "StartupWMClass=com-st-microxplorer-maingui-STM32CubeMX" >> "$out"/share/applications/*.desktop
-+      else
-+          echo "error: upstream already provides StartupWMClass= in desktop file -- please update package expr" >&2
-+          exit 1
-+      fi
-     '';
- 
-     meta = with lib; {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/386774
+base-commit: 35a219fc36ed5faa9594442be7a43a4b31c1d4ca

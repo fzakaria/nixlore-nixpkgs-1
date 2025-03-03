@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "beeb" <beeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jjui: 0.4 -> 0.5
-Date: Mon, 03 Mar 2025 06:12:50 +0000
-Message-ID: <385082.merged.1740982370@nixpkgs.nixlore.dev>
-In-Reply-To: <385082@nixpkgs.nixlore.dev>
-References: <385082@nixpkgs.nixlore.dev>
+Subject: Re: lintspec: fetch-cargo-vendor-util fails during build
+Date: Mon, 03 Mar 2025 06:18:41 +0000
+Message-ID: <385366.c2693383782@nixpkgs.nixlore.dev>
+In-Reply-To: <385366@nixpkgs.nixlore.dev>
+References: <385366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385082
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385366#issuecomment-2693383782
+X-GitHub-Login: beeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5db7ae07d010a82edd647b005de99f7878bfab69.
+Hey @TomaSajt I have no time to look into this for the next few days, will try to do it by end of week

@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-graphs: 1.8.2 -> 1.8.4
-Date: Mon, 03 Mar 2025 23:08:34 +0000
-Message-ID: <379865.c2695772513@nixpkgs.nixlore.dev>
-In-Reply-To: <379865@nixpkgs.nixlore.dev>
-References: <379865@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_hid-tmff2_343c01b_=E2=86=92_a9312ea?=
+Date: Mon, 03 Mar 2025 23:34:13 +0000
+Message-ID: <379882.closed.1741044853@nixpkgs.nixlore.dev>
+In-Reply-To: <379882@nixpkgs.nixlore.dev>
+References: <379882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379865#issuecomment-2695772513
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379882
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hyphenrf Does it crash on the latest version in nixpkgs (1.8.4). The crash on startup for me disappeared once I rebooted my system so I figured it wasn't reproducible.
+Closed.

@@ -1,76 +1,49 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <github@dotlambda.de>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "python313Packages.aiosseclient: init at 0.1.3"
-Date: Mon, 03 Mar 2025 16:57:34 +0000
-Message-ID: <386787.patch.0269f61dbafa@nixpkgs.nixlore.dev>
-In-Reply-To: <386787@nixpkgs.nixlore.dev>
-References: <386787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk: 1.3.1 -> 1.3.8
+Date: Mon, 03 Mar 2025 16:58:56 +0000
+Message-ID: <386786.c2695016414@nixpkgs.nixlore.dev>
+In-Reply-To: <386786@nixpkgs.nixlore.dev>
+References: <386786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386787/commits/0269f61dbafadb06ece56c9e8bd7f242c187480b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386786#issuecomment-2695016414
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aiosseclient/default.nix   | 37 -------------------
- pkgs/top-level/python-packages.nix            |  2 -
- 2 files changed, 39 deletions(-)
- delete mode 100644 pkgs/development/python-modules/aiosseclient/default.nix
+Currently getting:
 
-diff --git a/pkgs/development/python-modules/aiosseclient/default.nix b/pkgs/development/python-modules/aiosseclient/default.nix
-deleted file mode 100644
-index eddfa0841b48..000000000000
---- a/pkgs/development/python-modules/aiosseclient/default.nix
-+++ /dev/null
-@@ -1,37 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  setuptools,
--  aiohttp,
--}:
--
--buildPythonPackage rec {
--  pname = "aiosseclient";
--  version = "0.1.3";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "ebraminio";
--    repo = "aiosseclient";
--    rev = version;
--    hash = "sha256-T97HmO53w1zNpASPU+LRcnqtnQVqPWtlOXycpBw4WmY=";
--  };
--
--  build-system = [ setuptools ];
--
--  dependencies = [ aiohttp ];
--
--  # Test requires network access
--  doCheck = false;
--
--  pythonImportsCheck = [ "aiosseclient" ];
--
--  meta = {
--    description = "Asynchronous Server Side Events (SSE) client";
--    homepage = "https://github.com/ebraminio/aiosseclient";
--    changelog = "https://github.com/ebraminio/aiosseclient/releases/tag/${version}";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ fab ];
--  };
--}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 755147a1865e..d3194c6a8067 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -427,8 +427,6 @@ self: super: with self; {
- 
-   aiosql = callPackage ../development/python-modules/aiosql { };
- 
--  aiosseclient = callPackage ../development/python-modules/aiosseclient { };
--
-   aiosenz = callPackage ../development/python-modules/aiosenz { };
- 
-   aioserial = callPackage ../development/python-modules/aioserial { };
+```
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/w4y1d4cdsy0rf3g3fal9v3xzxk8zlhiw-source
+source root is source
+Executing cargoSetupPostUnpackHook
+Finished cargoSetupPostUnpackHook
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Executing cargoSetupPostPatchHook
+Validating consistency between /build/source/Cargo.lock and /build/cargo-vendor-dir/Cargo.lock
+Finished cargoSetupPostPatchHook
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+Executing cargoBuildHook
+cargoBuildHook flags: -j 32 --target x86_64-unknown-linux-gnu --offline --profile release --features=linux-pkg-config
+error: failed to load manifest for workspace member `/build/source/libs/scrap`
+referenced by workspace at `/build/source/Cargo.toml`
+
+Caused by:
+  failed to load manifest for dependency `hbb_common`
+
+Caused by:
+  failed to read `/build/source/libs/hbb_common/Cargo.toml`
+
+Caused by:
+  No such file or directory (os error 2)
+
+```

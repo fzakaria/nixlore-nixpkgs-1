@@ -1,27 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spade: 0.12.0 -> 0.13.0
-Date: Mon, 03 Mar 2025 02:13:07 +0000
-Message-ID: <383947.rc1976796691@nixpkgs.nixlore.dev>
-In-Reply-To: <383947.rc1976769590@nixpkgs.nixlore.dev>
-References: <383947@nixpkgs.nixlore.dev> <383947.rc1976769590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytaglib: update taglib
+Date: Mon, 03 Mar 2025 11:36:30 +0000
+Message-ID: <384003.merged.1741001790@nixpkgs.nixlore.dev>
+In-Reply-To: <384003@nixpkgs.nixlore.dev>
+References: <384003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383947#discussion_r1976796691
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384003
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spade/package.nix b/pkgs/by-name/sp/spade/package.nix
-> @@ -8,27 +8,29 @@
-> [...]
->      rev = "v${version}";
-> -    hash = "sha256-AarFH0D0ApZ+i6qtKy7zM2iwg/QeYoLwOHbg+d6Q78k=";
-> +    hash = "sha256-eWeEbwIm+PC0XHmvV3xZqUIcA01arnalbGFtPTUP9tg=";
->      # only needed for vatch, which contains test data
->      fetchSubmodules = true;
->    };
->  
->    cargoLock = {
-
-* https://github.com/NixOS/nixpkgs/pull/386558
+Merged into staging as 8a5f8740bd14092b3e79fafbcc93632015d1c7b8.

@@ -1,37 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] microsoft-edge: 132.0.2957.140 -> 133.0.3065.69
-Date: Mon, 03 Mar 2025 09:18:03 +0000
-Message-ID: <386652.patch.35275d0d8e0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] heroic-unwrapped: electron 32 -> electron 33
+Date: Mon, 03 Mar 2025 09:18:04 +0000
+Message-ID: <386652.patch.7e4bd98748e2@nixpkgs.nixlore.dev>
 In-Reply-To: <386652@nixpkgs.nixlore.dev>
 References: <386652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386652/commits/35275d0d8e0a18764feaa59b59c819d1ab17cd6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386652/commits/7e4bd98748e2cdb7268c2ca7fceda703d3ab1ef7
 X-GitHub-Login: bluesheeptoken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 93516500fdfc0ebeac4410c3bdd4e805698da2f0)
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Seems to build and run fine even though upstream hasn't updated.
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index 788554c59b48..5d15714e08e4 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -168,11 +168,11 @@ in
+(cherry picked from commit 0a43be0fee74beaba2ee3b821442e06b8abd514a)
+---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 998e4e8c5d0c..aafcc645393a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16736,7 +16736,7 @@ with pkgs;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "microsoft-edge";
--  version = "132.0.2957.140";
-+  version = "133.0.3065.69";
- 
-   src = fetchurl {
-     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--    hash = "sha256-AOeqQB/NiWs1ETGmKX7/ucAwF6JODhhxNvwkf9ing0w=";
-+    hash = "sha256-IrMCmqigNzlKWaHiawmL+rJaArMMYOc9kt6CyTcdfRc=";
+   heroic-unwrapped = callPackage ../games/heroic {
+     # Upstream uses EOL Electron 31.  Use next oldest version.
+-    electron = electron_32;
++    electron = electron_33;
    };
  
-   # With strictDeps on, some shebangs were not being patched correctly
+   heroic = callPackage ../games/heroic/fhsenv.nix { };

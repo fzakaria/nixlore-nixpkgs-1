@@ -1,59 +1,51 @@
-From: "Mikael Voss" <mvs@nyantec.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/path: allow CA paths in hasStorePathPrefix
-Date: Mon, 03 Mar 2025 16:22:37 +0000
-Message-ID: <386774.patch.6e2e984af0a2@nixpkgs.nixlore.dev>
-In-Reply-To: <386774@nixpkgs.nixlore.dev>
-References: <386774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virt-manager: add StartupWMClass= to desktop file
+Date: Mon, 03 Mar 2025 16:23:11 +0000
+Message-ID: <386775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386774/commits/6e2e984af0a2f3197ff9ca6897a11fabdeb67ea7
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386775
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/path/default.nix    |  8 +++++++-
- lib/path/tests/unit.nix | 10 ++++++++++
- 2 files changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/lib/path/default.nix b/lib/path/default.nix
-index 4ffee65e1cf5..be559eadf182 100644
---- a/lib/path/default.nix
-+++ b/lib/path/default.nix
-@@ -159,7 +159,13 @@ let
-     # but this is not fully specified, so let's tie this too much to the currently implemented concept of store paths.
-     # Similar reasoning applies to the validity of the name part.
-     # We care more about discerning store path-ness on realistic values. Making it airtight would be fragile and slow.
--    && match ".{32}-.+" (elemAt components storeDirLength) != null;
-+    && match ".{32}-.+" (elemAt components storeDirLength) != null
-+    # alternatively match content‐addressed derivations, which _currently_ do
-+    # not have a store directory prefix.
-+    # This is a workaround for https://github.com/NixOS/nix/issues/12361 which
-+    # was needed during the experimental phase of ca-derivations and should be
-+    # removed once the issue has been resolved.
-+    || match "[0-9a-z]{52}" (head components) != null;
- 
- in
- # No rec! Add dependencies on this file at the top.
-diff --git a/lib/path/tests/unit.nix b/lib/path/tests/unit.nix
-index 903e8ff0acff..a52b4f44e51d 100644
---- a/lib/path/tests/unit.nix
-+++ b/lib/path/tests/unit.nix
-@@ -137,6 +137,16 @@ let
-       expected = true;
-     };
- 
-+    # Test paths for content‐addressed derivations
-+    testHasStorePathPrefixExample7 = {
-+      expr = hasStorePathPrefix (/. + "/1121rp0gvr1qya7hvy925g5kjwg66acz6sn1ra1hca09f1z5dsab");
-+      expected = true;
-+    };
-+    testHasStorePathPrefixExample8 = {
-+      expr = hasStorePathPrefix (/. + "/1121rp0gvr1qya7hvy925g5kjwg66acz6sn1ra1hca09f1z5dsab/foo/bar");
-+      expected = true;
-+    };
-+
-     # Test examples from the lib.path.subpath.isValid documentation
-     testSubpathIsValidExample1 = {
-       expr = subpath.isValid null;
+## Things done
+
+Fix icon (and app name) in GNOME dash/dock and when alt-tabbing.
+
+Before: generic exe icon and app name ".virt-manager-wrapped"
+After: virt-manager icon and app name "Virtual Machine Manager"
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/386775
+base-commit: fc3e47d102558a3cf7468c73beeb76f62d8af913

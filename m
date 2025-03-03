@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deltachat-desktop: 1.54.1 -> 1.54.2
-Date: Mon, 03 Mar 2025 19:50:17 +0000
-Message-ID: <386818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deltachat-desktop: 1.54.1 -> 1.54.2
+Date: Mon, 03 Mar 2025 19:50:18 +0000
+Message-ID: <386818.patch.c987d94883ca@nixpkgs.nixlore.dev>
+In-Reply-To: <386818@nixpkgs.nixlore.dev>
+References: <386818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386818/commits/c987d94883ca6d68e57c9a33b0709c8092d0c266
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,54 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/deltachat/deltachat-desktop/compare/refs/tags/v1.54.1...v1.54.2
 
 Changelog: https://github.com/deltachat/deltachat-desktop/blob/v1.54.2/CHANGELOG.md
-
-marked as draft until https://github.com/deltachat/deltachat-desktop/releases/tag/v1.54.2 is not a pre-release anymore
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @nicodh
-
 ---
+ pkgs/by-name/de/deltachat-desktop/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386818
-base-commit: f52d202b7c476a9d7c33f9c1e1fdd85eacf143e3
+diff --git a/pkgs/by-name/de/deltachat-desktop/package.nix b/pkgs/by-name/de/deltachat-desktop/package.nix
+index 966aaba0c1a3..90e01174ddc2 100644
+--- a/pkgs/by-name/de/deltachat-desktop/package.nix
++++ b/pkgs/by-name/de/deltachat-desktop/package.nix
+@@ -19,17 +19,17 @@
+ 
+ let
+   deltachat-rpc-server' = deltachat-rpc-server.overrideAttrs rec {
+-    version = "1.155.5";
++    version = "1.156.2";
+     src = fetchFromGitHub {
+       owner = "deltachat";
+       repo = "deltachat-core-rust";
+       tag = "v${version}";
+-      hash = "sha256-U0phIPkR4lt/WsCDt2TQv8NfjG04JdmCVDbMA1/ySdo=";
++      hash = "sha256-CpFnO8stLLTH/XOZZS3j9nVrf2FRekjkQ/R1pmw5o9A=";
+     };
+     cargoDeps = rustPlatform.fetchCargoVendor {
+       pname = "deltachat-core-rust";
+       inherit version src;
+-      hash = "sha256-lkqBC/b128GSMpvAWpWmkrrf/E0twCDtDM1EBPOnp7Y=";
++      hash = "sha256-jrsGMNgKglk+Rq/ZGiZgSZrT4uSA5RjbTYaDtW0Ijyg=";
+     };
+   };
+   electron = electron_34;
+@@ -37,18 +37,18 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "deltachat-desktop";
+-  version = "1.54.1";
++  version = "1.54.2";
+ 
+   src = fetchFromGitHub {
+     owner = "deltachat";
+     repo = "deltachat-desktop";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-mt0y7W16ThRYQNALFPBNcnR34MDqs6m3Vt+mYALqGs8=";
++    hash = "sha256-KN8VO03/f143qMBv9Z6K75Mb3S1QQjgzt0psTnBFLyw=";
+   };
+ 
+   pnpmDeps = pnpm.fetchDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-/1utoiKw/BycWPuwWykcJniUw9kUGk/WtPCqqZu8E+U=";
++    hash = "sha256-dRnmu5tEqrWn2AizLvd/ZMsiQJP4qtq/+SOSidpzLbY=";
+   };
+ 
+   nativeBuildInputs = [

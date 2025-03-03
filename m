@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "magistau" <magistau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jetbrains-mono: build from source
-Date: Mon, 03 Mar 2025 21:13:43 +0000
-Message-ID: <349612.rc1978202405@nixpkgs.nixlore.dev>
-In-Reply-To: <349612.patch.e6963216a65a@nixpkgs.nixlore.dev>
-References: <349612@nixpkgs.nixlore.dev> <349612.patch.e6963216a65a@nixpkgs.nixlore.dev>
+Date: Mon, 03 Mar 2025 22:14:49 +0000
+Message-ID: <349612.rc1978319376@nixpkgs.nixlore.dev>
+In-Reply-To: <349612.rc1978202405@nixpkgs.nixlore.dev>
+References: <349612@nixpkgs.nixlore.dev> <349612.rc1978202405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349612#discussion_r1978202405
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349612#discussion_r1978319376
+X-GitHub-Login: magistau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    install -Dm644 -t "$out/share/fonts/truetype/" fonts/variable/*.ttf
 > +    install -Dm644 -t "$out/share/fonts/WOFF2/" fonts/webfonts/*.woff2
 
-The upstream README says to run `python scripts/generate_variable_webfonts.py` to build the variable `woof2` fonts.
+> Is that no longer necessary?
 
-Is that no longer necessary? Or is this just installing non-variable fonts?
-
-Maybe building the variable fonts should be an optional build step?
-
-I think `fonttools[woff]` is a dependency of that build step though. If that's not packaged, then maybe variable woof2 fonts should just be a TODO item for now.
+Quite the opposite, it's _not yet_ necessary — it was added after the latest (by the time of writing) versioned release. I initially included this when writing a derivation for personal use, then removed it.

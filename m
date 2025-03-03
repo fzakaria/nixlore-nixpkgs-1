@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] meson: remove unnecessary stuff
-Date: Sun, 02 Mar 2025 21:34:41 +0000
-Message-ID: <373812.c2692919179@nixpkgs.nixlore.dev>
-In-Reply-To: <373812@nixpkgs.nixlore.dev>
-References: <373812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armTrustedFirmwareTools: 2.10.0 -> 2.12.0
+Date: Mon, 03 Mar 2025 05:31:00 +0000
+Message-ID: <373685.merged.1740979860@nixpkgs.nixlore.dev>
+In-Reply-To: <373685@nixpkgs.nixlore.dev>
+References: <373685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373812#issuecomment-2692919179
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373685
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wouldn’t expect removing `pbzx` to cause a rebuild in most cases. It’s used in the `fetchsdk` FOD. The only time it would is when the source SDK is uncached.
+Merged into master as 2d1609b0ef74cbdeeb69242a1bcb14196fc5b91c.

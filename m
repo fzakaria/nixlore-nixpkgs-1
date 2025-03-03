@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python313Packages.django-bootstrap{3,4,5}: 25.1 -> 25.1
-Date: Mon, 03 Mar 2025 02:33:12 +0000
-Message-ID: <386557.c2693135451@nixpkgs.nixlore.dev>
-In-Reply-To: <386557@nixpkgs.nixlore.dev>
-References: <386557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.django-js-asset: 3.0.1 -> 3.1
+Date: Mon, 03 Mar 2025 02:33:21 +0000
+Message-ID: <386561.c2693135566@nixpkgs.nixlore.dev>
+In-Reply-To: <386561@nixpkgs.nixlore.dev>
+References: <386561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386557#issuecomment-2693135451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386561#issuecomment-2693135566
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,56 +16,120 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 386557`
+Command: `nixpkgs-review pr 386561`
 
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :fast_forward: 6 packages marked as broken and skipped:
 
-- pretix
-- pretix.dist
+- netbox_3_7
+- netbox_4_0
+- python312Packages.django-ckeditor
+- python312Packages.django-ckeditor.dist
+- python313Packages.django-ckeditor
+- python313Packages.django-ckeditor.dist
 
-  :white_check_mark: 15 packages built:
+  :white_check_mark: 43 packages built:
 
-- pretalx
-- pretalx.dist
-- pretalx.static
-- python312Packages.django-bootstrap3
-- python312Packages.django-bootstrap3.dist
-- python312Packages.django-bootstrap4
-- python312Packages.django-bootstrap4.dist
-- python312Packages.django-bootstrap5
-- python312Packages.django-bootstrap5.dist
-- python313Packages.django-bootstrap3
-- python313Packages.django-bootstrap3.dist
-- python313Packages.django-bootstrap4
-- python313Packages.django-bootstrap4.dist
-- python313Packages.django-bootstrap5
-- python313Packages.django-bootstrap5.dist
+- netbox (netbox_4_1)
+- python312Packages.django-js-asset
+- python312Packages.django-js-asset.dist
+- python312Packages.django-mptt
+- python312Packages.django-mptt.dist
+- python312Packages.netbox-bgp
+- python312Packages.netbox-bgp.dist
+- python312Packages.netbox-documents
+- python312Packages.netbox-documents.dist
+- python312Packages.netbox-floorplan-plugin
+- python312Packages.netbox-floorplan-plugin.dist
+- python312Packages.netbox-interface-synchronization
+- python312Packages.netbox-interface-synchronization.dist
+- python312Packages.netbox-napalm-plugin
+- python312Packages.netbox-napalm-plugin.dist
+- python312Packages.netbox-plugin-prometheus-sd
+- python312Packages.netbox-plugin-prometheus-sd.dist
+- python312Packages.netbox-qrcode
+- python312Packages.netbox-qrcode.dist
+- python312Packages.netbox-reorder-rack
+- python312Packages.netbox-reorder-rack.dist
+- python312Packages.netbox-topology-views
+- python312Packages.netbox-topology-views.dist
+- python312Packages.strawberry-django
+- python312Packages.strawberry-django.dist
+- python313Packages.django-js-asset
+- python313Packages.django-js-asset.dist
+- python313Packages.django-mptt
+- python313Packages.django-mptt.dist
+- python313Packages.netbox-bgp
+- python313Packages.netbox-bgp.dist
+- python313Packages.netbox-documents
+- python313Packages.netbox-documents.dist
+- python313Packages.netbox-interface-synchronization
+- python313Packages.netbox-interface-synchronization.dist
+- python313Packages.netbox-plugin-prometheus-sd
+- python313Packages.netbox-plugin-prometheus-sd.dist
+- python313Packages.netbox-qrcode
+- python313Packages.netbox-qrcode.dist
+- python313Packages.netbox-reorder-rack
+- python313Packages.netbox-reorder-rack.dist
+- python313Packages.strawberry-django
+- python313Packages.strawberry-django.dist
 
 ---
 ### `aarch64-linux`
 
-  :x: 2 packages failed to build:
+  :fast_forward: 6 packages marked as broken and skipped:
 
-- pretix
-- pretix.dist
+- netbox_3_7
+- netbox_4_0
+- python312Packages.django-ckeditor
+- python312Packages.django-ckeditor.dist
+- python313Packages.django-ckeditor
+- python313Packages.django-ckeditor.dist
 
-  :white_check_mark: 15 packages built:
+  :white_check_mark: 43 packages built:
 
-- pretalx
-- pretalx.dist
-- pretalx.static
-- python312Packages.django-bootstrap3
-- python312Packages.django-bootstrap3.dist
-- python312Packages.django-bootstrap4
-- python312Packages.django-bootstrap4.dist
-- python312Packages.django-bootstrap5
-- python312Packages.django-bootstrap5.dist
-- python313Packages.django-bootstrap3
-- python313Packages.django-bootstrap3.dist
-- python313Packages.django-bootstrap4
-- python313Packages.django-bootstrap4.dist
-- python313Packages.django-bootstrap5
-- python313Packages.django-bootstrap5.dist
+- netbox (netbox_4_1)
+- python312Packages.django-js-asset
+- python312Packages.django-js-asset.dist
+- python312Packages.django-mptt
+- python312Packages.django-mptt.dist
+- python312Packages.netbox-bgp
+- python312Packages.netbox-bgp.dist
+- python312Packages.netbox-documents
+- python312Packages.netbox-documents.dist
+- python312Packages.netbox-floorplan-plugin
+- python312Packages.netbox-floorplan-plugin.dist
+- python312Packages.netbox-interface-synchronization
+- python312Packages.netbox-interface-synchronization.dist
+- python312Packages.netbox-napalm-plugin
+- python312Packages.netbox-napalm-plugin.dist
+- python312Packages.netbox-plugin-prometheus-sd
+- python312Packages.netbox-plugin-prometheus-sd.dist
+- python312Packages.netbox-qrcode
+- python312Packages.netbox-qrcode.dist
+- python312Packages.netbox-reorder-rack
+- python312Packages.netbox-reorder-rack.dist
+- python312Packages.netbox-topology-views
+- python312Packages.netbox-topology-views.dist
+- python312Packages.strawberry-django
+- python312Packages.strawberry-django.dist
+- python313Packages.django-js-asset
+- python313Packages.django-js-asset.dist
+- python313Packages.django-mptt
+- python313Packages.django-mptt.dist
+- python313Packages.netbox-bgp
+- python313Packages.netbox-bgp.dist
+- python313Packages.netbox-documents
+- python313Packages.netbox-documents.dist
+- python313Packages.netbox-interface-synchronization
+- python313Packages.netbox-interface-synchronization.dist
+- python313Packages.netbox-plugin-prometheus-sd
+- python313Packages.netbox-plugin-prometheus-sd.dist
+- python313Packages.netbox-qrcode
+- python313Packages.netbox-qrcode.dist
+- python313Packages.netbox-reorder-rack
+- python313Packages.netbox-reorder-rack.dist
+- python313Packages.strawberry-django
+- python313Packages.strawberry-django.dist

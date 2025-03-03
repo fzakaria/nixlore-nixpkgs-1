@@ -1,27 +1,50 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-heuristic-gc: init at 0.6.0
-Date: Mon, 03 Mar 2025 23:08:57 +0000
-Message-ID: <386861.rc1978367069@nixpkgs.nixlore.dev>
-In-Reply-To: <386861.rc1978362669@nixpkgs.nixlore.dev>
-References: <386861@nixpkgs.nixlore.dev> <386861.rc1978362669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lmstudio: 0.3.11 -> 0.3.14-3
+Date: Mon, 03 Mar 2025 23:10:17 +0000
+Message-ID: <386864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386861#discussion_r1978367069
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386864
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-heuristic-gc/package.nix b/pkgs/by-name/ni/nix-heuristic-gc/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +}:
-> +python3Packages.buildPythonPackage rec {
-> +  pname = "nix-heuristic-gc";
-> +  version = "0.6.0";
-> +  src = fetchFromGitHub {
-> +    owner = "risicle";
-> +    repo = "nix-heuristic-gc";
-> +    rev = version;
+## Things done
+- Make lms command line tool available
+- Rename lmstudio executable to lm-studio to match online documentation and appImage executable
+  - If you ask DeepSeek or ChatGPT how to use lm-studio, it will tell you the command is `lm-studio`, so renamed to match that
 
-Yes, you're quite right! Fixed and pushed.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin (**BROKEN UPSTREAM** since lm-studio 0.3.6)
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+Ping maintainers  @cig0 @eeedean @crertel
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/386864
+base-commit: 5bad4ad05dd43307ecb0596ade4518dc6d51614b

@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiooui: 0.1.7 -> 0.1.9
-Date: Sun, 02 Mar 2025 20:11:03 +0000
-Message-ID: <375020.c2692885630@nixpkgs.nixlore.dev>
-In-Reply-To: <375020@nixpkgs.nixlore.dev>
-References: <375020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] speechd: 0.11.5 -> 0.12.1
+Date: Mon, 03 Mar 2025 08:39:29 +0000
+Message-ID: <375043.c2693634573@nixpkgs.nixlore.dev>
+In-Reply-To: <375043@nixpkgs.nixlore.dev>
+References: <375043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375020#issuecomment-2692885630
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375043#issuecomment-2693634573
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done in c8a338f0e3b629ce13715072d456a2a71930e663
+> […] I also finally gotten around to testing it. Unfortunately, it appears that it causes a regression compared to `HEAD^^^` with Orca in GNOME VM. The following is logged into the console upon enabling _Screen Reader_ in the _accessibility menu_: […]
+
+Thanks for testing it. I'll take a look at it later, but probably only sometime later this week.

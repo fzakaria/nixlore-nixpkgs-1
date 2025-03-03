@@ -1,45 +1,140 @@
-From: "AwesomeQubic" <AwesomeQubic@users.noreply.github.com>
+From: "Qubic" <ThatQubicWah@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binwalk: add PATH wrapper
-Date: Mon, 03 Mar 2025 16:09:18 +0000
-Message-ID: <386768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binwalk: add PATH wrapper
+Date: Mon, 03 Mar 2025 16:09:19 +0000
+Message-ID: <386768.patch.6c34c2b80af6@nixpkgs.nixlore.dev>
+In-Reply-To: <386768@nixpkgs.nixlore.dev>
+References: <386768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386768/commits/6c34c2b80af653df8b34c4e4a8faa96e6a76d721
 X-GitHub-Login: AwesomeQubic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bi/binwalk/package.nix | 62 ++++++++++++++++++-----------
+ 1 file changed, 38 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386768
-base-commit: 48ecb73067aee4ffcd3c079b242cbbf112a358cc
+diff --git a/pkgs/by-name/bi/binwalk/package.nix b/pkgs/by-name/bi/binwalk/package.nix
+index 538c23dcf9af..0be77d636b90 100644
+--- a/pkgs/by-name/bi/binwalk/package.nix
++++ b/pkgs/by-name/bi/binwalk/package.nix
+@@ -4,7 +4,6 @@
+   dmg2img,
+   dtc,
+   dumpifs,
+-  enableUnfree ? false,
+   fetchFromGitHub,
+   fontconfig,
+   gnutar,
+@@ -34,54 +33,43 @@
+   zlib,
+   zstd,
+   _7zz,
++  makeWrapper,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "binwalk";
+   version = "3.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ReFirmLabs";
+     repo = "binwalk";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-em+jOnhCZH5EEJrhXTHmxiwpMcBr5oNU1+5IJ1H/oco=";
+   };
+ 
+   useFetchCargoVendor = true;
+   cargoHash = "sha256-cnJVeuvNNApEHqgZDcSgqkH3DKAr8+HkqXUH9defTCA=";
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    pkg-config
++    makeWrapper
++  ];
+ 
+   # https://github.com/ReFirmLabs/binwalk/commits/master/dependencies
+   buildInputs = [
+     bzip2
+-    cabextract
+-    dmg2img
+     dtc
+-    dumpifs
+     fontconfig
+-    gnutar
+-    jefferson
+-    lzfse
+     lzo
+-    lzop
+-    lz4
+     openssl_3
+     python3.pkgs.python-lzo
+-    sasquatch
+-    sleuthkit
+-    srec2bin
+-    ubi_reader
+     ucl
+-    uefi-firmware-parser
+-    unyaffs
+     unzip
+-    vmlinux-to-elf
+     xz
+     zlib
+-    zstd
+-    _7zz
+-  ] ++ lib.optionals enableUnfree [ unrar ];
++  ];
++
++  dontUseCargoParallelTests = true;
+ 
+   # skip broken tests
+   checkFlags =
+@@ -110,16 +98,42 @@ rustPlatform.buildRustPackage rec {
+   doInstallCheck = true;
+   versionCheckProgramArg = "-V";
+ 
++  postInstall = ''
++    wrapProgram $out/bin/binwalk --suffix PATH : ${
++      lib.makeBinPath [
++        _7zz
++        cabextract
++        dmg2img
++        dumpifs
++        jefferson
++        vmlinux-to-elf
++        lz4
++        lzfse
++        lzop
++        sasquatch
++        srec2bin
++        gnutar
++        sleuthkit
++        unrar
++        ubi_reader
++        uefi-firmware-parser
++        unyaffs
++        zstd
++      ]
++    }
++  '';
++
+   meta = {
+     description = "Firmware Analysis Tool";
+     homepage = "https://github.com/ReFirmLabs/binwalk";
+-    changelog = "https://github.com/ReFirmLabs/binwalk/releases/tag/v${version}";
++    changelog = "https://github.com/ReFirmLabs/binwalk/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [
+       koral
+       felbinger
++      qubic
+     ];
+     mainProgram = "binwalk";
+   };
+-}
++})

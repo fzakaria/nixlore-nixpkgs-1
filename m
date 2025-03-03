@@ -1,45 +1,55 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.http2-client: fix w/ current http2, tls, network
-Date: Mon, 03 Mar 2025 12:53:26 +0000
-Message-ID: <386711.patch.454424ea0f34@nixpkgs.nixlore.dev>
-In-Reply-To: <386711@nixpkgs.nixlore.dev>
-References: <386711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ppsspp-qt: Fix Qt wrapping
+Date: Mon, 03 Mar 2025 12:53:33 +0000
+Message-ID: <386712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386711/commits/454424ea0f3433afda421de26ae97754ee7d35b2
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386712
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-common.nix       | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+On master & nixos-24.11:
+```
+↪ /nix/store/l0viy52ldz8dp8jy26wv3i9485x2w06x-ppsspp-qt-1.18.1/bin/ppsspp 
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 9d1b9e93a7f5..c766648836bd 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2734,13 +2734,17 @@ self: super: {
-     "--extra-include-dirs=${lib.getDev pkgs.opencascade-occt}/include/opencascade"
-   ] super.opencascade-hs;
- 
-+  # https://github.com/haskell-grpc-native/http2-client/pull/95
-   # https://github.com/haskell-grpc-native/http2-client/pull/96
--  http2-client = appendPatch
-+  # https://github.com/haskell-grpc-native/http2-client/pull/97
-+  # Apply patch for http2 >= 5.2, allow tls >= 2.1 and network >= 3.2
-+  http2-client = appendPatches [
-     (fetchpatch {
--      name = "http2-client-fix-build-with-http2-5.2.patch";
--      url = "https://github.com/haskell-grpc-native/http2-client/commit/952a57d1138dc31863a5e387dbda67cbdfcfd9f4.patch";
--      sha256 = "1q0n7338rjz7zl6xpw51lljp7xw1gl128s1d5877kfil3fc23npp";
--    }) super.http2-client;
-+      name = "http2-client-fix-build-with-http2-5.3.patch";
-+      url = "https://github.com/haskell-grpc-native/http2-client/pull/97/commits/95143e4843253913097838ab791ef39ddfd90b33.patch";
-+      sha256 = "09205ziac59axld8v1cyxa9xl42srypaq8d1gf6y3qwpmrx3rgr9";
-+    })
-+  ] (doJailbreak super.http2-client);
- 
-   # 2025-01-23: jailbreak to allow base >= 4.17
-   warp-systemd = doJailbreak super.warp-systemd;
+fish: Job 1, '/nix/store/l0viy52ldz8dp8jy26wv…' terminated by signal SIGABRT (Aborted)
+```
+The necessary wrapper flags aren't being applied, because the `makeWrapper` call happens in `postFixup` which is after the automatic wrapping by `wrapQtAppsHook`. To fix this, and to avoid double-wrapping, disable the automatic wrapping & pass the wrapper args to the `makeWrapper` call.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/386712
+base-commit: 46750884073dfa43fcc481819366bf4601528699

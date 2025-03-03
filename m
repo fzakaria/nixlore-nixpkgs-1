@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphql-language-service-cli: init at 3.5.0
-Date: Mon, 03 Mar 2025 20:30:50 +0000
-Message-ID: <384397.r2655222792@nixpkgs.nixlore.dev>
-In-Reply-To: <384397@nixpkgs.nixlore.dev>
-References: <384397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-remote-codecommit: 1.15.1 -> 1.17
+Date: Mon, 03 Mar 2025 21:58:27 +0000
+Message-ID: <384113.r2655450261@nixpkgs.nixlore.dev>
+In-Reply-To: <384113@nixpkgs.nixlore.dev>
+References: <384113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384397#pullrequestreview-2655222792
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384113#pullrequestreview-2655450261
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Reviewed-by: zaninime <zaninime@users.noreply.github.com>

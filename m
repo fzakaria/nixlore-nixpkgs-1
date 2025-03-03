@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xsnow: 3.4.4 -> 3.7.9, use wrapGAppsHook3
-Date: Thu, 27 Feb 2025 18:33:30 +0000
-Message-ID: <360760.c2688785980@nixpkgs.nixlore.dev>
-In-Reply-To: <360760@nixpkgs.nixlore.dev>
-References: <360760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-call: 0.6.3 -> 0.7.1
+Date: Mon, 03 Mar 2025 17:52:27 +0000
+Message-ID: <361044.c2695140115@nixpkgs.nixlore.dev>
+In-Reply-To: <361044@nixpkgs.nixlore.dev>
+References: <361044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360760#issuecomment-2688785980
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361044#issuecomment-2695140115
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume this broke on all 3 non-x86_64-linux platforms, see https://github.com/NixOS/nixpkgs/pull/383655#issuecomment-2688785084.
+Successfully created backport PR for `release-24.11`:
+- #386792

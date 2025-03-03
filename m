@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] spade: 0.12.0 -> 0.13.0
-Date: Mon, 03 Mar 2025 00:59:56 +0000
-Message-ID: <383947.rc1976769590@nixpkgs.nixlore.dev>
-In-Reply-To: <383947.patch.e34e319d39c7@nixpkgs.nixlore.dev>
-References: <383947@nixpkgs.nixlore.dev> <383947.patch.e34e319d39c7@nixpkgs.nixlore.dev>
+Date: Mon, 03 Mar 2025 02:13:07 +0000
+Message-ID: <383947.rc1976796691@nixpkgs.nixlore.dev>
+In-Reply-To: <383947.rc1976769590@nixpkgs.nixlore.dev>
+References: <383947@nixpkgs.nixlore.dev> <383947.rc1976769590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383947#discussion_r1976769590
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383947#discussion_r1976796691
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    cargoLock = {
 
-Please set `useFetchCargoVendor = true` instead.
+* https://github.com/NixOS/nixpkgs/pull/386558

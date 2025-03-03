@@ -1,44 +1,57 @@
-From: "Davis Schirmer" <git@djds.dev>
+From: "joaoymoreira" <joaoymoreira@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] traefik: 3.3.3 -> 3.3.4
-Date: Mon, 03 Mar 2025 03:14:45 +0000
-Message-ID: <386574.patch.95ae51c09a58@nixpkgs.nixlore.dev>
-In-Reply-To: <386574@nixpkgs.nixlore.dev>
-References: <386574@nixpkgs.nixlore.dev>
+Subject: Package request: openspace
+Date: Mon, 03 Mar 2025 03:24:45 +0000
+Message-ID: <386575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386574/commits/95ae51c09a588e3325272578298a5a93b16077b7
-X-GitHub-Login: djds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386575
+X-GitHub-Login: joaoymoreira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* https://github.com/traefik/traefik/releases/tag/v3.3.4
-* https://doc.traefik.io/traefik/migration/v3/#v334
----
- pkgs/by-name/tr/traefik/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/by-name/tr/traefik/package.nix b/pkgs/by-name/tr/traefik/package.nix
-index 43309734f1ac..99b9858999da 100644
---- a/pkgs/by-name/tr/traefik/package.nix
-+++ b/pkgs/by-name/tr/traefik/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGo123Module rec {
-   pname = "traefik";
--  version = "3.3.3";
-+  version = "3.3.4";
- 
-   # Archive with static assets for webui
-   src = fetchzip {
-     url = "https://github.com/traefik/traefik/releases/download/v${version}/traefik-v${version}.src.tar.gz";
--    hash = "sha256-R9fiCLqzrd9SS6LoQt3jOoEchRnPuhmJqIob8JhzqEU=";
-+    hash = "sha256-KXFpdk1VMYzGldFp/b5Ss6aJvL9yG4kSbM4LOIBUL5A=";
-     stripRoot = false;
-   };
- 
--  vendorHash = "sha256-9WuhQjl+lWRZBvEP8qjBQUbEQC1SG9J+3xNpmIieOo8=";
-+  vendorHash = "sha256-wtZFViVNvNuhHvI1YR2ome1rs2DIAd3Iurmpi9Y6F2w=";
- 
-   subPackages = [ "cmd/traefik" ];
- 
+Free astrovisualization software project: interactive data visualization software designed to visualize the entire known universe and portray our ongoing efforts to investigate the cosmos.
+
+### Upstream homepage
+
+https://openspaceproject.com
+
+### Source URL
+
+https://github.com/openspace/openspace
+
+### License
+
+MIT
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+- Previously available: https://github.com/NixOS/nixpkgs/pull/42149
+- Removed on due to non-maintenance: https://github.com/NixOS/nixpkgs/commit/64a3d95fc11c7bdf4ff63f65987ee57c6358f7f1
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/386575

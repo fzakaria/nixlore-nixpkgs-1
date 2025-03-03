@@ -1,28 +1,15 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] xdg-desktop-portal-cosmic: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
-Date: Mon, 03 Mar 2025 03:25:04 +0000
-Message-ID: <386198.c2693190290@nixpkgs.nixlore.dev>
-In-Reply-To: <386198@nixpkgs.nixlore.dev>
-References: <386198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tlds: 2024092600 -> 2025022800
+Date: Mon, 03 Mar 2025 03:25:50 +0000
+Message-ID: <386553.merged.1740972350@nixpkgs.nixlore.dev>
+In-Reply-To: <386553@nixpkgs.nixlore.dev>
+References: <386553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386198#issuecomment-2693190290
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386553
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 386198`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- cosmic-session
-- xdg-desktop-portal-cosmic
-- xdg-desktop-portal-cosmic.debug
+Merged into master as 11bbea6a257cf797ec5bda00a690f0f3cb204d79.

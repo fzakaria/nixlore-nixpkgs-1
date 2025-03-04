@@ -1,45 +1,80 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.dns:_9.1.0_=E2=86=92_10.0.0_&_related?= =?utf-8?q?_updates?=
-Date: Tue, 04 Mar 2025 06:18:26 +0000
-Message-ID: <386916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] h1: init at 1.0.0
+Date: Tue, 04 Mar 2025 06:18:27 +0000
+Message-ID: <386916.patch.990b27f3072b@nixpkgs.nixlore.dev>
+In-Reply-To: <386916@nixpkgs.nixlore.dev>
+References: <386916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386916/commits/990b27f3072b329367cc1879e37018ac154a8ecf
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/h1/default.nix | 41 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/h1/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386916
-base-commit: 2cc9bbf8e50038e99c232ce74bcd44edd1bd8263
+diff --git a/pkgs/development/ocaml-modules/h1/default.nix b/pkgs/development/ocaml-modules/h1/default.nix
+new file mode 100644
+index 000000000000..9bcd7776d827
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/h1/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildDunePackage,
++  fetchurl,
++  angstrom,
++  bigstringaf,
++  faraday,
++  httpun-types,
++  alcotest,
++  version ? "1.0.0",
++}:
++
++buildDunePackage {
++  inherit version;
++
++  pname = "h1";
++
++  src = fetchurl {
++    url = "https://github.com/robur-coop/ocaml-h1/releases/download/v${version}/h1-${version}.tbz";
++    hash = "sha256-uFHRcNmfHiFmdMAMKiS5KilIwMylf/AoJCfxllrIvRM=";
++  };
++
++  propagatedBuildInputs = [
++    angstrom
++    bigstringaf
++    faraday
++    httpun-types
++  ];
++
++  doCheck = true;
++  checkInputs = [
++    alcotest
++  ];
++
++  meta = {
++    description = "A high-performance, memory-efficient, and scalable web server for OCaml";
++    homepage = "https://github.com/robur-coop/ocaml-h1";
++    maintainers = [ lib.maintainers.vbgl ];
++    license = lib.licenses.bsd3;
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 256ce961fa1b..cfcaaaf4e6ae 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -684,6 +684,8 @@ let
+ 
+     ### H ###
+ 
++    h1 = callPackage ../development/ocaml-modules/h1 { };
++
+     h2 = callPackage ../development/ocaml-modules/h2 { };
+ 
+     h2-eio = callPackage ../development/ocaml-modules/h2/eio.nix { };

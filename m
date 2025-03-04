@@ -1,71 +1,22 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.mini-test: build from lua package
-Date: Tue, 04 Mar 2025 21:24:26 +0000
-Message-ID: <387101.c2698957081@nixpkgs.nixlore.dev>
-In-Reply-To: <387101@nixpkgs.nixlore.dev>
-References: <387101@nixpkgs.nixlore.dev>
+Date: Tue, 04 Mar 2025 21:26:39 +0000
+Message-ID: <387101.rc1980257324@nixpkgs.nixlore.dev>
+In-Reply-To: <387101.rc1980242723@nixpkgs.nixlore.dev>
+References: <387101@nixpkgs.nixlore.dev> <387101.rc1980242723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387101#issuecomment-2698957081
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387101#discussion_r1980257324
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+> @@ -116,6 +116,7 @@ markdown,,,,,,
+>  mediator_lua,,,,,,
+>  middleclass,,,,,,
+>  mimetypes,,,,,,
+> +mini.test,,,,,,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387101`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- lua51Packages.mini-test
-- luaPackages.mini-test (lua52Packages.mini-test)
-- lua53Packages.mini-test
-- lua54Packages.mini-test
-- luajitPackages.mini-test
-- vimPlugins.mini-test
-- vimPluginsUpdater
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- lua51Packages.mini-test
-- luaPackages.mini-test (lua52Packages.mini-test)
-- lua53Packages.mini-test
-- lua54Packages.mini-test
-- luajitPackages.mini-test
-- vimPlugins.mini-test
-- vimPluginsUpdater
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 7 packages built:
-
-- lua51Packages.mini-test
-- luaPackages.mini-test (lua52Packages.mini-test)
-- lua53Packages.mini-test
-- lua54Packages.mini-test
-- luajitPackages.mini-test
-- vimPlugins.mini-test
-- vimPluginsUpdater
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 7 packages built:
-
-- lua51Packages.mini-test
-- luaPackages.mini-test (lua52Packages.mini-test)
-- lua53Packages.mini-test
-- lua54Packages.mini-test
-- luajitPackages.mini-test
-- vimPlugins.mini-test
-- vimPluginsUpdater
+I have never used any mini plugin so I dont want to scare away potential maintainers. I do look at issues even when my nickname is not there. The previous vimPlugin had no maintainer either.

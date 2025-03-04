@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "imol-ai" <imol-ai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtkclient: init at 2.0.1
-Date: Sun, 02 Mar 2025 15:03:28 +0000
-Message-ID: <365723.r2652748185@nixpkgs.nixlore.dev>
-In-Reply-To: <365723@nixpkgs.nixlore.dev>
-References: <365723@nixpkgs.nixlore.dev>
+Subject: Re: godot_4-mono : dotnet-sdk_6 is EOL (marked insecure)
+Date: Tue, 04 Mar 2025 10:06:28 +0000
+Message-ID: <365975.c2696923978@nixpkgs.nixlore.dev>
+In-Reply-To: <365975@nixpkgs.nixlore.dev>
+References: <365975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365723#pullrequestreview-2652748185
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365975#issuecomment-2696923978
+X-GitHub-Login: imol-ai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why are you not using `python3Packages.buildPythonApplication`?
+Godot 4.4 has just released today, upgrading to .NET 8. Should fix this issue.

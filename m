@@ -1,36 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnet: add 10.0 preview.1 packages
-Date: Tue, 04 Mar 2025 18:53:33 +0000
-Message-ID: <385259.c2698593696@nixpkgs.nixlore.dev>
-In-Reply-To: <385259@nixpkgs.nixlore.dev>
-References: <385259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tytools: 0.9.8 -> 0.9.9
+Date: Tue, 04 Mar 2025 19:19:13 +0000
+Message-ID: <385393.rc1980093894@nixpkgs.nixlore.dev>
+In-Reply-To: <385393.rc1979266381@nixpkgs.nixlore.dev>
+References: <385393@nixpkgs.nixlore.dev> <385393.rc1979266381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385259#issuecomment-2698593696
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385393#discussion_r1980093894
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/embedded/tytools/default.nix b/pkgs/development/embedded/tytools/default.nix
+> @@ -5,29 +5,45 @@
+> [...]
+> +    cp bin/Fast/tyuploader $out/bin/
+> +    cp bin/Fast/tycmd $out/bin/
+> +    cp bin/Fast/tycommander $out/bin/
+> +    cp src/tytools/tycommander/tycommander_linux.desktop $out/share/applications/tycommander.desktop
+> +    cp src/tytools/tyuploader/tyuploader_linux.desktop $out/share/applications/tyuploader.desktop
+> +  '';
+> +
+>    meta = with lib; {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385259`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- dotnet-aspnetcore_10 (dotnetCorePackages.aspnetcore_10_0, dotnetCorePackages.dotnet_10.aspnetcore)
-- dotnet-aspnetcore_10.man (dotnetCorePackages.aspnetcore_10_0.man, dotnetCorePackages.dotnet_10.aspnetcore.man)
-- dotnet-runtime_10 (dotnetCorePackages.dotnet_10.runtime, dotnetCorePackages.runtime_10_0)
-- dotnet-runtime_10.man (dotnetCorePackages.dotnet_10.runtime.man, dotnetCorePackages.runtime_10_0.man)
-- dotnet-sdk_10 (dotnetCorePackages.dotnet_10.sdk, dotnetCorePackages.sdk_10_0, dotnetCorePackages.sdk_10_0-source, dotnetCorePackages.sdk_10_0_1xx)
-- dotnet-sdk_10.man (dotnetCorePackages.dotnet_10.sdk.man, dotnetCorePackages.sdk_10_0-source.man, dotnetCorePackages.sdk_10_0.man, dotnetCorePackages.sdk_10_0_1xx.man)
-- dotnetCorePackages.aspnetcore_10_0-bin
-- dotnetCorePackages.dotnet_10.vmr
-- dotnetCorePackages.dotnet_10.vmr.man
-- dotnetCorePackages.runtime_10_0-bin
-- dotnetCorePackages.sdk_10_0-bin (dotnetCorePackages.sdk_10_0_1xx-bin)
+This is not listed in the style guide or contribution guidelines. Please do not enforce a personal style guide on Nixpkgs PRs.

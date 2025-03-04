@@ -1,17 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.6.3 -> 0.6.4
+Subject: Re: [PATCH 0/1] skypeforlinux: 8.136.0.203 -> 8.137.0.425
 Date: Tue, 04 Mar 2025 11:56:03 +0000
-Message-ID: <386978.r2657165801@nixpkgs.nixlore.dev>
-In-Reply-To: <386978@nixpkgs.nixlore.dev>
-References: <386978@nixpkgs.nixlore.dev>
+Message-ID: <386986.r2657165794@nixpkgs.nixlore.dev>
+In-Reply-To: <386986@nixpkgs.nixlore.dev>
+References: <386986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386978#pullrequestreview-2657165801
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386986#pullrequestreview-2657165794
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386986`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- skypeforlinux
+
+Reviewed-by: mjoerg <mjoerg@users.noreply.github.com>

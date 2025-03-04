@@ -1,104 +1,2938 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] onnxruntime: fix build with CUDA 12.8
-Date: Tue, 04 Mar 2025 10:44:46 +0000
-Message-ID: <386983.patch.0045eb1cdc38@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cudaPackages_12: 12.4 -> 12.8
+Date: Tue, 04 Mar 2025 10:45:18 +0000
+Message-ID: <386983.c2697050007@nixpkgs.nixlore.dev>
 In-Reply-To: <386983@nixpkgs.nixlore.dev>
 References: <386983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386983/commits/0045eb1cdc3869b2d2341f000929a72e9a350228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386983#issuecomment-2697050007
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/onnxruntime/cuda-rdc.patch      | 22 +++++++++++++++++
- .../libraries/onnxruntime/default.nix         | 24 ++++++++++++-------
- 2 files changed, 38 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/development/libraries/onnxruntime/cuda-rdc.patch
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/onnxruntime/cuda-rdc.patch b/pkgs/development/libraries/onnxruntime/cuda-rdc.patch
-new file mode 100644
-index 000000000000..397a917ed632
---- /dev/null
-+++ b/pkgs/development/libraries/onnxruntime/cuda-rdc.patch
-@@ -0,0 +1,22 @@
-+diff --git a/cmake/onnxruntime_providers_cuda.cmake b/cmake/onnxruntime_providers_cuda.cmake
-+index 4f86717026118..3b0c14ea7c652 100644
-+--- a/cmake/onnxruntime_providers_cuda.cmake
-++++ b/cmake/onnxruntime_providers_cuda.cmake
-+@@ -158,6 +158,17 @@
-+       set(onnxruntime_NVCC_THREADS "1" CACHE STRING "Number of threads that NVCC can use for compilation.")
-+       target_compile_options(${target} PRIVATE "$<$<COMPILE_LANGUAGE:CUDA>:SHELL:--threads \"${onnxruntime_NVCC_THREADS}\">")
-+     endif()
-++
-++    # Since CUDA 12.8, compiling diagnostics become stricter
-++    if (CMAKE_CUDA_COMPILER_VERSION VERSION_GREATER_EQUAL 12.8)
-++      target_compile_options(${target} PRIVATE "$<$<COMPILE_LANGUAGE:CUDA>:--relocatable-device-code=true>")
-++      set_target_properties(${target} PROPERTIES CUDA_SEPARABLE_COMPILATION ON)
-++      if (MSVC)
-++        target_compile_options(${target} PRIVATE "$<$<COMPILE_LANGUAGE:CUDA>:SHELL:-Xcompiler /wd4505>")
-++      endif()
-++      # skip diagnosis error caused by cuda header files
-++      target_compile_options(${target} PRIVATE "$<$<COMPILE_LANGUAGE:CUDA>:--diag-suppress=221>")
-++    endif()
-+ 
-+     if (UNIX)
-+       target_compile_options(${target} PRIVATE "$<$<COMPILE_LANGUAGE:CUDA>:SHELL:-Xcompiler -Wno-reorder>"
-diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
-index 1f3c1144d8d3..55b7e1060b31 100644
---- a/pkgs/development/libraries/onnxruntime/default.nix
-+++ b/pkgs/development/libraries/onnxruntime/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , lib
- , fetchFromGitHub
-+, fetchpatch
- , Foundation
- , abseil-cpp_202407
- , cmake
-@@ -77,14 +78,8 @@ let
-   onnx = fetchFromGitHub {
-     owner = "onnx";
-     repo = "onnx";
--    tag = "v1.16.1";
--    hash = "sha256-+NmWoZDXNJ8YQIWlUXV+czHyI8UtJedu2VG+1aR5L7s=";
--    # Apply backport of https://github.com/onnx/onnx/pull/6195 from 1.17.0
--    postFetch = ''
--      pushd $out
--      patch -p1 < ${src}/cmake/patches/onnx/onnx.patch
--      popd
--    '';
-+    tag = "v1.17.0";
-+    hash = "sha256-9oORW0YlQ6SphqfbjcYb0dTlHc+1gzy9quH/Lj6By8Q=";
-   };
- 
-    cutlass = fetchFromGitHub {
-@@ -111,6 +106,17 @@ effectiveStdenv.mkDerivation rec {
-     # We apply the referenced 1064.patch ourselves to our nix dependency.
-     #  FIND_PACKAGE_ARGS for CUDA was added in https://github.com/microsoft/onnxruntime/commit/87744e5 so it might be possible to delete this patch after upgrading to 1.17.0
-     ./nvcc-gsl.patch
-+
-+    # Enable Relocatable Device Code (RDC) with CUDA 12.8
-+    # https://github.com/microsoft/onnxruntime/pull/23562
-+    ./cuda-rdc.patch
-+
-+    # Remove thrust::unary_function which is deprecated in later versions of CUDA
-+    # https://github.com/microsoft/onnxruntime/pull/23506
-+    (fetchpatch {
-+      url = "https://github.com/microsoft/onnxruntime/commit/e8eec94ecf8bb0f97f477ddee02006e209ec3ac7.patch";
-+      hash = "sha256-US6pGXMpDxyoAkXvILTdLVkEMFw+8Xi/SeNCMXde2Tg=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
-@@ -201,6 +207,8 @@ effectiveStdenv.mkDerivation rec {
-     (lib.cmakeFeature "onnxruntime_CUDNN_HOME" "${cudaPackages.cudnn}")
-     (lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES" cudaArchitecturesString)
-     (lib.cmakeFeature "onnxruntime_NVCC_THREADS" "1")
-+    # help nvlink to find libcudadevrt
-+    (lib.cmakeFeature "CMAKE_CUDA_FLAGS" "-L${cudaPackages.cuda_cudart.static}/lib")
-   ];
- 
-   env = lib.optionalAttrs effectiveStdenv.cc.isClang {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --skip-package-regex python313Packages.*`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 229 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- cudaPackages.cudnn_8_0
+- cudaPackages.cudnn_8_0.dev
+- cudaPackages.cudnn_8_0.lib
+- cudaPackages.cudnn_8_0.static
+- cudaPackages.cudnn_8_1
+- cudaPackages.cudnn_8_1.dev
+- cudaPackages.cudnn_8_1.lib
+- cudaPackages.cudnn_8_1.static
+- cudaPackages.cudnn_8_2
+- cudaPackages.cudnn_8_2.dev
+- cudaPackages.cudnn_8_2.lib
+- cudaPackages.cudnn_8_2.static
+- cudaPackages.cudnn_8_3
+- cudaPackages.cudnn_8_3.dev
+- cudaPackages.cudnn_8_3.lib
+- cudaPackages.cudnn_8_3.static
+- cudaPackages.cudnn_8_4
+- cudaPackages.cudnn_8_4.dev
+- cudaPackages.cudnn_8_4.lib
+- cudaPackages.cudnn_8_4.static
+- cudaPackages.cudnn_8_5
+- cudaPackages.cudnn_8_5.dev
+- cudaPackages.cudnn_8_5.lib
+- cudaPackages.cudnn_8_5.static
+- cudaPackages.cudnn_8_6
+- cudaPackages.cudnn_8_6.dev
+- cudaPackages.cudnn_8_6.lib
+- cudaPackages.cudnn_8_6.static
+- cudaPackages.cudnn_8_7
+- cudaPackages.cudnn_8_7.dev
+- cudaPackages.cudnn_8_7.lib
+- cudaPackages.cudnn_8_7.static
+- cudaPackages.cudnn_8_8
+- cudaPackages.cudnn_8_8.dev
+- cudaPackages.cudnn_8_8.lib
+- cudaPackages.cudnn_8_8.static
+- cudaPackages.cudnn_9_3
+- cudaPackages.cudnn_9_3.dev
+- cudaPackages.cudnn_9_3.lib
+- cudaPackages.cudnn_9_3.static
+- cudaPackages.nccl-tests
+- cudaPackages.nvidia_driver
+- cudaPackages.nvidia_driver.bin
+- cudaPackages.nvidia_driver.lib
+- cudaPackages.tensorrt_10_3
+- cudaPackages.tensorrt_10_3.bin
+- cudaPackages.tensorrt_10_3.dev
+- cudaPackages.tensorrt_10_3.lib
+- cudaPackages.tensorrt_10_3.python
+- cudaPackages.tensorrt_10_3.sample
+- cudaPackages.tensorrt_10_3.static
+- cudaPackages.tensorrt_8_0
+- cudaPackages.tensorrt_8_0.bin
+- cudaPackages.tensorrt_8_0.dev
+- cudaPackages.tensorrt_8_0.lib
+- cudaPackages.tensorrt_8_0.python
+- cudaPackages.tensorrt_8_0.sample
+- cudaPackages.tensorrt_8_0.static
+- cudaPackages.tensorrt_8_2
+- cudaPackages.tensorrt_8_2.bin
+- cudaPackages.tensorrt_8_2.dev
+- cudaPackages.tensorrt_8_2.lib
+- cudaPackages.tensorrt_8_2.python
+- cudaPackages.tensorrt_8_2.sample
+- cudaPackages.tensorrt_8_2.static
+- cudaPackages.tensorrt_8_4
+- cudaPackages.tensorrt_8_4.bin
+- cudaPackages.tensorrt_8_4.dev
+- cudaPackages.tensorrt_8_4.lib
+- cudaPackages.tensorrt_8_4.python
+- cudaPackages.tensorrt_8_4.sample
+- cudaPackages.tensorrt_8_4.static
+- cudaPackages.tensorrt_8_5
+- cudaPackages.tensorrt_8_5.bin
+- cudaPackages.tensorrt_8_5.dev
+- cudaPackages.tensorrt_8_5.lib
+- cudaPackages.tensorrt_8_5.python
+- cudaPackages.tensorrt_8_5.sample
+- cudaPackages.tensorrt_8_5.static
+- cudaPackages.tensorrt_8_6
+- cudaPackages.tensorrt_8_6.bin
+- cudaPackages.tensorrt_8_6.dev
+- cudaPackages.tensorrt_8_6.lib
+- cudaPackages.tensorrt_8_6.python
+- cudaPackages.tensorrt_8_6.sample
+- cudaPackages.tensorrt_8_6.static
+- hyprlandPlugins.hycov
+- hyprlandPlugins.hyprfocus
+- kdePackages.umbrello
+- kdePackages.umbrello.debug
+- kdePackages.umbrello.dev
+- kdePackages.umbrello.devtools
+- khoj
+- khoj.dist
+- linuxKernel.packages.linux_5_4_hardened.prl-tools
+- linuxKernel.packages.linux_6_12_hardened.can-isotp
+- linuxKernel.packages.linux_6_12_hardened.dddvb
+- linuxKernel.packages.linux_6_12_hardened.intel-speed-select
+- linuxKernel.packages.linux_6_12_hardened.isgx
+- linuxKernel.packages.linux_6_12_hardened.ivsc-driver
+- linuxKernel.packages.linux_6_12_hardened.ixgbevf
+- linuxKernel.packages.linux_6_12_hardened.mxu11x0
+- linuxKernel.packages.linux_6_12_hardened.ndiswrapper
+- linuxKernel.packages.linux_6_12_hardened.nvidiabl
+- linuxKernel.packages.linux_6_12_hardened.openafs
+- linuxKernel.packages.linux_6_12_hardened.phc-intel
+- linuxKernel.packages.linux_6_12_hardened.r8125
+- linuxKernel.packages.linux_6_12_hardened.r8168
+- linuxKernel.packages.linux_6_12_hardened.sysdig
+- linuxKernel.packages.linux_6_1_hardened.can-isotp
+- linuxKernel.packages.linux_6_1_hardened.intel-speed-select
+- linuxKernel.packages.linux_6_1_hardened.ipu6-drivers
+- linuxKernel.packages.linux_6_1_hardened.ixgbevf
+- linuxKernel.packages.linux_6_1_hardened.mxu11x0
+- linuxKernel.packages.linux_6_1_hardened.ndiswrapper
+- linuxKernel.packages.linux_6_1_hardened.nvidiabl
+- linuxKernel.packages.linux_6_1_hardened.openafs
+- linuxKernel.packages.linux_6_1_hardened.phc-intel
+- linuxKernel.packages.linux_6_1_hardened.r8125
+- linuxKernel.packages.linux_6_1_hardened.sysdig
+- linuxKernel.packages.linux_6_6_hardened.can-isotp
+- linuxKernel.packages.linux_6_6_hardened.dddvb
+- linuxKernel.packages.linux_6_6_hardened.intel-speed-select
+- linuxKernel.packages.linux_6_6_hardened.ipu6-drivers
+- linuxKernel.packages.linux_6_6_hardened.isgx
+- linuxKernel.packages.linux_6_6_hardened.ixgbevf
+- linuxKernel.packages.linux_6_6_hardened.mxu11x0
+- linuxKernel.packages.linux_6_6_hardened.ndiswrapper
+- linuxKernel.packages.linux_6_6_hardened.nvidiabl
+- linuxKernel.packages.linux_6_6_hardened.openafs
+- linuxKernel.packages.linux_6_6_hardened.phc-intel
+- linuxKernel.packages.linux_6_6_hardened.r8125
+- linuxKernel.packages.linux_6_6_hardened.sysdig
+- linuxKernel.packages.linux_hardened.can-isotp
+- linuxKernel.packages.linux_hardened.dddvb
+- linuxKernel.packages.linux_hardened.intel-speed-select
+- linuxKernel.packages.linux_hardened.isgx
+- linuxKernel.packages.linux_hardened.ivsc-driver
+- linuxKernel.packages.linux_hardened.ixgbevf
+- linuxKernel.packages.linux_hardened.mxu11x0
+- linuxKernel.packages.linux_hardened.ndiswrapper
+- linuxKernel.packages.linux_hardened.nvidiabl
+- linuxKernel.packages.linux_hardened.openafs
+- linuxKernel.packages.linux_hardened.phc-intel
+- linuxKernel.packages.linux_hardened.r8125
+- linuxKernel.packages.linux_hardened.r8168
+- linuxKernel.packages.linux_hardened.sysdig
+- linuxKernel.packages.linux_xanmod.can-isotp
+- linuxKernel.packages.linux_xanmod.dddvb
+- linuxKernel.packages.linux_xanmod.intel-speed-select
+- linuxKernel.packages.linux_xanmod.isgx
+- linuxKernel.packages.linux_xanmod.ivsc-driver
+- linuxKernel.packages.linux_xanmod.ixgbevf
+- linuxKernel.packages.linux_xanmod.mxu11x0
+- linuxKernel.packages.linux_xanmod.ndiswrapper
+- linuxKernel.packages.linux_xanmod.nvidiabl
+- linuxKernel.packages.linux_xanmod.phc-intel
+- linuxKernel.packages.linux_xanmod.r8125
+- linuxKernel.packages.linux_xanmod.r8168
+- linuxKernel.packages.linux_xanmod_latest.can-isotp
+- linuxKernel.packages.linux_xanmod_latest.dddvb
+- linuxKernel.packages.linux_xanmod_latest.intel-speed-select
+- linuxKernel.packages.linux_xanmod_latest.isgx
+- linuxKernel.packages.linux_xanmod_latest.ivsc-driver
+- linuxKernel.packages.linux_xanmod_latest.ixgbevf
+- linuxKernel.packages.linux_xanmod_latest.mxu11x0
+- linuxKernel.packages.linux_xanmod_latest.ndiswrapper
+- linuxKernel.packages.linux_xanmod_latest.nvidiabl
+- linuxKernel.packages.linux_xanmod_latest.phc-intel
+- linuxKernel.packages.linux_xanmod_latest.r8125
+- linuxKernel.packages.linux_xanmod_latest.r8168
+- linuxKernel.packages.linux_xanmod_stable.can-isotp
+- linuxKernel.packages.linux_xanmod_stable.dddvb
+- linuxKernel.packages.linux_xanmod_stable.intel-speed-select
+- linuxKernel.packages.linux_xanmod_stable.isgx
+- linuxKernel.packages.linux_xanmod_stable.ivsc-driver
+- linuxKernel.packages.linux_xanmod_stable.ixgbevf
+- linuxKernel.packages.linux_xanmod_stable.mxu11x0
+- linuxKernel.packages.linux_xanmod_stable.ndiswrapper
+- linuxKernel.packages.linux_xanmod_stable.nvidiabl
+- linuxKernel.packages.linux_xanmod_stable.phc-intel
+- linuxKernel.packages.linux_xanmod_stable.r8125
+- linuxKernel.packages.linux_xanmod_stable.r8168
+- magma-cuda
+- magma-cuda.test
+- piper-train
+- piper-train.dist
+- python312Packages.causal-conv1d
+- python312Packages.causal-conv1d.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.great-expectations
+- python312Packages.great-expectations.dist
+- python312Packages.haystack-ai
+- python312Packages.haystack-ai.dist
+- python312Packages.mamba-ssm
+- python312Packages.mamba-ssm.dist
+- python312Packages.objax
+- python312Packages.objax.dist
+- python312Packages.oryx
+- python312Packages.oryx.dist
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+- python312Packages.tf2onnx
+- python312Packages.tf2onnx.dist
+- python312Packages.torchWithRocm
+- python312Packages.torchWithRocm.cxxdev
+- python312Packages.torchWithRocm.dev
+- python312Packages.torchWithRocm.dist
+- python312Packages.torchWithRocm.lib
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+- python312Packages.vllm
+- python312Packages.vllm.dist
+- qubes-core-vchan-xen
+- rocmPackages.mivisionx
+- rocmPackages.mivisionx-cpu
+- rocmPackages.mivisionx-hip
+- rocmPackages_5.mivisionx
+- rocmPackages_5.mivisionx-cpu
+- rocmPackages_5.mivisionx-hip
+- rocmPackages_5.mivisionx-opencl
+- rset
+- vllm
+- vllm.dist
+
+  :fast_forward: 1 package blacklisted:
+
+- nixos-install-tools
+
+  :x: 219 packages failed to build:
+
+- aligator
+- aligator.doc
+- beets
+- beets-unstable
+- beets-unstable.dist
+- beets-unstable.doc
+- beets-unstable.man
+- beets.dist
+- beets.doc
+- beets.man
+- celeste
+- collabora-online
+- cudaPackages.cudatoolkit-legacy-runfile
+- cudaPackages.cudatoolkit-legacy-runfile.doc
+- cudaPackages.cudatoolkit-legacy-runfile.lib
+- cudaPackages.cutensor_1_3
+- cudaPackages.cutensor_1_3.dev
+- cudaPackages.cutensor_1_3.lib
+- cudaPackages.cutensor_1_3.static
+- cudaPackages.cutensor_1_4
+- cudaPackages.cutensor_1_4.dev
+- cudaPackages.cutensor_1_4.lib
+- cudaPackages.cutensor_1_4.static
+- cudaPackages.cutensor_1_5
+- cudaPackages.cutensor_1_5.dev
+- cudaPackages.cutensor_1_5.lib
+- cudaPackages.cutensor_1_5.static
+- cudaPackages.fabricmanager
+- cudaPackages.fabricmanager.bin
+- cudaPackages.fabricmanager.dev
+- cudaPackages.fabricmanager.lib
+- cudaPackages.imex
+- cudaPackages.nsight_compute
+- cudaPackages.nsight_systems
+- cudaPackages.nsight_systems.bin
+- curv
+- dbx
+- dbx.dist
+- dcgm
+- deco
+- digiham
+- discourse
+- discourseAllPlugins
+- eigenrand
+- exo
+- exo.dist
+- follow
+- goldendict-ng
+- google-clasp
+- gromacsCudaMpi
+- gromacsCudaMpi.dev
+- gromacsCudaMpi.man
+- home-assistant-component-tests.waqi
+- htcondor
+- i810switch
+- immich
+- iocsearcher (python312Packages.iocsearcher)
+- iocsearcher.dist (python312Packages.iocsearcher.dist)
+- kbibtex
+- kdeltachat
+- kiwix
+- kiwix-tools
+- libkiwix
+- librep
+- libzim
+- linuxKernel.packages.linux_hardened.asus-ec-sensors (linuxKernel.packages.linux_6_12_hardened.asus-ec-sensors)
+- linuxKernel.packages.linux_hardened.ax99100 (linuxKernel.packages.linux_6_12_hardened.ax99100)
+- linuxKernel.packages.linux_hardened.digimend (linuxKernel.packages.linux_6_12_hardened.digimend)
+- linuxKernel.packages.linux_hardened.fwts-efi-runtime (linuxKernel.packages.linux_6_12_hardened.fwts-efi-runtime)
+- linuxKernel.packages.linux_hardened.hid-tmff2 (linuxKernel.packages.linux_6_12_hardened.hid-tmff2)
+- linuxKernel.packages.linux_hardened.hyperv-daemons (linuxKernel.packages.linux_6_12_hardened.hyperv-daemons)
+- linuxKernel.packages.linux_hardened.ithc (linuxKernel.packages.linux_6_12_hardened.ithc)
+- linuxKernel.packages.linux_hardened.linux-gpib (linuxKernel.packages.linux_6_12_hardened.linux-gpib)
+- linuxKernel.packages.linux_hardened.liquidtux (linuxKernel.packages.linux_6_12_hardened.liquidtux)
+- linuxKernel.packages.linux_hardened.lttng-modules (linuxKernel.packages.linux_6_12_hardened.lttng-modules)
+- linuxKernel.packages.linux_hardened.mba6x_bl (linuxKernel.packages.linux_6_12_hardened.mba6x_bl)
+- linuxKernel.packages.linux_hardened.mbp2018-bridge-drv (linuxKernel.packages.linux_6_12_hardened.mbp2018-bridge-drv)
+- linuxKernel.packages.linux_hardened.mwprocapture (linuxKernel.packages.linux_6_12_hardened.mwprocapture)
+- linuxKernel.packages.linux_hardened.qc71_laptop (linuxKernel.packages.linux_6_12_hardened.qc71_laptop)
+- linuxKernel.packages.linux_hardened.rtl8189es (linuxKernel.packages.linux_6_12_hardened.rtl8189es)
+- linuxKernel.packages.linux_hardened.rtl8189fs (linuxKernel.packages.linux_6_12_hardened.rtl8189fs)
+- linuxKernel.packages.linux_hardened.rtl8192eu (linuxKernel.packages.linux_6_12_hardened.rtl8192eu)
+- linuxKernel.packages.linux_hardened.rtl8821au (linuxKernel.packages.linux_6_12_hardened.rtl8821au)
+- linuxKernel.packages.linux_hardened.shufflecake (linuxKernel.packages.linux_6_12_hardened.shufflecake)
+- linuxKernel.packages.linux_hardened.system76-acpi (linuxKernel.packages.linux_6_12_hardened.system76-acpi)
+- linuxKernel.packages.linux_hardened.v86d (linuxKernel.packages.linux_6_12_hardened.v86d)
+- linuxKernel.packages.linux_hardened.veikk-linux-driver (linuxKernel.packages.linux_6_12_hardened.veikk-linux-driver)
+- linuxKernel.packages.linux_6_1_hardened.dddvb
+- linuxKernel.packages.linux_6_1_hardened.hyperv-daemons
+- linuxKernel.packages.linux_6_1_hardened.mba6x_bl
+- linuxKernel.packages.linux_6_1_hardened.mbp2018-bridge-drv
+- linuxKernel.packages.linux_6_1_hardened.shufflecake
+- linuxKernel.packages.linux_6_1_hardened.tbs
+- linuxKernel.packages.linux_6_1_hardened.v86d
+- linuxKernel.packages.linux_6_6_hardened.hyperv-daemons
+- linuxKernel.packages.linux_6_6_hardened.lttng-modules
+- linuxKernel.packages.linux_6_6_hardened.mba6x_bl
+- linuxKernel.packages.linux_6_6_hardened.mbp2018-bridge-drv
+- linuxKernel.packages.linux_6_6_hardened.shufflecake
+- linuxKernel.packages.linux_6_6_hardened.system76-acpi
+- linuxKernel.packages.linux_6_6_hardened.v86d
+- linuxKernel.packages.linux_latest_libre.prl-tools
+- linuxKernel.packages.linux_libre.prl-tools
+- linuxKernel.packages.linux_xanmod.asus-ec-sensors (linuxKernel.packages.linux_xanmod_latest.asus-ec-sensors, linuxKernel.packages.linux_xanmod_stable.asus-ec-sensors)
+- linuxKernel.packages.linux_xanmod.ax99100 (linuxKernel.packages.linux_xanmod_latest.ax99100, linuxKernel.packages.linux_xanmod_stable.ax99100)
+- linuxKernel.packages.linux_xanmod.digimend (linuxKernel.packages.linux_xanmod_latest.digimend, linuxKernel.packages.linux_xanmod_stable.digimend)
+- linuxKernel.packages.linux_xanmod.fwts-efi-runtime (linuxKernel.packages.linux_xanmod_latest.fwts-efi-runtime, linuxKernel.packages.linux_xanmod_stable.fwts-efi-runtime)
+- linuxKernel.packages.linux_xanmod.hid-tmff2 (linuxKernel.packages.linux_xanmod_latest.hid-tmff2, linuxKernel.packages.linux_xanmod_stable.hid-tmff2)
+- linuxKernel.packages.linux_xanmod.hyperv-daemons (linuxKernel.packages.linux_xanmod_latest.hyperv-daemons, linuxKernel.packages.linux_xanmod_stable.hyperv-daemons)
+- linuxKernel.packages.linux_xanmod.ithc (linuxKernel.packages.linux_xanmod_latest.ithc, linuxKernel.packages.linux_xanmod_stable.ithc)
+- linuxKernel.packages.linux_xanmod.linux-gpib (linuxKernel.packages.linux_xanmod_latest.linux-gpib, linuxKernel.packages.linux_xanmod_stable.linux-gpib)
+- linuxKernel.packages.linux_xanmod.liquidtux (linuxKernel.packages.linux_xanmod_latest.liquidtux, linuxKernel.packages.linux_xanmod_stable.liquidtux)
+- linuxKernel.packages.linux_xanmod.lttng-modules (linuxKernel.packages.linux_xanmod_latest.lttng-modules, linuxKernel.packages.linux_xanmod_stable.lttng-modules)
+- linuxKernel.packages.linux_xanmod.mba6x_bl (linuxKernel.packages.linux_xanmod_latest.mba6x_bl, linuxKernel.packages.linux_xanmod_stable.mba6x_bl)
+- linuxKernel.packages.linux_xanmod.mbp2018-bridge-drv (linuxKernel.packages.linux_xanmod_latest.mbp2018-bridge-drv, linuxKernel.packages.linux_xanmod_stable.mbp2018-bridge-drv)
+- linuxKernel.packages.linux_xanmod.mwprocapture (linuxKernel.packages.linux_xanmod_latest.mwprocapture, linuxKernel.packages.linux_xanmod_stable.mwprocapture)
+- linuxKernel.packages.linux_xanmod.qc71_laptop (linuxKernel.packages.linux_xanmod_latest.qc71_laptop, linuxKernel.packages.linux_xanmod_stable.qc71_laptop)
+- linuxKernel.packages.linux_xanmod.rtl8189es (linuxKernel.packages.linux_xanmod_latest.rtl8189es, linuxKernel.packages.linux_xanmod_stable.rtl8189es)
+- linuxKernel.packages.linux_xanmod.rtl8189fs (linuxKernel.packages.linux_xanmod_latest.rtl8189fs, linuxKernel.packages.linux_xanmod_stable.rtl8189fs)
+- linuxKernel.packages.linux_xanmod.rtl8192eu (linuxKernel.packages.linux_xanmod_latest.rtl8192eu, linuxKernel.packages.linux_xanmod_stable.rtl8192eu)
+- linuxKernel.packages.linux_xanmod.rtl8821au (linuxKernel.packages.linux_xanmod_latest.rtl8821au, linuxKernel.packages.linux_xanmod_stable.rtl8821au)
+- linuxKernel.packages.linux_xanmod.shufflecake (linuxKernel.packages.linux_xanmod_latest.shufflecake, linuxKernel.packages.linux_xanmod_stable.shufflecake)
+- linuxKernel.packages.linux_xanmod.system76-acpi (linuxKernel.packages.linux_xanmod_latest.system76-acpi, linuxKernel.packages.linux_xanmod_stable.system76-acpi)
+- linuxKernel.packages.linux_xanmod.v86d (linuxKernel.packages.linux_xanmod_latest.v86d, linuxKernel.packages.linux_xanmod_stable.v86d)
+- linuxKernel.packages.linux_xanmod.veikk-linux-driver (linuxKernel.packages.linux_xanmod_latest.veikk-linux-driver, linuxKernel.packages.linux_xanmod_stable.veikk-linux-driver)
+- mathematica-cuda
+- mathematica-webdoc-cuda
+- mx-puppet-discord
+- obs-studio-plugins.obs-replay-source
+- ocamlPackages.arp
+- ocamlPackages.conduit-mirage
+- ocamlPackages.dns-certify
+- ocamlPackages.dns-cli
+- ocamlPackages.dns-client-mirage
+- ocamlPackages.dns-mirage
+- ocamlPackages.dns-resolver
+- ocamlPackages.dns-server
+- ocamlPackages.dns-stub
+- ocamlPackages.git-mirage
+- ocamlPackages.git-paf
+- ocamlPackages.git-unix
+- ocamlPackages.gluten-mirage
+- ocamlPackages.happy-eyeballs-mirage
+- ocamlPackages.http-mirage-client
+- ocamlPackages.irmin-git
+- ocamlPackages.irmin-graphql
+- ocamlPackages.irmin-mirage-git
+- ocamlPackages.irmin-mirage-graphql
+- ocamlPackages.letsencrypt-mirage
+- ocamlPackages.mimic-happy-eyeballs
+- ocamlPackages.mirage-nat
+- ocamlPackages.mirage-protocols
+- ocamlPackages.paf
+- ocamlPackages.paf-cohttp
+- ocamlPackages.plotkicadsch
+- ocamlPackages.tcpip
+- openwebrx
+- openwebrx.dist
+- otb
+- pacup
+- pacup.dist
+- papis (python312Packages.papis)
+- papis.dist (python312Packages.papis.dist)
+- pell
+- php81Packages.php-cs-fixer
+- php82Packages.php-cs-fixer
+- php83Packages.php-cs-fixer
+- php84Packages.php-cs-fixer
+- plasticity
+- prometheus-dcgm-exporter
+- prover9
+- proxsuite-nlp
+- proxsuite-nlp.doc
+- python312Packages.aligator
+- python312Packages.aligator.doc
+- python312Packages.ezyrb
+- python312Packages.ezyrb.dist
+- python312Packages.fairseq
+- python312Packages.fairseq.dist
+- python312Packages.flyingsquid
+- python312Packages.flyingsquid.dist
+- python312Packages.hikari-crescent
+- python312Packages.hikari-crescent.dist
+- python312Packages.notobuilder
+- python312Packages.notobuilder.dist
+- python312Packages.pgmpy
+- python312Packages.pgmpy.dist
+- python312Packages.proxsuite-nlp
+- python312Packages.proxsuite-nlp.doc
+- python312Packages.pydigiham
+- python312Packages.pydigiham.dist
+- python312Packages.pydmd
+- python312Packages.pydmd.dist
+- python312Packages.readabilipy
+- python312Packages.readabilipy.dist
+- python312Packages.scikit-tda
+- python312Packages.scikit-tda.dist
+- python312Packages.swisshydrodata
+- python312Packages.swisshydrodata.dist
+- python312Packages.tiny-cuda-nn
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python312Packages.umap-learn
+- python312Packages.umap-learn.dist
+- python312Packages.x-transformers
+- python312Packages.x-transformers.dist
+- rappel
+- rep-gtk
+- sawfish
+- scheme48
+- scsh
+- seagoat
+- seagoat.dist
+- sharedown
+- sitespeed-io
+- supergee
+- tuicam
+- usync
+- xgboostWithCuda
+
+  :white_check_mark: 2455 packages built:
+
+- OVMF
+- OVMF-cloud-hypervisor
+- OVMF-cloud-hypervisor.fd
+- OVMF.fd
+- OVMFFull
+- OVMFFull.fd
+- _1oom
+- _1oom.doc
+- _4d-minesweeper
+- a-keys-path
+- adaptivecppWithCuda
+- adminer
+- adwsteamgtk
+- affine
+- affine-bin
+- ags
+- aider-chat (python312Packages.aider-chat)
+- aider-chat.dist (python312Packages.aider-chat.dist)
+- air-formatter
+- akkoma-frontends.admin-fe
+- albert
+- alpaca
+- amdvlk
+- amnezia-vpn
+- antares
+- antimatter-dimensions
+- anytype
+- apacheHttpdPackages.subversion
+- apacheHttpdPackages.subversion.dev
+- apacheHttpdPackages.subversion.man
+- ape
+- apeClex
+- appium-inspector
+- appvm
+- arcanechat-tui
+- arcanechat-tui.dist
+- arduino-ci
+- arduino-cli
+- ares
+- argo-workflows
+- armTrustedFirmwareTools
+- audiobookshelf
+- aws-sam-cli
+- aws-sam-cli.dist
+- ayugram-desktop
+- azure-cli-extensions.rdbms-connect
+- azure-cli-extensions.rdbms-connect.dist
+- b3sum
+- backgroundremover
+- backgroundremover.dist
+- bacon
+- base16-builder
+- bigpemu
+- bilibili
+- bitwarden-desktop
+- bitwarden-directory-connector
+- bitwarden-directory-connector-cli
+- blockbench
+- bottles
+- bottles-unwrapped
+- breath-theme
+- bruno
+- bruno-cli
+- bs-manager
+- buildkite-agent
+- cabal2nix
+- camunda-modeler
+- cantor
+- caprine
+- cargo-expand
+- cargo-insta
+- cargo-modules
+- cargo-tarpaulin
+- catalyst-browser
+- cedar
+- chatblade
+- chatblade.dist
+- chatd
+- checkov
+- checkov.dist
+- cherry-studio
+- circt
+- circt.dev
+- circt.lib
+- clairvoyant
+- clash-verge-rev
+- claude-code
+- clever-tools
+- clifm
+- cmake-language-server
+- cmake-language-server.dist
+- collectd
+- colloid-kde
+- colloid-kde.sddm
+- commonsLogging
+- convmv
+- convmv.man
+- corepack_18
+- coroot-node-agent
+- cosmic-launcher
+- cosmic-session
+- cpm-cmake
+- craftos-pc
+- cri-o
+- cri-o-unwrapped
+- cri-o-unwrapped.man
+- cri-o.man
+- crystal-dock
+- cudaPackages.cuda_cccl
+- cudaPackages.cuda_cccl.dev
+- cudaPackages.cuda_cudart
+- cudaPackages.cuda_cudart.dev
+- cudaPackages.cuda_cudart.lib
+- cudaPackages.cuda_cudart.static
+- cudaPackages.cuda_cudart.stubs
+- cudaPackages.cuda_cuobjdump
+- cudaPackages.cuda_cuobjdump.bin
+- cudaPackages.cuda_cupti
+- cudaPackages.cuda_cupti.dev
+- cudaPackages.cuda_cupti.lib
+- cudaPackages.cuda_cupti.sample
+- cudaPackages.cuda_cupti.static
+- cudaPackages.cuda_cuxxfilt
+- cudaPackages.cuda_cuxxfilt.bin
+- cudaPackages.cuda_cuxxfilt.dev
+- cudaPackages.cuda_cuxxfilt.static
+- cudaPackages.cuda_demo_suite
+- cudaPackages.cuda_documentation
+- cudaPackages.cuda_gdb
+- cudaPackages.cuda_gdb.bin
+- cudaPackages.cuda_nsight
+- cudaPackages.cuda_nsight.bin
+- cudaPackages.cuda_nvcc
+- cudaPackages.cuda_nvcc.static
+- cudaPackages.cuda_nvdisasm
+- cudaPackages.cuda_nvdisasm.bin
+- cudaPackages.cuda_nvml_dev
+- cudaPackages.cuda_nvml_dev.dev
+- cudaPackages.cuda_nvml_dev.lib
+- cudaPackages.cuda_nvml_dev.static
+- cudaPackages.cuda_nvprof
+- cudaPackages.cuda_nvprof.bin
+- cudaPackages.cuda_nvprof.lib
+- cudaPackages.cuda_nvprune
+- cudaPackages.cuda_nvprune.bin
+- cudaPackages.cuda_nvrtc
+- cudaPackages.cuda_nvrtc.dev
+- cudaPackages.cuda_nvrtc.lib
+- cudaPackages.cuda_nvrtc.static
+- cudaPackages.cuda_nvtx
+- cudaPackages.cuda_nvtx.dev
+- cudaPackages.cuda_nvtx.lib
+- cudaPackages.cuda_nvvp
+- cudaPackages.cuda_nvvp.bin
+- cudaPackages.cuda_opencl
+- cudaPackages.cuda_opencl.dev
+- cudaPackages.cuda_opencl.lib
+- cudaPackages.cuda_profiler_api
+- cudaPackages.cuda_profiler_api.dev
+- cudaPackages.cuda_sandbox_dev
+- cudaPackages.cuda_sandbox_dev.dev
+- cudaPackages.cuda_sanitizer_api
+- cudaPackages.cudatoolkit
+- cudaPackages.cudnn (cudaPackages.cudnn_9_7)
+- cudaPackages.cudnn-frontend
+- cudaPackages.cudnn-frontend.legacy_samples
+- cudaPackages.cudnn-frontend.samples
+- cudaPackages.cudnn-frontend.tests
+- cudaPackages.cudnn.dev (cudaPackages.cudnn_9_7.dev)
+- cudaPackages.cudnn.lib (cudaPackages.cudnn_9_7.lib)
+- cudaPackages.cudnn.static (cudaPackages.cudnn_9_7.static)
+- cudaPackages.cudnn_8_9
+- cudaPackages.cudnn_8_9.dev
+- cudaPackages.cudnn_8_9.lib
+- cudaPackages.cudnn_8_9.static
+- cudaPackages.cutensor
+- cudaPackages.cutensor.dev
+- cudaPackages.cutensor.lib
+- cudaPackages.cutensor.static
+- cudaPackages.cutensor_1_6
+- cudaPackages.cutensor_1_6.dev
+- cudaPackages.cutensor_1_6.lib
+- cudaPackages.cutensor_1_6.static
+- cudaPackages.cutensor_1_7
+- cudaPackages.cutensor_1_7.dev
+- cudaPackages.cutensor_1_7.lib
+- cudaPackages.cutensor_1_7.static
+- cudaPackages.cutensor_2_0
+- cudaPackages.cutensor_2_0.dev
+- cudaPackages.cutensor_2_0.lib
+- cudaPackages.cutensor_2_0.static
+- cudaPackages.libcublas
+- cudaPackages.libcublas.dev
+- cudaPackages.libcublas.lib
+- cudaPackages.libcublas.static
+- cudaPackages.libcufft
+- cudaPackages.libcufft.dev
+- cudaPackages.libcufft.lib
+- cudaPackages.libcufft.static
+- cudaPackages.libcufile
+- cudaPackages.libcufile.dev
+- cudaPackages.libcufile.lib
+- cudaPackages.libcufile.static
+- cudaPackages.libcurand
+- cudaPackages.libcurand.dev
+- cudaPackages.libcurand.lib
+- cudaPackages.libcurand.static
+- cudaPackages.libcusolver
+- cudaPackages.libcusolver.dev
+- cudaPackages.libcusolver.lib
+- cudaPackages.libcusolver.static
+- cudaPackages.libcusparse
+- cudaPackages.libcusparse.dev
+- cudaPackages.libcusparse.lib
+- cudaPackages.libcusparse.static
+- cudaPackages.libnpp
+- cudaPackages.libnpp.dev
+- cudaPackages.libnpp.lib
+- cudaPackages.libnpp.static
+- cudaPackages.libnvfatbin
+- cudaPackages.libnvfatbin.dev
+- cudaPackages.libnvfatbin.lib
+- cudaPackages.libnvfatbin.static
+- cudaPackages.libnvidia_nscq
+- cudaPackages.libnvidia_nscq.lib
+- cudaPackages.libnvjitlink
+- cudaPackages.libnvjitlink.dev
+- cudaPackages.libnvjitlink.lib
+- cudaPackages.libnvjitlink.static
+- cudaPackages.libnvjpeg
+- cudaPackages.libnvjpeg.dev
+- cudaPackages.libnvjpeg.lib
+- cudaPackages.libnvjpeg.static
+- cudaPackages.libnvsdm
+- cudaPackages.libnvsdm.bin
+- cudaPackages.libnvsdm.dev
+- cudaPackages.libnvsdm.lib
+- cudaPackages.nccl
+- cudaPackages.nccl.dev
+- cudaPackages.nvidia_fs
+- cudaPackages.saxpy
+- cudaPackages.tensorrt (cudaPackages.tensorrt_10_8)
+- cudaPackages.tensorrt.bin (cudaPackages.tensorrt_10_8.bin)
+- cudaPackages.tensorrt.dev (cudaPackages.tensorrt_10_8.dev)
+- cudaPackages.tensorrt.lib (cudaPackages.tensorrt_10_8.lib)
+- cudaPackages.tensorrt.python (cudaPackages.tensorrt_10_8.python)
+- cudaPackages.tensorrt.sample (cudaPackages.tensorrt_10_8.sample)
+- cudaPackages.tensorrt.static (cudaPackages.tensorrt_10_8.static)
+- cwtch
+- cwtch-ui
+- cwtch-ui.debug
+- cwtch-ui.pubcache
+- dart-sass
+- dart-sass.pubcache
+- db-rest
+- dbgate
+- dcmtk
+- deltachat-desktop
+- deltachat-repl
+- deltachat-rpc-server
+- deltatouch
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- diffoscopeMinimal
+- diffoscopeMinimal.dist
+- diffoscopeMinimal.man
+- discord
+- docker-machine-kvm2
+- docling (python312Packages.docling)
+- docling.dist (python312Packages.docling.dist)
+- drawio
+- drawio-headless
+- driversi686Linux.amdvlk
+- drum-machine
+- easyocr (python312Packages.easyocr)
+- easyocr.dist (python312Packages.easyocr.dist)
+- edk2
+- edk2-uefi-shell
+- electron
+- electron-chromedriver
+- electron-chromedriver_32
+- electron-chromedriver_33
+- electron-fiddle
+- electron_32
+- electron_32-bin
+- electron_33
+- electron_33-bin
+- element-desktop
+- emacs30
+- emacs30-gtk3
+- emacs30-nox
+- emacs30-pgtk
+- ente-web
+- equibop
+- ets
+- faissWithCuda
+- faissWithCuda.dist
+- falkor
+- fastfetch
+- fastfetch.man
+- fcast-receiver
+- fclones
+- fdroidserver
+- fdroidserver.dist
+- feishin
+- filesender
+- flaca
+- flaci
+- flare-signal
+- flet-client-flutter
+- flet-client-flutter.debug
+- flet-client-flutter.pubcache
+- flexget
+- flexget.dist
+- flightgear
+- flutter_rust_bridge_codegen
+- fn-cli
+- frankenphp
+- freetube
+- fuse-archive
+- fx-cast-bridge
+- gajim
+- gajim.dist
+- gamescope
+- gamescope-wsi
+- gdlauncher-carbon
+- gemmi (python312Packages.gemmi)
+- geogebra6
+- getdp
+- gfn-electron
+- ghidra
+- ghidra-bin
+- ghidra-extensions.findcrypt
+- ghidra-extensions.ghidra-delinker-extension
+- ghidra-extensions.ghidra-golanganalyzerextension
+- ghidra-extensions.ghidraninja-ghidra-scripts
+- ghidra-extensions.gnudisassembler
+- ghidra-extensions.kaiju
+- ghidra-extensions.lightkeeper
+- ghidra-extensions.machinelearning
+- ghidra-extensions.ret-sync
+- ghidra-extensions.sleighdevtools
+- ghidra-extensions.wasm
+- git-branchstack
+- git-branchstack.dist
+- git-doc (git-doc.debug, git-doc.doc, gitFull.doc)
+- git-repo
+- git-revise (python312Packages.git-revise)
+- git-revise.dist (python312Packages.git-revise.dist)
+- gitFull
+- gitFull.debug
+- gitSVN
+- gitSVN.debug
+- gitSVN.doc
+- github-backup
+- github-backup.dist
+- gitify
+- gitlab
+- gitlab-ee
+- glamoroustoolkit
+- gnome-boxes
+- gnome-frog
+- gnucash
+- go-judge
+- godot3
+- godot3-debug-server
+- godot3-export-templates
+- godot3-headless
+- godot3-headless.dev
+- godot3-headless.man
+- godot3-mono
+- godot3-mono-debug-server
+- godot3-mono-export-templates
+- godot3-mono-headless
+- godot3-mono-headless.dev
+- godot3-mono-headless.man
+- godot3-mono-server
+- godot3-mono.dev
+- godot3-mono.man
+- godot3-server
+- godot3.dev
+- godot3.man
+- golink
+- goofcord
+- google-chat-linux
+- gpt4all-cuda
+- gpu-screen-recorder
+- gpu-screen-recorder-gtk
+- graphite-kde-theme
+- gridcoin-research
+- griffe (python312Packages.griffe)
+- griffe.dist (python312Packages.griffe.dist)
+- grimblast
+- guestfs-tools
+- gzdoom
+- gzdoom.doc
+- handbrake
+- hdrop
+- headset
+- heroic
+- heroic-unwrapped
+- hledger-utils (python312Packages.hledger-utils)
+- hledger-utils.dist (python312Packages.hledger-utils.dist)
+- home-assistant-component-tests.comelit
+- home-assistant-component-tests.elgato
+- home-assistant-component-tests.iaqualink
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.lastfm
+- home-assistant-component-tests.motion_blinds
+- home-assistant-component-tests.openai_conversation
+- home-assistant-component-tests.qbus
+- home-assistant-component-tests.withings
+- home-assistant-component-tests.wled
+- home-assistant-component-tests.wolflink
+- home-assistant-custom-components.localtuya
+- home-assistant-custom-components.midea_ac
+- home-assistant-custom-lovelace-modules.universal-remote-card
+- homer
+- httptoolkit
+- hydra
+- hydra.doc
+- hyprgraphics
+- hyprgraphics.dev
+- hyprland
+- hyprland.dev
+- hyprland.man
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hypr-dynamic-cursors
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprexpo
+- hyprlandPlugins.hyprgrass
+- hyprlandPlugins.hyprscroller
+- hyprlandPlugins.hyprspace
+- hyprlandPlugins.hyprsplit
+- hyprlandPlugins.hyprtrails
+- hyprlandPlugins.hyprwinwrap
+- hyprlock
+- hyprpaper
+- hyprshade
+- hyprshade.dist
+- hyprshot
+- ibus-engines.table-chinese
+- ikiwiki-full
+- imaginer
+- immich-machine-learning
+- immich-machine-learning.dist
+- ioq3-scion
+- ioquake3
+- iosevka
+- irust
+- isponsorblocktv
+- isponsorblocktv.dist
+- itch
+- jekyll
+- jellyfin-tui
+- jitsi-meet-electron
+- jjui
+- jrnl
+- jrnl.dist
+- jsonnet
+- jsonnet.doc
+- juju
+- kando
+- katagoTensorRT
+- katagoWithCuda
+- kdePackages.akonadi
+- kdePackages.akonadi-calendar
+- kdePackages.akonadi-calendar-tools
+- kdePackages.akonadi-calendar-tools.debug
+- kdePackages.akonadi-calendar-tools.dev
+- kdePackages.akonadi-calendar-tools.devtools
+- kdePackages.akonadi-calendar.debug
+- kdePackages.akonadi-calendar.dev
+- kdePackages.akonadi-calendar.devtools
+- kdePackages.akonadi-contacts
+- kdePackages.akonadi-contacts.debug
+- kdePackages.akonadi-contacts.dev
+- kdePackages.akonadi-contacts.devtools
+- kdePackages.akonadi-import-wizard
+- kdePackages.akonadi-import-wizard.debug
+- kdePackages.akonadi-import-wizard.dev
+- kdePackages.akonadi-import-wizard.devtools
+- kdePackages.akonadi-mime
+- kdePackages.akonadi-mime.debug
+- kdePackages.akonadi-mime.dev
+- kdePackages.akonadi-mime.devtools
+- kdePackages.akonadi-search
+- kdePackages.akonadi-search.debug
+- kdePackages.akonadi-search.dev
+- kdePackages.akonadi-search.devtools
+- kdePackages.akonadi.debug
+- kdePackages.akonadi.dev
+- kdePackages.akonadi.devtools
+- kdePackages.akonadiconsole
+- kdePackages.akonadiconsole.debug
+- kdePackages.akonadiconsole.dev
+- kdePackages.akonadiconsole.devtools
+- kdePackages.akregator
+- kdePackages.akregator.debug
+- kdePackages.akregator.dev
+- kdePackages.akregator.devtools
+- kdePackages.calendarsupport
+- kdePackages.calendarsupport.debug
+- kdePackages.calendarsupport.dev
+- kdePackages.calendarsupport.devtools
+- kdePackages.cantor
+- kdePackages.cantor.debug
+- kdePackages.cantor.dev
+- kdePackages.cantor.devtools
+- kdePackages.eventviews
+- kdePackages.eventviews.debug
+- kdePackages.eventviews.dev
+- kdePackages.eventviews.devtools
+- kdePackages.grantlee-editor
+- kdePackages.grantlee-editor.debug
+- kdePackages.grantlee-editor.dev
+- kdePackages.grantlee-editor.devtools
+- kdePackages.incidenceeditor
+- kdePackages.incidenceeditor.debug
+- kdePackages.incidenceeditor.dev
+- kdePackages.incidenceeditor.devtools
+- kdePackages.kaddressbook
+- kdePackages.kaddressbook.debug
+- kdePackages.kaddressbook.dev
+- kdePackages.kaddressbook.devtools
+- kdePackages.kalarm
+- kdePackages.kalarm.debug
+- kdePackages.kalarm.dev
+- kdePackages.kalarm.devtools
+- kdePackages.kalk
+- kdePackages.kalk.debug
+- kdePackages.kalk.dev
+- kdePackages.kalk.devtools
+- kdePackages.kdepim-addons
+- kdePackages.kdepim-addons.debug
+- kdePackages.kdepim-addons.dev
+- kdePackages.kdepim-addons.devtools
+- kdePackages.kdepim-runtime
+- kdePackages.kdepim-runtime.debug
+- kdePackages.kdepim-runtime.dev
+- kdePackages.kdepim-runtime.devtools
+- kdePackages.kdeplasma-addons
+- kdePackages.kdeplasma-addons.debug
+- kdePackages.kdeplasma-addons.dev
+- kdePackages.kdeplasma-addons.devtools
+- kdePackages.kdev-php
+- kdePackages.kdev-php.debug
+- kdePackages.kdev-php.dev
+- kdePackages.kdev-php.devtools
+- kdePackages.kdev-python
+- kdePackages.kdev-python.debug
+- kdePackages.kdev-python.dev
+- kdePackages.kdev-python.devtools
+- kdePackages.kdevelop
+- kdePackages.kdevelop.debug
+- kdePackages.kdevelop.dev
+- kdePackages.kdevelop.devtools
+- kdePackages.kgpg
+- kdePackages.kgpg.debug
+- kdePackages.kgpg.dev
+- kdePackages.kgpg.devtools
+- kdePackages.kleopatra
+- kdePackages.kleopatra.debug
+- kdePackages.kleopatra.dev
+- kdePackages.kleopatra.devtools
+- kdePackages.kmail
+- kdePackages.kmail-account-wizard
+- kdePackages.kmail-account-wizard.debug
+- kdePackages.kmail-account-wizard.dev
+- kdePackages.kmail-account-wizard.devtools
+- kdePackages.kmail.debug
+- kdePackages.kmail.dev
+- kdePackages.kmail.devtools
+- kdePackages.kontact
+- kdePackages.kontact.debug
+- kdePackages.kontact.dev
+- kdePackages.kontact.devtools
+- kdePackages.korganizer
+- kdePackages.korganizer.debug
+- kdePackages.korganizer.dev
+- kdePackages.korganizer.devtools
+- kdePackages.libgravatar
+- kdePackages.libgravatar.debug
+- kdePackages.libgravatar.dev
+- kdePackages.libgravatar.devtools
+- kdePackages.libksieve
+- kdePackages.libksieve.debug
+- kdePackages.libksieve.dev
+- kdePackages.libksieve.devtools
+- kdePackages.mailcommon
+- kdePackages.mailcommon.debug
+- kdePackages.mailcommon.dev
+- kdePackages.mailcommon.devtools
+- kdePackages.mailimporter
+- kdePackages.mailimporter.debug
+- kdePackages.mailimporter.dev
+- kdePackages.mailimporter.devtools
+- kdePackages.mbox-importer
+- kdePackages.mbox-importer.debug
+- kdePackages.mbox-importer.dev
+- kdePackages.mbox-importer.devtools
+- kdePackages.merkuro
+- kdePackages.merkuro.debug
+- kdePackages.merkuro.dev
+- kdePackages.merkuro.devtools
+- kdePackages.messagelib
+- kdePackages.messagelib.debug
+- kdePackages.messagelib.dev
+- kdePackages.messagelib.devtools
+- kdePackages.pim-data-exporter
+- kdePackages.pim-data-exporter.debug
+- kdePackages.pim-data-exporter.dev
+- kdePackages.pim-data-exporter.devtools
+- kdePackages.pim-sieve-editor
+- kdePackages.pim-sieve-editor.debug
+- kdePackages.pim-sieve-editor.dev
+- kdePackages.pim-sieve-editor.devtools
+- kdePackages.pimcommon
+- kdePackages.pimcommon.debug
+- kdePackages.pimcommon.dev
+- kdePackages.pimcommon.devtools
+- kdePackages.plasma-browser-integration
+- kdePackages.plasma-browser-integration.debug
+- kdePackages.plasma-browser-integration.dev
+- kdePackages.plasma-browser-integration.devtools
+- kdePackages.plasma-desktop
+- kdePackages.plasma-desktop.debug
+- kdePackages.plasma-desktop.dev
+- kdePackages.plasma-desktop.devtools
+- kdePackages.plasma-mobile
+- kdePackages.plasma-mobile.debug
+- kdePackages.plasma-mobile.dev
+- kdePackages.plasma-mobile.devtools
+- kdePackages.plasma-pa
+- kdePackages.plasma-pa.debug
+- kdePackages.plasma-pa.dev
+- kdePackages.plasma-pa.devtools
+- kdePackages.plasma-workspace
+- kdePackages.plasma-workspace.debug
+- kdePackages.plasma-workspace.dev
+- kdePackages.plasma-workspace.devtools
+- kdePackages.powerdevil
+- kdePackages.powerdevil.debug
+- kdePackages.powerdevil.dev
+- kdePackages.powerdevil.devtools
+- kdePackages.step
+- kdePackages.step.debug
+- kdePackages.step.dev
+- kdePackages.step.devtools
+- kdePackages.zanshin
+- kdePackages.zanshin.debug
+- kdePackages.zanshin.dev
+- kdePackages.zanshin.devtools
+- kdesvn
+- kitex
+- koboldcpp
+- komikku
+- koodo-reader
+- kuro
+- labplot
+- lacus
+- lacus.dist
+- langgraph-cli (python312Packages.langgraph-cli)
+- langgraph-cli.dist (python312Packages.langgraph-cli.dist)
+- latte-dock
+- layan-kde
+- ldeep
+- ldeep.dist
+- legcord
+- lemmy-ui
+- libblake3
+- libdeltachat
+- libguestfs
+- libguestfs-with-appliance
+- libguestfs-with-appliance.guestfsd
+- libguestfs.guestfsd
+- libqalculate
+- libqalculate.dev
+- libqalculate.doc
+- librealsenseWithCuda
+- librealsenseWithCuda.dev
+- librenms
+- libretranslate (python312Packages.libretranslate)
+- libretranslate.dist (python312Packages.libretranslate.dist)
+- libretro-shaders-slang
+- libsForQt5.applet-window-appmenu
+- libsForQt5.bismuth
+- libsForQt5.kde-cli-tools
+- libsForQt5.kdeplasma-addons
+- libsForQt5.kdev-php
+- libsForQt5.kdev-python
+- libsForQt5.kdevelop
+- libsForQt5.kdevelop-unwrapped
+- libsForQt5.khotkeys
+- libsForQt5.khotkeys.bin
+- libsForQt5.khotkeys.dev
+- libsForQt5.kinfocenter
+- libsForQt5.kmenuedit
+- libsForQt5.krohnkite
+- libsForQt5.kwin-dynamic-workspaces
+- libsForQt5.kwin-tiling
+- libsForQt5.kzones
+- libsForQt5.parachute
+- libsForQt5.plasma-bigscreen
+- libsForQt5.plasma-browser-integration
+- libsForQt5.plasma-desktop
+- libsForQt5.plasma-disks
+- libsForQt5.plasma-disks.bin
+- libsForQt5.plasma-disks.dev
+- libsForQt5.plasma-mobile
+- libsForQt5.plasma-remotecontrollers
+- libsForQt5.plasma-workspace
+- libsForQt5.plasma-workspace.dev
+- libsForQt5.powerdevil
+- libsForQt5.systemsettings
+- libsForQt5.systemsettings.bin
+- libsForQt5.systemsettings.dev
+- libsForQt5.xdg-desktop-portal-kde
+- libvirt
+- libvirt-glib
+- libvirt-glib.dev
+- libvirt-glib.devdoc
+- libvmi
+- libvmi.dev
+- libvmi.lib
+- lightburn
+- lighthouse-steamvr
+- lightly-boehs
+- lightly-qt
+- limine
+- limine.dev
+- limine.doc
+- limine.man
+- linuxKernel.kernels.linux_hardened (linuxKernel.kernels.linux_6_12_hardened)
+- linuxKernel.kernels.linux_hardened.dev (linuxKernel.kernels.linux_6_12_hardened.dev)
+- linuxKernel.kernels.linux_6_1_hardened
+- linuxKernel.kernels.linux_6_1_hardened.dev
+- linuxKernel.kernels.linux_6_6_hardened
+- linuxKernel.kernels.linux_6_6_hardened.dev
+- linuxKernel.kernels.linux_testing
+- linuxKernel.kernels.linux_testing.dev
+- linuxKernel.kernels.linux_xanmod (linuxKernel.kernels.linux_xanmod_latest, linuxKernel.kernels.linux_xanmod_stable)
+- linuxKernel.kernels.linux_xanmod.dev (linuxKernel.kernels.linux_xanmod_latest.dev, linuxKernel.kernels.linux_xanmod_stable.dev)
+- linuxKernel.packages.linux_5_10.prl-tools
+- linuxKernel.packages.linux_5_10_hardened.prl-tools
+- linuxKernel.packages.linux_5_15.prl-tools
+- linuxKernel.packages.linux_5_15_hardened.prl-tools
+- linuxKernel.packages.linux_5_4.prl-tools
+- linuxKernel.packages.linux_6_1.prl-tools
+- linuxKernel.packages.linux_6_11.prl-tools
+- linuxKernel.packages.linux_6_11_hardened.prl-tools
+- linuxKernel.packages.linux_6_12.prl-tools
+- linuxKernel.packages.linux_hardened.acpi_call (linuxKernel.packages.linux_6_12_hardened.acpi_call)
+- linuxKernel.packages.linux_hardened.ajantv2 (linuxKernel.packages.linux_6_12_hardened.ajantv2)
+- linuxKernel.packages.linux_hardened.akvcam (linuxKernel.packages.linux_6_12_hardened.akvcam)
+- linuxKernel.packages.linux_hardened.amneziawg (linuxKernel.packages.linux_6_12_hardened.amneziawg)
+- linuxKernel.packages.linux_hardened.apfs (linuxKernel.packages.linux_6_12_hardened.apfs)
+- linuxKernel.packages.linux_hardened.asus-wmi-sensors (linuxKernel.packages.linux_6_12_hardened.asus-wmi-sensors)
+- linuxKernel.packages.linux_hardened.batman_adv (linuxKernel.packages.linux_6_12_hardened.batman_adv)
+- linuxKernel.packages.linux_hardened.bbswitch (linuxKernel.packages.linux_6_12_hardened.bbswitch)
+- linuxKernel.packages.linux_hardened.broadcom_sta (linuxKernel.packages.linux_6_12_hardened.broadcom_sta)
+- linuxKernel.packages.linux_hardened.ch9344 (linuxKernel.packages.linux_6_12_hardened.ch9344)
+- linuxKernel.packages.linux_hardened.chipsec (linuxKernel.packages.linux_6_12_hardened.chipsec)
+- linuxKernel.packages.linux_hardened.chipsec.dist (linuxKernel.packages.linux_6_12_hardened.chipsec.dist)
+- linuxKernel.packages.linux_hardened.corefreq (linuxKernel.packages.linux_6_12_hardened.corefreq)
+- linuxKernel.packages.linux_hardened.cpupower (linuxKernel.packages.linux_6_12_hardened.cpupower)
+- linuxKernel.packages.linux_hardened.cryptodev (linuxKernel.packages.linux_6_12_hardened.cryptodev)
+- linuxKernel.packages.linux_hardened.ddcci-driver (linuxKernel.packages.linux_6_12_hardened.ddcci-driver)
+- linuxKernel.packages.linux_hardened.decklink (linuxKernel.packages.linux_6_12_hardened.decklink)
+- linuxKernel.packages.linux_hardened.deepin-anything-module (linuxKernel.packages.linux_6_12_hardened.deepin-anything-module)
+- linuxKernel.packages.linux_hardened.dpdk-kmods (linuxKernel.packages.linux_6_12_hardened.dpdk-kmods)
+- linuxKernel.packages.linux_hardened.drbd (linuxKernel.packages.linux_6_12_hardened.drbd)
+- linuxKernel.packages.linux_hardened.ena (linuxKernel.packages.linux_6_12_hardened.ena)
+- linuxKernel.packages.linux_hardened.evdi (linuxKernel.packages.linux_6_12_hardened.evdi)
+- linuxKernel.packages.linux_hardened.facetimehd (linuxKernel.packages.linux_6_12_hardened.facetimehd)
+- linuxKernel.packages.linux_hardened.fanout (linuxKernel.packages.linux_6_12_hardened.fanout)
+- linuxKernel.packages.linux_hardened.framework-laptop-kmod (linuxKernel.packages.linux_6_12_hardened.framework-laptop-kmod)
+- linuxKernel.packages.linux_hardened.gasket (linuxKernel.packages.linux_6_12_hardened.gasket)
+- linuxKernel.packages.linux_hardened.gcadapter-oc-kmod (linuxKernel.packages.linux_6_12_hardened.gcadapter-oc-kmod)
+- linuxKernel.packages.linux_hardened.hid-ite8291r3 (linuxKernel.packages.linux_6_12_hardened.hid-ite8291r3)
+- linuxKernel.packages.linux_hardened.hid-t150 (linuxKernel.packages.linux_6_12_hardened.hid-t150)
+- linuxKernel.packages.linux_hardened.hpuefi-mod (linuxKernel.packages.linux_6_12_hardened.hpuefi-mod)
+- linuxKernel.packages.linux_hardened.hyperv-daemons.bin (linuxKernel.packages.linux_6_12_hardened.hyperv-daemons.bin)
+- linuxKernel.packages.linux_hardened.hyperv-daemons.lib (linuxKernel.packages.linux_6_12_hardened.hyperv-daemons.lib)
+- linuxKernel.packages.linux_hardened.iio-utils (linuxKernel.packages.linux_6_12_hardened.iio-utils)
+- linuxKernel.packages.linux_hardened.ipu6-drivers (linuxKernel.packages.linux_6_12_hardened.ipu6-drivers)
+- linuxKernel.packages.linux_hardened.it87 (linuxKernel.packages.linux_6_12_hardened.it87)
+- linuxKernel.packages.linux_hardened.jool (linuxKernel.packages.linux_6_12_hardened.jool)
+- linuxKernel.packages.linux_hardened.kvmfr (linuxKernel.packages.linux_6_12_hardened.kvmfr)
+- linuxKernel.packages.linux_hardened.lenovo-legion-module (linuxKernel.packages.linux_6_12_hardened.lenovo-legion-module)
+- linuxKernel.packages.linux_hardened.lkrg (linuxKernel.packages.linux_6_12_hardened.lkrg)
+- linuxKernel.packages.linux_hardened.msi-ec (linuxKernel.packages.linux_6_12_hardened.msi-ec)
+- linuxKernel.packages.linux_hardened.mstflint_access (linuxKernel.packages.linux_6_12_hardened.mstflint_access)
+- linuxKernel.packages.linux_hardened.nct6687d (linuxKernel.packages.linux_6_12_hardened.nct6687d)
+- linuxKernel.packages.linux_hardened.netatop (linuxKernel.packages.linux_6_12_hardened.netatop)
+- linuxKernel.packages.linux_hardened.new-lg4ff (linuxKernel.packages.linux_6_12_hardened.new-lg4ff)
+- linuxKernel.packages.linux_hardened.nullfs (linuxKernel.packages.linux_6_12_hardened.nullfs)
+- linuxKernel.packages.linux_hardened.nvidia_x11 (linuxKernel.packages.linux_6_12_hardened.nvidia_x11)
+- linuxKernel.packages.linux_hardened.nvidia_x11.bin (linuxKernel.packages.linux_6_12_hardened.nvidia_x11.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11.firmware (linuxKernel.packages.linux_6_12_hardened.nvidia_x11.firmware)
+- linuxKernel.packages.linux_hardened.nvidia_x11.lib32 (linuxKernel.packages.linux_6_12_hardened.nvidia_x11.lib32)
+- linuxKernel.packages.linux_hardened.nvidia_x11_beta_open (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_beta_open)
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy535 (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_legacy535)
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy535.bin (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_legacy535.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy535.firmware (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_legacy535.firmware)
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy535.lib32 (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_legacy535.lib32)
+- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta)
+- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta.firmware)
+- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta.lib32)
+- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta_open)
+- linuxKernel.packages.linux_hardened.nxp-pn5xx (linuxKernel.packages.linux_6_12_hardened.nxp-pn5xx)
+- linuxKernel.packages.linux_hardened.openrazer (linuxKernel.packages.linux_6_12_hardened.openrazer)
+- linuxKernel.packages.linux_hardened.opensnitch-ebpf (linuxKernel.packages.linux_6_12_hardened.opensnitch-ebpf)
+- linuxKernel.packages.linux_hardened.perf (linuxKernel.packages.linux_6_12_hardened.perf)
+- linuxKernel.packages.linux_hardened.perf.debug (linuxKernel.packages.linux_6_12_hardened.perf.debug)
+- linuxKernel.packages.linux_hardened.ply (linuxKernel.packages.linux_6_12_hardened.ply)
+- linuxKernel.packages.linux_hardened.prl-tools (linuxKernel.packages.linux_6_12_hardened.prl-tools)
+- linuxKernel.packages.linux_hardened.rr-zen_workaround (linuxKernel.packages.linux_6_12_hardened.rr-zen_workaround)
+- linuxKernel.packages.linux_hardened.rtl8188eus-aircrack (linuxKernel.packages.linux_6_12_hardened.rtl8188eus-aircrack)
+- linuxKernel.packages.linux_hardened.rtl8723ds (linuxKernel.packages.linux_6_12_hardened.rtl8723ds)
+- linuxKernel.packages.linux_hardened.rtl8812au (linuxKernel.packages.linux_6_12_hardened.rtl8812au)
+- linuxKernel.packages.linux_hardened.rtl8814au (linuxKernel.packages.linux_6_12_hardened.rtl8814au)
+- linuxKernel.packages.linux_hardened.rtl8821ce (linuxKernel.packages.linux_6_12_hardened.rtl8821ce)
+- linuxKernel.packages.linux_hardened.rtl8821cu (linuxKernel.packages.linux_6_12_hardened.rtl8821cu)
+- linuxKernel.packages.linux_hardened.rtl8852au (linuxKernel.packages.linux_6_12_hardened.rtl8852au)
+- linuxKernel.packages.linux_hardened.rtl8852bu (linuxKernel.packages.linux_6_12_hardened.rtl8852bu)
+- linuxKernel.packages.linux_hardened.rtl88x2bu (linuxKernel.packages.linux_6_12_hardened.rtl88x2bu)
+- linuxKernel.packages.linux_hardened.rtl88xxau-aircrack (linuxKernel.packages.linux_6_12_hardened.rtl88xxau-aircrack)
+- linuxKernel.packages.linux_hardened.rtw88 (linuxKernel.packages.linux_6_12_hardened.rtw88)
+- linuxKernel.packages.linux_hardened.rust-out-of-tree-module (linuxKernel.packages.linux_6_12_hardened.rust-out-of-tree-module)
+- linuxKernel.packages.linux_hardened.ryzen-smu (linuxKernel.packages.linux_6_12_hardened.ryzen-smu)
+- linuxKernel.packages.linux_hardened.shufflecake.bin (linuxKernel.packages.linux_6_12_hardened.shufflecake.bin)
+- linuxKernel.packages.linux_hardened.system76 (linuxKernel.packages.linux_6_12_hardened.system76)
+- linuxKernel.packages.linux_hardened.system76-io (linuxKernel.packages.linux_6_12_hardened.system76-io)
+- linuxKernel.packages.linux_hardened.systemtap (linuxKernel.packages.linux_6_12_hardened.systemtap)
+- linuxKernel.packages.linux_hardened.tbs (linuxKernel.packages.linux_6_12_hardened.tbs)
+- linuxKernel.packages.linux_hardened.tmon (linuxKernel.packages.linux_6_12_hardened.tmon)
+- linuxKernel.packages.linux_hardened.tp_smapi (linuxKernel.packages.linux_6_12_hardened.tp_smapi)
+- linuxKernel.packages.linux_hardened.trelay (linuxKernel.packages.linux_6_12_hardened.trelay)
+- linuxKernel.packages.linux_hardened.tsme-test (linuxKernel.packages.linux_6_12_hardened.tsme-test)
+- linuxKernel.packages.linux_hardened.turbostat (linuxKernel.packages.linux_6_12_hardened.turbostat)
+- linuxKernel.packages.linux_hardened.tuxedo-drivers (linuxKernel.packages.linux_6_12_hardened.tuxedo-drivers)
+- linuxKernel.packages.linux_hardened.universal-pidff (linuxKernel.packages.linux_6_12_hardened.universal-pidff)
+- linuxKernel.packages.linux_hardened.usbip (linuxKernel.packages.linux_6_12_hardened.usbip)
+- linuxKernel.packages.linux_hardened.v4l2loopback (linuxKernel.packages.linux_6_12_hardened.v4l2loopback)
+- linuxKernel.packages.linux_hardened.v4l2loopback.bin (linuxKernel.packages.linux_6_12_hardened.v4l2loopback.bin)
+- linuxKernel.packages.linux_hardened.vendor-reset (linuxKernel.packages.linux_6_12_hardened.vendor-reset)
+- linuxKernel.packages.linux_hardened.vhba (linuxKernel.packages.linux_6_12_hardened.vhba)
+- linuxKernel.packages.linux_hardened.virtio_vmmci (linuxKernel.packages.linux_6_12_hardened.virtio_vmmci)
+- linuxKernel.packages.linux_hardened.virtualbox (linuxKernel.packages.linux_6_12_hardened.virtualbox)
+- linuxKernel.packages.linux_hardened.virtualboxGuestAdditions (linuxKernel.packages.linux_6_12_hardened.virtualboxGuestAdditions)
+- linuxKernel.packages.linux_hardened.vmm_clock (linuxKernel.packages.linux_6_12_hardened.vmm_clock)
+- linuxKernel.packages.linux_hardened.vmware (linuxKernel.packages.linux_6_12_hardened.vmware)
+- linuxKernel.packages.linux_hardened.x86_energy_perf_policy (linuxKernel.packages.linux_6_12_hardened.x86_energy_perf_policy)
+- linuxKernel.packages.linux_hardened.xone (linuxKernel.packages.linux_6_12_hardened.xone)
+- linuxKernel.packages.linux_hardened.xpadneo (linuxKernel.packages.linux_6_12_hardened.xpadneo)
+- linuxKernel.packages.linux_hardened.yt6801 (linuxKernel.packages.linux_6_12_hardened.yt6801)
+- linuxKernel.packages.linux_hardened.zenergy (linuxKernel.packages.linux_6_12_hardened.zenergy)
+- linuxKernel.packages.linux_hardened.zenpower (linuxKernel.packages.linux_6_12_hardened.zenpower)
+- linuxKernel.packages.linux_hardened.zfs_2_2 (linuxKernel.packages.linux_6_12_hardened.zfs_2_2)
+- linuxKernel.packages.linux_hardened.zfs_2_3 (linuxKernel.packages.linux_6_12_hardened.zfs_2_3, linuxKernel.packages.linux_hardened.zfs_unstable)
+- linuxKernel.packages.linux_6_13.prl-tools
+- linuxKernel.packages.linux_6_1_hardened.acpi_call
+- linuxKernel.packages.linux_6_1_hardened.ajantv2
+- linuxKernel.packages.linux_6_1_hardened.akvcam
+- linuxKernel.packages.linux_6_1_hardened.amneziawg
+- linuxKernel.packages.linux_6_1_hardened.apfs
+- linuxKernel.packages.linux_6_1_hardened.asus-ec-sensors
+- linuxKernel.packages.linux_6_1_hardened.asus-wmi-sensors
+- linuxKernel.packages.linux_6_1_hardened.ax99100
+- linuxKernel.packages.linux_6_1_hardened.batman_adv
+- linuxKernel.packages.linux_6_1_hardened.bbswitch
+- linuxKernel.packages.linux_6_1_hardened.broadcom_sta
+- linuxKernel.packages.linux_6_1_hardened.ch9344
+- linuxKernel.packages.linux_6_1_hardened.chipsec
+- linuxKernel.packages.linux_6_1_hardened.chipsec.dist
+- linuxKernel.packages.linux_6_1_hardened.corefreq
+- linuxKernel.packages.linux_6_1_hardened.cpupower
+- linuxKernel.packages.linux_6_1_hardened.cryptodev
+- linuxKernel.packages.linux_6_1_hardened.ddcci-driver
+- linuxKernel.packages.linux_6_1_hardened.decklink
+- linuxKernel.packages.linux_6_1_hardened.deepin-anything-module
+- linuxKernel.packages.linux_6_1_hardened.digimend
+- linuxKernel.packages.linux_6_1_hardened.dpdk-kmods
+- linuxKernel.packages.linux_6_1_hardened.drbd
+- linuxKernel.packages.linux_6_1_hardened.ena
+- linuxKernel.packages.linux_6_1_hardened.evdi
+- linuxKernel.packages.linux_6_1_hardened.facetimehd
+- linuxKernel.packages.linux_6_1_hardened.fanout
+- linuxKernel.packages.linux_6_1_hardened.framework-laptop-kmod
+- linuxKernel.packages.linux_6_1_hardened.fwts-efi-runtime
+- linuxKernel.packages.linux_6_1_hardened.gasket
+- linuxKernel.packages.linux_6_1_hardened.gcadapter-oc-kmod
+- linuxKernel.packages.linux_6_1_hardened.hid-ite8291r3
+- linuxKernel.packages.linux_6_1_hardened.hid-t150
+- linuxKernel.packages.linux_6_1_hardened.hid-tmff2
+- linuxKernel.packages.linux_6_1_hardened.hpuefi-mod
+- linuxKernel.packages.linux_6_1_hardened.hyperv-daemons.bin
+- linuxKernel.packages.linux_6_1_hardened.hyperv-daemons.lib
+- linuxKernel.packages.linux_6_1_hardened.iio-utils
+- linuxKernel.packages.linux_6_1_hardened.isgx
+- linuxKernel.packages.linux_6_1_hardened.it87
+- linuxKernel.packages.linux_6_1_hardened.ithc
+- linuxKernel.packages.linux_6_1_hardened.ivsc-driver
+- linuxKernel.packages.linux_6_1_hardened.jool
+- linuxKernel.packages.linux_6_1_hardened.kvmfr
+- linuxKernel.packages.linux_6_1_hardened.lenovo-legion-module
+- linuxKernel.packages.linux_6_1_hardened.linux-gpib
+- linuxKernel.packages.linux_6_1_hardened.liquidtux
+- linuxKernel.packages.linux_6_1_hardened.lkrg
+- linuxKernel.packages.linux_6_1_hardened.lttng-modules
+- linuxKernel.packages.linux_6_1_hardened.msi-ec
+- linuxKernel.packages.linux_6_1_hardened.mstflint_access
+- linuxKernel.packages.linux_6_1_hardened.mwprocapture
+- linuxKernel.packages.linux_6_1_hardened.nct6687d
+- linuxKernel.packages.linux_6_1_hardened.netatop
+- linuxKernel.packages.linux_6_1_hardened.new-lg4ff
+- linuxKernel.packages.linux_6_1_hardened.nullfs
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy535
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy535.bin
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy535.firmware
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy535.lib32
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_6_1_hardened.nxp-pn5xx
+- linuxKernel.packages.linux_6_1_hardened.openrazer
+- linuxKernel.packages.linux_6_1_hardened.opensnitch-ebpf
+- linuxKernel.packages.linux_6_1_hardened.perf
+- linuxKernel.packages.linux_6_1_hardened.perf.debug
+- linuxKernel.packages.linux_6_1_hardened.ply
+- linuxKernel.packages.linux_6_1_hardened.prl-tools
+- linuxKernel.packages.linux_6_1_hardened.qc71_laptop
+- linuxKernel.packages.linux_6_1_hardened.r8168
+- linuxKernel.packages.linux_6_1_hardened.rr-zen_workaround
+- linuxKernel.packages.linux_6_1_hardened.rtl8188eus-aircrack
+- linuxKernel.packages.linux_6_1_hardened.rtl8189es
+- linuxKernel.packages.linux_6_1_hardened.rtl8189fs
+- linuxKernel.packages.linux_6_1_hardened.rtl8192eu
+- linuxKernel.packages.linux_6_1_hardened.rtl8723ds
+- linuxKernel.packages.linux_6_1_hardened.rtl8812au
+- linuxKernel.packages.linux_6_1_hardened.rtl8814au
+- linuxKernel.packages.linux_6_1_hardened.rtl8821au
+- linuxKernel.packages.linux_6_1_hardened.rtl8821ce
+- linuxKernel.packages.linux_6_1_hardened.rtl8821cu
+- linuxKernel.packages.linux_6_1_hardened.rtl8852au
+- linuxKernel.packages.linux_6_1_hardened.rtl8852bu
+- linuxKernel.packages.linux_6_1_hardened.rtl88x2bu
+- linuxKernel.packages.linux_6_1_hardened.rtl88xxau-aircrack
+- linuxKernel.packages.linux_6_1_hardened.rtw88
+- linuxKernel.packages.linux_6_1_hardened.ryzen-smu
+- linuxKernel.packages.linux_6_1_hardened.shufflecake.bin
+- linuxKernel.packages.linux_6_1_hardened.system76
+- linuxKernel.packages.linux_6_1_hardened.system76-acpi
+- linuxKernel.packages.linux_6_1_hardened.system76-io
+- linuxKernel.packages.linux_6_1_hardened.systemtap
+- linuxKernel.packages.linux_6_1_hardened.tmon
+- linuxKernel.packages.linux_6_1_hardened.tp_smapi
+- linuxKernel.packages.linux_6_1_hardened.trelay
+- linuxKernel.packages.linux_6_1_hardened.tsme-test
+- linuxKernel.packages.linux_6_1_hardened.turbostat
+- linuxKernel.packages.linux_6_1_hardened.tuxedo-drivers
+- linuxKernel.packages.linux_6_1_hardened.universal-pidff
+- linuxKernel.packages.linux_6_1_hardened.usbip
+- linuxKernel.packages.linux_6_1_hardened.v4l2loopback
+- linuxKernel.packages.linux_6_1_hardened.v4l2loopback.bin
+- linuxKernel.packages.linux_6_1_hardened.veikk-linux-driver
+- linuxKernel.packages.linux_6_1_hardened.vendor-reset
+- linuxKernel.packages.linux_6_1_hardened.vhba
+- linuxKernel.packages.linux_6_1_hardened.virtio_vmmci
+- linuxKernel.packages.linux_6_1_hardened.virtualbox
+- linuxKernel.packages.linux_6_1_hardened.virtualboxGuestAdditions
+- linuxKernel.packages.linux_6_1_hardened.vmm_clock
+- linuxKernel.packages.linux_6_1_hardened.vmware
+- linuxKernel.packages.linux_6_1_hardened.x86_energy_perf_policy
+- linuxKernel.packages.linux_6_1_hardened.xone
+- linuxKernel.packages.linux_6_1_hardened.xpadneo
+- linuxKernel.packages.linux_6_1_hardened.yt6801
+- linuxKernel.packages.linux_6_1_hardened.zenergy
+- linuxKernel.packages.linux_6_1_hardened.zenpower
+- linuxKernel.packages.linux_6_1_hardened.zfs_2_2
+- linuxKernel.packages.linux_6_1_hardened.zfs_2_3 (linuxKernel.packages.linux_6_1_hardened.zfs_unstable)
+- linuxKernel.packages.linux_6_6.prl-tools
+- linuxKernel.packages.linux_6_6_hardened.acpi_call
+- linuxKernel.packages.linux_6_6_hardened.ajantv2
+- linuxKernel.packages.linux_6_6_hardened.akvcam
+- linuxKernel.packages.linux_6_6_hardened.amneziawg
+- linuxKernel.packages.linux_6_6_hardened.apfs
+- linuxKernel.packages.linux_6_6_hardened.asus-ec-sensors
+- linuxKernel.packages.linux_6_6_hardened.asus-wmi-sensors
+- linuxKernel.packages.linux_6_6_hardened.ax99100
+- linuxKernel.packages.linux_6_6_hardened.batman_adv
+- linuxKernel.packages.linux_6_6_hardened.bbswitch
+- linuxKernel.packages.linux_6_6_hardened.broadcom_sta
+- linuxKernel.packages.linux_6_6_hardened.ch9344
+- linuxKernel.packages.linux_6_6_hardened.chipsec
+- linuxKernel.packages.linux_6_6_hardened.chipsec.dist
+- linuxKernel.packages.linux_6_6_hardened.corefreq
+- linuxKernel.packages.linux_6_6_hardened.cpupower
+- linuxKernel.packages.linux_6_6_hardened.cryptodev
+- linuxKernel.packages.linux_6_6_hardened.ddcci-driver
+- linuxKernel.packages.linux_6_6_hardened.decklink
+- linuxKernel.packages.linux_6_6_hardened.deepin-anything-module
+- linuxKernel.packages.linux_6_6_hardened.digimend
+- linuxKernel.packages.linux_6_6_hardened.dpdk-kmods
+- linuxKernel.packages.linux_6_6_hardened.drbd
+- linuxKernel.packages.linux_6_6_hardened.ena
+- linuxKernel.packages.linux_6_6_hardened.evdi
+- linuxKernel.packages.linux_6_6_hardened.facetimehd
+- linuxKernel.packages.linux_6_6_hardened.fanout
+- linuxKernel.packages.linux_6_6_hardened.framework-laptop-kmod
+- linuxKernel.packages.linux_6_6_hardened.fwts-efi-runtime
+- linuxKernel.packages.linux_6_6_hardened.gasket
+- linuxKernel.packages.linux_6_6_hardened.gcadapter-oc-kmod
+- linuxKernel.packages.linux_6_6_hardened.hid-ite8291r3
+- linuxKernel.packages.linux_6_6_hardened.hid-t150
+- linuxKernel.packages.linux_6_6_hardened.hid-tmff2
+- linuxKernel.packages.linux_6_6_hardened.hpuefi-mod
+- linuxKernel.packages.linux_6_6_hardened.hyperv-daemons.bin
+- linuxKernel.packages.linux_6_6_hardened.hyperv-daemons.lib
+- linuxKernel.packages.linux_6_6_hardened.iio-utils
+- linuxKernel.packages.linux_6_6_hardened.it87
+- linuxKernel.packages.linux_6_6_hardened.ithc
+- linuxKernel.packages.linux_6_6_hardened.ivsc-driver
+- linuxKernel.packages.linux_6_6_hardened.jool
+- linuxKernel.packages.linux_6_6_hardened.kvmfr
+- linuxKernel.packages.linux_6_6_hardened.lenovo-legion-module
+- linuxKernel.packages.linux_6_6_hardened.linux-gpib
+- linuxKernel.packages.linux_6_6_hardened.liquidtux
+- linuxKernel.packages.linux_6_6_hardened.lkrg
+- linuxKernel.packages.linux_6_6_hardened.msi-ec
+- linuxKernel.packages.linux_6_6_hardened.mstflint_access
+- linuxKernel.packages.linux_6_6_hardened.mwprocapture
+- linuxKernel.packages.linux_6_6_hardened.nct6687d
+- linuxKernel.packages.linux_6_6_hardened.netatop
+- linuxKernel.packages.linux_6_6_hardened.new-lg4ff
+- linuxKernel.packages.linux_6_6_hardened.nullfs
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_legacy535
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_legacy535.bin
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_legacy535.firmware
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_legacy535.lib32
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_6_6_hardened.nxp-pn5xx
+- linuxKernel.packages.linux_6_6_hardened.openrazer
+- linuxKernel.packages.linux_6_6_hardened.opensnitch-ebpf
+- linuxKernel.packages.linux_6_6_hardened.perf
+- linuxKernel.packages.linux_6_6_hardened.perf.debug
+- linuxKernel.packages.linux_6_6_hardened.ply
+- linuxKernel.packages.linux_6_6_hardened.prl-tools
+- linuxKernel.packages.linux_6_6_hardened.qc71_laptop
+- linuxKernel.packages.linux_6_6_hardened.r8168
+- linuxKernel.packages.linux_6_6_hardened.rr-zen_workaround
+- linuxKernel.packages.linux_6_6_hardened.rtl8188eus-aircrack
+- linuxKernel.packages.linux_6_6_hardened.rtl8189es
+- linuxKernel.packages.linux_6_6_hardened.rtl8189fs
+- linuxKernel.packages.linux_6_6_hardened.rtl8192eu
+- linuxKernel.packages.linux_6_6_hardened.rtl8723ds
+- linuxKernel.packages.linux_6_6_hardened.rtl8812au
+- linuxKernel.packages.linux_6_6_hardened.rtl8814au
+- linuxKernel.packages.linux_6_6_hardened.rtl8821au
+- linuxKernel.packages.linux_6_6_hardened.rtl8821ce
+- linuxKernel.packages.linux_6_6_hardened.rtl8821cu
+- linuxKernel.packages.linux_6_6_hardened.rtl8852au
+- linuxKernel.packages.linux_6_6_hardened.rtl8852bu
+- linuxKernel.packages.linux_6_6_hardened.rtl88x2bu
+- linuxKernel.packages.linux_6_6_hardened.rtl88xxau-aircrack
+- linuxKernel.packages.linux_6_6_hardened.rtw88
+- linuxKernel.packages.linux_6_6_hardened.ryzen-smu
+- linuxKernel.packages.linux_6_6_hardened.shufflecake.bin
+- linuxKernel.packages.linux_6_6_hardened.system76
+- linuxKernel.packages.linux_6_6_hardened.system76-io
+- linuxKernel.packages.linux_6_6_hardened.systemtap
+- linuxKernel.packages.linux_6_6_hardened.tbs
+- linuxKernel.packages.linux_6_6_hardened.tmon
+- linuxKernel.packages.linux_6_6_hardened.tp_smapi
+- linuxKernel.packages.linux_6_6_hardened.trelay
+- linuxKernel.packages.linux_6_6_hardened.tsme-test
+- linuxKernel.packages.linux_6_6_hardened.turbostat
+- linuxKernel.packages.linux_6_6_hardened.tuxedo-drivers
+- linuxKernel.packages.linux_6_6_hardened.universal-pidff
+- linuxKernel.packages.linux_6_6_hardened.usbip
+- linuxKernel.packages.linux_6_6_hardened.v4l2loopback
+- linuxKernel.packages.linux_6_6_hardened.v4l2loopback.bin
+- linuxKernel.packages.linux_6_6_hardened.veikk-linux-driver
+- linuxKernel.packages.linux_6_6_hardened.vendor-reset
+- linuxKernel.packages.linux_6_6_hardened.vhba
+- linuxKernel.packages.linux_6_6_hardened.virtio_vmmci
+- linuxKernel.packages.linux_6_6_hardened.virtualbox
+- linuxKernel.packages.linux_6_6_hardened.virtualboxGuestAdditions
+- linuxKernel.packages.linux_6_6_hardened.vmm_clock
+- linuxKernel.packages.linux_6_6_hardened.vmware
+- linuxKernel.packages.linux_6_6_hardened.x86_energy_perf_policy
+- linuxKernel.packages.linux_6_6_hardened.xone
+- linuxKernel.packages.linux_6_6_hardened.xpadneo
+- linuxKernel.packages.linux_6_6_hardened.yt6801
+- linuxKernel.packages.linux_6_6_hardened.zenergy
+- linuxKernel.packages.linux_6_6_hardened.zenpower
+- linuxKernel.packages.linux_6_6_hardened.zfs_2_2
+- linuxKernel.packages.linux_6_6_hardened.zfs_2_3 (linuxKernel.packages.linux_6_6_hardened.zfs_unstable)
+- linuxKernel.packages.linux_lqx.prl-tools
+- linuxKernel.packages.linux_xanmod.acpi_call (linuxKernel.packages.linux_xanmod_latest.acpi_call, linuxKernel.packages.linux_xanmod_stable.acpi_call)
+- linuxKernel.packages.linux_xanmod.ajantv2 (linuxKernel.packages.linux_xanmod_latest.ajantv2, linuxKernel.packages.linux_xanmod_stable.ajantv2)
+- linuxKernel.packages.linux_xanmod.akvcam (linuxKernel.packages.linux_xanmod_latest.akvcam, linuxKernel.packages.linux_xanmod_stable.akvcam)
+- linuxKernel.packages.linux_xanmod.amneziawg (linuxKernel.packages.linux_xanmod_latest.amneziawg, linuxKernel.packages.linux_xanmod_stable.amneziawg)
+- linuxKernel.packages.linux_xanmod.apfs (linuxKernel.packages.linux_xanmod_latest.apfs, linuxKernel.packages.linux_xanmod_stable.apfs)
+- linuxKernel.packages.linux_xanmod.asus-wmi-sensors (linuxKernel.packages.linux_xanmod_latest.asus-wmi-sensors, linuxKernel.packages.linux_xanmod_stable.asus-wmi-sensors)
+- linuxKernel.packages.linux_xanmod.batman_adv (linuxKernel.packages.linux_xanmod_latest.batman_adv, linuxKernel.packages.linux_xanmod_stable.batman_adv)
+- linuxKernel.packages.linux_xanmod.bbswitch (linuxKernel.packages.linux_xanmod_latest.bbswitch, linuxKernel.packages.linux_xanmod_stable.bbswitch)
+- linuxKernel.packages.linux_xanmod.broadcom_sta (linuxKernel.packages.linux_xanmod_latest.broadcom_sta, linuxKernel.packages.linux_xanmod_stable.broadcom_sta)
+- linuxKernel.packages.linux_xanmod.ch9344 (linuxKernel.packages.linux_xanmod_latest.ch9344, linuxKernel.packages.linux_xanmod_stable.ch9344)
+- linuxKernel.packages.linux_xanmod.chipsec (linuxKernel.packages.linux_xanmod_latest.chipsec, linuxKernel.packages.linux_xanmod_stable.chipsec)
+- linuxKernel.packages.linux_xanmod.chipsec.dist (linuxKernel.packages.linux_xanmod_latest.chipsec.dist, linuxKernel.packages.linux_xanmod_stable.chipsec.dist)
+- linuxKernel.packages.linux_xanmod.corefreq (linuxKernel.packages.linux_xanmod_latest.corefreq, linuxKernel.packages.linux_xanmod_stable.corefreq)
+- linuxKernel.packages.linux_xanmod.cpupower (linuxKernel.packages.linux_xanmod_latest.cpupower, linuxKernel.packages.linux_xanmod_stable.cpupower)
+- linuxKernel.packages.linux_xanmod.cryptodev (linuxKernel.packages.linux_xanmod_latest.cryptodev, linuxKernel.packages.linux_xanmod_stable.cryptodev)
+- linuxKernel.packages.linux_xanmod.ddcci-driver (linuxKernel.packages.linux_xanmod_latest.ddcci-driver, linuxKernel.packages.linux_xanmod_stable.ddcci-driver)
+- linuxKernel.packages.linux_xanmod.decklink (linuxKernel.packages.linux_xanmod_latest.decklink, linuxKernel.packages.linux_xanmod_stable.decklink)
+- linuxKernel.packages.linux_xanmod.deepin-anything-module (linuxKernel.packages.linux_xanmod_latest.deepin-anything-module, linuxKernel.packages.linux_xanmod_stable.deepin-anything-module)
+- linuxKernel.packages.linux_xanmod.dpdk-kmods (linuxKernel.packages.linux_xanmod_latest.dpdk-kmods, linuxKernel.packages.linux_xanmod_stable.dpdk-kmods)
+- linuxKernel.packages.linux_xanmod.drbd (linuxKernel.packages.linux_xanmod_latest.drbd, linuxKernel.packages.linux_xanmod_stable.drbd)
+- linuxKernel.packages.linux_xanmod.ena (linuxKernel.packages.linux_xanmod_latest.ena, linuxKernel.packages.linux_xanmod_stable.ena)
+- linuxKernel.packages.linux_xanmod.evdi (linuxKernel.packages.linux_xanmod_latest.evdi, linuxKernel.packages.linux_xanmod_stable.evdi)
+- linuxKernel.packages.linux_xanmod.facetimehd (linuxKernel.packages.linux_xanmod_latest.facetimehd, linuxKernel.packages.linux_xanmod_stable.facetimehd)
+- linuxKernel.packages.linux_xanmod.fanout (linuxKernel.packages.linux_xanmod_latest.fanout, linuxKernel.packages.linux_xanmod_stable.fanout)
+- linuxKernel.packages.linux_xanmod.framework-laptop-kmod (linuxKernel.packages.linux_xanmod_latest.framework-laptop-kmod, linuxKernel.packages.linux_xanmod_stable.framework-laptop-kmod)
+- linuxKernel.packages.linux_xanmod.gasket (linuxKernel.packages.linux_xanmod_latest.gasket, linuxKernel.packages.linux_xanmod_stable.gasket)
+- linuxKernel.packages.linux_xanmod.gcadapter-oc-kmod (linuxKernel.packages.linux_xanmod_latest.gcadapter-oc-kmod, linuxKernel.packages.linux_xanmod_stable.gcadapter-oc-kmod)
+- linuxKernel.packages.linux_xanmod.hid-ite8291r3 (linuxKernel.packages.linux_xanmod_latest.hid-ite8291r3, linuxKernel.packages.linux_xanmod_stable.hid-ite8291r3)
+- linuxKernel.packages.linux_xanmod.hid-t150 (linuxKernel.packages.linux_xanmod_latest.hid-t150, linuxKernel.packages.linux_xanmod_stable.hid-t150)
+- linuxKernel.packages.linux_xanmod.hpuefi-mod (linuxKernel.packages.linux_xanmod_latest.hpuefi-mod, linuxKernel.packages.linux_xanmod_stable.hpuefi-mod)
+- linuxKernel.packages.linux_xanmod.hyperv-daemons.bin (linuxKernel.packages.linux_xanmod_latest.hyperv-daemons.bin, linuxKernel.packages.linux_xanmod_stable.hyperv-daemons.bin)
+- linuxKernel.packages.linux_xanmod.hyperv-daemons.lib (linuxKernel.packages.linux_xanmod_latest.hyperv-daemons.lib, linuxKernel.packages.linux_xanmod_stable.hyperv-daemons.lib)
+- linuxKernel.packages.linux_xanmod.iio-utils (linuxKernel.packages.linux_xanmod_latest.iio-utils, linuxKernel.packages.linux_xanmod_stable.iio-utils)
+- linuxKernel.packages.linux_xanmod.ipu6-drivers (linuxKernel.packages.linux_xanmod_latest.ipu6-drivers, linuxKernel.packages.linux_xanmod_stable.ipu6-drivers)
+- linuxKernel.packages.linux_xanmod.it87 (linuxKernel.packages.linux_xanmod_latest.it87, linuxKernel.packages.linux_xanmod_stable.it87)
+- linuxKernel.packages.linux_xanmod.jool (linuxKernel.packages.linux_xanmod_latest.jool, linuxKernel.packages.linux_xanmod_stable.jool)
+- linuxKernel.packages.linux_xanmod.kvmfr (linuxKernel.packages.linux_xanmod_latest.kvmfr, linuxKernel.packages.linux_xanmod_stable.kvmfr)
+- linuxKernel.packages.linux_xanmod.lenovo-legion-module (linuxKernel.packages.linux_xanmod_latest.lenovo-legion-module, linuxKernel.packages.linux_xanmod_stable.lenovo-legion-module)
+- linuxKernel.packages.linux_xanmod.lkrg (linuxKernel.packages.linux_xanmod_latest.lkrg, linuxKernel.packages.linux_xanmod_stable.lkrg)
+- linuxKernel.packages.linux_xanmod.msi-ec (linuxKernel.packages.linux_xanmod_latest.msi-ec, linuxKernel.packages.linux_xanmod_stable.msi-ec)
+- linuxKernel.packages.linux_xanmod.mstflint_access (linuxKernel.packages.linux_xanmod_latest.mstflint_access, linuxKernel.packages.linux_xanmod_stable.mstflint_access)
+- linuxKernel.packages.linux_xanmod.nct6687d (linuxKernel.packages.linux_xanmod_latest.nct6687d, linuxKernel.packages.linux_xanmod_stable.nct6687d)
+- linuxKernel.packages.linux_xanmod.netatop (linuxKernel.packages.linux_xanmod_latest.netatop, linuxKernel.packages.linux_xanmod_stable.netatop)
+- linuxKernel.packages.linux_xanmod.new-lg4ff (linuxKernel.packages.linux_xanmod_latest.new-lg4ff, linuxKernel.packages.linux_xanmod_stable.new-lg4ff)
+- linuxKernel.packages.linux_xanmod.nullfs (linuxKernel.packages.linux_xanmod_latest.nullfs, linuxKernel.packages.linux_xanmod_stable.nullfs)
+- linuxKernel.packages.linux_xanmod.nvidia_x11 (linuxKernel.packages.linux_xanmod_latest.nvidia_x11, linuxKernel.packages.linux_xanmod_stable.nvidia_x11)
+- linuxKernel.packages.linux_xanmod.nvidia_x11.bin (linuxKernel.packages.linux_xanmod_latest.nvidia_x11.bin, linuxKernel.packages.linux_xanmod_stable.nvidia_x11.bin)
+- linuxKernel.packages.linux_xanmod.nvidia_x11.firmware (linuxKernel.packages.linux_xanmod_latest.nvidia_x11.firmware, linuxKernel.packages.linux_xanmod_stable.nvidia_x11.firmware)
+- linuxKernel.packages.linux_xanmod.nvidia_x11.lib32 (linuxKernel.packages.linux_xanmod_latest.nvidia_x11.lib32, linuxKernel.packages.linux_xanmod_stable.nvidia_x11.lib32)
+- linuxKernel.packages.linux_xanmod.nvidia_x11_beta_open (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta_open, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta_open)
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy535 (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy535, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy535)
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy535.bin (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy535.bin, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy535.bin)
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy535.firmware (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy535.firmware, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy535.firmware)
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy535.lib32 (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy535.lib32, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy535.lib32)
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta)
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.bin, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.bin)
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.firmware, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.firmware)
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.lib32, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.lib32)
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta_open, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta_open)
+- linuxKernel.packages.linux_xanmod.nxp-pn5xx (linuxKernel.packages.linux_xanmod_latest.nxp-pn5xx, linuxKernel.packages.linux_xanmod_stable.nxp-pn5xx)
+- linuxKernel.packages.linux_xanmod.openafs (linuxKernel.packages.linux_xanmod_latest.openafs, linuxKernel.packages.linux_xanmod_stable.openafs)
+- linuxKernel.packages.linux_xanmod.openrazer (linuxKernel.packages.linux_xanmod_latest.openrazer, linuxKernel.packages.linux_xanmod_stable.openrazer)
+- linuxKernel.packages.linux_xanmod.opensnitch-ebpf (linuxKernel.packages.linux_xanmod_latest.opensnitch-ebpf, linuxKernel.packages.linux_xanmod_stable.opensnitch-ebpf)
+- linuxKernel.packages.linux_xanmod.perf (linuxKernel.packages.linux_xanmod_latest.perf, linuxKernel.packages.linux_xanmod_stable.perf)
+- linuxKernel.packages.linux_xanmod.perf.debug (linuxKernel.packages.linux_xanmod_latest.perf.debug, linuxKernel.packages.linux_xanmod_stable.perf.debug)
+- linuxKernel.packages.linux_xanmod.ply (linuxKernel.packages.linux_xanmod_latest.ply, linuxKernel.packages.linux_xanmod_stable.ply)
+- linuxKernel.packages.linux_xanmod.prl-tools (linuxKernel.packages.linux_xanmod_latest.prl-tools, linuxKernel.packages.linux_xanmod_stable.prl-tools)
+- linuxKernel.packages.linux_xanmod.rr-zen_workaround (linuxKernel.packages.linux_xanmod_latest.rr-zen_workaround, linuxKernel.packages.linux_xanmod_stable.rr-zen_workaround)
+- linuxKernel.packages.linux_xanmod.rtl8188eus-aircrack (linuxKernel.packages.linux_xanmod_latest.rtl8188eus-aircrack, linuxKernel.packages.linux_xanmod_stable.rtl8188eus-aircrack)
+- linuxKernel.packages.linux_xanmod.rtl8723ds (linuxKernel.packages.linux_xanmod_latest.rtl8723ds, linuxKernel.packages.linux_xanmod_stable.rtl8723ds)
+- linuxKernel.packages.linux_xanmod.rtl8812au (linuxKernel.packages.linux_xanmod_latest.rtl8812au, linuxKernel.packages.linux_xanmod_stable.rtl8812au)
+- linuxKernel.packages.linux_xanmod.rtl8814au (linuxKernel.packages.linux_xanmod_latest.rtl8814au, linuxKernel.packages.linux_xanmod_stable.rtl8814au)
+- linuxKernel.packages.linux_xanmod.rtl8821ce (linuxKernel.packages.linux_xanmod_latest.rtl8821ce, linuxKernel.packages.linux_xanmod_stable.rtl8821ce)
+- linuxKernel.packages.linux_xanmod.rtl8821cu (linuxKernel.packages.linux_xanmod_latest.rtl8821cu, linuxKernel.packages.linux_xanmod_stable.rtl8821cu)
+- linuxKernel.packages.linux_xanmod.rtl8852au (linuxKernel.packages.linux_xanmod_latest.rtl8852au, linuxKernel.packages.linux_xanmod_stable.rtl8852au)
+- linuxKernel.packages.linux_xanmod.rtl8852bu (linuxKernel.packages.linux_xanmod_latest.rtl8852bu, linuxKernel.packages.linux_xanmod_stable.rtl8852bu)
+- linuxKernel.packages.linux_xanmod.rtl88x2bu (linuxKernel.packages.linux_xanmod_latest.rtl88x2bu, linuxKernel.packages.linux_xanmod_stable.rtl88x2bu)
+- linuxKernel.packages.linux_xanmod.rtl88xxau-aircrack (linuxKernel.packages.linux_xanmod_latest.rtl88xxau-aircrack, linuxKernel.packages.linux_xanmod_stable.rtl88xxau-aircrack)
+- linuxKernel.packages.linux_xanmod.rtw88 (linuxKernel.packages.linux_xanmod_latest.rtw88, linuxKernel.packages.linux_xanmod_stable.rtw88)
+- linuxKernel.packages.linux_xanmod.rust-out-of-tree-module (linuxKernel.packages.linux_xanmod_latest.rust-out-of-tree-module, linuxKernel.packages.linux_xanmod_stable.rust-out-of-tree-module)
+- linuxKernel.packages.linux_xanmod.ryzen-smu (linuxKernel.packages.linux_xanmod_latest.ryzen-smu, linuxKernel.packages.linux_xanmod_stable.ryzen-smu)
+- linuxKernel.packages.linux_xanmod.shufflecake.bin (linuxKernel.packages.linux_xanmod_latest.shufflecake.bin, linuxKernel.packages.linux_xanmod_stable.shufflecake.bin)
+- linuxKernel.packages.linux_xanmod.sysdig (linuxKernel.packages.linux_xanmod_latest.sysdig, linuxKernel.packages.linux_xanmod_stable.sysdig)
+- linuxKernel.packages.linux_xanmod.system76 (linuxKernel.packages.linux_xanmod_latest.system76, linuxKernel.packages.linux_xanmod_stable.system76)
+- linuxKernel.packages.linux_xanmod.system76-io (linuxKernel.packages.linux_xanmod_latest.system76-io, linuxKernel.packages.linux_xanmod_stable.system76-io)
+- linuxKernel.packages.linux_xanmod.systemtap (linuxKernel.packages.linux_xanmod_latest.systemtap, linuxKernel.packages.linux_xanmod_stable.systemtap)
+- linuxKernel.packages.linux_xanmod.tbs (linuxKernel.packages.linux_xanmod_latest.tbs, linuxKernel.packages.linux_xanmod_stable.tbs)
+- linuxKernel.packages.linux_xanmod.tmon (linuxKernel.packages.linux_xanmod_latest.tmon, linuxKernel.packages.linux_xanmod_stable.tmon)
+- linuxKernel.packages.linux_xanmod.tp_smapi (linuxKernel.packages.linux_xanmod_latest.tp_smapi, linuxKernel.packages.linux_xanmod_stable.tp_smapi)
+- linuxKernel.packages.linux_xanmod.trelay (linuxKernel.packages.linux_xanmod_latest.trelay, linuxKernel.packages.linux_xanmod_stable.trelay)
+- linuxKernel.packages.linux_xanmod.tsme-test (linuxKernel.packages.linux_xanmod_latest.tsme-test, linuxKernel.packages.linux_xanmod_stable.tsme-test)
+- linuxKernel.packages.linux_xanmod.turbostat (linuxKernel.packages.linux_xanmod_latest.turbostat, linuxKernel.packages.linux_xanmod_stable.turbostat)
+- linuxKernel.packages.linux_xanmod.tuxedo-drivers (linuxKernel.packages.linux_xanmod_latest.tuxedo-drivers, linuxKernel.packages.linux_xanmod_stable.tuxedo-drivers)
+- linuxKernel.packages.linux_xanmod.universal-pidff (linuxKernel.packages.linux_xanmod_latest.universal-pidff, linuxKernel.packages.linux_xanmod_stable.universal-pidff)
+- linuxKernel.packages.linux_xanmod.usbip (linuxKernel.packages.linux_xanmod_latest.usbip, linuxKernel.packages.linux_xanmod_stable.usbip)
+- linuxKernel.packages.linux_xanmod.v4l2loopback (linuxKernel.packages.linux_xanmod_latest.v4l2loopback, linuxKernel.packages.linux_xanmod_stable.v4l2loopback)
+- linuxKernel.packages.linux_xanmod.v4l2loopback.bin (linuxKernel.packages.linux_xanmod_latest.v4l2loopback.bin, linuxKernel.packages.linux_xanmod_stable.v4l2loopback.bin)
+- linuxKernel.packages.linux_xanmod.vendor-reset (linuxKernel.packages.linux_xanmod_latest.vendor-reset, linuxKernel.packages.linux_xanmod_stable.vendor-reset)
+- linuxKernel.packages.linux_xanmod.vhba (linuxKernel.packages.linux_xanmod_latest.vhba, linuxKernel.packages.linux_xanmod_stable.vhba)
+- linuxKernel.packages.linux_xanmod.virtio_vmmci (linuxKernel.packages.linux_xanmod_latest.virtio_vmmci, linuxKernel.packages.linux_xanmod_stable.virtio_vmmci)
+- linuxKernel.packages.linux_xanmod.virtualbox (linuxKernel.packages.linux_xanmod_latest.virtualbox, linuxKernel.packages.linux_xanmod_stable.virtualbox)
+- linuxKernel.packages.linux_xanmod.virtualboxGuestAdditions (linuxKernel.packages.linux_xanmod_latest.virtualboxGuestAdditions, linuxKernel.packages.linux_xanmod_stable.virtualboxGuestAdditions)
+- linuxKernel.packages.linux_xanmod.vmm_clock (linuxKernel.packages.linux_xanmod_latest.vmm_clock, linuxKernel.packages.linux_xanmod_stable.vmm_clock)
+- linuxKernel.packages.linux_xanmod.vmware (linuxKernel.packages.linux_xanmod_latest.vmware, linuxKernel.packages.linux_xanmod_stable.vmware)
+- linuxKernel.packages.linux_xanmod.x86_energy_perf_policy (linuxKernel.packages.linux_xanmod_latest.x86_energy_perf_policy, linuxKernel.packages.linux_xanmod_stable.x86_energy_perf_policy)
+- linuxKernel.packages.linux_xanmod.xone (linuxKernel.packages.linux_xanmod_latest.xone, linuxKernel.packages.linux_xanmod_stable.xone)
+- linuxKernel.packages.linux_xanmod.xpadneo (linuxKernel.packages.linux_xanmod_latest.xpadneo, linuxKernel.packages.linux_xanmod_stable.xpadneo)
+- linuxKernel.packages.linux_xanmod.yt6801 (linuxKernel.packages.linux_xanmod_latest.yt6801, linuxKernel.packages.linux_xanmod_stable.yt6801)
+- linuxKernel.packages.linux_xanmod.zenergy (linuxKernel.packages.linux_xanmod_latest.zenergy, linuxKernel.packages.linux_xanmod_stable.zenergy)
+- linuxKernel.packages.linux_xanmod.zenpower (linuxKernel.packages.linux_xanmod_latest.zenpower, linuxKernel.packages.linux_xanmod_stable.zenpower)
+- linuxKernel.packages.linux_xanmod.zfs_2_2 (linuxKernel.packages.linux_xanmod_latest.zfs_2_2, linuxKernel.packages.linux_xanmod_stable.zfs_2_2)
+- linuxKernel.packages.linux_xanmod.zfs_2_3 (linuxKernel.packages.linux_xanmod.zfs_unstable, linuxKernel.packages.linux_xanmod_latest.zfs_2_3, linuxKernel.packages.linux_xanmod_latest.zfs_unstable, linuxKernel.packages.linux_xanmod_stable.zfs_2_3, linuxKernel.packages.linux_xanmod_stable.zfs_unstable)
+- linuxKernel.packages.linux_zen.prl-tools
+- litebrowser
+- livekit
+- llama-cpp
+- llm (python312Packages.llm)
+- llm.dist (python312Packages.llm.dist)
+- lmstudio
+- local-ai
+- localsend
+- localsend.debug
+- localsend.pubcache
+- lollypop
+- lorien
+- luarocks-packages-updater
+- luarocks-packages-updater.dist
+- luau
+- lunatask
+- lutris
+- lutris-free
+- lutris-unwrapped
+- lutris-unwrapped.dist
+- lx-music-desktop
+- lxd-lts
+- magma-cuda-static
+- magma-cuda-static.test
+- mangojuice
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- markdown-oxide
+- marktext
+- material-maker
+- matrix-appservice-slack
+- matrix-authentication-service
+- matrix-hookshot
+- mattermost-desktop
+- mealie
+- mealie.dist
+- melodeon
+- meshcentral
+- mgmt
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- minikube
+- mlflow-server
+- mlflow-server.dist
+- mokuro
+- mokuro.dist
+- mopidy-scrobbler
+- mopidy-scrobbler.dist
+- morgen
+- mqtt-explorer
+- mqttui
+- multipass
+- multiviewer-for-f1
+- mumble
+- mumble_overlay
+- murmur
+- mycli
+- mycli.dist
+- nekoray
+- netbox
+- netexec
+- netexec.dist
+- netron
+- newsflash
+- nicotine-plus
+- nicotine-plus.dist
+- nix-prefetch-scripts
+- nix-prefetch-svn
+- nix-tour
+- nix-update-source
+- nix-update-source.dist
+- nodejs-slim_18
+- nodejs-slim_18.libv8
+- nodejs_18
+- nodejs_18.libv8
+- nordic
+- nordic.sddm
+- nvtopPackages.full
+- nvtopPackages.nvidia
+- nwg-panel
+- nwg-panel.dist
+- nzbget
+- obs-studio-plugins.obs-scale-to-sound
+- obs-studio-plugins.obs-source-clone
+- obsidian
+- ocamlPackages.ocaml_libvirt
+- offpunk
+- offpunk.dist
+- oh-my-git
+- ollama-cuda
+- onagre
+- onlykey
+- open-interpreter (python312Packages.open-interpreter)
+- open-interpreter.dist (python312Packages.open-interpreter.dist)
+- open-stage-control
+- open-webui
+- open-webui.dist
+- openai (python312Packages.openai)
+- openai-whisper (python312Packages.openai-whisper)
+- openai-whisper.dist (python312Packages.openai-whisper.dist)
+- openai.dist (python312Packages.openai.dist)
+- openfortivpn-webview
+- opengamepadui
+- opensplat
+- opensplatWithCuda
+- openterface-qt
+- openturns
+- openvas-scanner
+- openvscode-server
+- os-agent
+- oterm
+- oterm.dist
+- pakcs
+- pandoc-drawio-filter
+- pandoc-drawio-filter.dist
+- paper-plane
+- parsedmarc
+- parsedmarc.dist
+- patroni
+- patroni.dist
+- peering-manager
+- peertube
+- peertube.cli
+- peertube.runner
+- penpot-desktop
+- pentestgpt
+- pentestgpt.dist
+- perl538Packages.SVNSimple
+- perl538Packages.SVNSimple.devdoc
+- perl538Packages.SysVirt
+- perl538Packages.SysVirt.devdoc
+- perl540Packages.SVNSimple
+- perl540Packages.SVNSimple.devdoc
+- perl540Packages.SysVirt
+- perl540Packages.SysVirt.devdoc
+- petsc
+- pflotran
+- pianotrans
+- pianotrans.dist
+- pithos
+- pitivi
+- pkgsite
+- plasma-panel-colorizer
+- plasma-panel-spacer-extended
+- pmtiles
+- pocket-casts
+- poco
+- poco.dev
+- podman-desktop
+- pods
+- polarity
+- pop-launcher
+- portfolio-filemanager
+- pothos
+- precice
+- prefect
+- prefect.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- pretix
+- pretix.dist
+- primecount
+- primecount.dev
+- primecount.lib
+- primecount.man
+- primesieve
+- primesieve.dev
+- primesieve.lib
+- primesieve.man
+- pritunl-client
+- private-gpt
+- private-gpt.dist
+- prometheus-borgmatic-exporter
+- prometheus-borgmatic-exporter.dist
+- prometheus-libvirt-exporter
+- proton-pass
+- protonmail-desktop
+- pulumi-bin
+- puncia
+- puncia.dist
+- pwvucontrol
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.aiocomelit
+- python312Packages.aiocomelit.dist
+- python312Packages.aiohomeconnect
+- python312Packages.aiohomeconnect.dist
+- python312Packages.aiowaqi
+- python312Packages.aiowaqi.dist
+- python312Packages.aiowithings
+- python312Packages.aiowithings.dist
+- python312Packages.airportsdata
+- python312Packages.airportsdata.dist
+- python312Packages.albucore
+- python312Packages.albucore.dist
+- python312Packages.albumentations
+- python312Packages.albumentations.dist
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.altair
+- python312Packages.altair.dist
+- python312Packages.apptools
+- python312Packages.apptools.dist
+- python312Packages.apricot-select
+- python312Packages.apricot-select.dist
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.argostranslate
+- python312Packages.argostranslate.dist
+- python312Packages.array-api-compat
+- python312Packages.array-api-compat.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.asteroid-filterbanks
+- python312Packages.asteroid-filterbanks.dist
+- python312Packages.asteval
+- python312Packages.asteval.dist
+- python312Packages.atomman
+- python312Packages.atomman.dist
+- python312Packages.attacut
+- python312Packages.attacut.dist
+- python312Packages.ax-platform
+- python312Packages.ax-platform.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.bitsandbytes
+- python312Packages.bitsandbytes.dist
+- python312Packages.blosc2
+- python312Packages.blosc2.dist
+- python312Packages.boost-histogram
+- python312Packages.boost-histogram.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.botorch
+- python312Packages.botorch.dist
+- python312Packages.captum
+- python312Packages.captum.dist
+- python312Packages.censys
+- python312Packages.censys.dist
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
+- python312Packages.clean-fid
+- python312Packages.clean-fid.dist
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.cleanvision
+- python312Packages.cleanvision.dist
+- python312Packages.clip
+- python312Packages.clip-anytorch
+- python312Packages.clip-anytorch.dist
+- python312Packages.clip.dist
+- python312Packages.cnvkit
+- python312Packages.cnvkit.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.colbert-ai
+- python312Packages.colbert-ai.dist
+- python312Packages.compressai
+- python312Packages.compressai.dist
+- python312Packages.compressed-tensors
+- python312Packages.compressed-tensors.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.ctranslate2
+- python312Packages.ctranslate2.dist
+- python312Packages.cupy
+- python312Packages.cupy.dist
+- python312Packages.curated-transformers
+- python312Packages.curated-transformers.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.dask-histogram
+- python312Packages.dask-histogram.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.dctorch
+- python312Packages.dctorch.dist
+- python312Packages.deepdish
+- python312Packages.deepdish.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.deepsearch-toolkit
+- python312Packages.deepsearch-toolkit.dist
+- python312Packages.deepwave
+- python312Packages.deepwave.dist
+- python312Packages.deltachat
+- python312Packages.deltachat-rpc-client
+- python312Packages.deltachat-rpc-client.dist
+- python312Packages.deltachat.dist
+- python312Packages.deltachat2
+- python312Packages.deltachat2.dist
+- python312Packages.detectron2
+- python312Packages.detectron2.dist
+- python312Packages.diffenator2
+- python312Packages.diffenator2.dist
+- python312Packages.diffusers
+- python312Packages.diffusers.dist
+- python312Packages.distrax
+- python312Packages.distrax.dist
+- python312Packages.django-bootstrap3
+- python312Packages.django-bootstrap3.dist
+- python312Packages.django-bootstrap4
+- python312Packages.django-bootstrap4.dist
+- python312Packages.django-bootstrap5
+- python312Packages.django-bootstrap5.dist
+- python312Packages.django-health-check
+- python312Packages.django-health-check.dist
+- python312Packages.django-js-asset
+- python312Packages.django-js-asset.dist
+- python312Packages.django-mptt
+- python312Packages.django-mptt.dist
+- python312Packages.django-otp-webauthn
+- python312Packages.django-otp-webauthn.dist
+- python312Packages.docling-core
+- python312Packages.docling-core.dist
+- python312Packages.docling-ibm-models
+- python312Packages.docling-ibm-models.dist
+- python312Packages.docling-parse
+- python312Packages.docling-parse.dist
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.effdet
+- python312Packages.effdet.dist
+- python312Packages.elgato
+- python312Packages.elgato.dist
+- python312Packages.encodec
+- python312Packages.encodec.dist
+- python312Packages.envisage
+- python312Packages.envisage.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.experiment-utilities
+- python312Packages.experiment-utilities.dist
+- python312Packages.facenet-pytorch
+- python312Packages.facenet-pytorch.dist
+- python312Packages.fairscale
+- python312Packages.fairscale.dist
+- python312Packages.fastai
+- python312Packages.fastai.dist
+- python312Packages.faster-whisper
+- python312Packages.faster-whisper.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.fastmri
+- python312Packages.fastmri.dist
+- python312Packages.fickling
+- python312Packages.fickling.dist
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python312Packages.flammkuchen
+- python312Packages.flammkuchen.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flaxlib
+- python312Packages.flaxlib.dist
+- python312Packages.flet
+- python312Packages.flet-cli
+- python312Packages.flet-cli.dist
+- python312Packages.flet-desktop
+- python312Packages.flet-desktop.dist
+- python312Packages.flet-web
+- python312Packages.flet-web.dist
+- python312Packages.flet.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.fnllm
+- python312Packages.fnllm.dist
+- python312Packages.funsor
+- python312Packages.funsor.dist
+- python312Packages.fvcore
+- python312Packages.fvcore.dist
+- python312Packages.gpytorch
+- python312Packages.gpytorch.dist
+- python312Packages.grad-cam
+- python312Packages.grad-cam.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist
+- python312Packages.graphtage
+- python312Packages.graphtage.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.guestfs
+- python312Packages.guestfs.dist
+- python312Packages.guidance
+- python312Packages.guidance.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.hist
+- python312Packages.hist.dist
+- python312Packages.iaqualink
+- python312Packages.iaqualink.dist
+- python312Packages.ignite
+- python312Packages.ignite.dist
+- python312Packages.imagededup
+- python312Packages.imagededup.dist
+- python312Packages.imgcat
+- python312Packages.imgcat.dist
+- python312Packages.inkbird-ble
+- python312Packages.inkbird-ble.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.invisible-watermark
+- python312Packages.invisible-watermark.dist
+- python312Packages.iopath
+- python312Packages.iopath.dist
+- python312Packages.isbnlib
+- python312Packages.isbnlib.dist
+- python312Packages.islpy
+- python312Packages.islpy.dist
+- python312Packages.iterfzf
+- python312Packages.iterfzf.dist
+- python312Packages.jax-cuda12-pjrt
+- python312Packages.jax-cuda12-plugin
+- python312Packages.julius
+- python312Packages.julius.dist
+- python312Packages.jupysql
+- python312Packages.jupysql-plugin
+- python312Packages.jupysql-plugin.dist
+- python312Packages.jupysql.dist
+- python312Packages.k-diffusion
+- python312Packages.k-diffusion.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.kornia
+- python312Packages.kornia.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.lancedb
+- python312Packages.lancedb.dist
+- python312Packages.langchain
+- python312Packages.langchain-aws
+- python312Packages.langchain-aws.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-groq
+- python312Packages.langchain-groq.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-ollama
+- python312Packages.langchain-ollama.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-tests
+- python312Packages.langchain-tests.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph-sdk
+- python312Packages.langgraph-sdk.dist
+- python312Packages.langgraph.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.librosa
+- python312Packages.librosa.dist
+- python312Packages.libvirt
+- python312Packages.libvirt.dist
+- python312Packages.linear-operator
+- python312Packages.linear-operator.dist
+- python312Packages.lion-pytorch
+- python312Packages.lion-pytorch.dist
+- python312Packages.litellm
+- python312Packages.litellm.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-agent-openai
+- python312Packages.llama-index-agent-openai.dist
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-core
+- python312Packages.llama-index-core.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-embeddings-openai.dist
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-nebula.dist
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neo4j.dist
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-graph-stores-neptune.dist
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-indices-managed-llama-cloud.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-program-openai
+- python312Packages.llama-index-program-openai.dist
+- python312Packages.llama-index-question-gen-openai
+- python312Packages.llama-index-question-gen-openai.dist
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-database.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-twitter.dist
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-txtai.dist
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-readers-weather.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.llama-index.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist
+- python312Packages.llguidance
+- python312Packages.llguidance.dist
+- python312Packages.llm-anthropic
+- python312Packages.llm-anthropic.dist
+- python312Packages.llm-cmd
+- python312Packages.llm-cmd.dist
+- python312Packages.llm-gguf
+- python312Packages.llm-gguf.dist
+- python312Packages.llm-ollama
+- python312Packages.llm-ollama.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+- python312Packages.lm-eval
+- python312Packages.lm-eval.dist
+- python312Packages.lmfit
+- python312Packages.lmfit.dist
+- python312Packages.loopy
+- python312Packages.loopy.dist
+- python312Packages.lsassy
+- python312Packages.lsassy.dist
+- python312Packages.manga-ocr
+- python312Packages.manga-ocr.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.manifold3d
+- python312Packages.manifold3d.dist
+- python312Packages.markitdown
+- python312Packages.markitdown.dist
+- python312Packages.mayavi
+- python312Packages.mayavi.dist
+- python312Packages.mdtraj
+- python312Packages.mdtraj.dist
+- python312Packages.meshtastic
+- python312Packages.meshtastic.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.mkdocs-drawio-exporter
+- python312Packages.mkdocs-drawio-exporter.dist
+- python312Packages.mkdocstrings-python
+- python312Packages.mkdocstrings-python.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.model-checker
+- python312Packages.model-checker.dist
+- python312Packages.monai
+- python312Packages.monai.dist
+- python312Packages.monotonic-alignment-search
+- python312Packages.monotonic-alignment-search.dist
+- python312Packages.monty
+- python312Packages.monty.dist
+- python312Packages.motionblinds
+- python312Packages.motionblinds.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.msmart-ng
+- python312Packages.msmart-ng.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.nanobind
+- python312Packages.nanobind.dist
+- python312Packages.narwhals
+- python312Packages.narwhals.dist
+- python312Packages.nbxmpp
+- python312Packages.nbxmpp.dist
+- python312Packages.netbox-bgp
+- python312Packages.netbox-bgp.dist
+- python312Packages.netbox-documents
+- python312Packages.netbox-documents.dist
+- python312Packages.netbox-floorplan-plugin
+- python312Packages.netbox-floorplan-plugin.dist
+- python312Packages.netbox-interface-synchronization
+- python312Packages.netbox-interface-synchronization.dist
+- python312Packages.netbox-napalm-plugin
+- python312Packages.netbox-napalm-plugin.dist
+- python312Packages.netbox-plugin-prometheus-sd
+- python312Packages.netbox-plugin-prometheus-sd.dist
+- python312Packages.netbox-qrcode
+- python312Packages.netbox-qrcode.dist
+- python312Packages.netbox-reorder-rack
+- python312Packages.netbox-reorder-rack.dist
+- python312Packages.netbox-topology-views
+- python312Packages.netbox-topology-views.dist
+- python312Packages.nianet
+- python312Packages.nianet.dist
+- python312Packages.numbaWithCuda
+- python312Packages.numbaWithCuda.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.openturns
+- python312Packages.optimum
+- python312Packages.optimum.dist
+- python312Packages.optuna
+- python312Packages.optuna.dist
+- python312Packages.outlines
+- python312Packages.outlines-core
+- python312Packages.outlines-core.dist
+- python312Packages.outlines.dist
+- python312Packages.pandantic
+- python312Packages.pandantic.dist
+- python312Packages.pandas-stubs
+- python312Packages.pandas-stubs.dist
+- python312Packages.pandera
+- python312Packages.pandera.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.petsc4py
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.phonopy
+- python312Packages.phonopy.dist
+- python312Packages.piano-transcription-inference
+- python312Packages.piano-transcription-inference.dist
+- python312Packages.ploomber-core
+- python312Packages.ploomber-core.dist
+- python312Packages.ploomber-extension
+- python312Packages.ploomber-extension.dist
+- python312Packages.pomegranate
+- python312Packages.pomegranate.dist
+- python312Packages.posthog
+- python312Packages.posthog.dist
+- python312Packages.primecountpy
+- python312Packages.primecountpy.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pyannote-pipeline
+- python312Packages.pyannote-pipeline.dist
+- python312Packages.pycuda
+- python312Packages.pycuda.dist
+- python312Packages.pyexploitdb
+- python312Packages.pyexploitdb.dist
+- python312Packages.pyixapi
+- python312Packages.pyixapi.dist
+- python312Packages.pylance
+- python312Packages.pylance.dist
+- python312Packages.pylast
+- python312Packages.pylast.dist
+- python312Packages.pymanopt
+- python312Packages.pymanopt.dist
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pynndescent
+- python312Packages.pynndescent.dist
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist
+- python312Packages.pypykatz
+- python312Packages.pypykatz.dist
+- python312Packages.pyrealsense2WithCuda
+- python312Packages.pyrealsense2WithCuda.dev
+- python312Packages.pyro-ppl
+- python312Packages.pyro-ppl.dist
+- python312Packages.pyseries
+- python312Packages.pyseries.dist
+- python312Packages.pysigma-backend-elasticsearch
+- python312Packages.pysigma-backend-elasticsearch.dist
+- python312Packages.pysigma-backend-opensearch
+- python312Packages.pysigma-backend-opensearch.dist
+- python312Packages.pysvn
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+- python312Packages.pytorch-bench
+- python312Packages.pytorch-bench.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.pytorch-metric-learning
+- python312Packages.pytorch-metric-learning.dist
+- python312Packages.pytorch-msssim
+- python312Packages.pytorch-msssim.dist
+- python312Packages.pytorch-pfn-extras
+- python312Packages.pytorch-pfn-extras.dist
+- python312Packages.pytorch3d
+- python312Packages.pytorch3d.dist
+- python312Packages.qbusmqttapi
+- python312Packages.qbusmqttapi.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python312Packages.resampy
+- python312Packages.resampy.dist
+- python312Packages.resize-right
+- python312Packages.resize-right.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+- python312Packages.ripser
+- python312Packages.ripser.dist
+- python312Packages.rlax
+- python312Packages.rlax.dist
+- python312Packages.rlcard
+- python312Packages.rlcard.dist
+- python312Packages.roma
+- python312Packages.roma.dist
+- python312Packages.rotary-embedding-torch
+- python312Packages.rotary-embedding-torch.dist
+- python312Packages.safetensors
+- python312Packages.safetensors.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- sdkmanager (python312Packages.sdkmanager)
+- sdkmanager.dist (python312Packages.sdkmanager.dist)
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.sfepy
+- python312Packages.sfepy.dist
+- python312Packages.shap
+- python312Packages.shap.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- python312Packages.simsimd
+- python312Packages.simsimd.dist
+- python312Packages.skops
+- python312Packages.skops.dist
+- python312Packages.skorch
+- python312Packages.skorch.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.slicer
+- python312Packages.slicer.dist
+- python312Packages.snorkel
+- python312Packages.snorkel.dist
+- python312Packages.soxr
+- python312Packages.soxr.dist
+- python312Packages.spacy
+- python312Packages.spacy-curated-transformers
+- python312Packages.spacy-curated-transformers.dist
+- python312Packages.spacy-loggers
+- python312Packages.spacy-loggers.dist
+- python312Packages.spacy-lookups-data
+- python312Packages.spacy-lookups-data.dist
+- python312Packages.spacy-transformers
+- python312Packages.spacy-transformers.dist
+- python312Packages.spacy.dist
+- python312Packages.speechbrain
+- python312Packages.speechbrain.dist
+- python312Packages.speechrecognition
+- python312Packages.speechrecognition.dist
+- python312Packages.ssdp
+- python312Packages.ssdp.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.strawberry-django
+- python312Packages.strawberry-django.dist
+- streamlit (python312Packages.streamlit)
+- streamlit.dist (python312Packages.streamlit.dist)
+- python312Packages.stytra
+- python312Packages.stytra.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python312Packages.tables
+- python312Packages.tables.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist
+- python312Packages.tensorboardx
+- python312Packages.tensorboardx.dist
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python312Packages.tensorflow-probability
+- python312Packages.tensorflow-probability.dist
+- python312Packages.tensorflowWithCuda
+- python312Packages.tensorflowWithCuda.dist
+- python312Packages.test-tube
+- python312Packages.test-tube.dist
+- python312Packages.textacy
+- python312Packages.textacy.dist
+- python312Packages.textnets
+- python312Packages.textnets.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.timm
+- python312Packages.timm.dist
+- python312Packages.tlds
+- python312Packages.tlds.dist
+- python312Packages.torch (python312Packages.torchWithoutCuda, python312Packages.torchWithoutRocm)
+- python312Packages.torch-audiomentations
+- python312Packages.torch-audiomentations.dist
+- python312Packages.torch-bin
+- python312Packages.torch-bin.dist
+- python312Packages.torch-geometric
+- python312Packages.torch-geometric.dist
+- python312Packages.torch-no-triton
+- python312Packages.torch-no-triton.cxxdev
+- python312Packages.torch-no-triton.dev
+- python312Packages.torch-no-triton.dist
+- python312Packages.torch-no-triton.lib
+- python312Packages.torch-pitch-shift
+- python312Packages.torch-pitch-shift.dist
+- python312Packages.torch-tb-profiler
+- python312Packages.torch-tb-profiler.dist
+- python312Packages.torch.cxxdev (python312Packages.torchWithoutCuda.cxxdev, python312Packages.torchWithoutRocm.cxxdev)
+- python312Packages.torch.dev (python312Packages.torchWithoutCuda.dev, python312Packages.torchWithoutRocm.dev)
+- python312Packages.torch.dist (python312Packages.torchWithoutCuda.dist, python312Packages.torchWithoutRocm.dist)
+- python312Packages.torch.lib (python312Packages.torchWithoutCuda.lib, python312Packages.torchWithoutRocm.lib)
+- python312Packages.torchWithCuda
+- python312Packages.torchWithCuda.cxxdev
+- python312Packages.torchWithCuda.dev
+- python312Packages.torchWithCuda.dist
+- python312Packages.torchWithCuda.lib
+- python312Packages.torchWithVulkan
+- python312Packages.torchWithVulkan.cxxdev
+- python312Packages.torchWithVulkan.dev
+- python312Packages.torchWithVulkan.dist
+- python312Packages.torchWithVulkan.lib
+- python312Packages.torchaudio
+- python312Packages.torchaudio-bin
+- python312Packages.torchaudio-bin.dist
+- python312Packages.torchaudio.dist
+- python312Packages.torchbench
+- python312Packages.torchbench.dist
+- python312Packages.torchcrepe
+- python312Packages.torchcrepe.dist
+- python312Packages.torchdiffeq
+- python312Packages.torchdiffeq.dist
+- python312Packages.torcheval
+- python312Packages.torcheval.dist
+- python312Packages.torchinfo
+- python312Packages.torchinfo.dist
+- python312Packages.torchio
+- python312Packages.torchio.dist
+- python312Packages.torchlibrosa
+- python312Packages.torchlibrosa.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist
+- python312Packages.torchprofile
+- python312Packages.torchprofile.dist
+- python312Packages.torchsde
+- python312Packages.torchsde.dist
+- python312Packages.torchsnapshot
+- python312Packages.torchsnapshot.dist
+- python312Packages.torchsummary
+- python312Packages.torchsummary.dist
+- python312Packages.torchtnt
+- python312Packages.torchtnt-nightly
+- python312Packages.torchtnt-nightly.dist
+- python312Packages.torchtnt.dist
+- python312Packages.torchvision
+- python312Packages.torchvision-bin
+- python312Packages.torchvision-bin.dist
+- python312Packages.torchvision.dist
+- python312Packages.trainer
+- python312Packages.trainer.dist
+- python312Packages.transformers
+- python312Packages.transformers.dist
+- python312Packages.translatehtml
+- python312Packages.translatehtml.dist
+- python312Packages.treescope
+- python312Packages.treescope.dist
+- python312Packages.triton-bin
+- python312Packages.triton-bin.dist
+- python312Packages.triton-cuda
+- python312Packages.triton-cuda.dist
+- python312Packages.ttach
+- python312Packages.ttach.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- python312Packages.typer-shell
+- python312Packages.typer-shell.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist
+- python312Packages.unrardll
+- python312Packages.unrardll.dist
+- python312Packages.unstructured-inference
+- python312Packages.unstructured-inference.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python312Packages.vega
+- python312Packages.vega.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.wandb
+- python312Packages.wandb.dist
+- python312Packages.webdataset
+- python312Packages.webdataset.dist
+- python312Packages.wled
+- python312Packages.wled.dist
+- python312Packages.wolf-comm
+- python312Packages.wolf-comm.dist
+- xen (python312Packages.xen)
+- xen.boot (python312Packages.xen.boot)
+- xen.dev (python312Packages.xen.dev)
+- xen.doc (python312Packages.xen.doc)
+- xen.man (python312Packages.xen.man)
+- python312Packages.xformers
+- python312Packages.xformers.dist
+- python312Packages.xgrammar
+- python312Packages.xgrammar.dist
+- ydiff (python312Packages.ydiff)
+- ydiff.dist (python312Packages.ydiff.dist)
+- qalculate-gtk
+- qalculate-qt
+- qdrant
+- qemu_xen
+- qemu_xen.debug
+- qemu_xen.doc
+- qemu_xen.ga
+- qsv
+- qsyncthingtray
+- quake3demo
+- quarkus
+- quarto
+- quartoMinimal
+- quickemu
+- quickgui
+- quickgui.debug
+- quickgui.pubcache
+- quickjs-ng
+- quickjs-ng.bin
+- quickjs-ng.dev
+- quickjs-ng.doc
+- quickjs-ng.info
+- qv2ray
+- r2modman
+- ra-multiplex
+- radamsa
+- rapidsvn
+- rar2fs
+- rarcrack
+- raze
+- razergenie
+- rclip
+- rclip.dist
+- redisinsight
+- reindeer
+- revolt-desktop
+- ride
+- rio
+- rio.terminfo
+- rnote
+- rofi-calc
+- rpi-imager
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- rubyPackages.ruby-libvirt
+- rubyPackages_3_1.ruby-libvirt
+- rubyPackages_3_2.ruby-libvirt
+- rubyPackages_3_4.ruby-libvirt
+- rust-analyzer
+- rust-analyzer-unwrapped
+- rustdesk-flutter
+- rustdesk-flutter.debug
+- rustdesk-flutter.pubcache
+- rustus
+- sabnzbd
+- sage
+- sageWithDoc
+- samplv1
+- sanjuuni
+- sarasa-gothic
+- scorecard
+- seamly2d
+- shell-genie
+- shell-genie.dist
+- shell-gpt
+- shell-gpt.dist
+- shopware-cli
+- sieve-editor-gui
+- sigil
+- sigma-cli
+- sigma-cli.dist
+- signalbackup-tools
+- simgear
+- sing-geosite
+- siyuan
+- slint-lsp
+- slskd
+- slumber
+- smile
+- smokeping
+- snx-rs
+- snyk
+- sourcery
+- sourcery.dist
+- spade
+- spf-engine
+- spf-engine.dist
+- sploitscan
+- sploitscan.dist
+- sql-studio
+- sqlite-jdbc
+- standardnotes
+- stardust-xr-server
+- stevenblack-blocklist
+- stevenblack-blocklist.ads
+- stevenblack-blocklist.fakenews
+- stevenblack-blocklist.gambling
+- stevenblack-blocklist.porn
+- stevenblack-blocklist.social
+- stgit
+- sticky-notes
+- stm32cubemx
+- stretchly
+- subversion
+- subversion.dev
+- subversion.man
+- subversionClient
+- subversionClient.dev
+- subversionClient.man
+- super-productivity
+- surrealist
+- svn-all-fast-export
+- svn2git
+- svnfs
+- svu
+- swc
+- swi-prolog
+- swi-prolog-gui
+- swim
+- switch-to-configuration-ng
+- symmetrica
+- syn2mas
+- syncthing
+- syncthingtray
+- syncthingtray-minimal
+- tabby
+- tauon
+- tauon.dist
+- tbls
+- teams-for-linux
+- tenv
+- termsonic
+- terra-station
+- terraform-providers.azurerm
+- terraform-providers.cloudinit
+- terraform-providers.fortios
+- terraform-providers.github
+- terraform-providers.gitlab
+- terraform-providers.oci
+- terragrunt
+- tetrio-desktop
+- tftui
+- tftui.dist
+- thcrap-steam-proton-wrapper
+- thedesk
+- theharvester
+- theharvester.dist
+- threema-desktop
+- tideways-daemon
+- tiny-cuda-nn
+- tinymist
+- tocpdf
+- tocpdf.dist
+- tray-tui
+- tribler
+- trilium-next-desktop
+- troubadix
+- troubadix.dist
+- truecrack-cuda
+- trustymail
+- trustymail.dist
+- tts
+- tts.dist
+- typos
+- uhk-agent
+- uhk-udev-rules
+- uivonim
+- unrar
+- unrar.dev
+- unstructured-api
+- upbound-main
+- utterly-nord-plasma
+- v2ray
+- v2ray-domain-list-community
+- v2raya
+- vagrant
+- variety
+- variety.dist
+- vcstool
+- vcstool.dist
+- ventoy
+- ventoy-full
+- veryl
+- vesktop
+- vieb
+- vimPlugins.YouCompleteMe
+- vimPlugins.aider-nvim
+- vimPlugins.blink-cmp
+- vimPlugins.blink-emoji-nvim
+- vimPlugins.typst-preview-nvim
+- vimPluginsUpdater
+- virt-manager
+- virt-manager-qt
+- virt-top
+- virt-v2v
+- virt-viewer
+- virtnbdbackup
+- virtnbdbackup.dist
+- virtualgl
+- voicevox
+- voicevox-engine
+- voicevox-engine.dist
+- vrcx
+- vscode-extensions.antfu.slidev
+- vscode-extensions.jackmacwindows.craftos-pc
+- vscode-extensions.myriad-dreamin.tinymist
+- vscode-extensions.rust-lang.rust-analyzer
+- wacomtablet
+- walker
+- waybar
+- waycheck
+- webcord
+- webcord-vencord
+- weblate
+- weblate.dist
+- weblate.static
+- webtorrent_desktop
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wiremock
+- witnessme
+- witnessme.dist
+- wlx-overlay-s
+- wp4nix
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
+- xdg-desktop-portal-cosmic
+- xdg-desktop-portal-cosmic.debug
+- xdg-desktop-portal-hyprland
+- xen-guest-agent
+- xpraWithNvenc
+- xpraWithNvenc.dist
+- xray
+- yandex-cloud
+- yandex-music
+- yazi
+- yazi-unwrapped
+- ycmd
+- yewtube
+- yewtube.dist
+- youtube-music
+- ytdownloader
+- ytmdesktop
+- yutto
+- yutto.dist
+- zap-chip-gui
+- zepp-simulator
+- zigbee2mqtt_2
+- zizmor
+- zoekt
+- zsh-forgit
+- zulip

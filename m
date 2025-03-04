@@ -1,144 +1,47 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] tailscale: fix darwin build
-Date: Tue, 04 Mar 2025 21:35:14 +0000
-Message-ID: <387109.patch.37ed8c671f5b@nixpkgs.nixlore.dev>
-In-Reply-To: <387109@nixpkgs.nixlore.dev>
-References: <387109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.lightning-utilities: 0.13.0 -> 0.13.1
+Date: Tue, 04 Mar 2025 21:36:29 +0000
+Message-ID: <387110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387109/commits/37ed8c671f5b428f0b7f4d6ca7e73dc943a3487d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387110
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #387340
----
- pkgs/by-name/ta/tailscale/package.nix | 89 +++++++++++++++++----------
- 1 file changed, 55 insertions(+), 34 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index 7a388ee19e9a..bf36b06e180a 100644
---- a/pkgs/by-name/ta/tailscale/package.nix
-+++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -12,11 +12,12 @@
-   getent,
-   iproute2,
-   iptables,
--  lsof,
-   shadow,
-   procps,
-   # runtime tooling - darwin
-   lsof,
-+  # check phase tooling - darwin
-+  unixtools,
- 
-   nixosTests,
-   tailscale-nginx-auth,
-@@ -57,6 +58,10 @@ buildGoModule {
-     installShellFiles
-   ];
- 
-+  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-+    unixtools.netstat
-+  ];
-+
-   CGO_ENABLED = 0;
- 
-   subPackages = [
-@@ -87,6 +92,10 @@ buildGoModule {
-     rm -rf ./tool
-   '';
- 
-+  # Tests start http servers which need to bind to local addresses:
-+  # panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
-+  __darwinAllowLocalNetworking = true;
-+
-   preCheck = ''
-     # feed in all tests for testing
-     # subPackages above limits what is built to just what we
-@@ -99,39 +108,51 @@ buildGoModule {
- 
-   checkFlags =
-     let
--      skippedTests = [
--        # dislikes vendoring
--        "TestPackageDocs" # .
--        # tries to start tailscaled
--        "TestContainerBoot" # cmd/containerboot
--
--        # just part of a tool which generates yaml for k8s CRDs
--        # requires helm
--        "Test_generate" # cmd/k8s-operator/generate
--        # self reported potentially flakey test
--        "TestConnMemoryOverhead" # control/controlbase
--
--        # interacts with `/proc/net/route` and need a default route
--        "TestDefaultRouteInterface" # net/netmon
--        "TestRouteLinuxNetlink" # net/netmon
--        "TestGetRouteTable" # net/routetable
--
--        # remote udp call to 8.8.8.8
--        "TestDefaultInterfacePortable" # net/netutil
--
--        # launches an ssh server which works when provided openssh
--        # also requires executing commands but nixbld user has /noshell
--        "TestSSH" # ssh/tailssh
--        # wants users alice & ubuntu
--        "TestMultipleRecorders" # ssh/tailssh
--        "TestSSHAuthFlow" # ssh/tailssh
--        "TestSSHRecordingCancelsSessionsOnUploadFailure" # ssh/tailssh
--        "TestSSHRecordingNonInteractive" # ssh/tailssh
--
--        # test for a dev util which helps to fork golang.org/x/crypto/acme
--        # not necessary and fails to match
--        "TestSyncedToUpstream" # tempfork/acme
--      ];
-+      skippedTests =
-+        [
-+          # dislikes vendoring
-+          "TestPackageDocs" # .
-+          # tries to start tailscaled
-+          "TestContainerBoot" # cmd/containerboot
-+
-+          # just part of a tool which generates yaml for k8s CRDs
-+          # requires helm
-+          "Test_generate" # cmd/k8s-operator/generate
-+          # self reported potentially flakey test
-+          "TestConnMemoryOverhead" # control/controlbase
-+
-+          # interacts with `/proc/net/route` and need a default route
-+          "TestDefaultRouteInterface" # net/netmon
-+          "TestRouteLinuxNetlink" # net/netmon
-+          "TestGetRouteTable" # net/routetable
-+
-+          # remote udp call to 8.8.8.8
-+          "TestDefaultInterfacePortable" # net/netutil
-+
-+          # launches an ssh server which works when provided openssh
-+          # also requires executing commands but nixbld user has /noshell
-+          "TestSSH" # ssh/tailssh
-+          # wants users alice & ubuntu
-+          "TestMultipleRecorders" # ssh/tailssh
-+          "TestSSHAuthFlow" # ssh/tailssh
-+          "TestSSHRecordingCancelsSessionsOnUploadFailure" # ssh/tailssh
-+          "TestSSHRecordingNonInteractive" # ssh/tailssh
-+
-+          # test for a dev util which helps to fork golang.org/x/crypto/acme
-+          # not necessary and fails to match
-+          "TestSyncedToUpstream" # tempfork/acme
-+        ]
-+        ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+          # syscall default route interface en0 differs from netstat
-+          "TestLikelyHomeRouterIPSyscallExec" # net/netmon
-+
-+          # Even with __darwinAllowLocalNetworking this doesn't work.
-+          # panic: write udp [::]:59507->127.0.0.1:50830: sendto: operation not permitted
-+          "TestUDP" # net/socks5
-+
-+          # portlist_test.go:81: didn't find ephemeral port in p2 53643
-+          "TestPoller" # portlist
-+        ];
-     in
-     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
- 
+Changelog: https://github.com/Lightning-AI/utilities/releases/tag/v0.13.0
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387110
+base-commit: a83db58518c563e4cca53932ef2a206fcdd388b2

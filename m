@@ -1,66 +1,40 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] zlog: modernize
-Date: Tue, 04 Mar 2025 06:10:10 +0000
-Message-ID: <386915.patch.0570875d1e69@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] vim: 9.1.0787 -> 9.1.0905
+Date: Tue, 04 Mar 2025 06:10:11 +0000
+Message-ID: <386915.patch.56140e7e616a@nixpkgs.nixlore.dev>
 In-Reply-To: <386915@nixpkgs.nixlore.dev>
 References: <386915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/0570875d1e69bb00d802a9864a5a964af1262963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/56140e7e616a49878e4d50ededb40ddd99e2e02b
 X-GitHub-Login: blue7wings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f2a6f8ea83d3007d187c7dc33ce3e5dd45014919)
+(cherry picked from commit 35856664e4206b689d86a78f22ed55ca48e46728)
 ---
- pkgs/by-name/zl/zlog/package.nix | 25 +++++++++++--------------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ pkgs/applications/editors/vim/common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/zl/zlog/package.nix b/pkgs/by-name/zl/zlog/package.nix
-index 75faa879f64e..e8f4b3f8473a 100644
---- a/pkgs/by-name/zl/zlog/package.nix
-+++ b/pkgs/by-name/zl/zlog/package.nix
-@@ -2,31 +2,28 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  cmake,
- }:
+diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
+index 4dbf706a0a67..7d33dfe0a01b 100644
+--- a/pkgs/applications/editors/vim/common.nix
++++ b/pkgs/applications/editors/vim/common.nix
+@@ -1,6 +1,6 @@
+ { lib, fetchFromGitHub }:
+ rec {
+-  version = "9.1.0787";
++  version = "9.1.0905";
  
--stdenv.mkDerivation rec {
--  version = "1.2.18";
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "zlog";
-+  version = "1.2.18";
- 
-   src = fetchFromGitHub {
-     owner = "HardySimpson";
--    repo = pname;
--    rev = version;
-+    repo = "zlog";
-+    tag = finalAttrs.version;
-     hash = "sha256-79yyOGKgqUR1KI2+ngZd7jfVcz4Dw1IxaYfBJyjsxYc=";
+   outputs = [
+     "out"
+@@ -11,7 +11,7 @@ rec {
+     owner = "vim";
+     repo = "vim";
+     rev = "v${version}";
+-    hash = "sha256-kV2SaIOUv+ZcDsqBibZZ38gCevVLhejcYtY0TCQVtig=";
++    hash = "sha256-sFsTONGeSocn1M8NZo5LjIhagmq/nR1zrGRN7p86Q4o=";
    };
  
--  makeFlags = [ "PREFIX=${placeholder "out"}" ];
--
--  preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    makeFlagsArray+=(CFLAGS="-Wno-pointer-to-int-cast -Wno-newline-eof")
--  '';
-+  nativeBuildInputs = [ cmake ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Reliable, high-performance, thread safe, flexible, clear-model, pure C logging library";
-     homepage = "https://hardysimpson.github.io/zlog/";
--    license = licenses.asl20;
--    maintainers = [ maintainers.matthiasbeyer ];
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ matthiasbeyer ];
-     mainProgram = "zlog-chk-conf";
--    platforms = platforms.unix;
-+    platforms = lib.platforms.unix;
-   };
--}
-+})
+   enableParallelBuilding = true;

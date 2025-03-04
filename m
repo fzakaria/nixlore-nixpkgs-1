@@ -1,30 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.80.2 -> 1.80.3
-Date: Tue, 04 Mar 2025 22:06:31 +0000
-Message-ID: <387107.c2699052516@nixpkgs.nixlore.dev>
-In-Reply-To: <387107@nixpkgs.nixlore.dev>
-References: <387107@nixpkgs.nixlore.dev>
+Subject: Re: Unwritten style guides should be written
+Date: Tue, 04 Mar 2025 22:06:39 +0000
+Message-ID: <387072.c2699052695@nixpkgs.nixlore.dev>
+In-Reply-To: <387072@nixpkgs.nixlore.dev>
+References: <387072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387107#issuecomment-2699052516
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387072#issuecomment-2699052695
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I think that a lot of these points are pretty uncontroversial (even `with lib` bans have an extremely legitimate reason to just be done without debate or bureaucracy: source code ambiguity messing up language servers etc), but also *even if* we write them down it needs to be CI'd and ideally automated fixes be available, or else we have replaced "the style guide doesn't exist so nobody read it" with "the style guide was too long so nobody read it or enforced it consistently".
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387107`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- tailscale
-- tailscale-gitops-pusher
-- tailscale-nginx-auth
-- tailscale.derper
-- trayscale
+Personally I think that this kind of thing should just be a commentary period and then it's done, especially if it has a good reason to just be done.

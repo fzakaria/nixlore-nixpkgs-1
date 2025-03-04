@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stalwart-mail: No way to pass secrets (module)
-Date: Tue, 04 Mar 2025 16:16:53 +0000
-Message-ID: <380578.closed.1741105013@nixpkgs.nixlore.dev>
-In-Reply-To: <380578@nixpkgs.nixlore.dev>
-References: <380578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.jnoortheen.nix-ide: 0.3.5 -> 0.4.12
+Date: Tue, 04 Mar 2025 16:22:27 +0000
+Message-ID: <380732.r2658205009@nixpkgs.nixlore.dev>
+In-Reply-To: <380732@nixpkgs.nixlore.dev>
+References: <380732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380578
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380732#pullrequestreview-2658205009
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

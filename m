@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbt: 1.10.7 -> 1.10.9
-Date: Tue, 04 Mar 2025 21:03:20 +0000
-Message-ID: <386905.merged.1741122200@nixpkgs.nixlore.dev>
-In-Reply-To: <386905@nixpkgs.nixlore.dev>
-References: <386905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] godot_4{,-mono}: 4.3-stable -> 4.4-stable
+Date: Tue, 04 Mar 2025 21:03:27 +0000
+Message-ID: <387031.rc1980226598@nixpkgs.nixlore.dev>
+In-Reply-To: <387031.rc1980213221@nixpkgs.nixlore.dev>
+References: <387031@nixpkgs.nixlore.dev> <387031.rc1980213221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386905
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387031#discussion_r1980226598
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51614792659c1f39d95bead008ecb991db3b464e.
+> diff --git a/pkgs/by-name/go/godot_4/package.nix b/pkgs/by-name/go/godot_4/package.nix
+> @@ -63,14 +63,21 @@ let
+> [...]
+> +    version = "4.4-stable";
+>  
+>      src = fetchFromGitHub {
+>        owner = "godotengine";
+>        repo = "godot";
+> -      rev = commitHash;
+> -      hash = "sha256-v2lBD3GEL8CoIwBl3UoLam0dJxkLGX0oneH6DiWkEsM=";
+> +      rev = version;
+
+Done.  I guess the difference here is that `tag` will match the tag explicitly `refs/tags/${tag}` rather than possibly being ambiguous?

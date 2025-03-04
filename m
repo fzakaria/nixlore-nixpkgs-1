@@ -1,29 +1,19 @@
 From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python313Packages.mrsqm: r4 -> v.0.0.7
-Date: Tue, 04 Mar 2025 13:40:52 +0000
-Message-ID: <386524.c2697625121@nixpkgs.nixlore.dev>
+Date: Tue, 04 Mar 2025 13:42:20 +0000
+Message-ID: <386524.r2657551653@nixpkgs.nixlore.dev>
 In-Reply-To: <386524@nixpkgs.nixlore.dev>
 References: <386524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386524#issuecomment-2697625121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386524#pullrequestreview-2657551653
 X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 386524`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.mrsqm
-- python312Packages.mrsqm.dist
-- python313Packages.mrsqm
-- python313Packages.mrsqm.dist
+Reviewed-by: momeemt <momeemt@users.noreply.github.com>

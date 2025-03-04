@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framework-tool: 0.1.0-unstable-2024-06-14 -> 0.2.1
-Date: Tue, 04 Mar 2025 00:16:27 +0000
-Message-ID: <386187.merged.1741047387@nixpkgs.nixlore.dev>
-In-Reply-To: <386187@nixpkgs.nixlore.dev>
-References: <386187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] incus: 6.9.0 -> 6.10.1, ui: 0.14.7 -> 0.15.0
+Date: Tue, 04 Mar 2025 00:23:26 +0000
+Message-ID: <386395.merged.1741047806@nixpkgs.nixlore.dev>
+In-Reply-To: <386395@nixpkgs.nixlore.dev>
+References: <386395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386187
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386395
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1718372cfe172c160989fcdba1a03e8cca94f588.
+Merged into master as 6d4a5fdc780b9e82c1f4b481ce7a71fe2c3414c7.

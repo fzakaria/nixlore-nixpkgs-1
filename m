@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniupnpc: 2.2.8 -> 2.3.1
-Date: Tue, 04 Mar 2025 18:02:07 +0000
-Message-ID: <385384.merged.1741111327@nixpkgs.nixlore.dev>
-In-Reply-To: <385384@nixpkgs.nixlore.dev>
-References: <385384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vpn-slice: fix script startup with python > 3.11 on darwin, modernize a little
+Date: Tue, 04 Mar 2025 18:23:22 +0000
+Message-ID: <385356.r2658565258@nixpkgs.nixlore.dev>
+In-Reply-To: <385356@nixpkgs.nixlore.dev>
+References: <385356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385384
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385356#pullrequestreview-2658565258
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7917a509fd3019c1c4ab6fae1deba04a3535a907.
+Approved.
+
+Reviewed-by: 9999years <9999years@users.noreply.github.com>

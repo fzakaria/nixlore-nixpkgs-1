@@ -1,69 +1,67 @@
-From: "Robert Rose" <robert.rose@mailbox.org>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] [Backport release-24.11] k3s_1_31: 1.31.4+k3s1 -> 1.31.5+k3s1
-Date: Tue, 04 Mar 2025 06:10:59 +0000
-Message-ID: <386915.patch.878a47266bd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] rose-pine-hyprcursor: init at 0.3.2
+Date: Tue, 04 Mar 2025 06:11:00 +0000
+Message-ID: <386915.patch.3133e42e3ef4@nixpkgs.nixlore.dev>
 In-Reply-To: <386915@nixpkgs.nixlore.dev>
 References: <386915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/878a47266bd2a4ef08ad9d00ab7e4093dd4b0178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/3133e42e3ef45fd6ae93da6e8ac337f6f3317b5a
 X-GitHub-Login: blue7wings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/k3s-io/k3s/releases/tag/v1.31.5%2Bk3s1
-(cherry picked from commit 9c5ec432db277dc4b0f3ee3bdd58e833b9659a4a)
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
+(cherry picked from commit d8d64f444353da0af0f30a6f2452fbf03e5f13e4)
 ---
- .../cluster/k3s/1_31/images-versions.json        | 16 ++++++++--------
- .../networking/cluster/k3s/1_31/versions.nix     |  8 ++++----
- 2 files changed, 12 insertions(+), 12 deletions(-)
+ .../ro/rose-pine-hyprcursor/package.nix       | 40 +++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/ro/rose-pine-hyprcursor/package.nix
 
-diff --git a/pkgs/applications/networking/cluster/k3s/1_31/images-versions.json b/pkgs/applications/networking/cluster/k3s/1_31/images-versions.json
-index 7cc4d06679fa..5168b33064a3 100644
---- a/pkgs/applications/networking/cluster/k3s/1_31/images-versions.json
-+++ b/pkgs/applications/networking/cluster/k3s/1_31/images-versions.json
-@@ -1,18 +1,18 @@
- {
-   "airgap-images-amd64": {
--    "url": "https://github.com/k3s-io/k3s/releases/download/v1.31.4%2Bk3s1/k3s-airgap-images-amd64.tar.zst",
--    "sha256": "1dykfk58sp4phf125jfrzx031pp1mj0g8q0kliis139sig14vagp"
-+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.31.5%2Bk3s1/k3s-airgap-images-amd64.tar.zst",
-+    "sha256": "94f127423c8dd3fe5834559d2c88f1afde7681ce36f139c82b5e46d0c2b33ba3"
-   },
-   "airgap-images-arm": {
--    "url": "https://github.com/k3s-io/k3s/releases/download/v1.31.4%2Bk3s1/k3s-airgap-images-arm.tar.zst",
--    "sha256": "0z4h9yd8843q58hhm8jw072k1ixxnmprp9c30pwb796iy1mpirbm"
-+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.31.5%2Bk3s1/k3s-airgap-images-arm.tar.zst",
-+    "sha256": "34d4a83d69fe30d9bcf3c28a3d5a87e342d1b3b071241cebe585e8b9357b51b9"
-   },
-   "airgap-images-arm64": {
--    "url": "https://github.com/k3s-io/k3s/releases/download/v1.31.4%2Bk3s1/k3s-airgap-images-arm64.tar.zst",
--    "sha256": "0xsq095dkf89c6jjd126rrdl7k0zy7cxb38rimzpacb8zfj4ss82"
-+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.31.5%2Bk3s1/k3s-airgap-images-arm64.tar.zst",
-+    "sha256": "f848ede8c5e945312412efb46e1e02bf2bcbf5c190afcf7eb599c9ce11ede587"
-   },
-   "images-list": {
--    "url": "https://github.com/k3s-io/k3s/releases/download/v1.31.4%2Bk3s1/k3s-images.txt",
--    "sha256": "1gqiaszfw49hsbn7xkkadykaf028vys13ykqvpkqar0f7hwwbja6"
-+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.31.5%2Bk3s1/k3s-images.txt",
-+    "sha256": "695a3b9296c05a118955579c5dedfe4d8b2c4c9ccba347447d8e7a95f0f41d23"
-   }
- }
-diff --git a/pkgs/applications/networking/cluster/k3s/1_31/versions.nix b/pkgs/applications/networking/cluster/k3s/1_31/versions.nix
-index 4da87386fc80..28a93a6efd3f 100644
---- a/pkgs/applications/networking/cluster/k3s/1_31/versions.nix
-+++ b/pkgs/applications/networking/cluster/k3s/1_31/versions.nix
-@@ -1,8 +1,8 @@
- {
--  k3sVersion = "1.31.4+k3s1";
--  k3sCommit = "a562d090b05cf8d55b6a8b57556787c24c8ce21a";
--  k3sRepoSha256 = "1kgw3jnaqh8lnbljgdvyl14vdlyvy8gw2jsqqj3qv1kv1m3qqsjw";
--  k3sVendorHash = "sha256-OtIQ3pmN4V3qJODF5/fSespbKvucvzi4ykdmGkRVlf4=";
-+  k3sVersion = "1.31.5+k3s1";
-+  k3sCommit = "56ec5dd4d012c1d77dc7f50f21f65183044c92e7";
-+  k3sRepoSha256 = "1926m0s380h2grqlar0pm7fyr71rjskq5wycrm1q97nypjxwpywh";
-+  k3sVendorHash = "sha256-EHHHrhRjvILDmNB/HxaqwwJTozvXyh/Py4t26xFc6bQ=";
-   chartVersions = import ./chart-versions.nix;
-   imagesVersions = builtins.fromJSON (builtins.readFile ./images-versions.json);
-   k3sRootVersion = "0.14.1";
+diff --git a/pkgs/by-name/ro/rose-pine-hyprcursor/package.nix b/pkgs/by-name/ro/rose-pine-hyprcursor/package.nix
+new file mode 100644
+index 000000000000..bef43596d05e
+--- /dev/null
++++ b/pkgs/by-name/ro/rose-pine-hyprcursor/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "rose-pine-hyprcursor";
++  version = "0.3.2";
++
++  src = fetchFromGitHub {
++    owner = "ndom91";
++    repo = "rose-pine-hyprcursor";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ArUX5qlqAXUqcRqHz4QxXy3KgkfasTPA/Qwf6D2kV0U=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/icons/rose-pine-hyprcursor
++    cp -R . $out/share/icons/rose-pine-hyprcursor/
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Rose Pine theme for Hyprcursor";
++    homepage = "https://github.com/ndom91/rose-pine-hyprcursor";
++    changelog = "https://github.com/ndom91/rose-pine-hyprcursor/releases/tag/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [
++      johnrtitor
++    ];
++  };
++})

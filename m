@@ -1,15 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "toast003" <toast003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: notmuch
-Date: Tue, 04 Mar 2025 13:26:39 +0000
-Message-ID: <386681.c2697584690@nixpkgs.nixlore.dev>
-In-Reply-To: <386681@nixpkgs.nixlore.dev>
-References: <386681@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.kinfocenter: failed to load vulkan
+Date: Tue, 04 Mar 2025 13:28:45 +0000
+Message-ID: <386899.c2697590079@nixpkgs.nixlore.dev>
+In-Reply-To: <386899@nixpkgs.nixlore.dev>
+References: <386899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386681#issuecomment-2697584690
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386899#issuecomment-2697590079
+X-GitHub-Login: toast003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also happens on nixpkgs-unstable... notmuch is a pretty big package, how did it just break?
+Yeah, I can confirm https://github.com/NixOS/nixpkgs/pull/386932 fixes it!

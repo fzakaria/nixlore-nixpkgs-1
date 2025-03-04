@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python313Packages.xarray: 2025.01.1 -> 2025.01.2
-Date: Tue, 04 Mar 2025 01:46:34 +0000
-Message-ID: <386892.patch.a1a5d8e84bdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python313Packages.trio-websocket: 0.11.1 -> 0.12.2
+Date: Tue, 04 Mar 2025 01:46:35 +0000
+Message-ID: <386892.patch.670941318a42@nixpkgs.nixlore.dev>
 In-Reply-To: <386892@nixpkgs.nixlore.dev>
 References: <386892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/a1a5d8e84bdb5833afcbe7265529d50f3d0a488a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/670941318a420038ed924003c393080e968b94fb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pydata/xarray/blob/v2025.01.2/doc/whats-new.rst
+https://github.com/HyperionGray/trio-websocket/blob/0.12.2/CHANGELOG.md
 ---
- pkgs/development/python-modules/xarray/default.nix | 4 ++--
+ pkgs/development/python-modules/trio-websocket/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xarray/default.nix b/pkgs/development/python-modules/xarray/default.nix
-index 22b130aea67f..db52743bc0ec 100644
---- a/pkgs/development/python-modules/xarray/default.nix
-+++ b/pkgs/development/python-modules/xarray/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/trio-websocket/default.nix b/pkgs/development/python-modules/trio-websocket/default.nix
+index 2804bcaa76e5..afcc26350ee9 100644
+--- a/pkgs/development/python-modules/trio-websocket/default.nix
++++ b/pkgs/development/python-modules/trio-websocket/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "xarray";
--  version = "2025.01.1";
-+  version = "2025.01.2";
+   pname = "trio-websocket";
+-  version = "0.11.1";
++  version = "0.12.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "pydata";
-     repo = "xarray";
-     tag = "v${version}";
--    hash = "sha256-BUpMNdYu72/R36r6XXHQqwIWL/ip+O+yE4WxcQQ3ZLY=";
-+    hash = "sha256-Ub3XHMhMnJ9i746o701PYSai8ulTdjLx4OWal2KUTLM=";
+   src = fetchFromGitHub {
+     owner = "HyperionGray";
+     repo = "trio-websocket";
+     rev = version;
+-    hash = "sha256-ddLbYkb1m9zRjv3Lb7YwUzj26gYbK4nYN6jN+FAuiOs=";
++    hash = "sha256-TGFf4WUeZDrjp/UiQ9O/GoaK5BRC2aaGZVPfqZ4Ip9I=";
    };
  
-   build-system = [
+   build-system = [ setuptools ];

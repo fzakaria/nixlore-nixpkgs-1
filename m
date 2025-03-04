@@ -1,36 +1,24 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] mumble: Enable build on Darwin
-Date: Tue, 04 Mar 2025 12:35:06 +0000
-Message-ID: <384691.c2697423034@nixpkgs.nixlore.dev>
-In-Reply-To: <384691@nixpkgs.nixlore.dev>
-References: <384691@nixpkgs.nixlore.dev>
+Date: Tue, 04 Mar 2025 12:50:48 +0000
+Message-ID: <384691.rc1979368069@nixpkgs.nixlore.dev>
+In-Reply-To: <384691.patch.50a753f1e511@nixpkgs.nixlore.dev>
+References: <384691@nixpkgs.nixlore.dev> <384691.patch.50a753f1e511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384691#issuecomment-2697423034
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384691#discussion_r1979368069
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The builds itself seem fine:
+> diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+> @@ -61,8 +61,8 @@ let
+>          ] ++ (overrides.buildInputs or [ ]);
+>  
+>          cmakeFlags = [
+> -          "-D g15=OFF"
+> -          "-D CMAKE_CXX_STANDARD=17" # protobuf >22 requires C++ 17
+> +          (lib.cmakeBool "g15" false)
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 384691`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mumble
-- murmur
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- mumble
+Same here. Please remove this commit.

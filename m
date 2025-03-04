@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/rundeck: init
-Date: Tue, 04 Mar 2025 16:29:54 +0000
-Message-ID: <375846.rc1979807042@nixpkgs.nixlore.dev>
+Date: Tue, 04 Mar 2025 16:30:14 +0000
+Message-ID: <375846.rc1979807923@nixpkgs.nixlore.dev>
 In-Reply-To: <375846.patch.ea9083e1572b@nixpkgs.nixlore.dev>
 References: <375846@nixpkgs.nixlore.dev> <375846.patch.ea9083e1572b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375846#discussion_r1979807042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375846#discussion_r1979807923
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,6 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +        };
 > +      };
 > +
-> +      "${cfg.dataDir}/var/logs" = {
+> +      "${cfg.dataDir}/etc" = {
 
-Logs should end up in /var/log
+Is this not /etc/... ?

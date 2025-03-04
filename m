@@ -1,17 +1,16 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2025-02-04 -> 0-unstable-2025-02-28
-Date: Tue, 04 Mar 2025 08:38:53 +0000
-Message-ID: <385910.c2696643692@nixpkgs.nixlore.dev>
-In-Reply-To: <385910@nixpkgs.nixlore.dev>
-References: <385910@nixpkgs.nixlore.dev>
+Subject: Re: mullvad: 2025.3 fails to build
+Date: Tue, 04 Mar 2025 08:47:19 +0000
+Message-ID: <385996.c2696663151@nixpkgs.nixlore.dev>
+In-Reply-To: <385996@nixpkgs.nixlore.dev>
+References: <385996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385910#issuecomment-2696643692
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385996#issuecomment-2696663151
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll merge the newer #386931 instead.
-
-By the way I get comments similar to yours on like half of my ladybird prs. It'd be nice if we had a way to signal the option requirement on NixOS.
+apisocks repository changed to public repository.
+https://github.com/mullvad/mullvadvpn-app-binaries/pull/117#issuecomment-2696659682

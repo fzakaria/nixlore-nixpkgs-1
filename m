@@ -1,15 +1,30 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libzim: Add upstream icu76 compat patch, kiwix: 2.3.1-unstable-2024-02-20 -> 2.4.1, libkiwix: 13.1.0 -> 14.0.0
-Date: Tue, 04 Mar 2025 19:03:42 +0000
-Message-ID: <385849.c2698622657@nixpkgs.nixlore.dev>
-In-Reply-To: <385849@nixpkgs.nixlore.dev>
-References: <385849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xeus: 3.2.0 -> 5.2.0
+Date: Tue, 04 Mar 2025 20:14:01 +0000
+Message-ID: <385730.rc1980165808@nixpkgs.nixlore.dev>
+In-Reply-To: <385730.patch.6d0969e84d07@nixpkgs.nixlore.dev>
+References: <385730@nixpkgs.nixlore.dev> <385730.patch.6d0969e84d07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385849#issuecomment-2698622657
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385730#discussion_r1980165808
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I checked with hydra whether a kiwix-tools breakage was to be expected or not, and saw that [it did not build due to some other build failure](https://hydra.nixos.org/build/290634823). I did not check _what_ that build failure was, which would've prompted me to look more into it, i'll be more attentive going forward :)
+> diff --git a/pkgs/by-name/xe/xeus/package.nix b/pkgs/by-name/xe/xeus/package.nix
+> @@ -11,13 +11,13 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "jupyter-xeus";
+> -    repo = pname;
+> -    rev = version;
+> -    sha256 = "sha256-D/dJ0SHxTHJw63gHD6FRZS7O2TVZ0voIv2mQASEjLA8=";
+> +    repo = "xeus";
+> +    rev = "5.1.1";
+
+```suggestion
+    tag = version;
+```
+It's common to have the `rev` or `tag` argument be `version`, `rg --stats 'tag = version;'` finds 1971 matches.

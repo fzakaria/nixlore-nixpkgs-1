@@ -1,40 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python313Packages.importlib-metadata: 8.5.0 -> 8.6.1
-Date: Tue, 04 Mar 2025 01:45:30 +0000
-Message-ID: <386892.patch.5f4ed45be07c@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python313Packages.attrs: 24.3.0 -> 25.1.0
+Date: Tue, 04 Mar 2025 01:45:31 +0000
+Message-ID: <386892.patch.8b20103d797d@nixpkgs.nixlore.dev>
 In-Reply-To: <386892@nixpkgs.nixlore.dev>
 References: <386892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/5f4ed45be07c98c0cda45df5679d08adc4bce01a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/8b20103d797d4993640b8343549864a981617edf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/python-attrs/attrs/releases/tag/25.1.0
 ---
- .../development/python-modules/importlib-metadata/default.nix | 4 ++--
+ pkgs/development/python-modules/attrs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/importlib-metadata/default.nix b/pkgs/development/python-modules/importlib-metadata/default.nix
-index c4272412d087..3e1cc903fd56 100644
---- a/pkgs/development/python-modules/importlib-metadata/default.nix
-+++ b/pkgs/development/python-modules/importlib-metadata/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/attrs/default.nix b/pkgs/development/python-modules/attrs/default.nix
+index f8824a6fef31..2781a4bfb978 100644
+--- a/pkgs/development/python-modules/attrs/default.nix
++++ b/pkgs/development/python-modules/attrs/default.nix
+@@ -10,13 +10,13 @@
  
  buildPythonPackage rec {
-   pname = "importlib-metadata";
--  version = "8.5.0";
-+  version = "8.6.1";
-   pyproject = true;
- 
+   pname = "attrs";
+-  version = "24.3.0";
++  version = "25.1.0";
    disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
+   format = "pyproject";
+ 
    src = fetchPypi {
-     pname = "importlib_metadata";
-     inherit version;
--    hash = "sha256-cVImVvCrrOHQcrnlSBpI8HwTjgDwecOMj4g4I/nCa9c=";
-+    hash = "sha256-MQtB11VEXXRWn5k8z8IoOCldn+AFQlCU+tlT1/FchYA=";
+     inherit pname version;
+-    hash = "sha256-j1wHMz1UMQNUG6e+Dizhbu7oEwyws/kjirkEzh6Fuv8=";
++    hash = "sha256-HJcHioDIFCc6drKimKky62gch0FcEd7gppId5/GwLD4=";
    };
  
-   build-system = [
+   patches = [

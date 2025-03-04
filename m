@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.11] [staging-next] qt6.qtbase: add Vulkan loader to rpath for QtGui
-Date: Tue, 04 Mar 2025 07:23:10 +0000
-Message-ID: <386933.merged.1741072990@nixpkgs.nixlore.dev>
-In-Reply-To: <386933@nixpkgs.nixlore.dev>
-References: <386933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfive: revert eigen to fix build
+Date: Tue, 04 Mar 2025 07:24:39 +0000
+Message-ID: <386914.c2696459298@nixpkgs.nixlore.dev>
+In-Reply-To: <386914@nixpkgs.nixlore.dev>
+References: <386914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386933
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386914#issuecomment-2696459298
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.11 as 5013ddda6baacfcb225644646b92cb9504fb10bd.
+fixes https://hydra.nixos.org/build/290677717

@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgbouncer: 1.23.1 -> 1.24.0
-Date: Sat, 01 Mar 2025 11:50:08 +0000
-Message-ID: <372807.merged.1740829808@nixpkgs.nixlore.dev>
-In-Reply-To: <372807@nixpkgs.nixlore.dev>
-References: <372807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] confy: 0.7.1 -> 0.8.0
+Date: Tue, 04 Mar 2025 00:06:56 +0000
+Message-ID: <372892.merged.1741046816@nixpkgs.nixlore.dev>
+In-Reply-To: <372892@nixpkgs.nixlore.dev>
+References: <372892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372807
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372892
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf28fd461132177a0f43a333f3be5dfe5461e873.
+Merged into master as e9ad0e60fa3d1344681547b17cfc39ecf848b705.

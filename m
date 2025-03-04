@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python312Packages.{gdsfactory,kfactory,klayout,rectangle-packer,rectpack,ruamel-yaml-string}: init
-Date: Tue, 04 Mar 2025 14:07:45 +0000
-Message-ID: <355506.rc1979530970@nixpkgs.nixlore.dev>
-In-Reply-To: <355506.patch.60cde9e4b9f2@nixpkgs.nixlore.dev>
-References: <355506@nixpkgs.nixlore.dev> <355506.patch.60cde9e4b9f2@nixpkgs.nixlore.dev>
+Date: Tue, 04 Mar 2025 16:50:57 +0000
+Message-ID: <355506.rc1979848748@nixpkgs.nixlore.dev>
+In-Reply-To: <355506.rc1979530970@nixpkgs.nixlore.dev>
+References: <355506@nixpkgs.nixlore.dev> <355506.rc1979530970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355506#discussion_r1979530970
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355506#discussion_r1979848748
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  pythonImportsCheck = [ "ruamel.yaml.string" ];
 
-```suggestion
-  dependencies = [ ruamel-yaml ];
-```
-This fixes the build failure caused by pyproject = true
+Interesting, didn't know that `pyproject = true` works even for projects without a `pyproject.toml` file.
+
+I've merged your suggestion.

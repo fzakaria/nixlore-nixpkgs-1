@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lvm2: 2.03.30 -> 2.03.31
-Date: Tue, 04 Mar 2025 17:43:05 +0000
-Message-ID: <386692.c2698443968@nixpkgs.nixlore.dev>
-In-Reply-To: <386692@nixpkgs.nixlore.dev>
-References: <386692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] vscode-extensions.jnoortheen.nix-ide: 0.3.5 -> 0.4.12
+Date: Tue, 04 Mar 2025 17:44:39 +0000
+Message-ID: <387054.r2658462722@nixpkgs.nixlore.dev>
+In-Reply-To: <387054@nixpkgs.nixlore.dev>
+References: <387054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386692#issuecomment-2698443968
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387054#pullrequestreview-2658462722
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-24.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-24.11
-git worktree add -d .worktree/backport-386692-to-staging-24.11 origin/staging-24.11
-cd .worktree/backport-386692-to-staging-24.11
-git switch --create backport-386692-to-staging-24.11
-git cherry-pick -x 2d3ce0de8979d55b447c8d455ccd7e6fe119ef5c
-```
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

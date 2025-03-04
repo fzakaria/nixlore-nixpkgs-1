@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adguardhome: 0.107.56 -> 0.107.57
-Date: Tue, 04 Mar 2025 19:55:38 +0000
-Message-ID: <387046.merged.1741118138@nixpkgs.nixlore.dev>
-In-Reply-To: <387046@nixpkgs.nixlore.dev>
-References: <387046@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: podman-desktop
+Date: Tue, 04 Mar 2025 20:00:27 +0000
+Message-ID: <386972.c2698768939@nixpkgs.nixlore.dev>
+In-Reply-To: <386972@nixpkgs.nixlore.dev>
+References: <386972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387046
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386972#issuecomment-2698768939
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe274fe5cda9cd3e1b277dbc766a9da2dc578a7c.
+Fixed in https://github.com/NixOS/nixpkgs/pull/386808

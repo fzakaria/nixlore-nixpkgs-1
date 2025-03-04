@@ -1,29 +1,31 @@
-From: "wlcx" <wlcx@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightningstream: init at 0.4.3
-Date: Tue, 04 Mar 2025 10:57:17 +0000
-Message-ID: <385065.rc1979174050@nixpkgs.nixlore.dev>
-In-Reply-To: <385065.rc1977514987@nixpkgs.nixlore.dev>
-References: <385065@nixpkgs.nixlore.dev> <385065.rc1977514987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron: simplify usage of headers
+Date: Tue, 04 Mar 2025 11:15:24 +0000
+Message-ID: <385341.r2657035077@nixpkgs.nixlore.dev>
+In-Reply-To: <385341@nixpkgs.nixlore.dev>
+References: <385341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385065#discussion_r1979174050
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385341#pullrequestreview-2657035077
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/lightningstream/package.nix b/pkgs/by-name/li/lightningstream/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +  nativeBuildInputs = [ installShellFiles ];
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  doInstallCheck = true;
-> +  versionCheckProgramArg = "version";
-> +
-> +  # Dummy config file is currently required to generate completions. This may be fixed
-> +  # upstream; see https://github.com/PowerDNS/lightningstream/issues/85
-> +  postInstall = ''
+This is the wrong way around.
 
-IDK if it should be resolved - I think your initial point still stands that this wouldn't work when cross compiling!
+We use `fetchurl` instead of `fetchzip` in the binary variant and `tar --create` in the source variant, only to then unpack them again in `electron.passthru` (?)
 
-Seems like we should at least guard the completion install with `lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform)`? Which in the worse case means cross-compiled packages don't include completions but at least aren't broken... thoughts?
+Quoting <https://github.com/NixOS/nixpkgs/pull/385341#discussion_r1974358608>, a review where this was already pointed out:
+> That's beyond me. The update script is to complex for me.
+>
+> Also then we would need to regen all sources which will take a while.
+
+Perfectly understandable that you don't want to touch the update script, no worries.
+But given the rough shape electron is in right now and the surprisingly bad maintainer situation, I'd rather defer this until done right and the general situation improves.
+
+I do not see an issue with duplicating a `tar --extract` in a handful of places until then.
+
+Also, the commit message is no longer reflecting the current changes.
+
+Blocking. I hope you can understand.

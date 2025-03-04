@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pikchr: 0-unstable-2024-02-12 -> 0-unstable-2025-02-28
-Date: Tue, 04 Mar 2025 14:28:47 +0000
-Message-ID: <386234.merged.1741098527@nixpkgs.nixlore.dev>
-In-Reply-To: <386234@nixpkgs.nixlore.dev>
-References: <386234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: move to by-name
+Date: Tue, 04 Mar 2025 14:37:43 +0000
+Message-ID: <386253.r2657832127@nixpkgs.nixlore.dev>
+In-Reply-To: <386253@nixpkgs.nixlore.dev>
+References: <386253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386234
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386253#pullrequestreview-2657832127
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7607566baa4344277d946c3e8f4eeb79d3204ab.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

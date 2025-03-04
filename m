@@ -1,43 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tlemotlemo" <tlemotlemo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opentelemetry-collector-builder: 0.120.0 -> 0.121.0
-Date: Tue, 04 Mar 2025 14:29:34 +0000
-Message-ID: <387020.patch.8ff84523e496@nixpkgs.nixlore.dev>
-In-Reply-To: <387020@nixpkgs.nixlore.dev>
-References: <387020@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_godot=5F4_4.3-stable_=E2=86=92_4.4-stable?=
+Date: Tue, 04 Mar 2025 14:29:48 +0000
+Message-ID: <387021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387020/commits/8ff84523e49696392f25aa0784b184f82e8c8af5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387021
+X-GitHub-Login: tlemotlemo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/opentelemetry-collector/builder.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/tools/misc/opentelemetry-collector/builder.nix b/pkgs/tools/misc/opentelemetry-collector/builder.nix
-index 1c0f59f2d54f..07321936cc77 100644
---- a/pkgs/tools/misc/opentelemetry-collector/builder.nix
-+++ b/pkgs/tools/misc/opentelemetry-collector/builder.nix
-@@ -7,17 +7,17 @@ buildGoModule rec {
-   pname = "ocb";
-   # Also update `pkgs/tools/misc/opentelemetry-collector/releases.nix`
-   # whenever that version changes.
--  version = "0.120.0";
-+  version = "0.121.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-telemetry";
-     repo = "opentelemetry-collector";
-     rev = "cmd/builder/v${version}";
--    hash = "sha256-rGRo72Dsif11A0UaLktZS2r+9MToI6esnRGtODr2tHU=";
-+    hash = "sha256-rsKkq70vAes99h9HbAiWJhlIC8rbeNHYdlBNO34fO34=";
-   };
- 
-   sourceRoot = "${src.name}/cmd/builder";
--  vendorHash = "sha256-bfX43zWp3Zo627H/Zfhzy0R87ShXuP637JX4d5mVwsQ=";
-+  vendorHash = "sha256-vyCp/XR92RNNkoPh5tTDsdWcI2DDiLKy8Kj09ZmFCY4=";
- 
-   env.CGO_ENABLED = 0;
-   ldflags = [
+- Unstable (25.05)
+
+### Package name
+
+godot_4
+
+### Upstream version
+
+4.4-stable
+
+### Nixpkgs version
+
+4.3-stable
+
+### Changelog
+
+https://godotengine.github.io/godot-interactive-changelog/#4.4-stable
+
+### Notify maintainers
+
+@shiryel @corngood 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/387021

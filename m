@@ -1,37 +1,42 @@
-From: "sodiboo" <git@sodi.boo>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] niri: remove XDG_RUNTIME_DIR in check phase
-Date: Tue, 04 Mar 2025 06:11:10 +0000
-Message-ID: <386915.patch.b267ca545479@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] niri: add versionCheckHook
+Date: Tue, 04 Mar 2025 06:11:11 +0000
+Message-ID: <386915.patch.cc5eed6fdf32@nixpkgs.nixlore.dev>
 In-Reply-To: <386915@nixpkgs.nixlore.dev>
 References: <386915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/b267ca545479703dc135d44a19bcce0bfd418b7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/cc5eed6fdf32fd9f527957bec80b6bae683572ad
 X-GitHub-Login: blue7wings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no longer necessary:
-https://github.com/YaLTeR/niri/commit/0226d9aec2fabc215c1bff8f7d37260370b5ad07
-
-(cherry picked from commit 5177d2e4b0805ab48c03dfa0c625cf444208ebdb)
+(cherry picked from commit 92a55af5c56ef5d5ce31ad9c2a75e79fab4a1f88)
 ---
- pkgs/by-name/ni/niri/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/by-name/ni/niri/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
-index 9c987599243a..a6bd68774585 100644
+index a6bd68774585..bfc76a616612 100644
 --- a/pkgs/by-name/ni/niri/package.nix
 +++ b/pkgs/by-name/ni/niri/package.nix
-@@ -102,10 +102,6 @@ rustPlatform.buildRustPackage rec {
+@@ -8,6 +8,7 @@
+   libinput,
+   libxkbcommon,
+   mesa,
++  versionCheckHook,
+   nix-update-script,
+   pango,
+   pipewire,
+@@ -102,6 +103,10 @@ rustPlatform.buildRustPackage rec {
      );
    };
  
--  preCheck = ''
--    export XDG_RUNTIME_DIR=$(mktemp -d)
--  '';
--
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
    passthru = {
      providedSessions = [ "niri" ];
      updateScript = nix-update-script { };

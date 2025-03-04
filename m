@@ -1,15 +1,27 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "programmerlexi" <programmerlexi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages_5.clr: fix dangling symlink
-Date: Tue, 04 Mar 2025 21:32:35 +0000
-Message-ID: <386487.c2698981521@nixpkgs.nixlore.dev>
-In-Reply-To: <386487@nixpkgs.nixlore.dev>
-References: <386487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/limine: init module
+Date: Tue, 04 Mar 2025 21:34:05 +0000
+Message-ID: <386368.rc1980266027@nixpkgs.nixlore.dev>
+In-Reply-To: <386368.rc1980111108@nixpkgs.nixlore.dev>
+References: <386368@nixpkgs.nixlore.dev> <386368.rc1980111108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386487#issuecomment-2698981521
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386368#discussion_r1980266027
+X-GitHub-Login: programmerlexi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LunNova good observation. I have adapted the script to write the key-value pairs.
+> diff --git a/nixos/modules/system/boot/loader/limine/limine.nix b/nixos/modules/system/boot/loader/limine/limine.nix
+> @@ -0,0 +1,217 @@
+> [...]
+> +    package = mkOption {
+> +      default = pkgs.limine;
+> +      defaultText = literalExpression "pkgs.limine";
+> +      type = types.package;
+> +      description = ''
+> +        Which Limine package to use for installation.
+> +      '';
+> +    };
+
+Nvm

@@ -1,27 +1,17 @@
-From: "programmerlexi" <programmerlexi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/limine: init module
-Date: Tue, 04 Mar 2025 21:27:27 +0000
-Message-ID: <386368.rc1980258312@nixpkgs.nixlore.dev>
-In-Reply-To: <386368.rc1980111108@nixpkgs.nixlore.dev>
-References: <386368@nixpkgs.nixlore.dev> <386368.rc1980111108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] nixos-anywhere: 1.7.0 -> 1.8.0
+Date: Tue, 04 Mar 2025 21:31:03 +0000
+Message-ID: <386172.r2659085944@nixpkgs.nixlore.dev>
+In-Reply-To: <386172@nixpkgs.nixlore.dev>
+References: <386172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386368#discussion_r1980258312
-X-GitHub-Login: programmerlexi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386172#pullrequestreview-2659085944
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/limine/limine.nix b/nixos/modules/system/boot/loader/limine/limine.nix
-> @@ -0,0 +1,217 @@
-> [...]
-> +    package = mkOption {
-> +      default = pkgs.limine;
-> +      defaultText = literalExpression "pkgs.limine";
-> +      type = types.package;
-> +      description = ''
-> +        Which Limine package to use for installation.
-> +      '';
-> +    };
+Approved.
 
-No. That doesn't evaluate.
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

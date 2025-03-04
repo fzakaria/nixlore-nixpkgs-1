@@ -1,15 +1,26 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "encode42" <encode42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] gnomeExtensions: auto-update
-Date: Tue, 04 Mar 2025 20:44:49 +0000
-Message-ID: <383924.merged.1741121089@nixpkgs.nixlore.dev>
-In-Reply-To: <383924@nixpkgs.nixlore.dev>
-References: <383924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsend-rs: init at 1.4.9
+Date: Tue, 04 Mar 2025 21:16:35 +0000
+Message-ID: <383919.c2698931606@nixpkgs.nixlore.dev>
+In-Reply-To: <383919@nixpkgs.nixlore.dev>
+References: <383919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383924
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383919#issuecomment-2698931606
+X-GitHub-Login: encode42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 5cf9171388e7368e2ceb6365a57fbff1ab72aed0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383919`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- windsend-rs

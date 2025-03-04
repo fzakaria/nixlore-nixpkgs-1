@@ -1,27 +1,17 @@
-From: "evysgarden" <evysgarden@users.noreply.github.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sdl3-image: init at 3.2.4
-Date: Tue, 04 Mar 2025 12:31:49 +0000
-Message-ID: <384531.rc1979333786@nixpkgs.nixlore.dev>
-In-Reply-To: <384531.rc1978324368@nixpkgs.nixlore.dev>
-References: <384531@nixpkgs.nixlore.dev> <384531.rc1978324368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] holos: init at 0.104.1
+Date: Tue, 04 Mar 2025 12:46:25 +0000
+Message-ID: <384434.c2697455182@nixpkgs.nixlore.dev>
+In-Reply-To: <384434@nixpkgs.nixlore.dev>
+References: <384434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384531#discussion_r1979333786
-X-GitHub-Login: evysgarden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384434#issuecomment-2697455182
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/sdl3-image/package.nix b/pkgs/by-name/sd/sdl3-image/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +    hash = "sha256-FpC66nGytN7ZiVEmzdvAOhAAsCfQmaT7RmnE0j1zsZ8=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    sdl3
-> +    cmake
-> +    ninja
-> +    validatePkgConfig
-
-i removed it from nativeBuildInputs, my bad
+@NixOS/golang has reviewed the derivation. 
+We do not expect any of the other previously requested reviewers to necessarily respond unless they wish to do so.
+@NixOS/kubernetes is certainly welcome to review and merge as well.

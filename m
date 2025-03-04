@@ -1,15 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eas-cli: fix most functionalities missing and dangling symlink
-Date: Tue, 04 Mar 2025 14:48:22 +0000
-Message-ID: <382261.merged.1741099702@nixpkgs.nixlore.dev>
-In-Reply-To: <382261@nixpkgs.nixlore.dev>
-References: <382261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] android-tools: 35.0.1 -> 35.0.2
+Date: Tue, 04 Mar 2025 18:02:59 +0000
+Message-ID: <382382.c2698486864@nixpkgs.nixlore.dev>
+In-Reply-To: <382382@nixpkgs.nixlore.dev>
+References: <382382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382261
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382382#issuecomment-2698486864
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54b00bec76d293957b455fa6c2b79441f90eef60.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5260

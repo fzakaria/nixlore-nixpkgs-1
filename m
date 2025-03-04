@@ -1,15 +1,15 @@
-From: "TakodaS" <TakodaS@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/headscale: test dns records config
-Date: Tue, 04 Mar 2025 17:56:35 +0000
-Message-ID: <384749.c2698474339@nixpkgs.nixlore.dev>
-In-Reply-To: <384749@nixpkgs.nixlore.dev>
-References: <384749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/inadyn: fix defaultText
+Date: Tue, 04 Mar 2025 18:02:20 +0000
+Message-ID: <384773.merged.1741111340@nixpkgs.nixlore.dev>
+In-Reply-To: <384773@nixpkgs.nixlore.dev>
+References: <384773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384749#issuecomment-2698474339
-X-GitHub-Login: TakodaS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384773
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shall I open a new PR and remove all headscale settings and add this test?
+Merged into master as 4f8cf457154521f90d60ed0b785774a728842875.

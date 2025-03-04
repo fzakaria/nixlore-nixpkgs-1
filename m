@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbt-with-scala-native: 1.10.7 -> 1.10.9
+Subject: [PATCH 1/1] sbt: 1.10.7 -> 1.10.9
 Date: Tue, 04 Mar 2025 03:12:12 +0000
-Message-ID: <386904.patch.6b5592268233@nixpkgs.nixlore.dev>
-In-Reply-To: <386904@nixpkgs.nixlore.dev>
-References: <386904@nixpkgs.nixlore.dev>
+Message-ID: <386905.patch.e5c630d44684@nixpkgs.nixlore.dev>
+In-Reply-To: <386905@nixpkgs.nixlore.dev>
+References: <386905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386904/commits/6b5592268233bd628ffd63bb640698e8a63f3605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386905/commits/e5c630d446841dd405401f2520feda4f8548b98a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

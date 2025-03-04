@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waydroid-helper: init at 0.1.2
+Subject: Re: [PATCH 0/1] alisthelper: init at 0.2.0-unstable-2025-01-04
 Date: Tue, 04 Mar 2025 18:02:58 +0000
-Message-ID: <378653.c2698486799@nixpkgs.nixlore.dev>
-In-Reply-To: <378653@nixpkgs.nixlore.dev>
-References: <378653@nixpkgs.nixlore.dev>
+Message-ID: <378657.c2698486830@nixpkgs.nixlore.dev>
+In-Reply-To: <378657@nixpkgs.nixlore.dev>
+References: <378657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378653#issuecomment-2698486799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378657#issuecomment-2698486830
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

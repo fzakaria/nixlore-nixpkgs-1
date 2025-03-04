@@ -1,53 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python313Packages.hypothesis: 6.125.2 -> 6.127.4
-Date: Tue, 04 Mar 2025 01:45:23 +0000
-Message-ID: <386892.patch.583c6ccbc855@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python313Packages.mypy: 1.14.1 -> 1.15.0
+Date: Tue, 04 Mar 2025 01:45:24 +0000
+Message-ID: <386892.patch.6a9b50002710@nixpkgs.nixlore.dev>
 In-Reply-To: <386892@nixpkgs.nixlore.dev>
 References: <386892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/583c6ccbc855c0f54723262584e5535dc354df06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/6a9b500027102d7918fe68da5898688246ab7445
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hypothesis.readthedocs.io/en/latest/changes.html#v6-127-4
+https://github.com/python/mypy/blob/refs/tags/v1.15.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/hypothesis/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/mypy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
-index ceb79e3d04a0..8abf7a6543de 100644
---- a/pkgs/development/python-modules/hypothesis/default.nix
-+++ b/pkgs/development/python-modules/hypothesis/default.nix
-@@ -24,7 +24,7 @@
+diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
+index 780a3ce968dd..1ffadd2005f6 100644
+--- a/pkgs/development/python-modules/mypy/default.nix
++++ b/pkgs/development/python-modules/mypy/default.nix
+@@ -32,7 +32,7 @@
  
  buildPythonPackage rec {
-   pname = "hypothesis";
--  version = "6.125.2";
-+  version = "6.127.4";
+   pname = "mypy";
+-  version = "1.14.1";
++  version = "1.15.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     owner = "HypothesisWorks";
-     repo = "hypothesis";
-     rev = "hypothesis-python-${version}";
--    hash = "sha256-W+rTh9ymJTvq7KA4w8YrG6Z10tcfrtKGJ1MW716nVHs=";
-+    hash = "sha256-Ef0DbK2+HnU94F2TxcotJEt3rcIU/QOhStLOUTn7o2k=";
+   disabled = pythonOlder "3.8";
+@@ -41,7 +41,7 @@ buildPythonPackage rec {
+     owner = "python";
+     repo = "mypy";
+     tag = "v${version}";
+-    hash = "sha256-Ha7icLFc4BL7a3NECcwX4dtWmkXctANCqu/IbrEnmjw=";
++    hash = "sha256-y67kt5i8mT9TcSbUGwnNuTAeqjy9apvWIbA2QD96LS4=";
    };
  
-   # I tried to package sphinx-selective-exclude, but it throws
-@@ -51,9 +51,9 @@ buildPythonPackage rec {
- 
-   postUnpack = "sourceRoot=$sourceRoot/hypothesis-python";
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     attrs
-     sortedcontainers
-   ] ++ lib.optionals (pythonOlder "3.11") [ exceptiongroup ];
+   passthru.updateScript = gitUpdater {

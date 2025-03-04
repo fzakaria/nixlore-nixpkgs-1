@@ -1,52 +1,97 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] tailscale-nginx-auth: move back to buildGoModule
-Date: Tue, 04 Mar 2025 21:35:11 +0000
-Message-ID: <387109.patch.e5cf6280886f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] tailscale: re-enable tests
+Date: Tue, 04 Mar 2025 21:35:12 +0000
+Message-ID: <387109.patch.47cdb55e564d@nixpkgs.nixlore.dev>
 In-Reply-To: <387109@nixpkgs.nixlore.dev>
 References: <387109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387109/commits/e5cf6280886fb2e30822796bacd72174823d8454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387109/commits/47cdb55e564d3eb4455df13a004dcf151e0a3c9c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a0ec8cf1e4c363926e85d2c6aaed3b1fbd00152f)
+(cherry picked from commit 079c28fb814d4f6355e8a1e4a59c340d6eb3ca3e)
 ---
- pkgs/by-name/ta/tailscale-nginx-auth/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ta/tailscale/package.nix | 60 ++++++++++++++++++++++++++-
+ 1 file changed, 59 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ta/tailscale-nginx-auth/package.nix b/pkgs/by-name/ta/tailscale-nginx-auth/package.nix
-index e160f23c3911..2c83a003c6a7 100644
---- a/pkgs/by-name/ta/tailscale-nginx-auth/package.nix
-+++ b/pkgs/by-name/ta/tailscale-nginx-auth/package.nix
-@@ -1,11 +1,11 @@
- {
-   lib,
-   stdenv,
--  buildGo123Module,
-+  buildGoModule,
-   tailscale,
- }:
+diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
+index 69465924413d..a09dfaa77c41 100644
+--- a/pkgs/by-name/ta/tailscale/package.nix
++++ b/pkgs/by-name/ta/tailscale/package.nix
+@@ -62,6 +62,12 @@ buildGoModule {
+     "cmd/tailscaled"
+   ];
  
--buildGo123Module {
-+buildGoModule {
-   pname = "tailscale-nginx-auth";
-   inherit (tailscale) version src vendorHash;
++  excludedPackages = [
++    # exlude integration tests which fail to work
++    # and require additional tooling
++    "tstest/integration"
++  ];
++
+   ldflags = [
+     "-w"
+     "-s"
+@@ -73,7 +79,59 @@ buildGoModule {
+     "ts_include_cli"
+   ];
  
-@@ -27,11 +27,11 @@ buildGo123Module {
-     install -D -m0444 -t $out/lib/systemd/system ./cmd/nginx-auth/tailscale.nginx-auth.socket
-   '';
+-  doCheck = false;
++  # remove vendored tooling to ensure it's not used
++  # also avoids some unnecessary tests
++  preBuild = ''
++    rm -rf ./tool
++  '';
++
++  preCheck = ''
++    # feed in all tests for testing
++    # subPackages above limits what is built to just what we
++    # want but also limits the tests
++    unset subPackages
++
++    # several tests hang
++    rm tsnet/tsnet_test.go
++  '';
++
++  checkFlags =
++    let
++      skippedTests = [
++        # dislikes vendoring
++        "TestPackageDocs" # .
++        # tries to start tailscaled
++        "TestContainerBoot" # cmd/containerboot
++
++        # just part of a tool which generates yaml for k8s CRDs
++        # requires helm
++        "Test_generate" # cmd/k8s-operator/generate
++        # self reported potentially flakey test
++        "TestConnMemoryOverhead" # control/controlbase
++
++        # interacts with `/proc/net/route` and need a default route
++        "TestDefaultRouteInterface" # net/netmon
++        "TestRouteLinuxNetlink" # net/netmon
++        "TestGetRouteTable" # net/routetable
++
++        # remote udp call to 8.8.8.8
++        "TestDefaultInterfacePortable" # net/netutil
++
++        # launches an ssh server which works when provided openssh
++        # also requires executing commands but nixbld user has /noshell
++        "TestSSH" # ssh/tailssh
++        # wants users alice & ubuntu
++        "TestMultipleRecorders" # ssh/tailssh
++        "TestSSHAuthFlow" # ssh/tailssh
++        "TestSSHRecordingCancelsSessionsOnUploadFailure" # ssh/tailssh
++        "TestSSHRecordingNonInteractive" # ssh/tailssh
++
++        # test for a dev util which helps to fork golang.org/x/crypto/acme
++        # not necessary and fails to match
++        "TestSyncedToUpstream" # tempfork/acme
++      ];
++    in
++    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
  
--  meta = with lib; {
-+  meta = {
-     homepage = "https://tailscale.com";
-     description = "Tool that allows users to use Tailscale Whois authentication with NGINX as a reverse proxy";
--    license = licenses.bsd3;
-+    license = lib.licenses.bsd3;
-     mainProgram = "tailscale.nginx-auth";
--    maintainers = with maintainers; [ phaer ];
-+    maintainers = with lib.maintainers; [ phaer ];
-   };
- }
+   postInstall =
+     ''

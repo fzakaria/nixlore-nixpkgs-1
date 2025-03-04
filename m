@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photofield: 0.17.1 -> 0.18.0
-Date: Tue, 04 Mar 2025 20:51:03 +0000
-Message-ID: <387056.merged.1741121463@nixpkgs.nixlore.dev>
-In-Reply-To: <387056@nixpkgs.nixlore.dev>
-References: <387056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] lightningstream: init at 0.4.3
+Date: Tue, 04 Mar 2025 20:55:53 +0000
+Message-ID: <387097.merged.1741121753@nixpkgs.nixlore.dev>
+In-Reply-To: <387097@nixpkgs.nixlore.dev>
+References: <387097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387056
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387097
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 564103431bed19d6f5822d0a99b561200b796daf.
+Merged into release-24.11 as f5ef987744876d31466de72048c6b9b0c91b9a4e.

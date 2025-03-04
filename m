@@ -1,30 +1,108 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: 8.136.0.203 -> 8.137.0.425
-Date: Tue, 04 Mar 2025 11:56:03 +0000
-Message-ID: <386986.r2657165794@nixpkgs.nixlore.dev>
-In-Reply-To: <386986@nixpkgs.nixlore.dev>
-References: <386986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.6.3 -> 0.6.4
+Date: Tue, 04 Mar 2025 11:56:04 +0000
+Message-ID: <386978.c2697297868@nixpkgs.nixlore.dev>
+In-Reply-To: <386978@nixpkgs.nixlore.dev>
+References: <386978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386986#pullrequestreview-2657165794
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386978#issuecomment-2697297868
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 386986`
+Command: `nixpkgs-review pr 386978 --skip-package-regex home-assistant.*`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :fast_forward: 4 packages marked as broken and skipped:
 
-- skypeforlinux
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
 
-Reviewed-by: mjoerg <mjoerg@users.noreply.github.com>
+  :white_check_mark: 12 packages built:
+
+- hatch
+- hatch.dist
+- heroic
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.homeassistant-stubs
+- python313Packages.homeassistant-stubs.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- umu-launcher
+- umu-launcher-unwrapped
+- uv
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 11 packages built:
+
+- hatch
+- hatch.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.homeassistant-stubs
+- python313Packages.homeassistant-stubs.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- umu-launcher
+- umu-launcher-unwrapped
+- uv
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 7 packages built:
+
+- hatch
+- hatch.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- uv
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 7 packages built:
+
+- hatch
+- hatch.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- uv

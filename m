@@ -1,59 +1,52 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] imagemagick: 7.1.1-40 -> 7.1.1-43
-Date: Tue, 04 Mar 2025 06:10:35 +0000
-Message-ID: <386915.patch.dc6d9d0ccca6@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python312Packages.img2pdf: skip failing tests
+Date: Tue, 04 Mar 2025 06:10:36 +0000
+Message-ID: <386915.patch.68943bb0566b@nixpkgs.nixlore.dev>
 In-Reply-To: <386915@nixpkgs.nixlore.dev>
 References: <386915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/dc6d9d0ccca6df1a142810570e073752a39a9272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/68943bb0566badd6fc9d5a249eb88f8e4899839e
 X-GitHub-Login: blue7wings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-40...7.1.1-43
-
-Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
-(cherry picked from commit 3aed333cdeb7d7684f00eb78e175aa0a9ea10049)
+(cherry picked from commit f5cfa33be109821765638c9e38c37ed542c1993f)
 ---
- pkgs/applications/graphics/ImageMagick/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ .../python-modules/img2pdf/default.nix        | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 2f170739315d..87841b30352a 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch2
- , pkg-config
- , libtool
- , bzip2Support ? true, bzip2
-@@ -51,22 +50,15 @@ in
+diff --git a/pkgs/development/python-modules/img2pdf/default.nix b/pkgs/development/python-modules/img2pdf/default.nix
+index 62efb51697af..4e49d01ad8b6 100644
+--- a/pkgs/development/python-modules/img2pdf/default.nix
++++ b/pkgs/development/python-modules/img2pdf/default.nix
+@@ -88,6 +88,28 @@ buildPythonPackage rec {
+   disabledTests = [
+     # https://gitlab.mister-muffin.de/josch/img2pdf/issues/178
+     "test_miff_cmyk16"
++    # https://gitlab.mister-muffin.de/josch/img2pdf/issues/205
++    "test_miff_cmyk8"
++    "test_miff_rgb8"
++    "test_tiff_ccitt_lsb_m2l_white"
++    "test_tiff_ccitt_msb_l2m_white"
++    "test_tiff_ccitt_msb_m2l_white"
++    "test_tiff_ccitt_nometa1"
++    "test_tiff_ccitt_nometa2"
++    "test_tiff_cmyk8"
++    "test_tiff_cmyk16"
++    "test_tiff_float"
++    "test_tiff_gray1"
++    "test_tiff_gray2"
++    "test_tiff_gray4"
++    "test_tiff_gray8"
++    "test_tiff_gray16"
++    "test_tiff_multipage"
++    "test_tiff_palette8"
++    "test_tiff_rgb8"
++    "test_tiff_rgb12"
++    "test_tiff_rgb14"
++    "test_tiff_rgb16"
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.1-40";
-+  version = "7.1.1-43";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = finalAttrs.version;
--    hash = "sha256-NrTIx1OvwPIeVlA39hGkXZ2Atk4FCsU3/55SZeSc40E=";
-+    hash = "sha256-4JzCBKtXiKGLsZ29+7z5U+3aN3ppusQ7mz+sOZYpXGY=";
-   };
- 
--  patches = [
--    (fetchpatch2 {
--      url = "https://github.com/ImageMagick/ImageMagick/commit/bf5650f0dd41b500102a129d6867cb568f4edee4.patch";
--      hash = "sha256-nxvSTyNZ35DqjR41nM5uidWwRFWzd1e/LFE0n3fpbb8=";
--    })
--  ];
--
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
-   outputMan = "out"; # it's tiny
- 
+   pythonImportsCheck = [ "img2pdf" ];

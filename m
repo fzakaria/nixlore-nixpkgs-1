@@ -1,47 +1,82 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.guidata: skip crashing tests on darwin
-Date: Tue, 04 Mar 2025 17:26:28 +0000
-Message-ID: <387050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.guidata: skip crashing tests on darwin
+Date: Tue, 04 Mar 2025 17:26:29 +0000
+Message-ID: <387050.patch.04e9a8e5ba8b@nixpkgs.nixlore.dev>
+In-Reply-To: <387050@nixpkgs.nixlore.dev>
+References: <387050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387050/commits/04e9a8e5ba8bd5edf8b0014ff3bf67682f0cdfcb
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-cc @doronbehar
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/guidata/default.nix        | 22 ++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387050
-base-commit: 7611aea8d5db655461da5ffe0e7373d730b0d5f8
+diff --git a/pkgs/development/python-modules/guidata/default.nix b/pkgs/development/python-modules/guidata/default.nix
+index b5fbea838afa..2daa1f34b1a1 100644
+--- a/pkgs/development/python-modules/guidata/default.nix
++++ b/pkgs/development/python-modules/guidata/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+ 
+@@ -7,9 +8,10 @@
+   setuptools,
+ 
+   # dependencies
++  distutils,
++  h5py,
+   numpy,
+   qtpy,
+-  h5py,
+   requests,
+   tomli,
+ 
+@@ -43,9 +45,10 @@ buildPythonPackage rec {
+   ];
+ 
+   dependencies = [
++    distutils
++    h5py
+     numpy
+     qtpy
+-    h5py
+     requests
+     tomli
+   ];
+@@ -62,6 +65,19 @@ buildPythonPackage rec {
+     export QT_QPA_PLATFORM=offscreen
+   '';
+ 
++  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
++    # Fatal Python error: Segmentation fault
++    # guidata/dataset/qtitemwidgets.py", line 633 in __init__
++    "test_all_items"
++    "test_loadsave_hdf5"
++    "test_loadsave_json"
++    # guidata/dataset/qtitemwidgets.py", line 581 in __init__
++    "test_editgroupbox"
++    "test_item_order"
++    # guidata/qthelpers.py", line 710 in exec_dialog
++    "test_arrayeditor"
++  ];
++
+   pythonImportsCheck = [ "guidata" ];
+ 
+   passthru = {
+@@ -89,7 +105,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python library generating graphical user interfaces for easy dataset editing and display";
+     homepage = "https://github.com/PlotPyStack/guidata";
+-    changelog = "https://github.com/PlotPyStack/guidata/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/PlotPyStack/guidata/blob/v${version}/CHANGELOG.md";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ doronbehar ];
+   };

@@ -1,93 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python312Packages.dvc-webhdfs: init at 3.1.0
-Date: Tue, 04 Mar 2025 07:54:24 +0000
-Message-ID: <386940.patch.71dc2f1520ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python312Packages.dvc: add webhdfs and webhdfs_kerberos
+Date: Tue, 04 Mar 2025 07:54:25 +0000
+Message-ID: <386940.patch.071c6e6ccee5@nixpkgs.nixlore.dev>
 In-Reply-To: <386940@nixpkgs.nixlore.dev>
 References: <386940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386940/commits/71dc2f1520cefc23c3f36b44c76dacf717235b38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386940/commits/071c6e6ccee5ee5b2fd490c5153877350342521c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Webhdfs plugin for dvc
-
-https://pypi.org/project/dvc-webhdfs/
 ---
- .../python-modules/dvc-webhdfs/default.nix    | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/dvc-webhdfs/default.nix
+ pkgs/development/python-modules/dvc/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/dvc-webhdfs/default.nix b/pkgs/development/python-modules/dvc-webhdfs/default.nix
-new file mode 100644
-index 000000000000..dca09753e56b
---- /dev/null
-+++ b/pkgs/development/python-modules/dvc-webhdfs/default.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  dvc-objects,
-+  fetchPypi,
-+  fsspec,
-+  pythonOlder,
-+  requests-kerberos,
-+  setuptools-scm,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "dvc-webhdfs";
-+  version = "3.1.0";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.9";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-bolIQ9Fc52agXGFt7anZvDYSSOk7+eozi5lublHqD+o=";
-+  };
-+
-+  # Prevent circular dependency
-+  pythonRemoveDeps = [ "dvc" ];
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  dependencies = [
-+    dvc-objects
-+    fsspec
-+  ];
-+
-+  optional-dependencies = {
-+    kerberos = [ requests-kerberos ];
-+  };
-+
-+  # Circular dependency
-+  # pythonImportsCheck = [ "dvc_webhdfs" ];
-+
-+  meta = {
-+    description = "Webhdfs plugin for dvc";
-+    homepage = "https://pypi.org/project/dvc-webhdfs/";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 36d52a31f784..e4eb7003f2c6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4054,6 +4054,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/dvc/default.nix b/pkgs/development/python-modules/dvc/default.nix
+index 842a9253ae6c..8e7b1bc23e8c 100644
+--- a/pkgs/development/python-modules/dvc/default.nix
++++ b/pkgs/development/python-modules/dvc/default.nix
+@@ -18,6 +18,7 @@
+   dvc-studio-client,
+   dvc-task,
+   dvc-webdav,
++  dvc-webhdfs,
+   fetchFromGitHub,
+   flatten-dict,
+   flufl-lock,
+@@ -140,6 +141,8 @@ buildPythonPackage rec {
+     ssh = [ dvc-ssh ];
+     ssh_gssapi = [ dvc-ssh ] ++ dvc-ssh.optional-dependencies.gssapi;
+     webdav = [ dvc-webdav ];
++    webhdfs = [ dvc-webhdfs ];
++    webhdfs_kerberos = [ dvc-webhdfs ] ++ dvc-webhdfs.optional-dependencies.kerberos;
+   };
  
-   dvc-webdav = callPackage ../development/python-modules/dvc-webdav {  };
- 
-+  dvc-webhdfs = callPackage ../development/python-modules/dvc-webhdfs {  };
-+
-   dvclive = callPackage ../development/python-modules/dvclive {  };
- 
-   dwdwfsapi = callPackage ../development/python-modules/dwdwfsapi { };
+   # Tests require access to real cloud services

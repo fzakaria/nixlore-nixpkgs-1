@@ -1,40 +1,37 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.EBSeq: backport fix
-Date: Tue, 04 Mar 2025 23:37:04 +0000
-Message-ID: <387137.patch.2debac024e8b@nixpkgs.nixlore.dev>
-In-Reply-To: <387137@nixpkgs.nixlore.dev>
-References: <387137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-swift: 1.28.2 -> 1.29.0
+Date: Tue, 04 Mar 2025 23:39:00 +0000
+Message-ID: <387103.r2659440061@nixpkgs.nixlore.dev>
+In-Reply-To: <387103@nixpkgs.nixlore.dev>
+References: <387103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387137/commits/2debac024e8b934b3f101c69e4686428833e7f66
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387103#pullrequestreview-2659440061
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 615ddf5e866c..bc6f9e5cfafc 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1179,6 +1179,17 @@ let
-       postPatch = "patchShebangs configure";
-     });
- 
-+    EBSeq = old.EBSeq.overrideAttrs (attrs: {
-+      postPatch = ''
-+        # https://code.bioconductor.org/browse/EBSeq/commit/d18c41cc3eb96ca82a7c55f0d60287e28785281e
-+        substituteInPlace "DESCRIPTION" \
-+          --replace-fail "c++11" "c++14"
-+        # https://code.bioconductor.org/browse/EBSeq/commit/fd9ccf425b3c8c0f209de77e7d6e9a1d0c839d68
-+        substituteInPlace "src/Makevars" \
-+          --replace-fail "#CXX_STD = CXX11" "CXX_STD = CXX14"
-+      '';
-+    });
-+
-    gmailr = old.gmailr.overrideAttrs (attrs: {
-       postPatch = "patchShebangs configure";
-     });
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387103`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- protoc-gen-swift
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- protoc-gen-swift
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>

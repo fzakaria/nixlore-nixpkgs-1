@@ -1,29 +1,29 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hddfancontrol: 1.5.1->2.0.1
-Date: Tue, 04 Mar 2025 19:45:54 +0000
-Message-ID: <387029.rc1980129127@nixpkgs.nixlore.dev>
-In-Reply-To: <387029.patch.aa8fe453981f@nixpkgs.nixlore.dev>
-References: <387029@nixpkgs.nixlore.dev> <387029.patch.aa8fe453981f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] build-support/php: refactor build scripts
+Date: Tue, 04 Mar 2025 19:48:28 +0000
+Message-ID: <386757.rc1980132225@nixpkgs.nixlore.dev>
+In-Reply-To: <386757.rc1978155063@nixpkgs.nixlore.dev>
+References: <386757@nixpkgs.nixlore.dev> <386757.rc1978155063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387029#discussion_r1980129127
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386757#discussion_r1980132225
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hd/hddfancontrol/package.nix b/pkgs/by-name/hd/hddfancontrol/package.nix
-> @@ -1,45 +1,65 @@
+> diff --git a/pkgs/build-support/php/builders/v2/build-composer-vendor.nix b/pkgs/build-support/php/builders/v2/build-composer-vendor.nix
+> @@ -8,14 +8,14 @@ let
 > [...]
->  
->    src = fetchFromGitHub {
->      owner = "desbma";
-> -    repo = pname;
-> -    rev = version;
-> -    sha256 = "0b2grf98qnikayn18xll01dkm5pjpcjxdffgx1nyw9s0gqig8dg0";
-> +    repo = "hddfancontrol";
-> +    rev = finalAttrs.version;
+> +      php ? finalAttrs.php or toplevel.php,
+> +      composer ? finalAttrs.php.packages.composer or toplevel.php.packages.composer,
+> +      composerLock ? finalAttrs.composerLock or null,
+> +      vendorHash ? finalAttrs.vendorHash or "",
+> +      composerNoDev ? finalAttrs.composerNoDev or true,
+> +      composerNoPlugins ? finalAttrs.composerNoPlugins or true,
+> +      composerNoScripts ? finalAttrs.composerNoScripts or true,
+> +      composerStrictValidation ? finalAttrs.composerStrictValidation or true,
 
-```suggestion
-    tag = finalAttrs.version;
-```
+Now I see what it means. By using `foo ? finalAttrs.foo or <default>` in the argument set pattern, you can now use `foo` instead of `finalAttrs.foo or <default>`. It's a clever design.
+
+I'm sorry for being rude to you and jumping to the conclusion too quickly.

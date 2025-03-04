@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python313Packages.virtualenv: 20.29.1 -> 20.29.2
-Date: Tue, 04 Mar 2025 01:45:36 +0000
-Message-ID: <386892.patch.026f3aee65e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python313Packages.tomli: 2.0.1 -> 2.2.1
+Date: Tue, 04 Mar 2025 01:45:37 +0000
+Message-ID: <386892.patch.4d1866c64d69@nixpkgs.nixlore.dev>
 In-Reply-To: <386892@nixpkgs.nixlore.dev>
 References: <386892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/026f3aee65e21674b3000893b5f083f20c957a93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/4d1866c64d69618143506e3abe934007637f3b61
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pypa/virtualenv/blob/20.29.2/docs/changelog.rst
+https://github.com/hukkin/tomli/compare/2.0.1...2.2.1
 ---
- pkgs/development/python-modules/virtualenv/default.nix | 4 ++--
+ pkgs/development/python-modules/tomli/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
-index 51670c928404..1b428a61e764 100644
---- a/pkgs/development/python-modules/virtualenv/default.nix
-+++ b/pkgs/development/python-modules/virtualenv/default.nix
-@@ -21,14 +21,14 @@
+diff --git a/pkgs/development/python-modules/tomli/default.nix b/pkgs/development/python-modules/tomli/default.nix
+index 20ae66d60fcd..ea17a226873e 100644
+--- a/pkgs/development/python-modules/tomli/default.nix
++++ b/pkgs/development/python-modules/tomli/default.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage rec {
-   pname = "virtualenv";
--  version = "20.29.1";
-+  version = "20.29.2";
+   pname = "tomli";
+-  version = "2.0.1";
++  version = "2.2.1";
    format = "pyproject";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-uLiXATjTL7YGGSy5f2zUu2RPpIa+kwj7m2P4EJG13DU=";
-+    hash = "sha256-/aq+v20DtbqDrgoCz+lvSKcW9PrlVkYdGAglhm91tyg=";
+   src = fetchFromGitHub {
+     owner = "hukkin";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-v0ZMrHIIaGeORwD4JiBeLthmnKZODK5odZVL0SY4etA=";
++    hash = "sha256-4MWp9pPiUZZkjvGXzw8/gDele743NBj8uG4jvK2ohUM=";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ flit-core ];

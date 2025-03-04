@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AwesomeQubic" <AwesomeQubic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.google-cloud-bigtable: 2.28.1 -> 2.29.0
-Date: Tue, 04 Mar 2025 16:13:00 +0000
-Message-ID: <387039.patch.053fc09de51e@nixpkgs.nixlore.dev>
-In-Reply-To: <387039@nixpkgs.nixlore.dev>
-References: <387039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binwalk: add PATH wrapper
+Date: Tue, 04 Mar 2025 16:13:21 +0000
+Message-ID: <386768.c2698196896@nixpkgs.nixlore.dev>
+In-Reply-To: <386768@nixpkgs.nixlore.dev>
+References: <386768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387039/commits/053fc09de51e6259bc828781f6a703d3c08dd3ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386768#issuecomment-2698196896
+X-GitHub-Login: AwesomeQubic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-bigtable/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Also I cannot build binwalk like this:
+> 
+> ```
+> failures:
+> 
+> ---- src/extractors/common.rs - extractors::common::Chroot::make_executable (line 513) stdout ----
+> Test executable failed (exit status: 101).
+> 
+> stderr:
+> thread 'main' panicked at src/extractors/common.rs:13:1:
+> assertion `left == right` failed
+>   left: false
+>  right: true
+> note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+> 
+> 
+> 
+> failures:
+>     src/extractors/common.rs - extractors::common::Chroot::make_executable (line 513)
+> 
+> test result: FAILED. 22 passed; 1 failed; 3 ignored; 0 measured; 6 filtered out; finished in 0.40s
+> ```
 
-diff --git a/pkgs/development/python-modules/google-cloud-bigtable/default.nix b/pkgs/development/python-modules/google-cloud-bigtable/default.nix
-index 70ea471ddf48..a0b09304eb82 100644
---- a/pkgs/development/python-modules/google-cloud-bigtable/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-bigtable/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-bigtable";
--  version = "2.28.1";
-+  version = "2.29.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "google_cloud_bigtable";
-     inherit version;
--    hash = "sha256-FH3TTVNeZiZKbRbkOxQK4x2tNhcd2RxWN9n9mhYHaqA=";
-+    hash = "sha256-kSwCpy+RCvxVNfGT/MDn0GZpILQ2IulX9sdnKf/757I=";
-   };
- 
-   build-system = [ setuptools ];
+this is weird https://github.com/ReFirmLabs/binwalk/blob/v3.1.0/src/extractors/common.rs#L513 that line is a comment not a assertion

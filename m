@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trojan-go: init at 0.10.6
-Date: Mon, 03 Mar 2025 15:35:52 +0000
-Message-ID: <373125.merged.1741016152@nixpkgs.nixlore.dev>
-In-Reply-To: <373125@nixpkgs.nixlore.dev>
-References: <373125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prowlarr: move to pkgs/by-name
+Date: Tue, 04 Mar 2025 13:53:48 +0000
+Message-ID: <373075.c2697683377@nixpkgs.nixlore.dev>
+In-Reply-To: <373075@nixpkgs.nixlore.dev>
+References: <373075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373125
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373075#issuecomment-2697683377
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0974a837a2b773cbec68a4f692c4a2dba62ad556.
+Successfully created backport PR for `release-24.11`:
+- #387016

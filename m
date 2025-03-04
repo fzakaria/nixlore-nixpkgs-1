@@ -1,19 +1,17 @@
-From: "oystercafe" <oystercafe@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upcloud-cli: 3.14.0 -> 3.15.0
-Date: Tue, 04 Mar 2025 18:30:41 +0000
-Message-ID: <387040.r2658580444@nixpkgs.nixlore.dev>
-In-Reply-To: <387040@nixpkgs.nixlore.dev>
-References: <387040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron-bin: don't wrap inside libexec
+Date: Tue, 04 Mar 2025 18:32:24 +0000
+Message-ID: <386808.r2658587151@nixpkgs.nixlore.dev>
+In-Reply-To: <386808@nixpkgs.nixlore.dev>
+References: <386808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387040#pullrequestreview-2658580444
-X-GitHub-Login: oystercafe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386808#pullrequestreview-2658587151
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested locally on darwin arm64, works nicely.
-
-Reviewed-by: oystercafe <oystercafe@users.noreply.github.com>
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

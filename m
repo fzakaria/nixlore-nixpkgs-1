@@ -1,29 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] build-support/php: refactor build scripts
-Date: Tue, 04 Mar 2025 19:48:28 +0000
-Message-ID: <386757.rc1980132225@nixpkgs.nixlore.dev>
-In-Reply-To: <386757.rc1978155063@nixpkgs.nixlore.dev>
-References: <386757@nixpkgs.nixlore.dev> <386757.rc1978155063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hddfancontrol: 1.5.1->2.0.1
+Date: Tue, 04 Mar 2025 19:49:14 +0000
+Message-ID: <387029.rc1980133080@nixpkgs.nixlore.dev>
+In-Reply-To: <387029.patch.6a791193b65a@nixpkgs.nixlore.dev>
+References: <387029@nixpkgs.nixlore.dev> <387029.patch.6a791193b65a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386757#discussion_r1980132225
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387029#discussion_r1980133080
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/php/builders/v2/build-composer-vendor.nix b/pkgs/build-support/php/builders/v2/build-composer-vendor.nix
-> @@ -8,14 +8,14 @@ let
-> [...]
-> +      php ? finalAttrs.php or toplevel.php,
-> +      composer ? finalAttrs.php.packages.composer or toplevel.php.packages.composer,
-> +      composerLock ? finalAttrs.composerLock or null,
-> +      vendorHash ? finalAttrs.vendorHash or "",
-> +      composerNoDev ? finalAttrs.composerNoDev or true,
-> +      composerNoPlugins ? finalAttrs.composerNoPlugins or true,
-> +      composerNoScripts ? finalAttrs.composerNoScripts or true,
-> +      composerStrictValidation ? finalAttrs.composerStrictValidation or true,
+> diff --git a/nixos/modules/services/hardware/hddfancontrol.nix b/nixos/modules/services/hardware/hddfancontrol.nix
 
-Now I see what it means. By using `foo ? finalAttrs.foo or <default>` in the argument set pattern, you can now use `foo` instead of `finalAttrs.foo or <default>`. It's a clever design.
-
-I'm sorry for being rude to you and jumping to the conclusion too quickly.
+Consider adding yourself to meta.maintainers of this module as well.

@@ -1,63 +1,76 @@
-From: "Markus Theil" <theil.markus@gmail.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] openh264: 2.4.1 -> 2.6.0
-Date: Tue, 04 Mar 2025 06:10:37 +0000
-Message-ID: <386915.patch.fa70fc2b612a@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] mdevctl: fix script dir location
+Date: Tue, 04 Mar 2025 06:10:38 +0000
+Message-ID: <386915.patch.44de687210be@nixpkgs.nixlore.dev>
 In-Reply-To: <386915@nixpkgs.nixlore.dev>
 References: <386915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/fa70fc2b612a6a1da5d032941d6d16690135a4b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/44de687210bef4b8e8d18c4d20c0304d90a1f55b
 X-GitHub-Login: blue7wings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix heap overflow vulnerability
-
-https://github.com/cisco/openh264/security/advisories/GHSA-m99q-5j7x-7m9x
-
-Signed-off-by: Markus Theil <theil.markus@gmail.com>
+(cherry picked from commit a3fff1098b16176c3524441265d3a7fedf9b8004)
 ---
- pkgs/by-name/op/openh264/package.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+ nixos/modules/programs/mdevctl.nix       |  5 +++--
+ pkgs/by-name/md/mdevctl/package.nix      |  8 +++++++-
+ pkgs/by-name/md/mdevctl/script-dir.patch | 13 +++++++++++++
+ 3 files changed, 23 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/md/mdevctl/script-dir.patch
 
-diff --git a/pkgs/by-name/op/openh264/package.nix b/pkgs/by-name/op/openh264/package.nix
-index c66ab4bffddd..db365671d31d 100644
---- a/pkgs/by-name/op/openh264/package.nix
-+++ b/pkgs/by-name/op/openh264/package.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   fetchFromGitHub,
--  fetchpatch2,
-   gtest,
-   meson,
-   nasm,
-@@ -13,25 +12,15 @@
+diff --git a/nixos/modules/programs/mdevctl.nix b/nixos/modules/programs/mdevctl.nix
+index f967b7487b2a..e96aca9185ca 100644
+--- a/nixos/modules/programs/mdevctl.nix
++++ b/nixos/modules/programs/mdevctl.nix
+@@ -16,8 +16,9 @@ in
+   config = lib.mkIf cfg.enable {
+     environment.systemPackages = with pkgs; [ mdevctl ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openh264";
--  version = "2.4.1";
-+  version = "2.6.0";
+-    environment.etc."mdevctl.d/scripts.d/notifiers/.keep".text = "";
+-    environment.etc."mdevctl.d/scripts.d/callouts/.keep".text = "";
++    environment.etc."mdevctl.d/.keep".text = "";
++    environment.etc."mdevctl/scripts.d/notifiers/.keep".text = "";
++    environment.etc."mdevctl/scripts.d/callouts/.keep".text = "";
  
-   src = fetchFromGitHub {
-     owner = "cisco";
-     repo = "openh264";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ai7lcGcQQqpsLGSwHkSs7YAoEfGCIbxdClO6JpGA+MI=";
-+    hash = "sha256-tf0lnxATCkoq+xRti6gK6J47HwioAYWnpEsLGSA5Xdg=";
+   };
+ }
+diff --git a/pkgs/by-name/md/mdevctl/package.nix b/pkgs/by-name/md/mdevctl/package.nix
+index 5e10a5fd188e..194abe7b4c1d 100644
+--- a/pkgs/by-name/md/mdevctl/package.nix
++++ b/pkgs/by-name/md/mdevctl/package.nix
+@@ -15,7 +15,13 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-4K4NW3DOTtzZJ7Gg0mnRPr88YeqEjTtKX+C4P8i923E=";
    };
  
--  patches = [
--    # build: fix build with meson on riscv64
--    # https://github.com/cisco/openh264/pull/3773
--    (fetchpatch2 {
--      name = "openh264-riscv64.patch";
--      url = "https://github.com/cisco/openh264/commit/cea886eda8fae7ba42c4819e6388ce8fc633ebf6.patch";
--      hash = "sha256-ncXuGgogXA7JcCOjGk+kBprmOErFohrYjYzZYzAbbDQ=";
--    })
--  ];
--
-   outputs = [
-     "out"
-     "dev"
+-  cargoHash = "sha256-hCqNy32uPLsKfUJqiG2DRcXfqdvlp4bCutQmt+FieXc=";
++  # https://github.com/mdevctl/mdevctl/issues/111
++  patches = [
++    ./script-dir.patch
++  ];
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-xfrW7WiKBM9Hz49he/42z9gBrwZ3sKGH/u105hcyln0=";
+ 
+   nativeBuildInputs = [
+     docutils
+diff --git a/pkgs/by-name/md/mdevctl/script-dir.patch b/pkgs/by-name/md/mdevctl/script-dir.patch
+new file mode 100644
+index 000000000000..0c2a3df2c5c2
+--- /dev/null
++++ b/pkgs/by-name/md/mdevctl/script-dir.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/environment.rs b/src/environment.rs
++index 3db5933..f6da56c 100644
++--- a/src/environment.rs
+++++ b/src/environment.rs
++@@ -35,7 +35,7 @@ pub trait Environment {
++     }
++ 
++     fn scripts_base(&self) -> PathBuf {
++-        self.root().join("usr/lib/mdevctl/scripts.d")
+++        self.root().join("etc/mdevctl/scripts.d")
++     }
++ 
++     fn callout_dir(&self) -> PathBuf {

@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] redwax-tool: 0.9.1 -> 0.9.9
-Date: Tue, 04 Mar 2025 21:33:36 +0000
-Message-ID: <386995.rc1980265489@nixpkgs.nixlore.dev>
+Date: Tue, 04 Mar 2025 21:36:11 +0000
+Message-ID: <386995.rc1980268426@nixpkgs.nixlore.dev>
 In-Reply-To: <386995.rc1979514597@nixpkgs.nixlore.dev>
 References: <386995@nixpkgs.nixlore.dev> <386995.rc1979514597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386995#discussion_r1980265489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386995#discussion_r1980268426
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  buildInputs = [ openssl apr aprutil ];
 > +  buildInputs = [ openssl nss p11-kit libical ldns unbound apr aprutil ];
 
-The full build log is here https://paste.fliegendewurst.eu/lHs4jb - I'll see if I can get config.log as well.
+config.log https://paste.fliegendewurst.eu/Y4SFna

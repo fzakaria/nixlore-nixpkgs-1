@@ -1,75 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.shiny: 1.2.1 -> 1.3.0
-Date: Tue, 04 Mar 2025 16:51:10 +0000
-Message-ID: <387041.c2698317881@nixpkgs.nixlore.dev>
-In-Reply-To: <387041@nixpkgs.nixlore.dev>
-References: <387041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtwebengine: fix missing GN dependency
+Date: Tue, 04 Mar 2025 16:51:24 +0000
+Message-ID: <386846.c2698318476@nixpkgs.nixlore.dev>
+In-Reply-To: <386846@nixpkgs.nixlore.dev>
+References: <386846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387041#issuecomment-2698317881
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386846#issuecomment-2698318476
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@SuperSandro2000 The patch is to `BUILD.gn` for Chromium. [GN](https://gn.googlesource.com/gn/) generates Ninja so I assumed this was related to the Ninja build of Chromium components.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387041`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.great-tables
-- python312Packages.great-tables.dist
-- python312Packages.shiny
-- python312Packages.shiny.dist
-- python313Packages.great-tables
-- python313Packages.great-tables.dist
-- python313Packages.shiny
-- python313Packages.shiny.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.great-tables
-- python312Packages.great-tables.dist
-- python312Packages.shiny
-- python312Packages.shiny.dist
-- python313Packages.great-tables
-- python313Packages.great-tables.dist
-- python313Packages.shiny
-- python313Packages.shiny.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.great-tables
-- python312Packages.great-tables.dist
-- python312Packages.shiny
-- python312Packages.shiny.dist
-- python313Packages.great-tables
-- python313Packages.great-tables.dist
-- python313Packages.shiny
-- python313Packages.shiny.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.great-tables
-- python312Packages.great-tables.dist
-- python312Packages.shiny
-- python312Packages.shiny.dist
-- python313Packages.great-tables
-- python313Packages.great-tables.dist
-- python313Packages.shiny
-- python313Packages.shiny.dist
+@K900 I'm fine with that, but I also like this since it makes the provenance of the patch very clear. @SuperSandro2000 do you have preference?

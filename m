@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simdutf: 6.2.0 -> 6.2.1
-Date: Tue, 04 Mar 2025 21:33:08 +0000
-Message-ID: <387108.patch.23df782d524d@nixpkgs.nixlore.dev>
-In-Reply-To: <387108@nixpkgs.nixlore.dev>
-References: <387108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-24.11] tailscale: use buildGoModule and enable tests
+Date: Tue, 04 Mar 2025 21:35:09 +0000
+Message-ID: <387109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387108/commits/23df782d524dfccb208364854b9470c2e5d48a1e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387109
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simdutf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #386492.
 
-diff --git a/pkgs/by-name/si/simdutf/package.nix b/pkgs/by-name/si/simdutf/package.nix
-index 0a09fe7c6753..29c51230a730 100644
---- a/pkgs/by-name/si/simdutf/package.nix
-+++ b/pkgs/by-name/si/simdutf/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "simdutf";
--  version = "6.2.0";
-+  version = "6.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "simdutf";
-     repo = "simdutf";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-kjKwJKAmzHwna5T/8tYp3kddHa4r1y+0wVJmotvg0OQ=";
-+    hash = "sha256-nWJOqMCP75E9E0fZ63OILroDS4bUMrJPM7h2IQ0K+aU=";
-   };
- 
-   # Fix build on darwin
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387109
+base-commit: 5a956fa805a17f18d14bd22d36918c0ba7e171d6

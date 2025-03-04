@@ -1,31 +1,30 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.fangs: fixed build
-Date: Tue, 04 Mar 2025 12:53:21 +0000
-Message-ID: <387007.patch.30ce03f656d3@nixpkgs.nixlore.dev>
-In-Reply-To: <387007@nixpkgs.nixlore.dev>
-References: <387007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] skypeforlinux: 8.136.0.203 -> 8.137.0.425
+Date: Tue, 04 Mar 2025 13:00:06 +0000
+Message-ID: <386992.r2657358004@nixpkgs.nixlore.dev>
+In-Reply-To: <386992@nixpkgs.nixlore.dev>
+References: <386992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387007/commits/30ce03f656d312f0efee38d546ea22b439f47e5b
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386992#pullrequestreview-2657358004
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 615ddf5e866c..1b2ddd0fffb7 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -370,7 +370,7 @@ let
-     diversitree = with pkgs; [ gsl fftw ];
-     exactextractr = [ pkgs.geos ];
-     EMCluster = [ pkgs.lapack ];
--    fangs = [ pkgs.cargo ];
-+    fangs = with pkgs; [ cargo rustc ];
-     fastpng = [ pkgs.zlib.dev ];
-     fcl = with pkgs; [ cargo rustc ];
-     fftw = [ pkgs.fftw.dev ];
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386992`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- skypeforlinux
+
+Reviewed-by: mjoerg <mjoerg@users.noreply.github.com>

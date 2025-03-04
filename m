@@ -1,17 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cudaPackages_12: 12.4 -> 12.8
-Date: Tue, 04 Mar 2025 15:33:07 +0000
-Message-ID: <386983.c2698041255@nixpkgs.nixlore.dev>
-In-Reply-To: <386983@nixpkgs.nixlore.dev>
-References: <386983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] granted: remove withFish flag completely
+Date: Tue, 04 Mar 2025 15:36:33 +0000
+Message-ID: <387013.c2698050893@nixpkgs.nixlore.dev>
+In-Reply-To: <387013@nixpkgs.nixlore.dev>
+References: <387013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386983#issuecomment-2698041255
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387013#issuecomment-2698050893
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally (sorry, still waking up) I’d recommend basing your PR against master instead of staging. Since CUDA is unfree and Hydra doesn’t build unfree, there are zero rebuilds (unless you change something unrelated).
+> Anyways, AFAIK, /usr/bin/env is not available inside Nix sandbox.
 
-Doing that should give you a much better idea of breakages since lots of things on staging can be broken, preventing you from seeing build failures which would have happened in later packages.
+It's not needed in the sandbox, this is a runtime file. I don't think we even need `/usr/bin/env` to be honest, as a user should have `fish` in their `PATH` if they're using this integration.

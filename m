@@ -1,26 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "litchipi" <litchipi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron-bin: don't wrap inside libexec
-Date: Tue, 04 Mar 2025 18:11:09 +0000
-Message-ID: <386808.c2698503662@nixpkgs.nixlore.dev>
-In-Reply-To: <386808@nixpkgs.nixlore.dev>
-References: <386808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chmlib: Also build binary utilities and developper libraries
+Date: Tue, 04 Mar 2025 18:16:03 +0000
+Message-ID: <386969.rc1979977929@nixpkgs.nixlore.dev>
+In-Reply-To: <386969.rc1979923382@nixpkgs.nixlore.dev>
+References: <386969@nixpkgs.nixlore.dev> <386969.rc1979923382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386808#issuecomment-2698503662
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386969#discussion_r1979977929
+X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For what is worth, `chrome-sandbox` is mostly deprecated, and it's SUID requirement does not work with the way `electron` is wrapped in nixpkgs since ever anyway.
+> diff --git a/pkgs/by-name/ch/chmlib/package.nix b/pkgs/by-name/ch/chmlib/package.nix
+> @@ -21,6 +21,12 @@ stdenv.mkDerivation rec {
+> [...]
+>      NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
+>    };
+> +  
+> +  configureFlags = [
+> +    "--enable-examples"
+> +    "--enable-devel"
+> +  ];
+> +
 
-The lack of reports regarding sandboxing when using `electron` also makes me believe we can finally drop `security.chromiumSuidSandbox.enable` and the surrounding logic in `chromium`. But I digress.
-
-`chrome-crashpad-handler` on the other hand should work just fine without being wrapped.
-
-So the change is probably fine and is a step in the right direction to make `electron-bin` behave more like `electron-source`.
-
-But please follow our contributing guidelines, specifically <https://github.com/NixOS/nixpkgs/blob/4f8cf457154521f90d60ed0b785774a728842875/CONTRIBUTING.md#writing-good-commit-messages>, and put your motivation and description of your change not just in the initial PR comment but in your commit message as well.
-Especially as committer.
-
-Thanks.
+My bad sorry

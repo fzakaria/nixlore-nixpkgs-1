@@ -1,43 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svg2pdf: 0.12.0 -> 0.13.0
-Date: Tue, 04 Mar 2025 15:22:50 +0000
-Message-ID: <387033.patch.43b6845ba7ab@nixpkgs.nixlore.dev>
-In-Reply-To: <387033@nixpkgs.nixlore.dev>
-References: <387033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustdesk 1.3.1 -> 1.3.8
+Date: Tue, 04 Mar 2025 15:26:27 +0000
+Message-ID: <387034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387033/commits/43b6845ba7ab4ea92e8b044c150c4e6b5bc1f9d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387034
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sv/svg2pdf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fix : https://github.com/NixOS/nixpkgs/issues/387024
+Diff :  https://github.com/rustdesk/rustdesk/compare/1.3.1...1.3.8
 
-diff --git a/pkgs/by-name/sv/svg2pdf/package.nix b/pkgs/by-name/sv/svg2pdf/package.nix
-index 5fb63d9ce2ff..dde8c61fb1a0 100644
---- a/pkgs/by-name/sv/svg2pdf/package.nix
-+++ b/pkgs/by-name/sv/svg2pdf/package.nix
-@@ -6,17 +6,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "svg2pdf";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "typst";
-     repo = "svg2pdf";
-     rev = "v${version}";
--    hash = "sha256-9v4A0mZjknc6a933b3ifPJo3xyem17Vpp0Wu0sUS0DM=";
-+    hash = "sha256-A3lUX2q5D1Z5Q3sZOl2uvaOLTuLRdtJyR9tmfPkE7TI=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-JS7VhgirhI3UXDrdZ+WYg5Ac42/Q2xXQxKXSnkdWpE0=";
-+  cargoHash = "sha256-Fr4UC12WpJiIkLKcxk9D7AdBD+VSyS4NQVfqn/p6NqM=";
- 
-   cargoBuildFlags = [
-     "-p=svg2pdf-cli"
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387034
+base-commit: f122272670a3d588c28787071afea18c632f3e46

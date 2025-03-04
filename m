@@ -1,40 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python313Packages.setuptools: 75.8.0 -> 75.8.2
-Date: Tue, 04 Mar 2025 01:45:20 +0000
-Message-ID: <386892.patch.ba49db003e4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python313Packages.pytest: 8.3.4 -> 8.3.5
+Date: Tue, 04 Mar 2025 01:45:21 +0000
+Message-ID: <386892.patch.9748434b0b3d@nixpkgs.nixlore.dev>
 In-Reply-To: <386892@nixpkgs.nixlore.dev>
 References: <386892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/ba49db003e4e9ecb43d737d75bb9402d25d102e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/9748434b0b3de15d760cf1da9487c626c742da85
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://setuptools.pypa.io/en/stable/history.html#v75-8-2
+https://github.com/pytest-dev/pytest/releases/tag/8.3.5
 ---
- pkgs/development/python-modules/setuptools/default.nix | 4 ++--
+ pkgs/development/python-modules/pytest/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
-index bc4bb700a9f9..c4ffa9e95b14 100644
---- a/pkgs/development/python-modules/setuptools/default.nix
-+++ b/pkgs/development/python-modules/setuptools/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
+index 44d6ba780ea2..97be4c03335e 100644
+--- a/pkgs/development/python-modules/pytest/default.nix
++++ b/pkgs/development/python-modules/pytest/default.nix
+@@ -29,12 +29,12 @@
  
  buildPythonPackage rec {
-   pname = "setuptools";
--  version = "75.8.0";
-+  version = "75.8.2";
-   format = "pyproject";
+   pname = "pytest";
+-  version = "8.3.4";
++  version = "8.3.5";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "pypa";
-     repo = "setuptools";
-     tag = "v${version}";
--    hash = "sha256-dSzsj0lnsc1Y+D/N0cnAPbS/ZYb+qC41b/KfPmL1zI4=";
-+    hash = "sha256-nD6c2JOjBL/SfgNchBlNasuwnrRl6XIuppjOt6Hr7CE=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-llNw0GK84R5zho4DNausMbTT3g6C9AB0CNJCtPhhB2E=";
++    hash = "sha256-9O/nDMFOURVlrEdrV8J54SqFWxH0jyEq8QgO8iY9OEU=";
    };
  
-   patches = [
+   outputs = [

@@ -1,27 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rescript-language-server: init at 1.62.0
-Date: Tue, 04 Mar 2025 07:06:14 +0000
-Message-ID: <379703.rc1978747881@nixpkgs.nixlore.dev>
-In-Reply-To: <379703.patch.246146fb401a@nixpkgs.nixlore.dev>
-References: <379703@nixpkgs.nixlore.dev> <379703.patch.246146fb401a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.libunwind: fix mingw build problem
+Date: Tue, 04 Mar 2025 09:35:18 +0000
+Message-ID: <379996.rc1979008480@nixpkgs.nixlore.dev>
+In-Reply-To: <379996.rc1946282329@nixpkgs.nixlore.dev>
+References: <379996@nixpkgs.nixlore.dev> <379996.rc1946282329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379703#discussion_r1978747881
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379996#discussion_r1979008480
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/rescript-language-server/package.nix b/pkgs/by-name/re/rescript-language-server/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "ReScript Language Server";
-> +    homepage = "https://github.com/rescript-lang/rescript-vscode/tree/master/server";
-> +    mainProgram = "rescript-language-server";
-> +    license = lib.licenses.mit;
-> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-> +    maintainers = [ ];
+> diff --git a/pkgs/development/compilers/llvm/common/libunwind/default.nix b/pkgs/development/compilers/llvm/common/libunwind/default.nix
+> @@ -44,9 +44,11 @@ let
+>      cd ../runtimes
+>    '';
+>  
+> -  postInstall = lib.optionalString (enableShared && !stdenv.hostPlatform.isDarwin) ''
+> +  postInstall = lib.optionalString (enableShared && !stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isWindows) ''
+>      # libcxxabi wants to link to libunwind_shared.so (?).
+>      ln -s $out/lib/libunwind.so $out/lib/libunwind_shared.so
 
-Why not adding yourself to the maintainers?
+@Ericson2314 WDYT?

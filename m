@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] notmuch: fix build with emacs30
-Date: Tue, 04 Mar 2025 15:14:11 +0000
-Message-ID: <387012.merged.1741101251@nixpkgs.nixlore.dev>
-In-Reply-To: <387012@nixpkgs.nixlore.dev>
-References: <387012@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_godot=5F4_4.3-stable_=E2=86=92_4.4-stable?=
+Date: Tue, 04 Mar 2025 15:14:25 +0000
+Message-ID: <387021.c2697981990@nixpkgs.nixlore.dev>
+In-Reply-To: <387021@nixpkgs.nixlore.dev>
+References: <387021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387012
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387021#issuecomment-2697981990
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as b7131ec2aae833dea7b357815c70f9ffff7081ee.
+https://github.com/NixOS/nixpkgs/pull/387031

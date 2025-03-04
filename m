@@ -1,41 +1,51 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python313Packages.scikit-image: 0.25.0 -> 0.25.2
-Date: Tue, 04 Mar 2025 01:46:37 +0000
-Message-ID: <386892.patch.c15754a4ba80@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python313Packages.moto: 5.0.28 -> 5.1.1
+Date: Tue, 04 Mar 2025 01:46:38 +0000
+Message-ID: <386892.patch.9f71e38fd6a5@nixpkgs.nixlore.dev>
 In-Reply-To: <386892@nixpkgs.nixlore.dev>
 References: <386892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/c15754a4ba800864df1115838cb8248cd3dc87cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/9f71e38fd6a5d36ecf3484699493262e63fe295a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/scikit-image/scikit-image/releases/tag/v0.25.2
+https://github.com/getmoto/moto/blob/5.1.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/scikit-image/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/moto/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-image/default.nix b/pkgs/development/python-modules/scikit-image/default.nix
-index 5aca6b4dabc5..d5439693c4fc 100644
---- a/pkgs/development/python-modules/scikit-image/default.nix
-+++ b/pkgs/development/python-modules/scikit-image/default.nix
-@@ -35,7 +35,7 @@ let
-   installedPackageRoot = "${builtins.placeholder "out"}/${python.sitePackages}";
-   self = buildPythonPackage rec {
-     pname = "scikit-image";
--    version = "0.25.0";
-+    version = "0.25.2";
-     format = "pyproject";
+diff --git a/pkgs/development/python-modules/moto/default.nix b/pkgs/development/python-modules/moto/default.nix
+index d824661a8bcd..366004b12cdb 100644
+--- a/pkgs/development/python-modules/moto/default.nix
++++ b/pkgs/development/python-modules/moto/default.nix
+@@ -37,7 +37,7 @@
  
-     disabled = pythonOlder "3.8";
-@@ -44,7 +44,7 @@ let
-       owner = "scikit-image";
-       repo = "scikit-image";
-       tag = "v${version}";
--      hash = "sha256-v2bgazzx+7aoUgoOQvqhYJkSOzSJ5TWwEwBgHxRP318=";
-+      hash = "sha256-viRX7Uh9coacueI6gJHBtOay/UIiUQkBfjpmDLJgyZ4=";
-     };
+ buildPythonPackage rec {
+   pname = "moto";
+-  version = "5.0.28";
++  version = "5.1.1";
+   pyproject = true;
  
-     postPatch = ''
+   disabled = pythonOlder "3.8";
+@@ -46,7 +46,7 @@ buildPythonPackage rec {
+     owner = "getmoto";
+     repo = "moto";
+     tag = version;
+-    hash = "sha256-++kkPiI3AOTF+VlvPWhjhuiIjiHQPa3M0Nmh3+1PHSE=";
++    hash = "sha256-KMIOLM7KQqF2JwYWHWAD9GVKRTd2adVBubwWrnlHGoQ=";
+   };
+ 
+   build-system = [
+@@ -351,6 +351,9 @@ buildPythonPackage rec {
+ 
+     # Parameter validation fails
+     "test_conditional_write"
++
++    # Requires newer botocore version
++    "test_dynamodb_with_account_id_routing"
+   ];
+ 
+   disabledTestPaths = [

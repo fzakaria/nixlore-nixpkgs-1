@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python313Packages.cython: 3.0.11-1 -> 3.0.12
-Date: Tue, 04 Mar 2025 01:45:58 +0000
-Message-ID: <386892.patch.2dfff5550d66@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python313Packages.pycodestyle: 2.12.0 -> 2.12.1
+Date: Tue, 04 Mar 2025 01:45:59 +0000
+Message-ID: <386892.patch.6b86e9dcc097@nixpkgs.nixlore.dev>
 In-Reply-To: <386892@nixpkgs.nixlore.dev>
 References: <386892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/2dfff5550d660e296202d332ee19c00246ba8510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/6b86e9dcc097774466c816f1636900ab06bdb7f9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cython/cython/blob/3.0.12/CHANGES.rst
+https://github.com/PyCQA/pycodestyle/blob/2.12.1/CHANGES.txt
 ---
- pkgs/development/python-modules/cython/default.nix | 4 ++--
+ pkgs/development/python-modules/pycodestyle/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cython/default.nix b/pkgs/development/python-modules/cython/default.nix
-index 9921c3e86f9b..41c4230dc194 100644
---- a/pkgs/development/python-modules/cython/default.nix
-+++ b/pkgs/development/python-modules/cython/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/pycodestyle/default.nix b/pkgs/development/python-modules/pycodestyle/default.nix
+index 8f987478655d..9b3733939c02 100644
+--- a/pkgs/development/python-modules/pycodestyle/default.nix
++++ b/pkgs/development/python-modules/pycodestyle/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "cython";
--  version = "3.0.11-1";
-+  version = "3.0.12";
-   pyproject = true;
+   pname = "pycodestyle";
+-  version = "2.12.0";
++  version = "2.12.1";
  
-   src = fetchFromGitHub {
-     owner = "cython";
-     repo = "cython";
-     tag = version;
--    hash = "sha256-P2k21uNC6X+R6a1dWAIspGnUc6JwAzRXUleVfZG+vqY=";
-+    hash = "sha256-clJXjQb6rVECirKRUGX0vD5a6LILzPwNo7+6KKYs2pI=";
+   disabled = pythonOlder "3.6";
+ 
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "PyCQA";
+     repo = "pycodestyle";
+     rev = version;
+-    hash = "sha256-YN1KOJ8f+VY9vJTWm3aTOOai66dveKOKOpeBkZKkC2A=";
++    hash = "sha256-rQkOjDikJPHCBqrqxFQ9PLikYSeQZwJnHAmPGRUZecA=";
    };
  
-   build-system = [
+   pythonImportsCheck = [ "pycodestyle" ];

@@ -1,15 +1,15 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dependency-track: stop bundling frontend in jar
-Date: Tue, 04 Mar 2025 08:39:44 +0000
-Message-ID: <386408.merged.1741077584@nixpkgs.nixlore.dev>
-In-Reply-To: <386408@nixpkgs.nixlore.dev>
-References: <386408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] incus: 6.9.0 -> 6.10.1, ui: 0.14.7 -> 0.15.0
+Date: Tue, 04 Mar 2025 08:45:33 +0000
+Message-ID: <386395.c2696659022@nixpkgs.nixlore.dev>
+In-Reply-To: <386395@nixpkgs.nixlore.dev>
+References: <386395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386408
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386395#issuecomment-2696659022
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bc3ee63961bdf8a7fbe45db67d629f6d7d28b0f.
+@adamcstephens Do we not have CI tests that do this?

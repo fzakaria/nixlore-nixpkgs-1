@@ -1,41 +1,33 @@
 From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/16] rPackages.prqlr: fixed build
-Date: Tue, 04 Mar 2025 23:01:19 +0000
-Message-ID: <387129.patch.f844914928b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/16] rPackages.nanoparquet: fixed build
+Date: Tue, 04 Mar 2025 23:01:20 +0000
+Message-ID: <387129.patch.c14fc535f321@nixpkgs.nixlore.dev>
 In-Reply-To: <387129@nixpkgs.nixlore.dev>
 References: <387129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387129/commits/f844914928b1022d8a9c7a22df66c523690bb895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387129/commits/c14fc535f321f579e20a683ed3f18231614b1603
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/r-modules/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 4fdf10261125..36a2594a0722 100644
+index 4fdf10261125..ac80cdc870ac 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -450,6 +450,7 @@ let
-     PKI = [ pkgs.openssl.dev ];
-     png = [ pkgs.libpng.dev ];
-     protolite = [ pkgs.protobuf ];
-+    prqlr = with pkgs; [ cargo rustc ];
-     R2SWF = with pkgs; [ zlib libpng freetype.dev ];
-     RAppArmor = [ pkgs.libapparmor ];
-     rapportools = [ pkgs.which ];
-@@ -1165,6 +1166,10 @@ let
-       postPatch = "patchShebangs configure";
+@@ -1129,6 +1129,10 @@ let
+       preConfigure = "patchShebangs configure";
      });
  
-+   prqlr = old.prqlr.overrideAttrs (attrs: {
++    nanoparquet = old.nanoparquet.overrideAttrs (attrs: {
 +      postPatch = "patchShebangs configure";
 +    });
 +
-     pingr = old.pingr.overrideAttrs (_: {
-       postPatch = "patchShebangs configure";
+     clustermq = old.clustermq.overrideAttrs (attrs: {
+       preConfigure = "patchShebangs configure";
      });

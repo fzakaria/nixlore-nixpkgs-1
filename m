@@ -1,30 +1,22 @@
-From: "Corbin Wunderlich" <corbin.wunderlich@gmail.com>
+From: "linuxmobile" <linuxmobile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] virtualgl: add corbinwunderlich as maintainer
-Date: Tue, 04 Mar 2025 16:08:45 +0000
-Message-ID: <387038.patch.83a3a309878f@nixpkgs.nixlore.dev>
-In-Reply-To: <387038@nixpkgs.nixlore.dev>
-References: <387038@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_godot=5F4_4.3-stable_=E2=86=92_4.4-stable?=
+Date: Tue, 04 Mar 2025 16:10:12 +0000
+Message-ID: <387021.c2698187526@nixpkgs.nixlore.dev>
+In-Reply-To: <387021@nixpkgs.nixlore.dev>
+References: <387021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387038/commits/83a3a309878fdfb54c24c52697dcd9e30831ef71
-X-GitHub-Login: corbinwunderlich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387021#issuecomment-2698187526
+X-GitHub-Login: linuxmobile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/virtualgl/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> [#387031](https://github.com/NixOS/nixpkgs/pull/387031)
 
-diff --git a/pkgs/tools/X11/virtualgl/default.nix b/pkgs/tools/X11/virtualgl/default.nix
-index 8bba4afa1fe6..6c434cb76bde 100644
---- a/pkgs/tools/X11/virtualgl/default.nix
-+++ b/pkgs/tools/X11/virtualgl/default.nix
-@@ -89,6 +89,7 @@ stdenv.mkDerivation rec {
-     platforms = platforms.linux;
-     maintainers = with maintainers; [
-       abbradar
-+      corbinwunderlich
-     ];
-   };
- }
+Do you know if this continues to be necessary?:
+
+https://github.com/NixOS/nixpkgs/blob/9145cb8b8844c238055304129b52eab1fe28c0ec/pkgs/by-name/go/godot_4/package.nix#L44-L45
+
+Here is the PR:
+ <https://github.com/godotengine/godot/pull/73504>

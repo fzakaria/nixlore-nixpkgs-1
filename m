@@ -1,38 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python313Packages.pytz: 2024.2 -> 2025.1
-Date: Tue, 04 Mar 2025 01:45:32 +0000
-Message-ID: <386892.patch.1ea433e84773@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python313Packages.cachetools: 5.5.0 -> 5.5.2
+Date: Tue, 04 Mar 2025 01:45:33 +0000
+Message-ID: <386892.patch.937557eedc22@nixpkgs.nixlore.dev>
 In-Reply-To: <386892@nixpkgs.nixlore.dev>
 References: <386892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/1ea433e847733cd767737fc6d02edfe32384e34c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/937557eedc22385a61ee84149d862f69f38f859e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://launchpad.net/pytz/+announcements
+https://github.com/tkem/cachetools/blob/v5.5.2/CHANGELOG.rst
 ---
- pkgs/development/python-modules/pytz/default.nix | 4 ++--
+ pkgs/development/python-modules/cachetools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytz/default.nix b/pkgs/development/python-modules/pytz/default.nix
-index 2d69cfdb0cfb..bf3397672538 100644
---- a/pkgs/development/python-modules/pytz/default.nix
-+++ b/pkgs/development/python-modules/pytz/default.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/development/python-modules/cachetools/default.nix b/pkgs/development/python-modules/cachetools/default.nix
+index 93561a2d194e..4411b9c91bf1 100644
+--- a/pkgs/development/python-modules/cachetools/default.nix
++++ b/pkgs/development/python-modules/cachetools/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "pytz";
--  version = "2024.2";
-+  version = "2025.1";
+   pname = "cachetools";
+-  version = "5.5.0";
++  version = "5.5.2";
    pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-KqNVCDxQoPk/pYFwnerAya1lzKip6b6sZgrcvUk8eYo=";
-+    hash = "sha256-wttCviolGLKOZfkgfE0F5v9UfR76QIZGnvhV5KtwF44=";
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "tkem";
+     repo = "cachetools";
+     tag = "v${version}";
+-    hash = "sha256-WG9PiUMVGaEXXHKbtOFEGjLiSbNnpSI2fXCogpGj1PI=";
++    hash = "sha256-CWgl2UW7+rBXRQ6N/QY3vJiLsrPfmplmQbxPp2vcdU0=";
    };
  
    build-system = [ setuptools ];

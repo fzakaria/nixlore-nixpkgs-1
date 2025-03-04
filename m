@@ -1,51 +1,127 @@
 From: "Justin !" <just1602@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] i3status-rust: add an attribute to be able to disable notmuch support
-Date: Tue, 04 Mar 2025 18:14:15 +0000
-Message-ID: <387062.patch.01aaf2a79b7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] i3status-rust: format code
+Date: Tue, 04 Mar 2025 18:14:16 +0000
+Message-ID: <387062.patch.0c5ca49ace5b@nixpkgs.nixlore.dev>
 In-Reply-To: <387062@nixpkgs.nixlore.dev>
 References: <387062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387062/commits/01aaf2a79b7bd1029bf4c8ef8371d7d208e88c07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387062/commits/0c5ca49ace5b7e8cd17554bc327017dc48b3f04f
 X-GitHub-Login: just1602
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/i3/status-rust.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../window-managers/i3/status-rust.nix        | 76 ++++++++++++-------
+ 1 file changed, 48 insertions(+), 28 deletions(-)
 
 diff --git a/pkgs/applications/window-managers/i3/status-rust.nix b/pkgs/applications/window-managers/i3/status-rust.nix
-index 273a5900dde4..9058490ff7f0 100644
+index 9058490ff7f0..8a10f6bb931e 100644
 --- a/pkgs/applications/window-managers/i3/status-rust.nix
 +++ b/pkgs/applications/window-managers/i3/status-rust.nix
-@@ -14,6 +14,7 @@
- , pipewire
- , withICUCalendar ? false
- , withPipewire ? true
-+, withNotmuch ? true
+@@ -1,20 +1,21 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, pkg-config
+-, makeWrapper
+-, dbus
+-, libpulseaudio
+-, notmuch
+-, openssl
+-, ethtool
+-, lm_sensors
+-, iw
+-, iproute2
+-, pipewire
+-, withICUCalendar ? false
+-, withPipewire ? true
+-, withNotmuch ? true
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  makeWrapper,
++  dbus,
++  libpulseaudio,
++  notmuch,
++  openssl,
++  ethtool,
++  lm_sensors,
++  iw,
++  iproute2,
++  pipewire,
++  withICUCalendar ? false,
++  withPipewire ? true,
++  withNotmuch ? true,
  }:
  
  rustPlatform.buildRustPackage rec {
-@@ -33,15 +34,16 @@ rustPlatform.buildRustPackage rec {
-   nativeBuildInputs = [ pkg-config makeWrapper ]
-     ++ (lib.optionals withPipewire [ rustPlatform.bindgenHook ]);
+@@ -31,19 +32,29 @@ rustPlatform.buildRustPackage rec {
+   useFetchCargoVendor = true;
+   cargoHash = "sha256-EFFmH9aG7DvSA5rsAuszc1B8kcLdruSk3Hhp4V9t9Gk=";
  
--  buildInputs = [ dbus libpulseaudio notmuch openssl lm_sensors ]
--    ++ (lib.optionals withPipewire [ pipewire ]);
-+  buildInputs = [ dbus libpulseaudio openssl lm_sensors ]
-+    ++ (lib.optionals withPipewire [ pipewire ])
-+    ++ (lib.optionals withNotmuch [ notmuch ]);
+-  nativeBuildInputs = [ pkg-config makeWrapper ]
+-    ++ (lib.optionals withPipewire [ rustPlatform.bindgenHook ]);
++  nativeBuildInputs = [
++    pkg-config
++    makeWrapper
++  ] ++ (lib.optionals withPipewire [ rustPlatform.bindgenHook ]);
  
-   buildFeatures = [
--    "notmuch"
-     "maildir"
-     "pulseaudio"
-   ] ++ (lib.optionals withICUCalendar [ "icu_calendar" ])
--  ++ (lib.optionals withPipewire [ "pipewire" ]);
-+  ++ (lib.optionals withPipewire [ "pipewire" ])
-+  ++ (lib.optionals withNotmuch [ "notmuch" ]);
+-  buildInputs = [ dbus libpulseaudio openssl lm_sensors ]
++  buildInputs =
++    [
++      dbus
++      libpulseaudio
++      openssl
++      lm_sensors
++    ]
+     ++ (lib.optionals withPipewire [ pipewire ])
+     ++ (lib.optionals withNotmuch [ notmuch ]);
+ 
+-  buildFeatures = [
+-    "maildir"
+-    "pulseaudio"
+-  ] ++ (lib.optionals withICUCalendar [ "icu_calendar" ])
+-  ++ (lib.optionals withPipewire [ "pipewire" ])
+-  ++ (lib.optionals withNotmuch [ "notmuch" ]);
++  buildFeatures =
++    [
++      "maildir"
++      "pulseaudio"
++    ]
++    ++ (lib.optionals withICUCalendar [ "icu_calendar" ])
++    ++ (lib.optionals withPipewire [ "pipewire" ])
++    ++ (lib.optionals withNotmuch [ "notmuch" ]);
  
    prePatch = ''
      substituteInPlace src/util.rs \
+@@ -56,7 +67,13 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   postFixup = ''
+-    wrapProgram $out/bin/i3status-rs --prefix PATH : ${lib.makeBinPath [ iproute2 ethtool iw ]}
++    wrapProgram $out/bin/i3status-rs --prefix PATH : ${
++      lib.makeBinPath [
++        iproute2
++        ethtool
++        iw
++      ]
++    }
+   '';
+ 
+   # Currently no tests are implemented, so we avoid building the package twice
+@@ -67,7 +84,10 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/greshake/i3status-rust";
+     license = licenses.gpl3Only;
+     mainProgram = "i3status-rs";
+-    maintainers = with maintainers; [ backuitist globin ];
++    maintainers = with maintainers; [
++      backuitist
++      globin
++    ];
+     platforms = platforms.linux;
+   };
+ }

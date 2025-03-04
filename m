@@ -1,15 +1,26 @@
-From: "erplsf" <erplsf@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grocy: 4.3.0 -> 4.4.2
-Date: Tue, 04 Mar 2025 17:48:54 +0000
-Message-ID: <386436.closed.1741110534@nixpkgs.nixlore.dev>
-In-Reply-To: <386436@nixpkgs.nixlore.dev>
-References: <386436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aldente: 1.30 -> 1.31.3
+Date: Tue, 04 Mar 2025 17:50:52 +0000
+Message-ID: <386431.c2698459841@nixpkgs.nixlore.dev>
+In-Reply-To: <386431@nixpkgs.nixlore.dev>
+References: <386431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386436
-X-GitHub-Login: erplsf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386431#issuecomment-2698459841
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386431`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- aldente

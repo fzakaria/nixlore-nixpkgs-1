@@ -1,19 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Electrostasy" <Electrostasy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weka: enhance package
-Date: Tue, 04 Mar 2025 14:47:32 +0000
-Message-ID: <385618.r2657866908@nixpkgs.nixlore.dev>
-In-Reply-To: <385618@nixpkgs.nixlore.dev>
-References: <385618@nixpkgs.nixlore.dev>
+Subject: Re: mullvad: 2025.3 fails to build
+Date: Tue, 04 Mar 2025 15:52:29 +0000
+Message-ID: <385996.c2698116140@nixpkgs.nixlore.dev>
+In-Reply-To: <385996@nixpkgs.nixlore.dev>
+References: <385996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385618#pullrequestreview-2657866908
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385996#issuecomment-2698116140
+X-GitHub-Login: Electrostasy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-still builds and works fine for me on x86_64-linux
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+I confirm that Mullvad 2025.3 builds successfully for me now, thank you all!

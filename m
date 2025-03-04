@@ -1,44 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] lockbook: 0.9.18 -> 0.9.20
-Date: Tue, 04 Mar 2025 06:10:17 +0000
-Message-ID: <386915.patch.928022d56609@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] miniflux: 2.2.5 -> 2.2.6
+Date: Tue, 04 Mar 2025 06:10:18 +0000
+Message-ID: <386915.patch.5f153a2c4509@nixpkgs.nixlore.dev>
 In-Reply-To: <386915@nixpkgs.nixlore.dev>
 References: <386915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/928022d566098411eda367846119b238edb805ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/5f153a2c45095d746bbb1061606541004d8e53eb
 X-GitHub-Login: blue7wings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3bd95f4f0cf8969de0cf51a96821b46fd12a89b2)
+(cherry picked from commit 53739ec43a544e7a10c74924634460cb769d80c7)
 ---
- pkgs/by-name/lo/lockbook/package.nix | 6 +++---
+ pkgs/by-name/mi/miniflux/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/lo/lockbook/package.nix b/pkgs/by-name/lo/lockbook/package.nix
-index 185df2165ed3..b7fb28ff49e3 100644
---- a/pkgs/by-name/lo/lockbook/package.nix
-+++ b/pkgs/by-name/lo/lockbook/package.nix
-@@ -7,17 +7,17 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "lockbook";
--  version = "0.9.18";
-+  version = "0.9.20";
+diff --git a/pkgs/by-name/mi/miniflux/package.nix b/pkgs/by-name/mi/miniflux/package.nix
+index aac494dea0de..68d99d27d286 100644
+--- a/pkgs/by-name/mi/miniflux/package.nix
++++ b/pkgs/by-name/mi/miniflux/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule rec {
+   pname = "miniflux";
+-  version = "2.2.5";
++  version = "2.2.6";
  
    src = fetchFromGitHub {
-     owner = "lockbook";
-     repo = "lockbook";
+     owner = "miniflux";
+     repo = "v2";
      tag = version;
--    hash = "sha256-NHupo4YhkTI1RBts8p/0vaUeTxgvSJGF/igvlGbccw4=";
-+    hash = "sha256-nIh5xgdtaUvc5RbS24GGUHxY41lnL2xdkDs0TD/N2Gw=";
+-    hash = "sha256-jyGkuLGdf+nZnjSXHdq/tUX1SmnJ/6RNzDMeqA7BoHs=";
++    hash = "sha256-N0WAdfxToVF93ICGpDstQig3aGz2lAzJz1nf4tSvxAY=";
    };
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-AY4ZeCf31BOjjCMxwcHeyv8OwAAGbjKgAfYwIckYNXU=";
-+  cargoHash = "sha256-CuUg5QT1s5TJd409O9YD3A3bMNUnfY6MrCIUrzS50j8=";
+-  vendorHash = "sha256-clqYjf7aObHaUmjX81czF+DJd5Ka0ZXHvw37f0mzA1I=";
++  vendorHash = "sha256-AG3NNqwpaTctvgOEZ2SarsMK4SRgzWxf+j9N4wwKKB4=";
  
-   doCheck = false; # there are no cli tests
-   cargoBuildFlags = [
+   nativeBuildInputs = [ installShellFiles ];
+ 

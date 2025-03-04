@@ -1,36 +1,58 @@
-From: "Derry Tutt" <82726593+everypizza1@users.noreply.github.com>
+From: "luigifab" <luigifab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update Gajim to 2.0.1
+Subject: =?utf-8?q?Update_Request:_awf_1.4.0_=E2=86=92_3.0.0?=
 Date: Tue, 04 Mar 2025 07:19:21 +0000
-Message-ID: <386929.patch.8426b0e64e59@nixpkgs.nixlore.dev>
-In-Reply-To: <386929@nixpkgs.nixlore.dev>
-References: <386929@nixpkgs.nixlore.dev>
+Message-ID: <386930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386929/commits/8426b0e64e59bcfd6ce403527c17afdbd8616474
-X-GitHub-Login: 88572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386930
+X-GitHub-Login: luigifab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/gajim/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/instant-messengers/gajim/default.nix b/pkgs/applications/networking/instant-messengers/gajim/default.nix
-index 724fc353e77a..32cb7fc79b2c 100644
---- a/pkgs/applications/networking/instant-messengers/gajim/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/gajim/default.nix
-@@ -40,11 +40,11 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "gajim";
--  version = "2.0.0";
-+  version = "2.0.1";
- 
-   src = fetchurl {
-     url = "https://gajim.org/downloads/${lib.versions.majorMinor version}/gajim-${version}.tar.gz";
--    hash = "sha256-q/KAWmZsHvfhEi4MkAawh+veJ4bUWEcEcFEKQUBnMmA=";
-+    hash = "sha256-qhN7bXj6m9GcE3+H0vf97dsTamfRCLisuC0c2t/yd94=";
-   };
- 
-   format = "pyproject";
+- Unstable (25.05)
+- Stable (24.11)
+- OldStable (24.05)
+
+### Package name
+
+awf
+
+### Upstream version
+
+3.0.0
+
+### Nixpkgs version
+
+1.4.0
+
+### Changelog
+
+_No response_
+
+### Notify maintainers
+
+@michalrus
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #386930`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/386930

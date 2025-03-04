@@ -1,15 +1,18 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] incus: 6.9.0 -> 6.10.1, ui: 0.14.7 -> 0.15.0
-Date: Tue, 04 Mar 2025 00:23:26 +0000
-Message-ID: <386395.merged.1741047806@nixpkgs.nixlore.dev>
-In-Reply-To: <386395@nixpkgs.nixlore.dev>
-References: <386395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs: default to 30
+Date: Tue, 04 Mar 2025 00:34:59 +0000
+Message-ID: <386348.c2695886714@nixpkgs.nixlore.dev>
+In-Reply-To: <386348@nixpkgs.nixlore.dev>
+References: <386348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386395
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386348#issuecomment-2695886714
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d4a5fdc780b9e82c1f4b481ce7a71fe2c3414c7.
+I just ran two `nixpkgs-review` against 24.11 and unstable branches.  There are no new build failures except [xdp-tools][1] and [notmuch][2].
+
+[1]: https://github.com/NixOS/nixpkgs/pull/386619
+[2]: https://github.com/NixOS/nixpkgs/pull/386738

@@ -1,23 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neomutt: make notmuch optional
-Date: Tue, 04 Mar 2025 20:44:17 +0000
-Message-ID: <387060.c2698860677@nixpkgs.nixlore.dev>
-In-Reply-To: <387060@nixpkgs.nixlore.dev>
-References: <387060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] lightningstream: init at 0.4.3
+Date: Tue, 04 Mar 2025 20:44:36 +0000
+Message-ID: <387097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387060#issuecomment-2698860677
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387097
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello!
+Bot-based backport to `release-24.11`, triggered by a label in #385065.
 
-Welcome to the Nix community!
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Here's my feedback:
-
-> With notmuch recently failing to build, it makes neomutt failing to build too.
-
-I guess this PR is not going to fix that issue since `withNotMuch` is enabled by default. Right?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387097
+base-commit: be3c15b9dc769393eacdf0a9ffce31f6dce60640

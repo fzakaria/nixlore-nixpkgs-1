@@ -1,15 +1,15 @@
-From: "blue7wings" <blue7wings@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Upgrade Cursor Version
-Date: Tue, 04 Mar 2025 06:13:24 +0000
-Message-ID: <386915.closed.1741068804@nixpkgs.nixlore.dev>
-In-Reply-To: <386915@nixpkgs.nixlore.dev>
-References: <386915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geos: 3.13.0 -> 3.13.1
+Date: Tue, 04 Mar 2025 06:18:08 +0000
+Message-ID: <386824.c2696335372@nixpkgs.nixlore.dev>
+In-Reply-To: <386824@nixpkgs.nixlore.dev>
+References: <386824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915
-X-GitHub-Login: blue7wings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386824#issuecomment-2696335372
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Moving it to draft. According nixpkgs-review, 300 packages failed to build.

@@ -1,60 +1,31 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] pixelorama: use godot 4.3 explicitly
-Date: Tue, 04 Mar 2025 15:13:19 +0000
-Message-ID: <387031.patch.6a765878abb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] godot_4: default to godot 4.4
+Date: Tue, 04 Mar 2025 15:13:20 +0000
+Message-ID: <387031.patch.04fce5b86821@nixpkgs.nixlore.dev>
 In-Reply-To: <387031@nixpkgs.nixlore.dev>
 References: <387031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387031/commits/6a765878abb0d42631f56f324746eec859fcf296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387031/commits/04fce5b8682199e50172a890d34de393af211909
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pi/pixelorama/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/tools/godot/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/pi/pixelorama/package.nix b/pkgs/by-name/pi/pixelorama/package.nix
-index 7bdc3c163f0d..5d2af594eb39 100644
---- a/pkgs/by-name/pi/pixelorama/package.nix
-+++ b/pkgs/by-name/pi/pixelorama/package.nix
-@@ -4,8 +4,7 @@
-   alsa-lib,
-   autoPatchelfHook,
-   fetchFromGitHub,
--  godot_4,
--  godot_4-export-templates,
-+  godot_4_3,
-   libGL,
-   libpulseaudio,
-   libX11,
-@@ -28,7 +27,8 @@ let
-     presets.${stdenv.hostPlatform.system}
-       or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
+index 3c65d82a6a26..20a697c01fd0 100644
+--- a/pkgs/development/tools/godot/default.nix
++++ b/pkgs/development/tools/godot/default.nix
+@@ -41,7 +41,7 @@ let
  
--  godot_version_folder = lib.replaceStrings [ "-" ] [ "." ] godot_4.version;
-+  godot = godot_4_3;
-+  godot_version_folder = lib.replaceStrings [ "-" ] [ "." ] godot.version;
+   godotPackages_4_3 = mkGodotPackages "4.3";
+   godotPackages_4_4 = mkGodotPackages "4.4";
+-  godotPackages_4 = godotPackages_4_3;
++  godotPackages_4 = godotPackages_4_4;
+   godotPackages = godotPackages_4;
  in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pixelorama";
-@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     autoPatchelfHook
--    godot_4
-+    godot
-   ];
- 
-   runtimeDependencies = map lib.getLib [
-@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     export HOME=$(mktemp -d)
-     mkdir -p $HOME/.local/share/godot/export_templates
--    ln -s "${godot_4-export-templates}" "$HOME/.local/share/godot/export_templates/${godot_version_folder}"
-+    ln -s "${godot.export-templates-bin}" "$HOME/.local/share/godot/export_templates/${godot_version_folder}"
-     mkdir -p build
-     godot4 --headless --export-release "${preset}" ./build/pixelorama
- 
+ rec {

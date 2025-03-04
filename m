@@ -1,13 +1,13 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.textual: 1.0.0 -> 2.1.2
-Date: Tue, 04 Mar 2025 12:05:47 +0000
-Message-ID: <382551.c2697321271@nixpkgs.nixlore.dev>
-In-Reply-To: <382551@nixpkgs.nixlore.dev>
-References: <382551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eas-cli: fix most functionalities missing and dangling symlink
+Date: Tue, 04 Mar 2025 14:47:09 +0000
+Message-ID: <382261.c2697899293@nixpkgs.nixlore.dev>
+In-Reply-To: <382261@nixpkgs.nixlore.dev>
+References: <382261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382551#issuecomment-2697321271
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382261#issuecomment-2697899293
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,88 +15,36 @@ Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 382551`
+Command: `nixpkgs-review pr 382261`
+
+Logs: https://github.com/donovanglover/nixpkgs-review-gha/actions/runs/13655329306
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- eas-cli
 
 ---
 ### `aarch64-linux`
 
-  :x: 55 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- browsr
-- browsr.dist
-- dooit
-- dooit-extras
-- dooit-extras.dist
-- dooit.dist
-- frogmouth
-- frogmouth.dist
-- harlequin
-- harlequin.dist
-- isd
-- isd.dist
-- isponsorblocktv
-- isponsorblocktv.dist
-- memray
-- memray.dist
-- mutmut
-- mutmut.dist
-- oterm
-- oterm.dist
-- posting
-- posting.dist
-- python312Packages.manifestoo
-- python312Packages.manifestoo.dist
-- python312Packages.pytest-textual-snapshot
-- python312Packages.pytest-textual-snapshot.dist
-- python312Packages.textual
-- python312Packages.textual-autocomplete
-- python312Packages.textual-autocomplete.dist
-- python312Packages.textual-dev
-- python312Packages.textual-dev.dist
-- python312Packages.textual-fastdatatable
-- python312Packages.textual-fastdatatable.dist
-- python312Packages.textual-serve
-- python312Packages.textual-serve.dist
-- python312Packages.textual-slider
-- python312Packages.textual-slider.dist
-- python312Packages.textual-textarea
-- python312Packages.textual-textarea.dist
-- python312Packages.textual-universal-directorytree
-- python312Packages.textual-universal-directorytree.dist
-- python312Packages.textual.dist
-- rich-cli
-- rich-cli.dist
-- smassh
-- smassh.dist
-- streamcontroller
-- tftui
-- tftui.dist
-- toolong
-- toolong.dist
-- upiano
-- upiano.dist
-- wsrepl
-- wsrepl.dist
+- eas-cli
 
-  :white_check_mark: 18 packages built:
+---
+### `x86_64-darwin`
 
-- python313Packages.manifestoo
-- python313Packages.manifestoo.dist
-- python313Packages.pytest-textual-snapshot
-- python313Packages.pytest-textual-snapshot.dist
-- python313Packages.textual
-- python313Packages.textual-dev
-- python313Packages.textual-dev.dist
-- python313Packages.textual-fastdatatable
-- python313Packages.textual-fastdatatable.dist
-- python313Packages.textual-serve
-- python313Packages.textual-serve.dist
-- python313Packages.textual-slider
-- python313Packages.textual-slider.dist
-- python313Packages.textual-textarea
-- python313Packages.textual-textarea.dist
-- python313Packages.textual-universal-directorytree
-- python313Packages.textual-universal-directorytree.dist
-- python313Packages.textual.dist
+  :white_check_mark: 1 package built:
+
+- eas-cli
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- eas-cli

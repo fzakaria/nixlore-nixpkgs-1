@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud31Packages.apps.recognize: add hash for nextcloud 31
-Date: Tue, 04 Mar 2025 17:39:51 +0000
-Message-ID: <387037.rc1979925936@nixpkgs.nixlore.dev>
-In-Reply-To: <387037.patch.efda6243f5f9@nixpkgs.nixlore.dev>
-References: <387037@nixpkgs.nixlore.dev> <387037.patch.efda6243f5f9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] vscode-extensions.arrterian.nix-env-selector: 1.0.10 -> 1.0.12
+Date: Tue, 04 Mar 2025 17:40:03 +0000
+Message-ID: <387053.r2658450928@nixpkgs.nixlore.dev>
+In-Reply-To: <387053@nixpkgs.nixlore.dev>
+References: <387053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387037#discussion_r1979925936
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387053#pullrequestreview-2658450928
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/packages/apps/recognize.nix b/pkgs/servers/nextcloud/packages/apps/recognize.nix
-> @@ -16,6 +16,11 @@
-> [...]
-> +    "31" = {
-> +      version = "9.0.0";
-> +      appHash = "sha256-hhHWCzaSfV41Ysuq4WXjy63mflgEsb2qdGapHE8fuA8=";
-> +      modelHash = "sha256-WzK9StICup/YuRcuM575DiPYHsvXGt9CRrAoBVGbXHI=";
-> +    };
->      "30" = {
->        version = "8.2.0";
->        appHash = "sha256-CAORqBdxNQ0x+xIVY2zI07jvsKHaa7eH0jpVuP0eSW4=";
+Approved.
 
-We could also drop 28
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

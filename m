@@ -1,27 +1,15 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teleport_17: 17.2.9 -> 17.3.3; teleport_16: 16.4.16 -> 16.4.17; teleport_15: 15.4.29 -> 15.4.30
-Date: Tue, 04 Mar 2025 17:51:22 +0000
-Message-ID: <386058.c2698460821@nixpkgs.nixlore.dev>
-In-Reply-To: <386058@nixpkgs.nixlore.dev>
-References: <386058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thedesk: 24.2.1 -> 25.0.15
+Date: Tue, 04 Mar 2025 18:00:14 +0000
+Message-ID: <386528.closed.1741111214@nixpkgs.nixlore.dev>
+In-Reply-To: <386528@nixpkgs.nixlore.dev>
+References: <386528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386058#issuecomment-2698460821
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386528
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 386058`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- teleport_17
-- teleport_17.client
+Closed without merging.

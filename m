@@ -1,39 +1,68 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] fluxviz: init at unstable-2024-11-08
-Date: Tue, 04 Mar 2025 22:03:07 +0000
-Message-ID: <387118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] fluxviz: init at unstable-2024-11-08
+Date: Tue, 04 Mar 2025 22:03:08 +0000
+Message-ID: <387118.patch.6a214373fd4e@nixpkgs.nixlore.dev>
+In-Reply-To: <387118@nixpkgs.nixlore.dev>
+References: <387118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387118/commits/6a214373fd4eead61c44fcc7f017de4f34710d19
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[fluxviz] generates vizualization of magnetic flux, from a diskette image.
-
-[fluxviz]: https://github.com/adafruit/fluxvis/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested, as applicable:
-  - [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fl/fluxviz/package.nix | 43 +++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/fl/fluxviz/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387118
-base-commit: 5a441b7836bdb7edaf11f53faa889685d4c18f34
+diff --git a/pkgs/by-name/fl/fluxviz/package.nix b/pkgs/by-name/fl/fluxviz/package.nix
+new file mode 100644
+index 000000000000..59e97a1975bd
+--- /dev/null
++++ b/pkgs/by-name/fl/fluxviz/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  python3,
++  fetchFromGitHub,
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "fluxvis";
++  version = "unstable-2024-11-08";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "adafruit";
++    repo = "fluxvis";
++    rev = "cc567b8611af0f1110efd19b853516b00663155e";
++    hash = "sha256-YySlyfN1JDNyBycATXLWxpqmNYPQH2aEQY6kJ3pjTTU=";
++  };
++
++  # Can't be handled by pythonRelaxDepsHook; clean up when #382125 lands
++  prePatch = ''
++    sed -i '/setuptools_scm\[toml\]/d' pyproject.toml
++  '';
++
++  build-system = with python3.pkgs; [
++    setuptools
++    wheel
++  ];
++
++  dependencies = with python3.pkgs; [
++    numpy
++    scikit-image
++  ];
++
++  pythonImportsCheck = [ "fluxvis" ];
++
++  meta = {
++    description = "A magnetic flux visualizer for Greazeweazle-compatible floppy images";
++    homepage = "https://github.com/adafruit/fluxvis/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ nicoo ];
++    mainProgram = "fluxvis";
++  };
++}

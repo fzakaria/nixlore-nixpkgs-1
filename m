@@ -1,54 +1,56 @@
 From: "Lach" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] types.functionTo: preserve function argument names
-Date: Tue, 04 Mar 2025 00:57:17 +0000
-Message-ID: <386885.patch.45c09f2230d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] types.functionTo: test lib.functionArgs
+Date: Tue, 04 Mar 2025 00:57:18 +0000
+Message-ID: <386885.patch.9ae49d8206cf@nixpkgs.nixlore.dev>
 In-Reply-To: <386885@nixpkgs.nixlore.dev>
 References: <386885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386885/commits/45c09f2230d15c22b726e848787d3805be5d04a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386885/commits/9ae49d8206cfa29922acc31a3374b6ba9aed7057
 X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Yaroslav Bolyukin <iam@lach.pw>
 ---
- lib/types.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ lib/tests/modules.sh                           |  1 +
+ lib/tests/modules/functionTo/function-args.nix | 18 ++++++++++++++++++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 lib/tests/modules/functionTo/function-args.nix
 
-diff --git a/lib/types.nix b/lib/types.nix
-index cda048fd10ca..fd341ac34f8d 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -6,6 +6,7 @@ let
-   inherit (lib)
-     elem
-     flip
-+    functionArgs
-     isAttrs
-     isBool
-     isDerivation
-@@ -15,6 +16,7 @@ let
-     isList
-     isString
-     isStorePath
-+    setFunctionArgs
-     throwIf
-     toDerivation
-     toList
-@@ -874,7 +876,13 @@ rec {
-       descriptionClass = "composite";
-       check = isFunction;
-       merge = loc: defs:
--        fnArgs: (mergeDefinitions (loc ++ [ "<function body>" ]) elemType (map (fn: { inherit (fn) file; value = fn.value fnArgs; }) defs)).mergedValue;
-+        let
-+          merged = fnArgs: (mergeDefinitions (loc ++ [ "<function body>" ]) elemType (map (fn: { inherit (fn) file; value = fn.value fnArgs; }) defs)).mergedValue;
-+          args = functionArgs (head defs).value;
-+        in
-+        if length defs == 1
-+        then setFunctionArgs merged args
-+        else merged;
-       getSubOptions = prefix: elemType.getSubOptions (prefix ++ [ "<function body>" ]);
-       getSubModules = elemType.getSubModules;
-       substSubModules = m: functionTo (elemType.substSubModules m);
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 1505782547f5..87e15572141c 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -490,6 +490,7 @@ checkConfigOutput '^"b a"$' config.result ./functionTo/list-order.nix
+ checkConfigOutput '^"a c"$' config.result ./functionTo/merging-attrs.nix
+ checkConfigOutput '^"a bee"$' config.result ./functionTo/submodule-options.nix
+ checkConfigOutput '^"fun.<function body>.a fun.<function body>.b"$' config.optionsResult ./functionTo/submodule-options.nix
++checkConfigOutput '^{"a":false,"b":false}$' config.result ./functionTo/function-args.nix
+ 
+ # moduleType
+ checkConfigOutput '^"a b"$' config.resultFoo ./declare-variants.nix ./define-variant.nix
+diff --git a/lib/tests/modules/functionTo/function-args.nix b/lib/tests/modules/functionTo/function-args.nix
+new file mode 100644
+index 000000000000..470bc6169a39
+--- /dev/null
++++ b/lib/tests/modules/functionTo/function-args.nix
+@@ -0,0 +1,18 @@
++{ lib, config, ... }:
++let
++  inherit (lib) types;
++in
++{
++  options = {
++    uniqFun = lib.mkOption {
++      type = types.uniq (types.functionTo types.str);
++    };
++
++    result = lib.mkOption {
++      type = types.unspecified;
++      default = lib.functionArgs config.uniqFun;
++    };
++  };
++
++  config.uniqFun = {a, b}: "";
++}

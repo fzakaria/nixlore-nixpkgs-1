@@ -1,19 +1,26 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] myks: 4.4.2 -> 4.5.0
-Date: Tue, 04 Mar 2025 03:36:41 +0000
-Message-ID: <386889.r2655843404@nixpkgs.nixlore.dev>
-In-Reply-To: <386889@nixpkgs.nixlore.dev>
-References: <386889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] credhub-cli: 2.9.42 -> 2.9.43
+Date: Tue, 04 Mar 2025 03:36:42 +0000
+Message-ID: <386886.c2696098321@nixpkgs.nixlore.dev>
+In-Reply-To: <386886@nixpkgs.nixlore.dev>
+References: <386886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386889#pullrequestreview-2655843404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386886#issuecomment-2696098321
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Command: `nixpkgs-review pr 386886`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- credhub-cli

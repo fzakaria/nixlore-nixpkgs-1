@@ -1,15 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openterface-qt: add udev rules for user access
-Date: Mon, 03 Mar 2025 19:58:41 +0000
-Message-ID: <379379.merged.1741031921@nixpkgs.nixlore.dev>
-In-Reply-To: <379379@nixpkgs.nixlore.dev>
-References: <379379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rofi-network-manager: init at 2024-09-03
+Date: Tue, 04 Mar 2025 18:35:41 +0000
+Message-ID: <379331.c2698558055@nixpkgs.nixlore.dev>
+In-Reply-To: <379331@nixpkgs.nixlore.dev>
+References: <379331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379331#issuecomment-2698558055
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d59f313eac316a4b4136e602dca49830ed3140d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379331`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rofi-network-manager

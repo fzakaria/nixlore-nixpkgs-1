@@ -1,67 +1,52 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "Jost Alemann" <jost_alemann@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] rose-pine-hyprcursor: init at 0.3.2
-Date: Tue, 04 Mar 2025 06:11:00 +0000
-Message-ID: <386915.patch.3133e42e3ef4@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] freetube: 0.23.1 -> 0.23.2
+Date: Tue, 04 Mar 2025 06:11:01 +0000
+Message-ID: <386915.patch.282f3ad71f66@nixpkgs.nixlore.dev>
 In-Reply-To: <386915@nixpkgs.nixlore.dev>
 References: <386915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/3133e42e3ef45fd6ae93da6e8ac337f6f3317b5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/282f3ad71f66e993422abbae2ad03b8fb7996193
 X-GitHub-Login: blue7wings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
-(cherry picked from commit d8d64f444353da0af0f30a6f2452fbf03e5f13e4)
+Changelog:
+https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.23.2-beta
+Diff:
+https://github.com/FreeTubeApp/FreeTube/compare/v0.23.1-beta...v0.23.2-beta
+(cherry picked from commit d1805ec47aa3a89c2ab5ee99b5651ee1742df6e5)
 ---
- .../ro/rose-pine-hyprcursor/package.nix       | 40 +++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/ro/rose-pine-hyprcursor/package.nix
+ pkgs/by-name/fr/freetube/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ro/rose-pine-hyprcursor/package.nix b/pkgs/by-name/ro/rose-pine-hyprcursor/package.nix
-new file mode 100644
-index 000000000000..bef43596d05e
---- /dev/null
-+++ b/pkgs/by-name/ro/rose-pine-hyprcursor/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rose-pine-hyprcursor";
-+  version = "0.3.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "ndom91";
-+    repo = "rose-pine-hyprcursor";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ArUX5qlqAXUqcRqHz4QxXy3KgkfasTPA/Qwf6D2kV0U=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/icons/rose-pine-hyprcursor
-+    cp -R . $out/share/icons/rose-pine-hyprcursor/
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Rose Pine theme for Hyprcursor";
-+    homepage = "https://github.com/ndom91/rose-pine-hyprcursor";
-+    changelog = "https://github.com/ndom91/rose-pine-hyprcursor/releases/tag/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [
-+      johnrtitor
-+    ];
-+  };
-+})
+diff --git a/pkgs/by-name/fr/freetube/package.nix b/pkgs/by-name/fr/freetube/package.nix
+index d819ef2811fa..c922587cb25d 100644
+--- a/pkgs/by-name/fr/freetube/package.nix
++++ b/pkgs/by-name/fr/freetube/package.nix
+@@ -20,13 +20,13 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "freetube";
+-  version = "0.23.1";
++  version = "0.23.2";
+ 
+   src = fetchFromGitHub {
+     owner = "FreeTubeApp";
+     repo = "FreeTube";
+     tag = "v${finalAttrs.version}-beta";
+-    hash = "sha256-I3C6gPPSTD/GzCoyyAxTfNEW83etJKJFb3uUKLUT79c=";
++    hash = "sha256-P0ENx8PDWbqfiBEsWv11R3Q/FE+rAFhhk49VyQgXIz4=";
+   };
+ 
+   # Darwin requires writable Electron dist
+@@ -49,7 +49,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = "${finalAttrs.src}/yarn.lock";
+-    hash = "sha256-oWDqar58vVoA6wdTpekwK/5xdro9YgNMxd1W0iT4hz8=";
++    hash = "sha256-U6H4TMKR+khs5fQtMtIBnHpAzJvHcvMeSD1XUqaov/M=";
+   };
+ 
+   nativeBuildInputs = [

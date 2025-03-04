@@ -1,15 +1,56 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "joaoymoreira" <joaoymoreira@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: podman-desktop
-Date: Tue, 04 Mar 2025 15:08:04 +0000
-Message-ID: <386972.c2697963042@nixpkgs.nixlore.dev>
-In-Reply-To: <386972@nixpkgs.nixlore.dev>
-References: <386972@nixpkgs.nixlore.dev>
+Subject: Package request: gaiasky
+Date: Tue, 04 Mar 2025 15:09:39 +0000
+Message-ID: <387030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386972#issuecomment-2697963042
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387030
+X-GitHub-Login: joaoymoreira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be fixed with https://github.com/NixOS/nixpkgs/pull/386808
+### Describe the package
+
+3D universe visualization software for desktop and VR with support for more than a billion objects.
+
+### Upstream homepage
+
+https://gaiasky.space/
+
+### Source URL
+
+https://codeberg.org/gaiasky/gaiasky
+
+### License
+
+MPL 2.0
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+Since it's a java/gradle project, it will be most feasible to just package the pre-built appimage from https://codeberg.org/gaiasky/gaiasky/releases.
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/387030

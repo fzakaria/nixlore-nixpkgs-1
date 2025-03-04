@@ -1,28 +1,33 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cudaPackages_12: 12.4 -> 12.8
-Date: Tue, 04 Mar 2025 21:57:38 +0000
-Message-ID: <386983.c2699037984@nixpkgs.nixlore.dev>
-In-Reply-To: <386983@nixpkgs.nixlore.dev>
-References: <386983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postgresql-backup: add backupAllExcept option
+Date: Tue, 04 Mar 2025 21:58:36 +0000
+Message-ID: <386876.rc1980300974@nixpkgs.nixlore.dev>
+In-Reply-To: <386876.patch.5b540189ed1d@nixpkgs.nixlore.dev>
+References: <386876@nixpkgs.nixlore.dev> <386876.patch.5b540189ed1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386983#issuecomment-2699037984
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386876#discussion_r1980300974
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I will look into building `onnxruntime`
+> diff --git a/nixos/modules/services/backup/postgresql-backup.nix b/nixos/modules/services/backup/postgresql-backup.nix
+> @@ -155,45 +162,58 @@ in
+> [...]
+> +  config = lib.mkIf cfg.enable {
+> +    assertions = [
+> +      {
+> +        assertion = cfg.backupAll -> cfg.databases == [ ];
+> +        message = "config.services.postgresqlBackup.backupAll cannot be used together with config.services.postgresqlBackup.databases";
+> +      }
+> +      {
+> +        assertion = cfg.backupAllExcept != [ ] -> cfg.databases != [ ];
 
-Hm, I attempted to fix `onnxruntime` in 6818544db5f85eafcb8a518d6737f826b2ba66db and made good progress by backporting two upstream patches, but the build now fails at the linking stage with
+I think this condition is incorrect.
 
+If `backupAllExcept` is non-empty, then `databases` must be empty, right?
+
+```suggestion
+        assertion = cfg.backupAllExcept != [ ] -> cfg.databases == [ ];
 ```
-[100%] Built target onnxruntime
-[100%] Linking CUDA device code CMakeFiles/onnxruntime_providers_cuda.dir/cmake_device_link.o
-nvlink fatal   : expected libcudadevrt object (target: sm_60)
-make[2]: *** [CMakeFiles/onnxruntime_providers_cuda.dir/build.make:8736: CMakeFiles/onnxruntime_providers_cuda.dir/cmake_device_link.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:1516: CMakeFiles/onnxruntime_providers_cuda.dir/all] Error 2
-make: *** [Makefile:146: all] Error 2
-```
-
-I tried adding `cuda_cudart.static # libcudadevrt` to `buildInputs` but this did not help. Please advise.

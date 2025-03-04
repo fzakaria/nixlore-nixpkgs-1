@@ -1,17 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixfmt-rfc-style: 2024-12-04 -> 2025-03-03
-Date: Tue, 04 Mar 2025 22:14:14 +0000
-Message-ID: <387047.r2659195501@nixpkgs.nixlore.dev>
-In-Reply-To: <387047@nixpkgs.nixlore.dev>
-References: <387047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] build-support/php: refactor build scripts
+Date: Tue, 04 Mar 2025 22:14:18 +0000
+Message-ID: <386757.rc1980319271@nixpkgs.nixlore.dev>
+In-Reply-To: <386757.patch.64b246657df8@nixpkgs.nixlore.dev>
+References: <386757@nixpkgs.nixlore.dev> <386757.patch.64b246657df8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387047#pullrequestreview-2659195501
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386757#discussion_r1980319271
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/php/builders/v2/build-composer-vendor.nix b/pkgs/build-support/php/builders/v2/build-composer-vendor.nix
+> @@ -8,33 +8,38 @@ let
+> [...]
+> +      composerStrictValidation ? finalAttrs.composerStrictValidation or true,
+>        buildInputs ? [ ],
+>        nativeBuildInputs ? [ ],
+>        dontPatchShebangs ? true,
+>        strictDeps ? true,
+>        doCheck ? true,
+>        doInstallCheck ? false,
+> +      dontCheckForBrokenSymlinks ? finalAttrs.dontCheckForBrokenSymlinks or true,
 
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Wouldn't it be better to enable it by default?

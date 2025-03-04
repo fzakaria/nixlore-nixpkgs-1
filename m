@@ -1,35 +1,29 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xeus: 3.2.0 -> 5.2.0
-Date: Tue, 04 Mar 2025 20:34:59 +0000
-Message-ID: <385730.r2658883149@nixpkgs.nixlore.dev>
-In-Reply-To: <385730@nixpkgs.nixlore.dev>
-References: <385730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.wrapcco: init at 0.1.3
+Date: Tue, 04 Mar 2025 21:30:44 +0000
+Message-ID: <385673.r2659084674@nixpkgs.nixlore.dev>
+In-Reply-To: <385673@nixpkgs.nixlore.dev>
+References: <385673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385730#pullrequestreview-2658883149
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385673#pullrequestreview-2659084674
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes requested.
 
-## `nixpkgs-review` result
+Hello,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks for this first PR against the Nix project, welcome to the nix community !
 
-Command: `nixpkgs-review pr 385730`
+Here's my feedback:
 
----
-### `x86_64-linux`
+1. Your PR must contain only 2 commits
+  1. One commit to add you as maintainer: `maintainers: add h3cth0r`
+  2. One commit for adding the python package: `python312Packages.wrapcko: init at 0.1.3`
+  3. Please mind the casing when doing this.
+2. It looks like your python module is missing tests. Can you check the other python modules and see if you can enable tests?
 
-  :x: 1 package failed to build:
-
-- xeus-cling
-
-  :white_check_mark: 2 packages built:
-
-- xeus
-- xeus-zmq
-
-When touching the derivation, it would be possible to also refactor it a little, removing the `with lib;` antipattern. You could also add an [`passthru.updateScript`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#automatic-package-updates), to possibly prevent updates from reaching nixpkgs so long.
+Feel free to ping me if you need some help.

@@ -1,21 +1,40 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dotnet: add 10.0 preview.1 packages
-Date: Tue, 04 Mar 2025 15:19:42 +0000
-Message-ID: <385259.c2697998505@nixpkgs.nixlore.dev>
+Date: Tue, 04 Mar 2025 15:32:03 +0000
+Message-ID: <385259.c2698038245@nixpkgs.nixlore.dev>
 In-Reply-To: <385259@nixpkgs.nixlore.dev>
 References: <385259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385259#issuecomment-2697998505
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385259#issuecomment-2698038245
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wasn't thinking of anything as complicated that.  There are lots of ways you could obfuscate dependencies from nix, in any language.  It just happens that C# has a particularly easy one because string literals end up as UTF-16, and nix doesn't support that.
+I wasn't really thinking about changing the CIL objects.  I was essentially just thinking of grepping all the /nix/store/* paths that it contains, and writing them to e.g. `$out/nix-support/cil-deps`  That will allow nix to find the dependency.
 
-Well, we detect `DllImport` on `patchcil`, however random loose strings containing libraries could mean anything, from a command being sent over ssh to a remote machine, a partial path to upload or download a file from a server, interact with things inside a docker container and so on and so forth. The issue is that just replacing strings at random is not enough, we need to know what the string is being used for to ensure we're only replacing strings that actually are used to execute a program or load as a library.
+`sweethome3d` has an example of doing something similar with strings that end up in a .jar.
 
-> At least it seems like `DllImport` isn't a problem, though I'm not sure what sort of guarantees we have about it staying that way.
+```
+      # Nix cannot see the runtime references to the paths we just patched in
+      # once they've been compressed into the .jar. Scan for and remember them
+      # as plain text so they don't get overlooked.
+      find . -name '*.so' | xargs strings | { grep '/nix/store' || :; } >> ./.jar-paths
+[...]
+      # remember the store paths found inside the .jar libraries. note that
+      # which file they are in does not matter in particular, just that some
+      # file somewhere lists them in plain-text
+      mkdir -p $out/nix-support
+      cp .jar-paths $out/nix-support/depends
+```
 
-Well, if it does become a problem, we can use `patchcil` for that whenever I get around to fixing its PR 😅
+I was hoping to find a more general hook, but nothing so far...
+
+Edit: random other similar thing:
+
+```
+          # Add reference that cannot be detected due to compressed kernel module
+          mkdir -p "$out/nix-support"
+          echo "${util-linux}" >> "$out/nix-support/extra-refs"
+```

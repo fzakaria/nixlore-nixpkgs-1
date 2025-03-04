@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udpspeeder: init at 20230206.0
-Date: Tue, 04 Mar 2025 14:06:04 +0000
-Message-ID: <385260.rc1979525910@nixpkgs.nixlore.dev>
-In-Reply-To: <385260.patch.b7fb205edeab@nixpkgs.nixlore.dev>
-References: <385260@nixpkgs.nixlore.dev> <385260.patch.b7fb205edeab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnet: add 10.0 preview.1 packages
+Date: Tue, 04 Mar 2025 14:42:59 +0000
+Message-ID: <385259.c2697886032@nixpkgs.nixlore.dev>
+In-Reply-To: <385259@nixpkgs.nixlore.dev>
+References: <385259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385260#discussion_r1979525910
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385259#issuecomment-2697886032
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ud/udpspeeder/package.nix b/pkgs/by-name/ud/udpspeeder/package.nix
-> @@ -0,0 +1,54 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  cmake,
+> @GGG-KILLER did you do anything in `patchcil` to help with this sort of thing?  I assume it could also be a problem when patching `DllImport`, or when patching C# in other places (e.g. `avalonia`).
 
-```suggestion
-  cmake,
-  versionCheckHook,
-  nix-update-script,
-```
+Nope, there's no sane way to detect libraries and/or libraries embedded in strings since it'd require advanced flow analysis as well as other types of things which would be extremely slow and complicated.

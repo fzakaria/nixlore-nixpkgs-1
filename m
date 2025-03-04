@@ -1,17 +1,19 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] granted: remove withFish flag completely
-Date: Tue, 04 Mar 2025 15:36:33 +0000
-Message-ID: <387013.c2698050893@nixpkgs.nixlore.dev>
-In-Reply-To: <387013@nixpkgs.nixlore.dev>
-References: <387013@nixpkgs.nixlore.dev>
+Subject: Re: Package request: RustDeck
+Date: Tue, 04 Mar 2025 15:48:20 +0000
+Message-ID: <387024.c2698094107@nixpkgs.nixlore.dev>
+In-Reply-To: <387024@nixpkgs.nixlore.dev>
+References: <387024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387013#issuecomment-2698050893
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387024#issuecomment-2698094107
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Anyways, AFAIK, /usr/bin/env is not available inside Nix sandbox.
+Hi, 
 
-It's not needed in the sandbox, this is a runtime file. I don't think we even need `/usr/bin/env` to be honest, as a user should have `fish` in their `PATH` if they're using this integration.
+Also you can run app `nix-shell -p rustdesk` is available on nixos.
+
+Best Regards

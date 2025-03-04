@@ -1,123 +1,127 @@
 From: "Philip Wilk" <p.wilk@student.reading.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] hddfancontrol: 1.5.1->2.0.1
-Date: Tue, 04 Mar 2025 15:02:16 +0000
-Message-ID: <387029.patch.aa8fe453981f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/hddfancontrol: support v2 argument format
+Date: Tue, 04 Mar 2025 15:02:17 +0000
+Message-ID: <387029.patch.6a791193b65a@nixpkgs.nixlore.dev>
 In-Reply-To: <387029@nixpkgs.nixlore.dev>
 References: <387029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387029/commits/aa8fe453981f38a286025e2c780ce15c5c0810a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387029/commits/6a791193b65a25c232f88ed408869d585d95d053
 X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2505.section.md   |  2 +
- pkgs/by-name/hd/hddfancontrol/package.nix     | 59 +++++++++++++------
- 2 files changed, 43 insertions(+), 18 deletions(-)
+ .../services/hardware/hddfancontrol.nix       | 54 ++++++++++++-------
+ 1 file changed, 35 insertions(+), 19 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index f6578de089f2..5bd7048757b8 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -528,6 +528,8 @@
+diff --git a/nixos/modules/services/hardware/hddfancontrol.nix b/nixos/modules/services/hardware/hddfancontrol.nix
+index 8705109dd035..942425d63f7e 100644
+--- a/nixos/modules/services/hardware/hddfancontrol.nix
++++ b/nixos/modules/services/hardware/hddfancontrol.nix
+@@ -7,16 +7,24 @@
  
- - `services.avahi.ipv6` now defaults to true.
+ let
+   cfg = config.services.hddfancontrol;
+-  types = lib.types;
+ in
  
-+- hddfancontrol has been updated to major release 2. See the [migration guide](https://github.com/desbma/hddfancontrol/tree/master?tab=readme-ov-file#migrating-from-v1x), as there are breaking changes.
-+
- - The Home Assistant module has new options {option}`services.home-assistant.blueprints.automation`, `services.home-assistant.blueprints.script`, and {option}`services.home-assistant.blueprints.template` that allow for the declarative installation of [blueprints](https://www.home-assistant.io/docs/blueprint/) into the appropriate configuration directories.
- 
- - For matrix homeserver Synapse we are now following the upstream recommendation to enable jemalloc as the memory allocator by default.
-diff --git a/pkgs/by-name/hd/hddfancontrol/package.nix b/pkgs/by-name/hd/hddfancontrol/package.nix
-index 1f6770731f0f..7d9677acc9db 100644
---- a/pkgs/by-name/hd/hddfancontrol/package.nix
-+++ b/pkgs/by-name/hd/hddfancontrol/package.nix
-@@ -1,45 +1,68 @@
  {
-   lib,
--  python3Packages,
-+  rustPlatform,
-   fetchFromGitHub,
-   hddtemp,
-   hdparm,
-   smartmontools,
-   nixosTests,
-+  makeWrapper,
-+  installShellFiles,
- }:
--
--python3Packages.buildPythonPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hddfancontrol";
--  version = "1.5.1";
-+  version = "2.0.1";
+-  options = {
++  meta.maintainers = with lib.maintainers; [ philipwilk ];
++
++  imports = [
++    (lib.mkRemovedOptionModule [
++      "services"
++      "hddfancontrol"
++      "smartctl"
++    ] "Smartctl is now automatically used when necessary, which makes this option redundant")
++  ];
  
-   src = fetchFromGitHub {
-     owner = "desbma";
--    repo = pname;
--    rev = version;
--    sha256 = "0b2grf98qnikayn18xll01dkm5pjpcjxdffgx1nyw9s0gqig8dg0";
-+    repo = "hddfancontrol";
-+    tag = finalAttrs.version;
-+    hash = "sha256-QckNS1IT2GorCYRgVX5B0VY5Rf5U6pHa1uSqzz8ctgE=";
++  options = {
+     services.hddfancontrol.enable = lib.mkEnableOption "hddfancontrol daemon";
+ 
+     services.hddfancontrol.disks = lib.mkOption {
+-      type = with types; listOf path;
++      type = lib.types.listOf lib.types.path;
+       default = [ ];
+       description = ''
+         Drive(s) to get temperature from
+@@ -25,32 +33,37 @@ in
+     };
+ 
+     services.hddfancontrol.pwmPaths = lib.mkOption {
+-      type = with types; listOf path;
++      type = lib.types.listOf lib.types.path;
+       default = [ ];
+       description = ''
+-        PWM filepath(s) to control fan speed (under /sys)
++        PWM filepath(s) to control fan speed (under /sys), followed by initial and fan-stop PWM values
+       '';
+-      example = [ "/sys/class/hwmon/hwmon2/pwm1" ];
++      example = [ "/sys/class/hwmon/hwmon2/pwm1:30:10" ];
+     };
+ 
+-    services.hddfancontrol.smartctl = lib.mkOption {
+-      type = types.bool;
+-      default = false;
++    services.hddfancontrol.logVerbosity = lib.mkOption {
++      type = lib.types.enum [
++        "TRACE"
++        "DEBUG"
++        "INFO"
++        "WARN"
++        "ERROR"
++      ];
++      default = "INFO";
+       description = ''
+-        Probe temperature using smartctl instead of hddtemp or hdparm
++        Verbosity of the log level
+       '';
+     };
+ 
+     services.hddfancontrol.extraArgs = lib.mkOption {
+-      type = with types; listOf str;
++      type = lib.types.listOf lib.types.str;
+       default = [ ];
+       description = ''
+         Extra commandline arguments for hddfancontrol
+       '';
+       example = [
+-        "--pwm-start-value=32"
+-        "--pwm-stop-value=0"
+-        "--spin-down-time=900"
++        "--min-fan-speed-prct=10"
++        "--interval=1min"
+       ];
+     };
    };
+@@ -62,19 +75,22 @@ in
+         cfg.disks
+         [ "-p" ]
+         cfg.pwmPaths
+-        (lib.optional cfg.smartctl "--smartctl")
+         cfg.extraArgs
+       ];
+     in
+     {
+       systemd.packages = [ pkgs.hddfancontrol ];
  
--  propagatedBuildInputs = [
--    python3Packages.python-daemon
--    hddtemp
--    hdparm
--    smartmontools
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-drOWc00zqkR2sep1aoAe3urZeA31zM0sUUGW6oDojOM=";
++      hardware.sensor.hddtemp = {
++        enable = true;
++        drives = cfg.disks;
++      };
 +
-+  nativeBuildInputs = [
-+    makeWrapper
-+    installShellFiles
-   ];
- 
-+  postBuild = ''
-+    mkdir -p target/man
-+    cargo run --features gen-man-pages -- target/man
-+  '';
-+
-   postInstall = ''
-     mkdir -p $out/etc/systemd/system
-     substitute systemd/hddfancontrol.service $out/etc/systemd/system/hddfancontrol.service \
--        --replace /usr/bin/hddfancontrol $out/bin/hddfancontrol
-+      --replace-fail /usr/bin/hddfancontrol $out/bin/hddfancontrol
-     sed -i -e '/EnvironmentFile=.*/d' $out/etc/systemd/system/hddfancontrol.service
-+
-+    cd target/man
-+    installManPage hddfancontrol-daemon.1 hddfancontrol-pwm-test.1 hddfancontrol.1
-   '';
- 
--  passthru.tests = { inherit (nixosTests) hddfancontrol; };
-+  postFixup = ''
-+    wrapProgram $out/bin/hddfancontrol \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          hddtemp
-+          hdparm
-+          smartmontools
-+        ]
-+      }
-+  '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Dynamically control fan speed according to hard drive temperature on Linux";
-+    changelog = "https://github.com/desbma/hddfancontrol/releases/tag/${finalAttrs.version}";
-     homepage = "https://github.com/desbma/hddfancontrol";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ benley ];
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [
-+      benley
-+      philipwilk
-+    ];
-     mainProgram = "hddfancontrol";
-   };
--}
-+})
+       systemd.services.hddfancontrol = {
+         wantedBy = [ "multi-user.target" ];
+-        environment.HDDFANCONTROL_ARGS = lib.escapeShellArgs args;
+-        serviceConfig = {
+-          # Hardening
+-          PrivateNetwork = true;
++        environment = {
++          HDDFANCONTROL_LOG_LEVEL = cfg.logVerbosity;
++          HDDFANCONTROL_DAEMON_ARGS = lib.escapeShellArgs args;
+         };
+       };
+     }

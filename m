@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/iosched: init module
-Date: Wed, 26 Feb 2025 19:07:23 +0000
-Message-ID: <318600.rc1972226476@nixpkgs.nixlore.dev>
-In-Reply-To: <318600.rc1969757954@nixpkgs.nixlore.dev>
-References: <318600@nixpkgs.nixlore.dev> <318600.rc1969757954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox-bin: add linux-aarch64 to mozillaPlatfoms, update.nix, and release_sources.nix
+Date: Tue, 04 Mar 2025 20:25:18 +0000
+Message-ID: <318937.c2698827088@nixpkgs.nixlore.dev>
+In-Reply-To: <318937@nixpkgs.nixlore.dev>
+References: <318937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318600#discussion_r1972226476
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318937#issuecomment-2698827088
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/iosched.nix b/nixos/modules/hardware/iosched.nix
-> @@ -0,0 +1,150 @@
-> [...]
-> +let
-> +  cfg = config.hardware.block;
-> +  escape = lib.strings.escape [ ''"'' ];
-> +  udevValue = types.addCheck types.nonEmptyStr (x: builtins.match "[^\n\r]*" x != null) // {
-> +    name = "udevValue";
-> +    description = "udev rule value";
-> +    descriptionClass = "noun";
-> +  };
-
-That sounds like a good idea to me, though not necessarily a very high priority.
+Diff SGTM

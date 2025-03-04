@@ -1,52 +1,63 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python312Packages.img2pdf: skip failing tests
-Date: Tue, 04 Mar 2025 06:10:36 +0000
-Message-ID: <386915.patch.68943bb0566b@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] openh264: 2.4.1 -> 2.6.0
+Date: Tue, 04 Mar 2025 06:10:37 +0000
+Message-ID: <386915.patch.fa70fc2b612a@nixpkgs.nixlore.dev>
 In-Reply-To: <386915@nixpkgs.nixlore.dev>
 References: <386915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/68943bb0566badd6fc9d5a249eb88f8e4899839e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/fa70fc2b612a6a1da5d032941d6d16690135a4b2
 X-GitHub-Login: blue7wings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f5cfa33be109821765638c9e38c37ed542c1993f)
----
- .../python-modules/img2pdf/default.nix        | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
+Fix heap overflow vulnerability
 
-diff --git a/pkgs/development/python-modules/img2pdf/default.nix b/pkgs/development/python-modules/img2pdf/default.nix
-index 62efb51697af..4e49d01ad8b6 100644
---- a/pkgs/development/python-modules/img2pdf/default.nix
-+++ b/pkgs/development/python-modules/img2pdf/default.nix
-@@ -88,6 +88,28 @@ buildPythonPackage rec {
-   disabledTests = [
-     # https://gitlab.mister-muffin.de/josch/img2pdf/issues/178
-     "test_miff_cmyk16"
-+    # https://gitlab.mister-muffin.de/josch/img2pdf/issues/205
-+    "test_miff_cmyk8"
-+    "test_miff_rgb8"
-+    "test_tiff_ccitt_lsb_m2l_white"
-+    "test_tiff_ccitt_msb_l2m_white"
-+    "test_tiff_ccitt_msb_m2l_white"
-+    "test_tiff_ccitt_nometa1"
-+    "test_tiff_ccitt_nometa2"
-+    "test_tiff_cmyk8"
-+    "test_tiff_cmyk16"
-+    "test_tiff_float"
-+    "test_tiff_gray1"
-+    "test_tiff_gray2"
-+    "test_tiff_gray4"
-+    "test_tiff_gray8"
-+    "test_tiff_gray16"
-+    "test_tiff_multipage"
-+    "test_tiff_palette8"
-+    "test_tiff_rgb8"
-+    "test_tiff_rgb12"
-+    "test_tiff_rgb14"
-+    "test_tiff_rgb16"
-   ];
+https://github.com/cisco/openh264/security/advisories/GHSA-m99q-5j7x-7m9x
+
+Signed-off-by: Markus Theil <theil.markus@gmail.com>
+---
+ pkgs/by-name/op/openh264/package.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/op/openh264/package.nix b/pkgs/by-name/op/openh264/package.nix
+index c66ab4bffddd..db365671d31d 100644
+--- a/pkgs/by-name/op/openh264/package.nix
++++ b/pkgs/by-name/op/openh264/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  fetchpatch2,
+   gtest,
+   meson,
+   nasm,
+@@ -13,25 +12,15 @@
  
-   pythonImportsCheck = [ "img2pdf" ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "openh264";
+-  version = "2.4.1";
++  version = "2.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cisco";
+     repo = "openh264";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-ai7lcGcQQqpsLGSwHkSs7YAoEfGCIbxdClO6JpGA+MI=";
++    hash = "sha256-tf0lnxATCkoq+xRti6gK6J47HwioAYWnpEsLGSA5Xdg=";
+   };
+ 
+-  patches = [
+-    # build: fix build with meson on riscv64
+-    # https://github.com/cisco/openh264/pull/3773
+-    (fetchpatch2 {
+-      name = "openh264-riscv64.patch";
+-      url = "https://github.com/cisco/openh264/commit/cea886eda8fae7ba42c4819e6388ce8fc633ebf6.patch";
+-      hash = "sha256-ncXuGgogXA7JcCOjGk+kBprmOErFohrYjYzZYzAbbDQ=";
+-    })
+-  ];
+-
+   outputs = [
+     "out"
+     "dev"

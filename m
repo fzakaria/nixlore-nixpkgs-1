@@ -1,30 +1,27 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.tergo: fixed build
-Date: Tue, 04 Mar 2025 09:17:30 +0000
-Message-ID: <386959.patch.45da5c64a4aa@nixpkgs.nixlore.dev>
-In-Reply-To: <386959@nixpkgs.nixlore.dev>
-References: <386959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] racket-bin: init at 8.16, maintainers: add dpk
+Date: Tue, 04 Mar 2025 09:17:56 +0000
+Message-ID: <386715.rc1978977054@nixpkgs.nixlore.dev>
+In-Reply-To: <386715.rc1978120701@nixpkgs.nixlore.dev>
+References: <386715@nixpkgs.nixlore.dev> <386715.rc1978120701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386959/commits/45da5c64a4aa1fe876790ab14a7d8c376f3a7ca0
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386715#discussion_r1978977054
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/interpreters/racket/bin.nix b/pkgs/development/interpreters/racket/bin.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +    {
+> +      aarch64-darwin = fetchurl {
+> +        url = "https://download.racket-lang.org/releases/${version}/installers/racket-${version}-aarch64-macosx-cs.dmg";
+> +        sha256 = "a15727e5eb8da18d81839c9f552e388217d49917a86298a83c9d280b249de8f7";
+> +      };
+> +      x86_64-darwin = fetchurl {
+> +        url = "https://download.racket-lang.org/releases/${version}/installers/racket-${version}-x86_64-macosx-cs.dmg";
+> +        sha256 = "4b7b3665cd1fae4845e3a7ff4e7f2c4fc9e5a2edf2d776a0dc58aa56e3469538";
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 615ddf5e866c..30fe6f6b1d74 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -589,6 +589,7 @@ let
-     rrd = [ pkgs.pkg-config ];
-     surveyvoi = [ pkgs.pkg-config ];
-     Rbwa = [ pkgs.zlib.dev ];
-+    tergo = with pkgs; [ cargo rustc ];
-     trackViewer = [ pkgs.zlib.dev ];
-     themetagenomics = [ pkgs.zlib.dev ];
-     Rsymphony = [ pkgs.pkg-config ];
+Fair enough, if there's a real and valid reason to use `sha256`, it's fine.

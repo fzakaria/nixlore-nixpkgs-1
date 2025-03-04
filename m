@@ -1,19 +1,31 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strip-ansi: init at unstable-2024-09-01
-Date: Tue, 04 Mar 2025 19:58:42 +0000
-Message-ID: <379684.r2658845900@nixpkgs.nixlore.dev>
-In-Reply-To: <379684@nixpkgs.nixlore.dev>
-References: <379684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.py-ocsf-models: 0.2.0 -> 0.3.0
+Date: Tue, 04 Mar 2025 21:05:33 +0000
+Message-ID: <379781.c2698903667@nixpkgs.nixlore.dev>
+In-Reply-To: <379781@nixpkgs.nixlore.dev>
+References: <379781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379684#pullrequestreview-2658845900
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379781#issuecomment-2698903667
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-lgtm, the passthru ordering after `meta` *does* look weird to me and is unconventional, but i am not blocking on that because it needs to get written into a style guide (https://github.com/NixOS/nixpkgs/issues/387072)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: lf- <lf-@users.noreply.github.com>
+Command: `nixpkgs-review pr 379781`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- prowler
+- prowler.dist
+- python312Packages.py-ocsf-models
+- python312Packages.py-ocsf-models.dist
+- python313Packages.py-ocsf-models
+- python313Packages.py-ocsf-models.dist

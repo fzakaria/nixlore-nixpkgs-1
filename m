@@ -1,26 +1,29 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-clean-recursive: init at 1.0.0
-Date: Tue, 04 Mar 2025 19:22:21 +0000
-Message-ID: <386175.c2698685356@nixpkgs.nixlore.dev>
-In-Reply-To: <386175@nixpkgs.nixlore.dev>
-References: <386175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/limine: init module
+Date: Tue, 04 Mar 2025 19:25:06 +0000
+Message-ID: <386368.rc1980102210@nixpkgs.nixlore.dev>
+In-Reply-To: <386368.patch.12779dc09152@nixpkgs.nixlore.dev>
+References: <386368@nixpkgs.nixlore.dev> <386368.patch.12779dc09152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386175#issuecomment-2698685356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386368#discussion_r1980102210
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/system/boot/loader/limine/limine.nix b/nixos/modules/system/boot/loader/limine/limine.nix
+> @@ -0,0 +1,217 @@
+> [...]
+> +  options.boot.loader.limine = {
+> +    enable = mkOption {
+> +      default = false;
+> +      type = types.bool;
+> +      description = ''
+> +        Whether to enable the Limine bootloader.
+> +      '';
+> +    };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 386175`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-clean-recursive
+```suggestion
+    enable = mkEnableOption "Limine bootloader";
+```

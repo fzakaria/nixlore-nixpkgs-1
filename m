@@ -1,39 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python313Packages.pyzmq: 26.2.0 -> 26.2.1
-Date: Tue, 04 Mar 2025 01:46:08 +0000
-Message-ID: <386892.patch.3e2b050cbabf@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python313Packages.typer: 0.15.1 -> 0.15.2
+Date: Tue, 04 Mar 2025 01:46:09 +0000
+Message-ID: <386892.patch.01cef34e58ad@nixpkgs.nixlore.dev>
 In-Reply-To: <386892@nixpkgs.nixlore.dev>
 References: <386892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/3e2b050cbabfb410419b81d47ab543233f3d3030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/01cef34e58ad44b13af885e2b62d4e3c39e1cf3d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/tiangolo/typer/releases/tag/0.15.2
 ---
- pkgs/development/python-modules/pyzmq/default.nix | 4 ++--
+ pkgs/development/python-modules/typer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyzmq/default.nix b/pkgs/development/python-modules/pyzmq/default.nix
-index 6f7ecf6b10b6..5cc7e7a9def5 100644
---- a/pkgs/development/python-modules/pyzmq/default.nix
-+++ b/pkgs/development/python-modules/pyzmq/default.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/development/python-modules/typer/default.nix b/pkgs/development/python-modules/typer/default.nix
+index f9384b1fee22..f97ce9b36a65 100644
+--- a/pkgs/development/python-modules/typer/default.nix
++++ b/pkgs/development/python-modules/typer/default.nix
+@@ -17,14 +17,14 @@
  
  buildPythonPackage rec {
-   pname = "pyzmq";
--  version = "26.2.0";
-+  version = "26.2.1";
+   pname = "typer";
+-  version = "0.15.1";
++  version = "0.15.2";
    pyproject = true;
  
    disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-BwZywlhYHI5PZAtRWSl1gKmXSwJgQ71KsEcL6e0yTx8=";
-+    hash = "sha256-F9cqdOXp/zgp3rcol6F1Mz0+9bVBOUjK489+vwsC7Mo=";
+-    hash = "sha256-oFiMCn+mihl4oGmBhld3j4ar5v9epqv0cvlAoIv+Two=";
++    hash = "sha256-qy+rR1M6gTxJ/h8WsaNw/VgZCZwAsRngYz32XyIUS6U=";
    };
  
-   build-system = [
+   build-system = [ pdm-backend ];

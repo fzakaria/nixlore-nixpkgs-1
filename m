@@ -1,15 +1,27 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libzim: Add upstream icu76 compat patch, kiwix: 2.3.1-unstable-2024-02-20 -> 2.4.1, libkiwix: 13.1.0 -> 14.0.0
-Date: Tue, 04 Mar 2025 16:13:26 +0000
-Message-ID: <385849.c2698197196@nixpkgs.nixlore.dev>
-In-Reply-To: <385849@nixpkgs.nixlore.dev>
-References: <385849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testers.shfmt: init
+Date: Tue, 04 Mar 2025 16:15:54 +0000
+Message-ID: <385939.rc1979781105@nixpkgs.nixlore.dev>
+In-Reply-To: <385939.rc1978811175@nixpkgs.nixlore.dev>
+References: <385939@nixpkgs.nixlore.dev> <385939.rc1978811175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385849#issuecomment-2698197196
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385939#discussion_r1979781105
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-why was this merged knowing that it breaks the `kiwix-tools` build? and does anyone know how to fix the build besides either (a) waiting for the linked issue to be closed ("release 3.8.0") or (b) rolling back this kiwix update?
+> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
+> @@ -165,6 +165,67 @@ testers.shellcheck {
+> [...]
+> +`indent` (integer, optional)
+> +: The number of spaces to use for indentation.
+> +  Defaults to `2`.
+> +  A value of `0` indents with tabs.
+> +
+> +`useNamePrefix` (boolean, optional)
+> +: Whether to prefix the test name with `shfmt-${toString indent}-`.
+> +  Defaults to `true`.
+
+Good call, I've removed it and will do the same for shellcheck.

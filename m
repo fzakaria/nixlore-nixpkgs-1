@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.lightning-utilities: 0.12.0 -> 0.13.0
-Date: Tue, 04 Mar 2025 20:50:35 +0000
-Message-ID: <387045.merged.1741121435@nixpkgs.nixlore.dev>
-In-Reply-To: <387045@nixpkgs.nixlore.dev>
-References: <387045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.mypy-boto3-*: updates
+Date: Tue, 04 Mar 2025 20:51:16 +0000
+Message-ID: <386981.merged.1741121476@nixpkgs.nixlore.dev>
+In-Reply-To: <386981@nixpkgs.nixlore.dev>
+References: <386981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387045
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386981
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fbbd75d8ba1da025a2bef31bcaa2133bf646b3e.
+Merged into master as d7803f9d24a8281917db4ee10227b4fcffa7040c.

@@ -1,15 +1,35 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] jetbrains: 2024.3.2 -> 2024.3.5
-Date: Tue, 04 Mar 2025 20:35:52 +0000
-Message-ID: <387086.c2698845020@nixpkgs.nixlore.dev>
-In-Reply-To: <387086@nixpkgs.nixlore.dev>
-References: <387086@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_xiccd_0.3.0_=E2=86=92_0.4.1?=
+Date: Tue, 04 Mar 2025 20:38:40 +0000
+Message-ID: <387095.c2698850899@nixpkgs.nixlore.dev>
+In-Reply-To: <387095@nixpkgs.nixlore.dev>
+References: <387095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387086#issuecomment-2698845020
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387095#issuecomment-2698850899
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnRTitor thank you so much for the very fast handling of these backport PRs!
+NB: the following override seems to probably maybe get most of the way there:
+
+```nix
+  pkgs.xiccd.overrideAttrs (old: rec {
+    version = "0.4.1";
+    src = pkgs.fetchFromGitHub {
+      owner = "agalakhov";
+      repo = "xiccd";
+      tag = "v${version}";
+      hash = "sha256-Ch+yhlsPZ08XsN9teEFs4Gn2srI1QY5grd+NgN7YBOs=";
+      leaveDotGit = true;
+    };
+    nativeBuildInputs = (old.nativeBuildInputs or []) ++ [
+      pkgs.git
+    ];
+    postPatch = (old.postPatch or "") + ''
+
+      sed -i 's/^AUTOMAKE_OPTIONS = /AUTOMAKE_OPTIONS = foreign /' Makefile.am
+    '';
+  })
+```

@@ -1,27 +1,27 @@
-From: "minfrin" <minfrin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redwax-tool: 0.9.1 -> 0.9.9
-Date: Tue, 04 Mar 2025 22:14:35 +0000
-Message-ID: <386995.rc1980319568@nixpkgs.nixlore.dev>
-In-Reply-To: <386995.rc1979514597@nixpkgs.nixlore.dev>
-References: <386995@nixpkgs.nixlore.dev> <386995.rc1979514597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] build-support/php: refactor build scripts
+Date: Tue, 04 Mar 2025 22:15:46 +0000
+Message-ID: <386757.rc1980321083@nixpkgs.nixlore.dev>
+In-Reply-To: <386757.rc1980319271@nixpkgs.nixlore.dev>
+References: <386757@nixpkgs.nixlore.dev> <386757.rc1980319271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386995#discussion_r1980319568
-X-GitHub-Login: minfrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386757#discussion_r1980321083
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/redwax-tool/package.nix b/pkgs/by-name/re/redwax-tool/package.nix
-> @@ -1,19 +1,19 @@
+> diff --git a/pkgs/build-support/php/builders/v2/build-composer-vendor.nix b/pkgs/build-support/php/builders/v2/build-composer-vendor.nix
+> @@ -8,33 +8,38 @@ let
 > [...]
-> +  src = fetchurl {
-> +    url = "https://archive.redwax.eu/dist/rt/redwax-tool-${version}/redwax-tool-${version}.tar.gz";
-> +    hash = "sha256-gA9YWR3v66lSn4KkwG49l7V4/HUTrBXXl1uDCLr1tu8=";
->    };
->  
->    nativeBuildInputs = [ autoreconfHook pkg-config txt2man which ];
-> -  buildInputs = [ openssl apr aprutil ];
-> +  buildInputs = [ openssl nss p11-kit libical ldns unbound apr aprutil ];
+> +      composerStrictValidation ? finalAttrs.composerStrictValidation or true,
+>        buildInputs ? [ ],
+>        nativeBuildInputs ? [ ],
+>        dontPatchShebangs ? true,
+>        strictDeps ? true,
+>        doCheck ? true,
+>        doInstallCheck ? false,
+> +      dontCheckForBrokenSymlinks ? finalAttrs.dontCheckForBrokenSymlinks or true,
 
-Something like the commit below?
+Actually, broken symlinks are something that might be something we can have since we use composer with `--no-dev` by default. This is why I disable it by default.

@@ -1,15 +1,26 @@
 From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flix: 0.57.1 -> 0.58.0
-Date: Tue, 04 Mar 2025 22:58:14 +0000
-Message-ID: <386609.merged.1741129094@nixpkgs.nixlore.dev>
-In-Reply-To: <386609@nixpkgs.nixlore.dev>
-References: <386609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpmmanager: 0.8.1 -> 0.9.0
+Date: Tue, 04 Mar 2025 22:59:28 +0000
+Message-ID: <386676.c2699179289@nixpkgs.nixlore.dev>
+In-Reply-To: <386676@nixpkgs.nixlore.dev>
+References: <386676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386676#issuecomment-2699179289
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8468dc8ec1effd76e5c464263c6107e543875673.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386676`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tpmmanager

@@ -1,45 +1,31 @@
-From: "techknowlogick" <techknowlogick@gitea.com>
+From: "TheOddler" <TheOddler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitea: 1.23.4 -> 1.23.5
-Date: Tue, 04 Mar 2025 23:51:48 +0000
-Message-ID: <387139.patch.d1edd1d7e7cf@nixpkgs.nixlore.dev>
-In-Reply-To: <387139@nixpkgs.nixlore.dev>
-References: <387139@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_DeaDBeeF_1.9.6_=E2=86=92_1.9.6_with_Mediali?= =?utf-8?q?b?=
+Date: Tue, 04 Mar 2025 23:59:09 +0000
+Message-ID: <387130.c2699301048@nixpkgs.nixlore.dev>
+In-Reply-To: <387130@nixpkgs.nixlore.dev>
+References: <387130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387139/commits/d1edd1d7e7cffd03ece2062053cfe637fb1251f1
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387130#issuecomment-2699301048
+X-GitHub-Login: TheOddler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/go-gitea/gitea/compare/refs/tags/v1.23.4...v1.23.5
----
- pkgs/by-name/gi/gitea/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Been trying to get it to enable the media lib plugin, but wasn't successful. I have this is in systemPackages:
 
-diff --git a/pkgs/by-name/gi/gitea/package.nix b/pkgs/by-name/gi/gitea/package.nix
-index 3da303afab20..a2101ac62fa4 100644
---- a/pkgs/by-name/gi/gitea/package.nix
-+++ b/pkgs/by-name/gi/gitea/package.nix
-@@ -35,18 +35,18 @@ let
- in
- buildGoModule rec {
-   pname = "gitea";
--  version = "1.23.4";
-+  version = "1.23.5";
- 
-   src = fetchFromGitHub {
-     owner = "go-gitea";
-     repo = "gitea";
-     tag = "v${gitea.version}";
--    hash = "sha256-gcz3R3AcOOujpI++oF8MBGGnCjDbl5mXuvGpVNHS92g=";
-+    hash = "sha256-SWLkrZTZXXy7x3kszagR0hjrmLhtYvGRf05YU5Mtbl4=";
-   };
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-nkg9uHAUqPJWWap0cTmDokcl2L2hT/b9I1+rNnA8bD0=";
-+  vendorHash = "sha256-Iiw302HDGf6ECw2cGqwZCwAqQ21eQVaEab/cuhD1dJ4=";
- 
-   outputs = [
-     "out"
+```nix
+    (pkgs.deadbeef-with-plugins.override {
+      plugins = [
+        pkgs.deadbeefPlugins.headerbar-gtk3
+        pkgs.deadbeefPlugins.mpris2
+        pkgs.deadbeefPlugins.musical-spectrum
+      ];
+
+      deadbeef = pkgs.deadbeef.overrideAttrs (oldAttrs: {
+        configureFlags = (oldAttrs.configureFlags or [ ]) ++ [ "--enable-medialib" ];
+      });
+    })
+```
+
+Though I'm very unfamiliar with these things, so I'm just trying stuff out without really knowing what should/could work.

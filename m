@@ -1,17 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oci-containers: add autoRemoveOnStop option
-Date: Tue, 04 Mar 2025 22:30:39 +0000
-Message-ID: <387051.r2659247052@nixpkgs.nixlore.dev>
-In-Reply-To: <387051@nixpkgs.nixlore.dev>
-References: <387051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-heuristic-gc: init at 0.6.0
+Date: Tue, 04 Mar 2025 22:35:31 +0000
+Message-ID: <386861.r2659257845@nixpkgs.nixlore.dev>
+In-Reply-To: <386861@nixpkgs.nixlore.dev>
+References: <386861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387051#pullrequestreview-2659247052
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386861#pullrequestreview-2659257845
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-No, this is not right. Please have a look at https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md#commit-conventions
+WFM nixos x86_64 & macos 12 x86_64.
+
+Though I have spotted a bug while testing this which I'm now going to have to go and fix...
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

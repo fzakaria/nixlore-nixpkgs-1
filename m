@@ -1,17 +1,34 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtwebengine: fix missing GN dependency
-Date: Tue, 04 Mar 2025 16:51:24 +0000
-Message-ID: <386846.c2698318476@nixpkgs.nixlore.dev>
-In-Reply-To: <386846@nixpkgs.nixlore.dev>
-References: <386846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] godot_4{,-mono}: 4.3-stable -> 4.4-stable
+Date: Tue, 04 Mar 2025 16:52:48 +0000
+Message-ID: <387031.c2698322529@nixpkgs.nixlore.dev>
+In-Reply-To: <387031@nixpkgs.nixlore.dev>
+References: <387031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386846#issuecomment-2698318476
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387031#issuecomment-2698322529
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 The patch is to `BUILD.gn` for Chromium. [GN](https://gn.googlesource.com/gn/) generates Ninja so I assumed this was related to the Ninja build of Chromium components.
+## `nixpkgs-review` result
 
-@K900 I'm fine with that, but I also like this since it makes the provenance of the patch very clear. @SuperSandro2000 do you have preference?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387031`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- find-billy
+- godot_4
+- godot_4-mono
+- godot_4-mono.debug
+- godot_4-mono.man
+- godot_4.debug
+- godot_4.man
+- opengamepadui
+- pixelorama

@@ -1,56 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python312Packages.rapidfuzz: 3.12.1 -> 3.12.2
-Date: Tue, 04 Mar 2025 01:46:44 +0000
-Message-ID: <386892.patch.3ec3f2f9829e@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python313Packages.pyproj: 3.7.0 -> 3.7.1
+Date: Tue, 04 Mar 2025 01:46:45 +0000
+Message-ID: <386892.patch.507ce59631f9@nixpkgs.nixlore.dev>
 In-Reply-To: <386892@nixpkgs.nixlore.dev>
 References: <386892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/3ec3f2f9829e5d8a1712ca3ab5f7e5ade21a0b29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/507ce59631f98e30cbba684a94727cef6e87cc56
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/maxbachmann/RapidFuzz/blob/v3.12.2/CHANGELOG.rst
+https://github.com/pyproj4/pyproj/blob/refs/tags/3.7.1/docs/history.rst
 ---
- pkgs/development/python-modules/rapidfuzz/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/pyproj/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rapidfuzz/default.nix b/pkgs/development/python-modules/rapidfuzz/default.nix
-index 71a7c6188da3..e3551b0373ad 100644
---- a/pkgs/development/python-modules/rapidfuzz/default.nix
-+++ b/pkgs/development/python-modules/rapidfuzz/default.nix
-@@ -8,7 +8,6 @@
-   cython,
-   ninja,
-   scikit-build-core,
--  setuptools,
-   numpy,
-   hypothesis,
-   pandas,
-@@ -19,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/pyproj/default.nix b/pkgs/development/python-modules/pyproj/default.nix
+index 77f863139ed5..9d7df731dfb1 100644
+--- a/pkgs/development/python-modules/pyproj/default.nix
++++ b/pkgs/development/python-modules/pyproj/default.nix
+@@ -18,7 +18,7 @@
  
  buildPythonPackage rec {
-   pname = "rapidfuzz";
--  version = "3.12.1";
-+  version = "3.12.2";
-   pyproject = true;
- 
+   pname = "pyproj";
+-  version = "3.7.0";
++  version = "3.7.1";
+   format = "setuptools";
    disabled = pythonOlder "3.9";
-@@ -28,14 +27,9 @@ buildPythonPackage rec {
-     owner = "maxbachmann";
-     repo = "RapidFuzz";
-     tag = "v${version}";
--    hash = "sha256-33NwGWulBJ7WAMAE0163OJM9kL04FuHa5P7m66PZL6s=";
-+    hash = "sha256-keV+IBBHkdDpKuT1o6xNA5UAHlG1I9vkt13W8dafiDw=";
+ 
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "pyproj4";
+     repo = "pyproj";
+     tag = version;
+-    hash = "sha256-uCoWmJ0xtbJ/DHts5+9KR6d6p8vmZqDrI4RFjXQn2fM=";
++    hash = "sha256-tVzifc+Y5u9Try5FHt67rj/+zaok0JNn3M8plMqX90g=";
    };
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "Cython >=3.0.11, <3.1.0" "Cython"
--  '';
--
-   build-system = [
-     cmake
-     cython
+   # force pyproj to use ${proj}

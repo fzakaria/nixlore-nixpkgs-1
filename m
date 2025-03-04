@@ -1,127 +1,91 @@
 From: "Philip Wilk" <p.wilk@student.reading.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/hddfancontrol: support v2 argument format
-Date: Tue, 04 Mar 2025 15:02:17 +0000
-Message-ID: <387029.patch.6a791193b65a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests.hddfancontrol: remove
+Date: Tue, 04 Mar 2025 15:02:18 +0000
+Message-ID: <387029.patch.45782a83b73a@nixpkgs.nixlore.dev>
 In-Reply-To: <387029@nixpkgs.nixlore.dev>
 References: <387029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387029/commits/6a791193b65a25c232f88ed408869d585d95d053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387029/commits/45782a83b73a3617b695968323d1737a1ac59f47
 X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Version 2 of hddfancontrol now fetches disk info - namely model - from the passed disks immediately, which /dev/vda does not have.
+This is a fatal error that exits the daemon, so the test is no longer possible.
 ---
- .../services/hardware/hddfancontrol.nix       | 54 ++++++++++++-------
- 1 file changed, 35 insertions(+), 19 deletions(-)
+ nixos/tests/all-tests.nix     |  1 -
+ nixos/tests/hddfancontrol.nix | 51 -----------------------------------
+ 2 files changed, 52 deletions(-)
+ delete mode 100644 nixos/tests/hddfancontrol.nix
 
-diff --git a/nixos/modules/services/hardware/hddfancontrol.nix b/nixos/modules/services/hardware/hddfancontrol.nix
-index 8705109dd035..942425d63f7e 100644
---- a/nixos/modules/services/hardware/hddfancontrol.nix
-+++ b/nixos/modules/services/hardware/hddfancontrol.nix
-@@ -7,16 +7,24 @@
- 
- let
-   cfg = config.services.hddfancontrol;
--  types = lib.types;
- in
- 
- {
--  options = {
-+  meta.maintainers = with lib.maintainers; [ philipwilk ];
-+
-+  imports = [
-+    (lib.mkRemovedOptionModule [
-+      "services"
-+      "hddfancontrol"
-+      "smartctl"
-+    ] "Smartctl is now automatically used when necessary, which makes this option redundant")
-+  ];
- 
-+  options = {
-     services.hddfancontrol.enable = lib.mkEnableOption "hddfancontrol daemon";
- 
-     services.hddfancontrol.disks = lib.mkOption {
--      type = with types; listOf path;
-+      type = lib.types.listOf lib.types.path;
-       default = [ ];
-       description = ''
-         Drive(s) to get temperature from
-@@ -25,32 +33,37 @@ in
-     };
- 
-     services.hddfancontrol.pwmPaths = lib.mkOption {
--      type = with types; listOf path;
-+      type = lib.types.listOf lib.types.path;
-       default = [ ];
-       description = ''
--        PWM filepath(s) to control fan speed (under /sys)
-+        PWM filepath(s) to control fan speed (under /sys), followed by initial and fan-stop PWM values
-       '';
--      example = [ "/sys/class/hwmon/hwmon2/pwm1" ];
-+      example = [ "/sys/class/hwmon/hwmon2/pwm1:30:10" ];
-     };
- 
--    services.hddfancontrol.smartctl = lib.mkOption {
--      type = types.bool;
--      default = false;
-+    services.hddfancontrol.logVerbosity = lib.mkOption {
-+      type = lib.types.enum [
-+        "TRACE"
-+        "DEBUG"
-+        "INFO"
-+        "WARN"
-+        "ERROR"
-+      ];
-+      default = "INFO";
-       description = ''
--        Probe temperature using smartctl instead of hddtemp or hdparm
-+        Verbosity of the log level
-       '';
-     };
- 
-     services.hddfancontrol.extraArgs = lib.mkOption {
--      type = with types; listOf str;
-+      type = lib.types.listOf lib.types.str;
-       default = [ ];
-       description = ''
-         Extra commandline arguments for hddfancontrol
-       '';
-       example = [
--        "--pwm-start-value=32"
--        "--pwm-stop-value=0"
--        "--spin-down-time=900"
-+        "--min-fan-speed-prct=10"
-+        "--interval=1min"
-       ];
-     };
-   };
-@@ -62,19 +75,22 @@ in
-         cfg.disks
-         [ "-p" ]
-         cfg.pwmPaths
--        (lib.optional cfg.smartctl "--smartctl")
-         cfg.extraArgs
-       ];
-     in
-     {
-       systemd.packages = [ pkgs.hddfancontrol ];
- 
-+      hardware.sensor.hddtemp = {
-+        enable = true;
-+        drives = cfg.disks;
-+      };
-+
-       systemd.services.hddfancontrol = {
-         wantedBy = [ "multi-user.target" ];
--        environment.HDDFANCONTROL_ARGS = lib.escapeShellArgs args;
--        serviceConfig = {
--          # Hardening
--          PrivateNetwork = true;
-+        environment = {
-+          HDDFANCONTROL_LOG_LEVEL = cfg.logVerbosity;
-+          HDDFANCONTROL_DAEMON_ARGS = lib.escapeShellArgs args;
-         };
-       };
-     }
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index a9b33559d1c7..39cf9a070bf2 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -482,7 +482,6 @@ in {
+   hbase_2_5 = handleTest ./hbase.nix { package=pkgs.hbase_2_5; };
+   hbase_2_4 = handleTest ./hbase.nix { package=pkgs.hbase_2_4; };
+   hbase3 = handleTest ./hbase.nix { package=pkgs.hbase3; };
+-  hddfancontrol = handleTest ./hddfancontrol.nix {};
+   hedgedoc = handleTest ./hedgedoc.nix {};
+   herbstluftwm = handleTest ./herbstluftwm.nix {};
+   homebox = handleTest ./homebox.nix {};
+diff --git a/nixos/tests/hddfancontrol.nix b/nixos/tests/hddfancontrol.nix
+deleted file mode 100644
+index 159ffacab42e..000000000000
+--- a/nixos/tests/hddfancontrol.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-import ./make-test-python.nix (
+-  { pkgs, ... }:
+-  {
+-    name = "hddfancontrol";
+-    meta = with pkgs.lib.maintainers; {
+-      maintainers = [ benley ];
+-    };
+-
+-    nodes.machine =
+-      { ... }:
+-      {
+-        imports = [ ../modules/profiles/minimal.nix ];
+-
+-        services.hddfancontrol.enable = true;
+-        services.hddfancontrol.disks = [ "/dev/vda" ];
+-        services.hddfancontrol.pwmPaths = [ "/test/hwmon1/pwm1" ];
+-        services.hddfancontrol.extraArgs = [
+-          "--pwm-start-value=32"
+-          "--pwm-stop-value=0"
+-        ];
+-
+-        systemd.services.hddfancontrol_fixtures = {
+-          description = "Install test fixtures for hddfancontrol";
+-          serviceConfig = {
+-            Type = "oneshot";
+-          };
+-          script = ''
+-            mkdir -p /test/hwmon1
+-            echo 255 > /test/hwmon1/pwm1
+-            echo 2 > /test/hwmon1/pwm1_enable
+-          '';
+-          wantedBy = [ "hddfancontrol.service" ];
+-          before = [ "hddfancontrol.service" ];
+-        };
+-
+-        systemd.services.hddfancontrol.serviceConfig.ReadWritePaths = "/test";
+-      };
+-
+-    # hddfancontrol.service will fail to start because qemu /dev/vda doesn't have
+-    # any thermal interfaces, but it should ensure that fans appear to be running
+-    # before it aborts.
+-    testScript = ''
+-      start_all()
+-      machine.wait_for_unit("multi-user.target")
+-      machine.succeed("journalctl -eu hddfancontrol.service|grep 'Setting fan speed'")
+-      machine.shutdown()
+-
+-    '';
+-
+-  }
+-)

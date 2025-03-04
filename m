@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.array-api-compat: 1.10 -> 1.11
-Date: Tue, 04 Mar 2025 03:55:31 +0000
-Message-ID: <386910.patch.b6729079f70f@nixpkgs.nixlore.dev>
-In-Reply-To: <386910@nixpkgs.nixlore.dev>
-References: <386910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.3.11 -> 0.3.14-3
+Date: Tue, 04 Mar 2025 04:00:11 +0000
+Message-ID: <386864.r2655867525@nixpkgs.nixlore.dev>
+In-Reply-To: <386864@nixpkgs.nixlore.dev>
+References: <386864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386910/commits/b6729079f70f6704616b025edbd486ff0830bae8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386864#pullrequestreview-2655867525
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/array-api-compat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/array-api-compat/default.nix b/pkgs/development/python-modules/array-api-compat/default.nix
-index 66028322b05d..1325fbd4c645 100644
---- a/pkgs/development/python-modules/array-api-compat/default.nix
-+++ b/pkgs/development/python-modules/array-api-compat/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "array-api-compat";
--  version = "1.10";
-+  version = "1.11";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "data-apis";
-     repo = "array-api-compat";
-     tag = version;
--    hash = "sha256-4QuyJwS7ff0rAcALXbMG7PIt3YCL/aouVcovlq02wyQ=";
-+    hash = "sha256-sQgNHYjLqTP7tTAuYSjsIJCtrzLIlms1ayeeTWGpaQk=";
-   };
- 
-   build-system = [ setuptools ];
+Reviewed-by: crertel <crertel@users.noreply.github.com>

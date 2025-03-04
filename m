@@ -1,15 +1,59 @@
-From: "blue7wings" <blue7wings@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] [Backport release-24.11] Discord updates (#384639)
-Date: Tue, 04 Mar 2025 06:10:34 +0000
-Message-ID: <386915.patch.060b03c5d950@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] imagemagick: 7.1.1-40 -> 7.1.1-43
+Date: Tue, 04 Mar 2025 06:10:35 +0000
+Message-ID: <386915.patch.dc6d9d0ccca6@nixpkgs.nixlore.dev>
 In-Reply-To: <386915@nixpkgs.nixlore.dev>
 References: <386915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/060b03c5d950ee0592d16e97c63860640bd31f50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/dc6d9d0ccca6df1a142810570e073752a39a9272
 X-GitHub-Login: blue7wings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 060b03c5d950ee0592d16e97c63860640bd31f50 is a merge and has no patch of its own.]
+Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-40...7.1.1-43
+
+Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
+(cherry picked from commit 3aed333cdeb7d7684f00eb78e175aa0a9ea10049)
+---
+ pkgs/applications/graphics/ImageMagick/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index 2f170739315d..87841b30352a 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch2
+ , pkg-config
+ , libtool
+ , bzip2Support ? true, bzip2
+@@ -51,22 +50,15 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "imagemagick";
+-  version = "7.1.1-40";
++  version = "7.1.1-43";
+ 
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick";
+     rev = finalAttrs.version;
+-    hash = "sha256-NrTIx1OvwPIeVlA39hGkXZ2Atk4FCsU3/55SZeSc40E=";
++    hash = "sha256-4JzCBKtXiKGLsZ29+7z5U+3aN3ppusQ7mz+sOZYpXGY=";
+   };
+ 
+-  patches = [
+-    (fetchpatch2 {
+-      url = "https://github.com/ImageMagick/ImageMagick/commit/bf5650f0dd41b500102a129d6867cb568f4edee4.patch";
+-      hash = "sha256-nxvSTyNZ35DqjR41nM5uidWwRFWzd1e/LFE0n3fpbb8=";
+-    })
+-  ];
+-
+   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+   outputMan = "out"; # it's tiny
+ 

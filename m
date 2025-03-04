@@ -1,51 +1,47 @@
-From: "nicoo" <nicoo@mur.at>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] fluxvis: add test
-Date: Tue, 04 Mar 2025 22:03:13 +0000
-Message-ID: <387118.patch.30e781b1b7f3@nixpkgs.nixlore.dev>
-In-Reply-To: <387118@nixpkgs.nixlore.dev>
-References: <387118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/zipline: improve systemd hardening
+Date: Tue, 04 Mar 2025 22:03:35 +0000
+Message-ID: <387119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387118/commits/30e781b1b7f33c944a8f97c683af07189bdc7f9c
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387119
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fluxvis/package.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+Reduces the exposure level reported by `systemd-analyze security zipline.service` from 2.7 to 1.1
 
-diff --git a/pkgs/by-name/fl/fluxvis/package.nix b/pkgs/by-name/fl/fluxvis/package.nix
-index 75ebbe45405e..59217f31ae82 100644
---- a/pkgs/by-name/fl/fluxvis/package.nix
-+++ b/pkgs/by-name/fl/fluxvis/package.nix
-@@ -2,6 +2,11 @@
-   lib,
-   python3,
-   fetchFromGitHub,
-+
-+  # tests
-+  fluxvis,
-+  fetchurl,
-+  runCommand,
- }:
- 
- python3.pkgs.buildPythonApplication {
-@@ -34,6 +39,16 @@ python3.pkgs.buildPythonApplication {
- 
-   pythonImportsCheck = [ "fluxvis" ];
- 
-+  # FIXME: should use the drv itself (via finalAttrs) but this doesn't seem to work with buildPyApp
-+  passthru.tests.galactix = let
-+    floppyImage = fetchurl {
-+      url = "https://archive.org/download/galactix_202209/Galactix_d2.scp";
-+      hash = "sha256-9Y8okEPMcqwBOKmue4b9Qg90BTD/rrXIDhmhs6yRc5Y=";
-+    };
-+  in runCommand "galactix.png" { preferLocalBuild = true; } ''
-+    ${lib.getExe fluxvis} --tracks 40 write ${floppyImage} $out
-+  '';
-+
-   meta = {
-     description = "A magnetic flux visualizer for Greazeweazle-compatible floppy images";
-     homepage = "https://github.com/adafruit/fluxvis/";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387119
+base-commit: 3210c8b7fa5310fe829a4064a1f4bb4d03047614

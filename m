@@ -1,36 +1,15 @@
-From: "Brian Leung" <leungbk@posteo.net>
+From: "blue7wings" <blue7wings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] emacs: handle specially-named tree-sitter grammars
-Date: Tue, 04 Mar 2025 06:10:20 +0000
-Message-ID: <386915.patch.e3745713d325@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_027/100]_[Backport_release-24.11]_legcord:_1.0.8_->_1.1.?= =?utf-8?q?0,_electron=5F32_->_elec=E2=80=A6?=
+Date: Tue, 04 Mar 2025 06:10:21 +0000
+Message-ID: <386915.patch.740c06b2bb84@nixpkgs.nixlore.dev>
 In-Reply-To: <386915@nixpkgs.nixlore.dev>
 References: <386915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/e3745713d32580797fa504543cc303ba015cd186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/740c06b2bb8411a59e8bae4daa4a44969d259f7d
 X-GitHub-Login: blue7wings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3f5ceb251e7725fc9e521ef67a901c6de49421e5)
----
- .../manual-packages/treesit-grammars/package.nix            | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/package.nix
-index 30a536e3d4e5..d38046fe571a 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/package.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/package.nix
-@@ -3,7 +3,11 @@
- let
-   libExt = pkgs.stdenv.hostPlatform.extensions.sharedLibrary;
-   grammarToAttrSet = drv: {
--    name = "lib/lib${lib.strings.removeSuffix "-grammar" (lib.strings.getName drv)}${libExt}";
-+    name = "lib/lib${
-+      lib.strings.replaceStrings [ "_" ] [ "-" ] (
-+        lib.strings.removeSuffix "-grammar" (lib.strings.getName drv)
-+      )
-+    }${libExt}";
-     path = "${drv}/parser";
-   };
- 
+[nixlore: commit 740c06b2bb8411a59e8bae4daa4a44969d259f7d is a merge and has no patch of its own.]

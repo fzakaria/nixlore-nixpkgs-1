@@ -1,27 +1,41 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] rPackages: CRAN and BioC update
-Date: Tue, 04 Mar 2025 23:01:18 +0000
-Message-ID: <387129.patch.8a96dbd335c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] rPackages.prqlr: fixed build
+Date: Tue, 04 Mar 2025 23:01:19 +0000
+Message-ID: <387129.patch.f844914928b1@nixpkgs.nixlore.dev>
 In-Reply-To: <387129@nixpkgs.nixlore.dev>
 References: <387129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387129/commits/8a96dbd335c080575c8921809aba6e2adfe367bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387129/commits/f844914928b1022d8a9c7a22df66c523690bb895
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../r-modules/bioc-experiment-packages.json   |    36 +-
- pkgs/development/r-modules/bioc-packages.json |   464 +-
- pkgs/development/r-modules/cran-packages.json | 11557 +++++++++-------
- 3 files changed, 7120 insertions(+), 4937 deletions(-)
+ pkgs/development/r-modules/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-[nixlore: this patch is 1058772 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/r-modules/bioc-experiment-packages.json b/pkgs/development/r-modules/bioc-experiment-packages.json
-diff --git a/pkgs/development/r-modules/bioc-packages.json b/pkgs/development/r-modules/bioc-packages.json
-diff --git a/pkgs/development/r-modules/cran-packages.json b/pkgs/development/r-modules/cran-packages.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/8a96dbd335c080575c8921809aba6e2adfe367bc.patch
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 4fdf10261125..36a2594a0722 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -450,6 +450,7 @@ let
+     PKI = [ pkgs.openssl.dev ];
+     png = [ pkgs.libpng.dev ];
+     protolite = [ pkgs.protobuf ];
++    prqlr = with pkgs; [ cargo rustc ];
+     R2SWF = with pkgs; [ zlib libpng freetype.dev ];
+     RAppArmor = [ pkgs.libapparmor ];
+     rapportools = [ pkgs.which ];
+@@ -1165,6 +1166,10 @@ let
+       postPatch = "patchShebangs configure";
+     });
+ 
++   prqlr = old.prqlr.overrideAttrs (attrs: {
++      postPatch = "patchShebangs configure";
++    });
++
+     pingr = old.pingr.overrideAttrs (_: {
+       postPatch = "patchShebangs configure";
+     });

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhk-agent: 4.1.0 -> 5.1.0
-Date: Fri, 21 Feb 2025 18:51:40 +0000
-Message-ID: <322940.merged.1740163900@nixpkgs.nixlore.dev>
-In-Reply-To: <322940@nixpkgs.nixlore.dev>
-References: <322940@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us support notice for wayland screensharing - no longer can screenshare.
+Date: Tue, 04 Mar 2025 15:54:22 +0000
+Message-ID: <322970.c2698124069@nixpkgs.nixlore.dev>
+In-Reply-To: <322970@nixpkgs.nixlore.dev>
+References: <322970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322940
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322970#issuecomment-2698124069
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 704e57610668292f69719e30c7fcf93d63f7238a.
+Well, the downgrade workaround has stopped working for me and zoom wouldn't even log an error message to stdout, the app doesn't even start 🤷🏽. I've submitted a community issue with them and it was marked as a spam, so I went ahead and submitted a ticket with my work credentials, as we have a paid subscription. Let's see if they do anything about it.

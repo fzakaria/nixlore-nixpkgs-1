@@ -1,36 +1,121 @@
 From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] maintainers: add mistyttm
-Date: Tue, 04 Mar 2025 06:10:40 +0000
-Message-ID: <386915.patch.2c877d9d6324@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] bs-manager: init at 1.5.2
+Date: Tue, 04 Mar 2025 06:10:41 +0000
+Message-ID: <386915.patch.741b5f86e167@nixpkgs.nixlore.dev>
 In-Reply-To: <386915@nixpkgs.nixlore.dev>
 References: <386915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/2c877d9d63244707705566af347864ec9ba7322a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/741b5f86e167d44267f2e63f07fdae12c4f6af07
 X-GitHub-Login: blue7wings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e1d3c39e210df3bcd76f730992faf7cf987abf51)
+(cherry picked from commit b712cb1473384d4dfc1a114255b69e5fd68a0f3e)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/bs/bs-manager/package.nix | 95 ++++++++++++++++++++++++++
+ 1 file changed, 95 insertions(+)
+ create mode 100644 pkgs/by-name/bs/bs-manager/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7bc532e41978..a4e431e058a3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14641,6 +14641,12 @@
-     githubId = 780485;
-     name = "Misty De Méo";
-   };
-+  mistyttm = {
-+    name = "Emmey Rose";
-+    email = "contact@mistyttm.dev";
-+    github = "Mistyttm";
-+    githubId = 51770769;
+diff --git a/pkgs/by-name/bs/bs-manager/package.nix b/pkgs/by-name/bs/bs-manager/package.nix
+new file mode 100644
+index 000000000000..bedf992d0b23
+--- /dev/null
++++ b/pkgs/by-name/bs/bs-manager/package.nix
+@@ -0,0 +1,95 @@
++{
++  asar,
++  autoPatchelfHook,
++  dpkg,
++  electron,
++  fetchurl,
++  lib,
++  makeWrapper,
++  nix-update-script,
++  openssl,
++  stdenv,
++  zlib,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "bs-manager";
++  version = "1.5.2";
++
++  src =
++    if stdenv.hostPlatform.system == "x86_64-linux" then
++      fetchurl {
++        url = "https://github.com/Zagrios/bs-manager/releases/download/v1.5.2/bs-manager_1.5.2_amd64.deb";
++        hash = "sha256-rNqnEez56t4TPIKhljC0HEams2xhj6nB3CGW0CuQBKQ=";
++      }
++    else
++      throw "BSManager is not available for your platform";
++
++  # TODO: Package BSManager's fork of DepotDownloader and replace vendored binary at $out/opt/BSManager/resources/assets/scripts/DepotDownloader
++  # See https://github.com/Iluhadesu/DepotDownloader
++
++  nativeBuildInputs = [
++    asar
++    autoPatchelfHook # for vendored DepotDownloader
++    dpkg
++    makeWrapper
++  ];
++
++  buildInputs = [
++    stdenv.cc.cc
++    zlib
++  ];
++
++  # DepotDownloader dlopen()s libssl
++  runtimeDependencies = [
++    (lib.getLib openssl)
++  ];
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/opt/BSManager
++    cp -r opt/BSManager/{locales,resources} $out/opt/BSManager
++    cp -Tr usr/ $out
++
++    # Some assets aren't included in the asar bundle. BSManager relies on
++    # process.resourcesPath to load some of these assets which we have to patch later
++    asar extract $out/opt/BSManager/resources/app.asar $out/opt/BSManager/resources
++    rm $out/opt/BSManager/resources/app.asar
++
++    # Update desktop Exec entry
++    substituteInPlace $out/share/applications/bs-manager.desktop \
++      --replace-fail Exec=/opt/BSManager/bs-manager Exec=bs-manager
++
++    mkdir -p $out/bin
++    makeWrapper ${lib.getExe electron} $out/bin/bs-manager \
++      --add-flags $out/opt/BSManager/resources \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
++      --inherit-argv0
++
++    runHook postInstall
++  '';
++
++  preFixup = ''
++    substituteInPlace "$out/opt/BSManager/resources/dist/main/main.js" \
++      --replace-fail "process.resourcesPath" "'$out/opt/BSManager/resources'"
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    changelog = "https://github.com/Zagrios/bs-manager/blob/master/CHANGELOG.md";
++    description = "Your Beat Saber Assistant";
++    homepage = "https://github.com/Zagrios/bs-manager";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "bs-manager";
++    maintainers = with lib.maintainers; [
++      mistyttm
++      Scrumplex
++    ];
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
 +  };
-   misuzu = {
-     email = "bakalolka@gmail.com";
-     github = "misuzu";
++})

@@ -1,63 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python313Packages.executing: 2.1.0 -> 2.2.0
-Date: Tue, 04 Mar 2025 01:46:10 +0000
-Message-ID: <386892.patch.a0872e51ea9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python313Packages.websockets: 14.1 -> 15.0
+Date: Tue, 04 Mar 2025 01:46:11 +0000
+Message-ID: <386892.patch.7f830f27aa03@nixpkgs.nixlore.dev>
 In-Reply-To: <386892@nixpkgs.nixlore.dev>
 References: <386892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/a0872e51ea9a1b81506f93024589cb13ff7470bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/7f830f27aa03bccf0737659bd589249752744625
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/alexmojaki/executing/compare/v2.1.0...v2.2.0
+https://github.com/aaugustin/websockets/blob/15.0/docs/project/changelog.rst
 ---
- .../python-modules/executing/default.nix        | 17 ++++-------------
- 1 file changed, 4 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/websockets/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/executing/default.nix b/pkgs/development/python-modules/executing/default.nix
-index fcd5c8a8b6f3..58c766811fe1 100644
---- a/pkgs/development/python-modules/executing/default.nix
-+++ b/pkgs/development/python-modules/executing/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
+diff --git a/pkgs/development/python-modules/websockets/default.nix b/pkgs/development/python-modules/websockets/default.nix
+index 89e705b4fcad..711f3fdec697 100644
+--- a/pkgs/development/python-modules/websockets/default.nix
++++ b/pkgs/development/python-modules/websockets/default.nix
+@@ -7,11 +7,12 @@
    pythonAtLeast,
    pythonOlder,
- 
-@@ -19,8 +18,8 @@
+   setuptools,
++  werkzeug,
+ }:
  
  buildPythonPackage rec {
-   pname = "executing";
--  version = "2.1.0";
--  format = "pyproject";
-+  version = "2.2.0";
-+  pyproject = true;
+   pname = "websockets";
+-  version = "14.1";
++  version = "15.0";
+   pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
-@@ -28,18 +27,10 @@ buildPythonPackage rec {
-     owner = "alexmojaki";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-epgKMPOvPdkpRp0n5A22gZ5DeXLyI60bqzLTx5JFlLk=";
-+    hash = "sha256-2BT4VTZBAJx8Gk4qTTyhSoBMjJvKzmL4PO8IfTpN+2g=";
+   disabled = pythonOlder "3.9";
+@@ -20,7 +21,7 @@ buildPythonPackage rec {
+     owner = "aaugustin";
+     repo = "websockets";
+     tag = version;
+-    hash = "sha256-lH4BPP8AjR13rnl4m7IP52iSGHjKE4q1AmHv4t+PRXw=";
++    hash = "sha256-PlR2a0KNycdq/FhUX0qpthrrRckuE61FYV4uqHOMsY0=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "python-3.12.6.patch";
--      url = "https://github.com/alexmojaki/executing/commit/3f11fdcd7a017fbdca8a3a9de23dab18d3ba2100.patch";
--      hash = "sha256-ZnTO9lT+bj4nekPx4D0DxjhJOCkZn6lDm5xdLrziB+4=";
--    })
--  ];
--
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     setuptools-scm
-   ];
+   build-system = [ setuptools ];
+@@ -46,7 +47,10 @@ buildPythonPackage rec {
+       "test_reject_invalid_server_certificate"
+     ];
+ 
+-  nativeCheckInputs = [ unittestCheckHook ];
++  nativeCheckInputs = [
++    unittestCheckHook
++    werkzeug
++  ];
+ 
+   preCheck = ''
+     # https://github.com/python-websockets/websockets/issues/1509

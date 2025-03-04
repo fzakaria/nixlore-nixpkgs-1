@@ -1,15 +1,17 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] godot_4{,-mono}: 4.3-stable -> 4.4-stable
-Date: Tue, 04 Mar 2025 20:54:47 +0000
-Message-ID: <387031.r2658965596@nixpkgs.nixlore.dev>
-In-Reply-To: <387031@nixpkgs.nixlore.dev>
-References: <387031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qscintilla: fix broken symlinks for qt6
+Date: Tue, 04 Mar 2025 20:56:59 +0000
+Message-ID: <386982.r2658972757@nixpkgs.nixlore.dev>
+In-Reply-To: <386982@nixpkgs.nixlore.dev>
+References: <386982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387031#pullrequestreview-2658965596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386982#pullrequestreview-2658972757
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

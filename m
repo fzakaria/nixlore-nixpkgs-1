@@ -1,19 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk 1.3.1 -> 1.3.8
-Date: Tue, 04 Mar 2025 20:39:22 +0000
-Message-ID: <387034.rc1980195509@nixpkgs.nixlore.dev>
-In-Reply-To: <387034.rc1979889459@nixpkgs.nixlore.dev>
-References: <387034@nixpkgs.nixlore.dev> <387034.rc1979889459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] istioctl: 1.24.3 -> 1.25.0
+Date: Tue, 04 Mar 2025 20:39:36 +0000
+Message-ID: <386938.merged.1741120776@nixpkgs.nixlore.dev>
+In-Reply-To: <386938@nixpkgs.nixlore.dev>
+References: <386938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387034#discussion_r1980195509
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386938
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rustdesk/fix.py b/pkgs/by-name/ru/rustdesk/fix.py
-> @@ -0,0 +1,32 @@
-> +import json
-
-This script would be remove.
+Merged into master as 93aeac7dc2813cbe4ffcaebe46c37885576f03b5.

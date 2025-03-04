@@ -1,47 +1,71 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.lightning-utilities: 0.12.0 -> 0.13.0
-Date: Tue, 04 Mar 2025 16:53:42 +0000
-Message-ID: <387045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.lightning-utilities: 0.12.0 -> 0.13.0
+Date: Tue, 04 Mar 2025 16:53:43 +0000
+Message-ID: <387045.patch.c5c6c1830640@nixpkgs.nixlore.dev>
+In-Reply-To: <387045@nixpkgs.nixlore.dev>
+References: <387045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387045/commits/c5c6c1830640f5273b9b4e780bfc51c7860be15d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/Lightning-AI/utilities/compare/refs/tags/v0.12.0...v0.13.0
 
 Changelog: https://github.com/Lightning-AI/utilities/releases/tag/v0.13.0
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/lightning-utilities/default.nix   | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387045
-base-commit: 417b73156fe6f48d06a0f2a320948e4f9a1a37a6
+diff --git a/pkgs/development/python-modules/lightning-utilities/default.nix b/pkgs/development/python-modules/lightning-utilities/default.nix
+index f0a14e85611e..771179f8e392 100644
+--- a/pkgs/development/python-modules/lightning-utilities/default.nix
++++ b/pkgs/development/python-modules/lightning-utilities/default.nix
+@@ -13,19 +13,19 @@
+ 
+   # tests
+   pytest-timeout,
+-  pytest7CheckHook,
++  pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "lightning-utilities";
+-  version = "0.12.0";
++  version = "0.13.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Lightning-AI";
+     repo = "utilities";
+     tag = "v${version}";
+-    hash = "sha256-Uu5VhrETDOYnTwjSSKkJx08yjt7cpgP2fmkpRyDepaI=";
++    hash = "sha256-LFrBr8fumGp4KY7mNtMEMrE9vX1lyNoQKf+xxRymzTE=";
+   };
+ 
+   postPatch = ''
+@@ -45,7 +45,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytest-timeout
+-    pytest7CheckHook
++    pytestCheckHook
+   ];
+ 
+   disabledTests = [
+@@ -53,12 +53,10 @@ buildPythonPackage rec {
+     "lightning_utilities.core.imports.RequirementCache"
+     "lightning_utilities.core.imports.compare_version"
+     "lightning_utilities.core.imports.get_dependency_min_version_spec"
++
+     # weird doctests fail on imports, but providing the dependency
+     # fails another test
+     "lightning_utilities.core.imports.ModuleAvailableCache"
+-    "lightning_utilities.core.imports.requires"
+-    # Failed: DID NOT RAISE <class 'AssertionError'>
+-    "test_no_warning_call"
+   ];
+ 
+   disabledTestPaths = [

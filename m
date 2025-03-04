@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python313Packages.cachetools: 5.5.0 -> 5.5.2
-Date: Tue, 04 Mar 2025 01:45:33 +0000
-Message-ID: <386892.patch.937557eedc22@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python313Packages.time-machine: 2.15.0 -> 2.16.0
+Date: Tue, 04 Mar 2025 01:45:34 +0000
+Message-ID: <386892.patch.b4a8330f5e26@nixpkgs.nixlore.dev>
 In-Reply-To: <386892@nixpkgs.nixlore.dev>
 References: <386892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/937557eedc22385a61ee84149d862f69f38f859e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892/commits/b4a8330f5e260b7d08e3dff64a01e9f70b5a38b2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tkem/cachetools/blob/v5.5.2/CHANGELOG.rst
+https://github.com/adamchainz/time-machine/blob/refs/tags/2.16.0/CHANGELOG.rst
 ---
- pkgs/development/python-modules/cachetools/default.nix | 4 ++--
+ pkgs/development/python-modules/time-machine/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cachetools/default.nix b/pkgs/development/python-modules/cachetools/default.nix
-index 93561a2d194e..4411b9c91bf1 100644
---- a/pkgs/development/python-modules/cachetools/default.nix
-+++ b/pkgs/development/python-modules/cachetools/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/time-machine/default.nix b/pkgs/development/python-modules/time-machine/default.nix
+index 6794870e32d1..b7d5585e8617 100644
+--- a/pkgs/development/python-modules/time-machine/default.nix
++++ b/pkgs/development/python-modules/time-machine/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "cachetools";
--  version = "5.5.0";
-+  version = "5.5.2";
+   pname = "time-machine";
+-  version = "2.15.0";
++  version = "2.16.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "tkem";
-     repo = "cachetools";
-     tag = "v${version}";
--    hash = "sha256-WG9PiUMVGaEXXHKbtOFEGjLiSbNnpSI2fXCogpGj1PI=";
-+    hash = "sha256-CWgl2UW7+rBXRQ6N/QY3vJiLsrPfmplmQbxPp2vcdU0=";
+   disabled = pythonOlder "3.10";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "adamchainz";
+     repo = "time-machine";
+     tag = version;
+-    hash = "sha256-0WYmkrMMeCkBYxy2qGovdxftzrYW9x/3tdeBcYC47Z0=";
++    hash = "sha256-xNoLtgON1dfKAgK0XhSMLHLsUr/nST3lepy15YWDEcE=";
    };
  
    build-system = [ setuptools ];

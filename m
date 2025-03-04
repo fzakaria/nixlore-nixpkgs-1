@@ -1,15 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supabase-cli: 2.15.0 -> 2.17.0
-Date: Tue, 04 Mar 2025 12:33:48 +0000
-Message-ID: <386748.c2697419193@nixpkgs.nixlore.dev>
-In-Reply-To: <386748@nixpkgs.nixlore.dev>
-References: <386748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turso-cli: 0.98.0 -> 0.98.1
+Date: Tue, 04 Mar 2025 12:33:52 +0000
+Message-ID: <386903.merged.1741091632@nixpkgs.nixlore.dev>
+In-Reply-To: <386903@nixpkgs.nixlore.dev>
+References: <386903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386748#issuecomment-2697419193
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386903
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as a5674b00ed645ce810a71a4c9b6794bdb2fad4c5.

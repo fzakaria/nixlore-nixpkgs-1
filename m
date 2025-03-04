@@ -1,29 +1,19 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgadmin: 9.0 -> 9.1
-Date: Tue, 04 Mar 2025 10:37:11 +0000
-Message-ID: <386945.c2697021864@nixpkgs.nixlore.dev>
-In-Reply-To: <386945@nixpkgs.nixlore.dev>
-References: <386945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.6.3 -> 0.6.4
+Date: Tue, 04 Mar 2025 10:37:37 +0000
+Message-ID: <386978.r2656889606@nixpkgs.nixlore.dev>
+In-Reply-To: <386978@nixpkgs.nixlore.dev>
+References: <386978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386945#issuecomment-2697021864
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386978#pullrequestreview-2656889606
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff LGTM
 
-Command: `nixpkgs-review pr 386945`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

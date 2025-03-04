@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] qt6.qtbase: add Vulkan loader to rpath for QtGui
-Date: Tue, 04 Mar 2025 07:23:06 +0000
-Message-ID: <386932.c2696456460@nixpkgs.nixlore.dev>
-In-Reply-To: <386932@nixpkgs.nixlore.dev>
-References: <386932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-24.11] [staging-next] qt6.qtbase: add Vulkan loader to rpath for QtGui
+Date: Tue, 04 Mar 2025 07:23:10 +0000
+Message-ID: <386933.merged.1741072990@nixpkgs.nixlore.dev>
+In-Reply-To: <386933@nixpkgs.nixlore.dev>
+References: <386933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386932#issuecomment-2696456460
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386933
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for staging-24.11 with exitcode 1
+Merged into staging-24.11 as 5013ddda6baacfcb225644646b92cb9504fb10bd.

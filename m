@@ -1,58 +1,144 @@
-From: "Joshua Peek" <josh@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] tailscale: add lsof dependency on darwin
-Date: Tue, 04 Mar 2025 21:35:13 +0000
-Message-ID: <387109.patch.aed656d7f9e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] tailscale: fix darwin build
+Date: Tue, 04 Mar 2025 21:35:14 +0000
+Message-ID: <387109.patch.37ed8c671f5b@nixpkgs.nixlore.dev>
 In-Reply-To: <387109@nixpkgs.nixlore.dev>
 References: <387109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387109/commits/aed656d7f9e96e260fa3a5eb9c4f7aac44f71091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387109/commits/37ed8c671f5b428f0b7f4d6ca7e73dc943a3487d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4b2abf40c55821bada2664aff7474a77812a9bce)
+Fixes #387340
 ---
- pkgs/by-name/ta/tailscale/package.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/by-name/ta/tailscale/package.nix | 89 +++++++++++++++++----------
+ 1 file changed, 55 insertions(+), 34 deletions(-)
 
 diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index a09dfaa77c41..7a388ee19e9a 100644
+index 7a388ee19e9a..bf36b06e180a 100644
 --- a/pkgs/by-name/ta/tailscale/package.nix
 +++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -12,6 +12,7 @@
+@@ -12,11 +12,12 @@
    getent,
    iproute2,
    iptables,
-+  lsof,
+-  lsof,
    shadow,
    procps,
    # runtime tooling - darwin
-@@ -51,7 +52,8 @@ buildGoModule {
+   lsof,
++  # check phase tooling - darwin
++  unixtools,
  
-   vendorHash = "sha256-81UOjoC5GJqhNs4vWcQ2/B9FMaDWtl0rbuFXmxbu5dI=";
- 
--  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ makeWrapper ] ++ [
-+  nativeBuildInputs = [
-+    makeWrapper
+   nixosTests,
+   tailscale-nginx-auth,
+@@ -57,6 +58,10 @@ buildGoModule {
      installShellFiles
    ];
  
-@@ -138,6 +140,16 @@ buildGoModule {
-       ln -s $out/bin/tailscaled $out/bin/tailscale
-       moveToOutput "bin/derper" "$derper"
-     ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      wrapProgram $out/bin/tailscaled \
-+        --prefix PATH : ${
-+          lib.makeBinPath [
-+            # Uses lsof only on macOS to detect socket location
-+            # See tailscale safesocket_darwin.go
-+            lsof
-+          ]
-+        }
-+    ''
-     + lib.optionalString stdenv.hostPlatform.isLinux ''
-       wrapProgram $out/bin/tailscaled \
-         --prefix PATH : ${
++  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++    unixtools.netstat
++  ];
++
+   CGO_ENABLED = 0;
+ 
+   subPackages = [
+@@ -87,6 +92,10 @@ buildGoModule {
+     rm -rf ./tool
+   '';
+ 
++  # Tests start http servers which need to bind to local addresses:
++  # panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
++  __darwinAllowLocalNetworking = true;
++
+   preCheck = ''
+     # feed in all tests for testing
+     # subPackages above limits what is built to just what we
+@@ -99,39 +108,51 @@ buildGoModule {
+ 
+   checkFlags =
+     let
+-      skippedTests = [
+-        # dislikes vendoring
+-        "TestPackageDocs" # .
+-        # tries to start tailscaled
+-        "TestContainerBoot" # cmd/containerboot
+-
+-        # just part of a tool which generates yaml for k8s CRDs
+-        # requires helm
+-        "Test_generate" # cmd/k8s-operator/generate
+-        # self reported potentially flakey test
+-        "TestConnMemoryOverhead" # control/controlbase
+-
+-        # interacts with `/proc/net/route` and need a default route
+-        "TestDefaultRouteInterface" # net/netmon
+-        "TestRouteLinuxNetlink" # net/netmon
+-        "TestGetRouteTable" # net/routetable
+-
+-        # remote udp call to 8.8.8.8
+-        "TestDefaultInterfacePortable" # net/netutil
+-
+-        # launches an ssh server which works when provided openssh
+-        # also requires executing commands but nixbld user has /noshell
+-        "TestSSH" # ssh/tailssh
+-        # wants users alice & ubuntu
+-        "TestMultipleRecorders" # ssh/tailssh
+-        "TestSSHAuthFlow" # ssh/tailssh
+-        "TestSSHRecordingCancelsSessionsOnUploadFailure" # ssh/tailssh
+-        "TestSSHRecordingNonInteractive" # ssh/tailssh
+-
+-        # test for a dev util which helps to fork golang.org/x/crypto/acme
+-        # not necessary and fails to match
+-        "TestSyncedToUpstream" # tempfork/acme
+-      ];
++      skippedTests =
++        [
++          # dislikes vendoring
++          "TestPackageDocs" # .
++          # tries to start tailscaled
++          "TestContainerBoot" # cmd/containerboot
++
++          # just part of a tool which generates yaml for k8s CRDs
++          # requires helm
++          "Test_generate" # cmd/k8s-operator/generate
++          # self reported potentially flakey test
++          "TestConnMemoryOverhead" # control/controlbase
++
++          # interacts with `/proc/net/route` and need a default route
++          "TestDefaultRouteInterface" # net/netmon
++          "TestRouteLinuxNetlink" # net/netmon
++          "TestGetRouteTable" # net/routetable
++
++          # remote udp call to 8.8.8.8
++          "TestDefaultInterfacePortable" # net/netutil
++
++          # launches an ssh server which works when provided openssh
++          # also requires executing commands but nixbld user has /noshell
++          "TestSSH" # ssh/tailssh
++          # wants users alice & ubuntu
++          "TestMultipleRecorders" # ssh/tailssh
++          "TestSSHAuthFlow" # ssh/tailssh
++          "TestSSHRecordingCancelsSessionsOnUploadFailure" # ssh/tailssh
++          "TestSSHRecordingNonInteractive" # ssh/tailssh
++
++          # test for a dev util which helps to fork golang.org/x/crypto/acme
++          # not necessary and fails to match
++          "TestSyncedToUpstream" # tempfork/acme
++        ]
++        ++ lib.optionals stdenv.hostPlatform.isDarwin [
++          # syscall default route interface en0 differs from netstat
++          "TestLikelyHomeRouterIPSyscallExec" # net/netmon
++
++          # Even with __darwinAllowLocalNetworking this doesn't work.
++          # panic: write udp [::]:59507->127.0.0.1:50830: sendto: operation not permitted
++          "TestUDP" # net/socks5
++
++          # portlist_test.go:81: didn't find ephemeral port in p2 53643
++          "TestPoller" # portlist
++        ];
+     in
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+ 

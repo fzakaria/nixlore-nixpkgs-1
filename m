@@ -1,27 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/incus: add AppArmor rules
-Date: Tue, 04 Mar 2025 20:24:18 +0000
-Message-ID: <386060.c2698825361@nixpkgs.nixlore.dev>
-In-Reply-To: <386060@nixpkgs.nixlore.dev>
-References: <386060@nixpkgs.nixlore.dev>
+Subject: Re: nixos/xdg: portals fail to launch on wayland sessions
+Date: Tue, 04 Mar 2025 20:24:41 +0000
+Message-ID: <386341.c2698826048@nixpkgs.nixlore.dev>
+In-Reply-To: <386341@nixpkgs.nixlore.dev>
+References: <386341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386060#issuecomment-2698825361
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386341#issuecomment-2698826048
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 386060`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+Can we implement something like this: https://www.reddit.com/r/NixOS/comments/vzevoq/comment/ig7zy12/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button

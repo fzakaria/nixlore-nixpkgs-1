@@ -1,49 +1,97 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Prefect init module
-Date: Tue, 04 Mar 2025 01:56:04 +0000
-Message-ID: <386895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prefect: make ui file writeable
+Date: Tue, 04 Mar 2025 01:56:05 +0000
+Message-ID: <386895.patch.d088405bd7f2@nixpkgs.nixlore.dev>
+In-Reply-To: <386895@nixpkgs.nixlore.dev>
+References: <386895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386895/commits/d088405bd7f263e9b4ed3df7978700d50685b50f
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-I'm close with the module but I still have errors on the worker.
-I'm opening this in case someone has some cycles to help.
-The prefect server is working but the worker is crashlooping.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+prefect: add wrapper for dependencies
 ---
+ .../make_ui_files_writeable_on_startup.patch  | 42 +++++++++++++++++++
+ pkgs/by-name/pr/prefect/package.nix           | 10 +++++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/pr/prefect/make_ui_files_writeable_on_startup.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/386895
-base-commit: 532a655c0dcf4cedfd2c32ebff3477fea0f9f1c9
+diff --git a/pkgs/by-name/pr/prefect/make_ui_files_writeable_on_startup.patch b/pkgs/by-name/pr/prefect/make_ui_files_writeable_on_startup.patch
+new file mode 100644
+index 000000000000..279c2fa88118
+--- /dev/null
++++ b/pkgs/by-name/pr/prefect/make_ui_files_writeable_on_startup.patch
+@@ -0,0 +1,42 @@
++From a97d5f501ff3125d96e6c64dfa498ca1a598a4bd Mon Sep 17 00:00:00 2001
++From: happysalada <raphael@megzari.com>
++Date: Sun, 2 Mar 2025 08:30:36 -0500
++Subject: [PATCH] feat: ensure ui files are writeable On startup prefect copies
++ over files from the ui into the ui directory. If for any reason the ui files
++ were not writeable, the whole setup will fail. This PR ensures that the
++ copied files are writeable. To give a bit more context, I am currently
++ packaging Prefect for nixos. Nix having a little bit of a strict build
++ system, makes sure that the built package has only read-only files. this is
++ to ensure the build is deterministic. I understand that this might appear as
++ a detail related to nix build system only. I can patch the source when
++ building the nix package, but I thought I would try to contribute the patch.
++ No hard feelings if you are not interested in this patch. Thank you for
++ developping prefect!
++
++fix formatting
++---
++ src/prefect/server/api/server.py | 6 ++++++
++ 1 file changed, 6 insertions(+)
++
++diff --git a/src/prefect/server/api/server.py b/src/prefect/server/api/server.py
++index e5b64d527..ac64616ef 100644
++--- a/src/prefect/server/api/server.py
+++++ b/src/prefect/server/api/server.py
++@@ -250,8 +250,14 @@ def copy_directory(directory: str, path: str) -> None:
++             if os.path.exists(destination):
++                 shutil.rmtree(destination)
++             shutil.copytree(source, destination, symlinks=True)
+++            # ensure copied files are writeable
+++            for root, dirs, files in os.walk(destination):
+++                for f in files:
+++                    os.chmod(os.path.join(root, f), 0o600)
++         else:
++             shutil.copy2(source, destination)
+++            # Ensure copied file is writeable
+++            os.chmod(destination, 0o600)
++ 
++ 
++ async def custom_internal_exception_handler(
++-- 
++2.48.1
++
+diff --git a/pkgs/by-name/pr/prefect/package.nix b/pkgs/by-name/pr/prefect/package.nix
+index 52c734533609..bc2fb162487a 100644
+--- a/pkgs/by-name/pr/prefect/package.nix
++++ b/pkgs/by-name/pr/prefect/package.nix
+@@ -18,6 +18,10 @@ python3Packages.buildPythonApplication rec {
+     hash = "sha256-4kwGrKvDihBi6Gcvcf6ophNI6GGd+M4qR0nnu/AUK1Q=";
+   };
+ 
++  patches = [
++    ./make_ui_files_writeable_on_startup.patch
++  ];
++
+   pythonRelaxDeps = [
+     "websockets"
+   ];
+@@ -147,6 +151,12 @@ python3Packages.buildPythonApplication rec {
+     ];
+   };
+ 
++  makeWrapperArgs = [
++    # Add the installed directories to the python path so the worker can find them
++    "--prefix PYTHONPATH : ${python3Packages.makePythonPath dependencies}"
++    "--prefix PYTHONPATH : $out/${python3Packages.python.sitePackages}"
++  ];
++
+   # Tests are not included in the pypi source
+   doCheck = false;
+   # nativeCheckInputs = (

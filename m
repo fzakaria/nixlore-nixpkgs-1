@@ -1,27 +1,24 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] testers.shfmt: init
-Date: Tue, 04 Mar 2025 16:15:54 +0000
-Message-ID: <385939.rc1979781105@nixpkgs.nixlore.dev>
-In-Reply-To: <385939.rc1978811175@nixpkgs.nixlore.dev>
-References: <385939@nixpkgs.nixlore.dev> <385939.rc1978811175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] testers.shellcheck: refactor, update docs, and simplify tests
+Date: Tue, 04 Mar 2025 16:25:33 +0000
+Message-ID: <385940.rc1979798563@nixpkgs.nixlore.dev>
+In-Reply-To: <385940.rc1978801329@nixpkgs.nixlore.dev>
+References: <385940@nixpkgs.nixlore.dev> <385940.rc1978801329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385939#discussion_r1979781105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385940#discussion_r1979798563
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
-> @@ -165,6 +165,67 @@ testers.shellcheck {
-> [...]
-> +`indent` (integer, optional)
-> +: The number of spaces to use for indentation.
-> +  Defaults to `2`.
-> +  A value of `0` indents with tabs.
-> +
-> +`useNamePrefix` (boolean, optional)
-> +: Whether to prefix the test name with `shfmt-${toString indent}-`.
-> +  Defaults to `true`.
+> @@ -154,12 +154,20 @@ testers.shellcheck {
+>  
+>  ### Inputs {#tester-shellcheck-inputs}
+>  
+> -[`src` (path or string)]{#tester-shellcheck-param-src}
+> +`name` (string, optional)
+> +: The name of the test, optionally prefixed with `shellcheck-` if `useNamePrefix` is `true`.
 
-Good call, I've removed it and will do the same for shellcheck.
+Removed in latest -- good feedback!

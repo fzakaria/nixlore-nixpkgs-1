@@ -1,47 +1,73 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "Petr Zahradnik" <junior@zahradnik.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] domoticz: fix build on GCC 14, Boost 1.87
-Date: Tue, 04 Mar 2025 22:18:06 +0000
-Message-ID: <387121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] domoticz: fix build on GCC 14, Boost 1.87
+Date: Tue, 04 Mar 2025 22:18:07 +0000
+Message-ID: <387121.patch.b6044982352e@nixpkgs.nixlore.dev>
+In-Reply-To: <387121@nixpkgs.nixlore.dev>
+References: <387121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387121/commits/b6044982352ea07f05907febbb63beefda2bd41a
 X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unbreak domoticz on new compilers and Boost by pulling patch from upstream and replacing vendored minizip with a Nix-packaged `minizip`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/do/domoticz/package.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387121
-base-commit: be449e7e40b7334b86a90bd0e792bd952b47ac66
+diff --git a/pkgs/by-name/do/domoticz/package.nix b/pkgs/by-name/do/domoticz/package.nix
+index ac98513ac698..03cab2432666 100644
+--- a/pkgs/by-name/do/domoticz/package.nix
++++ b/pkgs/by-name/do/domoticz/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   makeWrapper,
+   cmake,
+   python3,
+@@ -17,6 +18,7 @@
+   git,
+   libusb-compat-0_1,
+   cereal,
++  minizip,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -28,9 +30,16 @@ stdenv.mkDerivation rec {
+     repo = pname;
+     rev = version;
+     hash = "sha256-D8U1kK3m1zT83YvZ42hGSU9PzBfS1VGr2mxUYbM2vNQ=";
+-    fetchSubmodules = true;
+   };
+ 
++  patches = [
++    # Boost 1.87 compatibility, remove once upgraded to 2025.1
++    (fetchpatch {
++      url = "https://github.com/domoticz/domoticz/commit/5d0db89bbd120ed5dc05b4ff8c136f14a42f0cd3.patch";
++      hash = "sha256-FPe83yJKJEgnY3kABy9CTRe1CBh42dPG1ZWCUE5PO8E=";
++    })
++  ];
++
+   buildInputs = [
+     openssl
+     python3
+@@ -44,6 +53,7 @@ stdenv.mkDerivation rec {
+     git
+     libusb-compat-0_1
+     cereal
++    minizip
+   ];
+ 
+   nativeBuildInputs = [
+@@ -60,7 +70,7 @@ stdenv.mkDerivation rec {
+     "-DUSE_BUILTIN_ZLIB=false"
+     "-DUSE_OPENSSL_STATIC=false"
+     "-DUSE_STATIC_BOOST=false"
+-    "-DUSE_BUILTIN_MINIZIP=true"
++    "-DUSE_BUILTIN_MINIZIP=false"
+   ];
+ 
+   installPhase = ''

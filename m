@@ -1,48 +1,75 @@
-From: "truh" <truh@users.noreply.github.com>
+From: "Jakob Klepp" <jakob.klepp@moonvision.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nats: add option validateConfig
-Date: Tue, 04 Mar 2025 17:13:08 +0000
-Message-ID: <387048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nats: add option validateConfig
+Date: Tue, 04 Mar 2025 17:13:09 +0000
+Message-ID: <387048.patch.aea488e1d413@nixpkgs.nixlore.dev>
+In-Reply-To: <387048@nixpkgs.nixlore.dev>
+References: <387048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387048/commits/aea488e1d413665c6502443c3d7fb5929528e1e8
 X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed in the comments of https://github.com/NixOS/nixpkgs/pull/322035 and in the issue https://github.com/NixOS/nixpkgs/issues/333119 config validation fails at build time when the config references files unavailable during build time
+As discussed in the comments of https://github.com/NixOS/nixpkgs/pull/322035
+and in the issue https://github.com/NixOS/nixpkgs/issues/333119
+config validation fails at build time when the config
+references files unavailable during build time
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-  - Works on my machine :ballot_box_with_check:
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+nixos/nats: nixfmt 'nixos/modules/services/networking/nats.nix'
 ---
+ nixos/modules/services/networking/nats.nix | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387048
-base-commit: 6f4685c87b30e9f53b0ec3121a16d87e700730d1
+diff --git a/nixos/modules/services/networking/nats.nix b/nixos/modules/services/networking/nats.nix
+index d6e1a326a751..b3ea8a8668d4 100644
+--- a/nixos/modules/services/networking/nats.nix
++++ b/nixos/modules/services/networking/nats.nix
+@@ -13,8 +13,6 @@ let
+ 
+   format = pkgs.formats.json { };
+ 
+-  configFile = format.generate "nats.conf" cfg.settings;
+-
+   validateConfig =
+     file:
+     pkgs.callPackage (
+@@ -28,6 +26,11 @@ let
+           ln -s "${configFile}" "$out"
+         ''
+     ) { };
++
++  unvalidatedConfigFile = format.generate "nats.conf" cfg.settings;
++
++  configFile =
++    if cfg.validateConfig then validateConfig unvalidatedConfigFile else unvalidatedConfigFile;
+ in
+ {
+ 
+@@ -99,6 +102,16 @@ in
+           NATS documentation](https://docs.nats.io/nats-server/configuration) for a list of options.
+         '';
+       };
++
++      validateConfig = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          If true, validate nats config at build time. When the config can't
++          be checked during build time, for example when it includes other
++          files, disable this option.
++        '';
++      };
+     };
+   };
+ 
+@@ -123,7 +136,7 @@ in
+         })
+         {
+           Type = "simple";
+-          ExecStart = "${pkgs.nats-server}/bin/nats-server -c ${validateConfig configFile}";
++          ExecStart = "${pkgs.nats-server}/bin/nats-server -c ${configFile}";
+           ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+           ExecStop = "${pkgs.coreutils}/bin/kill -SIGINT $MAINPID";
+           Restart = "on-failure";

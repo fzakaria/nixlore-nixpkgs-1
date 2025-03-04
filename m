@@ -1,27 +1,15 @@
-From: "minfrin" <minfrin@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redwax-tool: 0.9.1 -> 0.9.9
-Date: Tue, 04 Mar 2025 22:21:11 +0000
-Message-ID: <386995.rc1980327676@nixpkgs.nixlore.dev>
-In-Reply-To: <386995.rc1979514597@nixpkgs.nixlore.dev>
-References: <386995@nixpkgs.nixlore.dev> <386995.rc1979514597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.torch-geometric: disable tests failing on python 3.13
+Date: Tue, 04 Mar 2025 22:23:00 +0000
+Message-ID: <387027.c2699088531@nixpkgs.nixlore.dev>
+In-Reply-To: <387027@nixpkgs.nixlore.dev>
+References: <387027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386995#discussion_r1980327676
-X-GitHub-Login: minfrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387027#issuecomment-2699088531
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/redwax-tool/package.nix b/pkgs/by-name/re/redwax-tool/package.nix
-> @@ -1,19 +1,19 @@
-> [...]
-> +  src = fetchurl {
-> +    url = "https://archive.redwax.eu/dist/rt/redwax-tool-${version}/redwax-tool-${version}.tar.gz";
-> +    hash = "sha256-gA9YWR3v66lSn4KkwG49l7V4/HUTrBXXl1uDCLr1tu8=";
->    };
->  
->    nativeBuildInputs = [ autoreconfHook pkg-config txt2man which ];
-> -  buildInputs = [ openssl apr aprutil ];
-> +  buildInputs = [ openssl nss p11-kit libical ldns unbound apr aprutil ];
-
-That's awesome, much appreciated thank you.
+on a second read this only affects torch.compile. LGMT

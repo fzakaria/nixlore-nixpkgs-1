@@ -1,26 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gasket: fix build with kernel >= 6.13
-Date: Tue, 04 Mar 2025 21:35:13 +0000
-Message-ID: <384623.r2659101583@nixpkgs.nixlore.dev>
-In-Reply-To: <384623@nixpkgs.nixlore.dev>
-References: <384623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniaudio: 0.11.21 -> 0.11.22
+Date: Tue, 04 Mar 2025 22:26:26 +0000
+Message-ID: <384696.r2659233561@nixpkgs.nixlore.dev>
+In-Reply-To: <384696@nixpkgs.nixlore.dev>
+References: <384696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384623#pullrequestreview-2659101583
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384696#pullrequestreview-2659233561
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Hello,
+Aside from the ja2-stracciatella failure on darwin LGTM (I don't have any way to repro/debug that one)
 
-Thanks for this first PR against the Nix project, welcome to the nix community !
-
-Here's my feedback:
-
-1. Please read the contributing guide to learn how to make a proper commit message. It should look like something: `gasket: fix build with kernel >= 6.13`
-2. Your PR title must match the commit message
-
-Feel free to ping me if you need some help.
+Reviewed-by: jansol <jansol@users.noreply.github.com>

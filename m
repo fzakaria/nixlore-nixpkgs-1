@@ -1,109 +1,43 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "minfrin" <minfrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] build-support/php: refactor build scripts
-Date: Tue, 04 Mar 2025 22:03:33 +0000
-Message-ID: <386757.c2699047633@nixpkgs.nixlore.dev>
-In-Reply-To: <386757@nixpkgs.nixlore.dev>
-References: <386757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redwax-tool: 0.9.1 -> 0.9.9
+Date: Tue, 04 Mar 2025 22:04:24 +0000
+Message-ID: <386995.rc1980307217@nixpkgs.nixlore.dev>
+In-Reply-To: <386995.rc1979514597@nixpkgs.nixlore.dev>
+References: <386995@nixpkgs.nixlore.dev> <386995.rc1979514597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386757#issuecomment-2699047633
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386995#discussion_r1980307217
+X-GitHub-Login: minfrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/re/redwax-tool/package.nix b/pkgs/by-name/re/redwax-tool/package.nix
+> @@ -1,19 +1,19 @@
+> [...]
+> +  src = fetchurl {
+> +    url = "https://archive.redwax.eu/dist/rt/redwax-tool-${version}/redwax-tool-${version}.tar.gz";
+> +    hash = "sha256-gA9YWR3v66lSn4KkwG49l7V4/HUTrBXXl1uDCLr1tu8=";
+>    };
+>  
+>    nativeBuildInputs = [ autoreconfHook pkg-config txt2man which ];
+> -  buildInputs = [ openssl apr aprutil ];
+> +  buildInputs = [ openssl nss p11-kit libical ldns unbound apr aprutil ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Here is the problem:
 
-Command: `nixpkgs-review pr 386757`
+```
+  $ ./configure --disable-static --disable-dependency-tracking --prefix=/nix/store/jsdg3bxxgwpb2gx7g77gg64a3cj1h5ms-redwax-tool-0.9.9
+```
 
----
-### `x86_64-linux`
+Needs to be:
 
-  :fast_forward: 1 package marked as broken and skipped:
+```
+  $ ./configure --disable-static --disable-dependency-tracking --prefix=/nix/store/jsdg3bxxgwpb2gx7g77gg64a3cj1h5ms-redwax-tool-0.9.9 --with-openssl --with-nss --with-p11-kit --with-libical --with-ldns \
+                    --with-unbound --with-keychain \
+                    --with-bash-completion-dir=yes
+```
 
-- php81Packages.psalm
+If the bash completion directory can't be picked up from pkg-config, then it can be specified instead of "yes".
 
-  :x: 1 package failed to build:
-
-- php81Packages.phpinsights
-
-  :white_check_mark: 76 packages built:
-
-- agorakit
-- composer-require-checker
-- davis
-- flarum
-- grocy
-- invoiceplane
-- kimai
-- laravel
-- librenms
-- movim
-- n98-magerun
-- n98-magerun2
-- paratest
-- pdepend
-- pest
-- phel
-- php81Packages.box (php82Packages.box, php83Packages.box, php84Packages.box)
-- php81Packages.castor
-- php81Packages.deployer
-- php81Packages.grumphp
-- php81Packages.phing
-- php81Packages.phive
-- php81Packages.php-codesniffer
-- php81Packages.php-cs-fixer
-- php81Packages.php-parallel-lint
-- php81Packages.phpmd
-- php81Packages.phpstan
-- php81Packages.psysh
-- php82Packages.castor
-- php82Packages.deployer
-- php82Packages.grumphp
-- php82Packages.phing
-- php82Packages.phive
-- php82Packages.php-codesniffer
-- php82Packages.php-cs-fixer
-- php82Packages.php-parallel-lint
-- php82Packages.phpinsights
-- php82Packages.phpmd
-- php82Packages.phpstan
-- php82Packages.psalm
-- php82Packages.psysh
-- php83Packages.castor
-- php83Packages.deployer
-- php83Packages.grumphp
-- php83Packages.phing
-- php83Packages.phive
-- php83Packages.php-codesniffer
-- php83Packages.php-cs-fixer
-- php83Packages.php-parallel-lint
-- php83Packages.phpinsights
-- php83Packages.phpmd
-- php83Packages.phpstan
-- php83Packages.psalm
-- php83Packages.psysh
-- php84Packages.castor
-- php84Packages.deployer
-- php84Packages.grumphp
-- php84Packages.phing
-- php84Packages.phive
-- php84Packages.php-codesniffer
-- php84Packages.php-cs-fixer
-- php84Packages.php-parallel-lint
-- php84Packages.phpinsights
-- php84Packages.phpmd
-- php84Packages.phpstan
-- php84Packages.psalm
-- php84Packages.psysh
-- phpactor
-- phpdocumentor
-- phpunit
-- pixelfed
-- roave-backward-compatibility-check
-- robo
-- simplesamlphp
-- snipe-it
-- vimPlugins.phpactor
+Do you know the syntax to specify extra arguments to ./configure?

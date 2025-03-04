@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-remote-codecommit: 1.15.1 -> 1.17
-Date: Mon, 03 Mar 2025 23:55:06 +0000
-Message-ID: <384113.merged.1741046106@nixpkgs.nixlore.dev>
-In-Reply-To: <384113@nixpkgs.nixlore.dev>
-References: <384113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pytr: 0.3.1 -> 0.4.1; python312Packages.hatch-babel: init at 0.1.2
+Date: Tue, 04 Mar 2025 00:26:29 +0000
+Message-ID: <384298.merged.1741047989@nixpkgs.nixlore.dev>
+In-Reply-To: <384298@nixpkgs.nixlore.dev>
+References: <384298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384113
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384298
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6bb00a003d8139f29d61e0fdd6a27199cebb6f2.
+Merged into master as 06287a5342f94d8b9e24522f594764eeaf6544d4.

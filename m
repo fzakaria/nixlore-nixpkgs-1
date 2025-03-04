@@ -1,17 +1,27 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teleport_17: 17.2.9 -> 17.3.3; teleport_16: 16.4.16 -> 16.4.17; teleport_15: 15.4.29 -> 15.4.30
-Date: Tue, 04 Mar 2025 19:41:43 +0000
-Message-ID: <386058.r2658810800@nixpkgs.nixlore.dev>
-In-Reply-To: <386058@nixpkgs.nixlore.dev>
-References: <386058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/limine: init module
+Date: Tue, 04 Mar 2025 20:04:02 +0000
+Message-ID: <386368.rc1980151962@nixpkgs.nixlore.dev>
+In-Reply-To: <386368.rc1980110475@nixpkgs.nixlore.dev>
+References: <386368@nixpkgs.nixlore.dev> <386368.rc1980110475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386058#pullrequestreview-2658810800
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386368#discussion_r1980151962
+X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/system/boot/loader/limine/limine.nix b/nixos/modules/system/boot/loader/limine/limine.nix
+> @@ -0,0 +1,217 @@
+> [...]
+> +    panicOnChecksumMismatch = mkOption {
+> +      default = false;
+> +      type = types.bool;
+> +      description = ''
+> +        Whether or not checksum validation failure should be a fatal
+> +        error at boot time.
+> +      '';
+> +    };
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+validateChecksums defaults to true, should that also be `mkEnableOption`?

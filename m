@@ -1,55 +1,79 @@
-From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Ribeiro?= <work@jlbribeiro.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zx: 8.3.0 -> 8.4.0
-Date: Tue, 04 Mar 2025 14:39:30 +0000
-Message-ID: <387023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zx: 8.3.0 -> 8.4.0
+Date: Tue, 04 Mar 2025 14:39:31 +0000
+Message-ID: <387023.patch.7dc6352e3a76@nixpkgs.nixlore.dev>
+In-Reply-To: <387023@nixpkgs.nixlore.dev>
+References: <387023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387023/commits/7dc6352e3a761becd9c535c7c1e37e3fe53fb0d4
 X-GitHub-Login: jlbribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Diff:** https://github.com/google/zx/compare/8.3.0...8.4.0
-**Changelog:**
+Diff: https://github.com/google/zx/compare/8.3.0...8.4.0
+Changelog:
 - https://github.com/google/zx/releases/tag/8.3.1
 - https://github.com/google/zx/releases/tag/8.3.2
 - https://github.com/google/zx/releases/tag/8.4.0
-
-**Maintainers:** @jlbribeiro (me)
-
-Following **[google/zx#2e0e97c](https://github.com/google/zx/commit/2e0e97c1f325b196a0c0d273f034b822af2f1341)**, choosing to provide `esbuild` via `ESBUILD_BINARY_PATH`, with an `override`-pinned version (**[0.25.0](https://github.com/google/zx/blob/3efc9eb23e2cdbff6a20950c0296c54b2e2e8ab9/package.json#L110)**).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/zx/zx/package.nix | 30 +++++++++++++++++++++++++++---
+ 1 file changed, 27 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387023
-base-commit: f52dcb53f13fbacb664ed6332c765f9470609959
+diff --git a/pkgs/by-name/zx/zx/package.nix b/pkgs/by-name/zx/zx/package.nix
+index 30d9763f4e00..49befe36a00c 100644
+--- a/pkgs/by-name/zx/zx/package.nix
++++ b/pkgs/by-name/zx/zx/package.nix
+@@ -4,24 +4,48 @@
+   fetchFromGitHub,
+   nix-update-script,
+   versionCheckHook,
++
++  esbuild,
++  buildGoModule,
+ }:
+ 
++let
++  esbuild' = esbuild.override {
++    buildGoModule =
++      args:
++      buildGoModule (
++        args
++        // rec {
++          version = "0.25.0";
++          src = fetchFromGitHub {
++            owner = "evanw";
++            repo = "esbuild";
++            rev = "v${version}";
++            hash = "sha256-L9jm94Epb22hYsU3hoq1lZXb5aFVD4FC4x2qNt0DljA=";
++          };
++          vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
++        }
++      );
++  };
++in
+ buildNpmPackage rec {
+   pname = "zx";
+-  version = "8.3.0";
++  version = "8.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "zx";
+     rev = version;
+-    hash = "sha256-bzsod4kZVffFTVwfU0CvK4L3lYJW9zaP1PUMLTEJflw=";
++    hash = "sha256-SzAyj7CrZndV1SD7QBVSqtoXOw95a6CboYkkvXEigV4=";
+   };
+ 
+-  npmDepsHash = "sha256-lYrMcnix1pTG21NKcXe2fPhsSbXfMt1elqBxgfBtdaI=";
++  npmDepsHash = "sha256-+X9UqfzFGyH4n3gACUBXLA7Bk6M8PfLE68A/TET42Ig=";
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
++  ESBUILD_BINARY_PATH = lib.getExe esbuild';
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {

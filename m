@@ -1,12 +1,12 @@
 From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/rundeck: init
-Date: Tue, 04 Mar 2025 21:29:45 +0000
-Message-ID: <375846.rc1980261252@nixpkgs.nixlore.dev>
-In-Reply-To: <375846.rc1979801773@nixpkgs.nixlore.dev>
-References: <375846@nixpkgs.nixlore.dev> <375846.rc1979801773@nixpkgs.nixlore.dev>
+Date: Tue, 04 Mar 2025 21:30:20 +0000
+Message-ID: <375846.rc1980261831@nixpkgs.nixlore.dev>
+In-Reply-To: <375846.rc1979802217@nixpkgs.nixlore.dev>
+References: <375846@nixpkgs.nixlore.dev> <375846.rc1979802217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375846#discussion_r1980261252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375846#discussion_r1980261831
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,550 @@
 > [...]
 > +
-> +        name = lib.mkOption {
+> +        username = lib.mkOption {
 > +          type = lib.types.str;
 > +          default = "rundeck";
-> +          description = "Database name";
+> +          description = "Database username";
 > +        };
 > +
-> +        username = lib.mkOption {
+> +        password = lib.mkOption {
 
-I would look
+I know that, but in my case it requires a vault.

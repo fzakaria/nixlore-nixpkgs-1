@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ragenix: init at 0-unstable-2024-09-19
-Date: Tue, 04 Mar 2025 13:24:05 +0000
-Message-ID: <383042.rc1979428154@nixpkgs.nixlore.dev>
-In-Reply-To: <383042.rc1979117922@nixpkgs.nixlore.dev>
-References: <383042@nixpkgs.nixlore.dev> <383042.rc1979117922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdk23: 23.0.1+11 -> 23.0.2+7
+Date: Tue, 04 Mar 2025 13:52:55 +0000
+Message-ID: <382815.r2657620724@nixpkgs.nixlore.dev>
+In-Reply-To: <382815@nixpkgs.nixlore.dev>
+References: <382815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383042#discussion_r1979428154
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382815#pullrequestreview-2657620724
+X-GitHub-Login: alexandru0-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/ragenix/package.nix b/pkgs/by-name/ra/ragenix/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    set +u # required due to `installShellCompletion`'s implementation
-> +    installShellCompletion --bash "$(grep -oP 'RAGENIX_COMPLETIONS_BASH=\K.+' "$buildOut")"
-> +    installShellCompletion --zsh  "$(grep -oP 'RAGENIX_COMPLETIONS_ZSH=\K.+'  "$buildOut")"
-> +    installShellCompletion --fish "$(grep -oP 'RAGENIX_COMPLETIONS_FISH=\K.+' "$buildOut")"
-> +
-> +    installManPage docs/ragenix.1
-> +  '';
-> +
+Approved.
 
-Just drop them for now, we can always add them back later.
+Reviewed-by: alexandru0-dev <alexandru0-dev@users.noreply.github.com>

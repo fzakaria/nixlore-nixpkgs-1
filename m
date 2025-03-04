@@ -1,30 +1,32 @@
 From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sdl3-image: init at 3.2.4
-Date: Tue, 04 Mar 2025 18:00:15 +0000
-Message-ID: <384531.rc1979953381@nixpkgs.nixlore.dev>
-In-Reply-To: <384531.patch.0773546b4603@nixpkgs.nixlore.dev>
-References: <384531@nixpkgs.nixlore.dev> <384531.patch.0773546b4603@nixpkgs.nixlore.dev>
+Date: Tue, 04 Mar 2025 18:13:46 +0000
+Message-ID: <384531.r2658470066@nixpkgs.nixlore.dev>
+In-Reply-To: <384531@nixpkgs.nixlore.dev>
+References: <384531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384531#discussion_r1979953381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384531#pullrequestreview-2658470066
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/sdl3-image/package.nix b/pkgs/by-name/sd/sdl3-image/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    libjpeg
-> +    libpng
-> +    libtiff
-> +    libwebp
-> +    libavif
-> +    zlib
-> +    (lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.Foundation)
-> +  ];
+Changes requested.
 
-`lib.optional` still returns a list, so you must concat it and not use as an element
-```suggestion
-  ] ++ (lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.Foundation);
+Your commit messages need to follow [contributing guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions):
+> When adding yourself as maintainer in the same pull request, make a separate
+  commit with the message `maintainers: add <handle>`.
+
+> Format the commit messages in the following way:
+>
+>  ```
+>  (pkg-name): (from -> to | init at version | refactor | etc)
+>
+>  (Motivation for change. Link to release notes. Additional information.)
+>  ```
+so
+```
+maintainers: add evythedemon
+sdl3-image: init at 3.2.4
 ```

@@ -1,43 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] miniflux: 2.2.5 -> 2.2.6
-Date: Tue, 04 Mar 2025 06:10:18 +0000
-Message-ID: <386915.patch.5f153a2c4509@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] arc-browser: 1.82.1-58845 -> 1.83.0-59042
+Date: Tue, 04 Mar 2025 06:10:19 +0000
+Message-ID: <386915.patch.2200cfac8176@nixpkgs.nixlore.dev>
 In-Reply-To: <386915@nixpkgs.nixlore.dev>
 References: <386915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/5f153a2c45095d746bbb1061606541004d8e53eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386915/commits/2200cfac8176a61c1eb001b3302f9e4e52c14343
 X-GitHub-Login: blue7wings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 53739ec43a544e7a10c74924634460cb769d80c7)
+Changelog: https://arc.net/e/D858E409-9C7E-4367-AB5F-6730032B0EF3
+(cherry picked from commit 171c9f233b72a037e3e038511612a9f3cf8f4e49)
 ---
- pkgs/by-name/mi/miniflux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ar/arc-browser/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mi/miniflux/package.nix b/pkgs/by-name/mi/miniflux/package.nix
-index aac494dea0de..68d99d27d286 100644
---- a/pkgs/by-name/mi/miniflux/package.nix
-+++ b/pkgs/by-name/mi/miniflux/package.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
+index dc2dd8e866d7..5e0e99379f5c 100644
+--- a/pkgs/by-name/ar/arc-browser/package.nix
++++ b/pkgs/by-name/ar/arc-browser/package.nix
+@@ -10,11 +10,11 @@
  
- buildGoModule rec {
-   pname = "miniflux";
--  version = "2.2.5";
-+  version = "2.2.6";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "arc-browser";
+-  version = "1.82.1-58845";
++  version = "1.83.0-59042";
  
-   src = fetchFromGitHub {
-     owner = "miniflux";
-     repo = "v2";
-     tag = version;
--    hash = "sha256-jyGkuLGdf+nZnjSXHdq/tUX1SmnJ/6RNzDMeqA7BoHs=";
-+    hash = "sha256-N0WAdfxToVF93ICGpDstQig3aGz2lAzJz1nf4tSvxAY=";
+   src = fetchurl {
+     url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
+-    hash = "sha256-RsNCPibndoscdlnBe70jmbsa1GrgwpN89+BTywPCBB4=";
++    hash = "sha256-GJuWBbzp9XuzxCu/dr/28mkrAclwTAAHB9n87Daw0HE=";
    };
  
--  vendorHash = "sha256-clqYjf7aObHaUmjX81czF+DJd5Ka0ZXHvw37f0mzA1I=";
-+  vendorHash = "sha256-AG3NNqwpaTctvgOEZ2SarsMK4SRgzWxf+j9N4wwKKB4=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   nativeBuildInputs = [ undmg ];

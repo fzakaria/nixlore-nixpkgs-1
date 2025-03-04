@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfive: revert eigen to fix build
-Date: Tue, 04 Mar 2025 07:25:01 +0000
-Message-ID: <386914.merged.1741073101@nixpkgs.nixlore.dev>
-In-Reply-To: <386914@nixpkgs.nixlore.dev>
-References: <386914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] armTrustedFirmwareTools: 2.10.0 -> 2.12.1
+Date: Tue, 04 Mar 2025 07:27:14 +0000
+Message-ID: <386582.c2696463748@nixpkgs.nixlore.dev>
+In-Reply-To: <386582@nixpkgs.nixlore.dev>
+References: <386582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386914
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386582#issuecomment-2696463748
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8de97c122239dbbb8431faa9cf700a0ca22c3a7d.
+IMHO, ATF doesn't require a lot of resources and therefore, first priority should be to have native compilation working and use qemu-binfmt emulation in the meanwhile.

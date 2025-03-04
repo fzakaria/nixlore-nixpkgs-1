@@ -1,47 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightningstream: init at 0.4.3
-Date: Tue, 04 Mar 2025 11:50:38 +0000
-Message-ID: <385065.c2697274800@nixpkgs.nixlore.dev>
-In-Reply-To: <385065@nixpkgs.nixlore.dev>
-References: <385065@nixpkgs.nixlore.dev>
+Subject: Re: Potential buildNpmPackage bug
+Date: Tue, 04 Mar 2025 12:32:09 +0000
+Message-ID: <385221.c2697414804@nixpkgs.nixlore.dev>
+In-Reply-To: <385221@nixpkgs.nixlore.dev>
+References: <385221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385065#issuecomment-2697274800
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385221#issuecomment-2697414804
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks @lelgenio , that fixed everything. I've spent way too long investigating this, without figuring out what the main issues was. 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385065`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lightningstream
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lightningstream
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- lightningstream
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- lightningstream
+Thank you for taking the time to answer this, now I can get on with my journey :)

@@ -1,31 +1,56 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "Nandicre42" <Nandicre42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] lvm2: 2.03.30 -> 2.03.31
-Date: Tue, 04 Mar 2025 18:00:51 +0000
-Message-ID: <387057.patch.8ec997111ad4@nixpkgs.nixlore.dev>
-In-Reply-To: <387057@nixpkgs.nixlore.dev>
-References: <387057@nixpkgs.nixlore.dev>
+Subject: Package request: sidewinderd
+Date: Tue, 04 Mar 2025 18:02:09 +0000
+Message-ID: <387058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387057/commits/8ec997111ad42c9120e9e647222cdb0be10fc7d2
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387058
+X-GitHub-Login: Nandicre42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
-(cherry picked from commit 2d3ce0de8979d55b447c8d455ccd7e6fe119ef5c)
----
- pkgs/os-specific/linux/lvm2/2_03.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/os-specific/linux/lvm2/2_03.nix b/pkgs/os-specific/linux/lvm2/2_03.nix
-index d45fb41336ba..3e9e4fc5539b 100644
---- a/pkgs/os-specific/linux/lvm2/2_03.nix
-+++ b/pkgs/os-specific/linux/lvm2/2_03.nix
-@@ -1,4 +1,4 @@
- import ./common.nix {
--  version = "2.03.30";
--  hash = "sha256-rXar7LjciHcz4GxEnLmt0Eo1BvnweAwSiBem4aF87AU=";
-+  version = "2.03.31";
-+  hash = "sha256-XbKVagD7+H2SJ0zMySQ2OH7Aw/qt7OdBPs4bocEMmP8=";
- }
+Linux support for Microsoft SideWinder X4 / X6 and Logitech G103 / G105 / G710+. 
+
+### Upstream homepage
+
+https://github.com/tolga9009/sidewinderd/
+
+### Source URL
+
+https://github.com/tolga9009/sidewinderd/
+
+### License
+
+MIT
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+I can't use macro keys on my G710+ keyboard, and this package make them work.
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/387058

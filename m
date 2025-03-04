@@ -1,27 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "evysgarden" <evysgarden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winbox4: add MacOS aarch64 support
-Date: Tue, 04 Mar 2025 10:46:15 +0000
-Message-ID: <384296.rc1979151840@nixpkgs.nixlore.dev>
-In-Reply-To: <384296.patch.39a54582d3bf@nixpkgs.nixlore.dev>
-References: <384296@nixpkgs.nixlore.dev> <384296.patch.39a54582d3bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sdl3-image: init at 3.2.4
+Date: Tue, 04 Mar 2025 12:25:31 +0000
+Message-ID: <384531.rc1979325726@nixpkgs.nixlore.dev>
+In-Reply-To: <384531.rc1978323054@nixpkgs.nixlore.dev>
+References: <384531@nixpkgs.nixlore.dev> <384531.rc1978323054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384296#discussion_r1979151840
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384531#discussion_r1979325726
+X-GitHub-Login: evysgarden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/winbox4/package.nix b/pkgs/by-name/wi/winbox4/package.nix
-> @@ -1,128 +1,44 @@
+> diff --git a/pkgs/by-name/sd/sdl3-image/package.nix b/pkgs/by-name/sd/sdl3-image/package.nix
+> @@ -0,0 +1,80 @@
 > [...]
-> +    inherit pname version metaCommon;
+> +}:
 > +
-> +    hash = "sha256-ZxvuEVx9BmFukPMEPKeqXQNW38ExSpnRcSuHdw6j+CI=";
-> +  };
+> +let
+> +  inherit (darwin.apple_sdk.frameworks) Foundation;
 > +in
-> +(if stdenvNoCC.hostPlatform.isDarwin then x86_64-dmg else x86_64-zip).overrideAttrs (oldAttrs: {
-> +  passthru = (oldAttrs.passthru or { }) // {
-> +    inherit x86_64-zip x86_64-dmg;
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "sdl3-image";
+> +  version = "3.2.0";
 
-Does that means that no matter which platform this is going to be, both platforms will be evaluated?
+~~SDL_Image `>=3.2.2` depends on SDL3 `3.2.6` (nixpkgs is at `3.2.2`)~~
+
+SDL3 `3.2.6` has been merged. switched to sdl3-image `3.2.4`

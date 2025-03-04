@@ -1,46 +1,108 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasm-tools: 1.225.0 -> 1.226.0
-Date: Tue, 04 Mar 2025 11:36:18 +0000
-Message-ID: <386988.patch.f42dfe083de1@nixpkgs.nixlore.dev>
-In-Reply-To: <386988@nixpkgs.nixlore.dev>
-References: <386988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.6.3 -> 0.6.4
+Date: Tue, 04 Mar 2025 11:41:06 +0000
+Message-ID: <386978.c2697247070@nixpkgs.nixlore.dev>
+In-Reply-To: <386978@nixpkgs.nixlore.dev>
+References: <386978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386988/commits/f42dfe083de171348b2cb4275963ebf4b5c934c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386978#issuecomment-2697247070
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wasm-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/wasm-tools/package.nix b/pkgs/by-name/wa/wasm-tools/package.nix
-index 5726fd1acc61..12fed64eedee 100644
---- a/pkgs/by-name/wa/wasm-tools/package.nix
-+++ b/pkgs/by-name/wa/wasm-tools/package.nix
-@@ -6,20 +6,20 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wasm-tools";
--  version = "1.225.0";
-+  version = "1.226.0";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wasm-tools";
-     rev = "v${version}";
--    hash = "sha256-8F5mzxHyv6r2YVg3OYGrkXoPUrL1Ff6kE/+S3blOavM=";
-+    hash = "sha256-k9E4gzajwm+l+LmCD4mSZ7SoD1GuKpOOo8/BdZGtT3o=";
-     fetchSubmodules = true;
-   };
- 
-   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
-   auditable = false;
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-GbsI3eiAsVPlTkF6DdQTvccpNKGZgCQmAfOCL3LfGjY=";
-+  cargoHash = "sha256-HXUvB4aCJR2U5W73Tiq4NuxbtpLJ3EDFuepqed7JWHY=";
-   cargoBuildFlags = [
-     "--package"
-     "wasm-tools"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386978 --skip-package-regex home-assistant.*`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 12 packages built:
+
+- hatch
+- hatch.dist
+- heroic
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.homeassistant-stubs
+- python313Packages.homeassistant-stubs.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- umu-launcher
+- umu-launcher-unwrapped
+- uv
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 11 packages built:
+
+- hatch
+- hatch.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.homeassistant-stubs
+- python313Packages.homeassistant-stubs.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- umu-launcher
+- umu-launcher-unwrapped
+- uv
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 7 packages built:
+
+- hatch
+- hatch.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- uv
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :x: 7 packages failed to build:
+
+- hatch
+- hatch.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- uv

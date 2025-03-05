@@ -1,31 +1,18 @@
-From: "Samuel Ainsworth" <skainsworth@gmail.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/development/python-modules/torch-cluster/default.nix
-Date: Wed, 05 Mar 2025 19:47:04 +0000
-Message-ID: <387371.patch.ec8ddfab7100@nixpkgs.nixlore.dev>
-In-Reply-To: <387371@nixpkgs.nixlore.dev>
-References: <387371@nixpkgs.nixlore.dev>
+Subject: Re: Clearup and add examples when to squash commits
+Date: Wed, 05 Mar 2025 19:48:25 +0000
+Message-ID: <387164.c2701913332@nixpkgs.nixlore.dev>
+In-Reply-To: <387164@nixpkgs.nixlore.dev>
+References: <387164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387371/commits/ec8ddfab71003f014c388fea0148bffec98603bd
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387164#issuecomment-2701913332
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: emaryn <197520219+emaryn@users.noreply.github.com>
----
- pkgs/development/python-modules/torch-cluster/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/torch-cluster/default.nix b/pkgs/development/python-modules/torch-cluster/default.nix
-index 54a5d5e3079b..99916962c5dc 100644
---- a/pkgs/development/python-modules/torch-cluster/default.nix
-+++ b/pkgs/development/python-modules/torch-cluster/default.nix
-@@ -30,6 +30,6 @@ buildPythonPackage rec {
-   meta = {
-     description = "PyTorch Extension Library for High-Performance Clustering Algorithms";
-     homepage = "https://github.com/rusty1s/pytorch_cluster";
--    license = licenses.mit;
-+    license = lib.licenses.mit;
-   };
- }
+> commits in [#367229](https://github.com/NixOS/nixpkgs/pull/367229)
+
+Off topic: the linked PR discussion is _very_ amusing to read. Had a great laugh after a while :P

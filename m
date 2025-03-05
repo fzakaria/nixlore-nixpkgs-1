@@ -1,17 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildPython*: unify the use of standard library function
-Date: Wed, 05 Mar 2025 18:35:39 +0000
-Message-ID: <386449.c2701761321@nixpkgs.nixlore.dev>
-In-Reply-To: <386449@nixpkgs.nixlore.dev>
-References: <386449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/limine: init module
+Date: Wed, 05 Mar 2025 18:35:58 +0000
+Message-ID: <386368.rc1981955616@nixpkgs.nixlore.dev>
+In-Reply-To: <386368.patch.12779dc09152@nixpkgs.nixlore.dev>
+References: <386368@nixpkgs.nixlore.dev> <386368.patch.12779dc09152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386449#issuecomment-2701761321
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386368#discussion_r1981955616
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This should be fine staging wise, unless you plan other changes to this file that would conflict, in which case maybe send this to staging as well?
+> diff --git a/nixos/modules/system/boot/loader/limine/limine.nix b/nixos/modules/system/boot/loader/limine/limine.nix
+> @@ -0,0 +1,373 @@
+> [...]
+> +      '';
+> +    };
+> +
+> +    package = lib.mkPackageOption pkgs "limine" { };
+> +
+> +    efiSupport = lib.mkEnableOption null // {
+> +      default = pkgs.stdenv.hostPlatform.isEfi;
+> +      defaultText = lib.literalExpression "pkgs.stdenv.hostPlatform.isEfi";
 
-Thank you for replying! I'll wait until this PR go into staging before proceed with other (related) staging changes.
+I think this should have a leading config.

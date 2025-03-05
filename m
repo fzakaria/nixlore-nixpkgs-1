@@ -1,19 +1,35 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catcli: 0.9.6 -> 1.0
-Date: Wed, 05 Mar 2025 14:29:13 +0000
-Message-ID: <387284.r2661301276@nixpkgs.nixlore.dev>
-In-Reply-To: <387284@nixpkgs.nixlore.dev>
-References: <387284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.langgraph: skip failing tests
+Date: Wed, 05 Mar 2025 14:32:14 +0000
+Message-ID: <387309.c2701117091@nixpkgs.nixlore.dev>
+In-Reply-To: <387309@nixpkgs.nixlore.dev>
+References: <387309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387284#pullrequestreview-2661301276
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387309#issuecomment-2701117091
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: momeemt <momeemt@users.noreply.github.com>
+Command: `nixpkgs-review pr 387309`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.langgraph
+- python312Packages.langgraph.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.langgraph
+- python312Packages.langgraph.dist

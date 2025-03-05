@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.schema-salad: 8.8.20241206093842 -> 8.8.20250205075315, python313Packages.cwl-utils: 0.36 -> 0.37
-Date: Wed, 05 Mar 2025 08:34:15 +0000
-Message-ID: <387226.c2700218833@nixpkgs.nixlore.dev>
-In-Reply-To: <387226@nixpkgs.nixlore.dev>
-References: <387226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.orgmode: fix tree-sitter-org error
+Date: Wed, 05 Mar 2025 08:35:59 +0000
+Message-ID: <387235.c2700222752@nixpkgs.nixlore.dev>
+In-Reply-To: <387235@nixpkgs.nixlore.dev>
+References: <387235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387226#issuecomment-2700218833
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387235#issuecomment-2700222752
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,24 +16,32 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 387226`
+Command: `nixpkgs-review pr 387235 --package vimPlugins.orgmode`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 14 packages built:
+  :white_check_mark: 1 package built:
 
-- cwltool
-- cwltool.dist
-- python312Packages.cwl-upgrader
-- python312Packages.cwl-upgrader.dist
-- python312Packages.cwl-utils
-- python312Packages.cwl-utils.dist
-- python312Packages.schema-salad
-- python312Packages.schema-salad.dist
-- python313Packages.cwl-upgrader
-- python313Packages.cwl-upgrader.dist
-- python313Packages.cwl-utils
-- python313Packages.cwl-utils.dist
-- python313Packages.schema-salad
-- python313Packages.schema-salad.dist
+- vimPlugins.orgmode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.orgmode
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.orgmode
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.orgmode

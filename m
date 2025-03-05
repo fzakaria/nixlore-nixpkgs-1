@@ -1,76 +1,50 @@
-From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tsm-client: 8.1.26.0 -> 8.1.27.0
-Date: Wed, 05 Mar 2025 19:18:09 +0000
-Message-ID: <387363.patch.f9cc9bf9119c@nixpkgs.nixlore.dev>
-In-Reply-To: <387363@nixpkgs.nixlore.dev>
-References: <387363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cups-pdf: misc improvements in package, module, vmtest
+Date: Wed, 05 Mar 2025 19:18:35 +0000
+Message-ID: <387364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387363/commits/f9cc9bf9119c61511908c400e2e4a3f4c87ffdb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387364
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"What's new" page:
-https://www.ibm.com/docs/en/storage-protect/8.1.27?topic=new-backup-archive-client-updates
+*   `cups-pdf-to-pdf` package: [remove `with lib;` from `meta`](https://github.com/NixOS/nixpkgs/issues/371862), drop unused `rec`, use `lib.getExe` and `substituteInPlace`
+*   `cups-pdf` vm test: [migrate to `runTest`](https://github.com/NixOS/nixpkgs/issues/386873), use `lib.getExe'`, avoid deprecated `${pkgs.imageMagick}/bin/convert` program
 
-Other resources are hidden behind a login portal.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+`nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` tries to rebuild 3000+ package and was therefore skipped.
+
 ---
- nixos/modules/programs/tsm-client.nix  | 2 +-
- nixos/modules/services/backup/tsm.nix  | 2 +-
- pkgs/by-name/ts/tsm-client/package.nix | 6 +++---
- 3 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/programs/tsm-client.nix b/nixos/modules/programs/tsm-client.nix
-index c859a0296c76..9331671fcb20 100644
---- a/nixos/modules/programs/tsm-client.nix
-+++ b/nixos/modules/programs/tsm-client.nix
-@@ -71,7 +71,7 @@ let
-     {
-       freeformType = attrsOf (either scalarType (listOf scalarType));
-       # Client system-options file directives are explained here:
--      # https://www.ibm.com/docs/en/storage-protect/8.1.26?topic=commands-processing-options
-+      # https://www.ibm.com/docs/en/storage-protect/8.1.27?topic=commands-processing-options
-       options.servername = mkOption {
-         type = servernameType;
-         default = name;
-diff --git a/nixos/modules/services/backup/tsm.nix b/nixos/modules/services/backup/tsm.nix
-index ea8d62e6c86e..7322f6175064 100644
---- a/nixos/modules/services/backup/tsm.nix
-+++ b/nixos/modules/services/backup/tsm.nix
-@@ -89,7 +89,7 @@ in
-       environment.HOME = "/var/lib/tsm-backup";
-       serviceConfig = {
-         # for exit status description see
--        # https://www.ibm.com/docs/en/storage-protect/8.1.26?topic=clients-client-return-codes
-+        # https://www.ibm.com/docs/en/storage-protect/8.1.27?topic=clients-client-return-codes
-         SuccessExitStatus = "4 8";
-         # The `-se` option must come after the command.
-         # The `-optfile` option suppresses a `dsm.opt`-not-found warning.
-diff --git a/pkgs/by-name/ts/tsm-client/package.nix b/pkgs/by-name/ts/tsm-client/package.nix
-index 5555161e0f62..574c69a78469 100644
---- a/pkgs/by-name/ts/tsm-client/package.nix
-+++ b/pkgs/by-name/ts/tsm-client/package.nix
-@@ -44,7 +44,7 @@
- # point to this derivations `/dsmi_dir` directory symlink.
- # Other environment variables might be necessary,
- # depending on local configuration or usage; see:
--# https://www.ibm.com/docs/en/storage-protect/8.1.26?topic=solaris-set-api-environment-variables
-+# https://www.ibm.com/docs/en/storage-protect/8.1.27?topic=solaris-set-api-environment-variables
- 
- let
- 
-@@ -91,10 +91,10 @@ let
- 
-   unwrapped = stdenv.mkDerivation (finalAttrs: {
-     name = "tsm-client-${finalAttrs.version}-unwrapped";
--    version = "8.1.26.0";
-+    version = "8.1.27.0";
-     src = fetchurl {
-       url = mkSrcUrl finalAttrs.version;
--      hash = "sha512-Q4iPumiq2uI6TtbBK+0lUZZXp+yy/+LcjatGqJ0zwdkxgRcF4di52Z+O/8CYFPRqSxS+0AiJs6yDd27PbJsR1w==";
-+      hash = "sha512-nbQHoD7fUp4qBTgRJ6nHXF4PsZRTin7FGPi340jKc73O/9DCNb1JQG/gY+B2xzPM2g6agqWu/MX5J+Wt0nOEkA==";
-     };
-     inherit meta passthru;
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387364
+base-commit: 1b78c80f8ee50772ab03e3051ec43cf7551936e4

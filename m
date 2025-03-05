@@ -1,18 +1,23 @@
-From: "gtebbutt" <gtebbutt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Request: ability to set password expiry / `sp_lstch` / `sp_max` alongside `users.users.<name>.initialPassword`
-Date: Wed, 05 Mar 2025 11:08:56 +0000
-Message-ID: <387268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.uv: patch find_uv_bin()
+Date: Wed, 05 Mar 2025 11:09:10 +0000
+Message-ID: <387153.c2700601127@nixpkgs.nixlore.dev>
+In-Reply-To: <387153@nixpkgs.nixlore.dev>
+References: <387153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387268
-X-GitHub-Login: gtebbutt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387153#issuecomment-2700601127
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The intention is to be able to create new user accounts declaratively, with an initial temp password to allow them to log in, but then ensuring that each user sets a new password that's private to them on first login. Having the ability to set it only against `users.users.<name>.initialPassword` would also be an advantage to prevent passwords from being expired again on system rebuilds after the users have changed them.
+> why not simply using `substituteInPlace` to, for instance, return the path early in the function body?
 
-Basically the same underlying config as `users.users.<name>.expires` but just forcing a password change rather than disabling the whole account. It looks like it should be relatively straightforward to implement [here](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/config/update-users-groups.pl#L297), either with a boolean flag that sets `sp_lstch` to zero, or with a date string to set the number of days for `sp_max`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/387268
+I thought this is cleaner. Initially I was going for a patch but that adds more lines to Nixpkgs.
+I could do
+```
+substituteInPlace python/uv/_find_uv.py
+  --replace-fail '"""Return the uv binary path."""' "return '$out/bin/uv'"
+```
+if you prefer.

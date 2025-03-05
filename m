@@ -1,19 +1,19 @@
-From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/incus: add AppArmor rules
-Date: Wed, 05 Mar 2025 17:26:14 +0000
-Message-ID: <386060.c2701605599@nixpkgs.nixlore.dev>
+Date: Wed, 05 Mar 2025 17:31:55 +0000
+Message-ID: <386060.c2701619033@nixpkgs.nixlore.dev>
 In-Reply-To: <386060@nixpkgs.nixlore.dev>
 References: <386060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386060#issuecomment-2701605599
-X-GitHub-Login: MakiseKurisu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386060#issuecomment-2701619033
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The tests fail on dnsmasq getting blocked.
+Yeah, I assumed you were just bridging. That's my typical use as well, but using the built in DHCP server is really the default setup and what the tests are using.
 
-This is because I'm only trying to fix instance creation initially, which just need to handle `tar`'s AA usage. I don't use Incus network since I just bridge it with host interfaces.
+I tried to include the dnsmasq profile but that didn't seem to work. I'm admittedly pretty inexperienced with apparmor though.
 
-`dnsmasq` also has its own [AA profile](https://github.com/lxc/incus/blob/main/internal/server/apparmor/network_dnsmasq.go), so its rule must also be studied. Though at this point I might as well use wildcard rules since it will become unmaintainable [very quickly](https://github.com/search?q=repo%3Alxc%2Fincus%20template.Must&type=code).
+I agree we should keep this maintainable. In the end, what's the real risk of letting processes read shared libraries out of the store?

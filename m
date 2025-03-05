@@ -1,15 +1,15 @@
-From: "wspyams" <wspyams@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cxxopts: set C++ std to 17 to fix building with icu4c-76.1
-Date: Wed, 05 Mar 2025 16:01:54 +0000
-Message-ID: <384606.closed.1741190514@nixpkgs.nixlore.dev>
-In-Reply-To: <384606@nixpkgs.nixlore.dev>
-References: <384606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rails-new: init at 0.5.0
+Date: Wed, 05 Mar 2025 16:05:10 +0000
+Message-ID: <384913.merged.1741190710@nixpkgs.nixlore.dev>
+In-Reply-To: <384913@nixpkgs.nixlore.dev>
+References: <384913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384606
-X-GitHub-Login: wspyams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384913
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 267461dafbec400dd438ac27ab2a3c7775b8a42d.

@@ -1,30 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.orgmode: fix tree-sitter-org error
-Date: Wed, 05 Mar 2025 08:38:31 +0000
-Message-ID: <387235.rc1980936290@nixpkgs.nixlore.dev>
-In-Reply-To: <387235.patch.91943aaa5ff3@nixpkgs.nixlore.dev>
-References: <387235@nixpkgs.nixlore.dev> <387235.patch.91943aaa5ff3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] prowlarr: 1.29.2.4915 -> 1.30.2.4939
+Date: Wed, 05 Mar 2025 08:41:21 +0000
+Message-ID: <387236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387235#discussion_r1980936290
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387236
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-> @@ -1114,15 +1114,13 @@ in
-> [...]
->      # Patch in tree-sitter-orgmode dependency
->      postPatch = ''
-> -      substituteInPlace lua/orgmode/utils/treesitter/install.lua \
-> +      substituteInPlace lua/orgmode/utils/treesitter/install.lua lua/orgmode/health.lua \
->          --replace-fail \
->            "pcall(vim.treesitter.language.add, 'org')" \
-> -          "pcall(function() vim.treesitter.language.add('org', { path = '${final.tree-sitter-orgmode}/lib/lua/${final.tree-sitter-orgmode.lua.luaversion}/parser/org.so'}) end)"
-> +          "pcall(function() vim.treesitter.language.add('org', { path = '${final.tree-sitter-orgmode}/lib/lua/${final.tree-sitter-orgmode.lua.luaversion}/parser/org.so'}) end)" \
+Bot-based backport to `release-24.11`, triggered by a label in #377156.
 
-```suggestion
-          "pcall(function() vim.treesitter.language.add('org', { path = '${final.tree-sitter-orgmode}/lib/lua/${final.tree-sitter-orgmode.lua.luaversion}/parser/org.so'}) end)"
-```
-Why adding this trailing `\`?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387236
+base-commit: 456dd474ac73aeea9cf43dba17562c9a5504acae

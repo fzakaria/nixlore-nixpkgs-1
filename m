@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/light: add minBrightness option
-Date: Wed, 05 Mar 2025 13:59:38 +0000
-Message-ID: <386182.c2701028711@nixpkgs.nixlore.dev>
-In-Reply-To: <386182@nixpkgs.nixlore.dev>
-References: <386182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Backport Mesa dril fixes for #342763 and #282155
+Date: Wed, 05 Mar 2025 14:23:18 +0000
+Message-ID: <386450.r2661282299@nixpkgs.nixlore.dev>
+In-Reply-To: <386450@nixpkgs.nixlore.dev>
+References: <386450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386182#issuecomment-2701028711
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386450#pullrequestreview-2661282299
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's wait one day or two until another maintainer give it a look
+Approved.
+
+Manual looks good and the xorg.xf86videointel builds. I haven't re-tested the driver, but I assume nothing as changed since the previous PR.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>

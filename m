@@ -1,47 +1,39 @@
-From: "freshprince" <freshprince@users.noreply.github.com>
+From: "David Flatz" <david@upcs.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whitesur-cursors: 0-unstable-2022-06-17 -> 0-unstable-2025-01-13
-Date: Wed, 05 Mar 2025 14:28:46 +0000
-Message-ID: <387310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whitesur-cursors: 0-unstable-2022-06-17 -> 0-unstable-2025-01-13
+Date: Wed, 05 Mar 2025 14:28:47 +0000
+Message-ID: <387310.patch.c5a7c8b47373@nixpkgs.nixlore.dev>
+In-Reply-To: <387310@nixpkgs.nixlore.dev>
+References: <387310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387310/commits/c5a7c8b47373ed338b4b0f64cf7c690d1747a1df
 X-GitHub-Login: freshprince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes hotspots for multiple cursors in this theme: https://github.com/vinceliuice/WhiteSur-cursors/commit/237149d9a388e2e42573b114cca6a94855d8d49f
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wh/whitesur-cursors/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387310
-base-commit: 4f48368f11e7329735ab76d890f18f8d4be3f60f
+diff --git a/pkgs/by-name/wh/whitesur-cursors/package.nix b/pkgs/by-name/wh/whitesur-cursors/package.nix
+index a6d522dadee3..1eb142333195 100644
+--- a/pkgs/by-name/wh/whitesur-cursors/package.nix
++++ b/pkgs/by-name/wh/whitesur-cursors/package.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenvNoCC.mkDerivation {
+   pname = "whitesur-cursors";
+-  version = "0-unstable-2022-06-17";
++  version = "0-unstable-2025-01-13";
+ 
+   src = fetchFromGitHub {
+     owner = "vinceliuice";
+     repo = "WhiteSur-cursors";
+-    rev = "5c94e8c22de067282f4cf6d782afd7b75cdd08c8";
+-    hash = "sha256-CFse0XZzJu+PWDcqmvIXvue+3cKX47oavZU9HYRDAg0=";
++    rev = "c8759f13de18612051e7c1250946f54e49128b61";
++    hash = "sha256-xzqX/Xa+SEJ6t5T6LMe4m0RBcwioX2B/DHUa6kigzm4=";
+   };
+ 
+   installPhase = ''
